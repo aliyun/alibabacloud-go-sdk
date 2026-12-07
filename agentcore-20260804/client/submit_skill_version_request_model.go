@@ -15,6 +15,10 @@ type iSubmitSkillVersionRequest interface {
 
 type SubmitSkillVersionRequest struct {
 	// The request body.
+	//
+	// example:
+	//
+	// {}
 	Body *SubmitSkillVersionRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
 }
 

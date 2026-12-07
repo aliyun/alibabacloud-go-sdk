@@ -30,19 +30,19 @@ type iListCustomAgentsResponseBody interface {
 }
 
 type ListCustomAgentsResponseBody struct {
-	// The result code of the request. The value is SUCCESS when the request succeeds.
+	// The result code of the request. The value is SUCCESS if the request is successful.
 	//
 	// example:
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The HTTP status code of the request. The value is 200 when the request succeeds.
+	// The HTTP status code of the request. The value is 200 if the request is successful.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The list of summaries for custom code or image agents on the current page. To query the complete configuration and the latest version execution results, call GetCustomAgent.
+	// The summary list of custom code or image agents on the current page. To query the complete configuration and the execution results of the latest version, call GetCustomAgent.
 	Items []*ListCustomAgentsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
 	// The maximum number of entries returned per page for this query.
 	//
@@ -50,13 +50,13 @@ type ListCustomAgentsResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The description of the processing result for the request. The value is success when the request succeeds.
+	// The message that describes the processing result of the request. The value is success when the request succeeds.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The opaque token used to query the next page. An empty value indicates that no more pages exist. Pass this value as-is in subsequent requests.
+	// The opaque token used to query the next page. An empty value indicates that no more pages exist. Pass this token as-is in subsequent requests.
 	//
 	// example:
 	//
@@ -68,9 +68,9 @@ type ListCustomAgentsResponseBody struct {
 	//
 	// 550E8400-E29B-41D4-A716-446655440000
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was processed successfully. A value of true indicates success. A successful creation, update, or deletion does not mean that the background operation is complete.
+	// Specifies whether the request was processed successfully. A value of true indicates that the request was processed successfully. A successful creation, update, or deletion does not mean that the background operation is complete.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The total number of custom code or image agents that match the query conditions in the specified workspace.
+	// The total number of custom code or image agents that meet the query conditions in the specified workspace.
 	//
 	// example:
 	//
@@ -203,25 +203,25 @@ type ListCustomAgentsResponseBodyItems struct {
 	Artifact *ListCustomAgentsResponseBodyItemsArtifact `json:"artifact,omitempty" xml:"artifact,omitempty" type:"Struct"`
 	// The current saved code package information.
 	CodePackageInfo *ListCustomAgentsResponseBodyItemsCodePackageInfo `json:"codePackageInfo,omitempty" xml:"codePackageInfo,omitempty" type:"Struct"`
-	// The creation method of the agent. CUSTOM is returned for custom code or image agents.
+	// The agent creation method. CUSTOM is returned for custom code or image agents.
 	//
 	// example:
 	//
 	// CUSTOM
 	CreateMode *string `json:"createMode,omitempty" xml:"createMode,omitempty"`
-	// The time when the agent was created. The time follows the ISO 8601 standard. The trailing Z indicates the UTC time zone, and fractional seconds may be included.
+	// The time when the agent was created. The time follows the ISO 8601 format. A trailing Z indicates the UTC time zone, and fractional seconds may be included.
 	//
 	// example:
 	//
 	// 2026-10-10T06:00:00Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The deployment method of the agent. MANAGED is returned for custom code or image agents that are deployed and managed by the platform.
+	// The agent deployment method. MANAGED is returned for custom code or image agents deployed and managed by the platform.
 	//
 	// example:
 	//
 	// MANAGED
 	DeployType *string `json:"deployType,omitempty" xml:"deployType,omitempty"`
-	// The description of the agent purpose.
+	// The description of the agent\"s purpose.
 	//
 	// example:
 	//
@@ -241,7 +241,7 @@ type ListCustomAgentsResponseBodyItems struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The list of invocation protocol configurations for the agent.
 	Protocol []*ListCustomAgentsResponseBodyItemsProtocol `json:"protocol,omitempty" xml:"protocol,omitempty" type:"Repeated"`
-	// The compute specification of the agent. Valid values: INTERACTIVE, STANDARD, and HEAVY.
+	// The compute specifications of the agent. Valid values: INTERACTIVE, STANDARD, and HEAVY.
 	//
 	// example:
 	//
@@ -267,7 +267,7 @@ type ListCustomAgentsResponseBodyItems struct {
 	//
 	// Running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The time when the agent was last updated. The time follows the ISO 8601 standard. The trailing Z indicates the UTC time zone, and fractional seconds may be included.
+	// The time when the agent was last updated. The time follows the ISO 8601 format. A trailing Z indicates the UTC time zone, and fractional seconds may be included.
 	//
 	// example:
 	//
@@ -521,7 +521,7 @@ func (s *ListCustomAgentsResponseBodyItemsArtifact) Validate() error {
 }
 
 type ListCustomAgentsResponseBodyItemsArtifactCode struct {
-	// The startup command for the code package. This parameter is required in code package mode. The working directory is the extracted code root directory /code, such as python main.py. Quotes and escapes are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.
+	// The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escapes are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.
 	//
 	// This parameter is required.
 	//
@@ -529,7 +529,7 @@ type ListCustomAgentsResponseBodyItemsArtifactCode struct {
 	//
 	// python main.py
 	Entrypoint *string `json:"entrypoint,omitempty" xml:"entrypoint,omitempty"`
-	// The identifier of the code runtime environment for the current saved configuration. The runtime image uses a saved snapshot. Adding a new version to the catalog does not automatically change the existing configuration.
+	// The identifier of the code runtime environment for the current saved configuration. The runtime image uses a saved snapshot. Adding a new version to the directory does not automatically change the existing configuration.
 	//
 	// This parameter is required.
 	//
@@ -587,13 +587,25 @@ func (s *ListCustomAgentsResponseBodyItemsArtifactCode) Validate() error {
 }
 
 type ListCustomAgentsResponseBodyItemsArtifactContainer struct {
+	// The account to which the ACR image belongs. By default, this is processed as current. For cross-account access, use other.
+	//
+	// example:
+	//
+	// other
+	AccountType *string `json:"accountType,omitempty" xml:"accountType,omitempty"`
 	// The custom container startup command and parameters. If not specified, the default startup method of the image is used.
 	//
 	// example:
 	//
 	// python main.py
 	Entrypoint *string `json:"entrypoint,omitempty" xml:"entrypoint,omitempty"`
-	// The ID of the ACR Enterprise instance.
+	// The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-bit lowercase hexadecimal>, omitting the protocol prefix. Both address formats support direct pulling and caching.
+	//
+	// example:
+	//
+	// registry.example.cn-hangzhou.cr.aliyuncs.com/team/agent:v1
+	Image *string `json:"image,omitempty" xml:"image,omitempty"`
+	// The ACR Enterprise instance ID.
 	//
 	// example:
 	//
@@ -617,11 +629,11 @@ type ListCustomAgentsResponseBodyItemsArtifactContainer struct {
 	//
 	// v1
 	Tag *string `json:"tag,omitempty" xml:"tag,omitempty"`
-	// The image source type. Valid values:
+	// The source type of the image. Valid values:
 	//
-	// - acr: An ACR image.
+	// - acr: ACR image.
 	//
-	// - custom: A custom image source.
+	// - custom: Custom image source.
 	//
 	// For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
 	//
@@ -641,8 +653,16 @@ func (s ListCustomAgentsResponseBodyItemsArtifactContainer) GoString() string {
 	return s.String()
 }
 
+func (s *ListCustomAgentsResponseBodyItemsArtifactContainer) GetAccountType() *string {
+	return s.AccountType
+}
+
 func (s *ListCustomAgentsResponseBodyItemsArtifactContainer) GetEntrypoint() *string {
 	return s.Entrypoint
+}
+
+func (s *ListCustomAgentsResponseBodyItemsArtifactContainer) GetImage() *string {
+	return s.Image
 }
 
 func (s *ListCustomAgentsResponseBodyItemsArtifactContainer) GetInstanceId() *string {
@@ -665,8 +685,18 @@ func (s *ListCustomAgentsResponseBodyItemsArtifactContainer) GetType() *string {
 	return s.Type
 }
 
+func (s *ListCustomAgentsResponseBodyItemsArtifactContainer) SetAccountType(v string) *ListCustomAgentsResponseBodyItemsArtifactContainer {
+	s.AccountType = &v
+	return s
+}
+
 func (s *ListCustomAgentsResponseBodyItemsArtifactContainer) SetEntrypoint(v string) *ListCustomAgentsResponseBodyItemsArtifactContainer {
 	s.Entrypoint = &v
+	return s
+}
+
+func (s *ListCustomAgentsResponseBodyItemsArtifactContainer) SetImage(v string) *ListCustomAgentsResponseBodyItemsArtifactContainer {
+	s.Image = &v
 	return s
 }
 
@@ -794,13 +824,13 @@ type ListCustomAgentsResponseBodyItemsProtocol struct {
 	Headers map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
 	// The list of API paths corresponding to the current protocol.
 	Paths []*ListCustomAgentsResponseBodyItemsProtocolPaths `json:"paths,omitempty" xml:"paths,omitempty" type:"Repeated"`
-	// The invocation protocol type. Valid values:
+	// The invoke Protocol Type. Valid values:
 	//
-	// - agui: The AG-UI protocol.
+	// - agui: AG-UI protocol.
 	//
-	// - openai-chat-completion: The OpenAI Chat Completions compatible protocol.
+	// - openai-chat-completion: OpenAI Chat Completions compatible protocol.
 	//
-	// - custom: A custom protocol.
+	// - custom: Custom protocol.
 	//
 	// This parameter is required.
 	//

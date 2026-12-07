@@ -28,13 +28,13 @@ type DataI18nValue struct {
 	//
 	// example:
 	//
-	// Knowledge base
+	// Knowledge Base
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The instructions for the MCP marketplace template in the language.
+	// The usage instructions for the MCP marketplace template in the language.
 	//
 	// example:
 	//
-	// # Knowledge base\\nKnowledge base query service
+	// # Knowledge Base\nKnowledge base query service
 	Readme *string `json:"readme,omitempty" xml:"readme,omitempty"`
 }
 

@@ -16,7 +16,7 @@ type iUpdateWorkspaceShrinkRequest interface {
 }
 
 type UpdateWorkspaceShrinkRequest struct {
-	// The request body for updating a workspace.
+	// The update workspace request body.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`
 	// The client idempotency token.
 	//

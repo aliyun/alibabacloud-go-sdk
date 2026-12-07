@@ -44,7 +44,7 @@ type ListMcpMarketItemsResponseBody struct {
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
 	// The list of query results.
 	Items []*ListMcpMarketItemsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The maximum number of records to return for this query.
+	// The maximum number of records to return in this query.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type ListMcpMarketItemsResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 	// Indicates whether the request is successful.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The total number of records that meet the conditions.
+	// The total number of records that match the conditions.
 	//
 	// example:
 	//
@@ -194,6 +194,10 @@ type ListMcpMarketItemsResponseBodyItems struct {
 	// MCP service for querying knowledge bases
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display metadata of the template.
+	//
+	// example:
+	//
+	// {"featured":true,"badge":"Officially Recommended","tags":["Knowledge Base","RAG"]}
 	DisplayMetadata map[string]interface{} `json:"displayMetadata,omitempty" xml:"displayMetadata,omitempty"`
 	// The multilingual display content, organized by BCP-47 language tags. Falls back to default fields if the language is not matched.
 	I18n map[string]*ItemsI18nValue `json:"i18n,omitempty" xml:"i18n,omitempty"`
@@ -239,25 +243,25 @@ type ListMcpMarketItemsResponseBodyItems struct {
 	//
 	// StreamableHTTP
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// The usage instructions for the MCP marketplace template.
+	// The readme of the MCP marketplace template.
 	//
 	// example:
 	//
-	// # Knowledge\\nKnowledge base query service
+	// # Knowledge\nKnowledge base query service
 	Readme *string `json:"readme,omitempty" xml:"readme,omitempty"`
-	// The template schema version.
+	// The schema version of the template.
 	//
 	// example:
 	//
 	// 1.0
 	SchemaVersion *string `json:"schemaVersion,omitempty" xml:"schemaVersion,omitempty"`
-	// The template input schema, represented as a JSON Schema string.
+	// The input schema of the template, represented as a JSON Schema string.
 	//
 	// example:
 	//
 	// {"type":"object","properties":{"addresses":{"type":"array","items":{"type":"string"}}}}
 	TemplateInputSchema *string `json:"templateInputSchema,omitempty" xml:"templateInputSchema,omitempty"`
-	// The MCP marketplace template version.
+	// The version of the MCP marketplace template.
 	//
 	// example:
 	//

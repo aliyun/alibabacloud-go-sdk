@@ -130,7 +130,7 @@ func (s *CreateWorkspaceResponseBody) Validate() error {
 }
 
 type CreateWorkspaceResponseBodyData struct {
-	// The AI Registry namespace ID. This value is returned after the related resources are bound and may be empty during initialization.
+	// The AI Registry namespace ID. This parameter is returned after the associated resources are bound and may be empty during initialization.
 	//
 	// if can be null:
 	// true
@@ -151,7 +151,7 @@ type CreateWorkspaceResponseBodyData struct {
 	//
 	// bucket-001
 	BucketName *string `json:"bucketName,omitempty" xml:"bucketName,omitempty"`
-	// The CloudMonitor workspace ID. This value is returned after the related resources are bound and may be empty during initialization.
+	// The CloudMonitor workspace ID. This parameter is returned after the associated resources are bound and may be empty during initialization.
 	//
 	// if can be null:
 	// true
@@ -182,7 +182,7 @@ type CreateWorkspaceResponseBodyData struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The ID of the resource group to which the workspace belongs. This value may be empty if no resource group is specified.
+	// The ID of the resource group to which the workspace belongs. This parameter may be empty if no resource group is specified.
 	//
 	// if can be null:
 	// true
@@ -197,7 +197,7 @@ type CreateWorkspaceResponseBodyData struct {
 	//
 	// Initialized
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The supplementary reason for the current status of the workspace. This value is used to display the specific reason when initialization fails or authorization is pending, and may be empty under normal circumstances.
+	// The supplementary reason for the current status of the workspace. This parameter is used to display the specific reason when initialization fails or when waiting for authorization. It may be empty under normal circumstances.
 	//
 	// if can be null:
 	// true
@@ -216,7 +216,7 @@ type CreateWorkspaceResponseBodyData struct {
 	//
 	// This parameter is required.
 	Tags []*CreateWorkspaceResponseBodyDataTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
-	// The tenant ID.
+	// The ID of the tenant.
 	//
 	// example:
 	//
@@ -392,19 +392,25 @@ func (s *CreateWorkspaceResponseBodyData) Validate() error {
 }
 
 type CreateWorkspaceResponseBodyDataNetworkConfiguration struct {
-	// Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls the use of the platform public egress for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+	// The configuration value for the private network ingress switch.
+	//
+	// example:
+	//
+	// true
+	PrivateIngressEnabled *bool `json:"privateIngressEnabled,omitempty" xml:"privateIngressEnabled,omitempty"`
+	// Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public network egress of the user VPC.
 	//
 	// example:
 	//
 	// true
 	PublicEgressEnabled *bool `json:"publicEgressEnabled,omitempty" xml:"publicEgressEnabled,omitempty"`
-	// Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed, and the original public ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
+	// Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public network ingress for all agent endpoints in the workspace is closed, and the original public network ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
 	//
 	// example:
 	//
 	// true
 	PublicIngressEnabled *bool `json:"publicIngressEnabled,omitempty" xml:"publicIngressEnabled,omitempty"`
-	// The VPC network configuration of the user.
+	// The user VPC network configuration.
 	Vpc *CreateWorkspaceResponseBodyDataNetworkConfigurationVpc `json:"vpc,omitempty" xml:"vpc,omitempty" type:"Struct"`
 }
 
@@ -414,6 +420,10 @@ func (s CreateWorkspaceResponseBodyDataNetworkConfiguration) String() string {
 
 func (s CreateWorkspaceResponseBodyDataNetworkConfiguration) GoString() string {
 	return s.String()
+}
+
+func (s *CreateWorkspaceResponseBodyDataNetworkConfiguration) GetPrivateIngressEnabled() *bool {
+	return s.PrivateIngressEnabled
 }
 
 func (s *CreateWorkspaceResponseBodyDataNetworkConfiguration) GetPublicEgressEnabled() *bool {
@@ -426,6 +436,11 @@ func (s *CreateWorkspaceResponseBodyDataNetworkConfiguration) GetPublicIngressEn
 
 func (s *CreateWorkspaceResponseBodyDataNetworkConfiguration) GetVpc() *CreateWorkspaceResponseBodyDataNetworkConfigurationVpc {
 	return s.Vpc
+}
+
+func (s *CreateWorkspaceResponseBodyDataNetworkConfiguration) SetPrivateIngressEnabled(v bool) *CreateWorkspaceResponseBodyDataNetworkConfiguration {
+	s.PrivateIngressEnabled = &v
+	return s
 }
 
 func (s *CreateWorkspaceResponseBodyDataNetworkConfiguration) SetPublicEgressEnabled(v bool) *CreateWorkspaceResponseBodyDataNetworkConfiguration {
@@ -459,7 +474,7 @@ type CreateWorkspaceResponseBodyDataNetworkConfigurationVpc struct {
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The vSwitch IDs.
+	// The list of vSwitch IDs.
 	VSwitchIds []*string `json:"vSwitchIds,omitempty" xml:"vSwitchIds,omitempty" type:"Repeated"`
 	// The ID of the user VPC.
 	//

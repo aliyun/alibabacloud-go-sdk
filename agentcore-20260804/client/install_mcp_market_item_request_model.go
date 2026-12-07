@@ -20,13 +20,13 @@ type iInstallMcpMarketItemRequest interface {
 type InstallMcpMarketItemRequest struct {
 	// The MCP configuration submitted when installing the template. The configuration must comply with the input schema of the template.
 	Body *InstallMcpMarketItemRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
-	// The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoration of original processing results based on this identifier.
+	// The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring the original processing result based on this identifier.
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-426655440000
 	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
-	// The version of the template to install. You can call GetMcpMarketItem to query available versions.
+	// The version of the template to install. You can query available versions by calling GetMcpMarketItem.
 	//
 	// This parameter is required.
 	//
@@ -85,7 +85,7 @@ type InstallMcpMarketItemRequestBody struct {
 	Addresses []*string `json:"addresses,omitempty" xml:"addresses,omitempty" type:"Repeated"`
 	// The authentication configuration for the MCP service.
 	Auth *InstallMcpMarketItemRequestBodyAuth `json:"auth,omitempty" xml:"auth,omitempty" type:"Struct"`
-	// The custom tags. Multiple tags are supported, and they are merged and deduplicated with the fixed tags of the template.
+	// The custom tags. Multiple tags are supported and are merged and deduplicated with the fixed tags of the template.
 	CustomTags []*string `json:"customTags,omitempty" xml:"customTags,omitempty" type:"Repeated"`
 	// The deployment configuration for code-deployed MCP.
 	DeploymentConfig *InstallMcpMarketItemRequestBodyDeploymentConfig `json:"deploymentConfig,omitempty" xml:"deploymentConfig,omitempty" type:"Struct"`
@@ -344,7 +344,7 @@ type InstallMcpMarketItemRequestBodyAuthHttpToMcp struct {
 	//
 	// api-key-auth
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The parameter name of the API key.
+	// The name of the API key parameter.
 	//
 	// example:
 	//
@@ -424,7 +424,7 @@ func (s *InstallMcpMarketItemRequestBodyAuthHttpToMcp) Validate() error {
 type InstallMcpMarketItemRequestBodyDeploymentConfig struct {
 	// The MCP ingress access control.
 	AccessControl *InstallMcpMarketItemRequestBodyDeploymentConfigAccessControl `json:"accessControl,omitempty" xml:"accessControl,omitempty" type:"Struct"`
-	// The agent identity configuration.
+	// The Agent Identity configuration.
 	AgentIdentityConfiguration *InstallMcpMarketItemRequestBodyDeploymentConfigAgentIdentityConfiguration `json:"agentIdentityConfiguration,omitempty" xml:"agentIdentityConfiguration,omitempty" type:"Struct"`
 	// The artifact type. Code indicates a ZIP code package, and Container indicates a custom container.
 	//
@@ -660,7 +660,7 @@ func (s *InstallMcpMarketItemRequestBodyDeploymentConfig) Validate() error {
 }
 
 type InstallMcpMarketItemRequestBodyDeploymentConfigAccessControl struct {
-	// The ID of the AgentCore credential referenced when the mode is set to CREDENTIAL.
+	// References an AgentCore credential when mode is set to CREDENTIAL.
 	//
 	// example:
 	//
@@ -668,7 +668,7 @@ type InstallMcpMarketItemRequestBodyDeploymentConfigAccessControl struct {
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
 	// Specifies whether to enable ingress access control.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates authentication by using AgentCore credentials.
+	// ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
 	//
 	// example:
 	//
@@ -718,19 +718,19 @@ func (s *InstallMcpMarketItemRequestBodyDeploymentConfigAccessControl) Validate(
 type InstallMcpMarketItemRequestBodyDeploymentConfigAgentIdentityConfiguration struct {
 	// Specifies whether to enable authorization.
 	AuthorizationEnabled *bool `json:"authorizationEnabled,omitempty" xml:"authorizationEnabled,omitempty"`
-	// The ARN of the credential provider.
+	// The credential provider ARN.
 	//
 	// example:
 	//
 	// acs:agentidentity:cn-hangzhou:1234567890123456:provider/example
 	CredentialProviderArn *string `json:"credentialProviderArn,omitempty" xml:"credentialProviderArn,omitempty"`
-	// The type of the credential provider.
+	// The credential provider type.
 	//
 	// example:
 	//
 	// oauth2
 	CredentialProviderType *string `json:"credentialProviderType,omitempty" xml:"credentialProviderType,omitempty"`
-	// Specifies whether to enable agent identity.
+	// Specifies whether to enable Agent Identity.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 
@@ -797,7 +797,7 @@ type InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration struct {
 	CodePackageUrl *string `json:"codePackageUrl,omitempty" xml:"codePackageUrl,omitempty"`
 	// The complete startup command, passed sequentially by parameter boundaries. For example, when using supergateway to start a stdio MCP, pass supergateway, --stdio, the complete subcommand, and the remaining parameters.
 	Command []*string `json:"command,omitempty" xml:"command,omitempty" type:"Repeated"`
-	// The code package runtime. Valid values: python3.13, nodejs22, and java17.
+	// The runtime environment for the code package. Valid values: python3.13, nodejs22, and java17.
 	//
 	// example:
 	//
@@ -854,7 +854,7 @@ func (s *InstallMcpMarketItemRequestBodyDeploymentConfigCodeConfiguration) Valid
 }
 
 type InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfiguration struct {
-	// The ACR instance ID.
+	// The ID of the ACR instance.
 	//
 	// example:
 	//
@@ -862,27 +862,29 @@ type InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfiguration struc
 	AcrInstanceId *string `json:"acrInstanceId,omitempty" xml:"acrInstanceId,omitempty"`
 	// The startup command.
 	Command []*string `json:"command,omitempty" xml:"command,omitempty" type:"Repeated"`
-	// The container entrypoint arguments.
+	// The entrypoint parameters of the container.
 	Entrypoint []*string `json:"entrypoint,omitempty" xml:"entrypoint,omitempty" type:"Repeated"`
-	// The container image URL.
+	// The URL of the container image.
 	//
 	// example:
 	//
 	// registry.cn-hangzhou.aliyuncs.com/example/mcp:1.0.0
 	Image *string `json:"image,omitempty" xml:"image,omitempty"`
-	// The image repository type.
+	// The type of the image registry.
 	//
 	// example:
 	//
 	// ACR
 	ImageRegistryType *string `json:"imageRegistryType,omitempty" xml:"imageRegistryType,omitempty"`
-	// The MCP runtime mode. Custom containers must expose standard MCP by themselves. Set the value to SELF_HOSTED.
+	// The MCP runtime mode for custom containers. Currently, custom containers must expose the standard MCP themselves. Set this parameter to SELF_HOSTED.
 	//
 	// example:
 	//
 	// SELF_HOSTED
 	McpRuntimeMode *string `json:"mcpRuntimeMode,omitempty" xml:"mcpRuntimeMode,omitempty"`
-	// The container source type. Currently fixed to CONTAINER_IMAGE.
+	// The configuration of the custom image registry. This parameter takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for pulling images.
+	RegistryConfig *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig `json:"registryConfig,omitempty" xml:"registryConfig,omitempty" type:"Struct"`
+	// The source type of the container. Currently, this parameter is fixed to CONTAINER_IMAGE.
 	//
 	// example:
 	//
@@ -922,6 +924,10 @@ func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfiguration) 
 	return s.McpRuntimeMode
 }
 
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfiguration) GetRegistryConfig() *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig {
+	return s.RegistryConfig
+}
+
 func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfiguration) GetSourceType() *string {
 	return s.SourceType
 }
@@ -956,17 +962,246 @@ func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfiguration) 
 	return s
 }
 
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfiguration) SetRegistryConfig(v *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfiguration {
+	s.RegistryConfig = v
+	return s
+}
+
 func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfiguration) SetSourceType(v string) *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfiguration {
 	s.SourceType = &v
 	return s
 }
 
 func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfiguration) Validate() error {
+	if s.RegistryConfig != nil {
+		if err := s.RegistryConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig struct {
+	// The authentication configuration for the image registry. Specify this parameter when the image registry requires username and password authentication.
+	AuthConfig *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig `json:"authConfig,omitempty" xml:"authConfig,omitempty" type:"Struct"`
+	// The TLS certificate verification configuration for the image registry.
+	CertConfig *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig `json:"certConfig,omitempty" xml:"certConfig,omitempty" type:"Struct"`
+	// The network configuration for pulling images. Specify this parameter when the image registry is accessible only within a VPC. Function Compute pulls images through this network.
+	NetworkConfig *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig `json:"networkConfig,omitempty" xml:"networkConfig,omitempty" type:"Struct"`
+}
+
+func (s InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) GoString() string {
+	return s.String()
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) GetAuthConfig() *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig {
+	return s.AuthConfig
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) GetCertConfig() *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig {
+	return s.CertConfig
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) GetNetworkConfig() *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig {
+	return s.NetworkConfig
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) SetAuthConfig(v *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig {
+	s.AuthConfig = v
+	return s
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) SetCertConfig(v *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig) *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig {
+	s.CertConfig = v
+	return s
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) SetNetworkConfig(v *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig {
+	s.NetworkConfig = v
+	return s
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) Validate() error {
+	if s.AuthConfig != nil {
+		if err := s.AuthConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.CertConfig != nil {
+		if err := s.CertConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.NetworkConfig != nil {
+		if err := s.NetworkConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig struct {
+	// The password for the image registry. The password is encrypted and stored on the server, and is not returned during queries. If you omit this field during an update, the existing password is retained.
+	//
+	// example:
+	//
+	// example-password
+	Password *string `json:"password,omitempty" xml:"password,omitempty"`
+	// The username for the image registry.
+	//
+	// example:
+	//
+	// puller
+	UserName *string `json:"userName,omitempty" xml:"userName,omitempty"`
+}
+
+func (s InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) GoString() string {
+	return s.String()
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) GetPassword() *string {
+	return s.Password
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) GetUserName() *string {
+	return s.UserName
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) SetPassword(v string) *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig {
+	s.Password = &v
+	return s
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) SetUserName(v string) *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig {
+	s.UserName = &v
+	return s
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) Validate() error {
+	return dara.Validate(s)
+}
+
+type InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig struct {
+	// Specifies whether to skip the verification of the TLS certificate for the image registry. Valid values:
+	//
+	// - true: Skips the verification.
+	//
+	// - false: Verifies the certificate.
+	//
+	// Default value: false.
+	//
+	// example:
+	//
+	// false
+	Insecure *bool `json:"insecure,omitempty" xml:"insecure,omitempty"`
+	// The Base64-encoded root CA certificate of the image registry, which is used to verify self-signed certificates.
+	//
+	// example:
+	//
+	// LS0tLS1CRUdJTi...
+	RootCaCertBase64 *string `json:"rootCaCertBase64,omitempty" xml:"rootCaCertBase64,omitempty"`
+}
+
+func (s InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig) GoString() string {
+	return s.String()
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig) GetInsecure() *bool {
+	return s.Insecure
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig) GetRootCaCertBase64() *string {
+	return s.RootCaCertBase64
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig) SetInsecure(v bool) *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig {
+	s.Insecure = &v
+	return s
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig) SetRootCaCertBase64(v string) *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig {
+	s.RootCaCertBase64 = &v
+	return s
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig) Validate() error {
+	return dara.Validate(s)
+}
+
+type InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig struct {
+	// The ID of the security group used to pull images.
+	//
+	// example:
+	//
+	// sg-example
+	SecurityGroupId *string `json:"securityGroupId,omitempty" xml:"securityGroupId,omitempty"`
+	// The ID of the vSwitch used to pull images.
+	//
+	// example:
+	//
+	// vsw-example
+	VSwitchId *string `json:"vSwitchId,omitempty" xml:"vSwitchId,omitempty"`
+	// The ID of the VPC where the image registry is located.
+	//
+	// example:
+	//
+	// vpc-example
+	VpcId *string `json:"vpcId,omitempty" xml:"vpcId,omitempty"`
+}
+
+func (s InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) GoString() string {
+	return s.String()
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) GetSecurityGroupId() *string {
+	return s.SecurityGroupId
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) GetVSwitchId() *string {
+	return s.VSwitchId
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) GetVpcId() *string {
+	return s.VpcId
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) SetSecurityGroupId(v string) *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig {
+	s.SecurityGroupId = &v
+	return s
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) SetVSwitchId(v string) *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig {
+	s.VSwitchId = &v
+	return s
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) SetVpcId(v string) *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig {
+	s.VpcId = &v
+	return s
+}
+
+func (s *InstallMcpMarketItemRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) Validate() error {
 	return dara.Validate(s)
 }
 
 type InstallMcpMarketItemRequestBodyDeploymentConfigHookConfiguration struct {
-	// The ordered list of hooks. The PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks are executed in the sequence of the array.
+	// Executes PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the order of the array.
 	Hooks []*InstallMcpMarketItemRequestBodyDeploymentConfigHookConfigurationHooks `json:"hooks,omitempty" xml:"hooks,omitempty" type:"Repeated"`
 }
 
@@ -1001,13 +1236,13 @@ func (s *InstallMcpMarketItemRequestBodyDeploymentConfigHookConfiguration) Valid
 }
 
 type InstallMcpMarketItemRequestBodyDeploymentConfigHookConfigurationHooks struct {
-	// The API version of the hook.
+	// The hook API version.
 	//
 	// example:
 	//
 	// 1.0
 	ApiVersion *string `json:"apiVersion,omitempty" xml:"apiVersion,omitempty"`
-	// The description of the hook.
+	// The hook description.
 	//
 	// example:
 	//
@@ -1023,13 +1258,13 @@ type InstallMcpMarketItemRequestBodyDeploymentConfigHookConfigurationHooks struc
 	Event *string `json:"event,omitempty" xml:"event,omitempty"`
 	// The hook request headers.
 	Headers map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
-	// The timeout in milliseconds.
+	// The timeout period in milliseconds.
 	//
 	// example:
 	//
 	// 3000
 	Timeout *int32 `json:"timeout,omitempty" xml:"timeout,omitempty"`
-	// The callback URL of the hook.
+	// The hook callback URL.
 	//
 	// example:
 	//
@@ -1117,7 +1352,7 @@ type InstallMcpMarketItemRequestBodyDeploymentConfigLogConfiguration struct {
 	EnableInstanceMetrics *bool `json:"enableInstanceMetrics,omitempty" xml:"enableInstanceMetrics,omitempty"`
 	// Specifies whether to collect request metrics.
 	EnableRequestMetrics *bool `json:"enableRequestMetrics,omitempty" xml:"enableRequestMetrics,omitempty"`
-	// The start rule for splitting Function Compute logs.
+	// The Function Compute log splitting start rule.
 	//
 	// example:
 	//
@@ -1195,19 +1430,19 @@ func (s *InstallMcpMarketItemRequestBodyDeploymentConfigLogConfiguration) Valida
 }
 
 type InstallMcpMarketItemRequestBodyDeploymentConfigMcpConfiguration struct {
-	// The MCP endpoint path, such as /mcp or /sse.
+	// The endpoint path, such as /mcp or /sse.
 	//
 	// example:
 	//
 	// /mcp
 	EndpointPath *string `json:"endpointPath,omitempty" xml:"endpointPath,omitempty"`
-	// The session concurrency per instance. Currently fixed to 1.
+	// The session concurrency per instance. Currently fixed at 1.
 	//
 	// example:
 	//
 	// 1
 	SessionConcurrencyPerInstance *int32 `json:"sessionConcurrencyPerInstance,omitempty" xml:"sessionConcurrencyPerInstance,omitempty"`
-	// The session idle timeout period in seconds. Default value: 1800.
+	// The session idle timeout in seconds. Default value: 1800.
 	//
 	// example:
 	//
@@ -1219,7 +1454,7 @@ type InstallMcpMarketItemRequestBodyDeploymentConfigMcpConfiguration struct {
 	//
 	// 21600
 	SessionMaxLifetimeSeconds *int32 `json:"sessionMaxLifetimeSeconds,omitempty" xml:"sessionMaxLifetimeSeconds,omitempty"`
-	// The session mode. This parameter applies only to StreamableHTTP. Default value for creation: STATEFUL. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP by themselves.
+	// Applicable only to StreamableHTTP. The default value is STATEFUL upon creation. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP.
 	//
 	// example:
 	//
@@ -1291,7 +1526,7 @@ type InstallMcpMarketItemRequestBodyDeploymentConfigNasConfiguration struct {
 	//
 	// 1000
 	GroupId *int32 `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The NAS mount points.
+	// The list of NAS mount points.
 	MountPoints []*InstallMcpMarketItemRequestBodyDeploymentConfigNasConfigurationMountPoints `json:"mountPoints,omitempty" xml:"mountPoints,omitempty" type:"Repeated"`
 	// The user ID.
 	//
@@ -1358,7 +1593,7 @@ type InstallMcpMarketItemRequestBodyDeploymentConfigNasConfigurationMountPoints 
 	//
 	// /mnt/data
 	MountDir *string `json:"mountDir,omitempty" xml:"mountDir,omitempty"`
-	// The NAS server address.
+	// The NAS service address.
 	//
 	// example:
 	//
@@ -1418,7 +1653,7 @@ type InstallMcpMarketItemRequestBodyDeploymentConfigNetworkConfiguration struct 
 	//
 	// sg-example
 	SecurityGroupId *string `json:"securityGroupId,omitempty" xml:"securityGroupId,omitempty"`
-	// The vSwitch IDs.
+	// The list of vSwitch IDs.
 	VSwitchIds []*string `json:"vSwitchIds,omitempty" xml:"vSwitchIds,omitempty" type:"Repeated"`
 	// The VPC ID.
 	//
@@ -1477,7 +1712,7 @@ func (s *InstallMcpMarketItemRequestBodyDeploymentConfigNetworkConfiguration) Va
 }
 
 type InstallMcpMarketItemRequestBodyDeploymentConfigOssMountConfiguration struct {
-	// The OSS mount points.
+	// The list of OSS mount points.
 	MountPoints []*InstallMcpMarketItemRequestBodyDeploymentConfigOssMountConfigurationMountPoints `json:"mountPoints,omitempty" xml:"mountPoints,omitempty" type:"Repeated"`
 }
 
@@ -1600,13 +1835,13 @@ func (s *InstallMcpMarketItemRequestBodyDeploymentConfigOssMountConfigurationMou
 type InstallMcpMarketItemRequestBodyDeploymentConfigParameterTransformConfiguration struct {
 	// Specifies whether to enable parameter transformation and result enhancement.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The reserved reference to the parameter transformation and result enhancement rule set.
+	// The reserved reference for the parameter transformation and result enhancement rule set.
 	//
 	// example:
 	//
 	// rules-1
 	RuleSetId *string `json:"ruleSetId,omitempty" xml:"ruleSetId,omitempty"`
-	// The version of the transformation rule.
+	// The transformation rule version.
 	//
 	// example:
 	//
@@ -1680,13 +1915,13 @@ func (s *InstallMcpMarketItemRequestBodyDeploymentConfigProxyConfiguration) Vali
 }
 
 type InstallMcpMarketItemRequestBodyDeploymentConfigRuntimeConfiguration struct {
-	// The CPU specification in cores. Default value: 0.25.
+	// The CPU specifications. Unit: cores. Default value: 0.25.
 	//
 	// example:
 	//
 	// 0.25
 	Cpu *float64 `json:"cpu,omitempty" xml:"cpu,omitempty"`
-	// The ephemeral disk size in MB. Valid values: 512 and 10240.
+	// The size of the temporary disk. Unit: MB. Valid values: 512 and 10240.
 	//
 	// example:
 	//
@@ -1694,31 +1929,31 @@ type InstallMcpMarketItemRequestBodyDeploymentConfigRuntimeConfiguration struct 
 	DiskSize *int32 `json:"diskSize,omitempty" xml:"diskSize,omitempty"`
 	// The environment variables.
 	EnvironmentVariables map[string]*string `json:"environmentVariables,omitempty" xml:"environmentVariables,omitempty"`
-	// The ARN of the RAM role used when user code accesses downstream Alibaba Cloud resources.
+	// The ARN of the RAM role used by user code to access downstream Alibaba Cloud resources.
 	//
 	// example:
 	//
 	// acs:ram::1234567890123456:role/agentcore-mcp-execution
 	ExecutionRoleArn *string `json:"executionRoleArn,omitempty" xml:"executionRoleArn,omitempty"`
-	// The request concurrency per instance. Default value: 200.
+	// The maximum number of concurrent requests per instance. Default value: 200.
 	//
 	// example:
 	//
 	// 200
 	InstanceConcurrency *int32 `json:"instanceConcurrency,omitempty" xml:"instanceConcurrency,omitempty"`
-	// The memory specification in MB. Default value: 512.
+	// The memory specifications. Unit: MB. Default value: 512.
 	//
 	// example:
 	//
 	// 512
 	Memory *int32 `json:"memory,omitempty" xml:"memory,omitempty"`
-	// The service port. Default value: 9000.
+	// Default value: 9000.
 	//
 	// example:
 	//
 	// 9000
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
-	// The function timeout period in seconds. Default value: 300.
+	// The timeout period of the function. Unit: seconds. Default value: 300.
 	//
 	// example:
 	//

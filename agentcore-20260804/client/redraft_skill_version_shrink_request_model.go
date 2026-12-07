@@ -15,6 +15,10 @@ type iRedraftSkillVersionShrinkRequest interface {
 
 type RedraftSkillVersionShrinkRequest struct {
 	// The request body.
+	//
+	// example:
+	//
+	// {}
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`
 }
 

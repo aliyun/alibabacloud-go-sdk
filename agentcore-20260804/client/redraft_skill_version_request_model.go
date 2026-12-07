@@ -15,6 +15,10 @@ type iRedraftSkillVersionRequest interface {
 
 type RedraftSkillVersionRequest struct {
 	// The request body.
+	//
+	// example:
+	//
+	// {}
 	Body *RedraftSkillVersionRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
 }
 

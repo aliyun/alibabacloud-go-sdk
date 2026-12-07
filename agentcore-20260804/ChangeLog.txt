@@ -1,3 +1,120 @@
+2026-12-07 Version: v3.5.0
+- Support API BatchDeleteAgentFiles.
+- Support API BatchValidateVirtualMcpTools.
+- Support API BeginAssetUpload.
+- Support API CancelAgentFileUpload.
+- Support API CommitAgentFileUpload.
+- Support API CompleteAssetUpload.
+- Support API CreateAgentDirectory.
+- Support API CreateAgentFileDownload.
+- Support API CreateAgentFileUpload.
+- Support API CreateKnowledgeBase.
+- Support API CreateWorkspaceCrossAccountAcrConfig.
+- Support API DeleteAgentFiles.
+- Support API DeleteAsset.
+- Support API DeleteKnowledgeBase.
+- Support API DeleteWorkspaceCrossAccountAcrConfig.
+- Support API GetAgentFilePreview.
+- Support API GetAgentFileTask.
+- Support API GetAgentFileUsage.
+- Support API GetAsset.
+- Support API GetAssetDownloadUrl.
+- Support API GetChunk.
+- Support API GetKnowledgeBase.
+- Support API GetVirtualMcpToolValidation.
+- Support API ListAgentFileEntries.
+- Support API ListAssets.
+- Support API ListChunks.
+- Support API ListKnowledgeBases.
+- Support API ListMcpReferences.
+- Support API ListWorkspaceCrossAccountAcrConfigAgents.
+- Support API ListWorkspaceCrossAccountAcrConfigs.
+- Support API RefreshAgentFileUsage.
+- Support API SearchKnowledgeBase.
+- Support API UpdateAsset.
+- Support API UpdateChunk.
+- Support API UpdateChunks.
+- Support API UpdateKnowledgeBase.
+- Support API UpdateWorkspaceCrossAccountAcrConfig.
+- Update API ConvertMcpToFreeEdit: add response parameters Body.data.deploymentConfig.containerConfiguration.registryConfig.
+- Update API CreateCustomAgent: add request parameters body.artifact.container.accountType.
+- Update API CreateCustomAgent: add request parameters body.artifact.container.image.
+- Update API CreateCustomAgent: add response parameters Body.data.artifact.container.accountType.
+- Update API CreateCustomAgent: add response parameters Body.data.artifact.container.image.
+- Update API CreateCustomAgent: add response parameters Body.data.artifact.container.instanceName.
+- Update API CreateCustomAgent: add response parameters Body.data.artifact.container.pullRoleArn.
+- Update API CreateCustomAgent: add response parameters Body.data.artifact.container.resolvedDigest.
+- Update API CreateCustomAgent: add response parameters Body.data.currentImage.digest.
+- Update API CreateMcp: add request parameters body.virtualConfig.
+- Update API CreateMcp: add request parameters body.deploymentConfig.containerConfiguration.registryConfig.
+- Update API CreateMcp: add response parameters Body.data.appliedRevision.
+- Update API CreateMcp: add response parameters Body.data.appliedVirtualConfig.
+- Update API CreateMcp: add response parameters Body.data.operationTaskId.
+- Update API CreateMcp: add response parameters Body.data.resolvedImageUri.
+- Update API CreateMcp: add response parameters Body.data.revision.
+- Update API CreateMcp: add response parameters Body.data.sourceCount.
+- Update API CreateMcp: add response parameters Body.data.statusReasonCode.
+- Update API CreateMcp: add response parameters Body.data.toolCount.
+- Update API CreateMcp: add response parameters Body.data.virtualConfig.
+- Update API CreateMcp: add response parameters Body.data.deploymentConfig.containerConfiguration.registryConfig.
+- Update API CreateWorkspace: add request parameters body.networkConfiguration.privateIngressEnabled.
+- Update API CreateWorkspace: add response parameters Body.data.networkConfiguration.privateIngressEnabled.
+- Update API GetCustomAgent: add response parameters Body.data.artifact.container.accountType.
+- Update API GetCustomAgent: add response parameters Body.data.artifact.container.image.
+- Update API GetCustomAgent: add response parameters Body.data.artifact.container.instanceName.
+- Update API GetCustomAgent: add response parameters Body.data.artifact.container.pullRoleArn.
+- Update API GetCustomAgent: add response parameters Body.data.artifact.container.resolvedDigest.
+- Update API GetCustomAgent: add response parameters Body.data.currentImage.digest.
+- Update API GetMcp: add response parameters Body.data.appliedRevision.
+- Update API GetMcp: add response parameters Body.data.appliedVirtualConfig.
+- Update API GetMcp: add response parameters Body.data.lastValidation.
+- Update API GetMcp: add response parameters Body.data.lastValidationId.
+- Update API GetMcp: add response parameters Body.data.operationTaskId.
+- Update API GetMcp: add response parameters Body.data.resolvedImageUri.
+- Update API GetMcp: add response parameters Body.data.revision.
+- Update API GetMcp: add response parameters Body.data.sourceCount.
+- Update API GetMcp: add response parameters Body.data.statusReasonCode.
+- Update API GetMcp: add response parameters Body.data.toolCount.
+- Update API GetMcp: add response parameters Body.data.virtualConfig.
+- Update API GetMcp: add response parameters Body.data.deploymentConfig.containerConfiguration.registryConfig.
+- Update API InstallMcpMarketItem: add request parameters body.deploymentConfig.containerConfiguration.registryConfig.
+- Update API InstallMcpMarketItem: add response parameters Body.data.deploymentConfig.containerConfiguration.registryConfig.
+- Update API ListCustomAgents: add response parameters Body.items.$.artifact.container.accountType.
+- Update API ListCustomAgents: add response parameters Body.items.$.artifact.container.image.
+- Update API ListMcpTools: add response parameters Body.items.$.definitionDigest.
+- Update API ListMcps: add request parameters includeVirtualConfig.
+- Update API ListMcps: add request parameters type.
+- Update API ListMcps: add response parameters Body.items.$.appliedRevision.
+- Update API ListMcps: add response parameters Body.items.$.appliedVirtualConfig.
+- Update API ListMcps: add response parameters Body.items.$.lastValidationId.
+- Update API ListMcps: add response parameters Body.items.$.lastValidationStatus.
+- Update API ListMcps: add response parameters Body.items.$.operationTaskId.
+- Update API ListMcps: add response parameters Body.items.$.resolvedImageUri.
+- Update API ListMcps: add response parameters Body.items.$.revision.
+- Update API ListMcps: add response parameters Body.items.$.sourceCount.
+- Update API ListMcps: add response parameters Body.items.$.statusReasonCode.
+- Update API ListMcps: add response parameters Body.items.$.toolCount.
+- Update API ListMcps: add response parameters Body.items.$.virtualConfig.
+- Update API ListMcps: add response parameters Body.items.$.deploymentConfig.containerConfiguration.registryConfig.
+- Update API ListWorkspaces: add response parameters Body.items.$.networkConfiguration.privateIngressEnabled.
+- Update API UpdateCustomAgent: add request parameters body.artifact.container.accountType.
+- Update API UpdateCustomAgent: add request parameters body.artifact.container.image.
+- Update API UpdateCustomAgent: add response parameters Body.data.artifact.container.accountType.
+- Update API UpdateCustomAgent: add response parameters Body.data.artifact.container.image.
+- Update API UpdateCustomAgent: add response parameters Body.data.artifact.container.instanceName.
+- Update API UpdateCustomAgent: add response parameters Body.data.artifact.container.pullRoleArn.
+- Update API UpdateCustomAgent: add response parameters Body.data.artifact.container.resolvedDigest.
+- Update API UpdateCustomAgent: add response parameters Body.data.currentImage.digest.
+- Update API UpdateMcp: add request parameters body.expectedRevision.
+- Update API UpdateMcp: add request parameters body.virtualConfig.
+- Update API UpdateMcp: add request parameters body.deploymentConfig.containerConfiguration.registryConfig.
+- Update API UpdateMcp: add response parameters Body.data.
+- Update API UpdateMcpTemplateConfig: add request parameters body.deploymentConfig.containerConfiguration.registryConfig.
+- Update API UpdateMcpTemplateConfig: add response parameters Body.data.deploymentConfig.containerConfiguration.registryConfig.
+- Update API UpdateWorkspace: add request parameters body.networkConfiguration.privateIngressEnabled.
+- Update API UpdateWorkspace: add response parameters Body.data.networkConfiguration.privateIngressEnabled.
+
+
 2026-11-24 Version: v3.4.0
 - Support API CreateCustomAgentDebugToken.
 - Support API ProbeMcpOrigin.

@@ -20,13 +20,13 @@ type iInstallMcpMarketItemShrinkRequest interface {
 type InstallMcpMarketItemShrinkRequest struct {
 	// The MCP configuration submitted when installing the template. The configuration must comply with the input schema of the template.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`
-	// The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoration of original processing results based on this identifier.
+	// The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring the original processing result based on this identifier.
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-426655440000
 	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
-	// The version of the template to install. You can call GetMcpMarketItem to query available versions.
+	// The version of the template to install. You can query available versions by calling GetMcpMarketItem.
 	//
 	// This parameter is required.
 	//

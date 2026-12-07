@@ -30,11 +30,11 @@ type ItemsI18nValue struct {
 	//
 	// Knowledge Base
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The usage instructions for the MCP marketplace template in the specified language.
+	// The readme of the MCP marketplace template in the specified language.
 	//
 	// example:
 	//
-	// # Knowledge Base\\nKnowledge base query service
+	// # Knowledge Base\nKnowledge base query service
 	Readme *string `json:"readme,omitempty" xml:"readme,omitempty"`
 }
 

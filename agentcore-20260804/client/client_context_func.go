@@ -70,6 +70,78 @@ func (client *Client) AddMemoriesWithContext(ctx context.Context, workspaceId *s
 
 // Summary:
 //
+// Deletes multiple agent files or directories.
+//
+// Description:
+//
+// Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.
+//
+// @param tmpReq - BatchDeleteAgentFilesRequest
+//
+// @param headers - BatchDeleteAgentFilesHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchDeleteAgentFilesResponse
+func (client *Client) BatchDeleteAgentFilesWithContext(ctx context.Context, workspaceId *string, agentId *string, tmpReq *BatchDeleteAgentFilesRequest, headers *BatchDeleteAgentFilesHeaders, runtime *dara.RuntimeOptions) (_result *BatchDeleteAgentFilesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &BatchDeleteAgentFilesShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ServiceEndpointId) {
+		query["serviceEndpointId"] = request.ServiceEndpointId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	realHeaders := make(map[string]*string)
+	if !dara.IsNil(headers.CommonHeaders) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !dara.IsNil(headers.IdempotencyKey) {
+		realHeaders["Idempotency-Key"] = dara.String(dara.ToString(dara.StringValue(headers.IdempotencyKey)))
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("BatchDeleteAgentFiles"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/agents/" + dara.PercentEncode(dara.StringValue(agentId)) + "/file-space/actions/batch-delete"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &BatchDeleteAgentFilesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes models from a specified workspace in batches. If any model is in use, the entire batch request fails.
 //
 // Description:
@@ -192,11 +264,302 @@ func (client *Client) BatchUploadSkillsViaOssWithContext(ctx context.Context, wo
 
 // Summary:
 //
+// Validates in batches whether the saved tool selections match the current tool definitions of the source MCPs based on a list of virtual MCP IDs.
+//
+// Description:
+//
+// Compares the saved tools with the current tools of the source MCPs in batches based on a list of MCP IDs. After submission, GetMcp returns the validation details of the current MCP, and ListMcps returns the validation status of each MCP. You can also use the validationId to query the complete batch report. If the previous task of any MCP in the batch is in the PENDING, RUNNING, or PAUSED state, the entire batch returns a 409 error. You can re-validate immediately after the previous task reaches a terminal state.
+//
+// @param tmpReq - BatchValidateVirtualMcpToolsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchValidateVirtualMcpToolsResponse
+func (client *Client) BatchValidateVirtualMcpToolsWithContext(ctx context.Context, workspaceId *string, tmpReq *BatchValidateVirtualMcpToolsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *BatchValidateVirtualMcpToolsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &BatchValidateVirtualMcpToolsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("BatchValidateVirtualMcpTools"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/mcp-servers/virtual-tools/validations"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &BatchValidateVirtualMcpToolsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 申请知识库资产上传地址
+//
+// Description:
+//
+// 登记资产上传会话，返回 assetId、uploadId 和实际状态；仅有效的 UPLOADING 会话返回限定其 original 对象的限时 PUT 地址。使用 PUT 上传文件二进制，不使用 JSON 或 multipart 包装，本期文件大小为 1 字节至 50 MiB。clientToken 可选；提供时，省略 assetId 将依据租户、工作空间、知识库和 clientToken 稳定派生资产 ID，便于首次响应丢失后的定位。同时省略 assetId 和 clientToken 时，每次请求创建新资产。未提供 clientToken 时按新的上传意图处理，不保证跨请求重试幂等。覆盖已有资产必须设置 overwrite=true；该参数仅授权覆盖，不强制重新导入。提供 clientToken 时，仅对该资产最近一次 Begin 保存的 token 幂等；后续 Begin（包括省略 clientToken 的请求）会替换最近请求标识。命中且规范化请求相同则复用上传会话，参数不同返回 409，包括 sourceETag 不同；token 不命中则按新的上传意图校验和受理，即使该 token 曾用于更早的上传。来源版本去重独立于 clientToken：指定稳定 assetId、overwrite=true 且提供 sourceETag 时，若来源身份及版本、导入参数和有效处理配置均未变化，即使未提供 clientToken，也可复用当前 uploadId 和加工代次；显式提供且命中最近 token 时仍要求完整规范化请求相同。复用有效 UPLOADING 会话时刷新同一对象路径的签名；复用 PENDING、PROCESSING 或 COMPLETED 会话时返回实际状态且不返回上传地址，PENDING 按相同 taskKey 补交调度，来源版本相同不表示处理完成。客户端 token 幂等命中后的失败状态只返回当前状态；新的上传意图遇到 FAILED、上传意图过期或来源、导入参数、有效处理配置变化时创建新的 uploadId、内部对象路径及加工代次。未提供 sourceETag 时不启用来源版本去重，可使用不同 clientToken 或不提供 clientToken，按新的上传意图重新导入；覆盖已有资产仍须 overwrite=true。新结果发布前仍使用旧发布版本。每个会话的原件对象仍必须禁止覆盖，签名头通过 headers 返回。完成 PUT 上传后，使用返回的 assetId 和 uploadId 调用 CompleteAssetUpload。携带 sourceETag 的 Begin 命中当前上传目标时，PENDING 会按相同 taskKey 补交调度，返回 PENDING、PROCESSING 或 COMPLETED 后无需再次上传或确认；显式提供相同 clientToken 且未传 sourceETag 的 PENDING 重放仍须重试 CompleteAssetUpload，以恢复受理结果未知的调度。
+//
+// @param tmpReq - BeginAssetUploadRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BeginAssetUploadResponse
+func (client *Client) BeginAssetUploadWithContext(ctx context.Context, workspaceId *string, knowledgeBaseId *string, tmpReq *BeginAssetUploadRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *BeginAssetUploadResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &BeginAssetUploadShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["clientToken"] = request.ClientToken
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("BeginAssetUpload"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/assets/begin-upload"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &BeginAssetUploadResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Stops an agent file upload.
+//
+// Description:
+//
+// Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.
+//
+// @param request - CancelAgentFileUploadRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CancelAgentFileUploadResponse
+func (client *Client) CancelAgentFileUploadWithContext(ctx context.Context, workspaceId *string, agentId *string, uploadId *string, request *CancelAgentFileUploadRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CancelAgentFileUploadResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ServiceEndpointId) {
+		query["serviceEndpointId"] = request.ServiceEndpointId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CancelAgentFileUpload"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/agents/" + dara.PercentEncode(dara.StringValue(agentId)) + "/file-space/uploads/" + dara.PercentEncode(dara.StringValue(uploadId)) + "/cancel"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CancelAgentFileUploadResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Submits an agent file upload.
+//
+// Description:
+//
+// Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.
+//
+// @param tmpReq - CommitAgentFileUploadRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CommitAgentFileUploadResponse
+func (client *Client) CommitAgentFileUploadWithContext(ctx context.Context, workspaceId *string, agentId *string, uploadId *string, tmpReq *CommitAgentFileUploadRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CommitAgentFileUploadResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CommitAgentFileUploadShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ServiceEndpointId) {
+		query["serviceEndpointId"] = request.ServiceEndpointId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CommitAgentFileUpload"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/agents/" + dara.PercentEncode(dara.StringValue(agentId)) + "/file-space/uploads/" + dara.PercentEncode(dara.StringValue(uploadId)) + "/commit"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CommitAgentFileUploadResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
+//
+// Description:
+//
+// Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
+//
+// @param tmpReq - CompleteAssetUploadRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CompleteAssetUploadResponse
+func (client *Client) CompleteAssetUploadWithContext(ctx context.Context, workspaceId *string, knowledgeBaseId *string, assetId *string, tmpReq *CompleteAssetUploadRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CompleteAssetUploadResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CompleteAssetUploadShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CompleteAssetUpload"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/assets/" + dara.PercentEncode(dara.StringValue(assetId)) + "/complete-upload"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CompleteAssetUploadResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Converts an MCP service to free-edit mode.
 //
 // Description:
 //
-// Converts an MCP service installed from a marketplace template to free-edit mode, allowing you to directly modify the service configuration. After the conversion, the original source and tag information are retained, and the editing restrictions of the template are removed. The service will no longer appear on the use case page corresponding to the template.
+// Converts an MCP service installed from a marketplace template to free-edit mode to allow direct modification of the service configuration. After the conversion, the original source and tag information is retained, and the editing restrictions of the template are removed. The service no longer appears on the use case page corresponding to the template.
 //
 // @param request - ConvertMcpToFreeEditRequest
 //
@@ -233,6 +596,213 @@ func (client *Client) ConvertMcpToFreeEditWithContext(ctx context.Context, works
 		BodyType:    dara.String("json"),
 	}
 	_result = &ConvertMcpToFreeEditResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates an agent file directory.
+//
+// Description:
+//
+// Creates a subdirectory in the selected parent directory.
+//
+// @param tmpReq - CreateAgentDirectoryRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateAgentDirectoryResponse
+func (client *Client) CreateAgentDirectoryWithContext(ctx context.Context, workspaceId *string, agentId *string, tmpReq *CreateAgentDirectoryRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateAgentDirectoryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateAgentDirectoryShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ServiceEndpointId) {
+		query["serviceEndpointId"] = request.ServiceEndpointId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateAgentDirectory"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/agents/" + dara.PercentEncode(dara.StringValue(agentId)) + "/file-space/directories"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateAgentDirectoryResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Requests the download of agent files.
+//
+// Description:
+//
+// Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.
+//
+// @param tmpReq - CreateAgentFileDownloadRequest
+//
+// @param headers - CreateAgentFileDownloadHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateAgentFileDownloadResponse
+func (client *Client) CreateAgentFileDownloadWithContext(ctx context.Context, workspaceId *string, agentId *string, tmpReq *CreateAgentFileDownloadRequest, headers *CreateAgentFileDownloadHeaders, runtime *dara.RuntimeOptions) (_result *CreateAgentFileDownloadResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateAgentFileDownloadShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ServiceEndpointId) {
+		query["serviceEndpointId"] = request.ServiceEndpointId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	realHeaders := make(map[string]*string)
+	if !dara.IsNil(headers.CommonHeaders) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !dara.IsNil(headers.IdempotencyKey) {
+		realHeaders["Idempotency-Key"] = dara.String(dara.ToString(dara.StringValue(headers.IdempotencyKey)))
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateAgentFileDownload"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/agents/" + dara.PercentEncode(dara.StringValue(agentId)) + "/file-space/downloads"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateAgentFileDownloadResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Initiates an agent file upload.
+//
+// Description:
+//
+// After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.
+//
+// @param tmpReq - CreateAgentFileUploadRequest
+//
+// @param headers - CreateAgentFileUploadHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateAgentFileUploadResponse
+func (client *Client) CreateAgentFileUploadWithContext(ctx context.Context, workspaceId *string, agentId *string, tmpReq *CreateAgentFileUploadRequest, headers *CreateAgentFileUploadHeaders, runtime *dara.RuntimeOptions) (_result *CreateAgentFileUploadResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateAgentFileUploadShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ServiceEndpointId) {
+		query["serviceEndpointId"] = request.ServiceEndpointId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	realHeaders := make(map[string]*string)
+	if !dara.IsNil(headers.CommonHeaders) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !dara.IsNil(headers.IdempotencyKey) {
+		realHeaders["Idempotency-Key"] = dara.String(dara.ToString(dara.StringValue(headers.IdempotencyKey)))
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateAgentFileUpload"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/agents/" + dara.PercentEncode(dara.StringValue(agentId)) + "/file-space/uploads"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateAgentFileUploadResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -566,7 +1136,7 @@ func (client *Client) CreateCredentialWithContext(ctx context.Context, workspace
 
 // Summary:
 //
-// Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.
+// Creates a custom code or image agent in a specified workspace. Supports deployment through code packages, ACR images, and custom images, and executes the deployment asynchronously.
 //
 // Description:
 //
@@ -584,7 +1154,7 @@ func (client *Client) CreateCredentialWithContext(ctx context.Context, workspace
 //
 // | ACR image | artifact.port, and type=acr, instanceId, namespace, repo, and tag in artifact.container. |
 //
-// | Custom image | artifact.port, artifact.container.type=custom, and a complete customImage. The clientToken query parameter is required. |
+// | Custom image | artifact.port, artifact.container.type=custom, and the complete customImage. The clientToken query parameter is required. |
 //
 // | Code package | artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code. |
 //
@@ -600,11 +1170,11 @@ func (client *Client) CreateCredentialWithContext(ctx context.Context, workspace
 //
 // - sourceUri supports oss:// or HTTPS object URLs with standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke [GetAgentCodePackageOssRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl) to complete the authorization first.
 //
-// - Read permissions, object existence, and size are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.
+// - Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.
 //
 // - entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. For complex startup logic, write the logic into a script within the package.
 //
-// Sample request body for a code package (the runtime environment is subject to the query result):
+// Sample request body for a code package (the runtime environment is subject to the query results):
 //
 // ```json
 //
@@ -652,19 +1222,19 @@ func (client *Client) CreateCredentialWithContext(ctx context.Context, workspace
 //
 // ### Custom image
 //
-// For customImage.image, specify the complete image address. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:
+// Specify the complete image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:
 //
 // | Pull method | Configuration |
 //
 // | --- | --- |
 //
-// | Internet | type=public. Do not specify VPC fields. |
+// | Public network | type=public. Do not specify VPC fields. |
 //
 // | VPC | type=vpc. Specify vpcId, vSwitchId, and securityGroupId. |
 //
-// If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.
+// If repository authentication is required, provide both customImage.username and customImage.password. Omit both for anonymous access. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.
 //
-// useImageCache=true applies only to ACR images. For custom images and code packages, use false or omit this field.
+// useImageCache=true applies only to ACR images. For custom images and code packages, set this field to false or omit it.
 //
 // ### Runtime configuration
 //
@@ -684,23 +1254,23 @@ func (client *Client) CreateCredentialWithContext(ctx context.Context, workspace
 //
 // | sessionTtlSeconds | 600 | The maximum idle time for a session, in seconds. Valid values: 60 to 86400. |
 //
-// If sessionPolicy.type=ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.
+// When sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.
 //
-// If network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled value.
+// When network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled field.
 //
-// The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.
+// The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.
 //
 // File mounting allows the agent to access persistent data. When using AgenticFS, you can call [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl) to authorize the access point first.
 //
-// The path for an OSS mount must be a non-empty directory prefix within the bucket. The server for an AgenticFS mount is the AccessPoint domain name, without a protocol, port, or path. The path is an existing non-empty relative directory within the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.
+// The path for OSS mounting must be a non-empty directory prefix in the bucket. The server for AgenticFS mounting is the AccessPoint domain name, without the protocol, port, or path. The path is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.
 //
-// Environment variable names must be non-empty and unique in the list. Values are strings and can be empty strings. When configuring healthCheck, you must specify port. Omitting the health check means no health check is configured. When configuring logging.sls, specify both non-empty project and logstore.
+// Environment variable names must be non-empty and unique in the list. Values are strings, and empty strings are allowed. When configuring healthCheck, you must provide port. Omitting the health check means no configuration is applied. When configuring logging.sls, provide both non-empty project and logstore.
 //
 // ### Query results and retries
 //
-// A successful response indicates that the request has been accepted. Save the agentId and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
+// A successful response indicates that the request is accepted. Save the agentId and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
 //
-// You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR image and code package submissions. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.
+// You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR images and code packages. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.
 //
 // @param tmpReq - CreateCustomAgentRequest
 //
@@ -759,7 +1329,7 @@ func (client *Client) CreateCustomAgentWithContext(ctx context.Context, workspac
 
 // Summary:
 //
-// Issues a local debug token for a running high-code agent in a specified workspace. The latest configuration of the agent must take effect. The workspace must enable inbound access for the selected network and complete debug routing preparations. The token is valid for 1 hour from the time of issuance. You can call this operation again to obtain a new token after the token expires.
+// Issues a local debugging token for a running high-code agent in a specified workspace. The latest configuration of the agent must be in effect. The workspace must have inbound access enabled for the selected network and debug routing configured. The token is valid for 1 hour from the time of issuance. After the token expires, you can call this operation again to obtain a new one.
 //
 // @param request - CreateCustomAgentDebugTokenRequest
 //
@@ -1335,6 +1905,69 @@ func (client *Client) CreateImageCacheWithContext(ctx context.Context, tmpReq *C
 
 // Summary:
 //
+// Creates a knowledge base in a specified workspace of the current tenant, and persistently binds the trusted tenantId and workspaceId. The creation process is asynchronous, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+//
+// Description:
+//
+// Creates a knowledge base in a specified workspace of the current tenant, and persistently binds the trusted tenantId and workspaceId. The creation process is asynchronous, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+//
+// @param tmpReq - CreateKnowledgeBaseRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateKnowledgeBaseResponse
+func (client *Client) CreateKnowledgeBaseWithContext(ctx context.Context, workspaceId *string, tmpReq *CreateKnowledgeBaseRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateKnowledgeBaseResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateKnowledgeBaseShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["clientToken"] = request.ClientToken
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateKnowledgeBase"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateKnowledgeBaseResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.
 //
 // Description:
@@ -1458,17 +2091,17 @@ func (client *Client) CreateManagedAgentWithContext(ctx context.Context, workspa
 
 // Summary:
 //
-// Creates an MCP service in a specified workspace. The creation process is asynchronous. You can check the returned status or call the query operation to confirm whether the service is ready.
+// Creates an MCP service in a specified workspace. The creation process is asynchronous. You can check the returned status or use the query API to confirm whether the service is ready.
 //
 // Description:
 //
 // Creates an MCP service in a workspace for agents to use the tools provided by the service.
 //
-// The creation process is executed asynchronously. After submission, call [GetMcp](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp) to query whether the service is ready.
+// The creation process is executed asynchronously. After submission, call [GetMcp](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp) to check whether the service is ready.
 //
 // When deploying with a local code package, first call [GetMcpCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcpCodePackageUploadUrl) to obtain the URL and upload the file, and then fill the returned code package token into the deployment configuration.
 //
-// `clientToken` currently does not provide idempotency guarantees. If the request result is not confirmed, query existing services before deciding whether to recreate.
+// The clientToken parameter does not provide idempotency guarantees. If the request result is not confirmed, query existing services before deciding whether to create a new one.
 //
 // @param tmpReq - CreateMcpRequest
 //
@@ -2084,11 +2717,11 @@ func (client *Client) CreateUserWithContext(ctx context.Context, workspaceId *st
 
 // Summary:
 //
-// Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+// Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
 //
 // Description:
 //
-// Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+// Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
 //
 // After the workspace is created, you can use the returned workspace ID to call [GetWorkspace](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace) to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.
 //
@@ -2139,6 +2772,63 @@ func (client *Client) CreateWorkspaceWithContext(ctx context.Context, tmpReq *Cr
 		BodyType:    dara.String("json"),
 	}
 	_result = &CreateWorkspaceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Configures the ACR Enterprise instance and pull role of the account that owns the image for the current workspace.
+//
+// Description:
+//
+// Queries the instance name in the workspace region by using the specified role and then creates the configuration. Only one role is allowed for the same workspace and instance. Repeated creation returns a conflict.
+//
+// @param tmpReq - CreateWorkspaceCrossAccountAcrConfigRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateWorkspaceCrossAccountAcrConfigResponse
+func (client *Client) CreateWorkspaceCrossAccountAcrConfigWithContext(ctx context.Context, workspaceId *string, tmpReq *CreateWorkspaceCrossAccountAcrConfigRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateWorkspaceCrossAccountAcrConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateWorkspaceCrossAccountAcrConfigShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateWorkspaceCrossAccountAcrConfig"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/cross-account-acr-configs"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateWorkspaceCrossAccountAcrConfigResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -2241,6 +2931,78 @@ func (client *Client) DeleteAccessApplicationWithContext(ctx context.Context, wo
 		BodyType:    dara.String("json"),
 	}
 	_result = &DeleteAccessApplicationResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes an agent file or directory.
+//
+// Description:
+//
+// Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.
+//
+// @param tmpReq - DeleteAgentFilesRequest
+//
+// @param headers - DeleteAgentFilesHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteAgentFilesResponse
+func (client *Client) DeleteAgentFilesWithContext(ctx context.Context, workspaceId *string, agentId *string, tmpReq *DeleteAgentFilesRequest, headers *DeleteAgentFilesHeaders, runtime *dara.RuntimeOptions) (_result *DeleteAgentFilesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &DeleteAgentFilesShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ServiceEndpointId) {
+		query["serviceEndpointId"] = request.ServiceEndpointId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	realHeaders := make(map[string]*string)
+	if !dara.IsNil(headers.CommonHeaders) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !dara.IsNil(headers.IdempotencyKey) {
+		realHeaders["Idempotency-Key"] = dara.String(dara.ToString(dara.StringValue(headers.IdempotencyKey)))
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: realHeaders,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteAgentFiles"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/agents/" + dara.PercentEncode(dara.StringValue(agentId)) + "/file-space/deletions"),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteAgentFilesResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -2435,6 +3197,51 @@ func (client *Client) DeleteAgentVersionWithContext(ctx context.Context, workspa
 		BodyType:    dara.String("json"),
 	}
 	_result = &DeleteAgentVersionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
+//
+// Description:
+//
+// Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
+//
+// @param request - DeleteAssetRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteAssetResponse
+func (client *Client) DeleteAssetWithContext(ctx context.Context, workspaceId *string, knowledgeBaseId *string, assetId *string, request *DeleteAssetRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteAssetResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteAsset"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/assets/" + dara.PercentEncode(dara.StringValue(assetId))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteAssetResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -2846,6 +3653,51 @@ func (client *Client) DeleteImageCacheWithContext(ctx context.Context, imageId *
 		BodyType:    dara.String("json"),
 	}
 	_result = &DeleteImageCacheResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.
+//
+// Description:
+//
+// Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.
+//
+// @param request - DeleteKnowledgeBaseRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteKnowledgeBaseResponse
+func (client *Client) DeleteKnowledgeBaseWithContext(ctx context.Context, workspaceId *string, knowledgeBaseId *string, request *DeleteKnowledgeBaseRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteKnowledgeBaseResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteKnowledgeBase"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteKnowledgeBaseResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -3548,6 +4400,51 @@ func (client *Client) DeleteWorkspaceWithContext(ctx context.Context, workspaceI
 
 // Summary:
 //
+// Deletes the shared pull configuration of the current workspace for a specified ACR instance.
+//
+// Description:
+//
+// Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, in-flight deployments, release operations, or cache replication tasks. If dependencies exist, corresponding conflicts are returned. Upon success, only the configuration of the current workspace is removed.
+//
+// @param request - DeleteWorkspaceCrossAccountAcrConfigRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteWorkspaceCrossAccountAcrConfigResponse
+func (client *Client) DeleteWorkspaceCrossAccountAcrConfigWithContext(ctx context.Context, workspaceId *string, instanceId *string, request *DeleteWorkspaceCrossAccountAcrConfigRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteWorkspaceCrossAccountAcrConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteWorkspaceCrossAccountAcrConfig"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/cross-account-acr-configs/" + dara.PercentEncode(dara.StringValue(instanceId))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteWorkspaceCrossAccountAcrConfigResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Disables the QoderCLI connector in a specified workspace. The connector can be disabled only if no agents are using it. After the connector is disabled, the connector and its service account key configuration are removed.
 //
 // Description:
@@ -4130,6 +5027,163 @@ func (client *Client) GetAgentCodePackageUploadUrlWithContext(ctx context.Contex
 
 // Summary:
 //
+// Previews the text file of an agent.
+//
+// Description:
+//
+// Returns the text of the specified file and indicates whether the content is truncated.
+//
+// @param request - GetAgentFilePreviewRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAgentFilePreviewResponse
+func (client *Client) GetAgentFilePreviewWithContext(ctx context.Context, workspaceId *string, agentId *string, request *GetAgentFilePreviewRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAgentFilePreviewResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Path) {
+		query["path"] = request.Path
+	}
+
+	if !dara.IsNil(request.ServiceEndpointId) {
+		query["serviceEndpointId"] = request.ServiceEndpointId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAgentFilePreview"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/agents/" + dara.PercentEncode(dara.StringValue(agentId)) + "/file-space/preview"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAgentFilePreviewResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries an agent file task.
+//
+// Description:
+//
+// Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.
+//
+// @param request - GetAgentFileTaskRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAgentFileTaskResponse
+func (client *Client) GetAgentFileTaskWithContext(ctx context.Context, workspaceId *string, agentId *string, taskId *string, request *GetAgentFileTaskRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAgentFileTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ServiceEndpointId) {
+		query["serviceEndpointId"] = request.ServiceEndpointId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAgentFileTask"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/agents/" + dara.PercentEncode(dara.StringValue(agentId)) + "/file-space/tasks/" + dara.PercentEncode(dara.StringValue(taskId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAgentFileTaskResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the file space usage of an agent.
+//
+// Description:
+//
+// Retrieves the latest capacity snapshot, reserved bytes, and currently allowed operations.
+//
+// @param request - GetAgentFileUsageRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAgentFileUsageResponse
+func (client *Client) GetAgentFileUsageWithContext(ctx context.Context, workspaceId *string, agentId *string, request *GetAgentFileUsageRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAgentFileUsageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ServiceEndpointId) {
+		query["serviceEndpointId"] = request.ServiceEndpointId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAgentFileUsage"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/agents/" + dara.PercentEncode(dara.StringValue(agentId)) + "/file-space/usage"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAgentFileUsageResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the details of a specified agent IM channel.
 //
 // Description:
@@ -4408,6 +5462,141 @@ func (client *Client) GetAgentVersionWithContext(ctx context.Context, workspaceI
 
 // Summary:
 //
+// Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
+//
+// Description:
+//
+// Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
+//
+// @param request - GetAssetRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAssetResponse
+func (client *Client) GetAssetWithContext(ctx context.Context, workspaceId *string, knowledgeBaseId *string, assetId *string, request *GetAssetRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAssetResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAsset"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/assets/" + dara.PercentEncode(dara.StringValue(assetId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAssetResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.
+//
+// Description:
+//
+// Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.
+//
+// @param request - GetAssetDownloadUrlRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAssetDownloadUrlResponse
+func (client *Client) GetAssetDownloadUrlWithContext(ctx context.Context, workspaceId *string, knowledgeBaseId *string, assetId *string, request *GetAssetDownloadUrlRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAssetDownloadUrlResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAssetDownloadUrl"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/assets/" + dara.PercentEncode(dara.StringValue(assetId)) + "/download-url"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAssetDownloadUrlResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a chunk in the currently published generation based on its 1-based logical sequence number within the asset, and verifies the ownership relationship between the chunk and the asset.
+//
+// Description:
+//
+// Queries a chunk in the currently published generation based on its 1-based logical sequence number within the asset, and verifies the ownership relationship between the chunk and the asset.
+//
+// @param request - GetChunkRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetChunkResponse
+func (client *Client) GetChunkWithContext(ctx context.Context, workspaceId *string, knowledgeBaseId *string, assetId *string, chunkSeq *string, request *GetChunkRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetChunkResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetChunk"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/assets/" + dara.PercentEncode(dara.StringValue(assetId)) + "/chunks/" + dara.PercentEncode(dara.StringValue(chunkSeq))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetChunkResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the details of a specified credential and returns a list of agents bound to the credential. The credential content is returned in a masked format.
 //
 // Description:
@@ -4467,35 +5656,35 @@ func (client *Client) GetCredentialWithContext(ctx context.Context, workspaceId 
 //
 // Description:
 //
-// Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of creation or updates.
+// Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of a creation or update operation.
 //
 // ### Query configuration processing results
 //
-// After you create or update an agent, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect.
+// After a creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect yet.
 //
 // | Field | Description |
 //
 // | --- | --- |
 //
-// | `latestSpecVersion` | The latest expected configuration version. |
+// | latestSpecVersion | The latest expected configuration version. |
 //
-// | `effectiveSpecVersion` | The currently effective configuration version. |
+// | effectiveSpecVersion | The currently effective configuration version. |
 //
-// | `latestVersionStatus` | The processing status of the latest expected version. |
+// | latestVersionStatus | The processing status of the latest expected version. |
 //
-// | `latestExecutionError` | The reason why the latest version is waiting for a retry or failed to execute, and whether automatic retry is enabled. |
+// | latestExecutionError | The reason why the latest version is waiting for a retry or has failed, and whether it will be automatically retried. |
 //
-// | `status` | The overall status of the agent. |
+// | status | The overall status of the agent. |
 //
-// | `sandboxPhaseCounts` | The snapshot of the number of running instances in each phase. |
+// | sandboxPhaseCounts | The snapshot of the number of running instances in each phase. |
 //
-// The `pending`, `processing`, and `waiting_retry` values indicate that processing is continuing. The `succeeded` value indicates that the configuration is processed successfully. If the value is `failed`, troubleshoot the issue based on `latestExecutionError`. Instance status and configuration processing status are queried separately.
+// `pending`, `processing`, and `waiting_retry` indicate that processing is continuing. `succeeded` indicates that the configuration has been processed successfully. If the status is `failed`, troubleshoot the issue based on latestExecutionError. The instance status and configuration processing status are queried separately.
 //
 // ### Code packages and images
 //
-// In code package mode, `artifact.code.sourceUri` is the saved fixed package URL, and `codePackageInfo` provides the package information. To download the current fixed package, call [GetAgentCodePackageDownloadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl).
+// In code package mode, artifact.code.sourceUri is the saved fixed package URL, and codePackageInfo provides the package information. To download the current fixed package, call [GetAgentCodePackageDownloadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl).
 //
-// In image mode, `customImage` is the most recently saved custom source, and `currentImage` is the image source of the effective version. These values may differ. You can use `imagePreparation.preparationId` to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) to query the preparation and deployment phases of the custom image. The `imageCachePreparation.statusAtAcceptance` parameter only indicates the cache status at the time of acceptance.
+// In image mode, customImage is the most recently saved custom source, and currentImage is the image source of the effective version. The two may differ. You can use imagePreparation.preparationId to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) to query the preparation and deployment phases of this custom image. imageCachePreparation.statusAtAcceptance only indicates the cache status at the time of acceptance.
 //
 // The response does not return the image repository password. If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.
 //
@@ -5167,6 +6356,51 @@ func (client *Client) GetImageCacheWithContext(ctx context.Context, imageId *str
 
 // Summary:
 //
+// Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
+//
+// Description:
+//
+// Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
+//
+// @param request - GetKnowledgeBaseRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetKnowledgeBaseResponse
+func (client *Client) GetKnowledgeBaseWithContext(ctx context.Context, workspaceId *string, knowledgeBaseId *string, request *GetKnowledgeBaseRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetKnowledgeBaseResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetKnowledgeBase"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetKnowledgeBaseResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the latest configuration, Harness, skill versions, configuration processing status, and running instance statistics of a managed Harness agent.
 //
 // Description:
@@ -5358,9 +6592,7 @@ func (client *Client) GetMcpCodePackageUploadUrlWithContext(ctx context.Context,
 //
 // Description:
 //
-// Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration.
-//
-// Returns the current template version and the installation form schema.
+// Queries the capabilities, parameters, and version information of an MCP marketplace template to help you select a template and prepare for installation and configuration. Returns the current template version and the installation form schema.
 //
 // @param request - GetMcpMarketItemRequest
 //
@@ -6049,6 +7281,51 @@ func (client *Client) GetUserWithContext(ctx context.Context, workspaceId *strin
 
 // Summary:
 //
+// Queries the execution status, detailed validation report, and failure causes of an asynchronous validation task for virtual MCP tools.
+//
+// Description:
+//
+// Queries the status, report, and failure causes of an asynchronous validation task. You can continue to query the task before it finishes. PAUSED indicates that the task is paused. COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED are terminal states. When querying a failed task, the API operation itself still succeeds. You can determine the task failure by checking data.status, failureCode, and failureMessage. The validation only returns a report and does not modify the gateway tool configurations.
+//
+// @param request - GetVirtualMcpToolValidationRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetVirtualMcpToolValidationResponse
+func (client *Client) GetVirtualMcpToolValidationWithContext(ctx context.Context, workspaceId *string, validationId *string, request *GetVirtualMcpToolValidationRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetVirtualMcpToolValidationResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetVirtualMcpToolValidation"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/mcp-servers/virtual-tools/validations/" + dara.PercentEncode(dara.StringValue(validationId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetVirtualMcpToolValidationResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AI Registry namespace, and current network policies.
 //
 // Description:
@@ -6486,6 +7763,81 @@ func (client *Client) ListAgentCodeRuntimesWithContext(ctx context.Context, work
 
 // Summary:
 //
+// Lists the file directory of an agent.
+//
+// Description:
+//
+// Lists only the direct children of the specified directory and returns the total number of filtered items.
+//
+// @param request - ListAgentFileEntriesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAgentFileEntriesResponse
+func (client *Client) ListAgentFileEntriesWithContext(ctx context.Context, workspaceId *string, agentId *string, request *ListAgentFileEntriesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAgentFileEntriesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Directory) {
+		query["directory"] = request.Directory
+	}
+
+	if !dara.IsNil(request.Keyword) {
+		query["keyword"] = request.Keyword
+	}
+
+	if !dara.IsNil(request.Kind) {
+		query["kind"] = request.Kind
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.ServiceEndpointId) {
+		query["serviceEndpointId"] = request.ServiceEndpointId
+	}
+
+	if !dara.IsNil(request.Skip) {
+		query["skip"] = request.Skip
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAgentFileEntries"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/agents/" + dara.PercentEncode(dara.StringValue(agentId)) + "/file-space/entries"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAgentFileEntriesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the IM channels of a specified agent.
 //
 // Description:
@@ -6744,6 +8096,136 @@ func (client *Client) ListAgentVersionsWithContext(ctx context.Context, workspac
 
 // Summary:
 //
+// Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.
+//
+// Description:
+//
+// Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.
+//
+// @param request - ListAssetsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAssetsResponse
+func (client *Client) ListAssetsWithContext(ctx context.Context, workspaceId *string, knowledgeBaseId *string, request *ListAssetsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAssetsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.FileNamePrefix) {
+		query["fileNamePrefix"] = request.FileNamePrefix
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAssets"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/assets"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAssetsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
+//
+// Description:
+//
+// Performs a paging query for currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabling status. If assetId is specified, sorting by chunkSeq is applied, and the nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting by assetId and chunkSeq is applied, and a full-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.
+//
+// @param request - ListChunksRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListChunksResponse
+func (client *Client) ListChunksWithContext(ctx context.Context, workspaceId *string, knowledgeBaseId *string, request *ListChunksRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListChunksResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AssetId) {
+		query["assetId"] = request.AssetId
+	}
+
+	if !dara.IsNil(request.Enabled) {
+		query["enabled"] = request.Enabled
+	}
+
+	if !dara.IsNil(request.Keyword) {
+		query["keyword"] = request.Keyword
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListChunks"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/chunks"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListChunksResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the official and enterprise models available for the enabled QoderCLI connector. The service retrieves models in real time by using the saved API key and organization ID, and deduplicates them by model ID.
 //
 // Description:
@@ -6933,19 +8415,19 @@ func (client *Client) ListCredentialsWithContext(ctx context.Context, workspaceI
 
 // Summary:
 //
-// Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.
+// Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.
 //
 // Description:
 //
-// Performs a paging query for the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.
+// Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.
 //
-// ### Paging query
+// ### Paging
 //
-// If `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that paging is complete.
+// If `maxResults` is omitted or set to `0`, the default value is 20 and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages exist.
 //
 // ### Response content
 //
-// This operation returns the summary for the current page and does not return the complete deployment configurations or execution errors of the latest configurations. To query code packages, image sources, version execution results, and running instance statuses, use `items[].agentId` to call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent).
+// This operation returns the summary for the current page. It does not return the complete deployment configurations or execution errors of the latest configurations. Use `items[].agentId` to call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query code packages, image sources, version execution results, and running instance statuses.
 //
 // @param request - ListCustomAgentsRequest
 //
@@ -7494,6 +8976,61 @@ func (client *Client) ListImageCachesWithContext(ctx context.Context, request *L
 
 // Summary:
 //
+// Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.
+//
+// Description:
+//
+// Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.
+//
+// @param request - ListKnowledgeBasesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListKnowledgeBasesResponse
+func (client *Client) ListKnowledgeBasesWithContext(ctx context.Context, workspaceId *string, request *ListKnowledgeBasesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListKnowledgeBasesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListKnowledgeBases"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListKnowledgeBasesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Performs a paging query to retrieve the identity, harness, configuration version, and status summary of managed Harness agents in a workspace.
 //
 // Description:
@@ -7624,6 +9161,61 @@ func (client *Client) ListMcpMarketItemsWithContext(ctx context.Context, workspa
 
 // Summary:
 //
+// Queries the list of virtual MCP or agent resources that reference a specified MCP service in the current workspace.
+//
+// Description:
+//
+// Queries MCP references. Validation only returns a report and does not modify gateway tool configurations.
+//
+// @param request - ListMcpReferencesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListMcpReferencesResponse
+func (client *Client) ListMcpReferencesWithContext(ctx context.Context, workspaceId *string, mcpServerId *string, request *ListMcpReferencesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListMcpReferencesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListMcpReferences"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/mcp-servers/" + dara.PercentEncode(dara.StringValue(mcpServerId)) + "/references"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListMcpReferencesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the list of tools exposed by a specified MCP service and their input and output schemas.
 //
 // Description:
@@ -7679,11 +9271,11 @@ func (client *Client) ListMcpToolsWithContext(ctx context.Context, workspaceId *
 
 // Summary:
 //
-// Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.
+// Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.
 //
 // Description:
 //
-// Performs a paged query to retrieve the MCP services, configurations, and statuses in a specified workspace by using paging.
+// Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.
 //
 // @param request - ListMcpsRequest
 //
@@ -7704,6 +9296,10 @@ func (client *Client) ListMcpsWithContext(ctx context.Context, workspaceId *stri
 		query["customTag"] = request.CustomTag
 	}
 
+	if !dara.IsNil(request.IncludeVirtualConfig) {
+		query["includeVirtualConfig"] = request.IncludeVirtualConfig
+	}
+
 	if !dara.IsNil(request.MaxResults) {
 		query["maxResults"] = request.MaxResults
 	}
@@ -7722,6 +9318,10 @@ func (client *Client) ListMcpsWithContext(ctx context.Context, workspaceId *stri
 
 	if !dara.IsNil(request.SearchType) {
 		query["searchType"] = request.SearchType
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
 	}
 
 	if !dara.IsNil(request.UsageActive) {
@@ -8990,19 +10590,133 @@ func (client *Client) ListUsersWithContext(ctx context.Context, workspaceId *str
 
 // Summary:
 //
-// Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.
+// Lists the agents in the current workspace that have running versions using the instance. Each agent is returned only once.
 //
 // Description:
 //
-// Performs a paged query of workspaces accessible to the current account for selecting a workspace or viewing a workspace overview.
+// Collects statistics based on running versions, deduplicates by agentId, stably sorts, and then paginates the results. The current role, complete set, and pagination cursor correspond to the same snapshot.
 //
-// - Use `nameLike` for fuzzy filtering by name.
+// @param request - ListWorkspaceCrossAccountAcrConfigAgentsRequest
 //
-// - Use `maxResults` to configure the Settings for the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
+// @param headers - map
 //
-// - Use `nextToken` to query the next page during paging, or use `skip` to skip a specified number of workspaces.
+// @param runtime - runtime options for this request RuntimeOptions
 //
-// The list is arranged by creation order. By default, deleted workspaces with the `Deleted` status are not returned.
+// @return ListWorkspaceCrossAccountAcrConfigAgentsResponse
+func (client *Client) ListWorkspaceCrossAccountAcrConfigAgentsWithContext(ctx context.Context, workspaceId *string, instanceId *string, request *ListWorkspaceCrossAccountAcrConfigAgentsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListWorkspaceCrossAccountAcrConfigAgentsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListWorkspaceCrossAccountAcrConfigAgents"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/cross-account-acr-configs/" + dara.PercentEncode(dara.StringValue(instanceId)) + "/agents"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListWorkspaceCrossAccountAcrConfigAgentsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query to retrieve the cross-account ACR Enterprise instances and their pull roles configured in the current workspace with paging.
+//
+// Description:
+//
+// Searches the current workspace by instance name, ID, or role ARN, filters all matching items, and then paginates the results.
+//
+// @param request - ListWorkspaceCrossAccountAcrConfigsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListWorkspaceCrossAccountAcrConfigsResponse
+func (client *Client) ListWorkspaceCrossAccountAcrConfigsWithContext(ctx context.Context, workspaceId *string, request *ListWorkspaceCrossAccountAcrConfigsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListWorkspaceCrossAccountAcrConfigsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Keyword) {
+		query["keyword"] = request.Keyword
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListWorkspaceCrossAccountAcrConfigs"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/cross-account-acr-configs"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListWorkspaceCrossAccountAcrConfigsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.
+//
+// Description:
+//
+// Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.
+//
+// - Use `nameLike` to filter workspaces by name using fuzzy match.
+//
+// - Use `maxResults` to set the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
+//
+// - Use `nextToken` to query the next page, or use `skip` to skip a specified number of workspaces.
+//
+// The list is sorted by creation time. By default, deleted workspaces with the `Deleted` status are not returned.
 //
 // @param request - ListWorkspacesRequest
 //
@@ -9307,7 +11021,7 @@ func (client *Client) PrepareIdentityProviderSCIMWithContext(ctx context.Context
 //
 // Description:
 //
-// Validates a single direct MCP or HTTP origin server before creating an MCP. This operation does not require an MCP resource ID, create resources, or persist probe results. For direct connections, the protocol, transport method, and version are not passed. The server discovers them automatically, prioritizing the validation of the modern protocol and falling back to the legacy protocol only if the modern one is confirmed to be unsupported. The returned backend protocol and transport method can be used for creation configurations and do not limit the external protocol conversion compatibility of the gateway. A direct connection protocol check is still considered SUCCESS even if no capabilities are declared. For HTTP, the operation validates the complete OpenAPI definition and origin server authentication configuration, and sends a HEAD request without business parameters or origin server credentials to the configured address to check connectivity. It does not select or execute business interfaces defined in the specification, nor does it verify whether the credentials are accepted by the origin server. It only accepts origin server configurations supported by the creation interface, does not accept detection-specific headers, and does not execute tools/call. A success response from the interface only indicates that the validation request has been processed. The origin server result is indicated by data.status.
+// Validates a single direct-connect MCP or HTTP origin server before creating an MCP. This operation does not require an MCP resource ID, create resources, or persist probe results. For direct connections, the protocol, transport method, and version are not provided. The server discovers them automatically, prioritizing the modern protocol and falling back to the legacy protocol only if the modern one is unsupported. The returned backend protocol and transport method can be used for creation configurations and do not limit the protocol conversion compatibility of the gateway. If the direct connection protocol check passes but no capabilities are declared, the status is still SUCCESS. For HTTP, the operation validates the complete OpenAPI definition and origin server authentication configuration. It also sends a HEAD request without business parameters or origin server credentials to the configured address to check connectivity. It does not select or execute business APIs defined in the specification, nor does it verify whether the credentials are accepted by the origin server. It only accepts origin server configurations supported by the creation API, does not accept validation-specific headers, and does not execute tools/call. A success response from the API only indicates that the validation request has been processed. The actual origin server result is indicated by data.status.
 //
 // @param tmpReq - ProbeMcpOriginRequest
 //
@@ -9525,6 +11239,57 @@ func (client *Client) RedraftSkillVersionWithContext(ctx context.Context, worksp
 
 // Summary:
 //
+// Refreshes the file space usage of an agent.
+//
+// Description:
+//
+// Returns HTTP 202 and a refresh ID. Use the capacity query API to retrieve the refresh results.
+//
+// @param request - RefreshAgentFileUsageRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RefreshAgentFileUsageResponse
+func (client *Client) RefreshAgentFileUsageWithContext(ctx context.Context, workspaceId *string, agentId *string, request *RefreshAgentFileUsageRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RefreshAgentFileUsageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ServiceEndpointId) {
+		query["serviceEndpointId"] = request.ServiceEndpointId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RefreshAgentFileUsage"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/agents/" + dara.PercentEncode(dara.StringValue(agentId)) + "/file-space/usage/refresh"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RefreshAgentFileUsageResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Resets the logon password of a specified user. Specify the user by using agentCoreUserId or username. At least one of the two parameters is required. This operation only supports users who use local password authentication in the workspace. If the password parameter is not specified, the server generates a random password and returns it in the response.
 //
 // Description:
@@ -9586,17 +11351,17 @@ func (client *Client) ResetUserPasswordWithContext(ctx context.Context, workspac
 //
 // Description:
 //
-// Resubmits the creation request for an existing image cache to recreate a cache that has not been successfully created.
+// Resubmits the creation request for an existing image cache to recreate caches that have not been successfully created.
 //
 // ### Scope
 //
-// Pass `regionId`, `workspaceId`, and `clientToken` as query parameters, and use `imageId` to locate the cache. This operation is intended for ACR-sourced caches and re-verifies the source repository authorization before submission.
+// Pass `regionId`, `workspaceId`, and `clientToken` as query parameters, and use `imageId` to locate the cache. This operation targets ACR-sourced caches and revalidates the source repository authorization before submission.
 //
 // ### Query retry results
 //
-// A successful response indicates that a retry acceptance snapshot is returned, but it does not mean that the creation is complete. Query the status by calling [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache). `READY` indicates that the cache is ready. If the status is `FAILED`, check the `error` field.
+// A successful response indicates that a retry acceptance snapshot has been returned, but it does not mean that the creation is complete. Query the status by using [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache). `READY` indicates that the cache is ready. If the status is `FAILED`, check the `error` field.
 //
-// Currently, `clientToken` is only verified to be non-empty and does not guarantee deduplication or recovery of the original acceptance result based on this token.
+// Currently, `clientToken` is only validated to ensure it is not empty. It does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.
 //
 // @param tmpReq - RetryImageCacheRequest
 //
@@ -9743,6 +11508,63 @@ func (client *Client) RevokeMemoryWithContext(ctx context.Context, workspaceId *
 		BodyType:    dara.String("json"),
 	}
 	_result = &RevokeMemoryResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+//
+// Description:
+//
+// Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+//
+// @param tmpReq - SearchKnowledgeBaseRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SearchKnowledgeBaseResponse
+func (client *Client) SearchKnowledgeBaseWithContext(ctx context.Context, workspaceId *string, knowledgeBaseId *string, tmpReq *SearchKnowledgeBaseRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *SearchKnowledgeBaseResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &SearchKnowledgeBaseShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SearchKnowledgeBase"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/search"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SearchKnowledgeBaseResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -10168,6 +11990,183 @@ func (client *Client) UpdateAgentSpecWithContext(ctx context.Context, workspaceI
 
 // Summary:
 //
+// Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
+//
+// Description:
+//
+// Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
+//
+// @param tmpReq - UpdateAssetRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAssetResponse
+func (client *Client) UpdateAssetWithContext(ctx context.Context, workspaceId *string, knowledgeBaseId *string, assetId *string, tmpReq *UpdateAssetRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateAssetResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpdateAssetShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAsset"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/assets/" + dara.PercentEncode(dara.StringValue(assetId))),
+		Method:      dara.String("PATCH"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateAssetResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+//
+// Description:
+//
+// Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+//
+// @param tmpReq - UpdateChunkRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateChunkResponse
+func (client *Client) UpdateChunkWithContext(ctx context.Context, workspaceId *string, knowledgeBaseId *string, assetId *string, chunkSeq *string, tmpReq *UpdateChunkRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateChunkResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpdateChunkShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["clientToken"] = request.ClientToken
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateChunk"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/assets/" + dara.PercentEncode(dara.StringValue(assetId)) + "/chunks/" + dara.PercentEncode(dara.StringValue(chunkSeq))),
+		Method:      dara.String("PATCH"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateChunkResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 批量启停 Chunk
+//
+// Description:
+//
+// 同步启停同一资产中 1 至 100 个 Chunk。每项必填 chunkSeq、chunkToken、enabled，序号不得重复，不支持正文。请求开始读取当前已发布结果，校验全部令牌后固定目标；已过期令牌整次返回 Chunk.VersionConflict。已有发布结果且未删除即可启停，包括 PENDING、PROCESSING、FAILED，不等待 FC。期间新结果发布不追随、不回滚，也不追加写后版本冲突；新结果不保证继承并发启停。写入允许部分成功，检查 results 和 failedCount。索引异步同步，检索可能短暂延迟。不调用 FC，不需要 clientToken 或轮询。
+//
+// @param tmpReq - UpdateChunksRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateChunksResponse
+func (client *Client) UpdateChunksWithContext(ctx context.Context, workspaceId *string, knowledgeBaseId *string, assetId *string, tmpReq *UpdateChunksRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateChunksResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpdateChunksShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateChunks"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/assets/" + dara.PercentEncode(dara.StringValue(assetId)) + "/chunks"),
+		Method:      dara.String("PATCH"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateChunksResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Updates the API key or service account key collection for an enabled QoderCLI connector. When serviceAccountKeys is submitted, the service treats it as the updated complete key collection to perform additions, renames, rotations, and deletions.
 //
 // Description:
@@ -10316,7 +12315,7 @@ func (client *Client) UpdateCredentialWithContext(ctx context.Context, workspace
 
 // Summary:
 //
-// Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call the GetCustomAgent operation to query the update result.
+// Updates the configuration of a custom code or image agent in a specified workspace and executes the update asynchronously. Omitted top-level fields retain their original configurations. You can call GetCustomAgent to query the update result.
 //
 // Description:
 //
@@ -10324,31 +12323,31 @@ func (client *Client) UpdateCredentialWithContext(ctx context.Context, workspace
 //
 // ### Update rules
 //
-// Updates a custom code or image agent in a specified workspace. You must provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
+// Updates a custom code or image agent in a specified workspace. Provide at least one top-level field to update. Omitted top-level fields retain their original configurations.
 //
 // The update rules for each configuration are as follows.
 //
-// | Configuration | Update method and precautions |
+// | Configuration | Update rules and precautions |
 //
 // | --- | --- |
 //
-// | `name` | Omitted to retain the original name. It cannot be `null` or a blank string. |
+// | `name` | If omitted, the original name is retained. It cannot be `null` or a string of whitespace characters. |
 //
-// | `description` | Omitted to retain the original description. Pass `null` to clear the description. |
+// | `description` | If omitted, the original description is retained. Set to `null` to purge the description. |
 //
-// | `artifact` | When submitting, specify `port` and the required fields for the selected source. To retain a custom startup command, also specify `entrypoint`. `code` and `container` are mutually exclusive. |
+// | `artifact` | When committing, specify `port` and the required fields for the selected source. To retain a custom startup command, also specify `entrypoint`. `code` and `container` are mutually exclusive. |
 //
-// | `runtime` | When submitting, specify both `compute` and `sessionPolicy`. To retain the elastic policy, submit the complete `hpa`. |
+// | `runtime` | When committing, specify both `compute` and `sessionPolicy`. To retain the elastic policy, commit the complete `hpa` object. |
 //
-// | `environment` | The environment variable list is replaced as a whole. You must include all variables that need to be retained. |
+// | `environment` | The environment variable list is replaced in its entirety. You must include all variables that you want to retain. |
 //
-// | `network` | When submitting, omitted access items are treated as allowed. To retain access restrictions, specify both `accessInternet` and `accessVpc`. |
+// | `network` | When committing, omitted access items are treated as allowed. To retain access restrictions, specify both `accessInternet` and `accessVpc`. |
 //
-// | `healthCheck` | When submitting, you must specify `port`. Other unspecified configurations use default values. Pass `null` to remove the health check. |
+// | `healthCheck` | When committing, you must specify `port`. Unspecified fields use default values. Set to `null` to remove the health check. |
 //
-// | `logging` | When submitting `logging.sls`, specify non-empty `project` and `logstore` at the same time. |
+// | `logging` | When committing `logging.sls`, you must specify both `project` and `logstore` with non-empty values. |
 //
-// | `protocol`, `ossMounts`, `agenticFsMounts` | When submitting, the corresponding list is replaced as a whole. Pass `[]` to clear the corresponding list. `agenticFsMounts` does not accept `null`. |
+// | `protocol`, `ossMounts`, `agenticFsMounts` | When committing, the corresponding list is replaced in its entirety. Pass `[]` to clear the list. `agenticFsMounts` does not accept `null`. |
 //
 // ### Deployment artifacts
 //
@@ -10358,51 +12357,51 @@ func (client *Client) UpdateCredentialWithContext(ctx context.Context, workspace
 //
 // | --- | --- |
 //
-// | ACR image | When updating the image tag, also provide `artifact.port`, as well as `type=acr`, `instanceId`, `namespace`, `repo`, and `tag` in `artifact.container`. To retain a custom startup command, also provide `entrypoint`. |
+// | ACR image | When updating the image label, also provide `artifact.port`, and `type=acr`, `instanceId`, `namespace`, `repo`, and `tag` in `artifact.container`. To retain a custom startup command, also provide `entrypoint`. |
 //
-// | Custom image | Set `artifact.container.type=custom`, provide the complete `customImage`, and provide `clientToken` in the query parameters. When switching to this method, also specify `artifact.port`. Do not include ACR instance, namespace, repository, and tag fields in `container`. |
+// | Custom image | Settings: `artifact.container.type=custom`. Provide the complete `customImage`, and provide `clientToken` in the query parameters. When switching to this method, also specify `artifact.port`. Do not include ACR instance, namespace, repository, and label fields in `container`. |
 //
-// | Code package | Provide `artifact.port`, as well as `sourceUri`, `languageRuntime`, and `entrypoint` in `artifact.code`. Do not submit `container` at the same time. |
+// | Code package | Provide `artifact.port`, and `sourceUri`, `languageRuntime`, and `entrypoint` in `artifact.code`. Do not commit `container` at the same time. |
 //
 // **Custom images**
 //
-// - `customImage` must include the complete image address `image` and the independent pull network `pullNetwork`. The image address does not include a protocol or user information, and supports addresses with tags or digests.
+// - `customImage` must include the full image address `image` and the dedicated pull network `pullNetwork`. The image address must not contain a protocol or user information, and can include a label or summary.
 //
-// - For public network pulling, set `pullNetwork.type=public` and do not include VPC fields. For VPC pulling, set `type=vpc` and provide `vpcId`, `vSwitchId`, and `securityGroupId` at the same time. The image pull network and the agent runtime network are configured separately.
+// - To pull over the Internet, set `pullNetwork.type=public` and do not include VPC fields. To pull over a VPC, set `type=vpc` and specify `vpcId`, `vSwitchId`, and `securityGroupId`. The image pull network and the agent runtime network are configured separately.
 //
-// - When repository authentication is required, provide non-empty `username` and `password` at the same time. For anonymous access, omit both. The response does not return the password.
+// - If repository authentication is required, specify both `username` and `password` with non-empty values. For anonymous access, omit both. The password is not returned in the response.
 //
-// - Omitting the entire `customImage` retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.
+// - Omitting the entire `customImage` object retains the saved image source. Commit the complete object when updating the custom image source. You do not need to recommit this object if you only adjust the runtime configuration.
 //
-// - Custom images and code packages do not support enabling `useImageCache`. The value of this field in the final configuration must be `false`. When this field is omitted for a custom image, it is treated as `false`. When switching to a code package, if the original configuration is `true`, you must explicitly change it to `false`. When updating other sources, omitting this field retains the original value.
+// - Custom images and code packages do not support `useImageCache`. The value of this field in the final configuration must be `false`. If omitted for custom images, it defaults to `false`. When switching to a code package, if the original value is `true`, you must explicitly set it to `false`. For other sources, omitting this field retains the original value.
 //
 // **Code packages**
 //
-// - Supports ZIP or TAR.GZ. The compressed package size cannot exceed `500000000` bytes. Dependencies are packaged by the caller. The platform does not perform online building or dependency installation.
+// - Supports ZIP or TAR.GZ formats. The compressed package size must not exceed `500000000` bytes. Dependencies must be packaged by the caller. The platform does not execute online builds or install dependencies.
 //
-// - Call [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query the available `languageRuntime`.
+// - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query active `languageRuntime` values.
 //
-// - `sourceUri` supports `oss://` addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.
+// - `sourceUri` supports `oss://` URIs or HTTPS object URLs of standard OSS public domain names, including signed URLs.
 //
-// - For local code packages, first call [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file according to the response information, and then submit the returned `sourceUri`.
+// - For local code packages, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file based on the response, and then commit the returned `sourceUri`.
 //
-// - The new source verifies read permissions, objects, and sizes before acceptance, and transfers them to a fixed platform copy. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.
+// - Before acceptance, the new source is validated for read permissions, object existence, and size, and is then transferred to a platform-managed replica. If the transfer failed, the current agent configuration is not saved. Routine updates can reuse the saved replica URL.
 //
-// ### Runtime configuration and elasticity
+// ### Runtime configuration and auto-scaling
 //
-// Omitting the entire `runtime` retains the original runtime configuration. When submitting `runtime`, you must specify both `compute` and `sessionPolicy`.
+// Omitting the entire `runtime` object retains the original runtime configuration. When committing `runtime`, you must specify both `compute` and `sessionPolicy`.
 //
-// If you submit `runtime` but omit `hpa`, or omit some fields in `hpa`, the unspecified items use the following default values. **To retain the existing elastic policy, submit the complete `hpa`.**
+// If you commit `runtime` but omit `hpa`, or omit some fields in `hpa`, the unspecified items use the following default values. **To retain the existing elastic policy, commit the complete `hpa` object.**
 //
 // | Field | Default value | Description |
 //
 // | --- | --- | --- |
 //
-// | `enabled` | `false` | Specifies whether to enable elastic scaling. |
+// | `enabled` | `false` | Specifies whether to enable auto-scaling. |
 //
 // | `minSandboxCount` | `1` | The minimum number of instances. |
 //
-// | `maxSandboxCount` | `10` | The maximum number of instances, which cannot be less than the minimum number. |
+// | `maxSandboxCount` | `10` | The maximum number of instances, which must not be less than the minimum. |
 //
 // | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
 //
@@ -10414,31 +12413,31 @@ func (client *Client) UpdateCredentialWithContext(ctx context.Context, workspace
 //
 // ### Network and mounts
 //
-// Omitting the entire `network` retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
+// Omitting the entire `network` object retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side, but actual access is restricted by the workspace network configuration.
 //
-// To retain the original restrictions, submit both `accessInternet.enabled` and `accessVpc.enabled` at the same time. Do not submit only one of them.
+// To retain the original restrictions, submit both `accessInternet.enabled` and `accessVpc.enabled`. Do not submit only one of them.
 //
-// The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. When updating either list, you must include all mount items that need to be retained in the list. The two lists are updated separately. You can set `agenticFsMounts=[]` to clear AgenticFS mounts. You cannot use `null` to clear them.
+// The total number of `ossMounts` and `agenticFsMounts` must not exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. You can set `agenticFsMounts=[]` to clear AgenticFS mounts, but you cannot use `null` to clear them.
 //
-// In this operation, ACR images, custom images, and code packages all use the same user mount target rules: `mountPath` is the absolute path in the container, such as `/data/train`, and must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.
+// In this operation, ACR images, custom images, and code packages use the same user mount target rules: `mountPath` is an absolute path in the container, such as `/data/train`, and must not conflict with platform-reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.
 //
 // ### Environment variables
 //
-// Omitting the entire `environment` retains the original configuration. When submitting `environment.variables`, the original list is replaced as a whole with the current list. You must include all variables that need to be retained.
+// Omitting the entire `environment` object retains the original configuration. When submitting `environment.variables`, the original list is replaced in its entirety with the current list. You must include all variables to be retained.
 //
-// The following methods all clear the environment variables configured by the user:
+// The following methods clear the user-configured environment variables:
 //
 // - `environment.variables=[]`.
 //
 // - `environment=null`.
 //
-// - Submit `environment` but omit `variables`, such as `environment={}`.
+// - Submitting `environment` but omitting `variables`, such as `environment={}`.
 //
 // Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.
 //
 // ### Health checks and logging
 //
-// Omitting the entire `healthCheck` retains the original configuration. Pass `null` to remove the health check. When submitting this object, you must specify `port`. Other unspecified items use the following default values.
+// Omitting the entire `healthCheck` object retains the original configuration. Setting it to `null` removes the health check. When submitting this object, you must specify `port`. Unspecified items use the following default values.
 //
 // | Field | Default value |
 //
@@ -10454,7 +12453,7 @@ func (client *Client) UpdateCredentialWithContext(ctx context.Context, workspace
 //
 // The health check port ranges from 1 to 65535. Health Check Interval, timeout period, and failure threshold must be positive integers, and the timeout period must be less than Health Check Interval. Do not submit `healthyThreshold`.
 //
-// When configuring log delivery, `logging.sls.project` and `logging.sls.logstore` must be provided at the same time and cannot be empty.
+// When configuring log delivery, `logging.sls.project` and `logging.sls.logstore` must be specified at the same time and cannot be empty.
 //
 // ### Asynchronous results and retries
 //
@@ -10470,13 +12469,13 @@ func (client *Client) UpdateCredentialWithContext(ctx context.Context, workspace
 //
 // | `latestVersionStatus` | The processing status of the latest expected configuration version. |
 //
-// | `latestExecutionError` | The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry. |
+// | `latestExecutionError` | The reason why the latest configuration is waiting for a retry or failed to execute, and whether to automatically retry. |
 //
 // | `status` | The overall status of the agent. |
 //
 // | `sandboxPhaseCounts` | A snapshot of the number of instances counted by phase. |
 //
-// When `latestVersionStatus` is `pending`, `processing`, or `waiting_retry`, you can continue to query later. `succeeded` indicates that the configuration is processed successfully. When the value is `failed`, troubleshoot the configuration based on `latestExecutionError`.
+// When `latestVersionStatus` is `pending`, `processing`, or `waiting_retry`, you can query again later. `succeeded` indicates that the configuration is processed successfully. If `failed`, troubleshoot the configuration based on `latestExecutionError`.
 //
 // When explicitly submitting `customImage` or explicitly setting `artifact.container.type=custom`, you must provide `clientToken` in the query parameters. You can also optionally pass this parameter when updating ACR images or code packages to reuse the acceptance result of the same submission. The identifier is 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens.
 //
@@ -10812,6 +12811,69 @@ func (client *Client) UpdateIdentityProviderSCIMWithContext(ctx context.Context,
 
 // Summary:
 //
+// Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
+//
+// Description:
+//
+// Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
+//
+// @param tmpReq - UpdateKnowledgeBaseRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateKnowledgeBaseResponse
+func (client *Client) UpdateKnowledgeBaseWithContext(ctx context.Context, workspaceId *string, knowledgeBaseId *string, tmpReq *UpdateKnowledgeBaseRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateKnowledgeBaseResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpdateKnowledgeBaseShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["clientToken"] = request.ClientToken
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateKnowledgeBase"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId))),
+		Method:      dara.String("PATCH"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateKnowledgeBaseResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Updates the model, instructions, skills, and runtime configuration of a managed Harness agent and executes the update asynchronously. Omitted top-level fields retain their original configuration.
 //
 // Description:
@@ -11010,7 +13072,7 @@ func (client *Client) UpdateMcpWithContext(ctx context.Context, workspaceId *str
 
 // Summary:
 //
-// Updates the MCP parameters based on a template.
+// Updates MCP parameters based on a template.
 //
 // Description:
 //
@@ -11758,11 +13820,13 @@ func (client *Client) UpdateUserWithContext(ctx context.Context, workspaceId *st
 
 // Summary:
 //
-// Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.
+// Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.
 //
 // Description:
 //
-// Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents. The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
+// Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+//
+// The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
 //
 // @param tmpReq - UpdateWorkspaceRequest
 //
@@ -11811,6 +13875,63 @@ func (client *Client) UpdateWorkspaceWithContext(ctx context.Context, workspaceI
 		BodyType:    dara.String("json"),
 	}
 	_result = &UpdateWorkspaceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Replaces the pull role by using the confirmed list of associated agents. Re-confirmation is required if the role or the list changes.
+//
+// Description:
+//
+// Verifies that the target role can access the instance. During write operations, it atomically checks the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with higher priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.
+//
+// @param tmpReq - UpdateWorkspaceCrossAccountAcrConfigRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateWorkspaceCrossAccountAcrConfigResponse
+func (client *Client) UpdateWorkspaceCrossAccountAcrConfigWithContext(ctx context.Context, workspaceId *string, instanceId *string, tmpReq *UpdateWorkspaceCrossAccountAcrConfigRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateWorkspaceCrossAccountAcrConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpdateWorkspaceCrossAccountAcrConfigShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateWorkspaceCrossAccountAcrConfig"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/cross-account-acr-configs/" + dara.PercentEncode(dara.StringValue(instanceId))),
+		Method:      dara.String("PATCH"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateWorkspaceCrossAccountAcrConfigResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

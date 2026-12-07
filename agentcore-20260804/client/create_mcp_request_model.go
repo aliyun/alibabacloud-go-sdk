@@ -62,11 +62,11 @@ func (s *CreateMcpRequest) Validate() error {
 }
 
 type CreateMcpRequestBody struct {
-	// The list of MCP service addresses. Required when Type is DIRECT_PROXY or HTTP_TO_MCP. Do not specify when Type is CODE_PACKAGE.
+	// The list of MCP service addresses.
 	Addresses []*string `json:"addresses,omitempty" xml:"addresses,omitempty" type:"Repeated"`
-	// The backend authentication configuration. When enabled is set to true: for DIRECT_PROXY, specify directProxy (name/value); for HTTP_TO_MCP, specify the httpToMcp array (each item includes id, type, and credential; for apiKey, position and name are also required), which supports multiple authentication objects where the first one is the default upstream credential; for CODE_PACKAGE, specify codePackage (headerName/apiKey) to verify MCP callers. HTTP_TO_MCP credentials are merged into the securitySchemes of Swagger.
+	// The backend authentication configuration. When enabled is set to true: for DIRECT_PROXY, specify directProxy (name and value); for HTTP_TO_MCP, specify the httpToMcp array (each item includes id, type, and credential; apiKey also requires position and name). Multiple authentication objects are supported, and the first one is the default upstream credential. HTTP_TO_MCP credentials are merged into the securitySchemes of the Swagger document.
 	Auth *CreateMcpRequestBodyAuth `json:"auth,omitempty" xml:"auth,omitempty" type:"Struct"`
-	// Optional. Valid values: legacy and modern. This parameter is only used for DIRECT_PROXY. If omitted for direct connection, the existing default behavior is maintained and no automatic upgrade is performed. modern does not support SSE. You can use the backendMcpProtocol and protocol recommended by ProbeMcpOrigin to configure backend access, which does not limit the external protocol conversion compatibility of the gateway. No need to pass this parameter for CODE_PACKAGE; valid inputs are ignored and not saved. Function Compute session affinity is configured only based on protocol and DeploymentConfig.McpConfiguration.SessionMode, and the gateway protocol is determined by the successful probing result after Function Compute deployment. Valid values for HTTP_TO_MCP are ignored and not saved.
+	// Optional. Valid values: legacy and modern. This parameter is used only for DIRECT_PROXY. If omitted for direct proxy, the existing default behavior is maintained and no automatic upgrade is performed. The modern value does not support Server-Sent Events (SSE). You can use the backendMcpProtocol and protocol recommended by ProbeMcpOrigin to configure backend access, which does not limit the external protocol conversion compatibility of the gateway. This parameter is not required for CODE_PACKAGE. Valid inputs are ignored and not saved. Function Compute (FC) session affinity is configured only based on protocol and DeploymentConfig.McpConfiguration.SessionMode, and the gateway protocol is determined by the successful probing result after FC deployment. Valid values for HTTP_TO_MCP are ignored and not saved.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type CreateMcpRequestBody struct {
 	BackendMcpProtocol *string `json:"backendMcpProtocol,omitempty" xml:"backendMcpProtocol,omitempty"`
 	// The custom tags. Multiple tags are supported.
 	CustomTags []*string `json:"customTags,omitempty" xml:"customTags,omitempty" type:"Repeated"`
-	// The code deployment configuration. Required when Type is CODE_PACKAGE. When creating a Code artifact, you must specify either CodeConfiguration.CodePackageToken or CodePackageUrl, but not both. CodePackageUrl only supports public Alibaba Cloud OSS HTTP(S) URLs.
+	// The code deployment configuration. Required when Type is set to CODE_PACKAGE. When creating a code artifact, you must specify either CodeConfiguration.CodePackageToken or CodePackageUrl, but not both. CodePackageUrl only supports public Alibaba Cloud OSS HTTP(S) URLs.
 	DeploymentConfig *CreateMcpRequestBodyDeploymentConfig `json:"deploymentConfig,omitempty" xml:"deploymentConfig,omitempty" type:"Struct"`
 	// The description.
 	//
@@ -82,7 +82,7 @@ type CreateMcpRequestBody struct {
 	//
 	// A sample description to illustrate the purpose of the resource
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The MCP name.
+	// The name of the MCP service.
 	//
 	// This parameter is required.
 	//
@@ -96,7 +96,7 @@ type CreateMcpRequestBody struct {
 	//
 	// 2025-03-26
 	OriginProtocolVersion *string `json:"originProtocolVersion,omitempty" xml:"originProtocolVersion,omitempty"`
-	// The access permission mode. PUBLIC indicates public access. CONTROLLED indicates that access is controlled based on permission rules.
+	// The access permission mode. PUBLIC indicates public access, and CONTROLLED indicates that access is controlled based on permission rules.
 	//
 	// example:
 	//
@@ -108,7 +108,7 @@ type CreateMcpRequestBody struct {
 	//
 	// SSE
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// If Type is HTTP_TO_MCP, specify this field.
+	// Specify this field if the type is HTTP_TO_MCP.
 	//
 	// example:
 	//
@@ -122,6 +122,8 @@ type CreateMcpRequestBody struct {
 	//
 	// DIRECT_PROXY
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	// The source and tool selection for a virtual MCP. This is used only when the type is VIRTUAL. The tool list can only be updated manually.
+	VirtualConfig *CreateMcpRequestBodyVirtualConfig `json:"virtualConfig,omitempty" xml:"virtualConfig,omitempty" type:"Struct"`
 }
 
 func (s CreateMcpRequestBody) String() string {
@@ -178,6 +180,10 @@ func (s *CreateMcpRequestBody) GetSwaggerConfig() *string {
 
 func (s *CreateMcpRequestBody) GetType() *string {
 	return s.Type
+}
+
+func (s *CreateMcpRequestBody) GetVirtualConfig() *CreateMcpRequestBodyVirtualConfig {
+	return s.VirtualConfig
 }
 
 func (s *CreateMcpRequestBody) SetAddresses(v []*string) *CreateMcpRequestBody {
@@ -240,6 +246,11 @@ func (s *CreateMcpRequestBody) SetType(v string) *CreateMcpRequestBody {
 	return s
 }
 
+func (s *CreateMcpRequestBody) SetVirtualConfig(v *CreateMcpRequestBodyVirtualConfig) *CreateMcpRequestBody {
+	s.VirtualConfig = v
+	return s
+}
+
 func (s *CreateMcpRequestBody) Validate() error {
 	if s.Auth != nil {
 		if err := s.Auth.Validate(); err != nil {
@@ -251,17 +262,22 @@ func (s *CreateMcpRequestBody) Validate() error {
 			return err
 		}
 	}
+	if s.VirtualConfig != nil {
+		if err := s.VirtualConfig.Validate(); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
 type CreateMcpRequestBodyAuth struct {
-	// The caller API key authentication configuration for code-deployed MCP.
+	// The caller API key authentication configuration for the code package MCP.
 	CodePackage *CreateMcpRequestBodyAuthCodePackage `json:"codePackage,omitempty" xml:"codePackage,omitempty" type:"Struct"`
-	// The direct proxy authentication configuration.
+	// The authentication configuration for the direct proxy.
 	DirectProxy *CreateMcpRequestBodyAuthDirectProxy `json:"directProxy,omitempty" xml:"directProxy,omitempty" type:"Struct"`
 	// Specifies whether to enable the configuration.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The list of HTTP_TO_MCP authentication configurations.
+	// The list of authentication configurations for HTTP_TO_MCP.
 	HttpToMcp []*CreateMcpRequestBodyAuthHttpToMcp `json:"httpToMcp,omitempty" xml:"httpToMcp,omitempty" type:"Repeated"`
 }
 
@@ -333,7 +349,7 @@ func (s *CreateMcpRequestBodyAuth) Validate() error {
 }
 
 type CreateMcpRequestBodyAuthCodePackage struct {
-	// The API key used to verify MCP callers.
+	// The API key used to validate the MCP caller.
 	//
 	// example:
 	//
@@ -429,7 +445,7 @@ type CreateMcpRequestBodyAuthHttpToMcp struct {
 	//
 	// example-credential
 	Credential *string `json:"credential,omitempty" xml:"credential,omitempty"`
-	// The authentication scheme ID.
+	// The ID of the authentication scheme.
 	//
 	// example:
 	//
@@ -513,11 +529,11 @@ func (s *CreateMcpRequestBodyAuthHttpToMcp) Validate() error {
 }
 
 type CreateMcpRequestBodyDeploymentConfig struct {
-	// The MCP ingress access control configuration.
+	// The MCP entry access control configuration.
 	AccessControl *CreateMcpRequestBodyDeploymentConfigAccessControl `json:"accessControl,omitempty" xml:"accessControl,omitempty" type:"Struct"`
-	// The agent identity configuration.
+	// The Agent Identity configuration.
 	AgentIdentityConfiguration *CreateMcpRequestBodyDeploymentConfigAgentIdentityConfiguration `json:"agentIdentityConfiguration,omitempty" xml:"agentIdentityConfiguration,omitempty" type:"Struct"`
-	// The artifact type. Code indicates a ZIP code package, and Container indicates a custom container.
+	// The artifact type. A value of Code indicates a ZIP code package, and a value of Container indicates a custom container.
 	//
 	// example:
 	//
@@ -539,7 +555,7 @@ type CreateMcpRequestBodyDeploymentConfig struct {
 	NetworkConfiguration *CreateMcpRequestBodyDeploymentConfigNetworkConfiguration `json:"networkConfiguration,omitempty" xml:"networkConfiguration,omitempty" type:"Struct"`
 	// The OSS mount configuration.
 	OssMountConfiguration *CreateMcpRequestBodyDeploymentConfigOssMountConfiguration `json:"ossMountConfiguration,omitempty" xml:"ossMountConfiguration,omitempty" type:"Struct"`
-	// The parameter transformation and result enhancement configuration.
+	// The configuration for parameter transformation and result augmentation.
 	ParameterTransformConfiguration *CreateMcpRequestBodyDeploymentConfigParameterTransformConfiguration `json:"parameterTransformConfiguration,omitempty" xml:"parameterTransformConfiguration,omitempty" type:"Struct"`
 	// The MCP proxy configuration.
 	ProxyConfiguration *CreateMcpRequestBodyDeploymentConfigProxyConfiguration `json:"proxyConfiguration,omitempty" xml:"proxyConfiguration,omitempty" type:"Struct"`
@@ -751,15 +767,15 @@ func (s *CreateMcpRequestBodyDeploymentConfig) Validate() error {
 }
 
 type CreateMcpRequestBodyDeploymentConfigAccessControl struct {
-	// The ID of the AgentCore credential referenced when the mode is set to CREDENTIAL.
+	// The AgentCore Credential referenced when the mode is CREDENTIAL.
 	//
 	// example:
 	//
 	// credential-id
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
-	// Specifies whether to enable ingress access control.
+	// Specifies whether to enable entry access control.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates authentication by using AgentCore credentials.
+	// ANONYMOUS indicates anonymous access. CREDENTIAL indicates the use of AgentCore access credentials.
 	//
 	// example:
 	//
@@ -809,19 +825,19 @@ func (s *CreateMcpRequestBodyDeploymentConfigAccessControl) Validate() error {
 type CreateMcpRequestBodyDeploymentConfigAgentIdentityConfiguration struct {
 	// Specifies whether to enable authorization.
 	AuthorizationEnabled *bool `json:"authorizationEnabled,omitempty" xml:"authorizationEnabled,omitempty"`
-	// The credential provider ARN.
+	// The ARN of the credential provider.
 	//
 	// example:
 	//
 	// acs:agentidentity:cn-hangzhou:1234567890123456:provider/example
 	CredentialProviderArn *string `json:"credentialProviderArn,omitempty" xml:"credentialProviderArn,omitempty"`
-	// The credential provider type.
+	// The type of the credential provider.
 	//
 	// example:
 	//
 	// oauth2
 	CredentialProviderType *string `json:"credentialProviderType,omitempty" xml:"credentialProviderType,omitempty"`
-	// Specifies whether to enable agent identity.
+	// Specifies whether to enable Agent Identity.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 
@@ -874,13 +890,13 @@ func (s *CreateMcpRequestBodyDeploymentConfigAgentIdentityConfiguration) Validat
 }
 
 type CreateMcpRequestBodyDeploymentConfigCodeConfiguration struct {
-	// The temporary code package token returned by GetMcpCodePackageUploadUrl. Used to create a code deployment after a presigned upload is completed. Mutually exclusive with CodePackageUrl.
+	// The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create a code deployment after a presigned upload is completed. You must specify either this parameter or CodePackageUrl.
 	//
 	// example:
 	//
 	// upload-token
 	CodePackageToken *string `json:"codePackageToken,omitempty" xml:"codePackageToken,omitempty"`
-	// The public Alibaba Cloud OSS HTTP(S) URL that can be directly passed when creating a code deployment. Mutually exclusive with CodePackageToken. Only supported by CreateMcp, not supported for update and query operations.
+	// The public Alibaba Cloud OSS HTTP(S) URL that can be directly passed when creating a code deployment. You must specify either this parameter or CodePackageToken. This parameter is only supported by CreateMcp, and is not supported for update and query operations.
 	//
 	// example:
 	//
@@ -888,7 +904,7 @@ type CreateMcpRequestBodyDeploymentConfigCodeConfiguration struct {
 	CodePackageUrl *string `json:"codePackageUrl,omitempty" xml:"codePackageUrl,omitempty"`
 	// The complete startup command, passed sequentially by parameter boundaries. For example, when using supergateway to start a stdio MCP, pass supergateway, --stdio, the complete subcommand, and the remaining parameters.
 	Command []*string `json:"command,omitempty" xml:"command,omitempty" type:"Repeated"`
-	// The code package runtime: python3.13, nodejs22, or java17.
+	// The runtime of the code package. Valid values: python3.13, nodejs22, and java17.
 	//
 	// example:
 	//
@@ -945,7 +961,7 @@ func (s *CreateMcpRequestBodyDeploymentConfigCodeConfiguration) Validate() error
 }
 
 type CreateMcpRequestBodyDeploymentConfigContainerConfiguration struct {
-	// The ACR instance ID.
+	// The ID of the ACR instance.
 	//
 	// example:
 	//
@@ -953,27 +969,29 @@ type CreateMcpRequestBodyDeploymentConfigContainerConfiguration struct {
 	AcrInstanceId *string `json:"acrInstanceId,omitempty" xml:"acrInstanceId,omitempty"`
 	// The startup command.
 	Command []*string `json:"command,omitempty" xml:"command,omitempty" type:"Repeated"`
-	// The container entrypoint parameters.
+	// The entrypoint parameters of the container.
 	Entrypoint []*string `json:"entrypoint,omitempty" xml:"entrypoint,omitempty" type:"Repeated"`
-	// The container image URL.
+	// The URL of the container image.
 	//
 	// example:
 	//
 	// registry.cn-hangzhou.aliyuncs.com/example/mcp:1.0.0
 	Image *string `json:"image,omitempty" xml:"image,omitempty"`
-	// The image registry type.
+	// The type of the image registry.
 	//
 	// example:
 	//
 	// ACR
 	ImageRegistryType *string `json:"imageRegistryType,omitempty" xml:"imageRegistryType,omitempty"`
-	// The MCP runtime mode. Custom containers currently need to expose standard MCP by themselves. Set the value to SELF_HOSTED.
+	// The MCP runtime mode. Custom containers must expose the standard MCP by themselves. Set the value to SELF_HOSTED.
 	//
 	// example:
 	//
 	// SELF_HOSTED
 	McpRuntimeMode *string `json:"mcpRuntimeMode,omitempty" xml:"mcpRuntimeMode,omitempty"`
-	// The container source type. Currently fixed to CONTAINER_IMAGE.
+	// The custom image registry configuration. This parameter takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for image pulling.
+	RegistryConfig *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig `json:"registryConfig,omitempty" xml:"registryConfig,omitempty" type:"Struct"`
+	// The source type of the container. This parameter is fixed to CONTAINER_IMAGE.
 	//
 	// example:
 	//
@@ -1013,6 +1031,10 @@ func (s *CreateMcpRequestBodyDeploymentConfigContainerConfiguration) GetMcpRunti
 	return s.McpRuntimeMode
 }
 
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfiguration) GetRegistryConfig() *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig {
+	return s.RegistryConfig
+}
+
 func (s *CreateMcpRequestBodyDeploymentConfigContainerConfiguration) GetSourceType() *string {
 	return s.SourceType
 }
@@ -1047,17 +1069,240 @@ func (s *CreateMcpRequestBodyDeploymentConfigContainerConfiguration) SetMcpRunti
 	return s
 }
 
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfiguration) SetRegistryConfig(v *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) *CreateMcpRequestBodyDeploymentConfigContainerConfiguration {
+	s.RegistryConfig = v
+	return s
+}
+
 func (s *CreateMcpRequestBodyDeploymentConfigContainerConfiguration) SetSourceType(v string) *CreateMcpRequestBodyDeploymentConfigContainerConfiguration {
 	s.SourceType = &v
 	return s
 }
 
 func (s *CreateMcpRequestBodyDeploymentConfigContainerConfiguration) Validate() error {
+	if s.RegistryConfig != nil {
+		if err := s.RegistryConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig struct {
+	// The authentication configuration of the image registry. Specify this parameter when the image registry requires username and password authentication.
+	AuthConfig *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig `json:"authConfig,omitempty" xml:"authConfig,omitempty" type:"Struct"`
+	// The TLS certificate verification configuration of the image registry.
+	CertConfig *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig `json:"certConfig,omitempty" xml:"certConfig,omitempty" type:"Struct"`
+	// The network configuration for image pulling. Specify this parameter when the image registry is accessible only within a VPC. Function Compute pulls images through this network.
+	NetworkConfig *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig `json:"networkConfig,omitempty" xml:"networkConfig,omitempty" type:"Struct"`
+}
+
+func (s CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) GoString() string {
+	return s.String()
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) GetAuthConfig() *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig {
+	return s.AuthConfig
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) GetCertConfig() *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig {
+	return s.CertConfig
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) GetNetworkConfig() *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig {
+	return s.NetworkConfig
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) SetAuthConfig(v *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig {
+	s.AuthConfig = v
+	return s
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) SetCertConfig(v *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig) *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig {
+	s.CertConfig = v
+	return s
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) SetNetworkConfig(v *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig {
+	s.NetworkConfig = v
+	return s
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig) Validate() error {
+	if s.AuthConfig != nil {
+		if err := s.AuthConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.CertConfig != nil {
+		if err := s.CertConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.NetworkConfig != nil {
+		if err := s.NetworkConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig struct {
+	// The password for the image registry. The password is encrypted and stored on the server, and is not returned in query responses. If you omit this parameter during an update, the existing password is retained.
+	//
+	// example:
+	//
+	// example-password
+	Password *string `json:"password,omitempty" xml:"password,omitempty"`
+	// The username for the image registry.
+	//
+	// example:
+	//
+	// puller
+	UserName *string `json:"userName,omitempty" xml:"userName,omitempty"`
+}
+
+func (s CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) GoString() string {
+	return s.String()
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) GetPassword() *string {
+	return s.Password
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) GetUserName() *string {
+	return s.UserName
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) SetPassword(v string) *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig {
+	s.Password = &v
+	return s
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) SetUserName(v string) *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig {
+	s.UserName = &v
+	return s
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) Validate() error {
+	return dara.Validate(s)
+}
+
+type CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig struct {
+	// Specifies whether to skip the verification of the TLS certificate of the image registry. A value of true indicates that the verification is skipped. Default value: false.
+	//
+	// example:
+	//
+	// false
+	Insecure *bool `json:"insecure,omitempty" xml:"insecure,omitempty"`
+	// The Base64-encoded root CA certificate of the image registry, which is used to verify self-signed certificates.
+	//
+	// example:
+	//
+	// LS0tLS1CRUdJTi...
+	RootCaCertBase64 *string `json:"rootCaCertBase64,omitempty" xml:"rootCaCertBase64,omitempty"`
+}
+
+func (s CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig) GoString() string {
+	return s.String()
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig) GetInsecure() *bool {
+	return s.Insecure
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig) GetRootCaCertBase64() *string {
+	return s.RootCaCertBase64
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig) SetInsecure(v bool) *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig {
+	s.Insecure = &v
+	return s
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig) SetRootCaCertBase64(v string) *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig {
+	s.RootCaCertBase64 = &v
+	return s
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig) Validate() error {
+	return dara.Validate(s)
+}
+
+type CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig struct {
+	// The ID of the security group used to pull images.
+	//
+	// example:
+	//
+	// sg-example
+	SecurityGroupId *string `json:"securityGroupId,omitempty" xml:"securityGroupId,omitempty"`
+	// The ID of the vSwitch used to pull images.
+	//
+	// example:
+	//
+	// vsw-example
+	VSwitchId *string `json:"vSwitchId,omitempty" xml:"vSwitchId,omitempty"`
+	// The ID of the VPC where the image registry resides.
+	//
+	// example:
+	//
+	// vpc-example
+	VpcId *string `json:"vpcId,omitempty" xml:"vpcId,omitempty"`
+}
+
+func (s CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) GoString() string {
+	return s.String()
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) GetSecurityGroupId() *string {
+	return s.SecurityGroupId
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) GetVSwitchId() *string {
+	return s.VSwitchId
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) GetVpcId() *string {
+	return s.VpcId
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) SetSecurityGroupId(v string) *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig {
+	s.SecurityGroupId = &v
+	return s
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) SetVSwitchId(v string) *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig {
+	s.VSwitchId = &v
+	return s
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) SetVpcId(v string) *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig {
+	s.VpcId = &v
+	return s
+}
+
+func (s *CreateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) Validate() error {
 	return dara.Validate(s)
 }
 
 type CreateMcpRequestBodyDeploymentConfigHookConfiguration struct {
-	// Executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the order of the array.
+	// The list of hooks executed in array order, including PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks.
 	Hooks []*CreateMcpRequestBodyDeploymentConfigHookConfigurationHooks `json:"hooks,omitempty" xml:"hooks,omitempty" type:"Repeated"`
 }
 
@@ -1102,7 +1347,7 @@ type CreateMcpRequestBodyDeploymentConfigHookConfigurationHooks struct {
 	//
 	// example:
 	//
-	// Log MCP tool invoke
+	// Record MCP tool invocation
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// Specifies whether to enable the hook.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
@@ -1112,7 +1357,7 @@ type CreateMcpRequestBodyDeploymentConfigHookConfigurationHooks struct {
 	//
 	// PRE_CALL_TOOL
 	Event *string `json:"event,omitempty" xml:"event,omitempty"`
-	// The hook request headers.
+	// The request headers of the hook.
 	Headers map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
 	// The timeout period in milliseconds.
 	//
@@ -1208,7 +1453,7 @@ type CreateMcpRequestBodyDeploymentConfigLogConfiguration struct {
 	EnableInstanceMetrics *bool `json:"enableInstanceMetrics,omitempty" xml:"enableInstanceMetrics,omitempty"`
 	// Specifies whether to collect request metrics.
 	EnableRequestMetrics *bool `json:"enableRequestMetrics,omitempty" xml:"enableRequestMetrics,omitempty"`
-	// The start rule for log segmentation.
+	// The start rule for Function Compute log segmentation.
 	//
 	// example:
 	//
@@ -1286,31 +1531,31 @@ func (s *CreateMcpRequestBodyDeploymentConfigLogConfiguration) Validate() error 
 }
 
 type CreateMcpRequestBodyDeploymentConfigMcpConfiguration struct {
-	// The MCP endpoint path, such as /mcp or /sse.
+	// Example: /mcp or /sse.
 	//
 	// example:
 	//
 	// /mcp
 	EndpointPath *string `json:"endpointPath,omitempty" xml:"endpointPath,omitempty"`
-	// The session concurrency per instance. Currently fixed to 1.
+	// Currently fixed at 1.
 	//
 	// example:
 	//
 	// 1
 	SessionConcurrencyPerInstance *int32 `json:"sessionConcurrencyPerInstance,omitempty" xml:"sessionConcurrencyPerInstance,omitempty"`
-	// The session idle timeout period in seconds. Default value: 1800.
+	// Unit: seconds. Default value: 1800.
 	//
 	// example:
 	//
 	// 1800
 	SessionIdleTimeoutSeconds *int32 `json:"sessionIdleTimeoutSeconds,omitempty" xml:"sessionIdleTimeoutSeconds,omitempty"`
-	// The maximum session lifetime in seconds. Default value: 21600.
+	// Unit: seconds. Default value: 21600.
 	//
 	// example:
 	//
 	// 21600
 	SessionMaxLifetimeSeconds *int32 `json:"sessionMaxLifetimeSeconds,omitempty" xml:"sessionMaxLifetimeSeconds,omitempty"`
-	// The session mode. Only applicable to StreamableHTTP. Default value for creation: STATEFUL. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP by themselves.
+	// Applicable only to StreamableHTTP. The default value is STATEFUL when created. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP themselves.
 	//
 	// example:
 	//
@@ -1376,13 +1621,13 @@ func (s *CreateMcpRequestBodyDeploymentConfigMcpConfiguration) Validate() error 
 }
 
 type CreateMcpRequestBodyDeploymentConfigNasConfiguration struct {
-	// The ID of the user group.
+	// The group ID.
 	//
 	// example:
 	//
 	// 1000
 	GroupId *int32 `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The list of NAS mount points.
+	// The list of NAS mount targets.
 	MountPoints []*CreateMcpRequestBodyDeploymentConfigNasConfigurationMountPoints `json:"mountPoints,omitempty" xml:"mountPoints,omitempty" type:"Repeated"`
 	// The user ID.
 	//
@@ -1449,7 +1694,7 @@ type CreateMcpRequestBodyDeploymentConfigNasConfigurationMountPoints struct {
 	//
 	// /mnt/data
 	MountDir *string `json:"mountDir,omitempty" xml:"mountDir,omitempty"`
-	// The NAS server address.
+	// The service address of the NAS file system.
 	//
 	// example:
 	//
@@ -1568,7 +1813,7 @@ func (s *CreateMcpRequestBodyDeploymentConfigNetworkConfiguration) Validate() er
 }
 
 type CreateMcpRequestBodyDeploymentConfigOssMountConfiguration struct {
-	// The list of OSS mount points.
+	// The list of OSS mount targets.
 	MountPoints []*CreateMcpRequestBodyDeploymentConfigOssMountConfigurationMountPoints `json:"mountPoints,omitempty" xml:"mountPoints,omitempty" type:"Repeated"`
 }
 
@@ -1627,7 +1872,7 @@ type CreateMcpRequestBodyDeploymentConfigOssMountConfigurationMountPoints struct
 	//
 	// /mnt/data
 	MountDir *string `json:"mountDir,omitempty" xml:"mountDir,omitempty"`
-	// Specifies whether the mount point is read-only.
+	// Specifies whether the mount target is read-only.
 	ReadOnly *bool `json:"readOnly,omitempty" xml:"readOnly,omitempty"`
 }
 
@@ -1689,15 +1934,15 @@ func (s *CreateMcpRequestBodyDeploymentConfigOssMountConfigurationMountPoints) V
 }
 
 type CreateMcpRequestBodyDeploymentConfigParameterTransformConfiguration struct {
-	// Specifies whether to enable parameter transformation and result enhancement.
+	// Specifies whether to enable parameter transformation and result augmentation.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The reserved reference to the parameter transformation and result enhancement rule set.
+	// The reference to the reserved parameter transformation and result augmentation rule set.
 	//
 	// example:
 	//
 	// rules-1
 	RuleSetId *string `json:"ruleSetId,omitempty" xml:"ruleSetId,omitempty"`
-	// The transformation rule version.
+	// The version of the transformation rule.
 	//
 	// example:
 	//
@@ -1771,13 +2016,13 @@ func (s *CreateMcpRequestBodyDeploymentConfigProxyConfiguration) Validate() erro
 }
 
 type CreateMcpRequestBodyDeploymentConfigRuntimeConfiguration struct {
-	// The CPU specifications in cores. Default value: 0.25.
+	// The CPU specification. Unit: cores. Default value: 0.25.
 	//
 	// example:
 	//
 	// 0.25
 	Cpu *float64 `json:"cpu,omitempty" xml:"cpu,omitempty"`
-	// The temporary disk size in MB. Valid values: 512 and 10240.
+	// The size of the ephemeral disk. Unit: MB. Valid values: 512 and 10240.
 	//
 	// example:
 	//
@@ -1791,25 +2036,25 @@ type CreateMcpRequestBodyDeploymentConfigRuntimeConfiguration struct {
 	//
 	// acs:ram::1234567890123456:role/agentcore-mcp-execution
 	ExecutionRoleArn *string `json:"executionRoleArn,omitempty" xml:"executionRoleArn,omitempty"`
-	// The request concurrency per instance. Default value: 200.
+	// The maximum number of concurrent requests per instance. Default value: 200.
 	//
 	// example:
 	//
 	// 200
 	InstanceConcurrency *int32 `json:"instanceConcurrency,omitempty" xml:"instanceConcurrency,omitempty"`
-	// The memory specifications in MB. Default value: 512.
+	// The memory specification. Unit: MB. Default value: 512.
 	//
 	// example:
 	//
 	// 512
 	Memory *int32 `json:"memory,omitempty" xml:"memory,omitempty"`
-	// The service port. Default value: 9000.
+	// Default value: 9000.
 	//
 	// example:
 	//
 	// 9000
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
-	// The function timeout period in seconds. Default value: 300.
+	// The timeout period of the function. Unit: seconds. Default value: 300.
 	//
 	// example:
 	//
@@ -1898,5 +2143,135 @@ func (s *CreateMcpRequestBodyDeploymentConfigRuntimeConfiguration) SetTimeout(v 
 }
 
 func (s *CreateMcpRequestBodyDeploymentConfigRuntimeConfiguration) Validate() error {
+	return dara.Validate(s)
+}
+
+type CreateMcpRequestBodyVirtualConfig struct {
+	// Required for virtual MCP. Specify 1 to 10 different source MCPs.
+	Sources []*CreateMcpRequestBodyVirtualConfigSources `json:"sources,omitempty" xml:"sources,omitempty" type:"Repeated"`
+}
+
+func (s CreateMcpRequestBodyVirtualConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateMcpRequestBodyVirtualConfig) GoString() string {
+	return s.String()
+}
+
+func (s *CreateMcpRequestBodyVirtualConfig) GetSources() []*CreateMcpRequestBodyVirtualConfigSources {
+	return s.Sources
+}
+
+func (s *CreateMcpRequestBodyVirtualConfig) SetSources(v []*CreateMcpRequestBodyVirtualConfigSources) *CreateMcpRequestBodyVirtualConfig {
+	s.Sources = v
+	return s
+}
+
+func (s *CreateMcpRequestBodyVirtualConfig) Validate() error {
+	if s.Sources != nil {
+		for _, item := range s.Sources {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type CreateMcpRequestBodyVirtualConfigSources struct {
+	// Required for virtual MCP. The ID of the source MCP in the current workspace.
+	//
+	// example:
+	//
+	// mcp-server-source-1
+	McpServerId *string `json:"mcpServerId,omitempty" xml:"mcpServerId,omitempty"`
+	// Required for virtual MCP. The manually selected tools. Specify at least one tool for each source, and up to 100 tools in total across all sources.
+	Tools []*CreateMcpRequestBodyVirtualConfigSourcesTools `json:"tools,omitempty" xml:"tools,omitempty" type:"Repeated"`
+}
+
+func (s CreateMcpRequestBodyVirtualConfigSources) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateMcpRequestBodyVirtualConfigSources) GoString() string {
+	return s.String()
+}
+
+func (s *CreateMcpRequestBodyVirtualConfigSources) GetMcpServerId() *string {
+	return s.McpServerId
+}
+
+func (s *CreateMcpRequestBodyVirtualConfigSources) GetTools() []*CreateMcpRequestBodyVirtualConfigSourcesTools {
+	return s.Tools
+}
+
+func (s *CreateMcpRequestBodyVirtualConfigSources) SetMcpServerId(v string) *CreateMcpRequestBodyVirtualConfigSources {
+	s.McpServerId = &v
+	return s
+}
+
+func (s *CreateMcpRequestBodyVirtualConfigSources) SetTools(v []*CreateMcpRequestBodyVirtualConfigSourcesTools) *CreateMcpRequestBodyVirtualConfigSources {
+	s.Tools = v
+	return s
+}
+
+func (s *CreateMcpRequestBodyVirtualConfigSources) Validate() error {
+	if s.Tools != nil {
+		for _, item := range s.Tools {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type CreateMcpRequestBodyVirtualConfigSourcesTools struct {
+	// Required for virtual MCP. The definition digest obtained from the ListMcpTools operation or validation result of the source MCP. The client passes this value back as-is without calculating it. This value is used only as a baseline for manual update validation and does not freeze the runtime schema.
+	//
+	// example:
+	//
+	// e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+	ExpectedDigest *string `json:"expectedDigest,omitempty" xml:"expectedDigest,omitempty"`
+	// Required for virtual MCP. The name of the source tool.
+	//
+	// example:
+	//
+	// get-current-time
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+}
+
+func (s CreateMcpRequestBodyVirtualConfigSourcesTools) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateMcpRequestBodyVirtualConfigSourcesTools) GoString() string {
+	return s.String()
+}
+
+func (s *CreateMcpRequestBodyVirtualConfigSourcesTools) GetExpectedDigest() *string {
+	return s.ExpectedDigest
+}
+
+func (s *CreateMcpRequestBodyVirtualConfigSourcesTools) GetName() *string {
+	return s.Name
+}
+
+func (s *CreateMcpRequestBodyVirtualConfigSourcesTools) SetExpectedDigest(v string) *CreateMcpRequestBodyVirtualConfigSourcesTools {
+	s.ExpectedDigest = &v
+	return s
+}
+
+func (s *CreateMcpRequestBodyVirtualConfigSourcesTools) SetName(v string) *CreateMcpRequestBodyVirtualConfigSourcesTools {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateMcpRequestBodyVirtualConfigSourcesTools) Validate() error {
 	return dara.Validate(s)
 }

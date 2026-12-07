@@ -28,7 +28,7 @@ type ListMcpMarketItemsRequest struct {
 	//
 	// Knowledge
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The maximum number of records to return for this query.
+	// The maximum number of records to return in this query.
 	//
 	// example:
 	//

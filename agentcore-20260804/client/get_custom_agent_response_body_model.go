@@ -24,7 +24,7 @@ type iGetCustomAgentResponseBody interface {
 }
 
 type GetCustomAgentResponseBody struct {
-	// The result code of the request. The value is SUCCESS if the request is successful.
+	// The result code of the request. The value is SUCCESS when the request succeeds.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type GetCustomAgentResponseBody struct {
 	//
 	// This parameter is required.
 	Data *GetCustomAgentResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code of the request. The value is 200 if the request is successful.
+	// The HTTP status code of the request. The value is 200 when the request succeeds.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type GetCustomAgentResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The processing result description of the request. The value is success if the request is successful.
+	// The description of the processing result for the request. The value is success when the request succeeds.
 	//
 	// This parameter is required.
 	//
@@ -150,7 +150,7 @@ type GetCustomAgentResponseBodyData struct {
 	//
 	// ALL
 	AccessScope *string `json:"accessScope,omitempty" xml:"accessScope,omitempty"`
-	// The unique identifier of the custom code or image agent. You can obtain it from the response of CreateCustomAgent or ListCustomAgents.
+	// The unique identifier of the custom code or image agent. You can obtain this ID from the response of CreateCustomAgent or ListCustomAgents.
 	//
 	// This parameter is required.
 	//
@@ -170,13 +170,13 @@ type GetCustomAgentResponseBodyData struct {
 	//
 	// CUSTOM
 	CreateMode *string `json:"createMode,omitempty" xml:"createMode,omitempty"`
-	// The time when the agent was created. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone, and can include fractional seconds.
+	// The time when the agent was created. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone. Fractional seconds may be included.
 	//
 	// example:
 	//
 	// 2026-10-10T06:00:00Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The image source snapshot of the current active configuration version. This value is null before the initial configuration takes effect and does not indicate the health status.
+	// The image source snapshot of the current active configuration version. This field is null before the first configuration takes effect and does not represent the health status.
 	CurrentImage *GetCustomAgentResponseBodyDataCurrentImage `json:"currentImage,omitempty" xml:"currentImage,omitempty" type:"Struct"`
 	// The recently saved source and the verified username for the source. The source may be in preparation or failed. The password is not returned.
 	CustomImage *GetCustomAgentResponseBodyDataCustomImage `json:"customImage,omitempty" xml:"customImage,omitempty" type:"Struct"`
@@ -186,11 +186,11 @@ type GetCustomAgentResponseBodyData struct {
 	//
 	// MANAGED
 	DeployType *string `json:"deployType,omitempty" xml:"deployType,omitempty"`
-	// The description of the agent\\"s purpose.
+	// The description of the agent\"s purpose.
 	//
 	// example:
 	//
-	// Custom agent for providing conversation services
+	// Custom agent that provides conversation services
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The effective configuration version.
 	//
@@ -205,7 +205,7 @@ type GetCustomAgentResponseBodyData struct {
 	EffectiveSpecVersion *int64 `json:"effectiveSpecVersion,omitempty" xml:"effectiveSpecVersion,omitempty"`
 	// The environment variable configuration for the agent process.
 	Environment *GetCustomAgentResponseBodyDataEnvironment `json:"environment,omitempty" xml:"environment,omitempty" type:"Struct"`
-	// The HTTP health check configuration for the agent. This parameter is empty if not configured.
+	// The HTTP health check configuration for the agent. This field is empty if not configured.
 	HealthCheck *GetCustomAgentResponseBodyDataHealthCheck `json:"healthCheck,omitempty" xml:"healthCheck,omitempty" type:"Struct"`
 	// The ID of the currently associated image cache.
 	//
@@ -218,7 +218,7 @@ type GetCustomAgentResponseBodyData struct {
 	//
 	// img-example
 	ImageCacheId *string `json:"imageCacheId,omitempty" xml:"imageCacheId,omitempty"`
-	// The currently associated image preparation task. The phase field indicates the acceptance status. Query the preparation API for real-time progress. A normal save operation does not create an image preparation task.
+	// The currently associated image preparation task. The phase indicates acceptance. To query real-time progress, call the preparation interface. A standard save operation does not create an image preparation task.
 	ImagePreparation *GetCustomAgentResponseBodyDataImagePreparation `json:"imagePreparation,omitempty" xml:"imagePreparation,omitempty" type:"Struct"`
 	// The waiting or execution error of the latest configuration version. This field is returned only when the version is waiting for retry or fails to execute.
 	LatestExecutionError *GetCustomAgentResponseBodyDataLatestExecutionError `json:"latestExecutionError,omitempty" xml:"latestExecutionError,omitempty" type:"Struct"`
@@ -261,9 +261,9 @@ type GetCustomAgentResponseBodyData struct {
 	//
 	// my-custom-agent
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The network access configuration for the agent. The actual access scope is also restricted by the network configuration of the workspace.
+	// The network access configuration for the agent. The actual access scope is also limited by the network configuration of the workspace.
 	Network *GetCustomAgentResponseBodyDataNetwork `json:"network,omitempty" xml:"network,omitempty" type:"Struct"`
-	// The observability configuration for the high-code agent.
+	// The observability configuration for high-code agents.
 	Observability *GetCustomAgentResponseBodyDataObservability `json:"observability,omitempty" xml:"observability,omitempty" type:"Struct"`
 	// The list of recently submitted OSS directory mounts.
 	OssMounts []*GetCustomAgentResponseBodyDataOssMounts `json:"ossMounts,omitempty" xml:"ossMounts,omitempty" type:"Repeated"`
@@ -281,9 +281,9 @@ type GetCustomAgentResponseBodyData struct {
 	//
 	// acs:ram::1234567890123456:role/agentcore-runtime-role
 	RoleArn *string `json:"roleArn,omitempty" xml:"roleArn,omitempty"`
-	// The runtime configuration of the latest commit, including compute specifications, session policy, and elastic policy.
+	// The latest committed runtime configuration, including compute specifications, session policy, and elastic policy.
 	Runtime *GetCustomAgentResponseBodyDataRuntime `json:"runtime,omitempty" xml:"runtime,omitempty" type:"Struct"`
-	// The count of instances by runtime instance phase. Keys include PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed). Only phases that actually occur are returned. Missing keys are treated as 0.
+	// The count of instances by runtime instance phase. Keys include PENDING (being created or initialized), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed). Only phases that actually occur are returned. Missing keys are treated as 0. This field is a dynamic mapping and new keys may be added in the future. You can use FAILED > 0 to determine whether abnormal instances exist.
 	SandboxPhaseCounts map[string]*int64 `json:"sandboxPhaseCounts,omitempty" xml:"sandboxPhaseCounts,omitempty"`
 	// The overall status of the agent. Valid values:
 	//
@@ -307,13 +307,13 @@ type GetCustomAgentResponseBodyData struct {
 	//
 	// Running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The time when the agent was last updated. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone, and can include fractional seconds.
+	// The time when the agent was last updated. The time is in ISO 8601 format, with a trailing Z indicating the UTC time zone. Fractional seconds may be included.
 	//
 	// example:
 	//
 	// 2026-10-10T06:05:00Z
 	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// Specifies whether the image cache is enabled.
+	// The image cache switch.
 	//
 	// This parameter is required.
 	//
@@ -749,7 +749,7 @@ type GetCustomAgentResponseBodyDataAgenticFsMounts struct {
 	//
 	// workspace/data
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// Specifies whether the mount is read-only. A value of true indicates a read-only mount, and a value of false indicates a read/write mount.
+	// Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write.
 	//
 	// example:
 	//
@@ -812,11 +812,11 @@ func (s *GetCustomAgentResponseBodyDataAgenticFsMounts) Validate() error {
 }
 
 type GetCustomAgentResponseBodyDataArtifact struct {
-	// The code package deployment configuration, which is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user, and the platform does not install dependencies or build online.
+	// The code package deployment configuration, which is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or build online.
 	Code *GetCustomAgentResponseBodyDataArtifactCode `json:"code,omitempty" xml:"code,omitempty" type:"Struct"`
 	// The latest submitted ACR container image configuration.
 	Container *GetCustomAgentResponseBodyDataArtifactContainer `json:"container,omitempty" xml:"container,omitempty" type:"Struct"`
-	// The TCP port listened to by the agent service.
+	// The TCP port listened on by the agent service.
 	//
 	// This parameter is required.
 	//
@@ -884,7 +884,7 @@ type GetCustomAgentResponseBodyDataArtifactCode struct {
 	//
 	// python main.py
 	Entrypoint *string `json:"entrypoint,omitempty" xml:"entrypoint,omitempty"`
-	// The code runtime environment identifier of the currently saved configuration. The runtime image uses a saved snapshot, and adding a new version to the directory does not automatically change the existing configuration.
+	// The code runtime environment identifier of the currently saved configuration. The runtime image uses the saved snapshot. Adding a new version to the directory does not automatically change the existing configuration.
 	//
 	// This parameter is required.
 	//
@@ -942,37 +942,73 @@ func (s *GetCustomAgentResponseBodyDataArtifactCode) Validate() error {
 }
 
 type GetCustomAgentResponseBodyDataArtifactContainer struct {
-	// The custom executable program and startup parameters. If not configured, the default startup method of the image is used.
+	// The account to which the ACR image belongs. The default value is current. Set this parameter to other for cross-account access.
+	//
+	// example:
+	//
+	// other
+	AccountType *string `json:"accountType,omitempty" xml:"accountType,omitempty"`
+	// The custom executable program and startup parameters. If this parameter is not configured, the default startup method of the image is used.
 	//
 	// example:
 	//
 	// python app.py
 	Entrypoint *string `json:"entrypoint,omitempty" xml:"entrypoint,omitempty"`
+	// The original image address for cross-account ACR. This parameter is required when the source is explicitly submitted. Specify the address in the format of registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-character lowercase hexadecimal string>, and omit the protocol prefix. Both address formats support direct pull and caching.
+	//
+	// example:
+	//
+	// registry.example.cn-hangzhou.cr.aliyuncs.com/team/agent:v1
+	Image *string `json:"image,omitempty" xml:"image,omitempty"`
 	// The ID of the ACR instance to which the image repository belongs.
 	//
 	// example:
 	//
 	// cri-a1b2c3d4e5f6
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
+	// The instance name in the current workspace mapping. This parameter is empty if the mapping is missing.
+	//
+	// example:
+	//
+	// Production image instance
+	InstanceName *string `json:"instanceName,omitempty" xml:"instanceName,omitempty"`
 	// The namespace to which the ACR image repository belongs.
 	//
 	// example:
 	//
 	// my-agent
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
+	// The ARN of the pull role in the current workspace mapping. A new value is returned after the role is changed. This parameter is empty if the mapping is missing.
+	//
+	// example:
+	//
+	// acs:ram::1234567890123456:role/acr-pull
+	PullRoleArn *string `json:"pullRoleArn,omitempty" xml:"pullRoleArn,omitempty"`
 	// The name of the image repository in the ACR namespace.
 	//
 	// example:
 	//
 	// chat-agent
 	Repo *string `json:"repo,omitempty" xml:"repo,omitempty"`
+	// The digest of the latest saved agent version. For a tag source, the digest resolved at submission is returned. For a digest source, the digest specified at submission is returned. The actual existence of the image is subject to the actual pull or cache task result. This parameter is empty if the digest is missing for historical versions.
+	//
+	// example:
+	//
+	// sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+	ResolvedDigest *string `json:"resolvedDigest,omitempty" xml:"resolvedDigest,omitempty"`
 	// The latest submitted image tag.
 	//
 	// example:
 	//
 	// v1.0.0
 	Tag *string `json:"tag,omitempty" xml:"tag,omitempty"`
-	// The source type of the image. A value of acr indicates an ACR image, and custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
+	// The source type of the image. Valid values:
+	//
+	// - acr: ACR image.
+	//
+	// - custom: Custom image source.
+	//
+	// For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
 	//
 	// This parameter is required.
 	//
@@ -990,20 +1026,40 @@ func (s GetCustomAgentResponseBodyDataArtifactContainer) GoString() string {
 	return s.String()
 }
 
+func (s *GetCustomAgentResponseBodyDataArtifactContainer) GetAccountType() *string {
+	return s.AccountType
+}
+
 func (s *GetCustomAgentResponseBodyDataArtifactContainer) GetEntrypoint() *string {
 	return s.Entrypoint
+}
+
+func (s *GetCustomAgentResponseBodyDataArtifactContainer) GetImage() *string {
+	return s.Image
 }
 
 func (s *GetCustomAgentResponseBodyDataArtifactContainer) GetInstanceId() *string {
 	return s.InstanceId
 }
 
+func (s *GetCustomAgentResponseBodyDataArtifactContainer) GetInstanceName() *string {
+	return s.InstanceName
+}
+
 func (s *GetCustomAgentResponseBodyDataArtifactContainer) GetNamespace() *string {
 	return s.Namespace
 }
 
+func (s *GetCustomAgentResponseBodyDataArtifactContainer) GetPullRoleArn() *string {
+	return s.PullRoleArn
+}
+
 func (s *GetCustomAgentResponseBodyDataArtifactContainer) GetRepo() *string {
 	return s.Repo
+}
+
+func (s *GetCustomAgentResponseBodyDataArtifactContainer) GetResolvedDigest() *string {
+	return s.ResolvedDigest
 }
 
 func (s *GetCustomAgentResponseBodyDataArtifactContainer) GetTag() *string {
@@ -1014,8 +1070,18 @@ func (s *GetCustomAgentResponseBodyDataArtifactContainer) GetType() *string {
 	return s.Type
 }
 
+func (s *GetCustomAgentResponseBodyDataArtifactContainer) SetAccountType(v string) *GetCustomAgentResponseBodyDataArtifactContainer {
+	s.AccountType = &v
+	return s
+}
+
 func (s *GetCustomAgentResponseBodyDataArtifactContainer) SetEntrypoint(v string) *GetCustomAgentResponseBodyDataArtifactContainer {
 	s.Entrypoint = &v
+	return s
+}
+
+func (s *GetCustomAgentResponseBodyDataArtifactContainer) SetImage(v string) *GetCustomAgentResponseBodyDataArtifactContainer {
+	s.Image = &v
 	return s
 }
 
@@ -1024,13 +1090,28 @@ func (s *GetCustomAgentResponseBodyDataArtifactContainer) SetInstanceId(v string
 	return s
 }
 
+func (s *GetCustomAgentResponseBodyDataArtifactContainer) SetInstanceName(v string) *GetCustomAgentResponseBodyDataArtifactContainer {
+	s.InstanceName = &v
+	return s
+}
+
 func (s *GetCustomAgentResponseBodyDataArtifactContainer) SetNamespace(v string) *GetCustomAgentResponseBodyDataArtifactContainer {
 	s.Namespace = &v
 	return s
 }
 
+func (s *GetCustomAgentResponseBodyDataArtifactContainer) SetPullRoleArn(v string) *GetCustomAgentResponseBodyDataArtifactContainer {
+	s.PullRoleArn = &v
+	return s
+}
+
 func (s *GetCustomAgentResponseBodyDataArtifactContainer) SetRepo(v string) *GetCustomAgentResponseBodyDataArtifactContainer {
 	s.Repo = &v
+	return s
+}
+
+func (s *GetCustomAgentResponseBodyDataArtifactContainer) SetResolvedDigest(v string) *GetCustomAgentResponseBodyDataArtifactContainer {
+	s.ResolvedDigest = &v
 	return s
 }
 
@@ -1139,19 +1220,25 @@ func (s *GetCustomAgentResponseBodyDataCodePackageInfo) Validate() error {
 }
 
 type GetCustomAgentResponseBodyDataCurrentImage struct {
+	// The digest of the current active image. If the latest submission has not taken effect or has failed, the value of the active version is used. This field is empty if there is no active version or the historical digest is unknown.
+	//
+	// example:
+	//
+	// sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+	Digest *string `json:"digest,omitempty" xml:"digest,omitempty"`
 	// The original image address for the custom source.
 	//
 	// example:
 	//
 	// registry.example.com/team/agent:v1
 	Image *string `json:"image,omitempty" xml:"image,omitempty"`
-	// The instance ID for the ACR source.
+	// The instance ID of the ACR source.
 	//
 	// example:
 	//
 	// cri-example
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The namespace for the ACR source.
+	// The namespace of the ACR source.
 	//
 	// example:
 	//
@@ -1159,7 +1246,7 @@ type GetCustomAgentResponseBodyDataCurrentImage struct {
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
 	// The dedicated pull network for the custom source.
 	PullNetwork *GetCustomAgentResponseBodyDataCurrentImagePullNetwork `json:"pullNetwork,omitempty" xml:"pullNetwork,omitempty" type:"Struct"`
-	// The repository name for the ACR source.
+	// The repository name of the ACR source.
 	//
 	// example:
 	//
@@ -1177,7 +1264,7 @@ type GetCustomAgentResponseBodyDataCurrentImage struct {
 	//
 	// custom
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The tag for the ACR source.
+	// The tag of the ACR source.
 	//
 	// example:
 	//
@@ -1197,6 +1284,10 @@ func (s GetCustomAgentResponseBodyDataCurrentImage) String() string {
 
 func (s GetCustomAgentResponseBodyDataCurrentImage) GoString() string {
 	return s.String()
+}
+
+func (s *GetCustomAgentResponseBodyDataCurrentImage) GetDigest() *string {
+	return s.Digest
 }
 
 func (s *GetCustomAgentResponseBodyDataCurrentImage) GetImage() *string {
@@ -1233,6 +1324,11 @@ func (s *GetCustomAgentResponseBodyDataCurrentImage) GetTag() *string {
 
 func (s *GetCustomAgentResponseBodyDataCurrentImage) GetUsername() *string {
 	return s.Username
+}
+
+func (s *GetCustomAgentResponseBodyDataCurrentImage) SetDigest(v string) *GetCustomAgentResponseBodyDataCurrentImage {
+	s.Digest = &v
+	return s
 }
 
 func (s *GetCustomAgentResponseBodyDataCurrentImage) SetImage(v string) *GetCustomAgentResponseBodyDataCurrentImage {
@@ -1290,25 +1386,25 @@ func (s *GetCustomAgentResponseBodyDataCurrentImage) Validate() error {
 }
 
 type GetCustomAgentResponseBodyDataCurrentImagePullNetwork struct {
-	// This parameter is required when type is set to vpc and must belong to the selected VPC.
+	// This field is required when type is set to vpc and must belong to the selected VPC.
 	//
 	// example:
 	//
 	// sg-example
 	SecurityGroupId *string `json:"securityGroupId,omitempty" xml:"securityGroupId,omitempty"`
-	// This parameter is required when you submit pullNetwork and is validated by the backend. The default value for new creations is the public network, which is independent of the agent runtime network.
+	// This field is required when submitting pullNetwork and is verified by the backend. It defaults to the public network for new creations and is independent of the agent runtime network.
 	//
 	// example:
 	//
 	// public
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// This parameter is required when type is set to vpc and must belong to the selected VPC.
+	// This field is required when type is set to vpc and must belong to the selected VPC.
 	//
 	// example:
 	//
 	// vsw-example
 	VSwitchId *string `json:"vSwitchId,omitempty" xml:"vSwitchId,omitempty"`
-	// This parameter is required when type is set to vpc. The associated account and region are validated by the backend.
+	// This field is required when type is set to vpc. The associated account and region are verified by the backend.
 	//
 	// example:
 	//
@@ -1379,7 +1475,7 @@ type GetCustomAgentResponseBodyDataCustomImage struct {
 	//
 	// false
 	SkipTlsVerify *bool `json:"skipTlsVerify,omitempty" xml:"skipTlsVerify,omitempty"`
-	// The verified username for the source.
+	// The verified source username.
 	//
 	// example:
 	//
@@ -1441,25 +1537,25 @@ func (s *GetCustomAgentResponseBodyDataCustomImage) Validate() error {
 }
 
 type GetCustomAgentResponseBodyDataCustomImagePullNetwork struct {
-	// This parameter is required when type is set to vpc and must belong to the selected VPC.
+	// This field is required when type is set to vpc and must belong to the selected VPC.
 	//
 	// example:
 	//
 	// sg-example
 	SecurityGroupId *string `json:"securityGroupId,omitempty" xml:"securityGroupId,omitempty"`
-	// This parameter is required when you submit pullNetwork and is validated by the backend. The default value for new creations is the public network, which is independent of the agent runtime network.
+	// This field is required when submitting pullNetwork and is verified by the backend. It defaults to the public network for new creations and is independent of the agent runtime network.
 	//
 	// example:
 	//
 	// public
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// This parameter is required when type is set to vpc and must belong to the selected VPC.
+	// This field is required when type is set to vpc and must belong to the selected VPC.
 	//
 	// example:
 	//
 	// vsw-example
 	VSwitchId *string `json:"vSwitchId,omitempty" xml:"vSwitchId,omitempty"`
-	// This parameter is required when type is set to vpc. The associated account and region are validated by the backend.
+	// This field is required when type is set to vpc. The associated account and region are verified by the backend.
 	//
 	// example:
 	//
@@ -1620,7 +1716,7 @@ type GetCustomAgentResponseBodyDataHealthCheck struct {
 	//
 	// /healthz
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// The port accessed for HTTP health checks.
+	// The port for HTTP health check access.
 	//
 	// example:
 	//
@@ -1632,7 +1728,7 @@ type GetCustomAgentResponseBodyDataHealthCheck struct {
 	//
 	// 2
 	TimeoutSeconds *int32 `json:"timeoutSeconds,omitempty" xml:"timeoutSeconds,omitempty"`
-	// The number of consecutive health check failures required to mark the instance as unhealthy.
+	// The number of consecutive health check failures required to mark the agent as unhealthy.
 	//
 	// example:
 	//
@@ -1707,13 +1803,13 @@ func (s *GetCustomAgentResponseBodyDataHealthCheck) Validate() error {
 }
 
 type GetCustomAgentResponseBodyDataImagePreparation struct {
-	// The image preparation phase. Configuration acceptance does not indicate successful deployment.
+	// The phase of the current image preparation. Configuration acceptance does not mean successful deployment.
 	//
 	// example:
 	//
 	// QUEUED
 	Phase *string `json:"phase,omitempty" xml:"phase,omitempty"`
-	// The task ID submitted from the console for the current submission. This is not the RM operationId.
+	// The task ID submitted from the console for this operation. This is not the RM operationId.
 	//
 	// example:
 	//
@@ -1760,7 +1856,7 @@ type GetCustomAgentResponseBodyDataLatestExecutionError struct {
 	//
 	// AgentExecutionFailed
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The description of the reason why the latest configuration is waiting or has failed to execute. Check the code and retryable fields to determine what to do next.
+	// The description of the reason why the latest configuration is waiting or failed to execute. Refer to the code and retryable fields to determine What to do next.
 	//
 	// This parameter is required.
 	//
@@ -1814,7 +1910,7 @@ func (s *GetCustomAgentResponseBodyDataLatestExecutionError) Validate() error {
 }
 
 type GetCustomAgentResponseBodyDataLogging struct {
-	// The SLS log delivery destination.
+	// The Simple Log Service (SLS) log delivery destination.
 	Sls *GetCustomAgentResponseBodyDataLoggingSls `json:"sls,omitempty" xml:"sls,omitempty" type:"Struct"`
 }
 
@@ -1890,9 +1986,9 @@ func (s *GetCustomAgentResponseBodyDataLoggingSls) Validate() error {
 }
 
 type GetCustomAgentResponseBodyDataNetwork struct {
-	// The Internet access configuration for the agent. If this parameter is not configured, Internet access is allowed on the agent side but remains restricted by the workspace configuration.
+	// The Internet access configuration for the agent. If this parameter is not configured, Internet access is allowed on the agent side, but it is still limited by the workspace configuration.
 	AccessInternet *GetCustomAgentResponseBodyDataNetworkAccessInternet `json:"accessInternet,omitempty" xml:"accessInternet,omitempty" type:"Struct"`
-	// The user VPC access configuration for the agent. If this parameter is not configured, user VPC access is allowed on the agent side but remains restricted by the workspace configuration.
+	// The user VPC access configuration for the agent. If this parameter is not configured, user VPC access is allowed on the agent side, but it is still limited by the workspace configuration.
 	AccessVpc *GetCustomAgentResponseBodyDataNetworkAccessVpc `json:"accessVpc,omitempty" xml:"accessVpc,omitempty" type:"Struct"`
 }
 
@@ -1937,7 +2033,7 @@ func (s *GetCustomAgentResponseBodyDataNetwork) Validate() error {
 }
 
 type GetCustomAgentResponseBodyDataNetworkAccessInternet struct {
-	// Specifies whether Internet access is allowed on the agent side. The actual access remains restricted by the workspace configuration.
+	// Specifies whether Internet access is allowed on the agent side. The actual access is still limited by the workspace configuration.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 
@@ -1963,7 +2059,7 @@ func (s *GetCustomAgentResponseBodyDataNetworkAccessInternet) Validate() error {
 }
 
 type GetCustomAgentResponseBodyDataNetworkAccessVpc struct {
-	// Specifies whether access to the user VPC configured for the workspace is allowed on the agent side. The actual access remains restricted by the workspace configuration.
+	// Specifies whether access to the user VPC configured for the workspace is allowed on the agent side. The actual access is still limited by the workspace configuration.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 
@@ -2033,7 +2129,7 @@ type GetCustomAgentResponseBodyDataOssMounts struct {
 	//
 	// datasets/train
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// Specifies whether the mount is read-only. A value of true indicates a read-only mount, and a value of false indicates a read/write mount.
+	// Specifies whether the mount is read-only. A value of true indicates read-only, and a value of false indicates read and write.
 	ReadOnly *bool `json:"readOnly,omitempty" xml:"readOnly,omitempty"`
 }
 
@@ -2086,17 +2182,11 @@ func (s *GetCustomAgentResponseBodyDataOssMounts) Validate() error {
 }
 
 type GetCustomAgentResponseBodyDataProtocol struct {
-	// The request header configurations for the current protocol, where the key is the name and the value is a string.
+	// The request header configuration for the current protocol, where the key is the name and the value is a string.
 	Headers map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
-	// The list of API paths for the current protocol.
+	// The list of API paths corresponding to the current protocol.
 	Paths []*GetCustomAgentResponseBodyDataProtocolPaths `json:"paths,omitempty" xml:"paths,omitempty" type:"Repeated"`
-	// The invocation protocol type. Valid values:
-	//
-	// - agui: AG-UI protocol.
-	//
-	// - openai-chat-completion: OpenAI Chat Completions compatible protocol.
-	//
-	// - custom: Custom protocol.
+	// The invocation protocol type. Valid values: agui: AG-UI protocol; openai-chat-completion: OpenAI Chat Completions compatible protocol; custom: Custom protocol.
 	//
 	// This parameter is required.
 	//
@@ -2155,13 +2245,13 @@ func (s *GetCustomAgentResponseBodyDataProtocol) Validate() error {
 }
 
 type GetCustomAgentResponseBodyDataProtocolPaths struct {
-	// The purpose description of the current API path.
+	// The usage description of the current API path.
 	//
 	// example:
 	//
-	// AG-UI conversation API
+	// AG-UI chat API
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The API path for the current protocol.
+	// The API path corresponding to the current protocol.
 	//
 	// This parameter is required.
 	//
@@ -2269,7 +2359,13 @@ func (s *GetCustomAgentResponseBodyDataRuntime) Validate() error {
 }
 
 type GetCustomAgentResponseBodyDataRuntimeCompute struct {
-	// The compute specification. A value of INTERACTIVE indicates 1 vCPU and 2 GiB of memory, STANDARD indicates 2 vCPUs and 4 GiB of memory, and HEAVY indicates 4 vCPUs and 8 GiB of memory.
+	// The compute specification. Valid values:
+	//
+	// - INTERACTIVE: 1 vCPU and 2 GiB of memory.
+	//
+	// - STANDARD: 2 vCPUs and 4 GiB of memory.
+	//
+	// - HEAVY: 4 vCPUs and 8 GiB of memory.
 	//
 	// This parameter is required.
 	//
@@ -2395,7 +2491,15 @@ type GetCustomAgentResponseBodyDataRuntimeSessionPolicy struct {
 	//
 	// X-Session-Id
 	HeaderName *string `json:"headerName,omitempty" xml:"headerName,omitempty"`
-	// The session policy type. A value of AFFINITY indicates session affinity, and ISOLATED_HEADER_FIELD uses the request header specified by headerName to associate sessions. ISOLATED_COOKIE is not recommended. The compatible value DISABLED in requests is returned as AFFINITY.
+	// The session policy type. Valid values:
+	//
+	// - AFFINITY: Session affinity.
+	//
+	// - ISOLATED_HEADER_FIELD: Associates sessions by using the request header specified by headerName.
+	//
+	// - ISOLATED_COOKIE: Not recommended.
+	//
+	// The compatibility value DISABLED in the request is returned as AFFINITY.
 	//
 	// This parameter is required.
 	//

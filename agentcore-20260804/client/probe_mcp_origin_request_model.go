@@ -14,7 +14,7 @@ type iProbeMcpOriginRequest interface {
 }
 
 type ProbeMcpOriginRequest struct {
-	// The scope of the origin server configuration must not exceed that of the creation interface. The control fields for this validation only restrict the validation scope and do not extend the origin server access configuration.
+	// The scope of the origin server configuration does not exceed that of the creation API. The control fields for this validation only restrict the validation scope and do not extend the origin server onboarding configuration.
 	//
 	// This parameter is required.
 	Body *ProbeMcpOriginRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
@@ -47,7 +47,7 @@ func (s *ProbeMcpOriginRequest) Validate() error {
 }
 
 type ProbeMcpOriginRequestBody struct {
-	// A single HTTP(S) URL that reuses the addresses of the origin server used during creation. Embedded credentials, batch addresses, or protected targets are not accepted.
+	// A single HTTP(S) URL that reuses the addresses of the origin server from the creation API. Embedded credentials, multiple addresses, or protected targets are not accepted.
 	//
 	// This parameter is required.
 	//
@@ -55,15 +55,15 @@ type ProbeMcpOriginRequestBody struct {
 	//
 	// https://mcp.example.com/mcp
 	Address *string `json:"address,omitempty" xml:"address,omitempty"`
-	// Reuses the enabled, directProxy, and httpToMcp origin server authentication fields and validations from the creation interface. When enabled is set to true, you must provide a configuration that matches the access type. codePackage or additional headers are not accepted.
+	// Reuses the enabled, directProxy, and httpToMcp origin server authentication fields and validations from the creation API. If enabled is set to true, you must provide a configuration that matches the access type. codePackage or additional headers are not accepted.
 	Auth *ProbeMcpOriginRequestBodyAuth `json:"auth,omitempty" xml:"auth,omitempty" type:"Struct"`
-	// Applicable only to HTTP. Reuses the JSON or YAML string semantics from the creation interface. This field is required when validating the definition. Remote documents or references are not automatically fetched.
+	// Used only for HTTP. Reuses the JSON or YAML string semantics from the creation API. This field is required when validating the definition. Remote documents or references are not automatically fetched.
 	//
 	// example:
 	//
 	// {"openapi":"3.0.3","info":{"title":"Inventory API","version":"1.0.0"},"paths":{"/inventory":{"get":{"operationId":"listInventory","responses":{"200":{"description":"OK"}}}}}}
 	SwaggerConfig *string `json:"swaggerConfig,omitempty" xml:"swaggerConfig,omitempty"`
-	// Valid values: DIRECT_PROXY or HTTP_TO_MCP. CODE_PACKAGE is not accepted.
+	// The access type. Valid values: DIRECT_PROXY and HTTP_TO_MCP. CODE_PACKAGE is not supported.
 	//
 	// This parameter is required.
 	//
@@ -129,9 +129,9 @@ func (s *ProbeMcpOriginRequestBody) Validate() error {
 type ProbeMcpOriginRequestBodyAuth struct {
 	// The backend authentication configuration for the direct proxy.
 	DirectProxy *ProbeMcpOriginRequestBodyAuthDirectProxy `json:"directProxy,omitempty" xml:"directProxy,omitempty" type:"Struct"`
-	// Specifies whether to enable the configuration.
+	// Specifies whether to enable this configuration.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The list of backend authentication configurations for HTTP-to-MCP.
+	// The list of backend authentication configurations for HTTP to MCP.
 	HttpToMcp []*ProbeMcpOriginRequestBodyAuthHttpToMcp `json:"httpToMcp,omitempty" xml:"httpToMcp,omitempty" type:"Repeated"`
 }
 

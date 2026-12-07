@@ -44,7 +44,7 @@ type ListMcpToolsResponseBody struct {
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
 	// The list data.
 	Items []*ListMcpToolsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The maximum number of entries to return per page.
+	// The maximum number of entries returned per page.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ListMcpToolsResponseBody struct {
 	//
 	// example:
 	//
-	// The request is processed successfully
+	// The request was processed successfully
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// The token for the next page.
 	//
@@ -68,7 +68,7 @@ type ListMcpToolsResponseBody struct {
 	//
 	// A1B2C3D4-E5F6-47A8-90AB-CDEF12345678
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the request was successful.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
 	// The total number of records.
 	//
@@ -181,6 +181,12 @@ func (s *ListMcpToolsResponseBody) Validate() error {
 }
 
 type ListMcpToolsResponseBodyItems struct {
+	// The canonical SHA-256 digest of the tool name, description, and input and output schemas.
+	//
+	// example:
+	//
+	// e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+	DefinitionDigest *string `json:"definitionDigest,omitempty" xml:"definitionDigest,omitempty"`
 	// The input parameter schema of the tool.
 	//
 	// example:
@@ -215,6 +221,10 @@ func (s ListMcpToolsResponseBodyItems) GoString() string {
 	return s.String()
 }
 
+func (s *ListMcpToolsResponseBodyItems) GetDefinitionDigest() *string {
+	return s.DefinitionDigest
+}
+
 func (s *ListMcpToolsResponseBodyItems) GetInputSchema() *string {
 	return s.InputSchema
 }
@@ -229,6 +239,11 @@ func (s *ListMcpToolsResponseBodyItems) GetToolDescription() *string {
 
 func (s *ListMcpToolsResponseBodyItems) GetToolName() *string {
 	return s.ToolName
+}
+
+func (s *ListMcpToolsResponseBodyItems) SetDefinitionDigest(v string) *ListMcpToolsResponseBodyItems {
+	s.DefinitionDigest = &v
+	return s
 }
 
 func (s *ListMcpToolsResponseBodyItems) SetInputSchema(v string) *ListMcpToolsResponseBodyItems {

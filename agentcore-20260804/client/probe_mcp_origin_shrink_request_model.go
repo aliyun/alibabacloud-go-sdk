@@ -14,7 +14,7 @@ type iProbeMcpOriginShrinkRequest interface {
 }
 
 type ProbeMcpOriginShrinkRequest struct {
-	// The scope of the origin server configuration must not exceed that of the creation interface. The control fields for this validation only restrict the validation scope and do not extend the origin server access configuration.
+	// The scope of the origin server configuration does not exceed that of the creation API. The control fields for this validation only restrict the validation scope and do not extend the origin server onboarding configuration.
 	//
 	// This parameter is required.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`

@@ -16,7 +16,7 @@ type iUpdateWorkspaceRequest interface {
 }
 
 type UpdateWorkspaceRequest struct {
-	// The request body for updating a workspace.
+	// The update workspace request body.
 	Body *UpdateWorkspaceRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
 	// The client idempotency token.
 	//
@@ -62,13 +62,13 @@ func (s *UpdateWorkspaceRequest) Validate() error {
 }
 
 type UpdateWorkspaceRequestBody struct {
-	// The updated name of the workspace.
+	// The updated workspace name.
 	//
 	// example:
 	//
 	// production-agents-v2
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The updated network configuration of the workspace.
+	// The updated workspace network configuration.
 	NetworkConfiguration *UpdateWorkspaceRequestBodyNetworkConfiguration `json:"networkConfiguration,omitempty" xml:"networkConfiguration,omitempty" type:"Struct"`
 }
 
@@ -108,19 +108,25 @@ func (s *UpdateWorkspaceRequestBody) Validate() error {
 }
 
 type UpdateWorkspaceRequestBodyNetworkConfiguration struct {
-	// Specifies whether to allow public outbound access from the platform. If this parameter is not specified, the original value is retained. Disabling this feature asynchronously cascades to disable the public network access for agents. Re-enabling this feature does not automatically restore the agent switch. This parameter only controls whether the latest versions of managed and custom agents use the public outbound endpoint of the platform. It does not control fixed historical versions, model or MCP proxy endpoints, or the public outbound endpoint of the user VPC.
+	// Specifies whether to enable private ingress. A VPC must be bound when this feature is enabled. If this parameter is not specified, the original value is retained.
+	//
+	// example:
+	//
+	// true
+	PrivateIngressEnabled *bool `json:"privateIngressEnabled,omitempty" xml:"privateIngressEnabled,omitempty"`
+	// Specifies whether to allow public egress access from the platform. If this parameter is not specified, the original value is retained. Disabling this feature asynchronously cascades to disable the public network switch for agents. Re-enabling this feature does not automatically restore the agent switch. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
 	//
 	// example:
 	//
 	// true
 	PublicEgressEnabled *bool `json:"publicEgressEnabled,omitempty" xml:"publicEgressEnabled,omitempty"`
-	// Specifies whether to allow public inbound access. If this parameter is not specified, the original value is retained. This parameter can be modified together with PublicEgressEnabled and takes effect asynchronously through a unified task. After this feature is disabled, the public inbound endpoints of all agent endpoints in the workspace are closed. After this feature is re-enabled, the original public inbound endpoints are restored. INNER_DIRECT and user VPC inbound endpoints are not affected. Collaboration and Element Web endpoints are not controlled by this parameter. If this parameter is set to false, the workspace VPC must be enabled. The validation is based on the merged network configuration of the existing configuration and the current request. If the existing VPC configuration remains enabled, you can set publicIngressEnabled to false without repeatedly submitting the VPC configuration.
+	// Specifies whether to allow public ingress access. If this parameter is not specified, the original value is retained. This parameter can be modified together with PublicEgressEnabled in the same request and takes effect asynchronously through a unified task. After this feature is disabled, the public ingress for all agent endpoints in the workspace is closed. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. When this parameter is set to false, the workspace VPC must be enabled. Validation is performed based on the merged network configuration of the existing configuration and the current request. If the existing VPC configuration remains enabled, you can submit only publicIngressEnabled=false without repeatedly submitting the VPC configuration.
 	//
 	// example:
 	//
 	// true
 	PublicIngressEnabled *bool `json:"publicIngressEnabled,omitempty" xml:"publicIngressEnabled,omitempty"`
-	// The VPC network configuration of the user.
+	// The user VPC network configuration.
 	Vpc *UpdateWorkspaceRequestBodyNetworkConfigurationVpc `json:"vpc,omitempty" xml:"vpc,omitempty" type:"Struct"`
 }
 
@@ -130,6 +136,10 @@ func (s UpdateWorkspaceRequestBodyNetworkConfiguration) String() string {
 
 func (s UpdateWorkspaceRequestBodyNetworkConfiguration) GoString() string {
 	return s.String()
+}
+
+func (s *UpdateWorkspaceRequestBodyNetworkConfiguration) GetPrivateIngressEnabled() *bool {
+	return s.PrivateIngressEnabled
 }
 
 func (s *UpdateWorkspaceRequestBodyNetworkConfiguration) GetPublicEgressEnabled() *bool {
@@ -142,6 +152,11 @@ func (s *UpdateWorkspaceRequestBodyNetworkConfiguration) GetPublicIngressEnabled
 
 func (s *UpdateWorkspaceRequestBodyNetworkConfiguration) GetVpc() *UpdateWorkspaceRequestBodyNetworkConfigurationVpc {
 	return s.Vpc
+}
+
+func (s *UpdateWorkspaceRequestBodyNetworkConfiguration) SetPrivateIngressEnabled(v bool) *UpdateWorkspaceRequestBodyNetworkConfiguration {
+	s.PrivateIngressEnabled = &v
+	return s
 }
 
 func (s *UpdateWorkspaceRequestBodyNetworkConfiguration) SetPublicEgressEnabled(v bool) *UpdateWorkspaceRequestBodyNetworkConfiguration {
@@ -175,7 +190,7 @@ type UpdateWorkspaceRequestBodyNetworkConfigurationVpc struct {
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The list of vSwitch IDs. When VPC networking is enabled, the list must contain at least one vSwitch, and all vSwitches must belong to the VPC specified by VpcId.
+	// The list of vSwitch IDs. When VPC networking is enabled, at least one vSwitch must be included, and all vSwitches must belong to the VPC specified by VpcId.
 	VSwitchIds []*string `json:"vSwitchIds,omitempty" xml:"vSwitchIds,omitempty" type:"Repeated"`
 	// The ID of the user VPC.
 	//

@@ -54,7 +54,7 @@ type ListMcpsResponseBody struct {
 	//
 	// example:
 	//
-	// The request is processed successfully
+	// Request processed successfully
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// The pagination token for the next page.
 	//
@@ -183,9 +183,17 @@ func (s *ListMcpsResponseBody) Validate() error {
 type ListMcpsResponseBodyItems struct {
 	// The list of MCP service addresses.
 	Addresses []*string `json:"addresses,omitempty" xml:"addresses,omitempty" type:"Repeated"`
-	// The backend authentication configuration. enabled specifies whether the configuration is enabled. directProxy specifies the custom authentication header for the direct proxy. httpToMcp specifies the list of OpenAPI credentials for HTTP_TO_MCP.
+	// The applied revision number.
+	//
+	// example:
+	//
+	// 1
+	AppliedRevision *int64 `json:"appliedRevision,omitempty" xml:"appliedRevision,omitempty"`
+	// The applied sources and tool selection. This field is returned only when includeVirtualConfig is set to true.
+	AppliedVirtualConfig *ListMcpsResponseBodyItemsAppliedVirtualConfig `json:"appliedVirtualConfig,omitempty" xml:"appliedVirtualConfig,omitempty" type:"Struct"`
+	// The backend authentication configuration. The enabled field specifies whether the configuration is enabled. The directProxy field specifies custom authentication headers for the direct proxy. The httpToMcp field specifies the list of OpenAPI credentials for HTTP_TO_MCP.
 	Auth *ListMcpsResponseBodyItemsAuth `json:"auth,omitempty" xml:"auth,omitempty" type:"Struct"`
-	// The saved legacy or modern backend policy, which is separate from the transport indicated by protocol and does not indicate verification. This field is not saved for newly created CODE_PACKAGE. For historical CODE_PACKAGE, the existing value does not control Function Compute session affinity or gateway protocol. For the actual protocol, refer to OriginProbe.LastResult.ActualConfiguration.BackendMcpProtocol. This field is returned as empty for historical unspecified values and HTTP_TO_MCP.
+	// The saved legacy or modern backend policy, which is separate from the transport indicated by protocol and does not indicate verification. This field is not saved for newly created CODE_PACKAGE. For historical CODE_PACKAGE, the existing value does not control Function Compute session affinity or gateway protocol. For the actual protocol, refer to OriginProbe.LastResult.ActualConfiguration.BackendMcpProtocol. Returns null for historically unspecified values and HTTP_TO_MCP.
 	//
 	// example:
 	//
@@ -207,18 +215,30 @@ type ListMcpsResponseBodyItems struct {
 	//
 	// A sample description that illustrates the purpose of the resource
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The MCP endpoint that can be called by users or agents. This field is empty before the deployment is completed.
+	// The MCP endpoint that can be invoked by users or agents. This field is empty before the deployment is completed.
 	//
 	// example:
 	//
 	// https://example.com/mcp
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// The Function Compute function name for the CODE_PACKAGE MCP. This field is empty before deployment is complete and for other types.
+	// The name of the Function Compute function corresponding to the CODE_PACKAGE MCP. This field is empty before deployment is complete or for other MCP types.
 	//
 	// example:
 	//
 	// agentcore-mcp-example
 	FunctionName *string `json:"functionName,omitempty" xml:"functionName,omitempty"`
+	// The ID of the most recent tool validation for the current target assembly.
+	//
+	// example:
+	//
+	// val-1234567890
+	LastValidationId *string `json:"lastValidationId,omitempty" xml:"lastValidationId,omitempty"`
+	// The validation status of the current target assembly. Valid values: PENDING, RUNNING, PAUSED, COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED. After a batch task is completed, the status is determined as COMPLETED or PARTIAL_FAILED based on the result of the current MCP. To view details, call the GetMcp operation.
+	//
+	// example:
+	//
+	// COMPLETED
+	LastValidationStatus *string `json:"lastValidationStatus,omitempty" xml:"lastValidationStatus,omitempty"`
 	// The MCP source marketplace template.
 	MarketSource *ListMcpsResponseBodyItemsMarketSource `json:"marketSource,omitempty" xml:"marketSource,omitempty" type:"Struct"`
 	// The MCP service ID.
@@ -239,21 +259,23 @@ type ListMcpsResponseBodyItems struct {
 	//
 	// KNOWLEDGE_BASE
 	OfficialTag *string `json:"officialTag,omitempty" xml:"officialTag,omitempty"`
-	// The read-only progress of the reused existing publish task. This field does not change the primary status of the resource and is empty if no historical operation information is available.
+	// Reuses the read-only progress of existing release tasks. It does not change the primary status of the resource and is empty when there is no historical operation information.
 	Operation *ListMcpsResponseBodyItemsOperation `json:"operation,omitempty" xml:"operation,omitempty" type:"Struct"`
-	// Only code deployment returns the minimal origin verification summary of the most recent task. This field is empty for direct proxy and HTTP to MCP, and queries do not trigger probing.
+	// The ID of the most recent virtual MCP publish task. You can use this ID to query and locate asynchronous publish results.
+	//
+	// example:
+	//
+	// task-1234567890
+	OperationTaskId *string `json:"operationTaskId,omitempty" xml:"operationTaskId,omitempty"`
+	// Returns the minimal origin verification summary of the most recent task only for code deployment. It is empty for direct proxy and HTTP-to-MCP. Queries do not trigger probing.
 	OriginProbe *ListMcpsResponseBodyItemsOriginProbe `json:"originProbe,omitempty" xml:"originProbe,omitempty" type:"Struct"`
-	// The optional saved origin MCP protocol date display metadata, in YYYY-MM-DD format. You can specify this field during creation and modify it during updates. If omitted during an update, the current value is retained. This field only saves and displays information. It is not a software version, does not restrict the external gateway protocol, does not control backend requests, and does not indicate that real-time verification has passed. This field returns null and has no default value if it is omitted during creation and not updated, missing historically, or used for HTTP_TO_MCP.
+	// The optional saved origin MCP protocol date display metadata in YYYY-MM-DD format. It can be specified during creation and modified during updates. If omitted during an update, the current value is retained. It is only used for saving and displaying information. It is not a software version, does not restrict the external gateway protocol, does not control backend requests, and does not indicate that real-time verification has passed. Returns null if omitted during creation and not updated, historically missing, or HTTP_TO_MCP. No default value.
 	//
 	// example:
 	//
 	// 2025-03-26
 	OriginProtocolVersion *string `json:"originProtocolVersion,omitempty" xml:"originProtocolVersion,omitempty"`
-	// The access permission mode. Valid values:
-	//
-	// - PUBLIC: Public access.
-	//
-	// - CONTROLLED: Access controlled based on permission rules.
+	// The access permission mode. PUBLIC indicates public access. CONTROLLED indicates access controlled by permission rules.
 	//
 	// example:
 	//
@@ -265,6 +287,24 @@ type ListMcpsResponseBodyItems struct {
 	//
 	// SSE
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
+	// Read-only. Records the image address and digest read from Function Compute (FC) for the current active deployment. The deployment still uses the tag in deploymentConfig.containerConfiguration.image. This field is not used as a deployment input parameter. This field is empty when the deployment is not yet active or the image digest is not obtained.
+	//
+	// example:
+	//
+	// registry.example.com/mcp@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+	ResolvedImageUri *string `json:"resolvedImageUri,omitempty" xml:"resolvedImageUri,omitempty"`
+	// The target revision number.
+	//
+	// example:
+	//
+	// 2
+	Revision *int64 `json:"revision,omitempty" xml:"revision,omitempty"`
+	// The number of selected sources.
+	//
+	// example:
+	//
+	// 2
+	SourceCount *int32 `json:"sourceCount,omitempty" xml:"sourceCount,omitempty"`
 	// The status.
 	//
 	// example:
@@ -275,14 +315,26 @@ type ListMcpsResponseBodyItems struct {
 	//
 	// example:
 	//
-	// Resource processing completed
+	// Resource processing is complete
 	StatusReason *string `json:"statusReason,omitempty" xml:"statusReason,omitempty"`
+	// The security reason code for the virtual MCP publish failure.
+	//
+	// example:
+	//
+	// PublishFailed
+	StatusReasonCode *string `json:"statusReasonCode,omitempty" xml:"statusReasonCode,omitempty"`
 	// The Swagger configuration.
 	//
 	// example:
 	//
 	// {"type":"object"}
 	SwaggerConfig *string `json:"swaggerConfig,omitempty" xml:"swaggerConfig,omitempty"`
+	// The number of selected tools.
+	//
+	// example:
+	//
+	// 5
+	ToolCount *int32 `json:"toolCount,omitempty" xml:"toolCount,omitempty"`
 	// The type.
 	//
 	// example:
@@ -297,6 +349,8 @@ type ListMcpsResponseBodyItems struct {
 	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
 	// Indicates whether the MCP is still subject to the usage constraints of the official template.
 	UsageActive *bool `json:"usageActive,omitempty" xml:"usageActive,omitempty"`
+	// The target sources and tool selection. This field is returned only when includeVirtualConfig is set to true.
+	VirtualConfig *ListMcpsResponseBodyItemsVirtualConfig `json:"virtualConfig,omitempty" xml:"virtualConfig,omitempty" type:"Struct"`
 }
 
 func (s ListMcpsResponseBodyItems) String() string {
@@ -309,6 +363,14 @@ func (s ListMcpsResponseBodyItems) GoString() string {
 
 func (s *ListMcpsResponseBodyItems) GetAddresses() []*string {
 	return s.Addresses
+}
+
+func (s *ListMcpsResponseBodyItems) GetAppliedRevision() *int64 {
+	return s.AppliedRevision
+}
+
+func (s *ListMcpsResponseBodyItems) GetAppliedVirtualConfig() *ListMcpsResponseBodyItemsAppliedVirtualConfig {
+	return s.AppliedVirtualConfig
 }
 
 func (s *ListMcpsResponseBodyItems) GetAuth() *ListMcpsResponseBodyItemsAuth {
@@ -343,6 +405,14 @@ func (s *ListMcpsResponseBodyItems) GetFunctionName() *string {
 	return s.FunctionName
 }
 
+func (s *ListMcpsResponseBodyItems) GetLastValidationId() *string {
+	return s.LastValidationId
+}
+
+func (s *ListMcpsResponseBodyItems) GetLastValidationStatus() *string {
+	return s.LastValidationStatus
+}
+
 func (s *ListMcpsResponseBodyItems) GetMarketSource() *ListMcpsResponseBodyItemsMarketSource {
 	return s.MarketSource
 }
@@ -363,6 +433,10 @@ func (s *ListMcpsResponseBodyItems) GetOperation() *ListMcpsResponseBodyItemsOpe
 	return s.Operation
 }
 
+func (s *ListMcpsResponseBodyItems) GetOperationTaskId() *string {
+	return s.OperationTaskId
+}
+
 func (s *ListMcpsResponseBodyItems) GetOriginProbe() *ListMcpsResponseBodyItemsOriginProbe {
 	return s.OriginProbe
 }
@@ -379,6 +453,18 @@ func (s *ListMcpsResponseBodyItems) GetProtocol() *string {
 	return s.Protocol
 }
 
+func (s *ListMcpsResponseBodyItems) GetResolvedImageUri() *string {
+	return s.ResolvedImageUri
+}
+
+func (s *ListMcpsResponseBodyItems) GetRevision() *int64 {
+	return s.Revision
+}
+
+func (s *ListMcpsResponseBodyItems) GetSourceCount() *int32 {
+	return s.SourceCount
+}
+
 func (s *ListMcpsResponseBodyItems) GetStatus() *string {
 	return s.Status
 }
@@ -387,8 +473,16 @@ func (s *ListMcpsResponseBodyItems) GetStatusReason() *string {
 	return s.StatusReason
 }
 
+func (s *ListMcpsResponseBodyItems) GetStatusReasonCode() *string {
+	return s.StatusReasonCode
+}
+
 func (s *ListMcpsResponseBodyItems) GetSwaggerConfig() *string {
 	return s.SwaggerConfig
+}
+
+func (s *ListMcpsResponseBodyItems) GetToolCount() *int32 {
+	return s.ToolCount
 }
 
 func (s *ListMcpsResponseBodyItems) GetType() *string {
@@ -403,8 +497,22 @@ func (s *ListMcpsResponseBodyItems) GetUsageActive() *bool {
 	return s.UsageActive
 }
 
+func (s *ListMcpsResponseBodyItems) GetVirtualConfig() *ListMcpsResponseBodyItemsVirtualConfig {
+	return s.VirtualConfig
+}
+
 func (s *ListMcpsResponseBodyItems) SetAddresses(v []*string) *ListMcpsResponseBodyItems {
 	s.Addresses = v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItems) SetAppliedRevision(v int64) *ListMcpsResponseBodyItems {
+	s.AppliedRevision = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItems) SetAppliedVirtualConfig(v *ListMcpsResponseBodyItemsAppliedVirtualConfig) *ListMcpsResponseBodyItems {
+	s.AppliedVirtualConfig = v
 	return s
 }
 
@@ -448,6 +556,16 @@ func (s *ListMcpsResponseBodyItems) SetFunctionName(v string) *ListMcpsResponseB
 	return s
 }
 
+func (s *ListMcpsResponseBodyItems) SetLastValidationId(v string) *ListMcpsResponseBodyItems {
+	s.LastValidationId = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItems) SetLastValidationStatus(v string) *ListMcpsResponseBodyItems {
+	s.LastValidationStatus = &v
+	return s
+}
+
 func (s *ListMcpsResponseBodyItems) SetMarketSource(v *ListMcpsResponseBodyItemsMarketSource) *ListMcpsResponseBodyItems {
 	s.MarketSource = v
 	return s
@@ -473,6 +591,11 @@ func (s *ListMcpsResponseBodyItems) SetOperation(v *ListMcpsResponseBodyItemsOpe
 	return s
 }
 
+func (s *ListMcpsResponseBodyItems) SetOperationTaskId(v string) *ListMcpsResponseBodyItems {
+	s.OperationTaskId = &v
+	return s
+}
+
 func (s *ListMcpsResponseBodyItems) SetOriginProbe(v *ListMcpsResponseBodyItemsOriginProbe) *ListMcpsResponseBodyItems {
 	s.OriginProbe = v
 	return s
@@ -493,6 +616,21 @@ func (s *ListMcpsResponseBodyItems) SetProtocol(v string) *ListMcpsResponseBodyI
 	return s
 }
 
+func (s *ListMcpsResponseBodyItems) SetResolvedImageUri(v string) *ListMcpsResponseBodyItems {
+	s.ResolvedImageUri = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItems) SetRevision(v int64) *ListMcpsResponseBodyItems {
+	s.Revision = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItems) SetSourceCount(v int32) *ListMcpsResponseBodyItems {
+	s.SourceCount = &v
+	return s
+}
+
 func (s *ListMcpsResponseBodyItems) SetStatus(v string) *ListMcpsResponseBodyItems {
 	s.Status = &v
 	return s
@@ -503,8 +641,18 @@ func (s *ListMcpsResponseBodyItems) SetStatusReason(v string) *ListMcpsResponseB
 	return s
 }
 
+func (s *ListMcpsResponseBodyItems) SetStatusReasonCode(v string) *ListMcpsResponseBodyItems {
+	s.StatusReasonCode = &v
+	return s
+}
+
 func (s *ListMcpsResponseBodyItems) SetSwaggerConfig(v string) *ListMcpsResponseBodyItems {
 	s.SwaggerConfig = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItems) SetToolCount(v int32) *ListMcpsResponseBodyItems {
+	s.ToolCount = &v
 	return s
 }
 
@@ -523,7 +671,17 @@ func (s *ListMcpsResponseBodyItems) SetUsageActive(v bool) *ListMcpsResponseBody
 	return s
 }
 
+func (s *ListMcpsResponseBodyItems) SetVirtualConfig(v *ListMcpsResponseBodyItemsVirtualConfig) *ListMcpsResponseBodyItems {
+	s.VirtualConfig = v
+	return s
+}
+
 func (s *ListMcpsResponseBodyItems) Validate() error {
+	if s.AppliedVirtualConfig != nil {
+		if err := s.AppliedVirtualConfig.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Auth != nil {
 		if err := s.Auth.Validate(); err != nil {
 			return err
@@ -549,17 +707,152 @@ func (s *ListMcpsResponseBodyItems) Validate() error {
 			return err
 		}
 	}
+	if s.VirtualConfig != nil {
+		if err := s.VirtualConfig.Validate(); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
+type ListMcpsResponseBodyItemsAppliedVirtualConfig struct {
+	// The source MCPs selected for the virtual MCP. This field is required for virtual MCPs. Specify 1 to 10 different source MCPs.
+	Sources []*ListMcpsResponseBodyItemsAppliedVirtualConfigSources `json:"sources,omitempty" xml:"sources,omitempty" type:"Repeated"`
+}
+
+func (s ListMcpsResponseBodyItemsAppliedVirtualConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMcpsResponseBodyItemsAppliedVirtualConfig) GoString() string {
+	return s.String()
+}
+
+func (s *ListMcpsResponseBodyItemsAppliedVirtualConfig) GetSources() []*ListMcpsResponseBodyItemsAppliedVirtualConfigSources {
+	return s.Sources
+}
+
+func (s *ListMcpsResponseBodyItemsAppliedVirtualConfig) SetSources(v []*ListMcpsResponseBodyItemsAppliedVirtualConfigSources) *ListMcpsResponseBodyItemsAppliedVirtualConfig {
+	s.Sources = v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsAppliedVirtualConfig) Validate() error {
+	if s.Sources != nil {
+		for _, item := range s.Sources {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type ListMcpsResponseBodyItemsAppliedVirtualConfigSources struct {
+	// The source MCP ID in the current workspace. This field is required for virtual MCPs.
+	//
+	// example:
+	//
+	// mcp-server-source-1
+	McpServerId *string `json:"mcpServerId,omitempty" xml:"mcpServerId,omitempty"`
+	// The manually selected tools. This field is required for virtual MCPs. Specify at least one tool per source and up to 100 tools across all sources.
+	Tools []*ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools `json:"tools,omitempty" xml:"tools,omitempty" type:"Repeated"`
+}
+
+func (s ListMcpsResponseBodyItemsAppliedVirtualConfigSources) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMcpsResponseBodyItemsAppliedVirtualConfigSources) GoString() string {
+	return s.String()
+}
+
+func (s *ListMcpsResponseBodyItemsAppliedVirtualConfigSources) GetMcpServerId() *string {
+	return s.McpServerId
+}
+
+func (s *ListMcpsResponseBodyItemsAppliedVirtualConfigSources) GetTools() []*ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools {
+	return s.Tools
+}
+
+func (s *ListMcpsResponseBodyItemsAppliedVirtualConfigSources) SetMcpServerId(v string) *ListMcpsResponseBodyItemsAppliedVirtualConfigSources {
+	s.McpServerId = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsAppliedVirtualConfigSources) SetTools(v []*ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools) *ListMcpsResponseBodyItemsAppliedVirtualConfigSources {
+	s.Tools = v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsAppliedVirtualConfigSources) Validate() error {
+	if s.Tools != nil {
+		for _, item := range s.Tools {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools struct {
+	// The definition digest obtained from the ListMcpTools operation or validation results of the source MCP. This field is required for virtual MCPs. The client must pass this value back as is without calculating it. It is used only to manually update the validation baseline and does not freeze the runtime schema.
+	//
+	// example:
+	//
+	// e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+	ExpectedDigest *string `json:"expectedDigest,omitempty" xml:"expectedDigest,omitempty"`
+	// The name of the source tool. This field is required for virtual MCPs.
+	//
+	// example:
+	//
+	// get-current-time
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+}
+
+func (s ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools) GoString() string {
+	return s.String()
+}
+
+func (s *ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools) GetExpectedDigest() *string {
+	return s.ExpectedDigest
+}
+
+func (s *ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools) GetName() *string {
+	return s.Name
+}
+
+func (s *ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools) SetExpectedDigest(v string) *ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools {
+	s.ExpectedDigest = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools) SetName(v string) *ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools {
+	s.Name = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools) Validate() error {
+	return dara.Validate(s)
+}
+
 type ListMcpsResponseBodyItemsAuth struct {
-	// The caller API key authentication configuration for the code deployment MCP.
+	// The API Key authentication configuration for callers of code-deployed MCP.
 	CodePackage *ListMcpsResponseBodyItemsAuthCodePackage `json:"codePackage,omitempty" xml:"codePackage,omitempty" type:"Struct"`
-	// The authentication configuration for the direct proxy.
+	// The direct proxy authentication configuration.
 	DirectProxy *ListMcpsResponseBodyItemsAuthDirectProxy `json:"directProxy,omitempty" xml:"directProxy,omitempty" type:"Struct"`
 	// Specifies whether the configuration is enabled.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The list of authentication configurations for HTTP_TO_MCP.
+	// The list of HTTP_TO_MCP authentication configurations.
 	HttpToMcp []*ListMcpsResponseBodyItemsAuthHttpToMcp `json:"httpToMcp,omitempty" xml:"httpToMcp,omitempty" type:"Repeated"`
 }
 
@@ -631,13 +924,13 @@ func (s *ListMcpsResponseBodyItemsAuth) Validate() error {
 }
 
 type ListMcpsResponseBodyItemsAuthCodePackage struct {
-	// The API key used to verify the MCP caller.
+	// The API Key used to verify MCP callers.
 	//
 	// example:
 	//
 	// example-api-key
 	ApiKey *string `json:"apiKey,omitempty" xml:"apiKey,omitempty"`
-	// The name of the request header that carries the API key.
+	// The name of the request header that carries the API Key.
 	//
 	// example:
 	//
@@ -727,7 +1020,7 @@ type ListMcpsResponseBodyItemsAuthHttpToMcp struct {
 	//
 	// example-credential
 	Credential *string `json:"credential,omitempty" xml:"credential,omitempty"`
-	// The authentication scheme ID.
+	// The ID of the authentication scheme.
 	//
 	// example:
 	//
@@ -813,13 +1106,9 @@ func (s *ListMcpsResponseBodyItemsAuthHttpToMcp) Validate() error {
 type ListMcpsResponseBodyItemsDeploymentConfig struct {
 	// The MCP entry access control.
 	AccessControl *ListMcpsResponseBodyItemsDeploymentConfigAccessControl `json:"accessControl,omitempty" xml:"accessControl,omitempty" type:"Struct"`
-	// The Agent identity configuration.
+	// The Agent Identity configuration.
 	AgentIdentityConfiguration *ListMcpsResponseBodyItemsDeploymentConfigAgentIdentityConfiguration `json:"agentIdentityConfiguration,omitempty" xml:"agentIdentityConfiguration,omitempty" type:"Struct"`
-	// The artifact type. Valid values:
-	//
-	// - Code: ZIP code package.
-	//
-	// - Container: Custom container.
+	// The artifact type. Code indicates a ZIP code package, and Container indicates a custom container.
 	//
 	// example:
 	//
@@ -1053,7 +1342,7 @@ func (s *ListMcpsResponseBodyItemsDeploymentConfig) Validate() error {
 }
 
 type ListMcpsResponseBodyItemsDeploymentConfigAccessControl struct {
-	// The ID of the access credential. This parameter references an AgentCore credential when the mode is set to CREDENTIAL.
+	// The reference to the AgentCore credential when the mode is CREDENTIAL.
 	//
 	// example:
 	//
@@ -1061,7 +1350,7 @@ type ListMcpsResponseBodyItemsDeploymentConfigAccessControl struct {
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
 	// Specifies whether entry access control is enabled.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The access control mode. A value of ANONYMOUS indicates anonymous access. A value of CREDENTIAL indicates that AgentCore access credentials are used.
+	// The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates that AgentCore access credentials are used.
 	//
 	// example:
 	//
@@ -1109,7 +1398,7 @@ func (s *ListMcpsResponseBodyItemsDeploymentConfigAccessControl) Validate() erro
 }
 
 type ListMcpsResponseBodyItemsDeploymentConfigAgentIdentityConfiguration struct {
-	// Indicates whether authorization is enabled.
+	// Specifies whether authorization is enabled.
 	AuthorizationEnabled *bool `json:"authorizationEnabled,omitempty" xml:"authorizationEnabled,omitempty"`
 	// The credential provider ARN.
 	//
@@ -1123,7 +1412,7 @@ type ListMcpsResponseBodyItemsDeploymentConfigAgentIdentityConfiguration struct 
 	//
 	// oauth2
 	CredentialProviderType *string `json:"credentialProviderType,omitempty" xml:"credentialProviderType,omitempty"`
-	// Specifies whether Agent identity is enabled.
+	// Specifies whether Agent Identity is enabled.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 
@@ -1176,7 +1465,7 @@ func (s *ListMcpsResponseBodyItemsDeploymentConfigAgentIdentityConfiguration) Va
 }
 
 type ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration struct {
-	// The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after the presigned upload is completed.
+	// The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after a presigned upload is completed.
 	//
 	// example:
 	//
@@ -1254,13 +1543,15 @@ type ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration struct {
 	//
 	// ACR
 	ImageRegistryType *string `json:"imageRegistryType,omitempty" xml:"imageRegistryType,omitempty"`
-	// Custom containers must currently expose the standard MCP themselves. Valid value: SELF_HOSTED.
+	// The MCP runtime mode. Custom containers currently need to expose the standard MCP themselves. The value is SELF_HOSTED.
 	//
 	// example:
 	//
 	// SELF_HOSTED
 	McpRuntimeMode *string `json:"mcpRuntimeMode,omitempty" xml:"mcpRuntimeMode,omitempty"`
-	// Currently fixed to CONTAINER_IMAGE.
+	// The custom image registry configuration. This configuration takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and private network pull settings.
+	RegistryConfig *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig `json:"registryConfig,omitempty" xml:"registryConfig,omitempty" type:"Struct"`
+	// The container source type. Currently fixed to CONTAINER_IMAGE.
 	//
 	// example:
 	//
@@ -1300,6 +1591,10 @@ func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration) GetMcp
 	return s.McpRuntimeMode
 }
 
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration) GetRegistryConfig() *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig {
+	return s.RegistryConfig
+}
+
 func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration) GetSourceType() *string {
 	return s.SourceType
 }
@@ -1334,17 +1629,240 @@ func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration) SetMcp
 	return s
 }
 
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration) SetRegistryConfig(v *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig) *ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration {
+	s.RegistryConfig = v
+	return s
+}
+
 func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration) SetSourceType(v string) *ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration {
 	s.SourceType = &v
 	return s
 }
 
 func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration) Validate() error {
+	if s.RegistryConfig != nil {
+		if err := s.RegistryConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig struct {
+	// The image registry authentication configuration. Specify this field when the image registry requires username and password authentication.
+	AuthConfig *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig `json:"authConfig,omitempty" xml:"authConfig,omitempty" type:"Struct"`
+	// The TLS certificate verification configuration for the image registry.
+	CertConfig *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig `json:"certConfig,omitempty" xml:"certConfig,omitempty" type:"Struct"`
+	// The network configuration for pulling images. Specify this field only when the image registry is accessible only within a VPC. Function Compute (FC) pulls images through this network.
+	NetworkConfig *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig `json:"networkConfig,omitempty" xml:"networkConfig,omitempty" type:"Struct"`
+}
+
+func (s ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig) GoString() string {
+	return s.String()
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig) GetAuthConfig() *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig {
+	return s.AuthConfig
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig) GetCertConfig() *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig {
+	return s.CertConfig
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig) GetNetworkConfig() *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig {
+	return s.NetworkConfig
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig) SetAuthConfig(v *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig {
+	s.AuthConfig = v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig) SetCertConfig(v *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig) *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig {
+	s.CertConfig = v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig) SetNetworkConfig(v *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig {
+	s.NetworkConfig = v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig) Validate() error {
+	if s.AuthConfig != nil {
+		if err := s.AuthConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.CertConfig != nil {
+		if err := s.CertConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.NetworkConfig != nil {
+		if err := s.NetworkConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig struct {
+	// The image registry password. The password is encrypted and stored on the server, and is not returned during queries. Omit this field during updates to retain the existing password.
+	//
+	// example:
+	//
+	// example-password
+	Password *string `json:"password,omitempty" xml:"password,omitempty"`
+	// The image registry username.
+	//
+	// example:
+	//
+	// puller
+	UserName *string `json:"userName,omitempty" xml:"userName,omitempty"`
+}
+
+func (s ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) GoString() string {
+	return s.String()
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) GetPassword() *string {
+	return s.Password
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) GetUserName() *string {
+	return s.UserName
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) SetPassword(v string) *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig {
+	s.Password = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) SetUserName(v string) *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig {
+	s.UserName = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig struct {
+	// Specifies whether to skip the verification of the image registry TLS certificate. A value of true indicates that the verification is skipped. Default value: false.
+	//
+	// example:
+	//
+	// false
+	Insecure *bool `json:"insecure,omitempty" xml:"insecure,omitempty"`
+	// The Base64-encoded root CA certificate of the image registry, used to verify self-signed certificates.
+	//
+	// example:
+	//
+	// LS0tLS1CRUdJTi...
+	RootCaCertBase64 *string `json:"rootCaCertBase64,omitempty" xml:"rootCaCertBase64,omitempty"`
+}
+
+func (s ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig) GoString() string {
+	return s.String()
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig) GetInsecure() *bool {
+	return s.Insecure
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig) GetRootCaCertBase64() *string {
+	return s.RootCaCertBase64
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig) SetInsecure(v bool) *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig {
+	s.Insecure = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig) SetRootCaCertBase64(v string) *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig {
+	s.RootCaCertBase64 = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig struct {
+	// The ID of the security group used to pull images.
+	//
+	// example:
+	//
+	// sg-example
+	SecurityGroupId *string `json:"securityGroupId,omitempty" xml:"securityGroupId,omitempty"`
+	// The ID of the vSwitch used to pull images.
+	//
+	// example:
+	//
+	// vsw-example
+	VSwitchId *string `json:"vSwitchId,omitempty" xml:"vSwitchId,omitempty"`
+	// The ID of the VPC where the image repository resides.
+	//
+	// example:
+	//
+	// vpc-example
+	VpcId *string `json:"vpcId,omitempty" xml:"vpcId,omitempty"`
+}
+
+func (s ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) GoString() string {
+	return s.String()
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) GetSecurityGroupId() *string {
+	return s.SecurityGroupId
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) GetVSwitchId() *string {
+	return s.VSwitchId
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) GetVpcId() *string {
+	return s.VpcId
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) SetSecurityGroupId(v string) *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig {
+	s.SecurityGroupId = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) SetVSwitchId(v string) *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig {
+	s.VSwitchId = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) SetVpcId(v string) *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig {
+	s.VpcId = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig) Validate() error {
 	return dara.Validate(s)
 }
 
 type ListMcpsResponseBodyItemsDeploymentConfigHookConfiguration struct {
-	// The ordered list of hooks. The PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks are executed in the order of the array.
+	// The ordered hook list. Executes PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the array order.
 	Hooks []*ListMcpsResponseBodyItemsDeploymentConfigHookConfigurationHooks `json:"hooks,omitempty" xml:"hooks,omitempty" type:"Repeated"`
 }
 
@@ -1379,13 +1897,13 @@ func (s *ListMcpsResponseBodyItemsDeploymentConfigHookConfiguration) Validate() 
 }
 
 type ListMcpsResponseBodyItemsDeploymentConfigHookConfigurationHooks struct {
-	// The API version of the hook.
+	// The hook API version.
 	//
 	// example:
 	//
 	// 1.0
 	ApiVersion *string `json:"apiVersion,omitempty" xml:"apiVersion,omitempty"`
-	// The description of the hook.
+	// The hook description.
 	//
 	// example:
 	//
@@ -1399,15 +1917,15 @@ type ListMcpsResponseBodyItemsDeploymentConfigHookConfigurationHooks struct {
 	//
 	// PRE_CALL_TOOL
 	Event *string `json:"event,omitempty" xml:"event,omitempty"`
-	// The request headers of the hook.
+	// The hook request headers.
 	Headers map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
-	// The timeout period of the hook, in milliseconds.
+	// The hook timeout. The unit is milliseconds.
 	//
 	// example:
 	//
 	// 3000
 	Timeout *int32 `json:"timeout,omitempty" xml:"timeout,omitempty"`
-	// The callback URL of the hook.
+	// The hook callback URL.
 	//
 	// example:
 	//
@@ -1491,7 +2009,7 @@ func (s *ListMcpsResponseBodyItemsDeploymentConfigHookConfigurationHooks) Valida
 }
 
 type ListMcpsResponseBodyItemsDeploymentConfigLogConfiguration struct {
-	// Specifies whether instance metrics are collected.
+	// Specifies whether to collect instance metrics.
 	EnableInstanceMetrics *bool `json:"enableInstanceMetrics,omitempty" xml:"enableInstanceMetrics,omitempty"`
 	// Specifies whether to collect request metrics.
 	EnableRequestMetrics *bool `json:"enableRequestMetrics,omitempty" xml:"enableRequestMetrics,omitempty"`
@@ -1579,25 +2097,25 @@ type ListMcpsResponseBodyItemsDeploymentConfigMcpConfiguration struct {
 	//
 	// /mcp
 	EndpointPath *string `json:"endpointPath,omitempty" xml:"endpointPath,omitempty"`
-	// Currently fixed to 1.
+	// Currently fixed at 1.
 	//
 	// example:
 	//
 	// 1
 	SessionConcurrencyPerInstance *int32 `json:"sessionConcurrencyPerInstance,omitempty" xml:"sessionConcurrencyPerInstance,omitempty"`
-	// The session idle timeout period in seconds. Default value: 1800.
+	// The session idle timeout period, in seconds. Default value: 1800.
 	//
 	// example:
 	//
 	// 1800
 	SessionIdleTimeoutSeconds *int32 `json:"sessionIdleTimeoutSeconds,omitempty" xml:"sessionIdleTimeoutSeconds,omitempty"`
-	// The maximum session lifetime in seconds. Default value: 21600.
+	// The maximum session lifetime, in seconds. Default value: 21600.
 	//
 	// example:
 	//
 	// 21600
 	SessionMaxLifetimeSeconds *int32 `json:"sessionMaxLifetimeSeconds,omitempty" xml:"sessionMaxLifetimeSeconds,omitempty"`
-	// Applicable only to StreamableHTTP. Default value for creation: STATEFUL. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP themselves.
+	// Applicable only to StreamableHTTP. Default value for creation: STATEFUL. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP.
 	//
 	// example:
 	//
@@ -1663,15 +2181,15 @@ func (s *ListMcpsResponseBodyItemsDeploymentConfigMcpConfiguration) Validate() e
 }
 
 type ListMcpsResponseBodyItemsDeploymentConfigNasConfiguration struct {
-	// The runtime user group ID.
+	// The user group ID.
 	//
 	// example:
 	//
 	// 1000
 	GroupId *int32 `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The list of NAS mount points.
+	// The list of NAS mount targets.
 	MountPoints []*ListMcpsResponseBodyItemsDeploymentConfigNasConfigurationMountPoints `json:"mountPoints,omitempty" xml:"mountPoints,omitempty" type:"Repeated"`
-	// The runtime user ID.
+	// The user ID.
 	//
 	// example:
 	//
@@ -1728,7 +2246,7 @@ func (s *ListMcpsResponseBodyItemsDeploymentConfigNasConfiguration) Validate() e
 }
 
 type ListMcpsResponseBodyItemsDeploymentConfigNasConfigurationMountPoints struct {
-	// Specifies whether TLS is enabled.
+	// Specifies whether to enable TLS.
 	EnableTls *bool `json:"enableTls,omitempty" xml:"enableTls,omitempty"`
 	// The local mount directory.
 	//
@@ -1736,7 +2254,7 @@ type ListMcpsResponseBodyItemsDeploymentConfigNasConfigurationMountPoints struct
 	//
 	// /mnt/data
 	MountDir *string `json:"mountDir,omitempty" xml:"mountDir,omitempty"`
-	// The NAS service address.
+	// The NAS server address.
 	//
 	// example:
 	//
@@ -1790,7 +2308,7 @@ type ListMcpsResponseBodyItemsDeploymentConfigNetworkConfiguration struct {
 	//
 	// PUBLIC
 	NetworkMode *string `json:"networkMode,omitempty" xml:"networkMode,omitempty"`
-	// The security group ID.
+	// The ID of the security group.
 	//
 	// example:
 	//
@@ -1798,7 +2316,7 @@ type ListMcpsResponseBodyItemsDeploymentConfigNetworkConfiguration struct {
 	SecurityGroupId *string `json:"securityGroupId,omitempty" xml:"securityGroupId,omitempty"`
 	// The list of vSwitch IDs.
 	VSwitchIds []*string `json:"vSwitchIds,omitempty" xml:"vSwitchIds,omitempty" type:"Repeated"`
-	// The VPC ID.
+	// The ID of the VPC.
 	//
 	// example:
 	//
@@ -1855,7 +2373,7 @@ func (s *ListMcpsResponseBodyItemsDeploymentConfigNetworkConfiguration) Validate
 }
 
 type ListMcpsResponseBodyItemsDeploymentConfigOssMountConfiguration struct {
-	// The list of OSS mount points.
+	// The OSS mount points list.
 	MountPoints []*ListMcpsResponseBodyItemsDeploymentConfigOssMountConfigurationMountPoints `json:"mountPoints,omitempty" xml:"mountPoints,omitempty" type:"Repeated"`
 }
 
@@ -1890,19 +2408,19 @@ func (s *ListMcpsResponseBodyItemsDeploymentConfigOssMountConfiguration) Validat
 }
 
 type ListMcpsResponseBodyItemsDeploymentConfigOssMountConfigurationMountPoints struct {
-	// The name of the OSS bucket.
+	// The OSS bucket name.
 	//
 	// example:
 	//
 	// example-bucket
 	BucketName *string `json:"bucketName,omitempty" xml:"bucketName,omitempty"`
-	// The path of the OSS bucket.
+	// The OSS bucket path.
 	//
 	// example:
 	//
 	// /data
 	BucketPath *string `json:"bucketPath,omitempty" xml:"bucketPath,omitempty"`
-	// The OSS service endpoint.
+	// The OSS service access endpoint.
 	//
 	// example:
 	//
@@ -1978,13 +2496,13 @@ func (s *ListMcpsResponseBodyItemsDeploymentConfigOssMountConfigurationMountPoin
 type ListMcpsResponseBodyItemsDeploymentConfigParameterTransformConfiguration struct {
 	// Specifies whether parameter transformation and result enhancement are enabled.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The reference to the reserved parameter transformation and result enhancement rule set.
+	// The reserved reference for the parameter transformation and result enhancement rule set.
 	//
 	// example:
 	//
 	// rules-1
 	RuleSetId *string `json:"ruleSetId,omitempty" xml:"ruleSetId,omitempty"`
-	// The version of the transformation rule.
+	// The transformation rule version.
 	//
 	// example:
 	//
@@ -2058,13 +2576,13 @@ func (s *ListMcpsResponseBodyItemsDeploymentConfigProxyConfiguration) Validate()
 }
 
 type ListMcpsResponseBodyItemsDeploymentConfigRuntimeConfiguration struct {
-	// The CPU size in cores. Default value: 0.25.
+	// The CPU size, in cores. Default value: 0.25.
 	//
 	// example:
 	//
 	// 0.25
 	Cpu *float64 `json:"cpu,omitempty" xml:"cpu,omitempty"`
-	// The ephemeral disk size in MB. Valid values: 512 and 10240.
+	// The size of the ephemeral disk, in MB. Valid values: 512 and 10240.
 	//
 	// example:
 	//
@@ -2084,7 +2602,7 @@ type ListMcpsResponseBodyItemsDeploymentConfigRuntimeConfiguration struct {
 	//
 	// 200
 	InstanceConcurrency *int32 `json:"instanceConcurrency,omitempty" xml:"instanceConcurrency,omitempty"`
-	// The memory size in MB. Default value: 512.
+	// The memory size, in MB. Default value: 512.
 	//
 	// example:
 	//
@@ -2096,7 +2614,7 @@ type ListMcpsResponseBodyItemsDeploymentConfigRuntimeConfiguration struct {
 	//
 	// 9000
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
-	// The function timeout period in seconds. Default value: 300.
+	// The timeout period, in seconds. Default value: 300.
 	//
 	// example:
 	//
@@ -2219,33 +2737,33 @@ func (s *ListMcpsResponseBodyItemsMarketSource) Validate() error {
 }
 
 type ListMcpsResponseBodyItemsOperation struct {
-	// The desensitized error of the current publish operation. Gateway or formal link failures after the origin server passes the probe are represented by this field.
+	// The desensitized error of the current publish operation. This field indicates gateway or production link failures that occur after the origin server validation passes.
 	Error *ListMcpsResponseBodyItemsOperationError `json:"error,omitempty" xml:"error,omitempty" type:"Struct"`
-	// The identifier of the current or most recent publish operation.
+	// The identifier of the current or most recent release operation.
 	//
 	// example:
 	//
 	// 3541f1af-87cc-45d1-a28e-94ec5633b931
 	OperationId *string `json:"operationId,omitempty" xml:"operationId,omitempty"`
-	// The publish stage. Valid values: compute deployment, origin probe, summary save, gateway publish, entry credential synchronization, formal link verification, and deployment submission. Legacy tasks retain their original stage semantics.
+	// Compute deployment, origin verification, summary saving, gateway release, ingress credential synchronization, formal link verification, or deployment submission. Old tasks retain their original stage semantics.
 	//
 	// example:
 	//
 	// VALIDATE_ORIGIN
 	Stage *string `json:"stage,omitempty" xml:"stage,omitempty"`
-	// The operation status. Valid values: PENDING, RUNNING, SUCCEEDED, and FAILED.
+	// PENDING, RUNNING, SUCCEEDED, or FAILED.
 	//
 	// example:
 	//
 	// RUNNING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The operation type. Valid value: PUBLISH.
+	// Currently PUBLISH.
 	//
 	// example:
 	//
 	// PUBLISH
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The time when the operation was updated, in ISO 8601 UTC format.
+	// The time in ISO 8601 UTC format.
 	//
 	// example:
 	//
@@ -2325,27 +2843,27 @@ func (s *ListMcpsResponseBodyItemsOperation) Validate() error {
 }
 
 type ListMcpsResponseBodyItemsOperationError struct {
-	// The diagnostic error code. Only bounded diagnostic codes are returned. The original error body from the origin server is not returned.
+	// Returns only bounded diagnostic codes and does not return the original error body from the origin.
 	//
 	// example:
 	//
 	// PROBE_TIMEOUT
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The necessary diagnostics after trimming and desensitization. Credentials and original responses are not included.
+	// The necessary diagnostics that are trimmed and desensitized, excluding credentials or original responses.
 	//
 	// example:
 	//
 	// The probe deadline was exceeded.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// Specifies whether the operation is suitable for retry based on a restricted policy. This field does not trigger automatic retries.
+	// Indicates whether it is suitable to retry according to a restricted policy. It does not trigger automatic retries.
 	Retryable *bool `json:"retryable,omitempty" xml:"retryable,omitempty"`
-	// The error source. Valid values: MAGIC, ROUTER, NETWORK, ORIGIN, and UNKNOWN. The value is determined only based on actual evidence.
+	// MAGIC, ROUTER, NETWORK, ORIGIN, or UNKNOWN. It is determined only based on actual evidence.
 	//
 	// example:
 	//
 	// UNKNOWN
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The detection or publish stage where the error occurred.
+	// The detection or release stage where the error occurred.
 	//
 	// example:
 	//
@@ -2411,7 +2929,7 @@ func (s *ListMcpsResponseBodyItemsOperationError) Validate() error {
 }
 
 type ListMcpsResponseBodyItemsOriginProbe struct {
-	// Returned only for CODE_PACKAGE. This field is cleared when a new task starts and is empty if no verification has been performed or if the old task did not perform verification. If a subsequent release fails, the current summary is retained, which does not indicate real-time health or the active version status.
+	// Returned only for CODE_PACKAGE. It is cleared when a new task starts and is empty if no verification has been performed or if the old task did not perform verification. If a subsequent release fails, this summary is retained, which does not indicate real-time health or the active version status.
 	LastResult *ListMcpsResponseBodyItemsOriginProbeLastResult `json:"lastResult,omitempty" xml:"lastResult,omitempty" type:"Struct"`
 }
 
@@ -2442,27 +2960,23 @@ func (s *ListMcpsResponseBodyItemsOriginProbe) Validate() error {
 }
 
 type ListMcpsResponseBodyItemsOriginProbeLastResult struct {
-	// The actual configuration confirmed by evidence in this probe. This field is empty if no confirmed information is available and is not inferred from the expected configuration.
+	// The actual configuration confirmed by evidence in this verification. It is empty when no confirmed information is available and is not inferred from the expected configuration.
 	ActualConfiguration *ListMcpsResponseBodyItemsOriginProbeLastResultActualConfiguration `json:"actualConfiguration,omitempty" xml:"actualConfiguration,omitempty" type:"Struct"`
-	// The probe error. This field is empty if the probe is successful. It only stores desensitized diagnostics required for this probe.
+	// Empty upon success. It only saves the desensitized diagnostics required for this verification.
 	Error *ListMcpsResponseBodyItemsOriginProbeLastResultError `json:"error,omitempty" xml:"error,omitempty" type:"Struct"`
-	// The time when the origin server was probed, in ISO 8601 UTC format.
+	// The time of this origin verification in ISO 8601 UTC format.
 	//
 	// example:
 	//
 	// 2026-11-19T08:30:00Z
 	ProbedAt *string `json:"probedAt,omitempty" xml:"probedAt,omitempty"`
-	// The probe stage. Valid values: CONNECT, DISCOVER, INITIALIZE, SESSION_CHECK, CLEANUP, and COMPLETE.
+	// CONNECT, DISCOVER, INITIALIZE, SESSION_CHECK, CLEANUP, or COMPLETE.
 	//
 	// example:
 	//
 	// COMPLETE
 	Stage *string `json:"stage,omitempty" xml:"stage,omitempty"`
-	// The probe result. Valid values:
-	//
-	// - SUCCESS: The protocol and applicable session checks passed. Undeclared capabilities do not affect the result.
-	//
-	// - FAILED: The checks failed.
+	// SUCCESS or FAILED. It is SUCCESS if the protocol and applicable session checks pass. Not declaring any capabilities does not affect the pass status.
 	//
 	// example:
 	//
@@ -2538,25 +3052,25 @@ func (s *ListMcpsResponseBodyItemsOriginProbeLastResult) Validate() error {
 }
 
 type ListMcpsResponseBodyItemsOriginProbeLastResultActualConfiguration struct {
-	// The verified backend MCP protocol policy. Valid values: legacy and modern. This field is empty if the policy is not confirmed.
+	// The verified legacy or modern policy. It is empty when not confirmed.
 	//
 	// example:
 	//
 	// modern
 	BackendMcpProtocol *string `json:"backendMcpProtocol,omitempty" xml:"backendMcpProtocol,omitempty"`
-	// The verified MCP transport. Valid values: SSE and StreamableHTTP. This field is empty if the transport is not confirmed.
+	// The verified SSE or StreamableHTTP. It is empty when not confirmed.
 	//
 	// example:
 	//
 	// StreamableHTTP
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// The actual negotiated or selected and verified date version of the MCP protocol. This field is empty if the version is not confirmed.
+	// The actual negotiated or selected and verified date version. It is empty when not confirmed.
 	//
 	// example:
 	//
 	// 2025-03-26
 	ProtocolVersion *string `json:"protocolVersion,omitempty" xml:"protocolVersion,omitempty"`
-	// The actual session mode. Valid values: STATEFUL, STATELESS, and NOT_APPLICABLE. This field is empty if the mode is not confirmed.
+	// STATEFUL, STATELESS, or NOT_APPLICABLE. It is empty when not confirmed.
 	//
 	// example:
 	//
@@ -2613,27 +3127,27 @@ func (s *ListMcpsResponseBodyItemsOriginProbeLastResultActualConfiguration) Vali
 }
 
 type ListMcpsResponseBodyItemsOriginProbeLastResultError struct {
-	// The diagnostic error code. Only bounded diagnostic codes are returned. The original error body from the origin server is not returned.
+	// Returns only bounded diagnostic codes and does not return the original error body from the origin.
 	//
 	// example:
 	//
 	// PROBE_TIMEOUT
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The necessary diagnostics after trimming and desensitization. Credentials and original responses are not included.
+	// The necessary diagnostics that are trimmed and desensitized, excluding credentials or original responses.
 	//
 	// example:
 	//
 	// The probe deadline was exceeded.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// Specifies whether the operation is suitable for retry based on a restricted policy. This field does not trigger automatic retries.
+	// Indicates whether it is suitable to retry according to a restricted policy. It does not trigger automatic retries.
 	Retryable *bool `json:"retryable,omitempty" xml:"retryable,omitempty"`
-	// The error source. Valid values: MAGIC, ROUTER, NETWORK, ORIGIN, and UNKNOWN. The value is determined only based on actual evidence.
+	// MAGIC, ROUTER, NETWORK, ORIGIN, or UNKNOWN. It is determined only based on actual evidence.
 	//
 	// example:
 	//
 	// UNKNOWN
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The detection or publish stage where the error occurred.
+	// The detection or release stage where the error occurred.
 	//
 	// example:
 	//
@@ -2695,5 +3209,135 @@ func (s *ListMcpsResponseBodyItemsOriginProbeLastResultError) SetStage(v string)
 }
 
 func (s *ListMcpsResponseBodyItemsOriginProbeLastResultError) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListMcpsResponseBodyItemsVirtualConfig struct {
+	// The source MCPs selected for the virtual MCP. This field is required for virtual MCPs. Specify 1 to 10 different source MCPs.
+	Sources []*ListMcpsResponseBodyItemsVirtualConfigSources `json:"sources,omitempty" xml:"sources,omitempty" type:"Repeated"`
+}
+
+func (s ListMcpsResponseBodyItemsVirtualConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMcpsResponseBodyItemsVirtualConfig) GoString() string {
+	return s.String()
+}
+
+func (s *ListMcpsResponseBodyItemsVirtualConfig) GetSources() []*ListMcpsResponseBodyItemsVirtualConfigSources {
+	return s.Sources
+}
+
+func (s *ListMcpsResponseBodyItemsVirtualConfig) SetSources(v []*ListMcpsResponseBodyItemsVirtualConfigSources) *ListMcpsResponseBodyItemsVirtualConfig {
+	s.Sources = v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsVirtualConfig) Validate() error {
+	if s.Sources != nil {
+		for _, item := range s.Sources {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type ListMcpsResponseBodyItemsVirtualConfigSources struct {
+	// The source MCP ID in the current workspace. This field is required for virtual MCPs.
+	//
+	// example:
+	//
+	// mcp-server-source-1
+	McpServerId *string `json:"mcpServerId,omitempty" xml:"mcpServerId,omitempty"`
+	// The manually selected tools. This field is required for virtual MCPs. Specify at least one tool per source and up to 100 tools across all sources.
+	Tools []*ListMcpsResponseBodyItemsVirtualConfigSourcesTools `json:"tools,omitempty" xml:"tools,omitempty" type:"Repeated"`
+}
+
+func (s ListMcpsResponseBodyItemsVirtualConfigSources) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMcpsResponseBodyItemsVirtualConfigSources) GoString() string {
+	return s.String()
+}
+
+func (s *ListMcpsResponseBodyItemsVirtualConfigSources) GetMcpServerId() *string {
+	return s.McpServerId
+}
+
+func (s *ListMcpsResponseBodyItemsVirtualConfigSources) GetTools() []*ListMcpsResponseBodyItemsVirtualConfigSourcesTools {
+	return s.Tools
+}
+
+func (s *ListMcpsResponseBodyItemsVirtualConfigSources) SetMcpServerId(v string) *ListMcpsResponseBodyItemsVirtualConfigSources {
+	s.McpServerId = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsVirtualConfigSources) SetTools(v []*ListMcpsResponseBodyItemsVirtualConfigSourcesTools) *ListMcpsResponseBodyItemsVirtualConfigSources {
+	s.Tools = v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsVirtualConfigSources) Validate() error {
+	if s.Tools != nil {
+		for _, item := range s.Tools {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type ListMcpsResponseBodyItemsVirtualConfigSourcesTools struct {
+	// The definition digest obtained from the ListMcpTools operation or validation results of the source MCP. This field is required for virtual MCPs. The client must pass this value back as is without calculating it. It is used only to manually update the validation baseline and does not freeze the runtime schema.
+	//
+	// example:
+	//
+	// e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+	ExpectedDigest *string `json:"expectedDigest,omitempty" xml:"expectedDigest,omitempty"`
+	// The name of the source tool. This field is required for virtual MCPs.
+	//
+	// example:
+	//
+	// get-current-time
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+}
+
+func (s ListMcpsResponseBodyItemsVirtualConfigSourcesTools) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMcpsResponseBodyItemsVirtualConfigSourcesTools) GoString() string {
+	return s.String()
+}
+
+func (s *ListMcpsResponseBodyItemsVirtualConfigSourcesTools) GetExpectedDigest() *string {
+	return s.ExpectedDigest
+}
+
+func (s *ListMcpsResponseBodyItemsVirtualConfigSourcesTools) GetName() *string {
+	return s.Name
+}
+
+func (s *ListMcpsResponseBodyItemsVirtualConfigSourcesTools) SetExpectedDigest(v string) *ListMcpsResponseBodyItemsVirtualConfigSourcesTools {
+	s.ExpectedDigest = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsVirtualConfigSourcesTools) SetName(v string) *ListMcpsResponseBodyItemsVirtualConfigSourcesTools {
+	s.Name = &v
+	return s
+}
+
+func (s *ListMcpsResponseBodyItemsVirtualConfigSourcesTools) Validate() error {
 	return dara.Validate(s)
 }

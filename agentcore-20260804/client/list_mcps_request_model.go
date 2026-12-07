@@ -11,6 +11,8 @@ type iListMcpsRequest interface {
 	GoString() string
 	SetCustomTag(v string) *ListMcpsRequest
 	GetCustomTag() *string
+	SetIncludeVirtualConfig(v bool) *ListMcpsRequest
+	GetIncludeVirtualConfig() *bool
 	SetMaxResults(v int32) *ListMcpsRequest
 	GetMaxResults() *int32
 	SetName(v string) *ListMcpsRequest
@@ -21,17 +23,25 @@ type iListMcpsRequest interface {
 	GetOfficialTag() *string
 	SetSearchType(v string) *ListMcpsRequest
 	GetSearchType() *string
+	SetType(v string) *ListMcpsRequest
+	GetType() *string
 	SetUsageActive(v bool) *ListMcpsRequest
 	GetUsageActive() *bool
 }
 
 type ListMcpsRequest struct {
-	// The custom tags used to filter results. An exact match is required.
+	// Filters the results by custom tag. The value must exactly match the tag.
 	//
 	// example:
 	//
 	// Knowledge base
 	CustomTag *string `json:"customTag,omitempty" xml:"customTag,omitempty"`
+	// Specifies whether to return the full configuration of the virtual MCP. Default value: false. If this parameter is set to false, only the revision number, status, source, and number of tools are returned. To obtain the full configuration, call GetMcp or explicitly set this parameter to true.
+	//
+	// example:
+	//
+	// false
+	IncludeVirtualConfig *bool `json:"includeVirtualConfig,omitempty" xml:"includeVirtualConfig,omitempty"`
 	// The maximum number of entries to return per page.
 	//
 	// example:
@@ -50,7 +60,7 @@ type ListMcpsRequest struct {
 	//
 	// next-page-token
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The official usage tags used to filter results.
+	// Filters the results by official usage tag.
 	//
 	// example:
 	//
@@ -62,7 +72,13 @@ type ListMcpsRequest struct {
 	//
 	// blur
 	SearchType *string `json:"searchType,omitempty" xml:"searchType,omitempty"`
-	// Specifies whether the service is still subject to official template usage constraints.
+	// Filters the results by MCP type. If this parameter is not specified, all types are returned.
+	//
+	// example:
+	//
+	// VIRTUAL
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	// Specifies whether the service is still subject to the official template usage constraints.
 	UsageActive *bool `json:"usageActive,omitempty" xml:"usageActive,omitempty"`
 }
 
@@ -76,6 +92,10 @@ func (s ListMcpsRequest) GoString() string {
 
 func (s *ListMcpsRequest) GetCustomTag() *string {
 	return s.CustomTag
+}
+
+func (s *ListMcpsRequest) GetIncludeVirtualConfig() *bool {
+	return s.IncludeVirtualConfig
 }
 
 func (s *ListMcpsRequest) GetMaxResults() *int32 {
@@ -98,12 +118,21 @@ func (s *ListMcpsRequest) GetSearchType() *string {
 	return s.SearchType
 }
 
+func (s *ListMcpsRequest) GetType() *string {
+	return s.Type
+}
+
 func (s *ListMcpsRequest) GetUsageActive() *bool {
 	return s.UsageActive
 }
 
 func (s *ListMcpsRequest) SetCustomTag(v string) *ListMcpsRequest {
 	s.CustomTag = &v
+	return s
+}
+
+func (s *ListMcpsRequest) SetIncludeVirtualConfig(v bool) *ListMcpsRequest {
+	s.IncludeVirtualConfig = &v
 	return s
 }
 
@@ -129,6 +158,11 @@ func (s *ListMcpsRequest) SetOfficialTag(v string) *ListMcpsRequest {
 
 func (s *ListMcpsRequest) SetSearchType(v string) *ListMcpsRequest {
 	s.SearchType = &v
+	return s
+}
+
+func (s *ListMcpsRequest) SetType(v string) *ListMcpsRequest {
+	s.Type = &v
 	return s
 }
 

@@ -24,13 +24,13 @@ type iCreateCustomAgentDebugTokenResponseBody interface {
 }
 
 type CreateCustomAgentDebugTokenResponseBody struct {
-	// The business status code. SUCCESS is returned if the call is successful.
+	// The business status code. SUCCESS is returned if the call succeeds.
 	//
 	// example:
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The debug token issued in this request, the token fingerprint, and the corresponding resource and network information.
+	// The debugging token, token fingerprint, and the corresponding resource and network information issued in this request.
 	Data *CreateCustomAgentDebugTokenResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code of the request.
 	//
@@ -38,19 +38,19 @@ type CreateCustomAgentDebugTokenResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The description of the request processing result.
+	// The description of the request result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The unique identifier of the request, which can be used for troubleshooting.
+	// The unique identifier of the request. You can use the ID to troubleshoot issues.
 	//
 	// example:
 	//
 	// F2B17684-703A-4F29-9D14-30C334A85162
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request is successful. A value of true indicates success. A value of false indicates failure.
+	// Indicates whether the request was successful.
 	//
 	// example:
 	//
@@ -142,13 +142,13 @@ type CreateCustomAgentDebugTokenResponseBodyData struct {
 	//
 	// eyJwcm9kdWN0****
 	BootstrapToken *string `json:"bootstrapToken,omitempty" xml:"bootstrapToken,omitempty"`
-	// The network type used for the token, which is the same as the networkType parameter in the request.
+	// The network type used by the token, which is the same as the networkType parameter in the request.
 	//
 	// example:
 	//
 	// INTERNET
 	NetworkType *string `json:"networkType,omitempty" xml:"networkType,omitempty"`
-	// The fingerprint used to identify the issued token, which can be used to troubleshoot issuance records.
+	// The fingerprint used to identify the issued token. You can use the fingerprint to troubleshoot issuance records.
 	//
 	// example:
 	//

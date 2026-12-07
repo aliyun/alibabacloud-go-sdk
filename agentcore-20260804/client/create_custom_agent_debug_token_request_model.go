@@ -14,7 +14,7 @@ type iCreateCustomAgentDebugTokenRequest interface {
 }
 
 type CreateCustomAgentDebugTokenRequest struct {
-	// The network type used for local debugging. INTERNET indicates public network access. INTRANET indicates access over a virtual private cloud (VPC).
+	// The network type used for local debugging. INTERNET indicates public network access, and INTRANET indicates access over a virtual private cloud (VPC).
 	//
 	// This parameter is required.
 	//

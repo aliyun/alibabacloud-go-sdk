@@ -1,0 +1,779 @@
+// This file is auto-generated, don't edit it. Thanks.
+package client
+
+import (
+	"github.com/alibabacloud-go/tea/dara"
+)
+
+type iDeleteKnowledgeBaseResponseBody interface {
+	dara.Model
+	String() string
+	GoString() string
+	SetCode(v string) *DeleteKnowledgeBaseResponseBody
+	GetCode() *string
+	SetData(v *DeleteKnowledgeBaseResponseBodyData) *DeleteKnowledgeBaseResponseBody
+	GetData() *DeleteKnowledgeBaseResponseBodyData
+	SetHttpStatusCode(v int32) *DeleteKnowledgeBaseResponseBody
+	GetHttpStatusCode() *int32
+	SetMessage(v string) *DeleteKnowledgeBaseResponseBody
+	GetMessage() *string
+	SetRequestId(v string) *DeleteKnowledgeBaseResponseBody
+	GetRequestId() *string
+	SetSuccess(v bool) *DeleteKnowledgeBaseResponseBody
+	GetSuccess() *bool
+}
+
+type DeleteKnowledgeBaseResponseBody struct {
+	// The stable result code.
+	//
+	// example:
+	//
+	// SUCCESS
+	Code *string `json:"code,omitempty" xml:"code,omitempty"`
+	// Returns the knowledge base details when a deletion request is accepted. If you repeatedly delete a resource that is in the Deleting or Deleted state, the current state is returned without initiating the cleanup process again. GetKnowledgeBase returns a resource not found error for deleted resources, and ListKnowledgeBases excludes the resource. The backend continues asynchronous cleanup. A successful response does not indicate that the physical data has been completely cleaned up.
+	Data *DeleteKnowledgeBaseResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+	// The actual HTTP status code.
+	//
+	// example:
+	//
+	// 200
+	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
+	// The description of the data masking result.
+	//
+	// example:
+	//
+	// success
+	Message *string `json:"message,omitempty" xml:"message,omitempty"`
+	// The request trace ID.
+	//
+	// example:
+	//
+	// 01A00000-0000-0000-0000-000000000001
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// Indicates whether the request is successful.
+	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
+}
+
+func (s DeleteKnowledgeBaseResponseBody) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DeleteKnowledgeBaseResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteKnowledgeBaseResponseBody) GetCode() *string {
+	return s.Code
+}
+
+func (s *DeleteKnowledgeBaseResponseBody) GetData() *DeleteKnowledgeBaseResponseBodyData {
+	return s.Data
+}
+
+func (s *DeleteKnowledgeBaseResponseBody) GetHttpStatusCode() *int32 {
+	return s.HttpStatusCode
+}
+
+func (s *DeleteKnowledgeBaseResponseBody) GetMessage() *string {
+	return s.Message
+}
+
+func (s *DeleteKnowledgeBaseResponseBody) GetRequestId() *string {
+	return s.RequestId
+}
+
+func (s *DeleteKnowledgeBaseResponseBody) GetSuccess() *bool {
+	return s.Success
+}
+
+func (s *DeleteKnowledgeBaseResponseBody) SetCode(v string) *DeleteKnowledgeBaseResponseBody {
+	s.Code = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBody) SetData(v *DeleteKnowledgeBaseResponseBodyData) *DeleteKnowledgeBaseResponseBody {
+	s.Data = v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBody) SetHttpStatusCode(v int32) *DeleteKnowledgeBaseResponseBody {
+	s.HttpStatusCode = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBody) SetMessage(v string) *DeleteKnowledgeBaseResponseBody {
+	s.Message = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBody) SetRequestId(v string) *DeleteKnowledgeBaseResponseBody {
+	s.RequestId = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBody) SetSuccess(v bool) *DeleteKnowledgeBaseResponseBody {
+	s.Success = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBody) Validate() error {
+	if s.Data != nil {
+		if err := s.Data.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type DeleteKnowledgeBaseResponseBodyData struct {
+	// The valid configuration with parsed default values. It only affects subsequently uploaded or explicitly reprocessed assets.
+	ChunkConfiguration *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration `json:"chunkConfiguration,omitempty" xml:"chunkConfiguration,omitempty" type:"Struct"`
+	// The creation time in ISO 8601 UTC format.
+	//
+	// example:
+	//
+	// 2026-10-27T02:00:00Z
+	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
+	// The description.
+	//
+	// if can be null:
+	// true
+	//
+	// example:
+	//
+	// Product documentation
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The vector dimensions that actually take effect. Default value: 1024. It cannot be modified after creation.
+	//
+	// example:
+	//
+	// 1024
+	EmbeddingDimension *int32 `json:"embeddingDimension,omitempty" xml:"embeddingDimension,omitempty"`
+	// The name of the model that actually takes effect. It cannot be modified after creation. Default value: text-embedding-v4.
+	//
+	// example:
+	//
+	// text-embedding-v4
+	EmbeddingModel *string `json:"embeddingModel,omitempty" xml:"embeddingModel,omitempty"`
+	// The stable knowledge base ID generated by the platform. It is persistently bound to the tenantId and workspaceId. Queries and modifications must verify all three identifiers simultaneously. Access based solely on the ID is not allowed.
+	//
+	// example:
+	//
+	// kb-001
+	KnowledgeBaseId *string `json:"knowledgeBaseId,omitempty" xml:"knowledgeBaseId,omitempty"`
+	// The sanitized error summary returned when a lifecycle operation fails.
+	//
+	// if can be null:
+	// true
+	LastError *DeleteKnowledgeBaseResponseBodyDataLastError `json:"lastError,omitempty" xml:"lastError,omitempty" type:"Struct"`
+	// The metadata schema is determined during creation and cannot be modified afterward. It includes configurations for constants or system variables.
+	MetadataSchema []*DeleteKnowledgeBaseResponseBodyDataMetadataSchema `json:"metadataSchema,omitempty" xml:"metadataSchema,omitempty" type:"Repeated"`
+	// The display name of the knowledge base.
+	//
+	// example:
+	//
+	// product-docs
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The region where the knowledge base resides. This region matches the region of the associated workspace and is maintained by the server.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// The valid search configuration with parsed platform default values. It can be overridden by a single search request.
+	SearchConfiguration *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration `json:"searchConfiguration,omitempty" xml:"searchConfiguration,omitempty" type:"Struct"`
+	// You can use GetKnowledgeBase and ListKnowledgeBases to query the creation progress. Creating indicates that the creation is in progress, Active indicates that the creation is successful, and CreateFailed indicates that the creation failed. A deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion request is accepted, GetKnowledgeBase returns a resource not found error, ListKnowledgeBases no longer displays the resource, and the backend continues the cleanup process. For the cause of a creation failure, see lastError.
+	//
+	// example:
+	//
+	// Deleting
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// The read-only tenant ownership. It is resolved by Magic based on the trusted gateway call identity and bound during creation. It is consistent with the tenant of the workspace to which the resource belongs. Client-specified or modified values are not accepted.
+	//
+	// example:
+	//
+	// 1234567890123456
+	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
+	// The update time in ISO 8601 UTC format.
+	//
+	// example:
+	//
+	// 2026-10-27T02:05:00Z
+	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
+	// The AgentCore workspace to which the resource belongs.
+	//
+	// example:
+	//
+	// ws-001
+	WorkspaceId *string `json:"workspaceId,omitempty" xml:"workspaceId,omitempty"`
+}
+
+func (s DeleteKnowledgeBaseResponseBodyData) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DeleteKnowledgeBaseResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) GetChunkConfiguration() *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration {
+	return s.ChunkConfiguration
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) GetCreatedAt() *string {
+	return s.CreatedAt
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) GetDescription() *string {
+	return s.Description
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) GetEmbeddingDimension() *int32 {
+	return s.EmbeddingDimension
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) GetEmbeddingModel() *string {
+	return s.EmbeddingModel
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) GetKnowledgeBaseId() *string {
+	return s.KnowledgeBaseId
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) GetLastError() *DeleteKnowledgeBaseResponseBodyDataLastError {
+	return s.LastError
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) GetMetadataSchema() []*DeleteKnowledgeBaseResponseBodyDataMetadataSchema {
+	return s.MetadataSchema
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) GetName() *string {
+	return s.Name
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) GetRegionId() *string {
+	return s.RegionId
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) GetSearchConfiguration() *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration {
+	return s.SearchConfiguration
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) GetStatus() *string {
+	return s.Status
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) GetTenantId() *string {
+	return s.TenantId
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) GetUpdatedAt() *string {
+	return s.UpdatedAt
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) GetWorkspaceId() *string {
+	return s.WorkspaceId
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) SetChunkConfiguration(v *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration) *DeleteKnowledgeBaseResponseBodyData {
+	s.ChunkConfiguration = v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) SetCreatedAt(v string) *DeleteKnowledgeBaseResponseBodyData {
+	s.CreatedAt = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) SetDescription(v string) *DeleteKnowledgeBaseResponseBodyData {
+	s.Description = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) SetEmbeddingDimension(v int32) *DeleteKnowledgeBaseResponseBodyData {
+	s.EmbeddingDimension = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) SetEmbeddingModel(v string) *DeleteKnowledgeBaseResponseBodyData {
+	s.EmbeddingModel = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) SetKnowledgeBaseId(v string) *DeleteKnowledgeBaseResponseBodyData {
+	s.KnowledgeBaseId = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) SetLastError(v *DeleteKnowledgeBaseResponseBodyDataLastError) *DeleteKnowledgeBaseResponseBodyData {
+	s.LastError = v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) SetMetadataSchema(v []*DeleteKnowledgeBaseResponseBodyDataMetadataSchema) *DeleteKnowledgeBaseResponseBodyData {
+	s.MetadataSchema = v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) SetName(v string) *DeleteKnowledgeBaseResponseBodyData {
+	s.Name = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) SetRegionId(v string) *DeleteKnowledgeBaseResponseBodyData {
+	s.RegionId = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) SetSearchConfiguration(v *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) *DeleteKnowledgeBaseResponseBodyData {
+	s.SearchConfiguration = v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) SetStatus(v string) *DeleteKnowledgeBaseResponseBodyData {
+	s.Status = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) SetTenantId(v string) *DeleteKnowledgeBaseResponseBodyData {
+	s.TenantId = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) SetUpdatedAt(v string) *DeleteKnowledgeBaseResponseBodyData {
+	s.UpdatedAt = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) SetWorkspaceId(v string) *DeleteKnowledgeBaseResponseBodyData {
+	s.WorkspaceId = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyData) Validate() error {
+	if s.ChunkConfiguration != nil {
+		if err := s.ChunkConfiguration.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.LastError != nil {
+		if err := s.LastError.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.MetadataSchema != nil {
+		for _, item := range s.MetadataSchema {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.SearchConfiguration != nil {
+		if err := s.SearchConfiguration.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type DeleteKnowledgeBaseResponseBodyDataChunkConfiguration struct {
+	// Required when the strategy is BY_HEADING. Valid values: 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. Ignored for other strategies and verified by the backend based on the strategy.
+	//
+	// example:
+	//
+	// 2
+	HeadingLevel *int32 `json:"headingLevel,omitempty" xml:"headingLevel,omitempty"`
+	// 1 to 6,000 characters. It follows the character length metric of EB and is not the number of tokens. If omitted, the server-side default value is used.
+	//
+	// example:
+	//
+	// 512
+	MaxChunkSize *int32 `json:"maxChunkSize,omitempty" xml:"maxChunkSize,omitempty"`
+	// Takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. A valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk length. Ignored for other strategies and verified by the backend based on the strategy.
+	//
+	// example:
+	//
+	// 40
+	OverlapSize *int32 `json:"overlapSize,omitempty" xml:"overlapSize,omitempty"`
+	// The text preprocessing rules before splitting.
+	PreprocessRules *DeleteKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules `json:"preprocessRules,omitempty" xml:"preprocessRules,omitempty" type:"Struct"`
+	// Required and non-empty when the strategy is BY_SEPARATOR. It matches the entire literal string without using regular expressions. Ignored for other strategies.
+	//
+	// example:
+	//
+	// \n\n
+	Separator *string `json:"separator,omitempty" xml:"separator,omitempty"`
+	// Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// AUTO
+	Strategy *string `json:"strategy,omitempty" xml:"strategy,omitempty"`
+}
+
+func (s DeleteKnowledgeBaseResponseBodyDataChunkConfiguration) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DeleteKnowledgeBaseResponseBodyDataChunkConfiguration) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration) GetHeadingLevel() *int32 {
+	return s.HeadingLevel
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration) GetMaxChunkSize() *int32 {
+	return s.MaxChunkSize
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration) GetOverlapSize() *int32 {
+	return s.OverlapSize
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration) GetPreprocessRules() *DeleteKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules {
+	return s.PreprocessRules
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration) GetSeparator() *string {
+	return s.Separator
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration) GetStrategy() *string {
+	return s.Strategy
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration) SetHeadingLevel(v int32) *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration {
+	s.HeadingLevel = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration) SetMaxChunkSize(v int32) *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration {
+	s.MaxChunkSize = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration) SetOverlapSize(v int32) *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration {
+	s.OverlapSize = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration) SetPreprocessRules(v *DeleteKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules) *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration {
+	s.PreprocessRules = v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration) SetSeparator(v string) *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration {
+	s.Separator = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration) SetStrategy(v string) *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration {
+	s.Strategy = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfiguration) Validate() error {
+	if s.PreprocessRules != nil {
+		if err := s.PreprocessRules.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type DeleteKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules struct {
+	// Specifies whether to remove URLs and email addresses during parsing.
+	//
+	// example:
+	//
+	// false
+	RemoveUrlsAndEmails *bool `json:"removeUrlsAndEmails,omitempty" xml:"removeUrlsAndEmails,omitempty"`
+	// Specifies whether to replace consecutive spaces, line breaks, and tabs with a single space.
+	//
+	// example:
+	//
+	// true
+	ReplaceConsecutiveWhitespace *bool `json:"replaceConsecutiveWhitespace,omitempty" xml:"replaceConsecutiveWhitespace,omitempty"`
+}
+
+func (s DeleteKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DeleteKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules) GetRemoveUrlsAndEmails() *bool {
+	return s.RemoveUrlsAndEmails
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules) GetReplaceConsecutiveWhitespace() *bool {
+	return s.ReplaceConsecutiveWhitespace
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules) SetRemoveUrlsAndEmails(v bool) *DeleteKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules {
+	s.RemoveUrlsAndEmails = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules) SetReplaceConsecutiveWhitespace(v bool) *DeleteKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules {
+	s.ReplaceConsecutiveWhitespace = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataChunkConfigurationPreprocessRules) Validate() error {
+	return dara.Validate(s)
+}
+
+type DeleteKnowledgeBaseResponseBodyDataLastError struct {
+	// A stable product error code. Internal task identifiers, stack traces, and storage addresses are not returned.
+	//
+	// example:
+	//
+	// ProcessingFailed
+	Code *string `json:"code,omitempty" xml:"code,omitempty"`
+	// The sanitized error summary that can be displayed to users.
+	//
+	// example:
+	//
+	// File parsing failed
+	Message *string `json:"message,omitempty" xml:"message,omitempty"`
+}
+
+func (s DeleteKnowledgeBaseResponseBodyDataLastError) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DeleteKnowledgeBaseResponseBodyDataLastError) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataLastError) GetCode() *string {
+	return s.Code
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataLastError) GetMessage() *string {
+	return s.Message
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataLastError) SetCode(v string) *DeleteKnowledgeBaseResponseBodyDataLastError {
+	s.Code = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataLastError) SetMessage(v string) *DeleteKnowledgeBaseResponseBodyDataLastError {
+	s.Message = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataLastError) Validate() error {
+	return dara.Validate(s)
+}
+
+type DeleteKnowledgeBaseResponseBodyDataMetadataSchema struct {
+	// The name of the metadata field for the knowledge base within the workspace. The name must be unique within the same schema and must not conflict with system-reserved fields.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// department
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The field type, such as STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. String values in upload and update requests are parsed by the backend based on this type. Nested objects are not accepted.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// STRING
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	// A fixed value or the name of a system variable. The following system variables are supported: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. In this API operation, DOCUMENT_	- refers to the original asset. These variable names are retained for backward compatibility with EB.
+	//
+	// example:
+	//
+	// engineering
+	Value *string `json:"value,omitempty" xml:"value,omitempty"`
+	// CONSTANT indicates a constant. If the value is not empty, a fixed value is used. If no value is configured, the value is assigned during upload. SYSTEM_VARIABLE indicates that the value is generated by the system and must not be overwritten by users. The value mode cannot be modified after the schema is created.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// CONSTANT
+	ValueMode *string `json:"valueMode,omitempty" xml:"valueMode,omitempty"`
+}
+
+func (s DeleteKnowledgeBaseResponseBodyDataMetadataSchema) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DeleteKnowledgeBaseResponseBodyDataMetadataSchema) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataMetadataSchema) GetName() *string {
+	return s.Name
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataMetadataSchema) GetType() *string {
+	return s.Type
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataMetadataSchema) GetValue() *string {
+	return s.Value
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataMetadataSchema) GetValueMode() *string {
+	return s.ValueMode
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataMetadataSchema) SetName(v string) *DeleteKnowledgeBaseResponseBodyDataMetadataSchema {
+	s.Name = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataMetadataSchema) SetType(v string) *DeleteKnowledgeBaseResponseBodyDataMetadataSchema {
+	s.Type = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataMetadataSchema) SetValue(v string) *DeleteKnowledgeBaseResponseBodyDataMetadataSchema {
+	s.Value = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataMetadataSchema) SetValueMode(v string) *DeleteKnowledgeBaseResponseBodyDataMetadataSchema {
+	s.ValueMode = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataMetadataSchema) Validate() error {
+	return dara.Validate(s)
+}
+
+type DeleteKnowledgeBaseResponseBodyDataSearchConfiguration struct {
+	// KEYWORD indicates keyword retrieve, VECTOR indicates AISearch retrieve, and HYBRID indicates hybrid retrieve. The request configuration takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.
+	//
+	// example:
+	//
+	// HYBRID
+	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
+	// RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. Takes effect only for HYBRID. Default value: RRF.
+	//
+	// example:
+	//
+	// RRF
+	RankAlgorithm *string `json:"rankAlgorithm,omitempty" xml:"rankAlgorithm,omitempty"`
+	// Applies to all three search modes. The request configuration overrides this setting when explicitly specified. If neither is configured, the value is false.
+	//
+	// example:
+	//
+	// false
+	RerankEnabled *bool `json:"rerankEnabled,omitempty" xml:"rerankEnabled,omitempty"`
+	// Supports qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request configuration takes precedence over this setting. If neither is configured, qwen3-rerank is used.
+	//
+	// example:
+	//
+	// qwen3-rerank
+	RerankModel *string `json:"rerankModel,omitempty" xml:"rerankModel,omitempty"`
+	// The k parameter for RRF. Default value: 60. The value must be greater than 0.
+	//
+	// example:
+	//
+	// 60
+	RrfK *int32 `json:"rrfK,omitempty" xml:"rrfK,omitempty"`
+	// A maximum of 100 results are returned. The request configuration takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after permission and release version filtering.
+	//
+	// example:
+	//
+	// 20
+	TopK *int32 `json:"topK,omitempty" xml:"topK,omitempty"`
+	// The vector path weight for WEIGHTED. Default value: 0.7. The keyword path weight is 1 minus this value.
+	//
+	// example:
+	//
+	// 0.7
+	VectorWeight *float64 `json:"vectorWeight,omitempty" xml:"vectorWeight,omitempty"`
+}
+
+func (s DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) GetMode() *string {
+	return s.Mode
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) GetRankAlgorithm() *string {
+	return s.RankAlgorithm
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) GetRerankEnabled() *bool {
+	return s.RerankEnabled
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) GetRerankModel() *string {
+	return s.RerankModel
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) GetRrfK() *int32 {
+	return s.RrfK
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) GetTopK() *int32 {
+	return s.TopK
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) GetVectorWeight() *float64 {
+	return s.VectorWeight
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) SetMode(v string) *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration {
+	s.Mode = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) SetRankAlgorithm(v string) *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration {
+	s.RankAlgorithm = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) SetRerankEnabled(v bool) *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration {
+	s.RerankEnabled = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) SetRerankModel(v string) *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration {
+	s.RerankModel = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) SetRrfK(v int32) *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration {
+	s.RrfK = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) SetTopK(v int32) *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration {
+	s.TopK = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) SetVectorWeight(v float64) *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration {
+	s.VectorWeight = &v
+	return s
+}
+
+func (s *DeleteKnowledgeBaseResponseBodyDataSearchConfiguration) Validate() error {
+	return dara.Validate(s)
+}

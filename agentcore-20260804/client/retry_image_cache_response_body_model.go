@@ -419,7 +419,7 @@ type RetryImageCacheResponseBodyDataError struct {
 	//
 	// example:
 	//
-	// Image cache creation failed. Please try again
+	// Image cache creation failed. Try again
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 }
 

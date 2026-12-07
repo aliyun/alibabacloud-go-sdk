@@ -74,7 +74,7 @@ type ListWorkspacesResponseBody struct {
 	//
 	// true
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The total number of workspaces that meet the query conditions.
+	// The total number of workspaces that match the query conditions.
 	//
 	// example:
 	//
@@ -185,7 +185,7 @@ func (s *ListWorkspacesResponseBody) Validate() error {
 }
 
 type ListWorkspacesResponseBodyItems struct {
-	// The creation time. The time follows the RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+	// The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
 	//
 	// example:
 	//
@@ -199,7 +199,7 @@ type ListWorkspacesResponseBodyItems struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The network configuration of the workspace.
 	NetworkConfiguration *ListWorkspacesResponseBodyItemsNetworkConfiguration `json:"networkConfiguration,omitempty" xml:"networkConfiguration,omitempty" type:"Struct"`
-	// The ID of the region where the workspace resides.
+	// The ID of the region where the workspace is located.
 	//
 	// example:
 	//
@@ -306,19 +306,25 @@ func (s *ListWorkspacesResponseBodyItems) Validate() error {
 }
 
 type ListWorkspacesResponseBodyItemsNetworkConfiguration struct {
-	// Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egresses, or the public network egress of the user VPC.
+	// The configuration value of the private ingress switch.
+	//
+	// example:
+	//
+	// true
+	PrivateIngressEnabled *bool `json:"privateIngressEnabled,omitempty" xml:"privateIngressEnabled,omitempty"`
+	// Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
 	//
 	// example:
 	//
 	// true
 	PublicEgressEnabled *bool `json:"publicEgressEnabled,omitempty" xml:"publicEgressEnabled,omitempty"`
-	// Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public network ingress of all agent endpoints in the workspace is closed. After it is re-enabled, the original public network ingress is restored. INNER_DIRECT and user VPC ingresses are not affected. Collaboration and Element Web ingresses are not controlled by this parameter.
+	// Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public ingress for all agent endpoints in the workspace is closed. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
 	//
 	// example:
 	//
 	// true
 	PublicIngressEnabled *bool `json:"publicIngressEnabled,omitempty" xml:"publicIngressEnabled,omitempty"`
-	// The VPC network configuration of the user.
+	// The network configuration of the user VPC.
 	Vpc *ListWorkspacesResponseBodyItemsNetworkConfigurationVpc `json:"vpc,omitempty" xml:"vpc,omitempty" type:"Struct"`
 }
 
@@ -328,6 +334,10 @@ func (s ListWorkspacesResponseBodyItemsNetworkConfiguration) String() string {
 
 func (s ListWorkspacesResponseBodyItemsNetworkConfiguration) GoString() string {
 	return s.String()
+}
+
+func (s *ListWorkspacesResponseBodyItemsNetworkConfiguration) GetPrivateIngressEnabled() *bool {
+	return s.PrivateIngressEnabled
 }
 
 func (s *ListWorkspacesResponseBodyItemsNetworkConfiguration) GetPublicEgressEnabled() *bool {
@@ -340,6 +350,11 @@ func (s *ListWorkspacesResponseBodyItemsNetworkConfiguration) GetPublicIngressEn
 
 func (s *ListWorkspacesResponseBodyItemsNetworkConfiguration) GetVpc() *ListWorkspacesResponseBodyItemsNetworkConfigurationVpc {
 	return s.Vpc
+}
+
+func (s *ListWorkspacesResponseBodyItemsNetworkConfiguration) SetPrivateIngressEnabled(v bool) *ListWorkspacesResponseBodyItemsNetworkConfiguration {
+	s.PrivateIngressEnabled = &v
+	return s
 }
 
 func (s *ListWorkspacesResponseBodyItemsNetworkConfiguration) SetPublicEgressEnabled(v bool) *ListWorkspacesResponseBodyItemsNetworkConfiguration {

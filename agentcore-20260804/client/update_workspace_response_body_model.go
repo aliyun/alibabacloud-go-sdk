@@ -130,7 +130,7 @@ func (s *UpdateWorkspaceResponseBody) Validate() error {
 }
 
 type UpdateWorkspaceResponseBodyData struct {
-	// The authorization status of OSS storage.
+	// The OSS storage authorization status.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type UpdateWorkspaceResponseBodyData struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The workspace network configuration.
 	NetworkConfiguration *UpdateWorkspaceResponseBodyDataNetworkConfiguration `json:"networkConfiguration,omitempty" xml:"networkConfiguration,omitempty" type:"Struct"`
-	// The ID of the region where the workspace resides.
+	// The region ID of the workspace.
 	//
 	// example:
 	//
@@ -281,19 +281,25 @@ func (s *UpdateWorkspaceResponseBodyData) Validate() error {
 }
 
 type UpdateWorkspaceResponseBodyDataNetworkConfiguration struct {
+	// The configuration value of the private ingress switch.
+	//
+	// example:
+	//
+	// true
+	PrivateIngressEnabled *bool `json:"privateIngressEnabled,omitempty" xml:"privateIngressEnabled,omitempty"`
 	// Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
 	//
 	// example:
 	//
 	// true
 	PublicEgressEnabled *bool `json:"publicEgressEnabled,omitempty" xml:"publicEgressEnabled,omitempty"`
-	// Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed, and the original public ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
+	// Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this parameter is disabled, the public ingress of all agent endpoints in the workspace is disabled. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
 	//
 	// example:
 	//
 	// true
 	PublicIngressEnabled *bool `json:"publicIngressEnabled,omitempty" xml:"publicIngressEnabled,omitempty"`
-	// The VPC network configuration of the user.
+	// The user VPC network configuration.
 	Vpc *UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc `json:"vpc,omitempty" xml:"vpc,omitempty" type:"Struct"`
 }
 
@@ -303,6 +309,10 @@ func (s UpdateWorkspaceResponseBodyDataNetworkConfiguration) String() string {
 
 func (s UpdateWorkspaceResponseBodyDataNetworkConfiguration) GoString() string {
 	return s.String()
+}
+
+func (s *UpdateWorkspaceResponseBodyDataNetworkConfiguration) GetPrivateIngressEnabled() *bool {
+	return s.PrivateIngressEnabled
 }
 
 func (s *UpdateWorkspaceResponseBodyDataNetworkConfiguration) GetPublicEgressEnabled() *bool {
@@ -315,6 +325,11 @@ func (s *UpdateWorkspaceResponseBodyDataNetworkConfiguration) GetPublicIngressEn
 
 func (s *UpdateWorkspaceResponseBodyDataNetworkConfiguration) GetVpc() *UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc {
 	return s.Vpc
+}
+
+func (s *UpdateWorkspaceResponseBodyDataNetworkConfiguration) SetPrivateIngressEnabled(v bool) *UpdateWorkspaceResponseBodyDataNetworkConfiguration {
+	s.PrivateIngressEnabled = &v
+	return s
 }
 
 func (s *UpdateWorkspaceResponseBodyDataNetworkConfiguration) SetPublicEgressEnabled(v bool) *UpdateWorkspaceResponseBodyDataNetworkConfiguration {
