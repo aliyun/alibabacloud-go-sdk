@@ -26,7 +26,7 @@ type DescribeThirdAppsResponseBody struct {
 	//
 	// 1CBAFFAB-B697-4049-A9B1-67E1FC5F****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries that meet the query conditions.
+	// The total number of records that meet the query conditions.
 	//
 	// example:
 	//

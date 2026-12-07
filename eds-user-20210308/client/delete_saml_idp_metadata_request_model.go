@@ -16,10 +16,14 @@ type iDeleteSamlIdpMetadataRequest interface {
 }
 
 type DeleteSamlIdpMetadataRequest struct {
+	// The business channel.
+	//
 	// example:
 	//
 	// ENTERPRISE
 	BusinessChannel *string `json:"BusinessChannel,omitempty" xml:"BusinessChannel,omitempty"`
+	// The ID of the SAML identity source whose metadata you want to delete.
+	//
 	// example:
 	//
 	// idp-hlyexfvwert9m8****

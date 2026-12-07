@@ -24,7 +24,7 @@ type iDescribeThirdAppsRequest interface {
 type DescribeThirdAppsRequest struct {
 	// The list of identifiers used to filter third-party applications.
 	AppKeys []*string `json:"AppKeys,omitempty" xml:"AppKeys,omitempty" type:"Repeated"`
-	// The channel.
+	// The business channel.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type DescribeThirdAppsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page.
+	// The number of records to return on each page.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type VerifyResourceOwnershipUniqueResponseBody struct {
 	//
 	// 1CBAFFAB-B697-4049-A9B1-67E1FC5F****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of resources in the resource ownership check results.
+	// The list of resources in the resource ownership check result.
 	Resources []*VerifyResourceOwnershipUniqueResponseBodyResources `json:"Resources,omitempty" xml:"Resources,omitempty" type:"Repeated"`
 }
 
@@ -82,7 +82,7 @@ type VerifyResourceOwnershipUniqueResponseBodyResources struct {
 	//
 	// example:
 	//
-	// R&D Department Office Network
+	// R&D department office network
 	ResourceName *string `json:"ResourceName,omitempty" xml:"ResourceName,omitempty"`
 }
 

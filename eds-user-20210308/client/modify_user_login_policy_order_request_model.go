@@ -22,7 +22,7 @@ type ModifyUserLoginPolicyOrderRequest struct {
 	//
 	// ENTERPRISE
 	BusinessChannel *string `json:"BusinessChannel,omitempty" xml:"BusinessChannel,omitempty"`
-	// The list of logon policy IDs in the desired order.
+	// The list of logon policy IDs arranged in the target order.
 	PolicyIds []*string `json:"PolicyIds,omitempty" xml:"PolicyIds,omitempty" type:"Repeated"`
 }
 

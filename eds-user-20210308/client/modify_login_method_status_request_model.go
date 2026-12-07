@@ -26,7 +26,7 @@ type ModifyLoginMethodStatusRequest struct {
 	BusinessChannel *string `json:"BusinessChannel,omitempty" xml:"BusinessChannel,omitempty"`
 	// Specifies whether to enable the specified logon method.
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The ID of the identity source associated with the logon method.
+	// The ID of the identity source corresponding to the logon method.
 	//
 	// example:
 	//

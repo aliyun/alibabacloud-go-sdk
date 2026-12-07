@@ -22,7 +22,7 @@ type DetachUserLoginPolicyUserGroupsRequest struct {
 	//
 	// ENTERPRISE
 	BusinessChannel *string `json:"BusinessChannel,omitempty" xml:"BusinessChannel,omitempty"`
-	// The IDs of the user groups to dissociate.
+	// The list of user group IDs to dissociate.
 	UserGroupIds []*string `json:"UserGroupIds,omitempty" xml:"UserGroupIds,omitempty" type:"Repeated"`
 }
 

@@ -50,13 +50,13 @@ type ModifyUserBasicInfoRequest struct {
 	//
 	// 1381111****
 	Phone *string `json:"Phone,omitempty" xml:"Phone,omitempty"`
-	// The real nickname of the convenience account.
+	// The actual nickname of the convenience account.
 	//
 	// example:
 	//
-	// Zhang San
+	// John Doe
 	RealNickName *string `json:"RealNickName,omitempty" xml:"RealNickName,omitempty"`
-	// The remarks of the convenience account.
+	// The remarks for the convenience account.
 	//
 	// example:
 	//

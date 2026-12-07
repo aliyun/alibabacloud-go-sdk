@@ -16,7 +16,7 @@ type iCheckSasePermissionResponseBody interface {
 }
 
 type CheckSasePermissionResponseBody struct {
-	// Indicates whether SASE service authorization is obtained.
+	// Indicates whether SASE service authorization has been granted.
 	Authorize *bool `json:"Authorize,omitempty" xml:"Authorize,omitempty"`
 	// The unique ID of the request.
 	//

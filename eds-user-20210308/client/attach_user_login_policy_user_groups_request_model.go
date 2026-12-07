@@ -24,13 +24,13 @@ type AttachUserLoginPolicyUserGroupsRequest struct {
 	//
 	// ENTERPRISE
 	BusinessChannel *string `json:"BusinessChannel,omitempty" xml:"BusinessChannel,omitempty"`
-	// The ID of the logon policy to which the user groups are associated.
+	// The ID of the logon policy to which you want to associate the user groups.
 	//
 	// example:
 	//
 	// up-89unlabdl****
 	PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
-	// The IDs of the user groups to be associated.
+	// The list of user group IDs to associate.
 	UserGroupIds []*string `json:"UserGroupIds,omitempty" xml:"UserGroupIds,omitempty" type:"Repeated"`
 }
 
