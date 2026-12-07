@@ -234,7 +234,7 @@ type CreateRayClusterRequestHeadSpec struct {
 	//
 	// example:
 	//
-	// MY_ENV=hello\\nMY_ENV2=hello2
+	// MY_ENV=hello\nMY_ENV2=hello2
 	Env *string `json:"env,omitempty" xml:"env,omitempty"`
 	// The GCS fault tolerance configuration.
 	GftConfig *CreateRayClusterRequestHeadSpecGftConfig `json:"gftConfig,omitempty" xml:"gftConfig,omitempty" type:"Struct"`
@@ -483,7 +483,7 @@ type CreateRayClusterRequestWorkerSpec struct {
 	//
 	// example:
 	//
-	// MY_ENV=hello\\nMY_ENV2=hello2
+	// MY_ENV=hello\nMY_ENV2=hello2
 	Env *string `json:"env,omitempty" xml:"env,omitempty"`
 	// The GPU driver version.
 	//

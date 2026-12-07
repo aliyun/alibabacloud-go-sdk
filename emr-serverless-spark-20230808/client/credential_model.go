@@ -29,30 +29,58 @@ type Credential struct {
 	// sts ak
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// STS.NTdbdgE5****
 	AccessId *string `json:"accessId,omitempty" xml:"accessId,omitempty"`
 	// The OSS path.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// uploads/spark/
 	Dir *string `json:"dir,omitempty" xml:"dir,omitempty"`
 	// The timeout period.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 1893456000000
 	Expire *string `json:"expire,omitempty" xml:"expire,omitempty"`
 	// The OSS domain name.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// example-bucket.oss-cn-hangzhou.aliyuncs.com
 	Host *string `json:"host,omitempty" xml:"host,omitempty"`
 	// The OSS access policy.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// eyJleHBpcmF0aW9uIjoiMjAzMC0wMS0wMVQwMDowMDowMFoiLCJjb25kaXRpb25zIjpbWyJzdGFydHMtd2l0aCIsIiRrZXkiLCJ1cGxvYWRzL3NwYXJrLyJdXX0=
 	Policy *string `json:"policy,omitempty" xml:"policy,omitempty"`
 	// sts token
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// CAIS7AF1q6Ft5B2y****
 	SecurityToken *string `json:"securityToken,omitempty" xml:"securityToken,omitempty"`
 	// The OSS access signature.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// d6Hf7Gq4WnE2****
 	Signature *string `json:"signature,omitempty" xml:"signature,omitempty"`
 }
 

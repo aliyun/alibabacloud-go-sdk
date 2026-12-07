@@ -116,7 +116,7 @@ type ListLogContentsResponseBodyListLogContentContents struct {
 	//
 	// example:
 	//
-	// spark pi is 3.14\\n
+	// spark pi is 3.14\n
 	LineContent *string `json:"LineContent,omitempty" xml:"LineContent,omitempty"`
 }
 

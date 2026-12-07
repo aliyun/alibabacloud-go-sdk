@@ -50,7 +50,7 @@ type ListJobRunsShrinkRequest struct {
 	//
 	// example:
 	//
-	// [{\\"key\\":\\"spark.app.name\\",\\"value\\":\\"test\\"}]
+	// [{\"key\":\"spark.app.name\",\"value\":\"test\"}]
 	ApplicationConfigs *string `json:"applicationConfigs,omitempty" xml:"applicationConfigs,omitempty"`
 	// The UID of the user who created the job.
 	//
@@ -120,7 +120,7 @@ type ListJobRunsShrinkRequest struct {
 	//
 	// example:
 	//
-	// [{\\"key\\":\\"mainClass\\",\\"value\\":\\"yourClass\\"}]
+	// [{\"key\":\"mainClass\",\"value\":\"yourClass\"}]
 	RuntimeConfigs *string `json:"runtimeConfigs,omitempty" xml:"runtimeConfigs,omitempty"`
 	// The time range for the start time of the job run.
 	StartTimeShrink *string `json:"startTime,omitempty" xml:"startTime,omitempty"`

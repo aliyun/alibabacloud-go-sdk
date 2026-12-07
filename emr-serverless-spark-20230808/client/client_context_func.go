@@ -1558,7 +1558,7 @@ func (client *Client) DeleteRayClusterWithContext(ctx context.Context, workspace
 
 // Summary:
 //
-// Deletes a ciphertext.
+// Deletes the ciphertext.
 //
 // @param request - DeleteSecretValueRequest
 //
@@ -2226,7 +2226,7 @@ func (client *Client) GetRayClusterWithContext(ctx context.Context, workspaceId 
 
 // Summary:
 //
-// Retrieves Ray Job information.
+// Retrieves Ray job information.
 //
 // @param request - GetRayJobRequest
 //
@@ -3789,7 +3789,7 @@ func (client *Client) ListReleaseVersionsWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Lists secrets.
+// Lists ciphertexts.
 //
 // @param request - ListSecretValueRequest
 //
@@ -4279,6 +4279,114 @@ func (client *Client) RefreshLivyComputeTokenWithContext(ctx context.Context, wo
 		BodyType:    dara.String("json"),
 	}
 	_result = &RefreshLivyComputeTokenResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a user.
+//
+// @param request - RemoveMemberRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveMemberResponse
+func (client *Client) RemoveMemberWithContext(ctx context.Context, request *RemoveMemberRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RemoveMemberResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MemberArn) {
+		query["memberArn"] = request.MemberArn
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["regionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveMember"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/auth/member"),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RemoveMemberResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Revokes a list of roles from a user.
+//
+// @param request - RevokeRoleFromUsersRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RevokeRoleFromUsersResponse
+func (client *Client) RevokeRoleFromUsersWithContext(ctx context.Context, request *RevokeRoleFromUsersRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RevokeRoleFromUsersResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.RegionId) {
+		query["regionId"] = request.RegionId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.RoleArn) {
+		body["roleArn"] = request.RoleArn
+	}
+
+	if !dara.IsNil(request.UserArns) {
+		body["userArns"] = request.UserArns
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RevokeRoleFromUsers"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/auth/roles/revoke"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RevokeRoleFromUsersResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

@@ -172,14 +172,14 @@ type GetSqlStatementResponseBodyDataSqlOutputs struct {
 	//
 	// example:
 	//
-	// [{\\"values\\":[\\"test_db\\",\\"test_table\\",false]}
+	// [{\"values\":[\"test_db\",\"test_table\",false]}
 	Rows         *string `json:"rows,omitempty" xml:"rows,omitempty"`
 	RowsFilePath *string `json:"rowsFilePath,omitempty" xml:"rowsFilePath,omitempty"`
 	// The detailed schema information, formatted as a string serialized in JSON.
 	//
 	// example:
 	//
-	// {\\"type\\":\\"struct\\",\\"fields\\":[{\\"name\\":\\"namespace\\",\\"type\\":\\"string\\",\\"nullable\\":false,\\"metadata\\":{}},{\\"name\\":\\"tableName\\",\\"type\\":\\"string\\",\\"nullable\\":false,\\"metadata\\":{}},{\\"name\\":\\"isTemporary\\",\\"type\\":\\"boolean\\",\\"nullable\\":false,\\"metadata\\":{}}]}
+	// {\"type\":\"struct\",\"fields\":[{\"name\":\"namespace\",\"type\":\"string\",\"nullable\":false,\"metadata\":{}},{\"name\":\"tableName\",\"type\":\"string\",\"nullable\":false,\"metadata\":{}},{\"name\":\"isTemporary\",\"type\":\"boolean\",\"nullable\":false,\"metadata\":{}}]}
 	Schema *string `json:"schema,omitempty" xml:"schema,omitempty"`
 }
 

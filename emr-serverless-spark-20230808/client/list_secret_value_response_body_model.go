@@ -22,7 +22,7 @@ type ListSecretValueResponseBody struct {
 	//
 	// 79555076-7087-59EF-A936-8C31A48AA1E2
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The list of secrets.
+	// The list of ciphertexts.
 	Secrets []*ListSecretValueResponseBodySecrets `json:"secrets,omitempty" xml:"secrets,omitempty" type:"Repeated"`
 }
 
@@ -72,7 +72,7 @@ type ListSecretValueResponseBodySecrets struct {
 	//
 	// My secret。
 	Comment *string `json:"comment,omitempty" xml:"comment,omitempty"`
-	// The secret content.
+	// The ciphertext content.
 	//
 	// example:
 	//
@@ -96,19 +96,19 @@ type ListSecretValueResponseBodySecrets struct {
 	//
 	// admin
 	CreatorName *string `json:"creatorName,omitempty" xml:"creatorName,omitempty"`
-	// The secret name.
+	// The ciphertext name.
 	//
 	// example:
 	//
 	// mysecret
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The secret ID.
+	// The ciphertext ID.
 	//
 	// example:
 	//
 	// st-xxxxxxxxxxxx
 	SecretId *string `json:"secretId,omitempty" xml:"secretId,omitempty"`
-	// The secret type. The value is fixed to secret.
+	// The ciphertext type. The value is fixed to secret.
 	//
 	// example:
 	//

@@ -54,19 +54,19 @@ type iSubmitRayJobRequest interface {
 }
 
 type SubmitRayJobRequest struct {
-	// The job timeout period, which includes the cluster creation and job execution time. The job is canceled if it exceeds this period.
+	// The job timeout period, which includes the cluster creation time and job execution time. If this period is exceeded, the job is canceled.
 	//
 	// example:
 	//
 	// 3600
 	ActiveDeadlineSeconds *int32 `json:"activeDeadlineSeconds,omitempty" xml:"activeDeadlineSeconds,omitempty"`
-	// The ID of the existing Ray cluster.
+	// The ID of the existing Ray cluster to submit to. This parameter is not fully supported. Do not use it.
 	//
 	// example:
 	//
 	// ray-xxxxxxxxx
 	ClusterId *string `json:"clusterId,omitempty" xml:"clusterId,omitempty"`
-	// The Ray DPI engine database engine version number.
+	// The Ray DPI engine version number.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type SubmitRayJobRequest struct {
 	//
 	// example:
 	//
-	// python -c "print(\\"hello ray job\\")"
+	// python -c "print(\"hello ray job\")"
 	Entrypoint *string `json:"entrypoint,omitempty" xml:"entrypoint,omitempty"`
 	// The memory size requested by the entrypoint job.
 	//
@@ -102,7 +102,7 @@ type SubmitRayJobRequest struct {
 	//
 	// {"fpu": 1}
 	EntrypointResources *string `json:"entrypointResources,omitempty" xml:"entrypointResources,omitempty"`
-	// The JSON string for additional parameters.
+	// The JSON string for extra parameters.
 	//
 	// example:
 	//
@@ -397,13 +397,13 @@ type SubmitRayJobRequestHeadSpec struct {
 	//
 	// 2
 	Cpu *string `json:"cpu,omitempty" xml:"cpu,omitempty"`
-	// The Ray DPI engine database engine version.
+	// The Ray DPI engine version.
 	//
 	// example:
 	//
 	// err-1.3.0 (Ray 2.55.1, Python 3.12)
 	DisplayReleaseVersion *string `json:"displayReleaseVersion,omitempty" xml:"displayReleaseVersion,omitempty"`
-	// Specifies whether to enable auto-scaling for worker nodes.
+	// Specifies whether to enable auto scaling for workers.
 	//
 	// example:
 	//
@@ -415,7 +415,7 @@ type SubmitRayJobRequestHeadSpec struct {
 	//
 	// ecs.gn6i-c4g1.xlarge
 	GpuSpec *string `json:"gpuSpec,omitempty" xml:"gpuSpec,omitempty"`
-	// The idle time for worker nodes after auto-scaling is enabled.
+	// The worker idle time after auto scaling is enabled.
 	//
 	// example:
 	//
@@ -580,7 +580,7 @@ type SubmitRayJobRequestWorkerSpec struct {
 	//
 	// WorkerGroup1
 	GroupName *string `json:"groupName,omitempty" xml:"groupName,omitempty"`
-	// The maximum number of workers when automatic scaling is enabled.
+	// The maximum number of workers after auto-scaling is enabled.
 	//
 	// example:
 	//
@@ -592,7 +592,7 @@ type SubmitRayJobRequestWorkerSpec struct {
 	//
 	// 16Gi
 	Memory *string `json:"memory,omitempty" xml:"memory,omitempty"`
-	// The minimum number of workers when automatic scaling is enabled.
+	// The minimum number of workers after auto-scaling is enabled.
 	//
 	// example:
 	//

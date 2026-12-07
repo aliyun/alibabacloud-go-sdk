@@ -1,3 +1,9 @@
+2026-12-07 Version: v2.5.1
+- Update API GetJobRun: add response parameters Body.jobRun.tokenDetails.$.itemCode.
+- Update API GetJobRun: add response parameters Body.jobRun.tokenDetails.$.meterKind.
+- Update API GetJobRun: add response parameters Body.jobRun.tokenDetails.$.quantity.
+
+
 2026-11-24 Version: v2.5.0
 - Support API CreateSecretValue.
 - Support API DeleteSecretValue.

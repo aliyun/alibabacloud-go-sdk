@@ -66,7 +66,7 @@ type ListSqlStatementContentsResponseBodySqlStatementContents struct {
 	//
 	// example:
 	//
-	// [{\\"values\\":[\\"wj*****\\",\\"test\\",\\"2025-04-15\\"]}]
+	// [{\"values\":[\"wj*****\",\"test\",\"2025-04-15\"]}]
 	Contents *string `json:"contents,omitempty" xml:"contents,omitempty"`
 	// The maximum number of records to retrieve at a time.
 	//

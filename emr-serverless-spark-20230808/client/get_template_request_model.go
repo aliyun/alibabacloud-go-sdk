@@ -23,9 +23,14 @@ type GetTemplateRequest struct {
 	// example:
 	//
 	// cn-hangzhou
-	RegionId      *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// The business ID of the Spark task template.
+	//
+	// example:
+	//
+	// TPL-xxxxxxx
 	TemplateBizId *string `json:"templateBizId,omitempty" xml:"templateBizId,omitempty"`
-	// The template type.
+	// The templatetype.
 	//
 	// example:
 	//

@@ -572,7 +572,7 @@ type ListWorkspacesResponseBodyWorkspacesPrePaidQuota struct {
 	//
 	// example:
 	//
-	// {\\"cpu\\":\\"1\\",\\"memory\\":\\"4Gi\\",\\"cu\\":\\"1\\"}
+	// {\"cpu\":\"1\",\"memory\":\"4Gi\",\"cu\":\"1\"}
 	AllocatedResource *string `json:"allocatedResource,omitempty" xml:"allocatedResource,omitempty"`
 	// Specifies whether auto-renewal is enabled for the resource. Valid values:
 	//
@@ -606,7 +606,7 @@ type ListWorkspacesResponseBodyWorkspacesPrePaidQuota struct {
 	//
 	// example:
 	//
-	// {\\"cpu\\":\\"1\\",\\"memory\\":\\"4Gi\\",\\"cu\\":\\"1\\"}
+	// {\"cpu\":\"1\",\"memory\":\"4Gi\",\"cu\":\"1\"}
 	MaxResource *string `json:"maxResource,omitempty" xml:"maxResource,omitempty"`
 	// The order ID.
 	//
@@ -630,7 +630,7 @@ type ListWorkspacesResponseBodyWorkspacesPrePaidQuota struct {
 	//
 	// example:
 	//
-	// {\\"cpu\\":\\"0\\",\\"memory\\":\\"0Gi\\",\\"cu\\":\\"0\\"}
+	// {\"cpu\":\"0\",\"memory\":\"0Gi\",\"cu\":\"0\"}
 	UsedResource *string `json:"usedResource,omitempty" xml:"usedResource,omitempty"`
 }
 
@@ -1017,7 +1017,7 @@ type ListWorkspacesResponseBodyWorkspacesTags struct {
 	//
 	// example:
 	//
-	// [\\"COST\\"]
+	// [\"COST\"]
 	TagKey *string `json:"tagKey,omitempty" xml:"tagKey,omitempty"`
 	// The tag value.
 	//

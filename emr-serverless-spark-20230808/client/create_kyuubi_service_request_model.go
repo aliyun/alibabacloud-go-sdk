@@ -40,7 +40,7 @@ type CreateKyuubiServiceRequest struct {
 	//
 	// example:
 	//
-	// [{\\"key\\":\\"kyuubi.engine.share.level\\",\\"value\\":\\"USER\\"}]
+	// [{\"key\":\"kyuubi.engine.share.level\",\"value\":\"USER\"}]
 	KyuubiConfigs *string `json:"kyuubiConfigs,omitempty" xml:"kyuubiConfigs,omitempty"`
 	// The Kyuubi service DPI engine version.
 	//
@@ -82,7 +82,7 @@ type CreateKyuubiServiceRequest struct {
 	//
 	// example:
 	//
-	// [{\\"key\\":\\"spark.app.name\\",\\"value\\":\\"test\\"}]
+	// [{\"key\":\"spark.app.name\",\"value\":\"test\"}]
 	SparkConfigs *string `json:"sparkConfigs,omitempty" xml:"sparkConfigs,omitempty"`
 }
 

@@ -74,9 +74,9 @@ type GetJobRunResponseBodyJobRun struct {
 	//
 	// SQL
 	CodeType *string `json:"codeType,omitempty" xml:"codeType,omitempty"`
-	// The configuration overrides for the Spark job run.
+	// The configuration overrides for the Spark job.
 	ConfigurationOverrides *GetJobRunResponseBodyJobRunConfigurationOverrides `json:"configurationOverrides,omitempty" xml:"configurationOverrides,omitempty" type:"Struct"`
-	// The version displayed in the console.
+	// The version actually displayed in the console.
 	//
 	// example:
 	//
@@ -100,13 +100,13 @@ type GetJobRunResponseBodyJobRun struct {
 	//
 	// 3600
 	ExecutionTimeoutSeconds *int32 `json:"executionTimeoutSeconds,omitempty" xml:"executionTimeoutSeconds,omitempty"`
-	// The timestamp in milliseconds when the resources become ready, indicating the first report time. The first report time takes precedence. If it is empty, the job report time is used as a fallback. If neither has a value, null is returned.
+	// The timestamp in milliseconds when the resources are ready, which is the first report time. If the first report time is empty, the job report time is used. If both are empty, null is returned.
 	//
 	// example:
 	//
 	// 1684119314000
 	FirstReportTime *int64 `json:"firstReportTime,omitempty" xml:"firstReportTime,omitempty"`
-	// Specifies whether the Fusion engine acceleration is enabled.
+	// Specifies whether Fusion engine acceleration is enabled.
 	//
 	// example:
 	//
@@ -120,9 +120,9 @@ type GetJobRunResponseBodyJobRun struct {
 	//
 	// jr-93d98d2f7061****
 	JobRunId *string `json:"jobRunId,omitempty" xml:"jobRunId,omitempty"`
-	// The execution log path.
+	// The path to the execution log.
 	Log *RunLog `json:"log,omitempty" xml:"log,omitempty"`
-	// The job run name.
+	// The name of the job run.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type GetJobRunResponseBodyJobRun struct {
 	//
 	// 5
 	Priority *string `json:"priority,omitempty" xml:"priority,omitempty"`
-	// The database engine version of the Spark DPI engine for the node.
+	// The Spark DPI engine version used to run the job.
 	//
 	// example:
 	//
@@ -152,7 +152,7 @@ type GetJobRunResponseBodyJobRun struct {
 	//
 	// 150978934701****
 	ResourceOwnerId *string `json:"resourceOwnerId,omitempty" xml:"resourceOwnerId,omitempty"`
-	// The name of the resource queue for the job run.
+	// The name of the queue used to run the job.
 	//
 	// example:
 	//
@@ -164,7 +164,7 @@ type GetJobRunResponseBodyJobRun struct {
 	//
 	// 60000
 	ResourceStartupDurationMs *int64 `json:"resourceStartupDurationMs,omitempty" xml:"resourceStartupDurationMs,omitempty"`
-	// The job run duration in milliseconds, which is calculated by subtracting the resource ready time from the job end time. If the job has not ended, the current time is used. If the resource ready time is missing or the calculation result is negative, null is returned instead of 0.
+	// The job run duration in milliseconds, which is calculated by subtracting the resource ready time from the job end time. If the job is not ended, the current time is used. If the resource ready time is missing or the calculation result is negative, null is returned instead of 0.
 	//
 	// example:
 	//
@@ -592,15 +592,33 @@ type GetJobRunResponseBodyJobRunTokenDetails struct {
 	//
 	// example:
 	//
-	// -
+	// text
 	InputModality *string `json:"inputModality,omitempty" xml:"inputModality,omitempty"`
-	// The model name.
+	// The metering item.
+	//
+	// example:
+	//
+	// context_0-256k_input_token
+	ItemCode *string `json:"itemCode,omitempty" xml:"itemCode,omitempty"`
+	// The metering type. Valid values: LANGUAGE, EMBEDDING, COUNT, MULTI, BATCH, ASR, TTS, and REQUEST.
+	//
+	// example:
+	//
+	// LANGUAGE
+	MeterKind *string `json:"meterKind,omitempty" xml:"meterKind,omitempty"`
+	// The name of the model.
 	//
 	// example:
 	//
 	// qwen-plus
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The input token range.
+	// The quantity.
+	//
+	// example:
+	//
+	// 100
+	Quantity *int64 `json:"quantity,omitempty" xml:"quantity,omitempty"`
+	// The range of input tokens.
 	//
 	// example:
 	//
@@ -636,8 +654,20 @@ func (s *GetJobRunResponseBodyJobRunTokenDetails) GetInputModality() *string {
 	return s.InputModality
 }
 
+func (s *GetJobRunResponseBodyJobRunTokenDetails) GetItemCode() *string {
+	return s.ItemCode
+}
+
+func (s *GetJobRunResponseBodyJobRunTokenDetails) GetMeterKind() *string {
+	return s.MeterKind
+}
+
 func (s *GetJobRunResponseBodyJobRunTokenDetails) GetModelName() *string {
 	return s.ModelName
+}
+
+func (s *GetJobRunResponseBodyJobRunTokenDetails) GetQuantity() *int64 {
+	return s.Quantity
 }
 
 func (s *GetJobRunResponseBodyJobRunTokenDetails) GetTokenRange() *string {
@@ -662,8 +692,23 @@ func (s *GetJobRunResponseBodyJobRunTokenDetails) SetInputModality(v string) *Ge
 	return s
 }
 
+func (s *GetJobRunResponseBodyJobRunTokenDetails) SetItemCode(v string) *GetJobRunResponseBodyJobRunTokenDetails {
+	s.ItemCode = &v
+	return s
+}
+
+func (s *GetJobRunResponseBodyJobRunTokenDetails) SetMeterKind(v string) *GetJobRunResponseBodyJobRunTokenDetails {
+	s.MeterKind = &v
+	return s
+}
+
 func (s *GetJobRunResponseBodyJobRunTokenDetails) SetModelName(v string) *GetJobRunResponseBodyJobRunTokenDetails {
 	s.ModelName = &v
+	return s
+}
+
+func (s *GetJobRunResponseBodyJobRunTokenDetails) SetQuantity(v int64) *GetJobRunResponseBodyJobRunTokenDetails {
+	s.Quantity = &v
 	return s
 }
 

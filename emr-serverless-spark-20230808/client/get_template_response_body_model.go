@@ -28,21 +28,23 @@ type GetTemplateResponseBody struct {
 	Data *Template `json:"data,omitempty" xml:"data,omitempty"`
 	// - If success is false, a business error code is returned.
 	//
-	// - If success is true, an empty value is returned.
+	//
+	//
+	// - If success is true, null is returned.
 	//
 	// example:
 	//
 	// 040003
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// - Returns an error message if success is false.
+	// - If success is false, a business error message is returned.
 	//
-	// - Returns an empty value if success is true.
+	// - If success is true, null is returned.
 	//
 	// example:
 	//
 	// InvalidUser.NotFound
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The HTTP status code.
+	// Id of the request
 	//
 	// example:
 	//
@@ -54,7 +56,7 @@ type GetTemplateResponseBody struct {
 	//
 	// 484D9DDA-300D-525E-AF7A-0CCCA5C64A7A
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

@@ -28,39 +28,39 @@ type iTaskInstance interface {
 }
 
 type TaskInstance struct {
-	// The ID of the folder.
+	// The folder business ID.
 	//
 	// example:
 	//
 	// w-d8********
 	BizId *string `json:"bizId,omitempty" xml:"bizId,omitempty"`
-	// The ID of the user who creates the job.
+	// The creator UID.
 	//
 	// example:
 	//
 	// 150978934701****
 	Creator *int64 `json:"creator,omitempty" xml:"creator,omitempty"`
-	// The job run ID.
+	// The node run ID.
 	//
 	// example:
 	//
 	// jr-93d98d2f7061****
 	FenixRunId *string `json:"fenixRunId,omitempty" xml:"fenixRunId,omitempty"`
-	// The time when the job was created.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2024-09-05T02:03:19Z
 	GmtCreated *string `json:"gmtCreated,omitempty" xml:"gmtCreated,omitempty"`
-	// The ID of the data development job.
+	// The data development node ID.
 	//
 	// example:
 	//
 	// TSK-d87******************
 	TaskBizId *string `json:"taskBizId,omitempty" xml:"taskBizId,omitempty"`
-	// The details of the job.
+	// The node details.
 	TaskInfo *Task `json:"taskInfo,omitempty" xml:"taskInfo,omitempty"`
-	// The job run ID.
+	// The node instance status.
 	//
 	// example:
 	//

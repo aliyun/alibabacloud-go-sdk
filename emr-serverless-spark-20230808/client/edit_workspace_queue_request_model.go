@@ -34,11 +34,15 @@ type EditWorkspaceQueueRequest struct {
   // 
   // test queue
   Description *string `json:"description,omitempty" xml:"description,omitempty"`
-  // The queue environment type.
+  // The environment type of the queue.
   Environments []*string `json:"environments,omitempty" xml:"environments,omitempty" type:"Repeated"`
   // The list of GPU instance types.
   GpuSpec []*string `json:"gpuSpec,omitempty" xml:"gpuSpec,omitempty" type:"Repeated"`
   // The ID of the subscription GPU quota instance.
+  // 
+  // example:
+  // 
+  // i-bp1gpuexample****
   InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
   // The resource specifications.
   ResourceSpec *EditWorkspaceQueueRequestResourceSpec `json:"resourceSpec,omitempty" xml:"resourceSpec,omitempty" type:"Struct"`
@@ -152,7 +156,7 @@ func (s *EditWorkspaceQueueRequest) Validate() error {
 }
 
 type EditWorkspaceQueueRequestResourceSpec struct {
-  // The resource limit for the workspace queue.
+  // The maximum resource limit for the workspace queue.
   // 
   // example:
   // 
@@ -165,6 +169,10 @@ type EditWorkspaceQueueRequestResourceSpec struct {
   // 100
   Gpu *int32 `json:"gpu,omitempty" xml:"gpu,omitempty"`
   // The number of GPU machines.
+  // 
+  // example:
+  // 
+  // 2
   GpuMachineNum *int32 `json:"gpuMachineNum,omitempty" xml:"gpuMachineNum,omitempty"`
   // The maximum number of CUs.
   // 

@@ -94,21 +94,21 @@ type GetRayJobResponseBody struct {
 	//
 	// 3600
 	ActiveDeadlineSeconds *int32 `json:"activeDeadlineSeconds,omitempty" xml:"activeDeadlineSeconds,omitempty"`
-	// The number of failure retries. Currently fixed at 0.
+	// The number of retries after a failure. The value is fixed to 0.
 	//
 	// example:
 	//
 	// 2
 	BackoffLimit *int32 `json:"backoffLimit,omitempty" xml:"backoffLimit,omitempty"`
-	// The status of the corresponding Ray cluster. Valid values:
+	// The state of the corresponding Ray cluster. Valid values:
 	//
-	// - Deleted: Deleted.
+	// - Deleted: The cluster is deleted.
 	//
-	// - Submitted: Submitted but creation has not started.
+	// - Submitted: The cluster is submitted but creation has not started.
 	//
-	// - Pending: Being created.
+	// - Pending: The cluster is being created.
 	//
-	// - Running: Running.
+	// - Running: The cluster is running.
 	//
 	// example:
 	//
@@ -120,19 +120,23 @@ type GetRayJobResponseBody struct {
 	//
 	// Alice
 	CreatorName *string `json:"creatorName,omitempty" xml:"creatorName,omitempty"`
-	// The consumed CU resources. This value is returned 10 minutes after the cluster is released.
+	// The consumed compute unit (CU) resources. This value is returned 10 minutes after the cluster is released.
 	//
 	// example:
 	//
 	// 1899
 	CuHours *float64 `json:"cuHours,omitempty" xml:"cuHours,omitempty"`
-	// The dashboard URL of the Ray cluster. When the Ray cluster is in the Running state, this is the Runtime UI. After the cluster enters the Deleted state, this is the History UI. History UI is supported only in err-1.2.0 and later versions.
+	// The URL of the Ray cluster dashboard. When the Ray cluster is in the Running state, this is the Runtime UI. When the cluster is in the Deleted state, this is the History UI. The History UI is supported only in err-1.2.0 and later.
 	//
 	// example:
 	//
 	// https://emr-ray-gateway-cn-hangzhou.aliyuncs.com/workspace/w-xxxxxxxx/raycluster/ray-xxxxxx/dashboard?token=xxxxxx
 	DashboardUrl *string `json:"dashboardUrl,omitempty" xml:"dashboardUrl,omitempty"`
-	// The extra dashboard UI URLs. This field is currently empty.
+	// The additional dashboard UI URLs. This field is currently empty.
+	//
+	// example:
+	//
+	// -
 	DashboardUrlExtra []*string `json:"dashboardUrlExtra,omitempty" xml:"dashboardUrlExtra,omitempty" type:"Repeated"`
 	// The Ray DPI engine version.
 	//
@@ -140,13 +144,13 @@ type GetRayJobResponseBody struct {
 	//
 	// err-1.2.0 (Ray 2.55.1, Python 3.12)
 	DisplayReleaseVersion *string `json:"displayReleaseVersion,omitempty" xml:"displayReleaseVersion,omitempty"`
-	// The task duration, in seconds.
+	// The task duration in seconds.
 	//
 	// example:
 	//
 	// 2459764
 	Duration *int64 `json:"duration,omitempty" xml:"duration,omitempty"`
-	// The task end time. This value is a UNIX timestamp in milliseconds.
+	// The task end time. It is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -176,13 +180,13 @@ type GetRayJobResponseBody struct {
 	//
 	// 0
 	EntrypointNumGpus *string `json:"entrypointNumGpus,omitempty" xml:"entrypointNumGpus,omitempty"`
-	// The custom resource request JSON string for the entrypoint task.
+	// The JSON string of custom resource requests for the entrypoint task.
 	//
 	// example:
 	//
 	// {"fpu": 1}
 	EntrypointResources *string `json:"entrypointResources,omitempty" xml:"entrypointResources,omitempty"`
-	// The extra parameters in JSON format.
+	// The additional parameters in JSON format.
 	//
 	// example:
 	//
@@ -190,7 +194,7 @@ type GetRayJobResponseBody struct {
 	ExtraParam *string `json:"extraParam,omitempty" xml:"extraParam,omitempty"`
 	// The consumed GPU hours. This field is currently empty.
 	GuHours *GetRayJobResponseBodyGuHours `json:"guHours,omitempty" xml:"guHours,omitempty" type:"Struct"`
-	// The parameters of the Ray cluster head node.
+	// The parameters of the head node in the Ray cluster.
 	HeadSpec *GetRayJobResponseBodyHeadSpec `json:"headSpec,omitempty" xml:"headSpec,omitempty" type:"Struct"`
 	// The name of the bucket that stores logs.
 	//
@@ -204,13 +208,13 @@ type GetRayJobResponseBody struct {
 	//
 	// w-xxxxxxx/ray/logs/xxxxxx/
 	LogPath *string `json:"logPath,omitempty" xml:"logPath,omitempty"`
-	// The execution information.
+	// The execution message.
 	//
 	// example:
 	//
 	// Job finished successfully.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The task metadata JSON string.
+	// The JSON string of the task metadata.
 	//
 	// example:
 	//
@@ -222,7 +226,7 @@ type GetRayJobResponseBody struct {
 	//
 	// myRayCluster
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The network connectivity name.
+	// The name of the network connectivity.
 	//
 	// example:
 	//
@@ -234,7 +238,7 @@ type GetRayJobResponseBody struct {
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The Ray runtime environment JSON string.
+	// The JSON string of the Ray runtime environment.
 	//
 	// example:
 	//
@@ -246,7 +250,7 @@ type GetRayJobResponseBody struct {
 	//
 	// true
 	ShutdownAfterJobFinishes *bool `json:"shutdownAfterJobFinishes,omitempty" xml:"shutdownAfterJobFinishes,omitempty"`
-	// The start time. This value is a UNIX timestamp in milliseconds.
+	// The start time. It is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -264,29 +268,29 @@ type GetRayJobResponseBody struct {
 	//
 	// - Failed: The task failed.
 	//
-	// - Cancelling: The task is being canceled.
+	// - Cancelling: The task is being cancelled.
 	//
-	// - Cancelled: The task is canceled.
+	// - Cancelled: The task is cancelled.
 	//
-	// - Timeout: The task timed out and was canceled.
+	// - Timeout: The task is cancelled due to a timeout.
 	//
 	// example:
 	//
 	// Running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The ID of the Ray Job.
+	// The ID of the Ray job.
 	//
 	// example:
 	//
 	// rj-xxxxxxxxxx
 	SubmissionId *string `json:"submissionId,omitempty" xml:"submissionId,omitempty"`
-	// The job submission mode.
+	// The job submission method.
 	//
 	// example:
 	//
 	// HTTPMode
 	SubmissionMode *string `json:"submissionMode,omitempty" xml:"submissionMode,omitempty"`
-	// The task submission time. This value is a UNIX timestamp in milliseconds.
+	// The task submission time. It is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -294,13 +298,13 @@ type GetRayJobResponseBody struct {
 	SubmitTime *int64 `json:"submitTime,omitempty" xml:"submitTime,omitempty"`
 	// The tags.
 	Tags []*Tag `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
-	// The ID of the data development node.
+	// The ID of the data development task.
 	//
 	// example:
 	//
 	// TSK-682e0112f6f24d9f9305b92174846985
 	TaskBizId *string `json:"taskBizId,omitempty" xml:"taskBizId,omitempty"`
-	// The number of seconds to wait before destroying the cluster. This parameter takes effect only when shutdownAfterJobFinishes is set to true.
+	// The waiting time in seconds before the cluster is destroyed. This parameter takes effect only when shutdownAfterJobFinishes is set to true.
 	//
 	// example:
 	//
@@ -308,9 +312,9 @@ type GetRayJobResponseBody struct {
 	TtlSecondsAfterFinished *int32 `json:"ttlSecondsAfterFinished,omitempty" xml:"ttlSecondsAfterFinished,omitempty"`
 	// The list of managed file IDs.
 	VolumeIds []*string `json:"volumeIds,omitempty" xml:"volumeIds,omitempty" type:"Repeated"`
-	// The Ray cluster worker node information.
+	// The information about worker nodes in the Ray cluster.
 	WorkerSpecs []*GetRayJobResponseBodyWorkerSpecs `json:"workerSpecs,omitempty" xml:"workerSpecs,omitempty" type:"Repeated"`
-	// The URL of the task code working directory.
+	// The URL of the working directory for the task code.
 	//
 	// example:
 	//
@@ -707,7 +711,7 @@ type GetRayJobResponseBodyGuHours struct {
 	//
 	// 2.6
 	GpuHours *float64 `json:"gpuHours,omitempty" xml:"gpuHours,omitempty"`
-	// The GPU type.
+	// The GPU instance type.
 	//
 	// example:
 	//
@@ -758,31 +762,31 @@ type GetRayJobResponseBodyHeadSpec struct {
 	//
 	// err-1.3.0 (Ray 2.55.1, Python 3.12)
 	DisplayReleaseVersion *string `json:"displayReleaseVersion,omitempty" xml:"displayReleaseVersion,omitempty"`
-	// Indicates whether automatic scaling is enabled for worker nodes.
+	// Specifies whether to enable auto-scaling for worker nodes.
 	//
 	// example:
 	//
 	// true
 	EnableAutoScaling *bool `json:"enableAutoScaling,omitempty" xml:"enableAutoScaling,omitempty"`
-	// The GPU type.
+	// The GPU instance type.
 	//
 	// example:
 	//
 	// ecs.gn6i-c4g1.xlarge
 	GpuSpec *string `json:"gpuSpec,omitempty" xml:"gpuSpec,omitempty"`
-	// The idle timeout for worker nodes when automatic scaling is enabled.
+	// The idle time of worker nodes after auto-scaling is enabled.
 	//
 	// example:
 	//
 	// 60
 	IdleTimeoutSeconds *int32 `json:"idleTimeoutSeconds,omitempty" xml:"idleTimeoutSeconds,omitempty"`
-	// The memory size, in GiB.
+	// The memory size in GiB.
 	//
 	// example:
 	//
 	// 8Gi
 	Memory *string `json:"memory,omitempty" xml:"memory,omitempty"`
-	// The queue name.
+	// The name of the queue.
 	//
 	// example:
 	//
@@ -893,37 +897,37 @@ type GetRayJobResponseBodyWorkerSpecs struct {
 	//
 	// ray-1.2.0 (Ray 2.55.1, Python 3.12)
 	DisplayReleaseVersion *string `json:"displayReleaseVersion,omitempty" xml:"displayReleaseVersion,omitempty"`
-	// The GPU type.
+	// The GPU instance type.
 	//
 	// example:
 	//
 	// ecs.gn6i-c4g1.xlarge
 	GpuSpec *string `json:"gpuSpec,omitempty" xml:"gpuSpec,omitempty"`
-	// The worker node group name.
+	// The name of the worker node group.
 	//
 	// example:
 	//
 	// WorkerGroup1
 	GroupName *string `json:"groupName,omitempty" xml:"groupName,omitempty"`
-	// The maximum number of workers.
+	// The maximum number of worker nodes.
 	//
 	// example:
 	//
 	// 10
 	MaxReplica *int32 `json:"maxReplica,omitempty" xml:"maxReplica,omitempty"`
-	// The memory size, in GiB.
+	// The memory size in GiB.
 	//
 	// example:
 	//
 	// 8Gi
 	Memory *string `json:"memory,omitempty" xml:"memory,omitempty"`
-	// The minimum number of workers.
+	// The minimum number of worker nodes.
 	//
 	// example:
 	//
 	// 1
 	MinReplica *int32 `json:"minReplica,omitempty" xml:"minReplica,omitempty"`
-	// The queue name.
+	// The name of the queue.
 	//
 	// example:
 	//

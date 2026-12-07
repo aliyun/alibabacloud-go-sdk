@@ -16,7 +16,7 @@ type iGetWorkspaceResponseBody interface {
 }
 
 type GetWorkspaceResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type GetWorkspaceResponseBodyWorkspace struct {
 	//
 	// 1
 	AutoRenewPeriod *int32 `json:"autoRenewPeriod,omitempty" xml:"autoRenewPeriod,omitempty"`
-	// The auto-renewal cycle. This parameter is required for subscription resources.
+	// The auto-renewal epoch. This parameter is required for subscription resources.
 	//
 	// example:
 	//
@@ -92,13 +92,13 @@ type GetWorkspaceResponseBodyWorkspace struct {
 	//
 	// default
 	DlfCatalogId *string `json:"dlfCatalogId,omitempty" xml:"dlfCatalogId,omitempty"`
-	// The type of the associated DLF.
+	// The type of the bound DLF.
 	//
 	// example:
 	//
 	// DLF-NEXT
 	DlfType *string `json:"dlfType,omitempty" xml:"dlfType,omitempty"`
-	// The duration of the subscription period. This parameter is required for subscription resources.
+	// The subscription duration. This parameter is required for subscription resources.
 	//
 	// example:
 	//
@@ -116,7 +116,7 @@ type GetWorkspaceResponseBodyWorkspace struct {
 	//
 	// out of stock
 	FailReason *string `json:"failReason,omitempty" xml:"failReason,omitempty"`
-	// The features of the workspace.
+	// The workspace features.
 	Features *GetWorkspaceResponseBodyWorkspaceFeatures `json:"features,omitempty" xml:"features,omitempty" type:"Struct"`
 	// The list of GPU instance types.
 	GpuSpec []*string `json:"gpuSpec,omitempty" xml:"gpuSpec,omitempty" type:"Repeated"`
@@ -140,7 +140,7 @@ type GetWorkspaceResponseBodyWorkspace struct {
 	//
 	// PayAsYouGo or Subscription
 	PaymentType *string `json:"paymentType,omitempty" xml:"paymentType,omitempty"`
-	// The information about the subscription resource quota.
+	// The information about the upfront resource quota.
 	PrePaidQuota *GetWorkspaceResponseBodyWorkspacePrePaidQuota `json:"prePaidQuota,omitempty" xml:"prePaidQuota,omitempty" type:"Struct"`
 	// The list of GPU subscriptions.
 	PrePaidQuotaGpu []*GetWorkspaceResponseBodyWorkspacePrePaidQuotaGpu `json:"prePaidQuotaGpu,omitempty" xml:"prePaidQuotaGpu,omitempty" type:"Repeated"`
@@ -156,13 +156,13 @@ type GetWorkspaceResponseBodyWorkspace struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The reason for the workspace release.
+	// The reason why the workspace was released.
 	//
 	// example:
 	//
 	// stable
 	ReleaseType *string `json:"releaseType,omitempty" xml:"releaseType,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
@@ -174,7 +174,7 @@ type GetWorkspaceResponseBodyWorkspace struct {
 	//
 	// 13*************
 	ResourceOwnerId *string `json:"resourceOwnerId,omitempty" xml:"resourceOwnerId,omitempty"`
-	// The resource specification.
+	// The resource specifications.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ type GetWorkspaceResponseBodyWorkspace struct {
 	//
 	// example:
 	//
-	// Spark batch job workspace-1
+	// SparkBatchJobWorkspace-1
 	WorkspaceName *string `json:"workspaceName,omitempty" xml:"workspaceName,omitempty"`
 	// The status of the workspace.
 	//
@@ -517,8 +517,10 @@ func (s *GetWorkspaceResponseBodyWorkspace) Validate() error {
 }
 
 type GetWorkspaceResponseBodyWorkspaceFeatures struct {
-	// Specifies whether fine-grained permissions are enabled for the workspace.
+	// Specifies whether fine-grained access control is enabled for the workspace.
 	FineGrainedAuthz *bool `json:"fineGrainedAuthz,omitempty" xml:"fineGrainedAuthz,omitempty"`
+	// Specifies whether system components are metered at a fixed 2 CUs.
+	SystemComponentMetering *bool `json:"systemComponentMetering,omitempty" xml:"systemComponentMetering,omitempty"`
 }
 
 func (s GetWorkspaceResponseBodyWorkspaceFeatures) String() string {
@@ -533,8 +535,17 @@ func (s *GetWorkspaceResponseBodyWorkspaceFeatures) GetFineGrainedAuthz() *bool 
 	return s.FineGrainedAuthz
 }
 
+func (s *GetWorkspaceResponseBodyWorkspaceFeatures) GetSystemComponentMetering() *bool {
+	return s.SystemComponentMetering
+}
+
 func (s *GetWorkspaceResponseBodyWorkspaceFeatures) SetFineGrainedAuthz(v bool) *GetWorkspaceResponseBodyWorkspaceFeatures {
 	s.FineGrainedAuthz = &v
+	return s
+}
+
+func (s *GetWorkspaceResponseBodyWorkspaceFeatures) SetSystemComponentMetering(v bool) *GetWorkspaceResponseBodyWorkspaceFeatures {
+	s.SystemComponentMetering = &v
 	return s
 }
 
@@ -549,7 +560,7 @@ type GetWorkspaceResponseBodyWorkspacePrePaidQuota struct {
 	//
 	// {"cu": 100}
 	AllocatedResource *string `json:"allocatedResource,omitempty" xml:"allocatedResource,omitempty"`
-	// Specifies whether auto-renewal is enabled for the resource. Valid values:
+	// Specifies whether auto-renewal is enabled for the resource.
 	//
 	// - true: Auto-renewal is enabled. The resource is automatically renewed upon expiration.
 	//
@@ -745,7 +756,7 @@ type GetWorkspaceResponseBodyWorkspacePrePaidQuotaGpu struct {
 	//
 	// 8
 	GpuNum *int32 `json:"gpuNum,omitempty" xml:"gpuNum,omitempty"`
-	// The GPU model.
+	// The GPU instance type.
 	//
 	// example:
 	//
@@ -986,7 +997,7 @@ type GetWorkspaceResponseBodyWorkspaceTags struct {
 	//
 	// example:
 	//
-	// [\\"COST\\"]
+	// [\"COST\"]
 	TagKey *string `json:"tagKey,omitempty" xml:"tagKey,omitempty"`
 	// The tag value.
 	//
