@@ -22,7 +22,7 @@ type iDeleteTerminalPolicyResponseBody interface {
 }
 
 type DeleteTerminalPolicyResponseBody struct {
-	// The status code that indicates the processing result. If the call fails, you can troubleshoot the issue based on this code and the error message.
+	// The status code that indicates the processing result. If the call fails, you can use this code and the error message for troubleshooting.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type DeleteTerminalPolicyResponseBody struct {
 	//
 	// parameter error
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID, which is used to identify the request.
+	// The ID of the request.
 	//
 	// example:
 	//

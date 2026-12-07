@@ -16,13 +16,13 @@ type iUnbindCustomDomainRequest interface {
 }
 
 type UnbindCustomDomainRequest struct {
-	// The custom domain name to be dissociated.
+	// The custom domain name to dissociate.
 	//
 	// example:
 	//
 	// desktop.example.com
 	CustomDomain *string `json:"CustomDomain,omitempty" xml:"CustomDomain,omitempty"`
-	// The business type that corresponds to the custom domain name configuration.
+	// The business type associated with the custom domain name configuration.
 	//
 	// example:
 	//

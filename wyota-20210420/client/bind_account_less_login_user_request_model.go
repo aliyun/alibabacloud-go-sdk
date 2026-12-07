@@ -18,9 +18,24 @@ type iBindAccountLessLoginUserRequest interface {
 }
 
 type BindAccountLessLoginUserRequest struct {
-	EndUserId    *string `json:"EndUserId,omitempty" xml:"EndUserId,omitempty"`
+	// The ID of the user to be bound.
+	//
+	// example:
+	//
+	// user-001
+	EndUserId *string `json:"EndUserId,omitempty" xml:"EndUserId,omitempty"`
+	// The serial number of the hardware terminal to which the passwordless logon user is to be bound.
+	//
+	// example:
+	//
+	// ODN49YQCPQYC****
 	SerialNumber *string `json:"SerialNumber,omitempty" xml:"SerialNumber,omitempty"`
-	Uuid         *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
+	// The unique identifier of the terminal to which the passwordless logon user is to be bound.
+	//
+	// example:
+	//
+	// 04873D3898B51A7DF2455C1E1DC9****
+	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
 }
 
 func (s BindAccountLessLoginUserRequest) String() string {

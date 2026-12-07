@@ -124,7 +124,162 @@ func (client *Client) AddTerminalsWithContext(ctx context.Context, request *AddT
 
 // Summary:
 //
-// 绑定免账号登录用户
+// Upgrades a terminal group automatically and specifies whether to wake up terminals by using the Wuying gateway.
+//
+// @param request - AutoUpgradeInOneGroupRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AutoUpgradeInOneGroupResponse
+func (client *Client) AutoUpgradeInOneGroupWithContext(ctx context.Context, request *AutoUpgradeInOneGroupRequest, runtime *dara.RuntimeOptions) (_result *AutoUpgradeInOneGroupResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.MainBizType) {
+		body["MainBizType"] = request.MainBizType
+	}
+
+	if !dara.IsNil(request.TerminalGroupId) {
+		body["TerminalGroupId"] = request.TerminalGroupId
+	}
+
+	if !dara.IsNil(request.WakeUpByAgw) {
+		body["WakeUpByAgw"] = request.WakeUpByAgw
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AutoUpgradeInOneGroup"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AutoUpgradeInOneGroupResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Adds the specified resource groups to a virtual Express Connect circuit in batches.
+//
+// @param request - BatchAddRgToSdnRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchAddRgToSdnResponse
+func (client *Client) BatchAddRgToSdnWithContext(ctx context.Context, request *BatchAddRgToSdnRequest, runtime *dara.RuntimeOptions) (_result *BatchAddRgToSdnResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.OfficeSiteId) {
+		body["OfficeSiteId"] = request.OfficeSiteId
+	}
+
+	if !dara.IsNil(request.OfficeSiteRegion) {
+		body["OfficeSiteRegion"] = request.OfficeSiteRegion
+	}
+
+	if !dara.IsNil(request.ResourceGroupIdJsonList) {
+		body["ResourceGroupIdJsonList"] = request.ResourceGroupIdJsonList
+	}
+
+	if !dara.IsNil(request.ResourceGroupNameJsonList) {
+		body["ResourceGroupNameJsonList"] = request.ResourceGroupNameJsonList
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("BatchAddRgToSdn"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &BatchAddRgToSdnResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Unbinds restricted logon devices in batches.
+//
+// @param request - BatchUnbindDevicesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchUnbindDevicesResponse
+func (client *Client) BatchUnbindDevicesWithContext(ctx context.Context, request *BatchUnbindDevicesRequest, runtime *dara.RuntimeOptions) (_result *BatchUnbindDevicesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	bodyFlat := map[string]interface{}{}
+	if !dara.IsNil(request.BatchUnbindDevicesParams) {
+		bodyFlat["BatchUnbindDevicesParams"] = request.BatchUnbindDevicesParams
+	}
+
+	body = dara.ToMap(body,
+		openapiutil.Query(bodyFlat))
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("BatchUnbindDevices"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &BatchUnbindDevicesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Binds a user for passwordless logon.
 //
 // @param request - BindAccountLessLoginUserRequest
 //
@@ -222,6 +377,139 @@ func (client *Client) BindPasswordFreeLoginUserWithContext(ctx context.Context, 
 		BodyType:    dara.String("json"),
 	}
 	_result = &BindPasswordFreeLoginUserResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Checks the binding status of a CNAME domain name.
+//
+// @param request - CheckCustomDomainCnameBindRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CheckCustomDomainCnameBindResponse
+func (client *Client) CheckCustomDomainCnameBindWithContext(ctx context.Context, request *CheckCustomDomainCnameBindRequest, runtime *dara.RuntimeOptions) (_result *CheckCustomDomainCnameBindResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CustomDomain) {
+		body["CustomDomain"] = request.CustomDomain
+	}
+
+	if !dara.IsNil(request.MainBizType) {
+		body["MainBizType"] = request.MainBizType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CheckCustomDomainCnameBind"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CheckCustomDomainCnameBindResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Checks the effective scope of SDN for a specified workspace.
+//
+// @param request - CheckSdnInEffectRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CheckSdnInEffectResponse
+func (client *Client) CheckSdnInEffectWithContext(ctx context.Context, request *CheckSdnInEffectRequest, runtime *dara.RuntimeOptions) (_result *CheckSdnInEffectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.OfficeSiteId) {
+		body["OfficeSiteId"] = request.OfficeSiteId
+	}
+
+	if !dara.IsNil(request.OfficeSiteRegion) {
+		body["OfficeSiteRegion"] = request.OfficeSiteRegion
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CheckSdnInEffect"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CheckSdnInEffectResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the custom domain name enablement status for the current tenant.
+//
+// @param request - CheckTenantCustomDomainRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CheckTenantCustomDomainResponse
+func (client *Client) CheckTenantCustomDomainWithContext(ctx context.Context, request *CheckTenantCustomDomainRequest, runtime *dara.RuntimeOptions) (_result *CheckTenantCustomDomainResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{}
+	params := &openapiutil.Params{
+		Action:      dara.String("CheckTenantCustomDomain"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CheckTenantCustomDomainResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -413,6 +701,58 @@ func (client *Client) DeleteClientsWithContext(ctx context.Context, request *Del
 
 // Summary:
 //
+// Deletes a user agent server.
+//
+// @param request - DeleteCustomProxyServerRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteCustomProxyServerResponse
+func (client *Client) DeleteCustomProxyServerWithContext(ctx context.Context, request *DeleteCustomProxyServerRequest, runtime *dara.RuntimeOptions) (_result *DeleteCustomProxyServerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.OfficeSiteId) {
+		body["OfficeSiteId"] = request.OfficeSiteId
+	}
+
+	if !dara.IsNil(request.OfficeSiteRegion) {
+		body["OfficeSiteRegion"] = request.OfficeSiteRegion
+	}
+
+	if !dara.IsNil(request.ProxyId) {
+		body["ProxyId"] = request.ProxyId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteCustomProxyServer"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteCustomProxyServerResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes a custom resource.
 //
 // @param request - DeleteCustomResourceRequest
@@ -451,6 +791,98 @@ func (client *Client) DeleteCustomResourceWithContext(ctx context.Context, reque
 		BodyType:    dara.String("json"),
 	}
 	_result = &DeleteCustomResourceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a specified environment survey report by report ID.
+//
+// @param request - DeleteEnvTestReportRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteEnvTestReportResponse
+func (client *Client) DeleteEnvTestReportWithContext(ctx context.Context, request *DeleteEnvTestReportRequest, runtime *dara.RuntimeOptions) (_result *DeleteEnvTestReportResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.MainBizType) {
+		body["MainBizType"] = request.MainBizType
+	}
+
+	if !dara.IsNil(request.TestId) {
+		body["TestId"] = request.TestId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteEnvTestReport"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteEnvTestReportResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a specified desktop client management invitation code.
+//
+// @param request - DeleteInvitationCodeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteInvitationCodeResponse
+func (client *Client) DeleteInvitationCodeWithContext(ctx context.Context, request *DeleteInvitationCodeRequest, runtime *dara.RuntimeOptions) (_result *DeleteInvitationCodeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.InvitationCode) {
+		body["InvitationCode"] = request.InvitationCode
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteInvitationCode"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteInvitationCodeResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -658,6 +1090,50 @@ func (client *Client) DescribeClientsWithContext(ctx context.Context, request *D
 
 // Summary:
 //
+// Downloads the template for batch importing restricted logon devices.
+//
+// @param request - DownloadBindDevicesTemplateRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DownloadBindDevicesTemplateResponse
+func (client *Client) DownloadBindDevicesTemplateWithContext(ctx context.Context, request *DownloadBindDevicesTemplateRequest, runtime *dara.RuntimeOptions) (_result *DownloadBindDevicesTemplateResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.MainBizType) {
+		body["MainBizType"] = request.MainBizType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DownloadBindDevicesTemplate"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DownloadBindDevicesTemplateResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves custom resource statistics information.
 //
 // @param request - GetCustomResourceStatsRequest
@@ -692,6 +1168,102 @@ func (client *Client) GetCustomResourceStatsWithContext(ctx context.Context, req
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetCustomResourceStatsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the administrators associated with a Linggou Exclusive Edition workspace.
+//
+// @param request - GetOfficeSiteBindAdminRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetOfficeSiteBindAdminResponse
+func (client *Client) GetOfficeSiteBindAdminWithContext(ctx context.Context, request *GetOfficeSiteBindAdminRequest, runtime *dara.RuntimeOptions) (_result *GetOfficeSiteBindAdminResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.OfficeSiteId) {
+		body["OfficeSiteId"] = request.OfficeSiteId
+	}
+
+	if !dara.IsNil(request.OfficeSiteRegion) {
+		body["OfficeSiteRegion"] = request.OfficeSiteRegion
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetOfficeSiteBindAdmin"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetOfficeSiteBindAdminResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries or creates a gateway binding token.
+//
+// @param request - GetOrCreateAgwBindTokenRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetOrCreateAgwBindTokenResponse
+func (client *Client) GetOrCreateAgwBindTokenWithContext(ctx context.Context, request *GetOrCreateAgwBindTokenRequest, runtime *dara.RuntimeOptions) (_result *GetOrCreateAgwBindTokenResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.MainBizType) {
+		body["MainBizType"] = request.MainBizType
+	}
+
+	if !dara.IsNil(request.TerminalGroupId) {
+		body["TerminalGroupId"] = request.TerminalGroupId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetOrCreateAgwBindToken"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetOrCreateAgwBindTokenResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -758,6 +1330,43 @@ func (client *Client) GetOrCreateInvitationCodeWithContext(ctx context.Context, 
 
 // Summary:
 //
+// Queries the number of privileges that are pending activation, nearing expiration, or failed to activate.
+//
+// @param request - GetRightsDashboardRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetRightsDashboardResponse
+func (client *Client) GetRightsDashboardWithContext(ctx context.Context, request *GetRightsDashboardRequest, runtime *dara.RuntimeOptions) (_result *GetRightsDashboardResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetRightsDashboard"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetRightsDashboardResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the number of terminals.
 //
 // @param request - GetTerminalCountRequest
@@ -792,6 +1401,109 @@ func (client *Client) GetTerminalCountWithContext(ctx context.Context, request *
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetTerminalCountResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the password-free logon information of users.
+//
+// @param request - ListBindAccountLessLoginUserRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListBindAccountLessLoginUserResponse
+func (client *Client) ListBindAccountLessLoginUserWithContext(ctx context.Context, request *ListBindAccountLessLoginUserRequest, runtime *dara.RuntimeOptions) (_result *ListBindAccountLessLoginUserResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ClientType) {
+		body["ClientType"] = request.ClientType
+	}
+
+	bodyFlat := map[string]interface{}{}
+	if !dara.IsNil(request.EndUserIds) {
+		bodyFlat["EndUserIds"] = request.EndUserIds
+	}
+
+	if !dara.IsNil(request.MainBizType) {
+		body["MainBizType"] = request.MainBizType
+	}
+
+	body = dara.ToMap(body,
+		openapiutil.Query(bodyFlat))
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListBindAccountLessLoginUser"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListBindAccountLessLoginUserResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the location of the public IP address of a terminal based on the terminal type.
+//
+// @param request - ListIpGeolocationRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListIpGeolocationResponse
+func (client *Client) ListIpGeolocationWithContext(ctx context.Context, request *ListIpGeolocationRequest, runtime *dara.RuntimeOptions) (_result *ListIpGeolocationResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ClientType) {
+		body["ClientType"] = request.ClientType
+	}
+
+	if !dara.IsNil(request.MainBizType) {
+		body["MainBizType"] = request.MainBizType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListIpGeolocation"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListIpGeolocationResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -894,6 +1606,73 @@ func (client *Client) ListTerminalWithContext(ctx context.Context, request *List
 
 // Summary:
 //
+// Queries the list and count of restricted logon clients for users.
+//
+// @param request - ListUserBindInfosRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListUserBindInfosResponse
+func (client *Client) ListUserBindInfosWithContext(ctx context.Context, request *ListUserBindInfosRequest, runtime *dara.RuntimeOptions) (_result *ListUserBindInfosResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AdDomain) {
+		body["AdDomain"] = request.AdDomain
+	}
+
+	if !dara.IsNil(request.ClientType) {
+		body["ClientType"] = request.ClientType
+	}
+
+	if !dara.IsNil(request.DirectoryId) {
+		body["DirectoryId"] = request.DirectoryId
+	}
+
+	bodyFlat := map[string]interface{}{}
+	if !dara.IsNil(request.EndUserIds) {
+		bodyFlat["EndUserIds"] = request.EndUserIds
+	}
+
+	if !dara.IsNil(request.MainBizType) {
+		body["MainBizType"] = request.MainBizType
+	}
+
+	if !dara.IsNil(request.UserType) {
+		body["UserType"] = request.UserType
+	}
+
+	body = dara.ToMap(body,
+		openapiutil.Query(bodyFlat))
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListUserBindInfos"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListUserBindInfosResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the distribution of endpoint versions.
 //
 // @param request - ListVersionDistributionRequest
@@ -944,6 +1723,62 @@ func (client *Client) ListVersionDistributionWithContext(ctx context.Context, re
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListVersionDistributionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the name of a virtual leased line in a specified workspace.
+//
+// @param request - ModifySdnNameRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifySdnNameResponse
+func (client *Client) ModifySdnNameWithContext(ctx context.Context, request *ModifySdnNameRequest, runtime *dara.RuntimeOptions) (_result *ModifySdnNameResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Name) {
+		body["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.OfficeSiteId) {
+		body["OfficeSiteId"] = request.OfficeSiteId
+	}
+
+	if !dara.IsNil(request.OfficeSiteRegion) {
+		body["OfficeSiteRegion"] = request.OfficeSiteRegion
+	}
+
+	if !dara.IsNil(request.SdnId) {
+		body["SdnId"] = request.SdnId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifySdnName"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifySdnNameResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -1071,7 +1906,59 @@ func (client *Client) SetLocationInfoWithContext(ctx context.Context, request *S
 
 // Summary:
 //
-// 解绑免账号登录用户
+// Sets the office network ID for passwordless logon for a terminal group.
+//
+// @param request - SetLoginConfigRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SetLoginConfigResponse
+func (client *Client) SetLoginConfigWithContext(ctx context.Context, request *SetLoginConfigRequest, runtime *dara.RuntimeOptions) (_result *SetLoginConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.MainBizType) {
+		body["MainBizType"] = request.MainBizType
+	}
+
+	if !dara.IsNil(request.OfficeSiteId) {
+		body["OfficeSiteId"] = request.OfficeSiteId
+	}
+
+	if !dara.IsNil(request.TerminalGroupId) {
+		body["TerminalGroupId"] = request.TerminalGroupId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SetLoginConfig"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SetLoginConfigResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Dissociates an account-free logon user.
 //
 // @param request - UnbindAccountLessLoginUserRequest
 //
@@ -1209,6 +2096,50 @@ func (client *Client) UnbindPasswordFreeLoginUserWithContext(ctx context.Context
 		BodyType:    dara.String("json"),
 	}
 	_result = &UnbindPasswordFreeLoginUserResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Disassociates the specified on-premises device.
+//
+// @param request - UnbindSdnDeviceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UnbindSdnDeviceResponse
+func (client *Client) UnbindSdnDeviceWithContext(ctx context.Context, request *UnbindSdnDeviceRequest, runtime *dara.RuntimeOptions) (_result *UnbindSdnDeviceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Uuid) {
+		body["Uuid"] = request.Uuid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UnbindSdnDevice"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UnbindSdnDeviceResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

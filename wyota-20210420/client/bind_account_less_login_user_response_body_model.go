@@ -22,11 +22,32 @@ type iBindAccountLessLoginUserResponseBody interface {
 }
 
 type BindAccountLessLoginUserResponseBody struct {
-	Code           *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	HttpStatusCode *int32  `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	Message        *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	RequestId      *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Success        *bool   `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The status code that indicates the business processing result. If the call fails, you can use this code and the error message for troubleshooting.
+	//
+	// example:
+	//
+	// PARAM_ERROR
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The HTTP status code.
+	//
+	// example:
+	//
+	// 400
+	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
+	// The error message returned when the call fails.
+	//
+	// example:
+	//
+	// parameter error
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The request ID used to locate the call.
+	//
+	// example:
+	//
+	// 00000000-0000-4000-8000-000000000001
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the call was successful. A value of true indicates success. A value of false indicates failure.
+	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
 func (s BindAccountLessLoginUserResponseBody) String() string {

@@ -20,9 +20,9 @@ type CloseFeedbackIssueRequest struct {
 	//
 	// example:
 	//
-	// The issue has been resolved
+	// Issue resolved
 	CloseReason *string `json:"CloseReason,omitempty" xml:"CloseReason,omitempty"`
-	// The ID of the feedback issue to be closed.
+	// The ID of the feedback issue to close.
 	//
 	// example:
 	//

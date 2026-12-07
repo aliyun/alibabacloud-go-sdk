@@ -16,8 +16,18 @@ type iUnbindAccountLessLoginUserRequest interface {
 }
 
 type UnbindAccountLessLoginUserRequest struct {
+	// The serial number of the hardware terminal to dissociate.
+	//
+	// example:
+	//
+	// ODN49YQCPQYC****
 	SerialNumber *string `json:"SerialNumber,omitempty" xml:"SerialNumber,omitempty"`
-	Uuid         *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
+	// The unique identifier of the terminal to dissociate.
+	//
+	// example:
+	//
+	// 04873D3898B51A7DF2455C1E1DC9****
+	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
 }
 
 func (s UnbindAccountLessLoginUserRequest) String() string {

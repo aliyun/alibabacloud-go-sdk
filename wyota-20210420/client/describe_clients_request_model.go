@@ -42,7 +42,7 @@ type iDescribeClientsRequest interface {
 }
 
 type DescribeClientsRequest struct {
-	// aliuid
+	// The Alibaba Cloud account ID.
 	//
 	// example:
 	//
@@ -62,7 +62,13 @@ type DescribeClientsRequest struct {
 	//
 	// cr-***
 	CustomResourceId *string `json:"CustomResourceId,omitempty" xml:"CustomResourceId,omitempty"`
-	// The effective status of the custom task. Valid values: true (effective), false (invalid), and null (all).
+	// The effective status of the custom task. Valid values:
+	//
+	// - true: Effective.
+	//
+	// - false: Invalid.
+	//
+	// - null: All.
 	CustomResourceStatus *bool `json:"CustomResourceStatus,omitempty" xml:"CustomResourceStatus,omitempty"`
 	// Specifies whether the client is managed.
 	//
@@ -94,19 +100,19 @@ type DescribeClientsRequest struct {
 	//
 	// AAAAAdEdsXbwG2ZlbWCzN4wTTg6wQvfp7u1BJl4bxCAby41POSaYAlCvfULQpkAnb0ff****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The status of the software client.
+	// The status of the soft client.
 	//
 	// example:
 	//
 	// True
 	OnlineStatus *bool `json:"OnlineStatus,omitempty" xml:"OnlineStatus,omitempty"`
-	// The platform of the software client.
+	// The platform of the soft client.
 	//
 	// example:
 	//
 	// linux
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
-	// The keyword for fuzzy search. You can search by SN, alias, or IP address. This parameter is incompatible with exact search parameters.
+	// The keyword for fuzzy search. Fuzzy search is supported by SN, alias, and IP address. This parameter is incompatible with exact search parameters.
 	//
 	// example:
 	//
@@ -120,7 +126,7 @@ type DescribeClientsRequest struct {
 	TerminalGroupId *string `json:"TerminalGroupId,omitempty" xml:"TerminalGroupId,omitempty"`
 	// The UUIDs of the servers to query. Separate multiple UUIDs with commas (,).
 	Uuids []*string `json:"Uuids,omitempty" xml:"Uuids,omitempty" type:"Repeated"`
-	// Specifies whether to return the bound users.
+	// Specifies whether to return the bound user.
 	WithBindUser *bool `json:"WithBindUser,omitempty" xml:"WithBindUser,omitempty"`
 }
 
