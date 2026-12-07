@@ -28,7 +28,7 @@ type CreateDisasterRecoveryResponseBody struct {
 	//
 	// 12345
 	Data *int64 `json:"data,omitempty" xml:"data,omitempty"`
-	// The error code returned when the request fails. For example, ILLEGAL_ARGUMENT is returned when the region of the project cannot be determined.
+	// The error code returned when the request fails. For example, ILLEGAL_ARGUMENT is returned when the project region cannot be determined.
 	//
 	// example:
 	//

@@ -18,9 +18,13 @@ type UpdateProjectIpWhiteListRequest struct {
 	//
 	// example:
 	//
-	// {"ipWhiteList":{"ipList": "", //string, separate multiple values with commas
+	// json
 	//
-	//                 "vpcIpList": ""}}
+	// {"ipWhiteList":{"ipList": "", //string Separate multiple values with commas
+	//
+	//                 "vpcIpList": "", //}
+	//
+	//                }
 	Body *string `json:"body,omitempty" xml:"body,omitempty"`
 }
 

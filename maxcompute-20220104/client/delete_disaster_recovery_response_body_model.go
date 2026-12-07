@@ -22,13 +22,13 @@ type iDeleteDisasterRecoveryResponseBody interface {
 }
 
 type DeleteDisasterRecoveryResponseBody struct {
-	// The data returned when the request is successful. The value is success. This value is also returned if the project passes the tenant ownership check but has no disaster recovery configuration.
+	// The returned data. The value is success if the request is processed successfully. This value is also returned if the project passes the tenant ownership check but has no disaster recovery configuration.
 	//
 	// example:
 	//
 	// success
 	Data *string `json:"data,omitempty" xml:"data,omitempty"`
-	// The error code returned when the request fails. For example, if you request to disable disaster recovery during initialization, ILLEGAL_REQUEST is returned.
+	// The error code returned when the request fails. For example, if you request to disable disaster recovery while it is being initialized, ILLEGAL_REQUEST is returned.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type DeleteDisasterRecoveryResponseBody struct {
 	//
 	// Can\"t delete project disaster recovery when it is initialing
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The HTTP status code of the request. The value is 200 if the request is successful, or 400 if disaster recovery initialization is in progress.
+	// The HTTP status code of the request. The value is 200 if the request is successful, or 400 if disaster recovery is being initialized.
 	//
 	// example:
 	//

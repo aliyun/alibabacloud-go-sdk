@@ -22,7 +22,7 @@ type iSwitchCrossRegionReplicationResponseBody interface {
 }
 
 type SwitchCrossRegionReplicationResponseBody struct {
-	// The value ok returned when the request is processed successfully. This value is returned when the switchover is completed, the project has no replication tasks, or the tasks have already been switched.
+	// Returns ok if the request is processed successfully. This value is returned when the switchover is completed, the project has no replication tasks, or the tasks have already been switched.
 	//
 	// example:
 	//
@@ -40,13 +40,13 @@ type SwitchCrossRegionReplicationResponseBody struct {
 	//
 	// Access denied.
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The HTTP status code of the request. The value is 200 if the request succeeds.
+	// The HTTP status code of the request. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique identifier of the request. You can provide this value for troubleshooting.
+	// The unique identifier of the request. Provide this value for troubleshooting.
 	//
 	// example:
 	//

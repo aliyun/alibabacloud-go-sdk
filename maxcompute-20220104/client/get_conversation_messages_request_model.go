@@ -36,7 +36,7 @@ type GetConversationMessagesRequest struct {
 	//
 	// - false: Does not refresh the status.
 	//
-	// Default value: false. The refresh result is returned in the runRefresh field.
+	// Default value: false. The refresh results are returned in the runRefresh field.
 	RefreshRuns *bool `json:"refreshRuns,omitempty" xml:"refreshRuns,omitempty"`
 }
 

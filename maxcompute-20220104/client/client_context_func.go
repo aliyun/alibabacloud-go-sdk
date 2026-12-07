@@ -314,7 +314,7 @@ func (client *Client) CancelAgentChatWithContext(ctx context.Context, request *C
 //
 // Description:
 //
-// Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+// Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.
 //
 // @param request - ChatSseRequest
 //
@@ -335,7 +335,7 @@ func (client *Client) ChatSseWithSSECtx(ctx context.Context, request *ChatSseReq
 //
 // Description:
 //
-// Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\\"s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.
+// Invokes the MaxAgent intelligent service, which provides features such as product consultation, business data queries, and job diagnostics for MaxCompute. The API streams the infer procedure, reply messages, and artifact events of the agent by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context. You can trigger Solutions workflows by using preset commands and commit structured confirmation information for trial runs or full execute by using workflowRequest.
 //
 // @param request - ChatSseRequest
 //
@@ -667,7 +667,7 @@ func (client *Client) CreateCrossRegionReplicationWithContext(ctx context.Contex
 
 // Summary:
 //
-// Creates a zone-disaster recovery configuration for a specified MaxCompute project, starts disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
+// Creates a zone-disaster recovery configuration for a specified MaxCompute project, enables disaster recovery, and returns the configuration ID. After the creation succeeds, you can call GetDisasterRecovery to query the disaster recovery status of the project.
 //
 // @param request - CreateDisasterRecoveryRequest
 //
@@ -1761,7 +1761,7 @@ func (client *Client) DeleteComputeQuotaPlanWithContext(ctx context.Context, nic
 
 // Summary:
 //
-// Deletes the cross-region replication task for a specified MaxCompute project. The call returns a success response even if no replication task exists for the project.
+// Deletes the cross-region replication task for a specified MaxCompute project. The call still returns a success response if the project does not have a replication task.
 //
 // @param request - DeleteCrossRegionReplicationRequest
 //
@@ -1808,7 +1808,7 @@ func (client *Client) DeleteCrossRegionReplicationWithContext(ctx context.Contex
 
 // Summary:
 //
-// Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the operation returns a success response directly. If disaster recovery initialization is in progress, wait for the initialization to complete before calling this operation. After a success response is returned, background cleanup may still be in progress.
+// Disables zone-disaster recovery for a specified MaxCompute project. If the project passes the tenant ownership check and has no disaster recovery configuration, the API operation returns a success response directly. If disaster recovery is being initialized, wait until the initialization is complete before calling this operation. After the API operation returns a success response, background cleanup may still be in progress.
 //
 // @param request - DeleteDisasterRecoveryRequest
 //
@@ -3054,7 +3054,7 @@ func (client *Client) GetComputeQuotaScheduleWithContext(ctx context.Context, ni
 
 // Summary:
 //
-// Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.
+// Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
 //
 // @param request - GetConversationMessagesRequest
 //
@@ -3109,7 +3109,7 @@ func (client *Client) GetConversationMessagesWithContext(ctx context.Context, co
 
 // Summary:
 //
-// Queries the daily cross-region replication trends of a specified MaxCompute project to retrieve the source project data volume, replicated data volume, and daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks exist, an empty list is returned.
+// Queries the daily cross-region replication trends of a specified MaxCompute project. This operation retrieves the data volume of the source project, the volume of replicated data, and the daily replication traffic. You must specify the backup region, start date, and end date. If no matching replication tasks are found, an empty list is returned.
 //
 // @param request - GetCrossRegionReplicationTrendsRequest
 //
@@ -3158,6 +3158,104 @@ func (client *Client) GetCrossRegionReplicationTrendsWithContext(ctx context.Con
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetCrossRegionReplicationTrendsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the number of diagnostic tasks.
+//
+// @param request - GetDiagnosisCountRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetDiagnosisCountResponse
+func (client *Client) GetDiagnosisCountWithContext(ctx context.Context, request *GetDiagnosisCountRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetDiagnosisCountResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.From) {
+		query["from"] = request.From
+	}
+
+	if !dara.IsNil(request.To) {
+		query["to"] = request.To
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetDiagnosisCount"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobinsight/count"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetDiagnosisCountResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.
+//
+// @param request - GetDisasterRecoveryRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetDisasterRecoveryResponse
+func (client *Client) GetDisasterRecoveryWithContext(ctx context.Context, projectName *string, request *GetDisasterRecoveryRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetDisasterRecoveryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetDisasterRecovery"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/disasterRecoveries/" + dara.PercentEncode(dara.StringValue(projectName))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetDisasterRecoveryResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -3286,6 +3384,99 @@ func (client *Client) GetEffectivePlanWithContext(ctx context.Context, nickname 
 
 // Summary:
 //
+// Retrieves the fault information of a job.
+//
+// @param tmpReq - GetErrorMsgRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetErrorMsgResponse
+func (client *Client) GetErrorMsgWithContext(ctx context.Context, project *string, instance *string, tmpReq *GetErrorMsgRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetErrorMsgResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &GetErrorMsgShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ExtendParams) {
+		request.ExtendParamsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ExtendParams, dara.String("extendParams"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Subkeys) {
+		request.SubkeysShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Subkeys, dara.String("subkeys"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccessId) {
+		query["accessId"] = request.AccessId
+	}
+
+	if !dara.IsNil(request.AccessKey) {
+		query["accessKey"] = request.AccessKey
+	}
+
+	if !dara.IsNil(request.AuthType) {
+		query["authType"] = request.AuthType
+	}
+
+	if !dara.IsNil(request.ExtendParamsShrink) {
+		query["extendParams"] = request.ExtendParamsShrink
+	}
+
+	if !dara.IsNil(request.H) {
+		query["h"] = request.H
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["instanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.SubkeysShrink) {
+		query["subkeys"] = request.SubkeysShrink
+	}
+
+	if !dara.IsNil(request.Token) {
+		query["token"] = request.Token
+	}
+
+	if !dara.IsNil(request.YunKp) {
+		query["yunKp"] = request.YunKp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetErrorMsg"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/inner/logview/project/" + dara.PercentEncode(dara.StringValue(project)) + "/instance/" + dara.PercentEncode(dara.StringValue(instance)) + "/errorMsg"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetErrorMsgResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Returns a deduplicated list of regions where the current account has MaxCompute user resources. The list can be filtered by billing method and region.
 //
 // @param request - GetExistUserResourceRegionRequest
@@ -3374,6 +3565,99 @@ func (client *Client) GetFunctionInfoWithContext(ctx context.Context, projectNam
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetFunctionInfoResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the Fuxi Sensor data of a specified job instance by log ID and time range.
+//
+// @param tmpReq - GetFuxiSensorRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetFuxiSensorResponse
+func (client *Client) GetFuxiSensorWithContext(ctx context.Context, project *string, instance *string, tmpReq *GetFuxiSensorRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetFuxiSensorResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &GetFuxiSensorShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ExtendParams) {
+		request.ExtendParamsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ExtendParams, dara.String("extendParams"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Subkeys) {
+		request.SubkeysShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Subkeys, dara.String("subkeys"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccessId) {
+		query["accessId"] = request.AccessId
+	}
+
+	if !dara.IsNil(request.AccessKey) {
+		query["accessKey"] = request.AccessKey
+	}
+
+	if !dara.IsNil(request.AuthType) {
+		query["authType"] = request.AuthType
+	}
+
+	if !dara.IsNil(request.ExtendParamsShrink) {
+		query["extendParams"] = request.ExtendParamsShrink
+	}
+
+	if !dara.IsNil(request.H) {
+		query["h"] = request.H
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["instanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.SubkeysShrink) {
+		query["subkeys"] = request.SubkeysShrink
+	}
+
+	if !dara.IsNil(request.Token) {
+		query["token"] = request.Token
+	}
+
+	if !dara.IsNil(request.YunKp) {
+		query["yunKp"] = request.YunKp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetFuxiSensor"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/inner/logview/project/" + dara.PercentEncode(dara.StringValue(project)) + "/instance/" + dara.PercentEncode(dara.StringValue(instance)) + "/fuxisensor"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetFuxiSensorResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -3970,6 +4254,57 @@ func (client *Client) GetLogviewDownloadUrlWithContext(ctx context.Context, proj
 
 // Summary:
 //
+// Retrieves the download URL for the LogView table.
+//
+// @param request - GetLogviewTableDownloadUrlRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetLogviewTableDownloadUrlResponse
+func (client *Client) GetLogviewTableDownloadUrlWithContext(ctx context.Context, project *string, instance *string, request *GetLogviewTableDownloadUrlRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetLogviewTableDownloadUrlResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ExtendParams) {
+		query["extendParams"] = request.ExtendParams
+	}
+
+	if !dara.IsNil(request.UseVpcEndpoint) {
+		query["useVpcEndpoint"] = request.UseVpcEndpoint
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetLogviewTableDownloadUrl"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/logview/project/" + dara.PercentEncode(dara.StringValue(project)) + "/instance/" + dara.PercentEncode(dara.StringValue(instance)) + "/logviewTable/downloadUrl"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetLogviewTableDownloadUrlResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the definition, cumulative benefits, refresh configuration, and refresh history of a specified materialized view.
 //
 // @param request - GetMaterializedViewRequest
@@ -4101,6 +4436,99 @@ func (client *Client) GetMaterializedViewsUtilityByProjectWithContext(ctx contex
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetMaterializedViewsUtilityByProjectResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a single LogView data item of a job instance by using a specified parser. The returned content is determined by the data item.
+//
+// @param tmpReq - GetMatrixByParserTypeAndIdRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetMatrixByParserTypeAndIdResponse
+func (client *Client) GetMatrixByParserTypeAndIdWithContext(ctx context.Context, project *string, instance *string, parserType *string, matrixItem *string, tmpReq *GetMatrixByParserTypeAndIdRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetMatrixByParserTypeAndIdResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &GetMatrixByParserTypeAndIdShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ExtendParams) {
+		request.ExtendParamsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ExtendParams, dara.String("extendParams"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Subkeys) {
+		request.SubkeysShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Subkeys, dara.String("subkeys"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccessId) {
+		query["accessId"] = request.AccessId
+	}
+
+	if !dara.IsNil(request.AccessKey) {
+		query["accessKey"] = request.AccessKey
+	}
+
+	if !dara.IsNil(request.AuthType) {
+		query["authType"] = request.AuthType
+	}
+
+	if !dara.IsNil(request.ExtendParamsShrink) {
+		query["extendParams"] = request.ExtendParamsShrink
+	}
+
+	if !dara.IsNil(request.H) {
+		query["h"] = request.H
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["instanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.SubkeysShrink) {
+		query["subkeys"] = request.SubkeysShrink
+	}
+
+	if !dara.IsNil(request.Token) {
+		query["token"] = request.Token
+	}
+
+	if !dara.IsNil(request.YunKp) {
+		query["yunKp"] = request.YunKp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetMatrixByParserTypeAndId"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/inner/logview/project/" + dara.PercentEncode(dara.StringValue(project)) + "/instance/" + dara.PercentEncode(dara.StringValue(instance)) + "/type/" + dara.PercentEncode(dara.StringValue(parserType)) + "/matrix/" + dara.PercentEncode(dara.StringValue(matrixItem))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetMatrixByParserTypeAndIdResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -4742,6 +5170,99 @@ func (client *Client) GetNetworkLinkWithContext(ctx context.Context, networkLink
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetNetworkLinkResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the operation records of a specified job instance, including the operator, operation description, and timestamp.
+//
+// @param tmpReq - GetOperationHistoryRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetOperationHistoryResponse
+func (client *Client) GetOperationHistoryWithContext(ctx context.Context, project *string, instance *string, tmpReq *GetOperationHistoryRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetOperationHistoryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &GetOperationHistoryShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ExtendParams) {
+		request.ExtendParamsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ExtendParams, dara.String("extendParams"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Subkeys) {
+		request.SubkeysShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Subkeys, dara.String("subkeys"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccessId) {
+		query["accessId"] = request.AccessId
+	}
+
+	if !dara.IsNil(request.AccessKey) {
+		query["accessKey"] = request.AccessKey
+	}
+
+	if !dara.IsNil(request.AuthType) {
+		query["authType"] = request.AuthType
+	}
+
+	if !dara.IsNil(request.ExtendParamsShrink) {
+		query["extendParams"] = request.ExtendParamsShrink
+	}
+
+	if !dara.IsNil(request.H) {
+		query["h"] = request.H
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["instanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.SubkeysShrink) {
+		query["subkeys"] = request.SubkeysShrink
+	}
+
+	if !dara.IsNil(request.Token) {
+		query["token"] = request.Token
+	}
+
+	if !dara.IsNil(request.YunKp) {
+		query["yunKp"] = request.YunKp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetOperationHistory"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/inner/logview/project/" + dara.PercentEncode(dara.StringValue(project)) + "/instance/" + dara.PercentEncode(dara.StringValue(instance)) + "/operationHistory"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetOperationHistoryResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -5488,6 +6009,69 @@ func (client *Client) GetRunningJobsWithContext(ctx context.Context, tmpReq *Get
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetRunningJobsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
+//
+// @param request - GetSQLJobDiagnosisRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetSQLJobDiagnosisResponse
+func (client *Client) GetSQLJobDiagnosisWithContext(ctx context.Context, request *GetSQLJobDiagnosisRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetSQLJobDiagnosisResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["instanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.JobInsightId) {
+		query["jobInsightId"] = request.JobInsightId
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetSQLJobDiagnosis"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobinsight/sql"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetSQLJobDiagnosisResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -6276,6 +6860,99 @@ func (client *Client) GetStorageSummaryComparedWithContext(ctx context.Context, 
 
 // Summary:
 //
+// Queries the sub-statuses of a specified job instance to help you understand the execution process of the instance.
+//
+// @param tmpReq - GetSubStatusHistoryRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetSubStatusHistoryResponse
+func (client *Client) GetSubStatusHistoryWithContext(ctx context.Context, project *string, instance *string, tmpReq *GetSubStatusHistoryRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetSubStatusHistoryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &GetSubStatusHistoryShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ExtendParams) {
+		request.ExtendParamsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ExtendParams, dara.String("extendParams"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Subkeys) {
+		request.SubkeysShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Subkeys, dara.String("subkeys"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccessId) {
+		query["accessId"] = request.AccessId
+	}
+
+	if !dara.IsNil(request.AccessKey) {
+		query["accessKey"] = request.AccessKey
+	}
+
+	if !dara.IsNil(request.AuthType) {
+		query["authType"] = request.AuthType
+	}
+
+	if !dara.IsNil(request.ExtendParamsShrink) {
+		query["extendParams"] = request.ExtendParamsShrink
+	}
+
+	if !dara.IsNil(request.H) {
+		query["h"] = request.H
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["instanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.SubkeysShrink) {
+		query["subkeys"] = request.SubkeysShrink
+	}
+
+	if !dara.IsNil(request.Token) {
+		query["token"] = request.Token
+	}
+
+	if !dara.IsNil(request.YunKp) {
+		query["yunKp"] = request.YunKp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetSubStatusHistory"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/inner/logview/project/" + dara.PercentEncode(dara.StringValue(project)) + "/instance/" + dara.PercentEncode(dara.StringValue(instance)) + "/subStatusHistory"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetSubStatusHistoryResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.
 //
 // @param request - GetTableInfoRequest
@@ -6317,6 +6994,99 @@ func (client *Client) GetTableInfoWithContext(ctx context.Context, projectName *
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetTableInfoResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the task type of a specified job instance. For MaxFrame tasks, the return value consists of the task type, an underscore, and the execution command.
+//
+// @param tmpReq - GetTaskTypeRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetTaskTypeResponse
+func (client *Client) GetTaskTypeWithContext(ctx context.Context, project *string, instance *string, tmpReq *GetTaskTypeRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetTaskTypeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &GetTaskTypeShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ExtendParams) {
+		request.ExtendParamsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ExtendParams, dara.String("extendParams"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Subkeys) {
+		request.SubkeysShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Subkeys, dara.String("subkeys"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccessId) {
+		query["accessId"] = request.AccessId
+	}
+
+	if !dara.IsNil(request.AccessKey) {
+		query["accessKey"] = request.AccessKey
+	}
+
+	if !dara.IsNil(request.AuthType) {
+		query["authType"] = request.AuthType
+	}
+
+	if !dara.IsNil(request.ExtendParamsShrink) {
+		query["extendParams"] = request.ExtendParamsShrink
+	}
+
+	if !dara.IsNil(request.H) {
+		query["h"] = request.H
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["instanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.SubkeysShrink) {
+		query["subkeys"] = request.SubkeysShrink
+	}
+
+	if !dara.IsNil(request.Token) {
+		query["token"] = request.Token
+	}
+
+	if !dara.IsNil(request.YunKp) {
+		query["yunKp"] = request.YunKp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetTaskType"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/inner/logview/project/" + dara.PercentEncode(dara.StringValue(project)) + "/instance/" + dara.PercentEncode(dara.StringValue(instance)) + "/taskType"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetTaskTypeResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -7675,7 +8445,74 @@ func (client *Client) ListConversationsWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Performs a paging query on cross-region replication tasks that have not executed a primary/secondary switchover. You can filter the results by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the last security snapshot.
+// Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
+//
+// @param request - ListCrossRegionRepTablesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListCrossRegionRepTablesResponse
+func (client *Client) ListCrossRegionRepTablesWithContext(ctx context.Context, projectName *string, request *ListCrossRegionRepTablesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListCrossRegionRepTablesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BackupRegion) {
+		query["backupRegion"] = request.BackupRegion
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SchemaName) {
+		query["schemaName"] = request.SchemaName
+	}
+
+	if !dara.IsNil(request.TableName) {
+		query["tableName"] = request.TableName
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListCrossRegionRepTables"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/crossRegionReplications/" + dara.PercentEncode(dara.StringValue(projectName)) + "/tables"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListCrossRegionRepTablesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query for cross-region replication tasks for which no primary/secondary switchover has been executed. The results can be filtered by source project name and backup region. The results are sorted by task ID in ascending order and include the source region, backup region, replicated data volume, and the time of the most recent security snapshot.
 //
 // @param request - ListCrossRegionReplicationsRequest
 //
@@ -7736,6 +8573,238 @@ func (client *Client) ListCrossRegionReplicationsWithContext(ctx context.Context
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListCrossRegionReplicationsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
+//
+// @param request - ListDisasterRecoveriesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListDisasterRecoveriesResponse
+func (client *Client) ListDisasterRecoveriesWithContext(ctx context.Context, request *ListDisasterRecoveriesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListDisasterRecoveriesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListDisasterRecoveries"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/disasterRecoveries"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListDisasterRecoveriesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
+//
+// @param request - ListDisasterRecoveryAzRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListDisasterRecoveryAzResponse
+func (client *Client) ListDisasterRecoveryAzWithContext(ctx context.Context, projectName *string, request *ListDisasterRecoveryAzRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListDisasterRecoveryAzResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListDisasterRecoveryAz"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/disasterRecoveries/" + dara.PercentEncode(dara.StringValue(projectName)) + "/az"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListDisasterRecoveryAzResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
+//
+// @param request - ListDisasterRecoveryPartitionsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListDisasterRecoveryPartitionsResponse
+func (client *Client) ListDisasterRecoveryPartitionsWithContext(ctx context.Context, projectName *string, tableName *string, request *ListDisasterRecoveryPartitionsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListDisasterRecoveryPartitionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.PartitionName) {
+		query["partitionName"] = request.PartitionName
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.SchemaName) {
+		query["schemaName"] = request.SchemaName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListDisasterRecoveryPartitions"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/disasterRecoveries/" + dara.PercentEncode(dara.StringValue(projectName)) + "/tables/" + dara.PercentEncode(dara.StringValue(tableName)) + "/partitions"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListDisasterRecoveryPartitionsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.
+//
+// @param request - ListDisasterRecoveryTablesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListDisasterRecoveryTablesResponse
+func (client *Client) ListDisasterRecoveryTablesWithContext(ctx context.Context, projectName *string, request *ListDisasterRecoveryTablesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListDisasterRecoveryTablesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.SchemaName) {
+		query["schemaName"] = request.SchemaName
+	}
+
+	if !dara.IsNil(request.TableName) {
+		query["tableName"] = request.TableName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListDisasterRecoveryTables"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/disasterRecoveries/" + dara.PercentEncode(dara.StringValue(projectName)) + "/tables"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListDisasterRecoveryTablesResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -9735,6 +10804,65 @@ func (client *Client) ListPeriodicTasksWithContext(ctx context.Context, project 
 
 // Summary:
 //
+// Lists the disaster recovery switchover progress of disaster recovery projects.
+//
+// @param request - ListProjectDrProgressRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListProjectDrProgressResponse
+func (client *Client) ListProjectDrProgressWithContext(ctx context.Context, request *ListProjectDrProgressRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListProjectDrProgressResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListProjectDrProgress"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/disasterRecoveriesProgress"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListProjectDrProgressResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Performs a paged query for materialized view recommendations in a specified project. You can further filter the paging results by the source tables involved in the recommended queries.
 //
 // @param request - ListProjectMvRecommendationsRequest
@@ -11329,6 +12457,99 @@ func (client *Client) LivyProxyWithContext(ctx context.Context, livyServerName *
 
 // Summary:
 //
+// Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.
+//
+// @param tmpReq - MessageInfoRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return MessageInfoResponse
+func (client *Client) MessageInfoWithContext(ctx context.Context, project *string, instance *string, tmpReq *MessageInfoRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *MessageInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &MessageInfoShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ExtendParams) {
+		request.ExtendParamsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ExtendParams, dara.String("extendParams"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Subkeys) {
+		request.SubkeysShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Subkeys, dara.String("subkeys"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccessId) {
+		query["accessId"] = request.AccessId
+	}
+
+	if !dara.IsNil(request.AccessKey) {
+		query["accessKey"] = request.AccessKey
+	}
+
+	if !dara.IsNil(request.AuthType) {
+		query["authType"] = request.AuthType
+	}
+
+	if !dara.IsNil(request.ExtendParamsShrink) {
+		query["extendParams"] = request.ExtendParamsShrink
+	}
+
+	if !dara.IsNil(request.H) {
+		query["h"] = request.H
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["instanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.SubkeysShrink) {
+		query["subkeys"] = request.SubkeysShrink
+	}
+
+	if !dara.IsNil(request.Token) {
+		query["token"] = request.Token
+	}
+
+	if !dara.IsNil(request.YunKp) {
+		query["yunKp"] = request.YunKp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("MessageInfo"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/inner/logview/project/" + dara.PercentEncode(dara.StringValue(project)) + "/instance/" + dara.PercentEncode(dara.StringValue(instance)) + "/message"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &MessageInfoResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Forwards a request with the specified method, path, and parameters to MaxCompute Catalog and returns the catalog response. This operation can be used for semantic models, data scanning, and connections.
 //
 // @param request - OperateOdpsCatalogRequest
@@ -12627,6 +13848,99 @@ func (client *Client) RetryMmsTaskWithContext(ctx context.Context, sourceId *str
 
 // Summary:
 //
+// Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.
+//
+// @param tmpReq - SaveLogviewRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SaveLogviewResponse
+func (client *Client) SaveLogviewWithContext(ctx context.Context, project *string, instance *string, tmpReq *SaveLogviewRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *SaveLogviewResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &SaveLogviewShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ExtendParams) {
+		request.ExtendParamsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ExtendParams, dara.String("extendParams"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Subkeys) {
+		request.SubkeysShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Subkeys, dara.String("subkeys"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccessId) {
+		query["accessId"] = request.AccessId
+	}
+
+	if !dara.IsNil(request.AccessKey) {
+		query["accessKey"] = request.AccessKey
+	}
+
+	if !dara.IsNil(request.AuthType) {
+		query["authType"] = request.AuthType
+	}
+
+	if !dara.IsNil(request.ExtendParamsShrink) {
+		query["extendParams"] = request.ExtendParamsShrink
+	}
+
+	if !dara.IsNil(request.H) {
+		query["h"] = request.H
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["instanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.SubkeysShrink) {
+		query["subkeys"] = request.SubkeysShrink
+	}
+
+	if !dara.IsNil(request.Token) {
+		query["token"] = request.Token
+	}
+
+	if !dara.IsNil(request.YunKp) {
+		query["yunKp"] = request.YunKp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SaveLogview"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/inner/logview/project/" + dara.PercentEncode(dara.StringValue(project)) + "/instance/" + dara.PercentEncode(dara.StringValue(instance)) + "/save"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SaveLogviewResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Sets the storage tiers for tables or partitions in batches within the same project. Returns the tables or partitions that failed to be processed along with the failure reasons. Returns an empty list if all operations succeed.
 //
 // @param request - SetTableStorageTierRequest
@@ -13198,7 +14512,7 @@ func (client *Client) SumStorageMetricsByTypeWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication task and marks the task as switched. If the project passes tenant verification and has no replication tasks to be switched, the operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
+// Switches the specified MaxCompute project to the backup cluster configured for its cross-region replication tasks and marks the tasks as switched. If the project passes tenant verification and has no replication tasks pending switchover, the API operation directly returns ok. To switch the compute quota, configure the quota of the destination cluster separately.
 //
 // @param request - SwitchCrossRegionReplicationRequest
 //
@@ -13345,6 +14659,65 @@ func (client *Client) TriggerMmsTimerWithContext(ctx context.Context, sourceId *
 		BodyType:    dara.String("json"),
 	}
 	_result = &TriggerMmsTimerResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Initiates real-time diagnosis for a SQL job instance in a specified MaxCompute project and returns the diagnostic task ID. You can call GetSQLJobDiagnosis to query the diagnosis results.
+//
+// @param request - TriggerSQLJobDiagnosisRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return TriggerSQLJobDiagnosisResponse
+func (client *Client) TriggerSQLJobDiagnosisWithContext(ctx context.Context, request *TriggerSQLJobDiagnosisRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *TriggerSQLJobDiagnosisResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["instanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["region"] = request.Region
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("TriggerSQLJobDiagnosis"),
+		Version:     dara.String("2022-01-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobinsight/sql"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &TriggerSQLJobDiagnosisResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

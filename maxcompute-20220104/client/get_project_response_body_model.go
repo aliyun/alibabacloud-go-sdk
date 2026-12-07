@@ -38,15 +38,15 @@ type GetProjectResponseBody struct {
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
 	// The HTTP status code.
 	//
-	// - 1xx: Informational response - the request was received and is being processed.
+	// - 1xx: Informational response. The request was received and is being processed.
 	//
-	// - 2xx: Success - the request action was successfully received, understood, and accepted by the server.
+	// - 2xx: Success. The request action was successfully received, understood, and accepted by the server.
 	//
-	// - 3xx: Redirection - the request was redirected, and further action is required to complete the request.
+	// - 3xx: Redirection. The request was redirected, and further action is required to complete it.
 	//
-	// - 4xx: Client error - the request contains invalid parameters or bad syntax, or specific request conditions cannot be met.
+	// - 4xx: Client error. The request contains invalid parameters or bad syntax, or the specific request conditions cannot be met.
 	//
-	// - 5xx: Server error - the server failed to fulfill the request due to other reasons.
+	// - 5xx: Server error. The server failed to fulfill the request due to other reasons.
 	//
 	// example:
 	//
@@ -129,21 +129,27 @@ type GetProjectResponseBodyData struct {
 	//
 	// BI_Analysis
 	Comment *string `json:"comment,omitempty" xml:"comment,omitempty"`
-	// The total storage capacity. This value indicates the current storage size of the project and is consistent with the billing metric. It represents the logical storage size of the project after data compression.
+	// The total storage capacity.
+	//
+	// Indicates the current storage size of the project. This storage size is consistent with the metering caliber, which is the logical storage size after compression collected at the project level.
 	//
 	// example:
 	//
 	// 16489027
 	CostStorage *string `json:"costStorage,omitempty" xml:"costStorage,omitempty"`
-	// The creation time. The value is a UNIX timestamp in milliseconds.
+	// The creation time.
+	//
+	// The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1704380838000
 	CreatedTime *int64 `json:"createdTime,omitempty" xml:"createdTime,omitempty"`
-	// The default compute quota. This parameter is used to allocate compute resources. If no compute quota is specified, jobs initiated in this project consume the default quota resources. For more information about compute resources, see <props="china">[Use of compute resources](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources)
+	// The default compute quota.
 	//
-	// <props="intl">[Use of compute resources](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/use-of-computing-resources).
+	// Used to allocate compute resources. If no compute quota is specified, jobs initiated in this project consume resources from the default quota. For more information about compute resource usage, see <props="china">[Use of computing resources](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources)
+	//
+	// <props="intl">[Use of computing resources](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/use-of-computing-resources).
 	//
 	// example:
 	//
@@ -195,11 +201,13 @@ type GetProjectResponseBodyData struct {
 	//
 	// AVAILABLE
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The list of members who are assigned the `Super_Administrator` role in the project.
+	// The list of members who have the `Super_Administrator` role in the project.
 	SuperAdmins []*string `json:"superAdmins,omitempty" xml:"superAdmins,omitempty" type:"Repeated"`
-	// Specifies whether schema-based storage is supported. MaxCompute supports schemas, which are located under projects and used to categorize objects such as tables, resources, and UDFs. A project can contain multiple schemas. For more information, see <props="china">[Schema operations](https://www.alibabacloud.com/help/en/maxcompute/user-guide/schema-related-operations)
+	// Specifies whether schema-based storage is supported.
 	//
-	// <props="intl">[Schema operations](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/schema-related-operations).
+	// MaxCompute supports schemas, which are located under projects and used to categorize objects such as tables, resources, and UDFs. A project can contain multiple schemas. For more information, see <props="china">[Schema-related operations](https://www.alibabacloud.com/help/en/maxcompute/user-guide/schema-related-operations)
+	//
+	// <props="intl">[Schema-related operations](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/schema-related-operations).
 	//
 	// example:
 	//
@@ -207,9 +215,9 @@ type GetProjectResponseBodyData struct {
 	ThreeTierModel *bool `json:"threeTierModel,omitempty" xml:"threeTierModel,omitempty"`
 	// The project type. Valid values:
 	//
-	// - **managed**: internal project
+	// - **managed**: Internal project.
 	//
-	// - **external**: external project
+	// - **external**: External project.
 	//
 	// example:
 	//
@@ -396,15 +404,21 @@ func (s *GetProjectResponseBodyData) Validate() error {
 type GetProjectResponseBodyDataIpWhiteList struct {
 	// The IP address whitelist for the Internet and Alibaba Cloud service interconnection network.
 	//
-	// > If you configure only the IP address whitelist for the Internet and Alibaba Cloud service interconnection network, access from the Internet and Alibaba Cloud service interconnection network is restricted by the configuration, and all access from VPCs is denied.
+	// > If only the IP address whitelist for the Internet and Alibaba Cloud service interconnection network is configured, access over the Internet and Alibaba Cloud service interconnection network is restricted by the configuration, and all access over VPCs is denied.
 	//
 	// example:
 	//
 	// 10.88.111.3
 	IpList *string `json:"ipList,omitempty" xml:"ipList,omitempty"`
+	// The list of PrivateLink endpoint IDs that are allowed to access the project. Separate multiple IDs with commas.
+	//
+	// example:
+	//
+	// ep-example1,ep-example2
+	PvlIdList *string `json:"pvlIdList,omitempty" xml:"pvlIdList,omitempty"`
 	// The IP address whitelist for VPCs.
 	//
-	// > If you configure only the IP address whitelist for VPCs, access from VPCs is restricted by the configuration, and all access from the Internet and Alibaba Cloud service interconnection network is denied.
+	// > If only the IP address whitelist for VPCs is configured, access over VPCs is restricted by the configuration, and all access over the Internet and Alibaba Cloud service interconnection network is denied.
 	//
 	// example:
 	//
@@ -424,12 +438,21 @@ func (s *GetProjectResponseBodyDataIpWhiteList) GetIpList() *string {
 	return s.IpList
 }
 
+func (s *GetProjectResponseBodyDataIpWhiteList) GetPvlIdList() *string {
+	return s.PvlIdList
+}
+
 func (s *GetProjectResponseBodyDataIpWhiteList) GetVpcIpList() *string {
 	return s.VpcIpList
 }
 
 func (s *GetProjectResponseBodyDataIpWhiteList) SetIpList(v string) *GetProjectResponseBodyDataIpWhiteList {
 	s.IpList = &v
+	return s
+}
+
+func (s *GetProjectResponseBodyDataIpWhiteList) SetPvlIdList(v string) *GetProjectResponseBodyDataIpWhiteList {
+	s.PvlIdList = &v
 	return s
 }
 
@@ -455,55 +478,55 @@ type GetProjectResponseBodyDataProperties struct {
 	//
 	// 0
 	AutoMvQuotaGb *int64 `json:"autoMvQuotaGb,omitempty" xml:"autoMvQuotaGb,omitempty"`
-	// The parent resource group of the data transfer service EPS resource attached to the project. You can ignore this parameter.
+	// The parent group of the Data Transmission EPS resource group attached to the project. You can ignore this parameter.
 	//
 	// example:
 	//
 	// Default_p
 	ElderTunnelQuota *string `json:"elderTunnelQuota,omitempty" xml:"elderTunnelQuota,omitempty"`
-	// Specifies whether to enable automatic materialized views.
+	// Specifies whether automatic materialized views are enabled.
 	//
 	// example:
 	//
 	// true
 	EnableAutoMv *bool `json:"enableAutoMv,omitempty" xml:"enableAutoMv,omitempty"`
-	// Specifies whether to enable data masking.
+	// Specifies whether data masking is enabled.
 	//
 	// example:
 	//
 	// true
 	EnableDataMasking *bool `json:"enableDataMasking,omitempty" xml:"enableDataMasking,omitempty"`
-	// Specifies whether to enable the DECIMAL data type of MaxCompute 2.0 for the project.
+	// Specifies whether the DECIMAL data type of MaxCompute V2.0 is enabled for the project.
 	//
 	// example:
 	//
 	// true
 	EnableDecimal2 *bool `json:"enableDecimal2,omitempty" xml:"enableDecimal2,omitempty"`
-	// Specifies whether to enable disaster recovery.
+	// Specifies whether disaster recovery is enabled.
 	//
 	// example:
 	//
 	// true
 	EnableDr *bool `json:"enableDr,omitempty" xml:"enableDr,omitempty"`
-	// Specifies whether to force-enable the cache for external tables.
+	// Specifies whether the foreign table cache is forcibly enabled.
 	//
 	// example:
 	//
 	// true
 	EnableFdcCacheForce *bool `json:"enableFdcCacheForce,omitempty" xml:"enableFdcCacheForce,omitempty"`
-	// Specifies whether to enable <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
+	// Specifies whether <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
 	//
-	// <props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage).
+	// <props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) is enabled.
 	//
 	// example:
 	//
 	// true
 	EnableTieredStorage *bool `json:"enableTieredStorage,omitempty" xml:"enableTieredStorage,omitempty"`
-	// Specifies whether to enable routing for the data transfer EPS resource group.
+	// Specifies whether routing for the Data Transmission EPS resource group is enabled.
 	//
-	// - true: Data transfer tasks submitted by default in this project use the bound data transfer EPS resource group.
+	// - true: Data Transmission Service tasks submitted by default in this project use the bound Data Transmission EPS resource group.
 	//
-	// - false: Data transfer tasks submitted by default in this project use the shared resource group of the data transfer service.
+	// - false: Data Transmission Service tasks submitted by default in this project use the Data Transmission Service shared resource group.
 	//
 	// example:
 	//
@@ -513,13 +536,13 @@ type GetProjectResponseBodyDataProperties struct {
 	Encryption *GetProjectResponseBodyDataPropertiesEncryption `json:"encryption,omitempty" xml:"encryption,omitempty" type:"Struct"`
 	// The properties of the external project.
 	ExternalProjectProperties *GetProjectResponseBodyDataPropertiesExternalProjectProperties `json:"externalProjectProperties,omitempty" xml:"externalProjectProperties,omitempty" type:"Struct"`
-	// The cache quota for external tables.
+	// The foreign table cache quota.
 	//
 	// example:
 	//
 	// fdc_quota
 	FdcQuota *string `json:"fdcQuota,omitempty" xml:"fdcQuota,omitempty"`
-	// The retention period of backup data, in days. During this period, you can restore the current version to any backed-up data version.
+	// The retention period of backup data in days. During this period, you can restore the current version to any backed-up data version.
 	//
 	// Valid values: 0 to 30. Default value: 1. A value of 0 indicates that the backup feature is disabled.
 	//
@@ -535,43 +558,43 @@ type GetProjectResponseBodyDataProperties struct {
 	//
 	// 1500
 	SqlMeteringMax *string `json:"sqlMeteringMax,omitempty" xml:"sqlMeteringMax,omitempty"`
-	// The <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
+	// <props="china">[Tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
 	//
-	// <props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) information.
+	// <props="intl">[Tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) information.
 	StorageTierInfo *GetProjectResponseBodyDataPropertiesStorageTierInfo `json:"storageTierInfo,omitempty" xml:"storageTierInfo,omitempty" type:"Struct"`
 	// The lifecycle properties of tables.
 	TableLifecycle *GetProjectResponseBodyDataPropertiesTableLifecycle `json:"tableLifecycle,omitempty" xml:"tableLifecycle,omitempty" type:"Struct"`
-	// The <props="china">[tiered storage lifecycle rules](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage#f61fc9db76nna)
+	// <props="china">[Tiered storage lifecycle rules](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage#f61fc9db76nna)
 	//
-	// <props="intl">[tiered storage lifecycle rules](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage#f61fc9db76nna). After you configure this parameter, the system automatically converts the tiered storage type based on the rules.
+	// <props="intl">[Tiered storage lifecycle rules](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage#f61fc9db76nna) properties. After configuration, the system automatically triggers the conversion of tiered storage types based on these rules.
 	TableLifecycleConfig *GetProjectResponseBodyDataPropertiesTableLifecycleConfig `json:"tableLifecycleConfig,omitempty" xml:"tableLifecycleConfig,omitempty" type:"Struct"`
-	// The time zone of the project, which is the `odps.sql.timezone` property.
+	// The time zone of the project, which corresponds to the `odps.sql.timezone` property.
 	//
 	// example:
 	//
 	// Asia/Shanghai
 	Timezone *string `json:"timezone,omitempty" xml:"timezone,omitempty"`
-	// The <props="china">[data transfer service](https://www.alibabacloud.com/help/en/maxcompute/user-guide/overview-of-dts)
+	// The <props="china">[Data Transmission Service](https://www.alibabacloud.com/help/en/maxcompute/user-guide/overview-of-dts)
 	//
-	// <props="intl">[data transfer service](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts) EPS resource group attached to the project.
+	// <props="intl">[Data Transmission Service](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts) EPS resource group attached to the project.
 	//
-	// - Default (shared EPS resource group of the data transfer service): The project is not allowed to use the subscription EPS resource group of the data transfer service. Regardless of the default data transfer service EPS resource group configured, data transfer tasks committed by default in this project automatically use the Default EPS resource group.
+	// - Default (Data Transmission Service shared EPS resource group): The project is not allowed to use Data Transmission Service (subscription) EPS resource groups. Regardless of the default Data Transmission EPS resource group setting, Data Transmission EPS resource tasks committed by default in this project automatically use the Default EPS resource group.
 	//
-	// - Subscription EPS resource group of the data transfer service: The project is allowed to use the subscription EPS resource group of the data transfer service.
+	// - Data Transmission Service (subscription) EPS resource group: The project is allowed to use Data Transmission Service (subscription) EPS resource groups.
 	//
 	// example:
 	//
 	// Default
 	TunnelQuota *string `json:"tunnelQuota,omitempty" xml:"tunnelQuota,omitempty"`
-	// The data type version. Valid values:
+	// The data type edition. Valid values:
 	//
-	// - **1**: V1.0
+	// - **1**: Edition 1.0.
 	//
-	// - **2**: V2.0
+	// - **2**: Edition 2.0.
 	//
-	// - **hive**: Hive-compatible type
+	// - **hive**: Hive-compatible edition.
 	//
-	// For more information about the differences among the three data type versions, see <props="china">[Data type editions](https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions)
+	// For more information about the differences among the three data type editions, see <props="china">[Data type editions](https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions)
 	//
 	// <props="intl">[Data type editions](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/data-type-editions).
 	//
@@ -808,13 +831,13 @@ func (s *GetProjectResponseBodyDataProperties) Validate() error {
 }
 
 type GetProjectResponseBodyDataPropertiesEncryption struct {
-	// The data encryption algorithm. Valid algorithms supported by the key include AES256, AESCTR, and RC4.
+	// The data encryption algorithm. The encryption algorithms supported by the key include AES256, AESCTR, and RC4.
 	//
 	// example:
 	//
 	// AES256
 	Algorithm *string `json:"algorithm,omitempty" xml:"algorithm,omitempty"`
-	// Specifies whether to enable data encryption for the project. For more information about data encryption, see
+	// Specifies whether data encryption is enabled for the project. For more information about data encryption, see
 	//
 	// <props="china">[Storage encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)
 	//
@@ -824,7 +847,7 @@ type GetProjectResponseBodyDataPropertiesEncryption struct {
 	//
 	// true
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The type of key used for data encryption. Valid values include the default key (MaxCompute Default Key) and bring your own key (BYOK). The default key is a built-in key created within MaxCompute.
+	// The type of the key used for data encryption. Valid values include the default key (MaxCompute Default Key) and Bring Your Own Key (BYOK). The default key is a default key created internally by MaxCompute.
 	//
 	// example:
 	//
@@ -890,9 +913,9 @@ type GetProjectResponseBodyDataPropertiesExternalProjectProperties struct {
 	//
 	// paimon_dlf
 	ForeignServerType *string `json:"foreignServerType,omitempty" xml:"foreignServerType,omitempty"`
-	// Specifies whether the project is an external project of <props="china">[Data Lakehouse Solution 2.0](https://www.alibabacloud.com/help/en/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide)
+	// Specifies whether the project is a <props="china">[Data Lakehouse 2.0](https://www.alibabacloud.com/help/en/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide)
 	//
-	// <props="intl">[Data Lakehouse Solution 2.0](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide).
+	// <props="intl">[Data Lakehouse 2.0](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide) external project.
 	//
 	// example:
 	//
@@ -904,7 +927,7 @@ type GetProjectResponseBodyDataPropertiesExternalProjectProperties struct {
 	//
 	// paimon
 	TableFormat *string `json:"tableFormat,omitempty" xml:"tableFormat,omitempty"`
-	// The data folder mapped to the external project. The folder format depends on the external server type.
+	// The data catalog mapped to the external project. The catalog format depends on the external server type.
 	//
 	// example:
 	//
@@ -979,7 +1002,7 @@ func (s *GetProjectResponseBodyDataPropertiesExternalProjectProperties) Validate
 }
 
 type GetProjectResponseBodyDataPropertiesStorageTierInfo struct {
-	// The size of backup storage.
+	// The backup storage size.
 	//
 	// example:
 	//
@@ -991,9 +1014,9 @@ type GetProjectResponseBodyDataPropertiesStorageTierInfo struct {
 	//
 	// 56066037
 	ProjectTotalSize *int64 `json:"projectTotalSize,omitempty" xml:"projectTotalSize,omitempty"`
-	// The <props="china">[tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
+	// <props="china">[Tiered storage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage)
 	//
-	// <props="intl">[tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) information.
+	// <props="intl">[Tiered storage](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage) information.
 	StorageTierSize *GetProjectResponseBodyDataPropertiesStorageTierInfoStorageTierSize `json:"storageTierSize,omitempty" xml:"storageTierSize,omitempty" type:"Struct"`
 }
 
@@ -1108,13 +1131,13 @@ type GetProjectResponseBodyDataPropertiesTableLifecycle struct {
 	//
 	// - **optional**: The LIFECYCLE clause is optional when you create a table. If you do not specify a lifecycle for the table, the table remains valid permanently.
 	//
-	// - **inherit**: If you do not specify a lifecycle for a table when you create the table, the lifecycle of the table is the value of odps.table.lifecycle.value.
+	// - **inherit**: If you do not specify a lifecycle for the table when you create it, the lifecycle of the table is the value of the odps.table.lifecycle.value property.
 	//
 	// example:
 	//
 	// optional
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The lifecycle of the table, in days. Valid values: 1 to 37231. Default value: 37231.
+	// The lifecycle of the table in days. Valid values: 1 to 37231. Default value: 37231.
 	//
 	// example:
 	//
@@ -1153,9 +1176,9 @@ func (s *GetProjectResponseBodyDataPropertiesTableLifecycle) Validate() error {
 }
 
 type GetProjectResponseBodyDataPropertiesTableLifecycleConfig struct {
-	// The identifier for long-term storage.
+	// The long-term storage identifier.
 	TierToLongterm *GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLongterm `json:"TierToLongterm,omitempty" xml:"TierToLongterm,omitempty" type:"Struct"`
-	// The identifier for low-frequency storage.
+	// The low-frequency storage identifier.
 	TierToLowFrequency *GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLowFrequency `json:"TierToLowFrequency,omitempty" xml:"TierToLowFrequency,omitempty" type:"Struct"`
 }
 
@@ -1200,25 +1223,25 @@ func (s *GetProjectResponseBodyDataPropertiesTableLifecycleConfig) Validate() er
 }
 
 type GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLongterm struct {
-	// The number of days after the last data access time before the storage type is automatically converted. This corresponds to the `LastAccessTime` of the table or partition.
+	// The number of days after the last access time of the data. If the number of days exceeds this value, the system automatically sets the storage tier. This corresponds to the `LastAccessTime` of the table or partition.
 	//
 	// > If the LastAccessTime of the table or partition is empty:
 	//
-	// > - For tables or partitions created before October 1, 2023, the time is calculated based on 00:00:00 on October 1, 2023 (UTC+0) by default.
+	// > - For tables or partitions created before October 1, 2023, the calculation is based on 00:00:00 on October 1, 2023, in the UTC+0 time zone by default.
 	//
-	// > - For tables or partitions created after October 1, 2023, if the data has never been accessed, the time is calculated based on the CreateTime.
+	// > - For tables or partitions created after October 1, 2023, if the data has never been accessed, the calculation is based on the CreateTime.
 	//
 	// example:
 	//
 	// 180
 	DaysAfterLastAccessGreaterThan *int64 `json:"DaysAfterLastAccessGreaterThan,omitempty" xml:"DaysAfterLastAccessGreaterThan,omitempty"`
-	// The number of days after the last data modification time before the storage type is automatically converted. This corresponds to the `LastModifiedTime` of the table or partition.
+	// The number of days after the last modification time of the data. If the number of days exceeds this value, the system automatically sets the storage tier. This corresponds to the `LastModifiedTime` of the table or partition.
 	//
 	// example:
 	//
 	// 180
 	DaysAfterLastModificationGreaterThan *int64 `json:"DaysAfterLastModificationGreaterThan,omitempty" xml:"DaysAfterLastModificationGreaterThan,omitempty"`
-	// The number of days since the last storage type conversion.
+	// The number of days since the last storage tier conversion.
 	//
 	// example:
 	//
@@ -1266,25 +1289,25 @@ func (s *GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLongterm)
 }
 
 type GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLowFrequency struct {
-	// The number of days after the last data access time before the storage type is automatically converted. This corresponds to the `LastAccessTime` of the table or partition.
+	// The number of days after the last access time of the data. If the number of days exceeds this value, the system automatically sets the storage tier. This corresponds to the `LastAccessTime` of the table or partition.
 	//
 	// > If the LastAccessTime of the table or partition is empty:
 	//
-	// > - For tables or partitions created before October 1, 2023, the time is calculated based on 00:00:00 on October 1, 2023 (UTC+0) by default.
+	// > - For tables or partitions created before October 1, 2023, the calculation is based on 00:00:00 on October 1, 2023, in the UTC+0 time zone by default.
 	//
-	// > - For tables or partitions created after October 1, 2023, if the data has never been accessed, the time is calculated based on the CreateTime.
+	// > - For tables or partitions created after October 1, 2023, if the data has never been accessed, the calculation is based on the CreateTime.
 	//
 	// example:
 	//
 	// 30
 	DaysAfterLastAccessGreaterThan *int64 `json:"DaysAfterLastAccessGreaterThan,omitempty" xml:"DaysAfterLastAccessGreaterThan,omitempty"`
-	// The number of days after the last data modification time before the storage type is automatically converted. This corresponds to the `LastModifiedTime` of the table or partition.
+	// The number of days after the last modification time of the data. If the number of days exceeds this value, the system automatically sets the storage tier. This corresponds to the `LastModifiedTime` of the table or partition.
 	//
 	// example:
 	//
 	// 30
 	DaysAfterLastModificationGreaterThan *int64 `json:"DaysAfterLastModificationGreaterThan,omitempty" xml:"DaysAfterLastModificationGreaterThan,omitempty"`
-	// The number of days since the last storage type conversion.
+	// The number of days since the last storage tier conversion.
 	//
 	// example:
 	//
@@ -1377,15 +1400,15 @@ func (s *GetProjectResponseBodyDataSaleTag) Validate() error {
 }
 
 type GetProjectResponseBodyDataSecurityProperties struct {
-	// Specifies whether to use the <props="china">[Download permission control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control)
+	// Specifies whether <props="china">[download control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control)
 	//
-	// <props="intl">[Download permission control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control) feature. By default, this feature is disabled.
+	// <props="intl">[download control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control) is used. By default, this feature is disabled.
 	//
 	// example:
 	//
 	// false
 	EnableDownloadPrivilege *bool `json:"enableDownloadPrivilege,omitempty" xml:"enableDownloadPrivilege,omitempty"`
-	// Specifies whether to enable IAM permissions. Valid values:
+	// Specifies whether IAM permissions are enabled. Valid values:
 	//
 	// - true: Enabled.
 	//
@@ -1395,41 +1418,41 @@ type GetProjectResponseBodyDataSecurityProperties struct {
 	//
 	// false
 	EnableNamespacePrivilege *bool `json:"enableNamespacePrivilege,omitempty" xml:"enableNamespacePrivilege,omitempty"`
-	// Specifies whether to use the <props="china">[Label-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control)
+	// Specifies whether <props="china">[label-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control)
 	//
-	// <props="intl">[Label-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control) feature. By default, this feature is disabled.
+	// <props="intl">[label-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control) is used. By default, this feature is disabled.
 	//
 	// example:
 	//
 	// false
 	LabelSecurity *bool `json:"labelSecurity,omitempty" xml:"labelSecurity,omitempty"`
-	// Specifies whether to allow object creators to have access permissions on the objects. By default, this is allowed.
+	// Specifies whether object creators are granted access permissions on the objects they create. By default, this feature is enabled.
 	//
 	// example:
 	//
 	// true
 	ObjectCreatorHasAccessPermission *bool `json:"objectCreatorHasAccessPermission,omitempty" xml:"objectCreatorHasAccessPermission,omitempty"`
-	// Specifies whether to allow object creators to have authorization permissions on the objects. By default, this is allowed.
+	// Specifies whether object creators are granted the permission to authorize access to the objects they create. By default, this feature is enabled.
 	//
 	// example:
 	//
 	// true
 	ObjectCreatorHasGrantPermission *bool `json:"objectCreatorHasGrantPermission,omitempty" xml:"objectCreatorHasGrantPermission,omitempty"`
-	// The <props="china">[data protection mechanism](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)
+	// <props="china">[Data protection mechanism](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)
 	//
-	// <props="intl">[data protection mechanism](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) properties.
+	// <props="intl">[Data protection mechanism](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) properties.
 	ProjectProtection *GetProjectResponseBodyDataSecurityPropertiesProjectProtection `json:"projectProtection,omitempty" xml:"projectProtection,omitempty" type:"Struct"`
-	// Specifies whether to use the <props="china">[ACL-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/acl-based-access-control)
+	// Specifies whether <props="china">[ACL-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/acl-based-access-control)
 	//
-	// <props="intl">[ACL-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/acl-based-access-control) feature. By default, this feature is enabled.
+	// <props="intl">[ACL-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/acl-based-access-control) is used. By default, this feature is enabled.
 	//
 	// example:
 	//
 	// true
 	UsingAcl *bool `json:"usingAcl,omitempty" xml:"usingAcl,omitempty"`
-	// Specifies whether to use the <props="china">[policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1)
+	// Specifies whether <props="china">[policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1)
 	//
-	// <props="intl">[policy-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/policy-based-access-control-1) feature. By default, this feature is enabled.
+	// <props="intl">[policy-based access control](https://www.alibabacloud.com/help/zh/maxcompute/user-guide/policy-based-access-control-1) is used. By default, this feature is enabled.
 	//
 	// example:
 	//
@@ -1527,7 +1550,7 @@ func (s *GetProjectResponseBodyDataSecurityProperties) Validate() error {
 }
 
 type GetProjectResponseBodyDataSecurityPropertiesProjectProtection struct {
-	// If you enable data protection for the project, you can configure exceptions or trusted projects to allow specified users to transfer data of specified objects to specified projects. All scenarios described in the exception policy can bypass the data protection mechanism.
+	// If project data protection is enabled, you can configure exceptions or trusted projects to allow specified users to transfer data of specified objects to specified projects. All scenarios described in the exception policy can bypass the data protection mechanism.
 	//
 	// example:
 	//
@@ -1571,9 +1594,9 @@ type GetProjectResponseBodyDataSecurityPropertiesProjectProtection struct {
 	//
 	// }
 	ExceptionPolicy *string `json:"exceptionPolicy,omitempty" xml:"exceptionPolicy,omitempty"`
-	// Specifies whether to enable the <props="china">[data protection mechanism](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)
+	// Specifies whether the <props="china">[data protection mechanism](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection)
 	//
-	// <props="intl">[data protection mechanism](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) for the project to prohibit or allow the data stream out of the project. The default enabling status is disabled.
+	// <props="intl">[data protection mechanism](https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection) is enabled for the project to prohibit or allow data streams out of the project. The default enabling status is disabled.
 	//
 	// example:
 	//

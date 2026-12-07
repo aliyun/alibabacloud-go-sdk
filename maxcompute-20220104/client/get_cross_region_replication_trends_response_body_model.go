@@ -22,7 +22,7 @@ type iGetCrossRegionReplicationTrendsResponseBody interface {
 }
 
 type GetCrossRegionReplicationTrendsResponseBody struct {
-	// The query result, which contains a list of daily cross-region replication trends.
+	// The query result, which includes a list of daily cross-region replication trends.
 	Data *GetCrossRegionReplicationTrendsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code returned when the request fails. If the date is not a valid yyyy-MM-dd date, ILLEGAL_ARGUMENT is returned.
 	//
@@ -113,7 +113,7 @@ func (s *GetCrossRegionReplicationTrendsResponseBody) Validate() error {
 }
 
 type GetCrossRegionReplicationTrendsResponseBodyData struct {
-	// The list of cross-region replication trend records. If no matching replication tasks exist, the list is empty.
+	// The list of cross-region replication trend records. If no matching replication tasks are found, the list is empty.
 	CrossRegionReplicationTrends []*GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicationTrends `json:"crossRegionReplicationTrends,omitempty" xml:"crossRegionReplicationTrends,omitempty" type:"Repeated"`
 }
 
@@ -148,7 +148,7 @@ func (s *GetCrossRegionReplicationTrendsResponseBodyData) Validate() error {
 }
 
 type GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicationTrends struct {
-	// The statistical date to which the trend record belongs.
+	// The date to which the trend record belongs.
 	//
 	// example:
 	//
@@ -160,19 +160,19 @@ type GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicationTrends
 	//
 	// example_project
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// The amount of replicated data in the backup region on the statistical date.
+	// The volume of replicated data in the backup region for the date.
 	//
 	// example:
 	//
 	// 524288
 	ReplicatedDataSize *int64 `json:"replicatedDataSize,omitempty" xml:"replicatedDataSize,omitempty"`
-	// The cross-region replication traffic corresponding to the trend record. If no transmission record is matched for the day within the query range, 0 is returned.
+	// The cross-region replication traffic for the trend record. If no transmission records are found for the date within the query range, 0 is returned.
 	//
 	// example:
 	//
 	// 131072
 	ReplicationFlowSize *int64 `json:"replicationFlowSize,omitempty" xml:"replicationFlowSize,omitempty"`
-	// The total data volume of the source project on the statistical date.
+	// The total data volume of the source project for the date.
 	//
 	// example:
 	//

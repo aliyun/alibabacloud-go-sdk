@@ -199,7 +199,7 @@ type ListCrossRegionReplicationsResponseBodyDataCrossRegionReplications struct {
 	//
 	// cn-hangzhou
 	BackupRegion *string `json:"backupRegion,omitempty" xml:"backupRegion,omitempty"`
-	// The time when the replication task was created. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
+	// The creation time of the replication task. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
@@ -211,7 +211,7 @@ type ListCrossRegionReplicationsResponseBodyDataCrossRegionReplications struct {
 	//
 	// 12345
 	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// The time when the last security snapshot was backed up. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
+	// The time of the most recent backup security snapshot. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
@@ -229,7 +229,7 @@ type ListCrossRegionReplicationsResponseBodyDataCrossRegionReplications struct {
 	//
 	// cn-shanghai
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The cross-region replication traffic of the task on the current day.
+	// The cross-region replication transfer volume of the task on the current day.
 	//
 	// example:
 	//

@@ -40,7 +40,7 @@ type iChatSseRequest interface {
 }
 
 type ChatSseRequest struct {
-	// The agent type. Valid values: MaxAgent (default, MaxCompute intelligent assistant) and DataAgent (data analytics agent).
+	// The type of the agent. Valid values: MaxAgent (default, MaxCompute intelligent assistant) and DataAgent (data analytics agent).
 	//
 	// example:
 	//
@@ -52,13 +52,13 @@ type ChatSseRequest struct {
 	//
 	// standard
 	AnalysisMode *string `json:"analysisMode,omitempty" xml:"analysisMode,omitempty"`
-	// The ID of an existing analysis run. The value is a 32-character lowercase hexadecimal string. This parameter is only used to re-initiate an interpretation for a completed analysis run. It cannot be used together with prompt, commandId, reportOnCompletion, or the deep mode. Otherwise, a 400 error is returned.
+	// The ID of an existing analysis run. The value is a 32-character lowercase hexadecimal string. This parameter is used only to re-initiate an interpretation for a completed analysis run. This parameter cannot be used together with prompt, commandId, reportOnCompletion, or the deep mode. Otherwise, a 400 error is returned.
 	//
 	// example:
 	//
 	// 9f8e7d6c5b4a39281706f5e4d3c2b1a0
 	AnalysisRunId *string `json:"analysisRunId,omitempty" xml:"analysisRunId,omitempty"`
-	// The unique identifier for a multi-turn conversation. Conversations with the same chatId share the same context. The value must start with a lowercase letter or a digit, and can contain lowercase letters, digits, underscores (_), and hyphens (-). The value must be 1 to 64 characters in length.
+	// The unique identifier for a multi-turn conversation. Conversations with the same chatId share the same context. The value must start with a lowercase letter or a digit, and can contain lowercase letters, digits, underscores (_), and hyphens (-). The length is 1 to 64 characters.
 	//
 	// This parameter is required.
 	//
@@ -72,7 +72,7 @@ type ChatSseRequest struct {
 	//
 	// task.analyze
 	CommandId *string `json:"commandId,omitempty" xml:"commandId,omitempty"`
-	// The JSON string passed when starting a new standard DataAgent conversation in a dashboard. The value can be up to 32,768 characters in length. It includes the dashboard ID `dashboardId`, current version `version`, operation intent `intent` (`read` for interpretation, `modify` for modification), and optional `clientFilters` (up to 40 items). You must also provide `prompt`, set `agentType` to `DataAgent`, and omit the command, run ID, and auto-report options.
+	// The JSON string passed when starting a new standard DataAgent conversation in a dashboard. The value can be up to 32,768 characters in length. It includes the dashboard ID `dashboardId`, current version `version`, operation intent `intent` (`read` for interpretation, `modify` for modification), and optional `clientFilters` (up to 40 items). You must also provide `prompt`, set `agentType` to `DataAgent`, and omit the command, run ID, and automatic report options.
 	//
 	// example:
 	//
@@ -84,19 +84,19 @@ type ChatSseRequest struct {
 	//
 	// odps_project
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// The identifier of the project schema model. The server does not use this parameter in the current version. Passing this parameter does not affect the call result.
+	// The identifier of the project schema model. The server does not use this parameter in the current version. Specifying this parameter does not affect the call result.
 	//
 	// example:
 	//
 	// default
 	ProjectSchemaModel *string `json:"projectSchemaModel,omitempty" xml:"projectSchemaModel,omitempty"`
-	// The user question. You can leave this parameter empty when used with commandId, where the preset command provides the task input.
+	// The user\"s question. This parameter can be left empty when used with commandId, as the task input is provided by the preset command.
 	//
 	// example:
 	//
 	// What projects do I have
 	Prompt *string `json:"prompt,omitempty" xml:"prompt,omitempty"`
-	// Specifies whether to automatically generate an interpretation report after the command execute is completed. If this parameter is set to true, commandId must point to a Solutions workflow. Otherwise, a 400 error is returned. Default value: false.
+	// Specifies whether to automatically generate an interpretation report after the command execute is completed. If you set this parameter to true, commandId must point to a Solutions workflow. Otherwise, a 400 error is returned. Default value: false.
 	ReportOnCompletion *bool `json:"reportOnCompletion,omitempty" xml:"reportOnCompletion,omitempty"`
 	// The name of the MaxCompute schema. This parameter is used to specify the schema context for the current conversation in the three-level model (project.schema.table).
 	//

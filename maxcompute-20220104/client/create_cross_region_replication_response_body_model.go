@@ -22,7 +22,7 @@ type iCreateCrossRegionReplicationResponseBody interface {
 }
 
 type CreateCrossRegionReplicationResponseBody struct {
-	// The ID of the cross-region replication task returned after the task is created.
+	// The ID of the cross-region replication task returned after the task is successfully created.
 	//
 	// example:
 	//

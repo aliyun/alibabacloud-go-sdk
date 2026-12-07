@@ -24,19 +24,19 @@ type iGetConversationMessagesResponseBody interface {
 type GetConversationMessagesResponseBody struct {
 	// The conversation message history and pagination information.
 	Data *GetConversationMessagesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help identify the cause of the error.
+	// The error code. This field is not returned when the call is successful. When the call fails, a specific error code is returned to help identify the cause of the error.
 	//
 	// example:
 	//
 	// InvalidParameter
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. This field is not returned if the call is successful. If the call fails, a human-readable error description is returned.
+	// The error message. This field is not returned when the call is successful. When the call fails, a human-readable error description is returned.
 	//
 	// example:
 	//
 	// The specified parameter is invalid.
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The business status code. This field is not returned if the call is successful. If the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.
+	// The business status code. This field is not returned when the call is successful. When the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.
 	//
 	// example:
 	//
@@ -127,7 +127,7 @@ type GetConversationMessagesResponseBodyData struct {
 	//
 	// eyJvZmZzZXQiOjUwfQ==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The refresh result of the analysis runs for the current read operation. This field is returned only when the refreshRuns request parameter is set to true. It indicates the freshness of the refresh for the current read operation and does not represent the execution result of the analysis job itself.
+	// The refresh results of the analysis runs for the current read operation. This field is returned only when the refreshRuns request parameter is set to true. It indicates the freshness of the refresh for the current read operation and does not represent the execution results of the analysis jobs themselves.
 	RunRefresh *GetConversationMessagesResponseBodyDataRunRefresh `json:"runRefresh,omitempty" xml:"runRefresh,omitempty" type:"Struct"`
 	// The current status of the conversation. Valid values:
 	//
@@ -135,13 +135,13 @@ type GetConversationMessagesResponseBodyData struct {
 	//
 	// - running: Running.
 	//
-	// - waiting_approval: Waiting for approval.
+	// - waiting_approval: Waiting for confirmation.
 	//
 	// - completed: Completed.
 	//
 	// - failed: Failed.
 	//
-	// - cancelled: Cancelled.
+	// - cancelled: Canceled.
 	//
 	// example:
 	//
@@ -255,7 +255,7 @@ type GetConversationMessagesResponseBodyDataMessages struct {
 	//
 	// odps_project
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// The role of the message sender. Valid values:
+	// The role of the message. Valid values:
 	//
 	// - user: User message.
 	//
@@ -273,7 +273,7 @@ type GetConversationMessagesResponseBodyDataMessages struct {
 	//
 	// - failed: Failed.
 	//
-	// - cancelled: Cancelled.
+	// - cancelled: Canceled.
 	//
 	// - partial: Partially completed.
 	//
@@ -281,7 +281,7 @@ type GetConversationMessagesResponseBodyDataMessages struct {
 	//
 	// completed
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The list of message timeline entries, which record text snippets and content block references in chronological order to restore the complete display of the message.
+	// The list of message timeline entries, which record text segments and content block references in chronological order to restore the complete display of the message.
 	Timeline []map[string]interface{} `json:"timeline,omitempty" xml:"timeline,omitempty" type:"Repeated"`
 	// The ID of the turn to which the message belongs. Messages generated from the same request share the same turn ID.
 	//
@@ -289,13 +289,13 @@ type GetConversationMessagesResponseBodyDataMessages struct {
 	//
 	// 9f8e7d6c5b4a39281706f5e4d3c2b1a0
 	TurnId *string `json:"turnId,omitempty" xml:"turnId,omitempty"`
-	// The workflow stage result associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.
+	// The workflow stage results associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.
 	//
 	// example:
 	//
 	// {"workflowId":"text-dedup","stage":"plan","plan":{"project":"demo_project","schema":"default","mode":"training"},"missing":["table","id","text"]}
 	WorkflowResult map[string]interface{} `json:"workflowResult,omitempty" xml:"workflowResult,omitempty"`
-	// The data format version of the workflow result, which is used to parse the workflowResult field. The current version is 1.
+	// The data format version of the workflow results, which is used to parse workflowResult. The current version is 1.
 	//
 	// example:
 	//
@@ -453,7 +453,7 @@ type GetConversationMessagesResponseBodyDataMessagesBlocks struct {
 	//
 	// Executing SQL query..
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The structured data of the content block, which varies depending on the type. For example, a progress block contains tool references, input and output, and execution duration, while an action block contains the details of the pending confirmation operation.
+	// The structured data of the content block, which varies depending on the type. For example, a progress block contains tool references, inputs and outputs, and execution duration, while an action block contains the details of the pending confirmation operation.
 	//
 	// example:
 	//
@@ -487,7 +487,7 @@ type GetConversationMessagesResponseBodyDataMessagesBlocks struct {
 	//
 	// - error: Error.
 	//
-	// - cancelled: Cancelled.
+	// - cancelled: Canceled.
 	//
 	// - required: Pending confirmation.
 	//
@@ -674,13 +674,13 @@ type GetConversationMessagesResponseBodyDataMessagesCommandSelection struct {
 	//
 	// 9f8e7d6c5b4a39281706f5e4d3c2b1a0
 	TurnId *string `json:"turnId,omitempty" xml:"turnId,omitempty"`
-	// The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the saved plan version.
+	// The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the version of the saved plan.
 	//
 	// example:
 	//
 	// {"workflowId":"text-dedup","stage":"plan","plan":{"project":"demo_project","schema":"default","mode":"training"},"missing":["table","id","text"],"planVersion":"pv-example"}
 	WorkflowDraft map[string]interface{} `json:"workflowDraft,omitempty" xml:"workflowDraft,omitempty"`
-	// The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.
+	// The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the execution with the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.
 	//
 	// example:
 	//
@@ -788,7 +788,7 @@ func (s *GetConversationMessagesResponseBodyDataMessagesCommandSelection) Valida
 }
 
 type GetConversationMessagesResponseBodyDataRunRefresh struct {
-	// The list of IDs for successfully refreshed runs. A maximum of five IDs are returned.
+	// The list of IDs for the runs that were successfully refreshed. A maximum of five IDs are returned.
 	RefreshedRunIds []*string `json:"refreshedRunIds,omitempty" xml:"refreshedRunIds,omitempty" type:"Repeated"`
 	// The refresh status. Valid values:
 	//
@@ -804,7 +804,7 @@ type GetConversationMessagesResponseBodyDataRunRefresh struct {
 	//
 	// refreshed
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The list of IDs for runs whose latest status could not be confirmed. A maximum of five IDs are returned.
+	// The list of IDs for the runs whose latest status could not be confirmed. A maximum of five IDs are returned.
 	UnconfirmedRunIds []*string `json:"unconfirmedRunIds,omitempty" xml:"unconfirmedRunIds,omitempty" type:"Repeated"`
 }
 

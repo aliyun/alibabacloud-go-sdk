@@ -22,7 +22,7 @@ type iDeleteCrossRegionReplicationResponseBody interface {
 }
 
 type DeleteCrossRegionReplicationResponseBody struct {
-	// Returns success when the request succeeds.
+	// The value returned when the request succeeds. The value is success.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type DeleteCrossRegionReplicationResponseBody struct {
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique identifier of the request. Provide this value for troubleshooting.
+	// The unique identifier of the request. You can provide this value for troubleshooting.
 	//
 	// example:
 	//
