@@ -1,3 +1,7 @@
+2026-12-07 Version: v4.2.0
+- Support API UpdateAddressIpVersion.
+
+
 2026-11-11 Version: v4.1.4
 - Generated golang 2022-04-30 for Nlb.
 

@@ -2147,21 +2147,19 @@ func (client *Client) ListTagResourcesWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Associates a security group with a Network Load Balancer (NLB) instance.
+// Attaches an existing security group to a Network Load Balancing (NLB) instance.
 //
 // Description:
 //
-//	  Make sure that you have created a security group. For more information about how to create a security group, see [CreateSecurityGroup](https://help.aliyun.com/document_detail/25553.html).
+// - Make sure that you have created a security group. For more information, see [CreateSecurityGroup](https://help.aliyun.com/document_detail/25553.html).
 //
-//		- An NLB instance can be associated with up to four security groups.
+// - You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation to query the security groups attached to the instance.
 //
-//		- You can query the security groups that are associated with an NLB instance by calling the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/214362.html) operation.
+// - LoadBalancerJoinSecurityGroup is an asynchronous operation. The system returns a request ID, but the security group is not yet attached to the Network Load Balancing (NLB) instance. The attachment task is still running in the background. You can call the [GetJobStatus](https://help.aliyun.com/document_detail/445904.html) operation to query the attachment status of the security group:
 //
-//		- LoadBalancerJoinSecurityGroup is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the [GetJobStatus](https://help.aliyun.com/document_detail/445904.html) operation to query the status of a task.
+//   - If the task status is **Succeeded**, the security group is attached.
 //
-//	    	- If the task is in the **Succeeded*	- state, the security group is associated.
-//
-//	    	- If the task is in the **Processing*	- state, the security group is being associated. In this case, you can perform only query operations.
+//   - If the task status is **Processing**, the security group is being attached. In this state, you can only perform query operations and cannot perform other operations.
 //
 // @param request - LoadBalancerJoinSecurityGroupRequest
 //
@@ -2775,6 +2773,66 @@ func (client *Client) UntagResourcesWithContext(ctx context.Context, request *Un
 
 // Summary:
 //
+// # UpdateAddressIpVersion
+//
+// @param request - UpdateAddressIpVersionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAddressIpVersionResponse
+func (client *Client) UpdateAddressIpVersionWithContext(ctx context.Context, request *UpdateAddressIpVersionRequest, runtime *dara.RuntimeOptions) (_result *UpdateAddressIpVersionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AddressIpVersion) {
+		body["AddressIpVersion"] = request.AddressIpVersion
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		body["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		body["DryRun"] = request.DryRun
+	}
+
+	if !dara.IsNil(request.LoadBalancerId) {
+		body["LoadBalancerId"] = request.LoadBalancerId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAddressIpVersion"),
+		Version:     dara.String("2022-04-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateAddressIpVersionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Updates the configuration of a Network Load Balancer (NLB) listener.
 //
 // @param tmpReq - UpdateListenerAttributeRequest
@@ -3037,7 +3095,11 @@ func (client *Client) UpdateLoadBalancerAttributeWithContext(ctx context.Context
 
 // Summary:
 //
-// create operation
+// Enables or disables the deletion protection feature.
+//
+// Description:
+//
+// > You can call the [GetLoadBalancerAttribute](https://help.aliyun.com/document_detail/445873.html) operation to query the details about deletion protection and the configuration read-only mode.
 //
 // @param request - UpdateLoadBalancerProtectionRequest
 //
