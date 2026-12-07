@@ -29,7 +29,7 @@ type DescribeFileSystemsResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of file systems on each page.
+	// The number of file systems per page.
 	//
 	// example:
 	//
@@ -168,6 +168,7 @@ type DescribeFileSystemsResponseBodyFileSystemsFileSystem struct {
 	Packages             *DescribeFileSystemsResponseBodyFileSystemsFileSystemPackages          `json:"Packages,omitempty" xml:"Packages,omitempty" type:"Struct"`
 	ProtocolType         *string                                                                `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty"`
 	QuorumVswId          *string                                                                `json:"QuorumVswId,omitempty" xml:"QuorumVswId,omitempty"`
+	ReadCache            *DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache         `json:"ReadCache,omitempty" xml:"ReadCache,omitempty" type:"Struct"`
 	// example:
 	//
 	// LRS
@@ -280,6 +281,10 @@ func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystem) GetProtocolType()
 
 func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystem) GetQuorumVswId() *string {
 	return s.QuorumVswId
+}
+
+func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystem) GetReadCache() *DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache {
+	return s.ReadCache
 }
 
 func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystem) GetRedundancyType() *string {
@@ -444,6 +449,11 @@ func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystem) SetQuorumVswId(v 
 	return s
 }
 
+func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystem) SetReadCache(v *DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache) *DescribeFileSystemsResponseBodyFileSystemsFileSystem {
+	s.ReadCache = v
+	return s
+}
+
 func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystem) SetRedundancyType(v string) *DescribeFileSystemsResponseBodyFileSystemsFileSystem {
 	s.RedundancyType = &v
 	return s
@@ -532,6 +542,11 @@ func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystem) Validate() error 
 	}
 	if s.Packages != nil {
 		if err := s.Packages.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.ReadCache != nil {
+		if err := s.ReadCache.Validate(); err != nil {
 			return err
 		}
 	}
@@ -1115,6 +1130,60 @@ func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystemPackagesPackage) Se
 }
 
 func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystemPackagesPackage) Validate() error {
+	return dara.Validate(s)
+}
+
+type DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache struct {
+	// example:
+	//
+	// 10240
+	ReadCacheCapacity *int64 `json:"ReadCacheCapacity,omitempty" xml:"ReadCacheCapacity,omitempty"`
+	// example:
+	//
+	// Running
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// example:
+	//
+	// 2020-01-05T16:00:00Z
+	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
+}
+
+func (s DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache) GetReadCacheCapacity() *int64 {
+	return s.ReadCacheCapacity
+}
+
+func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache) GetStatus() *string {
+	return s.Status
+}
+
+func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache) GetUpdateTime() *string {
+	return s.UpdateTime
+}
+
+func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache) SetReadCacheCapacity(v int64) *DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache {
+	s.ReadCacheCapacity = &v
+	return s
+}
+
+func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache) SetStatus(v string) *DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache {
+	s.Status = &v
+	return s
+}
+
+func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache) SetUpdateTime(v string) *DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache {
+	s.UpdateTime = &v
+	return s
+}
+
+func (s *DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache) Validate() error {
 	return dara.Validate(s)
 }
 

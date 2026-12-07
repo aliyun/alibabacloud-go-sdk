@@ -22,19 +22,19 @@ type iTagResourcesRequest interface {
 type TagResourcesRequest struct {
 	// Specifies whether to perform a dry run on the request.
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The resource ID. Valid values: 1 to 50.
+	// The resource IDs. You can specify 1 to 50 resource IDs.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 03e08484f0
+	// ["03e08484f0"]
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	// The resource type. Valid values:
 	//
-	// - filesystem: File system.
+	// - filesystem: file system
 	//
-	// - accesspoint: Access point.
+	// - accesspoint: access point
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type TagResourcesRequest struct {
 	//
 	// filesystem
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The tag array. Length: 1 to 20. If the array contains multiple tag objects, tag keys must be unique.
+	// The tag array. Array length: 1 to 20. If the array contains multiple tag objects, the tag keys must be unique.
 	//
 	// This parameter is required.
 	Tag []*TagResourcesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
@@ -110,13 +110,13 @@ type TagResourcesRequestTag struct {
 	//
 	// Limits:
 	//
-	// - Cannot be empty or an empty string.
+	// - It cannot be empty or an empty string.
 	//
-	// - Maximum length: 128 characters.
+	// - It can be up to 128 characters in length.
 	//
-	// - Cannot start with `aliyun` or `acs:`.
+	// - It cannot start with `aliyun` or `acs:`.
 	//
-	// - Cannot contain `http://` or `https://`.
+	// - It cannot contain `http://` or `https://`.
 	//
 	// This parameter is required.
 	//
@@ -128,9 +128,9 @@ type TagResourcesRequestTag struct {
 	//
 	// Limits:
 	//
-	// - Maximum length: 128 characters.
+	// - It can be up to 128 characters in length.
 	//
-	// - Cannot contain `http://` or `https://`.
+	// - It cannot contain `http://` or `https://`.
 	//
 	// This parameter is required.
 	//

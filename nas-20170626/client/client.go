@@ -102,11 +102,11 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 //
 // Summary:
 //
-// Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests, which serves as an I/O fencing mechanism.
+// Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests and implement I/O fencing.
 //
 // Description:
 //
-// This operation supports only CPFS parallel file systems.
+// This operation supports only Cloud Parallel File Storage (CPFS) parallel file systems.
 //
 // @param request - AddClientToBlackListRequest
 //
@@ -164,11 +164,11 @@ func (client *Client) AddClientToBlackListWithOptions(request *AddClientToBlackL
 //
 // Summary:
 //
-// Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests, which serves as an I/O fencing mechanism.
+// Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests and implement I/O fencing.
 //
 // Description:
 //
-// This operation supports only CPFS parallel file systems.
+// This operation supports only Cloud Parallel File Storage (CPFS) parallel file systems.
 //
 // @param request - AddClientToBlackListRequest
 //
@@ -1201,7 +1201,7 @@ func (client *Client) CancelFilesetQuota(request *CancelFilesetQuotaRequest) (_r
 //
 // Description:
 //
-// This feature is supported only by General-purpose NAS file systems.
+// Only general-purpose NAS file systems support this feature.
 //
 // @param request - CancelLifecycleRetrieveJobRequest
 //
@@ -1216,6 +1216,10 @@ func (client *Client) CancelLifecycleRetrieveJobWithOptions(request *CancelLifec
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.FileSystemId) {
+		query["FileSystemId"] = request.FileSystemId
+	}
+
 	if !dara.IsNil(request.JobId) {
 		query["JobId"] = request.JobId
 	}
@@ -1249,7 +1253,7 @@ func (client *Client) CancelLifecycleRetrieveJobWithOptions(request *CancelLifec
 //
 // Description:
 //
-// This feature is supported only by General-purpose NAS file systems.
+// Only general-purpose NAS file systems support this feature.
 //
 // @param request - CancelLifecycleRetrieveJobRequest
 //
@@ -3057,17 +3061,17 @@ func (client *Client) CreateFile(request *CreateFileRequest) (_result *CreateFil
 //
 // - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.aliyun.com/price/product?#/nas/).
 //
-// - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
+// - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
 //
-// - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+// - When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
 //
 // <props="intl">
 //
 // - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk).
 //
-// - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
+// - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
 //
-// - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+// - When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
 //
 // @param request - CreateFileSystemRequest
 //
@@ -3128,6 +3132,10 @@ func (client *Client) CreateFileSystemWithOptions(request *CreateFileSystemReque
 
 	if !dara.IsNil(request.ProtocolType) {
 		query["ProtocolType"] = request.ProtocolType
+	}
+
+	if !dara.IsNil(request.ReadCacheCapacity) {
+		query["ReadCacheCapacity"] = request.ReadCacheCapacity
 	}
 
 	if !dara.IsNil(request.RedundancyType) {
@@ -3199,17 +3207,17 @@ func (client *Client) CreateFileSystemWithOptions(request *CreateFileSystemReque
 //
 // - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.aliyun.com/price/product?#/nas/).
 //
-// - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
+// - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
 //
-// - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+// - When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
 //
 // <props="intl">
 //
 // - Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see [Billing overview](https://help.aliyun.com/document_detail/178365.html) and [Pricing](https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk).
 //
-// - To create a file system, you must pass real-name verification. For more information, see [Real-name verification for an Alibaba Cloud account](https://help.aliyun.com/document_detail/48263.html).
+// - To create a file system, you must pass real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
 //
-// - When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
+// - When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see [Manage the service-linked role for NAS](https://help.aliyun.com/document_detail/208530.html).
 //
 // @param request - CreateFileSystemRequest
 //
@@ -7954,7 +7962,7 @@ func (client *Client) DescribeNfsAcl(request *DescribeNfsAclRequest) (_result *D
 //
 // This operation is used for price estimation before creating a file system instance. It only calculates the price and does not create or modify any resources, nor does it verify inventory. To verify inventory availability, call CreateFileSystem or UpgradeFileSystem with DryRun=true.
 //
-// The returned price is calculated based on the currently selected configurations. The actual price at the time of order placement may vary due to promotions, coupons, and other factors.
+// The returned price is calculated based on the currently selected configurations. The actual price at checkout may vary due to promotions, coupons, and other factors.
 //
 // @param request - DescribePriceRequest
 //
@@ -7999,6 +8007,10 @@ func (client *Client) DescribePriceWithOptions(request *DescribePriceRequest, ru
 
 	if !dara.IsNil(request.ProtocolType) {
 		query["ProtocolType"] = request.ProtocolType
+	}
+
+	if !dara.IsNil(request.ReadCacheCapacity) {
+		query["ReadCacheCapacity"] = request.ReadCacheCapacity
 	}
 
 	if !dara.IsNil(request.RegionId) {
@@ -8046,7 +8058,7 @@ func (client *Client) DescribePriceWithOptions(request *DescribePriceRequest, ru
 //
 // This operation is used for price estimation before creating a file system instance. It only calculates the price and does not create or modify any resources, nor does it verify inventory. To verify inventory availability, call CreateFileSystem or UpgradeFileSystem with DryRun=true.
 //
-// The returned price is calculated based on the currently selected configurations. The actual price at the time of order placement may vary due to promotions, coupons, and other factors.
+// The returned price is calculated based on the currently selected configurations. The actual price at checkout may vary due to promotions, coupons, and other factors.
 //
 // @param request - DescribePriceRequest
 //
@@ -12380,6 +12392,10 @@ func (client *Client) RetryLifecycleRetrieveJobWithOptions(request *RetryLifecyc
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.FileSystemId) {
+		query["FileSystemId"] = request.FileSystemId
+	}
+
 	if !dara.IsNil(request.JobId) {
 		query["JobId"] = request.JobId
 	}
@@ -13183,7 +13199,7 @@ func (client *Client) TagResources(request *TagResourcesRequest) (_result *TagRe
 
 // Summary:
 //
-// Deletes specified resource tags.
+// Deletes the specified resource tags.
 //
 // @param request - UntagResourcesRequest
 //
@@ -13239,7 +13255,7 @@ func (client *Client) UntagResourcesWithOptions(request *UntagResourcesRequest, 
 
 // Summary:
 //
-// Deletes specified resource tags.
+// Deletes the specified resource tags.
 //
 // @param request - UntagResourcesRequest
 //
@@ -13413,13 +13429,13 @@ func (client *Client) UpdateRecycleBinAttribute(request *UpdateRecycleBinAttribu
 
 // Summary:
 //
-// Scales up the storage capacity of an Extreme NAS file system or a Cloud Parallel File Storage (CPFS) file system.
+// Expands the storage capacity of an Extreme NAS file system or a CPFS file system.
 //
 // Description:
 //
-// - Only Extreme NAS file systems and CPFS file systems can be scaled up.
+// - Only Extreme NAS file systems and CPFS file systems support capacity expansion.
 //
-// - General-purpose NAS file systems scale up automatically on demand. You do not need to call this operation.
+// - General-purpose NAS file systems are automatically expanded on demand. You do not need to call this API operation.
 //
 // @param request - UpgradeFileSystemRequest
 //
@@ -13450,6 +13466,10 @@ func (client *Client) UpgradeFileSystemWithOptions(request *UpgradeFileSystemReq
 		query["FileSystemId"] = request.FileSystemId
 	}
 
+	if !dara.IsNil(request.ReadCacheCapacity) {
+		query["ReadCacheCapacity"] = request.ReadCacheCapacity
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -13475,13 +13495,13 @@ func (client *Client) UpgradeFileSystemWithOptions(request *UpgradeFileSystemReq
 
 // Summary:
 //
-// Scales up the storage capacity of an Extreme NAS file system or a Cloud Parallel File Storage (CPFS) file system.
+// Expands the storage capacity of an Extreme NAS file system or a CPFS file system.
 //
 // Description:
 //
-// - Only Extreme NAS file systems and CPFS file systems can be scaled up.
+// - Only Extreme NAS file systems and CPFS file systems support capacity expansion.
 //
-// - General-purpose NAS file systems scale up automatically on demand. You do not need to call this operation.
+// - General-purpose NAS file systems are automatically expanded on demand. You do not need to call this API operation.
 //
 // @param request - UpgradeFileSystemRequest
 //

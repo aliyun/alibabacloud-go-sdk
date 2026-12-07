@@ -34,7 +34,7 @@ type iCreateLifecyclePolicyRequest interface {
 }
 
 type CreateLifecyclePolicyRequest struct {
-	// The file data expiration and deletion rules. You can configure up to 1 rule.
+	// The file data expiration and deletion rules. You can configure up to one rule.
 	DeleteRules []*CreateLifecyclePolicyRequestDeleteRules `json:"DeleteRules,omitempty" xml:"DeleteRules,omitempty" type:"Repeated"`
 	// The description of the lifecycle policy.
 	//
@@ -66,9 +66,9 @@ type CreateLifecyclePolicyRequest struct {
 	LifecyclePolicyName *string `json:"LifecyclePolicyName,omitempty" xml:"LifecyclePolicyName,omitempty"`
 	// The policy type.
 	//
-	// - Auto (default): automatic execution.
+	// - Auto: Automatically executed. This is the default value.
 	//
-	// - OnDemand: on-demand execution.
+	// - OnDemand: Executed on demand.
 	//
 	// example:
 	//
@@ -78,17 +78,17 @@ type CreateLifecyclePolicyRequest struct {
 	//
 	// Valid values:
 	//
-	// - DEFAULT_ATIME_14: files that have not been accessed for 14 days.
+	// - DEFAULT_ATIME_14: Files that have not been accessed for 14 days.
 	//
-	// - DEFAULT_ATIME_30: files that have not been accessed for 30 days.
+	// - DEFAULT_ATIME_30: Files that have not been accessed for 30 days.
 	//
-	// - DEFAULT_ATIME_60: files that have not been accessed for 60 days.
+	// - DEFAULT_ATIME_60: Files that have not been accessed for 60 days.
 	//
-	// - DEFAULT_ATIME_90: files that have not been accessed for 90 days.
+	// - DEFAULT_ATIME_90: Files that have not been accessed for 90 days.
 	//
-	// - DEFAULT_ATIME_180: files that have not been accessed for 180 days. DEFAULT_ATIME_180 is supported only when StorageType is set to Archive.
+	// - DEFAULT_ATIME_180: Files that have not been accessed for 180 days. DEFAULT_ATIME_180 is supported only when StorageType is set to Archive.
 	//
-	// >- If an IA storage class policy is already configured for the directory, the time threshold for the archive storage class policy must be longer than that of the IA storage class policy when you configure the archive storage class policy.
+	// > - If an IA storage class policy is already configured for the directory, the time specified in the archive policy must be longer than that in the IA storage class policy when you configure an archive policy.
 	//
 	// > - This parameter is supported only by General-purpose NAS.
 	//
@@ -100,9 +100,9 @@ type CreateLifecyclePolicyRequest struct {
 	//
 	// - General-purpose NAS supports associating only a single directory. The path must start with a forward slash (/) and must be an existing path in the mount target.
 	//
-	// > This parameter is supported only by General-purpose NAS. For General-purpose NAS, configure Paths.N to associate multiple directories at the same time.
+	// > This parameter is supported only by General-purpose NAS. For General-purpose NAS, we recommend that you configure Paths.N to associate multiple directories at the same time.
 	//
-	// >- You must specify either Path or Paths, but not both.
+	// > - You must specify either Path or Paths, but not both.
 	//
 	// example:
 	//
@@ -114,17 +114,17 @@ type CreateLifecyclePolicyRequest struct {
 	//
 	// "/path1", "/path2"
 	Paths []*string `json:"Paths,omitempty" xml:"Paths,omitempty" type:"Repeated"`
-	// The file data retrieval rules. You can configure up to 1 rule.
+	// The file data retrieval rules. You can configure up to one rule.
 	//
 	// > This parameter is supported only by CPFS for Lingjun file systems.
 	//
-	// > When LifecyclePolicyType is set to OnDemand, you must specify at least one of the active transition rules (TransitRules) and retrieval rules (RetrieveRules).
+	// > If LifecyclePolicyType is set to OnDemand, you must specify at least one of the active transit rules (TransitRules) and retrieval rules (RetrieveRules).
 	RetrieveRules []*CreateLifecyclePolicyRequestRetrieveRules `json:"RetrieveRules,omitempty" xml:"RetrieveRules,omitempty" type:"Repeated"`
-	// The tiered storage type.
+	// The tiered storage class.
 	//
 	// - InfrequentAccess: IA storage class.
 	//
-	// - Archive: archive storage class.
+	// - Archive: Archive storage class.
 	//
 	// > General-purpose NAS supports both InfrequentAccess and Archive. CPFS for Lingjun supports only InfrequentAccess.
 	//
@@ -134,7 +134,7 @@ type CreateLifecyclePolicyRequest struct {
 	//
 	// InfrequentAccess
 	StorageType *string `json:"StorageType,omitempty" xml:"StorageType,omitempty"`
-	// The file data transit rules. You can configure up to 1 rule.
+	// The file data transit rules. You can configure up to one rule.
 	//
 	// > This parameter is supported only when LifecyclePolicyType is set to Auto for CPFS for Lingjun file systems.
 	TransitRules []*CreateLifecyclePolicyRequestTransitRules `json:"TransitRules,omitempty" xml:"TransitRules,omitempty" type:"Repeated"`
@@ -283,7 +283,7 @@ type CreateLifecyclePolicyRequestDeleteRules struct {
 	//
 	// Valid values:
 	//
-	// - Atime: the access time of the file.
+	// - Atime: The access time of the file.
 	//
 	// example:
 	//
@@ -334,7 +334,7 @@ func (s *CreateLifecyclePolicyRequestDeleteRules) Validate() error {
 type CreateLifecyclePolicyRequestRetrieveRules struct {
 	// The attribute of the rule. Valid values:
 	//
-	// - RetrieveType: the retrieval method.
+	// - RetrieveType: The retrieval method.
 	//
 	// example:
 	//
@@ -344,9 +344,9 @@ type CreateLifecyclePolicyRequestRetrieveRules struct {
 	//
 	// - RetrieveType
 	//
-	//     - AfterVisit: supported when LifecyclePolicyType is set to Auto, which indicates best-effort recall on visit.
+	//     - AfterVisit: Supported when LifecyclePolicyType is set to Auto. It indicates best-effort recall on visit.
 	//
-	//     - All: supported when LifecyclePolicyType is set to OnDemand, which indicates retrieving all files.
+	//     - All: Supported when LifecyclePolicyType is set to OnDemand. It indicates retrieving all files.
 	//
 	// example:
 	//
@@ -389,7 +389,7 @@ type CreateLifecyclePolicyRequestTransitRules struct {
 	//
 	// Valid values:
 	//
-	// - Atime: the access time of the file.
+	// - Atime: The access time of the file.
 	//
 	// example:
 	//

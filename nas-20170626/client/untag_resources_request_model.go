@@ -20,15 +20,17 @@ type iUntagResourcesRequest interface {
 }
 
 type UntagResourcesRequest struct {
-	// Specifies whether to unbind all tags from the target file system.
+	// Specifies whether to remove all tags from the target file system.
 	//
-	// This parameter takes effect when TagKey.N is empty.
+	// This parameter takes effect only when TagKey.N is empty.
 	//
 	// Valid values:
 	//
-	// - true: Unbinds all tags from the target file system. If a file system has no tags, no processing is performed and success is returned directly.
+	// - true: Removes all tags from the target file system. If the file system has no tags, no operation is performed and a success response is returned.
 	//
-	// - false (default): Does not perform the operation and returns success directly.
+	// - false: Does not execute the operation and directly returns a success response.
+	//
+	// Default value: false.
 	//
 	// example:
 	//
@@ -42,7 +44,7 @@ type UntagResourcesRequest struct {
 	//
 	// example:
 	//
-	// 03e08484f0
+	// ["03e08484f0"]
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	// The resource type.
 	//
@@ -58,7 +60,7 @@ type UntagResourcesRequest struct {
 	//
 	// filesystem
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The list of tag keys of the resource. You can enter up to 20 tag keys.
+	// The list of tag keys of the resource. You can specify up to 20 tag keys.
 	//
 	// example:
 	//

@@ -30,7 +30,7 @@ type CreateLifecyclePolicyResponseBody struct {
 	//
 	// BC7C825C-5F65-4B56-BEF6-98C56C7C****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The request status.
+	// The status of the request.
 	//
 	// Valid values:
 	//

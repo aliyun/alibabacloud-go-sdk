@@ -16,7 +16,7 @@ type iDescribePriceResponseBody interface {
 }
 
 type DescribePriceResponseBody struct {
-	// The price information, including the order price, commodity details, and discount rules.
+	// The pricing information, including the order price, commodity details, and discount rules.
 	Price *DescribePriceResponseBodyPrice `json:"Price,omitempty" xml:"Price,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,7 +62,7 @@ func (s *DescribePriceResponseBody) Validate() error {
 }
 
 type DescribePriceResponseBodyPrice struct {
-	// The order price information.
+	// The order pricing information.
 	Order *DescribePriceResponseBodyPriceOrder `json:"Order,omitempty" xml:"Order,omitempty" type:"Struct"`
 	Rules *DescribePriceResponseBodyPriceRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Struct"`
 }

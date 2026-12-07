@@ -25,6 +25,8 @@ type iDescribePriceRequest interface {
 	GetHpnZone() *string
 	SetProtocolType(v string) *DescribePriceRequest
 	GetProtocolType() *string
+	SetReadCacheCapacity(v int64) *DescribePriceRequest
+	GetReadCacheCapacity() *int64
 	SetRegionId(v string) *DescribePriceRequest
 	GetRegionId() *string
 	SetStorageType(v string) *DescribePriceRequest
@@ -36,7 +38,7 @@ type iDescribePriceRequest interface {
 type DescribePriceRequest struct {
 	// The capacity of the file system. Unit: GiB. The value must be a positive integer and meet the capacity constraints (minimum, maximum, and step size) of the corresponding StorageType.
 	//
-	// The minimum capacity is 500 GiB for General-purpose NAS, 100 GiB for Extreme NAS, and 10,240 GiB for General-purpose CPFS. For CPFS for Lingjun, the capacity tiers vary based on StorageType. You can call DescribeSpecifications to query the capacity tiers.
+	// The minimum capacity is 500 GiB for General-purpose NAS, 100 GiB for Extreme NAS, and 10240 GiB for General-purpose CPFS. For CPFS for Lingjun, the capacity tiers vary based on StorageType. You can call DescribeSpecifications to query the capacity tiers.
 	//
 	// This parameter is required.
 	//
@@ -46,9 +48,9 @@ type DescribePriceRequest struct {
 	Capacity *int64 `json:"Capacity,omitempty" xml:"Capacity,omitempty"`
 	// Specifies whether to perform a trial calculation (lightweight price inquiry). Valid values:
 	//
-	// - true: Trial calculation mode. Only returns the display price for estimation. Price.Order.OrderLines.ModuleInstance and Price.Rules are empty arrays. This mode is applicable to pure display scenarios such as calculators.
+	// - true: Trial calculation mode. Only the display price is returned as an estimated bill. Price.Order.OrderLines.ModuleInstance and Price.Rules are empty arrays. This mode is applicable to pure display scenarios such as calculators.
 	//
-	// - false (default): Order inquiry mode. The pricing result is completely consistent with the order placement process, and returns the billing module details and discount rules.
+	// - false (default): Order price inquiry mode. The pricing result is completely consistent with the order placement process, and the billing module details and discount rules are returned.
 	//
 	// Neither mode verifies inventory.
 	//
@@ -56,7 +58,7 @@ type DescribePriceRequest struct {
 	//
 	// false
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// Specifies whether to enable lifecycle management rules. Default value: false. This parameter is supported only for Capacity General-purpose NAS.
+	// Specifies whether to enable lifecycle management rules. Default value: false. This parameter is supported only for Capacity NAS.
 	//
 	// example:
 	//
@@ -116,6 +118,12 @@ type DescribePriceRequest struct {
 	//
 	// NFS
 	ProtocolType *string `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty"`
+	// The read cache capacity.
+	//
+	// example:
+	//
+	// 10240
+	ReadCacheCapacity *int64 `json:"ReadCacheCapacity,omitempty" xml:"ReadCacheCapacity,omitempty"`
 	// The region ID.
 	//
 	// You can call DescribeRegions to query the most recent region list.
@@ -134,7 +142,7 @@ type DescribePriceRequest struct {
 	//
 	// - If FileSystemType is set to cpfs, valid values are Standard, Advanced, Economic, and different baseline specifications.
 	//
-	// - If FileSystemType is set to bmcpfs, valid values are the storage specifications for CPFS for Lingjun.
+	// - If FileSystemType is set to bmcpfs, valid values are storage specifications for CPFS for Lingjun.
 	//
 	// You can call DescribeSpecifications to query the available storage types for the current configurations.
 	//
@@ -194,6 +202,10 @@ func (s *DescribePriceRequest) GetProtocolType() *string {
 	return s.ProtocolType
 }
 
+func (s *DescribePriceRequest) GetReadCacheCapacity() *int64 {
+	return s.ReadCacheCapacity
+}
+
 func (s *DescribePriceRequest) GetRegionId() *string {
 	return s.RegionId
 }
@@ -243,6 +255,11 @@ func (s *DescribePriceRequest) SetHpnZone(v string) *DescribePriceRequest {
 
 func (s *DescribePriceRequest) SetProtocolType(v string) *DescribePriceRequest {
 	s.ProtocolType = &v
+	return s
+}
+
+func (s *DescribePriceRequest) SetReadCacheCapacity(v int64) *DescribePriceRequest {
+	s.ReadCacheCapacity = &v
 	return s
 }
 
