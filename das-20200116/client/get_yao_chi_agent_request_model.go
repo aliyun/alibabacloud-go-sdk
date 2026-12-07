@@ -22,12 +22,17 @@ type iGetYaoChiAgentRequest interface {
 }
 
 type GetYaoChiAgentRequest struct {
-	// Optional. The additional information, which is a JSON string.
+	// The additional information, which is a JSON string. This parameter is optional.
 	//
 	// example:
 	//
 	// {}
 	ExtraInfo *string `json:"ExtraInfo,omitempty" xml:"ExtraInfo,omitempty"`
+	// The paths of multimodal resources, such as OSS paths. This parameter is optional and required for multimodal interaction. Separate multiple paths with commas.
+	//
+	// example:
+	//
+	// ["yaochi-agent/112xxxxx/2026-06-06/9273yyyyy/iwzzzzz.png"]
 	ImageKeys *string `json:"ImageKeys,omitempty" xml:"ImageKeys,omitempty"`
 	// The natural language description of the query.
 	//
@@ -37,13 +42,13 @@ type GetYaoChiAgentRequest struct {
 	//
 	// Are there any issues or abnormalities with my instance rm-xxx?
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
-	// Optional. The session ID, which is a UUID string. If this parameter is not specified, a new session is created. To maintain context in a conversation, use the same session ID.
+	// The session ID, which is a UUID string. This parameter is optional. If this parameter is not specified, a new session is created. To maintain context in a conversation, keep the same session ID.
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-xxxxxxxxxxxx
 	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
-	// Optional. The source cloud service. Specifies the cloud service to which the Q&A belongs. Default value: yaochi.
+	// The source cloud service. This parameter is optional. It specifies the cloud service to which the Q&A belongs. If this parameter is not specified, the default value is yaochi.
 	//
 	// example:
 	//

@@ -24,13 +24,13 @@ type DisableAutoResourceOptimizeRulesRequest struct {
 	ConsoleContext *string `json:"ConsoleContext,omitempty" xml:"ConsoleContext,omitempty"`
 	// The database instance ID.
 	//
-	// > Set this parameter to a JSON array that consists of multiple instance IDs. Separate instance IDs with commas (,). Example: `[\\"Instance ID1\\", \\"Instance ID2\\"]`.
+	// > Set this parameter to a JSON array that consists of multiple instance IDs. Separate instance IDs with commas (,). Example: `[\"Instance ID1\", \"Instance ID2\"]`.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// [\\"rm-2ze8g2am97624****\\",\\"rm-2ze9xrhze0709****\\"]
+	// [\"rm-2ze8g2am97624****\",\"rm-2ze9xrhze0709****\"]
 	InstanceIds *string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty"`
 }
 

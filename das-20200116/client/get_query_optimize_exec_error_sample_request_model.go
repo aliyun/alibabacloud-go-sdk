@@ -42,7 +42,7 @@ type GetQueryOptimizeExecErrorSampleRequest struct {
 	//
 	// rm-2ze8g2am97624****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The SQL template ID. You can call the [GetQueryOptimizeExecErrorStats](https://help.aliyun.com/document_detail/405235.html) operation to obtain the SQL template ID.
+	// The SQL template ID. You can call the [GetQueryOptimizeExecErrorStats](https://help.aliyun.com/document_detail/405235.html) operation to query the SQL template ID.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type GetQueryOptimizeExecErrorSampleRequest struct {
 	//
 	// 2e8147b5ca2dfc640dfd5e43d96a****
 	SqlId *string `json:"SqlId,omitempty" xml:"SqlId,omitempty"`
-	// The date to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The date when the data is queried. The value is a UNIX timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//

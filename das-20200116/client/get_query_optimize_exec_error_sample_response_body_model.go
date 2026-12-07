@@ -22,13 +22,13 @@ type iGetQueryOptimizeExecErrorSampleResponseBody interface {
 }
 
 type GetQueryOptimizeExecErrorSampleResponseBody struct {
-	// The HTTP status code returned.
+	// The returned status code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The detailed information.
+	// The list of detailed information.
 	Data *GetQueryOptimizeExecErrorSampleResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The returned message.
 	//
@@ -44,9 +44,9 @@ type GetQueryOptimizeExecErrorSampleResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// - **true**
+	// - **true**: The request was successful.
 	//
-	// - **false**
+	// - **false**: The request failed.
 	//
 	// example:
 	//
@@ -123,21 +123,21 @@ type GetQueryOptimizeExecErrorSampleResponseBodyData struct {
 	//
 	// None
 	Extra *string `json:"Extra,omitempty" xml:"Extra,omitempty"`
-	// The queried data.
+	// The list of returned information.
 	List []*GetQueryOptimizeExecErrorSampleResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
 	// A reserved parameter.
 	//
 	// example:
 	//
-	// None
+	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
 	// A reserved parameter.
 	//
 	// example:
 	//
-	// None
+	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -218,7 +218,7 @@ type GetQueryOptimizeExecErrorSampleResponseBodyDataList struct {
 	//
 	// testdb01
 	Dbname *string `json:"Dbname,omitempty" xml:"Dbname,omitempty"`
-	// The error code returned.
+	// The error code.
 	//
 	// example:
 	//
@@ -236,13 +236,13 @@ type GetQueryOptimizeExecErrorSampleResponseBodyDataList struct {
 	//
 	// 2e8147b5ca2dfc640dfd5e43d96a****
 	SqlId *string `json:"SqlId,omitempty" xml:"SqlId,omitempty"`
-	// The content of the SQL statement that failed to be executed.
+	// The text of the failed SQL statement.
 	//
 	// example:
 	//
 	// select 	- from test1
 	SqlText *string `json:"SqlText,omitempty" xml:"SqlText,omitempty"`
-	// The point in time when the failed SQL statement was executed. The value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The time when the failed SQL statement was executed. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

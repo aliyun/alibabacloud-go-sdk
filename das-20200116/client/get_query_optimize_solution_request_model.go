@@ -34,13 +34,13 @@ type GetQueryOptimizeSolutionRequest struct {
 	//
 	// MySQL
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The instance ID. You can call the [GetQueryOptimizeDataStats](https://help.aliyun.com/document_detail/405261.html) operation to query the instance ID.
+	// Instance ID of the instance. You can call the [GetQueryOptimizeDataStats](https://help.aliyun.com/document_detail/405261.html) operation to query instance ID of the instance.
 	//
 	// example:
 	//
 	// rm-bp1o3z6beqpej****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The tag ID. For more information, see [Query governance](https://help.aliyun.com/document_detail/290038.html).
+	// The IDs of the rules. For more information, see [Query Governance](https://help.aliyun.com/document_detail/290038.html).
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type GetQueryOptimizeSolutionRequest struct {
 	//
 	// LARGE_ROWS_EXAMINED
 	RuleIds *string `json:"RuleIds,omitempty" xml:"RuleIds,omitempty"`
-	// The SQL template ID. You can call the [GetQueryOptimizeDataStats](https://help.aliyun.com/document_detail/405261.html) operation to query the SQL template ID.
+	// The ID of the SQL template. You can call the [GetQueryOptimizeDataStats](https://help.aliyun.com/document_detail/405261.html) operation to query the ID of the SQL template.
 	//
 	// This parameter is required.
 	//

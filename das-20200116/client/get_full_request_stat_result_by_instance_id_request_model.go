@@ -37,8 +37,6 @@ type iGetFullRequestStatResultByInstanceIdRequest interface {
 	GetSqlType() *string
 	SetStart(v int64) *GetFullRequestStatResultByInstanceIdRequest
 	GetStart() *int64
-	SetUserId(v string) *GetFullRequestStatResultByInstanceIdRequest
-	GetUserId() *string
 }
 
 type GetFullRequestStatResultByInstanceIdRequest struct {
@@ -56,7 +54,7 @@ type GetFullRequestStatResultByInstanceIdRequest struct {
 	DbName *string `json:"DbName,omitempty" xml:"DbName,omitempty"`
 	// The end time of the query. The time is a UNIX timestamp in milliseconds.
 	//
-	// > The end time must be later than the start time, and the interval between the start time and the end time cannot exceed one day.
+	// > The end time must be later than the start time, and the interval between the start time and the end time cannot exceed 1 day.
 	//
 	// This parameter is required.
 	//
@@ -80,19 +78,19 @@ type GetFullRequestStatResultByInstanceIdRequest struct {
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
 	// The node ID.
 	//
-	// > For PolarDB for MySQL instances, the node ID is required.
+	// > For a PolarDB for MySQL instance, you must specify the node ID.
 	//
 	// example:
 	//
 	// pi-bp12v7243x012****
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// The field by which to sort the results. Default value: **count**.
+	// The field by which to sort the results. Valid values:
 	//
 	// - **count**: the number of executions.
 	//
 	// - **avgRt**: the average execution time.
 	//
-	// - **rtRate**: the execution time proportion.
+	// - **rtRate**: the proportion of execution time.
 	//
 	// - **rowsExamined**: the total number of scanned rows.
 	//
@@ -100,11 +98,13 @@ type GetFullRequestStatResultByInstanceIdRequest struct {
 	//
 	// - **avgRowsReturned**: the average number of returned rows.
 	//
+	// Default value: **count**.
+	//
 	// example:
 	//
 	// count
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The IP address of the client that executed the SQL statement.
+	// The IP address of the client that executes the SQL statement.
 	//
 	// > This parameter is optional. If you specify a client IP address, the full request data of the specified client IP address is aggregated. If you leave this parameter empty, the full request data of the entire database instance is aggregated.
 	//
@@ -112,7 +112,7 @@ type GetFullRequestStatResultByInstanceIdRequest struct {
 	//
 	// 172.26.XX.XXX
 	OriginHost *string `json:"OriginHost,omitempty" xml:"OriginHost,omitempty"`
-	// The page number for the paged query. The paging starts from 1. Default value: 1.
+	// The page number for paging in a paged query. Pages start from 1. Default value: 1.
 	//
 	// This parameter is required.
 	//
@@ -120,7 +120,7 @@ type GetFullRequestStatResultByInstanceIdRequest struct {
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The data volume per page for paging in a paged query. Default value: 20.
+	// The number of entries per page for paging in a paged query. Default value: 20.
 	//
 	// This parameter is required.
 	//
@@ -128,7 +128,7 @@ type GetFullRequestStatResultByInstanceIdRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The node information of the PolarDB-X 2.0 database instance. Valid values:
+	// The node type of the PolarDB-X 2.0 database instance. Valid values:
 	//
 	// - **polarx_cn**: compute node.
 	//
@@ -154,9 +154,9 @@ type GetFullRequestStatResultByInstanceIdRequest struct {
 	//
 	// SELECT
 	SqlType *string `json:"SqlType,omitempty" xml:"SqlType,omitempty"`
-	// The start time of the query. The format is a UNIX timestamp, in milliseconds.
+	// The start time of the query. The format is a UNIX timestamp in milliseconds.
 	//
-	// > The start time must be within the SQL Explorer storage duration for the database instance and cannot be more than 90 days earlier than the current time.
+	// > The start time must be within the storage duration of SQL Explorer data for the database instance and cannot be more than 90 days earlier than the current time.
 	//
 	// This parameter is required.
 	//
@@ -164,14 +164,6 @@ type GetFullRequestStatResultByInstanceIdRequest struct {
 	//
 	// 1645581813000
 	Start *int64 `json:"Start,omitempty" xml:"Start,omitempty"`
-	// The instance ID, which is the ID of the Alibaba Cloud account that created the database instance.
-	//
-	// > This parameter is optional. After you enter the ID of the target database instance, the system automatically obtains the instance ID when you call the API operation.
-	//
-	// example:
-	//
-	// 196278346919****
-	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
 }
 
 func (s GetFullRequestStatResultByInstanceIdRequest) String() string {
@@ -236,10 +228,6 @@ func (s *GetFullRequestStatResultByInstanceIdRequest) GetSqlType() *string {
 
 func (s *GetFullRequestStatResultByInstanceIdRequest) GetStart() *int64 {
 	return s.Start
-}
-
-func (s *GetFullRequestStatResultByInstanceIdRequest) GetUserId() *string {
-	return s.UserId
 }
 
 func (s *GetFullRequestStatResultByInstanceIdRequest) SetAsc(v bool) *GetFullRequestStatResultByInstanceIdRequest {
@@ -309,11 +297,6 @@ func (s *GetFullRequestStatResultByInstanceIdRequest) SetSqlType(v string) *GetF
 
 func (s *GetFullRequestStatResultByInstanceIdRequest) SetStart(v int64) *GetFullRequestStatResultByInstanceIdRequest {
 	s.Start = &v
-	return s
-}
-
-func (s *GetFullRequestStatResultByInstanceIdRequest) SetUserId(v string) *GetFullRequestStatResultByInstanceIdRequest {
-	s.UserId = &v
 	return s
 }
 

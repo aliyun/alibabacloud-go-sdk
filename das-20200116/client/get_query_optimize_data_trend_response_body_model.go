@@ -22,13 +22,13 @@ type iGetQueryOptimizeDataTrendResponseBody interface {
 }
 
 type GetQueryOptimizeDataTrendResponseBody struct {
-	// The HTTP status code returned.
+	// The returned status code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The detailed information.
+	// The list of detailed information.
 	Data *GetQueryOptimizeDataTrendResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The returned message.
 	//
@@ -44,9 +44,9 @@ type GetQueryOptimizeDataTrendResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// - **true**
+	// - **true**: The request was successful.
 	//
-	// - **false**
+	// - **false**: The request failed.
 	//
 	// example:
 	//
@@ -123,21 +123,21 @@ type GetQueryOptimizeDataTrendResponseBodyData struct {
 	//
 	// None
 	Extra *string `json:"Extra,omitempty" xml:"Extra,omitempty"`
-	// The details of the trend data.
+	// The list of trend data.
 	List []*GetQueryOptimizeDataTrendResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
 	// The reserved parameter.
 	//
 	// example:
 	//
-	// None
+	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
 	// The reserved parameter.
 	//
 	// example:
 	//
-	// None
+	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of data entries.
 	//
 	// example:
 	//
@@ -212,29 +212,29 @@ func (s *GetQueryOptimizeDataTrendResponseBodyData) Validate() error {
 }
 
 type GetQueryOptimizeDataTrendResponseBodyDataList struct {
-	// The name of the metric. Valid values:
+	// The name of the metric. The metrics and their meanings are as follows:
 	//
-	// - **sqlExecuteCount**: the number of executions of slow SQL queries.
+	// - **sqlExecuteCount**: the number of executions of slow SQL statements.
 	//
-	// - **sqlExecuteCountDiff**: the difference in the number of executions of slow SQL queries compared to the previous day.
+	// - **sqlExecuteCountDiff**: the difference in the number of executions of slow SQL statements compared to the previous day.
 	//
 	// - **sqlCount**: the number of slow SQL templates.
 	//
 	// - **sqlCountDiff**: the difference in the number of slow SQL templates compared to the previous day.
 	//
-	// - **optimizedSqlExecuteCount**: the number of optimizable executions of slow SQL queries.
+	// - **optimizedSqlExecuteCount**: the number of executions of slow SQL statements recommended for optimization.
 	//
-	// - **optimizedSqlExecuteCountDiff**: the difference in the number of optimizable executions of slow SQL queries compared to the previous day.
+	// - **optimizedSqlExecuteCountDiff**: the difference in the number of executions of slow SQL statements recommended for optimization compared to the previous day.
 	//
-	// - **optimizedSqlCount**: the number of optimizable slow SQL templates.
+	// - **optimizedSqlCount**: the number of slow SQL statements recommended for optimization.
 	//
-	// - **optimizedSqlCountDiff**: the difference in the number of optimizable slow SQL templates compared to the previous day.
+	// - **optimizedSqlCountDiff**: the difference in the number of slow SQL statements recommended for optimization compared to the previous day.
 	//
 	// example:
 	//
 	// sqlExecuteCount
 	Kpi *string `json:"Kpi,omitempty" xml:"Kpi,omitempty"`
-	// The data timestamp. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The data timestamp. Specify the time in the UNIX timestamp format. Unit: milliseconds.
 	//
 	// example:
 	//

@@ -22,19 +22,19 @@ type iCreateYaoChiAgentConfirmResponseBody interface {
 }
 
 type CreateYaoChiAgentConfirmResponseBody struct {
-	// The confirmation decision submitted in this request, which is the same as the Approved request parameter. A value of true indicates that the execution is approved, and false indicates that the execution is rejected. This does not indicate whether the tool operation is executed successfully.
+	// The confirmation decision submitted in this request, which is the same as the Approved request parameter. A value of true indicates that the execution is approved, and false indicates that the execution is rejected. It does not indicate whether the tool operation is executed successfully.
 	//
 	// example:
 	//
 	// true
 	Approved *bool `json:"Approved,omitempty" xml:"Approved,omitempty"`
-	// The identifier of the operation for which the confirmation is submitted, which is the same as the ConfirmationId request parameter.
+	// The operation identifier for the submitted confirmation, which is the same as the ConfirmationId request parameter.
 	//
 	// example:
 	//
 	// 123e4567-e89b-42d3-a456-426614174000
 	ConfirmationId *string `json:"ConfirmationId,omitempty" xml:"ConfirmationId,omitempty"`
-	// The unique identifier of the request, which is used for troubleshooting and log tracing.
+	// The unique identifier of the request, used for troubleshooting and log tracing.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type CreateYaoChiAgentConfirmResponseBody struct {
 	//
 	// success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Specifies whether custom tool parameters are received. A value of true indicates that non-null parameters are provided, and false indicates that no parameters are provided. This does not indicate that the parameters are applied or that the tool is executed successfully. In the current version, omit the ToolArgs request parameter, and this field normally returns false.
+	// Specifies whether custom tool parameters are received. A value of true indicates that non-null parameters are provided, and false indicates that no parameters are provided. It does not indicate whether the parameters are applied or whether the tool is executed successfully. In the current version, omit the ToolArgs request parameter, and this field normally returns false.
 	//
 	// example:
 	//

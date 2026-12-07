@@ -86,7 +86,7 @@ type ChatResponseBody struct {
 	//
 	// I see you have several PolarDB instances, and I will query them for you shortly
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// Specifies whether the content is incremental.
+	// Indicates whether the content is incremental.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type ChatResponseBody struct {
 	//
 	// task
 	Kind *string `json:"Kind,omitempty" xml:"Kind,omitempty"`
-	// The display name of the sub-agent for STEP_STARTED.
+	// The display name of the child agent for STEP_STARTED.
 	//
 	// example:
 	//
@@ -122,7 +122,7 @@ type ChatResponseBody struct {
 	//
 	// summary
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The original ID of the tool call.
+	// The originating ID of the tool call.
 	//
 	// example:
 	//
@@ -152,7 +152,7 @@ type ChatResponseBody struct {
 	//
 	// ed7cb7b1-ddc8-45d7-9ff3-b315726cb5f7
 	RunId *string `json:"RunId,omitempty" xml:"RunId,omitempty"`
-	// The name of the execution step.
+	// The execution step name.
 	//
 	// example:
 	//
@@ -182,13 +182,13 @@ type ChatResponseBody struct {
 	//
 	// 1767225600000
 	Timestamp *int64 `json:"Timestamp,omitempty" xml:"Timestamp,omitempty"`
-	// The fault that occurs when you invoke tool calling.
+	// The fault that occurred during the tool calling invoke.
 	//
 	// example:
 	//
 	// error
 	ToolCallError *string `json:"ToolCallError,omitempty" xml:"ToolCallError,omitempty"`
-	// The ID of the tool calling to invoke.
+	// The tool calling invoke ID.
 	//
 	// example:
 	//

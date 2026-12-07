@@ -123,7 +123,7 @@ type GetInstanceGroupInspectReportDetailResponseBodyData struct {
 	//
 	// example:
 	//
-	// "### Summary\\n\\nReport date: 2025-12-10  \\nComparison period: [previous day] → 2025-12-10 The rest is omitted"
+	// "### Summary\n\nReport date: 2025-12-10  \nComparison period: [previous day] → 2025-12-10 The rest is omitted"
 	ReportDetail *string `json:"ReportDetail,omitempty" xml:"ReportDetail,omitempty"`
 	// The report ID.
 	//

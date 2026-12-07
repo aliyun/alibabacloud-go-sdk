@@ -121,7 +121,7 @@ type DescribeSqlInsightStatisticResponseBodyData struct {
 	//
 	// > Returned only when **State*	- is **SUCCESS**.
 	Data *DescribeSqlInsightStatisticResponseBodyDataData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The error code for the failed asynchronous query.
+	// The error code returned when the asynchronous query fails.
 	//
 	// > This field is returned only when the query fails.
 	//
@@ -135,7 +135,7 @@ type DescribeSqlInsightStatisticResponseBodyData struct {
 	//
 	// - **false**: **State*	- is **RUNNING**.
 	IsFinish *bool `json:"IsFinish,omitempty" xml:"IsFinish,omitempty"`
-	// The error description for the failed asynchronous query.
+	// The error description returned when the asynchronous query fails.
 	//
 	// > This field is returned only when the query fails.
 	//
@@ -153,7 +153,7 @@ type DescribeSqlInsightStatisticResponseBodyData struct {
 	RequestKey *string `json:"RequestKey,omitempty" xml:"RequestKey,omitempty"`
 	// The asynchronous query result ID, which is in the format of an async_ prefix followed by a hash value. It is calculated based on all business parameters of the current request.
 	//
-	// > Repeated calls with the same parameters hit the same query result. Therefore, you must carry the exact same request parameters as the first call when polling. Any parameter change generates a different **ResultId*	- and triggers a new query.
+	// > Repeated calls with the same parameters hit the same query result. Therefore, you must carry the exact same request parameters as the initial call when polling. Any parameter change generates a different **ResultId*	- and triggers a new query.
 	//
 	// example:
 	//
@@ -480,7 +480,7 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	//
 	// 30.2
 	AvgRowsUpdated *float64 `json:"AvgRowsUpdated,omitempty" xml:"AvgRowsUpdated,omitempty"`
-	// The average execution time per execution, in milliseconds.
+	// The average execution time, in milliseconds.
 	//
 	// example:
 	//
@@ -488,7 +488,7 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	AvgRt *float64 `json:"AvgRt,omitempty" xml:"AvgRt,omitempty"`
 	// The average number of scanned rows.
 	//
-	// > This operation does not return this field. To obtain the average number of scanned rows, use **AvgRowsExamined**.
+	// > This operation does not return this field. Use **AvgRowsExamined*	- for the average number of scanned rows.
 	//
 	// example:
 	//
@@ -510,13 +510,13 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	//
 	// 10
 	AvgWrites *float64 `json:"AvgWrites,omitempty" xml:"AvgWrites,omitempty"`
-	// The total number of executions for the SQL template within the statistical period.
+	// The total number of executions for the SQL template within the statistical interval.
 	//
 	// example:
 	//
 	// 127
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The ratio of the number of times the SQL template in this entry is executed to the total number of times SQL statements execute on the instance. Valid values: 0 to 1.
+	// The ratio of the executions in this statistic to the total number of SQL statements that execute on the instance. Valid values: 0 to 1.
 	//
 	// example:
 	//
@@ -538,13 +538,13 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
 	// The error code returned by the SQL execution.
 	//
-	// > Error codes belong to the details of a single SQL statement. This operation returns aggregated statistics at the template level and does not return this field. To check error occurrences, use **ErrorCount**.
+	// > Error codes belong to the details of a single SQL statement. This operation returns aggregated statistics at the template dimension and does not return this field. Use **ErrorCount*	- for error statistics.
 	//
 	// example:
 	//
 	// 1146
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The number of execution errors for the SQL template within the statistical period.
+	// The number of execution errors for the SQL template within the statistical interval.
 	//
 	// example:
 	//
@@ -576,7 +576,7 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	Hash *string `json:"Hash,omitempty" xml:"Hash,omitempty"`
 	// The endpoint of the instance to which the statistical data belongs.
 	//
-	// > Whether this field is returned depends on the converged storage link of the instance. For some links, the value is null.
+	// > Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.
 	//
 	// example:
 	//
@@ -598,7 +598,7 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	//
 	// 165848
 	LogicalRead *float64 `json:"LogicalRead,omitempty" xml:"LogicalRead,omitempty"`
-	// The maximum CPU time consumed in a single execution, in microseconds.
+	// The maximum CPU time in a single execution, in microseconds.
 	//
 	// > This is an exclusive metric for SQL Server instances. For other engines, the value is null.
 	//
@@ -624,7 +624,7 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	MaxPhysicalRead *int64 `json:"MaxPhysicalRead,omitempty" xml:"MaxPhysicalRead,omitempty"`
 	// The maximum number of scanned rows in a single execution.
 	//
-	// > This operation does not return this field. To obtain the number of scanned rows, use **RowsExamined*	- and **AvgRowsExamined**.
+	// > This operation does not return this field. Use **RowsExamined*	- and **AvgRowsExamined*	- for the number of scanned rows.
 	//
 	// example:
 	//
@@ -650,7 +650,7 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	//
 	// 12
 	MaxWrites *int64 `json:"MaxWrites,omitempty" xml:"MaxWrites,omitempty"`
-	// The minimum CPU time consumed in a single execution, in microseconds.
+	// The minimum CPU time in a single execution, in microseconds.
 	//
 	// > This is an exclusive metric for SQL Server instances. For other engines, the value is null.
 	//
@@ -696,7 +696,7 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	MinWrites *int64 `json:"MinWrites,omitempty" xml:"MinWrites,omitempty"`
 	// The display alias configured for the source access address.
 	//
-	// > Returned only when aggregated by access source (when **Type*	- is **FullRequestOrigin**). In other scenarios, the value is null.
+	// > Returned only when aggregated by access source (when **Type*	- is **FullRequestOrigin**). For other scenarios, the value is null.
 	//
 	// example:
 	//
@@ -704,7 +704,7 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	OriginAlias *string `json:"OriginAlias,omitempty" xml:"OriginAlias,omitempty"`
 	// The source address of the client that initiated the SQL statement.
 	//
-	// > When **Type*	- is **FullRequestOrigin**, this field is the aggregation dimension for the statistics.
+	// > When **Type*	- is **FullRequestOrigin**, this field is the aggregation dimension for the statistic.
 	//
 	// example:
 	//
@@ -712,7 +712,7 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	OriginHost *string `json:"OriginHost,omitempty" xml:"OriginHost,omitempty"`
 	// The parameter content of the SQL sample.
 	//
-	// > This operation returns aggregated statistics at the template level and does not return this field.
+	// > This operation returns aggregated statistics at the template dimension and does not return this field.
 	//
 	// example:
 	//
@@ -744,7 +744,7 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	PhysicalSyncRead *float64 `json:"PhysicalSyncRead,omitempty" xml:"PhysicalSyncRead,omitempty"`
 	// The connection port of the instance to which the statistical data belongs.
 	//
-	// > Whether this field is returned depends on the converged storage link of the instance. For some links, the value is null.
+	// > Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.
 	//
 	// example:
 	//
@@ -756,7 +756,7 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	//
 	// select 	- from t_order where id = ?
 	Psql *string `json:"Psql,omitempty" xml:"Psql,omitempty"`
-	// The total number of updated and returned rows for PolarDB-X compute nodes.
+	// The total number of updated and returned rows on PolarDB-X compute nodes.
 	//
 	// > This is an exclusive metric for PolarDB-X compute nodes. For other engines, the value is null or 0.
 	//
@@ -776,7 +776,7 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	//
 	// 14
 	RowsReturned *int64 `json:"RowsReturned,omitempty" xml:"RowsReturned,omitempty"`
-	// The total execution time of the SQL template within the statistical period, in milliseconds.
+	// The total execution duration for the SQL template within the statistical period, in milliseconds.
 	//
 	// > For PolarDB-X compute nodes (where **Role*	- is **polarx_cn**) with a kernel version earlier than 5.4.13, this value is converted from microseconds to milliseconds.
 	//
@@ -784,15 +784,15 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	//
 	// 0.409789
 	Rt *float64 `json:"Rt,omitempty" xml:"Rt,omitempty"`
-	// The number of times the execution duration exceeded 1 second.
+	// The number of times the SQL statement takes more than 1 second to execute.
 	//
-	// > Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.
+	// > Whether this field is returned depends on the aggregated storage link of the instance. The value may be null for some links.
 	//
 	// example:
 	//
 	// 20
 	RtGreaterThanOneSecondCount *int64 `json:"RtGreaterThanOneSecondCount,omitempty" xml:"RtGreaterThanOneSecondCount,omitempty"`
-	// The ratio of the total execution time of this statistic to the total execution time of all SQL statements for the instance. Valid values: 0 to 1.
+	// The ratio of the total execution duration of this record to the total execution duration of all SQL statements on the instance. Valid values: 0 to 1.
 	//
 	// example:
 	//
@@ -808,7 +808,7 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	SampleType *string `json:"SampleType,omitempty" xml:"SampleType,omitempty"`
 	// The number of scanned rows for a single SQL statement.
 	//
-	// > This operation returns aggregated statistics at the template dimension and does not return this field. Use the aggregated metrics **RowsExamined*	- and **AvgRowsExamined*	- instead.
+	// > This operation returns aggregated statistics at the template level and does not return this field. Use the aggregated metrics **RowsExamined*	- and **AvgRowsExamined*	- instead.
 	//
 	// example:
 	//
@@ -830,13 +830,13 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	//
 	// select 	- from t_order where id = 1
 	Sql *string `json:"Sql,omitempty" xml:"Sql,omitempty"`
-	// The SQL template ID, which uniquely identifies a category of parameterized SQL statements. Multiple executions under the same template are aggregated into a single statistic. You can use this ID to associate the same category of SQL statements across multi-dimensional queries.
+	// The SQL template ID, which uniquely identifies a type of parameterized SQL statement. Multiple executions under the same template are aggregated into a single statistical record. You can use this ID to associate the same type of SQL statement across multi-dimensional queries.
 	//
 	// example:
 	//
 	// 651b56fe9418d48edb8fdf0980ec****
 	SqlId *string `json:"SqlId,omitempty" xml:"SqlId,omitempty"`
-	// The SQL text after unified processing of parameter values, used in sample data scenarios.
+	// The SQL text with unified processing applied to parameter values, used in sample data scenarios.
 	//
 	// > This operation does not return this field.
 	//
@@ -878,15 +878,15 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	Tables []*string `json:"Tables,omitempty" xml:"Tables,omitempty" type:"Repeated"`
 	// The database thread ID that executed the SQL statement.
 	//
-	// > The thread ID belongs to the details of a single SQL statement. This operation returns aggregated statistics at the template dimension and does not return this field.
+	// > The thread ID belongs to the details of a single SQL statement. This operation returns aggregated statistics at the template level and does not return this field.
 	//
 	// example:
 	//
 	// 57472578
 	ThreadId *string `json:"ThreadId,omitempty" xml:"ThreadId,omitempty"`
-	// The execution time proportion.
+	// The execution duration proportion.
 	//
-	// > This operation returns the execution time proportion through **RtRate*	- and does not return this field.
+	// > This operation returns the execution duration proportion through **RtRate*	- and does not return this field.
 	//
 	// example:
 	//
@@ -894,7 +894,7 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	TimeRate *float64 `json:"TimeRate,omitempty" xml:"TimeRate,omitempty"`
 	// The data timestamp, which is a UNIX timestamp in milliseconds.
 	//
-	// > The statistical results are aggregated at the SQL template dimension and do not return this field.
+	// > The statistical results are aggregated at the SQL template level and do not return this field.
 	//
 	// example:
 	//
@@ -908,9 +908,9 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	//
 	// 3810
 	TotalAffectRows *int64 `json:"TotalAffectRows,omitempty" xml:"TotalAffectRows,omitempty"`
-	// The total execution time of the SQL statement.
+	// The total execution duration of the SQL statement.
 	//
-	// > This operation does not return this field. Use **Rt*	- for the total execution time.
+	// > This operation does not return this field. Use **Rt*	- for the total execution duration.
 	//
 	// example:
 	//
@@ -924,13 +924,13 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	//
 	// 2048576
 	TotalScanRows *int64 `json:"TotalScanRows,omitempty" xml:"TotalScanRows,omitempty"`
-	// The trend sequence of execution counts for the SQL template, divided by time slices within the query time window.
+	// The trend sequence of the number of times the SQL statements execute within the query time window, divided by time slices.
 	//
 	// > This field is returned only when the request parameter **DoFillTrend*	- is set to **true*	- and the trend padding feature is enabled for the instance. The time slice interval is automatically determined by the query span. Time slices with no data may be padded with zeros.
 	Trend []*DescribeSqlInsightStatisticResponseBodyDataDataListTrend `json:"Trend,omitempty" xml:"Trend,omitempty" type:"Repeated"`
 	// The number of updated rows for a single SQL statement.
 	//
-	// > This operation returns aggregated statistics at the template dimension and does not return this field. Use the aggregated metrics **SumRowsUpdated*	- and **AvgRowsUpdated*	- instead.
+	// > This operation returns aggregated statistics at the template level and does not return this field. Use the aggregated metrics **SumRowsUpdated*	- and **AvgRowsUpdated*	- instead.
 	//
 	// example:
 	//
@@ -938,17 +938,17 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	UpdateRows *int64 `json:"UpdateRows,omitempty" xml:"UpdateRows,omitempty"`
 	// The database username that executed the SQL statement.
 	//
-	// > When **Type*	- is **FullRequestUser**, this field is the aggregation dimension for this statistic.
+	// > When **Type*	- is **FullRequestUser**, this field is the aggregation dimension for the statistical record.
 	//
 	// example:
 	//
 	// testUser
 	User *string `json:"User,omitempty" xml:"User,omitempty"`
-	// The version of the SQL Explorer data collection link. If the instance collects logical read or lock wait data, the value is **1**. Otherwise, the value is **0**. Valid values:
+	// The version of the SQL Explorer data collection link. The value **1*	- is returned when the instance collects logical read or lock wait data. Otherwise, **0*	- is returned. Valid values:
 	//
 	// - **0**: V0 basic collection link.
 	//
-	// - **1**: V1 collection link, which collects four additional metrics based on V0: **LockWaitTime**, **LogicalRead**, **PhysicalSyncRead**, and **PhysicalAsyncRead**.
+	// - **1**: V1 collection link, which collects four additional metrics (**LockWaitTime**, **LogicalRead**, **PhysicalSyncRead**, and **PhysicalAsyncRead**) based on V0.
 	//
 	// > When **0*	- is returned, the preceding extended metrics have no data.
 	//
@@ -958,7 +958,7 @@ type DescribeSqlInsightStatisticResponseBodyDataDataList struct {
 	Version *int32 `json:"Version,omitempty" xml:"Version,omitempty"`
 	// The VPC ID of the instance to which the statistical data belongs.
 	//
-	// > Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.
+	// > Whether this field is returned depends on the aggregated storage link of the instance. The value may be null for some links.
 	//
 	// example:
 	//

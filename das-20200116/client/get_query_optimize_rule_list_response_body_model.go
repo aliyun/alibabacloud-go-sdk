@@ -22,13 +22,13 @@ type iGetQueryOptimizeRuleListResponseBody interface {
 }
 
 type GetQueryOptimizeRuleListResponseBody struct {
-	// The HTTP status code returned.
+	// The returned status code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The detailed information.
+	// The list of details.
 	Data *GetQueryOptimizeRuleListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The returned message.
 	//
@@ -44,9 +44,9 @@ type GetQueryOptimizeRuleListResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// - **true**
+	// - **true**: The request was successful.
 	//
-	// - **false**
+	// - **false**: The request failed.
 	//
 	// example:
 	//
@@ -117,27 +117,27 @@ func (s *GetQueryOptimizeRuleListResponseBody) Validate() error {
 }
 
 type GetQueryOptimizeRuleListResponseBodyData struct {
-	// A reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//
 	// None
 	Extra *string `json:"Extra,omitempty" xml:"Extra,omitempty"`
-	// The information about tags.
+	// The list of rules.
 	List []*GetQueryOptimizeRuleListResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// A reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//
-	// None
+	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//
-	// None
+	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -212,19 +212,19 @@ func (s *GetQueryOptimizeRuleListResponseBodyData) Validate() error {
 }
 
 type GetQueryOptimizeRuleListResponseBodyDataList struct {
-	// The name of the tag.
+	// The rule name. For more information, see [Query Governance](https://help.aliyun.com/document_detail/290038.html).
 	//
 	// example:
 	//
 	// LARGE_ROWS_EXAMINED
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//
 	// None
 	RuleId *string `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-	// The type of the tag. **Predefined*	- is returned, which indicates that the tag is added by the system.
+	// The rule type. Currently, only **Predefined*	- (system-defined) is supported.
 	//
 	// example:
 	//

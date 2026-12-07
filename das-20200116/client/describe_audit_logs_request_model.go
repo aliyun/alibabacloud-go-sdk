@@ -143,7 +143,10 @@ type DescribeAuditLogsRequest struct {
 	// example:
 	//
 	// false
-	LoadWhiteList  *bool   `json:"LoadWhiteList,omitempty" xml:"LoadWhiteList,omitempty"`
+	LoadWhiteList *bool `json:"LoadWhiteList,omitempty" xml:"LoadWhiteList,omitempty"`
+	// example:
+	//
+	// {"test":"test"}
 	LogQueryOpJson *string `json:"LogQueryOpJson,omitempty" xml:"LogQueryOpJson,omitempty"`
 	// The data source.
 	//
@@ -223,7 +226,7 @@ type DescribeAuditLogsRequest struct {
 	//
 	// example:
 	//
-	// SELECT 	- FROM test where name = \\"das\\"
+	// SELECT 	- FROM test where name = \"das\"
 	SqlText *string `json:"SqlText,omitempty" xml:"SqlText,omitempty"`
 	// The start time of the alert logs. Unit: milliseconds.
 	//

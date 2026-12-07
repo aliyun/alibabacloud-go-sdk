@@ -428,6 +428,10 @@ type GetMySQLAllSessionAsyncResponseBodyDataSessionDataClientStats struct {
 	// 47.100.XX.XX
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The IDs of the sessions that belong to the client IP address.
+	//
+	// example:
+	//
+	// [14526018, 14525956]
 	ThreadIdList []*int64 `json:"ThreadIdList,omitempty" xml:"ThreadIdList,omitempty" type:"Repeated"`
 	// The total number of sessions that belong to the client IP address.
 	//
@@ -512,6 +516,10 @@ type GetMySQLAllSessionAsyncResponseBodyDataSessionDataDbStats struct {
 	// dbTest
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The IDs of the sessions of the database.
+	//
+	// example:
+	//
+	// [14525727, 14526269]
 	ThreadIdList []*int64 `json:"ThreadIdList,omitempty" xml:"ThreadIdList,omitempty" type:"Repeated"`
 	// The total number of sessions of the database.
 	//
@@ -793,6 +801,10 @@ type GetMySQLAllSessionAsyncResponseBodyDataSessionDataUserStats struct {
 	// testUser
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The IDs of the sessions within the account.
+	//
+	// example:
+	//
+	// [14525727, 14526269]
 	ThreadIdList []*int64 `json:"ThreadIdList,omitempty" xml:"ThreadIdList,omitempty" type:"Repeated"`
 	// The total number of sessions within the account.
 	//

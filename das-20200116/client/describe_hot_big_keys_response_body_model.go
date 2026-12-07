@@ -121,28 +121,28 @@ type DescribeHotBigKeysResponseBodyData struct {
 	//
 	// example:
 	//
-	// current version doesn\\"t support
+	// current version doesn\"t support
 	BigKeyMsg *string                                    `json:"BigKeyMsg,omitempty" xml:"BigKeyMsg,omitempty"`
 	BigKeys   *DescribeHotBigKeysResponseBodyDataBigKeys `json:"BigKeys,omitempty" xml:"BigKeys,omitempty" type:"Struct"`
 	// The reason why the hot keys sorted by traffic failed to be retrieved.
 	//
 	// example:
 	//
-	// current version doesn\\"t support
+	// current version doesn\"t support
 	HighTrafficKeyMsg *string                                            `json:"HighTrafficKeyMsg,omitempty" xml:"HighTrafficKeyMsg,omitempty"`
 	HighTrafficKeys   *DescribeHotBigKeysResponseBodyDataHighTrafficKeys `json:"HighTrafficKeys,omitempty" xml:"HighTrafficKeys,omitempty" type:"Struct"`
 	// The reason why the hot keys sorted by QPS failed to be retrieved.
 	//
 	// example:
 	//
-	// current version doesn\\"t support
+	// current version doesn\"t support
 	HotKeyMsg *string                                    `json:"HotKeyMsg,omitempty" xml:"HotKeyMsg,omitempty"`
 	HotKeys   *DescribeHotBigKeysResponseBodyDataHotKeys `json:"HotKeys,omitempty" xml:"HotKeys,omitempty" type:"Struct"`
 	// The reason why the big keys sorted by memory usage failed to be retrieved.
 	//
 	// example:
 	//
-	// current version doesn\\"t support
+	// current version doesn\"t support
 	LargeKeyMsg *string                                      `json:"LargeKeyMsg,omitempty" xml:"LargeKeyMsg,omitempty"`
 	LargeKeys   *DescribeHotBigKeysResponseBodyDataLargeKeys `json:"LargeKeys,omitempty" xml:"LargeKeys,omitempty" type:"Struct"`
 }

@@ -50,7 +50,7 @@ type CreateRequestDiagnosisRequest struct {
 	//
 	// example:
 	//
-	// select 	- from test where name = \\"mockUser\\"
+	// select 	- from test where name = \"mockUser\"
 	Sql *string `json:"Sql,omitempty" xml:"Sql,omitempty"`
 }
 

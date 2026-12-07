@@ -24,7 +24,7 @@ type GetAutoResourceOptimizeRulesRequest struct {
 	ConsoleContext *string `json:"ConsoleContext,omitempty" xml:"ConsoleContext,omitempty"`
 	// The database instance IDs.
 	//
-	// - Specify the parameter value as a JSON array, such as `[\\"Database account 1\\",\\"Database account 2\\"]`. Separate database instance IDs with commas (,).
+	// - Specify the parameter value as a JSON array, such as `[\"Database account 1\",\"Database account 2\"]`. Separate database instance IDs with commas (,).
 	//
 	// - By default, if you leave this parameter empty, all database instances for which the automatic fragment recycling feature has been enabled within the current Alibaba Cloud account are returned. The following types of database instances are returned:
 	//
@@ -34,7 +34,7 @@ type GetAutoResourceOptimizeRulesRequest struct {
 	//
 	// example:
 	//
-	// [\\"rm-2ze8g2am97624****\\",\\"rm-2vc54m2a6pd6p****\\",\\"rm-2ze9xrhze0709****\\",\\"rm-2ze8g2am97627****\\"]
+	// [\"rm-2ze8g2am97624****\",\"rm-2vc54m2a6pd6p****\",\"rm-2ze9xrhze0709****\",\"rm-2ze8g2am97627****\"]
 	InstanceIds *string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty"`
 }
 

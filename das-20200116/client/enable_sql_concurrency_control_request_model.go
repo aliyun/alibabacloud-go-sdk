@@ -62,7 +62,7 @@ type EnableSqlConcurrencyControlRequest struct {
   MaxConcurrency *int64 `json:"MaxConcurrency,omitempty" xml:"MaxConcurrency,omitempty"`
   // The keywords that are used to identify the SQL statements that need to be throttled.
   // 
-  // > If you specify multiple SQL keywords, separate them with tildes (\\~). If the number of concurrent SQL statements that contain all the specified SQL keywords reaches the specified upper limit, the throttling rule is triggered.
+  // > If you specify multiple SQL keywords, separate them with tildes (\~). If the number of concurrent SQL statements that contain all the specified SQL keywords reaches the specified upper limit, the throttling rule is triggered.
   // 
   // This parameter is required.
   // 

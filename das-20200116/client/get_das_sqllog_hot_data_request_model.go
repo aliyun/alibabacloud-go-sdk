@@ -70,7 +70,7 @@ type iGetDasSQLLogHotDataRequest interface {
 type GetDasSQLLogHotDataRequest struct {
 	// The database account.
 	//
-	// > You can use multiple database accounts for a combined query. Separate multiple database accounts with spaces. Example: `user1 user2 user3`.
+	// > You can specify multiple database accounts for a combined query. Separate multiple accounts with spaces. Example: `user1 user2 user3`.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type GetDasSQLLogHotDataRequest struct {
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
 	// The node ID.
 	//
-	// > For a PolarDB for MySQL instance, you must specify the node ID.
+	// > For PolarDB for MySQL instances, you must specify the node ID.
 	//
 	// example:
 	//
@@ -86,13 +86,13 @@ type GetDasSQLLogHotDataRequest struct {
 	ChildDBInstanceIDs *string `json:"ChildDBInstanceIDs,omitempty" xml:"ChildDBInstanceIDs,omitempty"`
 	// The database name.
 	//
-	// > You can use multiple database names for a combined query. Separate multiple database names with spaces. Example: `DB1 DB2 DB3`.
+	// > You can specify multiple database names for a combined query. Separate multiple names with spaces. Example: `DB1 DB2 DB3`.
 	//
 	// example:
 	//
 	// testDB
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
-	// The end time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.
+	// The end time of the query. The time is a UNIX timestamp in milliseconds.
 	//
 	// > The end time must be later than the start time, and the interval between the start time and the end time cannot exceed 1 day.
 	//
@@ -102,7 +102,7 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// 1684820697000
 	End *int64 `json:"End,omitempty" xml:"End,omitempty"`
-	// The error code returned when the SQL statement is executed. You can call the [GetAsyncErrorRequestStatByCode](https://help.aliyun.com/document_detail/409804.html) operation to obtain the error code.
+	// The error code returned for the SQL execution. You can call the [GetAsyncErrorRequestStatByCode](https://help.aliyun.com/document_detail/409804.html) operation to obtain the error code.
 	//
 	// example:
 	//
@@ -110,7 +110,7 @@ type GetDasSQLLogHotDataRequest struct {
 	Fail *string `json:"Fail,omitempty" xml:"Fail,omitempty"`
 	// The IP address of the client.
 	//
-	// > You can use multiple client IP addresses for a combined query. Separate multiple client IP addresses with spaces. Example: `IP1 IP2 IP3`.
+	// > You can specify multiple client IP addresses for a combined query. Separate multiple IP addresses with spaces. Example: `IP1 IP2 IP3`.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// or
 	LogicalOperator *string `json:"LogicalOperator,omitempty" xml:"LogicalOperator,omitempty"`
-	// The maximum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.
+	// The maximum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// example:
 	//
-	// None
+	// 10
 	MaxRows *int64 `json:"MaxRows,omitempty" xml:"MaxRows,omitempty"`
 	// The maximum number of scanned rows. This parameter is used to query SQL statements whose number of scanned rows is less than the specified value.
 	//
@@ -162,9 +162,9 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// example:
 	//
-	// None
+	// 0
 	MaxSpillCnt *int64 `json:"MaxSpillCnt,omitempty" xml:"MaxSpillCnt,omitempty"`
-	// The minimum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.
+	// The minimum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.
 	//
 	// example:
 	//
@@ -174,7 +174,7 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// example:
 	//
-	// None
+	// 0
 	MinRows *int64 `json:"MinRows,omitempty" xml:"MinRows,omitempty"`
 	// The minimum number of scanned rows. This parameter is used to query SQL statements whose number of scanned rows is greater than or equal to the specified value.
 	//
@@ -186,7 +186,7 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// example:
 	//
-	// None
+	// 0
 	MinSpillCnt *int64 `json:"MinSpillCnt,omitempty" xml:"MinSpillCnt,omitempty"`
 	// The page number for the paging query. Pages start from 1. Default value: 1.
 	//
@@ -196,7 +196,7 @@ type GetDasSQLLogHotDataRequest struct {
 	PageNumbers *int64 `json:"PageNumbers,omitempty" xml:"PageNumbers,omitempty"`
 	// The keyword.
 	//
-	// > Fuzzy match is supported. You can use a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.
+	// > Fuzzy queries are supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.
 	//
 	// example:
 	//
@@ -208,7 +208,7 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// None
 	Role *string `json:"Role,omitempty" xml:"Role,omitempty"`
-	// The sort key. Valid values:
+	// The sorting criterion. Valid values:
 	//
 	// - **ScanRows**: the number of scanned rows.
 	//
@@ -224,7 +224,7 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// ScanRows
 	SortKey *string `json:"SortKey,omitempty" xml:"SortKey,omitempty"`
-	// The sort order. Valid values:
+	// The sorting method. Valid values:
 	//
 	// - **ASC**: ascending order.
 	//
@@ -246,9 +246,9 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// select
 	SqlType *string `json:"SqlType,omitempty" xml:"SqlType,omitempty"`
-	// The start time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.
+	// The start time of the query. The time is a UNIX timestamp in milliseconds.
 	//
-	// > You can only query data generated after DAS Enterprise Edition is enabled. The start time cannot be more than 7 days earlier than the current time.
+	// > You can only query data generated after DAS Enterprise Edition is enabled. The start time cannot be earlier than 7 days before the current time.
 	//
 	// This parameter is required.
 	//
@@ -256,7 +256,7 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// 1684734297000
 	Start *int64 `json:"Start,omitempty" xml:"Start,omitempty"`
-	// The execution result. If you enter **0**, the system queries SQL statements that are successfully executed. You can also enter a specific error code to query the corresponding SQL statements.
+	// The execution result. Enter **0*	- to query SQL statements that were successfully executed. You can also enter a specific error code to query the corresponding SQL statements.
 	//
 	// example:
 	//
@@ -264,7 +264,7 @@ type GetDasSQLLogHotDataRequest struct {
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
 	// The thread ID.
 	//
-	// > You can use multiple thread IDs for a combined query. Separate multiple thread IDs with spaces. Example: `ThreadID1 ThreadID2 ThreadID3`.
+	// > You can specify multiple thread IDs for a combined query. Separate multiple thread IDs with spaces. Example: `ThreadID1 ThreadID2 ThreadID3`.
 	//
 	// example:
 	//

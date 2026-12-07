@@ -22,13 +22,13 @@ type iGetQueryOptimizeDataTopResponseBody interface {
 }
 
 type GetQueryOptimizeDataTopResponseBody struct {
-	// The HTTP status code returned.
+	// The returned status code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The detailed information.
+	// The list of detailed information.
 	Data *GetQueryOptimizeDataTopResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The returned message.
 	//
@@ -123,21 +123,21 @@ type GetQueryOptimizeDataTopResponseBodyData struct {
 	//
 	// None
 	Extra *string `json:"Extra,omitempty" xml:"Extra,omitempty"`
-	// The information about the instances.
+	// The list of ranking information.
 	List []*GetQueryOptimizeDataTopResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
 	// The reserved parameter.
 	//
 	// example:
 	//
-	// None
+	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
 	// The reserved parameter.
 	//
 	// example:
 	//
-	// None
+	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of data entries.
 	//
 	// example:
 	//
@@ -220,15 +220,15 @@ type GetQueryOptimizeDataTopResponseBodyDataList struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The metric name. Valid values:
 	//
-	// - **sqlExecuteCount**: the number of slow SQL executions.
+	// - **sqlExecuteCount**: the number of slow SQL query executions.
 	//
-	// - **optimizedSqlExecuteCount**: the number of slow SQL executions that need to be optimized.
+	// - **optimizedSqlExecuteCount**: the number of executions of slow SQL queries that are recommended for optimization.
 	//
 	// example:
 	//
 	// sqlExecuteCount
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The metric value.
+	// The value of the metric.
 	//
 	// example:
 	//

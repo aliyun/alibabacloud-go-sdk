@@ -32,13 +32,13 @@ type DescribeSqlLogConfigResponseBody struct {
 	Data *DescribeSqlLogConfigResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The returned message.
 	//
-	// >If the request is successful, **Successful*	- is returned. If the request fails, an error message is returned, such as an error code.
+	// > If the request is successful, **Successful*	- is returned. If the request fails, an error message such as an error code is returned.
 	//
 	// example:
 	//
 	// Successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type DescribeSqlLogConfigResponseBodyData struct {
 	//
 	// - **true**: Enabled.
 	//
-	// - **false**: Not enabled.
+	// - **false**: Disabled.
 	//
 	// example:
 	//
@@ -135,7 +135,7 @@ type DescribeSqlLogConfigResponseBodyData struct {
 	//
 	// 23
 	ColdRetention *int32 `json:"ColdRetention,omitempty" xml:"ColdRetention,omitempty"`
-	// The start time of cold data storage. The value is a UNIX timestamp. Unit: milliseconds.
+	// The start time of cold data storage. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -167,7 +167,7 @@ type DescribeSqlLogConfigResponseBodyData struct {
 	//
 	// - **true**: Enabled.
 	//
-	// - **false**: Not enabled.
+	// - **false**: Disabled.
 	//
 	// example:
 	//
@@ -179,13 +179,13 @@ type DescribeSqlLogConfigResponseBodyData struct {
 	//
 	// 7
 	HotRetention *int32 `json:"HotRetention,omitempty" xml:"HotRetention,omitempty"`
-	// The start time of hot data storage. The value is a UNIX timestamp. Unit: milliseconds.
+	// The start time of hot data storage. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1683712800000
 	HotStartTime *int64 `json:"HotStartTime,omitempty" xml:"HotStartTime,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//
@@ -195,19 +195,19 @@ type DescribeSqlLogConfigResponseBodyData struct {
 	//
 	// - **true**: Enabled.
 	//
-	// - **false**: Not enabled.
+	// - **false**: Disabled.
 	//
 	// example:
 	//
 	// true
 	RequestEnable *bool `json:"RequestEnable,omitempty" xml:"RequestEnable,omitempty"`
-	// The time when SQL Explorer was enabled. The value is a UNIX timestamp. Unit: milliseconds.
+	// The time when SQL Explorer was enabled. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1683712800000
 	RequestStartTime *int64 `json:"RequestStartTime,omitempty" xml:"RequestStartTime,omitempty"`
-	// The expiration time of DAS Enterprise Edition V1. The value is a UNIX timestamp. Unit: milliseconds.
+	// The expiration time of DAS Enterprise Edition V1. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -223,13 +223,13 @@ type DescribeSqlLogConfigResponseBodyData struct {
 	//
 	// - **true**: Enabled.
 	//
-	// - **false**: Not enabled.
+	// - **false**: Disabled.
 	//
 	// example:
 	//
 	// true
 	SqlLogEnable *bool `json:"SqlLogEnable,omitempty" xml:"SqlLogEnable,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//
@@ -237,7 +237,7 @@ type DescribeSqlLogConfigResponseBodyData struct {
 	SqlLogSource *string `json:"SqlLogSource,omitempty" xml:"SqlLogSource,omitempty"`
 	// The data migration status. Valid values:
 	//
-	// - **FINISH**: Historical data migration is complete.
+	// - **FINISH**: Historical data migration is completed.
 	//
 	// - **RUNNING**: Historical data migration is in progress.
 	//
@@ -247,21 +247,21 @@ type DescribeSqlLogConfigResponseBodyData struct {
 	//
 	// FINISH
 	SqlLogState *string `json:"SqlLogState,omitempty" xml:"SqlLogState,omitempty"`
-	// The time when DAS Enterprise Edition was enabled. The value is a UNIX timestamp. Unit: milliseconds.
+	// The time when DAS Enterprise Edition was enabled. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1683712800000
 	SqlLogVisibleTime *int64 `json:"SqlLogVisibleTime,omitempty" xml:"SqlLogVisibleTime,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//
-	// None
+	// true
 	SupportMigration *bool `json:"SupportMigration,omitempty" xml:"SupportMigration,omitempty"`
-	// Indicates whether the engine and region of the current instance support security audit activation. This field only indicates product capability and does not indicate that security audit is already enabled.
+	// Indicates whether the engine and region of the current instance support security audit. This field only indicates the product support capability and does not indicate that security audit is enabled.
 	SupportSecurityAudit *bool `json:"SupportSecurityAudit,omitempty" xml:"SupportSecurityAudit,omitempty"`
-	// The latest DAS Enterprise Edition version supported by the current instance. Valid values:
+	// The latest supported DAS Enterprise Edition version. Valid values:
 	//
 	// - **SQL_LOG_V0**: Enterprise Edition V0.
 	//
@@ -279,7 +279,7 @@ type DescribeSqlLogConfigResponseBodyData struct {
 	//
 	// SQL_LOG_V3
 	SupportVersion *string `json:"SupportVersion,omitempty" xml:"SupportVersion,omitempty"`
-	// The current DAS Enterprise Edition version that is enabled. Valid values:
+	// The enabled DAS Enterprise Edition version. Valid values:
 	//
 	// - **SQL_LOG_V0**: Enterprise Edition V0.
 	//

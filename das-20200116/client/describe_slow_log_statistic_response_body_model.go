@@ -1037,7 +1037,7 @@ type DescribeSlowLogStatisticResponseBodyDataDataLogs struct {
 	//
 	// example:
 	//
-	// SELECT \\"Hello, World!\\" FROM DUAL
+	// SELECT \"Hello, World!\" FROM DUAL
 	SQLText *string `json:"SQLText,omitempty" xml:"SQLText,omitempty"`
 	// The scheme, such as HTTP or HTTPS.
 	//
@@ -1077,7 +1077,7 @@ type DescribeSlowLogStatisticResponseBodyDataDataLogs struct {
 	//
 	// example:
 	//
-	// users\\nifconfig\\n
+	// users\nifconfig\n
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
 	// The thread ID. This parameter is available only for PolarDB for MySQL.
 	//

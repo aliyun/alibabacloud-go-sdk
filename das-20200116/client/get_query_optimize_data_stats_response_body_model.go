@@ -129,13 +129,13 @@ type GetQueryOptimizeDataStatsResponseBodyData struct {
 	//
 	// example:
 	//
-	// None
+	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
 	// The reserved parameter.
 	//
 	// example:
 	//
-	// None
+	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The total number of entries returned.
 	//

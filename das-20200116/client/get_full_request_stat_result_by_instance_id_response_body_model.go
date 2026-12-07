@@ -22,7 +22,7 @@ type iGetFullRequestStatResultByInstanceIdResponseBody interface {
 }
 
 type GetFullRequestStatResultByInstanceIdResponseBody struct {
-	// The returned status code.
+	// The returned HTTP status code.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type GetFullRequestStatResultByInstanceIdResponseBody struct {
 	Code *int64 `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *GetFullRequestStatResultByInstanceIdResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The message returned for the request.
+	// The returned message.
 	//
 	// > If the request is successful, **Successful*	- is returned. If the request fails, an error message such as an error code is returned.
 	//
@@ -38,7 +38,7 @@ type GetFullRequestStatResultByInstanceIdResponseBody struct {
 	//
 	// Successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -149,11 +149,11 @@ type GetFullRequestStatResultByInstanceIdResponseBodyData struct {
 	ResultId *string `json:"ResultId,omitempty" xml:"ResultId,omitempty"`
 	// The execution status of the asynchronous request. Valid values:
 	//
-	// - **RUNNING**: running.
+	// - **RUNNING**: The request is running.
 	//
-	// - **SUCCESS**: successful.
+	// - **SUCCESS**: The request succeeded.
 	//
-	// - **FAIL**: failed.
+	// - **FAIL**: The request failed.
 	//
 	// example:
 	//
@@ -291,13 +291,13 @@ func (s *GetFullRequestStatResultByInstanceIdResponseBodyDataResult) Validate() 
 type GetFullRequestStatResultByInstanceIdResponseBodyDataResultList struct {
 	// The average number of scanned rows.
 	//
-	// > This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
+	// > This field is supported by ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
 	//
 	// example:
 	//
 	// 10000
 	AvgExaminedRows *float64 `json:"AvgExaminedRows,omitempty" xml:"AvgExaminedRows,omitempty"`
-	// The average number of rows pulled by the compute node from the data node in the PolarDB-X 2.0 database instance.
+	// The average number of rows pulled by the compute node from the data node of the PolarDB-X 2.0 database instance.
 	//
 	// example:
 	//
@@ -333,7 +333,7 @@ type GetFullRequestStatResultByInstanceIdResponseBodyDataResultList struct {
 	//
 	// 10000
 	AvgReturnedRows *float64 `json:"AvgReturnedRows,omitempty" xml:"AvgReturnedRows,omitempty"`
-	// The average time to execute.
+	// The average execution duration.
 	//
 	// example:
 	//
@@ -347,7 +347,7 @@ type GetFullRequestStatResultByInstanceIdResponseBodyDataResultList struct {
 	AvgSqlCount *int64 `json:"AvgSqlCount,omitempty" xml:"AvgSqlCount,omitempty"`
 	// The average number of updated rows.
 	//
-	// > This field is supported by the following databases: ApsaraDB RDS for MySQL and PolarDB-X 2.0.
+	// > This field is supported by ApsaraDB RDS for MySQL and PolarDB-X 2.0.
 	//
 	// example:
 	//
@@ -359,7 +359,7 @@ type GetFullRequestStatResultByInstanceIdResponseBodyDataResultList struct {
 	//
 	// 100000
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The proportion of times the statements execute.
+	// The proportion of executions.
 	//
 	// example:
 	//
@@ -379,13 +379,13 @@ type GetFullRequestStatResultByInstanceIdResponseBodyDataResultList struct {
 	ErrorCount *int64 `json:"ErrorCount,omitempty" xml:"ErrorCount,omitempty"`
 	// The total number of scanned rows.
 	//
-	// > This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
+	// > This field is supported by ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.
 	//
 	// example:
 	//
 	// 10000
 	ExaminedRows *int64 `json:"ExaminedRows,omitempty" xml:"ExaminedRows,omitempty"`
-	// The number of rows pulled by the compute node from the data node in the PolarDB-X 2.0 database instance.
+	// The number of rows pulled by the compute node from the data node of the PolarDB-X 2.0 database instance.
 	//
 	// example:
 	//
@@ -433,7 +433,7 @@ type GetFullRequestStatResultByInstanceIdResponseBodyDataResultList struct {
 	//
 	// select 	- from dbtest01 where ****
 	Psql *string `json:"Psql,omitempty" xml:"Psql,omitempty"`
-	// The total number of rows updated or returned by the compute node in the PolarDB-X 2.0 database instance.
+	// The total number of rows updated or returned by the compute node of the PolarDB-X 2.0 database instance.
 	//
 	// example:
 	//
@@ -445,7 +445,7 @@ type GetFullRequestStatResultByInstanceIdResponseBodyDataResultList struct {
 	//
 	// 20
 	RtGreaterThanOneSecondCount *int64 `json:"RtGreaterThanOneSecondCount,omitempty" xml:"RtGreaterThanOneSecondCount,omitempty"`
-	// The execution time proportion.
+	// The proportion of execution time.
 	//
 	// example:
 	//
@@ -463,7 +463,7 @@ type GetFullRequestStatResultByInstanceIdResponseBodyDataResultList struct {
 	//
 	// d71f82be1eef72bd105128204d2e****
 	SqlId *string `json:"SqlId,omitempty" xml:"SqlId,omitempty"`
-	// The total number of changed rows.
+	// The total number of updated rows.
 	//
 	// example:
 	//

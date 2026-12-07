@@ -114,13 +114,13 @@ type UpdateAutoThrottleRulesAsyncRequest struct {
 	CpuUsage *float64 `json:"CpuUsage,omitempty" xml:"CpuUsage,omitempty"`
 	// The database instance IDs.
 	//
-	// > The data format is JSONArray, such as `[\\"Instance ID 1\\",\\"Instance ID 2\\"]`. Separate instance IDs with commas (,).
+	// > The data format is JSONArray, such as `[\"Instance ID 1\",\"Instance ID 2\"]`. Separate instance IDs with commas (,).
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// [\\"rm-2ze8g2am97624****\\",\\"rm-2ze9xrhze0709****\\"]
+	// [\"rm-2ze8g2am97624****\",\"rm-2ze9xrhze0709****\"]
 	InstanceIds *string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty"`
 	// The maximum throttling duration. The value must be a positive integer. Unit: minutes.
 	//

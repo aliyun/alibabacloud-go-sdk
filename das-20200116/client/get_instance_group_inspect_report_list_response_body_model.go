@@ -30,7 +30,7 @@ type GetInstanceGroupInspectReportListResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// List<ReportStatus>
 	Data []*GetInstanceGroupInspectReportListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The returned message.
+	// The message returned for the request.
 	//
 	// >If the request is successful, **Successful*	- is returned. If the request fails, an exception message such as an error code is returned.
 	//
@@ -123,13 +123,19 @@ func (s *GetInstanceGroupInspectReportListResponseBody) Validate() error {
 }
 
 type GetInstanceGroupInspectReportListResponseBodyData struct {
-	// The time when the task was created, in the YYYY-MM-DD HH:mm:ss format.
+	// The time when the task was created. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2025-12-11 00:39:00
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The date of diagnosis, in the YYYY-MM-DD format.
+	// The end date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.
+	//
+	// example:
+	//
+	// 2026-10-30
+	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
+	// The diagnosis date. The format is YYYY-MM-DD.
 	//
 	// example:
 	//
@@ -141,7 +147,19 @@ type GetInstanceGroupInspectReportListResponseBodyData struct {
 	//
 	// 13f52040-5a6e-42c3-bb84-051f5d6d****
 	ReportId *string `json:"ReportId,omitempty" xml:"ReportId,omitempty"`
-	// The status of the task. Valid values: WAITING_UNREADY = 0, WAITING_READY = 1, PROCESSING = 2, FINISHED = 3, ERROR = 4, and STOPPED = -1.
+	// The report type. Valid values: daily, weekly, and monthly. Historical data may return null, which is treated as a daily report.
+	//
+	// example:
+	//
+	// monthly
+	ReportType *string `json:"ReportType,omitempty" xml:"ReportType,omitempty"`
+	// The start date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.
+	//
+	// example:
+	//
+	// 2026-10-01
+	StartDate *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
+	// The task status. Valid values: WAITING_UNREADY = 0, WAITING_READY = 1, PROCESSING = 2, FINISHED = 3, ERROR = 4, and STOPPED = -1.
 	//
 	// example:
 	//
@@ -161,12 +179,24 @@ func (s *GetInstanceGroupInspectReportListResponseBodyData) GetCreateTime() *str
 	return s.CreateTime
 }
 
+func (s *GetInstanceGroupInspectReportListResponseBodyData) GetEndDate() *string {
+	return s.EndDate
+}
+
 func (s *GetInstanceGroupInspectReportListResponseBodyData) GetReportDate() *string {
 	return s.ReportDate
 }
 
 func (s *GetInstanceGroupInspectReportListResponseBodyData) GetReportId() *string {
 	return s.ReportId
+}
+
+func (s *GetInstanceGroupInspectReportListResponseBodyData) GetReportType() *string {
+	return s.ReportType
+}
+
+func (s *GetInstanceGroupInspectReportListResponseBodyData) GetStartDate() *string {
+	return s.StartDate
 }
 
 func (s *GetInstanceGroupInspectReportListResponseBodyData) GetStatus() *string {
@@ -178,6 +208,11 @@ func (s *GetInstanceGroupInspectReportListResponseBodyData) SetCreateTime(v stri
 	return s
 }
 
+func (s *GetInstanceGroupInspectReportListResponseBodyData) SetEndDate(v string) *GetInstanceGroupInspectReportListResponseBodyData {
+	s.EndDate = &v
+	return s
+}
+
 func (s *GetInstanceGroupInspectReportListResponseBodyData) SetReportDate(v string) *GetInstanceGroupInspectReportListResponseBodyData {
 	s.ReportDate = &v
 	return s
@@ -185,6 +220,16 @@ func (s *GetInstanceGroupInspectReportListResponseBodyData) SetReportDate(v stri
 
 func (s *GetInstanceGroupInspectReportListResponseBodyData) SetReportId(v string) *GetInstanceGroupInspectReportListResponseBodyData {
 	s.ReportId = &v
+	return s
+}
+
+func (s *GetInstanceGroupInspectReportListResponseBodyData) SetReportType(v string) *GetInstanceGroupInspectReportListResponseBodyData {
+	s.ReportType = &v
+	return s
+}
+
+func (s *GetInstanceGroupInspectReportListResponseBodyData) SetStartDate(v string) *GetInstanceGroupInspectReportListResponseBodyData {
+	s.StartDate = &v
 	return s
 }
 

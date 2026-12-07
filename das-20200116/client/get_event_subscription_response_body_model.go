@@ -404,7 +404,7 @@ type GetEventSubscriptionResponseBodyDataContactGroups struct {
 	//
 	// example:
 	//
-	// "[\\"Mr. Zhang\\",\\"Mr. Wang\\",\\"Mr. Li\\"]"
+	// "[\"Mr. Zhang\",\"Mr. Wang\",\"Mr. Li\"]"
 	Contacts *string `json:"contacts,omitempty" xml:"contacts,omitempty"`
 	// The description of the alert contact group.
 	//

@@ -28,7 +28,7 @@ type iGetInstanceInspectionsRequest interface {
 }
 
 type GetInstanceInspectionsRequest struct {
-	// The end of the time range to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The end time of the task. The value is a UNIX timestamp in milliseconds.
 	//
 	// > The end time must be later than the start time.
 	//
@@ -44,7 +44,7 @@ type GetInstanceInspectionsRequest struct {
 	//
 	// - **Redis**
 	//
-	// - **PolarDBMySQL**
+	// - **PolarDB MySQL**
 	//
 	// This parameter is required.
 	//
@@ -52,15 +52,15 @@ type GetInstanceInspectionsRequest struct {
 	//
 	// MySQL
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The type of the instance on which the database is deployed. Valid values:
+	// The database service to which the instance belongs. Valid values:
 	//
-	// - **RDS**: an Alibaba Cloud database instance.
+	// 	- **RDS**: cloud instances.
 	//
-	// - **ECS**: an ECS instance on which a self-managed database is deployed.
+	// 	- **ECS**: self-managed instances on ECS instances.
 	//
-	// - **IDC**: a self-managed database instance that is not deployed on Alibaba Cloud.
+	// 	- **IDC**: self-managed instances in data centers.
 	//
-	// > The value IDC specifies that the instance is deployed in a data center.
+	// > IDC refers to a user data center.
 	//
 	// This parameter is required.
 	//
@@ -68,7 +68,7 @@ type GetInstanceInspectionsRequest struct {
 	//
 	// RDS
 	InstanceArea *string `json:"InstanceArea,omitempty" xml:"InstanceArea,omitempty"`
-	// The page number. The value must be a positive integer. Default value: 1.
+	// The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
 	//
 	// This parameter is required.
 	//
@@ -76,7 +76,7 @@ type GetInstanceInspectionsRequest struct {
 	//
 	// 1
 	PageNo *string `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page. Default value: 10.
+	// The maximum number of entries per page. Default value: 10.
 	//
 	// This parameter is required.
 	//
@@ -84,25 +84,25 @@ type GetInstanceInspectionsRequest struct {
 	//
 	// 10
 	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-aek2eil6npi****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The filter condition, which can be specified in one of the following formats:
+	// The filter conditions. You can filter data based on the following conditions:
 	//
-	// - Specify the ID of a single instance in the {"InstanceId":"Instance ID"} format.
+	// - To filter by a single instance ID, use the following format: {"InstanceId":"Instance ID"}.
 	//
-	// - Specify the IDs of multiple instances in the {"InstanceIds":["Instance ID1","Instance ID2"]} format. Separate the instance IDs with commas (,).
+	// - To filter by multiple instance IDs, use the following format: {"InstanceIds":["Instance ID 1","Instance ID 2"]}. Separate multiple instance IDs with commas (,).
 	//
-	// - Specify the region in which the instance resides in the {"region":"Region of the instance"} format.
+	// - To filter by the region where the instance is located, use the following format: {"region":"Region ID"}.
 	//
 	// example:
 	//
 	// {"InstanceId":"rm-bp10usoc1erj7****"}
 	SearchMap *string `json:"SearchMap,omitempty" xml:"SearchMap,omitempty"`
-	// The beginning of the time range to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The start time of the task. The value is a UNIX timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//

@@ -38,7 +38,7 @@ type GetSqlConcurrencyControlKeywordsFromSqlTextRequest struct {
 	//
 	// example:
 	//
-	// SELECT 	- FROM test where name = \\"das\\"
+	// SELECT 	- FROM test where name = \"das\"
 	SqlText *string `json:"SqlText,omitempty" xml:"SqlText,omitempty"`
 }
 

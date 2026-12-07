@@ -50,7 +50,7 @@ type ModifyForwardSqlLogConfigRequest struct {
 	//
 	// DAS_OPS
 	Service *string `json:"Service,omitempty" xml:"Service,omitempty"`
-	// The source of the task. Valid values:
+	// The task source. Valid values:
 	//
 	// - TOP_KEY: enables top key delivery.
 	//

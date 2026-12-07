@@ -22,33 +22,33 @@ type iGetPfsSqlSummariesResponseBody interface {
 }
 
 type GetPfsSqlSummariesResponseBody struct {
-	// Response status code.
+	// The response status code.
 	//
 	// example:
 	//
 	// 200
 	Code *int64 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Response data.
+	// The response data.
 	Data *GetPfsSqlSummariesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Response message.
+	// The response message.
 	//
-	// > If the request succeeds, this parameter returns **Successful**. If it fails, it returns error details such as an error code.
+	// >If the request is successful, this parameter returns **Successful**. If the request fails, this parameter returns the exception information, such as the error code.
 	//
 	// example:
 	//
 	// Successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// 54F3DBAE-9420-511A-9C29-265E8C04****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request succeeded:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: The request is successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//
@@ -119,27 +119,27 @@ func (s *GetPfsSqlSummariesResponseBody) Validate() error {
 }
 
 type GetPfsSqlSummariesResponseBodyData struct {
-	// Reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//
 	// None
 	Extra interface{} `json:"Extra,omitempty" xml:"Extra,omitempty"`
-	// Detailed information list.
+	// The list of details.
 	List []*GetPfsSqlSummariesResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// Page number.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int64 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// Maximum number of records per page.
+	// The maximum number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -214,85 +214,85 @@ func (s *GetPfsSqlSummariesResponseBodyData) Validate() error {
 }
 
 type GetPfsSqlSummariesResponseBodyDataList struct {
-	// Average SQL execution duration, in milliseconds.
+	// The average SQL execution duration. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 0.1717
 	AvgLatency *float64 `json:"AvgLatency,omitempty" xml:"AvgLatency,omitempty"`
-	// Total number of executions.
+	// The total number of executions.
 	//
 	// example:
 	//
 	// 100000
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// Percentage of total executions.
+	// The proportion of executions.
 	//
 	// example:
 	//
 	// 0.0586
 	CountRate *float64 `json:"CountRate,omitempty" xml:"CountRate,omitempty"`
-	// Ratio of CPU execution time to total SQL execution time.
+	// The ratio of the CPU execution time to the total SQL execution time.
 	//
 	// example:
 	//
 	// 0
 	CpuRate *float64 `json:"CpuRate,omitempty" xml:"CpuRate,omitempty"`
-	// CPU runtime, in milliseconds.
+	// The CPU execution time. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 0
 	CpuTime *float64 `json:"CpuTime,omitempty" xml:"CpuTime,omitempty"`
-	// Data read time, in milliseconds.
+	// The readable data timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 0
 	DataReadTime *float64 `json:"DataReadTime,omitempty" xml:"DataReadTime,omitempty"`
-	// Number of readable data nodes.
+	// The number of readable data nodes.
 	//
 	// example:
 	//
 	// 0
 	DataReads *int32 `json:"DataReads,omitempty" xml:"DataReads,omitempty"`
-	// Data write time, in milliseconds.
+	// The data write time. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 0
 	DataWriteTime *float64 `json:"DataWriteTime,omitempty" xml:"DataWriteTime,omitempty"`
-	// Number of writable data nodes.
+	// The number of writable data nodes.
 	//
 	// example:
 	//
 	// 0
 	DataWrites *int32 `json:"DataWrites,omitempty" xml:"DataWrites,omitempty"`
-	// Database name.
+	// The database name.
 	//
 	// example:
 	//
 	// testDB
 	Db *string `json:"Db,omitempty" xml:"Db,omitempty"`
-	// Actual runtime, in milliseconds.
+	// The actual execution time. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 0
 	ElapsedTime *float64 `json:"ElapsedTime,omitempty" xml:"ElapsedTime,omitempty"`
-	// Number of errors.
+	// The number of errors.
 	//
 	// example:
 	//
 	// 0
 	ErrCount *int64 `json:"ErrCount,omitempty" xml:"ErrCount,omitempty"`
-	// First execution time, in Unix time format, in milliseconds.
+	// The first execution time in the UNIX timestamp format. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1659308149000
 	FirstTime *int64 `json:"FirstTime,omitempty" xml:"FirstTime,omitempty"`
-	// Indicates whether a full table scan occurred. Valid values:
+	// Specifies whether a full table scan is performed. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -302,147 +302,147 @@ type GetPfsSqlSummariesResponseBodyDataList struct {
 	//
 	// true
 	FullScan *bool `json:"FullScan,omitempty" xml:"FullScan,omitempty"`
-	// Primary key ID.
+	// The primary key ID.
 	//
 	// example:
 	//
 	// 26186357
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Instance ID.
+	// The instance ID.
 	//
 	// example:
 	//
 	// rm-2ze8g2am97624****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Last update time, in Unix time format, in milliseconds.
+	// The last modification time in the UNIX timestamp format. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1661306520000
 	LastTime *int64 `json:"LastTime,omitempty" xml:"LastTime,omitempty"`
-	// Average lock wait time, in milliseconds.
+	// The average lock wait time. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 0
 	LockLatencyAvg *float64 `json:"LockLatencyAvg,omitempty" xml:"LockLatencyAvg,omitempty"`
-	// Logical database ID.
+	// The logical database ID.
 	//
 	// example:
 	//
 	// 58275984
 	LogicId *int64 `json:"LogicId,omitempty" xml:"LogicId,omitempty"`
-	// Number of logical nodes.
+	// The number of logical nodes.
 	//
 	// example:
 	//
 	// 0
 	LogicReads *int64 `json:"LogicReads,omitempty" xml:"LogicReads,omitempty"`
-	// Maximum execution duration, in milliseconds.
+	// The maximum execution duration. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 36.233
 	MaxLatency *float64 `json:"MaxLatency,omitempty" xml:"MaxLatency,omitempty"`
-	// Number of mutex spins.
+	// The number of mutex spins.
 	//
 	// example:
 	//
 	// 1
 	MutexSpins *int32 `json:"MutexSpins,omitempty" xml:"MutexSpins,omitempty"`
-	// Number of mutex waits.
+	// The number of mutex waits.
 	//
 	// example:
 	//
 	// 1
 	MutexWaits *int32 `json:"MutexWaits,omitempty" xml:"MutexWaits,omitempty"`
-	// Node ID.
+	// The node ID.
 	//
-	// > This parameter is returned for ApsaraDB RDS for MySQL Cluster Edition or PolarDB for MySQL database instances.
+	// > This parameter is returned for ApsaraDB RDS for MySQL Cluster Edition or PolarDB for MySQL instances.
 	//
 	// example:
 	//
 	// r-x****-db-0
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// Number of physical asynchronous nodes.
+	// The number of physical asynchronous nodes.
 	//
 	// example:
 	//
 	// 0
 	PhysicalAsyncReads *int64 `json:"PhysicalAsyncReads,omitempty" xml:"PhysicalAsyncReads,omitempty"`
-	// Number of physical nodes.
+	// The number of physical nodes.
 	//
 	// example:
 	//
 	// 0
 	PhysicalReads *int64 `json:"PhysicalReads,omitempty" xml:"PhysicalReads,omitempty"`
-	// SQL template.
+	// The SQL template.
 	//
 	// example:
 	//
 	// select ?
 	Psql *string `json:"Psql,omitempty" xml:"Psql,omitempty"`
-	// Number of redo nodes.
+	// The number of redo nodes.
 	//
 	// example:
 	//
 	// 0
 	RedoWrites *int64 `json:"RedoWrites,omitempty" xml:"RedoWrites,omitempty"`
-	// Number of rows affected.
+	// The number of affected rows.
 	//
 	// example:
 	//
 	// 0
 	RowsAffected *int64 `json:"RowsAffected,omitempty" xml:"RowsAffected,omitempty"`
-	// Average number of rows affected.
+	// The average number of affected rows.
 	//
 	// example:
 	//
 	// 0
 	RowsAffectedAvg *float64 `json:"RowsAffectedAvg,omitempty" xml:"RowsAffectedAvg,omitempty"`
-	// Total number of rows scanned.
+	// The total number of scanned rows.
 	//
 	// example:
 	//
 	// 100
 	RowsExamined *int64 `json:"RowsExamined,omitempty" xml:"RowsExamined,omitempty"`
-	// Average number of rows scanned.
+	// The average number of scanned rows.
 	//
 	// example:
 	//
 	// 0
 	RowsExaminedAvg *float64 `json:"RowsExaminedAvg,omitempty" xml:"RowsExaminedAvg,omitempty"`
-	// Average number of rows sent.
+	// The average number of sent rows.
 	//
 	// example:
 	//
 	// 0
 	RowsSendAvg *float64 `json:"RowsSendAvg,omitempty" xml:"RowsSendAvg,omitempty"`
-	// Number of rows returned.
+	// The number of returned rows.
 	//
 	// example:
 	//
 	// 0
 	RowsSent *int64 `json:"RowsSent,omitempty" xml:"RowsSent,omitempty"`
-	// Average number of rows returned per SQL statement.
+	// The average number of rows returned per SQL statement.
 	//
 	// example:
 	//
 	// 0.52
 	RowsSentAvg *float64 `json:"RowsSentAvg,omitempty" xml:"RowsSentAvg,omitempty"`
-	// Number of rows sorted.
+	// The number of sorted rows.
 	//
 	// example:
 	//
 	// 0
 	RowsSorted *int64 `json:"RowsSorted,omitempty" xml:"RowsSorted,omitempty"`
-	// Percentage of total execution duration.
+	// The proportion of the execution duration.
 	//
 	// example:
 	//
 	// 0.1384
 	RtRate *float64 `json:"RtRate,omitempty" xml:"RtRate,omitempty"`
-	// Indicates whether read/write splitting is enabled. Valid values:
+	// Specifies whether read/write splitting is enabled. Valid values:
 	//
 	// - **0**: Disabled.
 	//
@@ -452,13 +452,13 @@ type GetPfsSqlSummariesResponseBodyDataList struct {
 	//
 	// 0
 	RwlockOsWaits *int32 `json:"RwlockOsWaits,omitempty" xml:"RwlockOsWaits,omitempty"`
-	// Read/write splitting parameter.
+	// The read/write splitting parameter.
 	//
 	// example:
 	//
 	// 0
 	RwlockSpinRounds *int32 `json:"RwlockSpinRounds,omitempty" xml:"RwlockSpinRounds,omitempty"`
-	// Indicates whether multiple index scans are enabled. Valid values:
+	// Specifies whether multiple index scanning is enabled. Valid values:
 	//
 	// - **0**: Disabled.
 	//
@@ -468,75 +468,75 @@ type GetPfsSqlSummariesResponseBodyDataList struct {
 	//
 	// 0
 	RwlockSpinWaits *int32 `json:"RwlockSpinWaits,omitempty" xml:"RwlockSpinWaits,omitempty"`
-	// The average number of connections that perform table scans without using an index.
+	// The average number of joins that perform table scans without using indexes.
 	//
-	// 	Notice: If this parameter value is not 0, carefully check the indexes of the table.
+	// 	Notice: If the value of this parameter is not 0, carefully check the indexes of the table.
 	//
 	// example:
 	//
 	// 0
 	SelectFullJoinAvg *float64 `json:"SelectFullJoinAvg,omitempty" xml:"SelectFullJoinAvg,omitempty"`
-	// Average number of range joins.
+	// The average number of range joins.
 	//
 	// example:
 	//
 	// 0
 	SelectFullRangeJoinAvg *float64 `json:"SelectFullRangeJoinAvg,omitempty" xml:"SelectFullRangeJoinAvg,omitempty"`
-	// Average range selection.
+	// The average selection range.
 	//
 	// example:
 	//
 	// 0
 	SelectRangeAvg *float64 `json:"SelectRangeAvg,omitempty" xml:"SelectRangeAvg,omitempty"`
-	// Average number of scans.
+	// The average number of scans.
 	//
 	// example:
 	//
 	// 0
 	SelectScanAvg *float64 `json:"SelectScanAvg,omitempty" xml:"SelectScanAvg,omitempty"`
-	// Semi-synchronous replication delay, in milliseconds.
+	// The semi-synchronous delay time. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 0.12
 	SemisyncDelayTime *float64 `json:"SemisyncDelayTime,omitempty" xml:"SemisyncDelayTime,omitempty"`
-	// Server lock time, in milliseconds.
+	// The server lock time. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 0
 	ServerLockTime *float64 `json:"ServerLockTime,omitempty" xml:"ServerLockTime,omitempty"`
-	// Number of merge passes required by the sort algorithm.
+	// The number of merge passes that the sorting algorithm must perform.
 	//
 	// example:
 	//
 	// 0
 	SortMergePasses *int64 `json:"SortMergePasses,omitempty" xml:"SortMergePasses,omitempty"`
-	// Average number of range-based sorts.
+	// The average number of range sorts.
 	//
 	// example:
 	//
 	// 0
 	SortRangeAvg *float64 `json:"SortRangeAvg,omitempty" xml:"SortRangeAvg,omitempty"`
-	// Average number of sorted rows.
+	// The average number of sorted rows.
 	//
 	// example:
 	//
 	// 0
 	SortRowsAvg *float64 `json:"SortRowsAvg,omitempty" xml:"SortRowsAvg,omitempty"`
-	// Average number of sorted scans.
+	// The average number of sort scans.
 	//
 	// example:
 	//
 	// 0
 	SortScanAvg *float64 `json:"SortScanAvg,omitempty" xml:"SortScanAvg,omitempty"`
-	// SQL template ID.
+	// The SQL template ID.
 	//
 	// example:
 	//
 	// 2e8147b5ca2dfc640dfd5e43d96a****
 	SqlId *string `json:"SqlId,omitempty" xml:"SqlId,omitempty"`
-	// SQL type. Valid values:
+	// The SQL type. Valid values:
 	//
 	// - **SELECT**
 	//
@@ -548,63 +548,63 @@ type GetPfsSqlSummariesResponseBodyDataList struct {
 	//
 	// SELECT
 	SqlType *string `json:"SqlType,omitempty" xml:"SqlType,omitempty"`
-	// Database table names.
+	// The database table name.
 	Tables []*string `json:"Tables,omitempty" xml:"Tables,omitempty" type:"Repeated"`
-	// Reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//
-	// None
+	// 0
 	TimerWaitAvg *float64 `json:"TimerWaitAvg,omitempty" xml:"TimerWaitAvg,omitempty"`
-	// Data timestamp in Unix time format, in milliseconds.
+	// The data date in the UNIX timestamp format. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1643040000000
 	Timestamp *int64 `json:"Timestamp,omitempty" xml:"Timestamp,omitempty"`
-	// Number of temporary disk tables.
+	// The number of temporary disk tables.
 	//
 	// example:
 	//
 	// 0
 	TmpDiskTables *int64 `json:"TmpDiskTables,omitempty" xml:"TmpDiskTables,omitempty"`
-	// Average number of temporary disk tables.
+	// The average number of temporary disk tables.
 	//
 	// example:
 	//
 	// 0
 	TmpDiskTablesAvg *float64 `json:"TmpDiskTablesAvg,omitempty" xml:"TmpDiskTablesAvg,omitempty"`
-	// Number of temporary tables.
+	// The number of temporary tables.
 	//
 	// example:
 	//
 	// 0
 	TmpTables *int64 `json:"TmpTables,omitempty" xml:"TmpTables,omitempty"`
-	// Average number of temporary tables.
+	// The average number of temporary tables.
 	//
 	// example:
 	//
 	// 0
 	TmpTablesAvg *float64 `json:"TmpTablesAvg,omitempty" xml:"TmpTablesAvg,omitempty"`
-	// Total execution duration, in milliseconds.
+	// The total execution duration. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 60913.256
 	TotalLatency *float64 `json:"TotalLatency,omitempty" xml:"TotalLatency,omitempty"`
-	// Transaction lock time, in milliseconds.
+	// The storage transaction lock time. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 0
 	TransactionLockTime *float64 `json:"TransactionLockTime,omitempty" xml:"TransactionLockTime,omitempty"`
-	// User ID.
+	// The user ID.
 	//
 	// example:
 	//
 	// 196278346919****
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	// Number of warnings.
+	// The number of warnings.
 	//
 	// example:
 	//

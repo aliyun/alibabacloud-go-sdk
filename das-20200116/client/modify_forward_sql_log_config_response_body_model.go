@@ -46,9 +46,9 @@ type ModifyForwardSqlLogConfigResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// - true: The request was successful.
+	// 	- true: The request was successful.
 	//
-	// - false: The request failed.
+	// 	- false: The request failed.
 	//
 	// example:
 	//
@@ -119,7 +119,7 @@ func (s *ModifyForwardSqlLogConfigResponseBody) Validate() error {
 }
 
 type ModifyForwardSqlLogConfigResponseBodyData struct {
-	// The name of the Simple Log Service Logstore for real-time log delivery.
+	// The name of the Simple Log Service Logstore used for real-time log delivery.
 	//
 	// example:
 	//

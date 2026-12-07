@@ -22,13 +22,13 @@ type iGetQueryOptimizeSolutionResponseBody interface {
 }
 
 type GetQueryOptimizeSolutionResponseBody struct {
-	// The HTTP status code returned.
+	// The returned status code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The data returned.
+	// The list of details.
 	Data *GetQueryOptimizeSolutionResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The returned message.
 	//
@@ -36,7 +36,7 @@ type GetQueryOptimizeSolutionResponseBody struct {
 	//
 	// Successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -44,9 +44,9 @@ type GetQueryOptimizeSolutionResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// - **true**
+	// - **true**: The request was successful.
 	//
-	// - **false**
+	// - **false**: The request failed.
 	//
 	// example:
 	//
@@ -117,27 +117,27 @@ func (s *GetQueryOptimizeSolutionResponseBody) Validate() error {
 }
 
 type GetQueryOptimizeSolutionResponseBodyData struct {
-	// The reserved parameter.
+	// A reserved parameter.
 	//
 	// example:
 	//
 	// None
 	Extra *string `json:"Extra,omitempty" xml:"Extra,omitempty"`
-	// The optimization suggestions.
+	// The list of governance suggestions.
 	List []*GetQueryOptimizeSolutionResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// The reserved parameter.
+	// A reserved parameter.
 	//
 	// example:
 	//
-	// None
+	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The reserved parameter.
+	// A reserved parameter.
 	//
 	// example:
 	//
-	// None
+	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -212,29 +212,29 @@ func (s *GetQueryOptimizeSolutionResponseBodyData) Validate() error {
 }
 
 type GetQueryOptimizeSolutionResponseBodyDataList struct {
-	// The severity level. Valid values:
+	// The suggestion level. Valid values:
 	//
-	// - **INFO**
+	// - **INFO**: Information.
 	//
-	// - **WARN**
+	// - **WARN**: Warning.
 	//
 	// example:
 	//
 	// INFO
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
-	// The tag ID.
+	// The IDs of the rules. For more information, see [Query Governance](https://help.aliyun.com/document_detail/290038.html).
 	//
 	// example:
 	//
 	// LARGE_ROWS_EXAMINED
 	RuleId *string `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-	// The suggestion.
+	// The Solutions. For more information, see [Query Governance](https://help.aliyun.com/document_detail/290038.html).
 	//
 	// example:
 	//
 	// LARGE_ROWS_EXAMINED_SOLUTION
 	Solution *string `json:"Solution,omitempty" xml:"Solution,omitempty"`
-	// The reserved parameter.
+	// A reserved parameter.
 	//
 	// example:
 	//

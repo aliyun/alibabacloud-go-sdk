@@ -247,7 +247,7 @@ type GetDeadLockDetailListResponseBodyDataList struct {
 	//
 	// example:
 	//
-	// sd7402****\\\\Administrator
+	// sd7402****\\Administrator
 	LoginName *string `json:"LoginName,omitempty" xml:"LoginName,omitempty"`
 	// The locked object.
 	//
@@ -548,7 +548,7 @@ type GetDeadLockDetailListResponseBodyDataListBlockProcessList struct {
 	//
 	// example:
 	//
-	// sd7402****\\\\Administrator
+	// sd7402****\\Administrator
 	LoginName *string `json:"LoginName,omitempty" xml:"LoginName,omitempty"`
 	// The locked object.
 	//

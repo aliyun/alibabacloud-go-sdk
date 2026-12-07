@@ -34,29 +34,29 @@ type GetQueryOptimizeRuleListRequest struct {
 	//
 	// MySQL
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The instance IDs. Separate multiple IDs with commas (,).
+	// The instance IDs. Separate multiple instance IDs with commas (,).
 	//
 	// example:
 	//
 	// rm-2ze8g2am97624****
 	InstanceIds *string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty"`
-	// The region in which the instance resides. Valid values:
+	// The region where the instance resides. Valid values:
 	//
-	// - **cn-china**: Chinese mainland
+	// - **cn-china**: the Chinese mainland.
 	//
-	// - **cn-hongkong**: China (Hong Kong)
+	// - **cn-hongkong**: Hong Kong (China).
 	//
-	// - **ap-southeast-1**: Singapore
+	// - **ap-southeast-1**: Singapore.
 	//
-	// This parameter takes effect only if **InstanceIds*	- is left empty. If you leave **InstanceIds*	- empty, the system obtains data from the region set by **Region**. By default, Region is set to **cn-china**. If you specify **InstanceIds**, **Region*	- does not take effect and the system obtains data from the region in which the first specified instance resides.\\*\\*\\*\\*
+	// This parameter is valid only when the **InstanceIds*	- request parameter is empty. If the **InstanceIds*	- request parameter is empty, data is retrieved based on the region specified by the **Region*	- parameter, and the default region is **cn-china**. If the **InstanceIds*	- request parameter is not empty, data is retrieved based on the region of the first instance specified in **InstanceIds**, regardless of the **Region*	- parameter.
 	//
-	// > If your instances reside in the regions in the Chinese mainland, set this parameter to **cn-china**.
+	// > For instances created in regions in the Chinese mainland, set this parameter to **cn-china**.
 	//
 	// example:
 	//
 	// cn-china
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//
