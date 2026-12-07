@@ -36,19 +36,19 @@ type iChannelAssemblyChannel interface {
 }
 
 type ChannelAssemblyChannel struct {
-	// Specifies whether to enable access control.
+	// Specifies whether access control is enabled.
 	//
 	// example:
 	//
 	// true
 	AccessPolicy *bool `json:"AccessPolicy,omitempty" xml:"AccessPolicy,omitempty"`
-	// The token for accessing the channel.
+	// The playback token of the channel.
 	//
 	// example:
 	//
-	// xxxxx
+	// exampleAccessToken001
 	AccessToken *string `json:"AccessToken,omitempty" xml:"AccessToken,omitempty"`
-	// The ARN of the channel.
+	// The ARN of the resource.
 	//
 	// example:
 	//
@@ -60,45 +60,45 @@ type ChannelAssemblyChannel struct {
 	//
 	// MyChannel
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The tier of the channel. Valid values: basic and standard.
+	// The tier of the channel.
 	//
 	// example:
 	//
 	// basic
 	ChannelTier *string `json:"ChannelTier,omitempty" xml:"ChannelTier,omitempty"`
-	// The source location of the filler slate.
+	// The name of the filler source location.
 	//
 	// example:
 	//
 	// MySourceLocation
 	FillerSourceLocationName *string `json:"FillerSourceLocationName,omitempty" xml:"FillerSourceLocationName,omitempty"`
-	// The source name of the filler slate.
+	// The name of the filler source.
 	//
 	// example:
 	//
 	// MySource
 	FillerSourceName *string `json:"FillerSourceName,omitempty" xml:"FillerSourceName,omitempty"`
-	// The time when the channel was created.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2024-01-15T03:44:16Z
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The time when the channel was last modified.
+	// The modification time.
 	//
 	// example:
 	//
 	// 2024-09-01T10:09Z
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The channel output configurations.
+	// The output configurations of the channel.
 	OutPutConfigList []*ChannelAssemblyChannelOutPutConfigList `json:"OutPutConfigList,omitempty" xml:"OutPutConfigList,omitempty" type:"Repeated"`
-	// The playback mode. Valid values: loop and linear.
+	// The playback mode.
 	//
 	// example:
 	//
 	// loop
 	PlaybackMode *string `json:"PlaybackMode,omitempty" xml:"PlaybackMode,omitempty"`
-	// The channel status. A value of 0 specifies stopped. A value of 1 specifies running.
+	// The status of the channel.
 	//
 	// example:
 	//
@@ -242,13 +242,13 @@ type ChannelAssemblyChannelOutPutConfigList struct {
 	//
 	// MyChannel
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The streaming protocol. Only HTTP Live Streaming (HLS) is supported.
+	// The output format.
 	//
 	// example:
 	//
 	// hls
 	Format *string `json:"Format,omitempty" xml:"Format,omitempty"`
-	// The name of the manifest file.
+	// The name of the manifest.
 	//
 	// example:
 	//

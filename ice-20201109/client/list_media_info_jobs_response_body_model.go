@@ -123,7 +123,7 @@ type ListMediaInfoJobsResponseBodyJobs struct {
 	//
 	// - Init: Submitted.
 	//
-	// - Success: Succeeded.
+	// - Success: Successful.
 	//
 	// - Fail: Failed.
 	//
@@ -132,6 +132,10 @@ type ListMediaInfoJobsResponseBodyJobs struct {
 	// Init
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The job submission information.
+	//
+	// example:
+	//
+	// {}
 	SubmitResultJson map[string]interface{} `json:"SubmitResultJson,omitempty" xml:"SubmitResultJson,omitempty"`
 	// The job submission time. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
@@ -139,13 +143,13 @@ type ListMediaInfoJobsResponseBodyJobs struct {
 	//
 	// 2022-01-12T08:49:41Z
 	SubmitTime *string `json:"SubmitTime,omitempty" xml:"SubmitTime,omitempty"`
-	// The job source. Valid values:
+	// The source of the job. Valid values:
 	//
 	// - API: API.
 	//
-	// - WorkFlow: workflow.
+	// - WorkFlow: Workflow.
 	//
-	// - Console: console.
+	// - Console: Console.
 	//
 	// example:
 	//
@@ -306,9 +310,9 @@ func (s *ListMediaInfoJobsResponseBodyJobs) Validate() error {
 type ListMediaInfoJobsResponseBodyJobsInput struct {
 	// The media value.
 	//
-	// - If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.
+	// - If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.
 	//
-	// - If the type is Media, the value is a media asset ID.
+	// - If Type is set to Media, the value is a media asset ID.
 	//
 	// example:
 	//
@@ -318,7 +322,7 @@ type ListMediaInfoJobsResponseBodyJobsInput struct {
 	//
 	// - OSS: OSS file.
 	//
-	// - Media: media asset ID.
+	// - Media: Media asset ID.
 	//
 	// example:
 	//
@@ -446,13 +450,13 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyAudioStreamInfoList struc
 	//
 	// 2
 	Channels *string `json:"Channels,omitempty" xml:"Channels,omitempty"`
-	// The full codec name.
+	// The codec long name.
 	//
 	// example:
 	//
 	// AAC (Advanced Audio Coding)
 	CodecLongName *string `json:"CodecLongName,omitempty" xml:"CodecLongName,omitempty"`
-	// The codec format.
+	// The codec name.
 	//
 	// example:
 	//
@@ -476,7 +480,7 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyAudioStreamInfoList struc
 	//
 	// 1/44100
 	CodecTimeBase *string `json:"CodecTimeBase,omitempty" xml:"CodecTimeBase,omitempty"`
-	// The duration, in seconds.
+	// The duration. Unit: seconds.
 	//
 	// example:
 	//
@@ -506,13 +510,13 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyAudioStreamInfoList struc
 	//
 	// 44100
 	SampleRate *string `json:"SampleRate,omitempty" xml:"SampleRate,omitempty"`
-	// The start time, in seconds.
+	// The start time. Unit: seconds.
 	//
 	// example:
 	//
 	// 1.473556
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The time base.
+	// The time base. It is a fractional string in the format of numerator/denominator, which represents the time scale unit of the audio stream. Time values such as StartTime and Duration are expressed in this time base and must be converted to actual time accordingly. This is not a date and time field.
 	//
 	// example:
 	//
@@ -700,9 +704,9 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyFileBasicInfo struct {
 	FileStatus *string `json:"FileStatus,omitempty" xml:"FileStatus,omitempty"`
 	// The file type. Valid values:
 	//
-	// - source_file: source file.
+	// - source_file: Source file.
 	//
-	// - transcode_file: transcoded file.
+	// - transcode_file: Transcoded file.
 	//
 	// example:
 	//
@@ -879,13 +883,13 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyVideoStreamInfoList struc
 	//
 	// 888.563
 	BitRate *string `json:"Bit_rate,omitempty" xml:"Bit_rate,omitempty"`
-	// The full codec name.
+	// The codec long name.
 	//
 	// example:
 	//
 	// H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
 	CodecLongName *string `json:"Codec_long_name,omitempty" xml:"Codec_long_name,omitempty"`
-	// The codec format.
+	// The codec name.
 	//
 	// example:
 	//
@@ -915,7 +919,7 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyVideoStreamInfoList struc
 	//
 	// 16:9
 	Dar *string `json:"Dar,omitempty" xml:"Dar,omitempty"`
-	// The duration, in seconds.
+	// The duration. Unit: seconds.
 	//
 	// example:
 	//
@@ -927,7 +931,7 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyVideoStreamInfoList struc
 	//
 	// 25.0
 	Fps *string `json:"Fps,omitempty" xml:"Fps,omitempty"`
-	// Indicates whether B-frames are present. Valid values:
+	// Specifies whether B-frames are included. Valid values:
 	//
 	// - 0: No B-frames.
 	//
@@ -997,7 +1001,7 @@ type ListMediaInfoJobsResponseBodyJobsMediaInfoPropertyVideoStreamInfoList struc
 	//
 	// 478:477
 	Sar *string `json:"Sar,omitempty" xml:"Sar,omitempty"`
-	// The start time, in seconds.
+	// The start time. Unit: seconds.
 	//
 	// example:
 	//

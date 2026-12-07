@@ -26,11 +26,11 @@ type iCreateAvatarTrainingJobRequest interface {
 }
 
 type CreateAvatarTrainingJobRequest struct {
-	// The description of the digital human. The description can be up to 1000 characters in length.
+	// The description of the digital human. The description can be up to 1,000 characters in length.
 	//
 	// example:
 	//
-	// This is a digital human used for a specific scenario.
+	// This is a digital human used for a specific scenario
 	AvatarDescription *string `json:"AvatarDescription,omitempty" xml:"AvatarDescription,omitempty"`
 	// The name of the digital human. The name can be up to 7 characters in length.
 	//
@@ -38,7 +38,7 @@ type CreateAvatarTrainingJobRequest struct {
 	//
 	// example:
 	//
-	// Decimal
+	// Xiaoshu
 	AvatarName *string `json:"AvatarName,omitempty" xml:"AvatarName,omitempty"`
 	// The type of the digital human.
 	//
@@ -46,31 +46,31 @@ type CreateAvatarTrainingJobRequest struct {
 	//
 	// 2DAvatar
 	AvatarType *string `json:"AvatarType,omitempty" xml:"AvatarType,omitempty"`
-	// - The media asset ID of the avatar image. The ID is 32 characters in length.
+	// - The media asset ID of the profile picture, which is 32 characters in length.
 	//
-	// - If you subsequently call SubmitAvatarTrainingJob to submit the training, this field is required.
+	// - This parameter is required if you subsequently call the SubmitAvatarTrainingJob operation to submit the training task.
 	//
-	// - The image must have equal width and height.
+	// - The width and height of the image must be the same.
 	//
 	// example:
 	//
 	// ****571c704445f9a0ee011406c2****
 	Portrait *string `json:"Portrait,omitempty" xml:"Portrait,omitempty"`
-	// The thumbnail URL.
+	// The URL of the thumbnail.
 	//
-	// - After training succeeds, the thumbnail is uploaded to this address.
+	// - After the training succeeds, the thumbnail is uploaded to this URL.
 	//
-	// - The URL must be a valid public OSS URL under the current user.
+	// - The URL must be a valid public OSS URL under your account.
 	//
-	// - The URL can be up to 512 characters in length.
+	// - The URL cannot exceed 512 characters in length.
 	//
 	// example:
 	//
 	// https://your-bucket.oss-cn-hangzhou.aliyuncs.com/thumbnail.png
 	Thumbnail *string `json:"Thumbnail,omitempty" xml:"Thumbnail,omitempty"`
-	// Specifies whether the training video supports a transparent channel.
+	// Specifies whether the training video supports an alpha channel.
 	//
-	// 	Notice: Make sure that this setting is consistent with the submitted training video. Otherwise, the synthesized digital human may be abnormal.</notice>
+	// 	Notice: Make sure that the current setting is consistent with the submitted training video. Otherwise, the synthesized digital human may be abnormal.
 	//
 	// example:
 	//
@@ -80,13 +80,13 @@ type CreateAvatarTrainingJobRequest struct {
 	//
 	// - The ID is 32 characters in length.
 	//
-	// - Supported formats: mp4, mov, and webm.
+	// - The MP4, MOV, and WebM formats are supported.
 	//
-	// - The duration of the material must be between 5 minutes and 15 minutes.
+	// - The duration of the material must be between 5 and 15 minutes.
 	//
 	// - The resolution of the material must be 1920 × 1080 or 1080 × 1920.
 	//
-	// - If you subsequently call SubmitAvatarTrainingJob to submit the training, this field is required.
+	// - This parameter is required if you subsequently call the SubmitAvatarTrainingJob operation to submit the training task.
 	//
 	// example:
 	//

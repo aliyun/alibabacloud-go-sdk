@@ -1,3 +1,9 @@
+2026-12-07 Version: v7.20.3
+- Update API GetCustomizedVoice: add response parameters Body.Data.CustomizedVoice.ModelId.
+- Update API GetCustomizedVoice: add response parameters Body.Data.CustomizedVoice.Type.
+- Update API ListCustomizedVoices: add response parameters Body.Data.CustomizedVoiceList.$.ModelId.
+
+
 2026-12-01 Version: v7.20.2
 - Generated golang 2020-11-09 for ICE.
 

@@ -62,29 +62,29 @@ func (s *GetEditingProjectResponseBody) Validate() error {
 }
 
 type GetEditingProjectResponseBodyProject struct {
-	// The business configuration of the project. This can be ignored for standard editing projects.
+	// The business configuration of the project. You can ignore this parameter for regular editing projects.
 	//
 	// example:
 	//
 	// { "OutputMediaConfig" : { "StorageLocation": "test-bucket.oss-cn-shanghai.aliyuncs.com", "Path": "test-path" }, "OutputMediaTarget": "oss-object", "ReservationTime": "2021-06-21T08:05:00Z" }
 	BusinessConfig *string `json:"BusinessConfig,omitempty" xml:"BusinessConfig,omitempty"`
-	// The business status of the project. This can be ignored for standard editing projects. Valid values:
+	// The business status of the project. You can ignore this parameter for regular editing projects. Valid values:
 	//
-	// - Reserving: Reserving.
+	// - Reserving: The reservation is in progress.
 	//
-	// - ReservationCanceled: Reservation canceled.
+	// - ReservationCanceled: The reservation is canceled.
 	//
-	// - BroadCasting: Broadcasting.
+	// - BroadCasting: The live streaming is in progress.
 	//
 	// - LoadingFailed: Loading failed.
 	//
-	// - LiveFinished: Live streaming finished.
+	// - LiveFinished: The live streaming is finished.
 	//
 	// example:
 	//
 	// Reserving
 	BusinessStatus *string `json:"BusinessStatus,omitempty" xml:"BusinessStatus,omitempty"`
-	// The media asset parameters corresponding to the template, in JSON format. When TemplateId is not empty, ClipsParam cannot be empty. For the specific format, see [Create and use standard templates](https://help.aliyun.com/document_detail/445399.html) and [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
+	// The media asset parameters corresponding to the template, in JSON format. If TemplateId is not empty, ClipsParam cannot be empty. For more information about the specific format, see [Create and use basic templates](https://help.aliyun.com/document_detail/445399.html) and [Create and use advanced templates](https://help.aliyun.com/document_detail/445389.html).
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type GetEditingProjectResponseBodyProject struct {
 	//
 	// http://aaa.bbb/your-cover.jpg
 	CoverURL *string `json:"CoverURL,omitempty" xml:"CoverURL,omitempty"`
-	// The creation method of the cloud editing project. Valid values:
+	// The method used to create the cloud editing project. Valid values:
 	//
 	// - OpenAPI
 	//
@@ -112,7 +112,7 @@ type GetEditingProjectResponseBodyProject struct {
 	//
 	// OpenAPI
 	CreateSource *string `json:"CreateSource,omitempty" xml:"CreateSource,omitempty"`
-	// The creation time of the cloud editing project. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
+	// The time when the cloud editing project was created. The time follows the ISO 8601 standard in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -128,9 +128,9 @@ type GetEditingProjectResponseBodyProject struct {
 	//
 	// example:
 	//
-	// 24.120000
+	// 24
 	Duration *int64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The editing method of the cloud editing project. Valid values:
+	// The method used to edit the cloud editing project. Valid values:
 	//
 	// - OpenAPI
 	//
@@ -146,7 +146,7 @@ type GetEditingProjectResponseBodyProject struct {
 	//
 	// OpenAPI
 	ModifiedSource *string `json:"ModifiedSource,omitempty" xml:"ModifiedSource,omitempty"`
-	// The last modified time of the cloud editing project. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
+	// The time when the cloud editing project was last modified. The time follows the ISO 8601 standard in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -160,9 +160,9 @@ type GetEditingProjectResponseBodyProject struct {
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
 	// The type of the editing project. Default value: EditingProject. Valid values:
 	//
-	// - EditingProject: Standard editing project.
+	// - EditingProject: A regular editing project.
 	//
-	// - LiveEditingProject: Live editing project.
+	// - LiveEditingProject: A live editing project.
 	//
 	// example:
 	//
@@ -208,19 +208,19 @@ type GetEditingProjectResponseBodyProject struct {
 	//
 	// {"VideoTracks":[{"VideoTrackClips":[{"MediaId":"****9b4d7cf14dc7b83b0e801cbe****"},{"MediaId":"****9b4d7cf14dc7b83b0e801cbe****"},{"MediaId":"****1656bca4474999c961a6d2a2****"}]}]}
 	Timeline *string `json:"Timeline,omitempty" xml:"Timeline,omitempty"`
-	// The error message for project conversion failure. This is returned only when TimelineConvertStatus is ConvertFailed and contains detailed information about the conversion failure.
+	// The error message for project conversion failure. This parameter is returned only when TimelineConvertStatus is ConvertFailed. It contains the detailed failure information of the project conversion.
 	//
 	// example:
 	//
 	// The StorageLocation must be in the same division(apiRegion) as ICE service access point.
 	TimelineConvertErrorMessage *string `json:"TimelineConvertErrorMessage,omitempty" xml:"TimelineConvertErrorMessage,omitempty"`
-	// The timeline conversion status of the project. Converting an API-style timeline to a frontend-style timeline is an asynchronous process and takes effect only when RequestSource is set to WebSDK. Valid values:
+	// The timeline conversion status of the project. Converting an API-style timeline to a frontend-style timeline is an asynchronous process. This parameter takes effect only when RequestSource is set to WebSDK. Valid values:
 	//
 	// - Unconverted: The timeline is not converted.
 	//
 	// - Converting: The project is being converted.
 	//
-	// - Converted: The project conversion is completed.
+	// - Converted: The project is converted.
 	//
 	// - ConvertFailed: The project conversion failed.
 	//

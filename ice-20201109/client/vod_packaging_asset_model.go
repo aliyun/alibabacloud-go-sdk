@@ -22,13 +22,13 @@ type iVodPackagingAsset interface {
 }
 
 type VodPackagingAsset struct {
-	// The asset name. It must be unique per user, up to 128 characters in length, and match the format [A-Za-z0-9_-]+.
+	// The asset name. It must be unique per user, have a maximum length of 128 characters, and match the format [A-Za-z0-9_-]+.
 	//
 	// example:
 	//
 	// example-asset
 	AssetName *string `json:"AssetName,omitempty" xml:"AssetName,omitempty"`
-	// The content ID in the DRM system. The format is [A-Za-z0-9_-]+, and the maximum length is 256 characters.
+	// The content ID in the digital rights management (DRM) system. The format is [A-Za-z0-9_-]+, and the maximum length is 256 characters.
 	//
 	// example:
 	//
@@ -40,9 +40,13 @@ type VodPackagingAsset struct {
 	//
 	// 2024-11-21T06:45:32Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The name of the packaging group.
+	// The name of the packaging group to which the VOD packaging asset belongs, which is used to associate the packaging configurations and playback domain names of the group.
+	//
+	// example:
+	//
+	// example-group
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The input configuration of the asset.
+	// The asset input configuration.
 	Input *VodPackagingAssetInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
 }
 
@@ -115,7 +119,7 @@ type VodPackagingAssetInput struct {
 	//
 	// OSS://test-bucket/video/202208/test.m3u8
 	Media *string `json:"Media,omitempty" xml:"Media,omitempty"`
-	// The input type. Currently, only OSS is supported.
+	// The input type. Currently, only Object Storage Service (OSS) is supported.
 	//
 	// example:
 	//

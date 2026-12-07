@@ -24,19 +24,19 @@ type iUpdateChannelRequest interface {
 }
 
 type UpdateChannelRequest struct {
-	// Specifies whether to enable access control.
+	// Specifies whether access control is enabled.
 	//
 	// example:
 	//
 	// true
 	AccessPolicy *bool `json:"AccessPolicy,omitempty" xml:"AccessPolicy,omitempty"`
-	// The token for accessing the channel.
+	// The access token for channel playback.
 	//
 	// example:
 	//
-	// xxxxx
+	// exampleAccessToken001
 	AccessToken *string `json:"AccessToken,omitempty" xml:"AccessToken,omitempty"`
-	// The name of the channel.
+	// The channel name.
 	//
 	// This parameter is required.
 	//
@@ -44,13 +44,13 @@ type UpdateChannelRequest struct {
 	//
 	// MyChannel
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The source location of the filler slate.
+	// The filler source location.
 	//
 	// example:
 	//
 	// MySourceLocation
 	FillerSourceLocationName *string `json:"FillerSourceLocationName,omitempty" xml:"FillerSourceLocationName,omitempty"`
-	// The name of the filler slate.
+	// The filler source name.
 	//
 	// example:
 	//

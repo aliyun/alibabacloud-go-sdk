@@ -1399,11 +1399,11 @@ func (client *Client) CreateAuditWithContext(ctx context.Context, request *Creat
 
 // Summary:
 //
-// Creates a digital human training task and configures the basic information and training material information for the digital human.
+// Creates a digital human training task and configures the basic information and training materials for the digital human.
 //
 // Description:
 //
-// This operation only initializes the training task information and does not submit the training. To formally submit the training, call the [SubmitAvatarTrainingJob](https://help.aliyun.com/document_detail/2526196.html) operation.
+// This operation initializes the training task information but does not submit the training job.
 //
 // @param request - CreateAvatarTrainingJobRequest
 //
@@ -1471,7 +1471,11 @@ func (client *Client) CreateAvatarTrainingJobWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Creates a channel in MediaWeaver.
+// Creates a channel.
+//
+// Description:
+//
+// Calls the CreateChannel operation to create a channel.
 //
 // @param request - CreateChannelRequest
 //
@@ -3705,7 +3709,7 @@ func (client *Client) CreateYikeProductionWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Creates a Yike user.
+// Creates a Yike sub-user.
 //
 // @param request - CreateYikeUserRequest
 //
@@ -6569,7 +6573,7 @@ func (client *Client) DescribePlayListWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the information of a Real-Time Communication (RTC) Real-time Conversational AI agent instance.
+// Queries the details of a Real-time Conversational AI agent instance.
 //
 // @param request - DescribeRtcRobotInstanceRequest
 //
@@ -11501,7 +11505,7 @@ func (client *Client) ListCustomizedVoiceJobsWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Lists all personalized voices of the current user.
+// Lists all personalized voices for the current user.
 //
 // @param request - ListCustomizedVoicesRequest
 //
@@ -17685,7 +17689,7 @@ func (client *Client) StartMediaLiveChannelWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Starts a Real-time Conversational AI agent instance and joins an RTC call.
+// Starts an RTC interactive AI agent instance and joins an RTC call.
 //
 // @param tmpReq - StartRtcRobotInstanceRequest
 //
@@ -21875,7 +21879,11 @@ func (client *Client) UpdateCategoryWithContext(ctx context.Context, request *Up
 
 // Summary:
 //
-// Modifies a MediaWeaver channel.
+// Updates a channel.
+//
+// Description:
+//
+// Calls the UpdateChannel operation to update a channel.
 //
 // @param request - UpdateChannelRequest
 //

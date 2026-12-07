@@ -62,7 +62,7 @@ func (s *CreateYikeUserResponseBody) Validate() error {
 }
 
 type CreateYikeUserResponseBodyUserInfo struct {
-	// The user\"s nickname.
+	// The nickname of the user.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type CreateYikeUserResponseBodyUserInfo struct {
 	//
 	// id
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	// The user name.
+	// The username.
 	//
 	// example:
 	//

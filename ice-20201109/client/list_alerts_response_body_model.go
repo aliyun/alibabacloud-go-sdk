@@ -22,7 +22,7 @@ type iListAlertsResponseBody interface {
 }
 
 type ListAlertsResponseBody struct {
-	// The alert list.
+	// The list of alerts.
 	Alerts []*ListAlertsResponseBodyAlerts `json:"Alerts,omitempty" xml:"Alerts,omitempty" type:"Repeated"`
 	// The current page number. Default value: 1.
 	//
@@ -30,7 +30,7 @@ type ListAlertsResponseBody struct {
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page. Default value: 10. Maximum value: 100.
+	// The page size, which is the number of entries per page. Default value: 10. Maximum value: 100.
 	//
 	// example:
 	//
@@ -117,23 +117,23 @@ func (s *ListAlertsResponseBody) Validate() error {
 }
 
 type ListAlertsResponseBodyAlerts struct {
-	// The category. Valid values:
+	// The alert category identifier, returned as a number by the server. Valid values:
 	//
-	// - Scheduling Error: An error occurred while building the schedule.
+	// - 0: Scheduling error (SchedulingError).
 	//
-	// - PlayBack Warning: An exception occurred while pulling the address when adding a source.
+	// - 1: Playback alert (PlayBackWarning).
 	//
-	// - info: Information.
+	// - 2: Information (Info).
 	//
 	// example:
 	//
-	// Scheduling Error
+	// 1
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
 	// The error code.
 	//
 	// example:
 	//
-	// ScheduleError
+	// SourceCodecNotMatch
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The creation time.
 	//
@@ -151,19 +151,19 @@ type ListAlertsResponseBodyAlerts struct {
 	//
 	// example:
 	//
-	// xxxxx
+	// At least two source\"s codec does not match which may affect the playback effect. Info: SourceGroup: group1, Source:MySource,Codec:[mp4a.40.2, avc1.64001f] and Source:MySource2,Codec:[mp4a.40.2, hev1.1.6.L120.90]
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The ARNs of related resources.
 	//
 	// example:
 	//
-	// acs:ims:mediaweaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource
+	// acs:ims:mediaWeaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource
 	RelatedResourceArns *string `json:"RelatedResourceArns,omitempty" xml:"RelatedResourceArns,omitempty"`
-	// The resource ARN.
+	// The ARN of the resource.
 	//
 	// example:
 	//
-	// acs:ims:mediaweaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource
+	// acs:ims:mediaWeaver:<regionId>:<userId>:program/<channelName>/<programName>
 	ResourceArn *string `json:"ResourceArn,omitempty" xml:"ResourceArn,omitempty"`
 }
 

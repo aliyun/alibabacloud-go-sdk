@@ -28,17 +28,17 @@ type iListAlertsRequest interface {
 }
 
 type ListAlertsRequest struct {
-	// The alert type. Valid values:
+	// Filters alerts by category. Pass the category identifier numbers, separated by commas. Valid values:
 	//
-	// - Scheduling Error: An error occurred while building the schedule.
+	// - 0: Scheduling error (SchedulingError).
 	//
-	// - PlayBack Warning: An exception occurred while pulling the address when adding a source.
+	// - 1: Playback alert (PlayBackWarning).
 	//
-	// - info: Information.
+	// - 2: Information (Info).
 	//
 	// example:
 	//
-	// Scheduling Error
+	// 1
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
 	// The end time.
 	//
@@ -64,21 +64,21 @@ type ListAlertsRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The resource ARN of the source or program.
+	// The ARN of the resource to which the alert belongs. The server performs an exact match query based on the entire string. A source resource ARN is in the format of acs:ims:mediaWeaver:<regionId>:<userId>:vodSource/<sourceLocationName>/<sourceName> (use liveSource for live sources). A program resource ARN is in the format of acs:ims:mediaWeaver:<regionId>:<userId>:program/<channelName>/<programName>. Image quality consistency alerts between a source and a program are recorded under the program resource. To query alerts by channel, use ListChannelAlerts.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// acs:ims:mediaweaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource
+	// acs:ims:mediaWeaver:<regionId>:<userId>:program/<channelName>/<programName>
 	ResourceArn *string `json:"ResourceArn,omitempty" xml:"ResourceArn,omitempty"`
-	// The sorting parameter. By default, items are sorted in descending order of creation time.
+	// The sorting parameter. By default, alerts are sorted in descending order of creation time.
 	//
 	// example:
 	//
 	// asc
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// Sorts items by modification time.
+	// Sorts the results by modification time.
 	//
 	// example:
 	//

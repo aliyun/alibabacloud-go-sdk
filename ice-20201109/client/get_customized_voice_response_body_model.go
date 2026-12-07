@@ -114,7 +114,7 @@ func (s *GetCustomizedVoiceResponseBodyData) Validate() error {
 }
 
 type GetCustomizedVoiceResponseBodyDataCustomizedVoice struct {
-	// The ID of the sample audio media asset.
+	// The ID of the demo audio media asset.
 	//
 	// example:
 	//
@@ -130,7 +130,13 @@ type GetCustomizedVoiceResponseBodyDataCustomizedVoice struct {
 	//
 	// female
 	Gender *string `json:"Gender,omitempty" xml:"Gender,omitempty"`
-	// The demonstration scenario. Valid values:
+	// The ID of the voice cloning model.
+	//
+	// example:
+	//
+	// cosyvoice-v3.5-flash
+	ModelId *string `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
+	// The demo scenario. Valid values:
 	//
 	// - **story**: Story.
 	//
@@ -142,6 +148,12 @@ type GetCustomizedVoiceResponseBodyDataCustomizedVoice struct {
 	//
 	// interaction
 	Scenario *string `json:"Scenario,omitempty" xml:"Scenario,omitempty"`
+	// The voice cloning timbre type.
+	//
+	// example:
+	//
+	// CosyVoice
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 	// The voice description.
 	//
 	// example:
@@ -178,8 +190,16 @@ func (s *GetCustomizedVoiceResponseBodyDataCustomizedVoice) GetGender() *string 
 	return s.Gender
 }
 
+func (s *GetCustomizedVoiceResponseBodyDataCustomizedVoice) GetModelId() *string {
+	return s.ModelId
+}
+
 func (s *GetCustomizedVoiceResponseBodyDataCustomizedVoice) GetScenario() *string {
 	return s.Scenario
+}
+
+func (s *GetCustomizedVoiceResponseBodyDataCustomizedVoice) GetType() *string {
+	return s.Type
 }
 
 func (s *GetCustomizedVoiceResponseBodyDataCustomizedVoice) GetVoiceDesc() *string {
@@ -204,8 +224,18 @@ func (s *GetCustomizedVoiceResponseBodyDataCustomizedVoice) SetGender(v string) 
 	return s
 }
 
+func (s *GetCustomizedVoiceResponseBodyDataCustomizedVoice) SetModelId(v string) *GetCustomizedVoiceResponseBodyDataCustomizedVoice {
+	s.ModelId = &v
+	return s
+}
+
 func (s *GetCustomizedVoiceResponseBodyDataCustomizedVoice) SetScenario(v string) *GetCustomizedVoiceResponseBodyDataCustomizedVoice {
 	s.Scenario = &v
+	return s
+}
+
+func (s *GetCustomizedVoiceResponseBodyDataCustomizedVoice) SetType(v string) *GetCustomizedVoiceResponseBodyDataCustomizedVoice {
+	s.Type = &v
 	return s
 }
 

@@ -22,7 +22,7 @@ type iCreateYikeUserRequest interface {
 }
 
 type CreateYikeUserRequest struct {
-	// The user\"s nickname.
+	// The nickname of the sub-user.
 	//
 	// This parameter is required.
 	//
@@ -30,17 +30,19 @@ type CreateYikeUserRequest struct {
 	//
 	// nick
 	Nickname *string `json:"Nickname,omitempty" xml:"Nickname,omitempty"`
-	// The user\"s password.
+	// The password of the sub-user.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// ***
+	// ****12e8864746a0a398****
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// The IDs of productions to add the user to. You can specify multiple IDs separated by commas.
+	// The associated projects. Separate multiple project IDs with commas.
 	//
-	// > - A user can be added to multiple productions.
+	// >
+	//
+	// > - A single user can be added to multiple projects.
 	//
 	// This parameter is required.
 	//
@@ -48,11 +50,11 @@ type CreateYikeUserRequest struct {
 	//
 	// id1,id2
 	ProductionIds *string `json:"ProductionIds,omitempty" xml:"ProductionIds,omitempty"`
-	// The user name prefix for the sub-account. The prefix must meet the following requirements:
+	// The username prefix of the sub-user. Rules:
 	//
-	// - The prefix can be up to 50 characters long and must be unique within the workspace.
+	// - The prefix can be up to 50 characters in length and must be unique within the workspace.
 	//
-	// - The system automatically generates a user login name in the format: {UserNamePrefix}.{WorkspaceCode}@{AlibabaCloudUID}.yikeai.
+	// - The system automatically generates a logon name for the user in the following format: {UserNamePrefix}.{WorkspaceCode}@{AlibabaCloudUID}.yikeai.
 	//
 	// This parameter is required.
 	//

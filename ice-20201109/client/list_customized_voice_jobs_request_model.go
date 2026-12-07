@@ -36,7 +36,7 @@ type ListCustomizedVoiceJobsRequest struct {
 	//
 	// - Standard: Standard Edition.
 	//
-	// 	Notice: If you do not specify this parameter, Basic Edition tasks are queried by default.
+	// 	Notice: If you leave this parameter empty, Basic Edition tasks are queried by default.
 	//
 	// example:
 	//

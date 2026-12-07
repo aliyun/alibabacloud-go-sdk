@@ -26,11 +26,7 @@ type ListCustomizedVoiceJobsResponseBody struct {
 	//
 	// ******3B-0E1A-586A-AC29-742247******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
-	//
-	// - true: Successful.
-	//
-	// - false: Failed.
+	// Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.
 	//
 	// example:
 	//
@@ -85,7 +81,7 @@ func (s *ListCustomizedVoiceJobsResponseBody) Validate() error {
 type ListCustomizedVoiceJobsResponseBodyData struct {
 	// The list of voice cloning tasks.
 	CustomizedVoiceJobList []*ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList `json:"CustomizedVoiceJobList,omitempty" xml:"CustomizedVoiceJobList,omitempty" type:"Repeated"`
-	// The total number of entries.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -133,7 +129,9 @@ func (s *ListCustomizedVoiceJobsResponseBodyData) Validate() error {
 }
 
 type ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList struct {
-	// The time when the task was created. The time is in UTC.
+	// The time when the task was created.
+	//
+	// - The time is in UTC.
 	//
 	// example:
 	//
@@ -179,7 +177,7 @@ type ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList struct {
 	//
 	// story
 	Scenario *string `json:"Scenario,omitempty" xml:"Scenario,omitempty"`
-	// The status of the task. Valid values:
+	// The task status. Valid values:
 	//
 	// - Initialization: Initialized.
 	//
@@ -199,9 +197,9 @@ type ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The voice type. Valid values:
 	//
-	// - Basic: Basic edition.
+	//   - Basic: Basic Edition.
 	//
-	// - Standard: Standard edition.
+	//   - Standard: Standard Edition.
 	//
 	// example:
 	//

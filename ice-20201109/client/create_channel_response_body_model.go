@@ -18,7 +18,7 @@ type iCreateChannelResponseBody interface {
 type CreateChannelResponseBody struct {
 	// The channel information.
 	Channel *ChannelAssemblyChannel `json:"Channel,omitempty" xml:"Channel,omitempty"`
-	// **Request ID**
+	// **The request ID.**
 	//
 	// example:
 	//

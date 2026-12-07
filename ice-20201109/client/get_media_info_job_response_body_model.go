@@ -16,7 +16,7 @@ type iGetMediaInfoJobResponseBody interface {
 }
 
 type GetMediaInfoJobResponseBody struct {
-	// MediaInfoJobDTO
+	// The media information job details.
 	MediaInfoJob *GetMediaInfoJobResponseBodyMediaInfoJob `json:"MediaInfoJob,omitempty" xml:"MediaInfoJob,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,13 +62,13 @@ func (s *GetMediaInfoJobResponseBody) Validate() error {
 }
 
 type GetMediaInfoJobResponseBodyMediaInfoJob struct {
-	// Indicates whether the job is processed asynchronously.
+	// Specifies whether asynchronous processing is enabled.
 	//
 	// example:
 	//
 	// true
 	Async *bool `json:"Async,omitempty" xml:"Async,omitempty"`
-	// The job completion time in ISO 8601 format, in UTC.
+	// The time when the job was completed. The time is in ISO 8601 format and displayed in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -111,8 +111,12 @@ type GetMediaInfoJobResponseBodyMediaInfoJob struct {
 	// Init
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The job submission information.
+	//
+	// example:
+	//
+	// {}
 	SubmitResultJson map[string]interface{} `json:"SubmitResultJson,omitempty" xml:"SubmitResultJson,omitempty"`
-	// The job submission time in ISO 8601 format, in UTC.
+	// The time when the job was submitted. The time is in ISO 8601 format and displayed in UTC (ending with Z).
 	//
 	// example:
 	//
@@ -283,15 +287,7 @@ func (s *GetMediaInfoJobResponseBodyMediaInfoJob) Validate() error {
 }
 
 type GetMediaInfoJobResponseBodyMediaInfoJobInput struct {
-	// The media value:
-	//
-	//
-	//
-	// - If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.
-	//
-	//
-	//
-	// - If the type is Media, the value is a media asset ID.
+	// The media value. If Type is set to OSS, this parameter is a URL that supports the OSS and HTTP protocols. If Type is set to Media, this parameter is a media asset ID.
 	//
 	// example:
 	//
@@ -459,7 +455,7 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStreamInfoList
 	//
 	// 1/44100
 	CodecTimeBase *string `json:"CodecTimeBase,omitempty" xml:"CodecTimeBase,omitempty"`
-	// The duration, in seconds.
+	// The duration. Unit: seconds.
 	//
 	// example:
 	//
@@ -483,19 +479,19 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyAudioStreamInfoList
 	//
 	// fltp
 	SampleFmt *string `json:"SampleFmt,omitempty" xml:"SampleFmt,omitempty"`
-	// The sample rate in Hz.
+	// The sample rate. Unit: Hz.
 	//
 	// example:
 	//
 	// 44100
 	SampleRate *string `json:"SampleRate,omitempty" xml:"SampleRate,omitempty"`
-	// The start time, in seconds.
+	// The start time. Unit: seconds.
 	//
 	// example:
 	//
 	// 1.473556
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The time base.
+	// The time base. It is a fractional string in the format of numerator/denominator, which represents the time scale unit of the audio stream. Time values such as StartTime and Duration are expressed in this time base and must be converted to actual time accordingly. This is not a date and time field.
 	//
 	// example:
 	//
@@ -657,7 +653,7 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyFileBasicInfo struc
 	//
 	// 888.563
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The video duration in seconds.
+	// The video duration. Unit: seconds.
 	//
 	// example:
 	//
@@ -669,7 +665,7 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyFileBasicInfo struc
 	//
 	// file.m3u8
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The file size.
+	// The file size. Unit: bytes.
 	//
 	// example:
 	//
@@ -906,7 +902,7 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoList
 	//
 	// 25.0
 	Fps *string `json:"Fps,omitempty" xml:"Fps,omitempty"`
-	// Indicates whether B-frames exist. Valid values:
+	// Specifies whether B-frames are present. Valid values:
 	//
 	// - 0: No B-frames.
 	//
@@ -960,7 +956,7 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoList
 	//
 	// High
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The video rotation angle.
+	// The rotation angle of the video.
 	//
 	// example:
 	//
@@ -972,7 +968,7 @@ type GetMediaInfoJobResponseBodyMediaInfoJobMediaInfoPropertyVideoStreamInfoList
 	//
 	// 478:477
 	Sar *string `json:"Sar,omitempty" xml:"Sar,omitempty"`
-	// The start time, in seconds.
+	// The start time. Unit: seconds.
 	//
 	// example:
 	//

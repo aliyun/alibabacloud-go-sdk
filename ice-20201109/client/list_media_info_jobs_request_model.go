@@ -32,13 +32,13 @@ type ListMediaInfoJobsRequest struct {
 	//
 	// 2022-07-15T00:00:00Z
 	EndOfCreateTime *string `json:"EndOfCreateTime,omitempty" xml:"EndOfCreateTime,omitempty"`
-	// The job ID used to filter results.
+	// The job ID.
 	//
 	// example:
 	//
 	// 7b38a5d86f1e47838927b6e7ccb1****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The mark for the next page during consecutive paging. This parameter is not required for the first paged query.
+	// The mark for the next page in a paged query. This parameter is not required for the first paging request.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ListMediaInfoJobsRequest struct {
 	//
 	// CreateTimeDesc
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The number of entries per page. Default value: 10.
+	// The page size. Default value: 10.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type ListMediaInfoJobsRequest struct {
 	//
 	// - Init: Submitted.
 	//
-	// - Success: Succeeded.
+	// - Success: Successful.
 	//
 	// - Fail: Failed.
 	//

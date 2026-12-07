@@ -18,7 +18,7 @@ type iListCustomizedVoicesResponseBody interface {
 }
 
 type ListCustomizedVoicesResponseBody struct {
-	// The returned data.
+	// The returned result.
 	Data *ListCustomizedVoicesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -133,7 +133,7 @@ func (s *ListCustomizedVoicesResponseBodyData) Validate() error {
 }
 
 type ListCustomizedVoicesResponseBodyDataCustomizedVoiceList struct {
-	// The media asset ID of the demo audio.
+	// The ID of the demo audio media asset.
 	//
 	// example:
 	//
@@ -149,6 +149,12 @@ type ListCustomizedVoicesResponseBodyDataCustomizedVoiceList struct {
 	//
 	// male
 	Gender *string `json:"Gender,omitempty" xml:"Gender,omitempty"`
+	// The ID of the voice cloning model.
+	//
+	// example:
+	//
+	// cosyvoice-v3.5-flash
+	ModelId *string `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
 	// The scenario. Valid values:
 	//
 	// - story: Story.
@@ -163,9 +169,9 @@ type ListCustomizedVoicesResponseBodyDataCustomizedVoiceList struct {
 	Scenario *string `json:"Scenario,omitempty" xml:"Scenario,omitempty"`
 	// The voice type. Valid values:
 	//
-	// - Basic: Basic edition.
+	//   - Basic: Basic edition.
 	//
-	// - Standard: Standard edition.
+	//   - Standard: Standard edition.
 	//
 	// example:
 	//
@@ -207,6 +213,10 @@ func (s *ListCustomizedVoicesResponseBodyDataCustomizedVoiceList) GetGender() *s
 	return s.Gender
 }
 
+func (s *ListCustomizedVoicesResponseBodyDataCustomizedVoiceList) GetModelId() *string {
+	return s.ModelId
+}
+
 func (s *ListCustomizedVoicesResponseBodyDataCustomizedVoiceList) GetScenario() *string {
 	return s.Scenario
 }
@@ -234,6 +244,11 @@ func (s *ListCustomizedVoicesResponseBodyDataCustomizedVoiceList) SetDemoAudioMe
 
 func (s *ListCustomizedVoicesResponseBodyDataCustomizedVoiceList) SetGender(v string) *ListCustomizedVoicesResponseBodyDataCustomizedVoiceList {
 	s.Gender = &v
+	return s
+}
+
+func (s *ListCustomizedVoicesResponseBodyDataCustomizedVoiceList) SetModelId(v string) *ListCustomizedVoicesResponseBodyDataCustomizedVoiceList {
+	s.ModelId = &v
 	return s
 }
 

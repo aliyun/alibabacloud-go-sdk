@@ -34,11 +34,11 @@ type CreateChannelRequest struct {
 	//
 	// false
 	AccessPolicy *bool `json:"AccessPolicy,omitempty" xml:"AccessPolicy,omitempty"`
-	// The token for accessing the channel.
+	// The access token for the channel.
 	//
 	// example:
 	//
-	// xxxxx
+	// ****12e8864746a0a398****
 	AccessToken *string `json:"AccessToken,omitempty" xml:"AccessToken,omitempty"`
 	// The name of the channel.
 	//
@@ -48,7 +48,7 @@ type CreateChannelRequest struct {
 	//
 	// MyChannel
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The tier of the channel. Valid values: basic and standard.
+	// The tier of the channel.
 	//
 	// This parameter is required.
 	//
@@ -56,19 +56,19 @@ type CreateChannelRequest struct {
 	//
 	// basic
 	ChannelTier *string `json:"ChannelTier,omitempty" xml:"ChannelTier,omitempty"`
-	// The source location of the filler slate.
+	// The name of the filler source location.
 	//
 	// example:
 	//
 	// MySourceLocation
 	FillerSourceLocationName *string `json:"FillerSourceLocationName,omitempty" xml:"FillerSourceLocationName,omitempty"`
-	// The name of the filler slate.
+	// The name of the filler source.
 	//
 	// example:
 	//
 	// FillerSource
 	FillerSourceName *string `json:"FillerSourceName,omitempty" xml:"FillerSourceName,omitempty"`
-	// The channel output configurations.
+	// The output configurations of the channel.
 	//
 	// This parameter is required.
 	//
@@ -92,7 +92,7 @@ type CreateChannelRequest struct {
 	//
 	// }]
 	OutPutConfigList *string `json:"OutPutConfigList,omitempty" xml:"OutPutConfigList,omitempty"`
-	// The playback mode. Valid values: loop and linear.
+	// The playback mode.
 	//
 	// This parameter is required.
 	//

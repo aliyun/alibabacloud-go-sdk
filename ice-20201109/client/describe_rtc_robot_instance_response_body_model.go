@@ -26,11 +26,11 @@ type iDescribeRtcRobotInstanceResponseBody interface {
 }
 
 type DescribeRtcRobotInstanceResponseBody struct {
-	// The authentication token for joining the RTC channel.
+	// The token for joining the RTC channel.
 	//
 	// example:
 	//
-	// **********
+	// abc***123
 	AuthToken *string `json:"AuthToken,omitempty" xml:"AuthToken,omitempty"`
 	// The channel ID.
 	//
@@ -38,7 +38,7 @@ type DescribeRtcRobotInstanceResponseBody struct {
 	//
 	// testId
 	ChannelId *string `json:"ChannelId,omitempty" xml:"ChannelId,omitempty"`
-	// The advanced configuration of the AI agent.
+	// The advanced configuration of the agent.
 	Config *DescribeRtcRobotInstanceResponseBodyConfig `json:"Config,omitempty" xml:"Config,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -56,13 +56,13 @@ type DescribeRtcRobotInstanceResponseBody struct {
 	//
 	// Executing
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The custom user information.
+	// The custom user data.
 	//
 	// example:
 	//
 	// {}
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
-	// The ID of the AI agent in the channel.
+	// The ID of the agent in the channel.
 	//
 	// example:
 	//

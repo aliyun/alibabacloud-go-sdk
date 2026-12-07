@@ -32,11 +32,11 @@ type ListCustomizedVoicesRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The voice type. Valid values:
 	//
-	// - Basic: Basic edition.
+	//   - Basic: Basic edition.
 	//
-	// - Standard: Standard edition.
+	//   - Standard: Standard edition.
 	//
-	// If you do not specify this parameter, the default value Basic is used.
+	// Default value: Basic. If you do not specify this parameter, voices of the basic edition are queried.
 	//
 	// example:
 	//
