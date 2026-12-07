@@ -18,7 +18,7 @@ type iOnsMessageDetailRequest interface {
 }
 
 type OnsMessageDetailRequest struct {
-	// The ID of the ApsaraMQ for RocketMQ Instance.
+	// The ID of the ApsaraMQ for RocketMQ instance.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type OnsMessageDetailRequest struct {
 	//
 	// MQ_INST_184681981******_BXig0x6A
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the message that you want to query.
+	// The ID of the message to query. This is the message ID.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type OnsMessageDetailRequest struct {
 	//
 	// 1E0578FE110F18B4AAC235C0******
 	MsgId *string `json:"MsgId,omitempty" xml:"MsgId,omitempty"`
-	// The name of the topic in which the message you want to query is stored.
+	// The topic of the message to query.
 	//
 	// This parameter is required.
 	//

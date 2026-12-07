@@ -17,7 +17,7 @@ type iOnsMessageGetByKeyResponseBody interface {
 
 type OnsMessageGetByKeyResponseBody struct {
 	Data *OnsMessageGetByKeyResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// A common parameter. The ID of the request is unique and can be used to troubleshoot and locate issues.
 	//
 	// example:
 	//

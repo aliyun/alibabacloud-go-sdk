@@ -16,9 +16,9 @@ type iOnsTopicSubDetailResponseBody interface {
 }
 
 type OnsTopicSubDetailResponseBody struct {
-	// The data returned.
+	// The data object.
 	Data *OnsTopicSubDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// The request ID. Each request has a unique ID that can be used for troubleshooting and locating issues.
 	//
 	// example:
 	//
@@ -63,7 +63,7 @@ func (s *OnsTopicSubDetailResponseBody) Validate() error {
 
 type OnsTopicSubDetailResponseBodyData struct {
 	SubscriptionDataList *OnsTopicSubDetailResponseBodyDataSubscriptionDataList `json:"SubscriptionDataList,omitempty" xml:"SubscriptionDataList,omitempty" type:"Struct"`
-	// The topic name.
+	// The name of the topic.
 	//
 	// example:
 	//

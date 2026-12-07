@@ -16,7 +16,7 @@ type iOnsConsumerGetConnectionRequest interface {
 }
 
 type OnsConsumerGetConnectionRequest struct {
-	// The ID of the consumer group whose client connection status you want to query.
+	// The ID of the group.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type OnsConsumerGetConnectionRequest struct {
 	//
 	// GID_test_consumer_id
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The ID of the instance to which the consumer group belongs.
+	// The instance ID corresponding to the group ID.
 	//
 	// example:
 	//

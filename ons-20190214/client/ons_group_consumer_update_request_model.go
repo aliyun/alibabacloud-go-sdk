@@ -18,7 +18,7 @@ type iOnsGroupConsumerUpdateRequest interface {
 }
 
 type OnsGroupConsumerUpdateRequest struct {
-	// The ID of the consumer group for which you want to configure read permissions.
+	// The ID of the group to configure.
 	//
 	// This parameter is required.
 	//
@@ -26,17 +26,17 @@ type OnsGroupConsumerUpdateRequest struct {
 	//
 	// GID_test_groupId
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The ID of the instance to which the consumer group you want to configure belongs.
+	// The instance ID associated with the group ID to configure.
 	//
 	// example:
 	//
 	// MQ_INST_111111111111_DOxxxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Specifies whether to authorize the consumer group to read messages. Valid values:
+	// Specifies whether the consumer cluster associated with the group ID has the permission to read messages. Valid values:
 	//
-	// 	- **true**: The consumer group can read messages.
+	// - **true**: The consumer cluster associated with the specified group ID has the permission to read messages.
 	//
-	// 	- **false**: The consumer group cannot read messages.
+	// - **false**: The consumer cluster associated with the specified group ID does not have the permission to read messages.
 	//
 	// Default value: **true**.
 	//

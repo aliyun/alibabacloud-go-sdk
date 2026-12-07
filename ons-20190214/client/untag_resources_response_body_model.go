@@ -14,7 +14,7 @@ type iUntagResourcesResponseBody interface {
 }
 
 type UntagResourcesResponseBody struct {
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use the ID to troubleshoot issues.
+	// The ID of the request. This is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot and locate issues.
 	//
 	// example:
 	//

@@ -16,13 +16,13 @@ type iOpenOnsServiceResponseBody interface {
 }
 
 type OpenOnsServiceResponseBody struct {
-	// The ID of the order.
+	// The order ID.
 	//
 	// example:
 	//
 	// 2068689****0272
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// The common parameter. Each request has a unique ID, which is active for troubleshooting.
 	//
 	// example:
 	//

@@ -26,23 +26,23 @@ type OnsInstanceUpdateRequest struct {
 	//
 	// MQ_INST_188077086902****_BXSuW61e
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The new name of the instance. The name must meet the following rules:
+	// The updated name of the instance. The name must meet the following requirements:
 	//
-	// 	- The name of the instance must be unique in the region where the instance is deployed.
+	// - The instance name must be unique in the region where the instance is deployed.
 	//
-	// 	- The name must be 3 to 64 characters in length and can contain letters, digits, hyphens (-), underscores (_), and Chinese characters.
+	// - The name must be 3 to 64 characters in length and can contain Chinese characters, letters, digits, hyphens (-), and underscores (_).
 	//
-	// 	- If you do not configure this parameter, the instance name remains unchanged.
+	// - If you leave this parameter empty, the name is not updated.
 	//
 	// example:
 	//
-	// Updatedname
+	// 名字更新
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The updated description of the instance. If you do not configure this parameter, the instance description remains unchanged.
+	// The updated description of the instance. If you leave this parameter empty, the description is not updated.
 	//
 	// example:
 	//
-	// Updateddescription
+	// 备注更新
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 }
 

@@ -16,9 +16,9 @@ type iOnsConsumerGetConnectionResponseBody interface {
 }
 
 type OnsConsumerGetConnectionResponseBody struct {
-	// The data returned.
+	// The response data structure.
 	Data *OnsConsumerGetConnectionResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// The request ID. This is a common parameter. Each request has a unique ID that can be used to troubleshoot and locate issues.
 	//
 	// example:
 	//
@@ -63,7 +63,16 @@ func (s *OnsConsumerGetConnectionResponseBody) Validate() error {
 
 type OnsConsumerGetConnectionResponseBodyData struct {
 	ConnectionList *OnsConsumerGetConnectionResponseBodyDataConnectionList `json:"ConnectionList,omitempty" xml:"ConnectionList,omitempty" type:"Struct"`
-	MessageModel   *string                                                 `json:"MessageModel,omitempty" xml:"MessageModel,omitempty"`
+	// The consumption mode. Valid values:
+	//
+	// - CLUSTERING: clustered consumption.
+	//
+	// - BROADCASTING: broadcast consumption.
+	//
+	// example:
+	//
+	// CLUSTERING
+	MessageModel *string `json:"MessageModel,omitempty" xml:"MessageModel,omitempty"`
 }
 
 func (s OnsConsumerGetConnectionResponseBodyData) String() string {

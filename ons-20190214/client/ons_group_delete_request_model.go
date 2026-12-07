@@ -16,7 +16,7 @@ type iOnsGroupDeleteRequest interface {
 }
 
 type OnsGroupDeleteRequest struct {
-	// The ID of the consumer group that you want to delete.
+	// The ID of the consumer group to be deleted.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type OnsGroupDeleteRequest struct {
 	//
 	// GID_test_groupId
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The ID of the ApsaraMQ for RocketMQ instance to which the specified consumer group belongs.
+	// The ID of the instance to which the group to be deleted belongs.
 	//
 	// example:
 	//

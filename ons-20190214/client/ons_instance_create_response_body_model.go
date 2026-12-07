@@ -16,9 +16,9 @@ type iOnsInstanceCreateResponseBody interface {
 }
 
 type OnsInstanceCreateResponseBody struct {
-	// The result returned.
+	// The data returned.
 	Data *OnsInstanceCreateResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// The ID of the request. This ID is unique to each request. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
@@ -62,15 +62,15 @@ func (s *OnsInstanceCreateResponseBody) Validate() error {
 }
 
 type OnsInstanceCreateResponseBodyData struct {
-	// The ID of the instance that you created.
+	// The ID of the created instance.
 	//
 	// example:
 	//
 	// MQ_INST_188077086902****_BXSuW61e
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The edition of the instance that you created. Valid value:
+	// The type of the created instance. Valid value:
 	//
-	// 	- **1**: Standard Edition instances
+	// - **1**: standard instance
 	//
 	// example:
 	//

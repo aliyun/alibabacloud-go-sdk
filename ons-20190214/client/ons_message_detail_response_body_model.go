@@ -16,9 +16,9 @@ type iOnsMessageDetailResponseBody interface {
 }
 
 type OnsMessageDetailResponseBody struct {
-	// The data returned.
+	// The query result.
 	Data *OnsMessageDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// A common parameter. The ID of the request. Each request has a unique ID. Use this ID to troubleshoot issues.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *OnsMessageDetailResponseBody) Validate() error {
 }
 
 type OnsMessageDetailResponseBodyData struct {
-	// The string that is obtained after the message body is encrypted by using the Base 64 algorithm.
+	// The message body, which is a Base64-encoded string.
 	//
 	// example:
 	//
@@ -74,45 +74,45 @@ type OnsMessageDetailResponseBodyData struct {
 	//
 	// 907060870
 	BodyCRC *int32 `json:"BodyCRC,omitempty" xml:"BodyCRC,omitempty"`
-	// The information about the message body.
+	// The content of the message body.
 	//
 	// example:
 	//
 	// hello
 	BodyStr *string `json:"BodyStr,omitempty" xml:"BodyStr,omitempty"`
-	// The producer instance that generated the message.
+	// The client instance that generated the message.
 	//
 	// example:
 	//
-	// ``42.120.**.**``:64646
+	// `42.120.**.**`:64646
 	BornHost *string `json:"BornHost,omitempty" xml:"BornHost,omitempty"`
-	// The timestamp that indicates the point in time when the message was generated. Unit: milliseconds.
+	// The UNIX timestamp when the message was generated. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1570761026630
 	BornTimestamp *int64 `json:"BornTimestamp,omitempty" xml:"BornTimestamp,omitempty"`
-	// The ID of the ApsaraMQ for RocketMQ Instance.
+	// The ID of the ApsaraMQ for RocketMQ instance.
 	//
 	// example:
 	//
 	// MQ_INST_184681981******_BXig0x6A
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the message.
+	// The message ID.
 	//
 	// example:
 	//
 	// 1E0578FE110F18B4AAC235C05F2*****
 	MsgId *string `json:"MsgId,omitempty" xml:"MsgId,omitempty"`
-	// The attributes of the message.
+	// The list of message attributes.
 	PropertyList []*OnsMessageDetailResponseBodyDataPropertyList `json:"PropertyList,omitempty" xml:"PropertyList,omitempty" type:"Repeated"`
-	// The number of retries that ApsaraMQ for RocketMQ performed to send the message to consumers.
+	// The number of times the message consumption is retried.
 	//
 	// example:
 	//
 	// 0
 	ReconsumeTimes *int32 `json:"ReconsumeTimes,omitempty" xml:"ReconsumeTimes,omitempty"`
-	// The ApsaraMQ for RocketMQ broker that stores the message.
+	// The server instance where the message is stored.
 	//
 	// example:
 	//
@@ -124,7 +124,7 @@ type OnsMessageDetailResponseBodyData struct {
 	//
 	// 2
 	StoreSize *int32 `json:"StoreSize,omitempty" xml:"StoreSize,omitempty"`
-	// The timestamp that indicates the point in time when the ApsaraMQ for RocketMQ broker stored the message. Unit: milliseconds.
+	// The UNIX timestamp when the message was stored on the server-side. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -277,25 +277,25 @@ func (s *OnsMessageDetailResponseBodyData) Validate() error {
 }
 
 type OnsMessageDetailResponseBodyDataPropertyList struct {
-	// The name of the attribute. Valid values:
+	// The message attribute. Valid values:
 	//
-	// 	- **TRACE_ON**: indicates whether the trace of the message exists.
+	// - **TRACE_ON**: Indicates whether a message trace exists.
 	//
-	// 	- **MSG_REGION**: The region ID of the instance to which the topic belongs.
+	// - **MSG_REGION**: The region ID of the instance that contains the message topic.
 	//
-	// 	- **__MESSAGE_DECODED_TIME**: The time when the message was decoded.
+	// - **__MESSAGE_DECODED_TIME**: The time when the message was decoded.
 	//
-	// 	- **__BORNHOST**: The IP address of the producer client.
+	// - **__BORNHOST**: The IP address of the producer client.
 	//
-	// 	- **UNIQ_KEY**: The ID of the message.
+	// - **UNIQ_KEY**: The unique identifier of the message. This is the message ID.
 	//
-	// For information about the terms that are used in ApsaraMQ for RocketMQ, see [Terms](https://help.aliyun.com/document_detail/29533.html).
+	// For more information, see [Terms](https://help.aliyun.com/document_detail/29533.html).
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The value of the attribute.
+	// The value of the message attribute.
 	//
 	// example:
 	//

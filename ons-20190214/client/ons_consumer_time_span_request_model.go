@@ -18,7 +18,7 @@ type iOnsConsumerTimeSpanRequest interface {
 }
 
 type OnsConsumerTimeSpanRequest struct {
-	// The ID of the consumer group whose reset time range you want to query.
+	// The ID of the consumer group to query.
 	//
 	// This parameter is required.
 	//
@@ -26,13 +26,13 @@ type OnsConsumerTimeSpanRequest struct {
 	//
 	// GID_test_group_id
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The ID of the instance to which the consumer group belongs.
+	// The instance ID corresponding to the consumer group ID to query.
 	//
 	// example:
 	//
 	// MQ_INST_111111111111_DOxxxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The topic to which the consumer group subscribes.
+	// The topic subscribed to by the consumer group to query.
 	//
 	// This parameter is required.
 	//

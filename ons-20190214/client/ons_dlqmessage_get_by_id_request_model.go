@@ -18,7 +18,7 @@ type iOnsDLQMessageGetByIdRequest interface {
 }
 
 type OnsDLQMessageGetByIdRequest struct {
-	// The ID of the consumer group whose dead-letter message you want to query.
+	// The ID of the consumer group to be queried.
 	//
 	// This parameter is required.
 	//
@@ -26,13 +26,13 @@ type OnsDLQMessageGetByIdRequest struct {
 	//
 	// GID_test_group_id
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The ID of the instance to which the message you want to query belongs.
+	// The instance ID corresponding to the message to be queried.
 	//
 	// example:
 	//
 	// MQ_INST_111111111111_DOxxxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the dead-letter message that you want to query.
+	// The ID of the message to be queried.
 	//
 	// This parameter is required.
 	//

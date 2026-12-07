@@ -17,7 +17,7 @@ type iOnsDLQMessageResendByIdResponseBody interface {
 
 type OnsDLQMessageResendByIdResponseBody struct {
 	Data *OnsDLQMessageResendByIdResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// The common parameter. The ID of each request is unique and can be used for troubleshooting.
 	//
 	// example:
 	//

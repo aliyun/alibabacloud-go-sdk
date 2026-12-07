@@ -18,13 +18,13 @@ type iOnsMessageGetByKeyRequest interface {
 }
 
 type OnsMessageGetByKeyRequest struct {
-	// The ID of the instance to which the messages that you want to query belong.
+	// The ID of the instance to which the message belongs.
 	//
 	// example:
 	//
 	// MQ_INST_111111111111_DOxxxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The key of the messages that you want to query.
+	// The message key of the message to query.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type OnsMessageGetByKeyRequest struct {
 	//
 	// messageKey1
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The topic that contains the messages that you want to query.
+	// The topic of the message to query.
 	//
 	// This parameter is required.
 	//

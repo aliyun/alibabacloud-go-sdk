@@ -16,7 +16,7 @@ type iOnsTopicSubDetailRequest interface {
 }
 
 type OnsTopicSubDetailRequest struct {
-	// The ID of the instance that contains the topic you want to query.
+	// The ID of the instance to which the topic to query belongs.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type OnsTopicSubDetailRequest struct {
 	//
 	// MQ_INST_111111111111_DOxxxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The name of the topic that you want to query.
+	// The topic to query.
 	//
 	// This parameter is required.
 	//

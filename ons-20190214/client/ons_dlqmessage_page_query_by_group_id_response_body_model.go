@@ -16,9 +16,9 @@ type iOnsDLQMessagePageQueryByGroupIdResponseBody interface {
 }
 
 type OnsDLQMessagePageQueryByGroupIdResponseBody struct {
-	// The information about dead-letter messages that are queried.
+	// The query result.
 	MsgFoundDo *OnsDLQMessagePageQueryByGroupIdResponseBodyMsgFoundDo `json:"MsgFoundDo,omitempty" xml:"MsgFoundDo,omitempty" type:"Struct"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// The common parameter. The ID of each request is unique and can be used for troubleshooting and locating issues.
 	//
 	// example:
 	//
@@ -62,20 +62,20 @@ func (s *OnsDLQMessagePageQueryByGroupIdResponseBody) Validate() error {
 }
 
 type OnsDLQMessagePageQueryByGroupIdResponseBodyMsgFoundDo struct {
-	// The page number of the returned page.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int64 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The total number of returned pages.
+	// The maximum number of pages in the query result.
 	//
 	// example:
 	//
 	// 400
 	MaxPageCount *int64                                                             `json:"MaxPageCount,omitempty" xml:"MaxPageCount,omitempty"`
 	MsgFoundList *OnsDLQMessagePageQueryByGroupIdResponseBodyMsgFoundDoMsgFoundList `json:"MsgFoundList,omitempty" xml:"MsgFoundList,omitempty" type:"Struct"`
-	// The ID of the query task. The first time you call this operation to query the dead-letter messages that are sent to a specified consumer group within a specified time range, this parameter is returned. You can use the task ID to query the details of dead-letter messages on other returned pages.
+	// The ID of the query task returned when the query is created for the first time. This ID is used to retrieve subsequent messages.
 	//
 	// example:
 	//

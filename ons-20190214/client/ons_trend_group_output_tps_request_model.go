@@ -26,7 +26,7 @@ type iOnsTrendGroupOutputTpsRequest interface {
 }
 
 type OnsTrendGroupOutputTpsRequest struct {
-	// The timestamp that indicates the beginning of the time range to query. Unit: milliseconds.
+	// The beginning of the time range to query. This value is a UNIX timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type OnsTrendGroupOutputTpsRequest struct {
 	//
 	// 1570852800000
 	BeginTime *int64 `json:"BeginTime,omitempty" xml:"BeginTime,omitempty"`
-	// The timestamp that indicates the end of the time range to query. Unit: milliseconds.
+	// The end of the time range to query. This value is a UNIX timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type OnsTrendGroupOutputTpsRequest struct {
 	//
 	// 1570868400000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The ID of the consumer group that you want to query.
+	// The ID of the group to query.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type OnsTrendGroupOutputTpsRequest struct {
 	//
 	// GID_test
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The ID of the instance to which the consumer group you want to query belongs.
+	// The ID of the instance to which the group belongs.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type OnsTrendGroupOutputTpsRequest struct {
 	//
 	// 10
 	Period *int64 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The name of the topic that you want to query.
+	// The name of the topic to query.
 	//
 	// This parameter is required.
 	//
@@ -70,11 +70,11 @@ type OnsTrendGroupOutputTpsRequest struct {
 	//
 	// test
 	Topic *string `json:"Topic,omitempty" xml:"Topic,omitempty"`
-	// The type of information that you want to query. Valid values:
+	// The type of information to query. Valid values:
 	//
-	// 	- **0**: the number of messages that are consumed during each sampling period.
+	// - **0**: The statistical curve of the total number of consumed messages.
 	//
-	// 	- **1**: the TPS for message consumption during each sampling period.
+	// - **1**: The statistical curve of the TPS for message consumption.
 	//
 	// This parameter is required.
 	//

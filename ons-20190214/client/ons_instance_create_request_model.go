@@ -16,23 +16,23 @@ type iOnsInstanceCreateRequest interface {
 }
 
 type OnsInstanceCreateRequest struct {
-	// The name of the instance. The name must meet the following rules:
+	// The name of the instance. The name must meet the following requirements:
 	//
-	// 	- The name of the instance must be unique in the region where the instance is deployed.
+	// - The instance name must be unique in the region where the instance is deployed.
 	//
-	// 	- The name must be 3 to 64 characters in length and can contain letters, digits, hyphens (-), and underscores (_).
+	// - The name must be 3 to 64 characters in length and can contain Chinese characters, letters, digits, hyphens (-), and underscores (_).
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Test instance
+	// 测试实例
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
 	// The description of the instance.
 	//
 	// example:
 	//
-	// Description
+	// 备注说明
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 }
 

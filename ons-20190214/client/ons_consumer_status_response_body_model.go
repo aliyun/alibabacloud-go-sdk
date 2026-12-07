@@ -16,9 +16,9 @@ type iOnsConsumerStatusResponseBody interface {
 }
 
 type OnsConsumerStatusResponseBody struct {
-	// The data returned.
+	// The query results.
 	Data *OnsConsumerStatusResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// The common parameter. Each request ID is unique and active for troubleshooting and locating issues.
 	//
 	// example:
 	//
@@ -63,69 +63,69 @@ func (s *OnsConsumerStatusResponseBody) Validate() error {
 
 type OnsConsumerStatusResponseBodyData struct {
 	ConnectionSet *OnsConsumerStatusResponseBodyDataConnectionSet `json:"ConnectionSet,omitempty" xml:"ConnectionSet,omitempty" type:"Struct"`
-	// The consumption mode. Valid values:
+	// The consumption model. Valid values:
 	//
-	// 	- **CLUSTERING**: the clustering consumption mode
+	// -  **CLUSTERING**: Clustering consumption mode.
 	//
-	// 	- **BROADCASTING**: the broadcasting consumption mode
+	// - **BROADCASTING**: Broadcasting consumption mode.
 	//
-	// For more information about consumption modes, see [Clustering consumption and broadcasting consumption](https://help.aliyun.com/document_detail/43163.html).
+	// For more information about the two subscription modes, see [Clustering consumption and broadcasting consumption](https://help.aliyun.com/document_detail/43163.html).
 	//
 	// example:
 	//
 	// CLUSTERING
 	ConsumeModel *string `json:"ConsumeModel,omitempty" xml:"ConsumeModel,omitempty"`
-	// The TPS for message consumption.
+	// The total consumption TPS.
 	//
 	// example:
 	//
 	// 0
 	ConsumeTps                 *float32                                                     `json:"ConsumeTps,omitempty" xml:"ConsumeTps,omitempty"`
 	ConsumerConnectionInfoList *OnsConsumerStatusResponseBodyDataConsumerConnectionInfoList `json:"ConsumerConnectionInfoList,omitempty" xml:"ConsumerConnectionInfoList,omitempty" type:"Struct"`
-	// The maximum latency of message consumption in all topics to which the consumer group subscribes. Unit: milliseconds.
+	// The maximum consumption delay time among all topics subscribed by the specified group ID. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 100857
 	DelayTime         *int64                                              `json:"DelayTime,omitempty" xml:"DelayTime,omitempty"`
 	DetailInTopicList *OnsConsumerStatusResponseBodyDataDetailInTopicList `json:"DetailInTopicList,omitempty" xml:"DetailInTopicList,omitempty" type:"Struct"`
-	// The ID of the instance
+	// The instance ID.
 	//
 	// example:
 	//
 	// MQ_INST_111111111111_DOxxxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The most recent point in time when a message was consumed.
+	// The last consumption time.
 	//
-	// The value of this parameter is a UNIX timestamp in milliseconds.
+	// The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1566883844954
 	LastTimestamp *int64 `json:"LastTimestamp,omitempty" xml:"LastTimestamp,omitempty"`
-	// Indicates whether the consumer group is online.
+	// Indicates whether the client is online.
 	//
 	// example:
 	//
 	// true
 	Online *bool `json:"Online,omitempty" xml:"Online,omitempty"`
-	// Indicates whether load balancing is performed as expected. Valid values:
+	// Indicates whether client rebalancing is normal. Valid values:
 	//
-	// 	- **true**: Load balancing is performed as expected.
+	// - **true**: Normal.
 	//
-	// 	- **false**: Load balancing is not performed as expected.
+	// - **false**: Abnormal.
 	//
 	// example:
 	//
 	// true
 	RebalanceOK *bool `json:"RebalanceOK,omitempty" xml:"RebalanceOK,omitempty"`
-	// Indicates whether all consumers in the consumer group subscribe to the same topics and tags.
+	// Indicates whether the subscription relationships are consistent.
 	//
 	// example:
 	//
 	// true
 	SubscriptionSame *bool `json:"SubscriptionSame,omitempty" xml:"SubscriptionSame,omitempty"`
-	// The total number of accumulated messages.
+	// The total number of accumulated messages in the cluster.
 	//
 	// example:
 	//

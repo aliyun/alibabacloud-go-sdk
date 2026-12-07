@@ -16,13 +16,13 @@ type iOnsTopicDeleteRequest interface {
 }
 
 type OnsTopicDeleteRequest struct {
-	// The ID of the instance to which the topic you want to delete belongs.
+	// The ID of the instance that contains the topic to delete.
 	//
 	// example:
 	//
 	// MQ_INST_188077086902****_BXSuW61e
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The name of the topic that you want to delete.
+	// The topic to delete.
 	//
 	// This parameter is required.
 	//

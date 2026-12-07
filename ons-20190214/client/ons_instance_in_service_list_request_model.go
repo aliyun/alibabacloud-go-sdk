@@ -16,13 +16,13 @@ type iOnsInstanceInServiceListRequest interface {
 }
 
 type OnsInstanceInServiceListRequest struct {
-	// Specifies whether you want the resource information to be returned.
+	// Specifies whether to return resource statistics information, including the number of topics and the number of consumer groups in the instance.
 	//
 	// example:
 	//
 	// true
 	NeedResourceInfo *bool `json:"NeedResourceInfo,omitempty" xml:"NeedResourceInfo,omitempty"`
-	// The tags that you want to attach to the instance. You can attach up to 20 tags to the instance.
+	// The list of tags bound to the instances. The list can contain a maximum of 20 elements.
 	Tag []*OnsInstanceInServiceListRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -66,21 +66,21 @@ func (s *OnsInstanceInServiceListRequest) Validate() error {
 }
 
 type OnsInstanceInServiceListRequestTag struct {
-	// The tag key. This parameter is not required. If you configure this parameter, you must also configure **Value**.***	- If you configure Key and Value in a request, this operation queries only the instances that use the specified tags. If you do not configure these parameters in a request, this operation queries all instances that you can access.
+	// The tag key of the instance. **Key*	- and **Value*	- must be both specified or both left empty. If both are specified, instances are filtered based on the tag. If neither is specified, all instances are queried.
 	//
-	// 	- The value of this parameter cannot be an empty string.
+	// - If this value is specified, it cannot be an empty string.
 	//
-	// 	- The tag key can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. The tag key cannot contain `http://` or `https://`.
+	// - The value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// CartService
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. This parameter is not required. If you configure this parameter, you must also configure **Key**.***	- If you configure Key and Value in a request, this operation queries only the instances that use the specified tags. If you do not configure these parameters in a request, this operation queries all instances that you can access.
+	// The tag value of the resource. **Key*	- and **Value*	- must be both specified or both left empty. If both are specified, instances are filtered based on the tag. If neither is specified, all instances are queried.
 	//
-	// 	- The value of this parameter can be an empty string.
+	// - If this value is specified, it can be an empty string.
 	//
-	// 	- The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`. The tag value cannot start with `acs:` or `aliyun`.
+	// - The value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

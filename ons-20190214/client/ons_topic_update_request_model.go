@@ -18,19 +18,19 @@ type iOnsTopicUpdateRequest interface {
 }
 
 type OnsTopicUpdateRequest struct {
-	// The ID of the instance to which the topic belongs.
+	// The ID of the instance to which the topic that you want to configure belongs.
 	//
 	// example:
 	//
 	// MQ_INST_111111111111_DOxxxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The read/write mode that you want to configure for the topic. Valid values:
+	// The read and write mode of the topic. Valid values:
 	//
-	// 	- **6**: Both read and write operations are allowed.
+	// - **6**: Both read and write operations are supported.
 	//
-	// 	- **4**: Write operations are forbidden.
+	// - **4**: Write operations are prohibited.
 	//
-	// 	- **2**: Read operations are forbidden.
+	// - **2**: Read operations are prohibited.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type OnsTopicUpdateRequest struct {
 	//
 	// 6
 	Perm *int32 `json:"Perm,omitempty" xml:"Perm,omitempty"`
-	// The name of the topic that you want to manage.
+	// The name of the topic that you want to configure.
 	//
 	// This parameter is required.
 	//

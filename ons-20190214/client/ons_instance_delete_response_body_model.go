@@ -14,7 +14,7 @@ type iOnsInstanceDeleteResponseBody interface {
 }
 
 type OnsInstanceDeleteResponseBody struct {
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// The request ID. This ID is unique to each request. Use it to troubleshoot and locate issues.
 	//
 	// example:
 	//

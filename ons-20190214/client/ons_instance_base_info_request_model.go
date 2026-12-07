@@ -14,7 +14,7 @@ type iOnsInstanceBaseInfoRequest interface {
 }
 
 type OnsInstanceBaseInfoRequest struct {
-	// The ID of the instance that you want to query.
+	// The ID of the instance.
 	//
 	// This parameter is required.
 	//

@@ -16,9 +16,9 @@ type iOnsConsumerTimeSpanResponseBody interface {
 }
 
 type OnsConsumerTimeSpanResponseBody struct {
-	// The data returned.
+	// The query result.
 	Data *OnsConsumerTimeSpanResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// The request ID. This is a common parameter. The ID of each request is unique and can be used to troubleshoot and locate issues.
 	//
 	// example:
 	//
@@ -62,31 +62,31 @@ func (s *OnsConsumerTimeSpanResponseBody) Validate() error {
 }
 
 type OnsConsumerTimeSpanResponseBodyData struct {
-	// The most recent point in time when a message in the topic was consumed by the customer group.
+	// The latest time when the current consumer group consumed messages from the topic.
 	//
 	// example:
 	//
 	// 1570761026400
 	ConsumeTimeStamp *int64 `json:"ConsumeTimeStamp,omitempty" xml:"ConsumeTimeStamp,omitempty"`
-	// The ID of the instance to which the consumer group belongs.
+	// The instance ID corresponding to the consumer group ID to query.
 	//
 	// example:
 	//
 	// MQ_INST_111111111111_DOxxxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The point in time when the most recently stored message was published to the topic.
+	// The production time of the latest message currently stored in the topic.
 	//
 	// example:
 	//
 	// 1570761026804
 	MaxTimeStamp *int64 `json:"MaxTimeStamp,omitempty" xml:"MaxTimeStamp,omitempty"`
-	// The point in time when the earliest stored message was published to the topic.
+	// The production time of the earliest message currently stored in the topic.
 	//
 	// example:
 	//
 	// 1570701231122
 	MinTimeStamp *int64 `json:"MinTimeStamp,omitempty" xml:"MinTimeStamp,omitempty"`
-	// The name of the topic that you want to query.
+	// The topic to query.
 	//
 	// example:
 	//

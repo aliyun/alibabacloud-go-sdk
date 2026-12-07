@@ -22,7 +22,7 @@ type iOnsConsumerResetOffsetRequest interface {
 }
 
 type OnsConsumerResetOffsetRequest struct {
-	// The ID of the consumer group whose dead-letter message you want to query.
+	// The ID of the consumer group.
 	//
 	// This parameter is required.
 	//
@@ -30,19 +30,19 @@ type OnsConsumerResetOffsetRequest struct {
 	//
 	// GID_test_consumer_id
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The ID of the instance to which the consumer group belongs.
+	// The ID of the instance to which the group ID to be queried belongs.
 	//
 	// example:
 	//
 	// MQ_INST_111111111111_DOxxxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The timestamp to which you want to reset the consumer offset. This parameter takes effect only when the **Type*	- parameter is set to **1**. Unit: milliseconds.
+	// The timestamp to which the consumption offset is reset. This parameter takes effect only when **Type*	- is set to **1**. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1591153871000
 	ResetTimestamp *int64 `json:"ResetTimestamp,omitempty" xml:"ResetTimestamp,omitempty"`
-	// The name of the topic for which you want to reset the consumer offset.
+	// The topic for which the consumption offset is reset.
 	//
 	// This parameter is required.
 	//
@@ -50,15 +50,19 @@ type OnsConsumerResetOffsetRequest struct {
 	//
 	// test-mq-topic
 	Topic *string `json:"Topic,omitempty" xml:"Topic,omitempty"`
-	// The method that you want to use to clear accumulated messages. Valid values:
+	// The message clearing type. Valid values:
 	//
-	// 	- **0:*	- All accumulated messages are cleared. Messages that are not consumed are ignored. Consumers in the specified consumer group consume only messages that are published to the topic after the specified point in time.
+	// - **0**: clears all messages. When the consumer group consumes messages under this topic, it skips all currently accumulated (unconsumed) messages and starts consuming from the latest message sent after this point.
 	//
-	// If "reconsumeLater" is returned, the accumulated messages are not cleared because the system is retrying to resend the messages to consumers.
 	//
-	// 	- **1:*	- The messages that were published to the topic before the specified point in time are cleared. You must specify a point in time. Consumers in the specified consumer group consume only the messages that are published to the topic after the specified point in time.
 	//
-	// You can specify a point in time from the earliest point in time when a message was published to the topic to the most recent point in time when a message was published to the topic. Points in time that are not within the allowed time range are invalid.
+	//  This clearing method is invalid for messages for which the program returns "reconsumeLater", that is, messages that go through the retry process.
+	//
+	// - **1**: clears messages to a specified time. Specify a point in time. Only messages sent after this point in time are consumed.
+	//
+	//
+	//
+	//  The start and end times in the optional time range are respectively the production time of the earliest and latest messages stored in the topic. You cannot select a point in time beyond the optional time range.
 	//
 	// This parameter is required.
 	//

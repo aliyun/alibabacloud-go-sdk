@@ -16,9 +16,9 @@ type iOnsInstanceBaseInfoResponseBody interface {
 }
 
 type OnsInstanceBaseInfoResponseBody struct {
-	// The information about the instance.
+	// The instance information object.
 	InstanceBaseInfo *OnsInstanceBaseInfoResponseBodyInstanceBaseInfo `json:"InstanceBaseInfo,omitempty" xml:"InstanceBaseInfo,omitempty" type:"Struct"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// The common parameter. The ID of each request is unique and can be used for troubleshooting and locating issues.
 	//
 	// example:
 	//
@@ -62,25 +62,27 @@ func (s *OnsInstanceBaseInfoResponseBody) Validate() error {
 }
 
 type OnsInstanceBaseInfoResponseBodyInstanceBaseInfo struct {
-	// The time when the instance was created. The value of this parameter is a UNIX timestamp in milliseconds.
+	// The time when the instance was created.
+	//
+	// The value of this parameter is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1570701259403
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The endpoints used to access ApsaraMQ for RocketMQ over different protocols.
+	// The endpoints for different protocols.
 	Endpoints *OnsInstanceBaseInfoResponseBodyInstanceBaseInfoEndpoints `json:"Endpoints,omitempty" xml:"Endpoints,omitempty" type:"Struct"`
-	// Indicates whether the instance uses a namespace. Valid values:
+	// Specifies whether the instance has a namespace. Valid values:
 	//
-	// 	- **true**: The instance uses a separate namespace. The name of each resource must be unique in the instance. The names of resources in different instances can be the same.
+	// - **true**: The instance has an independent namespace. Resource names must be unique within the instance but can be duplicated across instances.
 	//
-	// 	- **false**: The instance does not use a separate namespace. The name of each resource must be globally unique within the instance and across all instances.
+	// - **false**: The instance does not have an independent namespace. Resource names must be globally unique within and across instances.
 	//
 	// example:
 	//
 	// true
 	IndependentNaming *bool `json:"IndependentNaming,omitempty" xml:"IndependentNaming,omitempty"`
-	// The ID of the instance
+	// The instance ID.
 	//
 	// example:
 	//
@@ -94,61 +96,73 @@ type OnsInstanceBaseInfoResponseBodyInstanceBaseInfo struct {
 	//
 	// test
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The status of the instance. Valid values:
+	// The instance status. Valid values:
 	//
-	// 	- **0**: The instance is being deployed. This value is valid only for Enterprise Platinum Edition instances.
+	// - **0**: The Enterprise Platinum Edition instance is in deployment.
 	//
-	// 	- **2**: The instance has overdue payments. This value is valid only for Standard Edition instances.
+	// - **2**: The standard instance has an overdue payment.
 	//
-	// 	- **5**: The instance is running. This value is valid for Standard Edition instances and Enterprise Platinum Edition instances.
+	// - **5**: The standard instance or Enterprise Platinum Edition instance is running.
 	//
-	// 	- **7**: The instance is being upgraded and is running. This value is valid only for Enterprise Platinum Edition instances.
+	// - **7**: The Enterprise Platinum Edition instance is being upgraded and is active.
 	//
 	// example:
 	//
 	// 5
 	InstanceStatus *int32 `json:"InstanceStatus,omitempty" xml:"InstanceStatus,omitempty"`
-	// The instance type. Valid values:
+	// The type of the instance. Valid values:
 	//
-	// 	- **1**: Standard Edition instances that use the pay-as-you-go billing method.
+	// - **1**: standard (pay-as-you-go) instance
 	//
-	// 	- **2**: Enterprise Platinum Edition instances that use the subscription billing method.
+	// - **2**: Enterprise Platinum Edition (subscription) instance
 	//
-	// For information about the editions and specifications of ApsaraMQ for RocketMQ instances, see [Instance editions](https://help.aliyun.com/document_detail/185261.html).
+	// For more information about the instance types and specifications of ApsaraMQ for RocketMQ, see [Instance specifications](https://help.aliyun.com/document_detail/185261.html).
 	//
 	// example:
 	//
 	// 2
 	InstanceType *int32 `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The maximum messaging transactions per second (TPS). Valid values: 5000, 10000, 20000, 50000, 100000, 200000, 300000, 500000, 800000, and 1000000.
+	// The maximum transactions per second (TPS) for sending and receiving messages. Valid values:
 	//
-	// You can view the details about messaging TPS on the buy page of ApsaraMQ for RocketMQ.
+	// 5000, 10000, 20000, 50000, 100000, 200000, 300000, 500000, 800000, and 1000000.
 	//
-	// > This parameter is available only to the ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.
+	// For more information, see the buy page.
+	//
+	// > This parameter applies only to ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.
 	//
 	// example:
 	//
 	// 10000
 	MaxTps *int64 `json:"MaxTps,omitempty" xml:"MaxTps,omitempty"`
-	// The time when the Enterprise Platinum Edition instance expires.
+	// The expiration time of the Enterprise Platinum Edition instance.
 	//
 	// example:
 	//
 	// 1603555200000
 	ReleaseTime *int64 `json:"ReleaseTime,omitempty" xml:"ReleaseTime,omitempty"`
-	// The description of the instance.
+	// The remarks.
 	//
 	// example:
 	//
 	// ons-cn-m7r1r5f****
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// Specifies whether the classic network is supported. Valid values:
+	//
+	// 0: Unknown
+	//
+	// 1: Supported
+	//
+	// 2: Not supported
+	//
 	// example:
 	//
 	// 2
 	SupportClassic *int32 `json:"SupportClassic,omitempty" xml:"SupportClassic,omitempty"`
-	// The maximum number of topics that can be created on the instance. Valid values: 25, 50, 100, 300, and 500.
+	// The maximum number of topics that can be created in the instance. Valid values:
 	//
-	// > This parameter is available only to the ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.
+	// 25, 50, 100, 300, and 500.
+	//
+	// > This parameter applies only to ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.
 	//
 	// example:
 	//
@@ -160,7 +174,7 @@ type OnsInstanceBaseInfoResponseBodyInstanceBaseInfo struct {
 	//
 	// ons-cn-m7r1r5f****
 	SpInstanceId *string `json:"spInstanceId,omitempty" xml:"spInstanceId,omitempty"`
-	// The commodity type of the instance.
+	// The sales type of the instance.
 	//
 	// example:
 	//
@@ -312,41 +326,41 @@ func (s *OnsInstanceBaseInfoResponseBodyInstanceBaseInfo) Validate() error {
 }
 
 type OnsInstanceBaseInfoResponseBodyInstanceBaseInfoEndpoints struct {
-	// The private HTTP endpoint of the instance.
+	// The internal endpoint for the HTTP protocol.
 	//
 	// example:
 	//
 	// http://138015630679****.mqrest.cn-chengdu-internal.aliyuncs.com
 	HttpInternalEndpoint *string `json:"HttpInternalEndpoint,omitempty" xml:"HttpInternalEndpoint,omitempty"`
-	// The public HTTP endpoint of the instance.
+	// The public endpoint for the HTTP protocol.
 	//
 	// example:
 	//
 	// http://138015630679****.mqrest.cn-chengdu.aliyuncs.com
 	HttpInternetEndpoint *string `json:"HttpInternetEndpoint,omitempty" xml:"HttpInternetEndpoint,omitempty"`
-	// The public HTTPS endpoint of the instance.
+	// The public endpoint for the HTTPS protocol.
 	//
 	// example:
 	//
 	// https://138015630679****.mqrest.cn-chengdu.aliyuncs.com
 	HttpInternetSecureEndpoint *string `json:"HttpInternetSecureEndpoint,omitempty" xml:"HttpInternetSecureEndpoint,omitempty"`
-	// The private TCP endpoint of the instance.
+	// The internal endpoint for the TCP protocol.
 	//
 	// example:
 	//
 	// http://MQ_INST_138015630679****_BAAy1Hac.cn-chengdu.mq-internal.aliyuncs.com:8080
 	TcpEndpoint *string `json:"TcpEndpoint,omitempty" xml:"TcpEndpoint,omitempty"`
-	// The public TCP endpoint of the instance.
+	// The public endpoint for the TCP protocol.
 	//
-	// 	- Only instances that are deployed in the China (Chengdu), China (Qingdao), or China (Shenzhen) region can be accessed by using public TCP endpoints.
+	// - Only instances in the China (Chengdu), China (Qingdao), or China (Shenzhen) region support public endpoints for the TCP protocol.
 	//
-	// 	- Before you use a public TCP endpoint, make sure that your client SDK meets the following requirements:
+	// - To use a public endpoint for the TCP protocol, you must upgrade the client SDK to the corresponding version:
 	//
-	//     	- TCP client SDK for Java: V2.0.0.Final or later For more information, see [Release notes for the SDK for Java](https://help.aliyun.com/document_detail/325569.html).
+	//      - TCP SDK for Java: version 2.0.0.Final or later. For more information, see [Release notes for TCP SDK for Java](https://help.aliyun.com/document_detail/325569.html).
 	//
-	//     	- TCP client SDK for C++: V3.0.0 or later For more information, see [Release notes for the SDK for C++](https://help.aliyun.com/document_detail/325570.html).
+	//      - TCP SDK for C++: version 3.0.0 or later. For more information, see [Release notes for TCP SDK for C++](https://help.aliyun.com/document_detail/325570.html).
 	//
-	// 	- You are charged for Internet traffic when you use a public TCP endpoint. For more information, see [Internet traffic fee](https://help.aliyun.com/document_detail/325571.html).
+	// - You are charged for Internet traffic when you use a public endpoint for the TCP protocol. For more information about billing, see [Internet traffic fees](https://help.aliyun.com/document_detail/325571.html).
 	//
 	// example:
 	//

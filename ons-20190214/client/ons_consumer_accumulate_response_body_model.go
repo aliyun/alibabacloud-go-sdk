@@ -16,9 +16,9 @@ type iOnsConsumerAccumulateResponseBody interface {
 }
 
 type OnsConsumerAccumulateResponseBody struct {
-	// The message accumulation information about topics to which the specified consumer subscribes.
+	// The message consumption backlog of the specified consumer.
 	Data *OnsConsumerAccumulateResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// The common parameter. Each request has a unique ID that can be used for troubleshooting and locating issues.
 	//
 	// example:
 	//
@@ -62,36 +62,40 @@ func (s *OnsConsumerAccumulateResponseBody) Validate() error {
 }
 
 type OnsConsumerAccumulateResponseBodyData struct {
-	// The transactions per second (TPS) for message consumption performed by consumers in the group.
+	// The total transactions per second (TPS) of messages received by the consumer instance group under the group ID.
 	//
 	// example:
 	//
 	// 10
 	ConsumeTps *float32 `json:"ConsumeTps,omitempty" xml:"ConsumeTps,omitempty"`
-	// The consumption latency.
+	// The maximum delay time for message consumption under the group ID. The value is the maximum delay time among all topics to which the group ID subscribes.
+	//
+	// Unit: milliseconds.
 	//
 	// example:
 	//
 	// 10000
 	DelayTime         *int64                                                  `json:"DelayTime,omitempty" xml:"DelayTime,omitempty"`
 	DetailInTopicList *OnsConsumerAccumulateResponseBodyDataDetailInTopicList `json:"DetailInTopicList,omitempty" xml:"DetailInTopicList,omitempty" type:"Struct"`
-	// The point in time when the latest message consumed by a consumer in the consumer group was produced.
+	// The production time of the most recently consumed message in the consumer instance group under the group ID.
+	//
+	// Unit: UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1566231000000
 	LastTimestamp *int64 `json:"LastTimestamp,omitempty" xml:"LastTimestamp,omitempty"`
-	// Indicates whether the consumer group is online. The consumer group is online if one of the consumers in the group is online. Valid values:
+	// Indicates whether a consumer instance is online under the group ID. If at least one consumer instance is online, the group ID is considered online. Valid values:
 	//
-	// 	- **true**: The consumer group is online.
+	// - **true**: The group ID is online.
 	//
-	// 	- **false**: The consumer group is offline.
+	// - **false**: The group ID is offline.
 	//
 	// example:
 	//
 	// true
 	Online *bool `json:"Online,omitempty" xml:"Online,omitempty"`
-	// The total number of accumulated messages in all topics to which the consumer group subscribes.
+	// The total number of backlogged messages for all topics to which the group ID subscribes.
 	//
 	// example:
 	//

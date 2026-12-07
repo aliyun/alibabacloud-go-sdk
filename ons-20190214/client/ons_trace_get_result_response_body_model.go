@@ -16,13 +16,13 @@ type iOnsTraceGetResultResponseBody interface {
 }
 
 type OnsTraceGetResultResponseBody struct {
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// The ID of the request. This is a common parameter. Each request has a unique ID that you can use to troubleshoot issues.
 	//
 	// example:
 	//
 	// 84EE24D2-851F-40D6-B99E-4D6AB909****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The details of the message trace.
+	// The details of the query task results.
 	TraceData *OnsTraceGetResultResponseBodyTraceData `json:"TraceData,omitempty" xml:"TraceData,omitempty" type:"Struct"`
 }
 
@@ -62,62 +62,62 @@ func (s *OnsTraceGetResultResponseBody) Validate() error {
 }
 
 type OnsTraceGetResultResponseBodyTraceData struct {
-	// The point in time when the task was created.
+	// The creation time of the query task.
 	//
 	// example:
 	//
 	// 1570966857000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The ID of the instance
+	// The instance ID.
 	//
 	// example:
 	//
 	// MQ_INST_111111111111_DOxxxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the message that is queried.
+	// The message ID that corresponds to the query task.
 	//
 	// example:
 	//
 	// 1E05791C117818B4AAC23B1BB0CE****
 	MsgId *string `json:"MsgId,omitempty" xml:"MsgId,omitempty"`
-	// The key of the message that is queried.
+	// The message key that corresponds to the query task.
 	//
 	// example:
 	//
 	// ORDERID_100
 	MsgKey *string `json:"MsgKey,omitempty" xml:"MsgKey,omitempty"`
-	// The ID of the task.
+	// The ID of the query task.
 	//
 	// example:
 	//
 	// 272967562652883649157096685****
 	QueryId *string `json:"QueryId,omitempty" xml:"QueryId,omitempty"`
-	// The status of the task. Valid values:
+	// The result of the query task. Valid values:
 	//
-	// 	- **finish**: The task is complete.
+	// - **finish**: The query is complete.
 	//
-	// 	- **working**: The task is in progress.
+	// - **working**: The query is in progress.
 	//
-	// 	- **removed**: The task is deleted.
+	// - **removed**: The task is deleted.
 	//
 	// example:
 	//
 	// finish
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The topic in which the message is stored.
+	// The topic of the query task.
 	//
 	// example:
 	//
 	// test
 	Topic     *string                                          `json:"Topic,omitempty" xml:"Topic,omitempty"`
 	TraceList *OnsTraceGetResultResponseBodyTraceDataTraceList `json:"TraceList,omitempty" xml:"TraceList,omitempty" type:"Struct"`
-	// The most recent point in time when the task was updated.
+	// The last update time of the query task.
 	//
 	// example:
 	//
 	// 1570966877000
 	UpdateTime *int64 `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The ID of the user who created the task.
+	// The ID of the user who initiated the query.
 	//
 	// example:
 	//

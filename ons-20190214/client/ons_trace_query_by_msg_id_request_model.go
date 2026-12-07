@@ -22,7 +22,7 @@ type iOnsTraceQueryByMsgIdRequest interface {
 }
 
 type OnsTraceQueryByMsgIdRequest struct {
-	// The beginning of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds.
+	// The start timestamp of the query time range. Unit: milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type OnsTraceQueryByMsgIdRequest struct {
 	//
 	// 1570852800000
 	BeginTime *int64 `json:"BeginTime,omitempty" xml:"BeginTime,omitempty"`
-	// The end of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds.
+	// The end timestamp of the query time range. Unit: milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -38,13 +38,13 @@ type OnsTraceQueryByMsgIdRequest struct {
 	//
 	// 1570968000000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The ID of the ApsaraMQ for RocketMQ instance that contains the specified topic.
+	// The ID of the instance to which the topic of the message belongs.
 	//
 	// example:
 	//
 	// MQ_INST_111111111111_DOxxxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the message that you want to query.
+	// The ID of the message to query. This is the message ID.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type OnsTraceQueryByMsgIdRequest struct {
 	//
 	// 1E05791C117818B4AAC23B1BB0CE****
 	MsgId *string `json:"MsgId,omitempty" xml:"MsgId,omitempty"`
-	// The topic that contains the message you want to query.
+	// The topic of the message to query.
 	//
 	// This parameter is required.
 	//

@@ -16,9 +16,9 @@ type iOnsTrendGroupOutputTpsResponseBody interface {
 }
 
 type OnsTrendGroupOutputTpsResponseBody struct {
-	// The data returned.
+	// The returned data.
 	Data *OnsTrendGroupOutputTpsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use the ID to troubleshoot issues.
+	// The ID of the request. This is a common parameter. Each request has a unique ID that you can use to troubleshoot issues.
 	//
 	// example:
 	//
@@ -67,15 +67,15 @@ type OnsTrendGroupOutputTpsResponseBodyData struct {
 	//
 	// example:
 	//
-	// MQ_INST_111111111111_DOxxxxxx%test@MQ_INST_111111111111_DOxxxxxx%GID_test trend chart of delivered messages
+	// TopicXXX@GID_XXXReceive Trend Chart
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The unit of the timestamp.
+	// The unit of the x-axis. The time is measured in ms.
 	//
 	// example:
 	//
-	// time
+	// ms
 	XUnit *string `json:"XUnit,omitempty" xml:"XUnit,omitempty"`
-	// The total number of messages.
+	// The unit of the y-axis. The value can be the number of consumed messages (msg) or the TPS for message consumption (msg/min).
 	//
 	// example:
 	//

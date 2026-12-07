@@ -16,9 +16,9 @@ type iOnsDLQMessageGetByIdResponseBody interface {
 }
 
 type OnsDLQMessageGetByIdResponseBody struct {
-	// The data returned.
+	// The query result.
 	Data *OnsDLQMessageGetByIdResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID.
+	// The common parameter. The request ID is unique for each request.
 	//
 	// example:
 	//
@@ -62,44 +62,44 @@ func (s *OnsDLQMessageGetByIdResponseBody) Validate() error {
 }
 
 type OnsDLQMessageGetByIdResponseBodyData struct {
-	// The cyclic redundancy check (CRC) value of the message body.
+	// The CRC checksum of the message body.
 	//
 	// example:
 	//
 	// 914112295
 	BodyCRC *int32 `json:"BodyCRC,omitempty" xml:"BodyCRC,omitempty"`
-	// The producer instance that generated the message.
+	// The producer instance that generates the message.
 	//
 	// example:
 	//
-	// ``42.120.**.**``:64646
+	// `42.120.**.**`:64646
 	BornHost *string `json:"BornHost,omitempty" xml:"BornHost,omitempty"`
-	// The timestamp that indicates the point in time when the message was generated. Unit: milliseconds.
+	// The timestamp when the message is generated. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1570761026630
 	BornTimestamp *int64 `json:"BornTimestamp,omitempty" xml:"BornTimestamp,omitempty"`
-	// The ID of the instance
+	// The instance ID.
 	//
 	// example:
 	//
 	// MQ_INST_111111111111_DOxxxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the dead-letter message.
+	// The message ID.
 	//
 	// example:
 	//
 	// 0BC16699165C03B925DB8A404E2D****
 	MsgId        *string                                           `json:"MsgId,omitempty" xml:"MsgId,omitempty"`
 	PropertyList *OnsDLQMessageGetByIdResponseBodyDataPropertyList `json:"PropertyList,omitempty" xml:"PropertyList,omitempty" type:"Struct"`
-	// The number of retries that were performed to send the message to consumers.
+	// The number of times the message is retried for consumption.
 	//
 	// example:
 	//
 	// 1
 	ReconsumeTimes *int32 `json:"ReconsumeTimes,omitempty" xml:"ReconsumeTimes,omitempty"`
-	// The ApsaraMQ for RocketMQ broker that stores the message.
+	// The server instance that stores the message.
 	//
 	// example:
 	//
@@ -111,13 +111,13 @@ type OnsDLQMessageGetByIdResponseBodyData struct {
 	//
 	// 407
 	StoreSize *int32 `json:"StoreSize,omitempty" xml:"StoreSize,omitempty"`
-	// The timestamp that indicates the point in time when the ApsaraMQ for RocketMQ broker stored the message. Unit: milliseconds.
+	// The timestamp when the message is stored on the server. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1570761026708
 	StoreTimestamp *int64 `json:"StoreTimestamp,omitempty" xml:"StoreTimestamp,omitempty"`
-	// The topic to which the message belongs.
+	// The topic of the message.
 	//
 	// example:
 	//

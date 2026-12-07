@@ -72,7 +72,7 @@ type OnsMessageGetByMsgIdResponseBodyData struct {
 	//
 	// example:
 	//
-	// ``42.120.**.**``:64646
+	// `42.120.**.**`:64646
 	BornHost *string `json:"BornHost,omitempty" xml:"BornHost,omitempty"`
 	// The timestamp that indicates when the message was produced.
 	//

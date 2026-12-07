@@ -16,9 +16,9 @@ type iOnsGroupSubDetailResponseBody interface {
 }
 
 type OnsGroupSubDetailResponseBody struct {
-	// The data returned.
+	// The returned Data object.
 	Data *OnsGroupSubDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// The common parameter. The ID of each request is unique and can be used to troubleshoot and locate issues.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *OnsGroupSubDetailResponseBody) Validate() error {
 }
 
 type OnsGroupSubDetailResponseBodyData struct {
-	// The ID of the consumer group that you want to query.
+	// The ID of the group to query.
 	//
 	// example:
 	//
@@ -70,17 +70,17 @@ type OnsGroupSubDetailResponseBodyData struct {
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
 	// The consumption mode. Valid values:
 	//
-	// 	- **CLUSTERING**: the clustering consumption mode
+	// - **CLUSTERING**: Cluster subscription.
 	//
-	// 	- **BROADCASTING**: the broadcasting consumption mode
+	// - **BROADCASTING**: Broadcast subscription.
 	//
-	// For more information about consumption modes, see [Clustering consumption and broadcasting consumption](https://help.aliyun.com/document_detail/43163.html).
+	// For more information about consumption modes, see [Cluster consumption and broadcast consumption](https://help.aliyun.com/document_detail/43163.html).
 	//
 	// example:
 	//
 	// CLUSTERING
 	MessageModel *string `json:"MessageModel,omitempty" xml:"MessageModel,omitempty"`
-	// Indicates whether consumers in the group are online.
+	// Indicates whether the consumer is online.
 	//
 	// example:
 	//

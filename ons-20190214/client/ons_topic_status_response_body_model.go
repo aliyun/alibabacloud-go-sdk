@@ -16,9 +16,9 @@ type iOnsTopicStatusResponseBody interface {
 }
 
 type OnsTopicStatusResponseBody struct {
-	// The data structure of the queried topic.
+	// The data structure that stores the queried topic information.
 	Data *OnsTopicStatusResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// The request ID. This is a common parameter. Each request ID is unique and can be used to troubleshoot and locate issues.
 	//
 	// example:
 	//
@@ -62,29 +62,29 @@ func (s *OnsTopicStatusResponseBody) Validate() error {
 }
 
 type OnsTopicStatusResponseBodyData struct {
-	// The point in time when the latest message is ready in the topic. If no message exists in the topic, the return value of this parameter is 0.
+	// The ready time of the latest message in the current topic. If no messages exist in the topic, the value of this parameter is 0.
 	//
 	// The value of this parameter is a UNIX timestamp in milliseconds.
 	//
-	// For information about the definition of ready messages and ready time, see [Terms](https://help.aliyun.com/document_detail/29533.html).
+	// For more information about ready messages and ready time, see [Glossary](https://help.aliyun.com/document_detail/29533.html).
 	//
 	// example:
 	//
 	// 1570864984364
 	LastTimeStamp *int64 `json:"LastTimeStamp,omitempty" xml:"LastTimeStamp,omitempty"`
-	// Indicates the operations that you can perform on the topic. Valid values:
+	// The permission code. Valid values:
 	//
-	// 	- **2**: You can publish messages to the topic.
+	// - **2**: Publishing is allowed.
 	//
-	// 	- **4**: You can subscribe to the topic.
+	// - **4**: Subscribing is allowed.
 	//
-	// 	- **6**: You can publish messages to and subscribe to the topic.
+	// - **6**: Publishing and subscribing are allowed.
 	//
 	// example:
 	//
 	// 6
 	Perm *int32 `json:"Perm,omitempty" xml:"Perm,omitempty"`
-	// The total number of messages in all partitions of the topic.
+	// The total number of messages in all partitions of the current topic.
 	//
 	// example:
 	//

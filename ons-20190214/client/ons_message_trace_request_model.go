@@ -18,13 +18,13 @@ type iOnsMessageTraceRequest interface {
 }
 
 type OnsMessageTraceRequest struct {
-	// The ID of the instance to which the message you want to query belongs.
+	// The ID of the instance to which the message belongs.
 	//
 	// example:
 	//
 	// MQ_INST_111111111111_DOxxxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the message that you want to query.
+	// The ID of the message whose trace you want to query. This is the message ID.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type OnsMessageTraceRequest struct {
 	//
 	// 1E05791C117818B4AAC23B1BB0CE****
 	MsgId *string `json:"MsgId,omitempty" xml:"MsgId,omitempty"`
-	// The topic to which the message belongs.
+	// The topic of the message.
 	//
 	// This parameter is required.
 	//

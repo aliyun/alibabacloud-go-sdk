@@ -11,13 +11,21 @@ type iOnsGroupListResponseBody interface {
 	GoString() string
 	SetData(v *OnsGroupListResponseBodyData) *OnsGroupListResponseBody
 	GetData() *OnsGroupListResponseBodyData
+	SetNextToken(v string) *OnsGroupListResponseBody
+	GetNextToken() *string
 	SetRequestId(v string) *OnsGroupListResponseBody
 	GetRequestId() *string
 }
 
 type OnsGroupListResponseBody struct {
 	Data *OnsGroupListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// The cursor for the next page. If this parameter is empty, no next page exists. The client uses this value as the NextToken for the next request.
+	//
+	// example:
+	//
+	// FFmyTO70tTpLG6I3FmYAXGKPd****
+	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The common parameter. The ID of each request is unique and active for troubleshooting and locating issues.
 	//
 	// example:
 	//
@@ -37,12 +45,21 @@ func (s *OnsGroupListResponseBody) GetData() *OnsGroupListResponseBodyData {
 	return s.Data
 }
 
+func (s *OnsGroupListResponseBody) GetNextToken() *string {
+	return s.NextToken
+}
+
 func (s *OnsGroupListResponseBody) GetRequestId() *string {
 	return s.RequestId
 }
 
 func (s *OnsGroupListResponseBody) SetData(v *OnsGroupListResponseBodyData) *OnsGroupListResponseBody {
 	s.Data = v
+	return s
+}
+
+func (s *OnsGroupListResponseBody) SetNextToken(v string) *OnsGroupListResponseBody {
+	s.NextToken = &v
 	return s
 }
 

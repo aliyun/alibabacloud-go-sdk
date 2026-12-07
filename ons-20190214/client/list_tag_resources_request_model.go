@@ -22,15 +22,15 @@ type iListTagResourcesRequest interface {
 }
 
 type ListTagResourcesRequest struct {
-	// The ID of the ApsaraMQ for RocketMQ instance to which the resource whose tags you want to query belongs.
+	// The instance ID of the resource to which the tags to be queried are bound.
 	//
-	// > This parameter is required when you query the tags of a topic or a group.
+	// > If you want to query the tags of a topic or a group, you must specify this parameter.
 	//
 	// example:
 	//
 	// MQ_INST_188077086902****_BXSuW61e
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The token that determines the start point of the next query.
+	// The token used to start the next query.
 	//
 	// example:
 	//
@@ -42,13 +42,13 @@ type ListTagResourcesRequest struct {
 	//
 	// TopicA
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
-	// The type of the resource whose tags you want to query. Valid values:
+	// The resource type. Valid values:
 	//
-	// 	- **INSTANCE**
+	// - **INSTANCE**
 	//
-	// 	- **TOPIC**
+	// - **TOPIC**
 	//
-	// 	- **GROUP**
+	// - **GROUP**
 	//
 	// This parameter is required.
 	//
@@ -56,7 +56,7 @@ type ListTagResourcesRequest struct {
 	//
 	// TOPIC
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The tags that you want to query. A maximum of 20 tags can be included in the list.
+	// The list of tags. The list can contain up to 20 elements.
 	Tag []*ListTagResourcesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -127,21 +127,21 @@ func (s *ListTagResourcesRequest) Validate() error {
 }
 
 type ListTagResourcesRequestTag struct {
-	// The key of the tag that you want to detach from the resource.
+	// The tag key of the resource.
 	//
-	// 	- If you include this parameter in a request, the value of this parameter cannot be an empty string.
+	// - If you specify this parameter, the value cannot be an empty string.
 	//
-	// 	- The tag value can be up to 128 characters in length and cannot start with `acs:` or `aliyun`. It cannot contain `http://` or `https://`.
+	// - The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// CartService
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of the tag that you want to query.
+	// The tag value of the resource.
 	//
-	// 	- The value of this parameter can be an empty string.
+	// - If you specify this parameter, the value can be an empty string.
 	//
-	// 	- The tag key must be 1 to 128 characters in length and cannot contain `http://` or `https://`. It cannot start with `acs:` or `aliyun`.
+	// - The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

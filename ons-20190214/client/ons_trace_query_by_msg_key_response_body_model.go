@@ -16,13 +16,13 @@ type iOnsTraceQueryByMsgKeyResponseBody interface {
 }
 
 type OnsTraceQueryByMsgKeyResponseBody struct {
-	// The ID of the query task. You can call the [OnsTraceGetResult](https://help.aliyun.com/document_detail/59832.html) operation to query the details of the message trace based on the task ID.
+	// The ID of the query task. You must call the [OnsTraceGetResult](https://help.aliyun.com/document_detail/59832.html) operation with this task ID to obtain the detailed results.
 	//
 	// example:
 	//
 	// 272967562652883649157096685****
 	QueryId *string `json:"QueryId,omitempty" xml:"QueryId,omitempty"`
-	// The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.
+	// The ID of the request. This is a common parameter. Each request has a unique ID that you can use to troubleshoot and locate issues.
 	//
 	// example:
 	//
