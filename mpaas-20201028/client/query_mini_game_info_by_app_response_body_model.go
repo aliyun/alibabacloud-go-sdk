@@ -108,21 +108,23 @@ func (s *QueryMiniGameInfoByAppResponseBody) Validate() error {
 }
 
 type QueryMiniGameInfoByAppResponseBodyContent struct {
-	GameEngine      *string                                                   `json:"GameEngine,omitempty" xml:"GameEngine,omitempty"`
-	GameMaker       *string                                                   `json:"GameMaker,omitempty" xml:"GameMaker,omitempty"`
-	GameTypeLevel1  *string                                                   `json:"GameTypeLevel1,omitempty" xml:"GameTypeLevel1,omitempty"`
-	GameTypeLevel2  *string                                                   `json:"GameTypeLevel2,omitempty" xml:"GameTypeLevel2,omitempty"`
-	GameTypeLevel3  *string                                                   `json:"GameTypeLevel3,omitempty" xml:"GameTypeLevel3,omitempty"`
-	GameVersionId   *string                                                   `json:"GameVersionId,omitempty" xml:"GameVersionId,omitempty"`
-	GmtModified     *int64                                                    `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	Icon            *string                                                   `json:"Icon,omitempty" xml:"Icon,omitempty"`
-	Introduction    *string                                                   `json:"Introduction,omitempty" xml:"Introduction,omitempty"`
-	MiniProgramCode *string                                                   `json:"MiniProgramCode,omitempty" xml:"MiniProgramCode,omitempty"`
-	MiniProgramId   *int64                                                    `json:"MiniProgramId,omitempty" xml:"MiniProgramId,omitempty"`
-	MiniProgramName *string                                                   `json:"MiniProgramName,omitempty" xml:"MiniProgramName,omitempty"`
-	Slogan          *string                                                   `json:"Slogan,omitempty" xml:"Slogan,omitempty"`
-	UserProfileData *QueryMiniGameInfoByAppResponseBodyContentUserProfileData `json:"UserProfileData,omitempty" xml:"UserProfileData,omitempty" type:"Struct"`
-	Version         *string                                                   `json:"Version,omitempty" xml:"Version,omitempty"`
+	GameEngine       *string                                                   `json:"GameEngine,omitempty" xml:"GameEngine,omitempty"`
+	GameMaker        *string                                                   `json:"GameMaker,omitempty" xml:"GameMaker,omitempty"`
+	GameTypeLevel1   *string                                                   `json:"GameTypeLevel1,omitempty" xml:"GameTypeLevel1,omitempty"`
+	GameTypeLevel2   *string                                                   `json:"GameTypeLevel2,omitempty" xml:"GameTypeLevel2,omitempty"`
+	GameTypeLevel3   *string                                                   `json:"GameTypeLevel3,omitempty" xml:"GameTypeLevel3,omitempty"`
+	GameVersionId    *string                                                   `json:"GameVersionId,omitempty" xml:"GameVersionId,omitempty"`
+	GmtModified      *int64                                                    `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
+	Icon             *string                                                   `json:"Icon,omitempty" xml:"Icon,omitempty"`
+	Introduction     *string                                                   `json:"Introduction,omitempty" xml:"Introduction,omitempty"`
+	MiniProgramCode  *string                                                   `json:"MiniProgramCode,omitempty" xml:"MiniProgramCode,omitempty"`
+	MiniProgramId    *int64                                                    `json:"MiniProgramId,omitempty" xml:"MiniProgramId,omitempty"`
+	MiniProgramName  *string                                                   `json:"MiniProgramName,omitempty" xml:"MiniProgramName,omitempty"`
+	MonetizationType *string                                                   `json:"MonetizationType,omitempty" xml:"MonetizationType,omitempty"`
+	Slogan           *string                                                   `json:"Slogan,omitempty" xml:"Slogan,omitempty"`
+	SubType          *string                                                   `json:"SubType,omitempty" xml:"SubType,omitempty"`
+	UserProfileData  *QueryMiniGameInfoByAppResponseBodyContentUserProfileData `json:"UserProfileData,omitempty" xml:"UserProfileData,omitempty" type:"Struct"`
+	Version          *string                                                   `json:"Version,omitempty" xml:"Version,omitempty"`
 }
 
 func (s QueryMiniGameInfoByAppResponseBodyContent) String() string {
@@ -181,8 +183,16 @@ func (s *QueryMiniGameInfoByAppResponseBodyContent) GetMiniProgramName() *string
 	return s.MiniProgramName
 }
 
+func (s *QueryMiniGameInfoByAppResponseBodyContent) GetMonetizationType() *string {
+	return s.MonetizationType
+}
+
 func (s *QueryMiniGameInfoByAppResponseBodyContent) GetSlogan() *string {
 	return s.Slogan
+}
+
+func (s *QueryMiniGameInfoByAppResponseBodyContent) GetSubType() *string {
+	return s.SubType
 }
 
 func (s *QueryMiniGameInfoByAppResponseBodyContent) GetUserProfileData() *QueryMiniGameInfoByAppResponseBodyContentUserProfileData {
@@ -253,8 +263,18 @@ func (s *QueryMiniGameInfoByAppResponseBodyContent) SetMiniProgramName(v string)
 	return s
 }
 
+func (s *QueryMiniGameInfoByAppResponseBodyContent) SetMonetizationType(v string) *QueryMiniGameInfoByAppResponseBodyContent {
+	s.MonetizationType = &v
+	return s
+}
+
 func (s *QueryMiniGameInfoByAppResponseBodyContent) SetSlogan(v string) *QueryMiniGameInfoByAppResponseBodyContent {
 	s.Slogan = &v
+	return s
+}
+
+func (s *QueryMiniGameInfoByAppResponseBodyContent) SetSubType(v string) *QueryMiniGameInfoByAppResponseBodyContent {
+	s.SubType = &v
 	return s
 }
 
