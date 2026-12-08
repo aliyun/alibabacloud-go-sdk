@@ -447,6 +447,102 @@ func (client *Client) GetInstanceAttributeWithContext(ctx context.Context, reque
 
 // Summary:
 //
+// Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+//
+// @param request - ListAuditRiskRulesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAuditRiskRulesResponse
+func (client *Client) ListAuditRiskRulesWithContext(ctx context.Context, request *ListAuditRiskRulesRequest, runtime *dara.RuntimeOptions) (_result *ListAuditRiskRulesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AlarmSource) {
+		query["AlarmSource"] = request.AlarmSource
+	}
+
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.HandleEndTime) {
+		query["HandleEndTime"] = request.HandleEndTime
+	}
+
+	if !dara.IsNil(request.HandleStartTime) {
+		query["HandleStartTime"] = request.HandleStartTime
+	}
+
+	if !dara.IsNil(request.HandleStatus) {
+		query["HandleStatus"] = request.HandleStatus
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProductCode) {
+		query["ProductCode"] = request.ProductCode
+	}
+
+	if !dara.IsNil(request.RuleCategoryId) {
+		query["RuleCategoryId"] = request.RuleCategoryId
+	}
+
+	if !dara.IsNil(request.RuleCategoryIds) {
+		query["RuleCategoryIds"] = request.RuleCategoryIds
+	}
+
+	if !dara.IsNil(request.RuleId) {
+		query["RuleId"] = request.RuleId
+	}
+
+	if !dara.IsNil(request.RuleName) {
+		query["RuleName"] = request.RuleName
+	}
+
+	if !dara.IsNil(request.WarnLevel) {
+		query["WarnLevel"] = request.WarnLevel
+	}
+
+	if !dara.IsNil(request.WarnLevelName) {
+		query["WarnLevelName"] = request.WarnLevelName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAuditRiskRules"),
+		Version:     dara.String("2026-01-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAuditRiskRulesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries data table columns and detection results.
 //
 // Description:
