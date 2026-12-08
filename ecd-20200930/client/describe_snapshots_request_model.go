@@ -72,7 +72,7 @@ type DescribeSnapshotsRequest struct {
 	//
 	// 2020-11-31T06:32:31Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The number of entries to return per page during paging in a paged query.
+	// The number of entries to return on each page during paging in a paged query.
 	//
 	// - Maximum value: 100.
 	//
@@ -82,7 +82,7 @@ type DescribeSnapshotsRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The query token. Set the value to the NextToken value returned from the previous API call.
+	// The query token. The value is the NextToken parameter value returned from the previous API call.
 	//
 	// example:
 	//
@@ -94,7 +94,7 @@ type DescribeSnapshotsRequest struct {
 	//
 	// Windows
 	OsType *string `json:"OsType,omitempty" xml:"OsType,omitempty"`
-	// The region ID. You can call the [DescribeRegions](~~DescribeRegions~~) operation to query the list of regions supported by Wuying Workspace.
+	// The region ID. You can call [DescribeRegions](~~DescribeRegions~~) to query the list of regions supported by Elastic Desktop Service.
 	//
 	// This parameter is required.
 	//
@@ -108,7 +108,7 @@ type DescribeSnapshotsRequest struct {
 	//
 	// s-2ze81owrnv9pity4****
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
-	// The display name of the snapshot. The name must be 2 to 127 characters in length. It must start with a letter or a Chinese character and can contain digits, underscores (_), or hyphens (-). To prevent name conflicts with automatic snapshots, the name cannot start with `auto`.
+	// The display name of the snapshot. The name must be 2 to 127 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter or a Chinese character. To prevent name conflicts with automatic snapshots, the name cannot start with `auto`.
 	//
 	// example:
 	//
@@ -120,9 +120,7 @@ type DescribeSnapshotsRequest struct {
 	//
 	// user
 	SnapshotType *string `json:"SnapshotType,omitempty" xml:"SnapshotType,omitempty"`
-	// The type of the cloud disk for which you want to create a snapshot.
-	//
-	// > The values are not case-sensitive.
+	// The type of the cloud disk for which you want to create a snapshot. The values are not case-sensitive.
 	//
 	// example:
 	//

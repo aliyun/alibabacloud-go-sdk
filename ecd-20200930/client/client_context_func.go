@@ -8548,7 +8548,7 @@ func (client *Client) DescribeCenterPolicyListWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the operation logs of end users, including events such as cloud computer startup, shutdown, and session disconnection.
+// Queries the operation logs of end users, including events such as starting and stopping cloud desktops, and disconnecting sessions.
 //
 // @param request - DescribeClientEventsRequest
 //
@@ -13720,7 +13720,7 @@ func (client *Client) DescribeSessionStatisticWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the snapshot list and details of a cloud desktop.
+// Queries a list of snapshots and snapshot details for a cloud desktop.
 //
 // @param request - DescribeSnapshotsRequest
 //
@@ -14296,7 +14296,7 @@ func (client *Client) DescribeUserConnectionRecordsWithContext(ctx context.Conte
 
 // Summary:
 //
-// Queries the Object Storage Service (OSS) paths associated with a specified user.
+// Queries the Object Storage Service (OSS) path associated with a specified user.
 //
 // @param request - DescribeUserOssPathRequest
 //

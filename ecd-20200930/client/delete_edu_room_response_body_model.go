@@ -14,7 +14,7 @@ type iDeleteEduRoomResponseBody interface {
 }
 
 type DeleteEduRoomResponseBody struct {
-	// The unique identifier of the API request.
+	// The unique identifier of the request.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type CreateUserOssPathResponseBody struct {
 	//
 	// oss://example-bucket
 	OssPath *string `json:"OssPath,omitempty" xml:"OssPath,omitempty"`
-	// The unique identifier of the request.
+	// The ID of the request.
 	//
 	// example:
 	//

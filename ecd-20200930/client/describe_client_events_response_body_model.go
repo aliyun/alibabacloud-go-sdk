@@ -22,7 +22,7 @@ type iDescribeClientEventsResponseBody interface {
 type DescribeClientEventsResponseBody struct {
 	// The user events.
 	Events []*DescribeClientEventsResponseBodyEvents `json:"Events,omitempty" xml:"Events,omitempty" type:"Repeated"`
-	// The pagination token for the next query. If NextToken is empty, no more results exist.
+	// The token used to start the next query. An empty NextToken indicates that no more results are available.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type DescribeClientEventsResponseBody struct {
 	//
 	// 28A40F12-F340-442B-A35F-46EF6A03227B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries.
+	// The total count.
 	//
 	// example:
 	//
@@ -100,24 +100,36 @@ func (s *DescribeClientEventsResponseBody) Validate() error {
 }
 
 type DescribeClientEventsResponseBodyEvents struct {
-	// The Alibaba Cloud account associated with the event.
+	// The information about the Alibaba Cloud account associated with the event.
 	//
 	// example:
 	//
 	// 112259558861****
 	AliUid *string `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The number of bytes received. Unit: bytes.
+	// The number of received bytes. Unit: bytes.
 	//
 	// example:
 	//
 	// 8665
 	BytesReceived *string `json:"BytesReceived,omitempty" xml:"BytesReceived,omitempty"`
-	// The number of bytes sent. Unit: bytes.
+	// The number of sent bytes. Unit: bytes.
 	//
 	// example:
 	//
 	// 2345
 	BytesSend *string `json:"BytesSend,omitempty" xml:"BytesSend,omitempty"`
+	// The Chinese name of the city to which the client IP address belongs.
+	//
+	// example:
+	//
+	// 北京市
+	City *string `json:"City,omitempty" xml:"City,omitempty"`
+	// The English name of the city to which the client IP address belongs.
+	//
+	// example:
+	//
+	// Beijing
+	CityEn *string `json:"CityEn,omitempty" xml:"CityEn,omitempty"`
 	// The client IP address.
 	//
 	// example:
@@ -142,37 +154,37 @@ type DescribeClientEventsResponseBodyEvents struct {
 	//
 	// User logon event
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The cloud computer pool ID.
+	// The ID of the cloud desktop group.
 	//
 	// example:
 	//
 	// dg-kadkdfaf****
 	DesktopGroupId *string `json:"DesktopGroupId,omitempty" xml:"DesktopGroupId,omitempty"`
-	// The cloud computer pool name.
+	// The name of the cloud desktop group.
 	//
 	// example:
 	//
 	// testName
 	DesktopGroupName *string `json:"DesktopGroupName,omitempty" xml:"DesktopGroupName,omitempty"`
-	// The cloud computer ID.
+	// The ID of the cloud desktop.
 	//
 	// example:
 	//
 	// ecd-8fupvkhg0aayu****
 	DesktopId *string `json:"DesktopId,omitempty" xml:"DesktopId,omitempty"`
-	// The IP address of the cloud computer.
+	// The IP address of the cloud desktop.
 	//
 	// example:
 	//
 	// 10.10.XX.XX
 	DesktopIp *string `json:"DesktopIp,omitempty" xml:"DesktopIp,omitempty"`
-	// The name of the cloud computer.
+	// The name of the cloud desktop.
 	//
 	// example:
 	//
-	// Finance cloud computer
+	// Finance Department Cloud Desktop
 	DesktopName *string `json:"DesktopName,omitempty" xml:"DesktopName,omitempty"`
-	// The directory ID to which the cloud computer belongs.
+	// The ID of the directory to which the cloud desktop belongs.
 	//
 	// example:
 	//
@@ -184,7 +196,7 @@ type DescribeClientEventsResponseBodyEvents struct {
 	//
 	// RAM
 	DirectoryType *string `json:"DirectoryType,omitempty" xml:"DirectoryType,omitempty"`
-	// The logon user information, which is a Resource Access Management (RAM) user ID or AD username.
+	// The logon user information, which is the Resource Access Management (RAM) user ID or the Active Directory (AD) username.
 	//
 	// example:
 	//
@@ -196,7 +208,7 @@ type DescribeClientEventsResponseBodyEvents struct {
 	//
 	// 5651188b-3070-d1cc-5311-75753d59****
 	EventId *string `json:"EventId,omitempty" xml:"EventId,omitempty"`
-	// The time when the event occurred. The time is in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+	// The time when the event occurred. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -208,7 +220,7 @@ type DescribeClientEventsResponseBodyEvents struct {
 	//
 	// DESKTOP_DISCONNECT
 	EventType *string `json:"EventType,omitempty" xml:"EventType,omitempty"`
-	// The ID of the office network to which the cloud computer belongs.
+	// The ID of the office network to which the cloud desktop belongs.
 	//
 	// example:
 	//
@@ -218,7 +230,7 @@ type DescribeClientEventsResponseBodyEvents struct {
 	//
 	// example:
 	//
-	// R&D office network
+	// R&D Department Office Network
 	OfficeSiteName *string `json:"OfficeSiteName,omitempty" xml:"OfficeSiteName,omitempty"`
 	// The account system type of the office network.
 	//
@@ -232,9 +244,9 @@ type DescribeClientEventsResponseBodyEvents struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The status of the event action. This field typically appears in `DESKTOP_DISCONNECT` and `GET_CONNECTION_TICKET` events. Valid values:
+	// The status of the event action. This field is generally included in `DESKTOP_DISCONNECT` and `GET_CONNECTION_TICKET` events. Valid values:
 	//
-	// - 200: success.
+	// - 200: Success.
 	//
 	// - A failure message, such as FailedToGetConnectionTicket.
 	//
@@ -264,6 +276,14 @@ func (s *DescribeClientEventsResponseBodyEvents) GetBytesReceived() *string {
 
 func (s *DescribeClientEventsResponseBodyEvents) GetBytesSend() *string {
 	return s.BytesSend
+}
+
+func (s *DescribeClientEventsResponseBodyEvents) GetCity() *string {
+	return s.City
+}
+
+func (s *DescribeClientEventsResponseBodyEvents) GetCityEn() *string {
+	return s.CityEn
 }
 
 func (s *DescribeClientEventsResponseBodyEvents) GetClientIp() *string {
@@ -362,6 +382,16 @@ func (s *DescribeClientEventsResponseBodyEvents) SetBytesReceived(v string) *Des
 
 func (s *DescribeClientEventsResponseBodyEvents) SetBytesSend(v string) *DescribeClientEventsResponseBodyEvents {
 	s.BytesSend = &v
+	return s
+}
+
+func (s *DescribeClientEventsResponseBodyEvents) SetCity(v string) *DescribeClientEventsResponseBodyEvents {
+	s.City = &v
+	return s
+}
+
+func (s *DescribeClientEventsResponseBodyEvents) SetCityEn(v string) *DescribeClientEventsResponseBodyEvents {
+	s.CityEn = &v
 	return s
 }
 
@@ -480,7 +510,7 @@ func (s *DescribeClientEventsResponseBodyEvents) Validate() error {
 }
 
 type DescribeClientEventsResponseBodyEventsTerminalInfo struct {
-	// The terminal device model.
+	// The terminal device type.
 	//
 	// example:
 	//

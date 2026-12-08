@@ -24,13 +24,13 @@ type DescribeSnapshotsResponseBody struct {
 	//
 	// AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 51592A88-0F2C-55E6-AD2C-2AD9C10D****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The collection of snapshot information.
+	// The snapshot list.
 	Snapshots []*DescribeSnapshotsResponseBodySnapshots `json:"Snapshots,omitempty" xml:"Snapshots,omitempty" type:"Repeated"`
 }
 
@@ -97,7 +97,7 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	//
 	// Administrator
 	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
-	// The time when the snapshot was deleted. The time is displayed in UTC and follows the ISO 8601 standard in the `yyyy-mm-ddthh:mm:ssz` format.
+	// The time when the snapshot was created. The time is displayed in UTC and follows the ISO 8601 standard in the `yyyy-mm-ddthh:mm:ssz` format.
 	//
 	// [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
 	//
@@ -105,7 +105,7 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	//
 	// 2020-12-20T14:52:28Z
 	DeletionTime *string `json:"DeletionTime,omitempty" xml:"DeletionTime,omitempty"`
-	// The description of the snapshot.
+	// The snapshot description.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	//
 	// test
 	DesktopName *string `json:"DesktopName,omitempty" xml:"DesktopName,omitempty"`
-	// The status of the cloud desktop.
+	// The cloud desktop status.
 	//
 	// example:
 	//
@@ -147,14 +147,19 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	//
 	// default
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	JvsId   *string `json:"JvsId,omitempty" xml:"JvsId,omitempty"`
+	// The ID of the cloud desktop.
+	//
+	// example:
+	//
+	// jvs-8kunwolqj6bwc****
+	JvsId *string `json:"JvsId,omitempty" xml:"JvsId,omitempty"`
 	// The operating system type.
 	//
 	// example:
 	//
 	// Windows
 	OsType *string `json:"OsType,omitempty" xml:"OsType,omitempty"`
-	// The progress of the snapshot creation. Unit: %.
+	// The snapshot creation progress. Unit: %.
 	//
 	// example:
 	//
@@ -166,21 +171,21 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	//
 	// ASP
 	ProtocolType *string `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty"`
-	// The remaining time required to complete the snapshot creation. Unit: seconds.
+	// The remaining time required to create the snapshot. Unit: seconds.
 	//
-	// > If `Status` is `PROGRESSING`, a `RemainTime` value of `-1` indicates that the remaining time is being calculated.
+	// > If `Status` is `PROGRESSING`, a value of `-1` for `RemainTime` indicates that the remaining time is being calculated.
 	//
 	// example:
 	//
 	// 30
 	RemainTime *int32 `json:"RemainTime,omitempty" xml:"RemainTime,omitempty"`
-	// The ID of the restore point.
+	// The restore point ID.
 	//
 	// example:
 	//
 	// rp-btgmaa20wkcju****
 	RestorePointId *string `json:"RestorePointId,omitempty" xml:"RestorePointId,omitempty"`
-	// The name of the restore point.
+	// The restore point name.
 	//
 	// example:
 	//
@@ -192,13 +197,13 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	//
 	// s-2zeipxmnhej803x7****
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
-	// The name of the snapshot.
+	// The snapshot name.
 	//
 	// example:
 	//
 	// testSnapshotName
 	SnapshotName *string `json:"SnapshotName,omitempty" xml:"SnapshotName,omitempty"`
-	// The creation type of the snapshot.
+	// The snapshot creation type.
 	//
 	// example:
 	//
@@ -210,19 +215,19 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	//
 	// 150
 	SourceDiskSize *string `json:"SourceDiskSize,omitempty" xml:"SourceDiskSize,omitempty"`
-	// The type of the source cloud disk.
+	// The source cloud disk type.
 	//
 	// example:
 	//
 	// SYSTEM
 	SourceDiskType *string `json:"SourceDiskType,omitempty" xml:"SourceDiskType,omitempty"`
-	// The status of the snapshot.
+	// The snapshot status.
 	//
 	// example:
 	//
 	// ACCOMPLISHED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Specifies whether cloud disk encryption is enabled.
+	// Indicates whether cloud disk encryption is enabled.
 	//
 	// example:
 	//

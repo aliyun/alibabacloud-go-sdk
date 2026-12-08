@@ -16,7 +16,7 @@ type iGetSamlIdpMetadataRequest interface {
 }
 
 type GetSamlIdpMetadataRequest struct {
-	// The ID of the office network for which to query the SAML IdP metadata.
+	// The ID of the office network for which you want to query the SAML IdP metadata.
 	//
 	// example:
 	//
