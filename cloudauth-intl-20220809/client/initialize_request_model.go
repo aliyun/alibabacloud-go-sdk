@@ -246,7 +246,7 @@ type InitializeRequest struct {
 	//
 	// - N: Not required. This is the default value.
 	//
-	// - Y: A video of the user\\"s face scanning process (a 1 to 2-second video file) is captured during the authentication process and returned through the query API.
+	// - Y: A video of the user\"s face scanning process (a 1 to 2-second video file) is captured during the authentication process and returned through the query API.
 	//
 	// > Because video files are large, the system discards video files when the network is unstable to prioritize the transmission of images required for authentication.
 	//
@@ -398,7 +398,7 @@ type InitializeRequest struct {
 	//
 	// example:
 	//
-	// {\\"bioMetaInfo\\":\\"4.1.0:2916352,0\\",\\"deviceType\\":\\"web\\",\\"ua\\":\\"Mozilla/5.0 (Macintosh
+	// {\"bioMetaInfo\":\"4.1.0:2916352,0\",\"deviceType\":\"web\",\"ua\":\"Mozilla/5.0 (Macintosh
 	MetaInfo *string `json:"MetaInfo,omitempty" xml:"MetaInfo,omitempty"`
 	// The Indonesian phone number. The format must be verified, starting with +62 followed by 9 to 11 digits. This field takes effect only when Authorize is set to T.
 	//

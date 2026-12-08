@@ -52,7 +52,7 @@ type DownloadVerifyRecordIntlRequest struct {
 	//
 	// example:
 	//
-	// {\\"productCode\\":\\"FACE_LIVENESS\\",\\"startDs\\":\\"20251121\\",\\"endDs\\":\\"20251128\\",\\"language\\":\\"en\\"}
+	// {\"productCode\":\"FACE_LIVENESS\",\"startDs\":\"20251121\",\"endDs\":\"20251128\",\"language\":\"en\"}
 	Param *string `json:"Param,omitempty" xml:"Param,omitempty"`
 	// The product code.
 	//

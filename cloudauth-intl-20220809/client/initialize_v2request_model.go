@@ -246,7 +246,7 @@ type InitializeV2Request struct {
 	//
 	// - N: No. This is the default value.
 	//
-	// - Y: Yes. During the authentication process, a video of the user\\"s face scanning process (a 1- to 2-second video file) is collected and returned through the query operation.
+	// - Y: Yes. During the authentication process, a video of the user\"s face scanning process (a 1- to 2-second video file) is collected and returned through the query operation.
 	//
 	// > Because video files are large, the system discards the video file when the network is unstable to prioritize the transmission of images required for authentication.
 	//
@@ -398,7 +398,7 @@ type InitializeV2Request struct {
 	//
 	// example:
 	//
-	// {\\"bioMetaInfo\\":\\"4.1.0:2916352,0\\",\\"deviceType\\":\\"web\\",\\"ua\\":\\"Mozilla/5.0\\"}
+	// {\"bioMetaInfo\":\"4.1.0:2916352,0\",\"deviceType\":\"web\",\"ua\":\"Mozilla/5.0\"}
 	MetaInfo *string `json:"MetaInfo,omitempty" xml:"MetaInfo,omitempty"`
 	// The Indonesian phone number. The format must be verified. It must start with +62 followed by 9 to 11 digits. This field takes effect only when Authorize is set to T.
 	//
