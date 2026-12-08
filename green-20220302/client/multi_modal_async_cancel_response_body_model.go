@@ -24,7 +24,7 @@ type MultiModalAsyncCancelResponseBody struct {
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response message for the request.
+	// The response message for the current request.
 	//
 	// example:
 	//

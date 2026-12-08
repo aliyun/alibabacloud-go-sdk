@@ -1579,7 +1579,7 @@ func (client *Client) VoiceModerationCancelWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Retrieves the detection results of the enhanced audio moderation.
+// Retrieves the detection results of the enhanced audio moderation service.
 //
 // @param request - VoiceModerationResultRequest
 //

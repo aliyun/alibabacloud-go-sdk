@@ -16,7 +16,7 @@ type iMultiModalAsyncCancelRequest interface {
 }
 
 type MultiModalAsyncCancelRequest struct {
-	// The moderation service type. Valid values:
+	// The type of the moderation service. Valid values:
 	//
 	// audio_stream_security_check
 	//
@@ -24,7 +24,7 @@ type MultiModalAsyncCancelRequest struct {
 	//
 	// audio_stream_security_check
 	Service *string `json:"Service,omitempty" xml:"Service,omitempty"`
-	// The parameter set required for the moderation service, in JSON string format.
+	// The set of parameters required by the moderation service, in JSON string format.
 	//
 	// taskId: required. The task ID.
 	//

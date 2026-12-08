@@ -2341,7 +2341,7 @@ func (client *Client) VoiceModerationCancel(request *VoiceModerationCancelReques
 
 // Summary:
 //
-// Retrieves the detection results of the enhanced audio moderation.
+// Retrieves the detection results of the enhanced audio moderation service.
 //
 // @param request - VoiceModerationResultRequest
 //
@@ -2389,7 +2389,7 @@ func (client *Client) VoiceModerationResultWithOptions(request *VoiceModerationR
 
 // Summary:
 //
-// Retrieves the detection results of the enhanced audio moderation.
+// Retrieves the detection results of the enhanced audio moderation service.
 //
 // @param request - VoiceModerationResultRequest
 //
