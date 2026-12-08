@@ -14,7 +14,7 @@ type iCancelC2paBucketSignTaskRequest interface {
 }
 
 type CancelC2paBucketSignTaskRequest struct {
-	// The parent task ID of the bucket returned by CreateC2paBucketSignTask.
+	// The parent bucket task ID returned by CreateC2paBucketSignTask.
 	//
 	// This parameter is required.
 	//

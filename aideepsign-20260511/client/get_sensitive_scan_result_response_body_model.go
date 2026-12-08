@@ -26,19 +26,19 @@ type iGetSensitiveScanResultResponseBody interface {
 }
 
 type GetSensitiveScanResultResponseBody struct {
-	// The business error code. The value "OK" is returned when the request succeeds.
+	// The business error code. If the request is successful, "OK" is returned.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The HTTP status code. The value 200 is returned when the request succeeds.
+	// The HTTP status code. If the request is successful, 200 is returned.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The additional information. The value "success" is returned when the request succeeds.
+	// The additional information. If the request is successful, "success" is returned.
 	//
 	// example:
 	//
@@ -50,21 +50,15 @@ type GetSensitiveScanResultResponseBody struct {
 	//
 	// A1B2C3D4-E5F6-7890-ABCD-EF1234567890
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The scan result. This parameter is returned only when the status is completed.
+	// The scan results. This parameter is returned only when the task status is `completed`.
 	Result *GetSensitiveScanResultResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
-	// The task status. Valid values:
-	//
-	// - running: The task is running.
-	//
-	// - completed: The task is completed.
-	//
-	// - terminated: The task is terminated or failed.
+	// The task status. Valid values: `running` (running), `completed` (completed), and `terminated` (terminated or failed).
 	//
 	// example:
 	//
 	// completed
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -149,7 +143,7 @@ func (s *GetSensitiveScanResultResponseBody) Validate() error {
 }
 
 type GetSensitiveScanResultResponseBodyResult struct {
-	// The name of the scanned object.
+	// The scan object name.
 	OssObjectDetail *GetSensitiveScanResultResponseBodyResultOssObjectDetail `json:"OssObjectDetail,omitempty" xml:"OssObjectDetail,omitempty" type:"Struct"`
 }
 
@@ -180,31 +174,31 @@ func (s *GetSensitiveScanResultResponseBodyResult) Validate() error {
 }
 
 type GetSensitiveScanResultResponseBodyResultOssObjectDetail struct {
-	// The name of the bucket to which the object belongs.
+	// **The name of the bucket to which the object belongs.**
 	//
 	// example:
 	//
 	// aideepsign-bucket
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The sensitive data category name.
+	// **The sensitive data category name.**
 	//
 	// example:
 	//
-	// 个人信息
+	// Personal information
 	CategoryName *string `json:"CategoryName,omitempty" xml:"CategoryName,omitempty"`
-	// The name of the scanned object.
+	// **The name of the scanned object.**
 	//
 	// example:
 	//
 	// abc12345.jpg
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The overall risk level name.
+	// **The overall risk level name.**
 	//
 	// example:
 	//
 	// S2
 	RiskLevelName *string `json:"RiskLevelName,omitempty" xml:"RiskLevelName,omitempty"`
-	// The list of sensitive data rules that are hit.
+	// The list of matched sensitive data rules.
 	RuleList []*GetSensitiveScanResultResponseBodyResultOssObjectDetailRuleList `json:"RuleList,omitempty" xml:"RuleList,omitempty" type:"Repeated"`
 }
 
@@ -279,7 +273,7 @@ type GetSensitiveScanResultResponseBodyResultOssObjectDetailRuleList struct {
 	//
 	// example:
 	//
-	// 个人信息
+	// Personal information
 	CategoryName *string `json:"CategoryName,omitempty" xml:"CategoryName,omitempty"`
 	// The number of hits.
 	//
@@ -297,7 +291,7 @@ type GetSensitiveScanResultResponseBodyResultOssObjectDetailRuleList struct {
 	//
 	// example:
 	//
-	// 身份证号
+	// ID card number
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
 }
 

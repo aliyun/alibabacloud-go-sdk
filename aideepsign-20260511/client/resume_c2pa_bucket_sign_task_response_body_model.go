@@ -38,7 +38,7 @@ type ResumeC2paBucketSignTaskResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The response message.
+	// The returned message.
 	//
 	// example:
 	//
@@ -50,19 +50,19 @@ type ResumeC2paBucketSignTaskResponseBody struct {
 	//
 	// 01A03DCE-4091-1A91-9810-692C3D783877
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The task status after resumption. The value PROCESSING is returned.
+	// The task status after resumption. The value is PROCESSING.
 	//
 	// example:
 	//
 	// PROCESSING
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The Bucket batch signing task ID.
+	// The ID of the batch signing task for the bucket.
 	//
 	// example:
 	//

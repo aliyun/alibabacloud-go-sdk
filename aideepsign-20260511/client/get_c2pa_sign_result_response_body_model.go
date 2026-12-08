@@ -21,6 +21,8 @@ type iGetC2paSignResultResponseBody interface {
 	GetHttpStatusCode() *int32
 	SetMessage(v string) *GetC2paSignResultResponseBody
 	GetMessage() *string
+	SetObjectKey(v string) *GetC2paSignResultResponseBody
+	GetObjectKey() *string
 	SetReportFileUrl(v string) *GetC2paSignResultResponseBody
 	GetReportFileUrl() *string
 	SetReportObjectKey(v string) *GetC2paSignResultResponseBody
@@ -44,49 +46,55 @@ type iGetC2paSignResultResponseBody interface {
 }
 
 type GetC2paSignResultResponseBody struct {
-	// The business error code for the API call. OK is returned when the call succeeds.
+	// The business error code of the API call. `OK` is returned when the call succeeds.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The error code for task failure. This parameter is returned only when Status is FAILED.
+	// The error code for a failed task. This parameter is returned only when `Status` is `FAILED`.
 	//
 	// example:
 	//
 	// C2PA_FORMAT_UNSUPPORTED
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message for task failure. This parameter is returned only when Status is FAILED.
+	// The error message for a failed task. This parameter is returned only when `Status` is `FAILED`.
 	//
 	// example:
 	//
 	// only valid JPEG and PNG source files are supported
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The number of objects that failed to be signed, were skipped, or were terminated in the Bucket task. This parameter is returned only when the Bucket task is in the SUCCEEDED or CANCELED state.
+	// The number of objects that failed to be signed, were skipped, or were terminated in a bucket task. This parameter is returned only when the bucket task is in the `SUCCEEDED` or `CANCELED` state.
 	//
 	// example:
 	//
 	// 2
 	FailedCount *int64 `json:"FailedCount,omitempty" xml:"FailedCount,omitempty"`
-	// The HTTP status code. 200 is returned when the API call succeeds.
+	// The HTTP status code. `200` is returned when the API call succeeds.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The additional information. success is returned when the API call succeeds.
+	// The additional information. `success` is returned when the API call succeeds.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The temporary download URL returned when a Bucket task enters the CANCELED state and the JSON report is successfully generated. The report covers only the objects discovered before termination.
+	// The destination object key returned when the signing result is written to the user\"s bucket. This parameter is returned only when a single-file task succeeds.
+	//
+	// example:
+	//
+	// ai-deepsign-signed/example_signed.png
+	ObjectKey *string `json:"ObjectKey,omitempty" xml:"ObjectKey,omitempty"`
+	// The temporary download URL returned when a bucket task enters the `CANCELED` state and the JSON report is successfully generated. The report covers only the objects discovered before the task was terminated.
 	//
 	// example:
 	//
 	// https://example-bucket.oss-cn-hangzhou.aliyuncs.com/c2pa_report.json?Expires=1788000000&Signature=***
 	ReportFileUrl *string `json:"ReportFileUrl,omitempty" xml:"ReportFileUrl,omitempty"`
-	// The object key of the final standard JSON report for the Bucket task. This parameter is returned only when the Bucket task succeeds.
+	// The object key of the final standard JSON report for a bucket task. This parameter is returned only when the bucket task succeeds.
 	//
 	// example:
 	//
@@ -98,25 +106,25 @@ type GetC2paSignResultResponseBody struct {
 	//
 	// A1B2C3D4-E5F6-7890-ABCD-EF1234567890
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The temporary download URL of the signature file. This parameter is returned only when Status is SUCCEEDED.
+	// The temporary download URL of the signature file. This parameter is returned only when `Status` is `SUCCEEDED`.
 	//
 	// example:
 	//
 	// https://example.oss-cn-hangzhou.aliyuncs.com/...
 	SignedFileUrl *string `json:"SignedFileUrl,omitempty" xml:"SignedFileUrl,omitempty"`
-	// The task status. Valid values: PROCESSING, SUCCEEDED, and FAILED.
+	// The task status. Valid values: `PROCESSING`, `SUCCEEDED`, and `FAILED`.
 	//
 	// example:
 	//
 	// SUCCEEDED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The number of successfully signed objects in the Bucket task. This parameter is returned only when the Bucket task is in the SUCCEEDED or CANCELED state.
+	// The number of successfully signed objects in a bucket task. This parameter is returned only when the bucket task is in the `SUCCEEDED` or `CANCELED` state.
 	//
 	// example:
 	//
 	// 1
 	SucceededCount *int64 `json:"SucceededCount,omitempty" xml:"SucceededCount,omitempty"`
-	// Indicates whether the query call is successful. This value may still be true even if the task itself fails.
+	// Indicates whether the query call was successful. This value may still be `true` even if the task itself failed.
 	//
 	// example:
 	//
@@ -128,13 +136,13 @@ type GetC2paSignResultResponseBody struct {
 	//
 	// 7093c29e-f472-4e1e-91c6-a43df7c7382e
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The task type. Valid values: FILE and BUCKET.
+	// The task type. Valid values: `FILE` and `BUCKET`.
 	//
 	// example:
 	//
 	// BUCKET
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// The total number of objects scanned by the Bucket task. This parameter is returned only when the Bucket task is in the SUCCEEDED or CANCELED state.
+	// The total number of objects scanned in a bucket task. This parameter is returned only when the bucket task is in the `SUCCEEDED` or `CANCELED` state.
 	//
 	// example:
 	//
@@ -172,6 +180,10 @@ func (s *GetC2paSignResultResponseBody) GetHttpStatusCode() *int32 {
 
 func (s *GetC2paSignResultResponseBody) GetMessage() *string {
 	return s.Message
+}
+
+func (s *GetC2paSignResultResponseBody) GetObjectKey() *string {
+	return s.ObjectKey
 }
 
 func (s *GetC2paSignResultResponseBody) GetReportFileUrl() *string {
@@ -241,6 +253,11 @@ func (s *GetC2paSignResultResponseBody) SetHttpStatusCode(v int32) *GetC2paSignR
 
 func (s *GetC2paSignResultResponseBody) SetMessage(v string) *GetC2paSignResultResponseBody {
 	s.Message = &v
+	return s
+}
+
+func (s *GetC2paSignResultResponseBody) SetObjectKey(v string) *GetC2paSignResultResponseBody {
+	s.ObjectKey = &v
 	return s
 }
 

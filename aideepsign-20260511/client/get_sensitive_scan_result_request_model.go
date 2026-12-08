@@ -14,7 +14,7 @@ type iGetSensitiveScanResultRequest interface {
 }
 
 type GetSensitiveScanResultRequest struct {
-	// The task ID returned by `CreateSensitiveScanTask`.
+	// The task ID, which is returned by `CreateSensitiveScanTask`.
 	//
 	// This parameter is required.
 	//

@@ -47,43 +47,43 @@ type CreateVideoTaskRequest struct {
 	//
 	// f47ac10b-58cc-4372-a567-0e02b2c3d479
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The video duration in seconds. Valid values: an integer in the range of [2, 30], -1 (intelligent duration), and 0 (the server uses the default value of 5 seconds).
+	// The video duration in seconds. Valid values: an integer from 2 to 30, -1 for intelligent duration, and 0. If you set this parameter to 0, the server uses the default value of 5 seconds.
 	//
 	// example:
 	//
 	// 2
 	Duration *int32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The model name. Valid values: wan3.0-video (default) and wan3.0-video-prime (high-speed version).
+	// The name of the model. Valid values: wan3.0-video (default) and wan3.0-video-prime (high-speed version).
 	//
 	// example:
 	//
 	// wan3.0-video
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
-	// The video description prompt. Either this parameter or Media is required. For pure text-to-video generation, only Prompt is required.
+	// The prompt for the video description. Either this parameter or Media is required. For text-to-video generation, only Prompt is required.
 	//
 	// example:
 	//
 	// A meeting room full of cats
 	Prompt *string `json:"Prompt,omitempty" xml:"Prompt,omitempty"`
-	// Specifies whether to enable intelligent rewriting (prompt_extend). Default value: true.
+	// Specifies whether to enable intelligent prompt rewriting. Default value: true.
 	//
 	// example:
 	//
 	// true
 	PromptExtend *bool `json:"PromptExtend,omitempty" xml:"PromptExtend,omitempty"`
-	// The aspect ratio. Valid values: adaptive (default), 16:9, 4:3, 1:1, 3:4, and 9:16.
+	// The aspect ratio. Valid values: adaptive, 16:9, 4:3, 1:1, 3:4, and 9:16. Default value: adaptive.
 	//
 	// example:
 	//
 	// adaptive
 	Ratio *string `json:"Ratio,omitempty" xml:"Ratio,omitempty"`
-	// The resolution. Valid values: 1080P (default), 720P, and 480P.
+	// The video resolution. Valid values: 1080P, 720P, and 480P. Default value: 1080P.
 	//
 	// example:
 	//
 	// 1080P
 	Resolution *string `json:"Resolution,omitempty" xml:"Resolution,omitempty"`
-	// The random seed. Valid values: -1 (random), an integer in the range of [0, 2147483647], and 0 (the server uses a random seed by default).
+	// The random seed. Valid values: -1 for a random seed, or an integer from 0 to 2147483647. If you set this parameter to 0, the server uses a random seed by default.
 	//
 	// example:
 	//
@@ -218,13 +218,13 @@ func (s *CreateVideoTaskRequest) Validate() error {
 }
 
 type CreateVideoTaskRequestMedia struct {
-	// The media type for the first item. Valid values: first_frame, last_frame, reference_image, reference_video, reference_audio, file, and link.
+	// The type of the 1st media asset. Valid values: first_frame, last_frame, reference_image, reference_video, reference_audio, file, and link.
 	//
 	// example:
 	//
 	// JPEG
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The media URL for the first item. You can specify a public HTTP or HTTPS URL, a temporary oss:// URL, or inline data in the format of data:{mime};base64,....
+	// The URL of the 1st media asset. You can specify a public HTTP or HTTPS URL, a temporary oss:// URL, or inline data in the data:{mime};base64,... format.
 	//
 	// example:
 	//

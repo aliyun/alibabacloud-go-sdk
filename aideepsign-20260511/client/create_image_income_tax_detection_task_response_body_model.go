@@ -24,19 +24,19 @@ type iCreateImageIncomeTaxDetectionTaskResponseBody interface {
 }
 
 type CreateImageIncomeTaxDetectionTaskResponseBody struct {
-	// The business error code. The value `OK` is returned if the request was successful.
+	// The business error code. `OK` is returned when the request is successful.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The HTTP status code. The value `200` is returned if the request was successful.
+	// The HTTP status code. `200` is returned when the request is successful.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The additional information. The value `success` is returned if the request was successful.
+	// The additional information. `success` is returned when the request is successful.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type CreateImageIncomeTaxDetectionTaskResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The income tax screenshot detection task ID. Use this ID to query the result by calling GetImageIncomeTaxDetectionTaskResult.
+	// The ID of the individual income tax screenshot detection task. This ID is used to query the task result by calling the GetImageIncomeTaxDetectionTaskResult operation.
 	//
 	// example:
 	//

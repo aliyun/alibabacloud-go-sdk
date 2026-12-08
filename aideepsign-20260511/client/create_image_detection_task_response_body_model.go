@@ -24,19 +24,19 @@ type iCreateImageDetectionTaskResponseBody interface {
 }
 
 type CreateImageDetectionTaskResponseBody struct {
-	// The business error code. `OK` is returned if the request was successful.
+	// The business error code. If the request is successful, OK is returned.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The HTTP status code. `200` is returned if the request was successful.
+	// The HTTP status code. If the request is successful, 200 is returned.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *string `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The additional information. `success` is returned if the request was successful.
+	// The additional information. If the request is successful, success is returned.
 	//
 	// example:
 	//
@@ -48,9 +48,9 @@ type CreateImageDetectionTaskResponseBody struct {
 	//
 	// A1B2C3D4-E5F6-7890-ABCD-EF1234567890
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The task ID, which is used to call `GetImageDetectionTaskResult` to query results.
+	// The task ID, which is used to call GetImageDetectionTaskResult to query the results.
 	//
 	// example:
 	//

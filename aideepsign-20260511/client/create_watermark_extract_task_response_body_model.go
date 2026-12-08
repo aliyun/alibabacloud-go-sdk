@@ -24,19 +24,19 @@ type iCreateWatermarkExtractTaskResponseBody interface {
 }
 
 type CreateWatermarkExtractTaskResponseBody struct {
-	// The business error code. OK is returned if the request is successful.
+	// The business error code. If the request is successful, OK is returned.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The HTTP status code. `200` is returned if the request is successful.
+	// The **HTTP status code**. If the request is successful, `200` is returned.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *string `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The additional information. "success" is returned if the request is successful.
+	// The additional information. If the request is successful, "success" is returned.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type CreateWatermarkExtractTaskResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The dark watermark extraction task ID, which is used to call GetWatermarkExtractTaskResult to query the result.
+	// The ID of the invisible watermark extraction task. You can use this ID to call GetWatermarkExtractTaskResult to query the result.
 	//
 	// example:
 	//

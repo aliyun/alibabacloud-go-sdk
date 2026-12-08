@@ -14,7 +14,7 @@ type iPauseC2paBucketSignTaskRequest interface {
 }
 
 type PauseC2paBucketSignTaskRequest struct {
-	// The bucket parent task ID returned by CreateC2paBucketSignTask.
+	// The parent bucket task ID returned by CreateC2paBucketSignTask.
 	//
 	// This parameter is required.
 	//

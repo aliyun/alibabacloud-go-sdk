@@ -32,7 +32,9 @@ type iGetWatermarkExtractTaskResultResponseBody interface {
 }
 
 type GetWatermarkExtractTaskResultResponseBody struct {
-	// The average extraction confidence, ranging from 0 to 1. This parameter is returned only when Status is succeeded.
+	// Deprecated
+	//
+	// The average extraction confidence level. Valid values: 0 to 1. This parameter is returned only when Status is succeeded.
 	//
 	// example:
 	//
@@ -50,13 +52,13 @@ type GetWatermarkExtractTaskResultResponseBody struct {
 	//
 	// true
 	Detected *bool `json:"Detected,omitempty" xml:"Detected,omitempty"`
-	// The HTTP status code. 200 is returned if the request is successful.
+	// The HTTP status code. A value of 200 is returned if the request is successful.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The failure reason when the task fails. This parameter is returned only when Status is failed.
+	// The cause of the task failure. This parameter is returned only when Status is failed.
 	//
 	// example:
 	//
@@ -70,11 +72,11 @@ type GetWatermarkExtractTaskResultResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The task status. Valid values:
 	//
-	// - running: In progress.
+	// - running: The task is running.
 	//
-	// - succeeded: Completed.
+	// - succeeded: The task is completed.
 	//
-	// - failed: Failed.
+	// - failed: The task failed.
 	//
 	// example:
 	//
@@ -86,13 +88,13 @@ type GetWatermarkExtractTaskResultResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The dark watermark extraction task ID.
+	// The ID of the invisible watermark extraction task.
 	//
 	// example:
 	//
 	// f47ac10b-58cc-4372-a567-0e02b2c3d479
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The extracted watermark content. This parameter is returned only when `Status` is `succeeded` and `Detected=true`.
+	// The extracted watermark content. This parameter is returned only when Status is succeeded and Detected is true.
 	//
 	// example:
 	//

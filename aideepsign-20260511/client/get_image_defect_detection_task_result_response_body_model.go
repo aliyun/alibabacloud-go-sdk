@@ -34,31 +34,31 @@ type iGetImageDefectDetectionTaskResultResponseBody interface {
 }
 
 type GetImageDefectDetectionTaskResultResponseBody struct {
-	// **The image abnormality reason.*	- This field is returned only when `Status` is `succeeded`.
+	// **The image abnormality reason.*	- This parameter is returned only when `Status` is `succeeded`.
 	//
 	// example:
 	//
-	// The main subject of the image is blurry
+	// Blurry main subject
 	AbnormalityReason *string `json:"AbnormalityReason,omitempty" xml:"AbnormalityReason,omitempty"`
-	// **The image abnormality score.*	- The value ranges from 0 to 1. A higher value indicates a more severe image abnormality. This field is returned only when `Status` is `succeeded`.
+	// **The image abnormality score.*	- Valid values: 0 to 1. A higher value indicates a more severe image abnormality. This parameter is returned only when `Status` is `succeeded`.
 	//
 	// example:
 	//
 	// 0.9667
 	AbnormalityScore *float32 `json:"AbnormalityScore,omitempty" xml:"AbnormalityScore,omitempty"`
-	// **The business error code.*	- The value "OK" is returned for successful requests.
+	// **Business error code.*	- "OK" is returned if the request is successful.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// **The HTTP status code.*	- The value 200 is returned for successful requests.
+	// **HTTP status code.*	- The value 200 is returned if the request is successful.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The failure reason. This field is returned only when `Status` is `failed`.
+	// The failure reason when the task fails. This parameter is returned only when `Status` is `failed`.
 	//
 	// example:
 	//
@@ -70,13 +70,13 @@ type GetImageDefectDetectionTaskResultResponseBody struct {
 	//
 	// A1B2C3D4-E5F6-7890-ABCD-EF1234567890
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The raw downstream detection result (JSON string). The `AbnormalityScore` and `AbnormalityReason` fields are parsed from this raw result. The raw result is retained for debugging and passing through newly added upstream fields.
+	// The original downstream detection result as a JSON string. `AbnormalityScore` and `AbnormalityReason` are parsed from this original result. The original result is retained for troubleshooting and to pass through new fields added by the upstream service.
 	//
 	// example:
 	//
-	// {"image_abnormality_score": 0.75, "image_abnormality_reason": "The main subject of the image is blurry"}
+	// {"image_abnormality_score": 0.75, "image_abnormality_reason": "Blurry main subject"}
 	Result *string `json:"Result,omitempty" xml:"Result,omitempty"`
-	// The risk code. **This field is deprecated and has no meaning.*	- Determine whether an abnormality exists based on the AbnormalityScore, AbnormalityReason, and Result fields.
+	// The risk code. **[Deprecated]*	- This field is deprecated and meaningless. To determine whether an abnormality exists, check fields such as AbnormalityScore, AbnormalityReason, and Result.
 	//
 	// example:
 	//
@@ -94,7 +94,7 @@ type GetImageDefectDetectionTaskResultResponseBody struct {
 	//
 	// succeeded
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

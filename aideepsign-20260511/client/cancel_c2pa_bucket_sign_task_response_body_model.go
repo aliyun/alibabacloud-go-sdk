@@ -38,7 +38,7 @@ type CancelC2paBucketSignTaskResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The response message.
+	// The returned message.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type CancelC2paBucketSignTaskResponseBody struct {
 	//
 	// 01A03DCE-4091-1A91-9810-692C3D783877
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The stop processing status. CANCELING indicates that the stop process is being finalized. Repeated requests may return the completed CANCELED status.
+	// The cancellation status. A value of CANCELING indicates that the task is being canceled. Repeated requests may return the completed CANCELED status.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type CancelC2paBucketSignTaskResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The ID of the bucket batch signing task.
+	// The ID of the batch bucket signing task.
 	//
 	// example:
 	//

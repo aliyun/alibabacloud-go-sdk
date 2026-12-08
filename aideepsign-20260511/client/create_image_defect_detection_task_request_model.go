@@ -16,13 +16,13 @@ type iCreateImageDefectDetectionTaskRequest interface {
 }
 
 type CreateImageDefectDetectionTaskRequest struct {
-	// The idempotency token.
+	// The idempotency parameter.
 	//
 	// example:
 	//
 	// A1B2C3D4-E5F6-7890-ABCD-EF1234567890
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The URL of the image to be detected. Only HTTP/HTTPS protocols are supported.
+	// The URL of the image to be detected. Only HTTP and HTTPS protocols are supported.
 	//
 	// example:
 	//

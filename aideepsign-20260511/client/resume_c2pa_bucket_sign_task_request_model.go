@@ -14,7 +14,7 @@ type iResumeC2paBucketSignTaskRequest interface {
 }
 
 type ResumeC2paBucketSignTaskRequest struct {
-	// The Bucket parent task ID returned by CreateC2paBucketSignTask.
+	// The parent task ID for the bucket returned by CreateC2paBucketSignTask.
 	//
 	// This parameter is required.
 	//

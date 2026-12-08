@@ -1,3 +1,23 @@
+2026-12-08 Version: v2.1.0
+- Support API CreateWatermarkSignTask.
+- Support API EmbedMultiChannelTextWatermark.
+- Support API EmbedStreamingTextWatermark.
+- Support API EmbedTextWatermark.
+- Support API ExtractTextWatermark.
+- Support API GetWatermarkSignTaskResult.
+- Update API CreateC2paBucketSignTask: add request parameters CustomAssertions.
+- Update API CreateC2paSignTask: add request parameters AllowOverwrite.
+- Update API CreateC2paSignTask: add request parameters BucketName.
+- Update API CreateC2paSignTask: add request parameters BucketRegionId.
+- Update API CreateC2paSignTask: add request parameters CawgCredentialId.
+- Update API CreateC2paSignTask: add request parameters CustomAssertions.
+- Update API CreateC2paSignTask: add request parameters ObjectKey.
+- Update API CreateC2paSignTask: add request parameters TargetBucketName.
+- Update API CreateC2paSignTask: add request parameters TargetBucketRegion.
+- Update API CreateC2paSignTask: add request parameters TargetObjectKey.
+- Update API GetC2paSignResult: add response parameters Body.ObjectKey.
+
+
 2026-11-03 Version: v2.0.1
 - Update API CreateVideoTask: add request parameters Media.10.Type.
 - Update API CreateVideoTask: add request parameters Media.10.Url.

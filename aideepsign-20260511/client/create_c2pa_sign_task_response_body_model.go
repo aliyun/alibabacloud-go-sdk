@@ -24,7 +24,7 @@ type iCreateC2paSignTaskResponseBody interface {
 }
 
 type CreateC2paSignTaskResponseBody struct {
-	// The business error code. If the request is successful, OK is returned.
+	// The business error code. If the request is successful, `OK` is returned.
 	//
 	// example:
 	//
@@ -36,13 +36,13 @@ type CreateC2paSignTaskResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The additional information. If the request is successful, success is returned.
+	// The additional information. If the request is successful, `success` is returned.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID returned when you invoke this OpenAPI operation.
+	// The request ID of the current OpenAPI invoke.
 	//
 	// example:
 	//

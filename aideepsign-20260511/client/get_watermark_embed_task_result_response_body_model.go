@@ -28,19 +28,19 @@ type iGetWatermarkEmbedTaskResultResponseBody interface {
 }
 
 type GetWatermarkEmbedTaskResultResponseBody struct {
-	// **The business error code.*	- The value OK is returned if the request is successful.
+	// **The business error code.*	- OK is returned if the request is successful.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// **The HTTP status code.*	- The value 200 is returned if the request is successful.
+	// **The HTTP status code.*	- 200 is returned if the request is successful.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The failure reason when the task fails. This parameter is returned only when Status is failed.
+	// The cause of the task failure. This parameter is returned only when Status is failed.
 	//
 	// example:
 	//
@@ -52,33 +52,25 @@ type GetWatermarkEmbedTaskResultResponseBody struct {
 	//
 	// A1B2C3D4-E5F6-7890-ABCD-EF1234567890
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The task status. The processing time is approximately equal to the media duration. Valid values:
-	//
-	// - pending: The task is waiting.
-	//
-	// - running: The task is running.
-	//
-	// - succeeded: The task succeeded.
-	//
-	// - failed: The task failed.
+	// The task status. Valid values: pending, running, succeeded, and failed. The processing time is approximately equal to the media duration.
 	//
 	// example:
 	//
 	// succeeded
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The invisible watermark embedding task ID.
+	// The ID of the invisible watermark embedding task.
 	//
 	// example:
 	//
 	// f47ac10b-58cc-4372-a567-0e02b2c3d479
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The pre-signed URL for accessing the watermarked file. This parameter is returned only when Status is succeeded.
+	// The pre-signed URL of the watermarked file. This parameter is returned only when Status is succeeded.
 	//
 	// example:
 	//

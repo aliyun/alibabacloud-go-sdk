@@ -26,19 +26,19 @@ type iDetectAigcImageResponseBody interface {
 type DetectAigcImageResponseBody struct {
 	// The list of AIGC detection result labels.
 	Body []*DetectAigcImageResponseBodyBody `json:"Body,omitempty" xml:"Body,omitempty" type:"Repeated"`
-	// The business error code. The value `OK` is returned if the request is successful.
+	// The business error code. If the request is successful, OK is returned.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The HTTP status code. The value `200` is returned if the request is successful.
+	// The HTTP status code. If the request is successful, 200 is returned.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The additional information. The value `success` is returned if the request is successful.
+	// The additional information. If the request is successful, success is returned.
 	//
 	// example:
 	//
@@ -52,9 +52,9 @@ type DetectAigcImageResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the call was successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: The call was successful.
 	//
-	// - false: Failed.
+	// - false: The call failed.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -134,17 +134,17 @@ func (s *DetectAigcImageResponseBody) Validate() error {
 }
 
 type DetectAigcImageResponseBodyBody struct {
-	// The confidence score. Value range: 0 to 1. A higher value indicates a higher probability.
+	// **Confidence score**. Valid values: 0 to 1. A larger value indicates a higher probability.
 	//
 	// example:
 	//
 	// 0.51
 	Confidence *string `json:"Confidence,omitempty" xml:"Confidence,omitempty"`
-	// The detection label. Valid values:
+	// **Detection label**. Valid values:
 	//
-	// - `ai_generated`: AI-generated.
+	// - ai_generated: AI-generated.
 	//
-	// - `non_ai_generated`: Not AI-generated.
+	// - non_ai_generated: Non-AI-generated.
 	//
 	// example:
 	//

@@ -16,13 +16,13 @@ type iGetWatermarkExtractTaskResultRequest interface {
 }
 
 type GetWatermarkExtractTaskResultRequest struct {
-	// A reserved idempotence field. This field is not supported. Passing in a value does not cause an error, but it does not produce an idempotence effect.
+	// The reserved idempotency field. This field is not supported. Passing this field does not cause an error, but it does not provide idempotency.
 	//
 	// example:
 	//
 	// 5A2CFF0E-5718-45B5-9D4D-70B3FF3898
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The dark watermark task ID returned by the CreateWatermarkExtractTask operation.
+	// The ID of the invisible watermark task. This ID is returned by the CreateWatermarkExtractTask operation.
 	//
 	// This parameter is required.
 	//

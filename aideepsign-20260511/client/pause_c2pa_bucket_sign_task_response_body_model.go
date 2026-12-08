@@ -50,13 +50,13 @@ type PauseC2paBucketSignTaskResponseBody struct {
 	//
 	// 01A03DCE-4091-1A91-9810-692C3D783877
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The pause processing status. PAUSING is returned if submitted files exist. Otherwise, PAUSED is returned.
+	// The pause processing status. The value is PAUSING if files have been submitted, or PAUSED otherwise.
 	//
 	// example:
 	//
 	// PAUSING
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

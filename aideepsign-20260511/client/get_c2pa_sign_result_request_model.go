@@ -14,7 +14,7 @@ type iGetC2paSignResultRequest interface {
 }
 
 type GetC2paSignResultRequest struct {
-	// The opaque task ID returned by CreateC2paSignTask, up to 64 characters in length.
+	// The opaque task ID returned by `CreateC2paSignTask`, which contains a maximum of 64 characters.
 	//
 	// This parameter is required.
 	//
