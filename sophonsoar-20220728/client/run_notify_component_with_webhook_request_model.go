@@ -36,7 +36,7 @@ type iRunNotifyComponentWithWebhookRequest interface {
 }
 
 type RunNotifyComponentWithWebhookRequest struct {
-	// The name of the playbook action.
+	// The action name of the playbook.
 	//
 	// This parameter is required.
 	//
@@ -44,13 +44,13 @@ type RunNotifyComponentWithWebhookRequest struct {
 	//
 	// notifyByCustom
 	ActionName *string `json:"ActionName,omitempty" xml:"ActionName,omitempty"`
-	// The ID of the resource. This parameter is deprecated and no longer used.
+	// The resource instance ID. This parameter is deprecated and no longer used.
 	//
 	// example:
 	//
 	// 1
 	AssetId *string `json:"AssetId,omitempty" xml:"AssetId,omitempty"`
-	// The name of the playbook component.
+	// The component name of the playbook.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type RunNotifyComponentWithWebhookRequest struct {
 	//
 	// NotifyMessage
 	ComponentName *string `json:"ComponentName,omitempty" xml:"ComponentName,omitempty"`
-	// The content of the message sent by the webhook of the DingTalk group robot.
+	// The message body sent by the DingTalk group robot webhook.
 	//
 	// This parameter is required.
 	//
@@ -94,7 +94,7 @@ type RunNotifyComponentWithWebhookRequest struct {
 	//
 	// }
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The language of the request and response. Valid values:
+	// The language type for the request and response messages. Valid values:
 	//
 	// - **zh*	- (default): Chinese.
 	//
@@ -104,7 +104,7 @@ type RunNotifyComponentWithWebhookRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The message type of the webhook. Valid values:
+	// The webhook message type. Valid values:
 	//
 	// - text
 	//
@@ -118,7 +118,7 @@ type RunNotifyComponentWithWebhookRequest struct {
 	//
 	// text
 	MsgType *string `json:"MsgType,omitempty" xml:"MsgType,omitempty"`
-	// The name of the playbook node.
+	// The node name of the playbook.
 	//
 	// This parameter is required.
 	//
@@ -128,7 +128,7 @@ type RunNotifyComponentWithWebhookRequest struct {
 	NodeName *string `json:"NodeName,omitempty" xml:"NodeName,omitempty"`
 	// The UUID of the playbook.
 	//
-	// > Call the [DescribePlaybooks](https://help.aliyun.com/document_detail/3000306.html) operation to obtain this parameter.
+	// >You can call the [DescribePlaybooks](https://help.aliyun.com/document_detail/3000306.html) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -136,7 +136,7 @@ type RunNotifyComponentWithWebhookRequest struct {
 	//
 	// 94bc318c-****-4cba-****-801ccb0d739f
 	PlaybookUuid *string `json:"PlaybookUuid,omitempty" xml:"PlaybookUuid,omitempty"`
-	// The UID of the member that the administrator wants to switch to.
+	// The user ID of the member whose perspective the administrator switches to.
 	//
 	// example:
 	//
@@ -146,25 +146,25 @@ type RunNotifyComponentWithWebhookRequest struct {
 	//
 	// - 0 (default): the view of the current Alibaba Cloud account.
 	//
-	// - 1: the view of all accounts that belong to the enterprise.
+	// - 1: the view of all accounts within the enterprise.
 	//
 	// example:
 	//
 	// 0
 	RoleType *string `json:"RoleType,omitempty" xml:"RoleType,omitempty"`
-	// The secret key for the webhook of the DingTalk group robot. This parameter is deprecated and no longer used.
+	// The DingTalk group robot webhook message secret. This parameter is deprecated and no longer used.
 	//
 	// example:
 	//
 	// SECc1*****e157b32b380f********bb8c70e1a67a22072
 	Secret *string `json:"Secret,omitempty" xml:"Secret,omitempty"`
-	// The IDs of the DingTalk robots. Obtain the IDs on the robot management page in Message Center.
+	// The collection of robot IDs configured on the Message Center - Robot Receiving Management page. Currently, only DingTalk robot type is supported.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// [\\"10651\\"]
+	// [\"10651\"]
 	Webhook *string `json:"Webhook,omitempty" xml:"Webhook,omitempty"`
 }
 

@@ -16,7 +16,7 @@ type iDescribeFieldRequest interface {
 }
 
 type DescribeFieldRequest struct {
-	// The language of the request and response messages. Valid values:
+	// The language of the request and response. Valid values:
 	//
 	// - **zh*	- (default): Chinese.
 	//
@@ -26,9 +26,9 @@ type DescribeFieldRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The key of the global configuration. Valid value:
+	// The key of the global configuration. Valid values:
 	//
-	// - **soar_filed_tags**: Obtains the input field template for a playbook.
+	// - **soar_filed_tags**: retrieves the input template for playbooks.
 	//
 	// This parameter is required.
 	//

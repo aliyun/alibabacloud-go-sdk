@@ -26,9 +26,9 @@ type DescribeComponentPlaybookRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The UUID of the component playbook.
+	// The UUID of the playbook.
 	//
-	// > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+	// You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to retrieve this parameter.
 	//
 	// This parameter is required.
 	//

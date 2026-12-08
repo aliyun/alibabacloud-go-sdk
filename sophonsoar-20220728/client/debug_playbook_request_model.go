@@ -30,9 +30,7 @@ type DebugPlaybookRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The UUID of the playbook.
-	//
-	// > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+	// The UUID of the playbook. You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -52,9 +50,7 @@ type DebugPlaybookRequest struct {
 	//
 	// }
 	Record *string `json:"Record,omitempty" xml:"Record,omitempty"`
-	// The XML configuration of the playbook.
-	//
-	// > Call the [DescribePlaybook](~~DescribePlaybook~~) operation to obtain this configuration.
+	// The XML configuration of the playbook. You can call the [DescribePlaybook](~~DescribePlaybook~~) operation to obtain this configuration.
 	//
 	// This parameter is required.
 	//

@@ -18,7 +18,9 @@ type iVerifyPlaybookRequest interface {
 type VerifyPlaybookRequest struct {
 	// The UUID of the playbook.
 	//
-	// > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+	// >Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+	//
+	// Note: You must specify at least one of PlaybookUuid and TaskFlow. You can call the DescribePlaybooks operation to obtain a valid PlaybookUuid.
 	//
 	// example:
 	//

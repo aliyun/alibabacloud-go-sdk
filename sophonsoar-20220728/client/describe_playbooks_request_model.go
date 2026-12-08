@@ -40,21 +40,21 @@ type iDescribePlaybooksRequest interface {
 type DescribePlaybooksRequest struct {
 	// The status of the playbook. Valid values:
 	//
-	// - **1**: The playbook is enabled.
+	// - **1**: Enabled.
 	//
-	// - **0**: The playbook is disabled.
+	// - **0**: Disabled.
 	//
 	// example:
 	//
 	// 1
 	Active *int32 `json:"Active,omitempty" xml:"Active,omitempty"`
-	// The end of the time range to query. This value is a 13-digit timestamp.
+	// The end time of the query. Format: 13-digit timestamp.
 	//
 	// example:
 	//
 	// 1683858064361
 	EndMillis *int64 `json:"EndMillis,omitempty" xml:"EndMillis,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language type of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -72,9 +72,9 @@ type DescribePlaybooksRequest struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The sort order. Default value: **desc**. Valid values:
 	//
-	// - **desc**: descending.
+	// - **desc**: descending order.
 	//
-	// - **asc**: ascending.
+	// - **asc**: ascending order.
 	//
 	// example:
 	//
@@ -90,23 +90,23 @@ type DescribePlaybooksRequest struct {
 	//
 	// user
 	OwnType *string `json:"OwnType,omitempty" xml:"OwnType,omitempty"`
-	// The page number of the page to return. Default value: 1.
+	// The page number from which to start displaying query results. Default value: 1, which indicates that results are displayed starting from page 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. Default value: 20. If you leave this parameter empty, 10 entries are returned by default.
+	// The maximum number of entries per page in a paginated query. The default number of entries per page is 20. If the PageSize parameter is left empty, 10 entries are returned by default.
 	//
-	// > Specify a value for this parameter.
+	// > Do not leave PageSize empty.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The trigger type of the playbook. If you do not specify this parameter, playbooks of all trigger types are queried. Valid values:
+	// The playbook trigger type. Default value: **query all**. Valid values:
 	//
-	// - **template-incident**: security event.
+	// - **template-incident**: security incident.
 	//
 	// - **template-ip**: IP entity.
 	//
@@ -116,7 +116,7 @@ type DescribePlaybooksRequest struct {
 	//
 	// - **template-alert**: security alert.
 	//
-	// - **template-domain**: domain name entity.
+	// - **template-domain**: domain entity.
 	//
 	// - **template-container**: container entity.
 	//
@@ -130,29 +130,29 @@ type DescribePlaybooksRequest struct {
 	ParamTypes *string `json:"ParamTypes,omitempty" xml:"ParamTypes,omitempty"`
 	// The UUID of the playbook.
 	//
-	// > Call the [CreatePlaybook](~~CreatePlaybook~~) operation to obtain this parameter.
+	// >You can call the [CreatePlaybook](~~CreatePlaybook~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// 8baa6cff-319e-4ede-97bc-1xxxxxx
 	PlaybookUuid *string `json:"PlaybookUuid,omitempty" xml:"PlaybookUuid,omitempty"`
-	// A comma-separated list of playbook UUIDs. You can specify up to 100 UUIDs.
+	// The collection of playbook UUIDs. A maximum of 100 UUIDs are supported. Separate multiple UUIDs with commas (,).
 	//
 	// example:
 	//
 	// 8baa6cff-319e-4ede-97bc-1xxxxxx,8rrt6cff-319e-4ede-97bc-1xxxxxx
 	PlaybookUuids *string `json:"PlaybookUuids,omitempty" xml:"PlaybookUuids,omitempty"`
-	// The field to sort by. Default value: **1**. Valid values:
+	// The sorting basis. Default value: **1**. Valid values:
 	//
-	// - **1**: last modification time.
+	// - **1**: last modified time.
 	//
-	// - **2**: last running time.
+	// - **2**: last execution time.
 	//
 	// example:
 	//
 	// 1
 	Sort *int32 `json:"Sort,omitempty" xml:"Sort,omitempty"`
-	// The start of the time range to query. This value is a 13-digit timestamp.
+	// The start time of the query. Format: 13-digit timestamp.
 	//
 	// example:
 	//

@@ -82,7 +82,7 @@ type VerifyPythonFileResponseBodySyntax struct {
 	//
 	// example:
 	//
-	// undefined name \\"ab\\"
+	// undefined name \"ab\"
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The error level of the code.
 	//

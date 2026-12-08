@@ -30,7 +30,7 @@ type DescribeDistinctReleasesRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The UUID of the playbook.
 	//
-	// > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+	// >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type DescribeDistinctReleasesRequest struct {
 	//
 	// bc0b8424-535c-4ed5-bd94-xxxxxx
 	PlaybookUuid *string `json:"PlaybookUuid,omitempty" xml:"PlaybookUuid,omitempty"`
-	// The MD5 value of the playbook\\"s XML configuration.
+	// The MD5 hash value of the playbook XML configuration.
 	//
 	// example:
 	//

@@ -24,33 +24,33 @@ type iDescribeVendorApiListRequest interface {
 }
 
 type DescribeVendorApiListRequest struct {
-	// The name of the Alibaba Cloud product interface, supporting fuzzy search.
+	// The name of the Alibaba Cloud product API. Fuzzy search is supported.
 	//
 	// example:
 	//
 	// AddAssetCleanConfig
 	ApiName *string `json:"ApiName,omitempty" xml:"ApiName,omitempty"`
-	// Keyword.
+	// The keyword.
 	//
 	// example:
 	//
 	// Create
 	KeyWord *string `json:"KeyWord,omitempty" xml:"KeyWord,omitempty"`
-	// The current page number for pagination. The default value is 1.
+	// The page number of the current page. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of items per page when displaying paginated results. The default is 10.
+	// The number of entries per page. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Vendor\\"s product identifier:
+	// The product code of the vendor. Valid values:
 	//
-	// - **waf**: Web Application Firewall.
+	// - **waf**: Web Application Firewall (WAF).
 	//
 	// - **cfw**: Cloud Firewall.
 	//
@@ -58,11 +58,11 @@ type DescribeVendorApiListRequest struct {
 	//
 	// waf
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
-	// Vendor code:
+	// The vendor code. Valid values:
 	//
 	// - **Tencent**: Tencent.
 	//
-	// - **HUAWEICLOUD**: Huawei.
+	// - **HUAWEICLOUD:*	- Huawei.
 	//
 	// - **Azure**: Microsoft Azure.
 	//

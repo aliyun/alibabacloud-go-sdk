@@ -34,7 +34,7 @@ type iRunNotifyComponentWithEmailRequest interface {
 }
 
 type RunNotifyComponentWithEmailRequest struct {
-	// The name of the component action.
+	// The action name of the component.
 	//
 	// This parameter is required.
 	//
@@ -42,15 +42,15 @@ type RunNotifyComponentWithEmailRequest struct {
 	//
 	// notifyByCustom
 	ActionName *string `json:"ActionName,omitempty" xml:"ActionName,omitempty"`
-	// The ID of the asset that is used to send the email.
+	// The resource instance ID of the email sender.
 	//
-	// > Call the [DescribeComponentAssets](~~DescribeComponentAssets~~) operation to obtain this parameter.
+	// >You can call the [DescribeComponentAssets](~~DescribeComponentAssets~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// 10
 	AssetId *string `json:"AssetId,omitempty" xml:"AssetId,omitempty"`
-	// The name of the playbook component.
+	// The component name of the playbook.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type RunNotifyComponentWithEmailRequest struct {
 	//
 	// NotifyMessage
 	ComponentName *string `json:"ComponentName,omitempty" xml:"ComponentName,omitempty"`
-	// The body of the email.
+	// The email body.
 	//
 	// This parameter is required.
 	//
@@ -76,7 +76,7 @@ type RunNotifyComponentWithEmailRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The name of the playbook node.
+	// The node name of the playbook.
 	//
 	// This parameter is required.
 	//
@@ -84,9 +84,9 @@ type RunNotifyComponentWithEmailRequest struct {
 	//
 	// notify_message_1
 	NodeName *string `json:"NodeName,omitempty" xml:"NodeName,omitempty"`
-	// The UUID of the playbook.
+	// The playbook UUID.
 	//
-	// > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+	// >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -94,11 +94,11 @@ type RunNotifyComponentWithEmailRequest struct {
 	//
 	// e99dab31-499b-4307-9248-xxxxxx
 	PlaybookUuid *string `json:"PlaybookUuid,omitempty" xml:"PlaybookUuid,omitempty"`
-	// A list of email addresses.
+	// The list of email addresses.
 	//
 	// This parameter is required.
 	Receivers []*string `json:"Receivers,omitempty" xml:"Receivers,omitempty" type:"Repeated"`
-	// The UID of the member whose data an administrator wants to access.
+	// The user ID of the member to which the administrator switches the view.
 	//
 	// example:
 	//
@@ -106,15 +106,15 @@ type RunNotifyComponentWithEmailRequest struct {
 	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
 	// The view type. Valid values:
 	//
-	// - 0: The view of the current Alibaba Cloud account.
+	// - 0: the view of the current Alibaba Cloud account.
 	//
-	// - 1: The view of all accounts that belong to the enterprise.
+	// - 1: the view of all accounts within the enterprise.
 	//
 	// example:
 	//
 	// 0
 	RoleType *string `json:"RoleType,omitempty" xml:"RoleType,omitempty"`
-	// The title of the email.
+	// The email subject.
 	//
 	// This parameter is required.
 	//

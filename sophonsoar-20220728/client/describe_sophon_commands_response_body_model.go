@@ -150,7 +150,7 @@ type DescribeSophonCommandsResponseBodyDataParamConfig struct {
 	//
 	// example:
 	//
-	// [0-9]{4}\\.[0-9]{4}\\.[0-9]{4}\\.[0-9]{4}
+	// [0-9]{4}\.[0-9]{4}\.[0-9]{4}\.[0-9]{4}
 	CheckField *string `json:"CheckField,omitempty" xml:"CheckField,omitempty"`
 	// The name of the parameter field.
 	//

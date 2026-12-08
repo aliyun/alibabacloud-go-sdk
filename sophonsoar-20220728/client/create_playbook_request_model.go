@@ -42,9 +42,9 @@ type CreatePlaybookRequest struct {
 	//
 	// example:
 	//
-	// {\\"key1\\": \\"value1\\", \\"key2\\": \\"value2\\"}
+	// {\"key1\": \"value1\", \"key2\": \"value2\"}
 	InputParams *string `json:"InputParams,omitempty" xml:"InputParams,omitempty"`
-	// The language of the messages to receive. Valid values:
+	// The language in which messages are received. Valid values:
 	//
 	// - **zh*	- (default): Chinese.
 	//
@@ -58,9 +58,9 @@ type CreatePlaybookRequest struct {
 	//
 	// example:
 	//
-	// {\\"result\\": \\"success\\"}
+	// {\"result\": \"success\"}
 	OutputParams *string `json:"OutputParams,omitempty" xml:"OutputParams,omitempty"`
-	// The configuration format of the playbook.
+	// The configuration format of the playbook. Valid values:
 	//
 	// - **xml**: XML format.
 	//

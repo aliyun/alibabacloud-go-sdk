@@ -26,7 +26,7 @@ type VerifyPythonFileRequest struct {
 	//
 	//   success=True
 	//
-	//   message=\\"OK\\"
+	//   message=\"OK\"
 	//
 	//   data=[]
 	//

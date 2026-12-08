@@ -16,7 +16,7 @@ type iDescribeComponentAssetsRequest interface {
 }
 
 type DescribeComponentAssetsRequest struct {
-	// The component name.
+	// The name of the component, such as python3, sts_openapi, sophon_common_hsf, or AliyunCloudOpenAPI. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type DescribeComponentAssetsRequest struct {
 	//
 	// python3
 	ComponentName *string `json:"ComponentName,omitempty" xml:"ComponentName,omitempty"`
-	// The language of the request and response.
+	// The language of the request and response. Valid values:
 	//
 	// - **zh**: Chinese
 	//

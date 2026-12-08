@@ -22,7 +22,7 @@ type iRunPython3ScriptRequest interface {
 }
 
 type RunPython3ScriptRequest struct {
-	// The name of the playbook node.
+	// The name of the node in the playbook.
 	//
 	// example:
 	//
@@ -42,13 +42,17 @@ type RunPython3ScriptRequest struct {
 	Params *string `json:"Params,omitempty" xml:"Params,omitempty"`
 	// The UUID of the playbook.
 	//
-	// > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+	// > You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+	//
+	// >
+	//
+	// > When you call this operation, you must specify both PlaybookUuid and NodeName to locate the Python 3 node to be executed in the playbook.
 	//
 	// example:
 	//
 	// 8baa6cff-319e-4ede-97bc-xxxxxxx
 	PlaybookUuid *string `json:"PlaybookUuid,omitempty" xml:"PlaybookUuid,omitempty"`
-	// The Python 3 script.
+	// The Python 3 script. The entry function of the script must be named execute with the signature execute(params), where params is the dictionary parsed from the Params parameter (a JSON string). The script must return a tuple of (success, message, data), which indicates whether the execution is successful, the prompt message, and the returned data.
 	//
 	// example:
 	//
@@ -56,13 +60,13 @@ type RunPython3ScriptRequest struct {
 	//
 	// def execute (params):
 	//
-	//   #ip = params[\\"ip\\"]
+	//   #ip = params[\"ip\"]
 	//
 	//   #logging.info("enter execute,ip is "+ip)
 	//
 	//   success=True
 	//
-	//   message=\\"OK\\"
+	//   message=\"OK\"
 	//
 	//   data=[]
 	//

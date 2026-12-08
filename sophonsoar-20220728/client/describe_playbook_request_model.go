@@ -20,17 +20,17 @@ type iDescribePlaybookRequest interface {
 }
 
 type DescribePlaybookRequest struct {
-	// A flag that indicates whether the version is a published version or a debug version. Valid values:
+	// Specifies whether to retrieve the online version or the debug version. Valid values:
 	//
-	// - **1**: retrieves the debug version.
+	// - **1**: debug version
 	//
-	// - **0**: retrieves the published version.
+	// - **0**: online release version
 	//
 	// example:
 	//
 	// 0
 	DebugFlag *int32 `json:"DebugFlag,omitempty" xml:"DebugFlag,omitempty"`
-	// The language of the request and response. The default value is **zh**. Valid values:
+	// Specifies the language type of the request and response messages. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -42,7 +42,7 @@ type DescribePlaybookRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The UUID of the playbook.
 	//
-	// > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+	// >Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type DescribePlaybookRequest struct {
 	//
 	// 9030076b-6733-4842-b05a-xxxxx
 	PlaybookUuid *string `json:"PlaybookUuid,omitempty" xml:"PlaybookUuid,omitempty"`
-	// The MD5 value of the playbook configuration.
+	// The MD5 hash value of the playbook configuration.
 	//
 	// example:
 	//

@@ -22,15 +22,15 @@ type iDescribeExecutePlaybooksRequest interface {
 }
 
 type DescribeExecutePlaybooksRequest struct {
-	// The entity type of the input parameter for the playbook. To query multiple entity types, separate them with commas.
+	// The entity types of the playbook input parameters. To query multiple entity types, separate them with commas. Valid values:
 	//
 	// - **ip**: IP entity.
 	//
-	// - **file**: file entity.
+	// - **file**: File entity.
 	//
-	// - **process**: process entity.
+	// - **process**: Process entity.
 	//
-	// - **incident**: event entity.
+	// - **incident**: Incident entity.
 	//
 	// example:
 	//
@@ -38,23 +38,23 @@ type DescribeExecutePlaybooksRequest struct {
 	InputMode *string `json:"InputMode,omitempty" xml:"InputMode,omitempty"`
 	// The language of the request and response. Valid values:
 	//
-	// - **zh*	- (default): Chinese
+	// - **zh*	- (default): Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The type of the input parameter for the playbook.
+	// The input parameter type of the playbook. Valid values:
 	//
 	// - **template-ip**: IP request template.
 	//
-	// - **template-file**: file request template.
+	// - **template-file**: File request template.
 	//
-	// - **template-process**: process request template.
+	// - **template-process**: Process request template.
 	//
-	// - **custom**: custom parameter.
+	// - **custom**: Custom parameter.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type DescribeExecutePlaybooksRequest struct {
 	PlaybookName *string `json:"PlaybookName,omitempty" xml:"PlaybookName,omitempty"`
 	// The UUID of the playbook.
 	//
-	// > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+	// >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
 	//
 	// example:
 	//

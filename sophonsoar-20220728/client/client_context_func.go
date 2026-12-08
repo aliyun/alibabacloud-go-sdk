@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// Compares the configurations of two published playbook versions.
+// Compares the configuration information of two published versions of a playbook.
 //
 // @param request - ComparePlaybooksRequest
 //
@@ -65,11 +65,11 @@ func (client *Client) ComparePlaybooksWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Convert XML configuration.
+// Converts the playbook flowchart configuration format from XML to X6. This operation is used for backward compatibility with historical data. Earlier versions used the XML format for playbook configuration, which was later changed to the X6 format.
 //
 // Description:
 //
-// Please ensure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the orchestration product before using this interface.
+// Before you use this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the Security Orchestration Automation Response (SOAR) product (threat analysis and response log ingestion traffic).
 //
 // @param request - ConvertPlaybookRequest
 //
@@ -131,7 +131,7 @@ func (client *Client) ConvertPlaybookWithContext(ctx context.Context, request *C
 //
 // Description:
 //
-// Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+// Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
 //
 // @param request - CopyPlaybookRequest
 //
@@ -201,7 +201,7 @@ func (client *Client) CopyPlaybookWithContext(ctx context.Context, request *Copy
 
 // Summary:
 //
-// Creates a new playbook.
+// Creates an initialized playbook.
 //
 // @param request - CreatePlaybookRequest
 //
@@ -321,7 +321,7 @@ func (client *Client) DebugPlaybookWithContext(ctx context.Context, request *Deb
 
 // Summary:
 //
-// Deletes a component asset.
+// Deletes the asset information of a component configuration.
 //
 // @param request - DeleteComponentAssetRequest
 //
@@ -417,7 +417,11 @@ func (client *Client) DeletePlaybookWithContext(ctx context.Context, request *De
 
 // Summary:
 //
-// Obtains the metadata for a component asset, which defines the fields that constitute the asset.
+// Retrieves the asset metadata of a component, which specifies the fields that constitute the asset information.
+//
+// Description:
+//
+// Before you call this operation, you must activate the Cloud Threat Detection and Response (CTDR) service in Security Center. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.
 //
 // @param request - DescribeComponentAssetFormRequest
 //
@@ -457,7 +461,7 @@ func (client *Client) DescribeComponentAssetFormWithContext(ctx context.Context,
 
 // Summary:
 //
-// Retrieves the asset list for a component.
+// Retrieves the list of assets for a specified component.
 //
 // @param request - DescribeComponentAssetsRequest
 //
@@ -497,7 +501,7 @@ func (client *Client) DescribeComponentAssetsWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Retrieves a list of standard components that you can use.
+// Retrieves the list of common components available to the user.
 //
 // @param request - DescribeComponentListRequest
 //
@@ -537,7 +541,7 @@ func (client *Client) DescribeComponentListWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Retrieves a list of predefined components.
+// Retrieves the list of predefined components available to the user.
 //
 // @param request - DescribeComponentPlaybookRequest
 //
@@ -577,7 +581,11 @@ func (client *Client) DescribeComponentPlaybookWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Obtains the JavaScript (JS) file that a component uses to render the page.
+// Retrieves the JavaScript file of a component for page rendering.
+//
+// Description:
+//
+// When you call this operation, include the view type parameter RoleType in the request to specify the account scope of the query. A value of **0*	- indicates the current Alibaba Cloud account view, and **1*	- indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the values described above.
 //
 // @param request - DescribeComponentsJsRequest
 //
@@ -617,7 +625,11 @@ func (client *Client) DescribeComponentsJsWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Retrieves a list of distinct playbook releases.
+// Retrieves a list of deduplicated published playbook versions.
+//
+// Description:
+//
+// When you call this operation, the request must include the RoleType parameter to specify the account scope for the query: **0*	- indicates the current Alibaba Cloud account view, and **1*	- indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with one of the preceding values.
 //
 // @param request - DescribeDistinctReleasesRequest
 //
@@ -657,7 +669,7 @@ func (client *Client) DescribeDistinctReleasesWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the enumeration information for a product.
+// Retrieves the enumeration information required by the product.
 //
 // @param request - DescribeEnumItemsRequest
 //
@@ -697,7 +709,7 @@ func (client *Client) DescribeEnumItemsWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries a list of executable playbooks that are used to configure automated response plans.
+// Retrieves a list of executable playbooks for configuring an automatic response plan.
 //
 // @param request - DescribeExecutePlaybooksRequest
 //
@@ -737,7 +749,11 @@ func (client *Client) DescribeExecutePlaybooksWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Retrieves global configuration information for the product.
+// Retrieves the global and general configuration information for the service.
+//
+// Description:
+//
+// When you call this operation, the request must include the RoleType parameter to specify the account scope covered by the query. A value of **0*	- indicates the view of the current Alibaba Cloud account, and a value of **1*	- indicates the view of all accounts in the enterprise. This parameter is not listed separately in the request parameter list. Explicitly pass this parameter with the preceding values.
 //
 // @param request - DescribeFieldRequest
 //
@@ -777,11 +793,11 @@ func (client *Client) DescribeFieldWithContext(ctx context.Context, request *Des
 
 // Summary:
 //
-// Queries groups of Alibaba Cloud services.
+// Retrieves the group list of Alibaba Cloud products.
 //
 // Description:
 //
-// Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+// Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
 //
 // @param request - DescribeGroupProductionsRequest
 //
@@ -821,7 +837,7 @@ func (client *Client) DescribeGroupProductionsWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Describes the output structure of each node in a playbook based on the latest execution record.
+// Dynamically generates the output schema information for each node of a playbook based on the latest execution record.
 //
 // @param request - DescribeLatestRecordSchemaRequest
 //
@@ -901,11 +917,11 @@ func (client *Client) DescribeNodeParamTagsWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries notification templates.
+// Queries the list of notification message templates.
 //
 // Description:
 //
-// Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+// Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
 //
 // @param request - DescribeNotifyTemplateListRequest
 //
@@ -945,11 +961,11 @@ func (client *Client) DescribeNotifyTemplateListWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the details of an API operation.
+// Retrieves the details of a product API.
 //
 // Description:
 //
-// Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see [Pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+// Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
 //
 // @param request - DescribeOpenApiInfoRequest
 //
@@ -989,11 +1005,11 @@ func (client *Client) DescribeOpenApiInfoWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Retrieve the API list for a product.
+// Retrieves the list of API operations for a product.
 //
 // Description:
 //
-// Before you use this API, review the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for the orchestration product, which supports threat analysis, response, log access, and traffic monitoring.
+// Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
 //
 // @param request - DescribeOpenApiListRequest
 //
@@ -1033,7 +1049,7 @@ func (client *Client) DescribeOpenApiListWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Retrieves the XML configuration of a playbook.
+// Retrieves the XML configuration information of a playbook.
 //
 // @param request - DescribePlaybookRequest
 //
@@ -1073,7 +1089,7 @@ func (client *Client) DescribePlaybookWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Retrieves the input and output parameter configurations for a playbook.
+// Retrieves the configuration information of the input and output parameters for a playbook.
 //
 // @param request - DescribePlaybookInputOutputRequest
 //
@@ -1273,11 +1289,11 @@ func (client *Client) DescribePlaybookReleasesWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries a list of playbooks.
+// Retrieves a list of playbooks.
 //
 // Description:
 //
-// Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for Security Orchestration, Automation, and Response (SOAR).
+// Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
 //
 // @param request - DescribePlaybooksRequest
 //
@@ -1373,7 +1389,7 @@ func (client *Client) DescribePopApiWithContext(ctx context.Context, request *De
 //
 // Description:
 //
-// Make sure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (Cloud Threat Detection and Response (CTDR) log traffic) before you call this operation.
+// Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
 //
 // @param request - DescribeProcessStatisticsRequest
 //
@@ -1453,11 +1469,11 @@ func (client *Client) DescribeProcessTaskCountWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Retrieves a list of disposal tasks.
+// Queries the list of response tasks.
 //
 // Description:
 //
-// Make sure that you are familiar with the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration feature (the log traffic of Cloud Threat Detection and Response (CTDR)) before you call this operation.
+// Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
 //
 // @param request - DescribeProcessTasksRequest
 //
@@ -1801,11 +1817,11 @@ func (client *Client) DescribeSophonCommandsWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the API operations of a cloud service provider.
+// Queries the list of OpenAPIs from cloud vendors.
 //
 // Description:
 //
-// Please ensure that you fully understand the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (i.e., threat analysis and response log access traffic) before using this interface.
+// Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
 //
 // @param request - DescribeVendorApiListRequest
 //
@@ -2131,6 +2147,10 @@ func (client *Client) PublishPlaybookWithContext(ctx context.Context, request *P
 //
 // Retrieves a list of all playbooks.
 //
+// Description:
+//
+// When you call this operation, the request must include the RoleType parameter to specify the account scope of the query. A value of **0*	- specifies the current Alibaba Cloud account view, and **1*	- specifies the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the specified values.
+//
 // @param request - QueryTreeDataRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -2169,7 +2189,11 @@ func (client *Client) QueryTreeDataWithContext(ctx context.Context, request *Que
 
 // Summary:
 //
-// Rolls back a playbook to a specified version. You can also specify whether to publish that version after the rollback.
+// Rolls back a playbook to a specified version. You can also specify whether to publish the version during the rollback.
+//
+// Description:
+//
+// This operation is valid only for user-defined (user) playbooks. System preset (preset) playbooks do not support rollback operations.
 //
 // @param request - RevertPlaybookReleaseRequest
 //
@@ -2221,11 +2245,11 @@ func (client *Client) RevertPlaybookReleaseWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Runs the notification component to send an email message.
+// Sends a message by using the email notification component.
 //
 // Description:
 //
-// Before calling this operation, understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) for Security Orchestration Application Response (SOAR). SOAR is billed based on the log traffic added to the service.
+// Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
 //
 // @param request - RunNotifyComponentWithEmailRequest
 //
@@ -2309,11 +2333,11 @@ func (client *Client) RunNotifyComponentWithEmailWithContext(ctx context.Context
 
 // Summary:
 //
-// Sends a message using the notification component in Message Center.
+// Executes the notification component to send a message through Message Center.
 //
 // Description:
 //
-// Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Security Orchestration Automation Response (SOAR). The service is billed based on the log traffic for threat analysis and response.
+// Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (Threat Analysis and Response log ingestion traffic).
 //
 // @param request - RunNotifyComponentWithMessageCenterRequest
 //
@@ -2401,11 +2425,11 @@ func (client *Client) RunNotifyComponentWithMessageCenterWithContext(ctx context
 
 // Summary:
 //
-// Sends a message from a notification component using a webhook.
+// Sends a message by using the notification component webhook.
 //
 // Description:
 //
-// Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of response orchestration. This feature is billed based on the log traffic for threat analysis and response.
+// Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
 //
 // @param request - RunNotifyComponentWithWebhookRequest
 //
@@ -2493,11 +2517,11 @@ func (client *Client) RunNotifyComponentWithWebhookWithContext(ctx context.Conte
 
 // Summary:
 //
-// Executes a Python 3 code snippet for data processing.
+// Submits and executes a Python 3 code snippet for data processing only.
 //
 // Description:
 //
-// Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product.
+// Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (that is, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
 //
 // @param request - RunPython3ScriptRequest
 //
@@ -2563,7 +2587,7 @@ func (client *Client) RunPython3ScriptWithContext(ctx context.Context, request *
 //
 // Description:
 //
-// Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Response Orchestration.
+// Make sure that you fully understand the billing methods of the response orchestration feature (the traffic for log ingestion in Cloud Threat Detection and Response) <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) before you call this operation.
 //
 // @param request - TriggerPlaybookRequest
 //
@@ -2661,11 +2685,11 @@ func (client *Client) TriggerProcessTaskWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Triggers a playbook or a response command.
+// Triggers the execution of a playbook or a response command.
 //
 // Description:
 //
-// Make sure that you are familiar with the billing method and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of Security Orchestration Automation Response (SOAR) before you call this operation.
+// Before calling this operation, make sure that you fully understand the billing methods of the response orchestration feature (log ingestion traffic for Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
 //
 // @param request - TriggerSophonPlaybookRequest
 //
@@ -2729,7 +2753,7 @@ func (client *Client) TriggerSophonPlaybookWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Verifies that a playbook configuration is correct and its orchestration logic is valid.
+// Validates whether the playbook configuration is correct and whether the orchestration logic is reasonable.
 //
 // @param request - VerifyPlaybookRequest
 //

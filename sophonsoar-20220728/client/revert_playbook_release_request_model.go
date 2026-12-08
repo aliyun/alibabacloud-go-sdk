@@ -18,29 +18,29 @@ type iRevertPlaybookReleaseRequest interface {
 }
 
 type RevertPlaybookReleaseRequest struct {
-	// Specifies whether to publish the playbook after the rollback.
+	// Specifies whether to publish the version directly after the rollback.
 	//
-	// - **true*	- (default): Publishes the playbook after the rollback.
+	// - **true*	- (default): Publish and roll back.
 	//
-	// - **false**: Rolls back the playbook without publishing it.
+	// - **false**: Only roll back without publishing.
 	//
 	// example:
 	//
 	// true
 	IsPublish *bool `json:"IsPublish,omitempty" xml:"IsPublish,omitempty"`
-	// The ID of the published playbook version.
+	// The ID of the playbook release version.
 	//
-	// > Call the [DescribePlaybookReleases](~~DescribePlaybookReleases~~) operation to obtain this parameter.
+	// >You can call the [DescribePlaybookReleases](~~DescribePlaybookReleases~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 3f97b56e-064e-47e7-a309-xxxxxxx
+	// 32372
 	PlayReleaseId *int32 `json:"PlayReleaseId,omitempty" xml:"PlayReleaseId,omitempty"`
 	// The UUID of the playbook.
 	//
-	// > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+	// >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//

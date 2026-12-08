@@ -24,15 +24,15 @@ type iDescribeOpenApiListRequest interface {
 }
 
 type DescribeOpenApiListRequest struct {
-	// The API name.
+	// The name of the API.
 	//
 	// example:
 	//
 	// DescribePopApiItemList
 	ApiName *string `json:"ApiName,omitempty" xml:"ApiName,omitempty"`
-	// The API version number.
+	// The version number of the API.
 	//
-	// > Call the [DescribeGroupProductions](~~DescribeGroupProductions~~) API to get this parameter.
+	// >Call the [DescribeGroupProductions](~~DescribeGroupProductions~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type DescribeOpenApiListRequest struct {
 	//
 	// 2021-10-01
 	ApiVersion *string `json:"ApiVersion,omitempty" xml:"ApiVersion,omitempty"`
-	// The language type for requests and responses. The default value is **zh**. Values:
+	// The language type for requests and responses. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -50,7 +50,7 @@ type DescribeOpenApiListRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The POP CODE of the Alibaba Cloud product API.
+	// The POP code of the Alibaba Cloud product API.
 	//
 	// This parameter is required.
 	//
@@ -58,17 +58,17 @@ type DescribeOpenApiListRequest struct {
 	//
 	// Sas
 	PopCode *string `json:"PopCode,omitempty" xml:"PopCode,omitempty"`
-	// The user ID of the member whose perspective the administrator switches to.
+	// The user ID used when an administrator switches to the perspective of another member.
 	//
 	// example:
 	//
 	// 137602xxx8718726
 	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
-	// The view type. The default is 0. Values:
+	// The view type. Default value: 0. Valid values:
 	//
-	// - 0: Current Alibaba Cloud account view.
+	// - 0: the view of the current Alibaba Cloud account.
 	//
-	// - 1: View of all accounts under the enterprise.
+	// - 1: the view of all accounts within the enterprise.
 	//
 	// example:
 	//

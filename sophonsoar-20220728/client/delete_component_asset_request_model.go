@@ -18,13 +18,13 @@ type iDeleteComponentAssetRequest interface {
 type DeleteComponentAssetRequest struct {
 	// The asset ID of the component.
 	//
-	// > Call the [DescribeComponentAssets](~~DescribeComponentAssets~~) operation to obtain this parameter.
+	// >Call the [DescribeComponentAssets](~~DescribeComponentAssets~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 12x
+	// 10
 	AssetId *int64 `json:"AssetId,omitempty" xml:"AssetId,omitempty"`
 	// The language of the request and response. Valid values:
 	//

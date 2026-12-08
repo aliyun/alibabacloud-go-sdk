@@ -18,27 +18,27 @@ type iDescribeGroupProductionsRequest interface {
 }
 
 type DescribeGroupProductionsRequest struct {
-	// The language of the content within the response. Valid values:
+	// The language type of the received message. Valid values:
 	//
-	// 	- **zh*	- (default)
+	// - **zh*	- (default): Chinese.
 	//
-	// 	- **en**
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the user who switches from the current view to the destination view by using the management account.
+	// The user ID used when an administrator switches to the perspective of another member.
 	//
 	// example:
 	//
 	// 11824150xxx50980
 	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
-	// The type of the view. Valid values:
+	// The view type. Valid values:
 	//
-	// 	- **0*	- (default): the view of the current Alibaba Cloud account.
+	// - 0 (default): the view of the current Alibaba Cloud account.
 	//
-	// 	- **1**: the view of all accounts for the enterprise.
+	// - 1: the view of all accounts within the enterprise.
 	//
 	// example:
 	//

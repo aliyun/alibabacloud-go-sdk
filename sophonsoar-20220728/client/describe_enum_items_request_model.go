@@ -16,9 +16,9 @@ type iDescribeEnumItemsRequest interface {
 }
 
 type DescribeEnumItemsRequest struct {
-	// The type of the enumeration. Valid value:
+	// The type of the enumeration value. Valid values:
 	//
-	// - **process**: The enumeration for response scenarios.
+	// - **process**: the enumeration for handling scenarios.
 	//
 	// This parameter is required.
 	//
@@ -26,11 +26,11 @@ type DescribeEnumItemsRequest struct {
 	//
 	// process
 	EnumType *string `json:"EnumType,omitempty" xml:"EnumType,omitempty"`
-	// The language of the request and response. Valid values:
+	// The language of the request and response messages. Valid values:
 	//
-	// - **zh_cn**: The default value. Simplified Chinese.
+	// - **zh_cn**: Simplified Chinese. This is the default value.
 	//
-	// - **en_us**: American English.
+	// - **en_us**: English (US).
 	//
 	// example:
 	//

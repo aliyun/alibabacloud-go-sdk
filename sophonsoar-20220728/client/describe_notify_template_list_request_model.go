@@ -18,27 +18,29 @@ type iDescribeNotifyTemplateListRequest interface {
 }
 
 type DescribeNotifyTemplateListRequest struct {
-	// The language of the content within the request and the response. Valid values:
+	// The language type for the request and response messages. Valid values:
 	//
-	// 	- **zh*	- (default): Chinese.
+	// - **zh*	- (default): Chinese.
 	//
-	// 	- **en**: English.
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the user who switches from the current view to the destination view by using the management account.
+	// The user ID used when an administrator switches to the perspective of another member.
 	//
 	// example:
 	//
 	// 137602425xxx8726
 	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
-	// The type of the view. Default value: 0. Valid values:
+	// The view type. Default value: 0. Valid values:
 	//
-	// 	- 0: the view of the current Alibaba Cloud account.
+	// - 0: the view of the current Alibaba Cloud account.
 	//
-	// 	- 1: the view of all accounts for the enterprise.
+	// - 1: the view of all accounts within the enterprise.
+	//
+	// Note: The actual value of this parameter is an integer in string format (such as "0" or "1"). Pass a string value instead of an integer type.
 	//
 	// example:
 	//

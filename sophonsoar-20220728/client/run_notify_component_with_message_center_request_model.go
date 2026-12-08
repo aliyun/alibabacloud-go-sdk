@@ -36,7 +36,7 @@ type iRunNotifyComponentWithMessageCenterRequest interface {
 }
 
 type RunNotifyComponentWithMessageCenterRequest struct {
-	// The name of the playbook action.
+	// The action name of the playbook.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type RunNotifyComponentWithMessageCenterRequest struct {
 	//
 	// notifyByMessageCenter
 	ActionName *string `json:"ActionName,omitempty" xml:"ActionName,omitempty"`
-	// The ID of the user who receives the message.
+	// The user ID of the message recipient.
 	//
 	// This parameter is required.
 	//
@@ -52,15 +52,15 @@ type RunNotifyComponentWithMessageCenterRequest struct {
 	//
 	// 146789xxxx733152
 	Aliuid *string `json:"Aliuid,omitempty" xml:"Aliuid,omitempty"`
-	// The ID of the asset. This parameter is deprecated.
+	// **[Deprecated]*	- The resource instance ID. This parameter is deprecated and no longer used.
 	//
 	// example:
 	//
 	// 1
 	AssetId *string `json:"AssetId,omitempty" xml:"AssetId,omitempty"`
-	// A collection of channel types. If you do not specify this parameter, messages are sent through all channels by default.
+	// The list of channel types. If this parameter is not specified, messages are sent through all channels configured for the message event. By default, this parameter is left empty.
 	ChannelTypeList []*string `json:"ChannelTypeList,omitempty" xml:"ChannelTypeList,omitempty" type:"Repeated"`
-	// The name of the playbook component.
+	// The component name of the playbook.
 	//
 	// This parameter is required.
 	//
@@ -68,13 +68,13 @@ type RunNotifyComponentWithMessageCenterRequest struct {
 	//
 	// NotifyMessage
 	ComponentName *string `json:"ComponentName,omitempty" xml:"ComponentName,omitempty"`
-	// The ID of the message event in Message Center. Valid values:
+	// The message event ID. Valid values:
 	//
-	// - yundun_soar_incident_generate: An event is generated.
+	// - yundun_soar_incident_generate: incident generation
 	//
-	// - yundun_soar_alert_generate: An alert is generated.
+	// - yundun_soar_alert_generate: alert generation
 	//
-	// - yundun_soar_incident_update: An event is updated.
+	// - yundun_soar_incident_update: incident update
 	//
 	// This parameter is required.
 	//
@@ -82,7 +82,7 @@ type RunNotifyComponentWithMessageCenterRequest struct {
 	//
 	// yundun_soar_incident_generate
 	EventId *string `json:"EventId,omitempty" xml:"EventId,omitempty"`
-	// The language of the request and response. Valid values:
+	// The language type for the request and response messages. Valid values:
 	//
 	// - **zh*	- (default): Chinese
 	//
@@ -92,7 +92,7 @@ type RunNotifyComponentWithMessageCenterRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The name of the playbook node.
+	// The node name of the playbook.
 	//
 	// This parameter is required.
 	//
@@ -100,13 +100,13 @@ type RunNotifyComponentWithMessageCenterRequest struct {
 	//
 	// notify_message
 	NodeName *string `json:"NodeName,omitempty" xml:"NodeName,omitempty"`
-	// The template parameters for the message event.
+	// The template parameters of the message event.
 	//
-	// - Event generation: aliyunUID, incidentName, incidentID, startTime
+	// - Incident generation: aliyunUID, incidentName, incidentID, startTime
 	//
 	// - Alert generation: aliyunUID, alertName, alertID, startTime
 	//
-	// - Event update: aliyunUID, incidentName, incidentID, startTime, endTime, status, level
+	// - Incident update: aliyunUID, incidentName, incidentID, startTime, endTime, status, level
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type RunNotifyComponentWithMessageCenterRequest struct {
 	Params *string `json:"Params,omitempty" xml:"Params,omitempty"`
 	// The UUID of the playbook.
 	//
-	// > Call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain the value of this parameter.
+	// >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -122,7 +122,7 @@ type RunNotifyComponentWithMessageCenterRequest struct {
 	//
 	// c5c88b5e-97ca-435d-8c20-xxxxxx
 	PlaybookUuid *string `json:"PlaybookUuid,omitempty" xml:"PlaybookUuid,omitempty"`
-	// The user ID of the member. This parameter is used when an administrator calls the operation on behalf of a member.
+	// The user ID of the member to which the administrator switches the view.
 	//
 	// example:
 	//
@@ -130,9 +130,9 @@ type RunNotifyComponentWithMessageCenterRequest struct {
 	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
 	// The view type. Valid values:
 	//
-	// - 0 (default): The view of the current Alibaba Cloud account.
+	// - 0 (default): the view of the current Alibaba Cloud account.
 	//
-	// - 1: The view of all accounts that belong to the enterprise.
+	// - 1: the view of all accounts within the enterprise.
 	//
 	// example:
 	//

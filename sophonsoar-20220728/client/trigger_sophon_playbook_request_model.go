@@ -24,15 +24,15 @@ type iTriggerSophonPlaybookRequest interface {
 }
 
 type TriggerSophonPlaybookRequest struct {
-	// The idempotency token.
+	// The client token that is used to ensure the idempotence of the request.
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-426614174000
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The name of the command that you want to trigger.
+	// The name of the command to trigger.
 	//
-	// >You can call the [DescribeSophonCommands](~~DescribeSophonCommands~~) operation to obtain this parameter.
+	// >You can call the [DescribeSophonCommands](~~DescribeSophonCommands~~) operation to obtain the value of this parameter.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type TriggerSophonPlaybookRequest struct {
 	//
 	// }
 	InputParams *string `json:"InputParams,omitempty" xml:"InputParams,omitempty"`
-	// The custom ID of the task. If you do not specify this parameter when triggering a playbook, a random ID is generated. This ID is used for troubleshooting.
+	// The custom ID of the business. If you do not specify this parameter when triggering a playbook, a random ID is generated for troubleshooting.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type TriggerSophonPlaybookRequest struct {
 	TriggerType *string `json:"TriggerType,omitempty" xml:"TriggerType,omitempty"`
 	// The UUID of the playbook.
 	//
-	// >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain this parameter.
+	// >You can call the [DescribePlaybooks](~~DescribePlaybooks~~) operation to obtain the value of this parameter.
 	//
 	// example:
 	//

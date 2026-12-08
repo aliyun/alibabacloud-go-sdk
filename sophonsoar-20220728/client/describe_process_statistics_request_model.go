@@ -22,7 +22,7 @@ type iDescribeProcessStatisticsRequest interface {
 }
 
 type DescribeProcessStatisticsRequest struct {
-	// The language of the response. Valid values:
+	// The language of the response message. Valid values:
 	//
 	// - **zh*	- (default): Chinese.
 	//
@@ -32,19 +32,19 @@ type DescribeProcessStatisticsRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The end time of the query for response tasks. The value is a 13-digit UNIX timestamp.
+	// The end time for querying disposal tasks. Format: a 13-digit timestamp.
 	//
 	// example:
 	//
 	// 17561XXX77435
 	ProcessActionEnd *int64 `json:"ProcessActionEnd,omitempty" xml:"ProcessActionEnd,omitempty"`
-	// The start time of the query for response tasks. The value is a 13-digit UNIX timestamp.
+	// The start time for querying disposal tasks. Format: a 13-digit timestamp.
 	//
 	// example:
 	//
 	// 17000XXX83572
 	ProcessActionStart *int64 `json:"ProcessActionStart,omitempty" xml:"ProcessActionStart,omitempty"`
-	// The user ID of the member to which the administrator switches the view.
+	// The user ID used when an administrator switches to the perspective of another member.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type DescribeProcessStatisticsRequest struct {
 	//
 	// - 0 (default): the view of the current Alibaba Cloud account.
 	//
-	// - 1: the view of all accounts in the enterprise.
+	// - 1: the view of all accounts within the enterprise.
 	//
 	// example:
 	//

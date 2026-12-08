@@ -24,7 +24,7 @@ type DescribeComponentAssetFormRequest struct {
 	//
 	// python3
 	ComponentName *string `json:"ComponentName,omitempty" xml:"ComponentName,omitempty"`
-	// The language of the response. Valid values:
+	// The language of the response message. Valid values:
 	//
 	// - **zh*	- (default): Chinese.
 	//
