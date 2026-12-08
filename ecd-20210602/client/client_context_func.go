@@ -435,7 +435,7 @@ func (client *Client) ListSkillAuthedIdentitiesWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries a list of skills.
+// Queries the list of skills.
 //
 // @param request - ListSkillsRequest
 //

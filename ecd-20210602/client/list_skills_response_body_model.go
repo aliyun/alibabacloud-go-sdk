@@ -26,7 +26,7 @@ type ListSkillsResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The list of skill details.
 	Skills []*ListSkillsResponseBodySkills `json:"Skills,omitempty" xml:"Skills,omitempty" type:"Repeated"`
-	// The total number of results.
+	// The total number of query results.
 	//
 	// example:
 	//
@@ -95,7 +95,7 @@ type ListSkillsResponseBodySkills struct {
 	//
 	// Li***
 	Author *string `json:"Author,omitempty" xml:"Author,omitempty"`
-	// The current effective version number. If no effective version is available, an empty value is returned.
+	// The current effective version number. If no effective version exists, an empty value is returned.
 	//
 	// example:
 	//
@@ -120,6 +120,10 @@ type ListSkillsResponseBodySkills struct {
 	// true
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
 	// The environment variables.
+	//
+	// example:
+	//
+	// {"key":"value"}
 	EnvVars map[string]*string `json:"EnvVars,omitempty" xml:"EnvVars,omitempty"`
 	// The creation time.
 	//
@@ -127,13 +131,15 @@ type ListSkillsResponseBodySkills struct {
 	//
 	// 2026-04-28T10:32:53Z
 	GmtCreated *string `json:"GmtCreated,omitempty" xml:"GmtCreated,omitempty"`
+	// Indicates whether the skill is a built-in skill. If the skill ID is in the built-in skill configuration, true is returned. Otherwise, false is returned.
+	IsBuiltIn *bool `json:"IsBuiltIn,omitempty" xml:"IsBuiltIn,omitempty"`
 	// The URL of the skill icon.
 	//
 	// example:
 	//
 	// https://***-***-****
 	SkillIconUrl *string `json:"SkillIconUrl,omitempty" xml:"SkillIconUrl,omitempty"`
-	// The unique identifier of the skill.
+	// The unique ID of the skill.
 	//
 	// example:
 	//
@@ -147,19 +153,19 @@ type ListSkillsResponseBodySkills struct {
 	SkillName *string `json:"SkillName,omitempty" xml:"SkillName,omitempty"`
 	// The list of skill versions.
 	SkillVersions []*ListSkillsResponseBodySkillsSkillVersions `json:"SkillVersions,omitempty" xml:"SkillVersions,omitempty" type:"Repeated"`
-	// The slug identifier of the skill, which is user-defined and unique within a tenant.
+	// The slug identifier of the skill. It is user-defined and unique within a tenant.
 	//
 	// example:
 	//
 	// find-skills****
 	Slug *string `json:"Slug,omitempty" xml:"Slug,omitempty"`
-	// The code of the source market.
+	// The code of the source marketplace.
 	//
 	// example:
 	//
 	// CLAWHUB
 	SourceMarket *string `json:"SourceMarket,omitempty" xml:"SourceMarket,omitempty"`
-	// The name of the source market.
+	// The name of the source marketplace.
 	//
 	// example:
 	//
@@ -171,7 +177,7 @@ type ListSkillsResponseBodySkills struct {
 	//
 	// TENANT
 	SupplierType *string `json:"SupplierType,omitempty" xml:"SupplierType,omitempty"`
-	// The list of agent tags that support this skill.
+	// The list of agent tags that support using this skill.
 	SupportAgentList []*ListSkillsResponseBodySkillsSupportAgentList `json:"SupportAgentList,omitempty" xml:"SupportAgentList,omitempty" type:"Repeated"`
 }
 
@@ -213,6 +219,10 @@ func (s *ListSkillsResponseBodySkills) GetEnvVars() map[string]*string {
 
 func (s *ListSkillsResponseBodySkills) GetGmtCreated() *string {
 	return s.GmtCreated
+}
+
+func (s *ListSkillsResponseBodySkills) GetIsBuiltIn() *bool {
+	return s.IsBuiltIn
 }
 
 func (s *ListSkillsResponseBodySkills) GetSkillIconUrl() *string {
@@ -291,6 +301,11 @@ func (s *ListSkillsResponseBodySkills) SetGmtCreated(v string) *ListSkillsRespon
 	return s
 }
 
+func (s *ListSkillsResponseBodySkills) SetIsBuiltIn(v bool) *ListSkillsResponseBodySkills {
+	s.IsBuiltIn = &v
+	return s
+}
+
 func (s *ListSkillsResponseBodySkills) SetSkillIconUrl(v string) *ListSkillsResponseBodySkills {
 	s.SkillIconUrl = &v
 	return s
@@ -359,25 +374,29 @@ func (s *ListSkillsResponseBodySkills) Validate() error {
 }
 
 type ListSkillsResponseBodySkillsSkillVersions struct {
-	// The changelog of the skill version.
+	// The change log of the skill version.
 	//
 	// example:
 	//
-	// 修复已知问题。
+	// Fixed known issues
 	ChangeLog *string `json:"ChangeLog,omitempty" xml:"ChangeLog,omitempty"`
-	// The creation time of the skill version.
+	// The creation time of the skill version. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 0
 	CreatedAt *int64 `json:"CreatedAt,omitempty" xml:"CreatedAt,omitempty"`
 	// The publish status of the skill version.
+	//
+	// example:
+	//
+	// PUBLISHED
 	PublishStatus *string `json:"PublishStatus,omitempty" xml:"PublishStatus,omitempty"`
 	// The reason for the security scan failure of the skill version.
 	//
 	// example:
 	//
-	// 安全扫描未通过。
+	// The security scan failed
 	SecurityScanFailReason *string `json:"SecurityScanFailReason,omitempty" xml:"SecurityScanFailReason,omitempty"`
 	// The security scan score of the skill version.
 	//
@@ -386,6 +405,10 @@ type ListSkillsResponseBodySkillsSkillVersions struct {
 	// 0
 	SecurityScanScore *int32 `json:"SecurityScanScore,omitempty" xml:"SecurityScanScore,omitempty"`
 	// The security scan status of the skill version.
+	//
+	// example:
+	//
+	// PASSED
 	SecurityScanStatus *string `json:"SecurityScanStatus,omitempty" xml:"SecurityScanStatus,omitempty"`
 	// The skill version number.
 	//
@@ -472,6 +495,10 @@ func (s *ListSkillsResponseBodySkillsSkillVersions) Validate() error {
 
 type ListSkillsResponseBodySkillsSupportAgentList struct {
 	// The agent tag ID.
+	//
+	// example:
+	//
+	// t-0a1b2c3d4e5f6g7h8
 	TagId *string `json:"TagId,omitempty" xml:"TagId,omitempty"`
 	// The agent tag value.
 	//

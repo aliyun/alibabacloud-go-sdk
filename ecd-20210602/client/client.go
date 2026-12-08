@@ -634,7 +634,7 @@ func (client *Client) ListSkillAuthedIdentities(request *ListSkillAuthedIdentiti
 
 // Summary:
 //
-// Queries a list of skills.
+// Queries the list of skills.
 //
 // @param request - ListSkillsRequest
 //
@@ -698,7 +698,7 @@ func (client *Client) ListSkillsWithOptions(request *ListSkillsRequest, runtime 
 
 // Summary:
 //
-// Queries a list of skills.
+// Queries the list of skills.
 //
 // @param request - ListSkillsRequest
 //

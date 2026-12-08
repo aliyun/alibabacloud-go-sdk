@@ -30,7 +30,7 @@ type iListGlobalDesktopRuleRelResponseBody interface {
 }
 
 type ListGlobalDesktopRuleRelResponseBody struct {
-	// The execution result.
+	// The result code.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type ListGlobalDesktopRuleRelResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of queried entries.
+	// The total number of entries returned.
 	//
 	// example:
 	//
@@ -191,7 +191,7 @@ type ListGlobalDesktopRuleRelResponseBodyDesktops struct {
 	//
 	// binding
 	BindStatus *string `json:"BindStatus,omitempty" xml:"BindStatus,omitempty"`
-	// Indicates whether the cloud desktop is operable.
+	// Indicates whether the cloud desktop can be operated.
 	//
 	// example:
 	//
