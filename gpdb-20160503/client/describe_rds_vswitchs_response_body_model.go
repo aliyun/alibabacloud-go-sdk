@@ -16,13 +16,13 @@ type iDescribeRdsVSwitchsResponseBody interface {
 }
 
 type DescribeRdsVSwitchsResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// B0BA251D-6854-5A99-A964-3C**********
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Details of the vSwitches.
+	// The list of vSwitches.
 	VSwitches *DescribeRdsVSwitchsResponseBodyVSwitches `json:"VSwitches,omitempty" xml:"VSwitches,omitempty" type:"Struct"`
 }
 
@@ -62,7 +62,7 @@ func (s *DescribeRdsVSwitchsResponseBody) Validate() error {
 }
 
 type DescribeRdsVSwitchsResponseBodyVSwitches struct {
-	// Details of the vSwitch.
+	// The vSwitch information.
 	VSwitch []*DescribeRdsVSwitchsResponseBodyVSwitchesVSwitch `json:"VSwitch,omitempty" xml:"VSwitch,omitempty" type:"Repeated"`
 }
 
@@ -97,13 +97,13 @@ func (s *DescribeRdsVSwitchsResponseBodyVSwitches) Validate() error {
 }
 
 type DescribeRdsVSwitchsResponseBodyVSwitchesVSwitch struct {
-	// An invalid parameter. It is no longer returned when you call this operation.
+	// **[Deprecated]*	- This parameter is deprecated and no value is returned.
 	//
 	// example:
 	//
 	// null
 	AliUid *string `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// An invalid parameter. It is no longer returned when you call this operation.
+	// **[Deprecated]*	- This parameter is deprecated and no value is returned.
 	//
 	// example:
 	//
@@ -115,13 +115,13 @@ type DescribeRdsVSwitchsResponseBodyVSwitchesVSwitch struct {
 	//
 	// 192.**.**.0/24
 	CidrBlock *string `json:"CidrBlock,omitempty" xml:"CidrBlock,omitempty"`
-	// An invalid parameter. It is no longer returned when you call this operation.
+	// **[Deprecated]*	- This parameter is deprecated and no value is returned.
 	//
 	// example:
 	//
 	// null
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// An invalid parameter. It is no longer returned when you call this operation.
+	// **[Deprecated]*	- This parameter is deprecated and no value is returned.
 	//
 	// example:
 	//
@@ -129,33 +129,33 @@ type DescribeRdsVSwitchsResponseBodyVSwitchesVSwitch struct {
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
 	// Indicates whether the vSwitch is the default vSwitch. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
 	// example:
 	//
 	// false
 	IsDefault *bool `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
-	// The ID of the zone.
+	// The zone ID.
 	//
 	// example:
 	//
 	// cn-hangzhou-h
 	IzNo *string `json:"IzNo,omitempty" xml:"IzNo,omitempty"`
-	// An invalid parameter. It is no longer returned when you call this operation.
+	// **[Deprecated]*	- This parameter is deprecated and no value is returned.
 	//
 	// example:
 	//
 	// null
 	RegionNo *string `json:"RegionNo,omitempty" xml:"RegionNo,omitempty"`
-	// The state of the vSwitch. If **Available*	- is returned, the vSwitch is available.
+	// The status of the vSwitch. A value of **Available*	- indicates that the vSwitch is available.
 	//
 	// example:
 	//
 	// Available
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The ID of the vSwitch.
+	// The vSwitch ID.
 	//
 	// example:
 	//

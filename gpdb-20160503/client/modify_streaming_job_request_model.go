@@ -156,7 +156,7 @@ type ModifyStreamingJobRequest struct {
 	//
 	//       DELIMITED_OPTION:
 	//
-	//         DELIMITER: \\"|\\"
+	//         DELIMITER: \"|\"
 	//
 	//     VALUE:
 	//
@@ -230,7 +230,7 @@ type ModifyStreamingJobRequest struct {
 	//
 	//       DELIMITED_OPTION:
 	//
-	//         DELIMITER: \\"|\\"
+	//         DELIMITER: \"|\"
 	//
 	//     ERROR_LIMIT: 10
 	//

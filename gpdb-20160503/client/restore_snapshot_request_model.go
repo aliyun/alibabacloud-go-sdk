@@ -26,7 +26,7 @@ type iRestoreSnapshotRequest interface {
 }
 
 type RestoreSnapshotRequest struct {
-	// The idempotency token. Ensures that repeated requests do not execute the same operation more than once.
+	// The idempotency token used to ensure that repeated requests do not execute the same operation.
 	//
 	// example:
 	//
@@ -46,19 +46,19 @@ type RestoreSnapshotRequest struct {
 	//
 	// spb-xxxx
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The region ID. Specifies the region in which to query or perform the operation.
+	// The region ID.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The name of the restored branch. If not specified, the backend generates a name automatically.
+	// The name of the restored branch. If you do not specify this parameter, the backend generates a name.
 	//
 	// example:
 	//
 	// restore_preview
 	RestoredBranchName *string `json:"RestoredBranchName,omitempty" xml:"RestoredBranchName,omitempty"`
-	// The snapshot LSN used for restoration.
+	// The snapshot LSN used for the restoration.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type RestoreSnapshotRequest struct {
 	//
 	// 0/3522648
 	RestoredLsn *string `json:"RestoredLsn,omitempty" xml:"RestoredLsn,omitempty"`
-	// The target branch ID. If not specified, the backend selects the target branch based on the restoration process.
+	// The target branch ID. If you do not specify this parameter, the backend selects the target branch based on the restoration process.
 	//
 	// example:
 	//

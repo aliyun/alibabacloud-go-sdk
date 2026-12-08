@@ -36,15 +36,15 @@ type DescribeDBInstancePerformanceResponseBody struct {
 	//
 	// 2022-07-09T03:47Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The database engine of the instance.
+	// The database engine.
 	//
 	// example:
 	//
 	// gpdb
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The queried performance metrics.
+	// The list of performance metric values for the instance.
 	PerformanceKeys []*string `json:"PerformanceKeys,omitempty" xml:"PerformanceKeys,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

@@ -145,7 +145,7 @@ type ListAINodePoolsResponseBodyAINodePoolInfosAINodeInfos struct {
 	//
 	// example:
 	//
-	// bound
+	// bound：表示已绑定。
 	BindStatus *string `json:"BindStatus,omitempty" xml:"BindStatus,omitempty"`
 	// The time when the AI node was created.
 	//

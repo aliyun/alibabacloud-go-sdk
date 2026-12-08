@@ -92,11 +92,11 @@ type DescribeDownloadSQLLogsResponseBodyRecords struct {
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
 	// The task status. Valid values:
 	//
-	// - **running**: Downloading.
+	// - **running**: The download is in progress.
 	//
-	// - **finished**: Completed.
+	// - **finished**: The download is completed.
 	//
-	// - **failed**: Download failed.
+	// - **failed**: The download failed.
 	//
 	// example:
 	//

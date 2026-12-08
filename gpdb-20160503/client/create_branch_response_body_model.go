@@ -24,7 +24,7 @@ type CreateBranchResponseBody struct {
 	//
 	// br-xxxx
 	BranchId *string `json:"BranchId,omitempty" xml:"BranchId,omitempty"`
-	// The ID of the Supabase project that corresponds to the primary branch.
+	// The ID of the Supabase project to which the main branch belongs.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type PauseSaasServiceRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The service ID.
+	// The ID of the service.
 	//
 	// This parameter is required.
 	//

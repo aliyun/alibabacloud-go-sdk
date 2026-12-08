@@ -20,21 +20,21 @@ type iDescribeDiagnosisRecordsResponseBody interface {
 }
 
 type DescribeDiagnosisRecordsResponseBody struct {
-	// The threshold that determines whether the SQL statement must be truncated. The value is the number of characters.
+	// The list of SQL queries.
 	Items []*DescribeDiagnosisRecordsResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The page number.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// B4CAF581-2AC7-41AD-8940-D56DF7AADF5B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -106,13 +106,13 @@ type DescribeDiagnosisRecordsResponseBodyItems struct {
 	//
 	// adbtest
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
-	// The execution duration of the query. Unit: seconds.
+	// The total execution duration of the query. Unit: seconds.
 	//
 	// example:
 	//
 	// 1
 	Duration *int32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The ID of the query. It is a unique identifier of the query.
+	// The ID of the query, which is the unique identifier of the query.
 	//
 	// example:
 	//
@@ -124,45 +124,45 @@ type DescribeDiagnosisRecordsResponseBodyItems struct {
 	//
 	// SELECT 	- FROM t1,t2 WHERE t1.id=t2.id;
 	SQLStmt *string `json:"SQLStmt,omitempty" xml:"SQLStmt,omitempty"`
-	// Indicates whether the SQL statement needs to be truncated. Valid values:
+	// Specifies whether the SQL statement is truncated. Valid values:
 	//
-	// 	- **true**: The SQL statement needs to be truncated.
+	// - **true**: The SQL statement is truncated.
 	//
-	// 	- **false**: The SQL statement does not need to be truncated.
+	// - **false**: The SQL statement is not truncated.
 	//
 	// example:
 	//
 	// false
 	SQLTruncated *bool `json:"SQLTruncated,omitempty" xml:"SQLTruncated,omitempty"`
-	// The threshold used to determine whether an SQL statement must be truncated. The value is the number of characters.
+	// The truncation threshold of the SQL statement. The value is the number of characters in the string.
 	//
 	// example:
 	//
 	// 5120
 	SQLTruncatedThreshold *int32 `json:"SQLTruncatedThreshold,omitempty" xml:"SQLTruncatedThreshold,omitempty"`
-	// The ID of the session that contains the query.
+	// The ID of the session to which the query belongs.
 	//
 	// example:
 	//
 	// 50
 	SessionID *string `json:"SessionID,omitempty" xml:"SessionID,omitempty"`
-	// The start time of the query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+	// The start time of the query. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1651877940000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The execution state of the query. Valid values:
+	// The execution status of the query. Valid values:
 	//
-	// 	- **running**: The query is being executed.
+	// - **running**: The query is running.
 	//
-	// 	- **finished**: The query is complete.
+	// - **finished**: The query is completed.
 	//
 	// example:
 	//
 	// finished
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The name of the database account.
+	// The username.
 	//
 	// example:
 	//

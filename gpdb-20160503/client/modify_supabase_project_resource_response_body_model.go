@@ -22,7 +22,7 @@ type ModifySupabaseProjectResourceResponseBody struct {
 	//
 	// example:
 	//
-	// *********
+	// 123456789
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
 	// The Supabase instance ID.
 	//

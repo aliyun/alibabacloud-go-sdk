@@ -18,11 +18,11 @@ type iUpsertCollectionDataResponseBody interface {
 }
 
 type UpsertCollectionDataResponseBody struct {
-	// The returned message.
+	// The message.
 	//
 	// example:
 	//
-	// Successful
+	// success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -30,11 +30,11 @@ type UpsertCollectionDataResponseBody struct {
 	//
 	// ABB39CC3-4488-4857-905D-2E4A051D0521
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// The upload status. Valid values:
 	//
-	// 	- **success**
+	// - **success**: The upload succeeded.
 	//
-	// 	- **fail**
+	// - **fail**: The upload failed.
 	//
 	// example:
 	//

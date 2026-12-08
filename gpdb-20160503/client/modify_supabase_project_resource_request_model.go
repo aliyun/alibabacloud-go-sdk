@@ -22,7 +22,7 @@ type iModifySupabaseProjectResourceRequest interface {
 }
 
 type ModifySupabaseProjectResourceRequest struct {
-	// The specification change type.
+	// The modification type.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type ModifySupabaseProjectResourceRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The storage size, in GB.
+	// The storage capacity. Unit: GB.
 	//
 	// example:
 	//

@@ -123,7 +123,7 @@ type DescribeDataSharePerformanceResponseBodyPerformanceKeys struct {
 	//
 	// adbpg_datashare_topic_count
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The performance metric series.
+	// The series of the performance metric.
 	Series []*DescribeDataSharePerformanceResponseBodyPerformanceKeysSeries `json:"Series,omitempty" xml:"Series,omitempty" type:"Repeated"`
 	// The unit of the performance metric.
 	//
@@ -188,7 +188,7 @@ type DescribeDataSharePerformanceResponseBodyPerformanceKeysSeries struct {
 	//
 	// adbpg_datashare_topic_count
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The list of performance metric values, which consists of one or more values.
+	// The list of performance metric values. The list contains one or more values.
 	Values []*DescribeDataSharePerformanceResponseBodyPerformanceKeysSeriesValues `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -232,7 +232,7 @@ func (s *DescribeDataSharePerformanceResponseBodyPerformanceKeysSeries) Validate
 }
 
 type DescribeDataSharePerformanceResponseBodyPerformanceKeysSeriesValues struct {
-	// The performance metric value.
+	// The value of the performance metric.
 	Point []*string `json:"Point,omitempty" xml:"Point,omitempty" type:"Repeated"`
 }
 

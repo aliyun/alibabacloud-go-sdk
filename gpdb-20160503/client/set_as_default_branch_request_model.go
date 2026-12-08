@@ -18,7 +18,7 @@ type iSetAsDefaultBranchRequest interface {
 }
 
 type SetAsDefaultBranchRequest struct {
-	// The branch ID that uniquely identifies a Supabase branch.
+	// The branch ID, which uniquely identifies a Supabase branch.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type SetAsDefaultBranchRequest struct {
 	//
 	// br-xxxx
 	BranchId *string `json:"BranchId,omitempty" xml:"BranchId,omitempty"`
-	// The ID of the Supabase project that corresponds to the primary branch.
+	// The ID of the Supabase project to which the main branch belongs.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type SetAsDefaultBranchRequest struct {
 	//
 	// spb-xxxx
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The region ID. This parameter is required when you create a primary branch. When you create a sub-branch, this parameter inherits the region of the primary branch by default.
+	// The region ID. This parameter is required when you create a main branch. When you create a child branch, it inherits the region of the main branch by default.
 	//
 	// example:
 	//

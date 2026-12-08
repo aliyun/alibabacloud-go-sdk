@@ -22,7 +22,7 @@ type iListModelOperatorServicesResponseBody interface {
 }
 
 type ListModelOperatorServicesResponseBody struct {
-	// The page number.
+	// The current page number.
 	//
 	// example:
 	//
@@ -123,9 +123,9 @@ type ListModelOperatorServicesResponseBodyServices struct {
 	//
 	// agdb-xxx
 	ServiceId *string `json:"ServiceId,omitempty" xml:"ServiceId,omitempty"`
-	// The status of the model operator service. Valid values:
+	// The lifecycle status of the model operator service. The return value from the server is retained. Valid values:
 	//
-	// - active: Normal.
+	// - active: Running.
 	//
 	// - locking: Locking.
 	//
@@ -133,9 +133,9 @@ type ListModelOperatorServicesResponseBodyServices struct {
 	//
 	// - unlocking: Unlocking.
 	//
-	// - deleting: Releasing.
+	// - deleting: Deleting. The underlying resources are still being asynchronously cleaned up.
 	//
-	// This status indicates the processing status of the control plane and does not mean that data plane propagation of the MO gateway is complete.
+	// This field indicates the service status, which differs from the Creating, Running, Locked, and Deleting statuses of an API key. A transitional status does not indicate that the operation is complete. After a service is deleted, it no longer appears in the list.
 	//
 	// example:
 	//

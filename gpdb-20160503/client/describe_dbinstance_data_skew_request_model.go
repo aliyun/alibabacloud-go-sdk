@@ -22,9 +22,9 @@ type iDescribeDBInstanceDataSkewRequest interface {
 }
 
 type DescribeDBInstanceDataSkewRequest struct {
-	// The ID of the instance.
+	// The instance ID.
 	//
-	// >  You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.
 	//
 	// This parameter is required.
 	//
@@ -38,13 +38,13 @@ type DescribeDBInstanceDataSkewRequest struct {
 	//
 	// test
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
-	// order by condition
+	// The sorting condition.
 	//
 	// example:
 	//
-	// {Field: TableSkew, Type: Desc}
+	// {Field: TableSize, Type: Desc}
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The number of the page to return. The value must be an integer that is greater than 0. Default value: **1**.
+	// The page number. The value must be greater than 0 and cannot exceed the maximum value of the Integer type. Default value: **1**.
 	//
 	// example:
 	//
@@ -52,17 +52,17 @@ type DescribeDBInstanceDataSkewRequest struct {
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- **30**
+	// - **30**
 	//
-	// 	- **50**
+	// - **50**
 	//
-	// 	- **100**
+	// - **100**
 	//
 	// Default value: **30**.
 	//
 	// example:
 	//
-	// 20
+	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 }
 

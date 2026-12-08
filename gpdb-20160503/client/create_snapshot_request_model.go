@@ -22,19 +22,19 @@ type iCreateSnapshotRequest interface {
 }
 
 type CreateSnapshotRequest struct {
-	// The idempotence token. Ensures that repeated requests do not result in duplicate operations.
+	// The idempotency token. It ensures that duplicate requests do not execute the same operation.
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-426655440000
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The LSN for the snapshot. You must specify either this parameter or SnapshotTimestamp. If this parameter is specified, the snapshot is created based on the specified LSN.
+	// The log sequence number (LSN) for the snapshot. You must specify either this parameter or SnapshotTimestamp. If specified, the snapshot is created based on this LSN.
 	//
 	// example:
 	//
 	// 0/3522648
 	Lsn *string `json:"Lsn,omitempty" xml:"Lsn,omitempty"`
-	// The Supabase project ID.
+	// The ID of the Supabase project.
 	//
 	// This parameter is required.
 	//
@@ -42,13 +42,13 @@ type CreateSnapshotRequest struct {
 	//
 	// spb-xxxx
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The region ID. Specifies the region in which to perform the operation.
+	// The region ID.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The point in time for the snapshot. You must specify either this parameter or Lsn. If this parameter is specified, the snapshot is created based on the specified point in time.
+	// The point in time for the snapshot. You must specify either this parameter or Lsn. If specified, the snapshot is created based on this point in time.
 	//
 	// example:
 	//

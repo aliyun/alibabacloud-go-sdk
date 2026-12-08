@@ -20,22 +20,22 @@ type iModifyVectorConfigurationRequest interface {
 type ModifyVectorConfigurationRequest struct {
 	// The instance ID.
 	//
-	// >  You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances in a region.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances in a specific region.
 	//
 	// example:
 	//
 	// gp-bp12ga6v69h86****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// Specifies whether to enable vector engine optimization. Valid values:
+	// Specifies whether to enable the vector engine optimization configuration. Valid values:
 	//
-	// 	- **enabled**
+	// - **enabled**: Enables vector engine optimization.
 	//
-	// 	- **disabled**
+	// - **disabled**: Disables vector engine optimization.
 	//
-	// > 	- We recommend that you **do not enable*	- vector engine optimization in mainstream analysis and real-time data warehousing scenarios.
+	// > - For mainstream analytics, data warehouse, and real-time data warehouse scenarios, **do not enable*	- vector engine optimization.
 	//
-	// > 	- We recommend that you **enable*	- vector engine optimization in AI Generated Content (AIGC) and vector retrieval scenarios that require the vector analysis engine.
+	// - For users who use the vector analysis engine for AIGC and vector retrieval scenarios, **enable*	- vector engine optimization.
 	//
 	// example:
 	//

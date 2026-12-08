@@ -17,7 +17,7 @@ type iDescribeAccountsResponseBody interface {
 
 type DescribeAccountsResponseBody struct {
 	Accounts *DescribeAccountsResponseBodyAccounts `json:"Accounts,omitempty" xml:"Accounts,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

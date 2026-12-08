@@ -16,7 +16,7 @@ type iDeleteApiKeyRequest interface {
 }
 
 type DeleteApiKeyRequest struct {
-	// API KEY ID。
+	// The API key ID.
 	//
 	// This parameter is required.
 	//

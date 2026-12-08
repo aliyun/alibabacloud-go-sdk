@@ -16,15 +16,15 @@ type iGetAccountRequest interface {
 }
 
 type GetAccountRequest struct {
-	// The name of the initial account. The name must meet the following requirements:
+	// The initial account name. The name must meet the following requirements:
 	//
-	// - The name can contain lowercase letters, digits, and underscores (_).
+	// - It can contain lowercase letters, digits, and underscores (_).
 	//
-	// - The name must start with a lowercase letter and end with a lowercase letter or digit.
+	// - It must start with a lowercase letter and end with a lowercase letter or a digit.
 	//
-	// - The name cannot start with gp.
+	// - It cannot start with gp.
 	//
-	// - The name must be 2 to 16 characters in length.
+	// - It must be 2 to 16 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type GetAccountRequest struct {
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
 	// The instance ID.
 	//
-	// >You can specify up to 30 instance IDs for batch operations. Separate multiple instance IDs with commas (,).
+	// > You can specify up to 30 instance IDs for batch operations. Separate multiple IDs with commas (,).
 	//
 	// This parameter is required.
 	//

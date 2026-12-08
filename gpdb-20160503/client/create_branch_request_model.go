@@ -36,7 +36,7 @@ type iCreateBranchRequest interface {
 }
 
 type CreateBranchRequest struct {
-	// The branch name.
+	// The name of the branch.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type CreateBranchRequest struct {
 	//
 	// dev
 	BranchName *string `json:"BranchName,omitempty" xml:"BranchName,omitempty"`
-	// The client idempotency token. This token ensures the idempotence of retry requests.
+	// The client token used to ensure the idempotence of retry requests.
 	//
 	// example:
 	//
@@ -56,15 +56,13 @@ type CreateBranchRequest struct {
 	//
 	// test branch
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The time when the branch automatically expires and is deleted. The value is in the ISO 8601 UTC format.
+	// The time when the branch is automatically deleted after expiration. The time is in the ISO 8601 UTC format.
 	//
 	// example:
 	//
 	// 2026-10-08T09:11:12Z
 	ExpiresAt *string `json:"ExpiresAt,omitempty" xml:"ExpiresAt,omitempty"`
-	// The initialization source of the branch.
-	//
-	// Valid values:
+	// The initialization source for the branch. Valid values:
 	//
 	// - ParentData: copies the schema and data from the parent branch. This is the default value.
 	//
@@ -74,7 +72,7 @@ type CreateBranchRequest struct {
 	//
 	// ParentData
 	InitSource *string `json:"InitSource,omitempty" xml:"InitSource,omitempty"`
-	// The ID of the parent branch. This parameter specifies the parent branch for the new branch or query condition.
+	// The ID of the parent branch. This parameter specifies the parent branch for the new branch or query conditions.
 	//
 	// This parameter is required.
 	//
@@ -82,13 +80,13 @@ type CreateBranchRequest struct {
 	//
 	// br-main
 	ParentBranchId *string `json:"ParentBranchId,omitempty" xml:"ParentBranchId,omitempty"`
-	// The log sequence number (LSN) selected when creating a branch from the parent branch.
+	// The log sequence number (LSN) selected when you create a branch from the parent branch.
 	//
 	// example:
 	//
 	// 0/3522648
 	ParentLsn *string `json:"ParentLsn,omitempty" xml:"ParentLsn,omitempty"`
-	// The point in time for data synchronization when creating a branch from the parent branch. The value is in the ISO 8601 UTC format.
+	// The point in time for data synchronization when you create a branch from the parent branch. The time is in the ISO 8601 UTC format.
 	//
 	// Default value: the current time.
 	//
@@ -96,7 +94,7 @@ type CreateBranchRequest struct {
 	//
 	// 2026-04-08T09:11:12Z
 	ParentTimestamp *string `json:"ParentTimestamp,omitempty" xml:"ParentTimestamp,omitempty"`
-	// The ID of the Supabase project that corresponds to the primary branch.
+	// The ID of the Supabase project to which the main branch belongs.
 	//
 	// This parameter is required.
 	//
@@ -104,25 +102,23 @@ type CreateBranchRequest struct {
 	//
 	// spb-xxxx
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// Specifies whether to enable branch protection.
+	// Specifies whether to enable branch protection. Valid values:
 	//
-	// Valid values:
+	// - true: enables branch protection.
 	//
-	// - true: Enables branch protection.
-	//
-	// - false: Disables branch protection. This is the default value.
+	// - false: disables branch protection. This is the default value.
 	//
 	// example:
 	//
 	// false
 	Protected *bool `json:"Protected,omitempty" xml:"Protected,omitempty"`
-	// The region ID. This parameter is required when you create a primary branch. When you create a child branch, the region is inherited from the primary branch by default.
+	// The region ID. This parameter is required when you create a main branch. When you create a child branch, it inherits the region of the main branch by default.
 	//
 	// example:
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The list of branch tags.
+	// The list of tags for the branch.
 	Tag []*CreateBranchRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 

@@ -18,7 +18,7 @@ type iDescribeDiagnosisDimensionsResponseBody interface {
 }
 
 type DescribeDiagnosisDimensionsResponseBody struct {
-	// The names of the databases.
+	// The database names.
 	Databases []*string `json:"Databases,omitempty" xml:"Databases,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -26,7 +26,7 @@ type DescribeDiagnosisDimensionsResponseBody struct {
 	//
 	// 9ADCAACA-E0E8-5319-AE3B-E260E957BDF9
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The names of the database accounts.
+	// The usernames.
 	UserNames []*string `json:"UserNames,omitempty" xml:"UserNames,omitempty" type:"Repeated"`
 }
 

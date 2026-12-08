@@ -20,7 +20,7 @@ type iGetSupabaseUpdateVersionResponseBody interface {
 }
 
 type GetSupabaseUpdateVersionResponseBody struct {
-	// The latest available upgrade version.
+	// The latest version available for upgrade.
 	//
 	// example:
 	//

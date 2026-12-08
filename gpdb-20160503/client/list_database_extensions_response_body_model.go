@@ -16,7 +16,7 @@ type iListDatabaseExtensionsResponseBody interface {
 }
 
 type ListDatabaseExtensionsResponseBody struct {
-	// The list of plug-ins.
+	// The list of extensions.
 	Extensions []*ListDatabaseExtensionsResponseBodyExtensions `json:"Extensions,omitempty" xml:"Extensions,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -66,19 +66,19 @@ func (s *ListDatabaseExtensionsResponseBody) Validate() error {
 }
 
 type ListDatabaseExtensionsResponseBodyExtensions struct {
-	// The plug-in description.
+	// The description of the extension.
 	//
 	// example:
 	//
 	// zhparser
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The plug-in name.
+	// The name of the extension.
 	//
 	// example:
 	//
 	// zhparser
 	ExtensionName *string `json:"ExtensionName,omitempty" xml:"ExtensionName,omitempty"`
-	// The plug-in status.
+	// The status of the extension.
 	//
 	// example:
 	//

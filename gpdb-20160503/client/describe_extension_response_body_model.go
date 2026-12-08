@@ -42,25 +42,25 @@ type DescribeExtensionResponseBody struct {
 	//
 	// zhparser
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The extension ID.
+	// The ID of the extension.
 	//
 	// example:
 	//
 	// 37
 	ExtensionId *string `json:"ExtensionId,omitempty" xml:"ExtensionId,omitempty"`
-	// The extension name.
+	// The name of the extension.
 	//
 	// example:
 	//
 	// zhparser
 	ExtensionName *string `json:"ExtensionName,omitempty" xml:"ExtensionName,omitempty"`
-	// Indicates whether an instance restart is required after you install the extension.
+	// Indicates whether the instance must be restarted to install the extension.
 	//
 	// example:
 	//
 	// False
 	IsInstallNeedRestart *bool `json:"IsInstallNeedRestart,omitempty" xml:"IsInstallNeedRestart,omitempty"`
-	// Whether it is the latest version extension.
+	// Indicates whether the extension is the latest version.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type DescribeExtensionResponseBody struct {
 	//
 	// 2.1
 	LatestVersion *string `json:"LatestVersion,omitempty" xml:"LatestVersion,omitempty"`
-	// Request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

@@ -9,6 +9,8 @@ type iUpdateSupabaseVersionRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetEnableMultiTenant(v bool) *UpdateSupabaseVersionRequest
+	GetEnableMultiTenant() *bool
 	SetMinorVersion(v string) *UpdateSupabaseVersionRequest
 	GetMinorVersion() *string
 	SetProjectId(v string) *UpdateSupabaseVersionRequest
@@ -18,6 +20,8 @@ type iUpdateSupabaseVersionRequest interface {
 }
 
 type UpdateSupabaseVersionRequest struct {
+	// Specifies whether to enable schema multi-tenant mode. Set the value to true to enable multi-tenant mode for an existing single-tenant instance. If you do not specify this parameter, the original version upgrade behavior is retained. Multi-tenant mode cannot be disabled for instances where it is already enabled.
+	EnableMultiTenant *bool `json:"EnableMultiTenant,omitempty" xml:"EnableMultiTenant,omitempty"`
 	// The target minor version. You can query the supported upgrade versions for the current project by calling GetSupabaseUpdateVersion.
 	//
 	// example:
@@ -32,7 +36,7 @@ type UpdateSupabaseVersionRequest struct {
 	//
 	// spb-xxxx
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The region ID.
+	// The region ID. It specifies the region for the query or operation.
 	//
 	// example:
 	//
@@ -48,6 +52,10 @@ func (s UpdateSupabaseVersionRequest) GoString() string {
 	return s.String()
 }
 
+func (s *UpdateSupabaseVersionRequest) GetEnableMultiTenant() *bool {
+	return s.EnableMultiTenant
+}
+
 func (s *UpdateSupabaseVersionRequest) GetMinorVersion() *string {
 	return s.MinorVersion
 }
@@ -58,6 +66,11 @@ func (s *UpdateSupabaseVersionRequest) GetProjectId() *string {
 
 func (s *UpdateSupabaseVersionRequest) GetRegionId() *string {
 	return s.RegionId
+}
+
+func (s *UpdateSupabaseVersionRequest) SetEnableMultiTenant(v bool) *UpdateSupabaseVersionRequest {
+	s.EnableMultiTenant = &v
+	return s
 }
 
 func (s *UpdateSupabaseVersionRequest) SetMinorVersion(v string) *UpdateSupabaseVersionRequest {

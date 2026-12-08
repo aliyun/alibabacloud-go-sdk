@@ -16,7 +16,7 @@ type iDeleteModelServiceRequest interface {
 }
 
 type DeleteModelServiceRequest struct {
-	// The cluster ID.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type DeleteModelServiceRequest struct {
 	//
 	// gp-xxxxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The ID of the model service to be deleted.
+	// The ID of the model service to delete.
 	//
 	// This parameter is required.
 	//

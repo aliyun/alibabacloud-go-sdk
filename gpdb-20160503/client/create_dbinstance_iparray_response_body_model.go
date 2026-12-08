@@ -14,7 +14,7 @@ type iCreateDBInstanceIPArrayResponseBody interface {
 }
 
 type CreateDBInstanceIPArrayResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

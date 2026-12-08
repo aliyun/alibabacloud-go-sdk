@@ -16,7 +16,7 @@ type iRestartSupabaseProjectRequest interface {
 }
 
 type RestartSupabaseProjectRequest struct {
-	// The Supabase project ID.
+	// The ID of the Supabase project.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type RestartSupabaseProjectRequest struct {
 	//
 	// spb-xxxx
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The region ID. Specifies the region in which to query or perform the operation.
+	// The region ID. Specifies the region for the query or operation.
 	//
 	// example:
 	//

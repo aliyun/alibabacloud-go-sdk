@@ -28,7 +28,7 @@ type iQueryKnowledgeBasesContentResponseBody interface {
 }
 
 type QueryKnowledgeBasesContentResponseBody struct {
-	// The number of tokens used during vectorization.
+	// The number of tokens used for vectorization.
 	//
 	// > A token is the smallest unit into which the input text is divided. A token can be a word, a phrase, a punctuation mark, or a character.
 	//
@@ -51,11 +51,11 @@ type QueryKnowledgeBasesContentResponseBody struct {
 	//
 	// ABB39CC3-4488-4857-905D-2E4A051D0521
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The execution status of the API operation. Valid values:
+	// The API execution status. Valid values:
 	//
-	// - **success**: The operation is successful.
+	// - **success**: The execution is successful.
 	//
-	// - **fail**: The operation fails.
+	// - **fail**: The execution fails.
 	//
 	// example:
 	//
@@ -507,15 +507,15 @@ func (s *QueryKnowledgeBasesContentResponseBodyRelationsRelations) Validate() er
 }
 
 type QueryKnowledgeBasesContentResponseBodyUsage struct {
-	// The number of entries used during vectorization.
+	// The number of entries used for vectorization.
 	//
-	// > An entry refers to the number of items processed when vectorizing text or images. For example, processing text once counts as 1 entry, and processing an image once counts as 2 entries.
+	// > An entry refers to the number of items processed when text or images are vectorized. For example, processing text once counts as 1 entry, and processing an image once counts as 2 entries.
 	//
 	// example:
 	//
 	// 10
 	EmbeddingEntries *string `json:"EmbeddingEntries,omitempty" xml:"EmbeddingEntries,omitempty"`
-	// The number of tokens used during vectorization.
+	// The number of tokens used for vectorization.
 	//
 	// > A token is the smallest unit into which the input text is divided. A token can be a word, a phrase, a punctuation mark, or a character.
 	//

@@ -20,7 +20,7 @@ type iCheckHadoopDataSourceRequest interface {
 }
 
 type CheckHadoopDataSourceRequest struct {
-	// The Hadoop path to be checked.
+	// The Hadoop path to check.
 	//
 	// This parameter is required.
 	//

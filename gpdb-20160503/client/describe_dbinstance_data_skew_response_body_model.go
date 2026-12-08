@@ -20,21 +20,21 @@ type iDescribeDBInstanceDataSkewResponseBody interface {
 }
 
 type DescribeDBInstanceDataSkewResponseBody struct {
-	// Details about data skew.
+	// The list of data skew details.
 	Items []*DescribeDBInstanceDataSkewResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The page number of the returned page.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// B4CAF581-2AC7-41AD-8940-D56DF7AADF5B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -124,7 +124,7 @@ type DescribeDBInstanceDataSkewResponseBodyItems struct {
 	//
 	// schema1
 	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	// The sequence number of the data skew case. All data skew cases are sorted by severity in descending order.
+	// The sequence number. The entries are sorted in descending order of data skew.
 	//
 	// example:
 	//
@@ -142,13 +142,13 @@ type DescribeDBInstanceDataSkewResponseBodyItems struct {
 	//
 	// 100000
 	TableSize *string `json:"TableSize,omitempty" xml:"TableSize,omitempty"`
-	// The skew ratio of the table. Valid values: 0 to 100. Unit: %. A greater value indicates that the table is more severely skewed. A smaller value indicates less impact on query performance. A value of 0 indicates no data skew.
+	// The data skew percentage of the table. Valid values: 0 to 100. Unit: %. A larger value indicates more severe data skew. A smaller value is more beneficial to the query performance of the database. A value of 0 indicates no data skew.
 	//
 	// example:
 	//
 	// 10.23
 	TableSkew *string `json:"TableSkew,omitempty" xml:"TableSkew,omitempty"`
-	// The time when the table was last deleted, inserted, or updated.
+	// The time when the table was last updated by a DELETE, INSERT, or UPDATE operation.
 	//
 	// example:
 	//

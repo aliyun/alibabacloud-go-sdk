@@ -20,7 +20,7 @@ type iDeleteAINodeRequest interface {
 }
 
 type DeleteAINodeRequest struct {
-	// The number of AINodes to be deleted.
+	// The number of AI nodes to delete.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type DeleteAINodeRequest struct {
 	//
 	// 1
 	AINodeNum *int32 `json:"AINodeNum,omitempty" xml:"AINodeNum,omitempty"`
-	// The ID of the AINode resource pool.
+	// The ID of the AI node pool.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type DeleteAINodeRequest struct {
 	AINodePoolId *string `json:"AINodePoolId,omitempty" xml:"AINodePoolId,omitempty"`
 	// The ID of the instance.
 	//
-	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to view the details of all AnalyticDB for PostgreSQL instances in the target region, including the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type DeleteAINodeRequest struct {
 	//
 	// gp-xxxxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The list of AINodes to be deleted.
+	// The list of AI nodes to delete.
 	NodeNames []*string `json:"NodeNames,omitempty" xml:"NodeNames,omitempty" type:"Repeated"`
 }
 

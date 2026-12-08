@@ -16,7 +16,7 @@ type iGetSupabaseProjectRequest interface {
 }
 
 type GetSupabaseProjectRequest struct {
-	// The Supabase instance ID. You can obtain this value from the Supabase page in the console.
+	// Instance ID of the Supabase instance. You can obtain instance ID on the Supabase page in the console.
 	//
 	// This parameter is required.
 	//

@@ -14,7 +14,7 @@ type iUntagResourcesResponseBody interface {
 }
 
 type UntagResourcesResponseBody struct {
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//

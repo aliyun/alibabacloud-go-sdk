@@ -24,7 +24,7 @@ type GetSupabaseUpdateVersionRequest struct {
 	//
 	// spb-xxxx
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The region ID.
+	// The region ID. Specifies the region for the query or operation.
 	//
 	// example:
 	//

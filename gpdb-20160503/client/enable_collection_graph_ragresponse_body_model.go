@@ -40,9 +40,9 @@ type EnableCollectionGraphRAGResponseBody struct {
   RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
   // The status. Valid values:
   // 
-  // - **success**: Success.
+  // - **success**: The operation is successful.
   // 
-  // - **fail**: Failure.
+  // - **fail**: The operation failed.
   // 
   // example:
   // 

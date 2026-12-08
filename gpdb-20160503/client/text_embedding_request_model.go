@@ -43,18 +43,14 @@ type TextEmbeddingRequest struct {
 	// 1024
 	Dimension *int32 `json:"Dimension,omitempty" xml:"Dimension,omitempty"`
 	// The list of text content to vectorize. The list can contain up to 100 items.
-	//
-	// example:
-	//
-	// What is ADBPG?
 	Input []*string `json:"Input,omitempty" xml:"Input,omitempty" type:"Repeated"`
-	// The embedding model. Valid values:
+	// The vector model. Valid values:
 	//
 	// - text-embedding-v1: 1536 dimensions
 	//
 	// - text-embedding-v2: 1536 dimensions
 	//
-	// - text-embedding-v3 (default): 1024, 768, and 512 dimensions
+	// - text-embedding-v3 (default): 1024, 768, or 512 dimensions
 	//
 	// - text2vec (not recommended): 1024 dimensions
 	//

@@ -20,7 +20,7 @@ type iDescribeDiagnosisMonitorPerformanceResponseBody interface {
 }
 
 type DescribeDiagnosisMonitorPerformanceResponseBody struct {
-	// Details of query execution.
+	// The list of SQL queries.
 	Performances []*DescribeDiagnosisMonitorPerformanceResponseBodyPerformances `json:"Performances,omitempty" xml:"Performances,omitempty" type:"Repeated"`
 	// The threshold for the number of queries.
 	//
@@ -28,11 +28,11 @@ type DescribeDiagnosisMonitorPerformanceResponseBody struct {
 	//
 	// 10000
 	PerformancesThreshold *int32 `json:"PerformancesThreshold,omitempty" xml:"PerformancesThreshold,omitempty"`
-	// Indicates whether the queries are truncated when the number of queries exceeds the threshold. Valid values:
+	// Indicates whether the number of queries is truncated. Valid values:
 	//
-	// 	- **true**: The queries are truncated.
+	// - **true**: Truncated.
 	//
-	// 	- **false**: The queries are not truncated.
+	// - **false**: Not truncated.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ func (s *DescribeDiagnosisMonitorPerformanceResponseBody) Validate() error {
 }
 
 type DescribeDiagnosisMonitorPerformanceResponseBodyPerformances struct {
-	// The execution duration of the query. Unit: milliseconds.
+	// The total execution time of the query. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -116,29 +116,29 @@ type DescribeDiagnosisMonitorPerformanceResponseBodyPerformances struct {
 	//
 	// adbtest
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
-	// The ID of the query. It is a unique identifier of the query.
+	// The ID of the query, which is the unique identifier of the query.
 	//
 	// example:
 	//
 	// 2022042612465401000000012903151998970
 	QueryID *string `json:"QueryID,omitempty" xml:"QueryID,omitempty"`
-	// The start time of the query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+	// The start time of the query. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1651877940000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The execution state of the query. Valid values:
+	// The execution status of the query. Valid values:
 	//
-	// 	- **running**: The query is being executed.
+	// - **running**: Running.
 	//
-	// 	- **finished**: The query is complete.
+	// - **finished**: Completed.
 	//
 	// example:
 	//
 	// finished
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The name of the database account.
+	// The username.
 	//
 	// example:
 	//

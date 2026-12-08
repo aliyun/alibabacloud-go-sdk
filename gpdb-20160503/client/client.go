@@ -755,17 +755,17 @@ func (client *Client) CancelUpsertCollectionDataJob(request *CancelUpsertCollect
 
 // Summary:
 //
-// Provides an AI chat service by combining knowledge bases and large language models.
+// Provides intelligent Q&A services by combining knowledge bases and large language models.
 //
 // Description:
 //
-// This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on knowledge base content. You can configure various parameters to customize the request, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. In addition, a default system prompt template is provided, and you can customize the system prompt.
+// This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on knowledge base content. You can configure various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. In addition, a default system prompt template is provided, and you can customize system prompts.
 //
 // - **DBInstanceId**: Required. The ID of the database instance.
 //
-// - **KnowledgeParams**: Optional. The knowledge retrieval parameters, such as the retrieval content and merge strategy.
+// - **KnowledgeParams**: Optional. The parameters related to knowledge retrieval, such as retrieval content and merge strategies.
 //
-// - **ModelParams**: Required. The model inference parameters, such as the message list and the model name.
+// - **ModelParams**: Required. The parameters related to model inference, such as the message list and the model name.
 //
 // - **PromptTemplate**: Optional. The custom system prompt template.
 //
@@ -845,17 +845,17 @@ func (client *Client) ChatWithKnowledgeBaseWithOptions(tmpReq *ChatWithKnowledge
 
 // Summary:
 //
-// Provides an AI chat service by combining knowledge bases and large language models.
+// Provides intelligent Q&A services by combining knowledge bases and large language models.
 //
 // Description:
 //
-// This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on knowledge base content. You can configure various parameters to customize the request, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. In addition, a default system prompt template is provided, and you can customize the system prompt.
+// This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on knowledge base content. You can configure various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. In addition, a default system prompt template is provided, and you can customize system prompts.
 //
 // - **DBInstanceId**: Required. The ID of the database instance.
 //
-// - **KnowledgeParams**: Optional. The knowledge retrieval parameters, such as the retrieval content and merge strategy.
+// - **KnowledgeParams**: Optional. The parameters related to knowledge retrieval, such as retrieval content and merge strategies.
 //
-// - **ModelParams**: Required. The model inference parameters, such as the message list and the model name.
+// - **ModelParams**: Required. The parameters related to model inference, such as the message list and the model name.
 //
 // - **PromptTemplate**: Optional. The custom system prompt template.
 //
@@ -879,15 +879,15 @@ func (client *Client) ChatWithKnowledgeBase(request *ChatWithKnowledgeBaseReques
 //
 // Description:
 //
-// This API allows users to interact with large language models through specified knowledge base collections to obtain answers based on knowledge base content. It supports configuring various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. In addition, it provides a default system prompt template and allows users to customize system prompts.
+// This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on the knowledge base content. You can configure various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. Additionally, this API provides a default system prompt template and allows you to customize system prompts.
 //
-// - DBInstanceId: Required. Specifies the database instance ID.
+// - DBInstanceId: required. Specifies the ID of the database instance.
 //
-// - KnowledgeParams: Optional. Contains knowledge retrieval parameters, such as retrieval content and merge strategies.
+// - KnowledgeParams: optional. Contains parameters related to knowledge retrieval, such as retrieval content and merge strategies.
 //
-// - ModelParams: Required. Contains model inference parameters, such as the message list and the model name.
+// - ModelParams: required. Contains parameters related to model inference, such as the message list and the model name.
 //
-// - PromptTemplate: Optional. Used to customize the system prompt template.
+// - PromptTemplate: optional. Used to customize the system prompt template.
 //
 // @param tmpReq - ChatWithKnowledgeBaseStreamRequest
 //
@@ -906,15 +906,15 @@ func (client *Client) ChatWithKnowledgeBaseStreamWithSSE(tmpReq *ChatWithKnowled
 //
 // Description:
 //
-// This API allows users to interact with large language models through specified knowledge base collections to obtain answers based on knowledge base content. It supports configuring various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. In addition, it provides a default system prompt template and allows users to customize system prompts.
+// This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on the knowledge base content. You can configure various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. Additionally, this API provides a default system prompt template and allows you to customize system prompts.
 //
-// - DBInstanceId: Required. Specifies the database instance ID.
+// - DBInstanceId: required. Specifies the ID of the database instance.
 //
-// - KnowledgeParams: Optional. Contains knowledge retrieval parameters, such as retrieval content and merge strategies.
+// - KnowledgeParams: optional. Contains parameters related to knowledge retrieval, such as retrieval content and merge strategies.
 //
-// - ModelParams: Required. Contains model inference parameters, such as the message list and the model name.
+// - ModelParams: required. Contains parameters related to model inference, such as the message list and the model name.
 //
-// - PromptTemplate: Optional. Used to customize the system prompt template.
+// - PromptTemplate: optional. Used to customize the system prompt template.
 //
 // @param tmpReq - ChatWithKnowledgeBaseStreamRequest
 //
@@ -996,15 +996,15 @@ func (client *Client) ChatWithKnowledgeBaseStreamWithOptions(tmpReq *ChatWithKno
 //
 // Description:
 //
-// This API allows users to interact with large language models through specified knowledge base collections to obtain answers based on knowledge base content. It supports configuring various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. In addition, it provides a default system prompt template and allows users to customize system prompts.
+// This API allows you to interact with large language models through specified knowledge base collections to obtain answers based on the knowledge base content. You can configure various parameters to customize requests, including but not limited to the database instance ID, knowledge retrieval parameters, and model inference parameters. Additionally, this API provides a default system prompt template and allows you to customize system prompts.
 //
-// - DBInstanceId: Required. Specifies the database instance ID.
+// - DBInstanceId: required. Specifies the ID of the database instance.
 //
-// - KnowledgeParams: Optional. Contains knowledge retrieval parameters, such as retrieval content and merge strategies.
+// - KnowledgeParams: optional. Contains parameters related to knowledge retrieval, such as retrieval content and merge strategies.
 //
-// - ModelParams: Required. Contains model inference parameters, such as the message list and the model name.
+// - ModelParams: required. Contains parameters related to model inference, such as the message list and the model name.
 //
-// - PromptTemplate: Optional. Used to customize the system prompt template.
+// - PromptTemplate: optional. Used to customize the system prompt template.
 //
 // @param request - ChatWithKnowledgeBaseStreamRequest
 //
@@ -1244,11 +1244,11 @@ func (client *Client) CheckJDBCSourceNetConnection(request *CheckJDBCSourceNetCo
 
 // Summary:
 //
-// Checks for updatable versions of a SaaS service.
+// Checks for available updates for a SaaS service.
 //
 // Description:
 //
-// Checks for updatable versions of a SaaS service.
+// Checks for available updates for a SaaS service.
 //
 // @param request - CheckSaasServiceVersionRequest
 //
@@ -1296,11 +1296,11 @@ func (client *Client) CheckSaasServiceVersionWithOptions(request *CheckSaasServi
 
 // Summary:
 //
-// Checks for updatable versions of a SaaS service.
+// Checks for available updates for a SaaS service.
 //
 // Description:
 //
-// Checks for updatable versions of a SaaS service.
+// Checks for available updates for a SaaS service.
 //
 // @param request - CheckSaasServiceVersionRequest
 //
@@ -1318,7 +1318,7 @@ func (client *Client) CheckSaasServiceVersion(request *CheckSaasServiceVersionRe
 
 // Summary:
 //
-// Checks whether a service-linked role is created.
+// Checks whether the service-linked role is created.
 //
 // @param request - CheckServiceLinkedRoleRequest
 //
@@ -1362,7 +1362,7 @@ func (client *Client) CheckServiceLinkedRoleWithOptions(request *CheckServiceLin
 
 // Summary:
 //
-// Checks whether a service-linked role is created.
+// Checks whether the service-linked role is created.
 //
 // @param request - CheckServiceLinkedRoleRequest
 //
@@ -1380,7 +1380,7 @@ func (client *Client) CheckServiceLinkedRole(request *CheckServiceLinkedRoleRequ
 
 // Summary:
 //
-// Restores data to a new AnalyticDB for PostgreSQL instance.
+// Restores data to a specified instance.
 //
 // @param request - CloneDBInstanceRequest
 //
@@ -1432,7 +1432,7 @@ func (client *Client) CloneDBInstanceWithOptions(request *CloneDBInstanceRequest
 
 // Summary:
 //
-// Restores data to a new AnalyticDB for PostgreSQL instance.
+// Restores data to a specified instance.
 //
 // @param request - CloneDBInstanceRequest
 //
@@ -1532,17 +1532,13 @@ func (client *Client) CreateAIService(request *CreateAIServiceRequest) (_result 
 
 // Summary:
 //
-// Creates an initial account for an AnalyticDB for PostgreSQL instance.
+// Creates the initial account for an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-//	  Before you can use an AnalyticDB for PostgreSQL instance, you must create an initial account for the instance.
+// - Before using an AnalyticDB for PostgreSQL instance, you must create an initial account.
 //
-//		- You can call this operation to create only initial accounts. For information about how to create other types of accounts, see [Create a database account](https://help.aliyun.com/document_detail/50206.html).
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// - This operation only supports creating an initial account. To create other accounts, refer to [Create a database account](https://help.aliyun.com/document_detail/50206.html).
 //
 // @param request - CreateAccountRequest
 //
@@ -1610,17 +1606,13 @@ func (client *Client) CreateAccountWithOptions(request *CreateAccountRequest, ru
 
 // Summary:
 //
-// Creates an initial account for an AnalyticDB for PostgreSQL instance.
+// Creates the initial account for an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-//	  Before you can use an AnalyticDB for PostgreSQL instance, you must create an initial account for the instance.
+// - Before using an AnalyticDB for PostgreSQL instance, you must create an initial account.
 //
-//		- You can call this operation to create only initial accounts. For information about how to create other types of accounts, see [Create a database account](https://help.aliyun.com/document_detail/50206.html).
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// - This operation only supports creating an initial account. To create other accounts, refer to [Create a database account](https://help.aliyun.com/document_detail/50206.html).
 //
 // @param request - CreateAccountRequest
 //
@@ -1730,7 +1722,7 @@ func (client *Client) CreateApiKey(request *CreateApiKeyRequest) (_result *Creat
 
 // Summary:
 //
-// Creates a backup set.
+// Creates a backup.
 //
 // @param request - CreateBackupRequest
 //
@@ -1774,7 +1766,7 @@ func (client *Client) CreateBackupWithOptions(request *CreateBackupRequest, runt
 
 // Summary:
 //
-// Creates a backup set.
+// Creates a backup.
 //
 // @param request - CreateBackupRequest
 //
@@ -1796,7 +1788,7 @@ func (client *Client) CreateBackup(request *CreateBackupRequest) (_result *Creat
 //
 // Description:
 //
-// Creates a new Supabase branch based on a specified parent branch. By default, a child branch inherits the region, network, storage, and other resource configurations from the primary branch.
+// Creates a new Supabase branch based on a specified parent branch. By default, a child branch inherits resource configurations such as region, network, and storage from the main branch.
 //
 // @param request - CreateBranchRequest
 //
@@ -1888,7 +1880,7 @@ func (client *Client) CreateBranchWithOptions(request *CreateBranchRequest, runt
 //
 // Description:
 //
-// Creates a new Supabase branch based on a specified parent branch. By default, a child branch inherits the region, network, storage, and other resource configurations from the primary branch.
+// Creates a new Supabase branch based on a specified parent branch. By default, a child branch inherits resource configurations such as region, network, and storage from the main branch.
 //
 // @param request - CreateBranchRequest
 //
@@ -2083,6 +2075,10 @@ func (client *Client) CreateDBInstanceWithOptions(request *CreateDBInstanceReque
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AINodeSpecInfos) {
 		query["AINodeSpecInfos"] = request.AINodeSpecInfos
+	}
+
+	if !dara.IsNil(request.AutoRenew) {
+		query["AutoRenew"] = request.AutoRenew
 	}
 
 	if !dara.IsNil(request.BackupId) {
@@ -2312,7 +2308,7 @@ func (client *Client) CreateDBInstance(request *CreateDBInstanceRequest) (_resul
 
 // Summary:
 //
-// Creates an IP address whitelist group for an instance.
+// Creates an IP whitelist group for an instance.
 //
 // @param tmpReq - CreateDBInstanceIPArrayRequest
 //
@@ -2374,7 +2370,7 @@ func (client *Client) CreateDBInstanceIPArrayWithOptions(tmpReq *CreateDBInstanc
 
 // Summary:
 //
-// Creates an IP address whitelist group for an instance.
+// Creates an IP whitelist group for an instance.
 //
 // @param request - CreateDBInstanceIPArrayRequest
 //
@@ -2392,15 +2388,15 @@ func (client *Client) CreateDBInstanceIPArray(request *CreateDBInstanceIPArrayRe
 
 // Summary:
 //
-// Creates a plan for an AnalyticDB for PostgreSQL instance.
+// Creates a scheduled plan.
 //
 // Description:
 //
-//	  The plan management feature is supported only for pay-as-you-go instances.
+// - The billing method of the instance must be pay-as-you-go.
 //
-//		- When you change the compute node specifications or change the number of compute nodes, transient connections may occur. We recommend that you perform these operations during off-peak hours.
+// - When you change the specifications or scale the instance, transient disconnections may occur. Set the execution time to off-peak hours.
 //
-// Before you call this operation, make sure that you are familiar with the billing of AnalyticDB for PostgreSQL. For more information, see [Billing methods](https://help.aliyun.com/document_detail/35406.html) and [AnalyticDB for PostgreSQL pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing).
+// Make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL before you call this operation.
 //
 // @param request - CreateDBInstancePlanRequest
 //
@@ -2476,15 +2472,15 @@ func (client *Client) CreateDBInstancePlanWithOptions(request *CreateDBInstanceP
 
 // Summary:
 //
-// Creates a plan for an AnalyticDB for PostgreSQL instance.
+// Creates a scheduled plan.
 //
 // Description:
 //
-//	  The plan management feature is supported only for pay-as-you-go instances.
+// - The billing method of the instance must be pay-as-you-go.
 //
-//		- When you change the compute node specifications or change the number of compute nodes, transient connections may occur. We recommend that you perform these operations during off-peak hours.
+// - When you change the specifications or scale the instance, transient disconnections may occur. Set the execution time to off-peak hours.
 //
-// Before you call this operation, make sure that you are familiar with the billing of AnalyticDB for PostgreSQL. For more information, see [Billing methods](https://help.aliyun.com/document_detail/35406.html) and [AnalyticDB for PostgreSQL pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing).
+// Make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL before you call this operation.
 //
 // @param request - CreateDBInstancePlanRequest
 //
@@ -2924,7 +2920,7 @@ func (client *Client) CreateExtensions(request *CreateExtensionsRequest) (_resul
 
 // Summary:
 //
-// # Create External Data Service
+// Creates an external data service.
 //
 // @param request - CreateExternalDataServiceRequest
 //
@@ -2984,7 +2980,7 @@ func (client *Client) CreateExternalDataServiceWithOptions(request *CreateExtern
 
 // Summary:
 //
-// # Create External Data Service
+// Creates an external data service.
 //
 // @param request - CreateExternalDataServiceRequest
 //
@@ -3378,11 +3374,105 @@ func (client *Client) CreateModelOperatorApiKey(request *CreateModelOperatorApiK
 
 // Summary:
 //
-// Creates a model service.
+// Creates a model creation operator sub-service.
 //
 // Description:
 //
-// Before you call this operation, make sure that you are familiar with the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
+// *Before invoking this operation, make sure that you fully understand the billing methods and pricing of the model creation operator sub-service, and confirm the prices for the target region and specifications in the console.**
+//
+// This operation creates a model creation operator sub-service and generates a sales order. If the request is successful, a ServiceId and an OrderId are returned. The sub-service is asynchronously activated by a sales callback, which does not mean that the sub-service is immediately active. You can invoke ListModelOperatorServices to query the sub-service status. After the sub-service is activated, you can invoke CreateModelOperatorApiKey to create invocation credentials.
+//
+// Each successful invocation may generate a new order. Do not query the progress by repeatedly creating sub-services. If an invocation timeout occurs or the result is ambiguous, check the original order and sub-service before you decide whether to retry.
+//
+// @param request - CreateModelOperatorServiceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateModelOperatorServiceResponse
+func (client *Client) CreateModelOperatorServiceWithOptions(request *CreateModelOperatorServiceRequest, runtime *dara.RuntimeOptions) (_result *CreateModelOperatorServiceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Cu) {
+		query["Cu"] = request.Cu
+	}
+
+	if !dara.IsNil(request.PayType) {
+		query["PayType"] = request.PayType
+	}
+
+	if !dara.IsNil(request.Period) {
+		query["Period"] = request.Period
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.UsedTime) {
+		query["UsedTime"] = request.UsedTime
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateModelOperatorService"),
+		Version:     dara.String("2016-05-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateModelOperatorServiceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a model creation operator sub-service.
+//
+// Description:
+//
+// *Before invoking this operation, make sure that you fully understand the billing methods and pricing of the model creation operator sub-service, and confirm the prices for the target region and specifications in the console.**
+//
+// This operation creates a model creation operator sub-service and generates a sales order. If the request is successful, a ServiceId and an OrderId are returned. The sub-service is asynchronously activated by a sales callback, which does not mean that the sub-service is immediately active. You can invoke ListModelOperatorServices to query the sub-service status. After the sub-service is activated, you can invoke CreateModelOperatorApiKey to create invocation credentials.
+//
+// Each successful invocation may generate a new order. Do not query the progress by repeatedly creating sub-services. If an invocation timeout occurs or the result is ambiguous, check the original order and sub-service before you decide whether to retry.
+//
+// @param request - CreateModelOperatorServiceRequest
+//
+// @return CreateModelOperatorServiceResponse
+func (client *Client) CreateModelOperatorService(request *CreateModelOperatorServiceRequest) (_result *CreateModelOperatorServiceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateModelOperatorServiceResponse{}
+	_body, _err := client.CreateModelOperatorServiceWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a model creation service.
+//
+// Description:
+//
+// Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
 //
 // @param tmpReq - CreateModelServiceRequest
 //
@@ -3478,11 +3568,11 @@ func (client *Client) CreateModelServiceWithOptions(tmpReq *CreateModelServiceRe
 
 // Summary:
 //
-// Creates a model service.
+// Creates a model creation service.
 //
 // Description:
 //
-// Before you call this operation, make sure that you are familiar with the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
+// Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
 //
 // @param request - CreateModelServiceRequest
 //
@@ -3692,7 +3782,7 @@ func (client *Client) CreateRemoteADBDataSource(request *CreateRemoteADBDataSour
 //
 // Description:
 //
-// Before you use this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
+// Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
 //
 // @param request - CreateSaasServiceRequest
 //
@@ -3768,7 +3858,7 @@ func (client *Client) CreateSaasServiceWithOptions(request *CreateSaasServiceReq
 //
 // Description:
 //
-// Before you use this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
+// Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
 //
 // @param request - CreateSaasServiceRequest
 //
@@ -3962,7 +4052,7 @@ func (client *Client) CreateSecret(request *CreateSecretRequest) (_result *Creat
 
 // Summary:
 //
-// Creates a service-linked role.
+// Creates a service-linked role (SLR).
 //
 // @param request - CreateServiceLinkedRoleRequest
 //
@@ -4010,7 +4100,7 @@ func (client *Client) CreateServiceLinkedRoleWithOptions(request *CreateServiceL
 
 // Summary:
 //
-// Creates a service-linked role.
+// Creates a service-linked role (SLR).
 //
 // @param request - CreateServiceLinkedRoleRequest
 //
@@ -4032,7 +4122,7 @@ func (client *Client) CreateServiceLinkedRole(request *CreateServiceLinkedRoleRe
 //
 // Description:
 //
-// Creates a snapshot for a Supabase project based on a specified point in time or Log Sequence Number (LSN). You must specify either SnapshotTimestamp or Lsn. ClientToken is used to ensure idempotence of the request.
+// This operation creates a snapshot for a Supabase project based on a specified point in time or log sequence number (LSN). You must specify either SnapshotTimestamp or Lsn. ClientToken ensures request idempotence.
 //
 // @param request - CreateSnapshotRequest
 //
@@ -4096,7 +4186,7 @@ func (client *Client) CreateSnapshotWithOptions(request *CreateSnapshotRequest, 
 //
 // Description:
 //
-// Creates a snapshot for a Supabase project based on a specified point in time or Log Sequence Number (LSN). You must specify either SnapshotTimestamp or Lsn. ClientToken is used to ensure idempotence of the request.
+// This operation creates a snapshot for a Supabase project based on a specified point in time or log sequence number (LSN). You must specify either SnapshotTimestamp or Lsn. ClientToken ensures request idempotence.
 //
 // @param request - CreateSnapshotRequest
 //
@@ -4446,7 +4536,7 @@ func (client *Client) CreateStreamingJob(request *CreateStreamingJobRequest) (_r
 //
 // Description:
 //
-// The instance must be in the running state. After a successful call, you can call ListSupabaseBackupJobs to query the progress of the backup job and call ListSupabaseDataBackups to query backup sets.
+// The instance must be in the running state. After a successful call, you can call ListSupabaseBackupJobs to query the progress of the backup job and call ListSupabaseDataBackups to query the backup sets.
 //
 // @param request - CreateSupabaseBackupRequest
 //
@@ -4498,7 +4588,7 @@ func (client *Client) CreateSupabaseBackupWithOptions(request *CreateSupabaseBac
 //
 // Description:
 //
-// The instance must be in the running state. After a successful call, you can call ListSupabaseBackupJobs to query the progress of the backup job and call ListSupabaseDataBackups to query backup sets.
+// The instance must be in the running state. After a successful call, you can call ListSupabaseBackupJobs to query the progress of the backup job and call ListSupabaseDataBackups to query the backup sets.
 //
 // @param request - CreateSupabaseBackupRequest
 //
@@ -4520,7 +4610,7 @@ func (client *Client) CreateSupabaseBackup(request *CreateSupabaseBackupRequest)
 //
 // Description:
 //
-// Creates a Supabase project in a specified region and active zone. This operation supports the free, pay-as-you-go, and subscription billing methods. You can specify the network, specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.
+// This operation creates a Supabase project in a specified region and active zone. It supports the free, pay-as-you-go, and subscription billing methods, and allows you to specify the network, project specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.
 //
 // @param request - CreateSupabaseProjectRequest
 //
@@ -4557,6 +4647,10 @@ func (client *Client) CreateSupabaseProjectWithOptions(request *CreateSupabasePr
 
 	if !dara.IsNil(request.DiskPerformanceLevel) {
 		query["DiskPerformanceLevel"] = request.DiskPerformanceLevel
+	}
+
+	if !dara.IsNil(request.EnableMultiTenant) {
+		query["EnableMultiTenant"] = request.EnableMultiTenant
 	}
 
 	if !dara.IsNil(request.EngineVersion) {
@@ -4648,7 +4742,7 @@ func (client *Client) CreateSupabaseProjectWithOptions(request *CreateSupabasePr
 //
 // Description:
 //
-// Creates a Supabase project in a specified region and active zone. This operation supports the free, pay-as-you-go, and subscription billing methods. You can specify the network, specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.
+// This operation creates a Supabase project in a specified region and active zone. It supports the free, pay-as-you-go, and subscription billing methods, and allows you to specify the network, project specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.
 //
 // @param request - CreateSupabaseProjectRequest
 //
@@ -4866,13 +4960,13 @@ func (client *Client) CreateWorkspace(request *CreateWorkspaceRequest) (_result 
 
 // Summary:
 //
-// # Delete AI Node
+// Deletes AI nodes.
 //
 // Description:
 //
-//	  Subscription instances cannot be manually released. They are automatically released when they expire.
+// - Subscription instances do not support manual release, and automatic release is triggered when the instance expires.
 //
-//		- You can call this operation to release pay-as-you-go instances only when they are in the **Running*	- state.
+// - Only pay-as-you-go instances in the **Running*	- state can be released by calling this operation.
 //
 // @param request - DeleteAINodeRequest
 //
@@ -4928,13 +5022,13 @@ func (client *Client) DeleteAINodeWithOptions(request *DeleteAINodeRequest, runt
 
 // Summary:
 //
-// # Delete AI Node
+// Deletes AI nodes.
 //
 // Description:
 //
-//	  Subscription instances cannot be manually released. They are automatically released when they expire.
+// - Subscription instances do not support manual release, and automatic release is triggered when the instance expires.
 //
-//		- You can call this operation to release pay-as-you-go instances only when they are in the **Running*	- state.
+// - Only pay-as-you-go instances in the **Running*	- state can be released by calling this operation.
 //
 // @param request - DeleteAINodeRequest
 //
@@ -5162,7 +5256,7 @@ func (client *Client) DeleteApiKey(request *DeleteApiKeyRequest) (_result *Delet
 
 // Summary:
 //
-// Deletes a backup set. You can call this operation to delete only physical backup sets that are manually backed up.
+// Deletes a backup. Note: Only physical manual backups can be deleted.
 //
 // @param request - DeleteBackupRequest
 //
@@ -5210,7 +5304,7 @@ func (client *Client) DeleteBackupWithOptions(request *DeleteBackupRequest, runt
 
 // Summary:
 //
-// Deletes a backup set. You can call this operation to delete only physical backup sets that are manually backed up.
+// Deletes a backup. Note: Only physical manual backups can be deleted.
 //
 // @param request - DeleteBackupRequest
 //
@@ -5232,7 +5326,7 @@ func (client *Client) DeleteBackup(request *DeleteBackupRequest) (_result *Delet
 //
 // Description:
 //
-// Deletes a specified Supabase branch. The default branch or a branch that still has child branches cannot be deleted.
+// Deletes a specified Supabase branch. You cannot delete the default branch or a branch that has child branches.
 //
 // @param request - DeleteBranchRequest
 //
@@ -5284,7 +5378,7 @@ func (client *Client) DeleteBranchWithOptions(request *DeleteBranchRequest, runt
 //
 // Description:
 //
-// Deletes a specified Supabase branch. The default branch or a branch that still has child branches cannot be deleted.
+// Deletes a specified Supabase branch. You cannot delete the default branch or a branch that has child branches.
 //
 // @param request - DeleteBranchRequest
 //
@@ -5302,7 +5396,7 @@ func (client *Client) DeleteBranch(request *DeleteBranchRequest) (_result *Delet
 
 // Summary:
 //
-// Deletes chunks from a document collection.
+// Deletes document chunks.
 //
 // @param tmpReq - DeleteChunksRequest
 //
@@ -5372,7 +5466,7 @@ func (client *Client) DeleteChunksWithOptions(tmpReq *DeleteChunksRequest, runti
 
 // Summary:
 //
-// Deletes chunks from a document collection.
+// Deletes document chunks.
 //
 // @param request - DeleteChunksRequest
 //
@@ -5574,13 +5668,9 @@ func (client *Client) DeleteCollectionData(request *DeleteCollectionDataRequest)
 //
 // Description:
 //
-//	  Subscription instances cannot be manually released. They are automatically released when they expire.
+// - Subscription instances do not support manual release. Automatic release is triggered when the instance expires.
 //
-//		- You can call this operation to release pay-as-you-go instances only when they are in the **Running*	- state.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// - Only pay-as-you-go instances in the **Running*	- state can be released by calling this operation.
 //
 // @param request - DeleteDBInstanceRequest
 //
@@ -5640,13 +5730,9 @@ func (client *Client) DeleteDBInstanceWithOptions(request *DeleteDBInstanceReque
 //
 // Description:
 //
-//	  Subscription instances cannot be manually released. They are automatically released when they expire.
+// - Subscription instances do not support manual release. Automatic release is triggered when the instance expires.
 //
-//		- You can call this operation to release pay-as-you-go instances only when they are in the **Running*	- state.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// - Only pay-as-you-go instances in the **Running*	- state can be released by calling this operation.
 //
 // @param request - DeleteDBInstanceRequest
 //
@@ -5664,7 +5750,7 @@ func (client *Client) DeleteDBInstance(request *DeleteDBInstanceRequest) (_resul
 
 // Summary:
 //
-// Deletes an IP whitelist group from an instance.
+// Deletes an IP address whitelist group for an instance.
 //
 // @param request - DeleteDBInstanceIPArrayRequest
 //
@@ -5712,7 +5798,7 @@ func (client *Client) DeleteDBInstanceIPArrayWithOptions(request *DeleteDBInstan
 
 // Summary:
 //
-// Deletes an IP whitelist group from an instance.
+// Deletes an IP address whitelist group for an instance.
 //
 // @param request - DeleteDBInstanceIPArrayRequest
 //
@@ -5730,15 +5816,7 @@ func (client *Client) DeleteDBInstanceIPArray(request *DeleteDBInstanceIPArrayRe
 
 // Summary:
 //
-// Deletes a plan from an AnalyticDB for PostgreSQL instance.
-//
-// Description:
-//
-// If you no longer need a plan, you can call this operation to delete the plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// Deletes a plan for an AnalyticDB for PostgreSQL instance.
 //
 // @param request - DeleteDBInstancePlanRequest
 //
@@ -5790,15 +5868,7 @@ func (client *Client) DeleteDBInstancePlanWithOptions(request *DeleteDBInstanceP
 
 // Summary:
 //
-// Deletes a plan from an AnalyticDB for PostgreSQL instance.
-//
-// Description:
-//
-// If you no longer need a plan, you can call this operation to delete the plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// Deletes a plan for an AnalyticDB for PostgreSQL instance.
 //
 // @param request - DeleteDBInstancePlanRequest
 //
@@ -6120,7 +6190,7 @@ func (client *Client) DeleteDocumentCollection(request *DeleteDocumentCollection
 
 // Summary:
 //
-// Uninstalls extensions.
+// Uninstalls a plug-in.
 //
 // @param request - DeleteExtensionRequest
 //
@@ -6176,7 +6246,7 @@ func (client *Client) DeleteExtensionWithOptions(request *DeleteExtensionRequest
 
 // Summary:
 //
-// Uninstalls extensions.
+// Uninstalls a plug-in.
 //
 // @param request - DeleteExtensionRequest
 //
@@ -6194,7 +6264,7 @@ func (client *Client) DeleteExtension(request *DeleteExtensionRequest) (_result 
 
 // Summary:
 //
-// # Delete External Data Service
+// Deletes an external data service.
 //
 // @param request - DeleteExternalDataServiceRequest
 //
@@ -6246,7 +6316,7 @@ func (client *Client) DeleteExternalDataServiceWithOptions(request *DeleteExtern
 
 // Summary:
 //
-// # Delete External Data Service
+// Deletes an external data service.
 //
 // @param request - DeleteExternalDataServiceRequest
 //
@@ -6494,7 +6564,167 @@ func (client *Client) DeleteJDBCDataSource(request *DeleteJDBCDataSourceRequest)
 
 // Summary:
 //
-// # Delete Model Service
+// Deletes a model operator API key.
+//
+// Description:
+//
+// Deletes a specified API key. A successful request indicates that the deletion intent is accepted, and external credentials are asynchronously cleaned up by the system. This does not mean that all underlying resources have been deleted.
+//
+// After the deletion is accepted, the key no longer appears in the ListModelOperatorApiKeys response. During the cleanup process, DescribeModelOperatorApiKey returns Deleting and does not return the plaintext key or the endpoint. After the cleanup is complete, it returns a resource not found error.
+//
+// Use the endpoint of the region to which the target key belongs, and specify an ApiKeyId greater than 0.
+//
+// @param request - DeleteModelOperatorApiKeyRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteModelOperatorApiKeyResponse
+func (client *Client) DeleteModelOperatorApiKeyWithOptions(request *DeleteModelOperatorApiKeyRequest, runtime *dara.RuntimeOptions) (_result *DeleteModelOperatorApiKeyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ApiKeyId) {
+		query["ApiKeyId"] = request.ApiKeyId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteModelOperatorApiKey"),
+		Version:     dara.String("2016-05-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteModelOperatorApiKeyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a model operator API key.
+//
+// Description:
+//
+// Deletes a specified API key. A successful request indicates that the deletion intent is accepted, and external credentials are asynchronously cleaned up by the system. This does not mean that all underlying resources have been deleted.
+//
+// After the deletion is accepted, the key no longer appears in the ListModelOperatorApiKeys response. During the cleanup process, DescribeModelOperatorApiKey returns Deleting and does not return the plaintext key or the endpoint. After the cleanup is complete, it returns a resource not found error.
+//
+// Use the endpoint of the region to which the target key belongs, and specify an ApiKeyId greater than 0.
+//
+// @param request - DeleteModelOperatorApiKeyRequest
+//
+// @return DeleteModelOperatorApiKeyResponse
+func (client *Client) DeleteModelOperatorApiKey(request *DeleteModelOperatorApiKeyRequest) (_result *DeleteModelOperatorApiKeyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteModelOperatorApiKeyResponse{}
+	_body, _err := client.DeleteModelOperatorApiKeyWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Releases a model operator service.
+//
+// Description:
+//
+// Releases a specified model operator service. Standard deletion supports services in the active or locked state. You cannot initiate a new release for services in processing states such as locking or unlocking.
+//
+// Delete all API keys under the service that have not been marked for deletion. Subscription services must be unsubscribed or refunded through the sales process and cannot be released directly through this operation. Pay-as-you-go services are accepted for deletion after passing ownership, billing type, and associated key checks.
+//
+// A successful request indicates that the deletion intent is accepted and the system asynchronously cleans up associated resources. It does not mean that all underlying resources are deleted. You can call ListModelOperatorServices to query the deleting state. After all keys and gateway resources are physically cleaned up, the service no longer appears in the list.
+//
+// Use the endpoint of the region where the service resides to make the call. The Force parameter is not provided as a user parameter for this operation and cannot be used to bypass the associated key check.
+//
+// @param request - DeleteModelOperatorServiceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteModelOperatorServiceResponse
+func (client *Client) DeleteModelOperatorServiceWithOptions(request *DeleteModelOperatorServiceRequest, runtime *dara.RuntimeOptions) (_result *DeleteModelOperatorServiceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ServiceId) {
+		query["ServiceId"] = request.ServiceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteModelOperatorService"),
+		Version:     dara.String("2016-05-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteModelOperatorServiceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Releases a model operator service.
+//
+// Description:
+//
+// Releases a specified model operator service. Standard deletion supports services in the active or locked state. You cannot initiate a new release for services in processing states such as locking or unlocking.
+//
+// Delete all API keys under the service that have not been marked for deletion. Subscription services must be unsubscribed or refunded through the sales process and cannot be released directly through this operation. Pay-as-you-go services are accepted for deletion after passing ownership, billing type, and associated key checks.
+//
+// A successful request indicates that the deletion intent is accepted and the system asynchronously cleans up associated resources. It does not mean that all underlying resources are deleted. You can call ListModelOperatorServices to query the deleting state. After all keys and gateway resources are physically cleaned up, the service no longer appears in the list.
+//
+// Use the endpoint of the region where the service resides to make the call. The Force parameter is not provided as a user parameter for this operation and cannot be used to bypass the associated key check.
+//
+// @param request - DeleteModelOperatorServiceRequest
+//
+// @return DeleteModelOperatorServiceResponse
+func (client *Client) DeleteModelOperatorService(request *DeleteModelOperatorServiceRequest) (_result *DeleteModelOperatorServiceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteModelOperatorServiceResponse{}
+	_body, _err := client.DeleteModelOperatorServiceWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a model service.
 //
 // Description:
 //
@@ -6546,7 +6776,7 @@ func (client *Client) DeleteModelServiceWithOptions(request *DeleteModelServiceR
 
 // Summary:
 //
-// # Delete Model Service
+// Deletes a model service.
 //
 // Description:
 //
@@ -6942,11 +7172,11 @@ func (client *Client) DeleteSecret(request *DeleteSecretRequest) (_result *Delet
 
 // Summary:
 //
-// Deletes a snapshot of a Supabase project.
+// Deletes a Supabase project snapshot.
 //
 // Description:
 //
-// Deletes a snapshot from a specified Supabase project by ProjectId and Lsn.
+// Deletes a snapshot in a specified Supabase project by ProjectId and Lsn.
 //
 // @param request - DeleteSnapshotRequest
 //
@@ -6998,11 +7228,11 @@ func (client *Client) DeleteSnapshotWithOptions(request *DeleteSnapshotRequest, 
 
 // Summary:
 //
-// Deletes a snapshot of a Supabase project.
+// Deletes a Supabase project snapshot.
 //
 // Description:
 //
-// Deletes a snapshot from a specified Supabase project by ProjectId and Lsn.
+// Deletes a snapshot in a specified Supabase project by ProjectId and Lsn.
 //
 // @param request - DeleteSnapshotRequest
 //
@@ -7470,6 +7700,12 @@ func (client *Client) DeleteWorkspace(request *DeleteWorkspaceRequest) (_result 
 //
 // Deploy a private RAG service.
 //
+// Description:
+//
+// 1. 部署私有RAG服务前，请先创建初始账号。
+//
+// 2. 私有RAG服务支持向量接口，调用时请配置CA证书。
+//
 // @param request - DeployPrivateRAGServiceRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -7521,6 +7757,12 @@ func (client *Client) DeployPrivateRAGServiceWithOptions(request *DeployPrivateR
 // Summary:
 //
 // Deploy a private RAG service.
+//
+// Description:
+//
+// 1. 部署私有RAG服务前，请先创建初始账号。
+//
+// 2. 私有RAG服务支持向量接口，调用时请配置CA证书。
 //
 // @param request - DeployPrivateRAGServiceRequest
 //
@@ -7608,15 +7850,7 @@ func (client *Client) DescribeAIService(request *DescribeAIServiceRequest) (_res
 
 // Summary:
 //
-// Queries the information about database accounts for an AnalyticDB for PostgreSQL instance.
-//
-// Description:
-//
-// This operation is called to query the information of the privileged account in an AnalyticDB for PostgreSQL instance, such as its state, description, and the instance.
-//
-// ## Limit
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.
+// Queries the account information of an AnalyticDB for PostgreSQL database.
 //
 // @param request - DescribeAccountsRequest
 //
@@ -7668,15 +7902,7 @@ func (client *Client) DescribeAccountsWithOptions(request *DescribeAccountsReque
 
 // Summary:
 //
-// Queries the information about database accounts for an AnalyticDB for PostgreSQL instance.
-//
-// Description:
-//
-// This operation is called to query the information of the privileged account in an AnalyticDB for PostgreSQL instance, such as its state, description, and the instance.
-//
-// ## Limit
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.
+// Queries the account information of an AnalyticDB for PostgreSQL database.
 //
 // @param request - DescribeAccountsRequest
 //
@@ -7866,7 +8092,7 @@ func (client *Client) DescribeAvailableResources(request *DescribeAvailableResou
 
 // Summary:
 //
-// Queries the information about a backup job.
+// Retrieves the details of a backup task.
 //
 // @param request - DescribeBackupJobRequest
 //
@@ -7914,7 +8140,7 @@ func (client *Client) DescribeBackupJobWithOptions(request *DescribeBackupJobReq
 
 // Summary:
 //
-// Queries the information about a backup job.
+// Retrieves the details of a backup task.
 //
 // @param request - DescribeBackupJobRequest
 //
@@ -7936,11 +8162,7 @@ func (client *Client) DescribeBackupJob(request *DescribeBackupJobRequest) (_res
 //
 // Description:
 //
-// You can call this operation to query the backup settings of an AnalyticDB for PostgreSQL instance in elastic storage mode. Periodically backing data can prevent data loss. For more information about how to modify backup policies, see [ModifyBackupPolicy](https://help.aliyun.com/document_detail/210095.html).
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// Periodic data backups effectively prevent data loss. You can call this operation to query the backup policy of an instance in elastic storage mode. To modify the backup policy, see [ModifyBackupPolicy](https://help.aliyun.com/document_detail/210095.html).
 //
 // @param request - DescribeBackupPolicyRequest
 //
@@ -7988,11 +8210,7 @@ func (client *Client) DescribeBackupPolicyWithOptions(request *DescribeBackupPol
 //
 // Description:
 //
-// You can call this operation to query the backup settings of an AnalyticDB for PostgreSQL instance in elastic storage mode. Periodically backing data can prevent data loss. For more information about how to modify backup policies, see [ModifyBackupPolicy](https://help.aliyun.com/document_detail/210095.html).
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// Periodic data backups effectively prevent data loss. You can call this operation to query the backup policy of an instance in elastic storage mode. To modify the backup policy, see [ModifyBackupPolicy](https://help.aliyun.com/document_detail/210095.html).
 //
 // @param request - DescribeBackupPolicyRequest
 //
@@ -8084,7 +8302,7 @@ func (client *Client) DescribeBranch(request *DescribeBranchRequest) (_result *D
 
 // Summary:
 //
-// Queries vector dataset information.
+// Queries the details of a vector dataset.
 //
 // @param request - DescribeCollectionRequest
 //
@@ -8152,7 +8370,7 @@ func (client *Client) DescribeCollectionWithOptions(request *DescribeCollectionR
 
 // Summary:
 //
-// Queries vector dataset information.
+// Queries the details of a vector dataset.
 //
 // @param request - DescribeCollectionRequest
 //
@@ -8448,11 +8666,11 @@ func (client *Client) DescribeDBClusterPerformance(request *DescribeDBClusterPer
 //
 // This operation is typically used to query the specifications, network type, and instance status of an AnalyticDB for PostgreSQL instance.
 //
-// ## QPS limits
+// ## QPS limit
 //
-// The default QPS limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
+// The default queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
 //
-// <props="china">The QPS values in this topic are for reference only. For accurate information, see [API rate limits](https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas).
+// <props="china">The QPS value in this topic is only a default reference value. For accurate information, see [API rate limits](https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas).
 //
 // @param request - DescribeDBInstanceAttributeRequest
 //
@@ -8512,11 +8730,11 @@ func (client *Client) DescribeDBInstanceAttributeWithOptions(request *DescribeDB
 //
 // This operation is typically used to query the specifications, network type, and instance status of an AnalyticDB for PostgreSQL instance.
 //
-// ## QPS limits
+// ## QPS limit
 //
-// The default QPS limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
+// The default queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
 //
-// <props="china">The QPS values in this topic are for reference only. For accurate information, see [API rate limits](https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas).
+// <props="china">The QPS value in this topic is only a default reference value. For accurate information, see [API rate limits](https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas).
 //
 // @param request - DescribeDBInstanceAttributeRequest
 //
@@ -8534,11 +8752,11 @@ func (client *Client) DescribeDBInstanceAttribute(request *DescribeDBInstanceAtt
 
 // Summary:
 //
-// Retrieves the data bloat status of an AnalyticDB for PostgreSQL instance.
+// Queries the data bloat status of an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// This operation queries the data bloat status of an AnalyticDB for PostgreSQL instance in elastic storage mode. The minor engine version of the instance must be V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Upgrade the engine version](https://help.aliyun.com/document_detail/139271.html).
+// This operation queries the data bloat status of an AnalyticDB for PostgreSQL instance in elastic storage mode. The minor engine version of the instance must be V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see [Minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Version upgrade](https://help.aliyun.com/document_detail/139271.html).
 //
 // @param request - DescribeDBInstanceDataBloatRequest
 //
@@ -8598,11 +8816,11 @@ func (client *Client) DescribeDBInstanceDataBloatWithOptions(request *DescribeDB
 
 // Summary:
 //
-// Retrieves the data bloat status of an AnalyticDB for PostgreSQL instance.
+// Queries the data bloat status of an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// This operation queries the data bloat status of an AnalyticDB for PostgreSQL instance in elastic storage mode. The minor engine version of the instance must be V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Upgrade the engine version](https://help.aliyun.com/document_detail/139271.html).
+// This operation queries the data bloat status of an AnalyticDB for PostgreSQL instance in elastic storage mode. The minor engine version of the instance must be V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see [Minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Version upgrade](https://help.aliyun.com/document_detail/139271.html).
 //
 // @param request - DescribeDBInstanceDataBloatRequest
 //
@@ -8620,15 +8838,11 @@ func (client *Client) DescribeDBInstanceDataBloat(request *DescribeDBInstanceDat
 
 // Summary:
 //
-// Queries the information about data skew for an AnalyticDB for PostgreSQL instance.
+// Queries the data skew of an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// To prevent data skew from affecting your database service, you can call this operation to query the details about data skew on an AnalyticDB for PostgreSQL instance.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// Data skew affects database performance. AnalyticDB for PostgreSQL provides the DescribeDBInstanceDataSkew operation to help you query the data skew of an instance so that you can eliminate data skew promptly.
 //
 // @param request - DescribeDBInstanceDataSkewRequest
 //
@@ -8688,15 +8902,11 @@ func (client *Client) DescribeDBInstanceDataSkewWithOptions(request *DescribeDBI
 
 // Summary:
 //
-// Queries the information about data skew for an AnalyticDB for PostgreSQL instance.
+// Queries the data skew of an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// To prevent data skew from affecting your database service, you can call this operation to query the details about data skew on an AnalyticDB for PostgreSQL instance.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// Data skew affects database performance. AnalyticDB for PostgreSQL provides the DescribeDBInstanceDataSkew operation to help you query the data skew of an instance so that you can eliminate data skew promptly.
 //
 // @param request - DescribeDBInstanceDataSkewRequest
 //
@@ -8714,11 +8924,11 @@ func (client *Client) DescribeDBInstanceDataSkew(request *DescribeDBInstanceData
 
 // Summary:
 //
-// Queries the information about nodes in an AnalyticDB for PostgreSQL instance.
+// Retrieves the node details of an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// You can call this operation to query the distribution and states of coordinator and compute nodes in an AnalyticDB for PostgreSQL instance.
+// Queries the distribution and status of coordinator and compute nodes in an AnalyticDB for PostgreSQL instance.
 //
 // @param request - DescribeDBInstanceDiagnosisSummaryRequest
 //
@@ -8782,11 +8992,11 @@ func (client *Client) DescribeDBInstanceDiagnosisSummaryWithOptions(request *Des
 
 // Summary:
 //
-// Queries the information about nodes in an AnalyticDB for PostgreSQL instance.
+// Retrieves the node details of an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// You can call this operation to query the distribution and states of coordinator and compute nodes in an AnalyticDB for PostgreSQL instance.
+// Queries the distribution and status of coordinator and compute nodes in an AnalyticDB for PostgreSQL instance.
 //
 // @param request - DescribeDBInstanceDiagnosisSummaryRequest
 //
@@ -9144,7 +9354,7 @@ func (client *Client) DescribeDBInstanceNetInfo(request *DescribeDBInstanceNetIn
 
 // Summary:
 //
-// Queries the information about performance metrics of an AnalyticDB for PostgreSQL instance within a time range.
+// Queries the performance monitoring data of specified performance metrics for an AnalyticDB for PostgreSQL instance in reserved storage mode within a specified time period.
 //
 // @param request - DescribeDBInstancePerformanceRequest
 //
@@ -9204,7 +9414,7 @@ func (client *Client) DescribeDBInstancePerformanceWithOptions(request *Describe
 
 // Summary:
 //
-// Queries the information about performance metrics of an AnalyticDB for PostgreSQL instance within a time range.
+// Queries the performance monitoring data of specified performance metrics for an AnalyticDB for PostgreSQL instance in reserved storage mode within a specified time period.
 //
 // @param request - DescribeDBInstancePerformanceRequest
 //
@@ -9324,7 +9534,7 @@ func (client *Client) DescribeDBInstancePlans(request *DescribeDBInstancePlansRe
 
 // Summary:
 //
-// Queries the SSL information about an AnalyticDB for PostgreSQL instance.
+// Retrieves the SSL information of an AnalyticDB for PostgreSQL instance.
 //
 // @param request - DescribeDBInstanceSSLRequest
 //
@@ -9368,7 +9578,7 @@ func (client *Client) DescribeDBInstanceSSLWithOptions(request *DescribeDBInstan
 
 // Summary:
 //
-// Queries the SSL information about an AnalyticDB for PostgreSQL instance.
+// Retrieves the SSL information of an AnalyticDB for PostgreSQL instance.
 //
 // @param request - DescribeDBInstanceSSLRequest
 //
@@ -9682,7 +9892,7 @@ func (client *Client) DescribeDBResourceGroup(request *DescribeDBResourceGroupRe
 
 // Summary:
 //
-// Queries the resource management mode of an AnalyticDB for PostgreSQL instance.
+// Retrieves the resource management mode of an instance.
 //
 // @param request - DescribeDBResourceManagementModeRequest
 //
@@ -9730,7 +9940,7 @@ func (client *Client) DescribeDBResourceManagementModeWithOptions(request *Descr
 
 // Summary:
 //
-// Queries the resource management mode of an AnalyticDB for PostgreSQL instance.
+// Retrieves the resource management mode of an instance.
 //
 // @param request - DescribeDBResourceManagementModeRequest
 //
@@ -9748,7 +9958,7 @@ func (client *Client) DescribeDBResourceManagementMode(request *DescribeDBResour
 
 // Summary:
 //
-// Queries the kernel update version information.
+// Queries kernel update version information.
 //
 // @param request - DescribeDBVersionRequest
 //
@@ -9796,7 +10006,7 @@ func (client *Client) DescribeDBVersionWithOptions(request *DescribeDBVersionReq
 
 // Summary:
 //
-// Queries the kernel update version information.
+// Queries kernel update version information.
 //
 // @param request - DescribeDBVersionRequest
 //
@@ -9892,11 +10102,11 @@ func (client *Client) DescribeDBVersionInfos(request *DescribeDBVersionInfosRequ
 
 // Summary:
 //
-// Queries a list of backup sets of full backup or point-in-time backup for an AnalyticDB for PostgreSQL instance.
+// Queries the data backups and restorable points of an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// You can call this operation to query a list of backup sets and backup details only for instances in elastic storage mode.
+// Currently, only instances in elastic storage mode support viewing the backup list and backup details.
 //
 // @param request - DescribeDataBackupsRequest
 //
@@ -9972,11 +10182,11 @@ func (client *Client) DescribeDataBackupsWithOptions(request *DescribeDataBackup
 
 // Summary:
 //
-// Queries a list of backup sets of full backup or point-in-time backup for an AnalyticDB for PostgreSQL instance.
+// Queries the data backups and restorable points of an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// You can call this operation to query a list of backup sets and backup details only for instances in elastic storage mode.
+// Currently, only instances in elastic storage mode support viewing the backup list and backup details.
 //
 // @param request - DescribeDataBackupsRequest
 //
@@ -9994,7 +10204,7 @@ func (client *Client) DescribeDataBackups(request *DescribeDataBackupsRequest) (
 
 // Summary:
 //
-// Queries the data redistribution information about an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.
+// Queries the data redistribution progress during node scaling for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.
 //
 // @param request - DescribeDataReDistributeInfoRequest
 //
@@ -10042,7 +10252,7 @@ func (client *Client) DescribeDataReDistributeInfoWithOptions(request *DescribeD
 
 // Summary:
 //
-// Queries the data redistribution information about an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.
+// Queries the data redistribution progress during node scaling for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.
 //
 // @param request - DescribeDataReDistributeInfoRequest
 //
@@ -10150,7 +10360,7 @@ func (client *Client) DescribeDataShareInstances(request *DescribeDataShareInsta
 
 // Summary:
 //
-// Retrieves the performance metrics for data sharing.
+// Queries the performance metrics for data sharing.
 //
 // Description:
 //
@@ -10214,7 +10424,7 @@ func (client *Client) DescribeDataSharePerformanceWithOptions(request *DescribeD
 
 // Summary:
 //
-// Retrieves the performance metrics for data sharing.
+// Queries the performance metrics for data sharing.
 //
 // Description:
 //
@@ -10236,7 +10446,7 @@ func (client *Client) DescribeDataSharePerformance(request *DescribeDataSharePer
 
 // Summary:
 //
-// Describes the basic information about an AnalyticDB for PostgreSQL database.
+// Queries the basic information of an AnalyticDB for PostgreSQL database.
 //
 // @param request - DescribeDatabaseRequest
 //
@@ -10284,7 +10494,7 @@ func (client *Client) DescribeDatabaseWithOptions(request *DescribeDatabaseReque
 
 // Summary:
 //
-// Describes the basic information about an AnalyticDB for PostgreSQL database.
+// Queries the basic information of an AnalyticDB for PostgreSQL database.
 //
 // @param request - DescribeDatabaseRequest
 //
@@ -10302,15 +10512,7 @@ func (client *Client) DescribeDatabase(request *DescribeDatabaseRequest) (_resul
 
 // Summary:
 //
-// Queries all databases and database accounts of an AnalyticDB for PostgreSQL instance.
-//
-// Description:
-//
-// To facilitate management, you can call this operation to query all databases and database accounts on an AnalyticDB for PostgreSQL instance.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// Retrieves all databases and users in an AnalyticDB for PostgreSQL instance.
 //
 // @param request - DescribeDiagnosisDimensionsRequest
 //
@@ -10354,15 +10556,7 @@ func (client *Client) DescribeDiagnosisDimensionsWithOptions(request *DescribeDi
 
 // Summary:
 //
-// Queries all databases and database accounts of an AnalyticDB for PostgreSQL instance.
-//
-// Description:
-//
-// To facilitate management, you can call this operation to query all databases and database accounts on an AnalyticDB for PostgreSQL instance.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// Retrieves all databases and users in an AnalyticDB for PostgreSQL instance.
 //
 // @param request - DescribeDiagnosisDimensionsRequest
 //
@@ -10380,15 +10574,7 @@ func (client *Client) DescribeDiagnosisDimensions(request *DescribeDiagnosisDime
 
 // Summary:
 //
-// Queries the details of query execution on an AnalyticDB for PostgreSQL instance.
-//
-// Description:
-//
-// You can call this operation to query the details of query execution on an AnalyticDB for PostgreSQL instance in elastic storage mode within a specified time range.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// Queries the SQL execution information of an AnalyticDB for PostgreSQL instance in elastic storage mode within a specified time period.
 //
 // @param request - DescribeDiagnosisMonitorPerformanceRequest
 //
@@ -10452,15 +10638,7 @@ func (client *Client) DescribeDiagnosisMonitorPerformanceWithOptions(request *De
 
 // Summary:
 //
-// Queries the details of query execution on an AnalyticDB for PostgreSQL instance.
-//
-// Description:
-//
-// You can call this operation to query the details of query execution on an AnalyticDB for PostgreSQL instance in elastic storage mode within a specified time range.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// Queries the SQL execution information of an AnalyticDB for PostgreSQL instance in elastic storage mode within a specified time period.
 //
 // @param request - DescribeDiagnosisMonitorPerformanceRequest
 //
@@ -10478,15 +10656,7 @@ func (client *Client) DescribeDiagnosisMonitorPerformance(request *DescribeDiagn
 
 // Summary:
 //
-// Queries the information about SQL queries for an AnalyticDB for PostgreSQL instance.
-//
-// Description:
-//
-// You can call this operation to query the details of SQL queries on an AnalyticDB for PostgreSQL instance within a specified time range.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// Retrieves a list of SQL queries for an AnalyticDB for PostgreSQL instance.
 //
 // @param request - DescribeDiagnosisRecordsRequest
 //
@@ -10566,15 +10736,7 @@ func (client *Client) DescribeDiagnosisRecordsWithOptions(request *DescribeDiagn
 
 // Summary:
 //
-// Queries the information about SQL queries for an AnalyticDB for PostgreSQL instance.
-//
-// Description:
-//
-// You can call this operation to query the details of SQL queries on an AnalyticDB for PostgreSQL instance within a specified time range.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// Retrieves a list of SQL queries for an AnalyticDB for PostgreSQL instance.
 //
 // @param request - DescribeDiagnosisRecordsRequest
 //
@@ -10592,13 +10754,11 @@ func (client *Client) DescribeDiagnosisRecords(request *DescribeDiagnosisRecords
 
 // Summary:
 //
-// Queries the information about a query for an AnalyticDB for PostgreSQL instance.
+// Queries the details of a specified query statement in an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// You can call this operation to query the information about a query for an AnalyticDB for PostgreSQL instance, including the SQL statement, execution plan text, and execution plan tree.
-//
-// This operation is available only for instances of V6.3.10.1 or later in elastic storage mode. For information about how to view and update the minor version of an instance, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Update the minor engine version](https://help.aliyun.com/document_detail/139271.html).
+// This operation queries the details of a specified query in an AnalyticDB for PostgreSQL instance, such as the query statement, execution plan text, and execution plan tree. Currently, this feature is supported only for instances in elastic storage mode with a minor engine version of V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Upgrade the Milvus version](https://help.aliyun.com/document_detail/139271.html).
 //
 // @param request - DescribeDiagnosisSQLInfoRequest
 //
@@ -10650,13 +10810,11 @@ func (client *Client) DescribeDiagnosisSQLInfoWithOptions(request *DescribeDiagn
 
 // Summary:
 //
-// Queries the information about a query for an AnalyticDB for PostgreSQL instance.
+// Queries the details of a specified query statement in an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// You can call this operation to query the information about a query for an AnalyticDB for PostgreSQL instance, including the SQL statement, execution plan text, and execution plan tree.
-//
-// This operation is available only for instances of V6.3.10.1 or later in elastic storage mode. For information about how to view and update the minor version of an instance, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Update the minor engine version](https://help.aliyun.com/document_detail/139271.html).
+// This operation queries the details of a specified query in an AnalyticDB for PostgreSQL instance, such as the query statement, execution plan text, and execution plan tree. Currently, this feature is supported only for instances in elastic storage mode with a minor engine version of V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Upgrade the Milvus version](https://help.aliyun.com/document_detail/139271.html).
 //
 // @param request - DescribeDiagnosisSQLInfoRequest
 //
@@ -10838,7 +10996,7 @@ func (client *Client) DescribeDownloadRecords(request *DescribeDownloadRecordsRe
 
 // Summary:
 //
-// Retrieves the latest five download records of slow query information for AnalyticDB for PostgreSQL.
+// Retrieves the five most recent download records of slow query information for AnalyticDB for PostgreSQL.
 //
 // @param request - DescribeDownloadSQLLogsRequest
 //
@@ -10882,7 +11040,7 @@ func (client *Client) DescribeDownloadSQLLogsWithOptions(request *DescribeDownlo
 
 // Summary:
 //
-// Retrieves the latest five download records of slow query information for AnalyticDB for PostgreSQL.
+// Retrieves the five most recent download records of slow query information for AnalyticDB for PostgreSQL.
 //
 // @param request - DescribeDownloadSQLLogsRequest
 //
@@ -10900,7 +11058,7 @@ func (client *Client) DescribeDownloadSQLLogs(request *DescribeDownloadSQLLogsRe
 
 // Summary:
 //
-// Describes the extension information.
+// Queries the details of an extension.
 //
 // @param request - DescribeExtensionRequest
 //
@@ -10952,7 +11110,7 @@ func (client *Client) DescribeExtensionWithOptions(request *DescribeExtensionReq
 
 // Summary:
 //
-// Describes the extension information.
+// Queries the details of an extension.
 //
 // @param request - DescribeExtensionRequest
 //
@@ -11040,7 +11198,7 @@ func (client *Client) DescribeExternalDataService(request *DescribeExternalDataS
 
 // Summary:
 //
-// Retrieves E-MapReduce (EMR) clusters in the same Virtual Private Cloud (VPC).
+// Retrieves EMR cluster instances in the same VPC.
 //
 // @param request - DescribeHadoopClustersInSameNetRequest
 //
@@ -11088,7 +11246,7 @@ func (client *Client) DescribeHadoopClustersInSameNetWithOptions(request *Descri
 
 // Summary:
 //
-// Retrieves E-MapReduce (EMR) clusters in the same Virtual Private Cloud (VPC).
+// Retrieves EMR cluster instances in the same VPC.
 //
 // @param request - DescribeHadoopClustersInSameNetRequest
 //
@@ -11106,7 +11264,7 @@ func (client *Client) DescribeHadoopClustersInSameNet(request *DescribeHadoopClu
 
 // Summary:
 //
-// Queries the configuration information about a Hadoop cluster.
+// Retrieves the configuration information of a Hadoop cluster.
 //
 // @param request - DescribeHadoopConfigsRequest
 //
@@ -11162,7 +11320,7 @@ func (client *Client) DescribeHadoopConfigsWithOptions(request *DescribeHadoopCo
 
 // Summary:
 //
-// Queries the configuration information about a Hadoop cluster.
+// Retrieves the configuration information of a Hadoop cluster.
 //
 // @param request - DescribeHadoopConfigsRequest
 //
@@ -11250,15 +11408,11 @@ func (client *Client) DescribeHadoopDataSource(request *DescribeHadoopDataSource
 
 // Summary:
 //
-// Queries the health status of an AnalyticDB for PostgreSQL instance and its nodes.
+// Queries the health status of instances and nodes.
 //
 // Description:
 //
-// This operation is called to query the health status of an AnalyticDB for PostgreSQL instance in elastic storage mode or Serverless mode and its coordinator and compute nodes.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// This operation queries the health status of instances, coordinator nodes (also known as master nodes), and compute nodes (also known as segment nodes) in AnalyticDB for PostgreSQL instances of the elastic storage mode and Serverless edition.
 //
 // @param request - DescribeHealthStatusRequest
 //
@@ -11306,15 +11460,11 @@ func (client *Client) DescribeHealthStatusWithOptions(request *DescribeHealthSta
 
 // Summary:
 //
-// Queries the health status of an AnalyticDB for PostgreSQL instance and its nodes.
+// Queries the health status of instances and nodes.
 //
 // Description:
 //
-// This operation is called to query the health status of an AnalyticDB for PostgreSQL instance in elastic storage mode or Serverless mode and its coordinator and compute nodes.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// This operation queries the health status of instances, coordinator nodes (also known as master nodes), and compute nodes (also known as segment nodes) in AnalyticDB for PostgreSQL instances of the elastic storage mode and Serverless edition.
 //
 // @param request - DescribeHealthStatusRequest
 //
@@ -11698,7 +11848,7 @@ func (client *Client) DescribeModelOperatorApiKey(request *DescribeModelOperator
 
 // Summary:
 //
-// Retrieves the usage metrics of model operators.
+// Retrieves the usage of model operators.
 //
 // @param tmpReq - DescribeModelOperatorUsageRequest
 //
@@ -11780,7 +11930,7 @@ func (client *Client) DescribeModelOperatorUsageWithOptions(tmpReq *DescribeMode
 
 // Summary:
 //
-// Retrieves the usage metrics of model operators.
+// Retrieves the usage of model operators.
 //
 // @param request - DescribeModelOperatorUsageRequest
 //
@@ -11798,17 +11948,17 @@ func (client *Client) DescribeModelOperatorUsage(request *DescribeModelOperatorU
 
 // Summary:
 //
-// Queries a model service.
+// Queries the model service.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
-// You can call this operation to query the details of a model service.
+// This operation queries the details of a model service.
 //
-// ## Rate limit
+// ## QPS limit
 //
-// The maximum number of queries per second (QPS) per user for this operation is 1,000. If the number of calls exceeds the limit, throttling is triggered. Throttling may affect your business. Call this operation as needed.
+// The default queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
 //
 // @param request - DescribeModelServiceRequest
 //
@@ -11856,17 +12006,17 @@ func (client *Client) DescribeModelServiceWithOptions(request *DescribeModelServ
 
 // Summary:
 //
-// Queries a model service.
+// Queries the model service.
 //
 // Description:
 //
-// ## Operation description
+// ## Usage notes
 //
-// You can call this operation to query the details of a model service.
+// This operation queries the details of a model service.
 //
-// ## Rate limit
+// ## QPS limit
 //
-// The maximum number of queries per second (QPS) per user for this operation is 1,000. If the number of calls exceeds the limit, throttling is triggered. Throttling may affect your business. Call this operation as needed.
+// The default queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
 //
 // @param request - DescribeModelServiceRequest
 //
@@ -11884,7 +12034,7 @@ func (client *Client) DescribeModelService(request *DescribeModelServiceRequest)
 
 // Summary:
 //
-// Queries the parameter modification logs of an AnalyticDB for PostgreSQL instance.
+// Queries the parameter modification history of an AnalyticDB for PostgreSQL instance.
 //
 // @param request - DescribeModifyParameterLogRequest
 //
@@ -11936,7 +12086,7 @@ func (client *Client) DescribeModifyParameterLogWithOptions(request *DescribeMod
 
 // Summary:
 //
-// Queries the parameter modification logs of an AnalyticDB for PostgreSQL instance.
+// Queries the parameter modification history of an AnalyticDB for PostgreSQL instance.
 //
 // @param request - DescribeModifyParameterLogRequest
 //
@@ -12040,11 +12190,11 @@ func (client *Client) DescribeNamespace(request *DescribeNamespaceRequest) (_res
 
 // Summary:
 //
-// Retrieves the configuration parameter information of an AnalyticDB for PostgreSQL instance.
+// Queries the configuration parameter information of an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// This operation retrieves the configuration parameters and related information only for AnalyticDB for PostgreSQL instances in elastic storage mode and Serverless Edition.
+// This operation only supports querying the configuration parameters and related information of AnalyticDB for PostgreSQL instances in elastic storage mode and Serverless Edition.
 //
 // @param request - DescribeParametersRequest
 //
@@ -12088,11 +12238,11 @@ func (client *Client) DescribeParametersWithOptions(request *DescribeParametersR
 
 // Summary:
 //
-// Retrieves the configuration parameter information of an AnalyticDB for PostgreSQL instance.
+// Queries the configuration parameter information of an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// This operation retrieves the configuration parameters and related information only for AnalyticDB for PostgreSQL instances in elastic storage mode and Serverless Edition.
+// This operation only supports querying the configuration parameters and related information of AnalyticDB for PostgreSQL instances in elastic storage mode and Serverless Edition.
 //
 // @param request - DescribeParametersRequest
 //
@@ -12110,7 +12260,7 @@ func (client *Client) DescribeParameters(request *DescribeParametersRequest) (_r
 
 // Summary:
 //
-// Obtains the details of a private RAG service.
+// Retrieves the details of a private RAG service.
 //
 // @param request - DescribePrivateRAGServiceRequest
 //
@@ -12154,7 +12304,7 @@ func (client *Client) DescribePrivateRAGServiceWithOptions(request *DescribePriv
 
 // Summary:
 //
-// Obtains the details of a private RAG service.
+// Retrieves the details of a private RAG service.
 //
 // @param request - DescribePrivateRAGServiceRequest
 //
@@ -12172,15 +12322,11 @@ func (client *Client) DescribePrivateRAGService(request *DescribePrivateRAGServi
 
 // Summary:
 //
-// Queries a list of vSwitches.
+// Queries vSwitches.
 //
 // Description:
 //
-// When you create AnalyticDB for PostgreSQL instances, you can call this operation to query the details of vSwitches within a specified region or zone.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query available vSwitches in the specified region and zone.
 //
 // @param request - DescribeRdsVSwitchsRequest
 //
@@ -12256,15 +12402,11 @@ func (client *Client) DescribeRdsVSwitchsWithOptions(request *DescribeRdsVSwitch
 
 // Summary:
 //
-// Queries a list of vSwitches.
+// Queries vSwitches.
 //
 // Description:
 //
-// When you create AnalyticDB for PostgreSQL instances, you can call this operation to query the details of vSwitches within a specified region or zone.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query available vSwitches in the specified region and zone.
 //
 // @param request - DescribeRdsVSwitchsRequest
 //
@@ -12282,15 +12424,11 @@ func (client *Client) DescribeRdsVSwitchs(request *DescribeRdsVSwitchsRequest) (
 
 // Summary:
 //
-// Queries a list of VPCs.
+// Retrieves a list of VPCs.
 //
 // Description:
 //
-// When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query the available VPCs within a specified region or zone.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query available VPCs in the specified region and zone.
 //
 // @param request - DescribeRdsVpcsRequest
 //
@@ -12362,15 +12500,11 @@ func (client *Client) DescribeRdsVpcsWithOptions(request *DescribeRdsVpcsRequest
 
 // Summary:
 //
-// Queries a list of VPCs.
+// Retrieves a list of VPCs.
 //
 // Description:
 //
-// When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query the available VPCs within a specified region or zone.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// When you create an AnalyticDB for PostgreSQL instance, you can call this operation to query available VPCs in the specified region and zone.
 //
 // @param request - DescribeRdsVpcsRequest
 //
@@ -12520,7 +12654,7 @@ func (client *Client) DescribeRegions(request *DescribeRegionsRequest) (_result 
 
 // Summary:
 //
-// Queries a list of roles.
+// Retrieves a list of roles.
 //
 // @param request - DescribeRolesRequest
 //
@@ -12568,7 +12702,7 @@ func (client *Client) DescribeRolesWithOptions(request *DescribeRolesRequest, ru
 
 // Summary:
 //
-// Queries a list of roles.
+// Retrieves a list of roles.
 //
 // @param request - DescribeRolesRequest
 //
@@ -13330,7 +13464,7 @@ func (client *Client) DescribeSupabaseBackupPolicy(request *DescribeSupabaseBack
 
 // Summary:
 //
-// Queries the features that are supported by an AnalyticDB for PostgreSQL instance.
+// Queries the features supported by the current AnalyticDB for PostgreSQL instance.
 //
 // @param request - DescribeSupportFeaturesRequest
 //
@@ -13378,7 +13512,7 @@ func (client *Client) DescribeSupportFeaturesWithOptions(request *DescribeSuppor
 
 // Summary:
 //
-// Queries the features that are supported by an AnalyticDB for PostgreSQL instance.
+// Queries the features supported by the current AnalyticDB for PostgreSQL instance.
 //
 // @param request - DescribeSupportFeaturesRequest
 //
@@ -13728,15 +13862,11 @@ func (client *Client) DescribeWaitingSQLInfo(request *DescribeWaitingSQLInfoRequ
 
 // Summary:
 //
-// Queries the lock diagnostic records of an AnalyticDB for PostgreSQL instance.
+// Retrieves the lock diagnosis list for an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// You can call this operation to query the lock diagnostics records only for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// This operation only supports querying the lock diagnosis list for instances of V6.0 in elastic storage mode.
 //
 // @param request - DescribeWaitingSQLRecordsRequest
 //
@@ -13816,15 +13946,11 @@ func (client *Client) DescribeWaitingSQLRecordsWithOptions(request *DescribeWait
 
 // Summary:
 //
-// Queries the lock diagnostic records of an AnalyticDB for PostgreSQL instance.
+// Retrieves the lock diagnosis list for an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// You can call this operation to query the lock diagnostics records only for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// This operation only supports querying the lock diagnosis list for instances of V6.0 in elastic storage mode.
 //
 // @param request - DescribeWaitingSQLRecordsRequest
 //
@@ -13842,7 +13968,7 @@ func (client *Client) DescribeWaitingSQLRecords(request *DescribeWaitingSQLRecor
 
 // Summary:
 //
-// Obtains the deployable zone of the private RAG service.
+// Retrieves the zones available for deploying the private RAG service.
 //
 // @param request - DescribeZonesPrivateRAGServiceRequest
 //
@@ -13890,7 +14016,7 @@ func (client *Client) DescribeZonesPrivateRAGServiceWithOptions(request *Describ
 
 // Summary:
 //
-// Obtains the deployable zone of the private RAG service.
+// Retrieves the zones available for deploying the private RAG service.
 //
 // @param request - DescribeZonesPrivateRAGServiceRequest
 //
@@ -13990,17 +14116,13 @@ func (client *Client) DisableDBResourceGroup(request *DisableDBResourceGroupRequ
 
 // Summary:
 //
-// Downloads the query diagnostic information of an AnalyticDB for PostgreSQL instance.
+// Downloads the query diagnostic records of an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// You can call this operation to download the query diagnostic information of an AnalyticDB for PostgreSQL instance. After the download is complete, you can call the [DescribeDownloadRecords](https://help.aliyun.com/document_detail/447712.html) operation to query download records and download URLs.
+// This operation downloads the query diagnostic records of an AnalyticDB for PostgreSQL instance. After the download is complete, you can call the [DescribeDownloadRecords](https://help.aliyun.com/document_detail/447712.html) operation to view download records and obtain the download URL.
 //
-// This operation is available only for instances of V6.3.10.1 or later in elastic storage mode. For more information about how to view and update the minor engine version of an instance, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Update the minor engine version](https://help.aliyun.com/document_detail/139271.html).
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// This feature is supported only for instances in elastic storage mode with a minor engine version of V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Upgrade the Milvus version](https://help.aliyun.com/document_detail/139271.html).
 //
 // @param request - DownloadDiagnosisRecordsRequest
 //
@@ -14072,17 +14194,13 @@ func (client *Client) DownloadDiagnosisRecordsWithOptions(request *DownloadDiagn
 
 // Summary:
 //
-// Downloads the query diagnostic information of an AnalyticDB for PostgreSQL instance.
+// Downloads the query diagnostic records of an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// You can call this operation to download the query diagnostic information of an AnalyticDB for PostgreSQL instance. After the download is complete, you can call the [DescribeDownloadRecords](https://help.aliyun.com/document_detail/447712.html) operation to query download records and download URLs.
+// This operation downloads the query diagnostic records of an AnalyticDB for PostgreSQL instance. After the download is complete, you can call the [DescribeDownloadRecords](https://help.aliyun.com/document_detail/447712.html) operation to view download records and obtain the download URL.
 //
-// This operation is available only for instances of V6.3.10.1 or later in elastic storage mode. For more information about how to view and update the minor engine version of an instance, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Update the minor engine version](https://help.aliyun.com/document_detail/139271.html).
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// This feature is supported only for instances in elastic storage mode with a minor engine version of V6.3.10.1 or later. For more information about how to view and upgrade the minor engine version, see [View the minor engine version](https://help.aliyun.com/document_detail/277424.html) and [Upgrade the Milvus version](https://help.aliyun.com/document_detail/139271.html).
 //
 // @param request - DownloadDiagnosisRecordsRequest
 //
@@ -14436,15 +14554,15 @@ func (client *Client) EnableCollectionGraphRAG(request *EnableCollectionGraphRAG
 
 // Summary:
 //
-// Enables resource group management for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode. After resource group management is enabled, the resource management mode of the instance is changed from resource queue to resource group.
+// Enables resource group management for an AnalyticDB for PostgreSQL instance in elastic storage mode V6.0. After this feature is enabled, the resource management mode of the instance switches from resource queues to resource groups.
 //
 // Description:
 //
-//	  You can call this operation only for AnalyticDB for PostgreSQL V6.0 instances in elastic storage mode whose minor version is V6.6.1.0 or later.
+// - This operation is supported only for instances in elastic storage mode V6.0 with a minor version of v6.6.1.0 or later.
 //
-//		- You can call this operation to enable resource group management only for AnalyticDB for PostgreSQL instances that are in the **Running*	- state.
+// - You can call this operation to enable resource group management only for instances in the **Running*	- state.
 //
-//		- **Note: When the resource management mode is changed, your AnalyticDB for PostgreSQL instance is restarted and remains unavailable within 5 minutes. To prevent your business from being affected, call this operation during off-peak hours.
+// - **Note: The instance is restarted during the switchover process and will be unavailable for about 5 minutes. Plan your business accordingly to avoid impacts.**
 //
 // @param request - EnableDBResourceGroupRequest
 //
@@ -14492,15 +14610,15 @@ func (client *Client) EnableDBResourceGroupWithOptions(request *EnableDBResource
 
 // Summary:
 //
-// Enables resource group management for an AnalyticDB for PostgreSQL V6.0 instance in elastic storage mode. After resource group management is enabled, the resource management mode of the instance is changed from resource queue to resource group.
+// Enables resource group management for an AnalyticDB for PostgreSQL instance in elastic storage mode V6.0. After this feature is enabled, the resource management mode of the instance switches from resource queues to resource groups.
 //
 // Description:
 //
-//	  You can call this operation only for AnalyticDB for PostgreSQL V6.0 instances in elastic storage mode whose minor version is V6.6.1.0 or later.
+// - This operation is supported only for instances in elastic storage mode V6.0 with a minor version of v6.6.1.0 or later.
 //
-//		- You can call this operation to enable resource group management only for AnalyticDB for PostgreSQL instances that are in the **Running*	- state.
+// - You can call this operation to enable resource group management only for instances in the **Running*	- state.
 //
-//		- **Note: When the resource management mode is changed, your AnalyticDB for PostgreSQL instance is restarted and remains unavailable within 5 minutes. To prevent your business from being affected, call this operation during off-peak hours.
+// - **Note: The instance is restarted during the switchover process and will be unavailable for about 5 minutes. Plan your business accordingly to avoid impacts.**
 //
 // @param request - EnableDBResourceGroupRequest
 //
@@ -14640,7 +14758,7 @@ func (client *Client) ExecuteStatement(request *ExecuteStatementRequest) (_resul
 
 // Summary:
 //
-// Retrieves information about a specific account.
+// Queries the details of a specific account.
 //
 // @param request - GetAccountRequest
 //
@@ -14688,7 +14806,7 @@ func (client *Client) GetAccountWithOptions(request *GetAccountRequest, runtime 
 
 // Summary:
 //
-// Retrieves information about a specific account.
+// Queries the details of a specific account.
 //
 // @param request - GetAccountRequest
 //
@@ -14862,7 +14980,7 @@ func (client *Client) GetApiKey(request *GetApiKeyRequest) (_result *GetApiKeyRe
 //
 // Description:
 //
-// Queries the schema SQL content of a specified database in a specified branch. The system databases postgres, template0, and template1 are not supported.
+// This operation queries the schema SQL content of a specified database in a specified branch. System databases such as postgres, template0, and template1 are not supported.
 //
 // @param request - GetBranchSchemaRequest
 //
@@ -14922,7 +15040,7 @@ func (client *Client) GetBranchSchemaWithOptions(request *GetBranchSchemaRequest
 //
 // Description:
 //
-// Queries the schema SQL content of a specified database in a specified branch. The system databases postgres, template0, and template1 are not supported.
+// This operation queries the schema SQL content of a specified database in a specified branch. System databases such as postgres, template0, and template1 are not supported.
 //
 // @param request - GetBranchSchemaRequest
 //
@@ -15030,7 +15148,7 @@ func (client *Client) GetGraphRAGJob(request *GetGraphRAGJobRequest) (_result *G
 //
 // Description:
 //
-// Aggregates SaaS DataUnit usage by scenario, project, and UTC hour or day. A single query can span up to 7 days, and the start time must be within the last 30 days. The statistics are based on the rules at the time of the query, not the historical actual billing records.
+// Summarizes SaaS DataUnit usage by scenario, project, and UTC hour or day. A single query can span up to 7 days, and the start time must be within the last 30 days. The statistics are based on the rules at the time of the query, not the historical actual billing records.
 //
 // @param request - GetSaasDataUnitUsageRequest
 //
@@ -15094,7 +15212,7 @@ func (client *Client) GetSaasDataUnitUsageWithOptions(request *GetSaasDataUnitUs
 //
 // Description:
 //
-// Aggregates SaaS DataUnit usage by scenario, project, and UTC hour or day. A single query can span up to 7 days, and the start time must be within the last 30 days. The statistics are based on the rules at the time of the query, not the historical actual billing records.
+// Summarizes SaaS DataUnit usage by scenario, project, and UTC hour or day. A single query can span up to 7 days, and the start time must be within the last 30 days. The statistics are based on the rules at the time of the query, not the historical actual billing records.
 //
 // @param request - GetSaasDataUnitUsageRequest
 //
@@ -15440,7 +15558,7 @@ func (client *Client) GetStatementResult(request *GetStatementResultRequest) (_r
 //
 // Description:
 //
-// Queries the details of a Supabase instance.
+// This operation queries the details of a Supabase instance.
 //
 // @param request - GetSupabaseProjectRequest
 //
@@ -15492,7 +15610,7 @@ func (client *Client) GetSupabaseProjectWithOptions(request *GetSupabaseProjectR
 //
 // Description:
 //
-// Queries the details of a Supabase instance.
+// This operation queries the details of a Supabase instance.
 //
 // @param request - GetSupabaseProjectRequest
 //
@@ -15728,11 +15846,11 @@ func (client *Client) GetSupabaseProjectSpec(request *GetSupabaseProjectSpecRequ
 
 // Summary:
 //
-// Queries the available upgrade versions for a Supabase project.
+// Queries the upgradable version information for a Supabase project.
 //
 // Description:
 //
-// This operation queries the currently recommended stable version and the latest available upgrade version for a specified Supabase project.
+// This operation queries the currently recommended stable version and the latest upgradable version for a specified Supabase project.
 //
 // @param request - GetSupabaseUpdateVersionRequest
 //
@@ -15780,11 +15898,11 @@ func (client *Client) GetSupabaseUpdateVersionWithOptions(request *GetSupabaseUp
 
 // Summary:
 //
-// Queries the available upgrade versions for a Supabase project.
+// Queries the upgradable version information for a Supabase project.
 //
 // Description:
 //
-// This operation queries the currently recommended stable version and the latest available upgrade version for a specified Supabase project.
+// This operation queries the currently recommended stable version and the latest upgradable version for a specified Supabase project.
 //
 // @param request - GetSupabaseUpdateVersionRequest
 //
@@ -16088,7 +16206,7 @@ func (client *Client) GetWorkspace(request *GetWorkspaceRequest) (_result *GetWo
 
 // Summary:
 //
-// Authorizes an API key to access SaaS services.
+// Grants an API key access to SaaS services.
 //
 // Description:
 //
@@ -16154,7 +16272,7 @@ func (client *Client) GrantApiKeyWithOptions(tmpReq *GrantApiKeyRequest, runtime
 
 // Summary:
 //
-// Authorizes an API key to access SaaS services.
+// Grants an API key access to SaaS services.
 //
 // Description:
 //
@@ -16270,7 +16388,7 @@ func (client *Client) GrantCollection(request *GrantCollectionRequest) (_result 
 
 // Summary:
 //
-// Processes active queries.
+// Processes one or more active queries.
 //
 // @param request - HandleActiveSQLRecordRequest
 //
@@ -16322,7 +16440,7 @@ func (client *Client) HandleActiveSQLRecordWithOptions(request *HandleActiveSQLR
 
 // Summary:
 //
-// Processes active queries.
+// Processes one or more active queries.
 //
 // @param request - HandleActiveSQLRecordRequest
 //
@@ -16496,7 +16614,7 @@ func (client *Client) ListAINodePools(request *ListAINodePoolsRequest) (_result 
 
 // Summary:
 //
-// Retrieves the list of AI services.
+// Retrieves a list of AI services.
 //
 // @param request - ListAIServicesRequest
 //
@@ -16552,7 +16670,7 @@ func (client *Client) ListAIServicesWithOptions(request *ListAIServicesRequest, 
 
 // Summary:
 //
-// Retrieves the list of AI services.
+// Retrieves a list of AI services.
 //
 // @param request - ListAIServicesRequest
 //
@@ -16570,11 +16688,11 @@ func (client *Client) ListAIServices(request *ListAIServicesRequest) (_result *L
 
 // Summary:
 //
-// Queries a list of API keys.
+// Queries the list of API keys.
 //
 // Description:
 //
-// Queries a list of API keys.
+// Queries the list of API keys.
 //
 // @param request - ListApiKeysRequest
 //
@@ -16634,11 +16752,11 @@ func (client *Client) ListApiKeysWithOptions(request *ListApiKeysRequest, runtim
 
 // Summary:
 //
-// Queries a list of API keys.
+// Queries the list of API keys.
 //
 // Description:
 //
-// Queries a list of API keys.
+// Queries the list of API keys.
 //
 // @param request - ListApiKeysRequest
 //
@@ -16656,7 +16774,7 @@ func (client *Client) ListApiKeys(request *ListApiKeysRequest) (_result *ListApi
 
 // Summary:
 //
-// Queries a list of backup jobs.
+// Queries backup tasks.
 //
 // @param request - ListBackupJobsRequest
 //
@@ -16704,7 +16822,7 @@ func (client *Client) ListBackupJobsWithOptions(request *ListBackupJobsRequest, 
 
 // Summary:
 //
-// Queries a list of backup jobs.
+// Queries backup tasks.
 //
 // @param request - ListBackupJobsRequest
 //
@@ -16722,11 +16840,11 @@ func (client *Client) ListBackupJobs(request *ListBackupJobsRequest) (_result *L
 
 // Summary:
 //
-// Queries the branch list of a Supabase project.
+// Queries the list of branches for a Supabase project.
 //
 // Description:
 //
-// This operation performs a paging query of all branches under a specified Supabase project. You can filter results by parent branch, keyword, and sorting conditions.
+// This operation performs a paging query for all branches under a specified Supabase project and supports filtering by parent branch, keyword, and sorting conditions.
 //
 // @param request - ListBranchesRequest
 //
@@ -16802,11 +16920,11 @@ func (client *Client) ListBranchesWithOptions(request *ListBranchesRequest, runt
 
 // Summary:
 //
-// Queries the branch list of a Supabase project.
+// Queries the list of branches for a Supabase project.
 //
 // Description:
 //
-// This operation performs a paging query of all branches under a specified Supabase project. You can filter results by parent branch, keyword, and sorting conditions.
+// This operation performs a paging query for all branches under a specified Supabase project and supports filtering by parent branch, keyword, and sorting conditions.
 //
 // @param request - ListBranchesRequest
 //
@@ -17004,7 +17122,7 @@ func (client *Client) ListCollections(request *ListCollectionsRequest) (_result 
 
 // Summary:
 //
-// Lists all plug-ins installed on an instance.
+// Lists all extensions installed on the instance.
 //
 // @param request - ListDatabaseExtensionsRequest
 //
@@ -17052,7 +17170,7 @@ func (client *Client) ListDatabaseExtensionsWithOptions(request *ListDatabaseExt
 
 // Summary:
 //
-// Lists all plug-ins installed on an instance.
+// Lists all extensions installed on the instance.
 //
 // @param request - ListDatabaseExtensionsRequest
 //
@@ -17558,7 +17676,7 @@ func (client *Client) ListIndices(request *ListIndicesRequest) (_result *ListInd
 
 // Summary:
 //
-// List all databases in an AnalyticDB for PostgreSQL instance.
+// Lists all databases in an AnalyticDB for PostgreSQL instance.
 //
 // @param request - ListInstanceDatabasesRequest
 //
@@ -17610,7 +17728,7 @@ func (client *Client) ListInstanceDatabasesWithOptions(request *ListInstanceData
 
 // Summary:
 //
-// List all databases in an AnalyticDB for PostgreSQL instance.
+// Lists all databases in an AnalyticDB for PostgreSQL instance.
 //
 // @param request - ListInstanceDatabasesRequest
 //
@@ -17776,7 +17894,7 @@ func (client *Client) ListModelOperatorApiKeys(request *ListModelOperatorApiKeys
 
 // Summary:
 //
-// Retrieves a list of model services.
+// Queries the list of model services.
 //
 // @param request - ListModelOperatorServicesRequest
 //
@@ -17824,7 +17942,7 @@ func (client *Client) ListModelOperatorServicesWithOptions(request *ListModelOpe
 
 // Summary:
 //
-// Retrieves a list of model services.
+// Queries the list of model services.
 //
 // @param request - ListModelOperatorServicesRequest
 //
@@ -18178,7 +18296,7 @@ func (client *Client) ListSaasService(request *ListSaasServiceRequest) (_result 
 
 // Summary:
 //
-// Queries a list of schemas.
+// Lists schemas.
 //
 // @param request - ListSchemasRequest
 //
@@ -18250,7 +18368,7 @@ func (client *Client) ListSchemasWithOptions(request *ListSchemasRequest, runtim
 
 // Summary:
 //
-// Queries a list of schemas.
+// Lists schemas.
 //
 // @param request - ListSchemasRequest
 //
@@ -18342,7 +18460,7 @@ func (client *Client) ListSecrets(request *ListSecretsRequest) (_result *ListSec
 
 // Summary:
 //
-// Queries slow SQL queries.
+// Queries slow SQL records.
 //
 // @param request - ListSlowSQLRecordsRequest
 //
@@ -18430,7 +18548,7 @@ func (client *Client) ListSlowSQLRecordsWithOptions(request *ListSlowSQLRecordsR
 
 // Summary:
 //
-// Queries slow SQL queries.
+// Queries slow SQL records.
 //
 // @param request - ListSlowSQLRecordsRequest
 //
@@ -18670,7 +18788,7 @@ func (client *Client) ListStreamingJobs(request *ListStreamingJobsRequest) (_res
 
 // Summary:
 //
-// Queries the backup tasks and progress of a specified Supabase instance.
+// Queries the backup tasks and task progress of a specified Supabase instance.
 //
 // @param request - ListSupabaseBackupJobsRequest
 //
@@ -18730,7 +18848,7 @@ func (client *Client) ListSupabaseBackupJobsWithOptions(request *ListSupabaseBac
 
 // Summary:
 //
-// Queries the backup tasks and progress of a specified Supabase instance.
+// Queries the backup tasks and task progress of a specified Supabase instance.
 //
 // @param request - ListSupabaseBackupJobsRequest
 //
@@ -18748,7 +18866,7 @@ func (client *Client) ListSupabaseBackupJobs(request *ListSupabaseBackupJobsRequ
 
 // Summary:
 //
-// Queries the list of Supabase data backups.
+// Queries a list of Supabase data backups.
 //
 // @param request - ListSupabaseDataBackupsRequest
 //
@@ -18836,7 +18954,7 @@ func (client *Client) ListSupabaseDataBackupsWithOptions(request *ListSupabaseDa
 
 // Summary:
 //
-// Queries the list of Supabase data backups.
+// Queries a list of Supabase data backups.
 //
 // @param request - ListSupabaseDataBackupsRequest
 //
@@ -18854,11 +18972,11 @@ func (client *Client) ListSupabaseDataBackups(request *ListSupabaseDataBackupsRe
 
 // Summary:
 //
-// Queries the tags of a Supabase instance.
+// Queries the list of tags for a Supabase instance.
 //
 // Description:
 //
-// - This operation queries the tag list of Supabase instances.
+// - This operation queries the list of Supabase instances.
 //
 // @param request - ListSupabaseProjectTagsRequest
 //
@@ -18918,11 +19036,11 @@ func (client *Client) ListSupabaseProjectTagsWithOptions(request *ListSupabasePr
 
 // Summary:
 //
-// Queries the tags of a Supabase instance.
+// Queries the list of tags for a Supabase instance.
 //
 // Description:
 //
-// - This operation queries the tag list of Supabase instances.
+// - This operation queries the list of Supabase instances.
 //
 // @param request - ListSupabaseProjectTagsRequest
 //
@@ -19464,7 +19582,7 @@ func (client *Client) ModifyAIServiceSecurityIps(request *ModifyAIServiceSecurit
 
 // Summary:
 //
-// Modifies the description of a database account for an AnalyticDB for PostgreSQL instance.
+// Modifies the description of a database account.
 //
 // @param request - ModifyAccountDescriptionRequest
 //
@@ -19520,7 +19638,7 @@ func (client *Client) ModifyAccountDescriptionWithOptions(request *ModifyAccount
 
 // Summary:
 //
-// Modifies the description of a database account for an AnalyticDB for PostgreSQL instance.
+// Modifies the description of a database account.
 //
 // @param request - ModifyAccountDescriptionRequest
 //
@@ -19710,7 +19828,7 @@ func (client *Client) ModifyCollection(request *ModifyCollectionRequest) (_resul
 
 // Summary:
 //
-// Changes the threshold of computing resources and the wait period of idle resources for an AnalyticDB for PostgreSQL instance in Serverless automatic scheduling mode.
+// Modifies the compute resource threshold and idle release wait time of an AnalyticDB for PostgreSQL Serverless instance in automatic scheduling mode.
 //
 // @param request - ModifyDBInstanceConfigRequest
 //
@@ -19770,7 +19888,7 @@ func (client *Client) ModifyDBInstanceConfigWithOptions(request *ModifyDBInstanc
 
 // Summary:
 //
-// Changes the threshold of computing resources and the wait period of idle resources for an AnalyticDB for PostgreSQL instance in Serverless automatic scheduling mode.
+// Modifies the compute resource threshold and idle release wait time of an AnalyticDB for PostgreSQL Serverless instance in automatic scheduling mode.
 //
 // @param request - ModifyDBInstanceConfigRequest
 //
@@ -19940,15 +20058,7 @@ func (client *Client) ModifyDBInstanceDeploymentMode(request *ModifyDBInstanceDe
 
 // Summary:
 //
-// Changes the description of an AnalyticDB for PostgreSQL instance.
-//
-// Description:
-//
-// To make it easy to identify AnalyticDB for PostgreSQL instances, you can call this operation to modify the description of instances.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// Modifies the description of an AnalyticDB for PostgreSQL instance.
 //
 // @param request - ModifyDBInstanceDescriptionRequest
 //
@@ -20000,15 +20110,7 @@ func (client *Client) ModifyDBInstanceDescriptionWithOptions(request *ModifyDBIn
 
 // Summary:
 //
-// Changes the description of an AnalyticDB for PostgreSQL instance.
-//
-// Description:
-//
-// To make it easy to identify AnalyticDB for PostgreSQL instances, you can call this operation to modify the description of instances.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// Modifies the description of an AnalyticDB for PostgreSQL instance.
 //
 // @param request - ModifyDBInstanceDescriptionRequest
 //
@@ -20027,14 +20129,6 @@ func (client *Client) ModifyDBInstanceDescription(request *ModifyDBInstanceDescr
 // Summary:
 //
 // Modifies the maintenance window of an AnalyticDB for PostgreSQL instance.
-//
-// Description:
-//
-// The system maintains AnalyticDB for PostgreSQL instances during the maintenance window that you specify. We recommend that you set the maintenance window to off-peak hours to minimize the impact on your business.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
 //
 // @param request - ModifyDBInstanceMaintainTimeRequest
 //
@@ -20092,14 +20186,6 @@ func (client *Client) ModifyDBInstanceMaintainTimeWithOptions(request *ModifyDBI
 //
 // Modifies the maintenance window of an AnalyticDB for PostgreSQL instance.
 //
-// Description:
-//
-// The system maintains AnalyticDB for PostgreSQL instances during the maintenance window that you specify. We recommend that you set the maintenance window to off-peak hours to minimize the impact on your business.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
-//
 // @param request - ModifyDBInstanceMaintainTimeRequest
 //
 // @return ModifyDBInstanceMaintainTimeResponse
@@ -20116,17 +20202,19 @@ func (client *Client) ModifyDBInstanceMaintainTime(request *ModifyDBInstanceMain
 
 // Summary:
 //
-// Changes the network type of an AnalyticDB for PostgreSQL instance.
+// Switches the network type of an instance.
 //
 // Description:
 //
-// ##
+// ## Usage notes
 //
-// This operation is available only for AnalyticDB for PostgreSQL instances in reserved storage mode.
+// This operation only supports changing the network type of AnalyticDB for PostgreSQL instances that use the reserved storage mode.
 //
 // ## QPS limits
 //
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// The default QPS limit per user for this operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+//
+// <props="china">The QPS values in this document are default reference values only. For accurate information, see [API rate limit quotas](https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas).
 //
 // @param request - ModifyDBInstanceNetworkTypeRequest
 //
@@ -20186,17 +20274,19 @@ func (client *Client) ModifyDBInstanceNetworkTypeWithOptions(request *ModifyDBIn
 
 // Summary:
 //
-// Changes the network type of an AnalyticDB for PostgreSQL instance.
+// Switches the network type of an instance.
 //
 // Description:
 //
-// ##
+// ## Usage notes
 //
-// This operation is available only for AnalyticDB for PostgreSQL instances in reserved storage mode.
+// This operation only supports changing the network type of AnalyticDB for PostgreSQL instances that use the reserved storage mode.
 //
 // ## QPS limits
 //
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// The default QPS limit per user for this operation is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+//
+// <props="china">The QPS values in this document are default reference values only. For accurate information, see [API rate limit quotas](https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas).
 //
 // @param request - ModifyDBInstanceNetworkTypeRequest
 //
@@ -20288,11 +20378,11 @@ func (client *Client) ModifyDBInstancePayType(request *ModifyDBInstancePayTypeRe
 
 // Summary:
 //
-// Moves an AnalyticDB for PostgreSQL instance to a resource group.
+// Moves an AnalyticDB for PostgreSQL instance to a specified resource group.
 //
 // Description:
 //
-// Resource Management allows you to build an organizational structure for resources based on your business requirements. You can use resource directories, folders, accounts, and resource groups to hierarchically organize and manage resources. For more information, see [What is Resource Management?](https://help.aliyun.com/document_detail/94475.html)
+// Resource Management allows you to build appropriate resource organizational structures based on your business needs. You can use directories, folders, accounts, and resource groups to hierarchically organize and manage your cloud resources. For more information, see [What is Resource Management?](https://help.aliyun.com/document_detail/94475.html).
 //
 // @param request - ModifyDBInstanceResourceGroupRequest
 //
@@ -20360,11 +20450,11 @@ func (client *Client) ModifyDBInstanceResourceGroupWithOptions(request *ModifyDB
 
 // Summary:
 //
-// Moves an AnalyticDB for PostgreSQL instance to a resource group.
+// Moves an AnalyticDB for PostgreSQL instance to a specified resource group.
 //
 // Description:
 //
-// Resource Management allows you to build an organizational structure for resources based on your business requirements. You can use resource directories, folders, accounts, and resource groups to hierarchically organize and manage resources. For more information, see [What is Resource Management?](https://help.aliyun.com/document_detail/94475.html)
+// Resource Management allows you to build appropriate resource organizational structures based on your business needs. You can use directories, folders, accounts, and resource groups to hierarchically organize and manage your cloud resources. For more information, see [What is Resource Management?](https://help.aliyun.com/document_detail/94475.html).
 //
 // @param request - ModifyDBInstanceResourceGroupRequest
 //
@@ -20452,7 +20542,7 @@ func (client *Client) ModifyDBInstanceSSL(request *ModifyDBInstanceSSLRequest) (
 
 // Summary:
 //
-// Modifies the configurations of a resource group.
+// Modifies a resource group.
 //
 // @param tmpReq - ModifyDBResourceGroupRequest
 //
@@ -20510,7 +20600,7 @@ func (client *Client) ModifyDBResourceGroupWithOptions(tmpReq *ModifyDBResourceG
 
 // Summary:
 //
-// Modifies the configurations of a resource group.
+// Modifies a resource group.
 //
 // @param request - ModifyDBResourceGroupRequest
 //
@@ -20528,7 +20618,7 @@ func (client *Client) ModifyDBResourceGroup(request *ModifyDBResourceGroupReques
 
 // Summary:
 //
-// # Modify External Data Service
+// Modifies an external data service.
 //
 // @param request - ModifyExternalDataServiceRequest
 //
@@ -20588,7 +20678,7 @@ func (client *Client) ModifyExternalDataServiceWithOptions(request *ModifyExtern
 
 // Summary:
 //
-// # Modify External Data Service
+// Modifies an external data service.
 //
 // @param request - ModifyExternalDataServiceRequest
 //
@@ -20904,11 +20994,7 @@ func (client *Client) ModifyMasterSpec(request *ModifyMasterSpecRequest) (_resul
 //
 // Description:
 //
-// This operation can be called to modify parameters of an AnalyticDB for PostgreSQL instance in elastic storage mode or Serverless mode.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.
+// This operation modifies the configuration parameters only for AnalyticDB for PostgreSQL instances in elastic storage mode or Serverless Edition.
 //
 // @param request - ModifyParametersRequest
 //
@@ -20964,11 +21050,7 @@ func (client *Client) ModifyParametersWithOptions(request *ModifyParametersReque
 //
 // Description:
 //
-// This operation can be called to modify parameters of an AnalyticDB for PostgreSQL instance in elastic storage mode or Serverless mode.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.
+// This operation modifies the configuration parameters only for AnalyticDB for PostgreSQL instances in elastic storage mode or Serverless Edition.
 //
 // @param request - ModifyParametersRequest
 //
@@ -21068,13 +21150,13 @@ func (client *Client) ModifyRemoteADBDataSource(request *ModifyRemoteADBDataSour
 
 // Summary:
 //
-// Enables or disables the SQL Explorer feature for an AnalyticDB for PostgreSQL instance.
+// Enables or disables the SQL Explorer feature for a specified instance.
 //
 // Description:
 //
-//	  You can call this operation only for AnalyticDB for PostgreSQL instances in reserved storage mode.
+// - Only storage-reserved instances are supported.
 //
-//		- You can call this operation only for AnalyticDB for PostgreSQL instances in Serverless automatic scheduling mode.
+// - Only the Serverless auto-scheduling edition is supported.
 //
 // @param request - ModifySQLCollectorPolicyRequest
 //
@@ -21122,13 +21204,13 @@ func (client *Client) ModifySQLCollectorPolicyWithOptions(request *ModifySQLColl
 
 // Summary:
 //
-// Enables or disables the SQL Explorer feature for an AnalyticDB for PostgreSQL instance.
+// Enables or disables the SQL Explorer feature for a specified instance.
 //
 // Description:
 //
-//	  You can call this operation only for AnalyticDB for PostgreSQL instances in reserved storage mode.
+// - Only storage-reserved instances are supported.
 //
-//		- You can call this operation only for AnalyticDB for PostgreSQL instances in Serverless automatic scheduling mode.
+// - Only the Serverless auto-scheduling edition is supported.
 //
 // @param request - ModifySQLCollectorPolicyRequest
 //
@@ -21634,7 +21716,7 @@ func (client *Client) ModifyStreamingJob(request *ModifyStreamingJobRequest) (_r
 
 // Summary:
 //
-// Modifies the auto start/stop policy for a Supabase instance.
+// Modifies the automatic start and stop policy for Supabase.
 //
 // Description:
 //
@@ -21694,7 +21776,7 @@ func (client *Client) ModifySupabaseAutoScalePolicyWithOptions(request *ModifySu
 
 // Summary:
 //
-// Modifies the auto start/stop policy for a Supabase instance.
+// Modifies the automatic start and stop policy for Supabase.
 //
 // Description:
 //
@@ -21716,11 +21798,11 @@ func (client *Client) ModifySupabaseAutoScalePolicy(request *ModifySupabaseAutoS
 
 // Summary:
 //
-// Modifies the data backup cycle, backup time, backup retention period, and automatic recovery point configurations of a specified Supabase instance.
+// Modifies the data backup cycle, backup time, backup retention period, and automatic recovery point configuration of a specified Supabase instance.
 //
 // Description:
 //
-// You can call DescribeSupabaseBackupPolicy to query the current backup policy, and then call this operation again to confirm the configurations after modification.
+// You can call the DescribeSupabaseBackupPolicy operation to query the current backup policy, and then call this operation again to confirm the configuration after modification.
 //
 // @param request - ModifySupabaseBackupPolicyRequest
 //
@@ -21788,11 +21870,11 @@ func (client *Client) ModifySupabaseBackupPolicyWithOptions(request *ModifySupab
 
 // Summary:
 //
-// Modifies the data backup cycle, backup time, backup retention period, and automatic recovery point configurations of a specified Supabase instance.
+// Modifies the data backup cycle, backup time, backup retention period, and automatic recovery point configuration of a specified Supabase instance.
 //
 // Description:
 //
-// You can call DescribeSupabaseBackupPolicy to query the current backup policy, and then call this operation again to confirm the configurations after modification.
+// You can call the DescribeSupabaseBackupPolicy operation to query the current backup policy, and then call this operation again to confirm the configuration after modification.
 //
 // @param request - ModifySupabaseBackupPolicyRequest
 //
@@ -21814,7 +21896,7 @@ func (client *Client) ModifySupabaseBackupPolicy(request *ModifySupabaseBackupPo
 //
 // Description:
 //
-// *Before you use this operation, make sure that you fully understand the billing method and [pricing](https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1) of AnalyticDB for PostgreSQL Supabase**.。
+// *Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1) of AnalyticDB for PostgreSQL Supabase.**
 //
 // @param request - ModifySupabaseProjectDescriptionRequest
 //
@@ -21870,7 +21952,7 @@ func (client *Client) ModifySupabaseProjectDescriptionWithOptions(request *Modif
 //
 // Description:
 //
-// *Before you use this operation, make sure that you fully understand the billing method and [pricing](https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1) of AnalyticDB for PostgreSQL Supabase**.。
+// *Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1) of AnalyticDB for PostgreSQL Supabase.**
 //
 // @param request - ModifySupabaseProjectDescriptionRequest
 //
@@ -21888,11 +21970,11 @@ func (client *Client) ModifySupabaseProjectDescription(request *ModifySupabasePr
 
 // Summary:
 //
-// Modifies the resources of a Supabase instance, including upgrading or downgrading compute resources and expanding storage resources (cloud disk size).
+// Modifies the resources of a Supabase instance to upgrade or decrease the quota of compute resources, or expand storage resources (cloud disk size).
 //
 // Description:
 //
-// *Before using this operation, make sure that you fully understand the billing method and [pricing](https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1) of AnalyticDB for PostgreSQL Supabase**.
+// *Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1) of AnalyticDB for PostgreSQL Supabase.**
 //
 // @param request - ModifySupabaseProjectResourceRequest
 //
@@ -21952,11 +22034,11 @@ func (client *Client) ModifySupabaseProjectResourceWithOptions(request *ModifySu
 
 // Summary:
 //
-// Modifies the resources of a Supabase instance, including upgrading or downgrading compute resources and expanding storage resources (cloud disk size).
+// Modifies the resources of a Supabase instance to upgrade or decrease the quota of compute resources, or expand storage resources (cloud disk size).
 //
 // Description:
 //
-// *Before using this operation, make sure that you fully understand the billing method and [pricing](https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1) of AnalyticDB for PostgreSQL Supabase**.
+// *Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/analyticdb/analyticdb-for-postgresql/product-overview/pricing-1#9eefcc7b5acz1) of AnalyticDB for PostgreSQL Supabase.**
 //
 // @param request - ModifySupabaseProjectResourceRequest
 //
@@ -22060,7 +22142,7 @@ func (client *Client) ModifySupabaseProjectSecurityIps(request *ModifySupabasePr
 
 // Summary:
 //
-// Modifies the vector search engine optimization configuration of an AnalyticDB for PostgreSQL instance.
+// Modifies the vector engine optimization configuration of an instance.
 //
 // @param request - ModifyVectorConfigurationRequest
 //
@@ -22112,7 +22194,7 @@ func (client *Client) ModifyVectorConfigurationWithOptions(request *ModifyVector
 
 // Summary:
 //
-// Modifies the vector search engine optimization configuration of an AnalyticDB for PostgreSQL instance.
+// Modifies the vector engine optimization configuration of an instance.
 //
 // @param request - ModifyVectorConfigurationRequest
 //
@@ -22286,11 +22368,11 @@ func (client *Client) PauseInstance(request *PauseInstanceRequest) (_result *Pau
 
 // Summary:
 //
-// Pauses a SaaS service.
+// Pauses the SaaS service.
 //
 // Description:
 //
-// Deletes a model service.
+// Deletes the model service.
 //
 // @param request - PauseSaasServiceRequest
 //
@@ -22338,11 +22420,11 @@ func (client *Client) PauseSaasServiceWithOptions(request *PauseSaasServiceReque
 
 // Summary:
 //
-// Pauses a SaaS service.
+// Pauses the SaaS service.
 //
 // Description:
 //
-// Deletes a model service.
+// Deletes the model service.
 //
 // @param request - PauseSaasServiceRequest
 //
@@ -22364,7 +22446,7 @@ func (client *Client) PauseSaasService(request *PauseSaasServiceRequest) (_resul
 //
 // Description:
 //
-// Pauses a Supabase instance.
+// This operation pauses a Supabase instance.
 //
 // @param request - PauseSupabaseProjectRequest
 //
@@ -22416,7 +22498,7 @@ func (client *Client) PauseSupabaseProjectWithOptions(request *PauseSupabaseProj
 //
 // Description:
 //
-// Pauses a Supabase instance.
+// This operation pauses a Supabase instance.
 //
 // @param request - PauseSupabaseProjectRequest
 //
@@ -22596,7 +22678,7 @@ func (client *Client) QueryCollectionData(request *QueryCollectionDataRequest) (
 
 // Summary:
 //
-// Retrieves vectors and metadata from a specified document collection by using natural language.
+// Retrieves vectors and metadata from a specified document collection by using natural language queries.
 //
 // @param tmpReq - QueryContentRequest
 //
@@ -22760,7 +22842,7 @@ func (client *Client) QueryContentWithOptions(tmpReq *QueryContentRequest, runti
 
 // Summary:
 //
-// Retrieves vectors and metadata from a specified document collection by using natural language.
+// Retrieves vectors and metadata from a specified document collection by using natural language queries.
 //
 // @param request - QueryContentRequest
 //
@@ -22859,7 +22941,7 @@ func (client *Client) QueryContentAdvance(request *QueryContentAdvanceRequest, r
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -22867,7 +22949,7 @@ func (client *Client) QueryContentAdvance(request *QueryContentAdvanceRequest, r
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -22997,7 +23079,7 @@ func (client *Client) QueryKnowledgeBasesContent(request *QueryKnowledgeBasesCon
 
 // Summary:
 //
-// Rebalances an AnalyticDB for PostgreSQL instance.
+// Balances the deployment of an AnalyticDB for PostgreSQL instance.
 //
 // @param request - RebalanceDBInstanceRequest
 //
@@ -23045,7 +23127,7 @@ func (client *Client) RebalanceDBInstanceWithOptions(request *RebalanceDBInstanc
 
 // Summary:
 //
-// Rebalances an AnalyticDB for PostgreSQL instance.
+// Balances the deployment of an AnalyticDB for PostgreSQL instance.
 //
 // @param request - RebalanceDBInstanceRequest
 //
@@ -23239,7 +23321,7 @@ func (client *Client) Rerank(request *RerankRequest) (_result *RerankResponse, _
 
 // Summary:
 //
-// Resets the password of a database account for an AnalyticDB for PostgreSQL instance.
+// Resets the password of an account.
 //
 // @param request - ResetAccountPasswordRequest
 //
@@ -23291,7 +23373,7 @@ func (client *Client) ResetAccountPasswordWithOptions(request *ResetAccountPassw
 
 // Summary:
 //
-// Resets the password of a database account for an AnalyticDB for PostgreSQL instance.
+// Resets the password of an account.
 //
 // @param request - ResetAccountPasswordRequest
 //
@@ -23313,7 +23395,7 @@ func (client *Client) ResetAccountPassword(request *ResetAccountPasswordRequest)
 //
 // Description:
 //
-// This operation resets a child branch to the latest data of its parent branch. You cannot reset main branches, branches without a parent branch, branches with child branches, or protected branches.
+// This operation resets a child branch to the latest data of its parent branch. You cannot reset the main branch, branches without a parent branch, branches that have child branches, or protected branches.
 //
 // @param request - ResetBranchRequest
 //
@@ -23369,7 +23451,7 @@ func (client *Client) ResetBranchWithOptions(request *ResetBranchRequest, runtim
 //
 // Description:
 //
-// This operation resets a child branch to the latest data of its parent branch. You cannot reset main branches, branches without a parent branch, branches with child branches, or protected branches.
+// This operation resets a child branch to the latest data of its parent branch. You cannot reset the main branch, branches without a parent branch, branches that have child branches, or protected branches.
 //
 // @param request - ResetBranchRequest
 //
@@ -23539,11 +23621,7 @@ func (client *Client) ResetSupabaseProjectPassword(request *ResetSupabaseProject
 //
 // Description:
 //
-// A restart takes about 3 to 30 minutes. During the restart, services are unavailable. We recommend that you restart the instance during off-peak hours. After the instance is restarted and enters the running state, you can access the instance.
-//
-// ## Limit
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.
+// The restart process typically takes 3 to 30 minutes. During the restart, the instance cannot provide external services. Perform this operation during off-peak hours. After the restart is complete, the instance status changes to Running, and you can access the instance normally.
 //
 // @param request - RestartDBInstanceRequest
 //
@@ -23595,11 +23673,7 @@ func (client *Client) RestartDBInstanceWithOptions(request *RestartDBInstanceReq
 //
 // Description:
 //
-// A restart takes about 3 to 30 minutes. During the restart, services are unavailable. We recommend that you restart the instance during off-peak hours. After the instance is restarted and enters the running state, you can access the instance.
-//
-// ## Limit
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered and may affect your business. We recommend that you take note of the limit when you call this operation.
+// The restart process typically takes 3 to 30 minutes. During the restart, the instance cannot provide external services. Perform this operation during off-peak hours. After the restart is complete, the instance status changes to Running, and you can access the instance normally.
 //
 // @param request - RestartDBInstanceRequest
 //
@@ -23621,7 +23695,7 @@ func (client *Client) RestartDBInstance(request *RestartDBInstanceRequest) (_res
 //
 // Description:
 //
-// Restarts a specified Supabase project. After a successful call, a request ID is returned, and the restart process is executed asynchronously in the backend.
+// Restarts a specified Supabase project. A request ID is returned upon a successful call, and the restart process runs asynchronously in the backend.
 //
 // @param request - RestartSupabaseProjectRequest
 //
@@ -23673,7 +23747,7 @@ func (client *Client) RestartSupabaseProjectWithOptions(request *RestartSupabase
 //
 // Description:
 //
-// Restarts a specified Supabase project. After a successful call, a request ID is returned, and the restart process is executed asynchronously in the backend.
+// Restarts a specified Supabase project. A request ID is returned upon a successful call, and the restart process runs asynchronously in the backend.
 //
 // @param request - RestartSupabaseProjectRequest
 //
@@ -23691,11 +23765,11 @@ func (client *Client) RestartSupabaseProject(request *RestartSupabaseProjectRequ
 
 // Summary:
 //
-// Recovers a Supabase branch.
+// Restores a Supabase branch.
 //
 // Description:
 //
-// Recovers a target branch to a specified point in time or LSN of the source branch. Before recovery, you can specify a backup branch name to preserve the original target branch.
+// This operation restores the target branch to a specified point in time or LSN of the source branch. You can specify a backup branch name to preserve the original target branch before the restoration.
 //
 // @param request - RestoreBranchRequest
 //
@@ -23767,11 +23841,11 @@ func (client *Client) RestoreBranchWithOptions(request *RestoreBranchRequest, ru
 
 // Summary:
 //
-// Recovers a Supabase branch.
+// Restores a Supabase branch.
 //
 // Description:
 //
-// Recovers a target branch to a specified point in time or LSN of the source branch. Before recovery, you can specify a backup branch name to preserve the original target branch.
+// This operation restores the target branch to a specified point in time or LSN of the source branch. You can specify a backup branch name to preserve the original target branch before the restoration.
 //
 // @param request - RestoreBranchRequest
 //
@@ -23793,7 +23867,7 @@ func (client *Client) RestoreBranch(request *RestoreBranchRequest) (_result *Res
 //
 // Description:
 //
-// Restores to a target branch based on a snapshot LSN. You can specify the restored branch name and the target branch. FinalizeRestore controls whether to complete the restoration immediately.
+// This operation restores a project to a target branch based on a snapshot LSN. You can specify the name of the restored branch and the target branch. The FinalizeRestore parameter specifies whether to complete the restoration immediately.
 //
 // @param request - RestoreSnapshotRequest
 //
@@ -23865,7 +23939,7 @@ func (client *Client) RestoreSnapshotWithOptions(request *RestoreSnapshotRequest
 //
 // Description:
 //
-// Restores to a target branch based on a snapshot LSN. You can specify the restored branch name and the target branch. FinalizeRestore controls whether to complete the restoration immediately.
+// This operation restores a project to a target branch based on a snapshot LSN. You can specify the name of the restored branch and the target branch. The FinalizeRestore parameter specifies whether to complete the restoration immediately.
 //
 // @param request - RestoreSnapshotRequest
 //
@@ -24039,7 +24113,7 @@ func (client *Client) ResumeInstance(request *ResumeInstanceRequest) (_result *R
 
 // Summary:
 //
-// Resumes a SaaS service.
+// Restores a SaaS service.
 //
 // Description:
 //
@@ -24091,7 +24165,7 @@ func (client *Client) ResumeSaasServiceWithOptions(request *ResumeSaasServiceReq
 
 // Summary:
 //
-// Resumes a SaaS service.
+// Restores a SaaS service.
 //
 // Description:
 //
@@ -24117,7 +24191,7 @@ func (client *Client) ResumeSaasService(request *ResumeSaasServiceRequest) (_res
 //
 // Description:
 //
-// Queries the details of a Supabase instance.
+// This operation queries the details of a Supabase instance.
 //
 // @param request - ResumeSupabaseProjectRequest
 //
@@ -24169,7 +24243,7 @@ func (client *Client) ResumeSupabaseProjectWithOptions(request *ResumeSupabasePr
 //
 // Description:
 //
-// Queries the details of a Supabase instance.
+// This operation queries the details of a Supabase instance.
 //
 // @param request - ResumeSupabaseProjectRequest
 //
@@ -24279,7 +24353,7 @@ func (client *Client) RevokeApiKey(request *RevokeApiKeyRequest) (_result *Revok
 //
 // Description:
 //
-// Sets a specified branch as the default branch for a Supabase project.
+// Sets the specified branch as the default branch for a Supabase project.
 //
 // @param request - SetAsDefaultBranchRequest
 //
@@ -24335,7 +24409,7 @@ func (client *Client) SetAsDefaultBranchWithOptions(request *SetAsDefaultBranchR
 //
 // Description:
 //
-// Sets a specified branch as the default branch for a Supabase project.
+// Sets the specified branch as the default branch for a Supabase project.
 //
 // @param request - SetAsDefaultBranchRequest
 //
@@ -24354,14 +24428,6 @@ func (client *Client) SetAsDefaultBranch(request *SetAsDefaultBranchRequest) (_r
 // Summary:
 //
 // Enables or disables a plan for an AnalyticDB for PostgreSQL instance.
-//
-// Description:
-//
-// You can call this operation to enable or disable a specified plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
 //
 // @param request - SetDBInstancePlanStatusRequest
 //
@@ -24418,14 +24484,6 @@ func (client *Client) SetDBInstancePlanStatusWithOptions(request *SetDBInstanceP
 // Summary:
 //
 // Enables or disables a plan for an AnalyticDB for PostgreSQL instance.
-//
-// Description:
-//
-// You can call this operation to enable or disable a specified plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.
-//
-// ## Limits
-//
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
 //
 // @param request - SetDBInstancePlanStatusRequest
 //
@@ -24531,11 +24589,11 @@ func (client *Client) SetDataShareInstance(request *SetDataShareInstanceRequest)
 
 // Summary:
 //
-// Switches between the internal and public endpoints of an AnalyticDB for PostgreSQL instance.
+// Switches the internal and public endpoints of an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// This operation is not supported for AnalyticDB for PostgreSQL instances in elastic storage mode or Serverless mode.
+// This operation is not supported for instances in elastic storage mode or serverless instances.
 //
 // @param request - SwitchDBInstanceNetTypeRequest
 //
@@ -24587,11 +24645,11 @@ func (client *Client) SwitchDBInstanceNetTypeWithOptions(request *SwitchDBInstan
 
 // Summary:
 //
-// Switches between the internal and public endpoints of an AnalyticDB for PostgreSQL instance.
+// Switches the internal and public endpoints of an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// This operation is not supported for AnalyticDB for PostgreSQL instances in elastic storage mode or Serverless mode.
+// This operation is not supported for instances in elastic storage mode or serverless instances.
 //
 // @param request - SwitchDBInstanceNetTypeRequest
 //
@@ -24871,7 +24929,7 @@ func (client *Client) TextEmbedding(request *TextEmbeddingRequest) (_result *Tex
 
 // Summary:
 //
-// Unbinds database roles from a resource group.
+// Disassociates a resource group from database roles.
 //
 // @param tmpReq - UnbindDBResourceGroupWithRoleRequest
 //
@@ -24933,7 +24991,7 @@ func (client *Client) UnbindDBResourceGroupWithRoleWithOptions(tmpReq *UnbindDBR
 
 // Summary:
 //
-// Unbinds database roles from a resource group.
+// Disassociates a resource group from database roles.
 //
 // @param request - UnbindDBResourceGroupWithRoleRequest
 //
@@ -25033,7 +25091,7 @@ func (client *Client) UnloadSampleData(request *UnloadSampleDataRequest) (_resul
 
 // Summary:
 //
-// Removes tags from AnalyticDB for PostgreSQL instances. If the tags that you remove are not added to other instances, the tags are automatically deleted.
+// Detaches tags from the specified AnalyticDB for PostgreSQL instances. After a tag is detached, it is automatically deleted if it is not attached to any other instances.
 //
 // @param request - UntagResourcesRequest
 //
@@ -25109,7 +25167,7 @@ func (client *Client) UntagResourcesWithOptions(request *UntagResourcesRequest, 
 
 // Summary:
 //
-// Removes tags from AnalyticDB for PostgreSQL instances. If the tags that you remove are not added to other instances, the tags are automatically deleted.
+// Detaches tags from the specified AnalyticDB for PostgreSQL instances. After a tag is detached, it is automatically deleted if it is not attached to any other instances.
 //
 // @param request - UntagResourcesRequest
 //
@@ -25423,15 +25481,15 @@ func (client *Client) UpdateCollectionDataMetadata(request *UpdateCollectionData
 
 // Summary:
 //
-// Modifies a plan for an AnalyticDB for PostgreSQL instance.
+// Modifies a scheduled plan for AnalyticDB for PostgreSQL.
 //
 // Description:
 //
-// You can call this operation to modify a plan for an AnalyticDB for PostgreSQL instance in Serverless mode. For example, you can modify a plan for periodically pausing and resuming an instance or scaling an instance.
+// - The instance must use the pay-as-you-go billing method.
 //
-// ## Limits
+// - Changing the instance specifications may cause transient disconnections. Schedule the execution during off-peak hours.
 //
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
 //
 // @param request - UpdateDBInstancePlanRequest
 //
@@ -25503,15 +25561,15 @@ func (client *Client) UpdateDBInstancePlanWithOptions(request *UpdateDBInstanceP
 
 // Summary:
 //
-// Modifies a plan for an AnalyticDB for PostgreSQL instance.
+// Modifies a scheduled plan for AnalyticDB for PostgreSQL.
 //
 // Description:
 //
-// You can call this operation to modify a plan for an AnalyticDB for PostgreSQL instance in Serverless mode. For example, you can modify a plan for periodically pausing and resuming an instance or scaling an instance.
+// - The instance must use the pay-as-you-go billing method.
 //
-// ## Limits
+// - Changing the instance specifications may cause transient disconnections. Schedule the execution during off-peak hours.
 //
-// You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.
+// Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
 //
 // @param request - UpdateDBInstancePlanRequest
 //
@@ -25607,7 +25665,7 @@ func (client *Client) UpdateSaasServiceVersion(request *UpdateSaasServiceVersion
 //
 // Description:
 //
-// This operation upgrades a specified Supabase project to a target minor version. You can query the supported target versions by calling GetSupabaseUpdateVersion.
+// Upgrades a specified Supabase project to a target minor version. You can query the target version by calling GetSupabaseUpdateVersion.
 //
 // @param request - UpdateSupabaseVersionRequest
 //
@@ -25622,6 +25680,10 @@ func (client *Client) UpdateSupabaseVersionWithOptions(request *UpdateSupabaseVe
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.EnableMultiTenant) {
+		query["EnableMultiTenant"] = request.EnableMultiTenant
+	}
+
 	if !dara.IsNil(request.MinorVersion) {
 		query["MinorVersion"] = request.MinorVersion
 	}
@@ -25663,7 +25725,7 @@ func (client *Client) UpdateSupabaseVersionWithOptions(request *UpdateSupabaseVe
 //
 // Description:
 //
-// This operation upgrades a specified Supabase project to a target minor version. You can query the supported target versions by calling GetSupabaseUpdateVersion.
+// Upgrades a specified Supabase project to a target minor version. You can query the target version by calling GetSupabaseUpdateVersion.
 //
 // @param request - UpdateSupabaseVersionRequest
 //
@@ -25681,11 +25743,11 @@ func (client *Client) UpdateSupabaseVersion(request *UpdateSupabaseVersionReques
 
 // Summary:
 //
-// Changes the specifications of an AnalyticDB for PostgreSQL instance.
+// Modifies the specifications of an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// This operation does not support instances in storage reservation mode.
+// This operation does not support modifying instances in reserved storage mode.
 //
 // Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
 //
@@ -25795,11 +25857,11 @@ func (client *Client) UpgradeDBInstanceWithOptions(request *UpgradeDBInstanceReq
 
 // Summary:
 //
-// Changes the specifications of an AnalyticDB for PostgreSQL instance.
+// Modifies the specifications of an AnalyticDB for PostgreSQL instance.
 //
 // Description:
 //
-// This operation does not support instances in storage reservation mode.
+// This operation does not support modifying instances in reserved storage mode.
 //
 // Before you call this operation, make sure that you fully understand the [billing methods](https://help.aliyun.com/document_detail/35406.html) and <props="china">[pricing](https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing) of AnalyticDB for PostgreSQL.
 //
@@ -25987,19 +26049,19 @@ func (client *Client) UpgradeExtensions(request *UpgradeExtensionsRequest) (_res
 //
 // Description:
 //
-// The server loads and splits a document based on the file name extension, performs vectorization by using the embedding model specified when you invoke the CreateDocumentCollection operation, and then writes the document to the specified document collection. This operation supports multimodal embedding of text and images in various formats.
+// The server loads and splits the document based on the file name extension, performs vectorization by using the embedding model specified when the CreateDocumentCollection operation is called, and then writes the document to the specified document collection. This operation supports multimodal embeddings for text and images in various formats.
 //
 // Related operations:
 //
-// - You can invoke the GetUploadDocumentJob operation to query the progress and result of a document upload job.
+// - You can call the GetUploadDocumentJob operation to query the progress and result of a document upload job.
 //
-// - You can invoke the CancelUploadDocumentJob operation to cancel a document upload job.
+// - You can call the CancelUploadDocumentJob operation to cancel a document upload job.
 //
-// > - After you commit a document upload request, the request is queued for processing. A maximum of 20 documents in the Pending and Running states can be processed for each Resource Access Management (RAM) user or Alibaba Cloud account.
+// > - After you submit a document upload request, the request is queued for processing. Under a Resource Access Management (RAM) user or an Alibaba Cloud account, a maximum of 20 documents in the Pending and Running states can be processed.
 //
-// >- A text document can be split into a maximum of 100,000 chunks.
+// > - A text document can be split into a maximum of 100,000 chunks.
 //
-// >- If the document collection uses the OnePeace model, a maximum of 10,000 images can be uploaded and queried for each RAM user or Alibaba Cloud account.
+// > - If the document collection uses the OnePeace model, each RAM user or Alibaba Cloud account can upload and query a maximum of 10,000 images.
 //
 // @param tmpReq - UploadDocumentAsyncRequest
 //
@@ -26127,19 +26189,19 @@ func (client *Client) UploadDocumentAsyncWithOptions(tmpReq *UploadDocumentAsync
 //
 // Description:
 //
-// The server loads and splits a document based on the file name extension, performs vectorization by using the embedding model specified when you invoke the CreateDocumentCollection operation, and then writes the document to the specified document collection. This operation supports multimodal embedding of text and images in various formats.
+// The server loads and splits the document based on the file name extension, performs vectorization by using the embedding model specified when the CreateDocumentCollection operation is called, and then writes the document to the specified document collection. This operation supports multimodal embeddings for text and images in various formats.
 //
 // Related operations:
 //
-// - You can invoke the GetUploadDocumentJob operation to query the progress and result of a document upload job.
+// - You can call the GetUploadDocumentJob operation to query the progress and result of a document upload job.
 //
-// - You can invoke the CancelUploadDocumentJob operation to cancel a document upload job.
+// - You can call the CancelUploadDocumentJob operation to cancel a document upload job.
 //
-// > - After you commit a document upload request, the request is queued for processing. A maximum of 20 documents in the Pending and Running states can be processed for each Resource Access Management (RAM) user or Alibaba Cloud account.
+// > - After you submit a document upload request, the request is queued for processing. Under a Resource Access Management (RAM) user or an Alibaba Cloud account, a maximum of 20 documents in the Pending and Running states can be processed.
 //
-// >- A text document can be split into a maximum of 100,000 chunks.
+// > - A text document can be split into a maximum of 100,000 chunks.
 //
-// >- If the document collection uses the OnePeace model, a maximum of 10,000 images can be uploaded and queried for each RAM user or Alibaba Cloud account.
+// > - If the document collection uses the OnePeace model, each RAM user or Alibaba Cloud account can upload and query a maximum of 10,000 images.
 //
 // @param request - UploadDocumentAsyncRequest
 //
@@ -26238,7 +26300,7 @@ func (client *Client) UploadDocumentAsyncAdvance(request *UploadDocumentAsyncAdv
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -26246,7 +26308,7 @@ func (client *Client) UploadDocumentAsyncAdvance(request *UploadDocumentAsyncAdv
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -26378,21 +26440,21 @@ func (client *Client) UpsertChunks(request *UpsertChunksRequest) (_result *Upser
 
 // Summary:
 //
-// Uploads vector data to a vector collection.
+// Uploads vector data to a specified collection.
 //
 // Description:
 //
 //	Notice:
 //
-// **SDK于2023-11-8日升级，从最大512KB数据请求量升级到10MB。**
+// **The SDK was upgraded on November 8, 2023, increasing the maximum data request size from 512 KB to 10 MB.**
 //
-// 请使用最新版SDK或不低于此版本：
+// Use the latest SDK or a version no earlier than the following:
 //
-// - Java：1.2.1
+// - Java: 1.2.1
 //
-// - Go：v3.3.1
+// - Go: v3.3.1
 //
-// - Python：3.3.1
+// - Python: 3.3.1
 //
 // @param tmpReq - UpsertCollectionDataRequest
 //
@@ -26472,21 +26534,21 @@ func (client *Client) UpsertCollectionDataWithOptions(tmpReq *UpsertCollectionDa
 
 // Summary:
 //
-// Uploads vector data to a vector collection.
+// Uploads vector data to a specified collection.
 //
 // Description:
 //
 //	Notice:
 //
-// **SDK于2023-11-8日升级，从最大512KB数据请求量升级到10MB。**
+// **The SDK was upgraded on November 8, 2023, increasing the maximum data request size from 512 KB to 10 MB.**
 //
-// 请使用最新版SDK或不低于此版本：
+// Use the latest SDK or a version no earlier than the following:
 //
-// - Java：1.2.1
+// - Java: 1.2.1
 //
-// - Go：v3.3.1
+// - Go: v3.3.1
 //
-// - Python：3.3.1
+// - Python: 3.3.1
 //
 // @param request - UpsertCollectionDataRequest
 //
@@ -26701,7 +26763,7 @@ func (client *Client) UpsertCollectionDataAsyncAdvance(request *UpsertCollection
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -26709,7 +26771,7 @@ func (client *Client) UpsertCollectionDataAsyncAdvance(request *UpsertCollection
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -26722,6 +26784,28 @@ func (client *Client) UpsertCollectionDataAsyncAdvance(request *UpsertCollection
 	}
 
 	_result = upsertCollectionDataAsyncResp
+	return _result, _err
+}
+
+func (client *Client) _uploadOSSObject(bucketName *string, form map[string]interface{}, useAccelerate *bool, runtime *dara.RuntimeOptions) (_result map[string]interface{}, _err error) {
+	ossPrivateUrl := dara.StringValue(client.GetOSSPrivateUrl(runtime))
+	if !dara.IsNil(dara.String(ossPrivateUrl)) && ossPrivateUrl != "" {
+		_result = make(map[string]interface{})
+		_body, _err := client.PostOSSObjectWithURL(dara.String(ossPrivateUrl), bucketName, form, runtime)
+		if _err != nil {
+			return _result, _err
+		}
+		_result = _body
+		return _result, _err
+	}
+
+	form["host"] = openapiutil.GetEndpoint(dara.String(dara.ToString(form["host"])), useAccelerate, client.EndpointType)
+	_result = make(map[string]interface{})
+	_body, _err := client._postOSSObject(bucketName, form, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
 	return _result, _err
 }
 

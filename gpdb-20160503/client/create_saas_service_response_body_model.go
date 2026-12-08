@@ -18,19 +18,19 @@ type iCreateSaasServiceResponseBody interface {
 }
 
 type CreateSaasServiceResponseBody struct {
-	// The order ID.
+	// The ID of the order.
 	//
 	// example:
 	//
-	// *********
+	// 123456789
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 7565770E-7C45-462D-BA4A-8A5396F2CAD1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The service ID.
+	// The ID of the service.
 	//
 	// example:
 	//

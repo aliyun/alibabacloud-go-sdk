@@ -42,9 +42,9 @@ type ChatWithKnowledgeBaseShrinkRequest struct {
 	//
 	// false
 	IncludeKnowledgeBaseResults *bool `json:"IncludeKnowledgeBaseResults,omitempty" xml:"IncludeKnowledgeBaseResults,omitempty"`
-	// The knowledge retrieval parameter object. If this parameter is not specified, only chat is performed.
+	// The knowledge retrieval parameters. If this parameter is not specified, only chat is performed.
 	KnowledgeParamsShrink *string `json:"KnowledgeParams,omitempty" xml:"KnowledgeParams,omitempty"`
-	// The large language model (LLM) call parameter object.
+	// The call parameter object for the large language model (LLM).
 	//
 	// This parameter is required.
 	ModelParamsShrink *string `json:"ModelParams,omitempty" xml:"ModelParams,omitempty"`

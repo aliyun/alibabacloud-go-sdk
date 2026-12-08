@@ -16,7 +16,7 @@ type iDescribeDBResourceManagementModeResponseBody interface {
 }
 
 type DescribeDBResourceManagementModeResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -24,9 +24,9 @@ type DescribeDBResourceManagementModeResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The resource management mode. Valid values:
 	//
-	// 	- resourceGroup: resource group management.
+	// - resourceGroup: resource group
 	//
-	// 	- resourceQueue: resource queue management.
+	// - resourceQueue: resource queue
 	//
 	// example:
 	//

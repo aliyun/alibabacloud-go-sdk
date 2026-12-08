@@ -14,7 +14,7 @@ type iCloneDBInstanceResponseBody interface {
 }
 
 type CloneDBInstanceResponseBody struct {
-	// The unique ID of the request.
+	// The ID of the request.
 	//
 	// example:
 	//

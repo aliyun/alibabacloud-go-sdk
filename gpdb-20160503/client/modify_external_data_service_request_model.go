@@ -22,7 +22,7 @@ type iModifyExternalDataServiceRequest interface {
 }
 
 type ModifyExternalDataServiceRequest struct {
-	// Instance ID.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -30,21 +30,21 @@ type ModifyExternalDataServiceRequest struct {
 	//
 	// gp-bp10g78o9807yv9h3
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// Region ID.
+	// The region ID.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) API to view available region IDs.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available region IDs.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Service description.
+	// The service description.
 	//
 	// example:
 	//
 	// pxf test
 	ServiceDescription *string `json:"ServiceDescription,omitempty" xml:"ServiceDescription,omitempty"`
-	// Service ID.
+	// The service ID.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type ModifyExternalDataServiceRequest struct {
 	//
 	// 1
 	ServiceId *string `json:"ServiceId,omitempty" xml:"ServiceId,omitempty"`
-	// Service specification (in CU), value:
+	// The service specification in CUs. Valid values:
 	//
 	// - 8
 	//

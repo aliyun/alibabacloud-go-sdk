@@ -20,13 +20,11 @@ type iModifySupabaseAutoScalePolicyRequest interface {
 }
 
 type ModifySupabaseAutoScalePolicyRequest struct {
-	// Specifies whether to enable **auto start/stop**.
+	// Specifies whether to enable **automatic start and stop**. Valid values:
 	//
-	// Valid values:
+	// - true: Enabled. After this feature is enabled, Supabase automatically pauses and resumes based on traffic.
 	//
-	// - true: Enabled. After this feature is enabled, Supabase automatically pauses and resumes based on traffic conditions.
-	//
-	// - false: Disabled. After this feature is disabled, the auto start/stop feature of Supabase is turned off.
+	// - false: Disabled. After this feature is disabled, the automatic start and stop feature for Supabase is turned off.
 	//
 	// This parameter is required.
 	//
@@ -34,13 +32,13 @@ type ModifySupabaseAutoScalePolicyRequest struct {
 	//
 	// false
 	AutoScale *bool `json:"AutoScale,omitempty" xml:"AutoScale,omitempty"`
-	// The idle time before auto stop, in hours.
+	// The idle time for automatic start and stop, in hours.
 	//
 	// example:
 	//
 	// 0.5
 	IdleTimeHours *string `json:"IdleTimeHours,omitempty" xml:"IdleTimeHours,omitempty"`
-	// The ID of the Supabase project. You can obtain the workspace ID from the Supabase page in the console.
+	// The ID of the Supabase project. You can log on to the Supabase page in the console to obtain the workspace ID.
 	//
 	// This parameter is required.
 	//

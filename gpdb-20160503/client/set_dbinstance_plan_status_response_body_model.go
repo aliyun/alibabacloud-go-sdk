@@ -20,29 +20,29 @@ type iSetDBInstancePlanStatusResponseBody interface {
 }
 
 type SetDBInstancePlanStatusResponseBody struct {
-	// The error message returned.
+	// The error message.
 	//
-	// This parameter is returned only when the operation fails.
+	// This parameter is returned only when the API call fails.
 	//
 	// example:
 	//
-	// ****
+	// Sample error message
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the plan.
+	// The plan ID.
 	//
 	// example:
 	//
 	// 1234
 	PlanId *string `json:"PlanId,omitempty" xml:"PlanId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 34b32a0a-08ef-4a87-b6be-cdd988888888
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The state of the operation.
+	// The execution status of the API operation.
 	//
-	// If the operation is successful, **success*	- is returned. If the operation fails, this parameter is not returned.
+	// If the call is successful, **success*	- is returned. If the call fails, this parameter is not returned.
 	//
 	// example:
 	//

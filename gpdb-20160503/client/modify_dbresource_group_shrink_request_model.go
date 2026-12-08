@@ -18,9 +18,9 @@ type iModifyDBResourceGroupShrinkRequest interface {
 }
 
 type ModifyDBResourceGroupShrinkRequest struct {
-	// The instance ID.
+	// The ID of the instance.
 	//
-	// >  You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specified region, including instance IDs.
 	//
 	// This parameter is required.
 	//
@@ -29,7 +29,7 @@ type ModifyDBResourceGroupShrinkRequest struct {
 	// gp-xxxxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The information about the resource group.
+	// The details of the resource groups.
 	//
 	// This parameter is required.
 	ResourceGroupItemsShrink *string `json:"ResourceGroupItems,omitempty" xml:"ResourceGroupItems,omitempty"`

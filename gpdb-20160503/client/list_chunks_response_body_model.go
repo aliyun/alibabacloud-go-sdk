@@ -29,7 +29,7 @@ type ListChunksResponseBody struct {
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of records on the current page.
+	// The number of entries on the current page.
 	//
 	// example:
 	//
@@ -41,7 +41,7 @@ type ListChunksResponseBody struct {
 	//
 	// 34b32a0a-08ef-4a87-b6be-cdd9f56fc3ad
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//

@@ -37,9 +37,9 @@ type QueryCollectionDataResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status. Valid values:
 	//
-	// - **success**: The request is successful.
+	// - **success**: Successful.
 	//
-	// - **fail**: The request fails.
+	// - **fail**: Failed.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iCreateSupabaseProjectResponseBody interface {
 }
 
 type CreateSupabaseProjectResponseBody struct {
-	// The associated order ID.
+	// The ID of the associated order.
 	//
 	// example:
 	//

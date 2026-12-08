@@ -54,7 +54,7 @@ type UpdateCollectionDataMetadataRequest struct {
 	//
 	// example:
 	//
-	// business_value = \\"chat_file_1\\"
+	// business_value = \"chat_file_1\"
 	Filter *string `json:"Filter,omitempty" xml:"Filter,omitempty"`
 	// ID list of the data to be updated, i.e., the Row.Id specified when uploading the data. This field cannot be empty at the same time as the Filter field.
 	Ids []*string `json:"Ids,omitempty" xml:"Ids,omitempty" type:"Repeated"`

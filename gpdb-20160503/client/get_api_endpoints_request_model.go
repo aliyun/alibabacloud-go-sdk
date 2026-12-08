@@ -18,13 +18,13 @@ type iGetApiEndpointsRequest interface {
 }
 
 type GetApiEndpointsRequest struct {
-	// The maximum number of records to return for the current query.
+	// The maximum number of records to return in this request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query.
+	// The token used to start the next query.
 	//
 	// example:
 	//

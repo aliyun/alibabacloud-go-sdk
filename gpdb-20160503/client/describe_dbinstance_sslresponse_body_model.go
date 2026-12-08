@@ -24,31 +24,35 @@ type iDescribeDBInstanceSSLResponseBody interface {
 }
 
 type DescribeDBInstanceSSLResponseBody struct {
-	// The name of the SSL certificate.
+	// The SSL certificate information.
 	//
 	// example:
 	//
 	// *.gpdbmaster.xxx.rds.aliyuncs.com
 	CertCommonName *string `json:"CertCommonName,omitempty" xml:"CertCommonName,omitempty"`
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//
 	// gp-bp12ga6v69h86****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The name of the instance.
+	// The instance name.
 	//
 	// example:
 	//
 	// gp-bp12ga6v69h86****
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// D5FF8636-37F6-4CE0-8002-F8734C62C686
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether SSL encryption is enabled.
+	// Indicates whether Secure Sockets Layer (SSL) encryption is enabled. Valid values:
+	//
+	// - **true**: SSL encryption is enabled.
+	//
+	// - **false**: SSL encryption is disabled.
 	//
 	// example:
 	//

@@ -66,7 +66,7 @@ type DescribeModelServiceResponseBody struct {
 	//
 	// example:
 	//
-	// Not yet available.
+	// Not yet available
 	ModelParams map[string]interface{} `json:"ModelParams,omitempty" xml:"ModelParams,omitempty"`
 	// The model service ID.
 	//
@@ -92,7 +92,7 @@ type DescribeModelServiceResponseBody struct {
 	//
 	// ABB39CC3-4488-4857-905D-2E4A051D0521
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of IP addresses in the IP whitelist, separated by commas.
+	// The list of IP addresses in the IP whitelist group, separated by commas.
 	//
 	// example:
 	//

@@ -44,7 +44,7 @@ type DescribeDiagnosisSQLInfoResponseBody struct {
 	//
 	// adbtest
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
-	// The execution duration of the query. Unit: seconds.
+	// The total execution duration of the query, in seconds.
 	//
 	// example:
 	//
@@ -62,11 +62,11 @@ type DescribeDiagnosisSQLInfoResponseBody struct {
 	//
 	// 71403480878****
 	QueryID *string `json:"QueryID,omitempty" xml:"QueryID,omitempty"`
-	// The information about the operator.
+	// The operator information.
 	//
 	// example:
 	//
-	// {\\"children\\":********\\"startTime\\":1660719602199}
+	// {\"children\":********\"startTime\":1660719602199}
 	QueryPlan *string `json:"QueryPlan,omitempty" xml:"QueryPlan,omitempty"`
 	// The request ID.
 	//
@@ -80,39 +80,39 @@ type DescribeDiagnosisSQLInfoResponseBody struct {
 	//
 	// select n_live_tup, n_live_tup + n_dead_tup, pg_relation_size(table_name), last_vacuum from pg_stat_user_tables where relid = table_name::regclass
 	SQLStmt *string `json:"SQLStmt,omitempty" xml:"SQLStmt,omitempty"`
-	// The ID of the session that contains the query.
+	// The ID of the session to which the query belongs.
 	//
 	// example:
 	//
 	// 658****
 	SessionID *string `json:"SessionID,omitempty" xml:"SessionID,omitempty"`
-	// The sequence of metrics.
+	// The sorting structure based on metrics.
 	//
 	// example:
 	//
-	// {\\"costSort\\":******:\\"Seq Scan-9\\",\\"value\\":0.0}]}
+	// {\"costSort\":******:\"Seq Scan-9\",\"value\":0.0}]}
 	SortedMetrics *string `json:"SortedMetrics,omitempty" xml:"SortedMetrics,omitempty"`
-	// The start time of the query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The start time of the query. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1660719602199
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The execution state of the query. Valid values:
+	// The execution status of the SQL statement. Valid values:
 	//
-	// 	- **running**
+	// - **running**: The SQL statement is being executed.
 	//
-	// 	- **finished**
+	// - **finished**: The execution of the SQL statement is complete.
 	//
 	// example:
 	//
 	// finished
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The information about the execution plan.
+	// The query plan information.
 	//
 	// example:
 	//
-	// ******
+	// Seq Scan on example_table
 	TextPlan *string `json:"TextPlan,omitempty" xml:"TextPlan,omitempty"`
 	// The username.
 	//

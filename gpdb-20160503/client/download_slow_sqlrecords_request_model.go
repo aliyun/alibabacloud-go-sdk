@@ -32,9 +32,9 @@ type iDownloadSlowSQLRecordsRequest interface {
 }
 
 type DownloadSlowSQLRecordsRequest struct {
-	// The cluster ID.
+	// The instance ID.
 	//
-	// >  You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.
 	//
 	// This parameter is required.
 	//
@@ -48,21 +48,21 @@ type DownloadSlowSQLRecordsRequest struct {
 	//
 	// testdb01
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
-	// The end of the time range to query. The time must be in UTC and formatted as *yyyy-MM-dd*T*HH:mm*Z. The time must be in UTC. The end time must be later than the start time.
+	// The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
 	//
-	// Defaults to the current time
+	// Default value: the current time.
 	//
 	// example:
 	//
 	// 2024-12-04T17:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The search keyword.
+	// The query keyword.
 	//
 	// example:
 	//
 	// SELECT
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The longest execution duration. Unit: seconds.
+	// The maximum execution duration. Unit: seconds.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type DownloadSlowSQLRecordsRequest struct {
 	//
 	// 10
 	MinDuration *string `json:"MinDuration,omitempty" xml:"MinDuration,omitempty"`
-	// Sort criteria.
+	// The sorting condition.
 	//
 	// example:
 	//
@@ -86,15 +86,15 @@ type DownloadSlowSQLRecordsRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The beginning of the time range to query. The time must be in UTC and formatted as *yyyy-MM-dd*T*HH:mm*Z.
+	// The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
 	//
-	// Defaults to the current time minus 5 minutes.
+	// Default value: 5 minutes before the current time.
 	//
 	// example:
 	//
 	// 2024-12-04T16:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The database account.
+	// The database username.
 	//
 	// example:
 	//

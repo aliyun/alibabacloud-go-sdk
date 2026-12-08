@@ -28,7 +28,7 @@ type DescribeDBInstanceDataBloatResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -100,15 +100,15 @@ func (s *DescribeDBInstanceDataBloatResponseBody) Validate() error {
 }
 
 type DescribeDBInstanceDataBloatResponseBodyItems struct {
-	// The data bloat coefficient. The bloat coefficient is calculated by using the following formula:
+	// The data bloat coefficient. The formula for calculating the bloat coefficient is as follows:
 	//
-	// Number of dead rows counted by the system / Number of live rows counted by the system.
+	// Number of dead rows counted by the system / Number of active rows counted by the system.
 	//
 	// example:
 	//
 	// 1.03
 	BloatCeoff *string `json:"BloatCeoff,omitempty" xml:"BloatCeoff,omitempty"`
-	// The size of the bloated data, which indicates the amount of space that can be reclaimed.
+	// The size of the bloated table, which indicates the amount of space that can be released.
 	//
 	// example:
 	//
@@ -122,7 +122,7 @@ type DescribeDBInstanceDataBloatResponseBodyItems struct {
 	DatabaseName *string `json:"DatabaseName,omitempty" xml:"DatabaseName,omitempty"`
 	// The expected table size.
 	//
-	// The expected table size is the estimated size of the table when no data bloat occurs.
+	// The expected table size is the estimated table size when no data bloat occurs.
 	//
 	// example:
 	//
@@ -148,11 +148,11 @@ type DescribeDBInstanceDataBloatResponseBodyItems struct {
 	Sequence *int32 `json:"Sequence,omitempty" xml:"Sequence,omitempty"`
 	// The storage type of the table. Valid values:
 	//
-	// - **Heap Table**: heap table
+	// - **Heap Table**: Heap table.
 	//
-	// - **Append-Only Heap Table**: append-only heap table
+	// - **Append-Only Heap Table**: Append-Only heap table.
 	//
-	// - **Append-Only Columnar Table**: column-oriented table
+	// - **Append-Only Columnar Table**: Column-oriented table.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ type DescribeDBInstanceDataBloatResponseBodyItems struct {
 	//
 	// 2022-08-08T20:00:00Z
 	TimeLastUpdated *string `json:"TimeLastUpdated,omitempty" xml:"TimeLastUpdated,omitempty"`
-	// The time when the table was last vacuumed. The time is displayed in UTC.
+	// The time when the table was last vacuumed (UTC).
 	//
 	// example:
 	//

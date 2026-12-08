@@ -32,7 +32,7 @@ type iDescribeActiveSQLRecordsRequest interface {
 type DescribeActiveSQLRecordsRequest struct {
 	// The instance ID.
 	//
-	// >  You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to view the details of all AnalyticDB for PostgreSQL instances in the target region, including the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -40,51 +40,51 @@ type DescribeActiveSQLRecordsRequest struct {
 	//
 	// gp-bp12ga6v69h86****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The name of the database.
+	// The database name. Default value: all databases.
 	//
 	// example:
 	//
 	// testdb
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
-	// The end of the time range to query. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The end time must be later than the start time.
+	// The end time of the query. Format: `yyyy-MM-ddTHH:mm:ssZ`. The end time must be later than the start time.
 	//
 	// example:
 	//
 	// 2022-05-07T07:59Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The keyword used to filter queries.
+	// The query keyword.
 	//
 	// example:
 	//
 	// SELECT
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The maxmum amount of time consumed by traces. Unit: milliseconds.
+	// The maximum execution duration, in seconds.
 	//
 	// example:
 	//
 	// 600
 	MaxDuration *string `json:"MaxDuration,omitempty" xml:"MaxDuration,omitempty"`
-	// The minimum amount of time consumed by traces. Unit: milliseconds.
+	// The minimum execution duration, in seconds. For example, a value of 100 specifies queries that run for more than 100 seconds.
 	//
 	// example:
 	//
 	// 300
 	MinDuration *string `json:"MinDuration,omitempty" xml:"MinDuration,omitempty"`
-	// The field used to sort lock diagnostics records and the sorting order.
+	// The sort field and sort order.
 	//
-	// Default value: `{"Field":"StartTime","Type":"Desc"}`, which indicates that lock diagnostics records are sorted by the start time in descending order. No other values are supported.
+	// Default value: `{"Field":"StartTime","Type":"Desc"}`, which indicates sorting by start time in descending order. Other sort fields and sort orders are not supported.
 	//
 	// example:
 	//
 	// {"Field":"StartTime","Type":"Desc"}
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The beginning of the time range to query. Specify the time in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+	// The start time of the query. Format: `yyyy-MM-ddTHH:mm:ssZ`.
 	//
 	// example:
 	//
 	// 2021-08-03T09:30Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The name of the database account.
+	// The username.
 	//
 	// example:
 	//

@@ -74,17 +74,17 @@ type CreateDocumentCollectionShrinkRequest struct {
 	//
 	// - hnswflat: HNSW index without quantization compression (default).
 	//
-	// - novam: graph index without quantization compression, suitable for high-performance scenarios such as real-time recommendations.
+	// - novam: Graph index without quantization compression, suitable for high-performance scenarios such as real-time recommendation.
 	//
-	// - novad: partitioned index with RaBitQ quantization, suitable for large-scale low-cost retrieval scenarios.
+	// - novad: Partitioned index with RaBitQ quantization, suitable for large-scale, low-cost retrieval scenarios.
 	//
 	// example:
 	//
 	// hnswflat
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The name of the knowledge base to create.
+	// The name of the document library to be created.
 	//
-	// > The name must comply with PostgreSQL object naming conventions.
+	// > The name must comply with PostgreSQL object naming limits.
 	//
 	// This parameter is required.
 	//
@@ -94,7 +94,7 @@ type CreateDocumentCollectionShrinkRequest struct {
 	Collection *string `json:"Collection,omitempty" xml:"Collection,omitempty"`
 	// The instance ID.
 	//
-	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.
 	//
 	// This parameter is required.
 	//
@@ -102,47 +102,47 @@ type CreateDocumentCollectionShrinkRequest struct {
 	//
 	// gp-xxxxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The vector dimensions. The default value is the dimension supported by the embedding model.
+	// The vector dimensions. The default value is the dimension supported by the vectorization algorithm.
 	//
 	// example:
 	//
 	// 1024
 	Dimension *int32 `json:"Dimension,omitempty" xml:"Dimension,omitempty"`
-	// The embedding model. Default value: text-embedding-v3.
+	// The vectorization algorithm. Default value: text-embedding-v3.
 	//
-	// > Supported models:
+	// > Supported algorithms:
 	//
-	// > - text-embedding-v3 (recommended, default): 1024, 768, or 512 dimensions
+	// > - text-embedding-v3 (recommended, default): 1024, 768, or 512 dimensions.
 	//
-	// > - multimodal-embedding-v1 (recommended): 1024 dimensions, multimodal embedding model
+	// > - multimodal-embedding-v1 (recommended): 1024 dimensions, multimodal embedding algorithm.
 	//
-	// > - text-embedding-v1: 1536 dimensions
+	// > - text-embedding-v1: 1536 dimensions.
 	//
-	// > - text-embedding-v2: 1536 dimensions
+	// > - text-embedding-v2: 1536 dimensions.
 	//
-	// > - text2vec (not recommended): 1024 dimensions
+	// > - text2vec (not recommended): 1024 dimensions.
 	//
-	// > - m3e-base (not recommended): 768 dimensions
+	// > - m3e-base (not recommended): 768 dimensions.
 	//
-	// > - m3e-small (not recommended): 512 dimensions
+	// > - m3e-small (not recommended): 512 dimensions.
 	//
-	// > - clip-vit-b-32 (not recommended): CLIP ViT-B/32 model, 512 dimensions, image embedding model
+	// > - clip-vit-b-32 (not recommended): CLIP ViT-B/32 model, 512 dimensions, image vectorization algorithm.
 	//
-	// > - clip-vit-b-16 (not recommended): CLIP ViT-B/16 model, 512 dimensions, image embedding model
+	// > - clip-vit-b-16 (not recommended): CLIP ViT-B/16 model, 512 dimensions, image vectorization algorithm.
 	//
-	// > - clip-vit-l-14 (not recommended): CLIP ViT-L/14 model, 768 dimensions, image embedding model
+	// > - clip-vit-l-14 (not recommended): CLIP ViT-L/14 model, 768 dimensions, image vectorization algorithm.
 	//
-	// > - clip-vit-l-14-336px (not recommended): CLIP ViT-L/14@336px model, 768 dimensions, image embedding model
+	// > - clip-vit-l-14-336px (not recommended): CLIP ViT-L/14@336px model, 768 dimensions, image vectorization algorithm.
 	//
-	// > - clip-rn50 (not recommended): CLIP RN50 model, 1024 dimensions, image embedding model
+	// > - clip-rn50 (not recommended): CLIP RN50 model, 1024 dimensions, image vectorization algorithm.
 	//
-	// > - clip-rn101 (not recommended): CLIP RN101 model, 512 dimensions, image embedding model
+	// > - clip-rn101 (not recommended): CLIP RN101 model, 512 dimensions, image vectorization algorithm.
 	//
-	// > - clip-rn50x4 (not recommended): CLIP RN50x4 model, 640 dimensions, image embedding model
+	// > - clip-rn50x4 (not recommended): CLIP RN50x4 model, 640 dimensions, image vectorization algorithm.
 	//
-	// > - clip-rn50x16 (not recommended): CLIP RN50x16 model, 768 dimensions, image embedding model
+	// > - clip-rn50x16 (not recommended): CLIP RN50x16 model, 768 dimensions, image vectorization algorithm.
 	//
-	// > - clip-rn50x64 (not recommended): CLIP RN50x64 model, 1024 dimensions, image embedding model
+	// > - clip-rn50x64 (not recommended): CLIP RN50x64 model, 1024 dimensions, image vectorization algorithm.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type CreateDocumentCollectionShrinkRequest struct {
 	EmbeddingModel *string `json:"EmbeddingModel,omitempty" xml:"EmbeddingModel,omitempty"`
 	// Specifies whether to enable knowledge graph construction. Default value: false.
 	//
-	// > Before using this parameter, upgrade the instance to a version that supports the graph engine. (During the public preview, submit a ticket to upgrade the version.)
+	// > Before you use this parameter, the instance must be upgraded to a version that supports the graph engine. (During the public preview, submit a ticket to upgrade the version.)
 	//
 	// example:
 	//
@@ -159,20 +159,16 @@ type CreateDocumentCollectionShrinkRequest struct {
 	// The list of entity types.
 	//
 	// > This parameter is required when knowledge graph construction is enabled.
-	//
-	// example:
-	//
-	// Location
 	EntityTypesShrink *string `json:"EntityTypes,omitempty" xml:"EntityTypes,omitempty"`
-	// Specifies whether to use mmap to build the HNSW index. Default value: 0. If data does not need to be deleted and you require high upload performance, set this parameter to 1.
+	// Specifies whether to use mmap to build the HNSW index. Default value: 0. If data deletion is not required and high data upload speed is required, we recommend that you set this parameter to 1.
 	//
 	// Valid values:
 	//
-	// - 0: uses segment-page storage to build the index. This mode uses shared_buffer in PostgreSQL as cache and supports delete and update operations.
+	// - 0: Uses segment-page storage to build the index by default. This mode can use shared_buffer in PostgreSQL for caching and supports operations such as deletion and updates.
 	//
-	// - 1: uses mmap to build the index. This mode does not support delete or update operations.
+	// - 1: Uses mmap to build the index. This mode does not support operations such as deletion and updates.
 	//
-	// 	Notice: Only version 6.0 supports the ExternalStorage parameter. Version 7.0 does not support this parameter.
+	// 	Notice: The ExternalStorage parameter is supported only in V6.0. It is not supported in V7.0.</notice>
 	//
 	// example:
 	//
@@ -184,43 +180,43 @@ type CreateDocumentCollectionShrinkRequest struct {
 	//
 	// title,page
 	FullTextRetrievalFields *string `json:"FullTextRetrievalFields,omitempty" xml:"FullTextRetrievalFields,omitempty"`
-	// The candidate set size when building an index with the HNSW algorithm. The value must be >= 2*HNSW_M.
+	// The size of the candidate set when the HNSW algorithm builds the index. The value must be greater than or equal to 2*HNSW_M.
 	//
 	// > Valid values:
 	//
-	// >- AnalyticDB for PostgreSQL 6.0 instances: 40 to 4000.
+	// > - AnalyticDB for PostgreSQL V6.0 instances: 40 to 4000.
 	//
-	// >- AnalyticDB for PostgreSQL 7.0 instances: 4 to 1000. Default value: 64.
+	// > - AnalyticDB for PostgreSQL V7.0 instances: 4 to 1000. Default value: 64.
 	//
 	// example:
 	//
 	// 128
 	HnswEfConstruction *string `json:"HnswEfConstruction,omitempty" xml:"HnswEfConstruction,omitempty"`
-	// The maximum number of neighbors in the HNSW algorithm. This value is automatically set based on the vector dimensions. Manual configuration is generally not required.
+	// The maximum number of neighbors in the HNSW algorithm. The operation automatically sets this value based on the vector dimensions. Manual configuration is generally not required.
 	//
 	// > Valid values:
 	//
-	// >- AnalyticDB for PostgreSQL 6.0 instances: 1 to 1000.
+	// > - AnalyticDB for PostgreSQL V6.0 instances: 1 to 1000.
 	//
-	// >- AnalyticDB for PostgreSQL 7.0 instances: 2 to 100. Default value: 16.
+	// > - AnalyticDB for PostgreSQL V7.0 instances: 2 to 100. Default value: 16.
 	//
-	// > Recommended values based on vector dimensions:
+	// > Recommended settings based on vector dimensions:
 	//
-	// >- 384 or fewer: 16
+	// > - Less than or equal to 384: 16.
 	//
-	// >- Greater than 384 and up to 768: 32
+	// > - Greater than 384 and less than or equal to 768: 32.
 	//
-	// >- Greater than 768 and up to 1024: 64
+	// > - Greater than 768 and less than or equal to 1024: 64.
 	//
-	// >- Greater than 1024: 128
+	// > - Greater than 1024: 128.
 	//
 	// example:
 	//
 	// 64
 	HnswM *int32 `json:"HnswM,omitempty" xml:"HnswM,omitempty"`
-	// The LLM model name. Valid values:
+	// The name of the LLM model. Valid values:
 	//
-	// - knowledge-extract-standard: default value.
+	// - knowledge-extract-standard: Default value.
 	//
 	// - knowledge-extract-mini
 	//
@@ -230,7 +226,7 @@ type CreateDocumentCollectionShrinkRequest struct {
 	//
 	// knowledge-extract-standard
 	LLMModel *string `json:"LLMModel,omitempty" xml:"LLMModel,omitempty"`
-	// The language used for knowledge graph construction. Valid values:
+	// The language used to construct the knowledge graph. Valid values:
 	//
 	// - Simplified Chinese: Simplified Chinese. Default value.
 	//
@@ -242,9 +238,9 @@ type CreateDocumentCollectionShrinkRequest struct {
 	//
 	// Simplified Chinese
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The name of the management account that has the rds_superuser permission.
+	// The name of the administrator account that has the rds_superuser permission.
 	//
-	// > You can create an account in the console by navigating to Account Management, or by calling the [CreateAccount](https://help.aliyun.com/document_detail/2361789.html) operation.
+	// > You can create an account in the console by navigating to Account Management, or call the [CreateAccount](https://help.aliyun.com/document_detail/2361789.html) operation.
 	//
 	// This parameter is required.
 	//
@@ -252,7 +248,7 @@ type CreateDocumentCollectionShrinkRequest struct {
 	//
 	// testaccount
 	ManagerAccount *string `json:"ManagerAccount,omitempty" xml:"ManagerAccount,omitempty"`
-	// The password of the management account.
+	// The password of the administrator account.
 	//
 	// This parameter is required.
 	//
@@ -260,7 +256,7 @@ type CreateDocumentCollectionShrinkRequest struct {
 	//
 	// testpassword
 	ManagerAccountPassword *string `json:"ManagerAccountPassword,omitempty" xml:"ManagerAccountPassword,omitempty"`
-	// The metadata of vector data, in the format of a JSON string representing a MAP. The key represents the field name, and the value represents the data type.
+	// The metadata of the vector data, which is a JSON string in MAP format. The key represents the field name, and the value represents the data type.
 	//
 	// > Supported data types:
 	//
@@ -268,7 +264,7 @@ type CreateDocumentCollectionShrinkRequest struct {
 	//
 	// > - The money type is not supported.
 	//
-	// 	Warning: The following fields are reserved and cannot be used: id, vector, doc_name, content, loader_metadata, source, and to_tsvector.
+	// 	Warning: The id, vector, doc_name, content, loader_metadata, source, and to_tsvector fields are reserved and cannot be used.</warning>
 	//
 	// example:
 	//
@@ -280,15 +276,15 @@ type CreateDocumentCollectionShrinkRequest struct {
 	//
 	// title
 	MetadataIndices *string `json:"MetadataIndices,omitempty" xml:"MetadataIndices,omitempty"`
-	// The distance metric used for building vector indexes.
+	// The method used to build the vector index.
 	//
 	// Valid values:
 	//
 	// - **l2**: Euclidean distance.
 	//
-	// - **ip**: inner product distance.
+	// - **ip**: Dot product (inner product) distance.
 	//
-	// - **cosine*	- (default): cosine similarity.
+	// - **cosine*	- (default): Cosine similarity.
 	//
 	// example:
 	//
@@ -296,7 +292,7 @@ type CreateDocumentCollectionShrinkRequest struct {
 	Metrics *string `json:"Metrics,omitempty" xml:"Metrics,omitempty"`
 	// The namespace. Default value: public.
 	//
-	// > You can create a namespace by calling the [CreateNamespace](https://help.aliyun.com/document_detail/2401495.html) operation and query the list of namespaces by calling the [ListNamespaces](https://help.aliyun.com/document_detail/2401502.html) operation.
+	// > You can call the [CreateNamespace](https://help.aliyun.com/document_detail/2401495.html) operation to create a namespace, or call the [ListNamespaces](https://help.aliyun.com/document_detail/2401502.html) operation to view the namespace list.
 	//
 	// example:
 	//
@@ -309,11 +305,11 @@ type CreateDocumentCollectionShrinkRequest struct {
 	//
 	// zh_cn
 	Parser *string `json:"Parser,omitempty" xml:"Parser,omitempty"`
-	// Specifies whether to enable Product Quantization (PQ) algorithm acceleration for the index. We recommend enabling this feature when the data volume exceeds 500,000. Valid values:
+	// Specifies whether to enable the Product Quantization (PQ) algorithm to accelerate the index. We recommend that you enable this feature when the data volume exceeds 500,000. Valid values:
 	//
-	// - 0: disabled.
+	// - 0: Disabled.
 	//
-	// - 1: enabled (default).
+	// - 1: Enabled (default).
 	//
 	// example:
 	//
@@ -330,18 +326,14 @@ type CreateDocumentCollectionShrinkRequest struct {
 	// The list of relationship edge types.
 	//
 	// > This parameter is required when knowledge graph construction is enabled.
-	//
-	// example:
-	//
-	// Occurred
 	RelationshipTypesShrink *string `json:"RelationshipTypes,omitempty" xml:"RelationshipTypes,omitempty"`
-	// The metadata fields used for building sparse vectors. Separate multiple fields with commas (,). The fields must be keys defined in Metadata.
+	// The metadata fields used to construct sparse vectors. Separate multiple fields with commas (,). The fields must be keys defined in Metadata.
 	//
 	// example:
 	//
 	// title,abstract
 	SparseRetrievalFields *string `json:"SparseRetrievalFields,omitempty" xml:"SparseRetrievalFields,omitempty"`
-	// The sparse vector index configuration. If specified, a sparse vector index is created.
+	// The sparse vector index configuration. If this parameter is passed, a sparse vector index is created.
 	SparseVectorIndexConfigShrink *string `json:"SparseVectorIndexConfig,omitempty" xml:"SparseVectorIndexConfig,omitempty"`
 	// Specifies whether to support sparse vectors. Default value: false.
 	//

@@ -20,21 +20,21 @@ type iDescribeWaitingSQLRecordsResponseBody interface {
 }
 
 type DescribeWaitingSQLRecordsResponseBody struct {
-	// The list of lock diagnostics records.
+	// The list of queries.
 	Items []*DescribeWaitingSQLRecordsResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The page number of the returned page.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// B4CAF581-2AC7-41AD-8940-D56DF7AADF5B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -106,47 +106,47 @@ type DescribeWaitingSQLRecordsResponseBodyItems struct {
 	//
 	// test
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
-	// The ID of the process that uniquely identifies the query.
+	// The process ID, which is the unique identifier of the SQL statement for the waiting query.
 	//
 	// example:
 	//
 	// 100
 	PID *string `json:"PID,omitempty" xml:"PID,omitempty"`
-	// The SQL statement of the query.
+	// The SQL text of the query.
 	//
 	// example:
 	//
 	// Select 	- from t1,t2 where t1.id=t2.id;
 	SQLStmt *string `json:"SQLStmt,omitempty" xml:"SQLStmt,omitempty"`
-	// The ID of the session that contains the query.
+	// The ID of the session to which the query belongs.
 	//
 	// example:
 	//
 	// 50
 	SessionID *string `json:"SessionID,omitempty" xml:"SessionID,omitempty"`
-	// The start time of the query. This value is in the timestamp format. Unit: milliseconds.
+	// The start time of the query. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1660902033374
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The waiting state of the query. Valid values:
+	// The wait status of the query. Valid values:
 	//
-	// 	- **LockWaiting**
+	// - **LockWaiting**: The query is waiting for a lock.
 	//
-	// 	- **ResourceWaiting**
+	// - **ResourceWaiting**: The query is waiting for resources.
 	//
 	// example:
 	//
 	// LockWaiting
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The database account that is used to perform the query.
+	// The user who executed the query.
 	//
 	// example:
 	//
 	// testUser
 	User *string `json:"User,omitempty" xml:"User,omitempty"`
-	// The waiting period of the query. Unit: milliseconds.
+	// The wait time of the SQL statement, in milliseconds.
 	//
 	// example:
 	//

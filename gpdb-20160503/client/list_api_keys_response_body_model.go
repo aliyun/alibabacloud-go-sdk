@@ -22,15 +22,15 @@ type iListApiKeysResponseBody interface {
 }
 
 type ListApiKeysResponseBody struct {
-	// The list of items.
+	// The list of plans.
 	Items []*ListApiKeysResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The maximum number of records to return in this request.
+	// The maximum number of records to return for the current request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next paging query.
+	// The start token for the next paging query.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *ListApiKeysResponseBody) Validate() error {
 }
 
 type ListApiKeysResponseBodyItems struct {
-	// The service IDs.
+	// The service ID.
 	AuthServices []*ListApiKeysResponseBodyItemsAuthServices `json:"AuthServices,omitempty" xml:"AuthServices,omitempty" type:"Repeated"`
 	// The creation time.
 	//
@@ -227,7 +227,7 @@ func (s *ListApiKeysResponseBodyItems) Validate() error {
 }
 
 type ListApiKeysResponseBodyItemsAuthServices struct {
-	// The service IDs.
+	// The service ID.
 	//
 	// example:
 	//

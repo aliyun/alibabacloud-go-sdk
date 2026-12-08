@@ -26,7 +26,7 @@ type iDescribeModelOperatorApiKeyResponseBody interface {
 }
 
 type DescribeModelOperatorApiKeyResponseBody struct {
-	// The content of the API key.
+	// The plaintext API key. This field is returned only when Status is Running.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type DescribeModelOperatorApiKeyResponseBody struct {
 	//
 	// test-apikey
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The endpoint.
+	// The endpoint of the model operator service. This field is returned only when Status is Running.
 	//
 	// example:
 	//
@@ -62,7 +62,17 @@ type DescribeModelOperatorApiKeyResponseBody struct {
 	//
 	// ABB39CC3-4488-4857-905D-2E4A051D0521
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status of the API key. Valid values: Creating, Running, Locked, and Deleting.
+	// The status of the API key. Valid values:
+	//
+	// - Creating: The API key is being created.
+	//
+	// - Running: The API key is running.
+	//
+	// - Locked: The API key is locked and cannot be used to call the model operator service.
+	//
+	// - Deleting: The API key is being deleted. You can still query it by calling this operation, but it is no longer displayed in the results of ListModelOperatorApiKeys.
+	//
+	// The plaintext API key and endpoint are returned only when Status is Running. After the deletion is complete, this operation returns a resource not found error. The status indicates the processing result of the control plane. A short propagation delay may occur before the status takes effect on the data plane.
 	//
 	// example:
 	//

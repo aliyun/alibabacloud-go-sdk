@@ -18,23 +18,23 @@ type iDescribeSupportFeaturesResponseBody interface {
 }
 
 type DescribeSupportFeaturesResponseBody struct {
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//
 	// gp-bp12ga6v69h86****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 63E5BE60-91FF-57F1-B873-7F1EB734B93D_2724
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The features supported by the instance. Valid values:
+	// The features supported by the current instance. Currently, you can query only the following features:
 	//
-	// 	- sample_data: sample dataset. For more information, see [Sample dataset](https://help.aliyun.com/document_detail/452278.html).
+	// - sample_data: Sample dataset. For more information, see [Sample dataset](https://help.aliyun.com/document_detail/452278.html).
 	//
-	// 	- diagnose_and_optimize: diagnostics and optimization. For more information, see [Diagnostics and optimization](https://help.aliyun.com/document_detail/323453.html).
+	// - diagnose_and_optimize: Diagnostics and optimization. For more information, see [Diagnostics and optimization](https://help.aliyun.com/document_detail/323453.html).
 	//
 	// example:
 	//

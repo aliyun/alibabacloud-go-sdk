@@ -20,17 +20,17 @@ type iModifyDBInstanceConfigResponseBody interface {
 }
 
 type ModifyDBInstanceConfigResponseBody struct {
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//
 	// gp-bp12ga6v69h86****
 	DbInstanceId *string `json:"DbInstanceId,omitempty" xml:"DbInstanceId,omitempty"`
-	// The error message returned if the operation fails.
+	// The error message. This parameter is returned only when the call fails.
 	//
 	// example:
 	//
-	// \\"error message\\"
+	// \"error message\"
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
 	// The ID of the request.
 	//
@@ -38,15 +38,15 @@ type ModifyDBInstanceConfigResponseBody struct {
 	//
 	// 34B32A0A-08EF-4A87-B6BE-CDD9F56FC3AD
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The state of the operation. Valid values:
+	// The modification status. Valid values:
 	//
-	// 	- **0**: The operation failed.
+	// - **0**: The modification failed.
 	//
-	// 	- **1**: The operation is successful.
+	// - **1**: The modification succeeded.
 	//
 	// example:
 	//
-	// 1
+	// true
 	Status *bool `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 

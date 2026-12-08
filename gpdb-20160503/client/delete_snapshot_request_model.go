@@ -34,7 +34,7 @@ type DeleteSnapshotRequest struct {
 	//
 	// spb-xxxx
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The region ID. Specifies the region in which to query or perform the operation.
+	// The region ID. This parameter restricts the query or operation to a specific region.
 	//
 	// example:
 	//

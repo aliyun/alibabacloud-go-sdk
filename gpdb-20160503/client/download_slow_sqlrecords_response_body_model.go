@@ -16,13 +16,13 @@ type iDownloadSlowSQLRecordsResponseBody interface {
 }
 
 type DownloadSlowSQLRecordsResponseBody struct {
-	// The cluster ID.
+	// The instance ID.
 	//
 	// example:
 	//
 	// gp-xxxxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The unique ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

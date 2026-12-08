@@ -24,15 +24,15 @@ type iModifyBackupPolicyRequest interface {
 }
 
 type ModifyBackupPolicyRequest struct {
-	// The number of days for which data backups are retained. Default value: 7. Maximum value: 7. Valid values: 1 to 7.
+	// The data backup retention period. Default value: 7. Maximum value: 7. Valid values: 1 to 7.
 	//
 	// example:
 	//
 	// 7
 	BackupRetentionPeriod *int32 `json:"BackupRetentionPeriod,omitempty" xml:"BackupRetentionPeriod,omitempty"`
-	// The ID of the instance.
+	// The instance ID.
 	//
-	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specified region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.
 	//
 	// This parameter is required.
 	//
@@ -42,11 +42,9 @@ type ModifyBackupPolicyRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// Specifies whether to enable automatic recovery point creation. Valid values:
 	//
-	// - true: Enabled.
+	// - true (default): enabled.
 	//
-	// - false: Disabled.
-	//
-	// Default value: true.
+	// - false: disabled.
 	//
 	// example:
 	//
@@ -82,17 +80,15 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// 15:00Z-16:00Z
 	PreferredBackupTime *string `json:"PreferredBackupTime,omitempty" xml:"PreferredBackupTime,omitempty"`
-	// The frequency of recovery points. Valid values:
+	// The recovery point frequency. Valid values:
 	//
-	// - **1**: Every hour.
+	// - **1*	- (default): every hour.
 	//
-	// - **2**: Every two hours.
+	// - **2**: every two hours.
 	//
-	// - **4**: Every four hours.
+	// - **4**: every four hours.
 	//
-	// - **8**: Every eight hours.
-	//
-	// Default value: **1**.
+	// - **8**: every eight hours.
 	//
 	// example:
 	//

@@ -18,27 +18,27 @@ type iSwitchDBInstanceNetTypeRequest interface {
 }
 
 type SwitchDBInstanceNetTypeRequest struct {
-	// The prefix of the custom endpoint.
+	// The prefix of the custom endpoint:
 	//
-	// 	- The prefix can contain lowercase letters, digits, and hyphens (-) and must start with a lowercase letter.
+	// - It consists of lowercase letters, digits, and hyphens, and must start with a letter.
 	//
-	// 	- The prefix can be up to 30 characters in length.
+	// - It can be up to 30 characters in length.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// test1234
+	// gp-bp12ga6v69h86****
 	ConnectionStringPrefix *string `json:"ConnectionStringPrefix,omitempty" xml:"ConnectionStringPrefix,omitempty"`
 	// The instance ID.
 	//
-	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/2361776.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/2361776.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specified region, including the instance ID.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// rm-uf6wjk5xxxxxxx
+	// gp-bp12ga6v69h86****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// The port number.
 	//
@@ -46,7 +46,7 @@ type SwitchDBInstanceNetTypeRequest struct {
 	//
 	// example:
 	//
-	// 3306
+	// 5432
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
 }
 

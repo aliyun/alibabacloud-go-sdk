@@ -20,7 +20,7 @@ type DeleteAINodeResponseBody struct {
 	//
 	// example:
 	//
-	// *********
+	// 123456789
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
 	// Id of the request
 	//

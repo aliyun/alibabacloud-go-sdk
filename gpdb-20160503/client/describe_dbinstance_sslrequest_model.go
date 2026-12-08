@@ -14,7 +14,9 @@ type iDescribeDBInstanceSSLRequest interface {
 }
 
 type DescribeDBInstanceSSLRequest struct {
-	// The ID of the instance.
+	// The instance ID.
+	//
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances in the specified region.
 	//
 	// This parameter is required.
 	//

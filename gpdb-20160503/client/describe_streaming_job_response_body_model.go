@@ -180,7 +180,7 @@ type DescribeStreamingJobResponseBody struct {
 	//
 	//       DELIMITED_OPTION:
 	//
-	//         DELIMITER: \\"|\\"
+	//         DELIMITER: \"|\"
 	//
 	//     VALUE:
 	//
@@ -254,7 +254,7 @@ type DescribeStreamingJobResponseBody struct {
 	//
 	//       DELIMITED_OPTION:
 	//
-	//         DELIMITER: \\"|\\"
+	//         DELIMITER: \"|\"
 	//
 	//     ERROR_LIMIT: 10
 	//

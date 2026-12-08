@@ -22,7 +22,7 @@ type DescribeDBVersionResponseBody struct {
 	//
 	// 25C11EE5-B7E8-481A-A07C-BD619971A570
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The recommended upgrade version in the format of "major version,minor version" (separated by a comma). The first value is the target version for major engine version upgrade, and the second value is the target version for minor engine version update.
+	// The recommended upgrade version in the format of "major version,minor version" (separated by a comma). The former is the target major major engine version upgrade, and the latter is the target minor major engine version upgrade.
 	//
 	// example:
 	//

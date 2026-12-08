@@ -22,7 +22,7 @@ type iListInstanceExtensionsResponseBody interface {
 }
 
 type ListInstanceExtensionsResponseBody struct {
-	// The queried extensions.
+	// The extensions.
 	Items []*ListInstanceExtensionsResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -30,7 +30,7 @@ type ListInstanceExtensionsResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries on the current page.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListInstanceExtensionsResponseBody struct {
 	//
 	// 7565770E-7C45-462D-BA4A-8A5396F2CAD1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -129,19 +129,19 @@ type ListInstanceExtensionsResponseBodyItems struct {
 	//
 	// citext usage
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The extension ID.
+	// The ID of the extension.
 	//
 	// example:
 	//
 	// 1
 	ExtensionId *string `json:"ExtensionId,omitempty" xml:"ExtensionId,omitempty"`
-	// The names of the databases in which the extension is installed.
+	// The databases where the extension is installed.
 	//
 	// example:
 	//
 	// test
 	InstalledDatabases *string `json:"InstalledDatabases,omitempty" xml:"InstalledDatabases,omitempty"`
-	// Indicates whether an instance restart is required after you install the extension for the extension to take effect.
+	// Specifies whether the instance must be restarted to install the extension.
 	//
 	// example:
 	//

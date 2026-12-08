@@ -22,7 +22,7 @@ type iDescribeModelOperatorUsageResponseBody interface {
 }
 
 type DescribeModelOperatorUsageResponseBody struct {
-	// The end time of the query. The time is in the <i>YYYY-MM-DDThh:mmZ</i> format (UTC).
+	// The end time of the query. The format is <i>YYYY-MM-DDThh:mmZ</i> (UTC time).
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type DescribeModelOperatorUsageResponseBody struct {
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// The list of metric values.
 	Keys []*DescribeModelOperatorUsageResponseBodyKeys `json:"Keys,omitempty" xml:"Keys,omitempty" type:"Repeated"`
-	// The actual bucket size used, in seconds.
+	// The final bucket size used in seconds.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type DescribeModelOperatorUsageResponseBody struct {
 	//
 	// ABB39CC3-4488-4857-905D-2E4A051D0521
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The start time of the query. The time is in the <i>YYYY-MM-DDThh:mmZ</i> format (UTC).
+	// The start time of the query. The format is <i>YYYY-MM-DDThh:mmZ</i> (UTC time).
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type DescribeModelOperatorUsageResponseBodyKeys struct {
 	//
 	// request_count
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The collection of metric values.
+	// The metric value set.
 	Series []*DescribeModelOperatorUsageResponseBodyKeysSeries `json:"Series,omitempty" xml:"Series,omitempty" type:"Repeated"`
 	// The unit. Valid values:
 	//
@@ -188,13 +188,13 @@ func (s *DescribeModelOperatorUsageResponseBodyKeys) Validate() error {
 }
 
 type DescribeModelOperatorUsageResponseBodyKeysSeries struct {
-	// The API key ID. This value is returned only when GroupBy contains api_key.
+	// This value is returned only when GroupBy includes api_key.
 	//
 	// example:
 	//
 	// 1
 	ApiKeyId *int32 `json:"ApiKeyId,omitempty" xml:"ApiKeyId,omitempty"`
-	// The model name when GroupBy contains model. The api_key_id string when GroupBy contains only api_key.
+	// The model name if GroupBy includes model, or the api_key_id string if GroupBy includes only api_key.
 	//
 	// example:
 	//
@@ -268,7 +268,7 @@ func (s *DescribeModelOperatorUsageResponseBodyKeysSeries) Validate() error {
 }
 
 type DescribeModelOperatorUsageResponseBodyKeysSeriesValues struct {
-	// The specific metric information, consisting of a timestamp and a metric value.
+	// The specific metric information, which consists of the time and the metric value.
 	Point []*string `json:"Point,omitempty" xml:"Point,omitempty" type:"Repeated"`
 }
 

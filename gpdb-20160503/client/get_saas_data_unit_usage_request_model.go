@@ -22,7 +22,7 @@ type iGetSaasDataUnitUsageRequest interface {
 }
 
 type GetSaasDataUnitUsageRequest struct {
-	// The end time of the query in UTC. The format is yyyy-MM-ddTHH:mm:ssZ, and the seconds must be 00. The end time must be later than the start time and no later than the request time. The query range is not automatically truncated.
+	// The end time of the query in UTC. The format is yyyy-MM-ddTHH:mm:ssZ, and the seconds must be 00. The end time must be later than the start time and cannot be later than the request time. The query range is not automatically truncated.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type GetSaasDataUnitUsageRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The instance ID of the undeleted SaaS service. A standard DBInstanceId cannot override it.
+	// The instance ID of the undeleted SaaS service. A standard DBInstanceId is not accepted as an override.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type GetSaasDataUnitUsageRequest struct {
 	//
 	// 2026-10-20T00:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// Specifies the time granularity. Valid values: hour (UTC hour) and day (UTC day). Default value: hour. This parameter only determines the trend aggregation method and is not returned in the response.
+	// The time granularity. Valid values: hour (UTC hour) and day (UTC day). Default value: hour. This parameter only determines the trend aggregation method and is not returned in the response.
 	//
 	// example:
 	//

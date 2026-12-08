@@ -14,7 +14,7 @@ type iModifyExternalDataServiceResponseBody interface {
 }
 
 type ModifyExternalDataServiceResponseBody struct {
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//

@@ -22,9 +22,9 @@ type DescribeActiveSQLRecordsResponseBody struct {
 	//
 	// example:
 	//
-	// gp-bp***************
+	// gp-bp12ga6v69h86****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The queried SQL records.
+	// The query details.
 	Queries []*DescribeActiveSQLRecordsResponseBodyQueries `json:"Queries,omitempty" xml:"Queries,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -83,35 +83,35 @@ func (s *DescribeActiveSQLRecordsResponseBody) Validate() error {
 }
 
 type DescribeActiveSQLRecordsResponseBodyQueries struct {
-	// The IP address of the client.
+	// The client address.
 	//
 	// example:
 	//
 	// 0.0.0.0
 	ClientAddr *string `json:"ClientAddr,omitempty" xml:"ClientAddr,omitempty"`
-	// The name of the database.
+	// The database name.
 	//
 	// example:
 	//
 	// xg_analyse
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
-	// The progress ID.
+	// The process ID.
 	//
 	// example:
 	//
 	// 6164
 	PID *string `json:"PID,omitempty" xml:"PID,omitempty"`
-	// The SQL statement of the query.
+	// The SQL text of the query.
 	//
 	// example:
 	//
 	// Select 	- from t1,t2 where t1.id=t2.id;
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
-	// The execution duration of the query. Unit: seconds.
+	// The execution duration of the query, in seconds.
 	//
 	// example:
 	//
-	// 60s
+	// 60
 	QueryDuration *string `json:"QueryDuration,omitempty" xml:"QueryDuration,omitempty"`
 	// The start time of the query.
 	//
@@ -119,39 +119,39 @@ type DescribeActiveSQLRecordsResponseBodyQueries struct {
 	//
 	// 2022-05-07T06:59Z
 	QueryStart *string `json:"QueryStart,omitempty" xml:"QueryStart,omitempty"`
-	// The session ID.
+	// The ID of the session to which the query belongs.
 	//
 	// example:
 	//
 	// 6612
 	SessionID *string `json:"SessionID,omitempty" xml:"SessionID,omitempty"`
-	// Indicates whether the SQL statement is truncated. Valid values:
+	// Specifies whether the SQL statement is truncated. Valid values:
 	//
-	// 	- true
+	// - true: Yes.
 	//
-	// 	- false
+	// - false: No.
 	//
 	// example:
 	//
 	// false
 	SqlTruncated *string `json:"SqlTruncated,omitempty" xml:"SqlTruncated,omitempty"`
-	// The threshold that is used to truncate the SQL statement.
+	// The truncation threshold for the SQL statement.
 	//
 	// example:
 	//
 	// 1024
 	SqlTruncatedThreshold *string `json:"SqlTruncatedThreshold,omitempty" xml:"SqlTruncatedThreshold,omitempty"`
-	// The status of the asynchronous request. Valid values:
+	// The execution status of the asynchronous request. Valid values:
 	//
-	// 	- **running**
+	// - **running**: Running.
 	//
-	// 	- **block**
+	// - **block**: Blocked.
 	//
 	// example:
 	//
 	// running
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The name of the database account.
+	// The username.
 	//
 	// example:
 	//

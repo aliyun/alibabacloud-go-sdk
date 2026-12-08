@@ -14,7 +14,7 @@ type iDeleteExternalDataServiceResponseBody interface {
 }
 
 type DeleteExternalDataServiceResponseBody struct {
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//

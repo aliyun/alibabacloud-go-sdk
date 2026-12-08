@@ -28,7 +28,7 @@ type iGetSaasDataUnitUsageResponseBody interface {
 }
 
 type GetSaasDataUnitUsageResponseBody struct {
-	// The business distribution. The items are sorted in descending order of DataUnit. Items with unknown amounts are placed at the end. Items with the same value are sorted in ascending order of scenario code, project ID, and name. The items are grouped by scenario and project ID. Items without an ID but with a name are grouped by name. Records missing both are grouped as unassociated projects. The sum of all items in the complete result equals the summary. Missing or blank log scenarios are classified as other. Scenarios with values but no configured mapping retain the original values as codes and display names, and are normally included in the total. No empty rows are created for other if there are no records.
+	// The usage distribution. The items are sorted in descending order of DataUnit. Items with unknown amounts are placed at the end. Items with the same value are sorted in ascending order of scenario code, project ID, and name. The items are grouped by scenario and project ID. If the project ID is missing but the name is present, the items are grouped by name. Records with both missing are considered unassociated projects. The sum of all items in the complete result equals the summary. Missing or blank log scenarios are classified as other. Scenarios with values but no configured mapping retain the original values as codes and display names, and are normally included in the total. If there are no records for other, no empty row is created.
 	Distribution []*GetSaasDataUnitUsageResponseBodyDistribution `json:"Distribution,omitempty" xml:"Distribution,omitempty" type:"Repeated"`
 	// The actual end time of the query.
 	//
@@ -56,9 +56,9 @@ type GetSaasDataUnitUsageResponseBody struct {
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The usage summary.
 	Summary *GetSaasDataUnitUsageResponseBodySummary `json:"Summary,omitempty" xml:"Summary,omitempty" type:"Struct"`
-	// The time trend. The items are sorted in ascending order of the UTC bucket start time. Zero buckets are padded for complete queries. The value is null for unknown amounts and is not replaced with zero.
+	// The time trend. The items are sorted in ascending order of the UTC bucket start time. For a complete query, zero buckets are filled. If the amount is unknown, the value is null and is not replaced with zero.
 	TimeSeries []*GetSaasDataUnitUsageResponseBodyTimeSeries `json:"TimeSeries,omitempty" xml:"TimeSeries,omitempty" type:"Repeated"`
-	// The product notifications.
+	// The product notices.
 	Warnings []*GetSaasDataUnitUsageResponseBodyWarnings `json:"Warnings,omitempty" xml:"Warnings,omitempty" type:"Repeated"`
 }
 
@@ -179,7 +179,7 @@ func (s *GetSaasDataUnitUsageResponseBody) Validate() error {
 }
 
 type GetSaasDataUnitUsageResponseBodyDistribution struct {
-	// The exact non-negative decimal string. Floating-point or exponential formats are not used. The value is null when the amount is incomplete.
+	// The exact non-negative decimal string. Floating-point or exponential formats are not used. If the amount is incomplete, the value is null.
 	//
 	// if can be null:
 	// true
@@ -188,7 +188,7 @@ type GetSaasDataUnitUsageResponseBodyDistribution struct {
 	//
 	// 2.82
 	DataUnit *string `json:"DataUnit,omitempty" xml:"DataUnit,omitempty"`
-	// The project attribution at the time of the call. The value is null when missing, which does not affect the total amount.
+	// The project attribution at the time of the call. If missing, the value is null, which does not affect the total amount.
 	//
 	// if can be null:
 	// true
@@ -197,7 +197,7 @@ type GetSaasDataUnitUsageResponseBodyDistribution struct {
 	//
 	// project-1
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The project name. For the same scenario and project ID, the latest non-empty name snapshot within the query range is used. If multiple snapshots exist in the same second, the maximum value in lexicographical order is used. The value is null when missing.
+	// The project name. For the same scenario and project ID, the latest non-empty name snapshot within the query range is used. If multiple snapshots exist in the same second, the one with the maximum lexicographical value is used. If missing, the value is null.
 	//
 	// if can be null:
 	// true
@@ -206,13 +206,13 @@ type GetSaasDataUnitUsageResponseBodyDistribution struct {
 	//
 	// Scenario remake
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The business scenario code.
+	// The usage scenario code.
 	//
 	// example:
 	//
 	// drama_game_oneshot
 	UsageScene *string `json:"UsageScene,omitempty" xml:"UsageScene,omitempty"`
-	// The display name of the business scenario. This name is supplemented by a dictionary that maps the original Meta values to Chinese names, and is not an SLS field. UsageScene always retains the original log value. If no Chinese name is available, the original value is used as the name. Blank values are classified as other. Different codes with the same Chinese name are not merged.
+	// The display name of the usage scenario. This field is supplemented by a dictionary that maps original Meta values to Chinese names, and is not an SLS field. UsageScene always retains the original log value. If no Chinese name is available, the original value is used as the name. Blank values are classified as other. Different codes with the same Chinese name are not merged.
 	//
 	// example:
 	//
@@ -278,7 +278,7 @@ func (s *GetSaasDataUnitUsageResponseBodyDistribution) Validate() error {
 }
 
 type GetSaasDataUnitUsageResponseBodySummary struct {
-	// The exact non-negative decimal string. Floating-point or exponential formats are not used. The value is null when the amount is incomplete.
+	// The exact non-negative decimal string. Floating-point or exponential formats are not used. If the amount is incomplete, the value is null.
 	//
 	// if can be null:
 	// true
@@ -311,7 +311,7 @@ func (s *GetSaasDataUnitUsageResponseBodySummary) Validate() error {
 }
 
 type GetSaasDataUnitUsageResponseBodyTimeSeries struct {
-	// The exact non-negative decimal string. Floating-point or exponential formats are not used. The value is null when the amount is incomplete.
+	// The exact non-negative decimal string. Floating-point or exponential formats are not used. If the amount is incomplete, the value is null.
 	//
 	// if can be null:
 	// true
@@ -379,7 +379,7 @@ func (s *GetSaasDataUnitUsageResponseBodyTimeSeries) Validate() error {
 }
 
 type GetSaasDataUnitUsageResponseBodyTimeSeriesScenes struct {
-	// The exact non-negative decimal string. Floating-point or exponential formats are not used. The value is null when the amount is incomplete.
+	// The exact non-negative decimal string. Floating-point or exponential formats are not used. If the amount is incomplete, the value is null.
 	//
 	// if can be null:
 	// true
@@ -388,7 +388,7 @@ type GetSaasDataUnitUsageResponseBodyTimeSeriesScenes struct {
 	//
 	// 2.82
 	DataUnit *string `json:"DataUnit,omitempty" xml:"DataUnit,omitempty"`
-	// The project attribution at the time of the call. The value is null when missing, which does not affect the total amount.
+	// The project attribution at the time of the call. If missing, the value is null, which does not affect the total amount.
 	//
 	// if can be null:
 	// true
@@ -397,7 +397,7 @@ type GetSaasDataUnitUsageResponseBodyTimeSeriesScenes struct {
 	//
 	// project-1
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The project name. For the same scenario and project ID, the latest non-empty name snapshot within the query range is used. If multiple snapshots exist in the same second, the maximum value in lexicographical order is used. The value is null when missing.
+	// The project name. For the same scenario and project ID, the latest non-empty name snapshot within the query range is used. If multiple snapshots exist in the same second, the one with the maximum lexicographical value is used. If missing, the value is null.
 	//
 	// if can be null:
 	// true
@@ -406,7 +406,7 @@ type GetSaasDataUnitUsageResponseBodyTimeSeriesScenes struct {
 	//
 	// Scenario remake
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The business scenario code.
+	// The usage scenario code.
 	//
 	// example:
 	//
@@ -463,17 +463,17 @@ func (s *GetSaasDataUnitUsageResponseBodyTimeSeriesScenes) Validate() error {
 }
 
 type GetSaasDataUnitUsageResponseBodyWarnings struct {
-	// The notification code. Valid values include DATA_INCOMPLETE and DATA_UNIT_PENDING.
+	// The notice code. Valid values include DATA_INCOMPLETE and DATA_UNIT_PENDING.
 	//
 	// example:
 	//
 	// DATA_INCOMPLETE
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The notification message.
+	// The content of the product notice.
 	//
 	// example:
 	//
-	// Partial usage is not ready yet
+	// Some usage data is not ready yet
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 }
 

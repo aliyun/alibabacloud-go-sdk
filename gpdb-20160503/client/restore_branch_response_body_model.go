@@ -16,7 +16,7 @@ type iRestoreBranchResponseBody interface {
 }
 
 type RestoreBranchResponseBody struct {
-	// The branch ID that uniquely identifies a Supabase branch.
+	// The branch ID, which uniquely identifies a Supabase branch.
 	//
 	// example:
 	//

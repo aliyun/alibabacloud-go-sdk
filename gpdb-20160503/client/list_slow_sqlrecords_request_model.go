@@ -36,9 +36,9 @@ type iListSlowSQLRecordsRequest interface {
 }
 
 type ListSlowSQLRecordsRequest struct {
-	// The cluster ID.
+	// The instance ID.
 	//
-	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.
 	//
 	// This parameter is required.
 	//
@@ -46,27 +46,27 @@ type ListSlowSQLRecordsRequest struct {
 	//
 	// gp-xxxxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The name of the database.
+	// The database name.
 	//
 	// example:
 	//
 	// testdb01
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
-	// The end of the time range to query. The time must be in UTC and formatted as *yyyy-MM-dd*T*HH:mm*Z. The time must be in UTC. The end time must be later than the start time.
+	// The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
 	//
-	// Defaults to the current time.
+	// Default value: The current time.
 	//
 	// example:
 	//
 	// 2024-12-04T17:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The search keyword.
+	// The query keyword.
 	//
 	// example:
 	//
 	// SELECT
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The longest execution duration. Unit: seconds.
+	// The maximum execution duration. Unit: seconds.
 	//
 	// example:
 	//
@@ -78,45 +78,47 @@ type ListSlowSQLRecordsRequest struct {
 	//
 	// 10
 	MinDuration *string `json:"MinDuration,omitempty" xml:"MinDuration,omitempty"`
-	// Sort criteria (JSON string). {"Field":"QueryStartTime","Type":"Desc"}
+	// The sorting conditions in JSON format. Example: {"Field":"QueryStartTime","Type":"Desc"}.
 	//
-	// Field: Specifies the field to sort by.
+	// Field: the field to sort by. Valid values:
 	//
-	// 	- QueryID: Query ID.
+	// - QueryID: the query ID.
 	//
-	// 	- UserName: The username.
+	// - UserName: the username.
 	//
-	// 	- DBName: The name of the database.
+	// - DBName: the database name.
 	//
-	// 	- QueryStartTime: The start time.
+	// - QueryStartTime: the start time.
 	//
-	// 	- QueryEndTime: The end time.
+	// - QueryEndTime: the end time.
 	//
-	// 	- DurationTime: The execution duration of the query.
+	// - DurationTime: the execution duration.
 	//
-	// 	- Optimizer.
+	// - Optimizer: the optimizer.
 	//
-	// 	- LockWaitTime: The lock waiting time.
+	// - LockWaitTime: the lock wait time.
 	//
-	// 	- QueueWaitTime: Time in Queue.
+	// - QueueWaitTime: the queue wait time.
 	//
-	// 	- CpuTimeMs: CPU time.
+	// - CpuTimeMs: the CPU time.
 	//
-	// 	- MemBytes: The memory usage.
+	// - MemBytes: the memory usage.
 	//
-	// 	- SpillBytes: Spill File Size.
+	// - SpillBytes: the size of spilled files.
 	//
-	// Type: Sort order.
+	// Type: the sorting order. Valid values:
 	//
-	// 	- Desc: descending.
+	// - Desc: descending order.
 	//
-	// 	- Asc: ascending.
+	// - Asc: ascending order.
 	//
 	// example:
 	//
 	// {"Field":"QueryStartTime","Type":"Desc"}
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The number of the page to return. The value must be a positive integer in the range [1, 100]. Default value: 1.
+	// The page number. The value must be greater than 0 and less than or equal to 100.
+	//
+	// Default value: 1.
 	//
 	// example:
 	//
@@ -124,11 +126,11 @@ type ListSlowSQLRecordsRequest struct {
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- **30**
+	// - **30**
 	//
-	// 	- **50**
+	// - **50**
 	//
-	// 	- **100**
+	// - **100**
 	//
 	// Default value: **30**.
 	//
@@ -142,15 +144,15 @@ type ListSlowSQLRecordsRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The beginning of the time range to query. The time must be in UTC and formatted as yyyy-MM-ddTHH:mmZ.
+	// The start time of the query. Specify the time in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
 	//
-	// Defaults to the current time minus 5 minutes.
+	// Default value: 5 minutes before the current time.
 	//
 	// example:
 	//
 	// 2024-12-04T16:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The account name.
+	// The database username.
 	//
 	// example:
 	//

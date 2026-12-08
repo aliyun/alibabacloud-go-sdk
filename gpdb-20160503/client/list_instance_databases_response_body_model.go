@@ -20,17 +20,17 @@ type iListInstanceDatabasesResponseBody interface {
 }
 
 type ListInstanceDatabasesResponseBody struct {
-	// The cluster ID.
+	// The instance ID.
 	//
-	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specified region, including the instance IDs.
 	//
 	// example:
 	//
 	// gp-xxxxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The queried databases.
+	// The list of queried databases.
 	Databases []*ListInstanceDatabasesResponseBodyDatabases `json:"Databases,omitempty" xml:"Databases,omitempty" type:"Repeated"`
-	// The unique ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -104,11 +104,11 @@ func (s *ListInstanceDatabasesResponseBody) Validate() error {
 type ListInstanceDatabasesResponseBodyDatabases struct {
 	// The database name.
 	//
-	// 	- Only contain letters, digits, and underscores (_).
+	// - The name can contain only letters, digits, and underscores (_).
 	//
-	// 	- Must start with a letter.
+	// - The name must start with a letter.
 	//
-	// 	- Up to 63 characters in length.
+	// - The name cannot exceed 63 characters in length.
 	//
 	// example:
 	//

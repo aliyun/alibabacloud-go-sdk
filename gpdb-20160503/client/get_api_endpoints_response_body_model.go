@@ -24,13 +24,13 @@ type iGetApiEndpointsResponseBody interface {
 type GetApiEndpointsResponseBody struct {
 	// The list of items.
 	Items []*GetApiEndpointsResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The maximum number of records to return for the current query.
+	// The maximum number of records to return in this request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The paging token for the next paged query.
+	// The token used to start the next paging query.
 	//
 	// example:
 	//

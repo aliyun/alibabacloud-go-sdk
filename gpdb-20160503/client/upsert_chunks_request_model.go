@@ -239,7 +239,7 @@ type UpsertChunksRequestTextChunks struct {
 	//
 	// example:
 	//
-	// title = \\"seagull\\"
+	// title = \"seagull\"
 	Filter *string `json:"Filter,omitempty" xml:"Filter,omitempty"`
 	// The unique ID of the vector data.
 	//

@@ -60,7 +60,7 @@ type CreateIndexRequest struct {
 	//
 	// example:
 	//
-	// {"b-tree":{"fillFactor":90}} or {"gin":{"fastUpdate":false}}
+	// {"b-tree":{"fillFactor":90}} 或者 {"gin":{"fastUpdate":false}}
 	IndexConfig *string `json:"IndexConfig,omitempty" xml:"IndexConfig,omitempty"`
 	// The index field. Only a single field is supported, and the field must be a key defined in Metadata.
 	//

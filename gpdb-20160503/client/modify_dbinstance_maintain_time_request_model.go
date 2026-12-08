@@ -20,9 +20,9 @@ type iModifyDBInstanceMaintainTimeRequest interface {
 }
 
 type ModifyDBInstanceMaintainTimeRequest struct {
-	// The ID of the instance.
+	// The instance ID.
 	//
-	// >  You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including instance IDs.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type ModifyDBInstanceMaintainTimeRequest struct {
 	//
 	// gp-bp***************
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The end time of the maintenance window. The end time must be later than the start time. Specify the time in the HH:mmZ format. The time must be in UTC.
+	// The end time of the maintenance window, which must be later than the start time. Format: HH:mmZ (UTC time).
 	//
 	// This parameter is required.
 	//
@@ -38,13 +38,13 @@ type ModifyDBInstanceMaintainTimeRequest struct {
 	//
 	// 03:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// This parameter is no longer used.
+	// **[Deprecated]*	- This parameter is deprecated. You do not need to specify this parameter.
 	//
 	// example:
 	//
-	// rg-bp67acfmxazb4p****
+	// null
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The start time of the maintenance window. Specify the time in the HH:mmZ format. The time must be in UTC.
+	// The start time of the maintenance window. Format: HH:mmZ (UTC time).
 	//
 	// This parameter is required.
 	//

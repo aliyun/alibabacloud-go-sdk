@@ -27,13 +27,13 @@ type iListBranchesResponseBody interface {
 
 type ListBranchesResponseBody struct {
 	Branches *ListBranchesResponseBodyBranches `json:"Branches,omitempty" xml:"Branches,omitempty" type:"Struct"`
-	// The maximum number of records to return in this query.
+	// The maximum number of entries to return for the current query.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The cursor for paging query. You do not need to specify this parameter for the first query. For subsequent queries, use the NextToken value returned in the previous response.
+	// The cursor for the paging query. You do not need to specify this parameter for the first query. For subsequent queries, use the NextToken value returned from the previous query.
 	//
 	// example:
 	//
@@ -45,7 +45,7 @@ type ListBranchesResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of records per page.
+	// The number of entries per page.
 	//
 	// Valid values:
 	//
@@ -69,7 +69,7 @@ type ListBranchesResponseBody struct {
 	//
 	// ABB39CC3-4488-4857-905D-2E4A051D****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of branches that match the query conditions.
+	// The total number of branches that meet the query conditions.
 	//
 	// example:
 	//

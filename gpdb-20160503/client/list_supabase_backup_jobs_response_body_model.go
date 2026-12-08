@@ -116,19 +116,19 @@ type ListSupabaseBackupJobsResponseBodyItems struct {
 	//
 	// Automated
 	BackupMode *string `json:"BackupMode,omitempty" xml:"BackupMode,omitempty"`
-	// The status of the backup task. Known statuses include: schedule (waiting for scheduling) and backup (in progress).
+	// The status of the backup task. Known statuses include: schedule (waiting to be scheduled) and backup (in progress).
 	//
 	// example:
 	//
 	// backup
 	BackupStatus *string `json:"BackupStatus,omitempty" xml:"BackupStatus,omitempty"`
-	// The progress of the backup task in percentage, such as 0%. This value may be an empty string when the task is in the schedule state.
+	// The progress percentage of the backup task, such as 0%. This value may be an empty string when the task is in the schedule state.
 	//
 	// example:
 	//
 	// 0%
 	Process *string `json:"Process,omitempty" xml:"Process,omitempty"`
-	// The start time of the backup task. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format. This value may be an empty string when the task is in the schedule state.
+	// The start time of the backup task. The time is in UTC and follows the yyyy-MM-ddTHH:mm:ssZ format. This value may be an empty string when the task is in the schedule state.
 	//
 	// example:
 	//

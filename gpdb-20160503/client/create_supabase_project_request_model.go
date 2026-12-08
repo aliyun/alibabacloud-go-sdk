@@ -21,6 +21,8 @@ type iCreateSupabaseProjectRequest interface {
 	GetCreateOptions() *string
 	SetDiskPerformanceLevel(v string) *CreateSupabaseProjectRequest
 	GetDiskPerformanceLevel() *string
+	SetEnableMultiTenant(v bool) *CreateSupabaseProjectRequest
+	GetEnableMultiTenant() *bool
 	SetEngineVersion(v string) *CreateSupabaseProjectRequest
 	GetEngineVersion() *string
 	SetLightweight(v bool) *CreateSupabaseProjectRequest
@@ -54,7 +56,7 @@ type iCreateSupabaseProjectRequest interface {
 }
 
 type CreateSupabaseProjectRequest struct {
-	// The initial account password.
+	// The initial password of the account.
 	//
 	// Password rules:
 	//
@@ -76,15 +78,15 @@ type CreateSupabaseProjectRequest struct {
 	//
 	// false
 	AutoScale *bool `json:"AutoScale,omitempty" xml:"AutoScale,omitempty"`
-	// The backup set ID.
+	// The ID of the backup set.
 	//
-	// > You can call [ListSupabaseDataBackups](https://help.aliyun.com/document_detail/3064623.html) to view the IDs of all backup sets under the target Supabase project.
+	// > You can call the [ListSupabaseDataBackups](https://help.aliyun.com/document_detail/3064623.html) operation to query the IDs of all backup sets under the target Supabase project.
 	//
 	// example:
 	//
 	// 2176307784
 	BackupId *string `json:"BackupId,omitempty" xml:"BackupId,omitempty"`
-	// The client token. It is used to ensure idempotence and prevent duplicate requests from executing the same operation.
+	// The idempotency token. It is used to ensure that repeated requests do not trigger the same operation multiple times.
 	//
 	// example:
 	//
@@ -112,6 +114,8 @@ type CreateSupabaseProjectRequest struct {
 	//
 	// PL0
 	DiskPerformanceLevel *string `json:"DiskPerformanceLevel,omitempty" xml:"DiskPerformanceLevel,omitempty"`
+	// Specifies whether to enable the schema multi-tenant mode. Valid values: true: enables the mode. false: disables the mode. If you do not specify this parameter, the original single-tenant creation behavior is retained.
+	EnableMultiTenant *bool `json:"EnableMultiTenant,omitempty" xml:"EnableMultiTenant,omitempty"`
 	// The DPI engine version. If you do not specify this parameter, the default value is PG15. PostgreSQL 17 and later versions support the data sandbox (branch) feature.
 	//
 	// Valid values:
@@ -144,13 +148,13 @@ type CreateSupabaseProjectRequest struct {
 	//
 	// Free
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The unit of the subscription duration. This parameter takes effect only when PayType is set to Prepaid. If you do not specify this parameter, the default value is Month.
+	// The unit of the subscription duration. This parameter takes effect only when PayType is set to PrePay. If you do not specify this parameter, the default value is Month.
 	//
 	// Valid values:
 	//
-	// - Month: month.
+	// - Month: months.
 	//
-	// - Year: year.
+	// - Year: years.
 	//
 	// example:
 	//
@@ -172,7 +176,7 @@ type CreateSupabaseProjectRequest struct {
 	//
 	// supabase_demo
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The specifications of the Supabase project. The free billing method uses the free specifications. For paid billing methods, the specifications must be consistent with those available in the console.
+	// The specifications of the Supabase project. The free billing method uses the free specifications. For paid billing methods, the specifications must be the same as those available in the console.
 	//
 	// This parameter is required.
 	//
@@ -180,7 +184,7 @@ type CreateSupabaseProjectRequest struct {
 	//
 	// 2C4G
 	ProjectSpec *string `json:"ProjectSpec,omitempty" xml:"ProjectSpec,omitempty"`
-	// The region ID.
+	// The region ID. Specifies the region where the query or operation is performed.
 	//
 	// example:
 	//
@@ -200,7 +204,7 @@ type CreateSupabaseProjectRequest struct {
 	//
 	// spb-xxxxxxxx
 	SrcProjectId *string `json:"SrcProjectId,omitempty" xml:"SrcProjectId,omitempty"`
-	// The storage capacity. Unit: GB. If you do not specify this parameter for a non-free billing method, the default value is 1.
+	// The storage capacity. Unit: GB. If you do not specify this parameter for a non-free billing method, the default value is 1 GB.
 	//
 	// example:
 	//
@@ -208,13 +212,13 @@ type CreateSupabaseProjectRequest struct {
 	StorageSize *int64 `json:"StorageSize,omitempty" xml:"StorageSize,omitempty"`
 	// The list of tags.
 	Tags []*CreateSupabaseProjectRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The subscription duration of the resource. This parameter takes effect only when PayType is set to Prepaid. If you do not specify this parameter, the default value is 1.
+	// The subscription duration of the resource. This parameter takes effect only when PayType is set to PrePay. If you do not specify this parameter, the default value is 1.
 	//
 	// example:
 	//
 	// 1
 	UsedTime *string `json:"UsedTime,omitempty" xml:"UsedTime,omitempty"`
-	// The vSwitch ID. This parameter is required. The zone of the vSwitch must be the same as the value of ZoneId.
+	// The vSwitch ID. This parameter is required, and the zone of the vSwitch must be the same as the value of ZoneId.
 	//
 	// This parameter is required.
 	//
@@ -270,6 +274,10 @@ func (s *CreateSupabaseProjectRequest) GetCreateOptions() *string {
 
 func (s *CreateSupabaseProjectRequest) GetDiskPerformanceLevel() *string {
 	return s.DiskPerformanceLevel
+}
+
+func (s *CreateSupabaseProjectRequest) GetEnableMultiTenant() *bool {
+	return s.EnableMultiTenant
 }
 
 func (s *CreateSupabaseProjectRequest) GetEngineVersion() *string {
@@ -359,6 +367,11 @@ func (s *CreateSupabaseProjectRequest) SetCreateOptions(v string) *CreateSupabas
 
 func (s *CreateSupabaseProjectRequest) SetDiskPerformanceLevel(v string) *CreateSupabaseProjectRequest {
 	s.DiskPerformanceLevel = &v
+	return s
+}
+
+func (s *CreateSupabaseProjectRequest) SetEnableMultiTenant(v bool) *CreateSupabaseProjectRequest {
+	s.EnableMultiTenant = &v
 	return s
 }
 
@@ -453,17 +466,17 @@ func (s *CreateSupabaseProjectRequest) Validate() error {
 type CreateSupabaseProjectRequestTags struct {
 	// The tag key. Limits:
 	//
-	// - It cannot be an empty string.
+	// - The tag key cannot be an empty string.
 	//
-	// - It can be up to 128 characters in length.
+	// - The tag key can be up to 128 characters in length.
 	//
-	// - It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// - The tag key cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// test-key
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. The value can be an empty string. It can be up to 128 characters in length and cannot contain `http://` or `https://`.
+	// The tag value. The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

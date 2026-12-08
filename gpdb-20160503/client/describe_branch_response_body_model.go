@@ -16,7 +16,7 @@ type iDescribeBranchResponseBody interface {
 }
 
 type DescribeBranchResponseBody struct {
-	// The branch information. Each element represents a Supabase branch.
+	// The list of branches. Each element represents a Supabase branch.
 	Branch *DescribeBranchResponseBodyBranch `json:"Branch,omitempty" xml:"Branch,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -68,7 +68,7 @@ type DescribeBranchResponseBodyBranch struct {
 	//
 	// br-xxxx
 	BranchId *string `json:"BranchId,omitempty" xml:"BranchId,omitempty"`
-	// The branch name.
+	// The name of the branch.
 	//
 	// example:
 	//
@@ -86,21 +86,19 @@ type DescribeBranchResponseBodyBranch struct {
 	//
 	// 2026-04-08T09:11:12Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The branch description.
+	// The description of the branch.
 	//
 	// example:
 	//
 	// test branch
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The time when the branch expires and is automatically deleted, in ISO 8601 UTC format.
+	// The time when the branch is automatically deleted upon expiration, in ISO 8601 UTC format.
 	//
 	// example:
 	//
 	// 2026-10-08T09:11:12Z
 	ExpiresAt *string `json:"ExpiresAt,omitempty" xml:"ExpiresAt,omitempty"`
-	// The initialization source of the branch.
-	//
-	// Valid values:
+	// The initialization source of the branch. Valid values:
 	//
 	// - ParentData: Copies the schema and data from the parent branch. This is the default value.
 	//
@@ -110,79 +108,77 @@ type DescribeBranchResponseBodyBranch struct {
 	//
 	// ParentData
 	InitSource *string `json:"InitSource,omitempty" xml:"InitSource,omitempty"`
-	// Indicates whether this is the default branch.
+	// Indicates whether the branch is the default branch.
 	//
 	// example:
 	//
 	// true
 	IsDefault *bool `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
-	// The parent branch ID, which specifies the parent branch of a new branch or a query condition.
+	// The ID of the parent branch, which is used to specify the parent branch for a new branch or a query condition.
 	//
 	// example:
 	//
 	// br-main
 	ParentBranchId *string `json:"ParentBranchId,omitempty" xml:"ParentBranchId,omitempty"`
-	// The parent branch name. This value is empty or displayed as - for the primary branch.
+	// The name of the parent branch. For a primary branch, this value is empty or displayed as a hyphen (-).
 	//
 	// example:
 	//
 	// main
 	ParentBranchName *string `json:"ParentBranchName,omitempty" xml:"ParentBranchName,omitempty"`
-	// The LSN of the parent branch at the time this branch was created.
+	// The LSN of the parent branch when the branch was created.
 	//
 	// example:
 	//
 	// 0/3522648
 	ParentLSN *string `json:"ParentLSN,omitempty" xml:"ParentLSN,omitempty"`
-	// The data synchronization point in time selected from the parent branch when this branch was created, in ISO 8601 UTC format.
+	// The data synchronization point in time selected when the branch was created from the parent branch, in ISO 8601 UTC format.
 	//
-	// Description:
+	// Note:
 	//
-	// - For child branches, this value indicates the point in time of the parent branch selected during creation.
+	// - For a child branch, the point in time of the parent branch selected during creation is returned.
 	//
-	// - If no parent branch exists, the value 1970-01-01T00:00:00.000Z is returned.
+	// - If the branch has no parent branch, 1970-01-01T00:00:00.000Z is returned.
 	//
 	// example:
 	//
 	// 2026-04-08T09:11:12Z
 	ParentTimestamp *string `json:"ParentTimestamp,omitempty" xml:"ParentTimestamp,omitempty"`
-	// The Supabase project ID that corresponds to the primary branch.
+	// The ID of the Supabase project that corresponds to the primary branch.
 	//
 	// example:
 	//
 	// spb-xxxx
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// Indicates whether branch protection is enabled. A value of true indicates that branch protection is enabled. A value of false indicates that branch protection is disabled.
+	// Indicates whether branch protection is enabled. A value of true indicates that branch protection is enabled, and a value of false indicates that branch protection is disabled.
 	//
 	// example:
 	//
 	// false
 	Protected *bool `json:"Protected,omitempty" xml:"Protected,omitempty"`
-	// The service type.
+	// The service type. Valid values:
 	//
-	// Valid values:
+	// - Supabase: Supabase service
 	//
-	// - Supabase: Supabase service.
-	//
-	// - Memory: Memory service.
+	// - Memory: Memory service
 	//
 	// example:
 	//
 	// Supabase
 	ServiceType *string `json:"ServiceType,omitempty" xml:"ServiceType,omitempty"`
-	// The Supabase project ID that corresponds to the current branch.
+	// The ID of the Supabase project that corresponds to the current branch.
 	//
 	// example:
 	//
 	// spb-xxxx
 	SpbProjectId *string `json:"SpbProjectId,omitempty" xml:"SpbProjectId,omitempty"`
-	// The branch status.
+	// The status of the branch.
 	//
 	// example:
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The list of branch tags.
+	// The list of tags for the branch.
 	Tags []*DescribeBranchResponseBodyBranchTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 

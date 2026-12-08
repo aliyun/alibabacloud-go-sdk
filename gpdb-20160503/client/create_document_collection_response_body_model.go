@@ -18,7 +18,7 @@ type iCreateDocumentCollectionResponseBody interface {
 }
 
 type CreateDocumentCollectionResponseBody struct {
-	// The response message.
+	// The returned message.
 	//
 	// example:
 	//
@@ -32,9 +32,9 @@ type CreateDocumentCollectionResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The API execution status. Valid values:
 	//
-	// - **success**: The operation was successful.
+	// - **success**: The execution is successful.
 	//
-	// - **fail**: The operation failed.
+	// - **fail**: The execution fails.
 	//
 	// example:
 	//

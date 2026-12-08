@@ -32,7 +32,7 @@ type ModifyCollectionResponseBody struct {
 	//
 	// >
 	//
-	// > - The \\"money\\" data type is not supported.
+	// > - The \"money\" data type is not supported.
 	//
 	// example:
 	//

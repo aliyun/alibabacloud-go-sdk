@@ -16,7 +16,7 @@ type iCreateExtensionsResponseBody interface {
 }
 
 type CreateExtensionsResponseBody struct {
-	// The name of the extension that you want to install. Multiple extension names are separated with commas (,).
+	// The extensions to install. Separate multiple extensions with commas (,).
 	//
 	// example:
 	//

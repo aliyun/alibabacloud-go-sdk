@@ -26,19 +26,19 @@ type HandleActiveSQLRecordRequest struct {
 	//
 	// gp-bp***************
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The type of the operation on the process ID. Valid values:
+	// The operation type for the process ID. Valid values:
 	//
-	// 	- **0**: cancel.
+	// - **0**: cancel
 	//
-	// 	- **1**: terminate.
+	// - **1**: terminate
 	//
-	// 	- **2**: forcefully terminate.
+	// - **2**: force terminate
 	//
 	// example:
 	//
 	// 0
 	OperateType *int32 `json:"OperateType,omitempty" xml:"OperateType,omitempty"`
-	// The process IDs. A process ID is a unique identifier of a query.
+	// The process IDs, which are the unique identifiers of the queries.
 	//
 	// This parameter is required.
 	//

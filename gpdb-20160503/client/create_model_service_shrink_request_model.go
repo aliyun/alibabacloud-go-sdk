@@ -38,7 +38,7 @@ type CreateModelServiceShrinkRequest struct {
 	//
 	// This parameter is required.
 	AiNodesShrink *string `json:"AiNodes,omitempty" xml:"AiNodes,omitempty"`
-	// The idempotency check. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/327176.html).
+	// The client token that is used to ensure idempotence. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/327176.html).
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type CreateModelServiceShrinkRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The instance ID.
 	//
-	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances in a region.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances in a specific region.
 	//
 	// This parameter is required.
 	//
@@ -80,27 +80,27 @@ type CreateModelServiceShrinkRequest struct {
 	//
 	// Qwen3-Embedding-8B
 	ModelName *string `json:"ModelName,omitempty" xml:"ModelName,omitempty"`
-	// The model parameters. This parameter is not supported.
+	// The model parameters. This parameter is not yet supported.
 	//
 	// example:
 	//
-	// Not yet available.
+	// Not yet available
 	ModelParamsShrink *string `json:"ModelParams,omitempty" xml:"ModelParams,omitempty"`
-	// The number of model service replicas.
+	// The number of replicas for the model service.
 	//
 	// example:
 	//
 	// 1
 	Replicas *int32 `json:"Replicas,omitempty" xml:"Replicas,omitempty"`
-	// The ID of the resource group to which the instance belongs. For information about how to obtain the resource group ID, see [View basic information of a resource group](https://help.aliyun.com/document_detail/151181.html).
+	// The ID of the resource group to which the instance belongs. For more information about how to obtain the resource group ID, see [View the basic information of a resource group](https://help.aliyun.com/document_detail/151181.html).
 	//
 	// example:
 	//
 	// rg-bp67acfmxazb4p****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The IP whitelist.
+	// The IP address whitelist.
 	//
-	// The value 127.0.0.1 indicates that no external IP addresses are allowed to access the instance. After the instance is created, you can call the [ModifySecurityIps](https://help.aliyun.com/document_detail/86928.html) operation to modify the IP whitelist.
+	// A value of 127.0.0.1 indicates that no external IP addresses are allowed to access the instance. After the instance is created, you can call the [ModifySecurityIps](https://help.aliyun.com/document_detail/86928.html) operation to modify the IP address whitelist.
 	//
 	// example:
 	//

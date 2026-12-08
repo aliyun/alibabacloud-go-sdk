@@ -42,7 +42,7 @@ type CreateApiKeyShrinkRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The IDs of the services to be authorized.
+	// The list of service IDs to authorize.
 	ServiceIdsShrink *string `json:"ServiceIds,omitempty" xml:"ServiceIds,omitempty"`
 	// The workspace ID.
 	//

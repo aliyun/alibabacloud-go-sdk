@@ -30,7 +30,7 @@ type ListSupabaseProjectTagsResponseBody struct {
 	//
 	// 34b32a0a-08ef-4a87-b6be-cdd9f56fc3ad
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The details.
+	// The tag resource details.
 	TagResources []*ListSupabaseProjectTagsResponseBodyTagResources `json:"TagResources,omitempty" xml:"TagResources,omitempty" type:"Repeated"`
 }
 

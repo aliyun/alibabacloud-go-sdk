@@ -64,7 +64,7 @@ type QueryCollectionDataShrinkRequest struct {
 	//
 	// document
 	Collection *string `json:"Collection,omitempty" xml:"Collection,omitempty"`
-	// The content used for full-text retrieval. If this parameter is left empty, only vector retrieval is used. If this parameter is specified, both vector and full-text retrieval are used.
+	// The content used for full-text retrieval. If this parameter is left empty, only vector retrieval is used. If this parameter is not empty, both vector and full-text dual-channel retrieval are used.
 	//
 	// > This parameter and the Vector parameter cannot be left empty at the same time.
 	//
@@ -80,7 +80,7 @@ type QueryCollectionDataShrinkRequest struct {
 	//
 	// gp-xxxxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The filter condition for the data to query, in the SQL WHERE clause format. It is an expression that returns a Boolean value (true or false). The condition can be a simple comparison operator, such as equal to (=), not equal to (<> or !=), greater than (>), less than (<), greater than or equal to (>=), or less than or equal to (<=). It can also be a more complex expression combined with logical operators (AND, OR, NOT), or a condition that uses keywords such as IN, BETWEEN, and LIKE.
+	// The filter condition for the data to be queried, in the SQL WHERE clause format. It is an expression that returns a Boolean value (true or false). The condition can be a simple comparison operator, such as equal to (=), not equal to (<> or !=), greater than (>), less than (<), greater than or equal to (>=), or less than or equal to (<=). It can also be a more complex expression combined with logical operators (AND, OR, NOT), or a condition that uses keywords such as IN, BETWEEN, and LIKE.
 	//
 	// >
 	//
@@ -88,23 +88,25 @@ type QueryCollectionDataShrinkRequest struct {
 	//
 	// example:
 	//
-	// pipeline_id=\\"1yhpmo0rbn\\" AND (spu=\\"10025667796135\\" AND dept_id=\\"226\\")
+	// pipeline_id=\"1yhpmo0rbn\" AND (spu=\"10025667796135\" AND dept_id=\"226\")
 	Filter *string `json:"Filter,omitempty" xml:"Filter,omitempty"`
-	// The dual-channel recall algorithm. Default value: empty (which means the vector and full-text scores are directly compared and sorting is applied). Valid values:
+	// The dual-channel recall algorithm. Default value: empty. If this parameter is left empty, the scores of vector and full-text index are directly compared and sorting is performed.
 	//
-	// - RRF: reciprocal rank fusion. A parameter k is used to control the fusion effect. For more information, see the HybridSearchArgs configuration.
+	// Valid values:
 	//
-	// - Weight: weighted sorting. A parameter alpha is used to control the weight of the vector and full-text scores before sorting. For more information, see the HybridSearchArgs configuration.
+	// - RRF: Reciprocal Rank Fusion (RRF). A parameter k is used to control the fusion effect. For more information, see the HybridSearchArgs configuration.
 	//
-	// - Cascaded: full-text retrieval is performed first, and then vector retrieval is performed based on the results.
+	// - Weight: Weighted reranking. A parameter alpha is used to control the weight of vector and full-text index scores before reranking. For more information, see the HybridSearchArgs configuration.
+	//
+	// - Cascaded: Performs full-text retrieval first, and then performs vector retrieval based on the results.
 	//
 	// example:
 	//
 	// RRF
 	HybridSearch *string `json:"HybridSearch,omitempty" xml:"HybridSearch,omitempty"`
-	// The algorithm parameters for hybrid search. RRF and Weight are supported:
+	// The algorithm parameters for hybrid search. Currently, RRF and Weight are supported:
 	//
-	// - RRF: specifies the constant k in the score calculation formula `1/(k+rank_i)`. The value must be a positive integer greater than 1. Format:
+	// - RRF: Specifies the constant k in the score calculation formula `1/(k+rank_i)`. The value must be a positive integer greater than 1. Format:
 	//
 	// ```
 	//
@@ -135,8 +137,12 @@ type QueryCollectionDataShrinkRequest struct {
 	// }
 	//
 	// ```
+	//
+	// example:
+	//
+	// {"RRF":{"k":60}}
 	HybridSearchArgsShrink *string `json:"HybridSearchArgs,omitempty" xml:"HybridSearchArgs,omitempty"`
-	// The metadata fields to return. Default value: empty. Separate multiple fields with commas.
+	// The metadata fields to be returned. Default value: empty. Separate multiple fields with commas.
 	//
 	// example:
 	//
@@ -144,9 +150,9 @@ type QueryCollectionDataShrinkRequest struct {
 	IncludeMetadataFields *string `json:"IncludeMetadataFields,omitempty" xml:"IncludeMetadataFields,omitempty"`
 	// Specifies whether to return sparse vector data. Valid values:
 	//
-	// - **true**: returns sparse vector data.
+	// - **true**: Returns sparse vector data.
 	//
-	// - **false**: does not return sparse vector data.
+	// - **false**: Does not return sparse vector data.
 	//
 	// example:
 	//
@@ -154,9 +160,9 @@ type QueryCollectionDataShrinkRequest struct {
 	IncludeSparseValues *bool `json:"IncludeSparseValues,omitempty" xml:"IncludeSparseValues,omitempty"`
 	// Specifies whether to return dense vector data. Valid values:
 	//
-	// - **true**: returns dense vector data.
+	// - **true**: Returns dense vector data.
 	//
-	// - **false**: does not return dense vector data.
+	// - **false**: Does not return dense vector data.
 	//
 	// example:
 	//
@@ -166,11 +172,11 @@ type QueryCollectionDataShrinkRequest struct {
 	//
 	// - **l2**: Euclidean distance.
 	//
-	// - **ip**: Dot product (inner product) distance.
+	// - **ip**: Inner product distance.
 	//
 	// - **cosine**: Cosine similarity.
 	//
-	// > If this parameter is left empty, the algorithm specified when the index is built is used.
+	// > If this parameter is left empty, the algorithm specified during index creation is used.
 	//
 	// example:
 	//
@@ -192,15 +198,15 @@ type QueryCollectionDataShrinkRequest struct {
 	//
 	// testpassword
 	NamespacePassword *string `json:"NamespacePassword,omitempty" xml:"NamespacePassword,omitempty"`
-	// The retrieval starting point during paged queries. Default value: empty. This parameter is not supported in dual-channel recall scenarios.
+	// The starting point for retrieval in a paged query. Default value: empty. This parameter is not supported in dual-channel recall scenarios.
 	//
-	// The value must be greater than or equal to 0. If this parameter is specified, the Total parameter is returned to indicate the total number of hits. This parameter is used together with TopK. For example, to retrieve chunks with chunk_id ranging from 0 to 44 with a paging size of 20, you must make three requests:
+	// The value must be greater than or equal to 0. If this parameter is not empty, the Total parameter is returned to indicate the total number of hits. This parameter is used together with TopK. For example, to retrieve chunks with chunk_id from 0 to 44 with a paging size of 20, you need to make three requests:
 	//
-	// - Offset=0, TopK=20 returns chunks with chunk_id ranging from 0 to 19.
+	// - Offset=0, TopK=20: returns chunks with chunk_id from 0 to 19.
 	//
-	// - Offset=20, TopK=20 returns chunks with chunk_id ranging from 20 to 39.
+	// - Offset=20, TopK=20: returns chunks with chunk_id from 20 to 39.
 	//
-	// - Offset=30, TopK=20 returns chunks with chunk_id ranging from 40 to 44.
+	// - Offset=30, TopK=20: returns chunks with chunk_id from 40 to 44.
 	//
 	// example:
 	//
@@ -231,7 +237,7 @@ type QueryCollectionDataShrinkRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// Uses another relational table to filter vector data, similar to the JOIN operation.
 	//
-	// > You can set the IncludeMetadataFields parameter to return data from the relational table. For example, rds_table_name.id indicates that the id field of the relational table is returned.
+	// > You can return the data of the relational table by setting the IncludeMetadataFields parameter. For example, rds_table_name.id indicates that the id field of the relational table is returned.
 	RelationalTableFilterShrink *string `json:"RelationalTableFilter,omitempty" xml:"RelationalTableFilter,omitempty"`
 	// The list of sparse vector data.
 	SparseVectorShrink *string `json:"SparseVector,omitempty" xml:"SparseVector,omitempty"`
@@ -243,13 +249,13 @@ type QueryCollectionDataShrinkRequest struct {
 	//
 	// 10
 	TopK *int64 `json:"TopK,omitempty" xml:"TopK,omitempty"`
-	// The vector data. The length must be consistent with the dimension specified in the [CreateCollection](https://help.aliyun.com/document_detail/2401497.html) operation.
+	// The vector data. The length must be consistent with the dimensions specified in the [CreateCollection](https://help.aliyun.com/document_detail/2401497.html) operation.
 	//
 	// >
 	//
-	// > - If SparseVector is left empty, the system uses it to retrieve only dense vector results.
+	// > - If SparseVector is empty, only dense vector retrieve results are returned.
 	//
-	// > - If both Vector and SparseVector are left empty, the system uses it to retrieve only full-text results.
+	// > - If both Vector and SparseVector are empty, only full-text retrieve results are returned.
 	VectorShrink *string `json:"Vector,omitempty" xml:"Vector,omitempty"`
 	// The ID of the workspace that consists of multiple database instances. This parameter and the DBInstanceId parameter cannot be left empty at the same time. If both parameters are specified, this parameter takes precedence.
 	//

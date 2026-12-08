@@ -28,7 +28,7 @@ type UpgradeDBInstanceResponseBody struct {
 	//
 	// example:
 	//
-	// *********
+	// 9078397435946543
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
 	// The request ID.
 	//

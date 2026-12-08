@@ -16,7 +16,7 @@ type iResetIMVMonitorDataResponseBody interface {
 }
 
 type ResetIMVMonitorDataResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -24,9 +24,9 @@ type ResetIMVMonitorDataResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The execution status of the API operation. Valid values:
 	//
-	// - **false**: Execution failed.
+	// - **false**: The execution failed.
 	//
-	// - **true**: Execution succeeded.
+	// - **true**: The execution succeeded.
 	//
 	// example:
 	//

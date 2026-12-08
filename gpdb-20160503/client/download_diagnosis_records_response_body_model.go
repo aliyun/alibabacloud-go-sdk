@@ -18,19 +18,19 @@ type iDownloadDiagnosisRecordsResponseBody interface {
 }
 
 type DownloadDiagnosisRecordsResponseBody struct {
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//
 	// gp-bp12ga6v69h86****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The ID of the download task.
+	// The download task ID.
 	//
 	// example:
 	//
 	// 11
 	DownloadId *string `json:"DownloadId,omitempty" xml:"DownloadId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

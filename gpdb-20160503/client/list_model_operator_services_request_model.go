@@ -16,7 +16,7 @@ type iListModelOperatorServicesRequest interface {
 }
 
 type ListModelOperatorServicesRequest struct {
-	// The page number.
+	// The current page number.
 	//
 	// example:
 	//

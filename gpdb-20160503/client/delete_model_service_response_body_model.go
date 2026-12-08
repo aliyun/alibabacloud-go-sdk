@@ -14,7 +14,7 @@ type iDeleteModelServiceResponseBody interface {
 }
 
 type DeleteModelServiceResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

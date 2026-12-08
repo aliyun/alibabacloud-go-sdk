@@ -40,9 +40,9 @@ type ChatWithKnowledgeBaseResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status. Valid values:
 	//
-	// - **success**: The operation is successful.
+	// - **success**: Successful.
 	//
-	// - **fail**: The operation fails.
+	// - **fail**: Failed.
 	//
 	// example:
 	//
@@ -279,7 +279,7 @@ type ChatWithKnowledgeBaseResponseBodyChatCompletionChoicesMessage struct {
 	//
 	// example:
 	//
-	// The weather in Hangzhou is sunny.
+	// The weather in Hangzhou is sunny
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The model reasoning content.
 	//
@@ -299,7 +299,7 @@ type ChatWithKnowledgeBaseResponseBodyChatCompletionChoicesMessage struct {
 	//
 	// user
 	Role *string `json:"Role,omitempty" xml:"Role,omitempty"`
-	// The list of tool invocation responses.
+	// The list of tool calling invoke responses.
 	ToolCalls []*ChatWithKnowledgeBaseResponseBodyChatCompletionChoicesMessageToolCalls `json:"ToolCalls,omitempty" xml:"ToolCalls,omitempty" type:"Repeated"`
 }
 
@@ -369,7 +369,7 @@ type ChatWithKnowledgeBaseResponseBodyChatCompletionChoicesMessageToolCalls stru
 	//
 	// "chatcmpl-c1bebafa-cc48-44e2-88c6-1a3572952f8e"
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The ordinal number of the tool invocation.
+	// The ordinal number of the tool calling invoke.
 	//
 	// example:
 	//
@@ -422,7 +422,7 @@ func (s *ChatWithKnowledgeBaseResponseBodyChatCompletionChoicesMessageToolCalls)
 }
 
 type ChatWithKnowledgeBaseResponseBodyChatCompletionChoicesMessageToolCallsFunction struct {
-	// The arguments of the called function.
+	// The arguments for the called function.
 	//
 	// example:
 	//
@@ -587,9 +587,9 @@ type ChatWithKnowledgeBaseResponseBodyMultiCollectionRecallResult struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The API execution status. Valid values:
 	//
-	// - **success**: The execution is successful.
+	// - **success**: The execution was successful.
 	//
-	// - **fail**: The execution fails.
+	// - **fail**: The execution failed.
 	//
 	// example:
 	//
@@ -601,7 +601,7 @@ type ChatWithKnowledgeBaseResponseBodyMultiCollectionRecallResult struct {
 	//
 	// 42
 	Tokens *int64 `json:"Tokens,omitempty" xml:"Tokens,omitempty"`
-	// The number of tokens or entries consumed for document understanding or embedding.
+	// The number of tokens or items consumed for document understanding or embedding.
 	Usage *ChatWithKnowledgeBaseResponseBodyMultiCollectionRecallResultUsage `json:"Usage,omitempty" xml:"Usage,omitempty" type:"Struct"`
 }
 
@@ -699,7 +699,7 @@ type ChatWithKnowledgeBaseResponseBodyMultiCollectionRecallResultMatches struct 
 	//
 	// example:
 	//
-	// AnalyticDB PostgreSQL vector database.
+	// ADBPG vector database
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The file name.
 	//
@@ -707,7 +707,7 @@ type ChatWithKnowledgeBaseResponseBodyMultiCollectionRecallResultMatches struct 
 	//
 	// process_info_19b9df4dc9ad4bf2b30eb2faa4a9a987.txt
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The public URL of the image in the query result. The default validity period is 2 hours. You can specify the validity period by using the UrlExpiration request parameter.
+	// The public URL of the query result image. The default validity period is 2 hours. You can specify the validity period by using the UrlExpiration request parameter.
 	//
 	// example:
 	//
@@ -726,6 +726,10 @@ type ChatWithKnowledgeBaseResponseBodyMultiCollectionRecallResultMatches struct 
 	// {"page":1}
 	LoaderMetadata interface{} `json:"LoaderMetadata,omitempty" xml:"LoaderMetadata,omitempty"`
 	// The metadata.
+	//
+	// example:
+	//
+	// {"update_time":1749348435357,"title":"example"}
 	Metadata map[string]interface{} `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
 	// The reranking score.
 	//
@@ -733,13 +737,13 @@ type ChatWithKnowledgeBaseResponseBodyMultiCollectionRecallResultMatches struct 
 	//
 	// 0.1
 	RerankScore *float64 `json:"RerankScore,omitempty" xml:"RerankScore,omitempty"`
-	// The source of the retrieve results. 1 indicates AISearch, 2 indicates full-text index, and 3 indicates dual-channel recall.
+	// The source of the retrieve result. A value of 1 indicates AISearch. A value of 2 indicates full-text index. A value of 3 indicates dual-channel recall.
 	//
 	// example:
 	//
 	// 3
 	RetrievalSource *int64 `json:"RetrievalSource,omitempty" xml:"RetrievalSource,omitempty"`
-	// The similarity score of this data entry. The scoring algorithm is related to the algorithm specified when the index is created, such as l2, ip, or cosine.
+	// The similarity score of this data entry. The scoring algorithm depends on the algorithm specified during index creation, such as l2, ip, or cosine.
 	//
 	// example:
 	//
@@ -854,7 +858,7 @@ func (s *ChatWithKnowledgeBaseResponseBodyMultiCollectionRecallResultMatches) Va
 type ChatWithKnowledgeBaseResponseBodyMultiCollectionRecallResultUsage struct {
 	// The number of tokens used for vectorization.
 	//
-	// > A token is the smallest unit into which the input text is split. A token can be a word, a phrase, a punctuation mark, or a character.
+	// > A token is the smallest unit into which input text is divided. A token can be a word, a phrase, a punctuation mark, or a character.
 	//
 	// example:
 	//

@@ -30,9 +30,9 @@ type iDescribeDataBackupsRequest interface {
 }
 
 type DescribeDataBackupsRequest struct {
-	// The ID of the backup set. If you specify BackupId, the details of the backup set are returned.
+	// The ID of the backup set. If this parameter is specified, the details of the backup set are queried.
 	//
-	// > You can call the [DescribeDataBackups](https://help.aliyun.com/document_detail/210093.html) operation to query the information about all backup sets of an instance, including backup set IDs.
+	// > You can invoke the [DescribeDataBackups](https://help.aliyun.com/document_detail/210093.html) operation to query the information about all backup sets of the target instance, including the backup set IDs.
 	//
 	// example:
 	//
@@ -40,31 +40,31 @@ type DescribeDataBackupsRequest struct {
 	BackupId *string `json:"BackupId,omitempty" xml:"BackupId,omitempty"`
 	// The backup mode. Valid values:
 	//
-	// 	- Automated
+	// - Automated: automatic backup.
 	//
-	// 	- Manual
+	// - Manual: manual backup.
 	//
-	// If you do not specify this parameter, all backup sets are returned.
+	// If you do not specify this parameter, all backup modes are returned.
 	//
 	// example:
 	//
 	// Automated
 	BackupMode *string `json:"BackupMode,omitempty" xml:"BackupMode,omitempty"`
-	// The state of the backup set. Valid values:
+	// The status of the backup set. Valid values:
 	//
-	// 	- Success
+	// - Success: The backup is completed.
 	//
-	// 	- Failed
+	// - Failed: The backup failed.
 	//
-	// If you do not specify this parameter, all backup sets are returned.
+	// If you do not specify this parameter, backup sets in all states are returned.
 	//
 	// example:
 	//
 	// Success
 	BackupStatus *string `json:"BackupStatus,omitempty" xml:"BackupStatus,omitempty"`
-	// The instance ID.
+	// The ID of the instance.
 	//
-	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.
 	//
 	// This parameter is required.
 	//
@@ -74,23 +74,23 @@ type DescribeDataBackupsRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// The backup type. Valid values:
 	//
-	// 	- **DATA**: full backup.
+	// - **DATA**: full backup.
 	//
-	// 	- **RESTOREPOI**: point-in-time recovery backup.
+	// - **RESTOREPOI**: restorable point.
 	//
-	// If you do not specify this parameter, the backup sets of full backup are returned.
+	// If you do not specify this parameter, full backup sets are returned by default.
 	//
 	// example:
 	//
 	// DATA
 	DataType *string `json:"DataType,omitempty" xml:"DataType,omitempty"`
-	// The end of the time range to query. The end time must be later than the start time. Specify the time in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+	// The end time of the query. The end time must be later than the start time. Specify the time in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2011-06-01T16:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The page number. Pages start from page 1. Default value: 1
+	// The page number. The value must be a positive integer. Default value: 1.
 	//
 	// example:
 	//
@@ -98,11 +98,11 @@ type DescribeDataBackupsRequest struct {
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- 30
+	// - 30
 	//
-	// 	- 50
+	// - 50
 	//
-	// 	- 100
+	// - 100
 	//
 	// Default value: 30.
 	//
@@ -110,7 +110,7 @@ type DescribeDataBackupsRequest struct {
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The beginning of the time range to query. Specify the time in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+	// The start time of the query. Specify the time in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
 	//
 	// example:
 	//

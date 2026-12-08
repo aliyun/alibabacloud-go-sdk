@@ -43,8 +43,16 @@ type iColumnMetadata interface {
 
 type ColumnMetadata struct {
 	// The default value.
+	//
+	// example:
+	//
+	// \"example\"::text
 	ColumnDefault *string `json:"ColumnDefault,omitempty" xml:"ColumnDefault,omitempty"`
 	// The column description.
+	//
+	// example:
+	//
+	// Sample column comment
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
 	// The data type.
 	//
@@ -52,15 +60,19 @@ type ColumnMetadata struct {
 	//
 	// text
 	DataType *string `json:"DataType,omitempty" xml:"DataType,omitempty"`
-	// The case sensitivity.
+	// Indicates whether the column is case-sensitive.
 	IsCaseSensitive *bool `json:"IsCaseSensitive,omitempty" xml:"IsCaseSensitive,omitempty"`
-	// The currency value indicator.
+	// Indicates whether the column stores currency values.
 	IsCurrency *bool `json:"IsCurrency,omitempty" xml:"IsCurrency,omitempty"`
-	// The primary key indicator.
+	// Indicates whether the column is a primary key.
 	IsPrimaryKey *bool `json:"IsPrimaryKey,omitempty" xml:"IsPrimaryKey,omitempty"`
-	// The signed indicator.
+	// Indicates whether the column is signed.
 	IsSigned *bool `json:"IsSigned,omitempty" xml:"IsSigned,omitempty"`
 	// The maximum character length.
+	//
+	// example:
+	//
+	// 255
 	MaxLength *int32 `json:"MaxLength,omitempty" xml:"MaxLength,omitempty"`
 	// The column name.
 	//
@@ -68,11 +80,19 @@ type ColumnMetadata struct {
 	//
 	// content
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The nullability.
+	// Indicates whether NULL values are allowed.
 	Nullable *bool `json:"Nullable,omitempty" xml:"Nullable,omitempty"`
-	// The precision of the column, which indicates the total number of digits in the integer and fractional parts of a decimal number.
+	// The column precision, which indicates the total number of digits in the integer and fractional parts of a decimal number.
+	//
+	// example:
+	//
+	// 10
 	Precision *int32 `json:"Precision,omitempty" xml:"Precision,omitempty"`
-	// The scale of the column, which indicates the number of digits in the fractional part of a decimal number.
+	// The column scale, which indicates the number of digits in the fractional part of a decimal number.
+	//
+	// example:
+	//
+	// 2
 	Scale *int32 `json:"Scale,omitempty" xml:"Scale,omitempty"`
 	// The schema name.
 	//
@@ -87,6 +107,10 @@ type ColumnMetadata struct {
 	// dc1
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
 	// The name of the base data type used by the column.
+	//
+	// example:
+	//
+	// text
 	UdtName *string `json:"UdtName,omitempty" xml:"UdtName,omitempty"`
 }
 

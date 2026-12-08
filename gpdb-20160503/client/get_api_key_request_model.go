@@ -16,7 +16,7 @@ type iGetApiKeyRequest interface {
 }
 
 type GetApiKeyRequest struct {
-	// API KEY ID。
+	// The API key ID.
 	//
 	// This parameter is required.
 	//

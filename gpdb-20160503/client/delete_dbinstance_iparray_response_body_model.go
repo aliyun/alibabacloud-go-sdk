@@ -14,7 +14,7 @@ type iDeleteDBInstanceIPArrayResponseBody interface {
 }
 
 type DeleteDBInstanceIPArrayResponseBody struct {
-	// The unique ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

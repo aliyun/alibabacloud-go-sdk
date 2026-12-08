@@ -26,9 +26,9 @@ type ModifyVectorConfigurationResponseBody struct {
 	//
 	// gp-bp12ga6v69h86****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The error message that is returned.
+	// The error message.
 	//
-	// This parameter is returned only if the request fails.
+	// This parameter is returned only when the API call fails.
 	//
 	// example:
 	//
@@ -40,11 +40,11 @@ type ModifyVectorConfigurationResponseBody struct {
 	//
 	// 107BE202-D1A2-479E-98E0-A8**********
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// The API execution status. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The execution succeeded.
 	//
-	// 	- **false**
+	// - **false**: The execution failed.
 	//
 	// example:
 	//

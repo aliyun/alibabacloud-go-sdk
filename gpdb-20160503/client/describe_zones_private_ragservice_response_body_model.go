@@ -16,7 +16,7 @@ type iDescribeZonesPrivateRAGServiceResponseBody interface {
 }
 
 type DescribeZonesPrivateRAGServiceResponseBody struct {
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//

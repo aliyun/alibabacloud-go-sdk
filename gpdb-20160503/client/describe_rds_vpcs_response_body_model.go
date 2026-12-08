@@ -16,13 +16,13 @@ type iDescribeRdsVpcsResponseBody interface {
 }
 
 type DescribeRdsVpcsResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 53924AF0-1628-5AA2-9C95-D4**********
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The queried VPCs.
+	// The list of VPCs.
 	Vpcs *DescribeRdsVpcsResponseBodyVpcs `json:"Vpcs,omitempty" xml:"Vpcs,omitempty" type:"Struct"`
 }
 
@@ -62,7 +62,7 @@ func (s *DescribeRdsVpcsResponseBody) Validate() error {
 }
 
 type DescribeRdsVpcsResponseBodyVpcs struct {
-	// The queried VPC.
+	// The VPC information.
 	Vpc []*DescribeRdsVpcsResponseBodyVpcsVpc `json:"Vpc,omitempty" xml:"Vpc,omitempty" type:"Repeated"`
 }
 
@@ -97,13 +97,13 @@ func (s *DescribeRdsVpcsResponseBodyVpcs) Validate() error {
 }
 
 type DescribeRdsVpcsResponseBodyVpcsVpc struct {
-	// An invalid parameter. It is no longer returned when you call this operation.
+	// **[Deprecated]*	- This parameter is deprecated. No value is returned for this parameter.
 	//
 	// example:
 	//
 	// null
 	AliUid *string `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// An invalid parameter. It is no longer returned when you call this operation.
+	// **[Deprecated]*	- This parameter is deprecated. No value is returned for this parameter.
 	//
 	// example:
 	//
@@ -115,13 +115,13 @@ type DescribeRdsVpcsResponseBodyVpcsVpc struct {
 	//
 	// 10.**.**.0/8
 	CidrBlock *string `json:"CidrBlock,omitempty" xml:"CidrBlock,omitempty"`
-	// An invalid parameter. It is no longer returned when you call this operation.
+	// **[Deprecated]*	- This parameter is deprecated. No value is returned for this parameter.
 	//
 	// example:
 	//
 	// null
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// An invalid parameter. It is no longer returned when you call this operation.
+	// **[Deprecated]*	- This parameter is deprecated. No value is returned for this parameter.
 	//
 	// example:
 	//
@@ -129,27 +129,27 @@ type DescribeRdsVpcsResponseBodyVpcsVpc struct {
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
 	// Indicates whether the VPC is the default VPC. Valid values:
 	//
-	// 	- **true**
+	// - **true**: yes
 	//
-	// 	- **false**
+	// - **false**: no
 	//
 	// example:
 	//
 	// true
 	IsDefault *bool `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
-	// The region ID of the instance.
+	// The region ID.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionNo *string `json:"RegionNo,omitempty" xml:"RegionNo,omitempty"`
-	// The state of the VPC. If **Available*	- is returned, the VPC is available.
+	// The status of the VPC. A value of **Available*	- indicates that the VPC is available.
 	//
 	// example:
 	//
 	// Available
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The queried vSwitches.
+	// The list of vSwitches.
 	VSwitchs []*DescribeRdsVpcsResponseBodyVpcsVpcVSwitchs `json:"VSwitchs,omitempty" xml:"VSwitchs,omitempty" type:"Repeated"`
 	// The VPC ID.
 	//
@@ -292,13 +292,13 @@ type DescribeRdsVpcsResponseBodyVpcsVpcVSwitchs struct {
 	//
 	// 10.**.**.0/24
 	CidrBlock *string `json:"CidrBlock,omitempty" xml:"CidrBlock,omitempty"`
-	// An invalid parameter. It is no longer returned when you call this operation.
+	// **[Deprecated]*	- This parameter is deprecated. No value is returned for this parameter.
 	//
 	// example:
 	//
 	// null
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// An invalid parameter. It is no longer returned when you call this operation.
+	// **[Deprecated]*	- This parameter is deprecated. No value is returned for this parameter.
 	//
 	// example:
 	//
@@ -306,21 +306,21 @@ type DescribeRdsVpcsResponseBodyVpcsVpcVSwitchs struct {
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
 	// Indicates whether the vSwitch is the default vSwitch. Valid values:
 	//
-	// 	- **true**
+	// - **true**: yes
 	//
-	// 	- **false**
+	// - **false**: no
 	//
 	// example:
 	//
 	// true
 	IsDefault *bool `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
-	// The ID of the zone to which the vSwitch belongs.
+	// The zone to which the vSwitch belongs.
 	//
 	// example:
 	//
 	// cn-hangzhou-i
 	IzNo *string `json:"IzNo,omitempty" xml:"IzNo,omitempty"`
-	// The state of the vSwitch. If **Available*	- is returned, the vSwitch is available.
+	// The status of the vSwitch. A value of **Available*	- indicates that the vSwitch is available.
 	//
 	// example:
 	//

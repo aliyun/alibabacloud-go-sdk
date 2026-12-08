@@ -81,13 +81,13 @@ type QueryKnowledgeBasesContentShrinkRequest struct {
 	//
 	// 2
 	RerankFactor *float64 `json:"RerankFactor,omitempty" xml:"RerankFactor,omitempty"`
-	// The parameters of the reranking model used to rerank the merged multi-channel results.
+	// The reranking model parameters used to rerank the merged multi-channel results.
 	RerankModelShrink *string `json:"RerankModel,omitempty" xml:"RerankModel,omitempty"`
 	// The information about multiple collections to be retrieved.
 	//
 	// This parameter is required.
 	SourceCollectionShrink *string `json:"SourceCollection,omitempty" xml:"SourceCollection,omitempty"`
-	// The number of top results to return after multi-channel recall results are merged.
+	// The number of top results to return after the multi-channel recall results are merged.
 	//
 	// example:
 	//

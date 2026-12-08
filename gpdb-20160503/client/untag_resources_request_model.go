@@ -30,13 +30,13 @@ type iUntagResourcesRequest interface {
 }
 
 type UntagResourcesRequest struct {
-	// Whether to untag all tags on the instance. This parameter is only effective when TagKey.N is not set in the request. The value range is:
+	// Specifies whether to detach all tags from the instances. This parameter is valid only when TagKey.N is not specified in the request. Valid values:
 	//
 	// - true
 	//
 	// - false
 	//
-	// Default value: false
+	// Default value: false.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type UntagResourcesRequest struct {
 	All          *bool   `json:"All,omitempty" xml:"All,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// Region ID, you can view available region IDs through the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) interface.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available region IDs.
 	//
 	// This parameter is required.
 	//
@@ -52,17 +52,17 @@ type UntagResourcesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Instance ID. N\\"s value range: 1~50
+	// The instance ID. Valid values of N: 1 to 50.
 	//
 	// This parameter is required.
 	ResourceId           []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// Resource type. The value range is:
+	// The resource type. Valid values:
 	//
-	// - `instance`: Reserved mode instance.
+	// - `instance`: reserved mode instance.
 	//
-	// - `ALIYUN::GPDB::INSTANCE`: Elastic mode instance.
+	// - `ALIYUN::GPDB::INSTANCE`: elastic mode instance.
 	//
 	// This parameter is required.
 	//
@@ -70,7 +70,7 @@ type UntagResourcesRequest struct {
 	//
 	// instance
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// Resource tag key. N\\"s value range: 1~20
+	// The tag key of the resource. Valid values of N: 1 to 20.
 	TagKey []*string `json:"TagKey,omitempty" xml:"TagKey,omitempty" type:"Repeated"`
 }
 

@@ -20,15 +20,15 @@ type iModifyAccountDescriptionRequest interface {
 }
 
 type ModifyAccountDescriptionRequest struct {
-	// The new description of the database account.
+	// The modified account description. The description must meet the following requirements:
 	//
-	// 	- The description must start with a letter.
+	// - It must start with a letter or a Chinese character.
 	//
-	// 	- The description cannot start with `http://` or `https://`.
+	// - It cannot start with `http://` or `https://`.
 	//
-	// 	- The description can contain letters, underscores (_), hyphens (-), and digits.
+	// - It can contain letters, Chinese characters, underscores (_), hyphens (-), and digits.
 	//
-	// 	- The description must be 2 to 256 characters in length.
+	// - It must be 2 to 256 characters in length.
 	//
 	// example:
 	//
@@ -42,15 +42,15 @@ type ModifyAccountDescriptionRequest struct {
 	//
 	// testAccout
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// Idempotence check. For more information, see [How to Ensure Idempotence](https://help.aliyun.com/document_detail/327176.html).
+	// The client token that is used to ensure idempotence. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/327176.html).
 	//
 	// example:
 	//
 	// 0c593ea1-3bea-11e9-b96b-88**********
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The instance ID.
+	// Instance ID of the instance.
 	//
-	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances within a region.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query instance IDs of all AnalyticDB for PostgreSQL instances in the specified region.
 	//
 	// This parameter is required.
 	//

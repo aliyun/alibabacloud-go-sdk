@@ -23,6 +23,16 @@ type iGetSupabaseProjectResponseBody interface {
 	GetDashboardUserName() *string
 	SetDiskPerformanceLevel(v string) *GetSupabaseProjectResponseBody
 	GetDiskPerformanceLevel() *string
+	SetElasticMaxCu(v float64) *GetSupabaseProjectResponseBody
+	GetElasticMaxCu() *float64
+	SetElasticMinCu(v float64) *GetSupabaseProjectResponseBody
+	GetElasticMinCu() *float64
+	SetEnableDynamicElastic(v bool) *GetSupabaseProjectResponseBody
+	GetEnableDynamicElastic() *bool
+	SetEnableHA(v bool) *GetSupabaseProjectResponseBody
+	GetEnableHA() *bool
+	SetEnableMultiTenant(v bool) *GetSupabaseProjectResponseBody
+	GetEnableMultiTenant() *bool
 	SetEngine(v string) *GetSupabaseProjectResponseBody
 	GetEngine() *string
 	SetEngineVersion(v string) *GetSupabaseProjectResponseBody
@@ -68,25 +78,23 @@ type iGetSupabaseProjectResponseBody interface {
 }
 
 type GetSupabaseProjectResponseBody struct {
-	// The auto-pause duration in hours.
+	// The automatic pause time.
 	//
 	// example:
 	//
 	// 0.5
 	AppliedIdleTimeHours *string `json:"AppliedIdleTimeHours,omitempty" xml:"AppliedIdleTimeHours,omitempty"`
-	// Specifies whether **auto start/stop*	- is enabled.
+	// Indicates whether the **auto-pause and resume*	- feature is enabled. Valid values:
 	//
-	// Valid values:
+	// - true: enabled. After this feature is enabled, Supabase automatically pauses and resumes the instance based on traffic.
 	//
-	// - true: Enabled. After this feature is enabled, Supabase automatically pauses and resumes based on traffic conditions.
-	//
-	// - false: Disabled. After this feature is disabled, the auto start/stop feature of Supabase is turned off.
+	// - false: disabled. After this feature is disabled, the auto-pause and resume feature of Supabase is turned off.
 	//
 	// example:
 	//
 	// false
 	AutoScale *string `json:"AutoScale,omitempty" xml:"AutoScale,omitempty"`
-	// The creation time.
+	// The time when the instance was created.
 	//
 	// example:
 	//
@@ -98,19 +106,19 @@ type GetSupabaseProjectResponseBody struct {
 	//
 	// 127.0.0.1,100.64.XX.XX/10
 	DBSecurityIpList *string `json:"DBSecurityIpList,omitempty" xml:"DBSecurityIpList,omitempty"`
-	// The Supabase Dashboard password (not currently used).
+	// The password for the Supabase Dashboard. This parameter is not used.
 	//
 	// example:
 	//
 	// xxpassword
 	DashboardPassword *string `json:"DashboardPassword,omitempty" xml:"DashboardPassword,omitempty"`
-	// The Supabase Dashboard username (not currently used).
+	// The username for the Supabase Dashboard. This parameter is not used.
 	//
 	// example:
 	//
 	// username
 	DashboardUserName *string `json:"DashboardUserName,omitempty" xml:"DashboardUserName,omitempty"`
-	// The cloud disk performance level. Valid values:
+	// The performance level (PL) of the cloud disk. Valid values:
 	//
 	// - PL0
 	//
@@ -120,31 +128,61 @@ type GetSupabaseProjectResponseBody struct {
 	//
 	// PL0
 	DiskPerformanceLevel *string `json:"DiskPerformanceLevel,omitempty" xml:"DiskPerformanceLevel,omitempty"`
-	// The database engine type.
+	// The upper limit of the dynamic elastic capacity. Unit: CU.
+	//
+	// example:
+	//
+	// 8
+	ElasticMaxCu *float64 `json:"ElasticMaxCu,omitempty" xml:"ElasticMaxCu,omitempty"`
+	// The lower limit of the dynamic elastic capacity. Unit: CU.
+	//
+	// example:
+	//
+	// 1.5
+	ElasticMinCu *float64 `json:"ElasticMinCu,omitempty" xml:"ElasticMinCu,omitempty"`
+	// Indicates whether dynamic elastic scaling is enabled for the instance. A value of true indicates that dynamic elastic scaling is enabled, and a value of false indicates that dynamic elastic scaling is disabled.
+	//
+	// example:
+	//
+	// true
+	EnableDynamicElastic *bool `json:"EnableDynamicElastic,omitempty" xml:"EnableDynamicElastic,omitempty"`
+	// Indicates whether high availability is enabled for the instance. A value of true indicates that high availability is enabled, and a value of false indicates that high availability is disabled. This field is omitted when the status cannot be obtained.
+	//
+	// example:
+	//
+	// true
+	EnableHA *bool `json:"EnableHA,omitempty" xml:"EnableHA,omitempty"`
+	// Indicates whether the multi-tenant mode is enabled for the instance. A value of true indicates that the mode is enabled, and a value of false indicates that the mode is disabled.
+	//
+	// example:
+	//
+	// true
+	EnableMultiTenant *bool `json:"EnableMultiTenant,omitempty" xml:"EnableMultiTenant,omitempty"`
+	// The type of the database engine.
 	//
 	// example:
 	//
 	// postgres
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The database DPI engine version.
+	// The DPI engine version.
 	//
 	// example:
 	//
 	// 15
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
-	// The elastic network interface controller (NIC) ID.
+	// The ID of the elastic network interface controller (NIC).
 	//
 	// example:
 	//
 	// eni-xxxxxx
 	Eni *string `json:"Eni,omitempty" xml:"Eni,omitempty"`
-	// The current instance version.
+	// The current version of the instance.
 	//
 	// example:
 	//
 	// v1.0.3
 	InstanceVersion *string `json:"InstanceVersion,omitempty" xml:"InstanceVersion,omitempty"`
-	// Indicates whether the project is a lightweight edition.
+	// Indicates whether the project is a lightweight project.
 	//
 	// example:
 	//
@@ -160,7 +198,7 @@ type GetSupabaseProjectResponseBody struct {
 	//
 	// POSTPAY
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The Supabase Dashboard internal network connection string.
+	// The internal network connection string for the Supabase Dashboard.
 	//
 	// example:
 	//
@@ -172,25 +210,25 @@ type GetSupabaseProjectResponseBody struct {
 	//
 	// for-test-project
 	ProjectDescription *string `json:"ProjectDescription,omitempty" xml:"ProjectDescription,omitempty"`
-	// The Supabase instance ID.
+	// The instance ID of the Supabase instance.
 	//
 	// example:
 	//
 	// sbp-545434
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The Supabase project name.
+	// The name of the Supabase project.
 	//
 	// example:
 	//
 	// supabase_project
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The Supabase instance specifications.
+	// The specifications of the Supabase instance.
 	//
 	// example:
 	//
 	// 1C1G
 	ProjectSpec *string `json:"ProjectSpec,omitempty" xml:"ProjectSpec,omitempty"`
-	// The Supabase Dashboard public network connection string.
+	// The public network connection string for the Supabase Dashboard.
 	//
 	// example:
 	//
@@ -210,19 +248,19 @@ type GetSupabaseProjectResponseBody struct {
 	//
 	// ABB39CC3-4488-4857-905D-2E4A051D****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of IP addresses in the IP whitelist group, separated by commas.
+	// The IP addresses in the IP whitelist, separated by commas.
 	//
 	// example:
 	//
 	// 127.0.0.1
 	SecurityIpList *string `json:"SecurityIpList,omitempty" xml:"SecurityIpList,omitempty"`
-	// The Supabase instance status.
+	// The status of the Supabase instance.
 	//
 	// example:
 	//
 	// running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The storage size, in GB.
+	// The size of the storage space. Unit: GB.
 	//
 	// example:
 	//
@@ -242,7 +280,7 @@ type GetSupabaseProjectResponseBody struct {
 	//
 	// cloud_essd_pl0
 	StorageType *string `json:"StorageType,omitempty" xml:"StorageType,omitempty"`
-	// The vSwitch ID. This parameter is required if a VPC ID is specified.
+	// The vSwitch ID. This parameter is required if the VPC ID is specified.
 	//
 	// example:
 	//
@@ -250,7 +288,7 @@ type GetSupabaseProjectResponseBody struct {
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
 	// The VPC ID.
 	//
-	// >  - You can call the [DescribeRdsVpcs](https://help.aliyun.com/document_detail/208327.html) operation to query available VPC IDs.
+	// > - You can call the [DescribeRdsVpcs](https://help.aliyun.com/document_detail/208327.html) operation to query available VPC IDs.
 	//
 	// > - This parameter is required.
 	//
@@ -302,6 +340,26 @@ func (s *GetSupabaseProjectResponseBody) GetDashboardUserName() *string {
 
 func (s *GetSupabaseProjectResponseBody) GetDiskPerformanceLevel() *string {
 	return s.DiskPerformanceLevel
+}
+
+func (s *GetSupabaseProjectResponseBody) GetElasticMaxCu() *float64 {
+	return s.ElasticMaxCu
+}
+
+func (s *GetSupabaseProjectResponseBody) GetElasticMinCu() *float64 {
+	return s.ElasticMinCu
+}
+
+func (s *GetSupabaseProjectResponseBody) GetEnableDynamicElastic() *bool {
+	return s.EnableDynamicElastic
+}
+
+func (s *GetSupabaseProjectResponseBody) GetEnableHA() *bool {
+	return s.EnableHA
+}
+
+func (s *GetSupabaseProjectResponseBody) GetEnableMultiTenant() *bool {
+	return s.EnableMultiTenant
 }
 
 func (s *GetSupabaseProjectResponseBody) GetEngine() *string {
@@ -420,6 +478,31 @@ func (s *GetSupabaseProjectResponseBody) SetDashboardUserName(v string) *GetSupa
 
 func (s *GetSupabaseProjectResponseBody) SetDiskPerformanceLevel(v string) *GetSupabaseProjectResponseBody {
 	s.DiskPerformanceLevel = &v
+	return s
+}
+
+func (s *GetSupabaseProjectResponseBody) SetElasticMaxCu(v float64) *GetSupabaseProjectResponseBody {
+	s.ElasticMaxCu = &v
+	return s
+}
+
+func (s *GetSupabaseProjectResponseBody) SetElasticMinCu(v float64) *GetSupabaseProjectResponseBody {
+	s.ElasticMinCu = &v
+	return s
+}
+
+func (s *GetSupabaseProjectResponseBody) SetEnableDynamicElastic(v bool) *GetSupabaseProjectResponseBody {
+	s.EnableDynamicElastic = &v
+	return s
+}
+
+func (s *GetSupabaseProjectResponseBody) SetEnableHA(v bool) *GetSupabaseProjectResponseBody {
+	s.EnableHA = &v
+	return s
+}
+
+func (s *GetSupabaseProjectResponseBody) SetEnableMultiTenant(v bool) *GetSupabaseProjectResponseBody {
+	s.EnableMultiTenant = &v
 	return s
 }
 

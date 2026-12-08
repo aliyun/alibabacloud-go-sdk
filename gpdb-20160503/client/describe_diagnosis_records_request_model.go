@@ -32,9 +32,9 @@ type iDescribeDiagnosisRecordsRequest interface {
 }
 
 type DescribeDiagnosisRecordsRequest struct {
-	// The instance ID.
+	// The ID of the instance.
 	//
-	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to view the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.
 	//
 	// This parameter is required.
 	//
@@ -50,25 +50,25 @@ type DescribeDiagnosisRecordsRequest struct {
 	//
 	// adbtest
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
-	// The end of the time range to query. Specify the time in the *yyyy-MM-dd*T*HH:mm*Z format. The time must be in UTC. The end time must be later than the start time.
+	// The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2022-05-07T07:59Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The keyword of the SQL statement.
+	// The SQL keyword.
 	//
 	// example:
 	//
 	// SELECT
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The order of fields in the console. You do not need to specify this parameter.
+	// This parameter is used to sort fields in the console. You do not need to specify this parameter.
 	//
 	// example:
 	//
 	// null
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The page number. Pages start from page 1. Default value: **1**.
+	// The page number. The value must be greater than 0 and cannot exceed the maximum value of the Integer type. Default value: **1**.
 	//
 	// example:
 	//
@@ -76,11 +76,11 @@ type DescribeDiagnosisRecordsRequest struct {
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- **30**
+	// - **30**
 	//
-	// 	- **50**
+	// - **50**
 	//
-	// 	- **100**
+	// - **100**
 	//
 	// Default value: **30**.
 	//
@@ -88,33 +88,33 @@ type DescribeDiagnosisRecordsRequest struct {
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The filter condition on queries. Specify the value in the JSON format. Valid values:
+	// The filter conditions for the query. The value must be in JSON format. Valid values:
 	//
-	// 	- `{"Type":"maxCost", "Value":"100"}`: filters the top 100 queries that are the most time-consuming.
+	// - `{"Type":"maxCost", "Value":"100"}`: the 100 queries with the longest execution duration
 	//
-	// 	- `{"Type":"status","Value":"finished"}`: filters completed queries.
+	// - `{"Type":"status","Value":"finished"}`: completed queries
 	//
-	// 	- `{"Type":"status","Value":"running"}`: filters running queries.
+	// - `{"Type":"status","Value":"running"}`: running queries
 	//
-	// 	- `{"Type":"cost","Min":"30","Max":"50"}`: filters the queries that consume a period of 30 milliseconds to less than 50 milliseconds. You can customize a filter condition by setting **Min*	- and **Max**.
+	// - `{"Type":"cost","Min":"30","Max":"50"}`: queries with a custom execution duration. You can specify the minimum and maximum execution durations. **Min*	- specifies the minimum execution duration, and **Max*	- specifies the maximum execution duration. Unit: milliseconds.
 	//
-	//     	- If only **Min*	- is specified, the queries that consume a period of time that is greater than the Min value are filtered.
+	//     - If you specify only **Min**, the system returns queries whose execution duration is greater than the specified value.
 	//
-	//     	- If only **Max*	- is specified, the queries that consume a period of time that is less than the Max value are filtered.
+	//     - If you specify only **Max**, the system returns queries whose execution duration is less than the specified value.
 	//
-	//     	- If both **Min*	- and **Max*	- are specified, the queries that consume a period of time that is greater than or equal to the **Min*	- value and less than or equal to the **Max*	- value are filtered.
+	//     - If you specify both **Min*	- and **Max**, the system returns queries whose execution duration is greater than or equal to the value of **Min*	- and less than or equal to the value of **Max**.
 	//
 	// example:
 	//
 	// { "Type":"maxCost", "Value":"100" }
 	QueryCondition *string `json:"QueryCondition,omitempty" xml:"QueryCondition,omitempty"`
-	// The beginning of the time range to query. Specify the time in the ISO 8601 standard in the *yyyy-MM-dd*T*HH:mm*Z format. The time must be in UTC.
+	// The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2022-05-07T06:59Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The name of the database account.
+	// The username.
 	//
 	// example:
 	//

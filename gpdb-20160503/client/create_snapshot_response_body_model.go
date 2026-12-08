@@ -20,13 +20,13 @@ type iCreateSnapshotResponseBody interface {
 }
 
 type CreateSnapshotResponseBody struct {
-	// The branch ID to which the snapshot belongs.
+	// The ID of the branch to which the snapshot belongs.
 	//
 	// example:
 	//
 	// br-xxxx
 	BranchId *string `json:"BranchId,omitempty" xml:"BranchId,omitempty"`
-	// The LSN for the snapshot. You must specify either this parameter or SnapshotTimestamp. If this parameter is specified, the snapshot is created based on the specified LSN.
+	// The log sequence number (LSN) for the snapshot. You must specify either this parameter or SnapshotTimestamp. If specified, the snapshot is created based on this LSN.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type CreateSnapshotResponseBody struct {
 	//
 	// B4CAF581-2AC7-41AD-8940-D56DF7AADF5B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The actual point in time corresponding to the created snapshot.
+	// The actual point in time when the snapshot was created.
 	//
 	// example:
 	//

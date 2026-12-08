@@ -16,13 +16,13 @@ type iDescribeModifyParameterLogResponseBody interface {
 }
 
 type DescribeModifyParameterLogResponseBody struct {
-	// The queried parameter modification logs.
+	// The change history.
 	Changelogs []*DescribeModifyParameterLogResponseBodyChangelogs `json:"Changelogs,omitempty" xml:"Changelogs,omitempty" type:"Repeated"`
 	// The request ID.
 	//
 	// example:
 	//
-	// 7565770E-7C45-462D-BA4A-8A5396F2CAD1
+	// 4FA1F1D1-50A6-4F60-9A78-5752F2076A53
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 
@@ -66,13 +66,13 @@ func (s *DescribeModifyParameterLogResponseBody) Validate() error {
 }
 
 type DescribeModifyParameterLogResponseBodyChangelogs struct {
-	// The effective time.
+	// The effective period.
 	//
 	// example:
 	//
-	// 2020-05-05T11:22:22Z
+	// 2023-01-03T17:00:00Z
 	EffectTime *string `json:"EffectTime,omitempty" xml:"EffectTime,omitempty"`
-	// The name of the parameter.
+	// The parameter name.
 	//
 	// example:
 	//
@@ -84,13 +84,13 @@ type DescribeModifyParameterLogResponseBodyChangelogs struct {
 	//
 	// true
 	ParameterValid *string `json:"ParameterValid,omitempty" xml:"ParameterValid,omitempty"`
-	// The original value of the parameter.
+	// The parameter value before the modification.
 	//
 	// example:
 	//
 	// 100
 	ParameterValueAfter *string `json:"ParameterValueAfter,omitempty" xml:"ParameterValueAfter,omitempty"`
-	// The new value of the parameter.
+	// The parameter value after the modification.
 	//
 	// example:
 	//

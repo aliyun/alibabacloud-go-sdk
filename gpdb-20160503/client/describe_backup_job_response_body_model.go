@@ -28,13 +28,13 @@ type iDescribeBackupJobResponseBody interface {
 type DescribeBackupJobResponseBody struct {
 	// The backup set ID.
 	//
-	// >  You can call the [DescribeDataBackups](https://help.aliyun.com/document_detail/210093.html) operation to query the IDs of all backup sets in the instance.
+	// > You can call the [DescribeDataBackups](https://help.aliyun.com/document_detail/210093.html) operation to query the IDs of all backup sets for the target instance.
 	//
 	// example:
 	//
 	// 1111111111
 	BackupId *string `json:"BackupId,omitempty" xml:"BackupId,omitempty"`
-	// The backup job ID.
+	// The backup task ID.
 	//
 	// example:
 	//
@@ -42,9 +42,9 @@ type DescribeBackupJobResponseBody struct {
 	BackupJobId *string `json:"BackupJobId,omitempty" xml:"BackupJobId,omitempty"`
 	// The backup mode. Valid values:
 	//
-	// 	- **Automated**
+	// 	- **Automated**: automatic backup
 	//
-	// 	- **Manual**
+	// 	- **Manual**: manual backup
 	//
 	// example:
 	//
@@ -52,19 +52,19 @@ type DescribeBackupJobResponseBody struct {
 	BackupMode *string `json:"BackupMode,omitempty" xml:"BackupMode,omitempty"`
 	// The backup status. Valid values:
 	//
-	// 	- **schedule**
+	// 	- **schedule**: initializing
 	//
-	// 	- **check**
+	// 	- **check**: checking
 	//
-	// 	- **backup**
+	// 	- **backup**: backing up
 	//
-	// 	- **finish**
+	// 	- **finish**: completed
 	//
 	// example:
 	//
 	// backup
 	BackupStatus *string `json:"BackupStatus,omitempty" xml:"BackupStatus,omitempty"`
-	// The progress of the backup job.
+	// The progress percentage of the backup task.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type DescribeBackupJobResponseBody struct {
 	//
 	// ABB39CC3-4488-4857-905D-2E4A051D0521
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The time when the backup job started. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+	// The start time of the backup task in UTC. The format is YYYY-MM-DDThh:mm:ssZ.
 	//
 	// example:
 	//

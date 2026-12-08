@@ -18,7 +18,7 @@ type iCreateApiKeyResponseBody interface {
 }
 
 type CreateApiKeyResponseBody struct {
-	// The API key.
+	// The content of the API key.
 	//
 	// example:
 	//

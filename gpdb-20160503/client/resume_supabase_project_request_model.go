@@ -16,7 +16,7 @@ type iResumeSupabaseProjectRequest interface {
 }
 
 type ResumeSupabaseProjectRequest struct {
-	// The instance ID of the Supabase instance.
+	// The Supabase instance ID.
 	//
 	// This parameter is required.
 	//

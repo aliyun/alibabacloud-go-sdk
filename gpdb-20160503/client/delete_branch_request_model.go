@@ -24,7 +24,7 @@ type DeleteBranchRequest struct {
 	//
 	// br-xxxx
 	BranchId *string `json:"BranchId,omitempty" xml:"BranchId,omitempty"`
-	// The region ID. This parameter is required when you create a primary branch. When you create a child branch, the region is inherited from the primary branch by default.
+	// The region ID. This parameter is required when you create a primary branch. When you create a child branch, it inherits the region of the primary branch by default.
 	//
 	// example:
 	//

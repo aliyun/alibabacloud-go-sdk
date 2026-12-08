@@ -14,7 +14,7 @@ type iCreateModelOperatorApiKeyRequest interface {
 }
 
 type CreateModelOperatorApiKeyRequest struct {
-	// The description. Spaces are not allowed, and the length cannot exceed 256 characters.
+	// The description. It cannot contain spaces and must not exceed 256 characters in length.
 	//
 	// This parameter is required.
 	//

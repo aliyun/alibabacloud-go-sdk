@@ -16,7 +16,7 @@ type iDescribeDataReDistributeInfoResponseBody interface {
 }
 
 type DescribeDataReDistributeInfoResponseBody struct {
-	// The data redistribution information.
+	// The data redistribution task information.
 	DataReDistributeInfo *DescribeDataReDistributeInfoResponseBodyDataReDistributeInfo `json:"DataReDistributeInfo,omitempty" xml:"DataReDistributeInfo,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,13 +62,13 @@ func (s *DescribeDataReDistributeInfoResponseBody) Validate() error {
 }
 
 type DescribeDataReDistributeInfoResponseBodyDataReDistributeInfo struct {
-	// The execution information. If an error occurs, the error message is returned.
+	// The runtime information. If an error occurs, detailed error information is displayed.
 	//
 	// example:
 	//
 	// redistributing
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The progress of data redistribution. Unit: %.
+	// The data redistribution progress, in percentage.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type DescribeDataReDistributeInfoResponseBodyDataReDistributeInfo struct {
 	//
 	// RUNNING
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The execution type. The value **immediate*	- is returned, indicating immediate execution.
+	// The execution type. The value is fixed as **immediate**, which indicates immediate execution.
 	//
 	// example:
 	//

@@ -22,35 +22,35 @@ type iUpdateDBInstancePlanResponseBody interface {
 }
 
 type UpdateDBInstancePlanResponseBody struct {
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//
 	// gp-bp12ga6v69h86****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The error message returned.
+	// The error message.
 	//
-	// This parameter is returned only when the operation fails.
+	// This parameter is returned only when the API operation fails.
 	//
 	// example:
 	//
-	// ****
+	// Sample error message
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the plan.
+	// The plan ID.
 	//
 	// example:
 	//
 	// 1234
 	PlanId *string `json:"PlanId,omitempty" xml:"PlanId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 34b32a0a-08ef-4a87-b6be-cdd9f56fc3ad
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The state of the operation.
+	// The execution status of the API operation.
 	//
-	// If the operation is successful, **success*	- is returned. If the operation fails, this parameter is not returned.
+	// If the execution is successful, **success*	- is returned. If the execution fails, this parameter is not returned.
 	//
 	// example:
 	//

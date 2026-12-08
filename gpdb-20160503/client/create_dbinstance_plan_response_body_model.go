@@ -30,11 +30,11 @@ type CreateDBInstancePlanResponseBody struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// The error message.
 	//
-	// This parameter is returned only if the request fails.
+	// This parameter is returned only when the API operation fails.
 	//
 	// example:
 	//
-	// ****
+	// Sample error message
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
 	// The plan ID.
 	//
@@ -48,9 +48,9 @@ type CreateDBInstancePlanResponseBody struct {
 	//
 	// 34b32a0a-08ef-4a87-b6be-cdd9f56fc3ad
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// The execution status of the API operation.
 	//
-	// If the request was successful, **success*	- is returned. If the request failed, this parameter is not returned.
+	// If the execution is successful, **success*	- is returned. If the execution fails, this parameter is not returned.
 	//
 	// example:
 	//

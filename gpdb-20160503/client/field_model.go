@@ -25,16 +25,32 @@ type iField interface {
 
 type Field struct {
 	// The Base64-encoded binary.
+	//
+	// example:
+	//
+	// aGVsbG8=
 	BlobValue *string `json:"BlobValue,omitempty" xml:"BlobValue,omitempty"`
 	// The Boolean value.
 	BooleanValue *bool `json:"BooleanValue,omitempty" xml:"BooleanValue,omitempty"`
 	// The Double value.
+	//
+	// example:
+	//
+	// 1.25
 	DoubleValue *float64 `json:"DoubleValue,omitempty" xml:"DoubleValue,omitempty"`
-	// Indicates whether the value is null.
+	// The null status.
 	IsNull *bool `json:"IsNull,omitempty" xml:"IsNull,omitempty"`
 	// The Long value.
+	//
+	// example:
+	//
+	// 123456789
 	LongValue *int64 `json:"LongValue,omitempty" xml:"LongValue,omitempty"`
 	// The string.
+	//
+	// example:
+	//
+	// Sample text
 	StringValue *string `json:"StringValue,omitempty" xml:"StringValue,omitempty"`
 }
 

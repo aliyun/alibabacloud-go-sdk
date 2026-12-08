@@ -11,6 +11,8 @@ type iCreateDBInstanceRequest interface {
 	GoString() string
 	SetAINodeSpecInfos(v []*CreateDBInstanceRequestAINodeSpecInfos) *CreateDBInstanceRequest
 	GetAINodeSpecInfos() []*CreateDBInstanceRequestAINodeSpecInfos
+	SetAutoRenew(v string) *CreateDBInstanceRequest
+	GetAutoRenew() *string
 	SetBackupId(v string) *CreateDBInstanceRequest
 	GetBackupId() *string
 	SetCacheStorageSize(v string) *CreateDBInstanceRequest
@@ -106,33 +108,47 @@ type iCreateDBInstanceRequest interface {
 type CreateDBInstanceRequest struct {
 	// The AI node specifications information.
 	AINodeSpecInfos []*CreateDBInstanceRequestAINodeSpecInfos `json:"AINodeSpecInfos,omitempty" xml:"AINodeSpecInfos,omitempty" type:"Repeated"`
-	// The backup set ID.
+	// Specifies whether to enable auto-renewal for the instance. This parameter is valid only when you create a subscription instance. Valid values:
 	//
-	// > You can call the [DescribeDataBackups](https://help.aliyun.com/document_detail/210093.html) operation to query the backup set IDs of all backup sets for the target instance.
+	// - **true**
+	//
+	// - **false**
+	//
+	// > - If you purchase the instance on a monthly basis, the auto-renewal epoch is one month.
+	//
+	// > - If you purchase the instance on a yearly basis, the auto-renewal epoch is one year.
+	//
+	// example:
+	//
+	// true
+	AutoRenew *string `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
+	// The ID of the backup set.
+	//
+	// > You can call the [DescribeDataBackups](https://help.aliyun.com/document_detail/210093.html) operation to query the IDs of all backup sets for the target instance.
 	//
 	// example:
 	//
 	// 1111111111
 	BackupId *string `json:"BackupId,omitempty" xml:"BackupId,omitempty"`
-	// The Serverless cache storage size. Valid values: 800 to 102400. The step size is 32 GB. Unit: GB.
+	// The cache space for Serverless mode. Valid values: 800 to 102400. Step size: 32. Unit: GB.
 	//
 	// example:
 	//
 	// 800
 	CacheStorageSize *string `json:"CacheStorageSize,omitempty" xml:"CacheStorageSize,omitempty"`
-	// The client token used for idempotence checks. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/327176.html).
+	// The client token that is used to ensure idempotence. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/327176.html).
 	//
 	// example:
 	//
 	// 0c593ea1-3bea-11e9-b96b-88**********
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to load a sample dataset after the instance is created. Valid values:
+	// Specifies whether to load the sample dataset after the instance is created. Valid values:
 	//
-	// - **true**: Load a sample dataset.
+	// - **true**: Load the sample dataset.
 	//
-	// - **false**: Do not load a sample dataset.
+	// - **false**: Do not load the sample dataset.
 	//
-	// > If you do not specify this parameter, the default value is false.
+	// > If you do not specify this parameter, the default value false is used.
 	//
 	// example:
 	//
@@ -140,19 +156,19 @@ type CreateDBInstanceRequest struct {
 	CreateSampleData *bool `json:"CreateSampleData,omitempty" xml:"CreateSampleData,omitempty"`
 	// The instance edition. Valid values:
 	//
-	// - **HighAvailability**: high-availability edition.
+	// - **HighAvailability**: High-availability Edition.
 	//
-	// - **Basic**: basic edition.
+	// - **Basic**: Basic Edition.
 	//
-	// > This parameter is required when you create a storage elastic mode instance.
+	// > This parameter is required when you create an instance in the elastic storage pattern.
 	//
 	// example:
 	//
 	// HighAvailability
 	DBInstanceCategory *string `json:"DBInstanceCategory,omitempty" xml:"DBInstanceCategory,omitempty"`
-	// The instance specifications. For more information, see the supplementary description of the DBInstanceClass parameter.
+	// The instance type. For more information, see the supplementary description of the DBInstanceClass parameter.
 	//
-	// > This parameter is required when you create a storage reservation mode instance.
+	// > This parameter is required when you create an instance in reserved storage mode.
 	//
 	// example:
 	//
@@ -166,7 +182,7 @@ type CreateDBInstanceRequest struct {
 	DBInstanceDescription *string `json:"DBInstanceDescription,omitempty" xml:"DBInstanceDescription,omitempty"`
 	// The number of compute groups. Valid values: 2, 4, 8, 12, 16, 24, 32, 64, 96, and 128.
 	//
-	// > This parameter is required when you create a storage reservation mode instance.
+	// > This parameter is required when you create an instance in reserved storage mode.
 	//
 	// example:
 	//
@@ -174,13 +190,13 @@ type CreateDBInstanceRequest struct {
 	DBInstanceGroupCount *string `json:"DBInstanceGroupCount,omitempty" xml:"DBInstanceGroupCount,omitempty"`
 	// The resource type of the instance. Valid values:
 	//
-	// - **StorageElastic**: storage elastic mode.
+	// - **StorageElastic**: elastic storage mode.
 	//
 	// - **Serverless**: Serverless mode.
 	//
 	// - **ServerlessPro**: Serverless Pro mode.
 	//
-	// - **Classic**: storage reservation mode.
+	// - **Classic**: reserved storage mode.
 	//
 	// > This parameter is required.
 	//
@@ -198,27 +214,27 @@ type CreateDBInstanceRequest struct {
 	//
 	// >
 	//
-	// > - If you do not specify this parameter, the default value is single-zone deployment.
+	// > - If you do not specify this parameter, the default value single is used.
 	//
-	// > - Currently, only single-zone deployment is supported.
+	// > - Only single-zone deployment is supported.
 	//
 	// example:
 	//
 	// single
 	DeployMode *string `json:"DeployMode,omitempty" xml:"DeployMode,omitempty"`
-	// Indicates whether to enable Secure Sockets Layer (SSL) encryption. Valid values:
+	// Specifies whether to enable Secure Sockets Layer (SSL) encryption. Valid values:
 	//
-	// - **true**: Enable SSL encryption.
+	// - **true**: enables Secure Sockets Layer (SSL) encryption.
 	//
-	// - **false*	- (default): Do not enable SSL encryption.
+	// - **false**: disables Secure Sockets Layer (SSL) encryption. This is the default value.
 	//
 	// example:
 	//
 	// false
 	EnableSSL *bool `json:"EnableSSL,omitempty" xml:"EnableSSL,omitempty"`
-	// The encryption key ID.
+	// The ID of the encryption key.
 	//
-	// > If the **EncryptionType*	- parameter is set to **CloudDisk**, specify the encryption key ID in the same region. Otherwise, leave this parameter empty.
+	// > If **EncryptionType*	- is set to **CloudDisk**, you must use this parameter to specify the ID of the encryption key in the same region. Otherwise, leave this parameter empty.
 	//
 	// example:
 	//
@@ -226,9 +242,9 @@ type CreateDBInstanceRequest struct {
 	EncryptionKey *string `json:"EncryptionKey,omitempty" xml:"EncryptionKey,omitempty"`
 	// The encryption type. Valid values:
 	//
-	// - **NULL**: Encryption is not enabled. This is the default value.
+	// - **NULL**: disables encryption. This is the default value.
 	//
-	// - **CloudDisk**: Cloud disk encryption is enabled. Use the **EncryptionKey*	- parameter to specify the encryption key.
+	// - **CloudDisk**: enables cloud disk encryption and specifies the key by using the **EncryptionKey*	- parameter.
 	//
 	// > Cloud disk encryption cannot be disabled after it is enabled.
 	//
@@ -244,11 +260,11 @@ type CreateDBInstanceRequest struct {
 	//
 	// gpdb
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The database engine version. Valid values:
+	// The DPI engine version. Valid values:
 	//
-	// - **6.0**: version 6.0.
+	// - **6.0**: Version 6.0.
 	//
-	// - **7.0**: version 7.0.
+	// - **7.0**: Version 7.0.
 	//
 	// This parameter is required.
 	//
@@ -256,9 +272,9 @@ type CreateDBInstanceRequest struct {
 	//
 	// 6.0
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
-	// The idle release wait time. The instance transitions to an idle state after no service traffic is detected for the specified duration. Unit: seconds. Minimum value: 60. Default value: 600.
+	// The waiting duration before the instance is released due to idleness. After the instance has no service traffic for the specified duration, it enters the idle state. Unit: seconds. Minimum value: 60. Default value: 600.
 	//
-	// > This parameter is required only for Serverless instances in automatic scheduling mode.
+	// > This parameter is required only for instances in the Serverless auto-scheduling pattern.
 	//
 	// example:
 	//
@@ -266,17 +282,17 @@ type CreateDBInstanceRequest struct {
 	IdleTime *int32 `json:"IdleTime,omitempty" xml:"IdleTime,omitempty"`
 	// The network type of the instance. Set the value to **VPC**.
 	//
-	// > - Only VPC is supported on the public cloud.
+	// > - Only VPCs are supported in Alibaba Cloud public cloud.
 	//
-	// > - If you do not specify this parameter, the default value is VPC.
+	// > - If you do not specify this parameter, the default value VPC is used.
 	//
 	// example:
 	//
 	// VPC
 	InstanceNetworkType *string `json:"InstanceNetworkType,omitempty" xml:"InstanceNetworkType,omitempty"`
-	// The node specifications of compute nodes.
+	// The compute node specifications.
 	//
-	// Valid values for storage elastic mode (high-availability edition):
+	// Valid values for the High-availability Edition in the elastic storage pattern:
 	//
 	// - **2C16G**
 	//
@@ -284,7 +300,7 @@ type CreateDBInstanceRequest struct {
 	//
 	// - **16C128G**
 	//
-	// Valid values for storage elastic mode (basic edition):
+	// Valid values for the Basic Edition in the elastic storage pattern:
 	//
 	// - **2C8G**
 	//
@@ -294,49 +310,49 @@ type CreateDBInstanceRequest struct {
 	//
 	// - **16C64G**
 	//
-	// Valid values for Serverless mode:
+	// Valid values for the Serverless pattern:
 	//
 	// - **4C16G**
 	//
 	// - **8C32G**
 	//
-	// > This parameter is required when you create a storage elastic mode instance or a Serverless mode instance.
+	// > This parameter is required when you create an instance in the elastic storage pattern or Serverless pattern.
 	//
 	// example:
 	//
 	// 2C16G
 	InstanceSpec *string `json:"InstanceSpec,omitempty" xml:"InstanceSpec,omitempty"`
-	// Specify this parameter if you want to change the master node to a MasterAI node.
+	// If you want to change the master node to a MasterAI node, specify this parameter.
 	//
 	// > - This parameter and MasterCU cannot be specified at the same time.
 	//
-	// > - Only specific regions and zones support changing the master node to a MasterAI node.
+	// > - Changing the master node to a MasterAI node is supported only in specific regions and zones.
 	//
-	// > - Only basic edition instances of AnalyticDB for PostgreSQL 7.0 support MasterAI nodes.
+	// > - MasterAI nodes are supported only for Basic Edition instances of AnalyticDB for PostgreSQL V7.0.
 	//
-	// > - You can view all valid values of this parameter on the specification change page for the master node.
+	// > - You can query all possible values of this parameter on the buy page for changing the specifications of the master node.
 	//
 	// example:
 	//
 	// ADB.AIMedium.2
 	MasterAISpec *string `json:"MasterAISpec,omitempty" xml:"MasterAISpec,omitempty"`
-	// The master resources. Valid values:
+	// The resources for the master node. Valid values:
 	//
-	// - 2 CU
+	// - 2 CUs
 	//
-	// - 4 CU
+	// - 4 CUs
 	//
-	// - 8 CU
+	// - 8 CUs
 	//
-	// - 16 CU
+	// - 16 CUs
 	//
-	// - 32 CU
+	// - 32 CUs
 	//
-	// > Master resources above 8 CU incur additional fees.
+	// > Master resources of more than 8 CUs incur fees.
 	//
 	// example:
 	//
-	// 8 CU
+	// 8
 	MasterCU *int32 `json:"MasterCU,omitempty" xml:"MasterCU,omitempty"`
 	// **[Deprecated]*	- This parameter is deprecated. You do not need to specify this parameter.
 	//
@@ -351,15 +367,15 @@ type CreateDBInstanceRequest struct {
 	//
 	// - **Prepaid**: subscription.
 	//
-	// > - If you do not specify this parameter, the default value is pay-as-you-go.
+	// > - If you do not specify this parameter, the default value Postpaid is used.
 	//
-	// > - Discounts are available for subscription instances when you purchase them for one year or longer. Select a billing method based on your business requirements.
+	// > - In subscription mode, a discount is offered if you purchase resources for one year or longer. We recommend that you select a billing method based on your business requirements.
 	//
 	// example:
 	//
 	// Prepaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The unit of the subscription duration. Valid values:
+	// The unit of the subscription period. Valid values:
 	//
 	// - **Month**: month.
 	//
@@ -383,7 +399,7 @@ type CreateDBInstanceRequest struct {
 	//
 	// - **cost-effective**: Economy Edition.
 	//
-	// > If you do not specify this parameter, the default value is Standard Edition.
+	// > If you do not specify this parameter, the default value standard is used.
 	//
 	// example:
 	//
@@ -399,7 +415,7 @@ type CreateDBInstanceRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the enterprise resource group to which the instance belongs.
+	// The ID of the resource group to which the instance belongs.
 	//
 	// example:
 	//
@@ -413,7 +429,7 @@ type CreateDBInstanceRequest struct {
 	//
 	// 127.0.0.1
 	SecurityIPList *string `json:"SecurityIPList,omitempty" xml:"SecurityIPList,omitempty"`
-	// The performance level (PL) of the ESSD cloud disk. Valid values:
+	// The performance level (PL) of the ESSD standard SSD. Valid values:
 	//
 	// - **pl0**: PL0.
 	//
@@ -421,9 +437,9 @@ type CreateDBInstanceRequest struct {
 	//
 	// - **pl2**: PL2.
 	//
-	// > - This parameter takes effect only when the cloud disk storage type is ESSD cloud disk.
+	// > - This parameter takes effect only when the disk storage type is set to ESSD standard SSD.
 	//
-	// > - If you do not specify this parameter, the default value is PL1.
+	// > - If you do not specify this parameter, the default value PL1 is used.
 	//
 	// example:
 	//
@@ -431,21 +447,21 @@ type CreateDBInstanceRequest struct {
 	SegDiskPerformanceLevel *string `json:"SegDiskPerformanceLevel,omitempty" xml:"SegDiskPerformanceLevel,omitempty"`
 	// The number of compute nodes. Valid values:
 	//
-	// - Storage elastic mode (high-availability edition): 4 to 512. The value must be a multiple of 4.
+	// - For High-availability Edition in elastic storage mode: 4 to 512. The value must be a multiple of 4.
 	//
-	// - Storage elastic mode (basic edition): 2 to 512. The value must be a multiple of 2.
+	// - For Basic Edition in elastic storage mode: 2 to 512. The value must be a multiple of 2.
 	//
-	// - Serverless mode: 2 to 512. The value must be a multiple of 2.
+	// - For Serverless mode: 2 to 512. The value must be a multiple of 2.
 	//
-	// > This parameter is required when you create a storage elastic mode instance or a Serverless mode instance.
+	// > This parameter is required when you create an instance in elastic storage mode or Serverless mode.
 	//
 	// example:
 	//
 	// 4
 	SegNodeNum *string `json:"SegNodeNum,omitempty" xml:"SegNodeNum,omitempty"`
-	// The cloud disk storage type. Currently, only ESSD cloud disks are supported. Set the value to **cloud_essd**.
+	// The disk storage type. Only ESSD standard SSDs are supported. Set the value to **cloud_essd**.
 	//
-	// > This parameter is required when you create a storage elastic mode instance.
+	// > This parameter is required when you create an instance in the elastic storage pattern.
 	//
 	// example:
 	//
@@ -455,27 +471,27 @@ type CreateDBInstanceRequest struct {
 	//
 	// - **Manual**: manual scheduling. This is the default value.
 	//
-	// - **Auto**: automatic scheduling.
+	// - **Auto**: auto-scheduling.
 	//
-	// > - This parameter is required only for Serverless mode instances.
+	// > - This parameter is required only for instances in Serverless mode.
 	//
-	// > - The automatic scheduling mode for AnalyticDB for PostgreSQL Serverless is in invitational preview. To use this feature, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket?product=rds) to apply for access.
+	// > - The Serverless auto-scheduling mode of AnalyticDB for PostgreSQL is in invitational preview. To use this mode, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket?product=rds) to apply for the preview qualification.
 	//
 	// example:
 	//
 	// Auto
 	ServerlessMode *string `json:"ServerlessMode,omitempty" xml:"ServerlessMode,omitempty"`
-	// The compute resource threshold. Valid values: 16 to 1024. The step size is 8. Unit: ACU.
+	// The threshold for compute resources. Valid values: 16 to 1024. Step size: 8. Unit: ACU.
 	//
-	// > This parameter is required only for Serverless instances in automatic scheduling mode.
+	// > This parameter is required only for instances in Serverless auto-scheduling mode.
 	//
 	// example:
 	//
 	// 16
 	ServerlessResource *int32 `json:"ServerlessResource,omitempty" xml:"ServerlessResource,omitempty"`
-	// The ID of the source instance to clone.
+	// The ID of the source instance to be cloned.
 	//
-	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in the target region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in the target region, including the instance IDs.
 	//
 	// example:
 	//
@@ -487,13 +503,13 @@ type CreateDBInstanceRequest struct {
 	//
 	// > - This parameter is required only for multi-zone deployment.
 	//
-	// > - The vSwitch must be in the same zone as the value specified by StandbyZoneId.
+	// > - The zone of the vSwitch in the secondary zone must be the same as the value of StandbyZoneId.
 	//
 	// example:
 	//
 	// vsw-bp1cpq8mr64paltkb****
 	StandbyVSwitchId *string `json:"StandbyVSwitchId,omitempty" xml:"StandbyVSwitchId,omitempty"`
-	// The secondary zone ID.
+	// The ID of the secondary zone.
 	//
 	// >
 	//
@@ -509,7 +525,7 @@ type CreateDBInstanceRequest struct {
 	StandbyZoneId *string `json:"StandbyZoneId,omitempty" xml:"StandbyZoneId,omitempty"`
 	// The storage capacity. Unit: GB. Valid values: <props="china">50 to 8000<props="intl">50 to 6000.
 	//
-	// > This parameter is required when you create a storage elastic mode instance.
+	// > This parameter is required when you create an instance in elastic storage mode.
 	//
 	// example:
 	//
@@ -523,11 +539,11 @@ type CreateDBInstanceRequest struct {
 	StorageType *string `json:"StorageType,omitempty" xml:"StorageType,omitempty"`
 	// The Nth tag. Valid values of N: 1 to 20.
 	Tag []*CreateDBInstanceRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The subscription duration. Valid values:
+	// The subscription period. Valid values:
 	//
-	// - If **Period*	- is set to **Month**, valid values are 1 to 9.
+	// - Valid values when **Period*	- is set to **Month**: 1 to 9.
 	//
-	// - If **Period*	- is set to **Year**, valid values are 1 to 3.
+	// - Valid values when **Period*	- is set to **Year**: 1 to 3.
 	//
 	// > This parameter is required when you create a subscription instance.
 	//
@@ -539,7 +555,7 @@ type CreateDBInstanceRequest struct {
 	//
 	// > - **VPCId*	- is required.
 	//
-	// > - The VPC must be in the same region as the value specified by **RegionId**.
+	// > - The region of the **VPC*	- must be the same as the value of **RegionId**.
 	//
 	// example:
 	//
@@ -547,23 +563,23 @@ type CreateDBInstanceRequest struct {
 	VPCId *string `json:"VPCId,omitempty" xml:"VPCId,omitempty"`
 	// The vSwitch ID.
 	//
-	// > - **vSwitchId*	- is required.
+	// > - **VSwitchId*	- is required.
 	//
-	// > - The vSwitch must be in the same zone as the value specified by **ZoneId**.
+	// > - The zone of the **vSwitch*	- must be the same as the value of **ZoneId**.
 	//
 	// example:
 	//
 	// vsw-bp1cpq8mr64paltkb****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// Specifies whether to enable vector engine optimization. Valid values:
+	// Specifies whether to enable vector DPI engine optimization. Valid values:
 	//
-	// - **enabled**: Enable vector engine optimization.
+	// - **enabled**: enables vector DPI engine optimization.
 	//
-	// - **disabled*	- (default): Do not enable vector engine optimization.
+	// - **disabled**: disables vector DPI engine optimization. This is the default value.
 	//
-	// > - For mainstream analytics, data warehousing, and real-time data warehouse scenarios, **do not enable*	- vector engine optimization.
+	// > - Disable vector DPI engine optimization for mainstream analytics, data warehousing, and real-time data warehousing scenarios.
 	//
-	// > - For scenarios that use the vector analysis engine for AIGC and AISearch, **enable*	- vector engine optimization.
+	// > - Enable vector DPI engine optimization if you use the vector analytics DPI engine for AIGC and vector retrieve scenarios.
 	//
 	// example:
 	//
@@ -591,6 +607,10 @@ func (s CreateDBInstanceRequest) GoString() string {
 
 func (s *CreateDBInstanceRequest) GetAINodeSpecInfos() []*CreateDBInstanceRequestAINodeSpecInfos {
 	return s.AINodeSpecInfos
+}
+
+func (s *CreateDBInstanceRequest) GetAutoRenew() *string {
+	return s.AutoRenew
 }
 
 func (s *CreateDBInstanceRequest) GetBackupId() *string {
@@ -775,6 +795,11 @@ func (s *CreateDBInstanceRequest) GetZoneId() *string {
 
 func (s *CreateDBInstanceRequest) SetAINodeSpecInfos(v []*CreateDBInstanceRequestAINodeSpecInfos) *CreateDBInstanceRequest {
 	s.AINodeSpecInfos = v
+	return s
+}
+
+func (s *CreateDBInstanceRequest) SetAutoRenew(v string) *CreateDBInstanceRequest {
+	s.AutoRenew = &v
 	return s
 }
 
@@ -1071,25 +1096,25 @@ func (s *CreateDBInstanceRequestAINodeSpecInfos) Validate() error {
 }
 
 type CreateDBInstanceRequestTag struct {
-	// The tag key. The following limits apply:
+	// The tag key. Limits:
 	//
-	// - The tag key cannot be an empty string.
+	// - It cannot be an empty string.
 	//
-	// - The tag key can be up to 128 characters in length.
+	// - It can be up to 128 characters in length.
 	//
-	// - The tag key cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// - It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. The following limits apply:
+	// The tag value. Limits:
 	//
-	// - The tag value can be an empty string.
+	// - It can be an empty string.
 	//
-	// - The tag value can be up to 128 characters in length.
+	// - It can be up to 128 characters in length.
 	//
-	// - The tag value cannot start with `acs:`, and cannot contain `http://` or `https://`.
+	// - It cannot start with `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

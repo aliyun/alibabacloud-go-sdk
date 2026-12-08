@@ -16,7 +16,7 @@ type iDeleteApiKeyResponseBody interface {
 }
 
 type DeleteApiKeyResponseBody struct {
-	// API KEY ID。
+	// The API key ID.
 	//
 	// example:
 	//

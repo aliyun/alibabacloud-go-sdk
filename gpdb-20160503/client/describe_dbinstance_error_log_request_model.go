@@ -60,7 +60,7 @@ type DescribeDBInstanceErrorLogRequest struct {
 	//
 	// null
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The keyword used to search for error logs.
+	// The keyword in the error logs.
 	//
 	// example:
 	//
@@ -68,13 +68,13 @@ type DescribeDBInstanceErrorLogRequest struct {
 	Keywords *string `json:"Keywords,omitempty" xml:"Keywords,omitempty"`
 	// The log level. Valid values:
 	//
-	// - **ALL**: displays logs of all levels.
+	// - **ALL**: Displays logs of all levels.
 	//
-	// - **PANIC**: displays only panic-level logs.
+	// - **PANIC**: Displays only panic-level logs.
 	//
-	// - **FATAL**: displays only fatal-level logs.
+	// - **FATAL**: Displays only fatal-level logs.
 	//
-	// - **ERROR**: displays only error-level logs.
+	// - **ERROR**: Displays only error-level logs.
 	//
 	// example:
 	//

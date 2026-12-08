@@ -28,7 +28,7 @@ type CheckHadoopNetConnectionRequest struct {
 	//
 	// gp-xxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// 1. You must specify either DataSourceId or EmrInstanceId. Otherwise, an error is returned.
+	// 1. You must specify either DataSourceId or EmrInstanceId as input. Otherwise, an error is returned.
 	//
 	// 2. If both parameters are specified, EmrInstanceId takes precedence.
 	//

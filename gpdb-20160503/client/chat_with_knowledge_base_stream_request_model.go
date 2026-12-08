@@ -28,7 +28,7 @@ type iChatWithKnowledgeBaseStreamRequest interface {
 type ChatWithKnowledgeBaseStreamRequest struct {
 	// The instance ID.
 	//
-	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) API operation to view the instance IDs of all AnalyticDB for PostgreSQL instances in the specified region.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the IDs of all AnalyticDB for PostgreSQL instances in the specified region.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type ChatWithKnowledgeBaseStreamRequest struct {
 	//
 	// gp-xxxxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// Specifies whether to return the recall results. Default value: false.
+	// Specifies whether to return the retrieval results. Default value: false.
 	//
 	// example:
 	//
@@ -55,7 +55,7 @@ type ChatWithKnowledgeBaseStreamRequest struct {
 	//
 	// "Answer the question based on the following knowledge: {{ text_chunks }}"
 	PromptParams *string `json:"PromptParams,omitempty" xml:"PromptParams,omitempty"`
-	// The region ID of the instance.
+	// The ID of the region where the instance resides.
 	//
 	// This parameter is required.
 	//
@@ -151,7 +151,7 @@ func (s *ChatWithKnowledgeBaseStreamRequest) Validate() error {
 }
 
 type ChatWithKnowledgeBaseStreamRequestKnowledgeParams struct {
-	// The method used to merge multiple knowledge bases. Default value: RRF. Valid values:
+	// The method for merging multiple knowledge bases. Default value: RRF. Valid values:
 	//
 	// - RRF
 	//
@@ -163,23 +163,23 @@ type ChatWithKnowledgeBaseStreamRequestKnowledgeParams struct {
 	MergeMethod *string `json:"MergeMethod,omitempty" xml:"MergeMethod,omitempty"`
 	// The parameters for merging multiple knowledge bases.
 	MergeMethodArgs *ChatWithKnowledgeBaseStreamRequestKnowledgeParamsMergeMethodArgs `json:"MergeMethodArgs,omitempty" xml:"MergeMethodArgs,omitempty" type:"Struct"`
-	// The reranking factor. If this value is not empty, a reranking is performed on the vector retrieval results. Valid values: 1 < RerankFactor <= 5.
+	// The reranking factor. If this value is not empty, the vector retrieval results are reranked. Valid values: 1 < RerankFactor <= 5.
 	//
-	// > - When document chunks are sparse, the reranking efficiency is low.
+	// > - When document chunks are sparse, reranking is slow.
 	//
-	// > - We recommend that the number of reranked items (TopK × Factor, rounded up) does not exceed 50.
+	// > - The number of reranked items (TopK × Factor, rounded up) should not exceed 50.
 	//
 	// example:
 	//
 	// 5.0
 	RerankFactor *float64 `json:"RerankFactor,omitempty" xml:"RerankFactor,omitempty"`
-	// The reranking model parameters used to rerank the final merged results after multi-way merging.
+	// The reranking model parameters used to rerank the merged results from multiple retrieval paths.
 	RerankModel *ChatWithKnowledgeBaseStreamRequestKnowledgeParamsRerankModel `json:"RerankModel,omitempty" xml:"RerankModel,omitempty" type:"Struct"`
-	// The knowledge base.
+	// The source knowledge bases.
 	//
 	// This parameter is required.
 	SourceCollection []*ChatWithKnowledgeBaseStreamRequestKnowledgeParamsSourceCollection `json:"SourceCollection,omitempty" xml:"SourceCollection,omitempty" type:"Repeated"`
-	// The number of top results to return after the recall results of multiple vector collections are merged.
+	// The number of top results to return after the recall results from multiple vector collections are merged.
 	//
 	// example:
 	//
@@ -376,7 +376,7 @@ func (s *ChatWithKnowledgeBaseStreamRequestKnowledgeParamsMergeMethodArgsWeight)
 }
 
 type ChatWithKnowledgeBaseStreamRequestKnowledgeParamsRerankModel struct {
-	// This parameter can be set when RerankModel.Name is set to qwen3-rerank. It adds a description for the custom sorting task type, which guides the model to adopt different sorting strategies.
+	// This parameter can be configured when RerankModel.Name is set to qwen3-rerank. It specifies the description of a custom sorting task type to guide the model to adopt different sorting strategies.
 	//
 	// example:
 	//
@@ -421,7 +421,7 @@ func (s *ChatWithKnowledgeBaseStreamRequestKnowledgeParamsRerankModel) Validate(
 }
 
 type ChatWithKnowledgeBaseStreamRequestKnowledgeParamsSourceCollection struct {
-	// The name of the collection to be recalled.
+	// The name of the collection to be retrieved.
 	//
 	// This parameter is required.
 	//
@@ -431,7 +431,7 @@ type ChatWithKnowledgeBaseStreamRequestKnowledgeParamsSourceCollection struct {
 	Collection *string `json:"Collection,omitempty" xml:"Collection,omitempty"`
 	// The namespace.
 	//
-	// > You can call the [ListNamespaces](https://help.aliyun.com/document_detail/2401502.html) API operation to view the list.
+	// > You can call the [ListNamespaces](https://help.aliyun.com/document_detail/2401502.html) operation to query the list.
 	//
 	// example:
 	//
@@ -439,7 +439,7 @@ type ChatWithKnowledgeBaseStreamRequestKnowledgeParamsSourceCollection struct {
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
 	// The password for the namespace.
 	//
-	// > This value is specified when you call the CreateNamespace API operation.
+	// > This value is specified when you call the CreateNamespace operation.
 	//
 	// This parameter is required.
 	//
@@ -505,11 +505,11 @@ func (s *ChatWithKnowledgeBaseStreamRequestKnowledgeParamsSourceCollection) Vali
 }
 
 type ChatWithKnowledgeBaseStreamRequestKnowledgeParamsSourceCollectionQueryParams struct {
-	// The filter condition for the data to be updated, in the SQL WHERE format.
+	// The filter condition for the data, in the SQL WHERE clause format.
 	//
 	// example:
 	//
-	// method_id=\\"e41695f0-2851-40ac-b21d-dd337b60d71c\\"
+	// method_id=\"e41695f0-2851-40ac-b21d-dd337b60d71c\"
 	Filter *string `json:"Filter,omitempty" xml:"Filter,omitempty"`
 	// Specifies whether to enable knowledge graph enhancement. Default value: false.
 	//
@@ -519,21 +519,23 @@ type ChatWithKnowledgeBaseStreamRequestKnowledgeParamsSourceCollectionQueryParam
 	GraphEnhance *bool `json:"GraphEnhance,omitempty" xml:"GraphEnhance,omitempty"`
 	// The knowledge graph retrieval parameters.
 	GraphSearchArgs *ChatWithKnowledgeBaseStreamRequestKnowledgeParamsSourceCollectionQueryParamsGraphSearchArgs `json:"GraphSearchArgs,omitempty" xml:"GraphSearchArgs,omitempty" type:"Struct"`
-	// The dual-path recall algorithm. Default value: empty, which means the vector and full-text scores are directly compared and sorted. Valid values:
+	// The dual-path recall algorithm. Default value: empty, which means the vector and full-text scores are directly compared and sorted.
 	//
-	// - RRF: Reciprocal Rank Fusion. It uses a parameter k to control the fusion effect. For details, see HybridSearchArgs.
+	// Valid values:
 	//
-	// - Weight: Weighted sorting. It uses a parameter alpha to control the weight of vector and full-text scores before sorting. For details, see HybridSearchArgs.
+	// - RRF: reciprocal rank fusion. A parameter k is used to control the fusion effect. For more information, see the HybridSearchArgs configuration.
 	//
-	// - Cascaded: Full-text retrieval is performed first, followed by vector retrieval based on the full-text results.
+	// - Weight: weighted sorting. A parameter alpha is used to control the weight of vector and full-text scores before sorting. For more information, see the HybridSearchArgs configuration.
+	//
+	// - Cascaded: full-text retrieval is performed first, followed by vector retrieval based on the results.
 	//
 	// example:
 	//
 	// Cascaded
 	HybridSearch *string `json:"HybridSearch,omitempty" xml:"HybridSearch,omitempty"`
-	// The algorithm parameters for dual-path recall. Currently, RRF and Weight are supported:
+	// The algorithm parameters for dual-path retrieval. RRF and Weight are supported:
 	//
-	// - RRF: Specifies the constant k in the score calculation formula `1/(k+rank_i)`. The value must be a positive integer greater than 1. Format:
+	// - RRF: specifies the constant k in the score calculation formula `1/(k+rank_i)`. The value must be a positive integer greater than 1. Format:
 	//
 	// ```
 	//
@@ -549,7 +551,7 @@ type ChatWithKnowledgeBaseStreamRequestKnowledgeParamsSourceCollectionQueryParam
 	//
 	// ```
 	//
-	// - Weight: The calculation formula is `alpha 	- vector_score + (1-alpha) 	- text_score`. The parameter alpha represents the weight of vector and full-text retrieval scores, ranging from 0 to 1. A value of 0 indicates full-text only, and 1 indicates vector only. Format:
+	// - Weight: the calculation formula is `alpha 	- vector_score + (1-alpha) 	- text_score`. The parameter alpha represents the weight of vector and full-text retrieval scores, ranging from 0 to 1. A value of 0 indicates full-text only, and 1 indicates vector only. Format:
 	//
 	// ```
 	//
@@ -564,22 +566,26 @@ type ChatWithKnowledgeBaseStreamRequestKnowledgeParamsSourceCollectionQueryParam
 	// }
 	//
 	// ```
+	//
+	// example:
+	//
+	// {"RRF":{"k":60}}
 	HybridSearchArgs map[string]interface{} `json:"HybridSearchArgs,omitempty" xml:"HybridSearchArgs,omitempty"`
 	// The method used to build the vector index. Valid values:
 	//
 	// - l2: Euclidean distance.
 	//
-	// - ip: Inner product distance.
+	// - ip: dot product (inner product) distance.
 	//
-	// - cosine: Cosine similarity.
+	// - cosine: cosine similarity.
 	//
 	// example:
 	//
 	// cosine
 	Metrics *string `json:"Metrics,omitempty" xml:"Metrics,omitempty"`
-	// The recall window. If this value is not empty, the context of the retrieval results is added to the response. The format is an array of two elements: List<A, B>, where -10 <= A <= 0 and 0 <= B <= 10.
+	// The recall window. If this value is not empty, the context of the retrieval results is additionally returned. The format is an array of two elements: List<A, B>, where -10 <= A <= 0 and 0 <= B <= 10.
 	//
-	// > - We recommend that you use this parameter when documents are split into excessively small chunks and retrieval may lose context information.
+	// > - Use this parameter when document chunks are too small and retrieval may lose context information.
 	//
 	// > - Reranking takes precedence over windowing. That is, reranking is performed before windowing.
 	//
@@ -587,11 +593,11 @@ type ChatWithKnowledgeBaseStreamRequestKnowledgeParamsSourceCollectionQueryParam
 	//
 	// [-1,1]
 	RecallWindow []*int64 `json:"RecallWindow,omitempty" xml:"RecallWindow,omitempty" type:"Repeated"`
-	// The reranking factor. If this value is not empty, a reranking is performed on the vector retrieval results. Valid values: 1 < RerankFactor <= 5.
+	// The reranking factor. If this value is not empty, the vector retrieval results are reranked. Valid values: 1 < RerankFactor <= 5.
 	//
-	// > - When document chunks are sparse, the reranking efficiency is low.
+	// > - When document chunks are sparse, reranking is slow.
 	//
-	// > - We recommend that the number of reranked items (TopK × Factor, rounded up) does not exceed 50.
+	// > - The number of reranked items (TopK × Factor, rounded up) should not exceed 50.
 	//
 	// example:
 	//
@@ -735,7 +741,7 @@ func (s *ChatWithKnowledgeBaseStreamRequestKnowledgeParamsSourceCollectionQueryP
 }
 
 type ChatWithKnowledgeBaseStreamRequestKnowledgeParamsSourceCollectionQueryParamsGraphSearchArgs struct {
-	// The top number of entities and relationship edges to return. Default value: 60.
+	// The number of top entities and relationship edges to return. Default value: 60.
 	//
 	// example:
 	//
@@ -765,7 +771,7 @@ func (s *ChatWithKnowledgeBaseStreamRequestKnowledgeParamsSourceCollectionQueryP
 }
 
 type ChatWithKnowledgeBaseStreamRequestKnowledgeParamsSourceCollectionQueryParamsRerankModel struct {
-	// This parameter can be set when RerankModel.Name is set to qwen3-rerank. It adds a description for the custom sorting task type, which guides the model to adopt different sorting strategies.
+	// This parameter can be configured when RerankModel.Name is set to qwen3-rerank. It specifies the description of a custom sorting task type to guide the model to adopt different sorting strategies.
 	//
 	// example:
 	//
@@ -777,7 +783,7 @@ type ChatWithKnowledgeBaseStreamRequestKnowledgeParamsSourceCollectionQueryParam
 	//
 	// qwen3-rerank
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The metadata fields that participate in reranking. Separate multiple fields with commas (,). By default, only the document content (content) is used for reranking. The field names must be defined in the Metadata of the Collection.
+	// Specifies the metadata fields that participate in reranking. Separate multiple fields with commas (,). By default, only the document content (content) is used for reranking. The field names must be defined in the Metadata of the Collection.
 	//
 	// example:
 	//
@@ -1006,7 +1012,7 @@ type ChatWithKnowledgeBaseStreamRequestModelParamsMessages struct {
 	//
 	// example:
 	//
-	// You are a helpful assistant.
+	// "You are a helpful assistant."
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The message role. Valid values:
 	//
@@ -1090,7 +1096,7 @@ type ChatWithKnowledgeBaseStreamRequestModelParamsToolsFunction struct {
 	//
 	// example:
 	//
-	// Get weather.
+	// "Get the weather."
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The name of the function tool.
 	//
@@ -1098,7 +1104,7 @@ type ChatWithKnowledgeBaseStreamRequestModelParamsToolsFunction struct {
 	//
 	// get_weather
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The JSON Schema for the function parameters.
+	// The JSON Schema of the function parameters.
 	//
 	// example:
 	//

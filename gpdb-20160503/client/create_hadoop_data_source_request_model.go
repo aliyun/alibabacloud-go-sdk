@@ -46,7 +46,7 @@ type CreateHadoopDataSourceRequest struct {
 	//
 	// gp-xxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The service description.
+	// The description of the data source.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type CreateHadoopDataSourceRequest struct {
 	//
 	// </configuration>
 	HadoopCoreConf *string `json:"HadoopCoreConf,omitempty" xml:"HadoopCoreConf,omitempty"`
-	// The external service type. Valid values:
+	// The type of the external service. Valid values:
 	//
 	// - emr
 	//
@@ -148,7 +148,7 @@ type CreateHadoopDataSourceRequest struct {
 	//
 	// emr
 	HadoopCreateType *string `json:"HadoopCreateType,omitempty" xml:"HadoopCreateType,omitempty"`
-	// The addresses and hostnames of the source nodes in the Hadoop cluster in the /etc/hosts file.
+	// The IP addresses and hostnames of the source nodes in the Hadoop cluster in the /etc/hosts file.
 	//
 	// example:
 	//
@@ -190,11 +190,13 @@ type CreateHadoopDataSourceRequest struct {
 	//
 	// example:
 	//
-	// xxxxxx
-	MapReduceConf *string `json:"MapReduceConf,omitempty" xml:"MapReduceConf,omitempty"`
-	// The region ID.
+	// <?xml version="1.0" ?>
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available region IDs.
+	// <configuration>
+	//
+	// </configuration>
+	MapReduceConf *string `json:"MapReduceConf,omitempty" xml:"MapReduceConf,omitempty"`
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/86912.html) operation to query available region IDs.
 	//
 	// example:
 	//

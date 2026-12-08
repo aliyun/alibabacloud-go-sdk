@@ -174,13 +174,17 @@ type ListSupabaseDataBackupsResponseBodyItems struct {
 	//
 	// 2026-10-09T01:24:44Z
 	BackupEndTime *string `json:"BackupEndTime,omitempty" xml:"BackupEndTime,omitempty"`
-	// The local time representation of the backup end time. Format: yyyy-MM-ddTHH:mm:ssZ. The current return value is in Beijing time (UTC+8). The trailing Z is a fixed character in the compatibility format and does not indicate the zero time zone. To parse the time in a standard format, use BackupEndTime.
+	// The local time representation of the backup end time. Format: yyyy-MM-ddTHH:mm:ssZ. The returned value is in Beijing time (UTC+8). The trailing Z is a fixed character for format compatibility and does not indicate the UTC+0 time zone. To parse the time in a standard format, use BackupEndTime.
 	//
 	// example:
 	//
 	// 2026-10-09T09:24:44Z
 	BackupEndTimeLocal *string `json:"BackupEndTimeLocal,omitempty" xml:"BackupEndTimeLocal,omitempty"`
-	// The backup method. Valid values: Physical: physical backup; Snapshot: snapshot backup.
+	// The backup method. Valid values:
+	//
+	// - Physical: physical backup.
+	//
+	// - Snapshot: snapshot backup.
 	//
 	// example:
 	//
@@ -188,17 +192,17 @@ type ListSupabaseDataBackupsResponseBodyItems struct {
 	BackupMethod *string `json:"BackupMethod,omitempty" xml:"BackupMethod,omitempty"`
 	// The backup mode.
 	//
-	// Valid values for full backups:
+	// Valid values for automatic backups:
 	//
-	// - **Automated**: automatic backup performed by the system.
+	// - **Automated**: automatic system backup.
 	//
 	// - **Manual**: manual backup.
 	//
 	// Valid values for restorable points:
 	//
-	// - **Automated**: restorable point after a full backup.
+	// - **Automated**: restorable point after a automatic backup.
 	//
-	// - **Manual**: restorable point manually triggered by the user.
+	// - **Manual**: restorable point manually triggered by a user.
 	//
 	// - **Period**: restorable point triggered periodically based on the backup policy.
 	//
@@ -224,7 +228,7 @@ type ListSupabaseDataBackupsResponseBodyItems struct {
 	//
 	// 2026-10-09T01:23:02Z
 	BackupStartTime *string `json:"BackupStartTime,omitempty" xml:"BackupStartTime,omitempty"`
-	// The local time representation of the backup start time. Format: yyyy-MM-ddTHH:mm:ssZ. The current return value is in Beijing time (UTC+8). The trailing Z is a fixed character in the compatibility format and does not indicate the zero time zone. To parse the time in a standard format, use BackupStartTime.
+	// The local time representation of the backup start time. Format: yyyy-MM-ddTHH:mm:ssZ. The returned value is in Beijing time (UTC+8). The trailing Z is a fixed character for format compatibility and does not indicate the UTC+0 time zone. To parse the time in a standard format, use BackupStartTime.
 	//
 	// example:
 	//
@@ -246,7 +250,7 @@ type ListSupabaseDataBackupsResponseBodyItems struct {
 	//
 	// logic_backup
 	BaksetName *string `json:"BaksetName,omitempty" xml:"BaksetName,omitempty"`
-	// The consistency point in time. The value is a UNIX timestamp in seconds. For a full backup, this indicates the consistency point in time of the backup. For a restorable point, this indicates the point in time to which data can be restored.
+	// The consistency point in time. The value is a UNIX timestamp in seconds. For a full backup, this parameter indicates the consistency point in time of the backup. For a restorable point, this parameter indicates the restorable point in time.
 	//
 	// example:
 	//

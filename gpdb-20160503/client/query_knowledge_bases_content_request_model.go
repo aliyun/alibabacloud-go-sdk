@@ -81,13 +81,13 @@ type QueryKnowledgeBasesContentRequest struct {
 	//
 	// 2
 	RerankFactor *float64 `json:"RerankFactor,omitempty" xml:"RerankFactor,omitempty"`
-	// The parameters of the reranking model used to rerank the merged multi-channel results.
+	// The reranking model parameters used to rerank the merged multi-channel results.
 	RerankModel *QueryKnowledgeBasesContentRequestRerankModel `json:"RerankModel,omitempty" xml:"RerankModel,omitempty" type:"Struct"`
 	// The information about multiple collections to be retrieved.
 	//
 	// This parameter is required.
 	SourceCollection []*QueryKnowledgeBasesContentRequestSourceCollection `json:"SourceCollection,omitempty" xml:"SourceCollection,omitempty" type:"Repeated"`
-	// The number of top results to return after multi-channel recall results are merged.
+	// The number of top results to return after the multi-channel recall results are merged.
 	//
 	// example:
 	//
@@ -294,7 +294,7 @@ func (s *QueryKnowledgeBasesContentRequestMergeMethodArgsRrf) Validate() error {
 }
 
 type QueryKnowledgeBasesContentRequestMergeMethodArgsWeight struct {
-	// The array of weights for each SourceCollection.
+	// The weight array for each SourceCollection.
 	Weights []*float64 `json:"Weights,omitempty" xml:"Weights,omitempty" type:"Repeated"`
 }
 
@@ -320,7 +320,7 @@ func (s *QueryKnowledgeBasesContentRequestMergeMethodArgsWeight) Validate() erro
 }
 
 type QueryKnowledgeBasesContentRequestRerankModel struct {
-	// This parameter can be set when RerankModel.Name is set to qwen3-rerank. Adds a custom description for the sorting task type. You can use this parameter to guide the model to adopt different sorting strategies.
+	// This parameter can be set when RerankModel.Name is set to qwen3-rerank. Adds a custom sorting task type description. This parameter guides the model to adopt different sorting strategies.
 	//
 	// example:
 	//
@@ -367,7 +367,7 @@ func (s *QueryKnowledgeBasesContentRequestRerankModel) Validate() error {
 type QueryKnowledgeBasesContentRequestSourceCollection struct {
 	// The name of the document collection.
 	//
-	// > Created by the [CreateDocumentCollection](https://help.aliyun.com/document_detail/2618448.html) operation. You can call the [ListDocumentCollections](https://help.aliyun.com/document_detail/2618452.html) operation to view the created document collections.
+	// > The document collection is created by calling the [CreateDocumentCollection](https://help.aliyun.com/document_detail/2618448.html) operation. You can call the [ListDocumentCollections](https://help.aliyun.com/document_detail/2618452.html) operation to view the created document collections.
 	//
 	// This parameter is required.
 	//
@@ -377,7 +377,7 @@ type QueryKnowledgeBasesContentRequestSourceCollection struct {
 	Collection *string `json:"Collection,omitempty" xml:"Collection,omitempty"`
 	// The namespace.
 	//
-	// > You can call the [CreateNamespace](https://help.aliyun.com/document_detail/2401495.html) operation to create a namespace and the [ListNamespaces](https://help.aliyun.com/document_detail/2401502.html) operation to view the namespace list.
+	// > You can call the [CreateNamespace](https://help.aliyun.com/document_detail/2401495.html) operation to create a namespace and call the [ListNamespaces](https://help.aliyun.com/document_detail/2401502.html) operation to view the namespace list.
 	//
 	// example:
 	//
@@ -393,7 +393,7 @@ type QueryKnowledgeBasesContentRequestSourceCollection struct {
 	//
 	// ns_password
 	NamespacePassword *string `json:"NamespacePassword,omitempty" xml:"NamespacePassword,omitempty"`
-	// The filter condition for the data to be updated, in the SQL WHERE clause format.
+	// The filter condition for the data, in the SQL WHERE clause format.
 	QueryParams *QueryKnowledgeBasesContentRequestSourceCollectionQueryParams `json:"QueryParams,omitempty" xml:"QueryParams,omitempty" type:"Struct"`
 }
 
@@ -451,7 +451,7 @@ func (s *QueryKnowledgeBasesContentRequestSourceCollection) Validate() error {
 }
 
 type QueryKnowledgeBasesContentRequestSourceCollectionQueryParams struct {
-	// The filter condition for the data to be queried, in the SQL WHERE clause format. It is an expression that returns a Boolean value (true or false). The condition can be a simple comparison operator such as equal to (=), not equal to (<> or !=), greater than (>), less than (<), greater than or equal to (>=), or less than or equal to (<=). It can also be a more complex expression combined with logical operators (AND, OR, NOT), or a condition using keywords such as IN, BETWEEN, and LIKE.
+	// The filter condition for the data to be queried, in the SQL WHERE clause format. This is an expression that returns a Boolean value (true or false). The condition can be a simple comparison operator, such as equal to (=), not equal to (<> or !=), greater than (>), less than (<), greater than or equal to (>=), or less than or equal to (<=). It can also be a more complex expression that combines logical operators (AND, OR, NOT), or a condition that uses keywords such as IN, BETWEEN, and LIKE.
 	//
 	// >
 	//
@@ -459,7 +459,7 @@ type QueryKnowledgeBasesContentRequestSourceCollectionQueryParams struct {
 	//
 	// example:
 	//
-	// id = \\"llm-52tvykqt6u67iw73_j6ovptwjk7_file_6ce3da1f7e69495d9f491f2180c86973_11967297\\"
+	// id = \"llm-52tvykqt6u67iw73_j6ovptwjk7_file_6ce3da1f7e69495d9f491f2180c86973_11967297\"
 	Filter *string `json:"Filter,omitempty" xml:"Filter,omitempty"`
 	// Specifies whether to enable knowledge graph enhancement. Default value: false.
 	//
@@ -469,21 +469,23 @@ type QueryKnowledgeBasesContentRequestSourceCollectionQueryParams struct {
 	GraphEnhance *bool `json:"GraphEnhance,omitempty" xml:"GraphEnhance,omitempty"`
 	// The number of top entities and relationship edges to return. Default value: 60.
 	GraphSearchArgs *QueryKnowledgeBasesContentRequestSourceCollectionQueryParamsGraphSearchArgs `json:"GraphSearchArgs,omitempty" xml:"GraphSearchArgs,omitempty" type:"Struct"`
-	// The multi-channel recall algorithm. Default value: empty, which means directly comparing and sorting the scores of dense vectors and full text. Valid values:
+	// The multi-channel recall algorithm. Default value: empty, which means the scores of dense vectors and full-text retrieve are directly compared and reranked.
+	//
+	// Valid values:
 	//
 	// - RRF: Reciprocal Rank Fusion. A parameter k is used to control the fusion effect. For more information, see the HybridSearchArgs configuration.
 	//
-	// - Weight: Weighted sorting. Parameters are used to control the score weights of vectors and full text before sorting. For more information, see the HybridSearchArgs configuration.
+	// - Weight: Weighted reranking. Parameters are used to control the score weights of vectors and full-text retrieve before reranking. For more information, see the HybridSearchArgs configuration.
 	//
-	// - Cascaded: Full-text retrieve is performed first, followed by vector retrieve based on the full-text retrieve results.
+	// - Cascaded: full-text retrieve is performed first, followed by vector retrieve based on the full-text retrieve results.
 	//
 	// example:
 	//
 	// Cascaded
 	HybridSearch *string `json:"HybridSearch,omitempty" xml:"HybridSearch,omitempty"`
-	// The algorithm parameters for multi-channel recall. Currently, RRF and Weight are supported. You can use HybridPathsSetting to specify the recall of dense vectors (dense), sparse vectors (sparse), and full-text index (fulltext). If this value is empty, dense vectors (dense) and full-text index (fulltext) are recalled by default.
+	// The algorithm parameters for multi-channel recall. RRF and Weight are supported. You can use HybridPathsSetting to specify the recall of dense vectors, sparse vectors, and full-text retrieve. If this value is empty, dense vectors and full-text retrieve are recalled by default.
 	//
-	// - RRF: Specifies the constant k in the score calculation formula 1/(k+rank_i). The value must be a positive integer greater than 1. Format:
+	// - RRF: Specifies the constant k in the score calculation formula `1/(k+rank_i)`. The value must be a positive integer greater than 1. Format:
 	//
 	// ```
 	//
@@ -507,9 +509,9 @@ type QueryKnowledgeBasesContentRequestSourceCollectionQueryParams struct {
 	//
 	// - Weight:
 	//
-	//    - Dual-channel recall (HybridPathsSetting is not specified, only alpha is specified):
+	//    - Dual-channel recall (HybridPathsSetting is not specified, and only alpha is specified):
 	//
-	//       - Calculation formula: alpha 	- dense_score + (1-alpha) 	- fulltext_score. The alpha parameter represents the score weight of dense vectors and full-text index retrieve score. The value ranges from 0 to 1, where 0 indicates full-text index only and 1 indicates dense vectors only:
+	//       - Calculation formula: alpha 	- dense_score + (1-alpha) 	- fulltext_score. The alpha parameter represents the retrieve score weight of dense vectors and full-text retrieve. Valid values: 0 to 1. A value of 0 indicates full-text retrieve only, and a value of 1 indicates dense vectors only. Format:
 	//
 	// ```
 	//
@@ -527,7 +529,7 @@ type QueryKnowledgeBasesContentRequestSourceCollectionQueryParams struct {
 	//
 	//   - Triple-channel recall pattern:
 	//
-	//      - Calculation formula: normalized_dense 	- dense_score + normalized_sparse 	- sparse_score + normalized_fulltext 	- fulltext_score. Here, dense, sparse, and fulltext represent the weights of dense vectors, sparse vectors, and full-text index, respectively. The value must be greater than or equal to 0. The system automatically performs normalization on the weights to 0 to 1 (that is, normalized_x = x / (dense + sparse + fulltext)).
+	//      - Calculation formula: normalized_dense 	- dense_score + normalized_sparse 	- sparse_score + normalized_fulltext 	- fulltext_score. The dense, sparse, and fulltext parameters represent the weights of dense vectors, sparse vectors, and full-text retrieve, respectively. Valid values: greater than or equal to 0. The system automatically performs normalization of the weights to 0 to 1 (that is, normalized_x = x / (dense + sparse + fulltext)). Format:
 	//
 	// ```
 	//
@@ -552,6 +554,10 @@ type QueryKnowledgeBasesContentRequestSourceCollectionQueryParams struct {
 	// }
 	//
 	// ```
+	//
+	// example:
+	//
+	// {"RRF":{"k":60}}
 	HybridSearchArgs map[string]interface{} `json:"HybridSearchArgs,omitempty" xml:"HybridSearchArgs,omitempty"`
 	// The method used to build the vector index. Valid values:
 	//
@@ -585,7 +591,7 @@ type QueryKnowledgeBasesContentRequestSourceCollectionQueryParams struct {
 	//
 	// file_id,sort_num
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The recall window. If this value is not empty, the context of the retrieval results is additionally returned. The format is an array of two elements: List<A, B>, where -10 <= A <= 0 and 0 <= B <= 10.
+	// The recall window. If this value is not empty, the context of the retrieval results is additionally returned. The value must be an array of two elements in the List<A, B> format, where -10 <= A <= 0 and 0 <= B <= 10.
 	//
 	// > - We recommend that you use this parameter when document chunks are too small and retrieval may lose context information.
 	//
@@ -605,7 +611,7 @@ type QueryKnowledgeBasesContentRequestSourceCollectionQueryParams struct {
 	//
 	// 2.0
 	RerankFactor *float64 `json:"RerankFactor,omitempty" xml:"RerankFactor,omitempty"`
-	// The parameters of the reranking model.
+	// The reranking model parameters.
 	RerankModel *QueryKnowledgeBasesContentRequestSourceCollectionQueryParamsRerankModel `json:"RerankModel,omitempty" xml:"RerankModel,omitempty" type:"Struct"`
 	// The number of top results to return.
 	//
@@ -791,7 +797,7 @@ func (s *QueryKnowledgeBasesContentRequestSourceCollectionQueryParamsGraphSearch
 }
 
 type QueryKnowledgeBasesContentRequestSourceCollectionQueryParamsRerankModel struct {
-	// This parameter can be set when RerankModel.Name is set to qwen3-rerank. Adds a custom description for the sorting task type. You can use this parameter to guide the model to adopt different sorting strategies.
+	// This parameter can be set when RerankModel.Name is set to qwen3-rerank. Adds a custom sorting task type description. This parameter guides the model to adopt different sorting strategies.
 	//
 	// example:
 	//

@@ -38,7 +38,7 @@ type iEnableCollectionGraphRAGShrinkRequest interface {
 type EnableCollectionGraphRAGShrinkRequest struct {
   // The name of the document collection.
   // 
-  // > The document collection is created by calling the [CreateDocumentCollection](https://help.aliyun.com/document_detail/2618448.html) operation. You can call the [ListDocumentCollections](https://help.aliyun.com/document_detail/2618452.html) operation to view the created document collections.
+  // > A document collection is created by calling the [CreateDocumentCollection](https://help.aliyun.com/document_detail/2618448.html) operation. You can call the [ListDocumentCollections](https://help.aliyun.com/document_detail/2618452.html) operation to view the created document collections.
   // 
   // This parameter is required.
   // 
@@ -61,16 +61,12 @@ type EnableCollectionGraphRAGShrinkRequest struct {
   // > This parameter is required when knowledge graph construction is enabled.
   // 
   // This parameter is required.
-  // 
-  // example:
-  // 
-  // Location
   EntityTypesShrink *string `json:"EntityTypes,omitempty" xml:"EntityTypes,omitempty"`
   // The name of the large language model (LLM).
   // 
   // > Valid values:
   // 
-  // > - knowledge-extract-standard: Default value.
+  // > - knowledge-extract-standard: the default value.
   // 
   // > - knowledge-extract-mini
   // 
@@ -82,7 +78,7 @@ type EnableCollectionGraphRAGShrinkRequest struct {
   LLMModel *string `json:"LLMModel,omitempty" xml:"LLMModel,omitempty"`
   // The language used to construct the knowledge graph. Valid values:
   // 
-  // - Simplified Chinese: Simplified Chinese. Default value.
+  // - Simplified Chinese: simplified Chinese. Default value.
   // 
   // - English: English.
   // 
@@ -118,7 +114,7 @@ type EnableCollectionGraphRAGShrinkRequest struct {
   // 
   // mynamespace
   Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-  // The password for the namespace.
+  // The password corresponding to the namespace.
   // 
   // > This value is specified when you call the [CreateNamespace](https://help.aliyun.com/document_detail/2401495.html) operation.
   // 
@@ -144,10 +140,6 @@ type EnableCollectionGraphRAGShrinkRequest struct {
   // > This parameter is required when knowledge graph construction is enabled.
   // 
   // This parameter is required.
-  // 
-  // example:
-  // 
-  // Occurred
   RelationshipTypesShrink *string `json:"RelationshipTypes,omitempty" xml:"RelationshipTypes,omitempty"`
 }
 

@@ -24,11 +24,11 @@ type iDescribeDBInstanceDiagnosisSummaryResponseBody interface {
 }
 
 type DescribeDBInstanceDiagnosisSummaryResponseBody struct {
-	// The group ID.
+	// The list of node details for the instance.
 	Items []*DescribeDBInstanceDiagnosisSummaryResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The state information about the coordinator node.
+	// The statistics information about the status of coordinator nodes.
 	MasterStatusInfo *DescribeDBInstanceDiagnosisSummaryResponseBodyMasterStatusInfo `json:"MasterStatusInfo,omitempty" xml:"MasterStatusInfo,omitempty" type:"Struct"`
-	// The page number.
+	// The current page number.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type DescribeDBInstanceDiagnosisSummaryResponseBody struct {
 	//
 	// 070534EC-78D5-5519-83CC-E7B1A9213483
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The state information about compute nodes.
+	// The statistics information about the status of compute nodes.
 	SegmentStatusInfo *DescribeDBInstanceDiagnosisSummaryResponseBodySegmentStatusInfo `json:"SegmentStatusInfo,omitempty" xml:"SegmentStatusInfo,omitempty" type:"Struct"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type DescribeDBInstanceDiagnosisSummaryResponseBodyItems struct {
 	//
 	// 192.168.XX.XX
 	NodeAddress *string `json:"NodeAddress,omitempty" xml:"NodeAddress,omitempty"`
-	// The node group ID.
+	// The group ID.
 	//
 	// example:
 	//
@@ -172,25 +172,25 @@ type DescribeDBInstanceDiagnosisSummaryResponseBodyItems struct {
 	//
 	// 3000
 	NodePort *string `json:"NodePort,omitempty" xml:"NodePort,omitempty"`
-	// The initial role of the node. Valid values:
+	// The original role of the node. Valid values:
 	//
-	// 	- **primary**: primary node.
+	// - **primary**: The primary node.
 	//
-	// 	- **mirror**: secondary node.
+	// - **mirror**: The mirror node.
 	//
-	// If the value of this parameter is the same as that of **NodeRole**, no primary/secondary switchover occurs. If the value of this parameter is different from that of **NodeRole**, a primary/secondary switchover occurs.
+	// If the value of this parameter is the same as the value of the **NodeRole*	- parameter, no role reversal (primary/secondary switchover) has occurred. If the values are different, a role reversal has occurred.
 	//
 	// example:
 	//
 	// primary
 	NodePreferredRole *string `json:"NodePreferredRole,omitempty" xml:"NodePreferredRole,omitempty"`
-	// The data synchronization state of the node. Valid values:
+	// The data synchronization status of the node. Valid values:
 	//
-	// 	- **Synced**: The node data is synchronized.
+	// - **Synced**: The data is synchronized.
 	//
-	// 	- **Not Syncing**: The node data is not synchronized.
+	// - **Not Syncing**: The data is not synchronized.
 	//
-	// 	- **No sync required**: Data synchronization is not required. This value may be returned only for the coordinator node.
+	// - **No sync required**: No synchronization is required. This mode applies only to coordinator nodes.
 	//
 	// example:
 	//
@@ -198,31 +198,31 @@ type DescribeDBInstanceDiagnosisSummaryResponseBodyItems struct {
 	NodeReplicationMode *string `json:"NodeReplicationMode,omitempty" xml:"NodeReplicationMode,omitempty"`
 	// The current role of the node. Valid values:
 	//
-	// 	- **primary**: primary node.
+	// - **primary**: The primary node.
 	//
-	// 	- **mirror**: secondary node.
+	// - **mirror**: The mirror node.
 	//
 	// example:
 	//
 	// primary
 	NodeRole *string `json:"NodeRole,omitempty" xml:"NodeRole,omitempty"`
-	// The running state of the node. Valid values:
+	// The running status of the node. Valid values:
 	//
-	// 	- **UP**: The node is running.
+	// - **UP**: The node is running.
 	//
-	// 	- **DOWN**: The node is faulty.
+	// - **DOWN**: The node has failed.
 	//
 	// example:
 	//
 	// UP
 	NodeStatus *string `json:"NodeStatus,omitempty" xml:"NodeStatus,omitempty"`
-	// The type of the node. Valid values:
+	// The node type. Valid values:
 	//
-	// 	- **master**: primary coordinator node.
+	// - **master**: The coordinator node.
 	//
-	// 	- **slave**: standby coordinator node.
+	// - **slave**: The secondary coordinator node.
 	//
-	// 	- **segment**: compute node.
+	// - **segment**: The compute node.
 	//
 	// example:
 	//
@@ -342,19 +342,19 @@ func (s *DescribeDBInstanceDiagnosisSummaryResponseBodyItems) Validate() error {
 }
 
 type DescribeDBInstanceDiagnosisSummaryResponseBodyMasterStatusInfo struct {
-	// The number of abnormal nodes.
+	// The number of nodes in the abnormal state.
 	//
 	// example:
 	//
 	// 0
 	ExceptionNodeNum *int32 `json:"ExceptionNodeNum,omitempty" xml:"ExceptionNodeNum,omitempty"`
-	// The number of normal nodes.
+	// The number of nodes in the normal state.
 	//
 	// example:
 	//
 	// 2
 	NormalNodeNum *int32 `json:"NormalNodeNum,omitempty" xml:"NormalNodeNum,omitempty"`
-	// The number of nodes whose roles are reversed.
+	// The number of nodes whose roles have been switched due to a primary/secondary switchover.
 	//
 	// example:
 	//
@@ -366,7 +366,7 @@ type DescribeDBInstanceDiagnosisSummaryResponseBodyMasterStatusInfo struct {
 	//
 	// 0
 	NotSyncingNodeNum *int32 `json:"NotSyncingNodeNum,omitempty" xml:"NotSyncingNodeNum,omitempty"`
-	// The number of nodes whose roles are normal.
+	// The number of nodes with normal roles.
 	//
 	// example:
 	//
@@ -447,19 +447,19 @@ func (s *DescribeDBInstanceDiagnosisSummaryResponseBodyMasterStatusInfo) Validat
 }
 
 type DescribeDBInstanceDiagnosisSummaryResponseBodySegmentStatusInfo struct {
-	// The number of abnormal nodes.
+	// The number of nodes in the abnormal state.
 	//
 	// example:
 	//
 	// 0
 	ExceptionNodeNum *int32 `json:"ExceptionNodeNum,omitempty" xml:"ExceptionNodeNum,omitempty"`
-	// The number of normal nodes.
+	// The number of nodes in the normal state.
 	//
 	// example:
 	//
 	// 4
 	NormalNodeNum *int32 `json:"NormalNodeNum,omitempty" xml:"NormalNodeNum,omitempty"`
-	// The number of nodes whose roles are reversed.
+	// The number of nodes whose roles have been switched due to a primary/secondary switchover.
 	//
 	// example:
 	//
@@ -471,7 +471,7 @@ type DescribeDBInstanceDiagnosisSummaryResponseBodySegmentStatusInfo struct {
 	//
 	// 4
 	NotSyncingNodeNum *int32 `json:"NotSyncingNodeNum,omitempty" xml:"NotSyncingNodeNum,omitempty"`
-	// The number of nodes whose roles are normal.
+	// The number of nodes with normal roles.
 	//
 	// example:
 	//

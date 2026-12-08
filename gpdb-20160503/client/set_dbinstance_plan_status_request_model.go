@@ -20,9 +20,9 @@ type iSetDBInstancePlanStatusRequest interface {
 }
 
 type SetDBInstancePlanStatusRequest struct {
-	// The ID of the instance.
+	// The instance ID.
 	//
-	// >  You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -31,9 +31,9 @@ type SetDBInstancePlanStatusRequest struct {
 	// gp-bp12ga6v69h86****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the plan.
+	// The plan ID.
 	//
-	// >  You can call the [DescribeDBInstancePlans](https://help.aliyun.com/document_detail/449398.html) operation to query the details of plans, including plan IDs.
+	// > You can call the [DescribeDBInstancePlans](https://help.aliyun.com/document_detail/449398.html) operation to query the details of plans, including the plan ID.
 	//
 	// This parameter is required.
 	//
@@ -41,11 +41,11 @@ type SetDBInstancePlanStatusRequest struct {
 	//
 	// 1234
 	PlanId *string `json:"PlanId,omitempty" xml:"PlanId,omitempty"`
-	// Specifies whether to enable or disable the plan. Valid values:
+	// The status of the plan. Valid values:
 	//
-	// 	- **disable**: disables the plan.
+	// - **disable**: Disables the plan.
 	//
-	// 	- **enable**: enables the plan.
+	// - **enable**: Enables the plan.
 	//
 	// This parameter is required.
 	//

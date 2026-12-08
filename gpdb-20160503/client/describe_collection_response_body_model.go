@@ -50,7 +50,7 @@ type DescribeCollectionResponseBody struct {
 	//
 	// 1024
 	Dimension *int32 `json:"Dimension,omitempty" xml:"Dimension,omitempty"`
-	// The full-text index fields. Separate multiple fields with commas (,).
+	// The fields used for full-text retrieval. Multiple fields are separated by commas (,).
 	//
 	// example:
 	//
@@ -64,7 +64,11 @@ type DescribeCollectionResponseBody struct {
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The metadata of the vector data, which is a JSON string in MAP format. The key represents the field name, and the value represents the data type.
 	//
-	// 	Warning: The id, vector, and to_tsvector fields are reserved and cannot be used.</warning>
+	// 	Warning: The id, vector, and to_tsvector fields are reserved and cannot be used.
+	//
+	// example:
+	//
+	// {"title":"text","content":"text"}
 	Metadata map[string]*string `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
 	// The distance metrics.
 	//
@@ -78,7 +82,7 @@ type DescribeCollectionResponseBody struct {
 	//
 	// mynamespace
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The tokenizer used for full-text index.
+	// The tokenizer used for full-text retrieval.
 	//
 	// example:
 	//
@@ -104,15 +108,15 @@ type DescribeCollectionResponseBody struct {
 	SparseVectorMetrics *string `json:"SparseVectorMetrics,omitempty" xml:"SparseVectorMetrics,omitempty"`
 	// The execution status of the API operation. Valid values:
 	//
-	// - **success**: The execution is successful.
+	// - **success**: The execution succeeded.
 	//
-	// - **fail**: The execution fails.
+	// - **fail**: The execution failed.
 	//
 	// example:
 	//
 	// success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Specifies whether sparse vectors are supported.
+	// Indicates whether sparse vectors are supported.
 	//
 	// example:
 	//

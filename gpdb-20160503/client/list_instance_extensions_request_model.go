@@ -26,7 +26,7 @@ type iListInstanceExtensionsRequest interface {
 type ListInstanceExtensionsRequest struct {
 	// The instance ID.
 	//
-	// >  You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.
 	//
 	// This parameter is required.
 	//
@@ -42,17 +42,17 @@ type ListInstanceExtensionsRequest struct {
 	Extension *string `json:"Extension,omitempty" xml:"Extension,omitempty"`
 	// The installation status of the extension. Valid values:
 	//
-	// 	- installed
+	// - installed: Installed.
 	//
-	// 	- installing
+	// - installing: Installing.
 	//
-	// 	- uninstalled
+	// - uninstalled: Uninstalled.
 	//
 	// example:
 	//
 	// installed
 	InstallStatus *string `json:"InstallStatus,omitempty" xml:"InstallStatus,omitempty"`
-	// The page number. Pages start from page 1. Default value: 1.
+	// The page number.
 	//
 	// example:
 	//
@@ -60,11 +60,11 @@ type ListInstanceExtensionsRequest struct {
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- **30**
+	// - **30**
 	//
-	// 	- **50**
+	// - **50**
 	//
-	// 	- **100**
+	// - **100**
 	//
 	// Default value: **30**.
 	//

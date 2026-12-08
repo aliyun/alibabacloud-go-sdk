@@ -14,7 +14,7 @@ type iDeletePrivateRAGServiceResponseBody interface {
 }
 
 type DeletePrivateRAGServiceResponseBody struct {
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//

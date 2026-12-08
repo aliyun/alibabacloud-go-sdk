@@ -32,13 +32,13 @@ type HandleActiveSQLRecordResponseBody struct {
 	//
 	// ABB39CC3-4488-4857-905D-2E4A051D0521
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The processing result of the active query.
+	// The processing results of the active queries.
 	Results []*HandleActiveSQLRecordResponseBodyResults `json:"Results,omitempty" xml:"Results,omitempty" type:"Repeated"`
-	// Indicates whether the request was successful. Valid values:
+	// The execution status of the API operation. Valid values:
 	//
-	// 	- **false**
+	// - **false**: The execution failed.
 	//
-	// 	- **true**
+	// - **true**: The execution succeeded.
 	//
 	// example:
 	//
@@ -104,17 +104,17 @@ func (s *HandleActiveSQLRecordResponseBody) Validate() error {
 }
 
 type HandleActiveSQLRecordResponseBodyResults struct {
-	// The process ID, which is a unique identifier of the query.
+	// The process ID, which is the unique identifier of the active query SQL statement.
 	//
 	// example:
 	//
 	// 3003925
 	Pid *string `json:"Pid,omitempty" xml:"Pid,omitempty"`
-	// Indicates whether the processing was successful. Valid values:
+	// The status of the processing result. Valid values:
 	//
-	// 	- **false**
+	// - **false**: The processing failed.
 	//
-	// 	- **true**
+	// - **true**: The processing succeeded.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iModifyDBInstanceNetworkTypeRequest interface {
 type ModifyDBInstanceNetworkTypeRequest struct {
 	// The instance ID.
 	//
-	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.
 	//
 	// This parameter is required.
 	//
@@ -32,11 +32,11 @@ type ModifyDBInstanceNetworkTypeRequest struct {
 	//
 	// gp-bp12ga6v69h86****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The new network type of the instance. Valid values:
+	// The network type. Valid values:
 	//
-	// 	- VPC
+	// - VPC: VPC.
 	//
-	// 	- Classic
+	// - Classic: classic network.
 	//
 	// This parameter is required.
 	//
@@ -44,19 +44,19 @@ type ModifyDBInstanceNetworkTypeRequest struct {
 	//
 	// VPC
 	InstanceNetworkType *string `json:"InstanceNetworkType,omitempty" xml:"InstanceNetworkType,omitempty"`
-	// The internal IP address of the instance.
+	// The internal IP address.
 	//
 	// example:
 	//
 	// 10.10.XX.XX
 	PrivateIpAddress *string `json:"PrivateIpAddress,omitempty" xml:"PrivateIpAddress,omitempty"`
-	// The virtual private cloud (VPC) ID of the instance.
+	// The VPC ID.
 	//
 	// example:
 	//
 	// vpc-bp19ame5m1r3oejns****
 	VPCId *string `json:"VPCId,omitempty" xml:"VPCId,omitempty"`
-	// The vSwitch ID of the instance. This parameter must be specified when VPCId is specified.
+	// The vSwitch ID. This parameter is required if you specify a VPC ID.
 	//
 	// example:
 	//

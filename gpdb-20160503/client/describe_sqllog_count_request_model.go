@@ -40,7 +40,7 @@ type iDescribeSQLLogCountRequest interface {
 type DescribeSQLLogCountRequest struct {
 	// The instance ID.
 	//
-	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.
+	// > You can call the [DescribeDBInstances](https://help.aliyun.com/document_detail/86911.html) operation to query the details of all AnalyticDB for PostgreSQL instances in a specified region, including instance IDs.
 	//
 	// This parameter is required.
 	//
@@ -54,9 +54,9 @@ type DescribeSQLLogCountRequest struct {
 	//
 	// testdb
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
-	// The end time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
+	// The end time of the query. The format is <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC time).
 	//
-	// > The end time must be later than the start time. The time span between the start time and the end time cannot exceed seven days.
+	// > The end time must be later than the start time, and the time interval between the start time and the end time cannot exceed seven days.
 	//
 	// This parameter is required.
 	//
@@ -64,31 +64,31 @@ type DescribeSQLLogCountRequest struct {
 	//
 	// 2020-12-14T11:22Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The execution duration. Unit: seconds.
+	// The execution duration, in seconds.
 	//
 	// example:
 	//
 	// 100
 	ExecuteCost *string `json:"ExecuteCost,omitempty" xml:"ExecuteCost,omitempty"`
-	// The execution state. Valid values:
+	// The execution status. Valid values:
 	//
-	// - 1: success
+	// - 1: Success.
 	//
-	// - 0: failure
+	// - 0: Failure.
 	//
-	// - 0,1 or 1,0: all
+	// - 0,1 or 1,0: All.
 	//
 	// example:
 	//
 	// 1
 	ExecuteState *string `json:"ExecuteState,omitempty" xml:"ExecuteState,omitempty"`
-	// The maximum execution duration of slow SQL queries. The value must be greater than or equal to 0. Unit: seconds.
+	// The maximum execution duration of slow SQL queries. The value must be greater than or equal to 0, in seconds.
 	//
 	// example:
 	//
 	// 1000
 	MaxExecuteCost *string `json:"MaxExecuteCost,omitempty" xml:"MaxExecuteCost,omitempty"`
-	// The minimum execution duration of slow SQL queries. The value must be greater than or equal to 0. Unit: seconds.
+	// The minimum execution duration of slow SQL queries. The value must be greater than or equal to 0, in seconds.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type DescribeSQLLogCountRequest struct {
 	OperationClass *string `json:"OperationClass,omitempty" xml:"OperationClass,omitempty"`
 	// The type of the executed SQL statement.
 	//
-	// >- If the **OperationClass*	- parameter is specified, the value of **OperationType*	- must belong to the corresponding language type. For example, if **OperationClass*	- is set to **DQL**, the value of **OperationType*	- must be a DQL-type SQL statement, such as **SELECT**.
+	// >- If the **OperationClass*	- parameter is specified, the value of **OperationType*	- must belong to the corresponding language type. For example, if the value of **OperationClass*	- is **DQL**, the value of **OperationType*	- must be a **DQL*	- SQL statement, such as **SELECT**.
 	//
 	// >- If the **OperationClass*	- parameter is not specified, the value of **OperationType*	- can be any type of SQL statement.
 	//
@@ -134,7 +134,7 @@ type DescribeSQLLogCountRequest struct {
 	//
 	// 10.**.**.13
 	SourceIP *string `json:"SourceIP,omitempty" xml:"SourceIP,omitempty"`
-	// The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
+	// The start time of the query. The format is <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z (UTC time).
 	//
 	// This parameter is required.
 	//

@@ -24,63 +24,63 @@ type iDescribeBackupPolicyResponseBody interface {
 }
 
 type DescribeBackupPolicyResponseBody struct {
-	// The number of days for which data backup files are retained.
+	// The retention period of data backups in days.
 	//
 	// example:
 	//
 	// 7
 	BackupRetentionPeriod *int32 `json:"BackupRetentionPeriod,omitempty" xml:"BackupRetentionPeriod,omitempty"`
-	// Indicates whether automatic point-in-time backup is enabled. Valid values:
+	// Indicates whether automatic recovery points are enabled. Valid values:
 	//
-	// 	- **true**: Automatic point-in-time backup is enabled.
+	// - **true**: Enabled.
 	//
-	// 	- **false**: Automatic point-in-time backup is disabled.
+	// - **false**: Disabled.
 	//
 	// example:
 	//
 	// true
 	EnableRecoveryPoint *bool `json:"EnableRecoveryPoint,omitempty" xml:"EnableRecoveryPoint,omitempty"`
-	// The cycle based on which backups are performed. If more than one day of the week is specified, the days of the week are separated by commas (,). Valid values:
+	// The backup cycle. Separate multiple values with commas (,). Valid values:
 	//
-	// 	- **Monday**
+	// - **Monday**: Monday.
 	//
-	// 	- **Tuesday**
+	// - **Tuesday**: Tuesday.
 	//
-	// 	- **Wednesday**
+	// - **Wednesday**: Wednesday.
 	//
-	// 	- **Thursday**
+	// - **Thursday**: Thursday.
 	//
-	// 	- **Friday**
+	// - **Friday**: Friday.
 	//
-	// 	- **Saturday**
+	// - **Saturday**: Saturday.
 	//
-	// 	- **Sunday**
+	// - **Sunday**: Sunday.
 	//
 	// example:
 	//
 	// Wednesday,Friday
 	PreferredBackupPeriod *string `json:"PreferredBackupPeriod,omitempty" xml:"PreferredBackupPeriod,omitempty"`
-	// The backup time. The time is in the HH:mmZ-HH:mmZ format. The time is displayed in UTC.
+	// The backup time. Format: HH:mmZ-HH:mmZ (UTC).
 	//
 	// example:
 	//
 	// 12:00Z-13:00Z
 	PreferredBackupTime *string `json:"PreferredBackupTime,omitempty" xml:"PreferredBackupTime,omitempty"`
-	// The frequency of the point-in-time backup. Valid values:
+	// The recovery point frequency. Valid values:
 	//
-	// 	- **1**: per hour
+	// - **1**: Every hour.
 	//
-	// 	- **2**: per 2 hours
+	// - **2**: Every two hours.
 	//
-	// 	- **4**: per 4 hours
+	// - **4**: Every four hours.
 	//
-	// 	- **8**: per 8 hours
+	// - **8**: Every eight hours.
 	//
 	// example:
 	//
 	// 1
 	RecoveryPointPeriod *string `json:"RecoveryPointPeriod,omitempty" xml:"RecoveryPointPeriod,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

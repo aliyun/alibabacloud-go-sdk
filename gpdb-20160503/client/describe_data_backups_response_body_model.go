@@ -24,7 +24,7 @@ type iDescribeDataBackupsResponseBody interface {
 }
 
 type DescribeDataBackupsResponseBody struct {
-	// The instance ID.
+	// The list of backup sets.
 	Items []*DescribeDataBackupsResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -32,25 +32,25 @@ type DescribeDataBackupsResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of backup sets on the current page.
 	//
 	// example:
 	//
 	// 1
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 3E387971-33A5-5019-AD7F-DC**********
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total backup set size. Unit: Byte.
+	// The total size of the backup sets. Unit: bytes.
 	//
 	// example:
 	//
 	// 1111111111
 	TotalBackupSize *int64 `json:"TotalBackupSize,omitempty" xml:"TotalBackupSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -134,25 +134,23 @@ func (s *DescribeDataBackupsResponseBody) Validate() error {
 }
 
 type DescribeDataBackupsResponseBodyItems struct {
-	// The UTC time when the backup ended. The time is in the yyyy-MM-ddTHH:mmZ format. The time is displayed in UTC.
+	// The end time of the backup. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
 	//
 	// example:
 	//
 	// 2021-12-22T12:01:43Z
 	BackupEndTime *string `json:"BackupEndTime,omitempty" xml:"BackupEndTime,omitempty"`
-	// The local time when the backup ended. The time is in the yyyy-MM-dd HH:mm:ss format. The time is your local time.
+	// The end time of the backup in local time.
 	//
 	// example:
 	//
 	// 2021-12-22 20:00:25
 	BackupEndTimeLocal *string `json:"BackupEndTimeLocal,omitempty" xml:"BackupEndTimeLocal,omitempty"`
-	// The method that is used to generate the backup set. Valid values:
+	// The backup method. Valid values:
 	//
-	// 	- **Logical**: logical backup
+	// 	- **Physical**: physical backup.
 	//
-	// 	- **Physical**: physical backup
-	//
-	// 	- **Snapshot**: snapshot backup
+	// 	- **Snapshot**: snapshot backup.
 	//
 	// example:
 	//
@@ -160,19 +158,19 @@ type DescribeDataBackupsResponseBodyItems struct {
 	BackupMethod *string `json:"BackupMethod,omitempty" xml:"BackupMethod,omitempty"`
 	// The backup mode.
 	//
-	// Valid values for full backup:
+	// Valid values for full backups:
 	//
-	// 	- Automated: automatic backup
+	// - **Automated**: automatic backup performed by the system.
 	//
-	// 	- Manual: manual backup
+	// - **Manual**: manual backup.
 	//
-	// Valid values for point-in-time backup:
+	// Valid values for restorable points:
 	//
-	// 	- Automated: point-in-time backup after full backup
+	// - **Automated**: restorable point generated after a full backup.
 	//
-	// 	- Manual: manual point-in-time backup
+	// - **Manual**: restorable point manually triggered by the user.
 	//
-	// 	- Period: point-in-time backup that is triggered by a backup policy
+	// - **Period**: restorable point periodically triggered by the backup policy.
 	//
 	// example:
 	//
@@ -190,13 +188,13 @@ type DescribeDataBackupsResponseBodyItems struct {
 	//
 	// 2167808
 	BackupSize *int64 `json:"BackupSize,omitempty" xml:"BackupSize,omitempty"`
-	// The UTC time when the backup started. The time is in the yyyy-MM-ddTHH:mmZ format. The time is displayed in UTC.
+	// The start time of the backup. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
 	//
 	// example:
 	//
 	// 2021-12-22T12:00:25Z
 	BackupStartTime *string `json:"BackupStartTime,omitempty" xml:"BackupStartTime,omitempty"`
-	// The local time when the backup started. The time is in the yyyy-MM-dd HH:mm:ss format. The time is your local time.
+	// The start time of the backup in local time.
 	//
 	// example:
 	//
@@ -204,39 +202,39 @@ type DescribeDataBackupsResponseBodyItems struct {
 	BackupStartTimeLocal *string `json:"BackupStartTimeLocal,omitempty" xml:"BackupStartTimeLocal,omitempty"`
 	// The status of the backup set. Valid values:
 	//
-	// 	- Success
+	// - **Success**: successful.
 	//
-	// 	- Failure
+	// - **Failure**: failed.
 	//
 	// example:
 	//
 	// Success
 	BackupStatus *string `json:"BackupStatus,omitempty" xml:"BackupStatus,omitempty"`
-	// The name of a point-in-time backup set or the full backup set.
+	// The name of the restorable point or the full backup set.
 	//
 	// example:
 	//
 	// adbpgbackup_555*****_20211222200019
 	BaksetName *string `json:"BaksetName,omitempty" xml:"BaksetName,omitempty"`
-	// 	- For full backup, this parameter indicates the point in time at which the data in the data backup file is consistent.
+	// - Full backup: the timestamp of the consistency point in time.
 	//
-	// 	- For point-in-time backup, this parameter indicates that the returned point in time is a timestamp.
+	// - Restorable point: the timestamp of the restorable point in time.
 	//
 	// example:
 	//
 	// 1576506856
 	ConsistentTime *int64 `json:"ConsistentTime,omitempty" xml:"ConsistentTime,omitempty"`
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//
 	// gp-bp**************-master
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The type of the backup. Valid values:
+	// The backup type. Valid values:
 	//
-	// 	- DATA: full backup
+	// - **DATA**: full backup.
 	//
-	// 	- RESTOREPOI: point-in-time backup
+	// - **RESTOREPOI**: restorable point.
 	//
 	// example:
 	//

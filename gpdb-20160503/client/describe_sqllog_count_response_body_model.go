@@ -123,7 +123,7 @@ type DescribeSQLLogCountResponseBodyItems struct {
 	//
 	// gp-xxxxxxxx
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The set of returned values.
+	// The collection of return values.
 	Series []*DescribeSQLLogCountResponseBodyItemsSeries `json:"Series,omitempty" xml:"Series,omitempty" type:"Repeated"`
 }
 
@@ -167,7 +167,7 @@ func (s *DescribeSQLLogCountResponseBodyItems) Validate() error {
 }
 
 type DescribeSQLLogCountResponseBodyItemsSeries struct {
-	// The returned values.
+	// The return values.
 	Values []*DescribeSQLLogCountResponseBodyItemsSeriesValues `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -202,7 +202,7 @@ func (s *DescribeSQLLogCountResponseBodyItemsSeries) Validate() error {
 }
 
 type DescribeSQLLogCountResponseBodyItemsSeriesValues struct {
-	// None.
+	// The list of audit log statistical points. Each element contains the generation time and count of audit logs.
 	Point []*string `json:"Point,omitempty" xml:"Point,omitempty" type:"Repeated"`
 }
 
