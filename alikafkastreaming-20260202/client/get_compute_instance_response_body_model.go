@@ -26,7 +26,7 @@ type GetComputeInstanceResponseBody struct {
 	//
 	// 200
 	Code *int64 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned data.
+	// The response data.
 	Data *GetComputeInstanceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -160,6 +160,15 @@ type GetComputeInstanceResponseBodyData struct {
 	//
 	// rg-aek53bg4tl6fgma
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// The ID of the security group configured during the deployment of the stream compute instance.
+	//
+	// if can be null:
+	// true
+	//
+	// example:
+	//
+	// sg-bp1a2b3c4d5e6f7g8h9i
+	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
 	// The service status of the instance.
 	//
 	// example:
@@ -236,6 +245,10 @@ func (s *GetComputeInstanceResponseBodyData) GetResourceGroupId() *string {
 	return s.ResourceGroupId
 }
 
+func (s *GetComputeInstanceResponseBodyData) GetSecurityGroupId() *string {
+	return s.SecurityGroupId
+}
+
 func (s *GetComputeInstanceResponseBodyData) GetServiceStatus() *string {
 	return s.ServiceStatus
 }
@@ -303,6 +316,11 @@ func (s *GetComputeInstanceResponseBodyData) SetRegionId(v string) *GetComputeIn
 
 func (s *GetComputeInstanceResponseBodyData) SetResourceGroupId(v string) *GetComputeInstanceResponseBodyData {
 	s.ResourceGroupId = &v
+	return s
+}
+
+func (s *GetComputeInstanceResponseBodyData) SetSecurityGroupId(v string) *GetComputeInstanceResponseBodyData {
+	s.SecurityGroupId = &v
 	return s
 }
 

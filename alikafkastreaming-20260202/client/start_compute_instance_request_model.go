@@ -15,6 +15,8 @@ type iStartComputeInstanceRequest interface {
 	GetInstanceName() *string
 	SetRegionId(v string) *StartComputeInstanceRequest
 	GetRegionId() *string
+	SetSecurityGroup(v string) *StartComputeInstanceRequest
+	GetSecurityGroup() *string
 	SetVSwitchIds(v []*string) *StartComputeInstanceRequest
 	GetVSwitchIds() []*string
 	SetVpcId(v string) *StartComputeInstanceRequest
@@ -22,7 +24,7 @@ type iStartComputeInstanceRequest interface {
 }
 
 type StartComputeInstanceRequest struct {
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -44,6 +46,12 @@ type StartComputeInstanceRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the existing security group for the stream compute instance. The security group must belong to the selected VPC. If this parameter is not specified, the system creates a default security group for the instance.
+	//
+	// example:
+	//
+	// sg-bp1a2b3c4d5e6f7g8h9i
+	SecurityGroup *string `json:"SecurityGroup,omitempty" xml:"SecurityGroup,omitempty"`
 	// The list of vSwitch IDs.
 	//
 	// This parameter is required.
@@ -78,6 +86,10 @@ func (s *StartComputeInstanceRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *StartComputeInstanceRequest) GetSecurityGroup() *string {
+	return s.SecurityGroup
+}
+
 func (s *StartComputeInstanceRequest) GetVSwitchIds() []*string {
 	return s.VSwitchIds
 }
@@ -98,6 +110,11 @@ func (s *StartComputeInstanceRequest) SetInstanceName(v string) *StartComputeIns
 
 func (s *StartComputeInstanceRequest) SetRegionId(v string) *StartComputeInstanceRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *StartComputeInstanceRequest) SetSecurityGroup(v string) *StartComputeInstanceRequest {
+	s.SecurityGroup = &v
 	return s
 }
 

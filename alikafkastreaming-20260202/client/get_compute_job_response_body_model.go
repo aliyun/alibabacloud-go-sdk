@@ -148,7 +148,7 @@ type GetComputeJobResponseBodyData struct {
 	//
 	// example:
 	//
-	// SQL validation or compilation failed: Column \\"xxx\\" not found
+	// SQL validation or compilation failed: Column \"xxx\" not found
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
 	// The expiration time.
 	//

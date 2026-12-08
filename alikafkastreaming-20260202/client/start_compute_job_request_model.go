@@ -44,7 +44,7 @@ type StartComputeJobRequest struct {
 	//
 	// example:
 	//
-	// CREATE TEMPORARY TABLE src (id BIGINT) WITH (\\"connector\\" = \\"datagen\\"); CREATE TEMPORARY TABLE sink (id BIGINT) WITH (\\"connector\\" = \\"print\\"); INSERT INTO sink SELECT id FROM src;
+	// CREATE TEMPORARY TABLE src (id BIGINT) WITH (\"connector\" = \"datagen\"); CREATE TEMPORARY TABLE sink (id BIGINT) WITH (\"connector\" = \"print\"); INSERT INTO sink SELECT id FROM src;
 	DraftSql *string `json:"DraftSql,omitempty" xml:"DraftSql,omitempty"`
 	// **The compute instance ID.**
 	//

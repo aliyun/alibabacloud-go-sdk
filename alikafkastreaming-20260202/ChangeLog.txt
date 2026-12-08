@@ -1,3 +1,9 @@
+2026-12-08 Version: v2.0.3
+- Update API GetComputeInstance: add response parameters Body.Data.SecurityGroupId.
+- Update API StartComputeInstance: add request parameters SecurityGroup.
+- Update API StopComputeJob: add request parameters StopStrategy.
+
+
 2026-11-24 Version: v2.0.2
 - Generated golang 2026-02-02 for AlikafkaStreaming.
 

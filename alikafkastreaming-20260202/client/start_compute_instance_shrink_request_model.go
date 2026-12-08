@@ -15,6 +15,8 @@ type iStartComputeInstanceShrinkRequest interface {
 	GetInstanceName() *string
 	SetRegionId(v string) *StartComputeInstanceShrinkRequest
 	GetRegionId() *string
+	SetSecurityGroup(v string) *StartComputeInstanceShrinkRequest
+	GetSecurityGroup() *string
 	SetVSwitchIdsShrink(v string) *StartComputeInstanceShrinkRequest
 	GetVSwitchIdsShrink() *string
 	SetVpcId(v string) *StartComputeInstanceShrinkRequest
@@ -22,7 +24,7 @@ type iStartComputeInstanceShrinkRequest interface {
 }
 
 type StartComputeInstanceShrinkRequest struct {
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -44,6 +46,12 @@ type StartComputeInstanceShrinkRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the existing security group for the stream compute instance. The security group must belong to the selected VPC. If this parameter is not specified, the system creates a default security group for the instance.
+	//
+	// example:
+	//
+	// sg-bp1a2b3c4d5e6f7g8h9i
+	SecurityGroup *string `json:"SecurityGroup,omitempty" xml:"SecurityGroup,omitempty"`
 	// The list of vSwitch IDs.
 	//
 	// This parameter is required.
@@ -78,6 +86,10 @@ func (s *StartComputeInstanceShrinkRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *StartComputeInstanceShrinkRequest) GetSecurityGroup() *string {
+	return s.SecurityGroup
+}
+
 func (s *StartComputeInstanceShrinkRequest) GetVSwitchIdsShrink() *string {
 	return s.VSwitchIdsShrink
 }
@@ -98,6 +110,11 @@ func (s *StartComputeInstanceShrinkRequest) SetInstanceName(v string) *StartComp
 
 func (s *StartComputeInstanceShrinkRequest) SetRegionId(v string) *StartComputeInstanceShrinkRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *StartComputeInstanceShrinkRequest) SetSecurityGroup(v string) *StartComputeInstanceShrinkRequest {
+	s.SecurityGroup = &v
 	return s
 }
 

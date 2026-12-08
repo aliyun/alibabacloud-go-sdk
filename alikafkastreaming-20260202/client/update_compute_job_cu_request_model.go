@@ -22,7 +22,7 @@ type iUpdateComputeJobCuRequest interface {
 }
 
 type UpdateComputeJobCuRequest struct {
-	// **The CU limit for the job.**
+	// **The CU limit of the job.**
 	//
 	// This parameter is required.
 	//
@@ -30,9 +30,9 @@ type UpdateComputeJobCuRequest struct {
 	//
 	// 2.0
 	CuLimit *float64 `json:"CuLimit,omitempty" xml:"CuLimit,omitempty"`
-	// **The reserved CUs for the job.**
+	// **The reserved CUs of the job.**
 	//
-	// > The number of reserved CUs must not exceed the CU limit.
+	// > The reserved CUs must not exceed the CU limit.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type UpdateComputeJobCuRequest struct {
 	//
 	// 2.0
 	CuReserved *float64 `json:"CuReserved,omitempty" xml:"CuReserved,omitempty"`
-	// **The compute instance ID.**
+	// **The computing instance ID.**
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type UpdateComputeJobCuRequest struct {
 	//
 	// alikafka_streaming-cn-a1b2c3d4
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// **The name of the compute job.**
+	// **The name of the computing job.**
 	//
 	// This parameter is required.
 	//
