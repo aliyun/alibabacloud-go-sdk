@@ -28,23 +28,23 @@ type iListDataAgentThemeRequest interface {
 }
 
 type ListDataAgentThemeRequest struct {
-	// The common scenario of the theme. Valid values: report, infographic, and others.
+	// The common scenarios, such as report or infographic.
 	//
 	// example:
 	//
 	// report
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// **[Not currently supported]*	- The maximum number of entries per page. Maximum value: 100.
+	// **[Not supported]*	- The page size. Maximum value: 100.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// **[Not currently supported]*	- The pagination token for the next query. Valid values:
+	// **[Not supported]*	- The pagination token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no next query exists.
+	// - If **NextToken*	- is empty, no subsequent query is available.
 	//
-	// - If **NextToken*	- has a return value, the value is the token for the next query.
+	// - If **NextToken*	- returns a value, the value is the token used to start the next query.
 	//
 	// example:
 	//
@@ -56,35 +56,25 @@ type ListDataAgentThemeRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The source of the theme. Valid values:
-	//
-	// - system
-	//
-	// - custom
-	//
-	// - derived
+	// The source. Valid values: system, custom, and derived.
 	//
 	// example:
 	//
 	// custom
 	ThemeFrom *string `json:"ThemeFrom,omitempty" xml:"ThemeFrom,omitempty"`
-	// The theme stage. Valid values:
-	//
-	// - design: The theme contains only design.md.
-	//
-	// - template: The theme is complete and renderable.
+	// The theme stage. Valid values: design (design.md only) and template (complete and renderable).
 	//
 	// example:
 	//
 	// template
 	ThemeType *string `json:"ThemeType,omitempty" xml:"ThemeType,omitempty"`
-	// The workspace context. If this parameter is left empty or set to personal, the personal workspace is used. To query themes in a collaborative workspace, specify the workspace ID.
+	// The workspace context. If this parameter is left empty or set to personal, the personal workspace is queried. To query a specific collaborative workspace, specify its ID.
 	//
 	// example:
 	//

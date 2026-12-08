@@ -36,53 +36,55 @@ type iListAgenticSqlExecutionHistoriesRequest interface {
 }
 
 type ListAgenticSqlExecutionHistoriesRequest struct {
-	// The ID of the actor. User IDs start with usr_, and agent IDs start with agt_. If not specified, a user queries their own history and the history of their agents, while an agent queries only its own history. If specified, exact matching is applied, and the value must be the ID of the current user or an agent owned by the current user.
+	// The ID of the actor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own execution history and the execution history of their agents, while an agent queries only its own execution history. If you specify this parameter, exact match is applied, and the value must be the ID of the current user or an agent owned by the current user.
 	//
 	// example:
 	//
 	// usr_10001
 	ActorId *string `json:"ActorId,omitempty" xml:"ActorId,omitempty"`
-	// The name of the actor for exact matching.
+	// The name of the actor for exact match.
 	//
 	// example:
 	//
 	// demo-user
 	ActorName *string `json:"ActorName,omitempty" xml:"ActorName,omitempty"`
-	// The type of the actor for exact matching. Valid values: HUMAN, AGENT.
+	// The type of the actor for exact match. Valid values: HUMAN and AGENT.
 	//
 	// example:
 	//
 	// HUMAN
 	ActorType *string `json:"ActorType,omitempty" xml:"ActorType,omitempty"`
-	// The catalog UUID for exact matching. You can obtain this value by calling ListAgenticCatalog or SearchAgenticCatalog.
+	// The catalog UUID for exact match. You can obtain it by calling ListAgenticCatalog or SearchAgenticCatalog.
 	//
 	// example:
 	//
 	// mc-HZ-OfjcNc2z***
 	CatalogUuid *string `json:"CatalogUuid,omitempty" xml:"CatalogUuid,omitempty"`
-	// The database UUID for exact matching. You can obtain this value by calling ListAgenticDatabase or SearchAgenticDatabase.
+	// The database UUID for exact match. You can obtain it by calling ListAgenticDatabase or SearchAgenticDatabase.
 	//
 	// example:
 	//
 	// md-HZ-fp9K7r***
 	DatabaseUuid *string `json:"DatabaseUuid,omitempty" xml:"DatabaseUuid,omitempty"`
-	// The end time of the query, in the yyyy-MM-dd HH:mm:ss format. If not specified, the default is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.
+	// The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default end time is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.
 	//
 	// example:
 	//
 	// 2026-06-01 00:00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The page number, starting from 1. Default value: 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	Page *int32 `json:"Page,omitempty" xml:"Page,omitempty"`
-	// The execution scenario for exact matching. If not specified, both scenarios are queried. Valid values:
+	// The execution scenario for exact match. Valid values:
 	//
 	// - AGENT_QUERY: The agent directly executes the SQL statement.
 	//
-	// - WORKFLOW_QUERY: The SQL statement is executed asynchronously through a workflow.
+	// - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
+	//
+	// If you do not specify this parameter, both scenarios are queried.
 	//
 	// example:
 	//
@@ -100,13 +102,13 @@ type ListAgenticSqlExecutionHistoriesRequest struct {
 	//
 	// SELECT
 	SqlKeyword *string `json:"SqlKeyword,omitempty" xml:"SqlKeyword,omitempty"`
-	// The SQL type for exact matching.
+	// The SQL type for exact match.
 	//
 	// example:
 	//
 	// SELECT
 	SqlType *string `json:"SqlType,omitempty" xml:"SqlType,omitempty"`
-	// The start time of the query, in the yyyy-MM-dd HH:mm:ss format. If not specified, the default is the last 7 days. If the time is earlier than 730 days ago or the format cannot be parsed, the query starts from 730 days ago.
+	// The start time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default time range is the last 7 days. If the specified time is earlier than 730 days ago or the format cannot be parsed, the query starts from 730 days ago.
 	//
 	// example:
 	//

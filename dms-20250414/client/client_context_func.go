@@ -2564,7 +2564,7 @@ func (client *Client) DescribeDataAgentSkillDownloadWithContext(ctx context.Cont
 
 // Summary:
 //
-// Invokes the DescribeDataAgentTheme operation to query the details of a specific DataAgent theme, including the theme name, stage, source, common scenarios, description, and creation and modification time.
+// Invokes the DescribeDataAgentTheme operation to query the details of a single DataAgent theme, including the theme name, stage, source, common scenarios, description, and creation and modification times.
 //
 // @param request - DescribeDataAgentThemeRequest
 //
@@ -4551,7 +4551,7 @@ func (client *Client) ListAgenticDatabaseWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
+// Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.
 //
 // @param request - ListAgenticGlobalSqlExecutionHistoriesRequest
 //
@@ -4707,7 +4707,7 @@ func (client *Client) ListAgenticSecurityPoliciesWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
+// Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
 //
 // @param request - ListAgenticSqlExecutionHistoriesRequest
 //
@@ -5635,7 +5635,7 @@ func (client *Client) ListDataAgentSkillMetaWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Calls the ListDataAgentTheme operation to query the DataAgent theme list by paging. You can filter results by theme stage, source, and common scenario.
+// Invokes the ListDataAgentTheme operation to perform a paging query for DataAgent themes. You can filter the themes by theme stage, source, and common scenarios.
 //
 // @param request - ListDataAgentThemeRequest
 //

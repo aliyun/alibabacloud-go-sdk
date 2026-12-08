@@ -36,19 +36,19 @@ type iListDataAgentThemeResponseBody interface {
 type ListDataAgentThemeResponseBody struct {
 	// The response struct.
 	Data []*ListDataAgentThemeResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The error code returned if the request failed.
+	// The error code returned when an exception occurs.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the request failed.
+	// The error message returned when the call fails.
 	//
 	// example:
 	//
 	// UnknownError
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
@@ -66,25 +66,25 @@ type ListDataAgentThemeResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID, which is used to locate logs and troubleshoot issues.
+	// The request ID. You can use this ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 67E910F2-4B62-5B0C-ACA3-7547695C****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: The request was successful.
+	// - **true**: The request is successful.
 	//
 	// - **false**: The request failed.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -219,7 +219,7 @@ func (s *ListDataAgentThemeResponseBody) Validate() error {
 }
 
 type ListDataAgentThemeResponseBodyData struct {
-	// The common scenario of the theme. Valid values: report, infographic, and others.
+	// The common scenarios, such as report or infographic.
 	//
 	// example:
 	//
@@ -243,19 +243,15 @@ type ListDataAgentThemeResponseBodyData struct {
 	//
 	// 2025-06-20T10:15:30Z
 	ModifiedAt *string `json:"ModifiedAt,omitempty" xml:"ModifiedAt,omitempty"`
-	// The traceability reference that points to the UUID of the source theme.
+	// The tracing information, which points to the UUID of the source theme.
 	//
 	// example:
 	//
 	// 6d1e3f9a-****-****-****-2b8c4e6f0a1d
 	ReferTo *string `json:"ReferTo,omitempty" xml:"ReferTo,omitempty"`
-	// The source of the theme. Valid values:
-	//
-	// - system
-	//
-	// - custom
-	//
-	// - derived
+	// The list of custom agents associated with the theme.
+	RelatedCustomAgentIds []*string `json:"RelatedCustomAgentIds,omitempty" xml:"RelatedCustomAgentIds,omitempty" type:"Repeated"`
+	// The source. Valid values: system, custom, and derived.
 	//
 	// example:
 	//
@@ -267,17 +263,13 @@ type ListDataAgentThemeResponseBodyData struct {
 	//
 	// 0f8b2c1d-****-****-****-9a3e5f7b1c2d
 	ThemeId *string `json:"ThemeId,omitempty" xml:"ThemeId,omitempty"`
-	// The display name of the theme.
+	// The display name.
 	//
 	// example:
 	//
 	// weekly report
 	ThemeName *string `json:"ThemeName,omitempty" xml:"ThemeName,omitempty"`
-	// The theme stage. Valid values:
-	//
-	// - design: The theme contains only design.md.
-	//
-	// - template: The theme is complete and renderable.
+	// The theme stage. Valid values: design (design.md only) and template (complete and renderable).
 	//
 	// example:
 	//
@@ -311,6 +303,10 @@ func (s *ListDataAgentThemeResponseBodyData) GetModifiedAt() *string {
 
 func (s *ListDataAgentThemeResponseBodyData) GetReferTo() *string {
 	return s.ReferTo
+}
+
+func (s *ListDataAgentThemeResponseBodyData) GetRelatedCustomAgentIds() []*string {
+	return s.RelatedCustomAgentIds
 }
 
 func (s *ListDataAgentThemeResponseBodyData) GetThemeFrom() *string {
@@ -351,6 +347,11 @@ func (s *ListDataAgentThemeResponseBodyData) SetModifiedAt(v string) *ListDataAg
 
 func (s *ListDataAgentThemeResponseBodyData) SetReferTo(v string) *ListDataAgentThemeResponseBodyData {
 	s.ReferTo = &v
+	return s
+}
+
+func (s *ListDataAgentThemeResponseBodyData) SetRelatedCustomAgentIds(v []*string) *ListDataAgentThemeResponseBodyData {
+	s.RelatedCustomAgentIds = v
 	return s
 }
 

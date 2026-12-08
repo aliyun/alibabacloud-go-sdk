@@ -26,7 +26,7 @@ type iListAgenticGlobalSqlExecutionHistoriesResponseBody interface {
 type ListAgenticGlobalSqlExecutionHistoriesResponseBody struct {
 	// The list of SQL execution history.
 	Data []*ListAgenticGlobalSqlExecutionHistoriesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The error code. This parameter is empty when the request is successful.
+	// The error code. This field is empty when the request is successful.
 	//
 	// example:
 	//
@@ -44,7 +44,11 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBody struct {
 	//
 	// 34E01EDD-6A16-4CF0-9541-C644D1BE01AA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values: true and false.
+	// Indicates whether the request is successful. Valid values:
+	//
+	// - true: The request is successful.
+	//
+	// - false: The request fails.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 	// The total number of entries that meet the conditions.
 	//
@@ -130,19 +134,23 @@ func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBody) Validate() error {
 }
 
 type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
-	// The ID of the executor. User IDs start with usr_, and agent IDs start with agt_.
+	// The ID of the actor. User IDs start with usr_, and agent IDs start with agt_.
 	//
 	// example:
 	//
 	// usr_10001
 	ActorId *string `json:"ActorId,omitempty" xml:"ActorId,omitempty"`
-	// The name of the executor.
+	// The name of the actor.
 	//
 	// example:
 	//
 	// demo-user
 	ActorName *string `json:"ActorName,omitempty" xml:"ActorName,omitempty"`
-	// The type of the executor. Valid values: HUMAN (user) and AGENT (agent).
+	// The type of the actor. Valid values:
+	//
+	// - HUMAN: User.
+	//
+	// - AGENT: Agent.
 	//
 	// example:
 	//
@@ -154,19 +162,31 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// 0
 	AffectedRows *int64 `json:"AffectedRows,omitempty" xml:"AffectedRows,omitempty"`
-	// The ID of the user to which the agent belongs. The ID starts with usr_.
+	// The ID of the user to whom the agent belongs, starting with usr_.
 	//
 	// example:
 	//
 	// usr_10001
 	AgentOwnerId *string `json:"AgentOwnerId,omitempty" xml:"AgentOwnerId,omitempty"`
-	// The Catalog UUID to which the current execution belongs.
+	// The API ID of the data service.
+	//
+	// example:
+	//
+	// api-hzkp1dtxxxxxx
+	ApiId *string `json:"ApiId,omitempty" xml:"ApiId,omitempty"`
+	// The name of the data service API.
+	//
+	// example:
+	//
+	// user_test_api
+	ApiName *string `json:"ApiName,omitempty" xml:"ApiName,omitempty"`
+	// The catalog UUID to which this execution belongs.
 	//
 	// example:
 	//
 	// mc-HZ-OfjcNc2z***
 	CatalogUuid *string `json:"CatalogUuid,omitempty" xml:"CatalogUuid,omitempty"`
-	// The IP address of the client that initiates the execution, excluding the port. This parameter is empty in workflow scenarios or when not recorded.
+	// The IP address of the client that initiated the execution, excluding the port. This field is empty in workflow scenarios or when the IP address is not recorded.
 	//
 	// example:
 	//
@@ -184,25 +204,31 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// demo_db
 	DatabaseSearchName *string `json:"DatabaseSearchName,omitempty" xml:"DatabaseSearchName,omitempty"`
-	// The Database UUID to which the current execution belongs.
+	// The database UUID to which this execution belongs.
 	//
 	// example:
 	//
 	// md-HZ-fp9K7r***
 	DatabaseUuid *string `json:"DatabaseUuid,omitempty" xml:"DatabaseUuid,omitempty"`
-	// The error message when the execution fails.
+	// The error message returned when the execution fails.
 	//
 	// example:
 	//
 	// syntax error
 	Error *string `json:"Error,omitempty" xml:"Error,omitempty"`
-	// The actually executed SQL statement.
+	// The actual SQL statement executed.
 	//
 	// example:
 	//
 	// SELECT 1
 	ExecutedSql *string `json:"ExecutedSql,omitempty" xml:"ExecutedSql,omitempty"`
-	// The execution status. Valid values: SUCCESS, FAILED, and BLOCKED (intercepted or not actually executed).
+	// The execution status. Valid values:
+	//
+	// - SUCCESS: The execution is successful.
+	//
+	// - FAILED: The execution fails.
+	//
+	// - BLOCKED: The execution is intercepted or not actually executed.
 	//
 	// example:
 	//
@@ -214,7 +240,7 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// SELECT 1
 	OriginalSql *string `json:"OriginalSql,omitempty" xml:"OriginalSql,omitempty"`
-	// The query ID of the current execution.
+	// The query ID of this execution.
 	//
 	// example:
 	//
@@ -226,7 +252,11 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// 1
 	ReturnedRows *int64 `json:"ReturnedRows,omitempty" xml:"ReturnedRows,omitempty"`
-	// The execution scenario. Valid values: AGENT_QUERY (the agent directly executes the SQL statement) and WORKFLOW_QUERY (the SQL statement is asynchronously executed through a workflow).
+	// The execution scenario. Valid values:
+	//
+	// - AGENT_QUERY: The agent directly executes the SQL statement.
+	//
+	// - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
 	//
 	// example:
 	//
@@ -244,7 +274,7 @@ type ListAgenticGlobalSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// 2026-01-01 00:00:00
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The workflow ID. This parameter may be empty in non-workflow scenarios.
+	// The workflow ID. This field may be empty in non-workflow scenarios.
 	//
 	// example:
 	//
@@ -278,6 +308,14 @@ func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) GetAffectedRows
 
 func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) GetAgentOwnerId() *string {
 	return s.AgentOwnerId
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) GetApiId() *string {
+	return s.ApiId
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) GetApiName() *string {
+	return s.ApiName
 }
 
 func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) GetCatalogUuid() *string {
@@ -362,6 +400,16 @@ func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) SetAffectedRows
 
 func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) SetAgentOwnerId(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData {
 	s.AgentOwnerId = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) SetApiId(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData {
+	s.ApiId = &v
+	return s
+}
+
+func (s *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData) SetApiName(v string) *ListAgenticGlobalSqlExecutionHistoriesResponseBodyData {
+	s.ApiName = &v
 	return s
 }
 

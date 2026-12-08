@@ -24,7 +24,7 @@ type iDescribeDataAgentThemeResponseBody interface {
 type DescribeDataAgentThemeResponseBody struct {
 	// The response struct.
 	Data *DescribeDataAgentThemeResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The error code returned when the request fails.
+	// The error code returned when an exception occurs.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type DescribeDataAgentThemeResponseBody struct {
 	//
 	// 67E910F2-4B62-5B0C-ACA3-7547695C****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Specifies whether the request is successful. Valid values:
 	//
 	// - **true**: The request is successful.
 	//
@@ -113,7 +113,7 @@ func (s *DescribeDataAgentThemeResponseBody) Validate() error {
 }
 
 type DescribeDataAgentThemeResponseBodyData struct {
-	// The common scenarios. Valid values: report, infographic, and others.
+	// The common scenarios of the theme, such as report or infographic.
 	//
 	// example:
 	//
@@ -137,19 +137,21 @@ type DescribeDataAgentThemeResponseBodyData struct {
 	//
 	// 2025-06-20T10:15:30Z
 	ModifiedAt *string `json:"ModifiedAt,omitempty" xml:"ModifiedAt,omitempty"`
-	// The tracing information of the theme. This field is currently not enabled.
+	// The tracing information of the theme. This feature is currently disabled.
 	//
 	// example:
 	//
 	// 6d1e3f9a-****-****-****-2b8c4e6f0a1d
 	ReferTo *string `json:"ReferTo,omitempty" xml:"ReferTo,omitempty"`
-	// The source of the theme. Valid values: system, custom.
+	// The list of custom agents associated with the theme.
+	RelatedCustomAgentIds []*string `json:"RelatedCustomAgentIds,omitempty" xml:"RelatedCustomAgentIds,omitempty" type:"Repeated"`
+	// The source of the theme: system or custom.
 	//
 	// example:
 	//
 	// custom
 	ThemeFrom *string `json:"ThemeFrom,omitempty" xml:"ThemeFrom,omitempty"`
-	// The business ID of the theme.
+	// The business identifier of the theme.
 	//
 	// example:
 	//
@@ -161,11 +163,7 @@ type DescribeDataAgentThemeResponseBodyData struct {
 	//
 	// weekly report
 	ThemeName *string `json:"ThemeName,omitempty" xml:"ThemeName,omitempty"`
-	// The stage of the theme. Valid values:
-	//
-	// - design: The theme contains only design.md.
-	//
-	// - template: The theme is complete and renderable.
+	// The stage of the theme: design (design.md only) or template (complete and renderable).
 	//
 	// example:
 	//
@@ -199,6 +197,10 @@ func (s *DescribeDataAgentThemeResponseBodyData) GetModifiedAt() *string {
 
 func (s *DescribeDataAgentThemeResponseBodyData) GetReferTo() *string {
 	return s.ReferTo
+}
+
+func (s *DescribeDataAgentThemeResponseBodyData) GetRelatedCustomAgentIds() []*string {
+	return s.RelatedCustomAgentIds
 }
 
 func (s *DescribeDataAgentThemeResponseBodyData) GetThemeFrom() *string {
@@ -239,6 +241,11 @@ func (s *DescribeDataAgentThemeResponseBodyData) SetModifiedAt(v string) *Descri
 
 func (s *DescribeDataAgentThemeResponseBodyData) SetReferTo(v string) *DescribeDataAgentThemeResponseBodyData {
 	s.ReferTo = &v
+	return s
+}
+
+func (s *DescribeDataAgentThemeResponseBodyData) SetRelatedCustomAgentIds(v []*string) *DescribeDataAgentThemeResponseBodyData {
+	s.RelatedCustomAgentIds = v
 	return s
 }
 

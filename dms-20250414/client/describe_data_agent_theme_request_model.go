@@ -14,7 +14,7 @@ type iDescribeDataAgentThemeRequest interface {
 }
 
 type DescribeDataAgentThemeRequest struct {
-	// The business ID of the theme.
+	// The business identifier of the theme.
 	//
 	// example:
 	//

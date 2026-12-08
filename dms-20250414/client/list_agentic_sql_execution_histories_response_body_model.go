@@ -26,7 +26,7 @@ type iListAgenticSqlExecutionHistoriesResponseBody interface {
 type ListAgenticSqlExecutionHistoriesResponseBody struct {
 	// The list of SQL execution history.
 	Data []*ListAgenticSqlExecutionHistoriesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The error code. This field is empty when the request is successful.
+	// The error code. This parameter is empty when the request is successful.
 	//
 	// example:
 	//
@@ -162,19 +162,31 @@ type ListAgenticSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// 0
 	AffectedRows *int64 `json:"AffectedRows,omitempty" xml:"AffectedRows,omitempty"`
-	// The ID of the user to whom the agent belongs, starting with usr_.
+	// The ID of the user to which the agent belongs. The ID starts with usr_.
 	//
 	// example:
 	//
 	// usr_10001
 	AgentOwnerId *string `json:"AgentOwnerId,omitempty" xml:"AgentOwnerId,omitempty"`
+	// The API ID of the data service.
+	//
+	// example:
+	//
+	// api-hzkp1dtxxxxxx
+	ApiId *string `json:"ApiId,omitempty" xml:"ApiId,omitempty"`
+	// The name of the data service API.
+	//
+	// example:
+	//
+	// user_test_api
+	ApiName *string `json:"ApiName,omitempty" xml:"ApiName,omitempty"`
 	// The catalog UUID to which this execution belongs.
 	//
 	// example:
 	//
 	// mc-HZ-OfjcNc2z***
 	CatalogUuid *string `json:"CatalogUuid,omitempty" xml:"CatalogUuid,omitempty"`
-	// The IP address of the client that initiated the execution, excluding the port. This field is empty in workflow scenarios or when not recorded.
+	// The IP address of the client that initiated the execution, excluding the port. This parameter is empty in workflow scenarios or when not recorded.
 	//
 	// example:
 	//
@@ -244,7 +256,7 @@ type ListAgenticSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// - AGENT_QUERY: The agent directly executes the SQL statement.
 	//
-	// - WORKFLOW_QUERY: The SQL statement is executed asynchronously through a workflow.
+	// - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
 	//
 	// example:
 	//
@@ -256,13 +268,13 @@ type ListAgenticSqlExecutionHistoriesResponseBodyData struct {
 	//
 	// SELECT
 	SqlType *string `json:"SqlType,omitempty" xml:"SqlType,omitempty"`
-	// The execution start time, in the yyyy-MM-dd HH:mm:ss format.
+	// The execution start time. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
 	// 2026-01-01 00:00:00
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The workflow ID. This field may be empty in non-workflow scenarios.
+	// The workflow ID. This parameter may be empty in non-workflow scenarios.
 	//
 	// example:
 	//
@@ -296,6 +308,14 @@ func (s *ListAgenticSqlExecutionHistoriesResponseBodyData) GetAffectedRows() *in
 
 func (s *ListAgenticSqlExecutionHistoriesResponseBodyData) GetAgentOwnerId() *string {
 	return s.AgentOwnerId
+}
+
+func (s *ListAgenticSqlExecutionHistoriesResponseBodyData) GetApiId() *string {
+	return s.ApiId
+}
+
+func (s *ListAgenticSqlExecutionHistoriesResponseBodyData) GetApiName() *string {
+	return s.ApiName
 }
 
 func (s *ListAgenticSqlExecutionHistoriesResponseBodyData) GetCatalogUuid() *string {
@@ -380,6 +400,16 @@ func (s *ListAgenticSqlExecutionHistoriesResponseBodyData) SetAffectedRows(v int
 
 func (s *ListAgenticSqlExecutionHistoriesResponseBodyData) SetAgentOwnerId(v string) *ListAgenticSqlExecutionHistoriesResponseBodyData {
 	s.AgentOwnerId = &v
+	return s
+}
+
+func (s *ListAgenticSqlExecutionHistoriesResponseBodyData) SetApiId(v string) *ListAgenticSqlExecutionHistoriesResponseBodyData {
+	s.ApiId = &v
+	return s
+}
+
+func (s *ListAgenticSqlExecutionHistoriesResponseBodyData) SetApiName(v string) *ListAgenticSqlExecutionHistoriesResponseBodyData {
+	s.ApiName = &v
 	return s
 }
 
