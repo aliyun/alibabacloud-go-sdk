@@ -14,7 +14,7 @@ type iDeleteResourceCategoryResponseBody interface {
 }
 
 type DeleteResourceCategoryResponseBody struct {
-	// The unique identifier of the request.
+	// The ID of the request.
 	//
 	// example:
 	//

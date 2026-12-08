@@ -18,7 +18,7 @@ type iUpdateResourceCategoryRequest interface {
 }
 
 type UpdateResourceCategoryRequest struct {
-	// Resource category ID.
+	// The resource categorization ID.
 	//
 	// This parameter is required.
 	//
@@ -26,13 +26,13 @@ type UpdateResourceCategoryRequest struct {
 	//
 	// rc-123****7890
 	ResourceCategoryId *string `json:"ResourceCategoryId,omitempty" xml:"ResourceCategoryId,omitempty"`
-	// Resource category name.
+	// The resource categorization name. Optional. If this parameter is not specified, the resource categorization name is not modified. The name of the default resource categorization cannot be modified.
 	//
 	// example:
 	//
 	// My***ResourceCategory
 	ResourceCategoryName *string `json:"ResourceCategoryName,omitempty" xml:"ResourceCategoryName,omitempty"`
-	// Resource matcher.
+	// The resource matcher. Optional. If this parameter is not specified, the matching rule is not modified. The format is the same as the ResourceMatcher parameter of the CreateResourceCategory operation.
 	//
 	// example:
 	//

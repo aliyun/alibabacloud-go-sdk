@@ -16,9 +16,9 @@ type iGetBdrcServiceResponseBody interface {
 }
 
 type GetBdrcServiceResponseBody struct {
-	// The data that is returned if the call is successful.
+	// The data returned when the call is successful.
 	Data *GetBdrcServiceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The unique identity of the request.
+	// The unique ID of the request.
 	//
 	// example:
 	//
@@ -62,25 +62,25 @@ func (s *GetBdrcServiceResponseBody) Validate() error {
 }
 
 type GetBdrcServiceResponseBodyData struct {
-	// The time when the service was enabled (UNIX timestamp).
+	// The time when the service was activated. This value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1726169608
 	OpenTime *int64 `json:"OpenTime,omitempty" xml:"OpenTime,omitempty"`
-	// The time when the data protection score was updated (UNIX timestamp).
+	// The time when the data protection score was last updated. This value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1726169608
 	ProtectionScoreUpdatedTime *int64 `json:"ProtectionScoreUpdatedTime,omitempty" xml:"ProtectionScoreUpdatedTime,omitempty"`
-	// The initialization status of the service.
+	// The service initialization status.
 	//
 	// example:
 	//
 	// SUCCESS
 	ServiceInitializeStatus *string `json:"ServiceInitializeStatus,omitempty" xml:"ServiceInitializeStatus,omitempty"`
-	// The enabling status of the service.
+	// The service enabling status.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iCreateResourceCategoryRequest interface {
 }
 
 type CreateResourceCategoryRequest struct {
-	// The resource category name.
+	// The resource category name. Required.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type CreateResourceCategoryRequest struct {
 	//
 	// My***ResourceCategory
 	ResourceCategoryName *string `json:"ResourceCategoryName,omitempty" xml:"ResourceCategoryName,omitempty"`
-	// The resource matcher.
+	// The resource matcher. Required. A matching rule in JSON format that supports TAG (tag) conditions and BOOL (Boolean) combinations. TAG conditions support three operators: EQUAL (tag key-value pair is equal), KEY_EXIST (tag key exists), and KEY_EXIST_NOT_EQUAL (tag key exists but the value is not equal). BOOL conditions support only the AND operator, which indicates that all sub-conditions must be matched.
 	//
 	// This parameter is required.
 	//
@@ -86,7 +86,7 @@ type CreateResourceCategoryRequest struct {
 	//
 	//  }
 	ResourceMatcher *string `json:"ResourceMatcher,omitempty" xml:"ResourceMatcher,omitempty"`
-	// The resource type.
+	// The resource type. Optional. If specified, the resource category matches only resources of this type. If not specified, the resource type is not restricted, and the matcher can match resources of all types.
 	//
 	// if can be null:
 	// false

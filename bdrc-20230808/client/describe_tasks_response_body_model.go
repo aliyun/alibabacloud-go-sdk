@@ -18,7 +18,7 @@ type iDescribeTasksResponseBody interface {
 type DescribeTasksResponseBody struct {
 	// The returned data.
 	Data *DescribeTasksResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The unique ID of the request.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -62,21 +62,21 @@ func (s *DescribeTasksResponseBody) Validate() error {
 }
 
 type DescribeTasksResponseBodyData struct {
-	// The list of tasks.
+	// The collection of records returned in this request.
 	Content []*DescribeTasksResponseBodyDataContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Repeated"`
-	// The maximum number of entries returned per page.
+	// The maximum number of records returned in this request.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token used to retrieve the next page of results. If this parameter is empty, no more results are available.
+	// The position to which the current call has read. An empty value indicates that all data has been read.
 	//
 	// example:
 	//
 	// f4b8c2504545a3b41af5e75147d17d12e3818a0b9b2ff9a2
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The total number of entries matching the request criteria. This parameter is optional and is not returned by default.
+	// The total number of records that match the request conditions. This is an optional parameter and may not be returned by default.
 	//
 	// example:
 	//
@@ -142,31 +142,31 @@ func (s *DescribeTasksResponseBodyData) Validate() error {
 }
 
 type DescribeTasksResponseBodyDataContent struct {
-	// The task\\"s completion time, represented as a Unix timestamp in seconds.
+	// The task completion time in UNIX timestamp format. Unit: seconds.
 	//
 	// example:
 	//
 	// 1724983927
 	CompleteTime *int64 `json:"CompleteTime,omitempty" xml:"CompleteTime,omitempty"`
-	// The error message returned if the task fails.
+	// The error message returned when the call fails.
 	//
 	// example:
 	//
 	// device not online
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The execution ID. This parameter is currently unused and returns an empty string.
+	// The execution ID. This field is not currently used and returns an empty value.
 	//
 	// example:
 	//
 	// empty
 	ExecutionId *string `json:"ExecutionId,omitempty" xml:"ExecutionId,omitempty"`
-	// The task\\"s expiration time, represented as a Unix timestamp in seconds.
+	// The expiration time in UNIX timestamp format. Unit: seconds.
 	//
 	// example:
 	//
 	// 1724983927
 	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The progress of the task, ranging from 0 to 10,000.
+	// The progress (0 to 10000).
 	//
 	// example:
 	//
@@ -178,7 +178,7 @@ type DescribeTasksResponseBodyDataContent struct {
 	//
 	// AE43C4CB-8074-5EBD-9806-8CA6D12800B1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The task\\"s start time, represented as a Unix timestamp in seconds.
+	// The start time in UNIX timestamp format. Unit: seconds.
 	//
 	// example:
 	//
@@ -208,25 +208,25 @@ type DescribeTasksResponseBodyDataContent struct {
 	//
 	// empty
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The task priority. Valid values: `HIGH` (high-priority, for user-initiated tasks) and `LOW` (low-priority, for background tasks).
+	// The task priority.
 	//
 	// example:
 	//
 	// HIGH
 	TaskPriority *string `json:"TaskPriority,omitempty" xml:"TaskPriority,omitempty"`
-	// The result of the task.
+	// The task execution result.
 	//
 	// example:
 	//
 	// {"resourceCounts":[{"resourceType":"ACS::OSS::Bucket","count":2},{"resourceType":"ACS::NAS::FileSystem","count":3}]}
 	TaskResult *string `json:"TaskResult,omitempty" xml:"TaskResult,omitempty"`
-	// The task status. Valid values: `CREATED`, `RUNNING`, `COMPLETE`, `FAILED`, `EXPIRED`, and `CANCELED`.
+	// The task status.
 	//
 	// example:
 	//
 	// RUNNING
 	TaskStatus *string `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
-	// The task type. Valid values: `TEST`, `UPDATE_RESOURCES`, and `CHECK_RULES`.
+	// The task type.
 	//
 	// example:
 	//

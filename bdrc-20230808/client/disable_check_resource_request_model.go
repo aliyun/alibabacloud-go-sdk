@@ -14,7 +14,7 @@ type iDisableCheckResourceRequest interface {
 }
 
 type DisableCheckResourceRequest struct {
-	// Unique resource identity
+	// The unique identifier of the resource.
 	//
 	// This parameter is required.
 	//

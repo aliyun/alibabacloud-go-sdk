@@ -26,13 +26,13 @@ type ListProtectionPoliciesRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The paging token.
+	// The pagination token.
 	//
 	// example:
 	//
 	// cae**********699
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The protection policy ID.
+	// The ID of the protection policy.
 	//
 	// example:
 	//

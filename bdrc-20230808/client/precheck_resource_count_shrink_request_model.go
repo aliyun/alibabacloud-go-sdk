@@ -16,10 +16,14 @@ type iPrecheckResourceCountShrinkRequest interface {
 }
 
 type PrecheckResourceCountShrinkRequest struct {
+	// The resource type. Optional. If not specified, no restriction is applied to the resource type.
+	//
 	// example:
 	//
 	// ACS::ECS::Instance
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
+	// The tag resource matchers. Required. The list of rules used to match resources by tag. Each rule includes a key (the tag key), an operator (supports EQUAL for exact match of the tag key and value, KEY_EXIST for the existence of the tag key, and KEY_EXIST_NOT_EQUAL for the existence of the tag key with a mismatched value), and values (the list of tag values).
+	//
 	// This parameter is required.
 	TagResourceMatchersShrink *string `json:"TagResourceMatchers,omitempty" xml:"TagResourceMatchers,omitempty"`
 }

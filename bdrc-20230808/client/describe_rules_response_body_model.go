@@ -70,7 +70,7 @@ type DescribeRulesResponseBodyData struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The position from which the current call starts reading. An empty value indicates that all data has been read.
+	// The position from which the current call starts to read. An empty value indicates that all data has been read.
 	//
 	// example:
 	//
@@ -142,29 +142,19 @@ func (s *DescribeRulesResponseBodyData) Validate() error {
 }
 
 type DescribeRulesResponseBodyDataContent struct {
-	// The number of resources for which the check failed.
+	// The number of resources that failed the check.
 	//
 	// example:
 	//
 	// 0
 	CheckFailedResourceCount *int64 `json:"CheckFailedResourceCount,omitempty" xml:"CheckFailedResourceCount,omitempty"`
-	// The check status. Valid values:
-	//
-	// - NOT_CHECKED: not checked.
-	//
-	// - PASSED: check passed.
-	//
-	// - FAILED: check failed.
-	//
-	// - CHECKING: checking in progress.
-	//
-	// - CHECK_FAILED: check execution failed.
+	// The check status. Valid values: NOT_CHECKED: not checked. PASSED: passed. FAILED: failed. CHECKING: checking. CHECK_FAILED: check failed.
 	//
 	// example:
 	//
 	// PASSED
 	CheckStatus *string `json:"CheckStatus,omitempty" xml:"CheckStatus,omitempty"`
-	// The check time.
+	// The check time. This value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -182,7 +172,7 @@ type DescribeRulesResponseBodyDataContent struct {
 	//
 	// ACS::ECS::Instance
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The number of resources with risks.
+	// The number of risky resources.
 	//
 	// example:
 	//

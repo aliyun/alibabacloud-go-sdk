@@ -16,7 +16,9 @@ type iUpdateCrossAccountsRequest interface {
 }
 
 type UpdateCrossAccountsRequest struct {
+	// The cross-account management relationships to add.
 	CreateTargets []*UpdateCrossAccountsRequestCreateTargets `json:"CreateTargets,omitempty" xml:"CreateTargets,omitempty" type:"Repeated"`
+	// The cross-account management relationships to remove.
 	DeleteTargets []*UpdateCrossAccountsRequestDeleteTargets `json:"DeleteTargets,omitempty" xml:"DeleteTargets,omitempty" type:"Repeated"`
 }
 
@@ -69,12 +71,16 @@ func (s *UpdateCrossAccountsRequest) Validate() error {
 }
 
 type UpdateCrossAccountsRequestCreateTargets struct {
+	// The ID of the cross-account management target.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123***7890
 	TargetId *string `json:"TargetId,omitempty" xml:"TargetId,omitempty"`
+	// The type of the cross-account management target.
+	//
 	// This parameter is required.
 	//
 	// example:
@@ -114,12 +120,16 @@ func (s *UpdateCrossAccountsRequestCreateTargets) Validate() error {
 }
 
 type UpdateCrossAccountsRequestDeleteTargets struct {
+	// The ID of the cross-account management target.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123***7890
 	TargetId *string `json:"TargetId,omitempty" xml:"TargetId,omitempty"`
+	// The type of the cross-account management target.
+	//
 	// This parameter is required.
 	//
 	// example:

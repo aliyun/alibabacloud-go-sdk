@@ -16,9 +16,9 @@ type iCheckRulesResponseBody interface {
 }
 
 type CheckRulesResponseBody struct {
-	// The returned data.
+	// The response data.
 	Data *CheckRulesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The unique ID of the request.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *CheckRulesResponseBody) Validate() error {
 }
 
 type CheckRulesResponseBodyData struct {
-	// The unique ID of the asynchronous task.
+	// The unique identifier of the asynchronous task.
 	//
 	// example:
 	//

@@ -16,9 +16,9 @@ type iGetMessageResponseBody interface {
 }
 
 type GetMessageResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *GetMessageResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The unique ID of the request.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -62,55 +62,55 @@ func (s *GetMessageResponseBody) Validate() error {
 }
 
 type GetMessageResponseBodyData struct {
-	// Message content.
+	// The message content.
 	//
 	// example:
 	//
 	// {********}
 	MessageContent *string `json:"MessageContent,omitempty" xml:"MessageContent,omitempty"`
-	// Message ID.
+	// The message ID.
 	//
 	// example:
 	//
 	// m-123***7890
 	MessageId *string `json:"MessageId,omitempty" xml:"MessageId,omitempty"`
-	// Message level.
+	// The message level.
 	//
 	// example:
 	//
 	// WARNING
 	MessageLevel *string `json:"MessageLevel,omitempty" xml:"MessageLevel,omitempty"`
-	// Message name.
+	// The message name.
 	//
 	// example:
 	//
 	// MyMessage
 	MessageName *string `json:"MessageName,omitempty" xml:"MessageName,omitempty"`
-	// Message source ID.
+	// The message source ID.
 	//
 	// example:
 	//
 	// p-123***7890
 	MessageSourceId *string `json:"MessageSourceId,omitempty" xml:"MessageSourceId,omitempty"`
-	// Message source region ID.
+	// The message source region ID.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	MessageSourceRegionId *string `json:"MessageSourceRegionId,omitempty" xml:"MessageSourceRegionId,omitempty"`
-	// Message source type.
+	// The message source type.
 	//
 	// example:
 	//
 	// PROTECTION_POLICY
 	MessageSourceType *string `json:"MessageSourceType,omitempty" xml:"MessageSourceType,omitempty"`
-	// Message time.
+	// The message time. This value is a UNIX timestamp. Unit: seconds.
 	//
 	// example:
 	//
 	// 1740019609
 	MessageTime *int64 `json:"MessageTime,omitempty" xml:"MessageTime,omitempty"`
-	// Message type.
+	// The message type.
 	//
 	// example:
 	//

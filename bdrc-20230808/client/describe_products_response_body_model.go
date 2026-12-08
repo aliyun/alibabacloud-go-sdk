@@ -70,13 +70,13 @@ type DescribeProductsResponseBodyData struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The position from which the current call starts reading. An empty value indicates that all data has been read.
+	// The token that marks the position from which the current call starts reading. An empty value indicates that all data has been read.
 	//
 	// example:
 	//
 	// b4fd3cffcacafd65e3818a0b9b2ff9a2
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The total number of records that match the request conditions. This is an optional parameter and may not be returned by default.
+	// The total number of records that match the request conditions. This parameter is optional and may not be returned by default.
 	//
 	// example:
 	//
@@ -178,7 +178,7 @@ type DescribeProductsResponseBodyDataContent struct {
 	//
 	// 90
 	ProtectionScore *int32 `json:"ProtectionScore,omitempty" xml:"ProtectionScore,omitempty"`
-	// The distribution of resources across different score ranges.
+	// The distribution of resource counts by score range.
 	ProtectionScoreDistribution []*DescribeProductsResponseBodyDataContentProtectionScoreDistribution `json:"ProtectionScoreDistribution,omitempty" xml:"ProtectionScoreDistribution,omitempty" type:"Repeated"`
 	// The time when the data protection score was last updated (UNIX timestamp).
 	//

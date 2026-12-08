@@ -16,9 +16,9 @@ type iUpdateResourcesResponseBody interface {
 }
 
 type UpdateResourcesResponseBody struct {
-	// The returned data.
+	// The response data.
 	Data *UpdateResourcesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The unique identity of the request.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *UpdateResourcesResponseBody) Validate() error {
 }
 
 type UpdateResourcesResponseBodyData struct {
-	// The unique identity of the asynchronous task.
+	// The unique identifier of the asynchronous task.
 	//
 	// example:
 	//

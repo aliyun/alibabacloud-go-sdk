@@ -16,9 +16,9 @@ type iDescribeResourcesResponseBody interface {
 }
 
 type DescribeResourcesResponseBody struct {
-	// The response data.
+	// The returned data.
 	Data *DescribeResourcesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -62,21 +62,21 @@ func (s *DescribeResourcesResponseBody) Validate() error {
 }
 
 type DescribeResourcesResponseBodyData struct {
-	// The list of returned resources.
+	// The collection of records returned in this request.
 	Content []*DescribeResourcesResponseBodyDataContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Repeated"`
-	// The maximum number of resources to return on each page.
+	// The maximum number of records returned in this request.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token to retrieve the next page of results. If this parameter is empty, all results have been returned.
+	// The position from which the current call starts reading. An empty value indicates that all data has been read.
 	//
 	// example:
 	//
 	// fb836242f4225fa0f0e0257362dfc6dd
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The total number of resources that match the query criteria. This parameter is optional and is not returned by default.
+	// The total number of records that match the request conditions. This parameter is optional and may not be returned by default.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ func (s *DescribeResourcesResponseBodyData) Validate() error {
 }
 
 type DescribeResourcesResponseBodyDataContent struct {
-	// The amount of data in the Archive storage class.
+	// The data volume of the Archive storage type.
 	//
 	// example:
 	//
@@ -154,13 +154,13 @@ type DescribeResourcesResponseBodyDataContent struct {
 	//
 	// 0
 	CheckFailedCount *int64 `json:"CheckFailedCount,omitempty" xml:"CheckFailedCount,omitempty"`
-	// The amount of data in the Cold Archive storage class.
+	// The data volume of the Cold Archive storage type.
 	//
 	// example:
 	//
 	// 0
 	ColdArchiveDataSize *int64 `json:"ColdArchiveDataSize,omitempty" xml:"ColdArchiveDataSize,omitempty"`
-	// The UNIX timestamp that indicates when the resource was created.
+	// The creation time of the resource. This value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -172,55 +172,55 @@ type DescribeResourcesResponseBodyDataContent struct {
 	//
 	// LRS
 	DataRedundancyType *string `json:"DataRedundancyType,omitempty" xml:"DataRedundancyType,omitempty"`
-	// Indicates whether data protection scoring is enabled for the resource.
+	// Indicates whether data protection score assessment is enabled.
 	//
 	// example:
 	//
-	// 0
+	// true
 	EnableCheck *bool `json:"EnableCheck,omitempty" xml:"EnableCheck,omitempty"`
-	// The amount of data in the Infrequent Access (IA) storage class.
+	// The data volume of the Infrequent Access storage type.
 	//
 	// example:
 	//
 	// 0
 	IaDataSize *int64 `json:"IaDataSize,omitempty" xml:"IaDataSize,omitempty"`
-	// The type of the cloud service.
+	// The cloud product type.
 	//
 	// example:
 	//
 	// ecs
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The data protection score of the resource.
+	// The resource protection score.
 	//
 	// example:
 	//
 	// 0
 	ProtectionScore *int32 `json:"ProtectionScore,omitempty" xml:"ProtectionScore,omitempty"`
-	// The UNIX timestamp that indicates when the score was last updated.
+	// The time when the protection score was last updated. This value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 0
 	ProtectionScoreUpdatedTime *int64 `json:"ProtectionScoreUpdatedTime,omitempty" xml:"ProtectionScoreUpdatedTime,omitempty"`
-	// The region ID.
+	// The region.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The unique resource ARN.
+	// The resource ARN (globally unique).
 	//
 	// example:
 	//
 	// acs:ecs:cn-hangzhou:xxxxxxxx:instance/xxxxx
 	ResourceArn *string `json:"ResourceArn,omitempty" xml:"ResourceArn,omitempty"`
-	// The resource ID.
+	// The unique identifier of the resource.
 	//
 	// example:
 	//
 	// i-xxxxxxxx
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The name of the resource.
+	// The resource name.
 	//
 	// example:
 	//
@@ -238,13 +238,13 @@ type DescribeResourcesResponseBodyDataContent struct {
 	//
 	// ACS::ECS::Instance
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The number of check items with potential risks.
+	// The number of check items with risks.
 	//
 	// example:
 	//
 	// 0
 	RiskCount *int64 `json:"RiskCount,omitempty" xml:"RiskCount,omitempty"`
-	// The amount of data in the Standard storage class.
+	// The data volume of the Standard storage type.
 	//
 	// example:
 	//
@@ -256,31 +256,31 @@ type DescribeResourcesResponseBodyDataContent struct {
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The storage class of the resource.
+	// The data storage class.
 	//
 	// example:
 	//
 	// STANDARD
 	StorageClass *string `json:"StorageClass,omitempty" xml:"StorageClass,omitempty"`
-	// The total amount of data.
+	// The total data volume.
 	//
 	// example:
 	//
 	// 0
 	TotalDataSize *int64 `json:"TotalDataSize,omitempty" xml:"TotalDataSize,omitempty"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//
 	// vsw-xxxxxxxx
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The VPC ID.
+	// The ID of the VPC.
 	//
 	// example:
 	//
 	// vpc-xxxxxxxx
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The zone ID.
+	// The zone.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iCheckRulesRequest interface {
 }
 
 type CheckRulesRequest struct {
-	// The unique identifier of the resource.
+	// The unique identifier of the resource. Required. You can specify multiple resource ARNs separated by commas (,).
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type CheckRulesRequest struct {
 	//
 	// acs:ecs:123***890:cn-shanghai:instance/i-001***90
 	ResourceArn *string `json:"ResourceArn,omitempty" xml:"ResourceArn,omitempty"`
-	// The ID of the rule to update. If you do not specify this parameter, all rules are updated.
+	// The ID of the rule to check. If this parameter is not specified, all rules are checked.
 	//
 	// example:
 	//

@@ -24,26 +24,38 @@ type iListCrossAccountsRequest interface {
 }
 
 type ListCrossAccountsRequest struct {
+	// The owner of the cross-account management relationship.
+	//
 	// example:
 	//
 	// 123***7890
 	CrossAccountOwnerId *int64 `json:"CrossAccountOwnerId,omitempty" xml:"CrossAccountOwnerId,omitempty"`
+	// The cross-account management mode.
+	//
 	// example:
 	//
 	// MANUAL
 	ManagementMode *string `json:"ManagementMode,omitempty" xml:"ManagementMode,omitempty"`
+	// The maximum number of results to return.
+	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The pagination token.
+	//
 	// example:
 	//
 	// cae**********699
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The ID of the cross-account management target.
+	//
 	// example:
 	//
 	// 123***7890
 	TargetId *string `json:"TargetId,omitempty" xml:"TargetId,omitempty"`
+	// The type of the cross-account management target.
+	//
 	// example:
 	//
 	// ACCOUNT

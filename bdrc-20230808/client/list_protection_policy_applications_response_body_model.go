@@ -18,7 +18,7 @@ type iListProtectionPolicyApplicationsResponseBody interface {
 type ListProtectionPolicyApplicationsResponseBody struct {
 	// The response data.
 	Data *ListProtectionPolicyApplicationsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -64,19 +64,19 @@ func (s *ListProtectionPolicyApplicationsResponseBody) Validate() error {
 type ListProtectionPolicyApplicationsResponseBodyData struct {
 	// The response content.
 	Content []*ListProtectionPolicyApplicationsResponseBodyDataContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Repeated"`
-	// The maximum number of results to return.
+	// The maximum number of results requested.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for retrieving the next page of results. If this parameter is empty, all results have been returned.
+	// The pagination token.
 	//
 	// example:
 	//
 	// fb836242f4225fa0f0e0257362dfc6dd
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The total number of entries.
+	// The total number of results.
 	//
 	// example:
 	//
@@ -142,65 +142,67 @@ func (s *ListProtectionPolicyApplicationsResponseBodyData) Validate() error {
 }
 
 type ListProtectionPolicyApplicationsResponseBodyDataContent struct {
-	// The error details, returned when the application fails.
+	// The error message.
 	//
 	// example:
 	//
 	// {"errorCode":"HbrPolicyNotFound","errorMessage":"po-123***7890"}
 	ApplyDetail *string `json:"ApplyDetail,omitempty" xml:"ApplyDetail,omitempty"`
-	// The policy application status.
+	// The status of the policy application.
 	//
 	// example:
 	//
 	// FAILED
 	ApplyStatus *string `json:"ApplyStatus,omitempty" xml:"ApplyStatus,omitempty"`
-	// The time the policy was applied.
+	// The time when the policy was applied. This value is a UNIX timestamp. Unit: seconds.
 	//
 	// example:
 	//
-	// 2024-11-19T02:19:06Z
+	// 1731982746
 	ApplyTime *int64 `json:"ApplyTime,omitempty" xml:"ApplyTime,omitempty"`
-	// The product type.
+	// The type of the product.
 	//
 	// example:
 	//
 	// ecs
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The protection policy ID.
+	// The ID of the protection policy.
 	//
 	// example:
 	//
 	// p-123***7890
 	ProtectionPolicyId *string `json:"ProtectionPolicyId,omitempty" xml:"ProtectionPolicyId,omitempty"`
-	// The resource ARN.
+	// The Alibaba Cloud Resource Name (ARN) of the resource.
 	//
 	// example:
 	//
 	// acs:ecs:123***890:cn-shanghai:instance/i-001***90
 	ResourceArn *string `json:"ResourceArn,omitempty" xml:"ResourceArn,omitempty"`
-	// The resource ID.
+	// The ID of the resource.
 	//
 	// example:
 	//
 	// i-xxxxxxxx
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
+	// The owner of the resource.
+	//
 	// example:
 	//
 	// 123***7890
 	ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The resource type.
+	// The type of the resource.
 	//
 	// example:
 	//
 	// ACS::ECS::Instance
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The sub-protection policy type.
+	// The type of the sub-protection policy.
 	//
 	// example:
 	//
 	// ECS_AUTO_SNAPSHOT_POLICY
 	SubProtectionPolicyType *string `json:"SubProtectionPolicyType,omitempty" xml:"SubProtectionPolicyType,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//

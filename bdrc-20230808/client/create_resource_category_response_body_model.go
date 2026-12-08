@@ -18,7 +18,7 @@ type iCreateResourceCategoryResponseBody interface {
 type CreateResourceCategoryResponseBody struct {
 	// The response data.
 	Data *CreateResourceCategoryResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The unique identifier of the request.
+	// The unique ID of the request.
 	//
 	// example:
 	//

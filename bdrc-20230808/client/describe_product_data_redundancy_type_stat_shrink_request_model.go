@@ -18,7 +18,7 @@ type iDescribeProductDataRedundancyTypeStatShrinkRequest interface {
 }
 
 type DescribeProductDataRedundancyTypeStatShrinkRequest struct {
-	// The type of the cloud service.
+	// The cloud service type.
 	//
 	// This parameter is required.
 	//
@@ -26,12 +26,13 @@ type DescribeProductDataRedundancyTypeStatShrinkRequest struct {
 	//
 	// oss
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The resource category ID.
+	// The resource category ID. Filters the computation results by the specified resource category. If this parameter is not specified, no filtering is applied. Separate multiple resource category IDs with commas (,).
 	//
 	// example:
 	//
 	// rc-000***123
-	ResourceCategoryId     *string `json:"ResourceCategoryId,omitempty" xml:"ResourceCategoryId,omitempty"`
+	ResourceCategoryId *string `json:"ResourceCategoryId,omitempty" xml:"ResourceCategoryId,omitempty"`
+	// The list of resource owner IDs, used in cross-account unified management. Filters the computation results by the specified accounts. If this parameter is not specified, data for the current logon account is returned.
 	ResourceOwnerIdsShrink *string `json:"ResourceOwnerIds,omitempty" xml:"ResourceOwnerIds,omitempty"`
 }
 

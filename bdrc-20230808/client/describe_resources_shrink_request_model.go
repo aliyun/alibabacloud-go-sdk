@@ -44,43 +44,43 @@ type DescribeResourcesShrinkRequest struct {
 	//
 	// LRS
 	DataRedundancyType *string `json:"DataRedundancyType,omitempty" xml:"DataRedundancyType,omitempty"`
-	// A filter for rules that failed the scoring.
+	// The filter for rules with failed scores.
 	//
 	// example:
 	//
 	// rule-000c***yc9
 	FailedRuleTemplate *string `json:"FailedRuleTemplate,omitempty" xml:"FailedRuleTemplate,omitempty"`
-	// The page size. Default: 10. Maximum: 100. Values less than 10 are set to 10, and values greater than 100 are set to 100.
+	// The number of entries per page for a paged query. Maximum value: 100. Default value: If the value is not set or is less than 10, the default value is 10. If the value is greater than 100, the default value is 100.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. The service returns a token if the response is truncated. To retrieve the next page of results, include this token in your next request. If no token is returned, all results have been retrieved.
+	// The pagination token. If there is a next page, this field has a return value. If this parameter returns data, a next page exists. Use the returned NextToken as a request parameter to obtain the next page of data. Repeat until the return value is Null, which indicates that all data has been retrieved.
 	//
 	// example:
 	//
 	// cae**********699
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The Resource ARN.
+	// The resource ARN. You can specify multiple resource ARNs separated by commas (,).
 	//
 	// example:
 	//
 	// acs:ecs:cn-hangzhou:123***7890:instance/i-123***7890
 	ResourceArn *string `json:"ResourceArn,omitempty" xml:"ResourceArn,omitempty"`
-	// The ID of the resource category.
+	// The resource category ID. You can specify multiple resource category IDs separated by commas (,).
 	//
 	// example:
 	//
 	// rc-000***123
 	ResourceCategoryId *string `json:"ResourceCategoryId,omitempty" xml:"ResourceCategoryId,omitempty"`
-	// The resource ID. For example, for an instance, this is the instance ID.
+	// The resource ID. For example, if the resource to query is an instance, this parameter can be understood as the InstanceId.
 	//
 	// example:
 	//
 	// i-0003***110
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// A list of resource owner IDs. Use this parameter for cross-account scenarios. If you omit this parameter, the service returns data for the current account by default.
+	// The list of resource owner IDs. This parameter is used in cross-account scenarios. If left empty, data of the current account is retrieved by default.
 	//
 	// example:
 	//
@@ -98,13 +98,13 @@ type DescribeResourcesShrinkRequest struct {
 	//
 	// ACS::ECS::Instance
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The sort key.
+	// The sort field.
 	//
 	// example:
 	//
 	// protectionScore
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The sort order.
+	// The sort order. Valid values: ASC (ascending) and DESC (descending).
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iEnableCheckProductResponseBody interface {
 }
 
 type EnableCheckProductResponseBody struct {
-  // The unique ID of the request.
+  // The request ID.
   // 
   // example:
   // 

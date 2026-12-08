@@ -16,7 +16,10 @@ type iUpdateCrossAccountsResponseBody interface {
 }
 
 type UpdateCrossAccountsResponseBody struct {
+	// The response data.
 	Data *UpdateCrossAccountsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The unique ID of the request.
+	//
 	// example:
 	//
 	// 8724BC18-904D-5A0D-BFF4-F0554F0037E7
@@ -59,6 +62,8 @@ func (s *UpdateCrossAccountsResponseBody) Validate() error {
 }
 
 type UpdateCrossAccountsResponseBodyData struct {
+	// The ID of the asynchronous task.
+	//
 	// example:
 	//
 	// t-0000e4w0u1v592zdf6s7

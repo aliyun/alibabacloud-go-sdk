@@ -178,7 +178,7 @@ type ListMessagesResponseBodyDataContent struct {
 	//
 	// PROTECTION_POLICY
 	MessageSourceType *string `json:"MessageSourceType,omitempty" xml:"MessageSourceType,omitempty"`
-	// The message time.
+	// The message time. UNIX timestamp. Unit: seconds.
 	//
 	// example:
 	//

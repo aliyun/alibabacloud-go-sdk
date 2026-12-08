@@ -24,7 +24,7 @@ type iListMessagesRequest interface {
 }
 
 type ListMessagesRequest struct {
-	// The maximum number of records to return in this request.
+	// The maximum number of records returned in this request.
 	//
 	// example:
 	//
@@ -36,13 +36,13 @@ type ListMessagesRequest struct {
 	//
 	// WARNING
 	MessageLevel *string `json:"MessageLevel,omitempty" xml:"MessageLevel,omitempty"`
-	// Filters messages with a time earlier than the specified value.
+	// Filters messages with a time earlier than the specified value. UNIX timestamp. Unit: seconds.
 	//
 	// example:
 	//
 	// 1740019610
 	MessageTimeEarlierThan *int64 `json:"MessageTimeEarlierThan,omitempty" xml:"MessageTimeEarlierThan,omitempty"`
-	// Filters messages with a time later than the specified value.
+	// Filters messages with a time later than the specified value. UNIX timestamp. Unit: seconds.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ListMessagesRequest struct {
 	//
 	// SUB_PROTECTION_POLICY_MODIFIED
 	MessageType *string `json:"MessageType,omitempty" xml:"MessageType,omitempty"`
-	// The pagination token. If there is a next page, this field has a return value. This parameter indicates that there is a next page as long as data is returned. You can use the returned NextToken as a request parameter to obtain the next page of data until Null is returned, which indicates that all data has been retrieved.
+	// The pagination token. If there is a next page, this field has a return value. As long as this parameter returns data, there is a next page. You can use the returned NextToken as a request parameter to obtain the next page of data until the return value is Null, which indicates that all data has been retrieved.
 	//
 	// example:
 	//

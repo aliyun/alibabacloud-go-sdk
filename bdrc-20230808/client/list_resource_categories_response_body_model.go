@@ -18,7 +18,7 @@ type iListResourceCategoriesResponseBody interface {
 type ListResourceCategoriesResponseBody struct {
 	// The returned data.
 	Data *ListResourceCategoriesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The unique ID of the request.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -64,19 +64,19 @@ func (s *ListResourceCategoriesResponseBody) Validate() error {
 type ListResourceCategoriesResponseBodyData struct {
 	// The collection of records returned in this request.
 	Content []*ListResourceCategoriesResponseBodyDataContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Repeated"`
-	// The maximum number of records returned in this request.
+	// The maximum number of records to return in this request.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// Indicates the position where the current call returns data from. An empty value indicates that all data has been read.
+	// The position to which the current call has read. An empty value indicates that all data has been read.
 	//
 	// example:
 	//
 	// eKDyCM0zFQ5op7jVMWmNNA==
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The total number of data entries under the current request conditions. This parameter is optional and can be left unspecified by default.
+	// The total number of records that match the request criteria. This parameter is optional and may not be returned by default.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ func (s *ListResourceCategoriesResponseBodyData) Validate() error {
 }
 
 type ListResourceCategoriesResponseBodyDataContent struct {
-	// The applicable product type. If this parameter is empty, all products are matched.
+	// The applicable product type. If empty, all products are matched.
 	//
 	// example:
 	//
@@ -162,23 +162,23 @@ type ListResourceCategoriesResponseBodyDataContent struct {
 	ResourceCategoryName *string `json:"ResourceCategoryName,omitempty" xml:"ResourceCategoryName,omitempty"`
 	// The resource category type. Valid values:
 	//
-	// - DEFAULT: default group created by the system, cannot be deleted.
+	// - DEFAULT: a default group that is created by the system and cannot be deleted.
 	//
-	// - CUSTOM: custom group, can be deleted.
+	// - CUSTOM: a custom group that can be deleted.
 	//
 	// example:
 	//
 	// CUSTOM
 	ResourceCategoryType *string `json:"ResourceCategoryType,omitempty" xml:"ResourceCategoryType,omitempty"`
-	// The number of resources of each type.
+	// The resource count for each resource type.
 	ResourceCount []*ListResourceCategoriesResponseBodyDataContentResourceCount `json:"ResourceCount,omitempty" xml:"ResourceCount,omitempty" type:"Repeated"`
-	// The resource matcher. If this parameter is empty, no resources are matched.
+	// The resource matcher. If empty, no resources are matched.
 	//
 	// example:
 	//
-	// {\\"type\\":\\"BOOL\\",\\"operator\\":\\"AND\\",\\"values\\":[{\\"type\\":\\"TAG\\",\\"key\\":\\"createdBy\\",\\"operator\\":\\"EQUAL\\",\\"values\\":[\\"me\\"]}]}
+	// {\"type\":\"BOOL\",\"operator\":\"AND\",\"values\":[{\"type\":\"TAG\",\"key\":\"createdBy\",\"operator\":\"EQUAL\",\"values\":[\"me\"]}]}
 	ResourceMatcher *string `json:"ResourceMatcher,omitempty" xml:"ResourceMatcher,omitempty"`
-	// The applicable resource type. If this parameter is empty, all resources are matched.
+	// The applicable resource type. If empty, all resources are matched.
 	//
 	// example:
 	//
@@ -271,7 +271,7 @@ func (s *ListResourceCategoriesResponseBodyDataContent) Validate() error {
 }
 
 type ListResourceCategoriesResponseBodyDataContentResourceCount struct {
-	// The number of resources of each type.
+	// The resource count for each resource type.
 	//
 	// example:
 	//

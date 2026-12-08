@@ -16,9 +16,9 @@ type iDescribeCheckDetailsResponseBody interface {
 }
 
 type DescribeCheckDetailsResponseBody struct {
-	// The data returned.
+	// The returned data.
 	Data *DescribeCheckDetailsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The unique ID of the request.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -62,21 +62,21 @@ func (s *DescribeCheckDetailsResponseBody) Validate() error {
 }
 
 type DescribeCheckDetailsResponseBodyData struct {
-	// The collection of records returned by this request.
+	// The collection of records returned by the current request.
 	Content []*DescribeCheckDetailsResponseBodyDataContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Repeated"`
-	// The maximum number of entries returned in this response.
+	// The maximum number of records returned by the current request.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used to retrieve the next page of results. If this parameter is empty, it indicates that all data has been retrieved.
+	// The token that indicates the position from which the current call returns data. An empty value indicates that all data has been read.
 	//
 	// example:
 	//
 	// CAESGgoSChAKDGNvbXBsZXRlVGltZRABCgQiAggAGAAiQAoJAOTzWWYAAAAACjMDLgAAADFTNzMyZDMwMzAzMDM4NzA3NTcwMzY2MjMwNzY2ODcyMzAzMTY2Nzg3ODY5MzY=
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
+	// The total number of records that meet the request conditions. This parameter is optional and is not returned by default.
 	//
 	// example:
 	//
@@ -142,13 +142,23 @@ func (s *DescribeCheckDetailsResponseBodyData) Validate() error {
 }
 
 type DescribeCheckDetailsResponseBodyDataContent struct {
-	// The check status. Valid values: NOT_CHECKED, PASSED, FAILED, CHECKING, and CHECK_FAILED.
+	// The check status. Valid values:
+	//
+	// - NOT_CHECKED: not checked
+	//
+	// - PASSED: passed
+	//
+	// - FAILED: failed
+	//
+	// - CHECKING: checking
+	//
+	// - CHECK_FAILED: check failed
 	//
 	// example:
 	//
 	// PASSED
 	CheckStatus *string `json:"CheckStatus,omitempty" xml:"CheckStatus,omitempty"`
-	// The time when the check was performed.
+	// The check time, in the format of a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -166,13 +176,13 @@ type DescribeCheckDetailsResponseBodyDataContent struct {
 	//
 	// ecs
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The globally unique Alibaba Cloud Resource Name (ARN) of the resource.
+	// The ARN of the resource, which is globally unique.
 	//
 	// example:
 	//
 	// acs:ecs:123***890:cn-shanghai:instance/i-001***90
 	ResourceArn *string `json:"ResourceArn,omitempty" xml:"ResourceArn,omitempty"`
-	// The unique ID of the resource.
+	// The unique identifier of the resource.
 	//
 	// example:
 	//
@@ -196,7 +206,7 @@ type DescribeCheckDetailsResponseBodyDataContent struct {
 	//
 	// ACS::ECS::Instance
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The unique ID of the rule.
+	// The unique identifier of the rule.
 	//
 	// example:
 	//

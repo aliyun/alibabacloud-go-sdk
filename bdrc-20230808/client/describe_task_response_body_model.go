@@ -18,7 +18,7 @@ type iDescribeTaskResponseBody interface {
 type DescribeTaskResponseBody struct {
 	// The returned data.
 	Data *DescribeTaskResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -62,43 +62,43 @@ func (s *DescribeTaskResponseBody) Validate() error {
 }
 
 type DescribeTaskResponseBodyData struct {
-	// The completion time, formatted as a Unix timestamp in seconds.
+	// The task completion time. This value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1724983927
 	CompleteTime *int64 `json:"CompleteTime,omitempty" xml:"CompleteTime,omitempty"`
-	// The error message returned if the task fails.
+	// The error message if the task fails.
 	//
 	// example:
 	//
 	// too many requests.
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The execution ID. This parameter is deprecated and always returns an empty string.
+	// The execution ID. This parameter is not currently used and returns an empty value.
 	//
 	// example:
 	//
 	// empty
 	ExecutionId *string `json:"ExecutionId,omitempty" xml:"ExecutionId,omitempty"`
-	// The expiration time, formatted as a Unix timestamp in seconds.
+	// The expiration time. This value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1719026680
 	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The task\\"s progress, measured on a scale of 0 to 10,000.
+	// The progress (0 - 10000).
 	//
 	// example:
 	//
 	// 100
 	Progress *int32 `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 784076D6-BD6D-5564-9CEA-834EB11F0C62
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The start time, formatted as a Unix timestamp in seconds.
+	// The start time. This value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -110,13 +110,13 @@ type DescribeTaskResponseBodyData struct {
 	//
 	// empty
 	TaskDescription *string `json:"TaskDescription,omitempty" xml:"TaskDescription,omitempty"`
-	// The details of the task execution.
+	// The detailed information about the task execution.
 	//
 	// example:
 	//
 	// {"resourceTypes":["ACS::ECS::Instance","ACS::OSS::Bucket","ACS::OTS::Instance","ACS::NAS::FileSystem"]}
 	TaskDetail *string `json:"TaskDetail,omitempty" xml:"TaskDetail,omitempty"`
-	// The ID of the task.
+	// The task ID.
 	//
 	// example:
 	//
@@ -126,27 +126,27 @@ type DescribeTaskResponseBodyData struct {
 	//
 	// example:
 	//
-	// test5566
+	// mock-task-name
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The task priority. Valid values: `HIGH` (typically for user-initiated tasks) and `LOW` (typically for background tasks).
+	// The task priority.
 	//
 	// example:
 	//
 	// HIGH
 	TaskPriority *string `json:"TaskPriority,omitempty" xml:"TaskPriority,omitempty"`
-	// The result of the task.
+	// The task execution result.
 	//
 	// example:
 	//
 	// {"resourceCounts":[{"resourceType":"ACS::OSS::Bucket","count":2},{"resourceType":"ACS::NAS::FileSystem","count":3}]}
 	TaskResult *string `json:"TaskResult,omitempty" xml:"TaskResult,omitempty"`
-	// The status of the task. Valid values: `CREATED` (Created), `RUNNING` (Running), `COMPLETE` (Completed), `FAILED` (Failed), `EXPIRED` (Expired), and `CANCELED` (Canceled).
+	// The task status.
 	//
 	// example:
 	//
-	// RUNNING
+	// COMPLETE
 	TaskStatus *string `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
-	// The task type. Valid values: `UPDATE_RESOURCES` (updates resources and their statuses) and `CHECK_RULES`.
+	// The task type.
 	//
 	// example:
 	//

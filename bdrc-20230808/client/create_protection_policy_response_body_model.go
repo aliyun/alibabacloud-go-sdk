@@ -16,9 +16,9 @@ type iCreateProtectionPolicyResponseBody interface {
 }
 
 type CreateProtectionPolicyResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *CreateProtectionPolicyResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The unique ID of the request.
+	// The unique identifier of the request.
 	//
 	// example:
 	//

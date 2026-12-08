@@ -16,9 +16,9 @@ type iGetProtectionPolicyResponseBody interface {
 }
 
 type GetProtectionPolicyResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *GetProtectionPolicyResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The unique ID of the request.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -64,13 +64,13 @@ func (s *GetProtectionPolicyResponseBody) Validate() error {
 type GetProtectionPolicyResponseBodyData struct {
 	// The list of associated resource category IDs.
 	BoundResourceCategoryIds []*string `json:"BoundResourceCategoryIds,omitempty" xml:"BoundResourceCategoryIds,omitempty" type:"Repeated"`
-	// The time when the policy was last applied.
+	// The most recent application time. This value is a UNIX timestamp. Unit: seconds.
 	//
 	// example:
 	//
 	// 1742167218
 	LatestApplyTime *int64 `json:"LatestApplyTime,omitempty" xml:"LatestApplyTime,omitempty"`
-	// The ID of the latest application task.
+	// The ID of the most recent application task.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type GetProtectionPolicyResponseBodyData struct {
 	//
 	// p-123***7890
 	ProtectionPolicyId *string `json:"ProtectionPolicyId,omitempty" xml:"ProtectionPolicyId,omitempty"`
-	// The protection policy name.
+	// The name of the protection policy.
 	//
 	// example:
 	//
@@ -183,13 +183,13 @@ func (s *GetProtectionPolicyResponseBodyData) Validate() error {
 }
 
 type GetProtectionPolicyResponseBodyDataSubProtectionPolicies struct {
-	// The sub-protection policy configuration.
+	// The configuration of the sub-protection policy.
 	//
 	// example:
 	//
-	// {\\"autoSnapshotPolicyId\\":\\"sp-123***7890\\"}
+	// {\"autoSnapshotPolicyId\":\"sp-123***7890\"}
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The sub-protection policy type.
+	// The type of the sub-protection policy.
 	//
 	// example:
 	//

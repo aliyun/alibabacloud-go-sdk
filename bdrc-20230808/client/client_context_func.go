@@ -3,13 +3,55 @@ package client
 
 import (
 	"context"
+	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
 )
 
 // Summary:
 //
-// Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the data protection scoring requirements.
+// Archives a specified session. After the session is archived, it becomes read-only. You can view historical events but cannot send messages or make modifications.
+//
+// @param request - ArchiveAgentSessionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ArchiveAgentSessionResponse
+func (client *Client) ArchiveAgentSessionWithContext(ctx context.Context, SessionId *string, request *ArchiveAgentSessionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ArchiveAgentSessionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ArchiveAgentSession"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/agent/sessions/" + dara.PercentEncode(dara.StringValue(SessionId)) + "/archive"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ArchiveAgentSessionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the requirements of data protection scoring.
 //
 // @param request - CheckRulesRequest
 //
@@ -60,7 +102,7 @@ func (client *Client) CheckRulesWithContext(ctx context.Context, request *CheckR
 
 // Summary:
 //
-// Shuts down the Backup and Disaster Recovery Center.
+// Closes the data disaster recovery center.
 //
 // @param headers - map
 //
@@ -83,6 +125,57 @@ func (client *Client) CloseBdrcServiceWithContext(ctx context.Context, headers m
 		BodyType:    dara.String("json"),
 	}
 	_result = &CloseBdrcServiceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a Data Protection Expert agent session and returns the session ID. After the session is created, you can call SendAgentMessage to send messages.
+//
+// @param request - CreateAgentSessionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateAgentSessionResponse
+func (client *Client) CreateAgentSessionWithContext(ctx context.Context, request *CreateAgentSessionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateAgentSessionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		body["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.Title) {
+		body["Title"] = request.Title
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateAgentSession"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/agent/sessions"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateAgentSessionResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -221,6 +314,47 @@ func (client *Client) CreateResourceCategoryWithContext(ctx context.Context, req
 
 // Summary:
 //
+// Deletes a specified session and its associated events and file resources. This operation is irreversible.
+//
+// @param request - DeleteAgentSessionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteAgentSessionResponse
+func (client *Client) DeleteAgentSessionWithContext(ctx context.Context, SessionId *string, request *DeleteAgentSessionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteAgentSessionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteAgentSession"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/agent/sessions/" + dara.PercentEncode(dara.StringValue(SessionId))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteAgentSessionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes a protection policy.
 //
 // @param request - DeleteProtectionPolicyRequest
@@ -309,7 +443,7 @@ func (client *Client) DeleteResourceCategoryWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves the check results for data protection rules.
+// Queries the check results of data protection rules.
 //
 // @param request - DescribeCheckDetailsRequest
 //
@@ -368,7 +502,7 @@ func (client *Client) DescribeCheckDetailsWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries statistics on data redundancy types for a cloud service.
+// Queries statistics information on data redundancy types for cloud services.
 //
 // @param tmpReq - DescribeProductDataRedundancyTypeStatRequest
 //
@@ -494,11 +628,11 @@ func (client *Client) DescribeProductsWithContext(ctx context.Context, tmpReq *D
 
 // Summary:
 //
-// Queries available regions.
+// Queries the list of regions. BDRC is a centralized service. This operation is used for features that are related to specific regions.
 //
 // Description:
 //
-// BDRC本身是中心化的产品，接口用于部分与Region相关的功能使用。
+// BDRC is a centralized service. This operation is used for features that are related to specific regions.
 //
 // @param request - DescribeRegionsRequest
 //
@@ -539,7 +673,7 @@ func (client *Client) DescribeRegionsWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// # Query resources
+// Queries a list of resources.
 //
 // @param tmpReq - DescribeResourcesRequest
 //
@@ -713,7 +847,7 @@ func (client *Client) DescribeRulesWithContext(ctx context.Context, tmpReq *Desc
 
 // Summary:
 //
-// Retrieves the details of an asynchronous task.
+// Queries the details of an asynchronous task.
 //
 // @param headers - map
 //
@@ -746,7 +880,7 @@ func (client *Client) DescribeTaskWithContext(ctx context.Context, TaskId *strin
 
 // Summary:
 //
-// Retrieves asynchronous tasks.
+// Queries the list of asynchronous tasks.
 //
 // @param request - DescribeTasksRequest
 //
@@ -805,7 +939,7 @@ func (client *Client) DescribeTasksWithContext(ctx context.Context, request *Des
 
 // Summary:
 //
-// Lists the most threatened resources.
+// Queries the list of resources with the most risks.
 //
 // @param tmpReq - DescribeTopRiskyResourcesRequest
 //
@@ -866,7 +1000,7 @@ func (client *Client) DescribeTopRiskyResourcesWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Disables the data protection score for a cloud service.
+// Disables the data protection scoring for a cloud service.
 //
 // @param request - DisableCheckProductRequest
 //
@@ -913,7 +1047,7 @@ func (client *Client) DisableCheckProductWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Disables the data protection score for a resource.
+// Disables the data protection scoring for a resource.
 //
 // @param request - DisableCheckResourceRequest
 //
@@ -960,7 +1094,7 @@ func (client *Client) DisableCheckResourceWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Enables data protection scoring for an Alibaba Cloud service.
+// Enables the data protection scoring for an Alibaba Cloud service.
 //
 // @param request - EnableCheckProductRequest
 //
@@ -1007,7 +1141,7 @@ func (client *Client) EnableCheckProductWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Enables data protection scoring for a single resource.
+// Enables the data protection score for a single resource.
 //
 // @param request - EnableCheckResourceRequest
 //
@@ -1054,7 +1188,7 @@ func (client *Client) EnableCheckResourceWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// 开启跨账号管理
+// Enables cross-account management. Only a BDRC delegated administrator can call this operation. This operation starts the trusted service on the resource directory side.
 //
 // @param request - EnableCrossAccountManagementRequest
 //
@@ -1095,7 +1229,136 @@ func (client *Client) EnableCrossAccountManagementWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries the status of the Backup and Disaster Recovery Center.
+// Generates a temporary download URL for a file generated in a session. You must regenerate the URL after it expires.
+//
+// @param request - GenerateAgentFileDownloadLinkRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GenerateAgentFileDownloadLinkResponse
+func (client *Client) GenerateAgentFileDownloadLinkWithContext(ctx context.Context, FileId *string, request *GenerateAgentFileDownloadLinkRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GenerateAgentFileDownloadLinkResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.SessionId) {
+		query["SessionId"] = request.SessionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GenerateAgentFileDownloadLink"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/agent/files/" + dara.PercentEncode(dara.StringValue(FileId)) + "/generate-download-link"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GenerateAgentFileDownloadLinkResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a specified session, including the session title, creation time, last message time, and archiving time.
+//
+// @param request - GetAgentSessionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAgentSessionResponse
+func (client *Client) GetAgentSessionWithContext(ctx context.Context, SessionId *string, request *GetAgentSessionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAgentSessionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAgentSession"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/agent/sessions/" + dara.PercentEncode(dara.StringValue(SessionId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAgentSessionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the activation status and activation time of the Data Protection Expert Agent service. If the service is not activated or is closed, the AgentServiceNotOpened error code is returned.
+//
+// @param request - GetBdrcAgentServiceRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetBdrcAgentServiceResponse
+func (client *Client) GetBdrcAgentServiceWithContext(ctx context.Context, request *GetBdrcAgentServiceRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetBdrcAgentServiceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetBdrcAgentService"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/agent/service"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetBdrcAgentServiceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the status of the Data Disaster Recovery center.
 //
 // @param headers - map
 //
@@ -1257,7 +1520,205 @@ func (client *Client) GetResourceCategoryWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// 创建跨账号纳管关系
+// Interrupts the task running in a specified session and returns the session to the idle state. Archived sessions cannot be interrupted.
+//
+// @param request - InterruptAgentSessionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return InterruptAgentSessionResponse
+func (client *Client) InterruptAgentSessionWithContext(ctx context.Context, SessionId *string, request *InterruptAgentSessionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *InterruptAgentSessionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("InterruptAgentSession"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/agent/sessions/" + dara.PercentEncode(dara.StringValue(SessionId)) + "/interrupt"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &InterruptAgentSessionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query to retrieve the events of a specified session. By default, events are returned in ascending order of processing time. You can use the Order parameter to specify the sort order.
+//
+// @param request - ListAgentEventsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAgentEventsResponse
+func (client *Client) ListAgentEventsWithContext(ctx context.Context, SessionId *string, request *ListAgentEventsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAgentEventsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.Order) {
+		query["Order"] = request.Order
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAgentEvents"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/agent/sessions/" + dara.PercentEncode(dara.StringValue(SessionId)) + "/events"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAgentEventsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query to list the sessions created by the current caller, sorted in descending order by creation time.
+//
+// @param request - ListAgentSessionsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAgentSessionsResponse
+func (client *Client) ListAgentSessionsWithContext(ctx context.Context, request *ListAgentSessionsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAgentSessionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAgentSessions"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/agent/sessions"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAgentSessionsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query to retrieve the list of available skills for the Data Protection Expert agent.
+//
+// @param request - ListAgentSkillsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAgentSkillsResponse
+func (client *Client) ListAgentSkillsWithContext(ctx context.Context, request *ListAgentSkillsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAgentSkillsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAgentSkills"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/agent/skills"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAgentSkillsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the list of cross-account management relationships.
 //
 // @param request - ListCrossAccountsRequest
 //
@@ -1450,7 +1911,7 @@ func (client *Client) ListProtectionPoliciesWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves the application history of the protection policy.
+// Retrieves the application history of a protection policy.
 //
 // @param request - ListProtectionPolicyApplicationsRequest
 //
@@ -1517,7 +1978,7 @@ func (client *Client) ListProtectionPolicyApplicationsWithContext(ctx context.Co
 
 // Summary:
 //
-// Retrieves a list of resource categories.
+// Retrieves the list of resource categories.
 //
 // @param request - ListResourceCategoriesRequest
 //
@@ -1572,7 +2033,48 @@ func (client *Client) ListResourceCategoriesWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Enables the Backup and Disaster Recovery Center.
+// Activates the Data Protection Expert Agent service. The service is activated directly without placing an order. If the service is already activated, repeated calls still return a success response to ensure idempotence.
+//
+// @param request - OpenBdrcAgentServiceRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return OpenBdrcAgentServiceResponse
+func (client *Client) OpenBdrcAgentServiceWithContext(ctx context.Context, request *OpenBdrcAgentServiceRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *OpenBdrcAgentServiceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("OpenBdrcAgentService"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/agent/service/open"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &OpenBdrcAgentServiceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Enables the data disaster recovery center.
 //
 // @param headers - map
 //
@@ -1605,7 +2107,7 @@ func (client *Client) OpenBdrcServiceWithContext(ctx context.Context, headers ma
 
 // Summary:
 //
-// 预检查资源数量
+// Prechecks the resource count.
 //
 // @param tmpReq - PrecheckResourceCountRequest
 //
@@ -1662,7 +2164,224 @@ func (client *Client) PrecheckResourceCountWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// 更新跨账号纳管关系
+// Sends a user message to a specified session, triggers asynchronous processing by the agent, and returns the event ID of the user message. You can receive agent replies in real time by calling StreamAgentEvents or query them by calling ListAgentEvents.
+//
+// @param request - SendAgentMessageRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SendAgentMessageResponse
+func (client *Client) SendAgentMessageWithContext(ctx context.Context, SessionId *string, request *SendAgentMessageRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *SendAgentMessageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Message) {
+		body["Message"] = request.Message
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SendAgentMessage"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/agent/sessions/" + dara.PercentEncode(dara.StringValue(SessionId)) + "/send-message"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SendAgentMessageResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).
+//
+// @param request - StreamAgentEventsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return StreamAgentEventsResponse
+func (client *Client) StreamAgentEventsWithSSECtx(ctx context.Context, SessionId *string, request *StreamAgentEventsRequest, headers map[string]*string, runtime *dara.RuntimeOptions, _yield chan *StreamAgentEventsResponse, _yieldErr chan error) {
+	defer close(_yield)
+	client.streamAgentEventsWithSSECtx_opYieldFunc(_yield, _yieldErr, ctx, SessionId, request, headers, runtime)
+	return
+}
+
+// Summary:
+//
+// Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).
+//
+// @param request - StreamAgentEventsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return StreamAgentEventsResponse
+func (client *Client) StreamAgentEventsWithContext(ctx context.Context, SessionId *string, request *StreamAgentEventsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *StreamAgentEventsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.LastEventId) {
+		query["LastEventId"] = request.LastEventId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("StreamAgentEvents"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/agent/sessions/" + dara.PercentEncode(dara.StringValue(SessionId)) + "/events/stream"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &StreamAgentEventsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Submits the execute result of a custom tool (such as a follow-up card) to recover a session that is waiting for a response. The corresponding tool calling invoke must still be waiting for a response. Otherwise, a fault is returned.
+//
+// @param request - SubmitAgentToolResultRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SubmitAgentToolResultResponse
+func (client *Client) SubmitAgentToolResultWithContext(ctx context.Context, SessionId *string, request *SubmitAgentToolResultRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *SubmitAgentToolResultResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Content) {
+		body["Content"] = request.Content
+	}
+
+	if !dara.IsNil(request.CustomToolUseId) {
+		body["CustomToolUseId"] = request.CustomToolUseId
+	}
+
+	if !dara.IsNil(request.IsError) {
+		body["IsError"] = request.IsError
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SubmitAgentToolResult"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/agent/sessions/" + dara.PercentEncode(dara.StringValue(SessionId)) + "/submit-tool-result"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SubmitAgentToolResultResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the title of a specified session. The title can be up to 128 characters in length. Archived sessions are read-only and cannot be modified.
+//
+// @param request - UpdateAgentSessionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAgentSessionResponse
+func (client *Client) UpdateAgentSessionWithContext(ctx context.Context, SessionId *string, request *UpdateAgentSessionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateAgentSessionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		body["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.Title) {
+		body["Title"] = request.Title
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAgentSession"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/agent/sessions/" + dara.PercentEncode(dara.StringValue(SessionId))),
+		Method:      dara.String("PATCH"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateAgentSessionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Incrementally updates cross-account management relationships. Only BDRC delegated administrators can call this operation.
 //
 // @param tmpReq - UpdateCrossAccountsRequest
 //
@@ -1792,7 +2511,7 @@ func (client *Client) UpdateProtectionPolicyWithContext(ctx context.Context, Pro
 
 // Summary:
 //
-// Updates a resource category.
+// Updates a resource categorization.
 //
 // @param request - UpdateResourceCategoryRequest
 //
@@ -1847,7 +2566,7 @@ func (client *Client) UpdateResourceCategoryWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Updates the resource list. When you call this operation, an asynchronous task is triggered to update your resource list and data protection score.
+// Updates the resources. After you call this operation, an asynchronous task is triggered to update your resources and data protection score.
 //
 // @param request - UpdateResourcesRequest
 //
@@ -1890,4 +2609,53 @@ func (client *Client) UpdateResourcesWithContext(ctx context.Context, request *U
 	}
 	_err = dara.Convert(_body, &_result)
 	return _result, _err
+}
+
+func (client *Client) streamAgentEventsWithSSECtx_opYieldFunc(_yield chan *StreamAgentEventsResponse, _yieldErr chan error, ctx context.Context, SessionId *string, request *StreamAgentEventsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err := request.Validate()
+		if _err != nil {
+			_yieldErr <- _err
+			return
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.LastEventId) {
+		query["LastEventId"] = request.LastEventId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("StreamAgentEvents"),
+		Version:     dara.String("2023-08-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/agent/sessions/" + dara.PercentEncode(dara.StringValue(SessionId)) + "/events/stream"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	sseResp := make(chan *openapi.SSEResponse, 1)
+	go client.CallSSEApiWithCtx(ctx, params, req, runtime, sseResp, _yieldErr)
+	for resp := range sseResp {
+		if !dara.IsNil(resp.Event) && !dara.IsNil(resp.Event.Data) {
+			data := dara.ToMap(dara.ParseJSON(dara.StringValue(resp.Event.Data)))
+			_err := dara.ConvertChan(map[string]interface{}{
+				"statusCode": dara.IntValue(resp.StatusCode),
+				"headers":    resp.Headers,
+				"id":         dara.StringValue(resp.Event.Id),
+				"event":      dara.StringValue(resp.Event.Event),
+				"body":       data,
+			}, _yield)
+			if _err != nil {
+				_yieldErr <- _err
+				return
+			}
+		}
+
+	}
 }

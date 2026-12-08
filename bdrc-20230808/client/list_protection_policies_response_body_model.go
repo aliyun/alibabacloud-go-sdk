@@ -16,9 +16,9 @@ type iListProtectionPoliciesResponseBody interface {
 }
 
 type ListProtectionPoliciesResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data *ListProtectionPoliciesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// The unique ID of the request.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *ListProtectionPoliciesResponseBody) Validate() error {
 }
 
 type ListProtectionPoliciesResponseBodyData struct {
-	// The response parameters.
+	// The response content.
 	Content []*ListProtectionPoliciesResponseBodyDataContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Repeated"`
 	// The maximum number of results requested.
 	//
@@ -70,13 +70,13 @@ type ListProtectionPoliciesResponseBodyData struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The paging token.
+	// The pagination token.
 	//
 	// example:
 	//
 	// CAESGgoSChAKDGNvbXBsZXRlVGltZRABCgQiAggAGAAiQAoJAOTzWWYAAAAACjMDLgAAADFTNzMyZDMwMzAzMDM4NzA3NTcwMzY2MjMwNzY2ODcyMzAzMTY2Nzg3ODY5MzY=
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The total number of entries returned.
+	// The total number of results.
 	//
 	// example:
 	//
@@ -142,29 +142,29 @@ func (s *ListProtectionPoliciesResponseBodyData) Validate() error {
 }
 
 type ListProtectionPoliciesResponseBodyDataContent struct {
-	// The attached resource category IDs.
+	// The IDs of the bound resource categories.
 	BoundResourceCategoryIds []*string `json:"BoundResourceCategoryIds,omitempty" xml:"BoundResourceCategoryIds,omitempty" type:"Repeated"`
-	// The summary of the latest application result.
+	// The summary of the most recent application result.
 	LatestApplySummary *ListProtectionPoliciesResponseBodyDataContentLatestApplySummary `json:"LatestApplySummary,omitempty" xml:"LatestApplySummary,omitempty" type:"Struct"`
-	// The time when the policy was last applied.
+	// The most recent time when the policy was applied. This value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1742167218
 	LatestApplyTime *int64 `json:"LatestApplyTime,omitempty" xml:"LatestApplyTime,omitempty"`
-	// The task ID of the latest policy application.
+	// The task ID of the most recent policy application.
 	//
 	// example:
 	//
 	// t-123***7890
 	LatestTaskId *string `json:"LatestTaskId,omitempty" xml:"LatestTaskId,omitempty"`
-	// The protection policy ID.
+	// The ID of the protection policy.
 	//
 	// example:
 	//
 	// p-123***7890
 	ProtectionPolicyId *string `json:"ProtectionPolicyId,omitempty" xml:"ProtectionPolicyId,omitempty"`
-	// The protection policy name.
+	// The name of the protection policy.
 	//
 	// example:
 	//
@@ -279,15 +279,15 @@ func (s *ListProtectionPoliciesResponseBodyDataContent) Validate() error {
 }
 
 type ListProtectionPoliciesResponseBodyDataContentLatestApplySummary struct {
-	// The count statistics of application status.
+	// The count of application statuses.
 	ApplyStatusCount []*ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryApplyStatusCount `json:"ApplyStatusCount,omitempty" xml:"ApplyStatusCount,omitempty" type:"Repeated"`
-	// The time when the task was completed. Unix timestamp format, in seconds.
+	// The time when the task was completed. This value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1742167218
 	CompleteTime *int64 `json:"CompleteTime,omitempty" xml:"CompleteTime,omitempty"`
-	// The count of resources by type.
+	// The resource count by type.
 	ResourceCount []*ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryResourceCount `json:"ResourceCount,omitempty" xml:"ResourceCount,omitempty" type:"Repeated"`
 }
 
@@ -355,7 +355,7 @@ type ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryApplyStatusC
 	//
 	// FAILED
 	ApplyStatus *string `json:"ApplyStatus,omitempty" xml:"ApplyStatus,omitempty"`
-	// The count of resources by type.
+	// The resource count by type.
 	//
 	// example:
 	//
@@ -394,7 +394,7 @@ func (s *ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryApplySta
 }
 
 type ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryResourceCount struct {
-	// The count of resources by type.
+	// The resource count by type.
 	//
 	// example:
 	//
@@ -439,13 +439,13 @@ func (s *ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryResource
 }
 
 type ListProtectionPoliciesResponseBodyDataContentSubProtectionPolicies struct {
-	// The sub-protection policy configuration.
+	// The configuration of the sub-protection policy.
 	//
 	// example:
 	//
-	// {\\"autoSnapshotPolicyId\\":\\"sp-123***7890\\"}
+	// {\"autoSnapshotPolicyId\":\"sp-123***7890\"}
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The sub-protection policy type.
+	// The type of the sub-protection policy.
 	//
 	// example:
 	//

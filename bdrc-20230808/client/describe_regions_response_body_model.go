@@ -16,7 +16,7 @@ type iDescribeRegionsResponseBody interface {
 }
 
 type DescribeRegionsResponseBody struct {
-	// Response parameters
+	// The response data.
 	Data *DescribeRegionsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,7 +62,7 @@ func (s *DescribeRegionsResponseBody) Validate() error {
 }
 
 type DescribeRegionsResponseBodyData struct {
-	// Regions
+	// The list of regions.
 	Regions []*DescribeRegionsResponseBodyDataRegions `json:"Regions,omitempty" xml:"Regions,omitempty" type:"Repeated"`
 }
 
@@ -97,6 +97,8 @@ func (s *DescribeRegionsResponseBodyData) Validate() error {
 }
 
 type DescribeRegionsResponseBodyDataRegions struct {
+	// The region name.
+	//
 	// example:
 	//
 	// China (Hangzhou)

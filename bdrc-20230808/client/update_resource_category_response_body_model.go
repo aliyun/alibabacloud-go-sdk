@@ -14,7 +14,7 @@ type iUpdateResourceCategoryResponseBody interface {
 }
 
 type UpdateResourceCategoryResponseBody struct {
-	// The unique ID of the request.
+	// The unique identifier of the request.
 	//
 	// example:
 	//

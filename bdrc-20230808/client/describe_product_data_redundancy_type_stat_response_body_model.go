@@ -16,9 +16,9 @@ type iDescribeProductDataRedundancyTypeStatResponseBody interface {
 }
 
 type DescribeProductDataRedundancyTypeStatResponseBody struct {
-	// The response data.
+	// The returned data.
 	Data *DescribeProductDataRedundancyTypeStatResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The unique request ID.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *DescribeProductDataRedundancyTypeStatResponseBody) Validate() error {
 }
 
 type DescribeProductDataRedundancyTypeStatResponseBodyData struct {
-	// The list of records returned by the request.
+	// The collection of records returned in this request.
 	Content []*DescribeProductDataRedundancyTypeStatResponseBodyDataContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Repeated"`
 }
 
@@ -109,7 +109,7 @@ type DescribeProductDataRedundancyTypeStatResponseBodyDataContent struct {
 	//
 	// 1
 	ResourceCount *int64 `json:"ResourceCount,omitempty" xml:"ResourceCount,omitempty"`
-	// The storage class.
+	// The data storage type.
 	//
 	// example:
 	//

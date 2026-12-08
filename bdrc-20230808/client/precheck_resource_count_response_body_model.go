@@ -16,7 +16,10 @@ type iPrecheckResourceCountResponseBody interface {
 }
 
 type PrecheckResourceCountResponseBody struct {
+	// The response data.
 	Data *PrecheckResourceCountResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 86DEBAC9-AB6A-59AB-9E5C-A540E579ECC9
@@ -59,6 +62,8 @@ func (s *PrecheckResourceCountResponseBody) Validate() error {
 }
 
 type PrecheckResourceCountResponseBodyData struct {
+	// The ID of the asynchronous task.
+	//
 	// example:
 	//
 	// t-bp1ewftyzmeg3bl4dtd2

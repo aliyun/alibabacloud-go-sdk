@@ -20,25 +20,25 @@ type iDescribeProductsRequest interface {
 }
 
 type DescribeProductsRequest struct {
-	// Filters by the product type of the resource. If this parameter is not specified, all types are queried.
+	// The product to which the resource belongs. Filters the resource calculation results by the specified product. If this parameter is not specified, no filtering is applied.
 	//
 	// example:
 	//
 	// oss
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The resource category ID.
+	// The resource category ID. Filters the resource calculation results by the specified resource category. If this parameter is not specified, no filtering is applied. Separate multiple resource category IDs with commas (,).
 	//
 	// example:
 	//
 	// rc-000***123
 	ResourceCategoryId *string `json:"ResourceCategoryId,omitempty" xml:"ResourceCategoryId,omitempty"`
-	// The list of resource owner IDs. This parameter is used in cross-account scenarios. If this parameter is left empty, data of the current account is returned by default.
+	// The list of resource owner IDs, used in cross-account unified management. Filters the resource calculation results by the specified accounts. If this parameter is not specified, data of the current logon account is returned.
 	//
 	// example:
 	//
 	// [123***7890]
 	ResourceOwnerIds []*int64 `json:"ResourceOwnerIds,omitempty" xml:"ResourceOwnerIds,omitempty" type:"Repeated"`
-	// Filters by the region where the resource resides. If this parameter is not specified, all regions are queried.
+	// The region ID where the resource resides. Filters the resource calculation results by the specified region. If this parameter is not specified, no filtering is applied. Separate multiple region IDs with commas (,).
 	//
 	// example:
 	//

@@ -20,13 +20,13 @@ type iDescribeCheckDetailsRequest interface {
 }
 
 type DescribeCheckDetailsRequest struct {
-	// The maximum number of entries to return on each page. The default value is 10.
+	// The maximum number of entries to return on each page in a paged query. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used to retrieve the next page of results. Set this parameter to the value of NextToken that is returned from the last API call. For more information about how to set this parameter, see the API description.
+	// The query token. The value is the NextToken parameter value returned by the previous API call. For more information about how to configure the returned data for this operation, see the operation description above.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type DescribeCheckDetailsRequest struct {
 	//
 	// acs:ecs:123***890:cn-shanghai:instance/i-001***90
 	ResourceArn *string `json:"ResourceArn,omitempty" xml:"ResourceArn,omitempty"`
-	// The unique ID of the data protection rule.
+	// The unique identifier of the data protection rule. This parameter is optional. If you do not specify this parameter, the results are not filtered by rule.
 	//
 	// example:
 	//

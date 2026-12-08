@@ -14,7 +14,7 @@ type iDisableCheckResourceResponseBody interface {
 }
 
 type DisableCheckResourceResponseBody struct {
-	// Unique request identity
+	// The unique identifier of the request.
 	//
 	// example:
 	//

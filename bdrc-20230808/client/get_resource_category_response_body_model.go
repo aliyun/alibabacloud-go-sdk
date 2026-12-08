@@ -16,7 +16,7 @@ type iGetResourceCategoryResponseBody interface {
 }
 
 type GetResourceCategoryResponseBody struct {
-	// The returned data.
+	// The response data.
 	Data *GetResourceCategoryResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The unique ID of the request.
 	//
@@ -62,43 +62,43 @@ func (s *GetResourceCategoryResponseBody) Validate() error {
 }
 
 type GetResourceCategoryResponseBodyData struct {
-	// Applicable product type. If empty, matches all products.
+	// The applicable product type. An empty value indicates that all products are matched.
 	//
 	// example:
 	//
 	// ecs
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// Resource category ID, globally unique.
+	// The globally unique ID of the resource category.
 	//
 	// example:
 	//
 	// rc-123***7890
 	ResourceCategoryId *string `json:"ResourceCategoryId,omitempty" xml:"ResourceCategoryId,omitempty"`
-	// Resource name, unique within the namespace.
+	// The name of the resource category. The name is unique within a namespace.
 	//
 	// example:
 	//
 	// My***ResourceCategory
 	ResourceCategoryName *string `json:"ResourceCategoryName,omitempty" xml:"ResourceCategoryName,omitempty"`
-	// Resource category type. Valid values:
+	// The type of the resource category. Valid values:
 	//
-	// - DEFAULT: default group, created by the system, cannot be deleted.
+	// - DEFAULT: The default group. It is created by the system and cannot be deleted.
 	//
-	// - CUSTOM: custom group, can be deleted.
+	// - CUSTOM: The custom group. It can be deleted.
 	//
 	// example:
 	//
 	// CUSTOM
 	ResourceCategoryType *string `json:"ResourceCategoryType,omitempty" xml:"ResourceCategoryType,omitempty"`
-	// Number of resources by type.
+	// The resource count of each type.
 	ResourceCount []*GetResourceCategoryResponseBodyDataResourceCount `json:"ResourceCount,omitempty" xml:"ResourceCount,omitempty" type:"Repeated"`
-	// Resource matcher. If empty, no resources are matched.
+	// The resource matcher. An empty value indicates that no resources are matched.
 	//
 	// example:
 	//
-	// {\\"type\\":\\"BOOL\\",\\"operator\\":\\"AND\\",\\"values\\":[{\\"type\\":\\"TAG\\",\\"key\\":\\"createdBy\\",\\"operator\\":\\"EQUAL\\",\\"values\\":[\\"me\\"]}]}
+	// {\"type\":\"BOOL\",\"operator\":\"AND\",\"values\":[{\"type\":\"TAG\",\"key\":\"createdBy\",\"operator\":\"EQUAL\",\"values\":[\"me\"]}]}
 	ResourceMatcher *string `json:"ResourceMatcher,omitempty" xml:"ResourceMatcher,omitempty"`
-	// Applicable resource type. If empty, matches all resources.
+	// The applicable resource type. An empty value indicates that all resources are matched.
 	//
 	// example:
 	//
@@ -191,13 +191,13 @@ func (s *GetResourceCategoryResponseBodyData) Validate() error {
 }
 
 type GetResourceCategoryResponseBodyDataResourceCount struct {
-	// Number of resources by type.
+	// The resource count of each type.
 	//
 	// example:
 	//
 	// 1
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// Resource type.
+	// The type of the resource.
 	//
 	// example:
 	//

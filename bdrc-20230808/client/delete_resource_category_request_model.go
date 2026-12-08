@@ -14,7 +14,7 @@ type iDeleteResourceCategoryRequest interface {
 }
 
 type DeleteResourceCategoryRequest struct {
-	// Resource category ID
+	// The ID of the resource category.
 	//
 	// This parameter is required.
 	//

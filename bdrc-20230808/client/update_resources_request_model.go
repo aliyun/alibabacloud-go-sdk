@@ -14,7 +14,7 @@ type iUpdateResourcesRequest interface {
 }
 
 type UpdateResourcesRequest struct {
-	// The resource type. If this parameter is not specified, all types of resources are updated.
+	// The resource type. If left empty, all types are updated. You can specify multiple resource types separated by commas (,).
 	//
 	// example:
 	//

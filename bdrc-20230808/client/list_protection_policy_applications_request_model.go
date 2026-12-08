@@ -24,37 +24,37 @@ type iListProtectionPolicyApplicationsRequest interface {
 }
 
 type ListProtectionPolicyApplicationsRequest struct {
-	// The application status.
+	// The application status. Valid values:
 	//
 	// example:
 	//
 	// FAILED
 	ApplyStatus *string `json:"ApplyStatus,omitempty" xml:"ApplyStatus,omitempty"`
-	// The maximum number of results to return in a single page.
+	// The maximum number of records to return in this request.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. The response returns a `NextToken` value only when more results are available. To retrieve the next page, include the `NextToken` from the previous response in your request. If the response does not include a `NextToken` value, all results have been retrieved.
+	// The pagination token. If there is a next page, this field has a return value. If this parameter returns data, there is a next page. You can use the returned NextToken as a request parameter to retrieve the next page of data until the return value is Null, which indicates that all data has been retrieved.
 	//
 	// example:
 	//
 	// cae**********699
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The resource type.
+	// The resource type. Valid values:
 	//
 	// example:
 	//
 	// ACS::ECS::Instance
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The sub-protection policy type.
+	// The type of the sub-protection policy.
 	//
 	// example:
 	//
 	// ECS_AUTO_SNAPSHOT_POLICY
 	SubProtectionPolicyType *string `json:"SubProtectionPolicyType,omitempty" xml:"SubProtectionPolicyType,omitempty"`
-	// The task ID. You can call the DescribeTasks operation to query task IDs.
+	// The task ID. You can call DescribeTasks to query the task ID.
 	//
 	// This parameter is required.
 	//

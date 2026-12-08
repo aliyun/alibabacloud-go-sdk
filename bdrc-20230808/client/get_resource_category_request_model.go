@@ -14,7 +14,7 @@ type iGetResourceCategoryRequest interface {
 }
 
 type GetResourceCategoryRequest struct {
-	// Resource category ID.
+	// The ID of the resource category.
 	//
 	// This parameter is required.
 	//

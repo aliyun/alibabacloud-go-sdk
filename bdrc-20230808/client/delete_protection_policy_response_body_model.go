@@ -14,7 +14,7 @@ type iDeleteProtectionPolicyResponseBody interface {
 }
 
 type DeleteProtectionPolicyResponseBody struct {
-	// The unique identifier of the request.
+	// The unique ID of the request.
 	//
 	// example:
 	//

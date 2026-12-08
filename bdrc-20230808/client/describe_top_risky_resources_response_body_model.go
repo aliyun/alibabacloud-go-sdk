@@ -16,9 +16,9 @@ type iDescribeTopRiskyResourcesResponseBody interface {
 }
 
 type DescribeTopRiskyResourcesResponseBody struct {
-	// The data returned in the response.
+	// The returned data.
 	Data *DescribeTopRiskyResourcesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -62,21 +62,21 @@ func (s *DescribeTopRiskyResourcesResponseBody) Validate() error {
 }
 
 type DescribeTopRiskyResourcesResponseBodyData struct {
-	// A list of resource objects.
+	// The collection of records returned in this request.
 	Content []*DescribeTopRiskyResourcesResponseBodyDataContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Repeated"`
-	// The maximum number of entries to return on each page.
+	// The maximum number of records returned in this request.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token. It can be used in the next request to retrieve a new page of results. If this parameter is not returned, it indicates that all results have been returned.
+	// The position from which the current call starts reading. An empty value indicates that all data has been read.
 	//
 	// example:
 	//
 	// e557bc9a65fe22cb5e2a3b240f06b0de
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The total number of matching entries. This parameter is optional and might not be returned in the response.
+	// The total number of records that match the request conditions. This parameter is optional and may not be returned by default.
 	//
 	// example:
 	//
@@ -142,31 +142,31 @@ func (s *DescribeTopRiskyResourcesResponseBodyData) Validate() error {
 }
 
 type DescribeTopRiskyResourcesResponseBodyDataContent struct {
-	// The size of data in the Archive storage class, in bytes.
+	// The data volume of the archive storage type.
 	//
 	// example:
 	//
 	// 0
 	ArchiveDataSize *int64 `json:"ArchiveDataSize,omitempty" xml:"ArchiveDataSize,omitempty"`
-	// The number of checks that failed.
+	// The number of failed check items.
 	//
 	// example:
 	//
 	// 0
 	CheckFailedCount *int64 `json:"CheckFailedCount,omitempty" xml:"CheckFailedCount,omitempty"`
-	// The size of data in the Cold Archive storage class, in bytes.
+	// The data volume of the cold archive storage type.
 	//
 	// example:
 	//
 	// 0
 	ColdArchiveDataSize *int64 `json:"ColdArchiveDataSize,omitempty" xml:"ColdArchiveDataSize,omitempty"`
-	// The timestamp indicating when the resource was created.
+	// The creation time of the resource. This value is a UNIX timestamp. Unit: seconds.
 	//
 	// example:
 	//
 	// 1697798340
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The data redundancy type. For example, \\"LRS\\" (locally redundant storage).
+	// The data redundancy type.
 	//
 	// example:
 	//
@@ -178,43 +178,43 @@ type DescribeTopRiskyResourcesResponseBodyDataContent struct {
 	//
 	// true
 	EnableCheck *bool `json:"EnableCheck,omitempty" xml:"EnableCheck,omitempty"`
-	// The size of data in the Infrequent Access (IA) storage class, in bytes.
+	// The data volume of the infrequent access storage type.
 	//
 	// example:
 	//
 	// 0
 	IaDataSize *int64 `json:"IaDataSize,omitempty" xml:"IaDataSize,omitempty"`
-	// The product type.
+	// The cloud product type.
 	//
 	// example:
 	//
 	// ecs
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The data protection score of the resource.
+	// The resource protection score.
 	//
 	// example:
 	//
 	// 90
 	ProtectionScore *int32 `json:"ProtectionScore,omitempty" xml:"ProtectionScore,omitempty"`
-	// The timestamp when the protection score was last updated.
+	// The time when the protection score was last updated. This value is a UNIX timestamp. Unit: seconds.
 	//
 	// example:
 	//
 	// 1726036498
 	ProtectionScoreUpdatedTime *int64 `json:"ProtectionScoreUpdatedTime,omitempty" xml:"ProtectionScoreUpdatedTime,omitempty"`
-	// The ID of the region.
+	// The region.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The Alibaba Cloud Resource Name (ARN) of the resource.
+	// The resource ARN (globally unique).
 	//
 	// example:
 	//
 	// acs:ecs:cn-hangzhou:xxxxxxxx:instance/xxxxx
 	ResourceArn *string `json:"ResourceArn,omitempty" xml:"ResourceArn,omitempty"`
-	// The resource ID.
+	// The unique identifier of the resource.
 	//
 	// example:
 	//
@@ -226,7 +226,7 @@ type DescribeTopRiskyResourcesResponseBodyDataContent struct {
 	//
 	// test-server
 	ResourceName *string `json:"ResourceName,omitempty" xml:"ResourceName,omitempty"`
-	// The ID of the Alibaba Cloud account that owns the resource.
+	// The resource owner ID.
 	//
 	// example:
 	//
@@ -238,31 +238,31 @@ type DescribeTopRiskyResourcesResponseBodyDataContent struct {
 	//
 	// ACS::ECS::Instance
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The number of identified risks.
+	// The number of check items with risks.
 	//
 	// example:
 	//
 	// 0
 	RiskCount *int64 `json:"RiskCount,omitempty" xml:"RiskCount,omitempty"`
-	// The size of data in the Standard storage class, in bytes.
+	// The data volume of the standard storage type.
 	//
 	// example:
 	//
 	// 0
 	StandardDataSize *int64 `json:"StandardDataSize,omitempty" xml:"StandardDataSize,omitempty"`
-	// The status of the resource.
+	// The resource status.
 	//
 	// example:
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The storage class of the data. For example, \\"Standard\\".
+	// The data storage class.
 	//
 	// example:
 	//
 	// STANDARD
 	StorageClass *string `json:"StorageClass,omitempty" xml:"StorageClass,omitempty"`
-	// The total data size, in bytes.
+	// The data volume.
 	//
 	// example:
 	//
@@ -280,7 +280,7 @@ type DescribeTopRiskyResourcesResponseBodyDataContent struct {
 	//
 	// vpc-xxxxxxxx
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The ID of the zone.
+	// The zone.
 	//
 	// example:
 	//

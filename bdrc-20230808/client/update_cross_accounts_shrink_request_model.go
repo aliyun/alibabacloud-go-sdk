@@ -16,7 +16,9 @@ type iUpdateCrossAccountsShrinkRequest interface {
 }
 
 type UpdateCrossAccountsShrinkRequest struct {
+	// The cross-account management relationships to add.
 	CreateTargetsShrink *string `json:"CreateTargets,omitempty" xml:"CreateTargets,omitempty"`
+	// The cross-account management relationships to remove.
 	DeleteTargetsShrink *string `json:"DeleteTargets,omitempty" xml:"DeleteTargets,omitempty"`
 }
 

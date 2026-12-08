@@ -16,7 +16,10 @@ type iListCrossAccountsResponseBody interface {
 }
 
 type ListCrossAccountsResponseBody struct {
+	// The response data.
 	Data *ListCrossAccountsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The ID of the request.
+	//
 	// example:
 	//
 	// 5B2F09BF-CEBD-5A7E-AC01-E7F86169A5E5
@@ -59,15 +62,22 @@ func (s *ListCrossAccountsResponseBody) Validate() error {
 }
 
 type ListCrossAccountsResponseBodyData struct {
+	// The response content.
 	Content []*ListCrossAccountsResponseBodyDataContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Repeated"`
+	// The maximum number of results requested.
+	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The pagination token.
+	//
 	// example:
 	//
 	// eKDyCM0zFQ5op7jVMWmNNA==
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The total number of results.
+	//
 	// example:
 	//
 	// 100
@@ -132,22 +142,32 @@ func (s *ListCrossAccountsResponseBodyData) Validate() error {
 }
 
 type ListCrossAccountsResponseBodyDataContent struct {
+	// The creation time. The value is a UNIX timestamp in seconds.
+	//
 	// example:
 	//
 	// 1773738311
 	CreatedTime *int64 `json:"CreatedTime,omitempty" xml:"CreatedTime,omitempty"`
+	// The management mode.
+	//
 	// example:
 	//
 	// MANUAL
 	ManagementMode *string `json:"ManagementMode,omitempty" xml:"ManagementMode,omitempty"`
+	// The ID of the parent target that triggers the automatic management of the current target. This parameter takes effect only when ManagementMode is set to AUTO.
+	//
 	// example:
 	//
 	// r-***
 	ParentTargetId *string `json:"ParentTargetId,omitempty" xml:"ParentTargetId,omitempty"`
+	// The ID of the cross-account management target.
+	//
 	// example:
 	//
 	// 123***7890
 	TargetId *string `json:"TargetId,omitempty" xml:"TargetId,omitempty"`
+	// The type of the cross-account management target.
+	//
 	// example:
 	//
 	// ACCOUNT
