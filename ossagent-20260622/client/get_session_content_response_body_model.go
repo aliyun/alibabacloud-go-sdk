@@ -11,15 +11,25 @@ type iGetSessionContentResponseBody interface {
 	GoString() string
 	SetContent(v []*GetSessionContentResponseBodyContent) *GetSessionContentResponseBody
 	GetContent() []*GetSessionContentResponseBodyContent
+	SetContentSync(v string) *GetSessionContentResponseBody
+	GetContentSync() *string
 	SetRequestId(v string) *GetSessionContentResponseBody
 	GetRequestId() *string
 	SetSessionId(v string) *GetSessionContentResponseBody
 	GetSessionId() *string
+	SetStatus(v string) *GetSessionContentResponseBody
+	GetStatus() *string
 }
 
 type GetSessionContentResponseBody struct {
-	// The conversation text content.
+	// The text content of the conversation.
 	Content []*GetSessionContentResponseBodyContent `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
+	// The synchronization status of the session content. Use this status to determine whether the content returned in the next round of the session is complete.
+	//
+	// example:
+	//
+	// pending/ready/timed_out/unknow
+	ContentSync *string `json:"contentSync,omitempty" xml:"contentSync,omitempty"`
 	// Id of the request
 	//
 	// example:
@@ -32,6 +42,12 @@ type GetSessionContentResponseBody struct {
 	//
 	// UUID
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
+	// The session status. Note that the idle status does not indicate that the session content has been completely returned.
+	//
+	// example:
+	//
+	// generating/waiting_confirm/idle/interrupted/error
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 }
 
 func (s GetSessionContentResponseBody) String() string {
@@ -46,6 +62,10 @@ func (s *GetSessionContentResponseBody) GetContent() []*GetSessionContentRespons
 	return s.Content
 }
 
+func (s *GetSessionContentResponseBody) GetContentSync() *string {
+	return s.ContentSync
+}
+
 func (s *GetSessionContentResponseBody) GetRequestId() *string {
 	return s.RequestId
 }
@@ -54,8 +74,17 @@ func (s *GetSessionContentResponseBody) GetSessionId() *string {
 	return s.SessionId
 }
 
+func (s *GetSessionContentResponseBody) GetStatus() *string {
+	return s.Status
+}
+
 func (s *GetSessionContentResponseBody) SetContent(v []*GetSessionContentResponseBodyContent) *GetSessionContentResponseBody {
 	s.Content = v
+	return s
+}
+
+func (s *GetSessionContentResponseBody) SetContentSync(v string) *GetSessionContentResponseBody {
+	s.ContentSync = &v
 	return s
 }
 
@@ -66,6 +95,11 @@ func (s *GetSessionContentResponseBody) SetRequestId(v string) *GetSessionConten
 
 func (s *GetSessionContentResponseBody) SetSessionId(v string) *GetSessionContentResponseBody {
 	s.SessionId = &v
+	return s
+}
+
+func (s *GetSessionContentResponseBody) SetStatus(v string) *GetSessionContentResponseBody {
+	s.Status = &v
 	return s
 }
 
@@ -101,7 +135,7 @@ type GetSessionContentResponseBodyContent struct {
 	//
 	// example:
 	//
-	// [{\\"role\\":\\"user\\",\\"content\\":\\"Hi OSS\\"}]
+	// [{\"role\":\"user\",\"content\":\"Hi OSS\"}]
 	UserContent *string `json:"userContent,omitempty" xml:"userContent,omitempty"`
 }
 
@@ -163,11 +197,11 @@ func (s *GetSessionContentResponseBodyContent) Validate() error {
 }
 
 type GetSessionContentResponseBodyContentAgentContents struct {
-	// The detailed conversation chunk content. All chunks compose the complete response.
+	// The detailed conversation chunk content. All chunks form the complete response.
 	//
 	// example:
 	//
-	// {\\"id\\":\\"16aa7737-9e6a-4500-abd2-96c5f17d1188\\",\\"object\\":\\"chat.completion.chunk\\",\\"created\\":1788408524,\\"model\\":\\"oss-agent\\",\\"choices\\":[{\\"index\\":0,\\"delta\\":{\\"role\\":\\"assistant\\",\\"content\\":\\"，Hello， I am OSS Agent\\"}}]}
+	// {\"id\":\"16aa7737-9e6a-4500-abd2-96c5f17d1188\",\"object\":\"chat.completion.chunk\",\"created\":1788408524,\"model\":\"oss-agent\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"，Hello， I am OSS Agent\"}}]}
 	AgentContent *string `json:"agentContent,omitempty" xml:"agentContent,omitempty"`
 	// The time when the content was generated, in the yyyy-MM-dd HH:mm:ss,SSS format.
 	//

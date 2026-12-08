@@ -13,6 +13,8 @@ type iChatRequest interface {
 	GetMessages() []*ChatRequestMessages
 	SetSessionId(v string) *ChatRequest
 	GetSessionId() *string
+	SetEnv(v string) *ChatRequest
+	GetEnv() *string
 }
 
 type ChatRequest struct {
@@ -24,6 +26,12 @@ type ChatRequest struct {
 	//
 	// UUID
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
+	// The name of the dedicated environment for the agent.
+	//
+	// example:
+	//
+	// poc
+	Env *string `json:"env,omitempty" xml:"env,omitempty"`
 }
 
 func (s ChatRequest) String() string {
@@ -42,6 +50,10 @@ func (s *ChatRequest) GetSessionId() *string {
 	return s.SessionId
 }
 
+func (s *ChatRequest) GetEnv() *string {
+	return s.Env
+}
+
 func (s *ChatRequest) SetMessages(v []*ChatRequestMessages) *ChatRequest {
 	s.Messages = v
 	return s
@@ -49,6 +61,11 @@ func (s *ChatRequest) SetMessages(v []*ChatRequestMessages) *ChatRequest {
 
 func (s *ChatRequest) SetSessionId(v string) *ChatRequest {
 	s.SessionId = &v
+	return s
+}
+
+func (s *ChatRequest) SetEnv(v string) *ChatRequest {
+	s.Env = &v
 	return s
 }
 
@@ -66,7 +83,7 @@ func (s *ChatRequest) Validate() error {
 }
 
 type ChatRequestMessages struct {
-	// The conversation text content.
+	// The text content of the conversation.
 	//
 	// example:
 	//
