@@ -24,7 +24,7 @@ type DescribeContext0InfoRequest struct {
 	//
 	// pxc-xxx
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The region ID.
+	// The region where the instance resides.
 	//
 	// This parameter is required.
 	//

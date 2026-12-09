@@ -18,9 +18,9 @@ type iDescribeContext0InfoResponseBody interface {
 }
 
 type DescribeContext0InfoResponseBody struct {
-	// The access denial details.
+	// The details of the access denied error.
 	AccessDeniedDetail *DescribeContext0InfoResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
-	// The data details.
+	// The parameter details.
 	Data *DescribeContext0InfoResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// Id of the request
 	//
@@ -110,13 +110,13 @@ type DescribeContext0InfoResponseBodyAccessDeniedDetail struct {
 	//
 	// AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The type of the access denial.
+	// The no-permission type.
 	//
 	// example:
 	//
 	// ImplicitDeny
 	NoPermissionType *string `json:"NoPermissionType,omitempty" xml:"NoPermissionType,omitempty"`
-	// The type of the policy.
+	// The policy type.
 	//
 	// example:
 	//
@@ -237,7 +237,7 @@ type DescribeContext0InfoResponseBodyDataInstance struct {
 	//
 	// mysql.x2.large.2c
 	ClassCode *string `json:"ClassCode,omitempty" xml:"ClassCode,omitempty"`
-	// The list of endpoints.
+	// The endpoints.
 	ConnAddrs []*DescribeContext0InfoResponseBodyDataInstanceConnAddrs `json:"ConnAddrs,omitempty" xml:"ConnAddrs,omitempty" type:"Repeated"`
 	// The creation time.
 	//
@@ -257,7 +257,7 @@ type DescribeContext0InfoResponseBodyDataInstance struct {
 	//
 	// pxc-spsil01pww4hfz-mem
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The full tag of the currently confirmed minor version of the service. This parameter is empty if the version is unknown.
+	// The full tag of the currently confirmed minor version of the service. This field is empty when the version is unknown.
 	//
 	// example:
 	//
@@ -283,6 +283,8 @@ type DescribeContext0InfoResponseBodyDataInstance struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The endpoints of the nodes.
 	ReplicaSets []*DescribeContext0InfoResponseBodyDataInstanceReplicaSets `json:"ReplicaSets,omitempty" xml:"ReplicaSets,omitempty" type:"Repeated"`
+	// The confirmed HTTPS status of the Context0 API and Dashboard. This takes effect after the switchover task is completed. If this field is missing in earlier versions, it should not be considered disabled.
+	SSLEnabled *bool `json:"SSLEnabled,omitempty" xml:"SSLEnabled,omitempty"`
 	// The instance status.
 	//
 	// example:
@@ -363,6 +365,10 @@ func (s *DescribeContext0InfoResponseBodyDataInstance) GetReplicaSets() []*Descr
 	return s.ReplicaSets
 }
 
+func (s *DescribeContext0InfoResponseBodyDataInstance) GetSSLEnabled() *bool {
+	return s.SSLEnabled
+}
+
 func (s *DescribeContext0InfoResponseBodyDataInstance) GetStatus() *string {
 	return s.Status
 }
@@ -433,6 +439,11 @@ func (s *DescribeContext0InfoResponseBodyDataInstance) SetReplicaSets(v []*Descr
 	return s
 }
 
+func (s *DescribeContext0InfoResponseBodyDataInstance) SetSSLEnabled(v bool) *DescribeContext0InfoResponseBodyDataInstance {
+	s.SSLEnabled = &v
+	return s
+}
+
 func (s *DescribeContext0InfoResponseBodyDataInstance) SetStatus(v string) *DescribeContext0InfoResponseBodyDataInstance {
 	s.Status = &v
 	return s
@@ -487,19 +498,19 @@ type DescribeContext0InfoResponseBodyDataInstanceConnAddrs struct {
 	//
 	// pxc-spsil01pww4hfz.polarx.singapore.rds.aliyuncs.com
 	ConnectionString *string `json:"ConnectionString,omitempty" xml:"ConnectionString,omitempty"`
-	// The type of the target node: service or dashboard.
+	// The target node type. Valid values: service, dashboard.
 	//
 	// example:
 	//
 	// service
 	NodeType *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
-	// The port number.
+	// The port.
 	//
 	// example:
 	//
 	// 3306
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The type of the endpoint.
+	// The endpoint type.
 	//
 	// example:
 	//
@@ -517,7 +528,7 @@ type DescribeContext0InfoResponseBodyDataInstanceConnAddrs struct {
 	//
 	// vsw-t4ny14pr37spmjsbv5dc2
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The VPC-connected instance ID.
+	// The VPC instance ID.
 	//
 	// example:
 	//
@@ -627,7 +638,7 @@ type DescribeContext0InfoResponseBodyDataInstanceReplicaSets struct {
 	//
 	// 1
 	NodeCount *int32 `json:"NodeCount,omitempty" xml:"NodeCount,omitempty"`
-	// The type of the target node: service or dashboard.
+	// The target node type. Valid values: service, dashboard.
 	//
 	// example:
 	//
@@ -635,19 +646,19 @@ type DescribeContext0InfoResponseBodyDataInstanceReplicaSets struct {
 	NodeType *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
 	// The node status. Valid values:
 	//
-	// - **0**: running.
+	// - **0**: Running.
 	//
-	// - **1**: creating.
+	// - **1**: Creating.
 	//
-	// - **2**: abnormal.
+	// - **2**: Abnormal.
 	//
-	// - **3**: expired.
+	// - **3**: Expired.
 	//
-	// - **4**: releasing.
+	// - **4**: Releasing.
 	//
-	// - **5**: released.
+	// - **5**: Released.
 	//
-	// - **6**: locked.
+	// - **6**: Locked.
 	//
 	// example:
 	//
@@ -776,13 +787,13 @@ type DescribeContext0InfoResponseBodyDataInstanceReplicaSetsConnAddrs struct {
 	//
 	// pxc-hzrlz8e3khuaoz.polarx.rds.aliyuncs.com
 	ConnectionString *string `json:"ConnectionString,omitempty" xml:"ConnectionString,omitempty"`
-	// The type of the target node: service or dashboard.
+	// The target node type. Valid values: service, dashboard.
 	//
 	// example:
 	//
 	// service
 	NodeType *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
-	// The port number.
+	// The port.
 	//
 	// example:
 	//
@@ -790,9 +801,9 @@ type DescribeContext0InfoResponseBodyDataInstanceReplicaSetsConnAddrs struct {
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
 	// The instance type. Valid values:
 	//
-	// - **ReadWrite**: primary instance.
+	// - **ReadWrite**: Primary instance.
 	//
-	// - **ReadOnly**: read-only instance.
+	// - **ReadOnly**: Read-only instance.
 	//
 	// example:
 	//
@@ -810,7 +821,7 @@ type DescribeContext0InfoResponseBodyDataInstanceReplicaSetsConnAddrs struct {
 	//
 	// vsw-2zedp17pfss1133bvdizl
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The VPC-connected instance ID.
+	// The VPC instance ID.
 	//
 	// example:
 	//
