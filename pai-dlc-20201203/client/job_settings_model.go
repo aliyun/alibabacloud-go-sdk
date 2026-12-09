@@ -19,6 +19,8 @@ type iJobSettings interface {
 	GetBusinessUserId() *string
 	SetCaller(v string) *JobSettings
 	GetCaller() *string
+	SetCrossAccountVpcs(v []*UserVpc) *JobSettings
+	GetCrossAccountVpcs() []*UserVpc
 	SetDataJuicerConfig(v *DataJuicerConfig) *JobSettings
 	GetDataJuicerConfig() *DataJuicerConfig
 	SetDisableEcsStockCheck(v bool) *JobSettings
@@ -67,10 +69,22 @@ type iJobSettings interface {
 
 type JobSettings struct {
 	// The additional advanced parameter settings.
+	//
+	// example:
+	//
+	// {"vm.max_map_count":"262144"}
 	AdvancedSettings map[string]interface{} `json:"AdvancedSettings,omitempty" xml:"AdvancedSettings,omitempty"`
-	// Specifies whether to mount all RDMA NICs.
+	// Specifies whether to mount all RDMA network interface controllers (NICs).
+	//
+	// example:
+	//
+	// false
 	AllocateAllRDMADevices *bool `json:"AllocateAllRDMADevices,omitempty" xml:"AllocateAllRDMADevices,omitempty"`
 	// Specifies whether to allow the job to be scheduled to nodes that are marked as unschedulable or included in the workspace blacklist. If enabled, node status checks are skipped and corresponding bypass configurations are applied.
+	//
+	// example:
+	//
+	// false
 	AllowUnschedulableNodes *bool `json:"AllowUnschedulableNodes,omitempty" xml:"AllowUnschedulableNodes,omitempty"`
 	// The ID of the user associated with the job.
 	//
@@ -84,9 +98,37 @@ type JobSettings struct {
 	//
 	// SilkFlow
 	Caller *string `json:"Caller,omitempty" xml:"Caller,omitempty"`
+	// The cross-account VPC configuration. Currently, only one VPC is allowed.
+	//
+	// example:
+	//
+	// [
+	//
+	//   {
+	//
+	//     "VpcId": "vpc-xxx",
+	//
+	//     "SwitchId": "vsw-xxx",
+	//
+	//     "SecurityGroupId": "sg-xxx",
+	//
+	//     "RoleChain": "[{\"roleType\":\"service\",\"roleArn\":\"acs:ram::BailianResourceAccountUID:role/bailiantodlcrole\",\"assumeRoleFor\":\"BailianResourceAccountUID\"},{\"roleType\":\"user\",\"roleArn\":\"acs:ram::BailianServiceAccountUID:role/roletoassumecustomerrole\"},{\"roleType\":\"service\",\"roleArn\":\"acs:ram::EndUserUID:role/user-role\",\"assumeRoleFor\":\"EndUserUID\"}]",
+	//
+	//     "ExtendedCIDRs": [
+	//
+	//       "192.168.0.0/24",
+	//
+	//       "192.168.1.0/24"
+	//
+	//     ]
+	//
+	//   }
+	//
+	// ]
+	CrossAccountVpcs []*UserVpc `json:"CrossAccountVpcs,omitempty" xml:"CrossAccountVpcs,omitempty" type:"Repeated"`
 	// The DataJuicer job configuration.
 	DataJuicerConfig *DataJuicerConfig `json:"DataJuicerConfig,omitempty" xml:"DataJuicerConfig,omitempty"`
-	// Specifies whether to skip the inventory check. Valid values:
+	// Specifies whether to skip the ECS inventory check. Valid values:
 	//
 	// - true
 	//
@@ -115,6 +157,10 @@ type JobSettings struct {
 	// true
 	EnableCPUAffinity *bool `json:"EnableCPUAffinity,omitempty" xml:"EnableCPUAffinity,omitempty"`
 	// Specifies whether to enable the DSW development mode for the job. If enabled, a sidecar container is injected into the pod.
+	//
+	// example:
+	//
+	// false
 	EnableDSWDev *bool `json:"EnableDSWDev,omitempty" xml:"EnableDSWDev,omitempty"`
 	// Specifies whether to enable fault tolerance monitoring for the job. Valid values:
 	//
@@ -126,7 +172,7 @@ type JobSettings struct {
 	//
 	// false
 	EnableErrorMonitoringInAIMaster *bool `json:"EnableErrorMonitoringInAIMaster,omitempty" xml:"EnableErrorMonitoringInAIMaster,omitempty"`
-	// Specifies whether to allow job nodes to communicate with each other over SSH. The image must have SSHD built-in. This parameter takes effect only for PyTorch jobs that use self-managed computing resources. Valid values:
+	// Specifies whether to allow job nodes to communicate with each other over SSH. The image must have SSHD built in. This parameter takes effect only for PyTorch jobs that use self-managed computing resources. Valid values:
 	//
 	// - true
 	//
@@ -136,7 +182,7 @@ type JobSettings struct {
 	//
 	// true
 	EnableIntraJobSSH *bool `json:"EnableIntraJobSSH,omitempty" xml:"EnableIntraJobSSH,omitempty"`
-	// Specifies whether to allow OSS append operations. Valid values:
+	// Specifies whether to allow OSS append writes. Valid values:
 	//
 	// - true
 	//
@@ -166,7 +212,7 @@ type JobSettings struct {
 	//
 	// true
 	EnableSanityCheck *bool `json:"EnableSanityCheck,omitempty" xml:"EnableSanityCheck,omitempty"`
-	// Specifies whether to allow the job to use tidal resources. Valid values:
+	// Specifies whether to allow the job to use tide resources. Valid values:
 	//
 	// - true
 	//
@@ -196,7 +242,7 @@ type JobSettings struct {
 	JobReservedPolicy *string `json:"JobReservedPolicy,omitempty" xml:"JobReservedPolicy,omitempty"`
 	// The output model configuration. This parameter takes effect only in joint training scenarios.
 	ModelConfig *ModelConfig `json:"ModelConfig,omitempty" xml:"ModelConfig,omitempty"`
-	// The oversold resource usage mode for the job, which can be not accepted, accepted, or only accepted.
+	// The oversold resource usage mode for the job, such as not accepted, accepted, or only accepted.
 	//
 	// example:
 	//
@@ -214,13 +260,17 @@ type JobSettings struct {
 	//
 	// --sanity-check-timing=AfterJobFaultTolerant --sanity-check-timeout-ops=MarkJobFail
 	SanityCheckArgs *string `json:"SanityCheckArgs,omitempty" xml:"SanityCheckArgs,omitempty"`
-	// The shell used to execute job commands, such as /bin/sh or /bin/bash.
+	// The shell used to execute job commands. Valid values: /bin/sh and /bin/bash.
 	//
 	// example:
 	//
 	// /bin/bash
 	Shell *string `json:"Shell,omitempty" xml:"Shell,omitempty"`
 	// The custom tags.
+	//
+	// example:
+	//
+	// {"app":"training"}
 	Tags map[string]*string `json:"Tags,omitempty" xml:"Tags,omitempty"`
 	// The grace period to wait for the pod to exit when the job is terminated, in seconds.
 	//
@@ -256,6 +306,10 @@ func (s *JobSettings) GetBusinessUserId() *string {
 
 func (s *JobSettings) GetCaller() *string {
 	return s.Caller
+}
+
+func (s *JobSettings) GetCrossAccountVpcs() []*UserVpc {
+	return s.CrossAccountVpcs
 }
 
 func (s *JobSettings) GetDataJuicerConfig() *DataJuicerConfig {
@@ -371,6 +425,11 @@ func (s *JobSettings) SetCaller(v string) *JobSettings {
 	return s
 }
 
+func (s *JobSettings) SetCrossAccountVpcs(v []*UserVpc) *JobSettings {
+	s.CrossAccountVpcs = v
+	return s
+}
+
 func (s *JobSettings) SetDataJuicerConfig(v *DataJuicerConfig) *JobSettings {
 	s.DataJuicerConfig = v
 	return s
@@ -482,6 +541,15 @@ func (s *JobSettings) SetTerminationGracePeriodSeconds(v int64) *JobSettings {
 }
 
 func (s *JobSettings) Validate() error {
+	if s.CrossAccountVpcs != nil {
+		for _, item := range s.CrossAccountVpcs {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.DataJuicerConfig != nil {
 		if err := s.DataJuicerConfig.Validate(); err != nil {
 			return err

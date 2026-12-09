@@ -54,9 +54,9 @@ type iCreateTensorboardRequest interface {
 type CreateTensorboardRequest struct {
 	// The visibility of the job. Valid values:
 	//
-	// - PUBLIC: The job is visible to all users in the workspace.
+	// - PUBLIC: visible to all users in the workspace.
 	//
-	// - PRIVATE: The job is visible only to you and administrators in the workspace.
+	// - PRIVATE: visible only to you and administrators in the workspace.
 	//
 	// example:
 	//
@@ -98,25 +98,25 @@ type CreateTensorboardRequest struct {
 	//
 	// dlc-20210126170216-mtl37ge7gkvdz
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The maximum running duration. Unit: minutes.
+	// The maximum running duration in minutes.
 	//
 	// example:
 	//
 	// 240
 	MaxRunningTimeMinutes *int64 `json:"MaxRunningTimeMinutes,omitempty" xml:"MaxRunningTimeMinutes,omitempty"`
-	// The memory size. Unit: GB.
+	// The memory size in GB.
 	//
 	// example:
 	//
 	// 1000
 	Memory *int64 `json:"Memory,omitempty" xml:"Memory,omitempty"`
-	// The extended fields of custom dataset in JSON format. Currently, MountPath is supported, which specifies the custom mount path of custom dataset.
+	// The extended fields of custom dataset in JSON format. Currently, the MountPath field is supported to specify the custom mount path for custom dataset.
 	//
 	// example:
 	//
 	// {"mountpath":"/root/data/"}
 	Options *string `json:"Options,omitempty" xml:"Options,omitempty"`
-	// The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.
+	// The priority of the job. Valid values: 1 to 9. Default value: 1.
 	//
 	// - 1: the lowest priority.
 	//
@@ -128,9 +128,9 @@ type CreateTensorboardRequest struct {
 	Priority *string `json:"Priority,omitempty" xml:"Priority,omitempty"`
 	// The resource quota ID. This parameter is required when you create a TensorBoard job by using resources from a resource quota. <props="china">For more information about how to obtain the resource quota ID, see [ListQuotas](https://help.aliyun.com/document_detail/2628071.html).
 	//
-	// <props="china">Available only on the China site.
+	// <props="china">Released only on the China site.
 	//
-	// Currently, only whitelisted users can use resource quota resources to create TensorBoard jobs. To use this feature, contact us.
+	// Currently, only whitelisted users can create TensorBoard jobs by using resources from a resource quota. To use this feature, contact us.
 	//
 	// example:
 	//
@@ -148,13 +148,13 @@ type CreateTensorboardRequest struct {
 	//
 	// job
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The summary directory.
+	// The Summary directory.
 	//
 	// example:
 	//
 	// /root/data/
 	SummaryPath *string `json:"SummaryPath,omitempty" xml:"SummaryPath,omitempty"`
-	// The relative path of the summary directory.
+	// The relative path of the Summary directory.
 	//
 	// example:
 	//
@@ -162,7 +162,7 @@ type CreateTensorboardRequest struct {
 	SummaryRelativePath *string `json:"SummaryRelativePath,omitempty" xml:"SummaryRelativePath,omitempty"`
 	// The list of dataset configurations mounted to the TensorBoard job.
 	TensorboardDataSources []*TensorboardDataSourceSpec `json:"TensorboardDataSources,omitempty" xml:"TensorboardDataSources,omitempty" type:"Repeated"`
-	// The pay-as-you-go configuration information of TensorBoard, which is used to create a TensorBoard job that uses pay-as-you-go resources.
+	// The pay-as-you-go configuration for TensorBoard, which is used to create a TensorBoard job that uses pay-as-you-go resources.
 	TensorboardSpec *TensorboardSpec `json:"TensorboardSpec,omitempty" xml:"TensorboardSpec,omitempty"`
 	// The URI of the dataset.
 	//

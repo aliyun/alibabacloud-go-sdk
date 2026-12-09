@@ -14,7 +14,7 @@ type iSetJobTemplateDefaultVersionRequest interface {
 }
 
 type SetJobTemplateDefaultVersionRequest struct {
-	// The version number to set as the default.
+	// The target version number.
 	//
 	// This parameter is required.
 	//

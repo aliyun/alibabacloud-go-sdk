@@ -28,15 +28,15 @@ type GetJobSanityCheckResultRequest struct {
 	SanityCheckNumber *int32 `json:"SanityCheckNumber,omitempty" xml:"SanityCheckNumber,omitempty"`
 	// The phase of the computing power health check. Valid values:
 	//
-	// - CheckInit: environment preparation
+	// - CheckInit: Environment preparation.
 	//
-	// - DeviceCheck: single-device computing power check
+	// - DeviceCheck: Single-device computing power check.
 	//
-	// - SingleNodeCommCheck: intra-node communication check
+	// - SingleNodeCommCheck: Intra-node communication check.
 	//
-	// - TwoNodeCommCheck: inter-node communication check between two nodes
+	// - TwoNodeCommCheck: Inter-node communication check between two nodes.
 	//
-	// - AllNodeCommCheck: all-node communication check
+	// - AllNodeCommCheck: All-node communication check.
 	//
 	// example:
 	//

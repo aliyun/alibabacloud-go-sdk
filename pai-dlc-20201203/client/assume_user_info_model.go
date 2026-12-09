@@ -21,6 +21,10 @@ type iAssumeUserInfo interface {
 
 type AssumeUserInfo struct {
 	// The AccessKey ID used for role assumption.
+	//
+	// example:
+	//
+	// LTAI5tExample****KeyId1234
 	AccessKeyId *string `json:"AccessKeyId,omitempty" xml:"AccessKeyId,omitempty"`
 	// The user ID.
 	//
@@ -29,6 +33,10 @@ type AssumeUserInfo struct {
 	// 203610320085271232
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The security token used for role assumption.
+	//
+	// example:
+	//
+	// CAISexample****SecurityToken
 	SecurityToken *string `json:"SecurityToken,omitempty" xml:"SecurityToken,omitempty"`
 	// The user identity type.
 	//

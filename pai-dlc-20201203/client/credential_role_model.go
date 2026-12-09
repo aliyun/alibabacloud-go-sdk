@@ -23,10 +23,18 @@ type iCredentialRole interface {
 
 type CredentialRole struct {
 	// The account on whose behalf the role is assumed.
+	//
+	// example:
+	//
+	// 123456
 	AssumeRoleFor *string `json:"AssumeRoleFor,omitempty" xml:"AssumeRoleFor,omitempty"`
 	// The user identity information used for role assumption.
 	AssumeUserInfo *AssumeUserInfo `json:"AssumeUserInfo,omitempty" xml:"AssumeUserInfo,omitempty"`
 	// The access policy attached during role assumption.
+	//
+	// example:
+	//
+	// {"Version":"1","Statement":[{"Effect":"Allow","Action":["oss:GetObject"],"Resource":["acs:oss:*:*:example-bucket/data/*"]}]}
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
 	// The ARN of the RAM role.
 	//
@@ -34,7 +42,7 @@ type CredentialRole struct {
 	//
 	// acs:ram::1872xxxxxxxxx:role/account-pai-prod
 	RoleArn *string `json:"RoleArn,omitempty" xml:"RoleArn,omitempty"`
-	// The role type. Valid values: service and user.
+	// The role type. Valid values: service, user.
 	//
 	// example:
 	//

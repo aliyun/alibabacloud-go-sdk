@@ -18,7 +18,7 @@ type iGetJobEventsRequest interface {
 }
 
 type GetJobEventsRequest struct {
-	// The end time (UTC) of the event query interval. Default value: current time.
+	// The end time of the time range to query events in UTC. Default value: the current time.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type GetJobEventsRequest struct {
 	//
 	// 100
 	MaxEventsNum *int32 `json:"MaxEventsNum,omitempty" xml:"MaxEventsNum,omitempty"`
-	// The start time (UTC) of the event query interval. Default value: 7 days ago.
+	// The start time of the time range to query events in UTC. Default value: 7 days ago.
 	//
 	// example:
 	//

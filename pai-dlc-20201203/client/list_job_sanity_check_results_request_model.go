@@ -16,9 +16,9 @@ type iListJobSanityCheckResultsRequest interface {
 type ListJobSanityCheckResultsRequest struct {
 	// The sort order. Valid values:
 	//
-	// - desc: Descending order.
+	// - desc: descending order
 	//
-	// - asc: Ascending order.
+	// - asc: ascending order
 	//
 	// example:
 	//

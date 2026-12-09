@@ -72,13 +72,13 @@ type iTensorboard interface {
 }
 
 type Tensorboard struct {
-	// The visibility.
+	// The accessibility.
 	//
 	// example:
 	//
 	// PRIVATE
 	Accessibility *string `json:"Accessibility,omitempty" xml:"Accessibility,omitempty"`
-	// The CPU resources.
+	// The CPU resource.
 	//
 	// example:
 	//
@@ -132,7 +132,7 @@ type Tensorboard struct {
 	//
 	// dlc-20210114104214-vf9lowjt3pso
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The maximum running duration in minutes.
+	// The maximum runtime in minutes.
 	//
 	// example:
 	//
@@ -150,19 +150,19 @@ type Tensorboard struct {
 	//
 	// {"mountpath":"/root/data/"}
 	Options *string `json:"Options,omitempty" xml:"Options,omitempty"`
-	// The priority of the Tensorboard job.
+	// The priority of the TensorBoard job.
 	//
 	// example:
 	//
 	// 1
 	Priority *string `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The ID of the resource group used by Tensorboard.
+	// The ID of the resource group used by TensorBoard.
 	//
 	// example:
 	//
 	// quota12***
 	QuotaId *string `json:"QuotaId,omitempty" xml:"QuotaId,omitempty"`
-	// The name of the resource quota used by Tensorboard.
+	// The name of the resource quota used by TensorBoard.
 	//
 	// example:
 	//
@@ -204,17 +204,17 @@ type Tensorboard struct {
 	//
 	// /summary/
 	SummaryRelativePath *string `json:"SummaryRelativePath,omitempty" xml:"SummaryRelativePath,omitempty"`
-	// The datasets mounted to the Tensorboard job.
+	// The datasets mounted to the TensorBoard job.
 	TensorboardDataSources []*TensorboardDataSourceSpec `json:"TensorboardDataSources,omitempty" xml:"TensorboardDataSources,omitempty" type:"Repeated"`
-	// The Tensorboard ID.
+	// The TensorBoard ID.
 	//
 	// example:
 	//
 	// tensorboard-xxx
 	TensorboardId *string `json:"TensorboardId,omitempty" xml:"TensorboardId,omitempty"`
-	// The pay-as-you-go configuration for the Tensorboard job.
+	// The pay-as-you-go configuration for the TensorBoard job.
 	TensorboardSpec *TensorboardSpec `json:"TensorboardSpec,omitempty" xml:"TensorboardSpec,omitempty"`
-	// The Tensorboard URL.
+	// The TensorBoard URL.
 	//
 	// example:
 	//

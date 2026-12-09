@@ -48,19 +48,19 @@ type iRLFlowStep interface {
 }
 
 type RLFlowStep struct {
-	// The P50 latency in seconds from when trajectories of the step enter the buffer to when batching occurs.
+	// The P50 duration in seconds from when trajectories of the step enter the buffer to when they are batched.
 	//
 	// example:
 	//
 	// 0.8
 	BufferWaitP50 *float64 `json:"BufferWaitP50,omitempty" xml:"BufferWaitP50,omitempty"`
-	// The gap duration in seconds, calculated as train started − rollout finished. This represents batching or transfer wait time.
+	// The gap duration in seconds, calculated as train started minus rollout finished, representing batching or transfer wait time.
 	//
 	// example:
 	//
 	// 0
 	GapSec *float64 `json:"GapSec,omitempty" xml:"GapSec,omitempty"`
-	// The training idle time in seconds, calculated as the current step training start − the previous step training end. If no marker is present, the value falls back to the current step forward computation start − the previous step optimizer end. A value greater than 0 indicates that the trainer is waiting for data.
+	// The idle time in seconds between the training phases of adjacent steps. This value only reflects the time interval and cannot be used alone to determine data waiting or other specific causes.
 	//
 	// example:
 	//
@@ -72,85 +72,85 @@ type RLFlowStep struct {
 	//
 	// 24
 	NSamples *int32 `json:"NSamples,omitempty" xml:"NSamples,omitempty"`
-	// The number of trajectories executed in the step.
+	// The number of trajectories belonging to the current execution of the step.
 	//
 	// example:
 	//
 	// 96
 	NTrajs *int32 `json:"NTrajs,omitempty" xml:"NTrajs,omitempty"`
-	// The latest time when trajectories of the step enter the buffer, in milliseconds.
+	// The latest time a trajectory of the step enters the buffer in milliseconds.
 	//
 	// example:
 	//
 	// 1787474487713
 	ProdEndMs *int64 `json:"ProdEndMs,omitempty" xml:"ProdEndMs,omitempty"`
-	// The earliest time when trajectories of the step enter the buffer, in milliseconds.
+	// The earliest time a trajectory of the step enters the buffer in milliseconds.
 	//
 	// example:
 	//
 	// 1787474487713
 	ProdStartMs *int64 `json:"ProdStartMs,omitempty" xml:"ProdStartMs,omitempty"`
-	// The P50 latency in seconds from when trajectories of the step start execution to when they enter the buffer.
+	// The P50 duration in seconds from when trajectories of the step start execution to when they enter the buffer.
 	//
 	// example:
 	//
 	// 0.8
 	RolloutP50 *float64 `json:"RolloutP50,omitempty" xml:"RolloutP50,omitempty"`
-	// The rollout duration in seconds, calculated as rollout finished − rollout started. This value is null if no marker is present.
+	// The rollout duration in seconds, calculated as rollout finished minus rollout started. This value is empty when no markers are available.
 	//
 	// example:
 	//
 	// 0
 	RolloutSec *float64 `json:"RolloutSec,omitempty" xml:"RolloutSec,omitempty"`
-	// The global step ordinal number.
+	// The global step number.
 	//
 	// example:
 	//
 	// 3
 	Step *int64 `json:"Step,omitempty" xml:"Step,omitempty"`
-	// The forward computation start time, in milliseconds.
+	// The start time of the forward computation in milliseconds.
 	//
 	// example:
 	//
 	// 1787474487713
 	TFwdStartMs *int64 `json:"TFwdStartMs,omitempty" xml:"TFwdStartMs,omitempty"`
-	// The optimizer end time, in milliseconds.
+	// The end time of the optimizer in milliseconds.
 	//
 	// example:
 	//
 	// 1787474487713
 	TOptEndMs *int64 `json:"TOptEndMs,omitempty" xml:"TOptEndMs,omitempty"`
-	// The node operation log "Step N rollout finished" time, in milliseconds.
+	// The time of the "Step N rollout finished" entry in the node logs in milliseconds.
 	//
 	// example:
 	//
 	// 1787474487713
 	TRolloutEndMs *int64 `json:"TRolloutEndMs,omitempty" xml:"TRolloutEndMs,omitempty"`
-	// The node operation log "Step N rollout started" time, in milliseconds (taken from agent_collect_time).
+	// The observed rollout start time for the current step as a millisecond timestamp.
 	//
 	// example:
 	//
 	// 1787474487713
 	TRolloutStartMs *int64 `json:"TRolloutStartMs,omitempty" xml:"TRolloutStartMs,omitempty"`
-	// The node operation log "Step N train finished" time, in milliseconds.
+	// The time of the "Step N train finished" entry in the node logs in milliseconds.
 	//
 	// example:
 	//
 	// 1787474487713
 	TTrainEndMs *int64 `json:"TTrainEndMs,omitempty" xml:"TTrainEndMs,omitempty"`
-	// The node operation log "Step N train started" time, in milliseconds.
+	// The time of the "Step N train started" entry in the node logs in milliseconds.
 	//
 	// example:
 	//
 	// 1787474487713
 	TTrainStartMs *int64 `json:"TTrainStartMs,omitempty" xml:"TTrainStartMs,omitempty"`
-	// The TRAIN_UPDATE (parameter update) time, in milliseconds.
+	// The time of the TRAIN_UPDATE (parameter update) event in milliseconds.
 	//
 	// example:
 	//
 	// 1787474487713
 	TUpdateMs *int64 `json:"TUpdateMs,omitempty" xml:"TUpdateMs,omitempty"`
-	// The training duration in seconds. This value is preferentially calculated as train finished − train started. If no marker is present, the value falls back to the duration from batching to training completion. This value is null if global_step is duplicated because of a job restart.
+	// The duration of the training phase for the step in seconds. This value is not provided when the training start and end times are unavailable.
 	//
 	// example:
 	//

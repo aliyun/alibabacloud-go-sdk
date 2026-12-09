@@ -21,8 +21,16 @@ type iAliyunAccounts interface {
 
 type AliyunAccounts struct {
 	// The UID of the Alibaba Cloud account.
+	//
+	// example:
+	//
+	// 1234567890123456
 	AliyunUid *string `json:"AliyunUid,omitempty" xml:"AliyunUid,omitempty"`
 	// The employee ID of the internal user.
+	//
+	// example:
+	//
+	// 123456
 	EmployeeId *string `json:"EmployeeId,omitempty" xml:"EmployeeId,omitempty"`
 	// The creation time of the record.
 	//

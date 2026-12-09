@@ -46,13 +46,13 @@ type iListRayHistoryServersRequest interface {
 }
 
 type ListRayHistoryServersRequest struct {
-	// The display name of the node.
+	// The display name of the job.
 	//
 	// example:
 	//
 	// test
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The end time of the query range. The node creation time is used for filtering.
+	// The end time of the query interval. The creation time of the job is used for filtering.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type ListRayHistoryServersRequest struct {
 	//
 	// Filter by ID prefix
 	IdPrefix *string `json:"IdPrefix,omitempty" xml:"IdPrefix,omitempty"`
-	// Filters results by the time after which the resource was last modified.
+	// The modification time used for filtering.
 	//
 	// example:
 	//
@@ -80,19 +80,19 @@ type ListRayHistoryServersRequest struct {
 	//
 	// desc
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The page number for a paging query. Paging starts from page 1.
+	// The page number for a paging query. Pages start from 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of RayHistoryServers to return per page in a paging query.
+	// The number of RayHistoryServer resources to return on each page in a paging query.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The payment method. Valid values:
+	// The billing method. Valid values:
 	//
 	// - PrePaid
 	//
@@ -102,19 +102,19 @@ type ListRayHistoryServersRequest struct {
 	//
 	// Postpaid
 	PaymentType *string `json:"PaymentType,omitempty" xml:"PaymentType,omitempty"`
-	// The resource group ID. To query the ID of a dedicated resource group, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
+	// The resource group ID. For more information about how to query the ID of a dedicated resource group, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
 	//
 	// example:
 	//
 	// quotaxxx
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// Specifies whether to return only the RayHistoryServers created by the current user.
+	// Specifies whether to return only the RayHistoryServer resources created by the current logon user.
 	//
 	// example:
 	//
 	// true
 	ShowOwn *bool `json:"ShowOwn,omitempty" xml:"ShowOwn,omitempty"`
-	// The field by which to sort the results. Valid values:
+	// The field by which to sort the returned results. Valid values:
 	//
 	// - DisplayName
 	//
@@ -142,13 +142,13 @@ type ListRayHistoryServersRequest struct {
 	//
 	// - Creating: The RayHistoryServer is being created.
 	//
-	// - Queuing: The RayHistoryServer is queuing.
+	// - Queuing: The RayHistoryServer is in the queue.
 	//
 	// - Running: The RayHistoryServer is running.
 	//
 	// - Stopped: The RayHistoryServer is stopped.
 	//
-	// - Failed: The RayHistoryServer has failed.
+	// - Failed: The RayHistoryServer failed.
 	//
 	// example:
 	//
@@ -160,19 +160,19 @@ type ListRayHistoryServersRequest struct {
 	//
 	// oss://bucket-test-hangzhou.oss-cn-hangzhou-internal.aliyuncs.com/tmp
 	StoragePath *string `json:"StoragePath,omitempty" xml:"StoragePath,omitempty"`
-	// Filters results by user ID.
+	// The user ID used for filtering.
 	//
 	// example:
 	//
 	// 123456789
 	UserIdForFilter *string `json:"UserIdForFilter,omitempty" xml:"UserIdForFilter,omitempty"`
-	// Filters results by username.
+	// The username used for filtering.
 	//
 	// example:
 	//
 	// myusername
 	Username *string `json:"Username,omitempty" xml:"Username,omitempty"`
-	// The workspace ID. <props="china">To obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
+	// The workspace ID. <props="china">For information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
 	//
 	// example:
 	//

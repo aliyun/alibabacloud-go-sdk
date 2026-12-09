@@ -30,7 +30,7 @@ type iListJobTemplatesRequest interface {
 }
 
 type ListJobTemplatesRequest struct {
-	// Filters the list by a fuzzy match of the template description.
+	// Filters the list by fuzzy match on the template description.
 	//
 	// example:
 	//
@@ -48,25 +48,25 @@ type ListJobTemplatesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of items per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The field by which to sort the results.
+	// The sort field.
 	//
 	// example:
 	//
 	// GmtCreateTime
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// Filters the list by an exact match of the template ID.
+	// Filters the list by exact template ID.
 	//
 	// example:
 	//
 	// tpl1****6jcq2q
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// Filters the list by a fuzzy match of the template name.
+	// Filters the list by fuzzy match on the template name.
 	//
 	// example:
 	//

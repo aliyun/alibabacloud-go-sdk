@@ -26,7 +26,7 @@ type RLProgressStages struct {
 	//
 	// 6
 	CurrentIndex *int32 `json:"CurrentIndex,omitempty" xml:"CurrentIndex,omitempty"`
-	// The disagg, colocate, or empty string.
+	// The disagg, colocate, or empty string mode.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type RLProgressStages struct {
 	//
 	// [{"Key":"generation","Label":"Generation","Marker":"start/end generation","Optional":false,"Status":"done","StartTime":1787474487,"EndTime":1787474487,"Duration":0.483}]
 	Stages []*RLProgressStage `json:"Stages,omitempty" xml:"Stages,omitempty" type:"Repeated"`
-	// Indicates whether the stage pipeline for this step is completed.
+	// Indicates whether the stage pipeline for the current step is completed.
 	//
 	// example:
 	//

@@ -17,8 +17,16 @@ type iResourceRequirements interface {
 
 type ResourceRequirements struct {
 	// The resource limits.
+	//
+	// example:
+	//
+	// {"cpu":"1","memory":"1000Mi"}
 	Limits map[string]*string `json:"Limits,omitempty" xml:"Limits,omitempty"`
 	// The resource requests.
+	//
+	// example:
+	//
+	// {"cpu":"1","memory":"1000Mi"}
 	Requests map[string]*string `json:"Requests,omitempty" xml:"Requests,omitempty"`
 }
 

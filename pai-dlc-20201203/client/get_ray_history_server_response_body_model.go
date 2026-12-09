@@ -62,45 +62,43 @@ type GetRayHistoryServerResponseBody struct {
 	//
 	// my-ray-history-server
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The hardware specifications of the public resource group. For the detailed list of specifications, see [PAI-DLC billing](https://help.aliyun.com/document_detail/171758.html).
-	//
-	// 	Notice: Prices vary depending on the specifications.
+	// The hardware specifications of the public resource group. For a detailed list of specifications, access [PAI-DLC billing](https://help.aliyun.com/document_detail/171758.html).	Notice: Prices vary by specification.
 	//
 	// example:
 	//
 	// ecs.g6.large
 	EcsSpec *string `json:"EcsSpec,omitempty" xml:"EcsSpec,omitempty"`
-	// The creation time (UTC).
+	// The creation time in UTC.
 	//
 	// example:
 	//
 	// 2021-01-12T14:35:01Z
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The end time (UTC).
+	// The completion time in UTC.
 	//
 	// example:
 	//
 	// 2021-01-12T15:36:08Z
 	GmtFinishTime *string `json:"GmtFinishTime,omitempty" xml:"GmtFinishTime,omitempty"`
-	// The modification time (UTC).
+	// The modification time in UTC.
 	//
 	// example:
 	//
 	// 2021-01-12T14:36:00Z
 	GmtModifyTime *string `json:"GmtModifyTime,omitempty" xml:"GmtModifyTime,omitempty"`
-	// The maximum runtime duration.
+	// The maximum runtime in minutes.
 	//
 	// example:
 	//
 	// 1000
 	MaxRuntimeMinutes *int32 `json:"MaxRuntimeMinutes,omitempty" xml:"MaxRuntimeMinutes,omitempty"`
-	// The ID of the RayHistoryServer.
+	// The ID of the Ray history server.
 	//
 	// example:
 	//
 	// rhsxxx
 	RayHistoryServerId *string `json:"RayHistoryServerId,omitempty" xml:"RayHistoryServerId,omitempty"`
-	// Ray Dashboard URL。
+	// The Ray Dashboard URL.
 	//
 	// example:
 	//
@@ -118,13 +116,13 @@ type GetRayHistoryServerResponseBody struct {
 	//
 	// ""
 	ReasonMessage *string `json:"ReasonMessage,omitempty" xml:"ReasonMessage,omitempty"`
-	// The ID of the resource group in which the job runs.
+	// The ID of the resource group where the job runs.
 	//
 	// example:
 	//
 	// quotaxxx
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The name of the resource in which the job runs.
+	// The name of the resource where the job runs.
 	//
 	// example:
 	//
@@ -136,25 +134,25 @@ type GetRayHistoryServerResponseBody struct {
 	//
 	// running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The storage path of Ray logs.
+	// The storage path for Ray logs.
 	//
 	// example:
 	//
 	// oss://bucket-test-hangzhou.oss-cn-hangzhou-internal.aliyuncs.com/tmp
 	StoragePath *string `json:"StoragePath,omitempty" xml:"StoragePath,omitempty"`
-	// The tenant ID.
+	// The ID of the tenant.
 	//
 	// example:
 	//
 	// 10**************14
 	TenantId *string `json:"TenantId,omitempty" xml:"TenantId,omitempty"`
-	// The user ID used to filter results.
+	// The ID of the user to which the job belongs.
 	//
 	// example:
 	//
 	// 123456789
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	// The username used to filter results.
+	// The username of the user to which the job belongs.
 	//
 	// example:
 	//

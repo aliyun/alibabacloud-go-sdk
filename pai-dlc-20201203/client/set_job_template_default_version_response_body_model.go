@@ -24,7 +24,7 @@ type SetJobTemplateDefaultVersionResponseBody struct {
 	//
 	// 2
 	DefaultVersion *int32 `json:"DefaultVersion,omitempty" xml:"DefaultVersion,omitempty"`
-	// The time the template was last modified.
+	// The modification time.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//

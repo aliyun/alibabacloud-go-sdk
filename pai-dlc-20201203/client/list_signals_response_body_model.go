@@ -48,7 +48,7 @@ type ListSignalsResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-xxxxxxx
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of signal records for the job. Each element has the same structure as the response of GetSignal.
+	// The list of signal records for the job. The structure of each element is the same as the response of GetSignal.
 	Signals []*ListSignalsResponseBodySignals `json:"Signals,omitempty" xml:"Signals,omitempty" type:"Repeated"`
 	// The total number of records.
 	//
@@ -146,7 +146,7 @@ type ListSignalsResponseBodySignals struct {
 	//
 	// 2025-12-30T14:07:38+08:00
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The message of the returned result.
+	// The prompt message of the returned result.
 	//
 	// example:
 	//

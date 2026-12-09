@@ -35,8 +35,16 @@ type FreeResourceItem struct {
 	// 2
 	AvailableNumber *int64 `json:"AvailableNumber,omitempty" xml:"AvailableNumber,omitempty"`
 	// The cluster ID.
+	//
+	// example:
+	//
+	// cluster-example-001
 	ClusterID *string `json:"ClusterID,omitempty" xml:"ClusterID,omitempty"`
 	// The cluster name.
+	//
+	// example:
+	//
+	// example-training-cluster
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
 	// The idle resource ID.
 	//

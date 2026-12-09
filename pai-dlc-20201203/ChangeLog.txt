@@ -1,3 +1,21 @@
+2026-12-09 Version: v1.13.0
+- Support API GetJobPagedEvents.
+- Support API GetJobPagedLogs.
+- Support API GetPodContextEvents.
+- Support API GetPodContextLogs.
+- Support API GetPodPagedEvents.
+- Support API GetPodPagedLogs.
+- Support API GetRLFlowAnalysis.
+- Support API GetRLLogContext.
+- Support API GetRLSample.
+- Support API GetRLTrainingProgress.
+- Support API GetRLTrajectory.
+- Support API ListRLSamples.
+- Support API ListRLTrajectories.
+- Update API GetJob: add response parameters Body.UpdateJobContext.
+- Update API UpdateJob: add request parameters body.HotReplaceSpec.
+
+
 2026-11-06 Version: v1.12.5
 - Update API GetWebTerminal: add request parameters ContainerName.
 

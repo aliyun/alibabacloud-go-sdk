@@ -32,7 +32,13 @@ type iQuota interface {
 }
 
 type Quota struct {
-	ClusterId   *string      `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	// example:
+	//
+	// cluster-example-001
+	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	// example:
+	//
+	// example-training-cluster
 	ClusterName *string      `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
 	QuotaConfig *QuotaConfig `json:"QuotaConfig,omitempty" xml:"QuotaConfig,omitempty"`
 	// example:

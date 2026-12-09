@@ -16,13 +16,13 @@ type iGetDashboardRequest interface {
 }
 
 type GetDashboardRequest struct {
-	// Specifies whether the link is a shared link. If set to true, the token parameter is also required.
+	// Specifies whether the link is shared. If true, the token parameter is currently required.
 	//
 	// example:
 	//
 	// false
 	IsShared *bool `json:"isShared,omitempty" xml:"isShared,omitempty"`
-	// The token obtained from the GetToken operation.
+	// The token obtained from GetToken.
 	//
 	// example:
 	//

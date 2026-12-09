@@ -26,9 +26,9 @@ type iGetPodLogsResponseBody interface {
 }
 
 type GetPodLogsResponseBody struct {
-	// The container information that may be associated with the node.
+	// The information about the containers that may be associated with the node.
 	ContainerInfo *ContainerInfo `json:"ContainerInfo,omitempty" xml:"ContainerInfo,omitempty"`
-	// The containers used to filter logs. Separate multiple container names with commas (,).
+	// The containers whose logs are filtered. Separate multiple container names with commas (,).
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type GetPodLogsResponseBody struct {
 	//
 	// dlc-20210126170216-******
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The log list.
+	// The list of logs.
 	Logs []*string `json:"Logs,omitempty" xml:"Logs,omitempty" type:"Repeated"`
 	// The node ID.
 	//
@@ -54,7 +54,7 @@ type GetPodLogsResponseBody struct {
 	//
 	// 94a7cc7c-0033-48b5-85bd-71c63592c268
 	PodUid *string `json:"PodUid,omitempty" xml:"PodUid,omitempty"`
-	// The request ID of this call, used for diagnostics and troubleshooting.
+	// The ID of the request. You can use this ID for troubleshooting and diagnostics.
 	//
 	// example:
 	//

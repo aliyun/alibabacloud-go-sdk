@@ -54,27 +54,27 @@ type iListTensorboardsRequest interface {
 type ListTensorboardsRequest struct {
 	// The visibility of the job. Valid values:
 	//
-	// - PUBLIC: The job is visible to all users in the workspace.
+	// - PUBLIC: visible to all users in the workspace
 	//
-	// - PRIVATE: The job is visible only to you and administrators in the workspace.
+	// - PRIVATE: visible only to you and administrators in the workspace
 	//
 	// example:
 	//
 	// PRIVATE
 	Accessibility *string `json:"Accessibility,omitempty" xml:"Accessibility,omitempty"`
-	// The display name of the TensorBoard instance.
+	// The display name of the Tensorboard.
 	//
 	// example:
 	//
 	// TestTensorboard
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The end time of the query interval. Filters instances by the UTC creation time of the TensorBoard instance. If this parameter is left empty, the default value is the current time.
+	// The end time of the query interval. Filters results by the UTC creation time of the Tensorboard. If left empty, the default value is the current time.
 	//
 	// example:
 	//
 	// 2020-11-09T14:45:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// Filters TensorBoard instances by the DLC job ID. Refer to [ListJobs](https://help.aliyun.com/document_detail/459676.html) to obtain the job ID.
+	// Filters Tensorboard jobs by DLC job ID. Refer to [ListJobs](https://help.aliyun.com/document_detail/459676.html) to obtain the job ID.
 	//
 	// example:
 	//
@@ -82,31 +82,31 @@ type ListTensorboardsRequest struct {
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
 	// The sort order. Valid values:
 	//
-	// - desc: Descending order.
+	// - desc: descending order
 	//
-	// - asc: Ascending order.
+	// - asc: ascending order
 	//
 	// example:
 	//
 	// desc
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The page number of the current page in the paged query. Pages start from 1.
+	// The page number for the paging query. The starting value is 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of TensorBoard instances to return on each page in the paged query.
+	// The number of Tensorboards to return per page in the paging query.
 	//
 	// example:
 	//
 	// 50
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The billing method of the TensorBoard instance. Valid values:
+	// The billing type of the Tensorboard job. Valid values:
 	//
-	// - Free: The instance uses free resources.
+	// - Free: The Tensorboard job uses free resources.
 	//
-	// - Postpaid: The instance uses pay-as-you-go resources.
+	// - Postpaid: The Tensorboard job uses pay-as-you-go resources.
 	//
 	// example:
 	//
@@ -114,15 +114,15 @@ type ListTensorboardsRequest struct {
 	PaymentType *string `json:"PaymentType,omitempty" xml:"PaymentType,omitempty"`
 	// The resource quota ID.
 	//
-	// > - Currently, only whitelisted users can use resource quotas to create TensorBoard instances. To use this feature, contact us.
+	// > - Currently, only whitelisted users can use resource quotas to create Tensorboard jobs. Contact us to use this feature.
 	//
-	// > - This parameter is valid only when the TensorBoard instance uses resources from a resource quota.
+	// > - This value is valid only when the Tensorboard job uses resources from a resource quota.
 	//
 	// example:
 	//
 	// quota12***
 	QuotaId *string `json:"QuotaId,omitempty" xml:"QuotaId,omitempty"`
-	// Specifies whether to return only the TensorBoard instances created by the current logged-on user.
+	// Specifies whether to return only the Tensorboards created by the current logged-in user.
 	//
 	// example:
 	//
@@ -130,9 +130,9 @@ type ListTensorboardsRequest struct {
 	ShowOwn *bool `json:"ShowOwn,omitempty" xml:"ShowOwn,omitempty"`
 	// The field by which to sort the returned results. Valid values:
 	//
-	// - DisplayName: The name of the job.
+	// - DisplayName: the job name
 	//
-	// - GmtCreateTime: The creation time of the job.
+	// - GmtCreateTime: the job creation time
 	//
 	// example:
 	//
@@ -150,29 +150,29 @@ type ListTensorboardsRequest struct {
 	//
 	// job
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The start time of the query interval. Filters instances by the UTC creation time of the TensorBoard instance. If this parameter is left empty, the default value is 7 days before the current time.
+	// The start time of the query interval. Filters results by the UTC creation time of the Tensorboard. If left empty, the default value is 7 days before the current time.
 	//
 	// example:
 	//
 	// 2020-11-08T16:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The status of the TensorBoard instance. Valid values:
+	// The Tensorboard status. Valid values:
 	//
-	// - Creating: The instance is being created.
+	// - Creating: The Tensorboard is being created.
 	//
-	// - Running: The instance is running.
+	// - Running: The Tensorboard is running.
 	//
-	// - Stopped: The instance is stopped.
+	// - Stopped: The Tensorboard is stopped.
 	//
-	// - Succeeded: The instance succeeded.
+	// - Succeeded: The Tensorboard has succeeded.
 	//
-	// - Failed: The instance failed.
+	// - Failed: The Tensorboard has failed.
 	//
 	// example:
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Filters TensorBoard instances by the TensorBoard ID.
+	// Filters the Tensorboard list by Tensorboard ID.
 	//
 	// example:
 	//
@@ -190,17 +190,17 @@ type ListTensorboardsRequest struct {
 	//
 	// she****mo
 	Username *string `json:"Username,omitempty" xml:"Username,omitempty"`
-	// Specifies whether to display details. Valid values:
+	// Specifies whether to show details. Valid values:
 	//
-	// - true: Displays details.
+	// - true: Shows details.
 	//
-	// - false: Does not display details.
+	// - false: Does not show details.
 	//
 	// example:
 	//
 	// true
 	Verbose *bool `json:"Verbose,omitempty" xml:"Verbose,omitempty"`
-	// The workspace ID. Retrieves the list of TensorBoard instances based on the workspace ID. <props="china">Refer to [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html) to obtain the workspace ID.
+	// The workspace ID. Queries the Tensorboard list based on the workspace ID. <props="china">Refer to [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html) to obtain the workspace ID.
 	//
 	// example:
 	//

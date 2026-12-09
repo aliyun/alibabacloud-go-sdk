@@ -22,7 +22,7 @@ type iRLProgressFatal interface {
 }
 
 type RLProgressFatal struct {
-	// The agent_collect_time of the anchor line, represented as a nanosecond string that exceeds the JavaScript safe integer limit.
+	// The agent_collect_time of the anchor line, which is a nanosecond string exceeding the JavaScript safe integer limit.
 	//
 	// example:
 	//

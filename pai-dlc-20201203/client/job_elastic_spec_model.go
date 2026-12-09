@@ -43,6 +43,10 @@ type iJobElasticSpec interface {
 
 type JobElasticSpec struct {
 	// The AIMaster Docker image.
+	//
+	// example:
+	//
+	// registry/aimaster:v1
 	AIMasterDockerImage *string `json:"AIMasterDockerImage,omitempty" xml:"AIMasterDockerImage,omitempty"`
 	// The resource specifications for the AIMaster role.
 	//

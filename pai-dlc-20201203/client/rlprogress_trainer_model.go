@@ -25,7 +25,7 @@ type RLProgressTrainer struct {
 	// if can be null:
 	// true
 	Micro *RLProgressMicro `json:"Micro,omitempty" xml:"Micro,omitempty"`
-	// The current mini-batch ordinal number.
+	// The current mini-batch index.
 	//
 	// example:
 	//

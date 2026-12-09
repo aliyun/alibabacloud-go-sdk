@@ -37,6 +37,10 @@ type SanityCheckResultItem struct {
 	// 2023-11-30T16:47:30.378817+08:00
 	FinishedAt *string `json:"FinishedAt,omitempty" xml:"FinishedAt,omitempty"`
 	// The check result details.
+	//
+	// example:
+	//
+	// GPU health check passed.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The check phase.
 	//

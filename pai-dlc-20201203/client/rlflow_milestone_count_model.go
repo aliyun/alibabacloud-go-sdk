@@ -16,17 +16,17 @@ type iRLFlowMilestoneCount interface {
 }
 
 type RLFlowMilestoneCount struct {
-	// The number of in-transit trajectories that remain at this milestone.
+	// The number of in-transit trajectories at this milestone.
 	//
 	// example:
 	//
 	// 96
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The milestone. Valid values are the same as those of Stuck[].Milestone.
+	// The milestone. The valid values are the same as those of Stuck[].Milestone.
 	//
 	// example:
 	//
-	// 生成中
+	// Generating
 	Milestone *string `json:"Milestone,omitempty" xml:"Milestone,omitempty"`
 }
 

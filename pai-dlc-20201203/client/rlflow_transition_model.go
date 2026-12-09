@@ -30,7 +30,7 @@ type iRLFlowTransition interface {
 }
 
 type RLFlowTransition struct {
-	// The average duration in seconds.
+	// The average execution duration in seconds.
 	//
 	// example:
 	//
@@ -42,43 +42,43 @@ type RLFlowTransition struct {
 	//
 	// 96
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The phase identifier. Valid values: dispatch_wait, start_wait, env_prepare, generation, agent_finish, reward, buffer_wait, logprob, ref_logprob, advantage, update, and e2e.
+	// The stage identifier: dispatch_wait / start_wait / env_prepare / generation / agent_finish / reward / buffer_wait / logprob / ref_logprob / advantage / update / e2e.
 	//
 	// example:
 	//
 	// traj
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The Chinese name of the phase.
+	// The Chinese name of the stage.
 	//
 	// example:
 	//
-	// 生成轨迹
+	// Trajectory generation
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The maximum duration in seconds.
+	// The maximum execution duration in seconds.
 	//
 	// example:
 	//
 	// 9.2
 	Max *float64 `json:"Max,omitempty" xml:"Max,omitempty"`
-	// The P50 duration in seconds.
+	// The P50 execution duration in seconds.
 	//
 	// example:
 	//
 	// 0.8
 	P50 *float64 `json:"P50,omitempty" xml:"P50,omitempty"`
-	// The P90 duration in seconds.
+	// The P90 execution duration in seconds.
 	//
 	// example:
 	//
 	// 5.9
 	P90 *float64 `json:"P90,omitempty" xml:"P90,omitempty"`
-	// The P99 duration in seconds.
+	// The P99 execution duration in seconds.
 	//
 	// example:
 	//
 	// 8.6
 	P99 *float64 `json:"P99,omitempty" xml:"P99,omitempty"`
-	// The slowest 5 trajectories.
+	// The top 5 slowest trajectories.
 	//
 	// example:
 	//

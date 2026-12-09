@@ -42,7 +42,7 @@ type ListSignalsRequest struct {
 	//
 	// 20
 	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The field used for sorting.
+	// The sort field.
 	//
 	// example:
 	//

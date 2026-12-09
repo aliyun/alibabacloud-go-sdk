@@ -18,13 +18,13 @@ type iListJobSanityCheckResultsResponseBody interface {
 }
 
 type ListJobSanityCheckResultsResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 1AC9xxx-3xxx-5xxx2-xxxx-FA5
 	RequestID *string `json:"RequestID,omitempty" xml:"RequestID,omitempty"`
-	// All computing power health check results.
+	// The computing power health check results.
 	SanityCheckResults [][]*SanityCheckResultItem `json:"SanityCheckResults,omitempty" xml:"SanityCheckResults,omitempty" type:"Repeated"`
 	// The total number of health check results that meet the filter conditions.
 	//

@@ -22,7 +22,7 @@ type iListJobTemplatesResponseBody interface {
 }
 
 type ListJobTemplatesResponseBody struct {
-	// The list of templates.
+	// The template list.
 	JobTemplates []*ListJobTemplatesResponseBodyJobTemplates `json:"JobTemplates,omitempty" xml:"JobTemplates,omitempty" type:"Repeated"`
 	// The current page number.
 	//
@@ -30,7 +30,7 @@ type ListJobTemplatesResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of items per page.
 	//
 	// example:
 	//
@@ -129,7 +129,7 @@ type ListJobTemplatesResponseBodyJobTemplates struct {
 	//
 	// job description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The time when the template was created.
+	// The creation time.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -137,7 +137,7 @@ type ListJobTemplatesResponseBodyJobTemplates struct {
 	//
 	// 2026-01-23T07:29:06Z
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The time when the template was last modified.
+	// The modification time.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -145,7 +145,7 @@ type ListJobTemplatesResponseBodyJobTemplates struct {
 	//
 	// 2026-03-03T05:48:02Z
 	GmtModifyTime *string `json:"GmtModifyTime,omitempty" xml:"GmtModifyTime,omitempty"`
-	// The most recent time when a task was successfully created by using this template.
+	// The most recent time a task was successfully created by using this template.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -159,7 +159,7 @@ type ListJobTemplatesResponseBodyJobTemplates struct {
 	//
 	// {}
 	Metadata map[string]interface{} `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
-	// The ID of the user who last modified the template.
+	// The last modifier ID.
 	//
 	// example:
 	//
@@ -183,7 +183,7 @@ type ListJobTemplatesResponseBodyJobTemplates struct {
 	//
 	// 142388383837****
 	TenantId *string `json:"TenantId,omitempty" xml:"TenantId,omitempty"`
-	// The ID of the user who created the template.
+	// The creator ID.
 	//
 	// example:
 	//

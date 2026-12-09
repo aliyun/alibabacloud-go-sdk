@@ -28,7 +28,7 @@ type DebuggerConfig struct {
 	//
 	// example:
 	//
-	// {\\"description\\":\\"This is a new pytorchjob template\\"}
+	// {\"description\":\"This is a new pytorchjob template\"}
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The system-generated unique ID of the debug config.
 	//

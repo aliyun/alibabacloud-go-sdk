@@ -66,7 +66,7 @@ type CreateJobTemplateResponseBody struct {
 	//
 	// 2026-01-12T14:36:00Z
 	GmtModifyTime *string `json:"GmtModifyTime,omitempty" xml:"GmtModifyTime,omitempty"`
-	// The most recent time when a node was successfully created by using this template. This parameter is not returned if you create a template that has not been used.
+	// The time when the template was last used.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -74,7 +74,7 @@ type CreateJobTemplateResponseBody struct {
 	//
 	// 2026-09-03T11:30:00Z
 	LastUsedTime *string `json:"LastUsedTime,omitempty" xml:"LastUsedTime,omitempty"`
-	// The custom key-value pair metadata defined by the user.
+	// The user-defined key-value pair metadata.
 	//
 	// example:
 	//
@@ -110,7 +110,7 @@ type CreateJobTemplateResponseBody struct {
 	//
 	// 20**************02
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	// The version number of the currently returned version.
+	// The version number returned in the current response.
 	//
 	// example:
 	//

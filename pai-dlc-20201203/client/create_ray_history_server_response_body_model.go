@@ -22,7 +22,7 @@ type CreateRayHistoryServerResponseBody struct {
 	//
 	// rhsxxxx
 	RayHistoryServerId *string `json:"RayHistoryServerId,omitempty" xml:"RayHistoryServerId,omitempty"`
-	// The request ID of this call, used for diagnostics and troubleshooting.
+	// The ID of the request. You can use this ID for troubleshooting and support.
 	//
 	// example:
 	//

@@ -30,7 +30,7 @@ type RLProgressSlow struct {
 	//
 	// 42.5
 	Elapsed *float64 `json:"Elapsed,omitempty" xml:"Elapsed,omitempty"`
-	// The log timestamp of the slowest entry in UNIX seconds.
+	// The log time of the slowest entry in UNIX seconds.
 	//
 	// example:
 	//

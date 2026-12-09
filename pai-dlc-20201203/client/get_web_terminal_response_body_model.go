@@ -34,17 +34,17 @@ type GetWebTerminalResponseBody struct {
 	//
 	//   ws.onopen = function open() {
 	//
-	//     console.warn(\\"connected\\");
+	//     console.warn(\"connected\");
 	//
-	//     term.write(\\"\\");
+	//     term.write(\"\");
 	//
 	//   };
 	//
 	//   ws.onclose = function close() {
 	//
-	//     console.warn(\\"disconnected\\");
+	//     console.warn(\"disconnected\");
 	//
-	//     term.write(\\"Connection closed\\");
+	//     term.write(\"Connection closed\");
 	//
 	//   };
 	//
@@ -56,13 +56,13 @@ type GetWebTerminalResponseBody struct {
 	//
 	//     console.warn(msg);
 	//
-	//     if (msg.operation === \\"stdout\\") {
+	//     if (msg.operation === \"stdout\") {
 	//
 	//       term.write(msg.data);
 	//
 	//     } else {
 	//
-	//       console.warn(\\"invalid msg operation: \\" + msg);
+	//       console.warn(\"invalid msg operation: \" + msg);
 	//
 	//     }
 	//
@@ -72,7 +72,7 @@ type GetWebTerminalResponseBody struct {
 	//
 	//   term.onData(data => {
 	//
-	//     const msg = { operation: \\"stdin\\", data: data };
+	//     const msg = { operation: \"stdin\", data: data };
 	//
 	//     ws.send(JSON.stringify(msg));
 	//
@@ -80,7 +80,7 @@ type GetWebTerminalResponseBody struct {
 	//
 	//   term.onResize(size => {
 	//
-	//     const msg = { operation: \\"resize\\", cols: size.cols, rows: size.rows };
+	//     const msg = { operation: \"resize\", cols: size.cols, rows: size.rows };
 	//
 	//     ws.send(JSON.stringify(msg));
 	//

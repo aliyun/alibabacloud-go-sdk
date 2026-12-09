@@ -18,15 +18,15 @@ type iListRayHistoryServersResponseBody interface {
 }
 
 type ListRayHistoryServersResponseBody struct {
-	// The list of RayHistoryServers.
+	// The list of RayHistoryServer resources.
 	RayHistoryServers []*ListRayHistoryServersResponseBodyRayHistoryServers `json:"RayHistoryServers,omitempty" xml:"RayHistoryServers,omitempty" type:"Repeated"`
-	// The request ID of this call, used for diagnostics and troubleshooting.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 473469C7-AA6F-4DC5-B3DB-xxxxxxx
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of nodes that match the filter conditions.
+	// The total number of jobs that meet the filter conditions.
 	//
 	// example:
 	//
@@ -85,57 +85,57 @@ func (s *ListRayHistoryServersResponseBody) Validate() error {
 type ListRayHistoryServersResponseBodyRayHistoryServers struct {
 	// The visibility of the job. Valid values:
 	//
-	// - PUBLIC: Visible to all users in the workspace.
+	// - PUBLIC: The job is visible to all users in the workspace.
 	//
-	// - PRIVATE (default): Visible only to you and administrators in the workspace.
+	// - PRIVATE: The job is visible only to you and administrators in the workspace. This is the default value.
 	//
 	// example:
 	//
 	// PUBLIC
 	Accessibility *string `json:"Accessibility,omitempty" xml:"Accessibility,omitempty"`
-	// The display name of the node.
+	// The display name of the job.
 	//
 	// example:
 	//
 	// AEB-RECHARGE-TASK-14478-1778466397-main-4-
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The hardware specifications of the public resource group. To access a detailed list of specifications, see [PAI-DLC billing overview](https://help.aliyun.com/document_detail/171758.html).	Notice: Prices vary by specification.
+	// The hardware specifications of the public resource group. To access the detailed list of specifications, see [PAI-DLC billing](https://help.aliyun.com/document_detail/171758.html).	Notice: Prices vary by specification.
 	//
 	// example:
 	//
 	// ecs.g6.xlarge
 	EcsSpec *string `json:"EcsSpec,omitempty" xml:"EcsSpec,omitempty"`
-	// The time when the job was created, in UTC.
+	// The time when the job was created. The time is in UTC.
 	//
 	// example:
 	//
 	// 2025-12-30T02:43:52Z
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The time when the job finished, in UTC.
+	// The end time. The time is in UTC.
 	//
 	// example:
 	//
 	// 2026-01-27T09:17:11Z
 	GmtFinishTime *string `json:"GmtFinishTime,omitempty" xml:"GmtFinishTime,omitempty"`
-	// The time when the job was last modified, in UTC.
+	// The time when the job was last modified. The time is in UTC.
 	//
 	// example:
 	//
 	// 2026-05-19T04:05:46Z
 	GmtModifyTime *string `json:"GmtModifyTime,omitempty" xml:"GmtModifyTime,omitempty"`
-	// The maximum runtime in minutes.
+	// The maximum runtime duration.
 	//
 	// example:
 	//
 	// 1000
 	MaxRuntimeMinutes *int32 `json:"MaxRuntimeMinutes,omitempty" xml:"MaxRuntimeMinutes,omitempty"`
-	// The ID of the created Ray History Server.
+	// The ID of the created RayHistoryServer.
 	//
 	// example:
 	//
 	// rhsxxx
 	RayHistoryServerId *string `json:"RayHistoryServerId,omitempty" xml:"RayHistoryServerId,omitempty"`
-	// Ray Dashboard URL。
+	// The Ray Dashboard URL.
 	//
 	// example:
 	//
@@ -153,7 +153,7 @@ type ListRayHistoryServersResponseBodyRayHistoryServers struct {
 	//
 	// PyTorchJob dlc1tx4b9lw3ntb9 is running.
 	ReasonMessage *string `json:"ReasonMessage,omitempty" xml:"ReasonMessage,omitempty"`
-	// The resource group ID. To query the ID of a dedicated resource group, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
+	// The resource group ID. For more information about how to query the ID of a dedicated resource group, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
 	//
 	// example:
 	//
@@ -165,17 +165,17 @@ type ListRayHistoryServersResponseBodyRayHistoryServers struct {
 	//
 	// OWNER_REPO
 	ResourceName *string `json:"ResourceName,omitempty" xml:"ResourceName,omitempty"`
-	// The status of the Tensorboard. Valid values:
+	// The status of the TensorBoard. Valid values:
 	//
-	// - Creating: The Tensorboard is being created.
+	// - Creating: The TensorBoard is being created.
 	//
-	// - Running: The Tensorboard is running.
+	// - Running: The TensorBoard is running.
 	//
-	// - Stopped: The Tensorboard is stopped.
+	// - Stopped: The TensorBoard is stopped.
 	//
-	// - Succeeded: The Tensorboard has succeeded.
+	// - Succeeded: The TensorBoard succeeded.
 	//
-	// - Failed: The Tensorboard has failed.
+	// - Failed: The TensorBoard failed.
 	//
 	// example:
 	//
@@ -205,7 +205,7 @@ type ListRayHistoryServersResponseBodyRayHistoryServers struct {
 	//
 	// myusername
 	Username *string `json:"Username,omitempty" xml:"Username,omitempty"`
-	// The workspace ID. <props="china">To obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
+	// The workspace ID. <props="china">For information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
 	//
 	// example:
 	//

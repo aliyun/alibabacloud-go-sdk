@@ -13,6 +13,8 @@ type iImageConfig interface {
 	GetAuth() *string
 	SetDockerRegistry(v string) *ImageConfig
 	GetDockerRegistry() *string
+	SetImagePullPolicy(v string) *ImageConfig
+	GetImagePullPolicy() *string
 	SetPassword(v string) *ImageConfig
 	GetPassword() *string
 	SetUsername(v string) *ImageConfig
@@ -20,21 +22,31 @@ type iImageConfig interface {
 }
 
 type ImageConfig struct {
-	// Image repository authentication information
+	// The image repository authentication information.
+	//
+	// example:
+	//
+	// YWxpeXVuMUBhbGl5dW4uY29tOnBhJnNzOndvci5k==
 	Auth *string `json:"Auth,omitempty" xml:"Auth,omitempty"`
-	// Image repository address
+	// The image repository address.
 	//
 	// example:
 	//
 	// docker****registry.com
 	DockerRegistry *string `json:"DockerRegistry,omitempty" xml:"DockerRegistry,omitempty"`
-	// Image repository password
+	// The image pull policy for the main container. If not specified, the system default policy (usually Always) is used. Valid values: Always, Never, IfNotPresent.
+	//
+	// example:
+	//
+	// Always
+	ImagePullPolicy *string `json:"ImagePullPolicy,omitempty" xml:"ImagePullPolicy,omitempty"`
+	// The image repository password.
 	//
 	// example:
 	//
 	// password
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// Image repository username
+	// The image repository username.
 	//
 	// example:
 	//
@@ -58,6 +70,10 @@ func (s *ImageConfig) GetDockerRegistry() *string {
 	return s.DockerRegistry
 }
 
+func (s *ImageConfig) GetImagePullPolicy() *string {
+	return s.ImagePullPolicy
+}
+
 func (s *ImageConfig) GetPassword() *string {
 	return s.Password
 }
@@ -73,6 +89,11 @@ func (s *ImageConfig) SetAuth(v string) *ImageConfig {
 
 func (s *ImageConfig) SetDockerRegistry(v string) *ImageConfig {
 	s.DockerRegistry = &v
+	return s
+}
+
+func (s *ImageConfig) SetImagePullPolicy(v string) *ImageConfig {
+	s.ImagePullPolicy = &v
 	return s
 }
 

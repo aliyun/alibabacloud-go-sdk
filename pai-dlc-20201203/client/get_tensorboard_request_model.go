@@ -18,13 +18,13 @@ type iGetTensorboardRequest interface {
 }
 
 type GetTensorboardRequest struct {
-	// The job ID. See [ListJobs](https://help.aliyun.com/document_detail/459676.html) to obtain the job ID.
+	// The job ID. Refer to [ListJobs](https://help.aliyun.com/document_detail/459676.html) to obtain the job ID.
 	//
 	// example:
 	//
 	// dlc-xxxxxxxx
 	JodId *string `json:"JodId,omitempty" xml:"JodId,omitempty"`
-	// The share token. Specify this parameter to use the share token to obtain permissions to view a Tensorboard job. You can extract the token from the URL obtained by calling [GetTensorboardSharedUrl](https://help.aliyun.com/document_detail/2557813.html).
+	// The shared token information. Specify this parameter to use the shared token to obtain permissions to view a specific TensorBoard job. You can extract the token from the URL obtained by calling [GetTensorboardSharedUrl](https://help.aliyun.com/document_detail/2557813.html).
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type GetTensorboardRequest struct {
 	//
 	// idGFyZ2V0X3R5cGUiOiJ0ZW5zb3Jib2FyZCJ9.6eT68J-KMBwwfN2d7fj7u6vyPcf0erfqYeizd2N****
 	Token *string `json:"Token,omitempty" xml:"Token,omitempty"`
-	// The workspace ID. <props="china">See [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html) to obtain the workspace ID.
+	// The workspace ID. <props="china">Refer to [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html) to obtain the workspace ID.
 	//
 	// example:
 	//

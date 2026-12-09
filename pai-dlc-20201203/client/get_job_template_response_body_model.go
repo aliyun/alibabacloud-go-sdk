@@ -70,7 +70,7 @@ type GetJobTemplateResponseBody struct {
 	//
 	// 2026-03-03T05:48:02Z
 	GmtModifyTime *string `json:"GmtModifyTime,omitempty" xml:"GmtModifyTime,omitempty"`
-	// The most recent time when a task was successfully created by using this template. This parameter is not returned if the template has not been used.
+	// The time when the template was last used.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -90,7 +90,7 @@ type GetJobTemplateResponseBody struct {
 	//
 	// 20**************26
 	ModifiedBy *string `json:"ModifiedBy,omitempty" xml:"ModifiedBy,omitempty"`
-	// The ID of the request. This ID is used for diagnostics and troubleshooting.
+	// The ID of the request, which is used for diagnostics and troubleshooting.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type GetJobTemplateResponseBody struct {
 	//
 	// 142388383837****
 	TenantId *string `json:"TenantId,omitempty" xml:"TenantId,omitempty"`
-	// The total number of versions. If a single version is queried, the value 1 is returned. If all versions are queried, the actual total number is returned.
+	// The total number of versions. If a single version is queried, 1 is returned. If all versions are queried, the actual total number is returned.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type GetJobTemplateResponseBody struct {
 	//
 	// 20**************26
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	// The list of template version details. If a single version is queried, one element is returned. If all versions are queried, all elements are returned.
+	// The list of template version details. When a single version is queried, one element is returned. When all versions are queried, all elements are returned.
 	Versions []*GetJobTemplateResponseBodyVersions `json:"Versions,omitempty" xml:"Versions,omitempty" type:"Repeated"`
 	// The ID of the workspace to which the template belongs.
 	//
@@ -297,13 +297,13 @@ type GetJobTemplateResponseBodyVersions struct {
 	//
 	// example:
 	//
-	// {\\"JobSpecs[0].Image\\":\\"locked\\",\\"UserCommand\\":\\"locked\\",\\"JobType\\":\\"locked\\"}
+	// {"JobSpecs[0].Image":"locked","UserCommand":"locked","JobType":"locked"}
 	Constraints map[string]interface{} `json:"Constraints,omitempty" xml:"Constraints,omitempty"`
 	// The template configuration content of this version in JSON format.
 	//
 	// example:
 	//
-	// {\\"WorkspaceId\\":\\"15****05\\",\\"JobType\\":\\"PyTorchJob\\",\\"UserCommand\\":\\"echo hello\\",\\"JobSpecs\\":[{\\"Type\\":\\"Worker\\",\\"PodCount\\":1,\\"Image\\":\\"dsw-registry-vpc.cn-hangzhou.cr.aliyuncs.com/pai/pytorch:2.8.0-gpu-py313-cu129-ubuntu22.04-3995b779-1764361782\\",\\"EcsSpec\\":\\"ecs.gn7i-c8g1.2xlarge\\"}],\\"ResourceType\\":\\"ECS\\",\\"_ResourcePaymentType\\":\\"PostPaid\\",\\"CredentialConfig\\":{\\"EnableCredentialInject\\":false},\\"Accessibility\\":\\"PRIVATE\\",\\"Settings\\":{\\"JobReservedMinutes\\":0,\\"Tags\\":{}}}
+	// {\"WorkspaceId\":\"15****05\",\"JobType\":\"PyTorchJob\",\"UserCommand\":\"echo hello\",\"JobSpecs\":[{\"Type\":\"Worker\",\"PodCount\":1,\"Image\":\"dsw-registry-vpc.cn-hangzhou.cr.aliyuncs.com/pai/pytorch:2.8.0-gpu-py313-cu129-ubuntu22.04-3995b779-1764361782\",\"EcsSpec\":\"ecs.gn7i-c8g1.2xlarge\"}],\"ResourceType\":\"ECS\",\"_ResourcePaymentType\":\"PostPaid\",\"CredentialConfig\":{\"EnableCredentialInject\":false},\"Accessibility\":\"PRIVATE\",\"Settings\":{\"JobReservedMinutes\":0,\"Tags\":{}}}
 	Content interface{} `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The ID of the user who created the version.
 	//

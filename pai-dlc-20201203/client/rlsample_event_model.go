@@ -24,25 +24,25 @@ type iRLSampleEvent interface {
 }
 
 type RLSampleEvent struct {
-	// The details. For Megatron rows, the value is rank=..,global_step=..,ppo_epoch=..
+	// The supplementary information for the event. The specific content depends on the event type.
 	//
 	// example:
 	//
 	// uid_generated
 	Detail *string `json:"Detail,omitempty" xml:"Detail,omitempty"`
-	// The event source component. For Megatron rows, the value is "{phase} {status}".
+	// The source component or execution stage of the event.
 	//
 	// example:
 	//
 	// DataLoader
 	From *string `json:"From,omitempty" xml:"From,omitempty"`
-	// The training step to which the event belongs (raw string). For Megatron rows, this is empty because the step is included in Detail.
+	// The decimal string of the training step. An empty string is used when the corresponding information is not collected.
 	//
 	// example:
 	//
 	// 12
 	GlobalStep *string `json:"GlobalStep,omitempty" xml:"GlobalStep,omitempty"`
-	// The stage. For Megatron rows, this is normalized to TRAIN.
+	// The training or sampling stage to which the event belongs.
 	//
 	// example:
 	//
@@ -54,11 +54,11 @@ type RLSampleEvent struct {
 	//
 	// 1787293208012
 	TimestampMs *int64 `json:"TimestampMs,omitempty" xml:"TimestampMs,omitempty"`
-	// The event target component. For Megatron rows, the value is the function name.
+	// The destination component or execution action of the event.
 	//
 	// example:
 	//
-	// PPOTrainerV1
+	// Trainer
 	To *string `json:"To,omitempty" xml:"To,omitempty"`
 }
 

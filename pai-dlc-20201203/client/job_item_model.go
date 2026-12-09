@@ -148,11 +148,11 @@ type JobItem struct {
 	//
 	// ****1316721349****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The code source configuration used by this job.
+	// The code source configuration used by the job.
 	CodeSource *JobItemCodeSource `json:"CodeSource,omitempty" xml:"CodeSource,omitempty" type:"Struct"`
 	// The access credential configuration associated with the job.
 	CredentialConfig *CredentialConfig `json:"CredentialConfig,omitempty" xml:"CredentialConfig,omitempty"`
-	// The list of all datasource configs used by this job.
+	// The list of all datasource configs used by the job.
 	DataSources []*JobItemDataSources `json:"DataSources,omitempty" xml:"DataSources,omitempty" type:"Repeated"`
 	// The job name.
 	//
@@ -160,15 +160,15 @@ type JobItem struct {
 	//
 	// tf-mnist-test
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The job duration in seconds.
+	// The runtime of the job, in seconds.
 	//
 	// example:
 	//
 	// 243
 	Duration *int64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The elastic job parameters.
+	// The parameters for the elastic job.
 	ElasticSpec *JobElasticSpec `json:"ElasticSpec,omitempty" xml:"ElasticSpec,omitempty"`
-	// Specifies whether the preemptible job is enabled.
+	// Specifies whether the preemptible job feature is enabled.
 	//
 	// example:
 	//
@@ -180,51 +180,55 @@ type JobItem struct {
 	//
 	// false
 	EnabledDebugger *bool `json:"EnabledDebugger,omitempty" xml:"EnabledDebugger,omitempty"`
-	// The environment variables injected during job execution.
+	// The environment variables injected when the job runs.
+	//
+	// example:
+	//
+	// {"ENABLE_DEBUG_MODE":"true"}
 	Envs map[string]*string `json:"Envs,omitempty" xml:"Envs,omitempty"`
-	// The job creation time in UTC format.
+	// The time when the job was created, in UTC format.
 	//
 	// example:
 	//
 	// 2025-04-16T07:25:34Z
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The job failure time in UTC.
+	// The time when the job failed (UTC).
 	//
 	// example:
 	//
 	// null
 	GmtFailedTime *string `json:"GmtFailedTime,omitempty" xml:"GmtFailedTime,omitempty"`
-	// The job end time in UTC.
+	// The time when the job was completed (UTC).
 	//
 	// example:
 	//
 	// 2025-04-16T07:28:20Z
 	GmtFinishTime *string `json:"GmtFinishTime,omitempty" xml:"GmtFinishTime,omitempty"`
-	// The job modification time in UTC.
+	// The time when the job was modified (UTC).
 	//
 	// example:
 	//
 	// 2025-04-16T07:28:22Z
 	GmtModifiedTime *string `json:"GmtModifiedTime,omitempty" xml:"GmtModifiedTime,omitempty"`
-	// The job start time in UTC.
+	// The time when the job started running, in UTC format.
 	//
 	// example:
 	//
 	// 2025-04-16T07:26:41Z
 	GmtRunningTime *string `json:"GmtRunningTime,omitempty" xml:"GmtRunningTime,omitempty"`
-	// The job stop time in UTC.
+	// The time when the job was stopped (UTC).
 	//
 	// example:
 	//
 	// null
 	GmtStoppedTime *string `json:"GmtStoppedTime,omitempty" xml:"GmtStoppedTime,omitempty"`
-	// The job submission time in UTC.
+	// The time when the job was submitted, in UTC format.
 	//
 	// example:
 	//
 	// 2025-04-16T07:26:14Z
 	GmtSubmittedTime *string `json:"GmtSubmittedTime,omitempty" xml:"GmtSubmittedTime,omitempty"`
-	// The job success time in UTC.
+	// The time when the job was successfully completed, in UTC format.
 	//
 	// example:
 	//
@@ -242,15 +246,15 @@ type JobItem struct {
 	//
 	// dlc-20210126170216-********
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The maximum job running time.
+	// The maximum runtime of the job.
 	//
 	// example:
 	//
 	// 0
 	JobMaxRunningTimeMinutes *int64 `json:"JobMaxRunningTimeMinutes,omitempty" xml:"JobMaxRunningTimeMinutes,omitempty"`
-	// The list of replica running statuses for each task role.
+	// The running statuses of replicas for each job role.
 	JobReplicaStatuses []*JobReplicaStatus `json:"JobReplicaStatuses,omitempty" xml:"JobReplicaStatuses,omitempty" type:"Repeated"`
-	// The node configuration during job execution.
+	// The node configurations when the job runs.
 	JobSpecs []*JobSpec `json:"JobSpecs,omitempty" xml:"JobSpecs,omitempty" type:"Repeated"`
 	// The job type. Valid values:
 	//
@@ -284,13 +288,13 @@ type JobItem struct {
 	NodeNames []*string `json:"NodeNames,omitempty" xml:"NodeNames,omitempty" type:"Repeated"`
 	// The pods.
 	Pods []*PodItem `json:"Pods,omitempty" xml:"Pods,omitempty" type:"Repeated"`
-	// The job priority.
+	// The priority of the job.
 	//
 	// example:
 	//
 	// 1
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The reason code for the current job status. Valid values:
+	// The reason code for the current status of the job. Valid values:
 	//
 	// - InvalidParameter
 	//
@@ -302,7 +306,7 @@ type JobItem struct {
 	//
 	// JobStoppedByUser
 	ReasonCode *string `json:"ReasonCode,omitempty" xml:"ReasonCode,omitempty"`
-	// The detailed description of the reason for the current job status.
+	// The detailed description of the reason for the current status of the job.
 	//
 	// example:
 	//
@@ -344,31 +348,31 @@ type JobItem struct {
 	//
 	// my_resource_group
 	ResourceName *string `json:"ResourceName,omitempty" xml:"ResourceName,omitempty"`
-	// The name of the resource.
+	// The name of the resource quota.
 	//
 	// example:
 	//
 	// test
 	ResourceQuotaName *string `json:"ResourceQuotaName,omitempty" xml:"ResourceQuotaName,omitempty"`
-	// The resource type, such as ECS, Lingjun, or ACS.
+	// The type of the resource. Valid values include ECS, Lingjun, and ACS.
 	//
 	// example:
 	//
 	// ECS
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The number of times the job is restarted.
+	// The number of times the job has been restarted.
 	//
 	// example:
 	//
 	// 1
 	RestartTimes *string `json:"RestartTimes,omitempty" xml:"RestartTimes,omitempty"`
-	// The number of retries configured for the node.
+	// The configured number of retries for the job.
 	//
 	// example:
 	//
 	// 0
 	RetryCount *int32 `json:"RetryCount,omitempty" xml:"RetryCount,omitempty"`
-	// The scheduling strategy of the node.
+	// The scheduling strategy of the job.
 	//
 	// example:
 	//
@@ -388,21 +392,25 @@ type JobItem struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The status transition information of the job.
 	StatusHistory []*StatusTransitionItem `json:"StatusHistory,omitempty" xml:"StatusHistory,omitempty" type:"Repeated"`
-	// The substatus of the job, such as the preemptible retry status.
+	// The substatus of the job, such as the preemption retry status.
 	//
 	// example:
 	//
 	// Restarting
 	SubStatus *string `json:"SubStatus,omitempty" xml:"SubStatus,omitempty"`
-	// The system environment variable configuration.
+	// The system environment variables.
+	//
+	// example:
+	//
+	// {"ENABLE_DEBUG_MODE":"true"}
 	SystemEnvs map[string]*string `json:"SystemEnvs,omitempty" xml:"SystemEnvs,omitempty"`
-	// The ID of the node template used to create the node.
+	// The ID of the job template used to create the job.
 	//
 	// example:
 	//
 	// tplmceolmf2****
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The name of the node template used to create the node.
+	// The name of the job template used to create the job.
 	//
 	// example:
 	//
@@ -414,7 +422,7 @@ type JobItem struct {
 	//
 	// ****93955616****
 	TenantId *string `json:"TenantId,omitempty" xml:"TenantId,omitempty"`
-	// The directory where the third-party library file requirements.txt is located.
+	// The directory where the requirements.txt file for third-party libraries is located.
 	//
 	// example:
 	//
@@ -422,7 +430,7 @@ type JobItem struct {
 	ThirdpartyLibDir *string `json:"ThirdpartyLibDir,omitempty" xml:"ThirdpartyLibDir,omitempty"`
 	// The list of third-party Python libraries installed before the job runs.
 	ThirdpartyLibs []*string `json:"ThirdpartyLibs,omitempty" xml:"ThirdpartyLibs,omitempty" type:"Repeated"`
-	// Specifies whether the job uses idle resources.
+	// Specifies whether the job uses oversold resources.
 	//
 	// example:
 	//
@@ -450,7 +458,7 @@ type JobItem struct {
 	//
 	// example:
 	//
-	// vpc-1
+	// {"VpcId":"vpc-2zed***","SwitchId":"vsw-2ze6***","SecurityGroupId":"sg-2zeef***","DefaultRoute":"eth0"}
 	UserVpc *JobItemUserVpc `json:"UserVpc,omitempty" xml:"UserVpc,omitempty" type:"Struct"`
 	// The username of the job submitter.
 	//
@@ -1125,19 +1133,19 @@ func (s *JobItem) Validate() error {
 }
 
 type JobItemCodeSource struct {
-	// The code repository branch.
+	// The branch of the code repository.
 	//
 	// example:
 	//
 	// master
 	Branch *string `json:"Branch,omitempty" xml:"Branch,omitempty"`
-	// The code source configuration ID.
+	// The ID of the code source configuration.
 	//
 	// example:
 	//
 	// code-20210111103721-********
 	CodeSourceId *string `json:"CodeSourceId,omitempty" xml:"CodeSourceId,omitempty"`
-	// The commit ID of the code repository used by this job.
+	// The commit ID of the code repository used by the job.
 	//
 	// example:
 	//
@@ -1200,7 +1208,7 @@ func (s *JobItemCodeSource) Validate() error {
 }
 
 type JobItemDataSources struct {
-	// The datasource config ID.
+	// The ID of the datasource config.
 	//
 	// example:
 	//

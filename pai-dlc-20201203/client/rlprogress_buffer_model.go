@@ -32,7 +32,7 @@ type iRLProgressBuffer interface {
 }
 
 type RLProgressBuffer struct {
-	// The total number of consumed samples in incomplete buffers.
+	// The total number of consumed samples in unfinished buffers.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type RLProgressBuffer struct {
 	//
 	// [{"Tag":1,"Ready":500,"Consumed":0,"Finished":500,"Total":512}]
 	Detail []*RLProgressBufferDetail `json:"Detail,omitempty" xml:"Detail,omitempty" type:"Repeated"`
-	// The estimated number of remaining seconds to fill the buffer.
+	// The estimated number of seconds remaining to fill the buffer.
 	//
 	// example:
 	//
@@ -56,25 +56,25 @@ type RLProgressBuffer struct {
 	//
 	// 120.5
 	FillRatePerMin *float64 `json:"FillRatePerMin,omitempty" xml:"FillRatePerMin,omitempty"`
-	// The total number of finished samples in incomplete buffers.
+	// The total number of finished samples in unfinished buffers.
 	//
 	// example:
 	//
 	// 500
 	Finished *int32 `json:"Finished,omitempty" xml:"Finished,omitempty"`
-	// The readiness percentage, which is the ratio of Ready to Target.
+	// The completion percentage of the finished count relative to the target count, up to 100%. Provided when the target count is greater than 0. This value does not represent the proportion of currently available samples indicated by the ready count.
 	//
 	// example:
 	//
 	// 100
 	Pct *float64 `json:"Pct,omitempty" xml:"Pct,omitempty"`
-	// The total number of ready samples in incomplete buffers.
+	// The total number of ready samples in unfinished buffers.
 	//
 	// example:
 	//
 	// 500
 	Ready *int32 `json:"Ready,omitempty" xml:"Ready,omitempty"`
-	// The total number of target samples in incomplete buffers.
+	// The total number of target samples in unfinished buffers.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type RLProgressBuffer struct {
 	//
 	// 512
 	TrainBatchSize *int32 `json:"TrainBatchSize,omitempty" xml:"TrainBatchSize,omitempty"`
-	// Indicates whether Consumed is greater than 0, which means the batch has been fetched and the trainer is updating.
+	// The training indicator. A consumed count greater than 0 indicates that batches have been retrieved and the trainer is updating.
 	//
 	// example:
 	//

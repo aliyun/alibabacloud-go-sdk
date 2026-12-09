@@ -16,7 +16,7 @@ type iGetRayDashboardRequest interface {
 }
 
 type GetRayDashboardRequest struct {
-	// Specifies whether the link is a shared link. If set to true, the token parameter is also required.
+	// Specifies whether the link is shared. If you set this parameter to true, the token parameter is also required.
 	//
 	// example:
 	//

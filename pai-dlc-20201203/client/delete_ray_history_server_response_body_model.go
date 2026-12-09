@@ -14,7 +14,7 @@ type iDeleteRayHistoryServerResponseBody interface {
 }
 
 type DeleteRayHistoryServerResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

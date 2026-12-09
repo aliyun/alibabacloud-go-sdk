@@ -26,7 +26,7 @@ type iListEcsSpecsRequest interface {
 }
 
 type ListEcsSpecsRequest struct {
-	// The accelerator type. Valid values:
+	// Filters by accelerator type. Valid values:
 	//
 	// - CPU
 	//
@@ -36,7 +36,7 @@ type ListEcsSpecsRequest struct {
 	//
 	// GPU
 	AcceleratorType *string `json:"AcceleratorType,omitempty" xml:"AcceleratorType,omitempty"`
-	// The instance types to query. Separate multiple instance types with commas (,).
+	// The list of instance types to query. Separate multiple instance types with commas (,).
 	//
 	// example:
 	//
@@ -52,13 +52,13 @@ type ListEcsSpecsRequest struct {
 	//
 	// desc
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The page number. Minimum value: 1.
+	// The page number. Pages start from 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return per page in a paging query.
+	// The number of entries to return on each page during paging in a paged query.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type ListEcsSpecsRequest struct {
 	//
 	// ECS
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The field by which to sort the returned results. Valid values:
+	// Sorts the results by the specified response field. Valid values:
 	//
 	// - CPU
 	//

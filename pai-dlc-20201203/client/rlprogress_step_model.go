@@ -30,31 +30,31 @@ type RLProgressStep struct {
 	//
 	// 3
 	Current *int32 `json:"Current,omitempty" xml:"Current,omitempty"`
-	// The estimated remaining seconds, calculated as (Total - Current) × PaceSec.
+	// The estimated time remaining, in seconds. This value is not provided when it cannot be estimated. A value of 0 may be returned when the training is confirmed to be complete, even if PaceSec is not provided.
 	//
 	// example:
 	//
 	// 0
 	EtaSec *int64 `json:"EtaSec,omitempty" xml:"EtaSec,omitempty"`
-	// The per-step duration, calculated as the differential between contiguous step marks, in seconds.
+	// The average time per step over the recent step progress, in seconds. This value is not provided when there is insufficient information.
 	//
 	// example:
 	//
 	// 14
 	PaceSec *float64 `json:"PaceSec,omitempty" xml:"PaceSec,omitempty"`
-	// The progress percentage, which is the ratio of Current to Total.
+	// The training progress percentage. A value of 100% may be returned for confirmed completed progress, where Current may be less than Total. Do not determine whether the training is complete based solely on the current step number.
 	//
 	// example:
 	//
 	// 100
 	Pct *float64 `json:"Pct,omitempty" xml:"Pct,omitempty"`
-	// The latest step mark time, in UNIX seconds.
+	// The timestamp of the latest step (in UNIX seconds).
 	//
 	// example:
 	//
 	// 1787474487
 	Time *int64 `json:"Time,omitempty" xml:"Time,omitempty"`
-	// The total number of steps, obtained from the configuration dump.
+	// The total number of steps (retrieved from the configuration dump).
 	//
 	// example:
 	//

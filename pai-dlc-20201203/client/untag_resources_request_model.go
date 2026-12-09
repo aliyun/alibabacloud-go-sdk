@@ -20,11 +20,11 @@ type iUntagResourcesRequest interface {
 }
 
 type UntagResourcesRequest struct {
-	// Specifies whether to unbind all tags from the instance. Valid values:
+	// Specifies whether to remove all tags from the instance. Valid values:
 	//
-	// - true: Unbinds all tags from the instance.
+	// - true: Removes all tags from the instance.
 	//
-	// - false: Does not unbind all tags from the instance.
+	// - false: Does not remove all tags from the instance.
 	//
 	// Default value: false.
 	//
@@ -32,7 +32,7 @@ type UntagResourcesRequest struct {
 	//
 	// false
 	All *string `json:"All,omitempty" xml:"All,omitempty"`
-	// The resource ID. You can specify up to 50 resource IDs.
+	// The IDs of the resources. You can specify up to 50 IDs.
 	//
 	// This parameter is required.
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
@@ -44,7 +44,7 @@ type UntagResourcesRequest struct {
 	//
 	// Job
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The list of tag keys. You can specify up to 20 tag keys.
+	// The tag keys. You can specify up to 20 tag keys.
 	TagKey []*string `json:"TagKey,omitempty" xml:"TagKey,omitempty" type:"Repeated"`
 }
 

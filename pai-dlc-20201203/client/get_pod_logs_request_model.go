@@ -24,7 +24,7 @@ type iGetPodLogsRequest interface {
 }
 
 type GetPodLogsRequest struct {
-	// Filters logs by specified containers. Separate multiple container names with commas (,).
+	// Filters the logs of specified containers. Separate multiple container names with commas (,).
 	//
 	// example:
 	//
@@ -32,15 +32,17 @@ type GetPodLogsRequest struct {
 	Containers *string `json:"Containers,omitempty" xml:"Containers,omitempty"`
 	// Specifies whether to download the log file. Valid values:
 	//
-	// - false (default): The log file is not downloaded.
+	// - false: does not download the log file.
 	//
-	// - true: The log file is downloaded.
+	// - true: downloads the log file.
+	//
+	// Default value: false.
 	//
 	// example:
 	//
 	// true
 	DownloadToFile *bool `json:"DownloadToFile,omitempty" xml:"DownloadToFile,omitempty"`
-	// The end time of the query. Default value: current time.
+	// The end time of the query. Default value: the current time.
 	//
 	// example:
 	//
@@ -52,7 +54,7 @@ type GetPodLogsRequest struct {
 	//
 	// 100
 	MaxLines *int32 `json:"MaxLines,omitempty" xml:"MaxLines,omitempty"`
-	// The node UID. To obtain the node UID, see [GetJob](https://help.aliyun.com/document_detail/459677.html).
+	// The node UID. For more information about how to obtain a node UID, see [GetJob](https://help.aliyun.com/document_detail/459677.html).
 	//
 	// example:
 	//

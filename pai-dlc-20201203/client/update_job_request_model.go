@@ -13,6 +13,8 @@ type iUpdateJobRequest interface {
 	GetAccessibility() *string
 	SetDescription(v string) *UpdateJobRequest
 	GetDescription() *string
+	SetHotReplaceSpec(v *HotReplaceSpec) *UpdateJobRequest
+	GetHotReplaceSpec() *HotReplaceSpec
 	SetJobSpecs(v []*JobSpec) *UpdateJobRequest
 	GetJobSpecs() []*JobSpec
 	SetPriority(v int32) *UpdateJobRequest
@@ -22,7 +24,7 @@ type iUpdateJobRequest interface {
 }
 
 type UpdateJobRequest struct {
-	// The visibility of the job can only be increased, not decreased. Valid values:
+	// The visibility of the job. You can only increase the visibility scope, but cannot decrease it. Valid values:
 	//
 	// - PUBLIC: The job is visible to all users in the workspace.
 	//
@@ -36,13 +38,15 @@ type UpdateJobRequest struct {
 	//
 	// This is a training job
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The hot replacement configuration.
+	HotReplaceSpec *HotReplaceSpec `json:"HotReplaceSpec,omitempty" xml:"HotReplaceSpec,omitempty"`
 	// The job specifications.
 	JobSpecs []*JobSpec `json:"JobSpecs,omitempty" xml:"JobSpecs,omitempty" type:"Repeated"`
 	// The priority of the job. Valid values: 1 to 9.
 	//
-	// - 1: The lowest priority.
+	// - 1: lowest priority.
 	//
-	// - 9: The highest priority.
+	// - 9: highest priority.
 	//
 	// example:
 	//
@@ -72,6 +76,10 @@ func (s *UpdateJobRequest) GetDescription() *string {
 	return s.Description
 }
 
+func (s *UpdateJobRequest) GetHotReplaceSpec() *HotReplaceSpec {
+	return s.HotReplaceSpec
+}
+
 func (s *UpdateJobRequest) GetJobSpecs() []*JobSpec {
 	return s.JobSpecs
 }
@@ -94,6 +102,11 @@ func (s *UpdateJobRequest) SetDescription(v string) *UpdateJobRequest {
 	return s
 }
 
+func (s *UpdateJobRequest) SetHotReplaceSpec(v *HotReplaceSpec) *UpdateJobRequest {
+	s.HotReplaceSpec = v
+	return s
+}
+
 func (s *UpdateJobRequest) SetJobSpecs(v []*JobSpec) *UpdateJobRequest {
 	s.JobSpecs = v
 	return s
@@ -110,6 +123,11 @@ func (s *UpdateJobRequest) SetUserCommand(v string) *UpdateJobRequest {
 }
 
 func (s *UpdateJobRequest) Validate() error {
+	if s.HotReplaceSpec != nil {
+		if err := s.HotReplaceSpec.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.JobSpecs != nil {
 		for _, item := range s.JobSpecs {
 			if item != nil {

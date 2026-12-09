@@ -16,7 +16,7 @@ type iGetRayDashboardResponseBody interface {
 }
 
 type GetRayDashboardResponseBody struct {
-	// Indicates whether the dashboard has integrated CloudMonitor to display Ray metrics.
+	// Indicates whether the dashboard is integrated with CloudMonitor to display Ray metrics.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type CreateSignalRequest struct {
 	//
 	// SIGUSR1
 	Signal *string `json:"Signal,omitempty" xml:"Signal,omitempty"`
-	// The signal delivery scope.
+	// The target scope for sending the signal.
 	Target *SignalTarget `json:"Target,omitempty" xml:"Target,omitempty"`
 }
 

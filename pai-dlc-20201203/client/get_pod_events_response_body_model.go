@@ -44,7 +44,7 @@ type GetPodEventsResponseBody struct {
 	//
 	// 94a7cc7c-0033-48b5-85bd-71c63592c268
 	PodUid *string `json:"PodUid,omitempty" xml:"PodUid,omitempty"`
-	// The request ID, which is used for diagnostics and troubleshooting.
+	// The request ID used for diagnostics and troubleshooting.
 	//
 	// example:
 	//

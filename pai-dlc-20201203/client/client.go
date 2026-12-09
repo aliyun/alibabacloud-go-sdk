@@ -111,13 +111,13 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Creates a job to run in a cluster. You can specify the data source configuration, code source configuration, startup command, and compute resource configuration for each node where the job runs.
+// Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.
 //
 // Description:
 //
 // Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
 //
-//	Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+//	Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
 //
 // @param request - CreateJobRequest
 //
@@ -268,13 +268,13 @@ func (client *Client) CreateJobWithOptions(request *CreateJobRequest, headers ma
 
 // Summary:
 //
-// Creates a job to run in a cluster. You can specify the data source configuration, code source configuration, startup command, and compute resource configuration for each node where the job runs.
+// Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.
 //
 // Description:
 //
 // Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
 //
-//	Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+//	Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
 //
 // @param request - CreateJobRequest
 //
@@ -379,13 +379,11 @@ func (client *Client) CreateJobTemplate(request *CreateJobTemplateRequest) (_res
 
 // Summary:
 //
-// Creates a RayHistoryServer.
+// Creates a Ray History Server.
 //
 // Description:
 //
-// Make sure you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before using this operation.
-//
-//	Notice: The total length of the CreateJob operation parameters (including system-generated parameters) cannot exceed 65536 bytes.
+// Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.	Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - CreateRayHistoryServerRequest
 //
@@ -456,13 +454,11 @@ func (client *Client) CreateRayHistoryServerWithOptions(request *CreateRayHistor
 
 // Summary:
 //
-// Creates a RayHistoryServer.
+// Creates a Ray History Server.
 //
 // Description:
 //
-// Make sure you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before using this operation.
-//
-//	Notice: The total length of the CreateJob operation parameters (including system-generated parameters) cannot exceed 65536 bytes.
+// Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.	Notice: The total length of the parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - CreateRayHistoryServerRequest
 //
@@ -485,13 +481,13 @@ func (client *Client) CreateRayHistoryServer(request *CreateRayHistoryServerRequ
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
 // - This API operation sends a specific signal to one or more pods of a specified job.
 //
-// - After the signal is sent, the API immediately returns a `SignalId`. The actual signal delivery is processed by a background worker.
+// - After the signal is sent, the API operation immediately returns a `SignalId`. The actual signal delivery is handled by background workers.
 //
-// - You can query the signal status by calling the `GetSignal` or `ListSignals` operation.
+// - You can query the status of the signal by calling the `GetSignal` or `ListSignals` API operation.
 //
 // @param request - CreateSignalRequest
 //
@@ -546,13 +542,13 @@ func (client *Client) CreateSignalWithOptions(JobId *string, request *CreateSign
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
 // - This API operation sends a specific signal to one or more pods of a specified job.
 //
-// - After the signal is sent, the API immediately returns a `SignalId`. The actual signal delivery is processed by a background worker.
+// - After the signal is sent, the API operation immediately returns a `SignalId`. The actual signal delivery is handled by background workers.
 //
-// - You can query the signal status by calling the `GetSignal` or `ListSignals` operation.
+// - You can query the status of the signal by calling the `GetSignal` or `ListSignals` API operation.
 //
 // @param request - CreateSignalRequest
 //
@@ -571,7 +567,7 @@ func (client *Client) CreateSignal(JobId *string, request *CreateSignalRequest) 
 
 // Summary:
 //
-// Creates a TensorBoard instance by using a node or specifying a datasource config.
+// Creates a TensorBoard instance by using a node or a specified datasource config.
 //
 // @param request - CreateTensorboardRequest
 //
@@ -694,7 +690,7 @@ func (client *Client) CreateTensorboardWithOptions(request *CreateTensorboardReq
 
 // Summary:
 //
-// Creates a TensorBoard instance by using a node or specifying a datasource config.
+// Creates a TensorBoard instance by using a node or a specified datasource config.
 //
 // @param request - CreateTensorboardRequest
 //
@@ -763,7 +759,7 @@ func (client *Client) DeleteJob(JobId *string) (_result *DeleteJobResponse, _err
 
 // Summary:
 //
-// Deletes an unused task template. If the template is already in use by a node, it cannot be deleted.
+// Deletes unused task templates. A template cannot be deleted if it is already used by a task.
 //
 // @param request - DeleteJobTemplateRequest
 //
@@ -804,7 +800,7 @@ func (client *Client) DeleteJobTemplateWithOptions(TemplateId *string, request *
 
 // Summary:
 //
-// Deletes an unused task template. If the template is already in use by a node, it cannot be deleted.
+// Deletes unused task templates. A template cannot be deleted if it is already used by a task.
 //
 // @param request - DeleteJobTemplateRequest
 //
@@ -827,7 +823,9 @@ func (client *Client) DeleteJobTemplate(TemplateId *string, request *DeleteJobTe
 //
 // Description:
 //
-// Before calling this API, ensure you understand the billing methods and [Pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+// Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+//
+//	Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - DeleteRayHistoryServerRequest
 //
@@ -872,7 +870,9 @@ func (client *Client) DeleteRayHistoryServerWithOptions(RayHistoryServerId *stri
 //
 // Description:
 //
-// Before calling this API, ensure you understand the billing methods and [Pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+// Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+//
+//	Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - DeleteRayHistoryServerRequest
 //
@@ -891,7 +891,7 @@ func (client *Client) DeleteRayHistoryServer(RayHistoryServerId *string, request
 
 // Summary:
 //
-// Deletes a stopped Tensorboard.
+// Deletes a stopped TensorBoard.
 //
 // @param request - DeleteTensorboardRequest
 //
@@ -938,7 +938,7 @@ func (client *Client) DeleteTensorboardWithOptions(TensorboardId *string, reques
 
 // Summary:
 //
-// Deletes a stopped Tensorboard.
+// Deletes a stopped TensorBoard.
 //
 // @param request - DeleteTensorboardRequest
 //
@@ -957,11 +957,11 @@ func (client *Client) DeleteTensorboard(TensorboardId *string, request *DeleteTe
 
 // Summary:
 //
-// Retrieves the dashboard URL of a DLC job, if available.
+// Retrieves the dashboard URL of a DLC job if it exists.
 //
 // Description:
 //
-// Before using this operation, make sure that you fully understand the billing of PAI-DLC and its [pricing](https://help.aliyun.com/document_detail/171758.html).
+// Before using this API operation, ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
 //
 // @param request - GetDashboardRequest
 //
@@ -1012,11 +1012,11 @@ func (client *Client) GetDashboardWithOptions(jobId *string, request *GetDashboa
 
 // Summary:
 //
-// Retrieves the dashboard URL of a DLC job, if available.
+// Retrieves the dashboard URL of a DLC job if it exists.
 //
 // Description:
 //
-// Before using this operation, make sure that you fully understand the billing of PAI-DLC and its [pricing](https://help.aliyun.com/document_detail/171758.html).
+// Before using this API operation, ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
 //
 // @param request - GetDashboardRequest
 //
@@ -1101,7 +1101,7 @@ func (client *Client) GetJob(JobId *string, request *GetJobRequest) (_result *Ge
 
 // Summary:
 //
-// Retrieves system events for a job.
+// Retrieves the system events of a job.
 //
 // @param request - GetJobEventsRequest
 //
@@ -1156,7 +1156,7 @@ func (client *Client) GetJobEventsWithOptions(JobId *string, request *GetJobEven
 
 // Summary:
 //
-// Retrieves system events for a job.
+// Retrieves the system events of a job.
 //
 // @param request - GetJobEventsRequest
 //
@@ -1261,7 +1261,219 @@ func (client *Client) GetJobMetrics(JobId *string, request *GetJobMetricsRequest
 
 // Summary:
 //
-// Retrieves the results of a specific computing power health check for a DLC job.
+// Queries the system events of a job by page.
+//
+// @param request - GetJobPagedEventsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetJobPagedEventsResponse
+func (client *Client) GetJobPagedEventsWithOptions(JobId *string, request *GetJobPagedEventsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetJobPagedEventsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.KeyWords) {
+		query["KeyWords"] = request.KeyWords
+	}
+
+	if !dara.IsNil(request.MaxLines) {
+		query["MaxLines"] = request.MaxLines
+	}
+
+	if !dara.IsNil(request.Offset) {
+		query["Offset"] = request.Offset
+	}
+
+	if !dara.IsNil(request.Pods) {
+		query["Pods"] = request.Pods
+	}
+
+	if !dara.IsNil(request.Reverse) {
+		query["Reverse"] = request.Reverse
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.Token) {
+		query["Token"] = request.Token
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetJobPagedEvents"),
+		Version:     dara.String("2020-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/" + dara.PercentEncode(dara.StringValue(JobId)) + "/pagedevents"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetJobPagedEventsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the system events of a job by page.
+//
+// @param request - GetJobPagedEventsRequest
+//
+// @return GetJobPagedEventsResponse
+func (client *Client) GetJobPagedEvents(JobId *string, request *GetJobPagedEventsRequest) (_result *GetJobPagedEventsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetJobPagedEventsResponse{}
+	_body, _err := client.GetJobPagedEventsWithOptions(JobId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a paginated list of task-level aggregated logs.
+//
+// Description:
+//
+// Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+//
+//	Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+//
+// @param request - GetJobPagedLogsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetJobPagedLogsResponse
+func (client *Client) GetJobPagedLogsWithOptions(JobId *string, request *GetJobPagedLogsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetJobPagedLogsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Containers) {
+		query["Containers"] = request.Containers
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.IgnoreTruncate) {
+		query["IgnoreTruncate"] = request.IgnoreTruncate
+	}
+
+	if !dara.IsNil(request.KeyWords) {
+		query["KeyWords"] = request.KeyWords
+	}
+
+	if !dara.IsNil(request.MaxLines) {
+		query["MaxLines"] = request.MaxLines
+	}
+
+	if !dara.IsNil(request.Offset) {
+		query["Offset"] = request.Offset
+	}
+
+	if !dara.IsNil(request.Pods) {
+		query["Pods"] = request.Pods
+	}
+
+	if !dara.IsNil(request.Reverse) {
+		query["Reverse"] = request.Reverse
+	}
+
+	if !dara.IsNil(request.Source) {
+		query["Source"] = request.Source
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.Token) {
+		query["Token"] = request.Token
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetJobPagedLogs"),
+		Version:     dara.String("2020-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/" + dara.PercentEncode(dara.StringValue(JobId)) + "/pagedlogs"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetJobPagedLogsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a paginated list of task-level aggregated logs.
+//
+// Description:
+//
+// Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+//
+//	Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+//
+// @param request - GetJobPagedLogsRequest
+//
+// @return GetJobPagedLogsResponse
+func (client *Client) GetJobPagedLogs(JobId *string, request *GetJobPagedLogsRequest) (_result *GetJobPagedLogsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetJobPagedLogsResponse{}
+	_body, _err := client.GetJobPagedLogsWithOptions(JobId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a specific computing power health check result for a DLC job.
 //
 // @param request - GetJobSanityCheckResultRequest
 //
@@ -1316,7 +1528,7 @@ func (client *Client) GetJobSanityCheckResultWithOptions(JobId *string, request 
 
 // Summary:
 //
-// Retrieves the results of a specific computing power health check for a DLC job.
+// Retrieves a specific computing power health check result for a DLC job.
 //
 // @param request - GetJobSanityCheckResultRequest
 //
@@ -1405,17 +1617,17 @@ func (client *Client) GetJobTemplate(TemplateId *string, request *GetJobTemplate
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// - This operation queries monitoring metrics for a specific job (JobId) or dimension (Dimensions) under a specified namespace (Namespace).
+// - This operation queries the monitoring metrics for a specific job (JobId) or dimension (Dimensions) under a specified namespace.
 //
-// - Custom query time ranges are supported. By default, data from the last hour is returned.
+// - Supports a custom query time range. The default is the data from the last hour.
 //
-// - You can select different time intervals (Period) to retrieve data points at a finer or coarser granularity.
+// - You can select different time intervals (Period) to obtain data points with finer or coarser granularity.
 //
-// - To retrieve large amounts of data with paging, use the `NextToken` parameter for paging operations.
+// - If you need to retrieve a large amount of data through paging, you can use the `NextToken` parameter for paging.
 //
-// - `MetricName` is required and specifies the name of the monitoring metric to query.
+// - `MetricName` is required and specifies the name of the specific monitoring metrics to query.
 //
 // - For advanced features or specific types of monitoring metrics, refer to the relevant documentation for more information.
 //
@@ -1504,17 +1716,17 @@ func (client *Client) GetMetricsWithOptions(request *GetMetricsRequest, headers 
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// - This operation queries monitoring metrics for a specific job (JobId) or dimension (Dimensions) under a specified namespace (Namespace).
+// - This operation queries the monitoring metrics for a specific job (JobId) or dimension (Dimensions) under a specified namespace.
 //
-// - Custom query time ranges are supported. By default, data from the last hour is returned.
+// - Supports a custom query time range. The default is the data from the last hour.
 //
-// - You can select different time intervals (Period) to retrieve data points at a finer or coarser granularity.
+// - You can select different time intervals (Period) to obtain data points with finer or coarser granularity.
 //
-// - To retrieve large amounts of data with paging, use the `NextToken` parameter for paging operations.
+// - If you need to retrieve a large amount of data through paging, you can use the `NextToken` parameter for paging.
 //
-// - `MetricName` is required and specifies the name of the monitoring metric to query.
+// - `MetricName` is required and specifies the name of the specific monitoring metrics to query.
 //
 // - For advanced features or specific types of monitoring metrics, refer to the relevant documentation for more information.
 //
@@ -1535,7 +1747,167 @@ func (client *Client) GetMetrics(request *GetMetricsRequest) (_result *GetMetric
 
 // Summary:
 //
-// Retrieves system events for a specific node in a job to locate and troubleshoot issues.
+// Retrieves the context of an event.
+//
+// @param request - GetPodContextEventsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetPodContextEventsResponse
+func (client *Client) GetPodContextEventsWithOptions(JobId *string, PodId *string, request *GetPodContextEventsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetPodContextEventsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BackLines) {
+		query["BackLines"] = request.BackLines
+	}
+
+	if !dara.IsNil(request.ForwardLines) {
+		query["ForwardLines"] = request.ForwardLines
+	}
+
+	if !dara.IsNil(request.Id) {
+		query["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.Token) {
+		query["Token"] = request.Token
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetPodContextEvents"),
+		Version:     dara.String("2020-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/" + dara.PercentEncode(dara.StringValue(JobId)) + "/pods/" + dara.PercentEncode(dara.StringValue(PodId)) + "/contextevents"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetPodContextEventsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the context of an event.
+//
+// @param request - GetPodContextEventsRequest
+//
+// @return GetPodContextEventsResponse
+func (client *Client) GetPodContextEvents(JobId *string, PodId *string, request *GetPodContextEventsRequest) (_result *GetPodContextEventsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetPodContextEventsResponse{}
+	_body, _err := client.GetPodContextEventsWithOptions(JobId, PodId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the context logs of a specific log entry.
+//
+// @param request - GetPodContextLogsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetPodContextLogsResponse
+func (client *Client) GetPodContextLogsWithOptions(JobId *string, PodId *string, request *GetPodContextLogsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetPodContextLogsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BackLines) {
+		query["BackLines"] = request.BackLines
+	}
+
+	if !dara.IsNil(request.ForwardLines) {
+		query["ForwardLines"] = request.ForwardLines
+	}
+
+	if !dara.IsNil(request.Id) {
+		query["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.IgnoreTruncate) {
+		query["IgnoreTruncate"] = request.IgnoreTruncate
+	}
+
+	if !dara.IsNil(request.Token) {
+		query["Token"] = request.Token
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetPodContextLogs"),
+		Version:     dara.String("2020-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/" + dara.PercentEncode(dara.StringValue(JobId)) + "/pods/" + dara.PercentEncode(dara.StringValue(PodId)) + "/contextlogs"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetPodContextLogsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the context logs of a specific log entry.
+//
+// @param request - GetPodContextLogsRequest
+//
+// @return GetPodContextLogsResponse
+func (client *Client) GetPodContextLogs(JobId *string, PodId *string, request *GetPodContextLogsRequest) (_result *GetPodContextLogsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetPodContextLogsResponse{}
+	_body, _err := client.GetPodContextLogsWithOptions(JobId, PodId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves system events of a specific node in a job to locate and troubleshoot issues.
 //
 // @param request - GetPodEventsRequest
 //
@@ -1594,7 +1966,7 @@ func (client *Client) GetPodEventsWithOptions(JobId *string, PodId *string, requ
 
 // Summary:
 //
-// Retrieves system events for a specific node in a job to locate and troubleshoot issues.
+// Retrieves system events of a specific node in a job to locate and troubleshoot issues.
 //
 // @param request - GetPodEventsRequest
 //
@@ -1613,7 +1985,7 @@ func (client *Client) GetPodEvents(JobId *string, PodId *string, request *GetPod
 
 // Summary:
 //
-// Retrieves or downloads the log of a specific node in a job. The log is collected from stdout and stderr of the system and user scripts.
+// Retrieves or downloads the logs of a node in a job. The logs are collected from the standard output (stdout) and standard error (stderr) of the system and user scripts.
 //
 // @param request - GetPodLogsRequest
 //
@@ -1680,7 +2052,7 @@ func (client *Client) GetPodLogsWithOptions(JobId *string, PodId *string, reques
 
 // Summary:
 //
-// Retrieves or downloads the log of a specific node in a job. The log is collected from stdout and stderr of the system and user scripts.
+// Retrieves or downloads the logs of a node in a job. The logs are collected from the standard output (stdout) and standard error (stderr) of the system and user scripts.
 //
 // @param request - GetPodLogsRequest
 //
@@ -1699,11 +2071,621 @@ func (client *Client) GetPodLogs(JobId *string, PodId *string, request *GetPodLo
 
 // Summary:
 //
+// Retrieves the system events of a specific node in a job by page.
+//
+// @param request - GetPodPagedEventsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetPodPagedEventsResponse
+func (client *Client) GetPodPagedEventsWithOptions(JobId *string, PodId *string, request *GetPodPagedEventsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetPodPagedEventsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.KeyWords) {
+		query["KeyWords"] = request.KeyWords
+	}
+
+	if !dara.IsNil(request.MaxLines) {
+		query["MaxLines"] = request.MaxLines
+	}
+
+	if !dara.IsNil(request.Offset) {
+		query["Offset"] = request.Offset
+	}
+
+	if !dara.IsNil(request.PodUids) {
+		query["PodUids"] = request.PodUids
+	}
+
+	if !dara.IsNil(request.Reverse) {
+		query["Reverse"] = request.Reverse
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.Token) {
+		query["Token"] = request.Token
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetPodPagedEvents"),
+		Version:     dara.String("2020-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/" + dara.PercentEncode(dara.StringValue(JobId)) + "/pods/" + dara.PercentEncode(dara.StringValue(PodId)) + "/pagedevents"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetPodPagedEventsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the system events of a specific node in a job by page.
+//
+// @param request - GetPodPagedEventsRequest
+//
+// @return GetPodPagedEventsResponse
+func (client *Client) GetPodPagedEvents(JobId *string, PodId *string, request *GetPodPagedEventsRequest) (_result *GetPodPagedEventsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetPodPagedEventsResponse{}
+	_body, _err := client.GetPodPagedEventsWithOptions(JobId, PodId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a paginated segment of logs for a specified pod.
+//
+// @param request - GetPodPagedLogsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetPodPagedLogsResponse
+func (client *Client) GetPodPagedLogsWithOptions(JobId *string, PodId *string, request *GetPodPagedLogsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetPodPagedLogsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Containers) {
+		query["Containers"] = request.Containers
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.IgnoreTruncate) {
+		query["IgnoreTruncate"] = request.IgnoreTruncate
+	}
+
+	if !dara.IsNil(request.KeyWords) {
+		query["KeyWords"] = request.KeyWords
+	}
+
+	if !dara.IsNil(request.MaxLines) {
+		query["MaxLines"] = request.MaxLines
+	}
+
+	if !dara.IsNil(request.Offset) {
+		query["Offset"] = request.Offset
+	}
+
+	if !dara.IsNil(request.PodUids) {
+		query["PodUids"] = request.PodUids
+	}
+
+	if !dara.IsNil(request.Reverse) {
+		query["Reverse"] = request.Reverse
+	}
+
+	if !dara.IsNil(request.Source) {
+		query["Source"] = request.Source
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.Token) {
+		query["Token"] = request.Token
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetPodPagedLogs"),
+		Version:     dara.String("2020-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/" + dara.PercentEncode(dara.StringValue(JobId)) + "/pods/" + dara.PercentEncode(dara.StringValue(PodId)) + "/pagedlogs"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetPodPagedLogsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a paginated segment of logs for a specified pod.
+//
+// @param request - GetPodPagedLogsRequest
+//
+// @return GetPodPagedLogsResponse
+func (client *Client) GetPodPagedLogs(JobId *string, PodId *string, request *GetPodPagedLogsRequest) (_result *GetPodPagedLogsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetPodPagedLogsResponse{}
+	_body, _err := client.GetPodPagedLogsWithOptions(JobId, PodId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the RL trajectory flow analysis of a DLC job.
+//
+// Description:
+//
+// Retrieves the RL trajectory flow analysis of a DLC job.
+//
+// @param request - GetRLFlowAnalysisRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetRLFlowAnalysisResponse
+func (client *Client) GetRLFlowAnalysisWithOptions(JobId *string, request *GetRLFlowAnalysisRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetRLFlowAnalysisResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetRLFlowAnalysis"),
+		Version:     dara.String("2020-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/" + dara.PercentEncode(dara.StringValue(JobId)) + "/rltrace/flowanalysis"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetRLFlowAnalysisResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the RL trajectory flow analysis of a DLC job.
+//
+// Description:
+//
+// Retrieves the RL trajectory flow analysis of a DLC job.
+//
+// @param request - GetRLFlowAnalysisRequest
+//
+// @return GetRLFlowAnalysisResponse
+func (client *Client) GetRLFlowAnalysis(JobId *string, request *GetRLFlowAnalysisRequest) (_result *GetRLFlowAnalysisResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetRLFlowAnalysisResponse{}
+	_body, _err := client.GetRLFlowAnalysisWithOptions(JobId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the context of a specific exception log for a DLC job.
+//
+// Description:
+//
+// Retrieves the context of a specific exception log for a DLC job.
+//
+// @param request - GetRLLogContextRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetRLLogContextResponse
+func (client *Client) GetRLLogContextWithOptions(JobId *string, request *GetRLLogContextRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetRLLogContextResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AnchorMessage) {
+		query["AnchorMessage"] = request.AnchorMessage
+	}
+
+	if !dara.IsNil(request.AnchorTime) {
+		query["AnchorTime"] = request.AnchorTime
+	}
+
+	if !dara.IsNil(request.CollectTime) {
+		query["CollectTime"] = request.CollectTime
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetRLLogContext"),
+		Version:     dara.String("2020-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/" + dara.PercentEncode(dara.StringValue(JobId)) + "/rltrace/logcontext"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetRLLogContextResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the context of a specific exception log for a DLC job.
+//
+// Description:
+//
+// Retrieves the context of a specific exception log for a DLC job.
+//
+// @param request - GetRLLogContextRequest
+//
+// @return GetRLLogContextResponse
+func (client *Client) GetRLLogContext(JobId *string, request *GetRLLogContextRequest) (_result *GetRLLogContextResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetRLLogContextResponse{}
+	_body, _err := client.GetRLLogContextWithOptions(JobId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+//
+// Description:
+//
+// Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+//
+// @param request - GetRLSampleRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetRLSampleResponse
+func (client *Client) GetRLSampleWithOptions(JobId *string, request *GetRLSampleRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetRLSampleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.PromptUid) {
+		query["PromptUid"] = request.PromptUid
+	}
+
+	if !dara.IsNil(request.SampleIndex) {
+		query["SampleIndex"] = request.SampleIndex
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetRLSample"),
+		Version:     dara.String("2020-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/" + dara.PercentEncode(dara.StringValue(JobId)) + "/rltrace/sample"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetRLSampleResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+//
+// Description:
+//
+// Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.
+//
+// @param request - GetRLSampleRequest
+//
+// @return GetRLSampleResponse
+func (client *Client) GetRLSample(JobId *string, request *GetRLSampleRequest) (_result *GetRLSampleResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetRLSampleResponse{}
+	_body, _err := client.GetRLSampleWithOptions(JobId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the RL training progress of a DLC job.
+//
+// Description:
+//
+// Retrieves the RL training progress of a DLC job.
+//
+// @param request - GetRLTrainingProgressRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetRLTrainingProgressResponse
+func (client *Client) GetRLTrainingProgressWithOptions(JobId *string, request *GetRLTrainingProgressRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetRLTrainingProgressResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetRLTrainingProgress"),
+		Version:     dara.String("2020-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/" + dara.PercentEncode(dara.StringValue(JobId)) + "/rltrace/progress"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetRLTrainingProgressResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the RL training progress of a DLC job.
+//
+// Description:
+//
+// Retrieves the RL training progress of a DLC job.
+//
+// @param request - GetRLTrainingProgressRequest
+//
+// @return GetRLTrainingProgressResponse
+func (client *Client) GetRLTrainingProgress(JobId *string, request *GetRLTrainingProgressRequest) (_result *GetRLTrainingProgressResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetRLTrainingProgressResponse{}
+	_body, _err := client.GetRLTrainingProgressWithOptions(JobId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the multi-turn generation details of a single RL trajectory for a DLC job.
+//
+// Description:
+//
+// Retrieves the multi-turn generation details of a single RL trajectory for a DLC job.
+//
+// @param request - GetRLTrajectoryRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetRLTrajectoryResponse
+func (client *Client) GetRLTrajectoryWithOptions(JobId *string, request *GetRLTrajectoryRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetRLTrajectoryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.PromptUid) {
+		query["PromptUid"] = request.PromptUid
+	}
+
+	if !dara.IsNil(request.SampleIndex) {
+		query["SampleIndex"] = request.SampleIndex
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetRLTrajectory"),
+		Version:     dara.String("2020-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/" + dara.PercentEncode(dara.StringValue(JobId)) + "/rltrace/trajectory"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetRLTrajectoryResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the multi-turn generation details of a single RL trajectory for a DLC job.
+//
+// Description:
+//
+// Retrieves the multi-turn generation details of a single RL trajectory for a DLC job.
+//
+// @param request - GetRLTrajectoryRequest
+//
+// @return GetRLTrajectoryResponse
+func (client *Client) GetRLTrajectory(JobId *string, request *GetRLTrajectoryRequest) (_result *GetRLTrajectoryResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetRLTrajectoryResponse{}
+	_body, _err := client.GetRLTrajectoryWithOptions(JobId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the Ray Dashboard URL.
 //
 // Description:
 //
-// Before you use this operation, make sure that you fully understand the billing of PAI-DLC and its [pricing](https://help.aliyun.com/document_detail/171758.html).
+// Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
 //
 // @param request - GetRayDashboardRequest
 //
@@ -1758,7 +2740,7 @@ func (client *Client) GetRayDashboardWithOptions(jobId *string, request *GetRayD
 //
 // Description:
 //
-// Before you use this operation, make sure that you fully understand the billing of PAI-DLC and its [pricing](https://help.aliyun.com/document_detail/171758.html).
+// Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
 //
 // @param request - GetRayDashboardRequest
 //
@@ -1777,13 +2759,11 @@ func (client *Client) GetRayDashboard(jobId *string, request *GetRayDashboardReq
 
 // Summary:
 //
-// Queries a RayHistoryServer.
+// Queries a Ray history server.
 //
 // Description:
 //
-// Before you use this operation, make sure that you are familiar with the billing of PAI-DLC and have read the [pricing](https://help.aliyun.com/document_detail/171758.html).
-//
-//	Notice: The total length of the CreateJob operation parameters, including system-generated parameters, cannot exceed 65,536 bytes.
+// Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.	Notice: The total length of parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - GetRayHistoryServerRequest
 //
@@ -1824,13 +2804,11 @@ func (client *Client) GetRayHistoryServerWithOptions(RayHistoryServerId *string,
 
 // Summary:
 //
-// Queries a RayHistoryServer.
+// Queries a Ray history server.
 //
 // Description:
 //
-// Before you use this operation, make sure that you are familiar with the billing of PAI-DLC and have read the [pricing](https://help.aliyun.com/document_detail/171758.html).
-//
-//	Notice: The total length of the CreateJob operation parameters, including system-generated parameters, cannot exceed 65,536 bytes.
+// Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.	Notice: The total length of parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - GetRayHistoryServerRequest
 //
@@ -1849,13 +2827,13 @@ func (client *Client) GetRayHistoryServer(RayHistoryServerId *string, request *G
 
 // Summary:
 //
-// Queries the details of a specific signal in a specified job.
+// Queries the details of a specific signal under a specified job.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// You can call this operation to retrieve the details of a signal that corresponds to a specified `JobId` and `SignalId`, including the signal status and delivery scope. Note that the response no longer contains the raw result structure for each pod. Instead, the `Status`, `Reason`, and `Message` fields describe the overall signal processing result.
+// This API allows you to retrieve the details of a signal corresponding to a specified `JobId` and `SignalId`, including the signal status and delivery scope. Note that the returned results no longer include the raw result structure for each Pod. Instead, the overall signal processing status is expressed through the `Status`, `Reason`, and `Message` fields.
 //
 // @param request - GetSignalRequest
 //
@@ -1902,13 +2880,13 @@ func (client *Client) GetSignalWithOptions(JobId *string, SignalId *string, requ
 
 // Summary:
 //
-// Queries the details of a specific signal in a specified job.
+// Queries the details of a specific signal under a specified job.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// You can call this operation to retrieve the details of a signal that corresponds to a specified `JobId` and `SignalId`, including the signal status and delivery scope. Note that the response no longer contains the raw result structure for each pod. Instead, the `Status`, `Reason`, and `Message` fields describe the overall signal processing result.
+// This API allows you to retrieve the details of a signal corresponding to a specified `JobId` and `SignalId`, including the signal status and delivery scope. Note that the returned results no longer include the raw result structure for each Pod. Instead, the overall signal processing status is expressed through the `Status`, `Reason`, and `Message` fields.
 //
 // @param request - GetSignalRequest
 //
@@ -1927,7 +2905,7 @@ func (client *Client) GetSignal(JobId *string, SignalId *string, request *GetSig
 
 // Summary:
 //
-// Retrieves the details of a Tensorboard.
+// Retrieves the details of a TensorBoard.
 //
 // @param request - GetTensorboardRequest
 //
@@ -1982,7 +2960,7 @@ func (client *Client) GetTensorboardWithOptions(TensorboardId *string, request *
 
 // Summary:
 //
-// Retrieves the details of a Tensorboard.
+// Retrieves the details of a TensorBoard.
 //
 // @param request - GetTensorboardRequest
 //
@@ -2309,7 +3287,7 @@ func (client *Client) ListEcsSpecs(request *ListEcsSpecsRequest) (_result *ListE
 
 // Summary:
 //
-// Retrieves all computing power health check results for a DLC job.
+// Retrieves all computing power health check results for a specific DLC job.
 //
 // @param request - ListJobSanityCheckResultsRequest
 //
@@ -2356,7 +3334,7 @@ func (client *Client) ListJobSanityCheckResultsWithOptions(JobId *string, reques
 
 // Summary:
 //
-// Retrieves all computing power health check results for a DLC job.
+// Retrieves all computing power health check results for a specific DLC job.
 //
 // @param request - ListJobSanityCheckResultsRequest
 //
@@ -2375,7 +3353,7 @@ func (client *Client) ListJobSanityCheckResults(JobId *string, request *ListJobS
 
 // Summary:
 //
-// Lists task templates by workspace with support for pagination and sorting. You can filter results by creator, TemplateId, or TemplateName.
+// Lists task templates in a workspace with support for pagination and sorting, and allows filtering by creator, template ID, or template name.
 //
 // @param request - ListJobTemplatesRequest
 //
@@ -2454,7 +3432,7 @@ func (client *Client) ListJobTemplatesWithOptions(request *ListJobTemplatesReque
 
 // Summary:
 //
-// Lists task templates by workspace with support for pagination and sorting. You can filter results by creator, TemplateId, or TemplateName.
+// Lists task templates in a workspace with support for pagination and sorting, and allows filtering by creator, template ID, or template name.
 //
 // @param request - ListJobTemplatesRequest
 //
@@ -2473,7 +3451,7 @@ func (client *Client) ListJobTemplates(request *ListJobTemplatesRequest) (_resul
 
 // Summary:
 //
-// Queries a list of jobs, with support for pagination, sorting, and conditional filtering.
+// Queries a list of jobs with pagination, sorting, and conditional filtering.
 //
 // @param tmpReq - ListJobsRequest
 //
@@ -2670,7 +3648,7 @@ func (client *Client) ListJobsWithOptions(tmpReq *ListJobsRequest, headers map[s
 
 // Summary:
 //
-// Queries a list of jobs, with support for pagination, sorting, and conditional filtering.
+// Queries a list of jobs with pagination, sorting, and conditional filtering.
 //
 // @param request - ListJobsRequest
 //
@@ -2689,13 +3667,187 @@ func (client *Client) ListJobs(request *ListJobsRequest) (_result *ListJobsRespo
 
 // Summary:
 //
+// Retrieves a paginated list of RL trajectory samples for a DLC job.
+//
+// Description:
+//
+// Retrieves a paginated list of RL trajectory samples for a DLC job.
+//
+// @param request - ListRLSamplesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListRLSamplesResponse
+func (client *Client) ListRLSamplesWithOptions(JobId *string, request *ListRLSamplesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListRLSamplesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListRLSamples"),
+		Version:     dara.String("2020-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/" + dara.PercentEncode(dara.StringValue(JobId)) + "/rltrace/samples"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListRLSamplesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a paginated list of RL trajectory samples for a DLC job.
+//
+// Description:
+//
+// Retrieves a paginated list of RL trajectory samples for a DLC job.
+//
+// @param request - ListRLSamplesRequest
+//
+// @return ListRLSamplesResponse
+func (client *Client) ListRLSamples(JobId *string, request *ListRLSamplesRequest) (_result *ListRLSamplesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListRLSamplesResponse{}
+	_body, _err := client.ListRLSamplesWithOptions(JobId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+//
+// Description:
+//
+// Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+//
+// @param request - ListRLTrajectoriesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListRLTrajectoriesResponse
+func (client *Client) ListRLTrajectoriesWithOptions(JobId *string, request *ListRLTrajectoriesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListRLTrajectoriesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.PromptUid) {
+		query["PromptUid"] = request.PromptUid
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListRLTrajectories"),
+		Version:     dara.String("2020-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/jobs/" + dara.PercentEncode(dara.StringValue(JobId)) + "/rltrace/trajectories"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListRLTrajectoriesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+//
+// Description:
+//
+// Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.
+//
+// @param request - ListRLTrajectoriesRequest
+//
+// @return ListRLTrajectoriesResponse
+func (client *Client) ListRLTrajectories(JobId *string, request *ListRLTrajectoriesRequest) (_result *ListRLTrajectoriesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListRLTrajectoriesResponse{}
+	_body, _err := client.ListRLTrajectoriesWithOptions(JobId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Lists RayHistoryServer resources.
 //
 // Description:
 //
-// Before using this operation, make sure you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-//
-//	Notice: The total length of parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65536 bytes.
+// Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.	Notice: The total length of parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - ListRayHistoryServersRequest
 //
@@ -2810,9 +3962,7 @@ func (client *Client) ListRayHistoryServersWithOptions(request *ListRayHistorySe
 //
 // Description:
 //
-// Before using this operation, make sure you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
-//
-//	Notice: The total length of parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65536 bytes.
+// Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.	Notice: The total length of parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - ListRayHistoryServersRequest
 //
@@ -2835,9 +3985,9 @@ func (client *Client) ListRayHistoryServers(request *ListRayHistoryServersReques
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// You can call this operation to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can use query parameters to further filter or sort the results.
+// You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.
 //
 // @param request - ListSignalsRequest
 //
@@ -2908,9 +4058,9 @@ func (client *Client) ListSignalsWithOptions(JobId *string, request *ListSignals
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// You can call this operation to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can use query parameters to further filter or sort the results.
+// You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.
 //
 // @param request - ListSignalsRequest
 //
@@ -2929,7 +4079,7 @@ func (client *Client) ListSignals(JobId *string, request *ListSignalsRequest) (_
 
 // Summary:
 //
-// Queries the list of created TensorBoard instances.
+// Queries a list of created Tensorboards.
 //
 // @param request - ListTensorboardsRequest
 //
@@ -3052,7 +4202,7 @@ func (client *Client) ListTensorboardsWithOptions(request *ListTensorboardsReque
 
 // Summary:
 //
-// Queries the list of created TensorBoard instances.
+// Queries a list of created Tensorboards.
 //
 // @param request - ListTensorboardsRequest
 //
@@ -3071,7 +4221,7 @@ func (client *Client) ListTensorboards(request *ListTensorboardsRequest) (_resul
 
 // Summary:
 //
-// Sets the default version of a job template.
+// Sets the default version of a template.
 //
 // @param request - SetJobTemplateDefaultVersionRequest
 //
@@ -3118,7 +4268,7 @@ func (client *Client) SetJobTemplateDefaultVersionWithOptions(TemplateId *string
 
 // Summary:
 //
-// Sets the default version of a job template.
+// Sets the default version of a template.
 //
 // @param request - SetJobTemplateDefaultVersionRequest
 //
@@ -3141,9 +4291,9 @@ func (client *Client) SetJobTemplateDefaultVersion(TemplateId *string, request *
 //
 // Description:
 //
-// Before using this operation, make sure that you fully understand the billing method and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+// Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
 //
-//	Notice: The total length of the CreateJob operation parameters, including system-generated parameters, cannot exceed 65,536 bytes.
+//	Notice: The total length of the request parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - StartRayHistoryServerRequest
 //
@@ -3188,9 +4338,9 @@ func (client *Client) StartRayHistoryServerWithOptions(RayHistoryServerId *strin
 //
 // Description:
 //
-// Before using this operation, make sure that you fully understand the billing method and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+// Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
 //
-//	Notice: The total length of the CreateJob operation parameters, including system-generated parameters, cannot exceed 65,536 bytes.
+//	Notice: The total length of the request parameters for the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - StartRayHistoryServerRequest
 //
@@ -3325,11 +4475,13 @@ func (client *Client) StopJob(JobId *string) (_result *StopJobResponse, _err err
 
 // Summary:
 //
-// Stops a Ray History Server.
+// Stops the Ray History Server.
 //
 // Description:
 //
-// Before calling this operation, ensure you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) for PAI-DLC.	Notice: The total length of the parameters for the CreateJob interface, including system-generated parameters, cannot exceed 65,536 bytes.
+// Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+//
+//	Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - StopRayHistoryServerRequest
 //
@@ -3370,11 +4522,13 @@ func (client *Client) StopRayHistoryServerWithOptions(RayHistoryServerId *string
 
 // Summary:
 //
-// Stops a Ray History Server.
+// Stops the Ray History Server.
 //
 // Description:
 //
-// Before calling this operation, ensure you understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) for PAI-DLC.	Notice: The total length of the parameters for the CreateJob interface, including system-generated parameters, cannot exceed 65,536 bytes.
+// Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+//
+//	Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - StopRayHistoryServerRequest
 //
@@ -3459,11 +4613,11 @@ func (client *Client) StopTensorboard(TensorboardId *string, request *StopTensor
 
 // Summary:
 //
-// Creates and attaches tags to specified resources.
+// Adds tags to resources.
 //
 // Description:
 //
-// Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.
+// Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
 //
 // @param request - TagResourcesRequest
 //
@@ -3522,11 +4676,11 @@ func (client *Client) TagResourcesWithOptions(request *TagResourcesRequest, head
 
 // Summary:
 //
-// Creates and attaches tags to specified resources.
+// Adds tags to resources.
 //
 // Description:
 //
-// Before attaching tags, Alibaba Cloud checks the number of existing tags on the resource. If the limit is exceeded, an error message is returned.
+// Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.
 //
 // @param request - TagResourcesRequest
 //
@@ -3545,7 +4699,7 @@ func (client *Client) TagResources(request *TagResourcesRequest) (_result *TagRe
 
 // Summary:
 //
-// Unbinds tags from a specified list of resources.
+// Removes tags from the specified resources.
 //
 // @param tmpReq - UntagResourcesRequest
 //
@@ -3614,7 +4768,7 @@ func (client *Client) UntagResourcesWithOptions(tmpReq *UntagResourcesRequest, h
 
 // Summary:
 //
-// Unbinds tags from a specified list of resources.
+// Removes tags from the specified resources.
 //
 // @param request - UntagResourcesRequest
 //
@@ -3656,6 +4810,10 @@ func (client *Client) UpdateJobWithOptions(JobId *string, request *UpdateJobRequ
 
 	if !dara.IsNil(request.Description) {
 		body["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.HotReplaceSpec) {
+		body["HotReplaceSpec"] = request.HotReplaceSpec
 	}
 
 	if !dara.IsNil(request.JobSpecs) {
@@ -3715,7 +4873,7 @@ func (client *Client) UpdateJob(JobId *string, request *UpdateJobRequest) (_resu
 
 // Summary:
 //
-// Updates a job template.
+// Updates a task template.
 //
 // @param request - UpdateJobTemplateRequest
 //
@@ -3786,7 +4944,7 @@ func (client *Client) UpdateJobTemplateWithOptions(TemplateId *string, request *
 
 // Summary:
 //
-// Updates a job template.
+// Updates a task template.
 //
 // @param request - UpdateJobTemplateRequest
 //
