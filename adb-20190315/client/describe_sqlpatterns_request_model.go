@@ -36,7 +36,7 @@ type iDescribeSQLPatternsRequest interface {
 type DescribeSQLPatternsRequest struct {
 	// The cluster ID.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters in a region, including cluster IDs.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in a specified region, including the cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type DescribeSQLPatternsRequest struct {
 	//
 	// am-bp1r053byu48p****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The end of the time range to query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ	- format. The time must be in UTC.
+	// The end time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
 	//
 	// > The end time must be later than the start time.
 	//
@@ -54,57 +54,57 @@ type DescribeSQLPatternsRequest struct {
 	//
 	// 2021-09-30T00:15:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The keyword that is used for the query.
+	// The SQL keyword.
 	//
 	// example:
 	//
 	// SELECT
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The language of file titles and error messages. Valid values:
+	// The language of the file title for downloaded files and some error messages. Valid values:
 	//
-	// 	- **zh*	- (default): simplified Chinese.
+	// - **zh**: Simplified Chinese (default).
 	//
-	// 	- **en**: English.
+	// - **en**: English.
 	//
-	// 	- **ja**: Japanese.
+	// - **ja**: Japanese.
 	//
-	// 	- **zh-tw**: traditional Chinese.
+	// - **zh-tw**: Traditional Chinese.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The order by which to sort query results. Specify the parameter value in the JSON format. Example: `[{"Field":"AverageQueryTime","Type":"Asc"}]`.
+	// Specifies the sorting of the query results by a specified field. The format is a JSON string. Example: `[{"Field":"AverageQueryTime","Type":"Asc"}]`. The parameters are as follows:
 	//
-	// 	- `Field` specifies the field by which to sort the query results. Valid values:
+	// - `Field`: the sorting field. Valid values:
 	//
-	//     	- `PatternCreationTime`: the earliest commit time of the SQL pattern within the time range to query.
+	//     - `PatternCreationTime`: the earliest commit time of the pattern within the query time range.
 	//
-	//     	- `AverageQueryTime`: the average total amount of time consumed by the SQL pattern within the time range to query.
+	//     - `AverageQueryTime`: the average total time consumed by the pattern within the query time range.
 	//
-	//     	- `MaxQueryTime`: the maximum total amount of time consumed by the SQL pattern within the time range to query.
+	//     - `MaxQueryTime`: the maximum total time consumed by the pattern within the query time range.
 	//
-	//     	- `AverageExecutionTime`: the average execution duration of the SQL pattern within the time range to query.
+	//     - `AverageExecutionTime`: the average time taken to execute the pattern within the query time range.
 	//
-	//     	- `MaxExecutionTime`: the maximum execution duration of the SQL pattern within the time range to query.
+	//     - `MaxExecutionTime`: the maximum time taken to execute the pattern within the query time range.
 	//
-	//     	- `AveragePeakMemory`: the average peak memory usage of the SQL pattern within the time range to query.
+	//     - `AveragePeakMemory`: the average peak memory of the pattern within the query time range.
 	//
-	//     	- `MaxPeakMemory`: the maximum peak memory usage of the SQL pattern within the time range to query.
+	//     - `MaxPeakMemory`: the maximum peak memory of the pattern within the query time range.
 	//
-	//     	- `AverageScanSize`: the average amount of data scanned based on the SQL pattern within the time range to query.
+	//     - `AverageScanSize`: the average amount of data read by the pattern within the query time range.
 	//
-	//     	- `MaxScanSize`: the maximum amount of data scanned based on the SQL pattern within the time range to query.
+	//     - `MaxScanSize`: the maximum amount of data read by the pattern within the query time range.
 	//
-	//     	- `QueryCount`: the number of queries performed in association with the SQL pattern within the time range to query.
+	//     - `QueryCount`: the number of executions of the pattern within the query time range.
 	//
-	//     	- `FailedCount`: the number of failed queries performed in association with the SQL pattern within the time range to query.
+	//     - `FailedCount`: the number of failures of the pattern within the query time range.
 	//
-	// 	- `Type` specifies the sorting order. Valid values (case-insensitive):
+	// - `Type`: the sorting order. Valid values (case-insensitive):
 	//
-	//     	- `Asc`: ascending order.
+	//     - `Asc`: ascending order.
 	//
-	//     	- `Desc`: descending order.
+	//     - `Desc`: descending order.
 	//
 	// This parameter is required.
 	//
@@ -112,9 +112,9 @@ type DescribeSQLPatternsRequest struct {
 	//
 	// [{"Field":"AverageQueryTime","Type":"Asc"}]
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The page number. Pages start from page 1.
+	// The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type.
 	//
-	// > If you do not specify this parameter, the value **1*	- is used.
+	// > If you do not specify this parameter, the default value is **1**.
 	//
 	// example:
 	//
@@ -122,36 +122,39 @@ type DescribeSQLPatternsRequest struct {
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- **30**
+	// - **30**
 	//
-	// 	- **50**
+	// - **50**
 	//
-	// 	- **100**
+	// - **100**
 	//
-	// > If you do not specify this parameter, the value **30*	- is used.
+	// > If you do not specify this parameter, the default value is **30**.
 	//
 	// example:
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID of the cluster.
+	// The region ID.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including the region ID.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// cn-hangzhou
-	RegionId       *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	SqlPatternHash *int64  `json:"SqlPatternHash,omitempty" xml:"SqlPatternHash,omitempty"`
-	// The beginning of the time range to query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ	- format. The time must be in UTC.
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The hash value of the SQL pattern, which is used to filter specific SQL patterns.
 	//
-	// >
+	// example:
 	//
-	// 	- Only data within the last 14 days can be queried. For example, if the current time is 2021-11-22T12:00:00Z, you can query SQL patterns at a point in time as early as 2021-11-09T12:00:00Z.
+	// 1234567890123456789
+	SqlPatternHash *int64 `json:"SqlPatternHash,omitempty" xml:"SqlPatternHash,omitempty"`
+	// The start time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
 	//
-	// 	- The maximum time range that can be specified is 24 hours.
+	// > - You can only query data from the last 14 days. For example, if the current time is 2021-11-22T12:00:00Z, the earliest data you can query is from 2021-11-09T12:00:00Z.
+	//
+	// > - The interval between the start time and the end time of the query cannot exceed 24 hours.
 	//
 	// This parameter is required.
 	//
@@ -159,7 +162,12 @@ type DescribeSQLPatternsRequest struct {
 	//
 	// 2021-09-30T00:10:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	UserName  *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
+	// The username.
+	//
+	// example:
+	//
+	// test_user
+	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
 }
 
 func (s DescribeSQLPatternsRequest) String() string {

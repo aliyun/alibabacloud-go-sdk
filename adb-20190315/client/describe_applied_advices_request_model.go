@@ -36,9 +36,9 @@ type iDescribeAppliedAdvicesRequest interface {
 type DescribeAppliedAdvicesRequest struct {
 	// The type of the suggestion. Valid values:
 	//
-	// 	- **INDEX**: index optimization.
+	// - **INDEX**: Index optimization.
 	//
-	// 	- **TIERING**: hot and cold data optimization.
+	// - **TIERING**: Hot and cold data optimization.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type DescribeAppliedAdvicesRequest struct {
 	AdviceType *string `json:"AdviceType,omitempty" xml:"AdviceType,omitempty"`
 	// The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the ID of the Data Warehouse Edition cluster.
 	//
 	// This parameter is required.
 	//
@@ -54,59 +54,59 @@ type DescribeAppliedAdvicesRequest struct {
 	//
 	// am-uf6g8w25jacm7****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyyMMdd format. The time must be in UTC.
+	// The end date for querying suggestions. The format is yyyyMMdd (UTC).
 	//
 	// example:
 	//
 	// 20220824
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The keyword that is used to query information by table name.
+	// The query keyword. Fuzzy search by table name is supported.
 	//
 	// example:
 	//
 	// you_table_name
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The display language of the suggestion. Valid values:
+	// The display language of the suggestions. Valid values:
 	//
-	// 	- **zh*	- (default): simplified Chinese.
+	// - **zh**: Simplified Chinese (default).
 	//
-	// 	- **en**: English.
+	// - **en**: English.
 	//
-	// 	- **ja**: Japanese.
+	// - **ja**: Japanese.
 	//
-	// 	- **zh-tw**: traditional Chinese.
+	// - **zh-tw**: Traditional Chinese.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The order by which to sort query results. Specify the parameter value in the JSON format. Example: `[{"Field":"SchemaName","Type":"Asc"}]`.
+	// The field by which to sort the query results. The value is a JSON string. Example: `[{"Field":"SchemaName","Type":"Asc"}]`. Parameters:
 	//
-	// 	- `Field` specifies the field by which to sort the query results. Valid values:
+	// - `Field`: the sort field. Valid values:
 	//
-	//     	- `SchemaName`: the name of the database.
+	//     - `SchemaName`: the database name.
 	//
-	//     	- `TableName`: the name of the table.
+	//     - `TableName`: the table name.
 	//
-	//     	- `JobStatus`: the status of the BUILD job that is triggered on the table.
+	//     - `JobStatus`: the status of the table build task.
 	//
-	//     	- `SubmitTime`: the time when the suggestion was submitted.
+	//     - `SubmitTime`: the time when the suggestion was delivered.
 	//
-	//     	- `Benefit`: the expected benefits of the applied optimization suggestion.
+	//     - `Benefit`: the expected optimization benefit.
 	//
-	// 	- `Type` specifies the sorting order. Valid values:
+	// - `Type`: the sort order. Valid values:
 	//
-	//     	- `Asc`: ascending order.
+	//     - `Asc`: ascending order.
 	//
-	//     	- `Desc`: descending order.
+	//     - `Desc`: descending order.
 	//
-	// >  If you do not specify this parameter, optimization suggestions are sorted in descending order based on the submission time.
+	// > If this parameter is not specified, the results are sorted in descending order of the time when the optimization suggestions were delivered.
 	//
 	// example:
 	//
 	// [{"Field":"Benefit","Type":"Desc"}]
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The page number. Pages start from page 1. Default value: 1.
+	// The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
 	//
 	// example:
 	//
@@ -114,19 +114,19 @@ type DescribeAppliedAdvicesRequest struct {
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- **30*	- (default)
+	// - **30*	- (default)
 	//
-	// 	- **50**
+	// - **50**
 	//
-	// 	- **100**
+	// - **100**
 	//
 	// example:
 	//
 	// 30
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID of the cluster.
+	// The region ID.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query available region IDs.
 	//
 	// This parameter is required.
 	//
@@ -134,13 +134,13 @@ type DescribeAppliedAdvicesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The name of the table in the **DatabaseName.TableName*	- format.
+	// The database name and table name. The format is **database.table**.
 	//
 	// example:
 	//
 	// tpch.lineitem
 	SchemaTableName *string `json:"SchemaTableName,omitempty" xml:"SchemaTableName,omitempty"`
-	// The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyyMMdd format. The time must be in UTC.
+	// The start date for querying suggestions. The format is yyyyMMdd (UTC).
 	//
 	// example:
 	//

@@ -22,25 +22,25 @@ type iDescribeOperatorPermissionResponseBody interface {
 }
 
 type DescribeOperatorPermissionResponseBody struct {
-	// The time when the permissions take effect.
+	// The effective period of the authorization.
 	//
 	// example:
 	//
 	// 2019-05-20T05:41:19Z
 	CreatedTime *string `json:"CreatedTime,omitempty" xml:"CreatedTime,omitempty"`
-	// The cluster ID.
+	// The instance ID.
 	//
 	// example:
 	//
-	// rm-uf6wjk5xxxxxxxxxx
+	// am-uf6wjk5xxxxxxxxxx
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The time when the permissions expire.
+	// The expiration time of the authorization.
 	//
 	// example:
 	//
 	// 2019-05-20T07:41:19Z
 	ExpiredTime *string `json:"ExpiredTime,omitempty" xml:"ExpiredTime,omitempty"`
-	// The types of the permissions. Valid values: Control and Data.
+	// The granted authorization types. Valid values: Control and Data.
 	//
 	// example:
 	//

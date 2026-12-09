@@ -16,7 +16,7 @@ type iDownloadDiagnosisRecordsResponseBody interface {
 }
 
 type DownloadDiagnosisRecordsResponseBody struct {
-	// The ID of the download task.
+	// The download ID.
 	//
 	// example:
 	//

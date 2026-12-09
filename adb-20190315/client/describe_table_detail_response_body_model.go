@@ -18,13 +18,13 @@ type iDescribeTableDetailResponseBody interface {
 }
 
 type DescribeTableDetailResponseBody struct {
-	// The average number of rows in partitions.
+	// The average number of rows per shard.
 	//
 	// example:
 	//
 	// 0
 	AvgSize *int64 `json:"AvgSize,omitempty" xml:"AvgSize,omitempty"`
-	// The queried shard.
+	// The list of shards.
 	Items *DescribeTableDetailResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -79,7 +79,7 @@ func (s *DescribeTableDetailResponseBody) Validate() error {
 }
 
 type DescribeTableDetailResponseBodyItems struct {
-	// The queried shards.
+	// The list of shards.
 	Shard []*DescribeTableDetailResponseBodyItemsShard `json:"Shard,omitempty" xml:"Shard,omitempty" type:"Repeated"`
 }
 
@@ -114,13 +114,13 @@ func (s *DescribeTableDetailResponseBodyItems) Validate() error {
 }
 
 type DescribeTableDetailResponseBodyItemsShard struct {
-	// The partition ID. Only the numeric part of the partition name is returned.
+	// The shard ID. Only the numeric part of the shard name is returned.
 	//
 	// example:
 	//
 	// 1
 	Id *int32 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The number of rows in the partition.
+	// The table size, measured in the number of rows.
 	//
 	// example:
 	//

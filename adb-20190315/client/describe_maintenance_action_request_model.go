@@ -32,13 +32,13 @@ type iDescribeMaintenanceActionRequest interface {
 }
 
 type DescribeMaintenanceActionRequest struct {
-	// Specifies whether to return the information about pending or historical O\\&M events. Valid values:
+	// Specifies whether to return the details of pending or historical O&M events. Valid values:
 	//
-	// 	- **0**: returns the information about pending O\\&M event.
+	// 	- **0**: returns the details of pending O&M events
 	//
-	// 	- **1**: returns the information about historical O\\&M event.
+	// 	- **1**: returns the details of historical O&M events
 	//
-	// If you do not specify this parameter, the information about pending O\\&M event are returned.
+	// If this parameter is left empty, the details of pending O&M events are returned by default.
 	//
 	// example:
 	//
@@ -46,23 +46,23 @@ type DescribeMaintenanceActionRequest struct {
 	IsHistory    *int32  `json:"IsHistory,omitempty" xml:"IsHistory,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Pages start from page 1. Default value: **1**.
+	// The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: **30**, **50**, and **100**. Default value: 30.
+	// The number of entries per page. Valid values: **30*	- (default), **50**, and **100**.
 	//
 	// example:
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID. Valid values:
+	// The region. Valid values:
 	//
-	// 	- The ID of the region where the O\\&M event occurs. Example: `cn-hangzhou`. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// 	- The region ID of the region where the O&M event occurs, such as `cn-hangzhou`. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
 	//
-	// 	- You can also set Region to `all` to query the O\\&M events in all regions. If you set `Region` to `all`, you must set `TaskType` to `all`.
+	// 	- You can also enter `all` to view all O&M events in all regions under the current account. When `Region` is set to `all`, `TaskType` must also be set to `all`.
 	//
 	// This parameter is required.
 	//
@@ -70,9 +70,9 @@ type DescribeMaintenanceActionRequest struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The ID of the region where the O\\&M event occurs.
+	// The region ID of the region where the O&M event occurs.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
 	//
 	// This parameter is required.
 	//
@@ -82,11 +82,11 @@ type DescribeMaintenanceActionRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The type of the O\\&M event. Valid values:
+	// The type of the O&M event. Valid values:
 	//
-	// 	- **rds_apsaradb_upgrade**: database software upgrades.
+	// 	- **rds_apsaradb_upgrade**: database software upgrade
 	//
-	// 	- **all**: all the O\\&M events in all regions within the current account. If you set `Region` to `all`, you must set `TaskType` to `all`.
+	// 	- **all**: all O&M events in all regions under the current account. When `Region` is set to `all`, `TaskType` must also be set to `all`.
 	//
 	// This parameter is required.
 	//

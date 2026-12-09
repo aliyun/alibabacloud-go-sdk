@@ -80,43 +80,43 @@ type iCreateDBClusterRequest interface {
 }
 
 type CreateDBClusterRequest struct {
-	// A reserved parameter.
+	// The reserved parameter. This parameter is not applicable.
 	//
 	// example:
 	//
-	// N/A
+	// None
 	BackupSetID *string `json:"BackupSetID,omitempty" xml:"BackupSetID,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The value is case-sensitive and can contain a maximum of 64 ASCII characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token is case-sensitive and can be up to 64 ASCII characters in length.
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-t7241****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The computing resources of the cluster. You can use computing resources to compute data. The increase in the computing resources can accelerate data queries. The computing resources are available for Cluster Edition and Basic Edition.
+	// The compute resources that are used for data computing. Increasing compute resources can accelerate data queries. Compute resources are divided into Cluster Edition and Single-node Edition.
 	//
-	// 	- Computing resources for Cluster Edition include 16 cores and 64 GB memory, 24 cores and 96 GB memory, and 32 cores or more. Cluster Edition supports resource isolation, scheduled scaling, and tiered storage of hot and cold data.
+	// - Cluster Edition provides specifications such as 16 cores and 64 GB memory (Cluster Edition), 24 cores and 96 GB memory (Cluster Edition), and 32 cores or more. Cluster Edition supports resource pool isolation, time-based elastic scaling, and tiered storage for hot and cold data.
 	//
-	// 	- Computing resources for Basic Edition include 8 cores and 32 GB memory and 16 cores and 64 GB memory. Alibaba Cloud does not provide an SLA guarantee for Basic Edition, and 4 to 8 hours are required for a failover. We recommend that you do not use Basic Edition in production environments.
+	// - Single-node Edition provides specifications such as 8 cores and 32 GB memory, and 16 cores and 64 GB memory (Single-node Edition). Single-node Edition does not provide SLA commitments and requires a long time for fault recovery (approximately 4 to 8 hours). Single-node Edition is not recommended for production environments.
 	//
-	// >
+	// > - You can call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/190632.html) operation to query the available compute resources in a specified region.
 	//
-	// 	- You can call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/190632.html) operation to query the available computing resources in a region.
-	//
-	// 	- This parameter must be specified when Mode is set to **Flexible**.
+	// > - This parameter is required when Mode is set to **Flexible*	- (elastic mode).
 	//
 	// example:
 	//
-	// 32Core128GB
+	// 32Core128GBNEW
 	ComputeResource *string `json:"ComputeResource,omitempty" xml:"ComputeResource,omitempty"`
-	// The edition of the cluster. Valid values:
+	// The edition. Valid values:
 	//
-	// 	- **Cluster**: reserved mode for Cluster Edition
+	// - **Cluster**: Cluster Edition in reserved mode.
 	//
-	// <!---->
+	// <props="china">
 	//
-	// 	- **MixedStorage**: elastic mode for Cluster Edition
+	// > Cluster Edition in reserved mode is available only in regions in the Chinese mainland and the Singapore region. In the Singapore region, Cluster Edition in reserved mode can be purchased only on a pay-as-you-go basis.
 	//
-	// >  If the DBClusterCategory parameter is set to Cluster, you must set the Mode parameter to Reserver. If the DBClusterCategory parameter is set to MixedStorage, you must set the Mode parameter to Flexible. Otherwise, the cluster fails to be created.
+	// - **MixedStorage**: Cluster Edition in elastic mode (new version).
+	//
+	// > If DBClusterCategory is set to Cluster, the Mode parameter must be set to Reserver. If DBClusterCategory is set to MixedStorage, the Mode parameter must be set to Flexible. Otherwise, the cluster fails to be created.
 	//
 	// This parameter is required.
 	//
@@ -124,13 +124,13 @@ type CreateDBClusterRequest struct {
 	//
 	// Cluster
 	DBClusterCategory *string `json:"DBClusterCategory,omitempty" xml:"DBClusterCategory,omitempty"`
-	// The specification of the cluster. Valid values:
+	// The cluster specifications. Valid values:
 	//
-	// 	- **C8**
+	// - **C8**
 	//
-	// 	- **C32**
+	// - **C32**
 	//
-	// >  This parameter is required if the Mode parameter is set to Reserver.
+	// > This parameter is required when Mode is set to Reserver (reserved mode).
 	//
 	// example:
 	//
@@ -138,15 +138,15 @@ type CreateDBClusterRequest struct {
 	DBClusterClass *string `json:"DBClusterClass,omitempty" xml:"DBClusterClass,omitempty"`
 	// The description of the cluster.
 	//
-	// 	- The description cannot start with `http://` or `https`.
+	// - It cannot start with `http://` or `https://`.
 	//
-	// 	- The description must be 2 to 256 characters in length.
+	// - It must be 2 to 256 characters in length.
 	//
 	// example:
 	//
 	// test
 	DBClusterDescription *string `json:"DBClusterDescription,omitempty" xml:"DBClusterDescription,omitempty"`
-	// The network type of the cluster. Set the value to **VPC**.
+	// The network type. Valid value: **VPC**.
 	//
 	// This parameter is required.
 	//
@@ -154,7 +154,7 @@ type CreateDBClusterRequest struct {
 	//
 	// VPC
 	DBClusterNetworkType *string `json:"DBClusterNetworkType,omitempty" xml:"DBClusterNetworkType,omitempty"`
-	// The version of the cluster. Set the value to **3.0**.
+	// The version of the AnalyticDB for MySQL Data Warehouse Edition cluster. Valid value: **3.0**.
 	//
 	// This parameter is required.
 	//
@@ -162,39 +162,39 @@ type CreateDBClusterRequest struct {
 	//
 	// 3.0
 	DBClusterVersion *string `json:"DBClusterVersion,omitempty" xml:"DBClusterVersion,omitempty"`
-	// The number of node groups. Valid values: 1 to 200 (integer).
+	// The number of node groups. Valid values: 1 to 200. The value must be an integer.
 	//
-	// >  This parameter is required if the Mode parameter is set to Reserver.
+	// > This parameter is required when Mode is set to Reserver (reserved mode).
 	//
 	// example:
 	//
 	// 2
 	DBNodeGroupCount *string `json:"DBNodeGroupCount,omitempty" xml:"DBNodeGroupCount,omitempty"`
-	// The storage capacity of the cluster. Unit: GB.
+	// The storage space of a node. Unit: GB. Valid values:
 	//
-	// 	- Valid values when DBClusterClass is set to C8: 100 to 1000
+	// - If the cluster specifications are C8, valid values are 100 to 1000.
 	//
-	// 	- Valid values when DBClusterClass is set to C32: 100 to 8000
+	// - If the cluster specifications are C32, valid values are 100 to 8000.
 	//
-	// > 	- This parameter is required if the Mode parameter is set to Reserver.
+	// > - This parameter is required when Mode is set to Reserver (reserved mode).
 	//
-	// > 	- 1000 The storage capacity less than 1,000 GB increases in 100 GB increments. The storage capacity greater than 1,000 GB increases in 1,000 GB increments.
+	// > - The step size is 100 GB for values less than or equal to 1000 GB, and 1000 GB for values greater than 1000 GB.
 	//
 	// example:
 	//
 	// 200
 	DBNodeStorage *string `json:"DBNodeStorage,omitempty" xml:"DBNodeStorage,omitempty"`
-	// Indicates whether disk encryption is enabled. Valid values:
+	// Specifies whether to enable cloud disk encryption. Valid values:
 	//
-	// 	- true
+	// - true: yes.
 	//
-	// 	- false
+	// - false: no.
 	//
 	// example:
 	//
 	// true
 	DiskEncryption *bool `json:"DiskEncryption,omitempty" xml:"DiskEncryption,omitempty"`
-	// The number of elastic I/O units (EIUs). For more information, see [Elasticity of the storage layer](https://help.aliyun.com/document_detail/189505.html).
+	// The elastic I/O resource (EIU). For more information, see [EIU overview](https://help.aliyun.com/document_detail/189505.html).
 	//
 	// example:
 	//
@@ -202,31 +202,31 @@ type CreateDBClusterRequest struct {
 	ElasticIOResource *string `json:"ElasticIOResource,omitempty" xml:"ElasticIOResource,omitempty"`
 	// Specifies whether to enable SSL encryption. Valid values:
 	//
-	// 	- **true**
+	// - **true**: enables SSL encryption.
 	//
-	// 	- **false**
+	// - **false**: disables SSL encryption.
 	//
 	// example:
 	//
 	// true
 	EnableSSL *bool `json:"EnableSSL,omitempty" xml:"EnableSSL,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter. This parameter is not applicable.
 	//
 	// example:
 	//
-	// N/A
+	// None
 	ExecutorCount *string `json:"ExecutorCount,omitempty" xml:"ExecutorCount,omitempty"`
-	// The Key Management Service (KMS) ID that is used for disk encryption. This parameter takes effect only when DiskEncryption is set to true.
+	// The KMS ID that is used for cloud disk encryption. This parameter takes effect only when DiskEncryption is set to true.
 	//
 	// example:
 	//
 	// xxxxxxxx-xxxx-xxxx-xxxx-xxxx
 	KmsId *string `json:"KmsId,omitempty" xml:"KmsId,omitempty"`
-	// The mode of the cluster. Valid values:
+	// The mode. Valid values:
 	//
-	// 	- **Reserver**: the reserved mode.
+	// - **Reserver**: reserved mode.
 	//
-	// 	- **Flexible**: the elastic mode.
+	// - **Flexible**: elastic mode.
 	//
 	// example:
 	//
@@ -234,11 +234,11 @@ type CreateDBClusterRequest struct {
 	Mode         *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The billing method of the cluster. Valid values:
+	// The billing method. Valid values:
 	//
-	// 	- **Postpaid**: pay-as-you-go
+	// - **Postpaid**: pay-as-you-go.
 	//
-	// 	- **Prepaid**: subscription
+	// - **Prepaid**: subscription.
 	//
 	// This parameter is required.
 	//
@@ -246,21 +246,21 @@ type CreateDBClusterRequest struct {
 	//
 	// Postpaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The subscription type of the subscription cluster. Valid values:
+	// The subscription period of the subscription cluster. Valid values:
 	//
-	// 	- **Year**: subscription on a yearly basis
+	// - **Year**: yearly subscription.
 	//
-	// 	- **Month**: subscription on a monthly basis
+	// - **Month**: monthly subscription.
 	//
-	// >  This parameter is required if the PayType parameter is set to Prepaid.
+	// > This parameter is required when PayType is set to Prepaid (subscription).
 	//
 	// example:
 	//
 	// Year
 	Period *string `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The region ID of the cluster.
+	// The region ID.
 	//
-	// >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID.
 	//
 	// This parameter is required.
 	//
@@ -268,7 +268,7 @@ type CreateDBClusterRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group to which the cluster belongs.
+	// The resource group ID.
 	//
 	// example:
 	//
@@ -276,67 +276,67 @@ type CreateDBClusterRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter. This parameter is not applicable.
 	//
 	// example:
 	//
-	// N/A
+	// None
 	RestoreTime *string `json:"RestoreTime,omitempty" xml:"RestoreTime,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter. This parameter is not applicable.
 	//
 	// example:
 	//
-	// N/A
+	// None
 	RestoreType *string `json:"RestoreType,omitempty" xml:"RestoreType,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter. This parameter is not applicable.
 	//
 	// example:
 	//
-	// N/A
+	// None
 	SourceDBInstanceName *string `json:"SourceDBInstanceName,omitempty" xml:"SourceDBInstanceName,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter. This parameter is not applicable.
 	//
 	// example:
 	//
-	// N/A
+	// None
 	StorageResource *string `json:"StorageResource,omitempty" xml:"StorageResource,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter. This parameter is not applicable.
 	//
 	// example:
 	//
-	// N/A
+	// None
 	StorageType *string `json:"StorageType,omitempty" xml:"StorageType,omitempty"`
-	// The tags to add to the cluster.
+	// The list of tags.
 	Tag []*CreateDBClusterRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The subscription period of the subscription cluster.
+	// The subscription duration of the subscription cluster. Valid values:
 	//
-	// 	- Valid values when Period is set to Year: 1, 2, and 3 (integer)
+	// - If Period is set to Year, valid values are 1, 2, 3, and 5. The value must be an integer.
 	//
-	// 	- Valid values when Period is set to Month: 1 to 9 (integer)
+	// - If Period is set to Month, valid values are 1 to 11. The value must be an integer.
 	//
-	// > 	- This parameter is required if the PayType parameter is set to Prepaid.
+	// > - This parameter is required when PayType is set to Prepaid (subscription).
 	//
-	// > 	- Longer subscription periods offer more savings. Purchasing a cluster for one year is more cost-effective than purchasing the cluster for 10 or 11 months.
+	// > - A longer subscription duration provides a larger discount. The actual price of a one-year subscription is more cost-effective than that of a 10-month or 11-month subscription.
 	//
 	// example:
 	//
 	// 1
 	UsedTime *string `json:"UsedTime,omitempty" xml:"UsedTime,omitempty"`
-	// The virtual private cloud (VPC) ID of the cluster.
+	// The VPC ID.
 	//
 	// example:
 	//
 	// vpc-bp1at5ze0t5u3xtqn****
 	VPCId *string `json:"VPCId,omitempty" xml:"VPCId,omitempty"`
-	// The vSwitch ID of the cluster.
+	// The vSwitch ID.
 	//
 	// example:
 	//
 	// vsw-bp1aadw9k19x6cis9****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The zone ID of the cluster.
+	// The zone ID.
 	//
-	// >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent zone list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the zone ID.
 	//
 	// example:
 	//
@@ -672,17 +672,17 @@ func (s *CreateDBClusterRequest) Validate() error {
 }
 
 type CreateDBClusterRequestTag struct {
-	// The key of tag N to add to the cluster. You can use tags to filter clusters. Valid values of N: 1 to 20. The values that you specify for N must be unique and consecutive integers that start from 1. Each value of `Tag.N.Key` is paired with a value of `Tag.N.Value`.
+	// The tag key. You can filter the cluster list by tag. You can specify up to 20 tag key-value pairs. The number n in each tag key-value pair must be different and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to `Tag.N.Value`.
 	//
-	// >  The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+	// > The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
 	//
 	// example:
 	//
 	// tag1
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of tag N to add to the cluster. You can use tags to filter clusters. Valid values of N: 1 to 20. The values that you specify for N must be unique and consecutive integers that start from 1. Each value of `Tag.N.Key` is paired with a value of `Tag.N.Value`.
+	// The tag value. You can filter the cluster list by tag. You can specify up to 20 tag key-value pairs. The number n in each tag key-value pair must be different and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to `Tag.N.Value`.
 	//
-	// >  The tag value can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+	// > The tag value can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
 	//
 	// example:
 	//

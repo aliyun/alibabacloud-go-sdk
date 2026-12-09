@@ -26,15 +26,15 @@ type iDescribeAllDataSourceRequest interface {
 }
 
 type DescribeAllDataSourceRequest struct {
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
+	// The ID of the Data Warehouse Edition cluster.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612241.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612241.html) operation to query the IDs of all Data Warehouse Edition clusters in a region.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// am-bp1xxxxxxxx47
+	// am-bp1pke2pcfavw****
 	DBClusterId          *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
 	OwnerAccount         *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`

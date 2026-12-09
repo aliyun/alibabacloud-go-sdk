@@ -36,7 +36,7 @@ type iDescribeProcessListRequest interface {
 }
 
 type DescribeProcessListRequest struct {
-	// The ID of the cluster.
+	// The cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -44,17 +44,17 @@ type DescribeProcessListRequest struct {
 	//
 	// am-bp11q28kvl688****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The keyword in an SQL statement, which is used to filter queries. Set the value to **SELECT**.
+	// The filter keyword. Currently, only **SELECT*	- is supported.
 	//
 	// example:
 	//
 	// SELECT
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The order in which queries are sorted based on the specified fields. Specify this parameter as an ordered JSON array in the `[{"Field":"Time","Type":"Desc" },{ "Field":"User", "Type":"Asc" }]` format.
+	// The sorting rule in JSON format. Example: `[{"Field":"Time","Type":"Desc" },{ "Field":"User", "Type":"Asc" }]`. Parameters:
 	//
-	// 	- **Field*	- specifies the field used to sort queries. Valid values: Time, User, Host, and DB.
+	// - **Field**: The name of the field by which to sort. Valid values: Time, User, Host, and DB.
 	//
-	// 	- **Type*	- specifies the sorting sequence. Valid values: **Desc*	- and **Asc**.
+	// - **Type**: The sort order. **Desc*	- indicates descending order, and **Asc*	- indicates ascending order.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type DescribeProcessListRequest struct {
 	Order        *string `json:"Order,omitempty" xml:"Order,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The number of the page to return. The value must be an integer that is greater than 0. Default value: 1.
+	// The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type. Default value: 1.
 	//
 	// example:
 	//
@@ -70,11 +70,11 @@ type DescribeProcessListRequest struct {
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- **30*	- (default)
+	// - **30*	- (default)
 	//
-	// 	- **50**
+	// - **50**
 	//
-	// 	- **100**
+	// - **100**
 	//
 	// example:
 	//
@@ -82,25 +82,25 @@ type DescribeProcessListRequest struct {
 	PageSize             *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The execution duration used to filter queries. Queries that take a longer time than the specified execution duration are displayed. Unit: seconds.
+	// Filters queries by running time and displays queries whose running time is greater than the specified value. Unit: seconds.
 	//
 	// example:
 	//
 	// 5
 	RunningTime *int32 `json:"RunningTime,omitempty" xml:"RunningTime,omitempty"`
-	// Specifies whether to show a complete SQL statement. Valid values:
+	// Specifies whether to display the complete SQL statement. Valid values:
 	//
-	// 	- **True**: shows a complete SQL statement.
+	// - **True**: Displays the complete SQL statement.
 	//
-	// 	- **False**: shows only the first 100 characters of an SQL statement.
+	// - **False**: Displays only the first 100 characters of the SQL statement.
 	//
-	// >  The default value is False.
+	// > Default value: false.
 	//
 	// example:
 	//
 	// True
 	ShowFull *bool `json:"ShowFull,omitempty" xml:"ShowFull,omitempty"`
-	// The name of the user used to filter queries.
+	// Filters queries by username.
 	//
 	// example:
 	//

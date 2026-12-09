@@ -18,7 +18,7 @@ type iDescribeAdviceServiceEnabledRequest interface {
 type DescribeAdviceServiceEnabledRequest struct {
 	// The cluster ID.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster ID of a Data Warehouse Edition cluster.
 	//
 	// This parameter is required.
 	//
@@ -26,9 +26,9 @@ type DescribeAdviceServiceEnabledRequest struct {
 	//
 	// am-2ze0vp0j6t3to****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The region ID of the cluster.
+	// The region ID.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID.
 	//
 	// This parameter is required.
 	//

@@ -32,7 +32,7 @@ type DescribeOversizeNonPartitionTableInfosResponseBody struct {
 	//
 	// am-8vb46cpn2aaxxxxxx
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The queried detection items and detection results.
+	// The list of check items and check results.
 	DetectionItems []*DescribeOversizeNonPartitionTableInfosResponseBodyDetectionItems `json:"DetectionItems,omitempty" xml:"DetectionItems,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -52,9 +52,9 @@ type DescribeOversizeNonPartitionTableInfosResponseBody struct {
 	//
 	// F67B5AC5-6CDE-5187-9E25-B1EEE9AC4D91
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The queried oversized non-partitioned tables.
+	// The list of tables.
 	Tables []*DescribeOversizeNonPartitionTableInfosResponseBodyTables `json:"Tables,omitempty" xml:"Tables,omitempty" type:"Repeated"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -156,25 +156,25 @@ func (s *DescribeOversizeNonPartitionTableInfosResponseBody) Validate() error {
 }
 
 type DescribeOversizeNonPartitionTableInfosResponseBodyDetectionItems struct {
-	// The information about the detection result.
+	// The check result message.
 	//
 	// example:
 	//
-	// Multiple oversized non-partitioned tables are detected.
+	// Tables with improper partitioning are detected.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The name of the detection item.
+	// The name of the check item.
 	//
 	// example:
 	//
-	// Oversized non-partitioned tables
+	// Oversized non-partitioned table detection
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The severity level of the detection result. Valid values:
+	// The status of the check result. Valid values:
 	//
-	// 	- NORMAL
+	// - NORMAL
 	//
-	// 	- WARNING
+	// - WARNING
 	//
-	// 	- CRITICAL
+	// - CRITICAL
 	//
 	// example:
 	//
@@ -222,33 +222,33 @@ func (s *DescribeOversizeNonPartitionTableInfosResponseBodyDetectionItems) Valid
 }
 
 type DescribeOversizeNonPartitionTableInfosResponseBodyTables struct {
-	// The data size of table records. Unit: bytes.
+	// The amount of table record data. Unit: bytes.
 	//
-	// >  The data size of table records does not include the data size of regular and primary key indexes.
+	// > The amount of table record data does not include the data of normal indexes and primary key indexes.
 	//
 	// example:
 	//
 	// 21474836480
 	DataSize *int64 `json:"DataSize,omitempty" xml:"DataSize,omitempty"`
-	// The data size of regular indexes. Unit: bytes.
+	// The amount of normal index data. Unit: bytes.
 	//
 	// example:
 	//
 	// 1073741824
 	IndexSize *int64 `json:"IndexSize,omitempty" xml:"IndexSize,omitempty"`
-	// The size of hot data. Unit: bytes.
+	// The amount of hot data. Unit: bytes.
 	//
 	// example:
 	//
 	// 24696061952
 	LocalDataSize *int64 `json:"LocalDataSize,omitempty" xml:"LocalDataSize,omitempty"`
-	// The data size of the primary key index. Unit: bytes.
+	// The amount of primary key index data. Unit: bytes.
 	//
 	// example:
 	//
 	// 2147483648
 	PrimaryKeySize *int64 `json:"PrimaryKeySize,omitempty" xml:"PrimaryKeySize,omitempty"`
-	// The size of cold data. Unit: bytes.
+	// The amount of cold data. Unit: bytes.
 	//
 	// example:
 	//
@@ -266,9 +266,9 @@ type DescribeOversizeNonPartitionTableInfosResponseBodyTables struct {
 	//
 	// adb_demo
 	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	// The storage percentage of the table. Unit: %.
+	// The storage space usage ratio of the table. Unit: %.
 	//
-	// >  Formula: Table storage percentage = Total data size of a table/Total data size of the cluster × 100%.
+	// > Calculation formula: Storage space usage ratio of the table = (Total data size of the table / Total data size of the instance) × 100.
 	//
 	// example:
 	//

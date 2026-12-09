@@ -194,13 +194,13 @@ type DescribeTablePartitionDiagnoseResponseBodyDetectionItems struct {
 	//
 	// example:
 	//
-	// A total of 10 tables have an improper partition field
+	// A total of 10 tables have an improper partition field.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The name of the detection item.
 	//
 	// example:
 	//
-	// Improper Partition Field Diagnosis
+	// Table partition rationality check
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The severity level of the detection result. Valid values:
 	//

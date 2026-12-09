@@ -16,7 +16,7 @@ type iCancelActiveOperationTasksResponseBody interface {
 }
 
 type CancelActiveOperationTasksResponseBody struct {
-	// The cluster ID.
+	// The cluster IDs.
 	//
 	// example:
 	//

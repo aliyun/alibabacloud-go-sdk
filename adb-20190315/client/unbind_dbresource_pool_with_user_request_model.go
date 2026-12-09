@@ -28,16 +28,21 @@ type iUnbindDBResourcePoolWithUserRequest interface {
 }
 
 type UnbindDBResourcePoolWithUserRequest struct {
-	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+	// The client token that is used to ensure the idempotence of the request. Make sure that the client token is unique for each request. The token can be up to 64 ASCII characters in length and is case-sensitive.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+	// example:
+	//
+	// 123e4567-e89b-12d3-a456-t7241****
+	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// The ID of the Data Warehouse Edition (V3.0) cluster.
+	//
+	// > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition (V3.0) clusters in the destination region.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// am-bpxxxxxxxx47
+	// am-bp1ub9grke1****
 	DBClusterId  *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
@@ -49,13 +54,13 @@ type UnbindDBResourcePoolWithUserRequest struct {
 	//
 	// test
 	PoolName *string `json:"PoolName,omitempty" xml:"PoolName,omitempty"`
-	// The database account with which the resource group is associated.
+	// The database account to detach.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// testb
+	// accout
 	PoolUser             *string `json:"PoolUser,omitempty" xml:"PoolUser,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`

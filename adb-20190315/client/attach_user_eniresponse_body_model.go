@@ -14,7 +14,7 @@ type iAttachUserENIResponseBody interface {
 }
 
 type AttachUserENIResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

@@ -24,9 +24,9 @@ type iDescribeInclinedTablesResponseBody interface {
 }
 
 type DescribeInclinedTablesResponseBody struct {
-	// The queried detection items and detection results.
+	// The list of check items and check results.
 	DetectionItems []*DescribeInclinedTablesResponseBodyDetectionItems `json:"DetectionItems,omitempty" xml:"DetectionItems,omitempty" type:"Repeated"`
-	// The queried tables.
+	// The list of tables.
 	Items *DescribeInclinedTablesResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Struct"`
 	// The page number.
 	//
@@ -40,13 +40,13 @@ type DescribeInclinedTablesResponseBody struct {
 	//
 	// 30
 	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 1AD222E9-E606-4A42-BF6D-8A4442913CEF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -135,19 +135,19 @@ func (s *DescribeInclinedTablesResponseBody) Validate() error {
 }
 
 type DescribeInclinedTablesResponseBodyDetectionItems struct {
-	// The message of the detection result.
+	// The check result message.
 	//
 	// example:
 	//
 	// There are a total of 10 tables with an excessive number of primary keys.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The name of the detection item.
+	// The name of the check item.
 	//
 	// example:
 	//
 	// Excessive primary key fields
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The severity level of the detection result. Valid values:
+	// The status of the check result. Valid values:
 	//
 	// - NORMAL
 	//
@@ -201,7 +201,7 @@ func (s *DescribeInclinedTablesResponseBodyDetectionItems) Validate() error {
 }
 
 type DescribeInclinedTablesResponseBodyItems struct {
-	// The queried table.
+	// The list of database tables.
 	Table []*DescribeInclinedTablesResponseBodyItemsTable `json:"Table,omitempty" xml:"Table,omitempty" type:"Repeated"`
 }
 
@@ -236,13 +236,13 @@ func (s *DescribeInclinedTablesResponseBodyItems) Validate() error {
 }
 
 type DescribeInclinedTablesResponseBodyItemsTable struct {
-	// Indicates whether data is skewed in the table.
+	// Indicates whether the table is skewed.
 	//
 	// example:
 	//
 	// true
 	IsIncline *string `json:"IsIncline,omitempty" xml:"IsIncline,omitempty"`
-	// The name of the table.
+	// The name.
 	//
 	// example:
 	//
@@ -260,19 +260,19 @@ type DescribeInclinedTablesResponseBodyItemsTable struct {
 	//
 	// adm_analyze
 	Schema *string `json:"Schema,omitempty" xml:"Schema,omitempty"`
-	// The number of rows in the table.
+	// The size of the table and the number of rows.
 	//
 	// example:
 	//
 	// 2416527
 	Size *string `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The percentage of the table size.
+	// The space ratio.
 	//
 	// example:
 	//
 	// 89
 	SpaceRatio *float64 `json:"SpaceRatio,omitempty" xml:"SpaceRatio,omitempty"`
-	// The total data size of the table.
+	// The total size.
 	//
 	// example:
 	//

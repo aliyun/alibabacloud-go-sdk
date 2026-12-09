@@ -46,37 +46,37 @@ type iDescribeActiveOperationTasksRequest interface {
 }
 
 type DescribeActiveOperationTasksRequest struct {
-	// Specifies whether the O\\&M task can be canceled. Valid values:
+	// Specifies whether the event can be canceled. Valid values:
 	//
-	// 	- \\-1: yes for all O\\&M tasks.
+	// - -1: allows canceling all O&M events
 	//
-	// 	- 0: no.
+	// - 0: not allowed
 	//
-	// 	- 1: yes.
+	// - 1: allowed
 	//
 	// example:
 	//
 	// -1
 	AllowCancel *int32 `json:"AllowCancel,omitempty" xml:"AllowCancel,omitempty"`
-	// Specifies whether the execution time of the O\\&M task can be changed. Valid values:
+	// Specifies whether the time can be modified. Valid values:
 	//
-	// 	- \\-1: yes for all O\\&M tasks.
+	// - -1: allows modifying the time of all O&M events
 	//
-	// 	- 0: no.
+	// - 0: not allowed
 	//
-	// 	- 1: yes.
+	// - 1: allowed
 	//
 	// example:
 	//
 	// -1
 	AllowChange *int32 `json:"AllowChange,omitempty" xml:"AllowChange,omitempty"`
-	// The trigger level of the O\\&M task. Default value: all. Valid values:
+	// The change level. Default value: all. Valid values:
 	//
-	// 	- all: all task levels.
+	// - all: all exception recovery and system O&M levels
 	//
-	// 	- S0: exception fixing.
+	// - S0: exception recovery
 	//
-	// 	- S1: system O\\&M.
+	// - S1: system O&M
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type DescribeActiveOperationTasksRequest struct {
 	//
 	// analyticdb
 	DbType *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
-	// The name of the cluster.
+	// The instance name.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type DescribeActiveOperationTasksRequest struct {
 	InsName      *string `json:"InsName,omitempty" xml:"InsName,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Pages start from page 1. Default value: 1.
+	// The page number. The value must be greater than 0. Default value: 1.
 	//
 	// example:
 	//
@@ -129,19 +129,19 @@ type DescribeActiveOperationTasksRequest struct {
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	SecurityToken        *string `json:"SecurityToken,omitempty" xml:"SecurityToken,omitempty"`
-	// The status of the O\\&M task. Valid values:
+	// The task status. Valid values:
 	//
-	// 	- \\-1: all statuses.
+	// - -1: all pending and running tasks
 	//
-	// 	- 3: pending.
+	// - 3: pending
 	//
-	// 	- 4: executing.
+	// - 4: running
 	//
 	// example:
 	//
 	// -1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The type of the O\\&M tasks that you want to query. Set the value to all to query all O\\&M tasks configured by the Alibaba Cloud account.
+	// The task type. Set the value to all to query all tasks under the current user.
 	//
 	// example:
 	//

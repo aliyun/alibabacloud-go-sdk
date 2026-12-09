@@ -72,7 +72,7 @@ type DescribeTablePartitionDiagnoseRequest struct {
 	//
 	// example:
 	//
-	// [{\\"Field\\":\\"TotalSize\\",\\"Type\\":\\"Desc\\"}]
+	// [{\"Field\":\"TotalSize\",\"Type\":\"Desc\"}]
 	Order        *string `json:"Order,omitempty" xml:"Order,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`

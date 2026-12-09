@@ -24,35 +24,35 @@ type iDescribeAvailableAdvicesResponseBody interface {
 }
 
 type DescribeAvailableAdvicesResponseBody struct {
-	// The queried suggestions.
+	// The details.
 	Items []*DescribeAvailableAdvicesResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The page number of the returned page. The value must be an integer that is greater than 0. Default value: 1.
+	// The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned per page. Default value: 30. Valid values:
+	// The number of entries per page. Valid values:
 	//
-	// 	- **30**
+	// - **30*	- (default)
 	//
-	// 	- **50**
+	// - **50**
 	//
-	// 	- **100**
+	// - **100**
 	//
 	// example:
 	//
 	// 30
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 96A55627-28E9-5E47-B8F6-D786BE551349
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The name of the table in the DatabaseName.TableName format.
+	// The list of concatenated strings of database names and table names.
 	SchemaTableNames []*string `json:"SchemaTableNames,omitempty" xml:"SchemaTableNames,omitempty" type:"Repeated"`
-	// The total number of entries returned. The value must be an integer that is greater than or equal to 0. Default value: 0.
+	// The total number of returned results. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.
 	//
 	// example:
 	//
@@ -136,7 +136,7 @@ func (s *DescribeAvailableAdvicesResponseBody) Validate() error {
 }
 
 type DescribeAvailableAdvicesResponseBodyItems struct {
-	// The time when the suggestion was generated. The time follows the ISO 8601 standard in the yyyyMMdd format. The time is displayed in UTC.
+	// The time when the suggestion was generated, in the yyyyMMdd format (UTC).
 	//
 	// example:
 	//
@@ -150,9 +150,9 @@ type DescribeAvailableAdvicesResponseBodyItems struct {
 	AdviceId *string `json:"AdviceId,omitempty" xml:"AdviceId,omitempty"`
 	// The type of the suggestion. Valid values:
 	//
-	// 	- **Index**: index optimization.
+	// - **Index**: Index optimization.
 	//
-	// 	- **Tiering**: hot and cold data optimization.
+	// - **Tiering**: Hot and cold data optimization.
 	//
 	// example:
 	//
@@ -162,10 +162,15 @@ type DescribeAvailableAdvicesResponseBodyItems struct {
 	//
 	// example:
 	//
-	// 0.4 GB of storage saved
-	Benefit     *string `json:"Benefit,omitempty" xml:"Benefit,omitempty"`
+	// Save 0.4 GB of storage space.
+	Benefit *string `json:"Benefit,omitempty" xml:"Benefit,omitempty"`
+	// The index fields.
+	//
+	// example:
+	//
+	// index
 	IndexFields *string `json:"IndexFields,omitempty" xml:"IndexFields,omitempty"`
-	// The page number. Pages start from 1. Default value: 1.
+	// The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
 	//
 	// example:
 	//
@@ -173,41 +178,41 @@ type DescribeAvailableAdvicesResponseBodyItems struct {
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- **30*	- (default)
+	// - **30*	- (default)
 	//
-	// 	- **50**
+	// - **50**
 	//
-	// 	- **100**
+	// - **100**
 	//
 	// example:
 	//
 	// 30
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The reason why the suggestion was generated.
+	// The reason for generating optimization suggestions.
 	//
 	// example:
 	//
-	// Unused for 15 days, historical usage less than 1%
+	// Unused for 15 days, historical usage less than 1%.
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
-	// The SQL statement that is used to apply the suggestion.
+	// The SQL statement used to apply the suggestion.
 	//
 	// example:
 	//
 	// alter table `schema1`.`table1` drop key col1_1_idx
 	SQL *string `json:"SQL,omitempty" xml:"SQL,omitempty"`
-	// The name of the schema.
+	// The database name.
 	//
 	// example:
 	//
 	// adb_demo
 	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	// The name of the table.
+	// The table name.
 	//
 	// example:
 	//
 	// test_table
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The total number of entries returned. Minimum value: 0. Default value: 0.
+	// The total number of returned suggestions. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.
 	//
 	// example:
 	//

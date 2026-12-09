@@ -34,12 +34,6 @@ type DescribeSyncAvailableDBClusterListRequest struct {
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The query type.
 	//
-	// Valid values:
-	//
-	// 	- Target
-	//
-	// 	- Source
-	//
 	// This parameter is required.
 	//
 	// example:
@@ -62,7 +56,7 @@ type DescribeSyncAvailableDBClusterListRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The source instances or clusters.
+	// The list of key-value pairs for source instances.
 	SourceDBCluster []*DescribeSyncAvailableDBClusterListRequestSourceDBCluster `json:"SourceDBCluster,omitempty" xml:"SourceDBCluster,omitempty" type:"Repeated"`
 	// The synchronization platform.
 	//
@@ -175,7 +169,7 @@ func (s *DescribeSyncAvailableDBClusterListRequest) Validate() error {
 }
 
 type DescribeSyncAvailableDBClusterListRequestSourceDBCluster struct {
-	// The ID of the source instance or cluster. Separate multiple IDs with commas (,).
+	// The cluster IDs. Separate multiple IDs with commas (,).
 	//
 	// example:
 	//
@@ -187,15 +181,7 @@ type DescribeSyncAvailableDBClusterListRequestSourceDBCluster struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The database type of the source instance or cluster.
-	//
-	// Valid values:
-	//
-	// 	- rds: ApsaraDB RDS.
-	//
-	// 	- sls: Simple Log Service.
-	//
-	// 	- polardb: PolarDB.
+	// The source instance type.
 	//
 	// example:
 	//

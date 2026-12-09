@@ -30,11 +30,11 @@ type iDescribeAvailableResourceRequest interface {
 }
 
 type DescribeAvailableResourceRequest struct {
-	// The language of query results. Valid values:
+	// The language of the response. Valid values:
 	//
-	// 	- **zh-CN*	- (default): Chinese.
+	// - **zh-CN*	- (default): Chinese
 	//
-	// 	- **en-US**: English.
+	// - **en-US**: English
 	//
 	// example:
 	//
@@ -42,15 +42,15 @@ type DescribeAvailableResourceRequest struct {
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
 	// The billing method. Valid values:
 	//
-	// 	- **PrePaid**: subscription.
+	// - **PrePaid**: subscription
 	//
-	// 	- **PostPaid**: pay-as-you-go.
+	// - **PostPaid**: pay-as-you-go
 	//
 	// example:
 	//
 	// PostPaid
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The version of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+	// The cluster version of the Data Warehouse Edition.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type DescribeAvailableResourceRequest struct {
 	OwnerId          *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The region ID.
 	//
-	// >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query regions.
 	//
 	// This parameter is required.
 	//
@@ -72,7 +72,7 @@ type DescribeAvailableResourceRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The zone ID.
 	//
-	// >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent zone list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query zones.
 	//
 	// example:
 	//

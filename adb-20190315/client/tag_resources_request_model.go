@@ -30,7 +30,7 @@ type iTagResourcesRequest interface {
 type TagResourcesRequest struct {
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID of the cluster. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query available region IDs.
 	//
 	// This parameter is required.
 	//
@@ -38,23 +38,21 @@ type TagResourcesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the cluster to which to add a tag. If you want to add a tag to multiple clusters, click **Add*	- and enter the cluster IDs.
+	// The ID of the cluster to which you want to attach tags. To attach tags to multiple clusters at a time, click **Add*	- and enter the cluster IDs.
 	//
-	// >
+	// > - You can attach tags to up to 50 clusters at a time.
 	//
-	// 	- You can add tags to up to 50 clusters at a time.
-	//
-	// 	- You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.
+	// > - You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in the target region, including cluster IDs.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// am-bp1xxx.1
+	// ["am-bp1gfds6a32s9****"]
 	ResourceId           []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The type of the cluster. Set the value to **ALIYUN::ADB::CLUSTER**.
+	// The resource type. Valid values: **ALIYUN::ADB::CLUSTER**.
 	//
 	// This parameter is required.
 	//
@@ -62,7 +60,7 @@ type TagResourcesRequest struct {
 	//
 	// ALIYUN::ADB::CLUSTER
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The tags to add to the cluster.
+	// The tags.
 	//
 	// This parameter is required.
 	Tag []*TagResourcesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
@@ -162,17 +160,17 @@ func (s *TagResourcesRequest) Validate() error {
 }
 
 type TagResourcesRequestTag struct {
-	// The key of the tag. If you want to add multiple tags to a single cluster at a time, click **Add*	- and enter tag keys and values.
+	// The tag key. To add multiple tags to the target cluster at a time, click **Add*	- and enter the tag key and the corresponding tag value.
 	//
-	// > You can add up to 20 tags at a time.
+	// > You can add up to 20 tag pairs at a time.
 	//
 	// example:
 	//
 	// testkey1
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of the tag. If you want to add multiple tags to a single cluster at a time, click **Add*	- and enter tag keys and values.
+	// The tag value. To add multiple tags to the target cluster at a time, click **Add*	- and enter the tag key and the corresponding tag value.
 	//
-	// > You can add up to 20 tags at a time.
+	// > You can add up to 20 tag pairs at a time.
 	//
 	// example:
 	//

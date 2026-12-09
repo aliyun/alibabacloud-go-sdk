@@ -16,17 +16,13 @@ type iBatchApplyAdviceByIdListResponseBody interface {
 }
 
 type BatchApplyAdviceByIdListResponseBody struct {
-	// The message returned for the operation. Valid values:
-	//
-	// 	- **SUCCESS*	- is returned if the operation is successful.
-	//
-	// 	- An error message is returned if the operation fails.
+	// The execution result of applying the suggestions in batches. If the request is successful, **SUCCESS*	- is returned. If the request fails, a specific error message is returned.
 	//
 	// example:
 	//
 	// SUCCESS
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

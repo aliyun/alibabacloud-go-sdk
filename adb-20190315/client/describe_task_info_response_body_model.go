@@ -22,7 +22,7 @@ type DescribeTaskInfoResponseBody struct {
 	//
 	// 1AD222E9-E606-4A42-BF6D-8A4442913CEF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The queried task.
+	// The task information.
 	TaskInfo *DescribeTaskInfoResponseBodyTaskInfo `json:"TaskInfo,omitempty" xml:"TaskInfo,omitempty" type:"Struct"`
 }
 
@@ -62,19 +62,19 @@ func (s *DescribeTaskInfoResponseBody) Validate() error {
 }
 
 type DescribeTaskInfoResponseBodyTaskInfo struct {
-	// The start time of the task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+	// The start time. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2020-01-07T07:39:56Z
 	BeginTime *string `json:"BeginTime,omitempty" xml:"BeginTime,omitempty"`
-	// The end time of the task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.
+	// The end time. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2020-01-07T08:08:50Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The progress of the task. Unit: %.
+	// The progress. Unit: percentage (%).
 	//
 	// example:
 	//
@@ -82,23 +82,23 @@ type DescribeTaskInfoResponseBodyTaskInfo struct {
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
 	// The status. Valid values:
 	//
-	// 	- Waiting
+	// - Waiting: waiting
 	//
-	// 	- Running
+	// - Running: running
 	//
-	// 	- Finished
+	// - Finished: finished
 	//
-	// 	- Failed
+	// - Failed: failed
 	//
-	// 	- Closed
+	// - Closed: closed
 	//
-	// 	- Cancel
+	// - Cancel: canceled
 	//
-	// 	- Retry
+	// - Retry: retry
 	//
-	// 	- Pause
+	// - Pause: paused
 	//
-	// 	- Stop
+	// - Stop: interrupted
 	//
 	// example:
 	//

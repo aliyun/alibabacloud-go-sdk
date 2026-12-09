@@ -30,7 +30,7 @@ type DescribeLoadTasksRecordsResponseBody struct {
 	//
 	// am-bp2590j****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The queried asynchronous import and export tasks.
+	// The list of task information.
 	LoadTasksRecords []*DescribeLoadTasksRecordsResponseBodyLoadTasksRecords `json:"LoadTasksRecords,omitempty" xml:"LoadTasksRecords,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -38,7 +38,7 @@ type DescribeLoadTasksRecordsResponseBody struct {
 	//
 	// 1
 	PageNumber *string `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries on the current page.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type DescribeLoadTasksRecordsResponseBody struct {
 	//
 	// C60B05DB-2B77-421A-98E9-92C20E******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of tasks.
 	//
 	// example:
 	//
@@ -134,13 +134,13 @@ func (s *DescribeLoadTasksRecordsResponseBody) Validate() error {
 }
 
 type DescribeLoadTasksRecordsResponseBodyLoadTasksRecords struct {
-	// The start time of the task. The time is accurate to milliseconds. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ss.SSSZ	- format. The time is displayed in UTC.
+	// The start time of the task, accurate to milliseconds. Format: <i>yyyy-MM-ddTHH:mm:ss.SSSZ</i>.
 	//
 	// example:
 	//
 	// 2021-05-18 18:47:27.0
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The name of the database that is involved in the import or export task.
+	// The name of the database involved in the import and export task.
 	//
 	// example:
 	//
@@ -158,25 +158,25 @@ type DescribeLoadTasksRecordsResponseBodyLoadTasksRecords struct {
 	//
 	// 2021051818472717201616624903453******
 	ProcessID *string `json:"ProcessID,omitempty" xml:"ProcessID,omitempty"`
-	// The number of rows that are processed in the asynchronous import or export task.
+	// The number of data rows processed by the asynchronous import and export task.
 	//
 	// example:
 	//
 	// 6
 	ProcessRows *int64 `json:"ProcessRows,omitempty" xml:"ProcessRows,omitempty"`
-	// The SQL statement that is used in the asynchronous import or export task.
+	// The details of the SQL statement used in the asynchronous import and export task.
 	//
 	// example:
 	//
-	// insert overwrite into courses_external_table\\nselect 	- from courses
+	// insert overwrite into courses_external_table\nselect 	- from courses
 	Sql *string `json:"Sql,omitempty" xml:"Sql,omitempty"`
-	// The state of the task.
+	// The task status.
 	//
 	// example:
 	//
 	// FINISH
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The time when the task state was updated. The time is accurate to milliseconds. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ss.SSSZ	- format. The time is displayed in UTC.
+	// The time when the task status was updated, accurate to milliseconds. Format: <i>yyyy-MM-ddTHH:mm:ss.SSSZ</i>.
 	//
 	// example:
 	//

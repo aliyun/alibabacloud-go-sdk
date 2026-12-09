@@ -110,7 +110,7 @@ type DescribeExecutorDetectionResponseBodyDetectionItems struct {
 	//
 	// example:
 	//
-	// CPU increase detection
+	// CPU spike detection
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The detection result items.
 	Results *DescribeExecutorDetectionResponseBodyDetectionItemsResults `json:"Results,omitempty" xml:"Results,omitempty" type:"Struct"`
@@ -449,7 +449,7 @@ type DescribeExecutorDetectionResponseBodyDetectionItemsResultsOperatorDetailsSe
 	//
 	// example:
 	//
-	// GROUP BY field: uid
+	// Group By field: uid
 	OperatorInfo *string `json:"OperatorInfo,omitempty" xml:"OperatorInfo,omitempty"`
 	// The name of the operator.
 	//

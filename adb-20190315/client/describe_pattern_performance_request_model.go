@@ -24,7 +24,7 @@ type iDescribePatternPerformanceRequest interface {
 type DescribePatternPerformanceRequest struct {
 	// The cluster ID.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in a specified region, including the cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -32,9 +32,9 @@ type DescribePatternPerformanceRequest struct {
 	//
 	// am-****************
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The end of the time range to query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ	- format. The time must be in UTC.
+	// The end time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
 	//
-	// > The end time must be later than the start time.
+	// > The end time of the query must be later than the start time.
 	//
 	// This parameter is required.
 	//
@@ -42,9 +42,9 @@ type DescribePatternPerformanceRequest struct {
 	//
 	// 2021-11-18T18:05:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The SQL pattern ID.
+	// The ID of the SQL pattern.
 	//
-	// > You can call the [DescribeSQLPatterns](https://help.aliyun.com/document_detail/321868.html) operation to query the information about all SQL patterns in an AnalyticDB for MySQL cluster within a period of time, including SQL pattern IDs.
+	// > You can call the [DescribeSQLPatterns](https://help.aliyun.com/document_detail/321868.html) operation to query the list of all SQL patterns in a specified AnalyticDB for MySQL cluster within a specified time period, including the SQL pattern ID.
 	//
 	// This parameter is required.
 	//
@@ -52,9 +52,9 @@ type DescribePatternPerformanceRequest struct {
 	//
 	// 3847585356974******
 	PatternId *string `json:"PatternId,omitempty" xml:"PatternId,omitempty"`
-	// The region ID of the cluster.
+	// The region ID.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including the region ID.
 	//
 	// This parameter is required.
 	//
@@ -62,13 +62,11 @@ type DescribePatternPerformanceRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The beginning of the time range to query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ	- format. The time must be in UTC.
+	// The start time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
 	//
-	// >
+	// > - You can only query data from the last 14 days. For example, if the current date is November 22 in UTC+8, the earliest data you can query is from November 9 in UTC+8 (UTC time: 2021-11-08T16:00:00Z). If the query time is earlier than November 9 (UTC time: 2021-11-08T16:00:00Z), an empty result is returned.
 	//
-	// 	- Only data within the last 14 days can be queried. For example, if the current date is November 22 (UTC+8), you can query data on a day as early as November 9 by setting StartTime to 2021-11-08T16:00:00Z. If you set StartTime to a value earlier than 2021-11-08T16:00:00Z, the Performances parameter is empty.
-	//
-	// 	- The maximum time range that can be specified is 24 hours.
+	// > - The interval between the start time and the end time of the query cannot exceed 24 hours.
 	//
 	// This parameter is required.
 	//

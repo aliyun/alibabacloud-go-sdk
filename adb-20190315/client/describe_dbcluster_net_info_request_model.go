@@ -26,14 +26,19 @@ type iDescribeDBClusterNetInfoRequest interface {
 }
 
 type DescribeDBClusterNetInfoRequest struct {
-	// The cluster ID.
+	// Cluster ID.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// am-bp1xxxxxxxx47
-	DBClusterId  *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
+	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
+	// Database engine.
+	//
+	// example:
+	//
+	// AnalyticDB
 	Engine       *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`

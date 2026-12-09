@@ -28,13 +28,13 @@ type DescribeSQLPatternsResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries on the current page.
 	//
 	// example:
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The queried SQL patterns.
+	// The detailed information of the SQL patterns.
 	PatternDetails []*DescribeSQLPatternsResponseBodyPatternDetails `json:"PatternDetails,omitempty" xml:"PatternDetails,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -42,7 +42,7 @@ type DescribeSQLPatternsResponseBody struct {
 	//
 	// 6BE0EDD1-0DE6-3EB6-81BF-BFE4F2******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -117,115 +117,115 @@ func (s *DescribeSQLPatternsResponseBody) Validate() error {
 }
 
 type DescribeSQLPatternsResponseBodyPatternDetails struct {
-	// The IP address of the SQL client that commits the SQL pattern.
+	// The IP address of the client that submitted the SQL statement related to the pattern.
 	//
 	// example:
 	//
 	// 192.168.xx.xx
 	AccessIp *string `json:"AccessIp,omitempty" xml:"AccessIp,omitempty"`
-	// The average execution duration of the SQL pattern within the query time range. Unit: milliseconds.
+	// The average time taken to execute the pattern within the query time range. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 234.78
 	AverageExecutionTime *float64 `json:"AverageExecutionTime,omitempty" xml:"AverageExecutionTime,omitempty"`
-	// The average operation duration.
+	// The average CPU cost. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 5
 	AverageOperatorCost *float64 `json:"AverageOperatorCost,omitempty" xml:"AverageOperatorCost,omitempty"`
-	// The average peak memory usage of the SQL pattern within the query time range. Unit: bytes.
+	// The average peak memory usage of the pattern within the query time range. Unit: bytes.
 	//
 	// example:
 	//
 	// 234.22
 	AveragePeakMemory *float64 `json:"AveragePeakMemory,omitempty" xml:"AveragePeakMemory,omitempty"`
-	// The average total amount of time consumed by the SQL pattern within the query time range. Unit: milliseconds.
+	// The average total time consumed by the pattern within the query time range. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 4
 	AverageQueryTime *float64 `json:"AverageQueryTime,omitempty" xml:"AverageQueryTime,omitempty"`
-	// The average scan duration.
+	// The average CPU cost for table scans. Unit: milliseconds.
 	//
 	// example:
 	//
-	// 3
+	// 5
 	AverageScanCost *float64 `json:"AverageScanCost,omitempty" xml:"AverageScanCost,omitempty"`
-	// The average amount of data scanned based on the SQL pattern within the query time range. Unit: bytes.
+	// The average amount of data scanned by the pattern within the query time range. Unit: bytes.
 	//
 	// example:
 	//
 	// 234149.23
 	AverageScanSize *float64 `json:"AverageScanSize,omitempty" xml:"AverageScanSize,omitempty"`
-	// Indicates whether the execution of the SQL pattern can be blocked. Valid values:
+	// Specifies whether the execution of the current SQL pattern can be blocked. Valid values:
 	//
-	// 	- **true**
+	// 	- **true**: The execution can be blocked.
 	//
-	// 	- **false**
+	// 	- **false**: The execution cannot be blocked.
 	//
-	// > Only SELECT and INSERT statements can be blocked.
+	// > Currently, AnalyticDB for MySQL only supports blocking SELECT and INSERT statements.
 	//
 	// example:
 	//
 	// true
 	Blockable *bool `json:"Blockable,omitempty" xml:"Blockable,omitempty"`
-	// The number of failed queries executed in association with the SQL pattern within the query time range.
+	// The number of failures of the pattern within the query time range.
 	//
 	// example:
 	//
 	// 234
 	FailedCount *int64 `json:"FailedCount,omitempty" xml:"FailedCount,omitempty"`
-	// The maximum execution duration of the SQL pattern within the query time range. Unit: milliseconds.
+	// The maximum time taken to execute the pattern within the query time range. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 2142
 	MaxExecutionTime *int64 `json:"MaxExecutionTime,omitempty" xml:"MaxExecutionTime,omitempty"`
-	// The maximum operation duration.
+	// The maximum CPU cost. Unit: milliseconds.
 	//
 	// example:
 	//
-	// 10
+	// 5
 	MaxOperatorCost *float64 `json:"MaxOperatorCost,omitempty" xml:"MaxOperatorCost,omitempty"`
-	// The maximum peak memory usage of the SQL pattern within the query time range. Unit: bytes.
+	// The maximum peak memory usage of the pattern within the query time range. Unit: bytes.
 	//
 	// example:
 	//
 	// 234149
 	MaxPeakMemory *int64 `json:"MaxPeakMemory,omitempty" xml:"MaxPeakMemory,omitempty"`
-	// The maximum total amount of time consumed by the SQL pattern within the query time range. Unit: milliseconds.
+	// The maximum total time consumed by the pattern within the query time range. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 2341
 	MaxQueryTime *int64 `json:"MaxQueryTime,omitempty" xml:"MaxQueryTime,omitempty"`
-	// The maximum scan duration.
+	// The maximum CPU cost for table scans. Unit: milliseconds.
 	//
 	// example:
 	//
-	// 7
+	// 5
 	MaxScanCost *float64 `json:"MaxScanCost,omitempty" xml:"MaxScanCost,omitempty"`
-	// The maximum amount of data scanned based on the SQL pattern within the query time range. Unit: bytes.
+	// The maximum amount of data scanned by the pattern within the query time range. Unit: bytes.
 	//
 	// example:
 	//
 	// 234149
 	MaxScanSize *int64 `json:"MaxScanSize,omitempty" xml:"MaxScanSize,omitempty"`
-	// The operation duration percentage.
-	//
-	// example:
-	//
-	// 75
-	OperatorCostPercentage *float64 `json:"OperatorCostPercentage,omitempty" xml:"OperatorCostPercentage,omitempty"`
-	// The total operation duration.
+	// The percentage of the total CPU cost. Unit: %.
 	//
 	// example:
 	//
 	// 20
+	OperatorCostPercentage *float64 `json:"OperatorCostPercentage,omitempty" xml:"OperatorCostPercentage,omitempty"`
+	// The total CPU cost. Unit: milliseconds.
+	//
+	// example:
+	//
+	// 5
 	OperatorCostSum *float64 `json:"OperatorCostSum,omitempty" xml:"OperatorCostSum,omitempty"`
-	// The earliest commit time of the SQL pattern within the query time range. Unit: milliseconds.
+	// The earliest submission time of the pattern within the query time range. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -237,73 +237,73 @@ type DescribeSQLPatternsResponseBodyPatternDetails struct {
 	//
 	// 5575924945138******
 	PatternId *string `json:"PatternId,omitempty" xml:"PatternId,omitempty"`
-	// The peak memory percentage.
+	// The percentage of the total peak memory usage. Unit: %.
 	//
 	// example:
 	//
-	// 80
+	// 10
 	PeakMemoryPercentage *float64 `json:"PeakMemoryPercentage,omitempty" xml:"PeakMemoryPercentage,omitempty"`
-	// The total peak memory.
+	// The total peak memory usage. Unit: bytes.
 	//
 	// example:
 	//
-	// 3600
+	// 5
 	PeakMemorySum *float64 `json:"PeakMemorySum,omitempty" xml:"PeakMemorySum,omitempty"`
-	// The number of queries executed in association with the SQL pattern within the query time range.
+	// The number of executions of the pattern within the query time range.
 	//
 	// example:
 	//
 	// 345
 	QueryCount *int64 `json:"QueryCount,omitempty" xml:"QueryCount,omitempty"`
-	// The queue duration of the SQL statement. Unit: milliseconds.
+	// The percentage of the total time consumed by a single pattern within the query time range out of the total time consumed by all patterns. Unit: %.
 	//
 	// example:
 	//
-	// 80
+	// 10
 	QueryTimePercentage *float64 `json:"QueryTimePercentage,omitempty" xml:"QueryTimePercentage,omitempty"`
-	// The total query duration.
+	// The total time consumed. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 5
 	QueryTimeSum *float64 `json:"QueryTimeSum,omitempty" xml:"QueryTimeSum,omitempty"`
-	// The statement of the SQL pattern.
+	// The specific statement of the SQL pattern.
 	//
 	// example:
 	//
 	// SELECT 	- FROM KEPLER_META_NODE_STATIC_INFO WHERE elastic_node = ? OR (elastic_node = ? AND enable = ?)
 	SQLPattern *string `json:"SQLPattern,omitempty" xml:"SQLPattern,omitempty"`
-	// The scan duration percentage.
+	// The percentage of the total data scan cost. Unit: %.
 	//
 	// example:
 	//
-	// 75
+	// 5
 	ScanCostPercentage *float64 `json:"ScanCostPercentage,omitempty" xml:"ScanCostPercentage,omitempty"`
-	// The total scan duration.
+	// The total data scan cost. Unit: bytes.
 	//
 	// example:
 	//
-	// 11
+	// 5
 	ScanCostSum *float64 `json:"ScanCostSum,omitempty" xml:"ScanCostSum,omitempty"`
-	// The amount of time consumed to scan data from a data source in the task. Unit: milliseconds.
+	// The percentage of the total amount of data scanned. Unit: %.
 	//
 	// example:
 	//
 	// 80
 	ScanSizePercentage *float64 `json:"ScanSizePercentage,omitempty" xml:"ScanSizePercentage,omitempty"`
-	// Total total scan size.
+	// The total amount of data scanned. Unit: bytes.
 	//
 	// example:
 	//
-	// 3
+	// 5
 	ScanSizeSum *float64 `json:"ScanSizeSum,omitempty" xml:"ScanSizeSum,omitempty"`
-	// The tables scanned based on the SQL pattern.
+	// The names of the database tables scanned by the SQL pattern.
 	//
 	// example:
 	//
 	// tpch.orders
 	Tables *string `json:"Tables,omitempty" xml:"Tables,omitempty"`
-	// The database username that is used to commit the SQL pattern.
+	// The database username that submitted the SQL statement related to the pattern.
 	//
 	// example:
 	//

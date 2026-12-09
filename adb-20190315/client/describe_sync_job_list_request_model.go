@@ -36,9 +36,9 @@ type iDescribeSyncJobListRequest interface {
 }
 
 type DescribeSyncJobListRequest struct {
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
+	// The ID of the Data Warehouse Edition cluster.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type DescribeSyncJobListRequest struct {
 	//
 	// am-8vb39udfi356l9psq
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// Specifies whether to obtain details about the source instance or cluster.
+	// Specifies whether to retrieve the details of the source instance.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type DescribeSyncJobListRequest struct {
 	GetSourceDetail *bool   `json:"GetSourceDetail,omitempty" xml:"GetSourceDetail,omitempty"`
 	OwnerAccount    *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId         *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Pages start from page 1. Default value: 1.
+	// The page number. Valid values: an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type DescribeSyncJobListRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The region ID.
 	//
-	// >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query information about supported regions and zones, including region IDs.
 	//
 	// This parameter is required.
 	//
@@ -78,21 +78,19 @@ type DescribeSyncJobListRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The description of the source cluster.
+	// The description of the source instance.
 	//
 	// example:
 	//
 	// test
 	SourceDBClusterDescription *string `json:"SourceDBClusterDescription,omitempty" xml:"SourceDBClusterDescription,omitempty"`
-	// The ID of the source cluster. You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/170879.html) operation to query backup set IDs.
-	//
-	// >  If you want to restore the data of an ApsaraDB for ClickHouse cluster, this parameter is required.
+	// The source instance ID.
 	//
 	// example:
 	//
 	// pc-t4n766v2llx852n81
 	SourceDBClusterId *string `json:"SourceDBClusterId,omitempty" xml:"SourceDBClusterId,omitempty"`
-	// The source database type.
+	// The type of the source database.
 	//
 	// example:
 	//

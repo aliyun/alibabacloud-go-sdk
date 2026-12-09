@@ -32,9 +32,9 @@ type iDescribeAvailableAdvicesRequest interface {
 }
 
 type DescribeAvailableAdvicesRequest struct {
-	// The date when the suggestion is generated. Specify the date in the yyyyMMdd format. The date must be in UTC.
+	// The generation date of the suggestion, in the yyyyMMdd format (UTC).
 	//
-	// >  Suggestions are generated after analysis after midnight every day. You must specify a date that is at least one day earlier than the current date. For example, if the current date is 20240627, you must specify 20240626 or an earlier date.
+	// > Data is generated after analysis in the early morning every day. Therefore, you must specify a date of T-1 or earlier to query the data. For example, if the current date is 20240627, you must specify 20240626 or an earlier date.
 	//
 	// This parameter is required.
 	//
@@ -44,17 +44,17 @@ type DescribeAvailableAdvicesRequest struct {
 	AdviceDate *int64 `json:"AdviceDate,omitempty" xml:"AdviceDate,omitempty"`
 	// The type of the suggestion. Valid values:
 	//
-	// 	- **INDEX**: index optimization.
+	// - **INDEX**: Index optimization.
 	//
-	// 	- **TIERING**: hot and cold data optimization.
+	// - **TIERING**: Hot and cold data optimization.
 	//
 	// example:
 	//
 	// Index
 	AdviceType *string `json:"AdviceType,omitempty" xml:"AdviceType,omitempty"`
-	// The ID of the cluster.
+	// The cluster ID.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of Data Warehouse Edition (V3.0) clusters.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster ID of a Data Warehouse Edition cluster.
 	//
 	// This parameter is required.
 	//
@@ -62,21 +62,21 @@ type DescribeAvailableAdvicesRequest struct {
 	//
 	// am-bp198m028ih55****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The keyword that is used to query information by table name.
+	// The query keyword. Fuzzy search by table name is supported.
 	//
 	// example:
 	//
 	// you_table_name
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The display language of the suggestion. Default value: zh. Valid values:
+	// The display language of the suggestions. Valid values:
 	//
-	// 	- **zh**: simplified Chinese
+	// - **zh**: Simplified Chinese (default).
 	//
-	// 	- **en**: English
+	// - **en**: English.
 	//
-	// 	- **ja**: Japanese
+	// - **ja**: Japanese.
 	//
-	// 	- **zh-tw**: traditional Chinese
+	// - **zh-tw**: Traditional Chinese.
 	//
 	// This parameter is required.
 	//
@@ -84,29 +84,29 @@ type DescribeAvailableAdvicesRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The order by which to sort query results. Specify the parameter value in the JSON format. Example: `[{"Field":"SchemaName","Type":"Asc"}]`.
+	// The field by which to sort the query results. The value is a JSON string, such as `[{"Field":"SchemaName","Type":"Asc"}]`.
 	//
-	// 	- `Field` specifies the field by which to sort the query results. Valid values:
+	// - `Field`: the sort field. Valid values:
 	//
-	//     	- `SchemaName`: the name of the database.
+	//     - `SchemaName`: the database name.
 	//
-	//     	- `TableName`: the name of the table.
+	//     - `TableName`: the table name.
 	//
-	//     	- `Benefit`: the expected benefits of the applied optimization suggestion.
+	//     - `Benefit`: the expected optimization benefit.
 	//
-	// 	- `Type` specifies the sorting order. Valid values:
+	// - `Type`: the sort order. Valid values:
 	//
-	//     	- `Asc`: ascending order.
+	//     - `Asc`: ascending order.
 	//
-	//     	- `Desc`: descending order.
+	//     - `Desc`: descending order.
 	//
-	// >  If you do not specify this parameter, the query results are sorted in descending order based on the Benefit field.
+	// > If this parameter is not specified, the results are sorted in descending order of the expected optimization benefit by default.
 	//
 	// example:
 	//
 	// [{"Field":"Benefit","Type":"Desc"}]
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The number of the page to return. The value must be an integer that is greater than 0. Default value: 1.
+	// The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
 	//
 	// This parameter is required.
 	//
@@ -114,13 +114,13 @@ type DescribeAvailableAdvicesRequest struct {
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. Default value: 30. Valid values:
+	// The number of entries per page. Valid values:
 	//
-	// 	- **30**
+	// - **30*	- (default)
 	//
-	// 	- **50**
+	// - **50**
 	//
-	// 	- **100**
+	// - **100**
 	//
 	// This parameter is required.
 	//
@@ -128,9 +128,9 @@ type DescribeAvailableAdvicesRequest struct {
 	//
 	// 30
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID of the cluster.
+	// The region ID.
 	//
-	// >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the IDs of available regions.
 	//
 	// This parameter is required.
 	//
@@ -138,7 +138,7 @@ type DescribeAvailableAdvicesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The name of the table in the **DatabaseName.TableName*	- format.
+	// The concatenated string of the database name and table name.
 	//
 	// example:
 	//

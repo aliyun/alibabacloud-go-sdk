@@ -28,19 +28,19 @@ type iModifySQAConfigRequest interface {
 }
 
 type ModifySQAConfigRequest struct {
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+	// The ID of the Data Warehouse Edition cluster.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+	// > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in a specific region.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// am-8vb369k7zxdt10tz0
+	// am-xxxxxx
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
 	// The name of the resource group.
 	//
-	// >  You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to query the resource group name of a cluster.
+	// > Call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to view the name of the resource group for a specific cluster.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type ModifySQAConfigRequest struct {
 	GroupName    *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type ModifySQAConfigRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// Specifies whether to enable short query acceleration (SQA).
+	// Specifies whether to enable SQA.
 	//
 	// This parameter is required.
 	//

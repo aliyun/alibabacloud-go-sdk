@@ -26,7 +26,7 @@ type iDescribeSQLPlanTaskRequest interface {
 }
 
 type DescribeSQLPlanTaskRequest struct {
-	// The cluster ID.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type DescribeSQLPlanTaskRequest struct {
 	DBClusterId  *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The task ID.
+	// The ID of the query task.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type DescribeSQLPlanTaskRequest struct {
 	ProcessId            *string `json:"ProcessId,omitempty" xml:"ProcessId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The stage of the task.
+	// The stage to which the task belongs.
 	//
 	// This parameter is required.
 	//

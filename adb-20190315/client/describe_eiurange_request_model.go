@@ -40,9 +40,9 @@ type iDescribeEIURangeRequest interface {
 }
 
 type DescribeEIURangeRequest struct {
-	// The specifications of computing resources.
+	// The compute resource specifications.
 	//
-	// >  You can call the [DescribeComputeResource](https://help.aliyun.com/document_detail/469002.html) operation to query the specifications of computing resources.
+	// >You can call the [DescribeComputeResource](https://help.aliyun.com/document_detail/469002.html) operation to query the compute resource specifications.
 	//
 	// example:
 	//
@@ -54,40 +54,53 @@ type DescribeEIURangeRequest struct {
 	//
 	//     }
 	ComputeResource *string `json:"ComputeResource,omitempty" xml:"ComputeResource,omitempty"`
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+	// The ID of the Data Warehouse Edition cluster.
 	//
-	// 	- This parameter can be left empty when **Operation*	- is set to **Buy**.
+	// - If **Operation*	- is **Buy**, this parameter can be left empty.
 	//
-	// 	- This parameter must be specified when **Operation*	- is set to **Upgrade*	- or **Downgrade**.
+	// - If **Operation*	- is **Upgrade*	- or **Downgrade**, this parameter is required.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+	// >You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the ID of the Data Warehouse Edition cluster.
 	//
 	// example:
 	//
 	// am-bp16t5ci7r74s****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The version of the AnalyticDB for MySQL Data Warehouse Edition cluster. Set the value to **3.0**.
+	// The cluster version. Valid values:
+	//
+	// - **3.0*	- (default): Data Warehouse Edition.
+	//
+	// - **5.0**: includes Data Lakehouse Edition, Enterprise Edition, and Basic Edition.
 	//
 	// example:
 	//
 	// 3.0
 	DBClusterVersion *string `json:"DBClusterVersion,omitempty" xml:"DBClusterVersion,omitempty"`
-	// The type of the operation. Valid values:
+	// The operation type. Valid values:
 	//
-	// 	- **Buy**: purchases a cluster.
+	// - **Buy**: creates a cluster.
 	//
-	// 	- **Modify**: changes configurations of a cluster.
+	// - **Modify**: modifies the specifications of a cluster.
 	//
 	// example:
 	//
 	// Buy
-	Operation      *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
-	OwnerAccount   *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
-	OwnerId        *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	ProductVersion *string `json:"ProductVersion,omitempty" xml:"ProductVersion,omitempty"`
-	// The region ID of the cluster.
+	Operation    *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
+	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
+	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
+	// The product edition. Valid values:
 	//
-	// >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// - **EnterpriseVersion**: Enterprise Edition.
+	//
+	// - **BasicVersion**: Basic Edition.
+	//
+	// example:
+	//
+	// EnterpriseVersion
+	ProductVersion *string `json:"ProductVersion,omitempty" xml:"ProductVersion,omitempty"`
+	// The region ID.
+	//
+	// >You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID of the cluster.
 	//
 	// This parameter is required.
 	//
@@ -103,31 +116,31 @@ type DescribeEIURangeRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The specifications of storage resources. Default value: **8ACU**. Valid values:
+	// The storage resource specifications. Default value: **8ACU**. Valid values:
 	//
-	// 	- **8ACU**
+	// - **8ACU**
 	//
-	// 	- **12ACU**
+	// - **12ACU**
 	//
-	// 	- **16ACU**
+	// - **16ACU**
 	//
 	// example:
 	//
 	// 8ACU
 	StorageSize *string `json:"StorageSize,omitempty" xml:"StorageSize,omitempty"`
-	// The type of the sub-operation. Valid values:
+	// The sub-operation type. Valid values:
 	//
-	// 	- **Upgrade**: upgrades a cluster.
+	// - **Upgrade**: upgrades the specifications of a cluster.
 	//
-	// 	- **Downgrade**: downgrades a cluster.
+	// - **Downgrade**: downgrades the specifications of a cluster.
 	//
 	// example:
 	//
 	// Upgrade
 	SubOperation *string `json:"SubOperation,omitempty" xml:"SubOperation,omitempty"`
-	// The zone ID of the cluster.
+	// The zone ID.
 	//
-	// >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/612293.html) operation to query the most recent zone list.
+	// >You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612293.html) operation to query the zone ID of the cluster.
 	//
 	// example:
 	//

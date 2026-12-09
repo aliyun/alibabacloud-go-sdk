@@ -48,9 +48,9 @@ type DescribeSyncJobListResponseBody struct {
 	//
 	// 482B8BAE-6EC0-5C0E-B2AF-FD42A3FC5B67
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The queried synchronization jobs.
+	// The list of synchronization jobs.
 	SyncJobs []*DescribeSyncJobListResponseBodySyncJobs `json:"SyncJobs,omitempty" xml:"SyncJobs,omitempty" type:"Repeated"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *DescribeSyncJobListResponseBody) Validate() error {
 }
 
 type DescribeSyncJobListResponseBodySyncJobs struct {
-	// The ID of the Spark job.
+	// The ID of the synchronization job.
 	//
 	// example:
 	//
@@ -146,33 +146,31 @@ type DescribeSyncJobListResponseBodySyncJobs struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The description of the source instance or cluster.
+	// The description of the source instance.
 	//
 	// example:
 	//
 	// test
 	SourceDBClusterDescription *string `json:"SourceDBClusterDescription,omitempty" xml:"SourceDBClusterDescription,omitempty"`
-	// The ID of the source cluster. You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/170879.html) operation to query backup set IDs.
-	//
-	// >  If you want to restore the data of an ApsaraDB for ClickHouse cluster, this parameter is required.
+	// The source instance ID.
 	//
 	// example:
 	//
 	// pc-t4n766v2llx852n81
 	SourceDBClusterId *string `json:"SourceDBClusterId,omitempty" xml:"SourceDBClusterId,omitempty"`
-	// The database type of the source instance or cluster.
+	// The database type of the source instance.
 	//
 	// example:
 	//
 	// polardb
 	SourceDBType *string `json:"SourceDBType,omitempty" xml:"SourceDBType,omitempty"`
-	// The storage size of the source instance or cluster.
+	// The source instance storage size.
 	//
 	// example:
 	//
 	// 100
 	SourceStorageSize *int32 `json:"SourceStorageSize,omitempty" xml:"SourceStorageSize,omitempty"`
-	// The number of tables in the source instance or cluster.
+	// The number of tables in the source instance.
 	//
 	// example:
 	//

@@ -26,9 +26,9 @@ type iUpgradeKernelVersionRequest interface {
 }
 
 type UpgradeKernelVersionRequest struct {
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+	// The ID of the Data Warehouse Edition cluster.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612241.html) operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612241.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
 	//
 	// This parameter is required.
 	//
@@ -36,9 +36,9 @@ type UpgradeKernelVersionRequest struct {
 	//
 	// am-uf6g8w25jacm7****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The minor version to which you want to update.
+	// The target Milvus version.
 	//
-	// >  You can call the **DescribeKernelVersion*	- operation to query the supported minor versions.
+	// > You can call the **DescribeKernelVersion*	- operation to query the Milvus versions supported by the cluster.
 	//
 	// example:
 	//
@@ -48,13 +48,13 @@ type UpgradeKernelVersionRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The time when to perform the update. Valid values:
+	// The execution time. Valid values:
 	//
-	// 	- **0*	- (default): immediately performs the update.
+	// 	- **0**: Immediately. This is the default value.
 	//
-	// 	- **1**: performs the update during the maintenance window.
+	// 	- **1**: Within the maintenance window.
 	//
-	// >  You can call the [ModifyDBClusterMaintainTime](https://help.aliyun.com/document_detail/612236.html) operation to modify the maintenance window of an AnalyticDB for MySQL cluster.
+	// > You can call the [ModifyDBClusterMaintainTime](https://help.aliyun.com/document_detail/612236.html) operation to modify the maintenance window of the cluster.
 	//
 	// example:
 	//

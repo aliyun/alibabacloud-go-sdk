@@ -22,9 +22,9 @@ type iDescribeDiagnosisDimensionsResponseBody interface {
 }
 
 type DescribeDiagnosisDimensionsResponseBody struct {
-	// The source IP addresses.
+	// The list of source IP addresses.
 	ClientIps []*string `json:"ClientIps,omitempty" xml:"ClientIps,omitempty" type:"Repeated"`
-	// The databases.
+	// The list of databases.
 	Databases []*string `json:"Databases,omitempty" xml:"Databases,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -32,9 +32,9 @@ type DescribeDiagnosisDimensionsResponseBody struct {
 	//
 	// E0B56BCD-1BED-30EC-8CAF-1D1E5F******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The resource groups.
+	// The list of resource groups.
 	ResourceGroups []*string `json:"ResourceGroups,omitempty" xml:"ResourceGroups,omitempty" type:"Repeated"`
-	// The usernames.
+	// The list of usernames.
 	UserNames []*string `json:"UserNames,omitempty" xml:"UserNames,omitempty" type:"Repeated"`
 }
 

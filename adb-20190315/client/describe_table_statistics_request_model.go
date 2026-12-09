@@ -36,25 +36,25 @@ type iDescribeTableStatisticsRequest interface {
 type DescribeTableStatisticsRequest struct {
 	// The cluster ID.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query a list of cluster IDs.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster ID.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// am-****************
+	// am-bp183qgrwywa6****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The keyword that is used to query information by table name.
+	// The search keyword. Fuzzy match by table name is supported.
 	//
 	// example:
 	//
 	// you_table_name
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The order in which to sort the queried information. Specify this parameter as an ordered JSON array that consists of the `Field` and `Type` fields. Example: `[{ "Field":"TableName", "Type":"Asc" }]`.
+	// The sorting rule based on specified fields. The value is in JSON format and is an ordered JSON array. Composite sorting is performed in the sequence of the input array. The value contains the Field and Type fields. Example: `[{"Field":"TableName", "Type":"Asc"}]`. Details:
 	//
-	// 	- `Field` specifies the field that is used to sort the queried information. The following fields are supported: `TableName`, ColdDataSize, DataSize, PrimaryKeyIndexSize, RowCount, IndexSize, SchemaName, and PartitionCount.
+	// 	- Field: the name of the field to sort by. Valid values: TableName, ColdDataSize, DataSize, PrimaryKeyIndexSize, RowCount, IndexSize, SchemaName, and PartitionCount.
 	//
-	// 	- `Type` specifies the sorting order. Valid values (case-insensitive):
+	// 	- Type: the sorting order. Valid values (case-insensitive):
 	//
 	//     	- **Desc**: descending order.
 	//
@@ -66,7 +66,7 @@ type DescribeTableStatisticsRequest struct {
 	Order        *string `json:"Order,omitempty" xml:"Order,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Pages start from page 1. Default value: **1**.
+	// The page number. The value must be a positive integer greater than 0. Default value: **1**.
 	//
 	// example:
 	//
@@ -74,19 +74,19 @@ type DescribeTableStatisticsRequest struct {
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- **30*	- (default)
+	// - **30*	- (default)
 	//
-	// 	- **50**
+	// - **50**
 	//
-	// 	- **100**
+	// - **100**
 	//
 	// example:
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID of the cluster.
+	// The region ID.
 	//
-	// >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID.
 	//
 	// example:
 	//
@@ -94,7 +94,12 @@ type DescribeTableStatisticsRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	SchemaName           *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
+	// The database name.
+	//
+	// example:
+	//
+	// cust_pay_instruction
+	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
 }
 
 func (s DescribeTableStatisticsRequest) String() string {

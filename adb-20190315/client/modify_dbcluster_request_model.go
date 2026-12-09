@@ -48,27 +48,31 @@ type iModifyDBClusterRequest interface {
 }
 
 type ModifyDBClusterRequest struct {
-	// The computing resources of the cluster. You can call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/190632.html) operation to query the computing resources that are available within a region.
+	// The compute resource. You can call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/190632.html) operation to query available compute resources in a specified region.
 	//
-	// > This parameter must be specified when Mode is set to Flexible.
+	// > This parameter is required when Mode is set to Flexible (elastic mode).
 	//
 	// example:
 	//
 	// 32Core128GBNEW
 	ComputeResource *string `json:"ComputeResource,omitempty" xml:"ComputeResource,omitempty"`
-	// The edition of the cluster. Valid values:
+	// The edition. Valid values:
 	//
-	// 	- **Cluster**: reserved mode for Cluster Edition.
+	// - **Cluster**: Cluster Edition in reserved mode.
 	//
-	// 	- **MixedStorage**: elastic mode for Cluster Edition.
+	// <props="china">
 	//
-	// > If you set DBClusterCategory to Cluster, you must set Mode to Reserver. If you set DBClusterCategory to MixedStorage, you must set Mode to Flexible. Otherwise, you fail to change the specifications of the cluster.
+	// > You can purchase Cluster Edition in reserved mode only in regions in the Chinese mainland and the Singapore region. In the Singapore region, you can purchase Cluster Edition in reserved mode only in pay-as-you-go mode.
+	//
+	// - **MixedStorage**: Cluster Edition in elastic mode (new version).
+	//
+	// > If DBClusterCategory is set to Cluster, Mode must be set to Reserver. If DBClusterCategory is set to MixedStorage, Mode must be set to Flexible. Otherwise, the cluster fails to be created.
 	//
 	// example:
 	//
 	// MixedStorage
 	DBClusterCategory *string `json:"DBClusterCategory,omitempty" xml:"DBClusterCategory,omitempty"`
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+	// The ID of the Data Warehouse Edition cluster.
 	//
 	// This parameter is required.
 	//
@@ -76,13 +80,13 @@ type ModifyDBClusterRequest struct {
 	//
 	// am-bp1u8c0mgfg58****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The node specifications of the cluster. Valid values:
+	// The node specifications. Valid values:
 	//
-	// 	- **C8**
+	// - **C8**
 	//
-	// 	- **C32**
+	// - **C32**
 	//
-	// > This parameter must be specified when Mode is set to Reserver.
+	// > This parameter is required when Mode is set to Reserver (reserved mode).
 	//
 	// example:
 	//
@@ -90,91 +94,95 @@ type ModifyDBClusterRequest struct {
 	DBNodeClass *string `json:"DBNodeClass,omitempty" xml:"DBNodeClass,omitempty"`
 	// The number of node groups. Valid values: 1 to 200.
 	//
-	// > This parameter must be specified when Mode is set to Reserver.
+	// > This parameter is required when Mode is set to Reserver (reserved mode).
 	//
 	// example:
 	//
 	// 2
 	DBNodeGroupCount *string `json:"DBNodeGroupCount,omitempty" xml:"DBNodeGroupCount,omitempty"`
-	// The storage capacity per node. Unit: GB.
+	// The storage space of a node. Valid values:
 	//
-	// 	- Valid values when DBClusterClass is set to C8: 100 to 2000.
+	// <props="china">
 	//
-	// 	- Valid values when DBClusterClass is set to C32: 100 to 8000.
+	// - If the node class is C8, valid values are 100 to 1000 GB.
 	//
-	// >
+	// <props="intl">
 	//
-	// 	- This parameter must be specified when Mode is set to Reserver.
+	// - If the node class is C8, valid values are 100 to 2000 GB.
 	//
-	// 	- The storage capacity less than 1,000 GB increases in 100 GB increments. The storage capacity greater than 1,000 GB increases in 1,000 GB increments.
+	// - If the node class is C32, valid values are 100 to 8000 GB.
+	//
+	// > - This parameter is required when Mode is set to Reserver (reserved mode).
+	//
+	// > - The step size is 100 GB for values less than 1000 GB, and 1000 GB for values of 1000 GB or greater.
 	//
 	// example:
 	//
 	// 200
 	DBNodeStorage *string `json:"DBNodeStorage,omitempty" xml:"DBNodeStorage,omitempty"`
-	// The Enterprise SSD (ESSD) performance level of the cluster. Valid values:
+	// The performance level (PL) of the cloud disk. Valid values:
 	//
-	// 	- PL0
+	// - PL0
 	//
-	// 	- PL1
+	// - PL1
 	//
-	// 	- PL2
+	// - PL2
 	//
-	// 	- PL3
+	// - PL3
 	//
 	// example:
 	//
 	// PL1
 	DiskPerformanceLevel *string `json:"DiskPerformanceLevel,omitempty" xml:"DiskPerformanceLevel,omitempty"`
-	// The number of EIUs. The number of EIUs that you can purchase varies based on the single-node EIU specifications.
+	// The number of elastic I/O resources. The maximum number of elastic I/O resources that you can purchase varies based on the specification.
 	//
-	// 	- If the single-node EIU specifications are 8 cores and 64 GB, you can purchase up to 32 EIUs.
+	// - If the elastic I/O resource specification is 8 cores and 64 GB, you can purchase up to 32 groups.
 	//
-	// 	- If the single-node EIU specifications are 12 cores and 96 GB, you can purchase up to 16 EIUs.
+	// - If the elastic I/O resource specification is 12 cores and 96 GB, you can purchase up to 16 groups.
 	//
 	// example:
 	//
 	// 2
 	ElasticIOResource *int32 `json:"ElasticIOResource,omitempty" xml:"ElasticIOResource,omitempty"`
-	// The single-node specifications of an elastic I/O unit (EIU). Valid values:
+	// The node specifications for a single node of elastic I/O resources. Valid values:
 	//
-	// 	- **8Core64GB**: If you set the parameter to **8Core64GB**, the specifications of an EIU are 24 cores and 192 GB memory.
+	// - **8Core64GB**: If the node specifications for a single node are set to **8Core64GB**, the specifications of a group of elastic I/O resources are 24 cores and 192 GB.
 	//
-	// 	- **12Core96GB**: If you set the parameter to **12Core96GB**, the specifications of an EIU are 36 cores and 288 GB memory.
+	// - **12Core96GB**: If the node specifications for a single node are set to **12Core96GB**, the specifications of a group of elastic I/O resources are 36 cores and 288 GB.
 	//
-	// >  This parameter takes effect only when your cluster meets the following requirements:
+	// > This configuration is supported only when the cluster meets the following conditions:
 	//
-	// 	- The cluster is in elastic mode.
+	// > - The cluster must be in elastic mode.
 	//
-	// 	- If the cluster resides in the China (Guangzhou), China (Shenzhen), China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), or China (Zhangjiakou) region, the cluster has 16 cores and 64 GB memory or higher specifications.
+	// > - The cluster is in the China (Guangzhou), China (Shenzhen), China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), or China (Zhangjiakou) region, and has a compute resource of 16 cores and 64 GB (Cluster Edition) or higher specifications.
 	//
-	// 	- If the cluster resides in another region, the cluster has 32 cores and 128 GB memory or higher specifications.
+	// > - The cluster is in other regions and has a compute resource of 32 cores and 128 GB or higher specifications.
 	//
 	// example:
 	//
 	// 8Core64GB
 	ElasticIOResourceSize *string `json:"ElasticIOResourceSize,omitempty" xml:"ElasticIOResourceSize,omitempty"`
-	// N/A
+	// Not applicable.
 	//
 	// example:
 	//
 	// None
 	ExecutorCount *string `json:"ExecutorCount,omitempty" xml:"ExecutorCount,omitempty"`
-	// The mode of the cluster. Valid values:
+	// The mode. Valid values:
 	//
-	// 	- **Reserver**: the reserved mode.
+	// - **Reserver**: reserved mode.
 	//
-	// 	- **Flexible**: the elastic mode.
+	// - **Flexible**: elastic mode.
 	//
 	// example:
 	//
 	// Flexible
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The change type. Valid values:
+	// The modification type. Valid values:
 	//
-	// 	- **Upgrade**
+	// - **Upgrade**: Upgrades the cluster.
 	//
-	// 	- **Downgrade**
+	// - **Downgrade**: Downgrades the cluster.
 	//
 	// example:
 	//
@@ -182,7 +190,7 @@ type ModifyDBClusterRequest struct {
 	ModifyType   *string `json:"ModifyType,omitempty" xml:"ModifyType,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID of the cluster. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query available regions.
 	//
 	// example:
 	//
@@ -190,7 +198,7 @@ type ModifyDBClusterRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// N/A
+	// Not applicable.
 	//
 	// example:
 	//

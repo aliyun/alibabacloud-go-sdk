@@ -16,12 +16,13 @@ type iDescribeAccountsResponseBody interface {
 }
 
 type DescribeAccountsResponseBody struct {
+	// The information about the database accounts.
 	AccountList *DescribeAccountsResponseBodyAccountList `json:"AccountList,omitempty" xml:"AccountList,omitempty" type:"Struct"`
 	// The request ID.
 	//
 	// example:
 	//
-	// 64E37E6F-C363-41F3-867A-70EF5DC60EA4
+	// 9CCFAAB4-97B7-5800-B9F2-685EB596E3EF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

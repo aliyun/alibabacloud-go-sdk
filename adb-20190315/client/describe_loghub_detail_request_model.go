@@ -28,7 +28,7 @@ type iDescribeLoghubDetailRequest interface {
 }
 
 type DescribeLoghubDetailRequest struct {
-	// The name of the log shipping job.
+	// The name of the Simple Log Service delivery task.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type DescribeLoghubDetailRequest struct {
 	ExportName   *string `json:"ExportName,omitempty" xml:"ExportName,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The name of the Simple Log Service project.
+	// The name of the log project.
 	//
 	// This parameter is required.
 	//

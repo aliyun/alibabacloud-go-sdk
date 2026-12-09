@@ -44,61 +44,61 @@ type DescribeOversizeNonPartitionTableInfosRequest struct {
 	//
 	// am-8vb46cpn2aaxxxxxx
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The end of the time range to query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ	- format. The time must be in UTC.
+	// The end time of the query. The time is in UTC. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i>.
 	//
 	// example:
 	//
 	// 2021-05-03T15:01:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The language of file titles and error messages. Valid values:
+	// The language of the file title for downloaded files and specific error messages. Valid values:
 	//
-	// 	- **zh**: simplified Chinese.
+	// - **zh**: Simplified Chinese.
 	//
-	// 	- **en**: English.
+	// - **en**: English.
 	//
-	// 	- **ja**: Japanese.
+	// - **ja**: Japanese.
 	//
-	// 	- **zh-tw**: traditional Chinese.
+	// - **zh-tw**: Traditional Chinese.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The order by which to sort query results. Specify the parameter value in the JSON format. Example: `[{"Field":"SchemaName","Type":"Desc"}]`.
+	// Sorts the query results by a specified field. The value is a JSON string. Example: `[{"Field":"SchemaName","Type":"Desc"}]`. Parameters:
 	//
-	// 	- `Field` specifies the field by which to sort the query results. Valid values:
+	// - `Field`: the field by which to sort the query results. Valid values:
 	//
-	//     	- `SchemaName`: the name of the database to which the table belongs.
+	//     - `SchemaName`: the name of the database to which the table belongs.
 	//
-	//     	- `TableName`: the name of the table.
+	//     - `RowCount`: the number of rows in the table.
 	//
-	//     	- `IndexSize`: the data size of regular indexes.
+	//     - `IndexSize`: the amount of normal index data.
 	//
-	//     	- `PrimaryKeySize`: the data size of the primary key index.
+	//     - `PrimaryKeySize`: the amount of primary key index data.
 	//
-	//     	- `DataSize`: the data size of table records.
+	//     - `DataSize`: the amount of table record data.
 	//
-	//     	- `LocalDataSize`: the size of hot data.
+	//     - `LocalDataSize`: the amount of hot data.
 	//
-	//     	- `RemoteDataSize`: the size of cold data.
+	//     - `RemoteDataSize`: the amount of cold data.
 	//
-	//     	- `SpaceRatio`: the storage percentage of the table.
+	//     - `SpaceRatio`: the storage space usage ratio.
 	//
-	// 	- `Type` specifies the sorting order. Valid values:
+	// - `Type`: the sort order. Valid values:
 	//
-	//     	- `Asc`: ascending order.
+	//     - `Asc`: ascending order.
 	//
-	//     	- `Desc`: descending order.
+	//     - `Desc`: descending order.
 	//
-	// >  If you do not specify this parameter, the query results are sorted by the total data size of each table in descending order.
+	// > If this parameter is not specified, the results are sorted in descending order of the total data size of the target tables by default.
 	//
 	// example:
 	//
-	// [{\\"Field\\":\\"SchemaName\\",\\"Type\\":\\"Asc\\"}]
+	// [{\"Field\":\"SchemaName\",\"Type\":\"Asc\"}]
 	Order        *string `json:"Order,omitempty" xml:"Order,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Pages start from page 1.
+	// The page number.
 	//
 	// example:
 	//
@@ -120,7 +120,7 @@ type DescribeOversizeNonPartitionTableInfosRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The start time of the query. The time is in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type iCancelActiveOperationTasksRequest interface {
 }
 
 type CancelActiveOperationTasksRequest struct {
-	// The cluster ID.
+	// The cluster IDs.
 	//
 	// example:
 	//

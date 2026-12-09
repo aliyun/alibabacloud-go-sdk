@@ -22,7 +22,7 @@ type DescribeVpcsResponseBody struct {
 	//
 	// 78BDC895-F7C0-5961-92BE-F1C3D12B4BB5
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The queried VPCs.
+	// The details of the VPCs.
 	Vpcs *DescribeVpcsResponseBodyVpcs `json:"Vpcs,omitempty" xml:"Vpcs,omitempty" type:"Struct"`
 }
 
@@ -62,7 +62,7 @@ func (s *DescribeVpcsResponseBody) Validate() error {
 }
 
 type DescribeVpcsResponseBodyVpcs struct {
-	// The queried VPC.
+	// The details of the VPCs.
 	Vpc []*DescribeVpcsResponseBodyVpcsVpc `json:"Vpc,omitempty" xml:"Vpc,omitempty" type:"Repeated"`
 }
 
@@ -97,7 +97,7 @@ func (s *DescribeVpcsResponseBodyVpcs) Validate() error {
 }
 
 type DescribeVpcsResponseBodyVpcsVpc struct {
-	// The ID of the Alibaba Cloud account.
+	// The Alibaba Cloud account ID.
 	//
 	// example:
 	//
@@ -129,15 +129,15 @@ type DescribeVpcsResponseBodyVpcsVpc struct {
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
 	// Indicates whether the VPC is the default VPC in the region. Valid values:
 	//
-	// 	- true
+	// - true: The VPC is the default VPC in the region.
 	//
-	// 	- false
+	// - false: The VPC is not the default VPC in the region.
 	//
 	// example:
 	//
 	// false
 	IsDefault *bool `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
-	// The region in which the VPC resides.
+	// The region where the VPC is located.
 	//
 	// example:
 	//
@@ -145,15 +145,15 @@ type DescribeVpcsResponseBodyVpcsVpc struct {
 	RegionNo *string `json:"RegionNo,omitempty" xml:"RegionNo,omitempty"`
 	// The status of the VPC. Valid values:
 	//
-	// 	- Pending
+	// - Pending: The VPC is being configured.
 	//
-	// 	- Available
+	// - Available: The VPC is available.
 	//
 	// example:
 	//
 	// Available
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The vSwitches in the VPC.
+	// The IDs of the vSwitches.
 	VSwitchs []*DescribeVpcsResponseBodyVpcsVpcVSwitchs `json:"VSwitchs,omitempty" xml:"VSwitchs,omitempty" type:"Repeated"`
 	// The ID of the VPC.
 	//
@@ -308,7 +308,11 @@ type DescribeVpcsResponseBodyVpcsVpcVSwitchs struct {
 	//
 	// 1731031910000
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// Indicates whether the vSwitch is the default vSwitch. Valid values: **true*	- **false**
+	// Indicates whether the vSwitch is the default vSwitch. Valid values:
+	//
+	// **true**: The vSwitch is the default vSwitch.
+	//
+	// **false**: The vSwitch is not the default vSwitch.
 	//
 	// example:
 	//
@@ -320,17 +324,17 @@ type DescribeVpcsResponseBodyVpcsVpcVSwitchs struct {
 	//
 	// cn-hangzhou-j
 	IzNo *string `json:"IzNo,omitempty" xml:"IzNo,omitempty"`
-	// The status of the vSwitch. Valid values:
+	// The status of the VPC. Valid values:
 	//
-	// 	- Pending
+	// - Pending: The VPC is being configured.
 	//
-	// 	- Available
+	// - Available: The VPC is available.
 	//
 	// example:
 	//
 	// Available
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The vSwitch ID.
+	// The IDs of the vSwitches.
 	//
 	// example:
 	//

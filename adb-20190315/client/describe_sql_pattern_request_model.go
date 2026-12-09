@@ -30,7 +30,7 @@ type iDescribeSqlPatternRequest interface {
 type DescribeSqlPatternRequest struct {
 	// The cluster ID.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in a specified region, including the cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -38,55 +38,53 @@ type DescribeSqlPatternRequest struct {
 	//
 	// am-bp1r053byu48p****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The order by which to sort query results. Specify the parameter value in the JSON string format. Example: `[{"Field":"Pattern","Type":"Asc"}]`. Parameters:
+	// Specifies the sorting of query results by a specified field. The format is a JSON character string, such as `[{"Field":"Pattern","Type":"Asc"}]`, where:
 	//
-	// 	- `Field` specifies the field by which to sort the query results. Valid values:
+	// - `Field`: the sorting field. Valid values:
 	//
-	//     	- `Pattern`: the SQL pattern.
+	//     - `Pattern`: SQL pattern.
 	//
-	//     	- `AccessIP`: the IP address of the client.
+	//     - `AccessIP`: client IP address.
 	//
-	//     	- `User`: the username.
+	//     - `User`: username.
 	//
-	//     	- `QueryCount`: the number of queries performed in association with the SQL pattern within the time range to query.
+	//     - `QueryCount`: total number of queries.
 	//
-	//     	- `AvgPeakMemory`: the average peak memory usage of the SQL pattern within the time range to query. Unit: KB.
+	//     - `AvgPeakMemory`: average peak memory. Unit: KB.
 	//
-	//     	- `MaxPeakMemory`: the maximum peak memory usage of the SQL pattern within the time range to query. Unit: KB.
+	//     - `MaxPeakMemory`: Peak Volume memory. Unit: KB.
 	//
-	//     	- `AvgCpuTime`: the average execution duration of the SQL pattern within the time range to query. Unit: milliseconds.
+	//     - `AvgCpuTime`: average computation time. Unit: ms.
 	//
-	//     	- `MaxCpuTime`: the maximum execution duration of the SQL pattern within the time range to query. Unit: milliseconds.
+	//     - `MaxCpuTime`: maximum computation time. Unit: ms.
 	//
-	//     	- `AvgStageCount`: the average number of stages.
+	//     - `AvgStageCount`: average number of stages.
 	//
-	//     	- `MaxStageCount`: the maximum number of stages.
+	//     - `MaxStageCount`: maximum number of stages.
 	//
-	//     	- `AvgTaskCount`: the average number of tasks.
+	//     - `AvgTaskCount`: average number of tasks.
 	//
-	//     	- `MaxTaskCount`: the maximum number of tasks.
+	//     - `MaxTaskCount`: maximum number of tasks.
 	//
-	//     	- `AvgScanSize`: the average amount of data scanned based on the SQL pattern within the time range to query. Unit: KB.
+	//     - `AvgScanSize`: average scan size. Unit: KB.
 	//
-	//     	- `MaxScanSize`: the maximum amount of data scanned based on the SQL pattern within the time range to query. Unit: KB.
+	//     - `MaxScanSize`: maximum scan size. Unit: KB.
 	//
-	// 	- `Type` specifies the sorting order. Valid values:
+	// - `Type`: the sorting method. Valid values:
 	//
-	//     	- `Asc`: ascending order.
+	//     - `Asc`: sorting in ascending order.
 	//
-	//     	- `Desc`: descending order.
+	//     - `Desc`: sorting in descending order.
 	//
-	// >
+	// > - If the Settings for this parameter are not specified, sorting is performed in ascending order by the `Pattern` field by default.
 	//
-	// 	- If you do not specify this parameter, query results are sorted in ascending order of `Pattern`.
-	//
-	// 	- If you want to sort query results by `AccessIP`, you must set the `Type` parameter to `accessip`. If you want to sort query results by `User`, you must leave the `Type` parameter empty or set it to `user`.
+	// > - To perform sorting by the `AccessIP` field, you must set the `Type` parameter to `accessip`. To perform sorting by the `User` field, you must leave the `Type` parameter empty or set it to `user`.
 	//
 	// example:
 	//
 	// [{"Field":"Pattern","Type":"Asc"}]
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The page number. Pages start from page 1. Default value: **1**.
+	// The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: **1**.
 	//
 	// example:
 	//
@@ -98,9 +96,9 @@ type DescribeSqlPatternRequest struct {
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID of the cluster.
+	// The region ID.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including the region ID.
 	//
 	// This parameter is required.
 	//
@@ -108,29 +106,29 @@ type DescribeSqlPatternRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The keyword that is used for the query.
+	// The keyword of the SQL pattern to include.
 	//
-	// > If you do not specify this parameter, all SQL patterns of the AnalyticDB for MySQL cluster within the time period specified by `StartTime` are returned.
+	// > If this parameter is not specified, the details of all SQL patterns in the cluster on the date specified by the `StartTime` parameter are returned by default.
 	//
 	// example:
 	//
 	// SELECT
 	SqlPattern *string `json:"SqlPattern,omitempty" xml:"SqlPattern,omitempty"`
-	// The start date to query. Specify the time in the *yyyy-MM-dd	- format. The time must be in UTC.
+	// The date to query. The format is <i>yyyy-MM-dd</i> (UTC).
 	//
-	// > Only data within the last 30 days can be queried.
+	// > You can query only data within the last 30 days.
 	//
 	// example:
 	//
 	// 2021-08-30
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The dimension by which to aggregate the SQL patterns. Valid values:
+	// Aggregates SQL patterns by a specified dimension. Valid values:
 	//
-	// 	- `user`: aggregates the SQL patterns by user.
+	//  - `user`: aggregates by user.
 	//
-	// 	- `accessip`: aggregates the SQL patterns by client IP address.
+	//  - `accessip`: aggregates by access IP address.
 	//
-	// > If you do not specify this parameter, the SQL patterns are aggregated by `user`.
+	// > If this parameter is not specified, SQL patterns are aggregated by `user` by default.
 	//
 	// example:
 	//

@@ -22,31 +22,31 @@ type iDescribeDBClusterHealthStatusResponseBody interface {
 }
 
 type DescribeDBClusterHealthStatusResponseBody struct {
-	// Health state details of access nodes.
+	// The list of instance access node statuses.
 	CS *DescribeDBClusterHealthStatusResponseBodyCS `json:"CS,omitempty" xml:"CS,omitempty" type:"Struct"`
-	// Health state details of compute node groups.
+	// The list of compute node group health statuses.
 	Executor *DescribeDBClusterHealthStatusResponseBodyExecutor `json:"Executor,omitempty" xml:"Executor,omitempty" type:"Struct"`
-	// The health state of the cluster. Valid values:
+	// The health status of the cluster. Valid values:
 	//
-	// 	- **RISK**: risky
+	// - **RISK**: at risk
 	//
-	// 	- **NORMAL**: healthy
+	// - **NORMAL**: healthy
 	//
-	// 	- **UNAVAILABLE**: unavailable
+	// - **UNAVAILABLE**: unavailable
 	//
-	// > If the health states of access nodes, compute node groups, and storage node groups are all **healthy*	- and the cluster is detected to be alive, the health state of the cluster is **healthy**. If the preceding three health states include **risky**, the health state of the cluster is **risky**. If the preceding three health states include **unavailable**, the health state of the cluster is **unavailable**.
+	// >If the instance access node status, compute node group health status, and storage node group health status are all **healthy*	- and the instance health check succeeds, the cluster health status is **healthy**. If any of the three statuses is **at risk**, the cluster health status is **at risk**. If any of the three statuses is **unavailable**, the cluster health status is **unavailable**.
 	//
 	// example:
 	//
 	// NORMAL
 	InstanceStatus *string `json:"InstanceStatus,omitempty" xml:"InstanceStatus,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 1AD222E9-E606-4A42-BF6D-8A4442913CEA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Health state details of storage node groups.
+	// The list of storage node group health statuses.
 	Worker *DescribeDBClusterHealthStatusResponseBodyWorker `json:"Worker,omitempty" xml:"Worker,omitempty" type:"Struct"`
 }
 
@@ -123,7 +123,7 @@ func (s *DescribeDBClusterHealthStatusResponseBody) Validate() error {
 }
 
 type DescribeDBClusterHealthStatusResponseBodyCS struct {
-	// The number of healthy access nodes.
+	// The number of healthy nodes.
 	//
 	// example:
 	//
@@ -135,25 +135,25 @@ type DescribeDBClusterHealthStatusResponseBodyCS struct {
 	//
 	// 2
 	ExpectedCount *int64 `json:"ExpectedCount,omitempty" xml:"ExpectedCount,omitempty"`
-	// The number of risky access nodes.
+	// The number of at-risk nodes.
 	//
 	// example:
 	//
 	// 0
 	RiskCount *int64 `json:"RiskCount,omitempty" xml:"RiskCount,omitempty"`
-	// The health state of access nodes. Valid values:
+	// The status of the instance access node. Valid values:
 	//
-	// 	- **RISK**: risky
+	// - **RISK**: at risk
 	//
-	// 	- **NORMAL**: healthy
+	// - **NORMAL**: healthy
 	//
-	// 	- **UNAVAILABLE**: unavailable
+	// - **UNAVAILABLE**: unavailable
 	//
 	// example:
 	//
 	// NORMAL
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The number of unavailable access nodes.
+	// The number of unavailable nodes.
 	//
 	// example:
 	//
@@ -231,19 +231,19 @@ type DescribeDBClusterHealthStatusResponseBodyExecutor struct {
 	//
 	// 2
 	ExpectedCount *int64 `json:"ExpectedCount,omitempty" xml:"ExpectedCount,omitempty"`
-	// The number of risky compute node groups.
+	// The number of at-risk compute node groups.
 	//
 	// example:
 	//
 	// 0
 	RiskCount *int64 `json:"RiskCount,omitempty" xml:"RiskCount,omitempty"`
-	// The health state of compute node groups. Valid values:
+	// The health status of the compute node group. Valid values:
 	//
-	// 	- **RISK**: risky
+	// - **RISK**: at risk
 	//
-	// 	- **NORMAL**: healthy
+	// - **NORMAL**: healthy
 	//
-	// 	- **UNAVAILABLE**: unavailable
+	// - **UNAVAILABLE**: unavailable
 	//
 	// example:
 	//
@@ -327,19 +327,19 @@ type DescribeDBClusterHealthStatusResponseBodyWorker struct {
 	//
 	// 2
 	ExpectedCount *int64 `json:"ExpectedCount,omitempty" xml:"ExpectedCount,omitempty"`
-	// The number of risky storage node groups.
+	// The number of at-risk storage node groups.
 	//
 	// example:
 	//
 	// 0
 	RiskCount *int64 `json:"RiskCount,omitempty" xml:"RiskCount,omitempty"`
-	// The health state of storage node groups. Valid values:
+	// The health status of the storage node group. Valid values:
 	//
-	// 	- **RISK**: risky
+	// - **RISK**: at risk
 	//
-	// 	- **NORMAL**: healthy
+	// - **NORMAL**: healthy
 	//
-	// 	- **UNAVAILABLE**: unavailable
+	// - **UNAVAILABLE**: unavailable
 	//
 	// example:
 	//

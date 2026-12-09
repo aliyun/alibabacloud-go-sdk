@@ -26,7 +26,7 @@ type iDescribeBackupsResponseBody interface {
 }
 
 type DescribeBackupsResponseBody struct {
-	// The free size of backup sets. Unit: bytes.
+	// The free backup storage size. Unit: bytes.
 	//
 	// example:
 	//
@@ -39,7 +39,7 @@ type DescribeBackupsResponseBody struct {
 	//
 	// 1
 	PageNumber *string `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of backup sets on the current page.
 	//
 	// example:
 	//
@@ -51,13 +51,13 @@ type DescribeBackupsResponseBody struct {
 	//
 	// 1AD222E9-E606-4A42-BF6D-8A4442913CEF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total size of backup sets. Unit: bytes.
+	// The total size of the backup sets. Unit: bytes.
 	//
 	// example:
 	//
 	// 64953700
 	TotalBackupSize *int64 `json:"TotalBackupSize,omitempty" xml:"TotalBackupSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//

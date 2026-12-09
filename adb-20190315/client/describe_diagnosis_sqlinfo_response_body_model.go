@@ -18,15 +18,15 @@ type iDescribeDiagnosisSQLInfoResponseBody interface {
 }
 
 type DescribeDiagnosisSQLInfoResponseBody struct {
-	// Execution details of the SQL statement, including the SQL statement text, statistics, execution plan, and operator information.
+	// The execute details of the SQL statement, including the detailed SQL statement, statistics information, execute plan, and operator information.
 	DiagnosisSQLInfo *string `json:"DiagnosisSQLInfo,omitempty" xml:"DiagnosisSQLInfo,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Execution details of the query by stage.
+	// The stage execution information of the query.
 	StageInfos []*DescribeDiagnosisSQLInfoResponseBodyStageInfos `json:"StageInfos,omitempty" xml:"StageInfos,omitempty" type:"Repeated"`
 }
 
@@ -79,37 +79,37 @@ func (s *DescribeDiagnosisSQLInfoResponseBody) Validate() error {
 }
 
 type DescribeDiagnosisSQLInfoResponseBodyStageInfos struct {
-	// The total amount of input data in the stage. Unit: bytes.
+	// The total amount of input data for the stage, in bytes.
 	//
 	// example:
 	//
 	// 2341
 	InputDataSize *int64 `json:"InputDataSize,omitempty" xml:"InputDataSize,omitempty"`
-	// The total number of input rows in the stage.
+	// The total number of input rows for the stage.
 	//
 	// example:
 	//
 	// 123
 	InputRows *int64 `json:"InputRows,omitempty" xml:"InputRows,omitempty"`
-	// The total amount of time consumed by all operators in the stage. Unit: milliseconds.
+	// The cumulative execution duration of operators in the stage, in milliseconds.
 	//
 	// example:
 	//
 	// 2341
 	OperatorCost *int64 `json:"OperatorCost,omitempty" xml:"OperatorCost,omitempty"`
-	// The total amount of output data in the stage. Unit: bytes.
+	// The total amount of output data for the stage, in bytes.
 	//
 	// example:
 	//
 	// 12344
 	OutputDataSize *int64 `json:"OutputDataSize,omitempty" xml:"OutputDataSize,omitempty"`
-	// The total number of output rows in the stage.
+	// The total number of output rows for the stage.
 	//
 	// example:
 	//
 	// 231
 	OutputRows *int64 `json:"OutputRows,omitempty" xml:"OutputRows,omitempty"`
-	// The total peak memory of the stage. Unit: bytes.
+	// The peak memory usage for the stage, in bytes.
 	//
 	// example:
 	//
@@ -121,13 +121,13 @@ type DescribeDiagnosisSQLInfoResponseBodyStageInfos struct {
 	//
 	// 0.3
 	Progress *float64 `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The ID of the stage.
+	// The stage ID.
 	//
 	// example:
 	//
 	// Stage[26]
 	StageId *string `json:"StageId,omitempty" xml:"StageId,omitempty"`
-	// The state of the stage.
+	// The status of the stage.
 	//
 	// example:
 	//

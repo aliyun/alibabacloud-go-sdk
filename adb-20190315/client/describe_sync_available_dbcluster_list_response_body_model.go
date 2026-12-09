@@ -22,7 +22,7 @@ type DescribeSyncAvailableDBClusterListResponseBody struct {
 	//
 	// FBD1DD96-AD1D-516C-9D9A-60BA081F66EE
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The queried instances or clusters.
+	// The list of available clusters.
 	SyncAvailableDBClusters []*DescribeSyncAvailableDBClusterListResponseBodySyncAvailableDBClusters `json:"SyncAvailableDBClusters,omitempty" xml:"SyncAvailableDBClusters,omitempty" type:"Repeated"`
 }
 
@@ -66,25 +66,25 @@ func (s *DescribeSyncAvailableDBClusterListResponseBody) Validate() error {
 }
 
 type DescribeSyncAvailableDBClusterListResponseBodySyncAvailableDBClusters struct {
-	// The description of the instance or cluster.
+	// The description of the cluster.
 	//
 	// example:
 	//
 	// DB1
 	DBClusterDescription *string `json:"DBClusterDescription,omitempty" xml:"DBClusterDescription,omitempty"`
-	// The instance or cluster ID.
+	// The instance ID.
 	//
 	// example:
 	//
 	// rm-bp1l3yh04y7us147n
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The database type of the instance or cluster.
+	// The instance type.
 	//
 	// example:
 	//
 	// rds
 	DBType *string `json:"DBType,omitempty" xml:"DBType,omitempty"`
-	// The storage size.
+	// The storage space.
 	//
 	// example:
 	//

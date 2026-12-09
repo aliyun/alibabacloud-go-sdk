@@ -48,7 +48,7 @@ type iOperateLogHubRequest interface {
 }
 
 type OperateLogHubRequest struct {
-	// Specifies whether to create the log shipping job.
+	// Specifies whether to create the rule.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type OperateLogHubRequest struct {
 	Create *bool `json:"Create,omitempty" xml:"Create,omitempty"`
 	// The cluster ID.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of AnalyticDB for MySQL clusters in your account.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type OperateLogHubRequest struct {
 	//
 	// am-uf6rtqaj25491628z
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The name of the log shipping job.
+	// The delivery name.
 	//
 	// This parameter is required.
 	//
@@ -74,15 +74,15 @@ type OperateLogHubRequest struct {
 	//
 	// xhxsblz_limited_gift_pay
 	DeliverName *string `json:"DeliverName,omitempty" xml:"DeliverName,omitempty"`
-	// The shipping time.
+	// The delivery time.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 2024-10-24\\"T\\"13:10\\"Z\\"
+	// 2024-10-24\"T\"13:10\"Z\"
 	DeliverTime *string `json:"DeliverTime,omitempty" xml:"DeliverTime,omitempty"`
-	// The description of the log shipping job.
+	// The description.
 	//
 	// This parameter is required.
 	//
@@ -92,21 +92,15 @@ type OperateLogHubRequest struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// Specifies whether to filter dirty data.
 	//
-	// Valid values:
-	//
-	// 	- true
-	//
-	// 	- false
-	//
 	// example:
 	//
 	// false
 	FilterDirtyData *bool `json:"FilterDirtyData,omitempty" xml:"FilterDirtyData,omitempty"`
-	// The log keywords.
+	// An array of field mappings.
 	//
 	// This parameter is required.
 	LogHubStores []*OperateLogHubRequestLogHubStores `json:"LogHubStores,omitempty" xml:"LogHubStores,omitempty" type:"Repeated"`
-	// The name of the Logstore.
+	// The name of the Simple Log Service (SLS) Logstore.
 	//
 	// This parameter is required.
 	//
@@ -116,7 +110,7 @@ type OperateLogHubRequest struct {
 	LogStoreName *string `json:"LogStoreName,omitempty" xml:"LogStoreName,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The password of the database account.
+	// The password.
 	//
 	// This parameter is required.
 	//
@@ -132,7 +126,7 @@ type OperateLogHubRequest struct {
 	//
 	// test-adb
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The channel of the log shipping job.
+	// The provider.
 	//
 	// example:
 	//
@@ -140,7 +134,7 @@ type OperateLogHubRequest struct {
 	Provider             *string `json:"Provider,omitempty" xml:"Provider,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The name of the database.
+	// The database name.
 	//
 	// This parameter is required.
 	//
@@ -148,7 +142,7 @@ type OperateLogHubRequest struct {
 	//
 	// wddata
 	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	// The name of the table.
+	// The table name.
 	//
 	// This parameter is required.
 	//
@@ -156,7 +150,7 @@ type OperateLogHubRequest struct {
 	//
 	// rest_action_latest
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The name of the database account.
+	// The username.
 	//
 	// This parameter is required.
 	//
@@ -350,7 +344,7 @@ func (s *OperateLogHubRequest) Validate() error {
 }
 
 type OperateLogHubRequestLogHubStores struct {
-	// The value of the log keyword.
+	// The value that corresponds to the keyword.
 	//
 	// This parameter is required.
 	//

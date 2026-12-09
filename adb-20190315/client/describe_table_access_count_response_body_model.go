@@ -22,21 +22,21 @@ type iDescribeTableAccessCountResponseBody interface {
 }
 
 type DescribeTableAccessCountResponseBody struct {
-	// Details about the table usage.
+	// The table usage details.
 	Items []*DescribeTableAccessCountResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The page number of the returned page.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned on the current page.
+	// The number of entries on the current page.
 	//
 	// example:
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -135,7 +135,7 @@ type DescribeTableAccessCountResponseBodyItems struct {
 	//
 	// 2021-08-30
 	ReportDate *string `json:"ReportDate,omitempty" xml:"ReportDate,omitempty"`
-	// The name of the table.
+	// The table name.
 	//
 	// example:
 	//

@@ -24,9 +24,9 @@ type iDescribeDiagnosisMonitorPerformanceRequest interface {
 }
 
 type DescribeDiagnosisMonitorPerformanceRequest struct {
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+	// The ID of the Data Warehouse Edition cluster.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type DescribeDiagnosisMonitorPerformanceRequest struct {
 	//
 	// am-bp108q1py5r78****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The end of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The end time. The time is a UNIX timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -42,37 +42,37 @@ type DescribeDiagnosisMonitorPerformanceRequest struct {
 	//
 	// 1671687948000
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The language of file titles and error messages. Valid values:
+	// The language of the downloaded file title and specific error messages. Valid values:
 	//
-	// 	- **zh*	- (default): simplified Chinese.
+	// - **zh**: Simplified Chinese (default).
 	//
-	// 	- **en**: English.
+	// - **en**: English.
 	//
-	// 	- **ja**: Japanese.
+	// - **ja**: Japanese.
 	//
-	// 	- **zh-tw**: traditional Chinese.
+	// - **zh-tw**: Traditional Chinese.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The query conditions for SQL statements, which can be a combination of the `Type` and `Value` fields or a combination of the Type, `Min`, and `Max` fields. Specify the conditions in the JSON format. `Type` specifies the query dimension. Valid values for Type: `maxCost`, `status`, and `cost`. `Value`, `Min`, or `Max` specifies the query range for the dimension. Valid values:
+	// The query conditions for SQL statements. The value is a JSON string that contains fields such as Type, Value, Min, and Max. The Type field specifies the query dimension. Valid values: maxCost, status, and cost. The Value, Min, or Max field specifies the query range for the dimension. Valid values:
 	//
-	// 	- `{"Type":"maxCost","Value":"100"}`: queries the top 100 most time-consuming SQL statements. Set `Value` to 100.
+	// - `{"Type":"maxCost","Value":"100"}`: queries the details of the top 100 SQL statements that have the longest execution duration. The Value field can only be set to 100.
 	//
-	// 	- `{"Type":"status","Value":"finished"}`: queries the executed SQL statements, **including successful and failed SQL statements**. You can set `Value` to `running` to query the SQL statements that are being executed. You can also set Value to `failed` to query the SQL statements that failed to be executed.
+	// - `{"Type":"status","Value":"finished"}`: queries the details of completed SQL statements, **including successful and failed SQL statements**. You can also set Value to running or failed to query the details of running or failed SQL statements.
 	//
-	// 	- `{"Type":"cost","Min":"10","Max":"200"}`: queries the SQL statements whose execution duration is in the range of 10 to 200 milliseconds. You can also specify custom values for the Min and Max fields.
+	// - `{"Type":"cost","Min":"10","Max":"200"}`: queries the details of SQL statements whose execution duration is between 10 milliseconds and 200 milliseconds. You can also customize the minimum and maximum execution duration. Unit: milliseconds.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// {\\"Type\\":\\"maxCost\\",\\"Value\\":\\"100\\"}
+	// {\"Type\":\"maxCost\",\"Value\":\"100\"}
 	QueryCondition *string `json:"QueryCondition,omitempty" xml:"QueryCondition,omitempty"`
-	// The region ID of the cluster.
+	// The region ID.
 	//
-	// >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the IDs of regions where Data Warehouse Edition is supported.
 	//
 	// This parameter is required.
 	//
@@ -80,7 +80,7 @@ type DescribeDiagnosisMonitorPerformanceRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The beginning of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The start time. The time is a UNIX timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//

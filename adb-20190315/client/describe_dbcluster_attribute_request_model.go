@@ -26,7 +26,7 @@ type iDescribeDBClusterAttributeRequest interface {
 type DescribeDBClusterAttributeRequest struct {
 	// The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters in a specified region.
 	//
 	// This parameter is required.
 	//

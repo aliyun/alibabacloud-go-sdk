@@ -68,29 +68,29 @@ type DescribeLogHubAttributeResponseBodyLoghubInfo struct {
 	//
 	// am-8vbs48m7553du1gz2
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The database type.
+	// The instance type.
 	//
 	// example:
 	//
 	// rds
 	DBType *string `json:"DBType,omitempty" xml:"DBType,omitempty"`
-	// The synchronization latency, which is the latency between the latest update time of the synchronization job and the current system time. Unit: seconds.
+	// The synchronization latency, which is the delay between the latest update time of the synchronization task and the current system time. Unit: seconds.
 	//
 	// example:
 	//
 	// 361
 	Delay *int64 `json:"Delay,omitempty" xml:"Delay,omitempty"`
-	// The name of the log shipping job.
+	// The delivery name.
 	//
 	// example:
 	//
 	// loghub-web-login-new
 	DeliverName *string `json:"DeliverName,omitempty" xml:"DeliverName,omitempty"`
-	// The log shipping time.
+	// The delivery time.
 	//
 	// example:
 	//
-	// 2024-12-06\\"T\\"10:15\\"Z\\"
+	// 2024-12-06\"T\"10:15\"Z\"
 	DeliverTime *string `json:"DeliverTime,omitempty" xml:"DeliverTime,omitempty"`
 	// The description.
 	//
@@ -98,7 +98,7 @@ type DescribeLogHubAttributeResponseBodyLoghubInfo struct {
 	//
 	// description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether dirty data is filtered.
+	// Specifies whether to filter out dirty data.
 	//
 	// example:
 	//
@@ -111,13 +111,13 @@ type DescribeLogHubAttributeResponseBodyLoghubInfo struct {
 	//
 	// device_login
 	LogStoreName *string `json:"LogStoreName,omitempty" xml:"LogStoreName,omitempty"`
-	// The returned message.
+	// The additional information about the call result.
 	//
 	// example:
 	//
 	// SUCCESS
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The name of the Simple Log Service project.
+	// The name of the log project.
 	//
 	// example:
 	//
@@ -141,13 +141,13 @@ type DescribeLogHubAttributeResponseBodyLoghubInfo struct {
 	//
 	// processing
 	SyncStatus *string `json:"SyncStatus,omitempty" xml:"SyncStatus,omitempty"`
-	// The name of the table.
+	// The name of the data table.
 	//
 	// example:
 	//
 	// test2
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The name of the database account.
+	// The username.
 	//
 	// example:
 	//

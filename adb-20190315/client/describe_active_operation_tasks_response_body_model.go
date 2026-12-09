@@ -22,7 +22,7 @@ type iDescribeActiveOperationTasksResponseBody interface {
 }
 
 type DescribeActiveOperationTasksResponseBody struct {
-	// The queried O\\&M tasks.
+	// The list of items.
 	Items []*DescribeActiveOperationTasksResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -42,7 +42,7 @@ type DescribeActiveOperationTasksResponseBody struct {
 	//
 	// 421794A3-72A5-5D27-9E8B-A75A4C503E17
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -117,51 +117,51 @@ func (s *DescribeActiveOperationTasksResponseBody) Validate() error {
 }
 
 type DescribeActiveOperationTasksResponseBodyItems struct {
-	// Indicates whether the O\\&M task can be canceled. Valid values:
+	// Specifies whether the event can be canceled. Valid values:
 	//
-	// 	- 0: no.
+	// - 0: no
 	//
-	// 	- 1: yes.
+	// - 1: yes
 	//
 	// example:
 	//
 	// 1
 	AllowCancel *string `json:"AllowCancel,omitempty" xml:"AllowCancel,omitempty"`
-	// Indicates whether the execution time of the O\\&M task can be changed. Valid values:
+	// Specifies whether the time can be modified. Valid values:
 	//
-	// 	- 0: no.
+	// - 0: no
 	//
-	// 	- 1: yes.
+	// - 1: yes
 	//
 	// example:
 	//
 	// 0
 	AllowChange *string `json:"AllowChange,omitempty" xml:"AllowChange,omitempty"`
-	// The trigger level of the O\\&M task.
+	// The change level.
 	//
 	// example:
 	//
 	// all
 	ChangeLevel *string `json:"ChangeLevel,omitempty" xml:"ChangeLevel,omitempty"`
-	// The trigger level of the O\\&M task.
+	// The change level in English.
 	//
 	// example:
 	//
 	// Risk repairment
 	ChangeLevelEn *string `json:"ChangeLevelEn,omitempty" xml:"ChangeLevelEn,omitempty"`
-	// The trigger level of the O\\&M task in Chinese.
+	// The change level in Chinese.
 	//
 	// example:
 	//
 	// System maintenance
 	ChangeLevelZh *string `json:"ChangeLevelZh,omitempty" xml:"ChangeLevelZh,omitempty"`
-	// The time when the O\\&M task was created.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2021-06-15T16:00:00Z
 	CreatedTime *string `json:"CreatedTime,omitempty" xml:"CreatedTime,omitempty"`
-	// The zone ID.
+	// The current availability zone.
 	//
 	// example:
 	//
@@ -179,119 +179,119 @@ type DescribeActiveOperationTasksResponseBodyItems struct {
 	//
 	// 3.0
 	DbVersion *string `json:"DbVersion,omitempty" xml:"DbVersion,omitempty"`
-	// The end time of the O\\&M task.
+	// The deadline.
 	//
 	// example:
 	//
 	// 2021-06-15T16:00:00Z
 	Deadline *string `json:"Deadline,omitempty" xml:"Deadline,omitempty"`
-	// The O\\&M task ID.
+	// The task ID.
 	//
 	// example:
 	//
 	// 2389899
 	Id *int32 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The impact of the O\\&M task.
+	// The impact.
 	//
 	// example:
 	//
 	// TransientDisconnectionAndMinorVersionUpgrade
 	Impact *string `json:"Impact,omitempty" xml:"Impact,omitempty"`
-	// The impact of the O\\&M task.
+	// The impact description in English.
 	//
 	// example:
 	//
 	// Transient instance disconnection, minor version upgrade
 	ImpactEn *string `json:"ImpactEn,omitempty" xml:"ImpactEn,omitempty"`
-	// The impact of the O\\&M task in Chinese.
+	// The impact description in Chinese.
 	//
 	// example:
 	//
-	// Service interruption and minor version update
+	// Instance transient disconnection, minor version update
 	ImpactZh *string `json:"ImpactZh,omitempty" xml:"ImpactZh,omitempty"`
-	// The description of the O\\&M task.
+	// The description.
 	//
 	// example:
 	//
-	// xxx
+	// The description of the cluster to be maintained
 	InsComment *string `json:"InsComment,omitempty" xml:"InsComment,omitempty"`
-	// The name of the cluster.
+	// The cluster name.
 	//
 	// example:
 	//
 	// am-2ze307ym37t762hnl
 	InsName *string `json:"InsName,omitempty" xml:"InsName,omitempty"`
-	// The time when the O\\&M task was modified.
+	// The modification time.
 	//
 	// example:
 	//
 	// 2021-06-15T16:00:00Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The preparation time period for the O\\&M task.
+	// The preparation interval.
 	//
 	// example:
 	//
 	// 03:00:00
 	PrepareInterval *string `json:"PrepareInterval,omitempty" xml:"PrepareInterval,omitempty"`
-	// The region ID.
+	// The region.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The response message.
+	// The result information.
 	//
 	// example:
 	//
-	// xxx
+	// The result information of the O&M task
 	ResultInfo *string `json:"ResultInfo,omitempty" xml:"ResultInfo,omitempty"`
-	// The start time of the O\\&M task.
+	// The start time.
 	//
 	// example:
 	//
 	// 2021-06-15T16:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The status of the O\\&M task. Valid values:
+	// The status. Valid values:
 	//
-	// 	- 3: pending.
+	// - 3: pending
 	//
-	// 	- 4: executing.
+	// - 4: running
 	//
 	// example:
 	//
 	// 3
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The child instance IDs.
+	// The list of sub-instances.
 	SubInsNames []*string `json:"SubInsNames,omitempty" xml:"SubInsNames,omitempty" type:"Repeated"`
-	// The time when the switchover was performed.
+	// The switchover time.
 	//
 	// example:
 	//
 	// 2021-06-15T16:00:00Z
 	SwitchTime *string `json:"SwitchTime,omitempty" xml:"SwitchTime,omitempty"`
-	// The parameters of the O\\&M task.
+	// The task parameters.
 	//
 	// example:
 	//
-	// {\\"outer_user_params\\":{\\"TargetMinorVersion\\":\\"3.2.2.6\\",\\"detailCode\\":\\"OldKernelVersionUpgrade\\",\\"cancelCode\\":\\"OutOfNewFeatureAndStability\\"},\\"params\\":{},\\"internal_params\\":{\\"instanceInfo\\":[],\\"destHostInfo\\":[]}}
+	// {\"outer_user_params\":{\"TargetMinorVersion\":\"3.2.2.6\",\"detailCode\":\"OldKernelVersionUpgrade\",\"cancelCode\":\"OutOfNewFeatureAndStability\"},\"params\":{},\"internal_params\":{\"instanceInfo\":[],\"destHostInfo\":[]}}
 	TaskParams *string `json:"TaskParams,omitempty" xml:"TaskParams,omitempty"`
-	// The type of the O\\&M task.
+	// The task type.
 	//
 	// example:
 	//
 	// rds_apsaradb_upgrade
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// The type of the O\\&M task.
+	// The task type in English.
 	//
 	// example:
 	//
 	// Minor version update
 	TaskTypeEn *string `json:"TaskTypeEn,omitempty" xml:"TaskTypeEn,omitempty"`
-	// The type of the O\\&M task in Chinese.
+	// The task type in Chinese.
 	//
 	// example:
 	//
-	// Minor version update
+	// Minor version upgrade
 	TaskTypeZh *string `json:"TaskTypeZh,omitempty" xml:"TaskTypeZh,omitempty"`
 }
 

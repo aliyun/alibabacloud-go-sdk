@@ -34,7 +34,7 @@ type KillProcessRequest struct {
 	DBClusterId  *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The unique ID of the query. You can call the [DescribeProcessList](https://help.aliyun.com/document_detail/190092.html) operation to obtain the unique ID of a query.
+	// The unique identifier of the task to be terminated, which is returned by the [DescribeProcessList](https://help.aliyun.com/document_detail/190092.html) operation.
 	//
 	// example:
 	//

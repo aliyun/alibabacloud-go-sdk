@@ -24,9 +24,9 @@ type DescribeDiagnosisTasksResponseBody struct {
 	//
 	// F0983B43-B2EC-536A-8791-142B5CF1E9B6
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The queried tasks.
+	// The subtask list.
 	TaskList []*DescribeDiagnosisTasksResponseBodyTaskList `json:"TaskList,omitempty" xml:"TaskList,omitempty" type:"Repeated"`
-	// The total number of tasks in the stage.
+	// The total number of tasks in a specific stage.
 	//
 	// example:
 	//
@@ -83,93 +83,93 @@ func (s *DescribeDiagnosisTasksResponseBody) Validate() error {
 }
 
 type DescribeDiagnosisTasksResponseBodyTaskList struct {
-	// The compute time ratio, which can be used to determine whether the task is really time-consuming. This parameter can be calculated by using the following formula: OperatorCost/Drivers/ElapsedTime. A greater value indicates that the task was executed for computing for most of the task time. A less value indicates that the task was waiting for scheduling or blocked due to other reasons for most of the task time.
+	// The ratio of the accumulated time consumed by all operators of the task divided by the task parallelism to the ElapsedTime. This ratio can be used to determine whether the task is genuinely time-consuming. A larger ratio indicates that the task spends most of its time actually executing computing tasks. A smaller ratio indicates that the task spends most of its time waiting to be scheduled or being blocked for other reasons.
 	//
 	// example:
 	//
 	// 0.89
 	ComputeTimeRatio *string `json:"ComputeTimeRatio,omitempty" xml:"ComputeTimeRatio,omitempty"`
-	// The number of tasks that can be executed concurrently.
+	// The parallelism of the task execution.
 	//
 	// example:
 	//
 	// 16
 	Drivers *string `json:"Drivers,omitempty" xml:"Drivers,omitempty"`
-	// The amount of time that elapsed from when the task was created to when the task was completed. Unit: milliseconds.
+	// The duration from the creation to the completion of the task. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 456
 	ElapsedTime *int64 `json:"ElapsedTime,omitempty" xml:"ElapsedTime,omitempty"`
-	// The amount of input data in the task. Unit: bytes.
+	// The amount of input data for the task. Unit: bytes.
 	//
 	// example:
 	//
 	// 123
 	InputDataSize *int64 `json:"InputDataSize,omitempty" xml:"InputDataSize,omitempty"`
-	// The number of input rows in the task.
+	// The number of input data rows for the task.
 	//
 	// example:
 	//
 	// 105
 	InputRows *int64 `json:"InputRows,omitempty" xml:"InputRows,omitempty"`
-	// The total amount of time that is consumed by all operators in the task on a node. This parameter can be used to determine whether long tails occur in computing. Unit: milliseconds.
+	// The total time consumed by operators of the task on a specific node. This is the accumulated value across multiple threads and can be used to determine whether long-tail computing exists. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 3
 	OperatorCost *int64 `json:"OperatorCost,omitempty" xml:"OperatorCost,omitempty"`
-	// The amount of output data in the task. Unit: bytes.
+	// The amount of output data for the task. Unit: bytes.
 	//
 	// example:
 	//
 	// 123
 	OutputDataSize *int64 `json:"OutputDataSize,omitempty" xml:"OutputDataSize,omitempty"`
-	// The number of output rows in the task.
+	// The number of output data rows for the task.
 	//
 	// example:
 	//
 	// 105
 	OutputRows *int64 `json:"OutputRows,omitempty" xml:"OutputRows,omitempty"`
-	// The peak memory of the task. Unit: bytes.
+	// The peak memory usage of the task. Unit: bytes.
 	//
 	// example:
 	//
 	// 234
 	PeakMemory *int64 `json:"PeakMemory,omitempty" xml:"PeakMemory,omitempty"`
-	// The queuing duration of the task. Unit: milliseconds.
+	// The queuing time before the task is executed. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 12
 	QueuedTime *string `json:"QueuedTime,omitempty" xml:"QueuedTime,omitempty"`
-	// The amount of time that is consumed to scan data from a data source in the task. Unit: milliseconds.
+	// The time consumed to scan data for tasks with data sources. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 0
 	ScanCost *int64 `json:"ScanCost,omitempty" xml:"ScanCost,omitempty"`
-	// The amount of scanned data in the task. Unit: bytes.
+	// The amount of scanned data for the task. Unit: bytes.
 	//
 	// example:
 	//
 	// 123
 	ScanDataSize *int64 `json:"ScanDataSize,omitempty" xml:"ScanDataSize,omitempty"`
-	// The number of rows that are scanned from a data source in the task.
+	// The number of scanned data rows for tasks with data sources.
 	//
 	// example:
 	//
 	// 0
 	ScanRows *int64 `json:"ScanRows,omitempty" xml:"ScanRows,omitempty"`
-	// The final execution state of the task. Valid values:
+	// The final execution status of the task. Valid values:
 	//
-	// 	- FINISHED
+	// - FINISHED: The task is completed.
 	//
-	// 	- CANCELED
+	// - CANCELED: The task is canceled.
 	//
-	// 	- ABORTED
+	// - ABORTED: The task is aborted.
 	//
-	// 	- FAILED
+	// - FAILED: The task failed.
 	//
 	// example:
 	//
@@ -181,13 +181,13 @@ type DescribeDiagnosisTasksResponseBodyTaskList struct {
 	//
 	// 2022-12-12 00:00:12
 	TaskCreateTime *int64 `json:"TaskCreateTime,omitempty" xml:"TaskCreateTime,omitempty"`
-	// The timestamp when the task ends.
+	// The timestamp when the task actually ended.
 	//
 	// example:
 	//
 	// 2022-12-22 00:00:00
 	TaskEndTime *int64 `json:"TaskEndTime,omitempty" xml:"TaskEndTime,omitempty"`
-	// The IP address of the host where the task was executed.
+	// The IP address of the machine where the task is executed.
 	//
 	// example:
 	//

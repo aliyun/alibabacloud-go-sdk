@@ -30,7 +30,7 @@ type iListTagResourcesRequest interface {
 }
 
 type ListTagResourcesRequest struct {
-	// The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. You must specify the token that is obtained from the previous query as the value of NextToken.
+	// The token used to retrieve more results. You do not need to specify this parameter for the first query. If a query does not return all results, you can pass the token returned from the previous query in a subsequent query to continue the query.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ListTagResourcesRequest struct {
 	NextToken    *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID of the cluster. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query available region IDs.
 	//
 	// This parameter is required.
 	//
@@ -46,17 +46,17 @@ type ListTagResourcesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The cluster ID. You can specify multiple cluster IDs. Valid values of N: 1 to 50.
+	// The cluster ID. You can specify multiple cluster IDs at a time. Valid values of N: 1 to 50.
 	//
-	// > You must specify at least one of the following parameters: ResourceId.N and Tag.N.Key.
+	// > You must specify at least one of the ResourceId.N and Tag.N.Key parameters.
 	//
 	// example:
 	//
-	// am-bp1l20nxxxxxxxxxx
+	// ["am-bp1l20nxxxxxxxxxx"]
 	ResourceId           []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The type of the resource. Set the value to **cluster**.
+	// The resource type. Valid value: **cluster**.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +64,7 @@ type ListTagResourcesRequest struct {
 	//
 	// cluster
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The tags that are added to clusters.
+	// The tags.
 	Tag []*ListTagResourcesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -171,15 +171,15 @@ func (s *ListTagResourcesRequest) Validate() error {
 }
 
 type ListTagResourcesRequestTag struct {
-	// The key of the tag. You can specify multiple tag keys. The tag key cannot be an empty string. Valid values of N: 1 to 20.
+	// The tag key. You can specify multiple tag keys at a time. Empty strings are not allowed. Valid values of N: 1 to 20.
 	//
-	// > You must specify at least one of the following parameters: ResourceId.N and Tag.N.Key.
+	// > You must specify at least one of the ResourceId.N and Tag.N.Key parameters.
 	//
 	// example:
 	//
 	// testkey1
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of the tag. You can specify multiple tag values. The tag value can be an empty string. Valid values of N: 1 to 20.
+	// The tag value corresponding to the tag key. You can specify multiple tag values at a time. Empty strings are allowed. Valid values of N: 1 to 20.
 	//
 	// example:
 	//

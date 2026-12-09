@@ -16,17 +16,17 @@ type iApplyAdviceByIdResponseBody interface {
 }
 
 type ApplyAdviceByIdResponseBody struct {
-	// The message returned for the operation. Valid values:
+	// The execution result of applying the suggestion. Value description:
 	//
-	// 	- **SUCCESS*	- is returned if the operation is successful.
+	// - If the request is normal, **SUCCESS*	- is returned.
 	//
-	// 	- An error message is returned if the operation fails.
+	// - If the request is abnormal, the specific error message is returned.
 	//
 	// example:
 	//
 	// SUCCESS
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

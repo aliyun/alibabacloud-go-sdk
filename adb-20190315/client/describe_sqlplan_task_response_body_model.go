@@ -16,13 +16,13 @@ type iDescribeSQLPlanTaskResponseBody interface {
 }
 
 type DescribeSQLPlanTaskResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 1AD222E9-E606-4A42-BF6D-8A4442913CEF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The queried task.
+	// The list of tasks.
 	TaskList []*DescribeSQLPlanTaskResponseBodyTaskList `json:"TaskList,omitempty" xml:"TaskList,omitempty" type:"Repeated"`
 }
 
@@ -66,81 +66,81 @@ func (s *DescribeSQLPlanTaskResponseBody) Validate() error {
 }
 
 type DescribeSQLPlanTaskResponseBodyTaskList struct {
-	// The time elapsed from when the task was created to when the task was complete. Unit: milliseconds.
+	// The time elapsed from the creation to the completion of the task. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 10
 	ElapsedTime *int64 `json:"ElapsedTime,omitempty" xml:"ElapsedTime,omitempty"`
-	// The number of input rows in the task.
+	// The number of input data rows for the task.
 	//
 	// example:
 	//
 	// 105
 	InputRows *int64 `json:"InputRows,omitempty" xml:"InputRows,omitempty"`
-	// The amount of input data in the task. Unit: bytes.
+	// The amount of input data for the task. Unit: bytes.
 	//
 	// example:
 	//
 	// 3763
 	InputSize *int64 `json:"InputSize,omitempty" xml:"InputSize,omitempty"`
-	// The total amount of time consumed by all operators in the task on a specific node. This parameter can be used to determine whether long tails occur in computing. Unit: milliseconds.
+	// The total time consumed by operators of the task on a specific node. This is an accumulated value across multiple threads and can be used to determine whether long-tail computing exists. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 3
 	OperatorCost *int64 `json:"OperatorCost,omitempty" xml:"OperatorCost,omitempty"`
-	// The number of output rows in the task.
+	// The number of output data rows for the task.
 	//
 	// example:
 	//
 	// 105
 	OutputRows *int64 `json:"OutputRows,omitempty" xml:"OutputRows,omitempty"`
-	// The amount of output data in the task. Unit: bytes.
+	// The amount of output data for the task. Unit: bytes.
 	//
 	// example:
 	//
 	// 945
 	OutputSize *int64 `json:"OutputSize,omitempty" xml:"OutputSize,omitempty"`
-	// The peak memory of the task on a specific node. Unit: bytes.
+	// The peak memory usage of the task on a specific node. Unit: bytes.
 	//
 	// example:
 	//
 	// 898576
 	PeakMemory *int64 `json:"PeakMemory,omitempty" xml:"PeakMemory,omitempty"`
-	// The amount of time consumed to scan data from a data source in the task. Unit: milliseconds.
+	// The time consumed to scan data for tasks with data sources. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 0
 	ScanCost *int64 `json:"ScanCost,omitempty" xml:"ScanCost,omitempty"`
-	// The number of rows scanned from a data source in the task.
+	// The number of scanned data rows for tasks with data sources.
 	//
 	// example:
 	//
 	// 0
 	ScanRows *int64 `json:"ScanRows,omitempty" xml:"ScanRows,omitempty"`
-	// The amount of data scanned from a data source in the task. Unit: bytes.
+	// The amount of scanned data for tasks with data sources. Unit: bytes.
 	//
 	// example:
 	//
 	// 0
 	ScanSize *int64 `json:"ScanSize,omitempty" xml:"ScanSize,omitempty"`
-	// The final execution status of the task. Valid values:
+	// The final execution state of the task. Valid values:
 	//
-	// 	- FINISHED
+	// - FINISHED: The task is completed.
 	//
-	// 	- CANCELED
+	// - CANCELED: The task is canceled.
 	//
-	// 	- ABORTED
+	// - ABORTED: The task is aborted.
 	//
-	// 	- FAILED
+	// - FAILED: The task failed.
 	//
 	// example:
 	//
 	// FINISHED
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//

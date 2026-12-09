@@ -26,7 +26,7 @@ type iDescribeLogStoreKeysRequest interface {
 }
 
 type DescribeLogStoreKeysRequest struct {
-	// The name of the Logstore.
+	// The name of the Log Service LogStore.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type DescribeLogStoreKeysRequest struct {
 	LogStoreName *string `json:"LogStoreName,omitempty" xml:"LogStoreName,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The name of the Simple Log Service project.
+	// The name of the log project.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type DescribeLogStoreKeysRequest struct {
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
 	// The region ID.
 	//
-	// >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// >You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//

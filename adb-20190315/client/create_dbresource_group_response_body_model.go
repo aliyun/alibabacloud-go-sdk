@@ -14,7 +14,7 @@ type iCreateDBResourceGroupResponseBody interface {
 }
 
 type CreateDBResourceGroupResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iListTagResourcesResponseBody interface {
 }
 
 type ListTagResourcesResponseBody struct {
-	// The pagination token that is used in the next request to retrieve a new page of results. You must specify the token that is obtained from the previous query as the value of NextToken.
+	// The token used to retrieve more results. If a query does not return all results, you can pass the token returned from the previous query in a subsequent query to continue the query.
 	//
 	// example:
 	//

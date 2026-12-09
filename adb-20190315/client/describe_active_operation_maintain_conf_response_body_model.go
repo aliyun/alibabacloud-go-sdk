@@ -18,13 +18,13 @@ type iDescribeActiveOperationMaintainConfResponseBody interface {
 }
 
 type DescribeActiveOperationMaintainConfResponseBody struct {
-	// The queried configuration information.
+	// The instance configuration information.
 	Config *DescribeActiveOperationMaintainConfResponseBodyConfig `json:"Config,omitempty" xml:"Config,omitempty" type:"Struct"`
-	// Indicates whether the O\\&M task is configured. Valid values:
+	// Indicates whether the configuration is applied. Valid values:
 	//
-	// 	- 1: yes.
+	// - 1: Configured.
 	//
-	// 	- 0: no.
+	// - 0: Not configured.
 	//
 	// example:
 	//
@@ -83,51 +83,51 @@ func (s *DescribeActiveOperationMaintainConfResponseBody) Validate() error {
 }
 
 type DescribeActiveOperationMaintainConfResponseBodyConfig struct {
-	// The time when the O\\&M task was created. The time follows the ISO 8601 standard in the *yyyy-mm-dd*T*hh:mm:ss*Z format. The time is displayed in UTC.
+	// The time when the O&M task configuration was created. The time is in the <i>yyyy-mm-dd</i>T<i>hh:mm:ss</i>Z format (UTC).
 	//
 	// example:
 	//
 	// 2023-06-08T02:23:13Z
 	CreatedTime *string `json:"CreatedTime,omitempty" xml:"CreatedTime,omitempty"`
-	// The days on which the O\\&M task is executed every week.
+	// The cycle time.
 	//
 	// example:
 	//
 	// 0
 	CycleTime *string `json:"CycleTime,omitempty" xml:"CycleTime,omitempty"`
-	// The unit of the O\\&M task cycle. Valid values:
+	// The cycle type. Valid values:
 	//
-	// 	- Month
+	// - Month: Monthly.
 	//
-	// 	- Week
+	// - Week: Weekly.
 	//
 	// example:
 	//
 	// Month
 	CycleType *string `json:"CycleType,omitempty" xml:"CycleType,omitempty"`
-	// The end time of the maintenance window.
+	// The O&M end time.
 	//
 	// example:
 	//
 	// 20:00:00Z
 	MaintainEndTime *string `json:"MaintainEndTime,omitempty" xml:"MaintainEndTime,omitempty"`
-	// The start time of the maintenance window.
+	// The O&M start time.
 	//
 	// example:
 	//
 	// 18:00:00Z
 	MaintainStartTime *string `json:"MaintainStartTime,omitempty" xml:"MaintainStartTime,omitempty"`
-	// The time when the O\\&M task was modified.
+	// The modification time.
 	//
 	// example:
 	//
 	// 2023-05-12T12:34:40Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// Indicates whether the configuration takes effect. Valid values:
+	// Indicates whether the configuration is effective. Valid values:
 	//
-	// 	- 1: yes.
+	// - 1: Effective.
 	//
-	// 	- 2: no.
+	// - 2: Invalid.
 	//
 	// example:
 	//

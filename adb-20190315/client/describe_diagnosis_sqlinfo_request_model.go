@@ -26,9 +26,9 @@ type iDescribeDiagnosisSQLInfoRequest interface {
 }
 
 type DescribeDiagnosisSQLInfoRequest struct {
-	// The ID of the cluster.
+	// The cluster ID.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a specific region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the ID of an AnalyticDB for MySQL Data Warehouse Edition cluster in a specified region.
 	//
 	// This parameter is required.
 	//
@@ -36,15 +36,15 @@ type DescribeDiagnosisSQLInfoRequest struct {
 	//
 	// am-bp1r053byu48p****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The language of file titles and error messages. Valid values:
+	// The language of the downloaded file title and some error messages. Valid values:
 	//
-	// 	- **zh**: simplified Chinese
+	// - **zh**: Simplified Chinese.
 	//
-	// 	- **en**: English
+	// - **en**: English.
 	//
-	// 	- **ja**: Japanese
+	// - **ja**: Japanese.
 	//
-	// 	- **zh-tw**: traditional Chinese
+	// - **zh-tw**: Traditional Chinese.
 	//
 	// This parameter is required.
 	//
@@ -52,9 +52,9 @@ type DescribeDiagnosisSQLInfoRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the query.
+	// The query ID.
 	//
-	// >  You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the query ID.
+	// > You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the query ID.
 	//
 	// This parameter is required.
 	//
@@ -62,39 +62,39 @@ type DescribeDiagnosisSQLInfoRequest struct {
 	//
 	// 2021070216432217201616806503453******
 	ProcessId *string `json:"ProcessId,omitempty" xml:"ProcessId,omitempty"`
-	// The IP address and port number of the AnalyticDB for MySQL frontend node on which the SQL statement is executed.
+	// The IP address and port of the AnalyticDB for MySQL frontend node that executes the SQL statement.
 	//
-	// >  You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the IP address and port number of the frontend node.
+	// > You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the IP address and port of the frontend node.
 	//
 	// example:
 	//
 	// 192.45.***.***:3145
 	ProcessRcHost *string `json:"ProcessRcHost,omitempty" xml:"ProcessRcHost,omitempty"`
-	// The execution start time of the SQL statement. Specify the time in the UNIX timestamp format. Unit: milliseconds.
+	// The start time of the SQL statement execution. The time is a UNIX timestamp in milliseconds.
 	//
-	// >  You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the execution start time of the SQL statement.
+	// > You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the start time of the SQL statement execution.
 	//
 	// example:
 	//
 	// 1625215402000
 	ProcessStartTime *int64 `json:"ProcessStartTime,omitempty" xml:"ProcessStartTime,omitempty"`
-	// The state of the SQL statement. Valid values:
+	// The status of the SQL statement. Valid values:
 	//
-	// 	- **running**
+	// - **running**: Running.
 	//
-	// 	- **finished**
+	// - **finished**: Completed.
 	//
-	// 	- **failed**
+	// - **failed**: Failed.
 	//
-	// > You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the state of the SQL statement.
+	// > You can call the [DescribeDiagnosisRecords](https://help.aliyun.com/document_detail/308207.html) operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the status of the SQL statement.
 	//
 	// example:
 	//
 	// running
 	ProcessState *string `json:"ProcessState,omitempty" xml:"ProcessState,omitempty"`
-	// The region ID of the cluster.
+	// The region ID.
 	//
-	// >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region IDs supported by AnalyticDB for MySQL.
 	//
 	// This parameter is required.
 	//

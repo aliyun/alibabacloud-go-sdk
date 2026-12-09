@@ -26,11 +26,11 @@ type iModifyAuditLogConfigRequest interface {
 }
 
 type ModifyAuditLogConfigRequest struct {
-	// The status of SQL audit. Valid values:
+	// The status of the SQL audit feature. Valid values:
 	//
-	// 	- **on**: SQL audit is enabled.
+	// - **on**: Enable SQL audit.
 	//
-	// 	- **off**: SQL audit is disabled.
+	// - **off**: Disable SQL audit.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type ModifyAuditLogConfigRequest struct {
 	//
 	// on
 	AuditLogStatus *string `json:"AuditLogStatus,omitempty" xml:"AuditLogStatus,omitempty"`
-	// The ID of the cluster.
+	// The cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type ModifyAuditLogConfigRequest struct {
 	DBClusterId  *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the region. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to view available region IDs.
 	//
 	// This parameter is required.
 	//

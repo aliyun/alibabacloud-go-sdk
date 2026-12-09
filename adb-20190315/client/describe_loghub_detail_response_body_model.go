@@ -16,7 +16,7 @@ type iDescribeLoghubDetailResponseBody interface {
 }
 
 type DescribeLoghubDetailResponseBody struct {
-	// The queried log collection information.
+	// The log collection information.
 	LoghubInfo *DescribeLoghubDetailResponseBodyLoghubInfo `json:"LoghubInfo,omitempty" xml:"LoghubInfo,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -68,23 +68,23 @@ type DescribeLoghubDetailResponseBodyLoghubInfo struct {
 	//
 	// am-8vbs48m7553du1gz2
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The database type.
+	// The instance type.
 	//
 	// example:
 	//
 	// rds
 	DBType *string `json:"DBType,omitempty" xml:"DBType,omitempty"`
-	// The name of the log shipping job.
+	// The delivery name.
 	//
 	// example:
 	//
 	// hub-pay-callback-ykt
 	DeliverName *string `json:"DeliverName,omitempty" xml:"DeliverName,omitempty"`
-	// The log shipping time.
+	// The delivery time.
 	//
 	// example:
 	//
-	// 2024-12-06\\"T\\"10:15\\"Z\\"
+	// 2024-12-06\"T\"10:15\"Z\"
 	DeliverTime *string `json:"DeliverTime,omitempty" xml:"DeliverTime,omitempty"`
 	// The description.
 	//
@@ -92,7 +92,7 @@ type DescribeLoghubDetailResponseBodyLoghubInfo struct {
 	//
 	// aaa
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The endpoint.
+	// The domain name.
 	//
 	// example:
 	//
@@ -105,13 +105,13 @@ type DescribeLoghubDetailResponseBodyLoghubInfo struct {
 	// true
 	FilterDirtyData *bool                                                   `json:"FilterDirtyData,omitempty" xml:"FilterDirtyData,omitempty"`
 	LogHubStores    *DescribeLoghubDetailResponseBodyLoghubInfoLogHubStores `json:"LogHubStores,omitempty" xml:"LogHubStores,omitempty" type:"Struct"`
-	// The name of the Logstore.
+	// The name of the Simple Log Service Logstore.
 	//
 	// example:
 	//
 	// device_login
 	LogStoreName *string `json:"LogStoreName,omitempty" xml:"LogStoreName,omitempty"`
-	// The name of the Simple Log Service project.
+	// The name of the log project.
 	//
 	// example:
 	//
@@ -123,19 +123,19 @@ type DescribeLoghubDetailResponseBodyLoghubInfo struct {
 	//
 	// cn-shenzhen
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The name of the database.
+	// The database name.
 	//
 	// example:
 	//
 	// cbd_bi
 	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	// The name of the table.
+	// The table name.
 	//
 	// example:
 	//
 	// test2
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The name of the database account.
+	// The username.
 	//
 	// example:
 	//

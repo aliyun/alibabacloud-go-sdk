@@ -18,14 +18,14 @@ type iDescribeDBClusterNetInfoResponseBody interface {
 }
 
 type DescribeDBClusterNetInfoResponseBody struct {
-	// The network type of the cluster.
+	// Cluster network type.
 	//
 	// example:
 	//
 	// VPC
 	ClusterNetworkType *string                                    `json:"ClusterNetworkType,omitempty" xml:"ClusterNetworkType,omitempty"`
 	Items              *DescribeDBClusterNetInfoResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Struct"`
-	// The request ID.
+	// Request ID.
 	//
 	// example:
 	//

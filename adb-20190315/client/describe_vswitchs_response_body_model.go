@@ -22,7 +22,7 @@ type DescribeVSwitchsResponseBody struct {
 	//
 	// 1B892DA2-9ABC-5CC0-AD73-405479C3FA53
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The queried vSwitches.
+	// The details of the vSwitches.
 	VSwitches *DescribeVSwitchsResponseBodyVSwitches `json:"VSwitches,omitempty" xml:"VSwitches,omitempty" type:"Struct"`
 }
 
@@ -62,7 +62,7 @@ func (s *DescribeVSwitchsResponseBody) Validate() error {
 }
 
 type DescribeVSwitchsResponseBodyVSwitches struct {
-	// The queried vSwitch.
+	// The details of the vSwitches.
 	VSwitch []*DescribeVSwitchsResponseBodyVSwitchesVSwitch `json:"VSwitch,omitempty" xml:"VSwitch,omitempty" type:"Repeated"`
 }
 
@@ -97,13 +97,13 @@ func (s *DescribeVSwitchsResponseBodyVSwitches) Validate() error {
 }
 
 type DescribeVSwitchsResponseBodyVSwitchesVSwitch struct {
-	// The ID of the Resource Access Management (RAM) user.
+	// The user ID.
 	//
 	// example:
 	//
 	// 195813423043****
 	AliUid *string `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The ID of the user channel.
+	// The user channel ID.
 	//
 	// example:
 	//
@@ -115,43 +115,51 @@ type DescribeVSwitchsResponseBodyVSwitchesVSwitch struct {
 	//
 	// 172.16.0.0/24
 	CidrBlock *string `json:"CidrBlock,omitempty" xml:"CidrBlock,omitempty"`
-	// The time when the vSwitch was created.
+	// The creation time of the vSwitch.
 	//
 	// example:
 	//
 	// 2022-01-18T12:43:57Z
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The time when the vSwitch was modified.
+	// The update time of the vSwitch.
 	//
 	// example:
 	//
 	// 2022-01-22T12:43:57Z
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// Indicates whether the vSwitch is the default vSwitch. Valid values: **true**: The vSwitch is the default vSwitch. **false**: The vSwitch is not the default vSwitch.
+	// Indicates whether the vSwitch is the default vSwitch. Valid values:
+	//
+	// **true**: The vSwitch is the default vSwitch.
+	//
+	// **false**: The vSwitch is not the default vSwitch.
 	//
 	// example:
 	//
 	// true
 	IsDefault *bool `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
-	// The zone ID of the vSwitch.
+	// The zone ID.
 	//
 	// example:
 	//
 	// cn-hangzhou-k
 	IzNo *string `json:"IzNo,omitempty" xml:"IzNo,omitempty"`
-	// The region ID of the vSwitch.
+	// The ID of the region to which the vSwitch belongs.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionNo *string `json:"RegionNo,omitempty" xml:"RegionNo,omitempty"`
-	// The state of the vSwitch. Valid values: **Pending**: the vSwitch is being configured. **Available**: the vSwitch is available.
+	// The status of the vSwitch. Valid values:
+	//
+	// **Pending**: Configuring.
+	//
+	// **Available**: Available.
 	//
 	// example:
 	//
 	// Available
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//
@@ -161,7 +169,7 @@ type DescribeVSwitchsResponseBodyVSwitchesVSwitch struct {
 	//
 	// example:
 	//
-	// VSW-Test-hangzhou-I
+	// VSW-test-Hangzhou-I
 	VSwitchName *string `json:"VSwitchName,omitempty" xml:"VSwitchName,omitempty"`
 }
 

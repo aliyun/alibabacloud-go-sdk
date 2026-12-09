@@ -18,9 +18,9 @@ type iDescribeResubmitConfigResponseBody interface {
 }
 
 type DescribeResubmitConfigResponseBody struct {
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
+	// The ID of the Data Warehouse Edition (V3.0) cluster.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition (V3.0) clusters in the destination region.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type DescribeResubmitConfigResponseBody struct {
 	//
 	// 8D217417-BBA7-566C-9B9D-FFCBC86112B0
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The job resubmission rules.
+	// The list of rules.
 	Rules []*DescribeResubmitConfigResponseBodyRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
 }
 
@@ -85,7 +85,7 @@ func (s *DescribeResubmitConfigResponseBody) Validate() error {
 }
 
 type DescribeResubmitConfigResponseBodyRules struct {
-	// Indicates whether out-of-memory (OOM) check is configured.
+	// Indicates whether an out-of-memory (OOM) exception is configured.
 	//
 	// example:
 	//
@@ -103,7 +103,7 @@ type DescribeResubmitConfigResponseBodyRules struct {
 	//
 	// 32
 	PeakMemory *string `json:"PeakMemory,omitempty" xml:"PeakMemory,omitempty"`
-	// The duration of the SQL statement. Unit: milliseconds.
+	// The execution duration of the SQL statement. Unit: milliseconds (ms).
 	//
 	// example:
 	//

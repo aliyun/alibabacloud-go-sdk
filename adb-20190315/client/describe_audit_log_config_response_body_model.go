@@ -20,7 +20,7 @@ type iDescribeAuditLogConfigResponseBody interface {
 }
 
 type DescribeAuditLogConfigResponseBody struct {
-	// The details about the access denial. This parameter is returned only if Resource Access Management (RAM) permission verification failed.
+	// The details of the access denial. This field is returned only when RAM authentication fails.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type DescribeAuditLogConfigResponseBody struct {
 	//
 	// }
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The status of SQL audit. Valid values:
+	// The enabling status of SQL audit. Valid values:
 	//
-	// 	- **on**: SQL audit is enabled.
+	// - **on**: SQL audit is enabled.
 	//
-	// 	- **off**: SQL audit is disabled.
+	// - **off**: SQL audit is disabled.
 	//
 	// example:
 	//

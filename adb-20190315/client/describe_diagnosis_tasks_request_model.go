@@ -32,7 +32,7 @@ type iDescribeDiagnosisTasksRequest interface {
 type DescribeDiagnosisTasksRequest struct {
 	// The cluster ID.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster ID of an AnalyticDB for MySQL Data Warehouse Edition cluster in your account.
 	//
 	// This parameter is required.
 	//
@@ -40,19 +40,17 @@ type DescribeDiagnosisTasksRequest struct {
 	//
 	// am-bp1r053byu48p****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The IP address from which the query was initiated.
+	// The IP address from which the query is initiated.
 	//
 	// example:
 	//
 	// 192.168.XX.XX
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The order in which to sort the tasks by field. Specify the value in the JSON format. Example: `[{"Field":"CreateTime", "Type":"desc"}]`.
+	// Sorts tasks in ascending or descending order based on a specified field. The parameter value must be a JSON string. Example: `[{"Field":"CreateTime", "Type":"desc"}]`
 	//
-	// >
+	// > 	- `Field`: the name of the field to sort by. Valid fields: `State`, `CreateTime`, `DBName`, `ProcessID`, `UpdateTime`, `JobName`, and `ProcessRows`.
 	//
-	// 	- `Field` specifies the field that is used to sort the tasks. Valid values of Field: `State`, `CreateTime`, `DBName`, `ProcessID`, `UpdateTime`, `JobName`, and `ProcessRows`.
-	//
-	// 	- `Type` specifies the sort order. Valid values of Type: `Desc` and `Asc`. The values are case-insensitive.
+	// > 	- `Type`: the sort order. Valid values: `Desc` (descending order) and `Asc` (ascending order). The value is case-insensitive.
 	//
 	// example:
 	//
@@ -66,19 +64,19 @@ type DescribeDiagnosisTasksRequest struct {
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- 30 (default)
+	// - 30 (default).
 	//
-	// 	- 50
+	// - 50.
 	//
-	// 	- 100
+	// - 100.
 	//
 	// example:
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The query ID.
+	// The task ID.
 	//
-	// > You can call the [DescribeProcessList](https://help.aliyun.com/document_detail/190092.html) operation to query the IDs of queries that are being executed.
+	// > You can call the [DescribeProcessList](https://help.aliyun.com/document_detail/190092.html) operation to query the task ID of the target SQL query.
 	//
 	// This parameter is required.
 	//
@@ -86,15 +84,15 @@ type DescribeDiagnosisTasksRequest struct {
 	//
 	// 202011191048151921681492420315100****
 	ProcessId *string `json:"ProcessId,omitempty" xml:"ProcessId,omitempty"`
-	// The region ID of the cluster.
+	// The region ID.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region IDs supported by AnalyticDB for MySQL Data Warehouse Edition.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of a stage in the query that is specified by the `ProcessId` parameter.
+	// The ID of a stage in the query that corresponds to the specified ProcessId.
 	//
 	// This parameter is required.
 	//
@@ -102,13 +100,13 @@ type DescribeDiagnosisTasksRequest struct {
 	//
 	// Stage[26]
 	StageId *string `json:"StageId,omitempty" xml:"StageId,omitempty"`
-	// The state of the asynchronous import or export task to be queried. Valid values:
+	// The status of the asynchronous import or export task to query. Valid values:
 	//
-	// 	- **RUNNING**
+	// 	- **RUNNING**: The task is running.
 	//
-	// 	- **FINISHED**
+	// 	- **FINISHED**: The task is successful.
 	//
-	// 	- **FAILED**
+	// 	- **FAILED**: The task failed.
 	//
 	// example:
 	//

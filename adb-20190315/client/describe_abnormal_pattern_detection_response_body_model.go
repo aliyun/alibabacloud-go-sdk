@@ -26,7 +26,7 @@ type DescribeAbnormalPatternDetectionResponseBody struct {
 	//
 	// am-xxxx
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The queried detection items and detection results.
+	// The list of detection items and detection results.
 	DetectionItems []*DescribeAbnormalPatternDetectionResponseBodyDetectionItems `json:"DetectionItems,omitempty" xml:"DetectionItems,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -34,7 +34,7 @@ type DescribeAbnormalPatternDetectionResponseBody struct {
 	//
 	// 36B66482-A215-5F04-A42E-859983D89D7B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -100,11 +100,11 @@ func (s *DescribeAbnormalPatternDetectionResponseBody) Validate() error {
 }
 
 type DescribeAbnormalPatternDetectionResponseBodyDetectionItems struct {
-	// The description of the detection result.
+	// The detection result information.
 	//
 	// example:
 	//
-	// Two SQL patterns that have abnormal totalTime metric values are detected. This may result in increased CPU utilization, query slowdown, and degraded system stability. Go to the monitoring page to diagnose the issue and then perform optimization.
+	// Two SQL patterns that have abnormal totalTime metric values are detected. This may cause high CPU usage or slow queries, which affects system stability. Go to the monitoring page and use one-click diagnostics to view details and optimize the queries.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The name of the detection item.
 	//
@@ -112,15 +112,15 @@ type DescribeAbnormalPatternDetectionResponseBodyDetectionItems struct {
 	//
 	// Cost，PeakMemory
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The detection result.
+	// The detection results.
 	Results []*DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults `json:"Results,omitempty" xml:"Results,omitempty" type:"Repeated"`
-	// The severity level of the detection result. Valid values:
+	// The status of the detection result. Valid values:
 	//
-	// 	- NORMAL
+	// - NORMAL
 	//
-	// 	- WARNING
+	// - WARNING
 	//
-	// 	- CRITICAL
+	// - CRITICAL
 	//
 	// example:
 	//
@@ -190,37 +190,37 @@ func (s *DescribeAbnormalPatternDetectionResponseBodyDetectionItems) Validate() 
 }
 
 type DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults struct {
-	// The IP address of the SQL client that submits the SQL pattern.
+	// The IP address of the SQL client that submitted the pattern.
 	//
 	// example:
 	//
 	// 11.81.238.102
 	AccessIp *string `json:"AccessIp,omitempty" xml:"AccessIp,omitempty"`
-	// The details about the detection report of the SQL pattern.
+	// The details of the detection report for the current pattern.
 	//
 	// example:
 	//
 	// {}
 	Detail *string `json:"Detail,omitempty" xml:"Detail,omitempty"`
-	// The number of failed SQL patterns within the time range.
+	// The number of failures of the pattern within the queried time range.
 	//
 	// example:
 	//
 	// 63
 	FailedCount *int64 `json:"FailedCount,omitempty" xml:"FailedCount,omitempty"`
-	// The SQL pattern ID.
+	// The ID of the SQL pattern.
 	//
 	// example:
 	//
 	// 5495577090378760322
 	PatternId *string `json:"PatternId,omitempty" xml:"PatternId,omitempty"`
-	// The number of executed SQL patterns within the time range.
+	// The number of executions of the pattern within the queried time range.
 	//
 	// example:
 	//
 	// 72
 	QueryCount *int64 `json:"QueryCount,omitempty" xml:"QueryCount,omitempty"`
-	// The metrics related to the SQL pattern.
+	// The metrics related to the pattern.
 	//
 	// example:
 	//
@@ -228,21 +228,21 @@ type DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults struct {
 	//
 	// Maximum peak memory: 20.73 MB
 	//
-	// Maximum read table data: 10.12 MB
+	// Maximum table read data volume: 10.12 MB
 	RelatedMetrics *string `json:"RelatedMetrics,omitempty" xml:"RelatedMetrics,omitempty"`
-	// The SQL statement that represents the SQL pattern.
+	// The specific statement of the SQL pattern.
 	//
 	// example:
 	//
 	// SELECT *nFROM HIVE.`ADB_EXTERNAL_TPCH_10GB`.`External_customer`nLIMIT ?
 	SQLPattern *string `json:"SQLPattern,omitempty" xml:"SQLPattern,omitempty"`
-	// The names of tables.
+	// The table name.
 	//
 	// example:
 	//
 	// ad_marketing_engine.prod_dws_oe_promotion_daily_trend_report
 	Tables *string `json:"Tables,omitempty" xml:"Tables,omitempty"`
-	// The name of the database account that is used to submit the query.
+	// The username of the user who submitted the query pattern.
 	//
 	// example:
 	//

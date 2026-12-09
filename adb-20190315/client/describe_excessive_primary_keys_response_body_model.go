@@ -203,13 +203,13 @@ type DescribeExcessivePrimaryKeysResponseBodyDetectionItems struct {
 	//
 	// example:
 	//
-	// OK
+	// Excessive primary keys detected in tables.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The name of the detection item.
 	//
 	// example:
 	//
-	// evm_identity
+	// Excessive primary key fields
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The severity level of the detection result.
 	//

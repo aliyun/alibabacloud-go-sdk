@@ -16,13 +16,13 @@ type iDescribeEIURangeResponseBody interface {
 }
 
 type DescribeEIURangeResponseBody struct {
-	// The queried information about the number of EIUs.
+	// The list of elastic I/O resource quantities.
 	EIUInfo *DescribeEIURangeResponseBodyEIUInfo `json:"EIUInfo,omitempty" xml:"EIUInfo,omitempty" type:"Struct"`
 	// The request ID.
 	//
 	// example:
 	//
-	// D65A809F-34CE-4550-9BC1-0ED21ETG380
+	// D65A809F-34CE-4550-9BC1-0ED21ET****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 
@@ -62,35 +62,41 @@ func (s *DescribeEIURangeResponseBody) Validate() error {
 }
 
 type DescribeEIURangeResponseBodyEIUInfo struct {
+	// Reserved parameter. Not applicable.
+	//
+	// example:
+	//
+	// none
 	DefaultReservedNodeSize *string `json:"DefaultReservedNodeSize,omitempty" xml:"DefaultReservedNodeSize,omitempty"`
-	// The suggested value for the number of EIUs.
+	// The recommended elastic I/O resource count.
 	//
 	// example:
 	//
 	// 2
 	DefaultValue *string `json:"DefaultValue,omitempty" xml:"DefaultValue,omitempty"`
-	// The queried range for the number of EIUs.
+	// The list of valid ranges for the elastic I/O resource count.
 	EIURange []*int64 `json:"EIURange,omitempty" xml:"EIURange,omitempty" type:"Repeated"`
-	// A reserved parameter.
+	// Reserved parameter. Not applicable.
 	//
 	// example:
 	//
 	// none
 	MaxValue *string `json:"MaxValue,omitempty" xml:"MaxValue,omitempty"`
-	// A reserved parameter.
+	// Reserved parameter. Not applicable.
 	//
 	// example:
 	//
 	// none
-	MinValue              *string   `json:"MinValue,omitempty" xml:"MinValue,omitempty"`
+	MinValue *string `json:"MinValue,omitempty" xml:"MinValue,omitempty"`
+	// Reserved parameter. Not applicable.
 	ReservedNodeSizeRange []*string `json:"ReservedNodeSizeRange,omitempty" xml:"ReservedNodeSizeRange,omitempty" type:"Repeated"`
-	// A reserved parameter.
+	// Reserved parameter. Not applicable.
 	//
 	// example:
 	//
 	// none
 	Step *string `json:"Step,omitempty" xml:"Step,omitempty"`
-	// A reserved parameter.
+	// Reserved parameter. Not applicable.
 	StorageResourceRange []*string `json:"StorageResourceRange,omitempty" xml:"StorageResourceRange,omitempty" type:"Repeated"`
 }
 

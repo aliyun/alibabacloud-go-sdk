@@ -26,7 +26,7 @@ type DescribeControllerDetectionResponseBody struct {
 	//
 	// amv-xxx
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The queried detection items and detection results.
+	// The list of detection items and their detection results.
 	DetectionItems []*DescribeControllerDetectionResponseBodyDetectionItems `json:"DetectionItems,omitempty" xml:"DetectionItems,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -34,7 +34,7 @@ type DescribeControllerDetectionResponseBody struct {
 	//
 	// D9856CFD-10DC-50AF-AE29-07C30FC57B86
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The number of detection result records, which is determined by the actual results of the detection items.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ func (s *DescribeControllerDetectionResponseBody) Validate() error {
 }
 
 type DescribeControllerDetectionResponseBodyDetectionItems struct {
-	// The information about the detection result.
+	// The detection result message.
 	//
 	// example:
 	//
@@ -110,15 +110,15 @@ type DescribeControllerDetectionResponseBodyDetectionItems struct {
 	//
 	// example:
 	//
-	// CPU increase detection
+	// CPU spike detection
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The severity level of the detection result. Valid values:
+	// The status of the detection result. Valid values:
 	//
-	// 	- NORMAL
+	// - NORMAL
 	//
-	// 	- WARNING
+	// - WARNING
 	//
-	// 	- CRITICAL
+	// - CRITICAL
 	//
 	// example:
 	//

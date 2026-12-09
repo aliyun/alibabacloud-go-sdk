@@ -24,7 +24,7 @@ type DescribeDBResourceGroupResponseBody struct {
 	//
 	// am-bp1ub9grke1****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The queried resource group.
+	// The list of resource group information.
 	GroupsInfo []*DescribeDBResourceGroupResponseBodyGroupsInfo `json:"GroupsInfo,omitempty" xml:"GroupsInfo,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -83,17 +83,17 @@ func (s *DescribeDBResourceGroupResponseBody) Validate() error {
 }
 
 type DescribeDBResourceGroupResponseBodyGroupsInfo struct {
-	// The working mode of the resource group. Valid values:
+	// The resource group mode. Valid values:
 	//
-	// 	- **Disable*	- (default)
+	// - **Disable*	- (default): standard mode
 	//
-	// 	- **AutoScale**
+	// - **AutoScale**: auto scaling mode
 	//
 	// example:
 	//
 	// AutoScale
 	ClusterMode *string `json:"ClusterMode,omitempty" xml:"ClusterMode,omitempty"`
-	// The resource specifications of a single compute cluster. Unit: ACU.
+	// The resource specifications of a single cluster, in ACUs.
 	//
 	// example:
 	//
@@ -101,39 +101,39 @@ type DescribeDBResourceGroupResponseBodyGroupsInfo struct {
 	ClusterSizeResource *string `json:"ClusterSizeResource,omitempty" xml:"ClusterSizeResource,omitempty"`
 	// The endpoint of the resource group.
 	//
-	// >  This parameter is returned only when the value of Engine is SparkWarehouse.
+	// > This parameter is returned only when Engine is set to SparkWarehouse.
 	//
 	// example:
 	//
 	// amv-bp1nw64y******.ads.aliyuncs.com
 	ConnectionString *string `json:"ConnectionString,omitempty" xml:"ConnectionString,omitempty"`
-	// The time when the resource group was created.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2022-10-09 16:57:35.241
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The minimum amount of elastic computing resources. Unit: ACU.
+	// The minimum elastic computing resources, in ACUs.
 	//
 	// example:
 	//
 	// 16ACU
 	ElasticMinComputeResource *string `json:"ElasticMinComputeResource,omitempty" xml:"ElasticMinComputeResource,omitempty"`
-	// The engine of the resource group. Valid values:
+	// The resource group engine. Valid values:
 	//
-	// 	- **AnalyticDB*	- (default)
+	// - **AnalyticDB*	- (default): AnalyticDB for MySQL engine
 	//
-	// 	- **SparkWarehouse**
+	// - **SparkWarehouse**: SparkWarehouse engine
 	//
 	// example:
 	//
 	// AnalyticDB
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The Spark application configuration parameters that can be applied to all Spark jobs executed in the resource group. If you want to configure parameters for a specific Spark job, you can specify values for the parameters in the code editor when you submit the job.
+	// The configuration parameters for Spark applications, which apply to all Spark jobs executed in this resource group. To configure parameters for a specific Spark job, you can set them in the code when submitting the job.
 	//
 	// example:
 	//
-	// {\\"spark.adb.version\\":\\"3.5\\"}
+	// {"spark.adb.version":"3.5"}
 	EngineParams map[string]interface{} `json:"EngineParams,omitempty" xml:"EngineParams,omitempty"`
 	// The name of the resource group.
 	//
@@ -141,59 +141,59 @@ type DescribeDBResourceGroupResponseBodyGroupsInfo struct {
 	//
 	// USER_DEFAULT
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The query execution mode. Valid values:
+	// The query type. Valid values:
 	//
-	// 	- **interactive*	- (default)
+	// - **interactive*	- (default): interactive query mode
 	//
-	// 	- **batch**
+	// - **batch**: batch query mode
 	//
-	// 	- **job**
+	// - **Job**: offline query mode
 	//
 	// example:
 	//
 	// interactive
 	GroupType *string `json:"GroupType,omitempty" xml:"GroupType,omitempty"`
-	// The database accounts that are associated with the resource group.
+	// The list of database accounts bound to the resource group.
 	GroupUserList []*string `json:"GroupUserList,omitempty" xml:"GroupUserList,omitempty" type:"Repeated"`
-	// The database accounts that are associated with the resource group. Multiple database accounts are separated by commas (,).
+	// The list of database accounts bound to the resource group. Multiple accounts are separated by commas (,).
 	//
 	// example:
 	//
 	// testb,testc
 	GroupUsers *string `json:"GroupUsers,omitempty" xml:"GroupUsers,omitempty"`
-	// The maximum number of compute clusters that are allowed in the resource group. Maximum value: 10.
+	// The maximum number of clusters that can run in the resource group. The maximum value is 10.
 	//
 	// example:
 	//
 	// 4
 	MaxClusterCount *int32 `json:"MaxClusterCount,omitempty" xml:"MaxClusterCount,omitempty"`
-	// The maximum amount of reserved computing resources, which refers to the amount of resources that are not allocated in the cluster. Unit: ACU.
+	// The maximum reserved computing resources, in ACUs.
 	//
-	// 	- If the value of GroupType is **interactive**, the amount of reserved computing resources that are not allocated in the cluster is returned in increments of 16ACU.
+	// - When GroupType is set to **Interactive**, the maximum reserved computing resources is the currently unallocated resources of the cluster, and the step size is 16 ACUs.
 	//
-	// 	- If the value of GroupType is **job**, the amount of reserved computing resources that are not allocated in the cluster is returned in increments of 8ACU.
+	// - When GroupType is set to **Job**, the maximum reserved computing resources is the currently unallocated resources of the cluster, and the step size is 8 ACUs.
 	//
 	// example:
 	//
 	// 32ACU
 	MaxComputeResource *string `json:"MaxComputeResource,omitempty" xml:"MaxComputeResource,omitempty"`
-	// The minimum number of compute clusters that are required in the resource group. Minimum value: 1.
+	// The minimum number of clusters that must run in the resource group. The minimum value is 1.
 	//
 	// example:
 	//
 	// 1
 	MinClusterCount *int32 `json:"MinClusterCount,omitempty" xml:"MinClusterCount,omitempty"`
-	// The minimum amount of reserved computing resources. Unit: AnalyticDB compute unit (ACU).
+	// The minimum reserved computing resources, in ACUs.
 	//
-	// 	- If the value of GroupType is **interactive**, 16ACU is returned.
+	// - When GroupType is set to **Interactive**, the minimum reserved computing resources is 16 ACUs.
 	//
-	// 	- If the value of GroupType is **job**, 0ACU is returned.
+	// - When GroupType is set to **Job**, the minimum reserved computing resources is 0 ACUs.
 	//
 	// example:
 	//
 	// 0ACU
 	MinComputeResource *string `json:"MinComputeResource,omitempty" xml:"MinComputeResource,omitempty"`
-	// The number of nodes. Each node provides 16 cores and 64 GB memory.
+	// The number of nodes. Each node provides 16 cores and 64 GB of resources.
 	//
 	// example:
 	//
@@ -201,13 +201,13 @@ type DescribeDBResourceGroupResponseBodyGroupsInfo struct {
 	NodeNum *int32 `json:"NodeNum,omitempty" xml:"NodeNum,omitempty"`
 	// The port number of the resource group.
 	//
-	// >  This parameter is returned only when the value of Engine is SparkWarehouse.
+	// > This parameter is returned only when Engine is set to SparkWarehouse.
 	//
 	// example:
 	//
 	// 3306
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The number of compute clusters running in the resource group.
+	// The number of running clusters in the resource group.
 	//
 	// example:
 	//
@@ -215,21 +215,21 @@ type DescribeDBResourceGroupResponseBodyGroupsInfo struct {
 	RunningClusterCount *int32 `json:"RunningClusterCount,omitempty" xml:"RunningClusterCount,omitempty"`
 	// The status of the resource group. Valid values:
 	//
-	// 	- **Pending**
+	// - **Pending**: creating
 	//
-	// 	- **Running**
+	// - **Running**: running
 	//
-	// 	- **Scaling**
+	// - **Scaling**: scaling
 	//
-	// 	- **Deleting**
+	// - **Deleting**: deleting
 	//
-	// 	- **Deleted**
+	// - **Deleted**: deleted
 	//
 	// example:
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The time when the resource group was updated.
+	// The update time.
 	//
 	// example:
 	//

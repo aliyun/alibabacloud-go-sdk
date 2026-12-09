@@ -22,7 +22,7 @@ type iDeleteDBClusterRequest interface {
 }
 
 type DeleteDBClusterRequest struct {
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+	// The ID of the Data Warehouse Edition cluster.
 	//
 	// This parameter is required.
 	//

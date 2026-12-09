@@ -25,7 +25,7 @@ type DescribeAllDataSourceResponseBody struct {
 	//
 	// example:
 	//
-	// 1AD222E9-E606-4A42-BF6D-8A4442913CEF
+	// 421794A3-72A5-5D27-9E8B-A75A4C503E17
 	RequestId *string                                   `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	Schemas   *DescribeAllDataSourceResponseBodySchemas `json:"Schemas,omitempty" xml:"Schemas,omitempty" type:"Struct"`
 	Tables    *DescribeAllDataSourceResponseBodyTables  `json:"Tables,omitempty" xml:"Tables,omitempty" type:"Struct"`

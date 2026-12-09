@@ -34,25 +34,25 @@ type iModifyActiveOperationMaintainConfRequest interface {
 }
 
 type ModifyActiveOperationMaintainConfRequest struct {
-	// The days on which you want to execute O\\&M events. Valid values: 1 to 7.
+	// The day of the week. Valid values: 1 to 7.
 	//
 	// example:
 	//
 	// 1,2,3,4,5,6,7
 	CycleTime *string `json:"CycleTime,omitempty" xml:"CycleTime,omitempty"`
-	// The unit of the O\\&M cycle. Set the value to Week.
+	// The cycle type. Valid values: Week.
 	//
 	// example:
 	//
 	// Week
 	CycleType *string `json:"CycleType,omitempty" xml:"CycleType,omitempty"`
-	// The end time of the maintenance window.
+	// The end time. Format: HH:mm:ssZ.
 	//
 	// example:
 	//
 	// 02:00:00Z
 	MaintainEndTime *string `json:"MaintainEndTime,omitempty" xml:"MaintainEndTime,omitempty"`
-	// The start time of the maintenance window.
+	// The start time. Format: HH:mm:ssZ.
 	//
 	// example:
 	//
@@ -69,11 +69,11 @@ type ModifyActiveOperationMaintainConfRequest struct {
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	SecurityToken        *string `json:"SecurityToken,omitempty" xml:"SecurityToken,omitempty"`
-	// Specifies whether to enable O\\&M events.
+	// Specifies whether the feature is enabled. Valid values:
 	//
-	// 	- 1: yes.
+	// - 1: Enabled.
 	//
-	// 	- 0: no.
+	// - 0: Disabled.
 	//
 	// example:
 	//

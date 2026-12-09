@@ -40,7 +40,7 @@ type iDescribeLoadTasksRecordsRequest interface {
 type DescribeLoadTasksRecordsRequest struct {
 	// The cluster ID.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters in a region, including cluster IDs.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL Data Warehouse Edition clusters in a specified region, including the cluster IDs.
 	//
 	// This parameter is required.
 	//
@@ -48,13 +48,13 @@ type DescribeLoadTasksRecordsRequest struct {
 	//
 	// am-bp2590j****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The name of the database that is involved in the import or export task.
+	// The name of the database involved in the import and export task.
 	//
 	// example:
 	//
 	// adb_demo
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
-	// The end of the time range to query. The end time must be later than the start time. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ	- format. The time must be in UTC.
+	// The end time of the query, which must be later than the start time. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
 	//
 	// This parameter is required.
 	//
@@ -62,13 +62,11 @@ type DescribeLoadTasksRecordsRequest struct {
 	//
 	// 2021-05-18T06:30:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The order in which to sort the tasks by field. Specify the field and the sort order in the JSON format. Example: `[{"Field":"CreateTime", "Type":"desc"}]`.
+	// Sorts tasks in ascending or descending order based on a specified field. The parameter value must be a JSON string. Example: `[{"Field":"CreateTime", "Type":"desc"}]`.
 	//
-	// >
+	// > 	- `Field` specifies the name of the field to sort by. Supported fields: `State`, `CreateTime`, `DBName`, `ProcessID`, `UpdateTime`, `JobName`, and `ProcessRows`.
 	//
-	// 	- `Field` specifies the field that is used to sort the tasks. Valid values of Field: `State`, `CreateTime`, `DBName`, `ProcessID`, `UpdateTime`, `JobName`, and `ProcessRows`.
-	//
-	// 	- `Type` specifies the sort order. Valid values of Type: `Desc` and `Asc`. The values are case-insensitive.
+	// > 	- `Type` specifies the sort order. Valid values: `Desc` (descending order) and `Asc` (ascending order). The value is case-insensitive.
 	//
 	// example:
 	//
@@ -76,7 +74,7 @@ type DescribeLoadTasksRecordsRequest struct {
 	Order        *string `json:"Order,omitempty" xml:"Order,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Pages start from page 1. Default value: 1.
+	// The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: 1.
 	//
 	// example:
 	//
@@ -84,11 +82,11 @@ type DescribeLoadTasksRecordsRequest struct {
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- **30*	- (default)
+	// 	- **30*	- (default).
 	//
-	// 	- **50**
+	// 	- **50**.
 	//
-	// 	- **100**
+	// 	- **100**.
 	//
 	// example:
 	//
@@ -96,7 +94,7 @@ type DescribeLoadTasksRecordsRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The region ID.
 	//
-	// >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region IDs supported by AnalyticDB for MySQL Data Warehouse Edition.
 	//
 	// example:
 	//
@@ -104,9 +102,9 @@ type DescribeLoadTasksRecordsRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The beginning of the time range to query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ	- format. The time must be in UTC.
+	// The start time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
 	//
-	// > We recommend that you set the query start time to any point in time within 30 days.
+	// > Set the start time to a point in time within the last 30 days.
 	//
 	// This parameter is required.
 	//
@@ -114,15 +112,15 @@ type DescribeLoadTasksRecordsRequest struct {
 	//
 	// 2021-05-18T06:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The state of the asynchronous import or export task to be queried. Valid values:
+	// The status of the asynchronous import or export task to query. Valid values:
 	//
-	// 	- **INIT**: The task is being initialized.
+	// 	- **INIT**: The task is initialized.
 	//
 	// 	- **RUNNING**: The task is running.
 	//
-	// 	- **FINISH**: The task is successful.
+	// 	- **FINISH**: The task succeeded.
 	//
-	// 	- **FAILED**: The task fails.
+	// 	- **FAILED**: The task failed.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iDescribeAvailableResourceResponseBody interface {
 }
 
 type DescribeAvailableResourceResponseBody struct {
-	// The supported zones.
+	// The list of supported zones.
 	AvailableZoneList []*DescribeAvailableResourceResponseBodyAvailableZoneList `json:"AvailableZoneList,omitempty" xml:"AvailableZoneList,omitempty" type:"Repeated"`
 	// The region ID.
 	//
@@ -83,11 +83,11 @@ func (s *DescribeAvailableResourceResponseBody) Validate() error {
 }
 
 type DescribeAvailableResourceResponseBodyAvailableZoneList struct {
-	// A reserved parameter.
+	// Not applicable.
 	SupportedComputeResource []*string `json:"SupportedComputeResource,omitempty" xml:"SupportedComputeResource,omitempty" type:"Repeated"`
-	// The supported modes.
+	// The list of supported modes.
 	SupportedMode []*DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode `json:"SupportedMode,omitempty" xml:"SupportedMode,omitempty" type:"Repeated"`
-	// A reserved parameter.
+	// Not applicable.
 	SupportedStorageResource []*string `json:"SupportedStorageResource,omitempty" xml:"SupportedStorageResource,omitempty" type:"Repeated"`
 	// The zone ID.
 	//
@@ -95,11 +95,11 @@ type DescribeAvailableResourceResponseBodyAvailableZoneList struct {
 	//
 	// cn-hangzhou-h
 	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
-	// The name of the zone.
+	// The zone name.
 	//
 	// example:
 	//
-	// cn-hangzhou-k
+	// Hangzhou Zone A
 	ZoneName *string `json:"ZoneName,omitempty" xml:"ZoneName,omitempty"`
 }
 
@@ -172,15 +172,15 @@ func (s *DescribeAvailableResourceResponseBodyAvailableZoneList) Validate() erro
 type DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode struct {
 	// The supported mode. Valid values:
 	//
-	// 	- **flexible**: elastic mode.
+	// - **flexible**: elastic mode
 	//
-	// 	- **reserver**: reserved mode.
+	// - **reserver**: reserved mode
 	//
 	// example:
 	//
 	// flexible
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The supported editions.
+	// The list of supported editions.
 	SupportedSerialList []*DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialList `json:"SupportedSerialList,omitempty" xml:"SupportedSerialList,omitempty" type:"Repeated"`
 }
 
@@ -226,19 +226,19 @@ func (s *DescribeAvailableResourceResponseBodyAvailableZoneListSupportedMode) Va
 type DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialList struct {
 	// The supported edition. Valid values:
 	//
-	// 	- **basic**: Basic Edition.
+	// - **basic**: basic edition
 	//
-	// 	- **cluster**: Cluster Edition.
+	// - **cluster**: cluster edition
 	//
-	// 	- **mixed_storage**: elastic mode for Cluster Edition.
+	// - **mixed_storage**: cluster edition (new version)
 	//
 	// example:
 	//
 	// mixed_storage
 	Serial *string `json:"Serial,omitempty" xml:"Serial,omitempty"`
-	// The supported resources in elastic mode.
+	// The list of resources supported in elastic mode.
 	SupportedFlexibleResource []*DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedFlexibleResource `json:"SupportedFlexibleResource,omitempty" xml:"SupportedFlexibleResource,omitempty" type:"Repeated"`
-	// The supported resources in reserved mode.
+	// The list of resources supported in reserved mode.
 	SupportedInstanceClassList []*DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassList `json:"SupportedInstanceClassList,omitempty" xml:"SupportedInstanceClassList,omitempty" type:"Repeated"`
 }
 
@@ -300,17 +300,17 @@ func (s *DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupp
 }
 
 type DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedFlexibleResource struct {
-	// The disk storage type. Valid values:
+	// The disk type. Valid values:
 	//
-	// 	- **hdd**
+	// - **hdd**: hard disk drive
 	//
-	// 	- **ssd**
+	// - **ssd**: solid state disk
 	//
 	// example:
 	//
 	// hdd
 	StorageType *string `json:"StorageType,omitempty" xml:"StorageType,omitempty"`
-	// The supported computing resources.
+	// The supported compute resources.
 	SupportedComputeResource []*string `json:"SupportedComputeResource,omitempty" xml:"SupportedComputeResource,omitempty" type:"Repeated"`
 	// The supported elastic I/O resources.
 	SupportedElasticIOResource *DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedFlexibleResourceSupportedElasticIOResource `json:"SupportedElasticIOResource,omitempty" xml:"SupportedElasticIOResource,omitempty" type:"Struct"`
@@ -372,13 +372,13 @@ func (s *DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupp
 }
 
 type DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedFlexibleResourceSupportedElasticIOResource struct {
-	// The maximum amount of elastic I/O resources.
+	// The maximum value.
 	//
 	// example:
 	//
 	// 200
 	MaxCount *string `json:"MaxCount,omitempty" xml:"MaxCount,omitempty"`
-	// The minimum amount of elastic I/O resources.
+	// The minimum value.
 	//
 	// example:
 	//
@@ -438,9 +438,9 @@ type DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupporte
 	//
 	// C32
 	InstanceClass *string `json:"InstanceClass,omitempty" xml:"InstanceClass,omitempty"`
-	// A reserved parameter.
+	// Not applicable.
 	SupportedExecutorList []*DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedExecutorList `json:"SupportedExecutorList,omitempty" xml:"SupportedExecutorList,omitempty" type:"Repeated"`
-	// The supported compute nodes.
+	// The supported number of compute nodes.
 	SupportedNodeCountList []*DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedNodeCountList `json:"SupportedNodeCountList,omitempty" xml:"SupportedNodeCountList,omitempty" type:"Repeated"`
 	// The description of the instance type.
 	//
@@ -517,7 +517,7 @@ func (s *DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupp
 }
 
 type DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedExecutorList struct {
-	// The information about the supported compute nodes.
+	// The details of the node count.
 	NodeCount *DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedExecutorListNodeCount `json:"NodeCount,omitempty" xml:"NodeCount,omitempty" type:"Struct"`
 }
 
@@ -548,23 +548,23 @@ func (s *DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupp
 }
 
 type DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedExecutorListNodeCount struct {
-	// A reserved parameter.
+	// Not applicable.
 	//
 	// example:
 	//
-	// N/A
+	// None
 	MaxCount *string `json:"MaxCount,omitempty" xml:"MaxCount,omitempty"`
-	// A reserved parameter.
+	// Not applicable.
 	//
 	// example:
 	//
-	// N/A
+	// None
 	MinCount *string `json:"MinCount,omitempty" xml:"MinCount,omitempty"`
-	// A reserved parameter.
+	// Not applicable.
 	//
 	// example:
 	//
-	// N/A
+	// None
 	Step *string `json:"Step,omitempty" xml:"Step,omitempty"`
 }
 
@@ -608,9 +608,9 @@ func (s *DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupp
 }
 
 type DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedNodeCountList struct {
-	// The number of the supported compute nodes.
+	// The supported number of nodes.
 	NodeCount *DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedNodeCountListNodeCount `json:"NodeCount,omitempty" xml:"NodeCount,omitempty" type:"Struct"`
-	// The support storage capacity. Unit: GB.
+	// The supported storage size. Unit: GB.
 	StorageSize []*string `json:"StorageSize,omitempty" xml:"StorageSize,omitempty" type:"Repeated"`
 }
 
@@ -650,13 +650,13 @@ func (s *DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupp
 }
 
 type DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedNodeCountListNodeCount struct {
-	// The maximum number of compute nodes.
+	// The maximum value.
 	//
 	// example:
 	//
 	// 200
 	MaxCount *string `json:"MaxCount,omitempty" xml:"MaxCount,omitempty"`
-	// The minimum number of compute nodes.
+	// The minimum value.
 	//
 	// example:
 	//

@@ -28,13 +28,13 @@ type DescribeDiagnosisRecordsResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries on the current page.
 	//
 	// example:
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The queried SQL statements.
+	// The list of SQL statement details.
 	Querys []*DescribeDiagnosisRecordsResponseBodyQuerys `json:"Querys,omitempty" xml:"Querys,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -42,7 +42,7 @@ type DescribeDiagnosisRecordsResponseBody struct {
 	//
 	// 109462AF-B5FA-3D5A-9377-B27E5B******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -123,27 +123,27 @@ type DescribeDiagnosisRecordsResponseBodyQuerys struct {
 	//
 	// 59.82.xx.xx
 	ClientIp *string `json:"ClientIp,omitempty" xml:"ClientIp,omitempty"`
-	// The total execution duration. Unit: milliseconds.
+	// The total execution duration of the query. Unit: milliseconds.
 	//
-	// >  This value is the cumulative value of the `QueuedTime`, `TotalPlanningTime`, and `ExecutionTime` parameters.
+	// > This duration metric is the sum of the `QueuedTime`, `TotalPlanningTime`, and `ExecutionTime` metrics.
 	//
 	// example:
 	//
 	// 10
 	Cost *int64 `json:"Cost,omitempty" xml:"Cost,omitempty"`
-	// The name of the database on which the SQL statement is executed.
+	// The name of the database in which the SQL statement was executed.
 	//
 	// example:
 	//
 	// adb_demo
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
-	// The number of rows written to the table by an extract, transform, and load (ETL) task.
+	// The number of rows written to the table by the ETL task.
 	//
 	// example:
 	//
 	// 0
 	EtlWriteRows *int64 `json:"EtlWriteRows,omitempty" xml:"EtlWriteRows,omitempty"`
-	// The execution duration. Unit: milliseconds.
+	// The execution duration of the query. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -155,21 +155,21 @@ type DescribeDiagnosisRecordsResponseBodyQuerys struct {
 	//
 	// 9
 	OutputDataSize *int64 `json:"OutputDataSize,omitempty" xml:"OutputDataSize,omitempty"`
-	// The number of rows returned.
+	// The number of returned rows.
 	//
 	// example:
 	//
 	// 1
 	OutputRows *int64 `json:"OutputRows,omitempty" xml:"OutputRows,omitempty"`
-	// The SQL pattern ID.
+	// The ID of the SQL pattern.
 	//
-	// >  You can call the [DescribePatternPerformance](https://help.aliyun.com/document_detail/612503.html) operation to query the performance metrics of an SQL pattern within a time range.
+	// > You can call the [DescribePatternPerformance](https://help.aliyun.com/document_detail/612503.html) operation to query the detailed metrics of the SQL pattern executed within a specified time period.
 	//
 	// example:
 	//
 	// -5575924945138******
 	PatternId *string `json:"PatternId,omitempty" xml:"PatternId,omitempty"`
-	// The peak memory. Unit: bytes.
+	// The peak memory usage. Unit: bytes.
 	//
 	// example:
 	//
@@ -181,59 +181,59 @@ type DescribeDiagnosisRecordsResponseBodyQuerys struct {
 	//
 	// 2021093000414401000000023503151******
 	ProcessId *string `json:"ProcessId,omitempty" xml:"ProcessId,omitempty"`
-	// The query properties.
+	// The property key-value descriptions.
 	QueryProperties []*DescribeDiagnosisRecordsResponseBodyQuerysQueryProperties `json:"QueryProperties,omitempty" xml:"QueryProperties,omitempty" type:"Repeated"`
-	// The amount of time that is consumed for queuing. Unit: milliseconds.
+	// The queue time. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 0
 	QueueTime *int64 `json:"QueueTime,omitempty" xml:"QueueTime,omitempty"`
-	// The IP address and port number of the AnalyticDB for MySQL frontend node on which the SQL statement is executed.
+	// The IP address and port of the AnalyticDB for MySQL frontend node that executed the SQL statement.
 	//
 	// example:
 	//
 	// 10.0.xx.xx:3004
 	RcHost *string `json:"RcHost,omitempty" xml:"RcHost,omitempty"`
-	// The execution duration rank of operators that are used in the SQL statement.
+	// The execution duration ranking of internal operators in the SQL statement.
 	//
-	// > This field is returned only for SQL statements that have the `Status` parameter set to `running`.
+	// > This field is returned only for SQL statements that are running, which means the `Status` field is set to `running`.
 	//
 	// example:
 	//
 	// 1
 	ResourceCostRank *int32 `json:"ResourceCostRank,omitempty" xml:"ResourceCostRank,omitempty"`
-	// The resource group to which the SQL statement belongs.
+	// The resource pool to which the SQL statement belongs.
 	//
 	// example:
 	//
 	// user_default
 	ResourceGroup *string `json:"ResourceGroup,omitempty" xml:"ResourceGroup,omitempty"`
-	// The SQL statement.
+	// The details of the SQL statement.
 	//
-	// > For performance considerations, an SQL statement cannot exceed 5,120 characters in length. Otherwise, the SQL statement is truncated. You can call the [DownloadDiagnosisRecords](https://help.aliyun.com/document_detail/308212.html) operation to download the diagnostic information about SQL statements that meet a condition in an AnalyticDB for MySQL cluster, including the complete SQL statements.
+	// > For performance considerations, a maximum of 5,120 characters can be displayed for an SQL statement. SQL statements that exceed this limit are truncated. You can call the [DownloadDiagnosisRecords](https://help.aliyun.com/document_detail/308212.html) operation to download the summary information of SQL statements that meet the specified conditions, including the complete SQL statements.
 	//
 	// example:
 	//
-	// SELECT count(*)\\nFROM nation
+	// SELECT count(*)\nFROM nation
 	SQL *string `json:"SQL,omitempty" xml:"SQL,omitempty"`
-	// Indicates whether the SQL statement is truncated. Valid values:
+	// Specifies whether the length of the query result exceeds the threshold and is truncated. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The length of the query result exceeds the threshold.
 	//
-	// 	- **false**
+	// - **false**: The length of the query result does not exceed the threshold.
 	//
 	// example:
 	//
 	// false
 	SQLTruncated *bool `json:"SQLTruncated,omitempty" xml:"SQLTruncated,omitempty"`
-	// The maximum length of the SQL statement. 5120 is returned. Unit: character. SQL statements that exceed this limit are truncated.
+	// The truncation threshold for the SQL statement. The value is fixed at 5,120 characters. SQL statements that exceed this length are truncated.
 	//
 	// example:
 	//
 	// 5120
 	SQLTruncatedThreshold *int64 `json:"SQLTruncatedThreshold,omitempty" xml:"SQLTruncatedThreshold,omitempty"`
-	// The number of entries scanned.
+	// The number of scanned rows.
 	//
 	// example:
 	//
@@ -245,37 +245,37 @@ type DescribeDiagnosisRecordsResponseBodyQuerys struct {
 	//
 	// 9
 	ScanSize *int64 `json:"ScanSize,omitempty" xml:"ScanSize,omitempty"`
-	// The beginning of the time range in which the SQL statement is executed. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The execution start time of the SQL statement. The time is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1632933704000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The state of the SQL statement. Valid values:
+	// The status of the SQL statement. Valid values:
 	//
-	// 	- **running**
+	// - **running**: The SQL statement is running.
 	//
-	// 	- **finished**
+	// - **finished**: The SQL statement is finished.
 	//
-	// 	- **failed**
+	// - **failed**: The SQL statement failed.
 	//
 	// example:
 	//
 	// finished
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The amount of time that is consumed to generate an execution plan. Unit: milliseconds.
+	// The time taken to generate the execution plan. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 4
 	TotalPlanningTime *int64 `json:"TotalPlanningTime,omitempty" xml:"TotalPlanningTime,omitempty"`
-	// The total number of stages generated.
+	// The total number of stages generated by the query.
 	//
 	// example:
 	//
 	// 2
 	TotalStages *int32 `json:"TotalStages,omitempty" xml:"TotalStages,omitempty"`
-	// The username that is used to execute the SQL statement.
+	// The username that executed the SQL statement.
 	//
 	// example:
 	//

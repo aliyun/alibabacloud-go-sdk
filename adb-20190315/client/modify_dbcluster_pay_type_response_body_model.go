@@ -32,15 +32,15 @@ type ModifyDBClusterPayTypeResponseBody struct {
 	//
 	// 2023532****
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The billing method of the cluster. Valid values:
+	// The billing method. Valid values:
 	//
-	// 	- **Postpaid**: pay-as-you-go
+	// - **Postpaid**: pay-as-you-go.
 	//
-	// 	- **Prepaid**: subscription
+	// - **Prepaid**: subscription.
 	//
 	// example:
 	//
-	// Postpaid
+	// Prepaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
 	// The request ID.
 	//

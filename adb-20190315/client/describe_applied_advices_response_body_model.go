@@ -24,9 +24,9 @@ type iDescribeAppliedAdvicesResponseBody interface {
 }
 
 type DescribeAppliedAdvicesResponseBody struct {
-	// The queried suggestions.
+	// The details.
 	Items []*DescribeAppliedAdvicesResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The page number. Pages start from page 1. Default value: 1.
+	// The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
 	//
 	// example:
 	//
@@ -34,11 +34,11 @@ type DescribeAppliedAdvicesResponseBody struct {
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- **30*	- (default)
+	// - **30*	- (default)
 	//
-	// 	- **50**
+	// - **50**
 	//
-	// 	- **100**
+	// - **100**
 	//
 	// example:
 	//
@@ -50,9 +50,9 @@ type DescribeAppliedAdvicesResponseBody struct {
 	//
 	// 84489769-3065-5A28-A4CB-977CD426F1C3
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The names of the tables in the DatabaseName.TableName format.
+	// The list of concatenated strings of database names and table names.
 	SchemaTableNames []*string `json:"SchemaTableNames,omitempty" xml:"SchemaTableNames,omitempty" type:"Repeated"`
-	// The total number of entries returned. The value is an integer that is greater than or equal to 0. Default value: 0.
+	// The total number of returned results. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.
 	//
 	// example:
 	//
@@ -136,7 +136,7 @@ func (s *DescribeAppliedAdvicesResponseBody) Validate() error {
 }
 
 type DescribeAppliedAdvicesResponseBodyItems struct {
-	// The suggestion ID.
+	// The ID of the suggestion.
 	//
 	// example:
 	//
@@ -146,26 +146,33 @@ type DescribeAppliedAdvicesResponseBodyItems struct {
 	//
 	// example:
 	//
-	// 0.4 GB of storage saved
+	// Save 0.4 GB of storage space.
 	Benefit *string `json:"Benefit,omitempty" xml:"Benefit,omitempty"`
-	// The SQL statement that is used to execute the BUILD job.
+	// The SQL statement used to execute the build task.
 	//
 	// example:
 	//
 	// build table `schema1`.`table1`
-	BuildSQL    *string `json:"BuildSQL,omitempty" xml:"BuildSQL,omitempty"`
+	BuildSQL *string `json:"BuildSQL,omitempty" xml:"BuildSQL,omitempty"`
+	// The index fields.
+	//
+	// example:
+	//
+	// index
 	IndexFields *string `json:"IndexFields,omitempty" xml:"IndexFields,omitempty"`
-	// The state of the suggestion execution job. Valid values:
+	// The status of the task that executes the suggestion.
 	//
-	// 	- **SUCCEED**
+	// Valid values:
 	//
-	// 	- **FAILED**
+	// - **SUCCEED**: The task succeeded.
+	//
+	// - **FAILED**: The task failed.
 	//
 	// example:
 	//
 	// SUCCEED
 	JobStatus *string `json:"JobStatus,omitempty" xml:"JobStatus,omitempty"`
-	// The page number. Pages start from 1. Default value: 1.
+	// The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
 	//
 	// example:
 	//
@@ -173,57 +180,59 @@ type DescribeAppliedAdvicesResponseBodyItems struct {
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- **30*	- (default)
+	// - **30*	- (default)
 	//
-	// 	- **50**
+	// - **50**
 	//
-	// 	- **100**
+	// - **100**
 	//
 	// example:
 	//
 	// 30
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The SQL statement that is used to roll back the suggestion.
+	// The SQL statement used to roll back the suggestion.
 	//
 	// example:
 	//
 	// alter table `schema1`.`table1` add key col1_1_idx(col1)
 	RollbackSQL *string `json:"RollbackSQL,omitempty" xml:"RollbackSQL,omitempty"`
-	// The SQL statement that is used to apply the suggestion.
+	// The SQL statement used to apply the suggestion.
 	//
 	// example:
 	//
 	// alter table `schema1`.`table1` drop key col1_1_idx
 	SQL *string `json:"SQL,omitempty" xml:"SQL,omitempty"`
-	// The name of the database.
+	// The database name.
 	//
 	// example:
 	//
 	// adb_demo
 	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	// The submission state of the suggestion. Valid values:
+	// The delivery status of the suggestion.
 	//
-	// 	- **SUCCEED**
+	// Valid values:
 	//
-	// 	- **FAILED**
+	// - **SUCCEED**: The delivery succeeded.
+	//
+	// - **FAILED**: The delivery failed.
 	//
 	// example:
 	//
 	// SUCCEED
 	SubmitStatus *string `json:"SubmitStatus,omitempty" xml:"SubmitStatus,omitempty"`
-	// The time when the suggestion was submitted. The time follows the ISO 8601 standard in the yyMMddHHmm format. The time is displayed in UTC.
+	// The time when the suggestion was delivered. The format is yyMMddHHmm (UTC).
 	//
 	// example:
 	//
 	// 2208131600
 	SubmitTime *string `json:"SubmitTime,omitempty" xml:"SubmitTime,omitempty"`
-	// The name of the table.
+	// The table name.
 	//
 	// example:
 	//
 	// test
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The total number of entries returned. Minimum value: 0. Default value: 0.
+	// The total number of returned suggestions. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.
 	//
 	// example:
 	//

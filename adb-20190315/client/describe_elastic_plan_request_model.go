@@ -28,9 +28,9 @@ type iDescribeElasticPlanRequest interface {
 }
 
 type DescribeElasticPlanRequest struct {
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+	// The ID of the Data Warehouse Edition cluster.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
 	//
 	// This parameter is required.
 	//
@@ -38,23 +38,23 @@ type DescribeElasticPlanRequest struct {
 	//
 	// am-bp278jg9****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// Specifies whether the scaling plan takes effect. Valid values:
+	// Specifies whether the elastic plan is enabled. Valid values:
 	//
-	// 	- **true*	- (default)
+	// - **true*	- (default): The elastic plan is enabled.
 	//
-	// 	- **false**
+	// - **false**: The elastic plan is disabled.
 	//
 	// example:
 	//
 	// true
 	ElasticPlanEnable *bool `json:"ElasticPlanEnable,omitempty" xml:"ElasticPlanEnable,omitempty"`
-	// The name of the scaling plan.
+	// The name of the elastic plan. Valid values:
 	//
-	// 	- The name must be 2 to 30 characters in length.
+	// - The name must be 2 to 30 characters in length.
 	//
-	// 	- The name can contain letters, digits, and underscores (_).
+	// - The name can contain uppercase letters, lowercase letters, digits, and underscores (_).
 	//
-	// > If you do not specify this parameter, the information about all scaling plans for the specified cluster is returned.
+	// > If you do not specify this parameter, the details of all elastic plans in the specified cluster are returned.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type DescribeElasticPlanRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The name of the resource group.
 	//
-	// > You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/466685.html) operation to query the resource group name.
+	// > - You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/466685.html) operation to query the name of the resource group.
 	//
 	// example:
 	//

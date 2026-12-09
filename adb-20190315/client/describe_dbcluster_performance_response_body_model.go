@@ -24,7 +24,7 @@ type iDescribeDBClusterPerformanceResponseBody interface {
 }
 
 type DescribeDBClusterPerformanceResponseBody struct {
-	// The information about the request denial. This parameter is returned only if Resource Access Management (RAM) permission verification failed.
+	// The details of the access denial. This field is returned only if RAM authentication fails.
 	//
 	// example:
 	//
@@ -46,27 +46,27 @@ type DescribeDBClusterPerformanceResponseBody struct {
 	//
 	// }
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The cluster ID.
+	// The ID of the cluster.
 	//
 	// example:
 	//
-	// am-************
+	// am-8vbf80pjcz*****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The end time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ	- format. The time is displayed in UTC.
+	// The end time of the query. Specify the time in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2021-05-03T15:01:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The queried performance metrics.
+	// The list of cluster performance metrics.
 	Performances []*DescribeDBClusterPerformanceResponseBodyPerformances `json:"Performances,omitempty" xml:"Performances,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 25B56BC7-4978-40B3-9E48-4B7067******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The start time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ	- format. The time is displayed in UTC.
+	// The start time of the query. Specify the time in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format. The time must be in UTC.
 	//
 	// example:
 	//
@@ -156,9 +156,9 @@ type DescribeDBClusterPerformanceResponseBodyPerformances struct {
 	//
 	// AnalyticDB_CPU
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The queried performance metric data.
+	// The list of performance data.
 	Series []*DescribeDBClusterPerformanceResponseBodyPerformancesSeries `json:"Series,omitempty" xml:"Series,omitempty" type:"Repeated"`
-	// The unit of the performance metric.
+	// The data unit.
 	//
 	// example:
 	//
@@ -215,25 +215,25 @@ func (s *DescribeDBClusterPerformanceResponseBodyPerformances) Validate() error 
 }
 
 type DescribeDBClusterPerformanceResponseBodyPerformancesSeries struct {
-	// The name of the performance metric value. For more information about the performance metrics, see [Metric overview](https://help.aliyun.com/document_detail/2863211.html).
+	// The name of the performance metric, which is the value name of the monitoring metric. For more information about the metrics, see [Overview of monitoring items](https://help.aliyun.com/document_detail/2863211.html).
 	//
 	// example:
 	//
 	// worker_avg_cpu_used
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The tags that are added to the cluster.
+	// The tags.
 	//
 	// example:
 	//
 	// instance_name: "amv-8vbf80pjcz*****"
 	Tags *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// The key that is used to obtain the name of the performance metric value.
+	// The English name of the corresponding metric.
 	//
 	// example:
 	//
 	// elastic_executor_avg_cpu_use
 	TranslateKey *string `json:"TranslateKey,omitempty" xml:"TranslateKey,omitempty"`
-	// The values of the queried performance metric.
+	// The details of the performance metric values.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 

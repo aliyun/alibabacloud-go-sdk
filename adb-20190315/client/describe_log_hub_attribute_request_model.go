@@ -30,7 +30,7 @@ type iDescribeLogHubAttributeRequest interface {
 }
 
 type DescribeLogHubAttributeRequest struct {
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
+	// The ID of the Data Warehouse Edition cluster.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type DescribeLogHubAttributeRequest struct {
 	//
 	// am-bp1nz6smy07szs58p
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The name of the log shipping job.
+	// The delivery name.
 	//
 	// This parameter is required.
 	//
@@ -56,7 +56,7 @@ type DescribeLogHubAttributeRequest struct {
 	LogStoreName *string `json:"LogStoreName,omitempty" xml:"LogStoreName,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The name of the Simple Log Service project.
+	// The name of the log project.
 	//
 	// This parameter is required.
 	//

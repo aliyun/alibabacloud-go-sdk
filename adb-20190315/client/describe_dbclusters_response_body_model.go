@@ -29,7 +29,7 @@ type DescribeDBClustersResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of records per page.
 	//
 	// example:
 	//
@@ -41,7 +41,7 @@ type DescribeDBClustersResponseBody struct {
 	//
 	// D65A809F-34CE-4550-9BC1-0ED21ETG380
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of records.
 	//
 	// example:
 	//

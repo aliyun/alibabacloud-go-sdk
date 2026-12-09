@@ -44,25 +44,25 @@ type DescribeBackupsRequest struct {
 	//
 	// 32732****
 	BackupId *string `json:"BackupId,omitempty" xml:"BackupId,omitempty"`
-	// The Resource Access Management (RAM) role of the Alibaba Cloud account to which the backup set belongs.
+	// The name of the RAM role under the Alibaba Cloud account that owns the backup set in cross-account backup scenarios.
 	//
-	// >  This parameter must be specified only when cross-account backup operations are performed.
+	// > Specify this parameter only for cross-account backups.
 	//
 	// example:
 	//
 	// role-for-xxx
 	CrossRole *string `json:"CrossRole,omitempty" xml:"CrossRole,omitempty"`
-	// The Alibaba Cloud account to which the backup set belongs.
+	// The Alibaba Cloud account that owns the backup set in cross-account backup scenarios.
 	//
-	// >  This parameter must be specified only when cross-account backup operations are performed.
+	// > Specify this parameter only for cross-account backups.
 	//
 	// example:
 	//
 	// 195****
 	CrossUid *string `json:"CrossUid,omitempty" xml:"CrossUid,omitempty"`
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
+	// The ID of the Data Warehouse Edition cluster.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of Data Warehouse Edition clusters in a specified region.
 	//
 	// This parameter is required.
 	//
@@ -70,7 +70,7 @@ type DescribeBackupsRequest struct {
 	//
 	// am-bp18934i73vb5****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC. The end time must be later than the start time.
+	// The end time of the query. The end time must be later than the start time. Format: yyyy-MM-ddTHH:mmZ.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type DescribeBackupsRequest struct {
 	EndTime      *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Pages start from page 1. Default value: 1.
+	// The page number. Valid values: positive integers that are greater than 0 and do not exceed the maximum value of the Integer data type. Default value: 1.
 	//
 	// example:
 	//
@@ -86,11 +86,11 @@ type DescribeBackupsRequest struct {
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- **30*	- (default)
+	// - **30*	- (default)
 	//
-	// 	- **50**
+	// - **50**
 	//
-	// 	- **100**
+	// - **100**
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type DescribeBackupsRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The region ID.
 	//
-	// >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
 	//
 	// example:
 	//
@@ -106,7 +106,7 @@ type DescribeBackupsRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+	// The start time of the query. Format: yyyy-MM-ddTHH:mmZ.
 	//
 	// example:
 	//

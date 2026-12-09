@@ -30,17 +30,17 @@ type iModifyActiveOperationTasksRequest interface {
 }
 
 type ModifyActiveOperationTasksRequest struct {
-	// The ID of the O\\&M event.
+	// The ID of the O\&M event.
 	//
 	// example:
 	//
 	// 1482487
 	Ids *string `json:"Ids,omitempty" xml:"Ids,omitempty"`
-	// Specifies whether to immediately execute the O\\&M event. Valid values:
+	// Specifies whether to immediately execute the O\&M event. Valid values:
 	//
-	// 	- 1: immediately executes the O\\&M event.
+	// 	- 1: immediately executes the O\&M event.
 	//
-	// 	- 0: executes the O\\&M event at a specific point in time.
+	// 	- 0: executes the O\&M event at a specific point in time.
 	//
 	// example:
 	//
@@ -57,7 +57,7 @@ type ModifyActiveOperationTasksRequest struct {
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	SecurityToken        *string `json:"SecurityToken,omitempty" xml:"SecurityToken,omitempty"`
-	// The time from which you want to execute the O\\&M event.
+	// The time from which you want to execute the O\&M event.
 	//
 	// example:
 	//

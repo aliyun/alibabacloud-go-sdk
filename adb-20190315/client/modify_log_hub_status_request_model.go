@@ -30,9 +30,9 @@ type iModifyLogHubStatusRequest interface {
 }
 
 type ModifyLogHubStatusRequest struct {
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
+	// The ID of the Data Warehouse Edition cluster.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+	// >You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the ID of the Data Warehouse Edition cluster.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type ModifyLogHubStatusRequest struct {
 	//
 	// am-uf6j8370er80m6wf3
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The name of the log shipping job.
+	// The name of the delivery task.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type ModifyLogHubStatusRequest struct {
 	//
 	// loghub-mnp-report
 	DeliverName *string `json:"DeliverName,omitempty" xml:"DeliverName,omitempty"`
-	// The name of the Logstore.
+	// The name of the Simple Log Service Logstore.
 	//
 	// This parameter is required.
 	//
@@ -68,15 +68,7 @@ type ModifyLogHubStatusRequest struct {
 	ProjectName          *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The status of the log shipping job.
-	//
-	// Valid values:
-	//
-	// 	- Delete
-	//
-	// 	- Pause
-	//
-	// 	- Restart
+	// The SLS status.
 	//
 	// This parameter is required.
 	//

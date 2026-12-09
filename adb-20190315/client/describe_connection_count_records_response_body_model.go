@@ -20,7 +20,7 @@ type iDescribeConnectionCountRecordsResponseBody interface {
 }
 
 type DescribeConnectionCountRecordsResponseBody struct {
-	// The queried client IP addresses.
+	// The client IP address information.
 	AccessIpRecords []*DescribeConnectionCountRecordsResponseBodyAccessIpRecords `json:"AccessIpRecords,omitempty" xml:"AccessIpRecords,omitempty" type:"Repeated"`
 	// The cluster ID.
 	//
@@ -34,7 +34,7 @@ type DescribeConnectionCountRecordsResponseBody struct {
 	//
 	// 562C7F89-FBE6-4A04-AAAA-7EBC25******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The queried database accounts.
+	// The list of user information.
 	UserRecords []*DescribeConnectionCountRecordsResponseBodyUserRecords `json:"UserRecords,omitempty" xml:"UserRecords,omitempty" type:"Repeated"`
 }
 
@@ -105,7 +105,7 @@ func (s *DescribeConnectionCountRecordsResponseBody) Validate() error {
 }
 
 type DescribeConnectionCountRecordsResponseBodyAccessIpRecords struct {
-	// The IP address of the client.
+	// The client IP address.
 	//
 	// example:
 	//
@@ -156,7 +156,7 @@ type DescribeConnectionCountRecordsResponseBodyUserRecords struct {
 	//
 	// 1
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The username of the database account.
+	// The username.
 	//
 	// example:
 	//

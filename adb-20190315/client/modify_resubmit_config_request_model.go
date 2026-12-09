@@ -28,7 +28,7 @@ type iModifyResubmitConfigRequest interface {
 type ModifyResubmitConfigRequest struct {
 	// The cluster ID.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.
+	// > Call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the details of all AnalyticDB for MySQL clusters in the destination region. The details include the cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type ModifyResubmitConfigRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The job resubmission rules.
+	// The job delivery rules.
 	//
 	// This parameter is required.
 	Rules []*ModifyResubmitConfigRequestRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
@@ -137,7 +137,7 @@ func (s *ModifyResubmitConfigRequest) Validate() error {
 }
 
 type ModifyResubmitConfigRequestRules struct {
-	// Specifies whether to configure out-of-memory (OOM) check.
+	// Specifies whether to configure a memory overflow exception.
 	//
 	// example:
 	//
@@ -155,13 +155,13 @@ type ModifyResubmitConfigRequestRules struct {
 	//
 	// 32
 	PeakMemory *string `json:"PeakMemory,omitempty" xml:"PeakMemory,omitempty"`
-	// The duration of the SQL statement. Unit: milliseconds.
+	// The execution duration of the SQL statement. Unit: milliseconds (ms).
 	//
 	// example:
 	//
 	// 300
 	QueryTime *string `json:"QueryTime,omitempty" xml:"QueryTime,omitempty"`
-	// The name of the destination resource group.
+	// The name of the target resource group.
 	//
 	// example:
 	//

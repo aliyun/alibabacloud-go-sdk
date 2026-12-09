@@ -34,23 +34,23 @@ type iDescribeDBClusterPerformanceRequest interface {
 type DescribeDBClusterPerformanceRequest struct {
 	// The ID of the AnalyticDB for MySQL cluster.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the details of all AnalyticDB for MySQL clusters in a specified region, including the cluster IDs.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// am-************
+	// am-8vbf80pjcz*****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The end time of the query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mmZ	- format. The time must be in UTC.
+	// The end time of the query. Specify the time in the <i>yyyy-MM-ddTHH:mmZ</i> format. The time must be in UTC.
 	//
-	// > The end time must be later than the start time. The maximum time range that can be specified is two days.
+	// > The end time must be later than the start time. The time interval between the start time and the end time cannot exceed two days.
 	//
 	// example:
 	//
 	// 2021-05-03T15:01Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The key of the performance metric that you want to query. Separate multiple keys with commas (,). For more information about the performance metrics, see [Metric overview](https://help.aliyun.com/document_detail/2863211.html).
+	// The names of the performance metrics to query, which are the keys of the monitoring items. Separate multiple values with commas (,). For more information about the supported metrics, see [Overview of monitoring items](https://help.aliyun.com/document_detail/2863211.html).
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type DescribeDBClusterPerformanceRequest struct {
 	Key          *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID of the cluster.
+	// The region where the cluster resides.
 	//
 	// This parameter is required.
 	//
@@ -74,7 +74,7 @@ type DescribeDBClusterPerformanceRequest struct {
 	//
 	// test
 	ResourcePools *string `json:"ResourcePools,omitempty" xml:"ResourcePools,omitempty"`
-	// The start time of the query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mmZ	- format. The time must be in UTC.
+	// The start time of the query. Specify the time in the <i>yyyy-MM-ddTHH:mmZ</i> format. The time must be in UTC.
 	//
 	// example:
 	//

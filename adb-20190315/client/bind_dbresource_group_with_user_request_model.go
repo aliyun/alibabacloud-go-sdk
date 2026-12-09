@@ -28,10 +28,15 @@ type iBindDBResourceGroupWithUserRequest interface {
 }
 
 type BindDBResourceGroupWithUserRequest struct {
-	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The token is case-sensitive and can be up to 64 ASCII characters in length.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a specific region.
+	// example:
+	//
+	// 123e4567-e89b-12d3-a456-t7241****
+	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// The ID of the Data Warehouse Edition cluster.
+	//
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the target region.
 	//
 	// This parameter is required.
 	//
@@ -47,7 +52,7 @@ type BindDBResourceGroupWithUserRequest struct {
 	//
 	// test
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The database account with which to associate the resource group. It can be a standard account or a privileged account.
+	// The database account to be bound. You can bind either a standard database account or a privileged database account.
 	//
 	// This parameter is required.
 	//

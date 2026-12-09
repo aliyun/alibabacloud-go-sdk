@@ -926,7 +926,7 @@ type DescribeWorkerDetectionResponseBodyDetectionItemsResultsTopAccessTables str
 	//
 	// example:
 	//
-	// Table accesses
+	// Table access count
 	MetricName *string `json:"MetricName,omitempty" xml:"MetricName,omitempty"`
 	// The detection result items of table access.
 	SearchResults []*DescribeWorkerDetectionResponseBodyDetectionItemsResultsTopAccessTablesSearchResults `json:"SearchResults,omitempty" xml:"SearchResults,omitempty" type:"Repeated"`

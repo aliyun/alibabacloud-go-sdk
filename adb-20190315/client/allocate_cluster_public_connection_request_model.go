@@ -26,17 +26,17 @@ type iAllocateClusterPublicConnectionRequest interface {
 type AllocateClusterPublicConnectionRequest struct {
 	// The prefix of the public endpoint.
 	//
-	// 	- The prefix must contain lowercase letters, digits, and hyphens (-). It must start with a lowercase letter.
+	// - It must start with a lowercase letter and consist of lowercase letters, digits, and hyphens (-).
 	//
-	// 	- The prefix can be up to 30 characters in length.
+	// - It can be up to 30 characters in length.
 	//
-	// 	- By default, the cluster name is used as the prefix of the public endpoint.
+	// - The default value is the cluster name.
 	//
 	// example:
 	//
 	// am-bp278jg9****.ads.aliyuncs.com
 	ConnectionStringPrefix *string `json:"ConnectionStringPrefix,omitempty" xml:"ConnectionStringPrefix,omitempty"`
-	// The Data Warehouse Edition Cluster ID of AnalyticDB for MySQL. You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to retrieve all Data Warehouse Edition cluster IDs within the specified region.
+	// The ID of the Data Warehouse Edition cluster. You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
 	//
 	// This parameter is required.
 	//

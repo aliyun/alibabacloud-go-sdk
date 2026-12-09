@@ -26,7 +26,7 @@ type iDeleteAccountRequest interface {
 }
 
 type DeleteAccountRequest struct {
-	// The account of the database.
+	// The database account name.
 	//
 	// This parameter is required.
 	//
@@ -34,15 +34,17 @@ type DeleteAccountRequest struct {
 	//
 	// test_accout
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// 	- Normal: standard account
+	// Valid values:
 	//
-	// 	- Super: privileged account
+	// - Normal: standard account
+	//
+	// - Super: privileged account
 	//
 	// example:
 	//
 	// Normal
 	AccountType *string `json:"AccountType,omitempty" xml:"AccountType,omitempty"`
-	// The ID of the cluster.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//

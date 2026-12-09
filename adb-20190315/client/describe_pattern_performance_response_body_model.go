@@ -32,27 +32,27 @@ type iDescribePatternPerformanceResponseBody interface {
 }
 
 type DescribePatternPerformanceResponseBody struct {
-	// The IP address of the SQL client that submits the SQL pattern.
+	// The IP address of the client that submits the SQL statements related to the pattern.
 	//
 	// example:
 	//
 	// 172.16.14.*
 	AccessIp *string `json:"AccessIp,omitempty" xml:"AccessIp,omitempty"`
-	// The end time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ	- format. The time is displayed in UTC.
+	// The end time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
 	//
 	// example:
 	//
 	// 2021-11-18T18:05Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The number of failed SQL patterns within the time range.
+	// The number of failures of the pattern within the query time range.
 	//
 	// example:
 	//
 	// 0
 	FailedCount *int64 `json:"FailedCount,omitempty" xml:"FailedCount,omitempty"`
-	// The queried performance metrics.
+	// The list of performance metrics.
 	Performances []*DescribePatternPerformanceResponseBodyPerformances `json:"Performances,omitempty" xml:"Performances,omitempty" type:"Repeated"`
-	// The number of queries executed in association with the SQL pattern within the time range.
+	// The number of executions of the pattern within the specified time range.
 	//
 	// example:
 	//
@@ -64,25 +64,25 @@ type DescribePatternPerformanceResponseBody struct {
 	//
 	// 210f47011634026610213529******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The SQL statement that represents the SQL pattern.
+	// The specific statement of the SQL pattern.
 	//
 	// example:
 	//
 	// SELECT *nFROM HIVE.`ADB_EXTERNAL_TPCH_10GB`.`External_customer`nLIMIT ?
 	SQLPattern *string `json:"SQLPattern,omitempty" xml:"SQLPattern,omitempty"`
-	// The start time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ	- format. The time is displayed in UTC.
+	// The start time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).
 	//
 	// example:
 	//
 	// 2021-11-18T00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The tables that are in association with the SQL pattern.
+	// The information about the tables involved in the SQL pattern query.
 	//
 	// example:
 	//
 	// tpch_1g.part;tpch_1g.supplier;tpch_1g.lineitem;tpch_1g.partsupp;tpch_1g.orders;tpch_1g.nation
 	Tables *string `json:"Tables,omitempty" xml:"Tables,omitempty"`
-	// The database account that is used to execute the SQL statement.
+	// The username of the user who executes the SQL statement.
 	//
 	// example:
 	//
@@ -202,33 +202,33 @@ func (s *DescribePatternPerformanceResponseBody) Validate() error {
 }
 
 type DescribePatternPerformanceResponseBodyPerformances struct {
-	// The performance metric that was queried. Valid values:
+	// The performance metrics of the query. Valid values:
 	//
-	// 	- **AnalyticDB_PatternQueryCount**: the total number of queries executed in association with the SQL pattern.
+	// - **AnalyticDB_PatternQueryCount**: the total number of queries related to the pattern.
 	//
-	// 	- **AnalyticDB_PatternQueryTime**: the total amount of time consumed by the queries executed in association with the SQL pattern.
+	// - **AnalyticDB_PatternQueryTime**: the total time consumed by queries related to the pattern.
 	//
-	// 	- **AnalyticDB_PatternExecutionTime**: the total execution duration of the queries executed in association with the SQL pattern.
+	// - **AnalyticDB_PatternExecutionTime**: the time taken to execute queries related to the pattern.
 	//
-	// 	- **AnalyticDB_PatternPeakMemory**: the peak memory usage of the queries executed in association with the SQL pattern.
+	// - **AnalyticDB_PatternPeakMemory**: the peak memory used by queries related to the pattern.
 	//
-	// 	- **AnalyticDB_PatternScanSize**: the amount of data scanned in the queries executed in association with the SQL pattern.
+	// - **AnalyticDB_PatternScanSize**: the data volume read by queries related to the pattern.
 	//
 	// example:
 	//
 	// AnalyticDB_PatternQueryCount
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The queried performance metrics.
+	// The details of each performance value under the performance metrics.
 	Series []*DescribePatternPerformanceResponseBodyPerformancesSeries `json:"Series,omitempty" xml:"Series,omitempty" type:"Repeated"`
-	// The unit of the performance metric. Valid values:
+	// The unit corresponding to the performance metrics. Valid values:
 	//
-	// 	- When the performance metric is related to the query duration (the `Key` value is `AnalyticDB_PatternQueryTime` or `AnalyticDB_PatternExecutionTime`), **ms*	- is returned.
+	// - If the performance metric is related to query time (that is, the `Key` value is `AnalyticDB_PatternQueryTime` or `AnalyticDB_PatternExecutionTime`), the return value is **ms**.
 	//
-	// 	- When the performance metric is related to the memory usage (the `Key` value is `AnalyticDB_PatternPeakMemory`), **MB*	- is returned.
+	// - If the performance metric is related to peak memory (that is, the `Key` value is `AnalyticDB_PatternPeakMemory`), the return value is **MB**.
 	//
-	// 	- When the performance metric is related to the amount of data scanned (the `Key` value is `AnalyticDB_PatternScanSize`), **MB*	- is returned.
+	// - If the performance metric is the data volume read (that is, the `Key` value is `AnalyticDB_PatternScanSize`), the return value is **MB**.
 	//
-	// 	- When the performance metric is related to the number of queries (the `Key` value is `AnalyticDB_PatternQueryCount`), this parameter is empty.
+	// - If the performance metric is the number of queries (that is, the `Key` value is `AnalyticDB_PatternQueryCount`), the return value is empty.
 	//
 	// example:
 	//
@@ -285,39 +285,39 @@ func (s *DescribePatternPerformanceResponseBodyPerformances) Validate() error {
 }
 
 type DescribePatternPerformanceResponseBodyPerformancesSeries struct {
-	// The name of the performance metric value. Valid values:
+	// The name of the performance value. The returned value varies based on the `Key` value:
 	//
-	// 	- When the `Key` parameter is set to `AnalyticDB_PatternQueryCount`, `pattern_query_count` is returned, which indicates the number of executions of the SQL statements in association with the SQL pattern.
+	// - If the `Key` value is `AnalyticDB_PatternQueryCount`, this parameter returns `pattern_query_count`, which indicates the number of executions of SQL statements associated with the current pattern.
 	//
-	// 	- When the `Key` parameter is set to `AnalyticDB_PatternQueryTime`, the following values are returned:
+	// - If the `Key` value is `AnalyticDB_PatternQueryTime`, this parameter returns:
 	//
-	//     	- `average_query_time`, which indicates the average total amount of time consumed by the SQL statements in association with the SQL pattern.
+	//     - `average_query_time`: the average total execution time of SQL statements associated with the current pattern.
 	//
-	//     	- `max_query_time`, which indicates the maximum total amount of time consumed by the SQL statements in association with the SQL pattern.
+	//     - `max_query_time`: the maximum total execution time of SQL statements associated with the current pattern.
 	//
-	// 	- When the `Key` parameter is set to `AnalyticDB_PatternExecutionTime`, the following values are returned:
+	// - If the `Key` value is `AnalyticDB_PatternExecutionTime`, this parameter returns:
 	//
-	//     	- `average_execution_time`, which indicates the average execution duration of the SQL statements in association with the SQL pattern.
+	//     - `average_execution_time`: the average execution time of SQL statements associated with the current pattern.
 	//
-	//     	- `max_execution_time`, which indicates the maximum execution duration of the SQL statements in association with the SQL pattern.
+	//     - `max_execution_time`: the maximum execution time of SQL statements associated with the current pattern.
 	//
-	// 	- When the `Key` parameter is set to `AnalyticDB_PatternPeakMemory`, the following values are returned:
+	// - If the `Key` value is `AnalyticDB_PatternPeakMemory`, this parameter returns:
 	//
-	//     	- `average_peak_memory`, which indicates the average peak memory usage of the SQL statements in association with the SQL pattern.
+	//     - `average_peak_memory`: the average peak memory usage of SQL statements associated with the current pattern.
 	//
-	//     	- `max_peak_memory`, which indicates the maximum peak memory usage of the SQL statements in association with the SQL pattern.
+	//     - `max_peak_memory`: the maximum peak memory usage of SQL statements associated with the current pattern.
 	//
-	// 	- When the `Key` parameter is set `AnalyticDB_PatternScanSize`, the following values are returned:
+	// - If the `Key` value is `AnalyticDB_PatternScanSize`, this parameter returns:
 	//
-	//     	- `average_scan_size`, which indicates the average amount of data scanned by the SQL statements in association with the SQL pattern.
+	//     - `average_scan_size`: the average amount of data scanned by SQL statements associated with the current pattern.
 	//
-	//     	- `max_scan_size`, which indicates the maximum amount of data scanned by the SQL statements in association with the SQL pattern.
+	//     - `max_scan_size`: the maximum amount of data scanned by SQL statements associated with the current pattern.
 	//
 	// example:
 	//
 	// max_query_time
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The queried performance metrics.
+	// The list of performance values.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 

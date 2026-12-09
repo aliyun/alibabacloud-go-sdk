@@ -29,6 +29,8 @@ type iDescribeAuditLogRecordsRequest interface {
 	GetPageNumber() *int32
 	SetPageSize(v int32) *DescribeAuditLogRecordsRequest
 	GetPageSize() *int32
+	SetProcessId(v string) *DescribeAuditLogRecordsRequest
+	GetProcessId() *string
 	SetQueryKeyword(v string) *DescribeAuditLogRecordsRequest
 	GetQueryKeyword() *string
 	SetRegionId(v string) *DescribeAuditLogRecordsRequest
@@ -48,9 +50,9 @@ type iDescribeAuditLogRecordsRequest interface {
 }
 
 type DescribeAuditLogRecordsRequest struct {
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+	// The ID of the Data Warehouse Edition cluster.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the IDs of all Data Warehouse Edition clusters in the target region.
 	//
 	// This parameter is required.
 	//
@@ -58,61 +60,61 @@ type DescribeAuditLogRecordsRequest struct {
 	//
 	// am-t4nj8619bz2w3****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The name of the database on which you want to execute the SQL statement.
+	// The name of the database where the SQL statement is executed.
 	//
 	// example:
 	//
 	// adb_demo
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
-	// The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+	// The end time of the query. The time is in UTC and follows the yyyy-MM-ddTHH:mmZ format.
 	//
 	// > - The end time must be later than the start time.
 	//
-	// > - The maximum time range that can be specified is 24 hours.
+	// > - The interval between the start time and the end time cannot exceed 24 hours.
 	//
 	// example:
 	//
 	// 2022-01-23T22:18Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The IP address and port number of the client that is used to execute the SQL statement.
+	// The IP address and port number of the client that executed the target SQL statement.
 	//
 	// example:
 	//
 	// 100.104.XX.XX:43908
 	HostAddress *string `json:"HostAddress,omitempty" xml:"HostAddress,omitempty"`
-	// The order in which specified fields are sorted. Specify this parameter as an ordered JSON array that consists of the Field and Type fields.
+	// The sorting criteria based on specified fields. The value is a JSON array that defines a composite sort order based on the sequence of the input array. It contains the Field and Type fields.
 	//
-	// 	- Field specifies the field that is used to sort the retrieved entries. Valid values:
+	// - Field: the name of the field to sort by. Valid values:
 	//
-	//     	- HostAddress: the IP address of the client that is used to connect to the database.
+	//     - HostAddress: the address of the client connected to the database.
 	//
-	//     	- Succeed: specifies whether the SQL statement is successfully executed.
+	//     - Succeed: whether the target SQL statement was executed successfully.
 	//
-	//     	- TotalTime: the total amount of time that is consumed to execute the SQL statement.
+	//     - TotalTime: the total execution duration of the target SQL statement.
 	//
-	//     	- DBName: the name of the database on which the SQL statement is executed.
+	//     - DBName: the name of the database where the target SQL statement is executed.
 	//
-	//     	- SQLType: the type of the SQL statement.
+	//     - SQLType: the SQL statement type.
 	//
-	//     	- User: the username that is used to execute the SQL statement.
+	//     - User: the username of the user who executed the target SQL statement.
 	//
-	//     	- ExecuteTime: the time to start executing the SQL statement.
+	//     - ExecuteTime: the start time of the target SQL statement execution.
 	//
-	// 	- Type specifies the sorting order. Valid values:
+	// - Type: the sort order. Valid values:
 	//
-	//     	- Desc: descending order.
+	//     - Desc: descending order.
 	//
-	//     	- Asc: ascending order.
+	//     - Asc: ascending order.
 	//
 	// example:
 	//
 	// [{"Field":"ExecuteTime","Type":"Desc"},{"Field":"HostAddress","Type":"Asc"}]
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The sorting order of the retrieved entries. Valid values:
+	// The sort order of SQL statements by execution time. Valid values:
 	//
-	// 	- **asc**: sorts the retrieved entries by time in ascending order.
+	// 	- **asc**: ascending order.
 	//
-	// 	- **desc**: sorts the retrieved entries by time in descending order.
+	// 	- **desc**: descending order.
 	//
 	// example:
 	//
@@ -120,7 +122,7 @@ type DescribeAuditLogRecordsRequest struct {
 	OrderType    *string `json:"OrderType,omitempty" xml:"OrderType,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The number of the page to return. The value is an integer that is greater than 0. Default value: **1**.
+	// The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: **1**.
 	//
 	// example:
 	//
@@ -128,29 +130,35 @@ type DescribeAuditLogRecordsRequest struct {
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- **10**
+	// - **10**
 	//
-	// 	- **30**
+	// - **30**
 	//
-	// 	- **50**
+	// - **50**
 	//
-	// 	- **100**
+	// - **100**
 	//
-	// >  If you leave this parameter empty, the value 10 is used.
+	// > If you do not specify this parameter, the default value is 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The keywords that are included in the SQL statement to query.
+	// The process ID of the SQL query, used to filter audit logs for a specified process.
+	//
+	// example:
+	//
+	// 20210608175202172016166249034536****
+	ProcessId *string `json:"ProcessId,omitempty" xml:"ProcessId,omitempty"`
+	// The keyword used to query SQL statements that contain the specified keyword.
 	//
 	// example:
 	//
 	// adb
 	QueryKeyword *string `json:"QueryKeyword,omitempty" xml:"QueryKeyword,omitempty"`
-	// The region ID of the cluster.
+	// The region ID.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
 	//
 	// This parameter is required.
 	//
@@ -160,47 +168,48 @@ type DescribeAuditLogRecordsRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The type of the SQL statement. Valid values:
+	// The SQL statement type. Valid values:
 	//
-	// 	- **DELETE**
+	// - **DELETE**
 	//
-	// 	- **SELECT**
+	// - **SELECT**
 	//
-	// 	- **UPDATE**
+	// - **UPDATE**
 	//
-	// 	- **INSERT_INTO_SELECT**
+	// - **INSERT_INTO_SELECT**
 	//
-	// 	- **ALTER**
+	// - **ALTER**
 	//
-	// 	- **DROP**
+	// - **DROP**
 	//
-	// 	- **CREATE**
+	// - **CREATE**
 	//
-	// > You can query only a single type of SQL statements at a time. If you leave this parameter empty, the **SELECT*	- statements are queried.
+	//
+	// > Only one type can be specified per query. If this parameter is left empty, all types are queried by default.
 	//
 	// example:
 	//
 	// SELECT
 	SqlType *string `json:"SqlType,omitempty" xml:"SqlType,omitempty"`
-	// The beginning of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+	// The start time of the query. The time is in UTC and follows the yyyy-MM-ddTHH:mmZ format.
 	//
-	// > SQL audit logs can be queried only when SQL audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL audit was disabled and re-enabled, only SQL audit logs from the time when SQL audit was re-enabled can be queried.
+	// > SQL audit logs can be queried only when SQL audit is enabled, and only logs within the last 30 days are supported. If SQL audit is disabled and then re-enabled, only the logs generated after it is re-enabled can be queried.
 	//
 	// example:
 	//
 	// 2022-01-23T02:18Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// Specifies whether the execution of the SQL statement succeeds. Valid values:
+	// Specifies whether the target SQL statement was executed successfully. Valid values:
 	//
-	// 	- **true**
+	// 	- **true**: The execution was successful.
 	//
-	// 	- **false**
+	// 	- **false**: The execution failed.
 	//
 	// example:
 	//
 	// true
 	Succeed *string `json:"Succeed,omitempty" xml:"Succeed,omitempty"`
-	// The name of the user who executed the SQL statement.
+	// The username of the user who executed the target SQL statement.
 	//
 	// example:
 	//
@@ -254,6 +263,10 @@ func (s *DescribeAuditLogRecordsRequest) GetPageNumber() *int32 {
 
 func (s *DescribeAuditLogRecordsRequest) GetPageSize() *int32 {
 	return s.PageSize
+}
+
+func (s *DescribeAuditLogRecordsRequest) GetProcessId() *string {
+	return s.ProcessId
 }
 
 func (s *DescribeAuditLogRecordsRequest) GetQueryKeyword() *string {
@@ -335,6 +348,11 @@ func (s *DescribeAuditLogRecordsRequest) SetPageNumber(v int32) *DescribeAuditLo
 
 func (s *DescribeAuditLogRecordsRequest) SetPageSize(v int32) *DescribeAuditLogRecordsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeAuditLogRecordsRequest) SetProcessId(v string) *DescribeAuditLogRecordsRequest {
+	s.ProcessId = &v
 	return s
 }
 

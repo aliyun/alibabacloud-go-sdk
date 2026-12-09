@@ -28,9 +28,9 @@ type iCreateDBResourcePoolRequest interface {
 }
 
 type CreateDBResourcePoolRequest struct {
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+	// The ID of the Data Warehouse Edition cluster.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a specific region.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all Data Warehouse Edition clusters in the specified region.
 	//
 	// This parameter is required.
 	//
@@ -40,9 +40,9 @@ type CreateDBResourcePoolRequest struct {
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
 	// The number of nodes. Default value: 0.
 	//
-	// 	- Each node provides 16 cores and 64 GB memory.
+	// - Each node provides 16 cores and 64 GB of memory.
 	//
-	// 	- The total amount of resources provided by the nodes (number of nodes × 16 cores, number of nodes × 64 GB memory) cannot exceed the total amount of resources in the cluster. Set this parameter to a proper value.
+	// - The total resources of the nodes (number of nodes × 16 cores and 64 GB of memory) cannot exceed the total resources of the cluster.
 	//
 	// example:
 	//
@@ -52,11 +52,11 @@ type CreateDBResourcePoolRequest struct {
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The name of the resource group.
 	//
-	// 	- The name can be up to 255 characters in length.
+	// - The name can be up to 255 characters in length.
 	//
-	// 	- The name must start with a letter or a digit.
+	// - It must start with a digit, an uppercase letter, or a lowercase letter.
 	//
-	// 	- The name can contain letters, digits, hyphens (_), and underscores (_).
+	// - It can contain digits, uppercase letters, lowercase letters, hyphens (-), and underscores (_).
 	//
 	// This parameter is required.
 	//
@@ -64,11 +64,11 @@ type CreateDBResourcePoolRequest struct {
 	//
 	// test
 	PoolName *string `json:"PoolName,omitempty" xml:"PoolName,omitempty"`
-	// The mode in which to execute SQL statements.
+	// The execution mode of SQL queries. Valid values:
 	//
-	// 	- **batch**
+	// - **batch**: batch mode.
 	//
-	// 	- **interactive**
+	// - **interactive*	- (default): interactive execution mode.
 	//
 	// > For more information, see [Query execution modes](https://help.aliyun.com/document_detail/189502.html).
 	//

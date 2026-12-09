@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// Applies for a public endpoint for an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+// Applies for a public endpoint for a Data Warehouse Edition cluster.
 //
 // @param request - AllocateClusterPublicConnectionRequest
 //
@@ -73,7 +73,7 @@ func (client *Client) AllocateClusterPublicConnectionWithContext(ctx context.Con
 
 // Summary:
 //
-// Applies an optimization suggestion.
+// Invokes the ApplyAdviceById operation to apply optimization suggestions.
 //
 // @param request - ApplyAdviceByIdRequest
 //
@@ -137,11 +137,13 @@ func (client *Client) ApplyAdviceByIdWithContext(ctx context.Context, request *A
 
 // Summary:
 //
-// 打通用户ENI
+// Creates elastic network interfaces (ENIs), a type of virtual network interface controller (NIC), for a Data Warehouse Edition cluster to create a VPC network connection and enable network access from ADB nodes to the user VPC.
 //
 // Description:
 //
-// You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition.
+// ### Usage notes
+//
+// This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).
 //
 // @param request - AttachUserENIRequest
 //
@@ -201,7 +203,7 @@ func (client *Client) AttachUserENIWithContext(ctx context.Context, request *Att
 
 // Summary:
 //
-// Applies multiple optimization suggestions at a time.
+// Applies multiple optimization suggestions in batches.
 //
 // @param request - BatchApplyAdviceByIdListRequest
 //
@@ -265,15 +267,15 @@ func (client *Client) BatchApplyAdviceByIdListWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Associates a resource group of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster with a database account.
+// Binds a database account to a resource group in a Data Warehouse Edition cluster.
 //
 // Description:
 //
-// ## Precautions
+// ### Precautions
 //
-//   - This operation is applicable only for elastic clusters of 32 cores or more.
+// - This operation is applicable only to elastic mode Cluster Edition (new version) clusters with 32 or more cores.
 //
-//   - The default resource group USER_DEFAULT cannot be associated with a database account.
+// - The default resource group USER_DEFAULT does not support binding database accounts.
 //
 // @param request - BindDBResourceGroupWithUserRequest
 //
@@ -345,13 +347,15 @@ func (client *Client) BindDBResourceGroupWithUserWithContext(ctx context.Context
 
 // Summary:
 //
-// Associates a resource group with a database account. You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition clusters in elastic mode for Cluster Edition.
+// Binds a resource group to a database user.
 //
 // Description:
 //
-//	  This operation is available only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition that have 32 cores or more.
+// ### Precautions
 //
-//		- The default resource group USER_DEFAULT cannot be associated with a database account.
+// - This operation is applicable only to Elastic mode Cluster Edition (new version) clusters with 32 or more cores.
+//
+// - The default resource group USER_DEFAULT does not support binding database accounts.
 //
 // @param request - BindDBResourcePoolWithUserRequest
 //
@@ -423,7 +427,7 @@ func (client *Client) BindDBResourcePoolWithUserWithContext(ctx context.Context,
 
 // Summary:
 //
-// Cancels O\\\\\\&M events.
+// Cancels O&M events.
 //
 // @param request - CancelActiveOperationTasksRequest
 //
@@ -491,7 +495,7 @@ func (client *Client) CancelActiveOperationTasksWithContext(ctx context.Context,
 
 // Summary:
 //
-// Checks whether a service-linked role is created.
+// Checks whether the service-linked role has been created.
 //
 // @param request - CheckServiceLinkedRoleRequest
 //
@@ -555,7 +559,7 @@ func (client *Client) CheckServiceLinkedRoleWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Creates a database account for an AnalyticDB for MySQL cluster.
+// Creates an account.
 //
 // @param tmpReq - CreateAccountRequest
 //
@@ -641,11 +645,15 @@ func (client *Client) CreateAccountWithContext(ctx context.Context, tmpReq *Crea
 
 // Summary:
 //
-// Creates an AnalyticDB for MySQL Data Warehouse Edition cluster.
+// Creates a Data Warehouse Edition cluster.
 //
 // Description:
 //
-// After you create a cluster, you are billed for the cluster specifications that you select. For more information about the billable items and pricing for Data Warehouse Edition  clusters, see [Billable items of Data Warehouse Edition](https://help.aliyun.com/document_detail/303131.html) and [Pricing for Data Warehouse Edition](https://help.aliyun.com/document_detail/135229.html).
+// ### Precautions
+//
+// - After a cluster is created, you are billed based on the cluster specifications that you selected. For more information about the billable items and pricing of Data Warehouse Edition clusters, see [Billable items of Data Warehouse Edition](https://help.aliyun.com/document_detail/303131.html) and [Pricing of Data Warehouse Edition](https://help.aliyun.com/document_detail/135229.html).
+//
+// - <props="china">Data Warehouse Edition is no longer available for new purchases. You can purchase Enterprise Edition or Basic Edition. Enterprise Edition, Basic Edition, and Data Lakehouse Edition share the same features. For more information, see [Product editions](https://help.aliyun.com/document_detail/205001.html).
 //
 // @param request - CreateDBClusterRequest
 //
@@ -821,19 +829,19 @@ func (client *Client) CreateDBClusterWithContext(ctx context.Context, request *C
 
 // Summary:
 //
-// Creates a resource group for an AnalyticDB for MySQL cluster.
+// Creates a resource group for a cluster.
 //
 // Description:
 //
-// This operation is suitable for the following editions:
+// Applicable editions:
 //
-//   - **Enterprise Edition**.
+// - **Enterprise Edition**.
 //
-//   - **Basic Edition**.
+// - **Basic Edition**.
 //
-//   - **Data Lakehouse Edition**.
+// - **Data Lakehouse Edition**.
 //
-//   - **Data Warehouse Edition in elastic mode**: 32 cores and 128 GB or more.
+// - **Data Warehouse Edition in elastic mode**: The specifications must be at least 32 cores and 128 GB.
 //
 // @param tmpReq - CreateDBResourceGroupRequest
 //
@@ -947,11 +955,13 @@ func (client *Client) CreateDBResourceGroupWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// 创建资源组
+// Creates a resource group. This operation is applicable only to AnalyticDB for MySQL Elastic Mode Cluster Edition (New Version) clusters.
 //
 // Description:
 //
-// This operation is applicable only for elastic clusters of 32 cores or more.
+// ### Precautions
+//
+// This operation is applicable only to Elastic Mode Cluster Edition (New Version) clusters with 32 or more cores.
 //
 // @param request - CreateDBResourcePoolRequest
 //
@@ -1023,13 +1033,13 @@ func (client *Client) CreateDBResourcePoolWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Creates a scheduled scaling plan. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.
+// Creates a time-based elastic plan. This operation applies only to Data Warehouse Edition clusters in elastic mode (new version).
 //
 // Description:
 //
-// ###
+// ### Usage notes
 //
-// You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.
+// This operation applies only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.
 //
 // @param request - CreateElasticPlanRequest
 //
@@ -1201,7 +1211,7 @@ func (client *Client) CreateServiceLinkedRoleWithContext(ctx context.Context, re
 
 // Summary:
 //
-// 删除高权限帐号
+// Deletes a database account.
 //
 // @param request - DeleteAccountRequest
 //
@@ -1317,15 +1327,15 @@ func (client *Client) DeleteBackupsWithContext(ctx context.Context, request *Del
 
 // Summary:
 //
-// Deletes an AnalyticDB for MySQL cluster.
+// Deletes a Data Warehouse Edition cluster.
 //
 // Description:
 //
-//	  You cannot delete subscription clusters by calling API operations. After expiration, subscription clusters are automatically released. If you no longer need a cluster, you can unsubscribe from the cluster in the Expenses and Costs console. For information about cluster refunds, see [Refund policy](https://help.aliyun.com/document_detail/471477.html).
+// - Subscription clusters cannot be deleted by calling the API operation and are automatically released upon expiration. If you confirm that a cluster is no longer needed, you can apply for an unsubscription on the Expenses and Costs page. For more information about cluster refunds, see [Refund policy](https://help.aliyun.com/document_detail/471477.html).
 //
-//		- After you delete a cluster, resources of the cluster are immediately released, and data of the cluster is no longer retained and cannot be restored. Proceed with caution.
+// - After a cluster is deleted, its resources are immediately released. Data is not retained and cannot be recovered. Proceed with caution.
 //
-//		- The cluster that you want to delete must be in the Running state.
+// - The cluster must be in the Running state.
 //
 // @param request - DeleteDBClusterRequest
 //
@@ -1593,7 +1603,7 @@ func (client *Client) DeleteElasticPlanWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries abnormal SQL patterns within a time range.
+// Detects patterns with abnormal execution metrics within a specified time range.
 //
 // @param request - DescribeAbnormalPatternDetectionRequest
 //
@@ -1669,7 +1679,7 @@ func (client *Client) DescribeAbnormalPatternDetectionWithContext(ctx context.Co
 
 // Summary:
 //
-// Queries a list of database accounts for an AnalyticDB for MySQL cluster.
+// Describes the database accounts of an AnalyticDB for MySQL cluster.
 //
 // @param request - DescribeAccountsRequest
 //
@@ -1741,7 +1751,7 @@ func (client *Client) DescribeAccountsWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the configuration information about O\\\\\\&M tasks.
+// Queries proactive O&M configurations.
 //
 // @param request - DescribeActiveOperationMaintainConfRequest
 //
@@ -1813,7 +1823,7 @@ func (client *Client) DescribeActiveOperationMaintainConfWithContext(ctx context
 
 // Summary:
 //
-// Queries the information about O\\&M tasks.
+// Retrieves O&M events.
 //
 // @param request - DescribeActiveOperationTasksRequest
 //
@@ -1921,7 +1931,7 @@ func (client *Client) DescribeActiveOperationTasksWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries whether the suggestion feature is enabled for an AnalyticDB for MySQL cluster.
+// Queries whether the advice service is enabled.
 //
 // @param request - DescribeAdviceServiceEnabledRequest
 //
@@ -2029,7 +2039,7 @@ func (client *Client) DescribeAllAccountsWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries a list of databases, tables, and columns in a cluster.
+// Enumerates all databases, tables, and columns in a specified cluster.
 //
 // @param request - DescribeAllDataSourceRequest
 //
@@ -2097,7 +2107,7 @@ func (client *Client) DescribeAllDataSourceWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the applied optimization suggestions for an AnalyticDB for MySQL cluster.
+// Queries the applied optimization suggestions.
 //
 // @param request - DescribeAppliedAdvicesRequest
 //
@@ -2181,7 +2191,7 @@ func (client *Client) DescribeAppliedAdvicesWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the SQL audit settings of an AnalyticDB for MySQL cluster.
+// Queries the audit log settings of a cluster.
 //
 // @param request - DescribeAuditLogConfigRequest
 //
@@ -2245,13 +2255,13 @@ func (client *Client) DescribeAuditLogConfigWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the SQL audit logs of an AnalyticDB for MySQL cluster.
+// Queries the SQL audit logs of a Data Warehouse Edition cluster.
 //
 // Description:
 //
-// Before you call the DescribeAuditLogRecords operation to query the SQL audit logs of an AnalyticDB for MySQL cluster, you must enable SQL audit for the cluster. You can call the [DescribeAuditLogConfig](https://help.aliyun.com/document_detail/190628.html) operation to query the status of SQL audit. If SQL audit is disabled, you can call the [ModifyAuditLogConfig](https://help.aliyun.com/document_detail/190629.html) operation to enable SQL audit.
+// Before invoking this operation to view the SQL audit logs of an AnalyticDB for MySQL cluster, enable SQL audit. You can invoke the [DescribeAuditLogConfig](https://help.aliyun.com/document_detail/190628.html) operation to query the enabling status of SQL audit. If SQL audit is not enabled, invoke the [ModifyAuditLogConfig](https://help.aliyun.com/document_detail/190629.html) operation to enable it.
 //
-// SQL audit logs can be queried only when SQL audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL audit was disabled and re-enabled, only SQL audit logs from the time when SQL audit was re-enabled can be queried. The following operations are not recorded in SQL audit logs: **INSERT INTO VALUES**, **REPLACE INTO VALUES**, and **UPSERT INTO VALUES**.
+// SQL audit logs can be queried only when SQL audit is enabled, and only logs within the last 30 days are supported. If you shutdown SQL audit midway and then re-enable it, only the logs generated after it is re-enabled can be queried. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, and **UPSERT INTO VALUES*	- operations.
 //
 // @param request - DescribeAuditLogRecordsRequest
 //
@@ -2304,6 +2314,10 @@ func (client *Client) DescribeAuditLogRecordsWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProcessId) {
+		query["ProcessId"] = request.ProcessId
 	}
 
 	if !dara.IsNil(request.QueryKeyword) {
@@ -2439,7 +2453,7 @@ func (client *Client) DescribeAutoRenewAttributeWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the available suggestions for cluster optimization.
+// Queries available optimization suggestions.
 //
 // @param request - DescribeAvailableAdvicesRequest
 //
@@ -2519,7 +2533,7 @@ func (client *Client) DescribeAvailableAdvicesWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the resources of clusters within zones of a region.
+// Queries the resources available in a specified zone.
 //
 // @param request - DescribeAvailableResourceRequest
 //
@@ -2655,7 +2669,7 @@ func (client *Client) DescribeBackupPolicyWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries a list of backup sets for an AnalyticDB for MySQL cluster.
+// Queries the backup list of a cluster.
 //
 // @param request - DescribeBackupsRequest
 //
@@ -2747,7 +2761,7 @@ func (client *Client) DescribeBackupsWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// Queries the bad SQL statements that affect cluster stability within a time range.
+// Queries bad SQL statements that affect instance stability within a specified time range.
 //
 // @param request - DescribeBadSqlDetectionRequest
 //
@@ -2823,7 +2837,7 @@ func (client *Client) DescribeBadSqlDetectionWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries a list of columns in a table within an AnalyticDB for MySQL cluster.
+// Enumerates the columns of a specified table in an instance.
 //
 // @param request - DescribeColumnsRequest
 //
@@ -2967,7 +2981,7 @@ func (client *Client) DescribeComputeResourceWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the current number of connections to an AnalyticDB for MySQL cluster.
+// Returns the current number of connections to the specified AnalyticDB for MySQL cluster.
 //
 // @param request - DescribeConnectionCountRecordsRequest
 //
@@ -3031,7 +3045,7 @@ func (client *Client) DescribeConnectionCountRecordsWithContext(ctx context.Cont
 
 // Summary:
 //
-// Queries the diagnostic results of the access layer.
+// Retrieves the access layer diagnostic results.
 //
 // @param request - DescribeControllerDetectionRequest
 //
@@ -3107,7 +3121,7 @@ func (client *Client) DescribeControllerDetectionWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries a list of IP address whitelists for an AnalyticDB for MySQL cluster.
+// Queries the IP address whitelists of a cluster.
 //
 // @param request - DescribeDBClusterAccessWhiteListRequest
 //
@@ -3171,7 +3185,7 @@ func (client *Client) DescribeDBClusterAccessWhiteListWithContext(ctx context.Co
 
 // Summary:
 //
-// Queries the information about an AnalyticDB for MySQL cluster.
+// Queries the details of a specified AnalyticDB for MySQL cluster.
 //
 // @param request - DescribeDBClusterAttributeRequest
 //
@@ -3235,7 +3249,7 @@ func (client *Client) DescribeDBClusterAttributeWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the health status of an AnalyticDB for MySQL Data Warehouse Edition cluster.
+// Queries the health status of a Data Warehouse Edition cluster.
 //
 // @param request - DescribeDBClusterHealthStatusRequest
 //
@@ -3283,7 +3297,7 @@ func (client *Client) DescribeDBClusterHealthStatusWithContext(ctx context.Conte
 
 // Summary:
 //
-// Queries the network information about an AnalyticDB for MySQL cluster.
+// Call the DescribeDBClusterNetInfo API to retrieve network information about an ADB cluster.
 //
 // @param request - DescribeDBClusterNetInfoRequest
 //
@@ -3351,11 +3365,11 @@ func (client *Client) DescribeDBClusterNetInfoWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the performance data of an AnalyticDB for MySQL cluster.
+// Queries the performance data of a specified cluster.
 //
 // Description:
 //
-// You can call this operation to query the performance data of a cluster over a time range based on its performance metrics. The data is collected every 30 seconds. This operation allows you to query information about slow queries, such as the SQL query duration, number of scanned rows, and amount of scanned data.
+// Queries the performance monitoring data of a specified cluster within a specific time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring metrics such as SQL query duration, number of scanned rows, and scanned data volume.
 //
 // @param request - DescribeDBClusterPerformanceRequest
 //
@@ -3579,7 +3593,7 @@ func (client *Client) DescribeDBClusterSSLWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the number of shards in an AnalyticDB for MySQL cluster.
+// Retrieves the number of shards for an instance.
 //
 // @param request - DescribeDBClusterShardNumberRequest
 //
@@ -3643,7 +3657,7 @@ func (client *Client) DescribeDBClusterShardNumberWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries the storage overview information of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster, such as the total data size, hot data size, cold data size, and data growth.
+// Retrieves the storage overview of an instance, including the total data volume, hot data volume, cold data volume, and data growth.
 //
 // @param request - DescribeDBClusterSpaceSummaryRequest
 //
@@ -3751,7 +3765,7 @@ func (client *Client) DescribeDBClusterStatusWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries a list of AnalyticDB for MySQL clusters within a region.
+// Queries the list of Data Warehouse Edition clusters.
 //
 // @param request - DescribeDBClustersRequest
 //
@@ -3847,19 +3861,19 @@ func (client *Client) DescribeDBClustersWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the information about a resource group for an AnalyticDB for MySQL cluster.
+// Queries the resource group information of a cluster.
 //
 // Description:
 //
-// This operation is suitable for the following editions:
+// Applicable editions:
 //
-//   - **Enterprise Edition**.
+// - **Enterprise Edition**.
 //
-//   - **Basic Edition**.
+// - **Basic Edition**.
 //
-//   - **Data Lakehouse Edition**.
+// - **Data Lakehouse Edition**.
 //
-//   - **Data Warehouse Edition in elastic mode**: 32 cores and 128 GB or more.
+// - **Data Warehouse Edition in elastic mode**: The specifications must be 32 cores and 128 GB or higher.
 //
 // @param request - DescribeDBResourceGroupRequest
 //
@@ -3991,7 +4005,7 @@ func (client *Client) DescribeDBResourcePoolWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the deduplicated statistics of SQL statements that meet a condition of the resource group, database, username, and source IP address in an AnalyticDB for MySQL cluster.
+// Queries the deduplicated statistics information of SQL statements that match the specified conditional retrieve conditions across dimensions such as resource group, database name, username, and access source address.
 //
 // @param request - DescribeDiagnosisDimensionsRequest
 //
@@ -4055,7 +4069,7 @@ func (client *Client) DescribeDiagnosisDimensionsWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries the monitoring information about queries within a time range.
+// Queries the execution start time and end time of queries within a specified time range.
 //
 // @param request - DescribeDiagnosisMonitorPerformanceRequest
 //
@@ -4119,7 +4133,7 @@ func (client *Client) DescribeDiagnosisMonitorPerformanceWithContext(ctx context
 
 // Summary:
 //
-// Queries the diagnostic information about SQL statements that meet a condition in an AnalyticDB for MySQL cluster.
+// Queries the summary information of SQL statements that meet the specified search conditions in the destination AnalyticDB for MySQL cluster.
 //
 // @param request - DescribeDiagnosisRecordsRequest
 //
@@ -4235,7 +4249,7 @@ func (client *Client) DescribeDiagnosisRecordsWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the execution information about an SQL statement, including the execution plan, execution information, resource usage, and self-diagnostics results.
+// Retrieves the execution details of an SQL statement, including the execution plan, runtime information, resource usage, and self-diagnostic results.
 //
 // @param request - DescribeDiagnosisSQLInfoRequest
 //
@@ -4275,7 +4289,7 @@ func (client *Client) DescribeDiagnosisSQLInfoWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the execution information about distributed tasks in a stage of a query.
+// Retrieves the execution details of distributed subtasks for a specified query ID and stage ID.
 //
 // @param request - DescribeDiagnosisTasksRequest
 //
@@ -4367,7 +4381,7 @@ func (client *Client) DescribeDownloadRecordsWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the range for the number of elastic I/O units (EIUs) for an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+// Invokes the DescribeEIURange operation to query the range of available elastic I/O resource counts for a Data Warehouse Edition cluster.
 //
 // @param request - DescribeEIURangeRequest
 //
@@ -4463,11 +4477,13 @@ func (client *Client) DescribeEIURangeWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// 查看日资源弹性
+// You can call DescribeElasticDailyPlan to query the execution information of a daily time-based scaling plan. This operation applies only to new-version Data Warehouse Edition clusters in elastic mode.
 //
 // Description:
 //
-// This operation is available only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.
+// ### Usage notes
+//
+// This operation applies only to new-version Data Warehouse Edition clusters in elastic mode with 32 or more cores.
 //
 // @param request - DescribeElasticDailyPlanRequest
 //
@@ -4543,13 +4559,13 @@ func (client *Client) DescribeElasticDailyPlanWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries scaling plans of an AnalyticDB for MySQL cluster. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.
+// Queries elastic plans. This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).
 //
 // Description:
 //
-// ###
+// ### Usage notes
 //
-// You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.
+// This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.
 //
 // @param request - DescribeElasticPlanRequest
 //
@@ -4785,7 +4801,7 @@ func (client *Client) DescribeExecutorDetectionWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the information about historical events in the event center.
+// Queries the historical events in Time Center.
 //
 // @param request - DescribeHistoryEventsStatRequest
 //
@@ -4869,7 +4885,7 @@ func (client *Client) DescribeHistoryEventsStatWithContext(ctx context.Context, 
 //
 // Description:
 //
-// For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+// For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
 //
 // @param request - DescribeInclinedNodesRequest
 //
@@ -4937,7 +4953,7 @@ func (client *Client) DescribeInclinedNodesWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the information about skewed tables for an AnalyticDB for MySQL cluster.
+// Queries the monitoring information of tables.
 //
 // @param request - DescribeInclinedTablesRequest
 //
@@ -5021,7 +5037,7 @@ func (client *Client) DescribeInclinedTablesWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the information about the minor version of an AnalyticDB for MySQL cluster.
+// Queries the kernel version information of a specified Data Warehouse Edition cluster.
 //
 // @param request - DescribeKernelVersionRequest
 //
@@ -5085,7 +5101,7 @@ func (client *Client) DescribeKernelVersionWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries a list of Key Management Service (KMS) keys.
+// Queries the list of user KMS keys.
 //
 // @param request - DescribeKmsKeysRequest
 //
@@ -5149,11 +5165,11 @@ func (client *Client) DescribeKmsKeysWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// Queries the information about asynchronous import and export tasks of an AnalyticDB for MySQL cluster.
+// Queries the details of asynchronous import and export tasks.
 //
 // Description:
 //
-// For information about how to asynchronously submit import and export tasks, see [Asynchronously submit an import or export task](https://help.aliyun.com/document_detail/160291.html).
+// For more information about asynchronous commit import and export tasks, refer to [Asynchronous commit import and export tasks](https://help.aliyun.com/document_detail/160291.html).
 //
 // @param request - DescribeLoadTasksRecordsRequest
 //
@@ -5245,7 +5261,7 @@ func (client *Client) DescribeLoadTasksRecordsWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the information about a log shipping job.
+// Queries the details of an SLS link.
 //
 // @param request - DescribeLogHubAttributeRequest
 //
@@ -5321,7 +5337,7 @@ func (client *Client) DescribeLogHubAttributeWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries a list of log keywords in a Logstore.
+// Queries keywords in a log store.
 //
 // @param request - DescribeLogStoreKeysRequest
 //
@@ -5389,7 +5405,7 @@ func (client *Client) DescribeLogStoreKeysWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the log collection information.
+// Queries the details of log collection.
 //
 // @param request - DescribeLoghubDetailRequest
 //
@@ -5461,7 +5477,7 @@ func (client *Client) DescribeLoghubDetailWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the information about O\\&M events.
+// Queries the details of O&M events.
 //
 // @param request - DescribeMaintenanceActionRequest
 //
@@ -5541,7 +5557,7 @@ func (client *Client) DescribeMaintenanceActionWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the details of the permissions granted to the service account of an AnalyticDB for MySQL cluster.
+// Queries the authorization details of the cluster service account.
 //
 // @param request - DescribeOperatorPermissionRequest
 //
@@ -5601,7 +5617,7 @@ func (client *Client) DescribeOperatorPermissionWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the information about oversized non-partitioned tables in an AnalyticDB for MySQL cluster.
+// Queries information about oversized non-partitioned tables.
 //
 // @param request - DescribeOversizeNonPartitionTableInfosRequest
 //
@@ -5689,7 +5705,7 @@ func (client *Client) DescribeOversizeNonPartitionTableInfosWithContext(ctx cont
 
 // Summary:
 //
-// Queries the metrics of an SQL pattern such as the query duration and average memory usage within a period of time.
+// Queries the details of various metrics, such as query time and average memory consumption, for an SQL pattern within a specified time period.
 //
 // @param request - DescribePatternPerformanceRequest
 //
@@ -5749,7 +5765,7 @@ func (client *Client) DescribePatternPerformanceWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the queries that are being executed on a cluster.
+// Retrieves the running queries of an instance.
 //
 // @param request - DescribeProcessListRequest
 //
@@ -6049,7 +6065,11 @@ func (client *Client) DescribeRegionsMixedWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// 查询Resubmit配置
+// # Query resubmission configuration
+//
+// Description:
+//
+// > 调用本接口时需指定地域ID（RegionId），用于选择就近接入点；未指定地域时请求可能被发送到错误的接入点，导致连接失败。
 //
 // @param request - DescribeResubmitConfigRequest
 //
@@ -6117,7 +6137,7 @@ func (client *Client) DescribeResubmitConfigWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the short query acceleration (SQA) configuration of an AnalyticDB for MySQL cluster.
+// Queries the short query acceleration (SQA) configuration of a cluster.
 //
 // @param request - DescribeSQAConfigRequest
 //
@@ -6189,7 +6209,15 @@ func (client *Client) DescribeSQAConfigWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries a list of SQL patterns for an AnalyticDB for MySQL cluster within a period of time.
+// Queries the SQL patterns in an AnalyticDB for MySQL cluster within a specified date range.
+//
+// Description:
+//
+// - The global public endpoint: `adb.aliyuncs.com`.
+//
+// - The regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+//
+// - The regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
 //
 // @param request - DescribeSQLPatternsRequest
 //
@@ -6273,7 +6301,15 @@ func (client *Client) DescribeSQLPatternsWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries the plan information about an SQL statement such as a query statement or an extract-transform-load (ETL) task statement.
+// Queries the execution plan information of a target SQL statement, such as a query statement or an Extract, Transform, Load (ETL) task statement.
+//
+// Description:
+//
+// ### 使用说明
+//
+// - 本接口仅适用于V3.0数仓版集群（集群ID以am-开头），不支持V5.0集群（集群ID以amv-开头）。
+//
+// - 数仓版集群已停止新购，未持有存量V3.0数仓版集群的用户无法创建新集群使用本接口。
 //
 // @param request - DescribeSQLPlanRequest
 //
@@ -6337,7 +6373,7 @@ func (client *Client) DescribeSQLPlanWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// Queries the information about a task.
+// Queries task information.
 //
 // @param request - DescribeSQLPlanTaskRequest
 //
@@ -6465,7 +6501,7 @@ func (client *Client) DescribeSchemasWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// 查看慢日志
+// Queries the details of slow query logs for an AnalyticDB for MySQL cluster.
 //
 // @param request - DescribeSlowLogRecordsRequest
 //
@@ -6561,7 +6597,7 @@ func (client *Client) DescribeSlowLogRecordsWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries a list of SQL patterns for an AnalyticDB for MySQL cluster within a time range.
+// Queries the details of SQL patterns in an AnalyticDB for MySQL cluster for a specified date.
 //
 // @param request - DescribeSqlPatternRequest
 //
@@ -6633,7 +6669,7 @@ func (client *Client) DescribeSqlPatternWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries a list of instances or clusters that are available for data synchronization.
+// Queries the list of instances available for synchronization links.
 //
 // @param request - DescribeSyncAvailableDBClusterListRequest
 //
@@ -6709,7 +6745,7 @@ func (client *Client) DescribeSyncAvailableDBClusterListWithContext(ctx context.
 
 // Summary:
 //
-// Queries a list of synchronization jobs in an AnalyticDB for MySQL cluster.
+// Queries the list of cluster synchronization jobs.
 //
 // @param request - DescribeSyncJobListRequest
 //
@@ -6797,7 +6833,7 @@ func (client *Client) DescribeSyncJobListWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// 查询表访问统计信息
+// Queries the number of accesses to a specified table or all tables in an AnalyticDB for MySQL cluster on a specified date.
 //
 // @param request - DescribeTableAccessCountRequest
 //
@@ -6865,7 +6901,7 @@ func (client *Client) DescribeTableAccessCountWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the distribution of data in a table among partitions.
+// Queries the data distribution of a table across shards.
 //
 // @param request - DescribeTableDetailRequest
 //
@@ -7017,7 +7053,11 @@ func (client *Client) DescribeTablePartitionDiagnoseWithContext(ctx context.Cont
 
 // Summary:
 //
-// Queries the information about table statistics for an AnalyticDB for MySQL cluster.
+// Queries the details of table statistics in a specified AnalyticDB for MySQL cluster.
+//
+// Description:
+//
+// > For more information about table statistics, see [Monitoring information](https://help.aliyun.com/document_detail/188721.html).
 //
 // @param request - DescribeTableStatisticsRequest
 //
@@ -7169,7 +7209,7 @@ func (client *Client) DescribeTablesWithContext(ctx context.Context, request *De
 
 // Summary:
 //
-// Queries the information about a task.
+// Queries the progress of related management task flows.
 //
 // @param request - DescribeTaskInfoRequest
 //
@@ -7313,7 +7353,7 @@ func (client *Client) DescribeVSwitchesWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries a list of available vSwitches.
+// Queries the information about available networks. Internal networks are organized by vSwitch.
 //
 // @param request - DescribeVSwitchsRequest
 //
@@ -7385,7 +7425,7 @@ func (client *Client) DescribeVSwitchsWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries a list of available virtual private clouds (VPCs).
+// Queries the available VPCs in a specified region.
 //
 // @param request - DescribeVpcsRequest
 //
@@ -7645,7 +7685,7 @@ func (client *Client) DisableAdviceServiceWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Downloads the diagnostic information about SQL statements that meet a condition for an AnalyticDB for MySQL cluster.
+// Downloads the summary information of SQL queries that meet specified conditions in the target AnalyticDB for MySQL cluster.
 //
 // @param request - DownloadDiagnosisRecordsRequest
 //
@@ -7943,7 +7983,7 @@ func (client *Client) GrantOperatorPermissionWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Terminates an ongoing query.
+// Terminates a running task.
 //
 // @param request - KillProcessRequest
 //
@@ -8007,7 +8047,7 @@ func (client *Client) KillProcessWithContext(ctx context.Context, request *KillP
 
 // Summary:
 //
-// Queries the tags that are added to AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters that have tags added.
+// Queries the tags bound to one or more AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters bound to one or more tags.
 //
 // @param request - ListTagResourcesRequest
 //
@@ -8083,7 +8123,7 @@ func (client *Client) ListTagResourcesWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Migrates data from a Data Warehouse Edition cluster to a Data Lakehouse Edition or Enterprise Edition cluster in AnalyticDB for MySQL.
+// Migrates a Data Warehouse Edition cluster to a Data Lakehouse Edition or Enterprise Edition cluster.
 //
 // @param request - MigrateDBClusterRequest
 //
@@ -8255,7 +8295,7 @@ func (client *Client) ModifyAccountDescriptionWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Changes the time configuration of O\\\\\\&M events.
+// Updates the time configuration for O&M events.
 //
 // @param request - ModifyActiveOperationMaintainConfRequest
 //
@@ -8415,7 +8455,7 @@ func (client *Client) ModifyActiveOperationTasksWithContext(ctx context.Context,
 
 // Summary:
 //
-// 修改审计日志设置
+// You can call the ModifyAuditLogConfig operation to modify the audit log settings.
 //
 // @param request - ModifyAuditLogConfigRequest
 //
@@ -8711,7 +8751,7 @@ func (client *Client) ModifyClusterConnectionStringWithContext(ctx context.Conte
 
 // Summary:
 //
-// Changes the specifications of an AnalyticDB for MySQL cluster.
+// Upgrades or downgrades a Data Warehouse Edition cluster.
 //
 // @param request - ModifyDBClusterRequest
 //
@@ -9027,7 +9067,7 @@ func (client *Client) ModifyDBClusterMaintainTimeWithContext(ctx context.Context
 
 // Summary:
 //
-// Changes the billing method of an AnalyticDB for MySQL cluster.
+// Modifies the billing method of an AnalyticDB for MySQL cluster.
 //
 // @param request - ModifyDBClusterPayTypeRequest
 //
@@ -9223,7 +9263,7 @@ func (client *Client) ModifyDBClusterSSLWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Changes the number of shards for an AnalyticDB for MySQL cluster.
+// Modifies the number of shards for an instance.
 //
 // @param request - ModifyDBClusterShardNumberRequest
 //
@@ -9383,19 +9423,19 @@ func (client *Client) ModifyDBClusterVipWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Modifies the number of nodes or the query execution mode for a resource group of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.
+// Modifies the number of nodes or the query mode of a resource group in a Data Warehouse Edition cluster.
 //
 // Description:
 //
-// This operation is suitable for the following editions:
+// Applicable editions:
 //
-//   - **Enterprise Edition**.
+// - **Enterprise Edition**.
 //
-//   - **Basic Edition**.
+// - **Basic Edition**.
 //
-//   - **Data Lakehouse Edition**.
+// - **Data Lakehouse Edition**.
 //
-//   - **Data Warehouse Edition in elastic mode**: 32 cores and 128 GB or more. The number of nodes cannot be modified for the default resource group USER_DEFAULT.
+// - **Data Warehouse Edition Elastic Mode**: The specification must be 32 cores and 128 GB or higher. Modifying the number of nodes for the default resource group USER_DEFAULT is not supported.
 //
 // @param tmpReq - ModifyDBResourceGroupRequest
 //
@@ -9777,7 +9817,7 @@ func (client *Client) ModifyLogBackupPolicyWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Changes the status of a log shipping job.
+// Modifies the Simple Log Service (SLS) link status.
 //
 // @param request - ModifyLogHubStatusRequest
 //
@@ -9925,7 +9965,7 @@ func (client *Client) ModifyMaintenanceActionWithContext(ctx context.Context, re
 
 // Summary:
 //
-// 修改Resubmit配置
+// Modifies the Resubmit configuration.
 //
 // @param tmpReq - ModifyResubmitConfigRequest
 //
@@ -9999,7 +10039,7 @@ func (client *Client) ModifyResubmitConfigWithContext(ctx context.Context, tmpRe
 
 // Summary:
 //
-// 修改SQA配置
+// Modifies the Short Query Acceleration (SQA) configuration.
 //
 // @param request - ModifySQAConfigRequest
 //
@@ -10143,7 +10183,7 @@ func (client *Client) ModifySyncJobWithContext(ctx context.Context, request *Mod
 
 // Summary:
 //
-// 修改LogHub投递规则
+// Modifies a LogHub delivery rule.
 //
 // @param request - OperateLogHubRequest
 //
@@ -10447,7 +10487,7 @@ func (client *Client) RevokeOperatorPermissionWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Adds tags to an AnalyticDB for MySQL cluster.
+// Attaches tags to one or more AnalyticDB for MySQL clusters.
 //
 // @param request - TagResourcesRequest
 //
@@ -10519,7 +10559,7 @@ func (client *Client) TagResourcesWithContext(ctx context.Context, request *TagR
 
 // Summary:
 //
-// Disassociates a resource group of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster from a database account.
+// Call the UnbindDBResourceGroupWithUser operation to detach a database account from a resource group in a Data Warehouse Edition cluster.
 //
 // @param request - UnbindDBResourceGroupWithUserRequest
 //
@@ -10591,7 +10631,15 @@ func (client *Client) UnbindDBResourceGroupWithUserWithContext(ctx context.Conte
 
 // Summary:
 //
-// Disassociates a database account from a resource group. This operation can be called only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.
+// The UnbindDBResourcePoolWithUser operation detaches a database account from a resource group. This operation applies only to Data Warehouse Edition (V3.0) clusters in elastic mode.
+//
+// Description:
+//
+// ### 使用说明
+//
+// - 调用本接口前，需先通过CreateDBResourcePool接口创建自定义资源池，并通过BindDBResourcePoolWithUser接口为资源池绑定用户。
+//
+// - 默认资源池user_default不支持解绑操作，仅支持对自定义资源池执行解绑。
 //
 // @param request - UnbindDBResourcePoolWithUserRequest
 //
@@ -10739,7 +10787,7 @@ func (client *Client) UntagResourcesWithContext(ctx context.Context, request *Un
 
 // Summary:
 //
-// Updates the minor version of an AnalyticDB for MySQL cluster.
+// Upgrades the kernel version of the target AnalyticDB for MySQL cluster.
 //
 // @param request - UpgradeKernelVersionRequest
 //

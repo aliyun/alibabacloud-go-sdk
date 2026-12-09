@@ -40,48 +40,59 @@ type iDescribeDBClustersRequest interface {
 }
 
 type DescribeDBClustersRequest struct {
-	// The description of the cluster.
+	// The cluster description.
 	//
-	// 	- The description cannot start with `http://` or `https://`.
+	// - It cannot start with `http://` or `https://`.
 	//
-	// 	- The description must be 2 to 256 characters in length
+	// - It must be 2 to 256 characters in length.
 	//
 	// example:
 	//
 	// test
 	DBClusterDescription *string `json:"DBClusterDescription,omitempty" xml:"DBClusterDescription,omitempty"`
-	// The cluster IDs.
+	// The cluster ID.
 	//
-	// > You can specify the ID of one cluster or IDs of more clusters within the preceding region.
+	// > You can enter the ID of any cluster in the specified region.
 	//
 	// example:
 	//
 	// am-bp1r053byu48p****
 	DBClusterIds *string `json:"DBClusterIds,omitempty" xml:"DBClusterIds,omitempty"`
-	// The state of the cluster. Valid values:
+	// The cluster status. Valid values:
 	//
-	// 	- **Preparing**: The cluster is being prepared.
+	// - **Preparing**: Preparing.
 	//
-	// 	- **Creating**: The cluster is being created.
+	// - **Creating**: Creating.
 	//
-	// 	- **Restoring**: The cluster is being restored from a backup.
+	// - **Restoring**: Restoring from a backup.
 	//
-	// 	- **Running**: The cluster is running.
+	// - **Running**: Running.
 	//
-	// 	- **Deleting**: The cluster is being deleted.
+	// - **Deleting**: Deleting.
 	//
-	// 	- **ClassChanging**: The cluster specifications are being changed.
+	// - **ClassChanging**: Changing specifications.
 	//
-	// 	- **NetAddressCreating**: A network connection is being created.
+	// - **NetAddressCreating**: Creating a network.
 	//
-	// 	- **NetAddressDeleting**: A network connection is being deleted.
+	// - **NetAddressDeleting**: Deleting a network.
 	//
 	// example:
 	//
 	// Running
-	DBClusterStatus  *string `json:"DBClusterStatus,omitempty" xml:"DBClusterStatus,omitempty"`
+	DBClusterStatus *string `json:"DBClusterStatus,omitempty" xml:"DBClusterStatus,omitempty"`
+	// The cluster version. Valid values:
+	//
+	// - **3.0**: Data Warehouse Edition.
+	//
+	// - **5.0*	- (default): Data Lakehouse Edition, Enterprise Edition, and Basic Edition.
+	//
+	// - **All**: All editions, including Data Warehouse Edition, Data Lakehouse Edition, Enterprise Edition, and Basic Edition.
+	//
+	// example:
+	//
+	// 3.0
 	DBClusterVersion *string `json:"DBClusterVersion,omitempty" xml:"DBClusterVersion,omitempty"`
-	// The version of the cluster. Set the value to **3.0**.
+	// The cluster version. Set the value to **3.0**.
 	//
 	// example:
 	//
@@ -89,7 +100,7 @@ type DescribeDBClustersRequest struct {
 	DBVersion    *string `json:"DBVersion,omitempty" xml:"DBVersion,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Pages start from page 1. Default value: **1**.
+	// The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: **1**.
 	//
 	// example:
 	//
@@ -97,19 +108,19 @@ type DescribeDBClustersRequest struct {
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page. Valid values:
 	//
-	// 	- **30*	- (default)
+	// - **30*	- (default)
 	//
-	// 	- **50**
+	// - **50**
 	//
-	// 	- **100**
+	// - **100**
 	//
 	// example:
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID of the clusters.
+	// The region ID.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region IDs of available regions.
 	//
 	// This parameter is required.
 	//
@@ -117,7 +128,7 @@ type DescribeDBClustersRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
@@ -125,7 +136,7 @@ type DescribeDBClustersRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The tags that are added to the cluster.
+	// The list of tags.
 	Tag []*DescribeDBClustersRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -277,7 +288,7 @@ func (s *DescribeDBClustersRequest) Validate() error {
 }
 
 type DescribeDBClustersRequestTag struct {
-	// The key of tag N that is added to the cluster. You can use tags to filter clusters. A tag is a key-value pair. You can specify up to 20 tags in one request. The letter N specifies the sequence number of each key-value pair and must be unique. The values of N must be consecutive integers that start from 1. Each value of `Tag.N.Key` is paired with a value of `Tag.N.Value`.
+	// The tag key. You can filter the cluster list by tag. You can specify up to 20 tag key-value pairs. The number N in each tag key-value pair must be unique and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to the value of `Tag.N.Value`.
 	//
 	// > The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
 	//
@@ -285,9 +296,9 @@ type DescribeDBClustersRequestTag struct {
 	//
 	// tag1
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of tag N that is added to the cluster. You can use tags to filter clusters. A tag is a key-value pair. You can specify up to 20 tags in one request. The letter N specifies the sequence number of each key-value pair and must be unique. The values of N must be consecutive integers that start from 1. Each value of `Tag.N.Key` is paired with a value of `Tag.N.Value`.
+	// The tag value. You can filter the cluster list by tag. You can specify up to 20 tag key-value pairs. The number N in each tag key-value pair must be unique and must be a consecutive integer starting from 1. The value of `Tag.N.Key` corresponds to the value of `Tag.N.Value`.
 	//
-	// > The tag key can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+	// > The tag value can be up to 64 characters in length and cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iApplyAdviceByIdRequest interface {
 }
 
 type ApplyAdviceByIdRequest struct {
-	// The date when the suggestion is generated. Specify the date in the yyyyMMdd format. The date must be in UTC.
+	// The date when the suggestion was generated. Format: yyyyMMdd (UTC).
 	//
 	// example:
 	//
@@ -35,12 +35,20 @@ type ApplyAdviceByIdRequest struct {
 	// example:
 	//
 	// 0baf1f52-53df-487f-8292-99a03716****
-	AdviceId         *string `json:"AdviceId,omitempty" xml:"AdviceId,omitempty"`
-	ApplyType        *string `json:"ApplyType,omitempty" xml:"ApplyType,omitempty"`
-	BuildImmediately *bool   `json:"BuildImmediately,omitempty" xml:"BuildImmediately,omitempty"`
-	// The cluster ID.
+	AdviceId *string `json:"AdviceId,omitempty" xml:"AdviceId,omitempty"`
+	// The adoption type.
 	//
-	// >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.
+	// example:
+	//
+	// DROP_INDEX
+	ApplyType *string `json:"ApplyType,omitempty" xml:"ApplyType,omitempty"`
+	// Specifies whether to immediately start the build task.
+	//
+	// example:
+	//
+	// false
+	BuildImmediately *bool `json:"BuildImmediately,omitempty" xml:"BuildImmediately,omitempty"`
+	// The cluster ID. You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the cluster ID of a Data Warehouse Edition cluster.
 	//
 	// This parameter is required.
 	//
@@ -48,9 +56,7 @@ type ApplyAdviceByIdRequest struct {
 	//
 	// am-uf6g8w25jacm7****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The region ID of the cluster.
-	//
-	// >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query available regions.
 	//
 	// This parameter is required.
 	//

@@ -28,7 +28,7 @@ type iDescribeActiveOperationMaintainConfRequest interface {
 }
 
 type DescribeActiveOperationMaintainConfRequest struct {
-	// The cluster ID.
+	// The cluster IDs.
 	//
 	// example:
 	//

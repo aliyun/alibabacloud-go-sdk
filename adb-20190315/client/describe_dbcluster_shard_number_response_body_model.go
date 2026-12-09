@@ -20,9 +20,13 @@ type iDescribeDBClusterShardNumberResponseBody interface {
 }
 
 type DescribeDBClusterShardNumberResponseBody struct {
-	// The supported numbers of shards, including the number of current shards and the number of desired shards.
+	// The list of all supported shard counts, including the current shard count and the target shard counts to which the instance can be changed.
 	AvailableShardNumberList []*DescribeDBClusterShardNumberResponseBodyAvailableShardNumberList `json:"AvailableShardNumberList,omitempty" xml:"AvailableShardNumberList,omitempty" type:"Repeated"`
-	// The number of desired shards, excluding the number of current shards.
+	// The target shard counts to which the instance can be changed, excluding the current shard count.
+	//
+	// example:
+	//
+	// [128,256,512]
 	AvailableShardNumbers []*int32 `json:"AvailableShardNumbers,omitempty" xml:"AvailableShardNumbers,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -30,7 +34,7 @@ type DescribeDBClusterShardNumberResponseBody struct {
 	//
 	// CBE843D8-964D-5EA3-9D31-822125611B6E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The number of shards that you want to change during the data migration.
+	// The number of shards for the instance.
 	//
 	// example:
 	//

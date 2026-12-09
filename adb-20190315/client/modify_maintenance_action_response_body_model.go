@@ -16,7 +16,7 @@ type iModifyMaintenanceActionResponseBody interface {
 }
 
 type ModifyMaintenanceActionResponseBody struct {
-	// The O\\&M event ID.
+	// The O\&M event ID.
 	//
 	// example:
 	//

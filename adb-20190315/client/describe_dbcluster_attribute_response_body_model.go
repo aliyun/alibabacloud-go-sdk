@@ -95,59 +95,63 @@ func (s *DescribeDBClusterAttributeResponseBodyItems) Validate() error {
 }
 
 type DescribeDBClusterAttributeResponseBodyItemsDBCluster struct {
-	Category              *string                                                       `json:"Category,omitempty" xml:"Category,omitempty"`
-	CommodityCode         *string                                                       `json:"CommodityCode,omitempty" xml:"CommodityCode,omitempty"`
-	ComputeResource       *string                                                       `json:"ComputeResource,omitempty" xml:"ComputeResource,omitempty"`
-	ConnectionString      *string                                                       `json:"ConnectionString,omitempty" xml:"ConnectionString,omitempty"`
-	CreationTime          *string                                                       `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	DBClusterDescription  *string                                                       `json:"DBClusterDescription,omitempty" xml:"DBClusterDescription,omitempty"`
-	DBClusterId           *string                                                       `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	DBClusterNetworkType  *string                                                       `json:"DBClusterNetworkType,omitempty" xml:"DBClusterNetworkType,omitempty"`
-	DBClusterStatus       *string                                                       `json:"DBClusterStatus,omitempty" xml:"DBClusterStatus,omitempty"`
-	DBClusterType         *string                                                       `json:"DBClusterType,omitempty" xml:"DBClusterType,omitempty"`
-	DBNodeClass           *string                                                       `json:"DBNodeClass,omitempty" xml:"DBNodeClass,omitempty"`
-	DBNodeCount           *int64                                                        `json:"DBNodeCount,omitempty" xml:"DBNodeCount,omitempty"`
-	DBNodeStorage         *int64                                                        `json:"DBNodeStorage,omitempty" xml:"DBNodeStorage,omitempty"`
-	DBVersion             *string                                                       `json:"DBVersion,omitempty" xml:"DBVersion,omitempty"`
-	DiskEncryption        *bool                                                         `json:"DiskEncryption,omitempty" xml:"DiskEncryption,omitempty"`
-	DiskPerformanceLevel  *string                                                       `json:"DiskPerformanceLevel,omitempty" xml:"DiskPerformanceLevel,omitempty"`
-	DiskType              *string                                                       `json:"DiskType,omitempty" xml:"DiskType,omitempty"`
-	DtsJobId              *string                                                       `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
-	ElasticIOResource     *int32                                                        `json:"ElasticIOResource,omitempty" xml:"ElasticIOResource,omitempty"`
-	ElasticIOResourceSize *string                                                       `json:"ElasticIOResourceSize,omitempty" xml:"ElasticIOResourceSize,omitempty"`
-	EnableAirflow         *bool                                                         `json:"EnableAirflow,omitempty" xml:"EnableAirflow,omitempty"`
-	EnableSpark           *bool                                                         `json:"EnableSpark,omitempty" xml:"EnableSpark,omitempty"`
-	Engine                *string                                                       `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	EngineVersion         *string                                                       `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
-	ExecutorCount         *string                                                       `json:"ExecutorCount,omitempty" xml:"ExecutorCount,omitempty"`
-	ExpireTime            *string                                                       `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	Expired               *string                                                       `json:"Expired,omitempty" xml:"Expired,omitempty"`
-	InnerIp               *string                                                       `json:"InnerIp,omitempty" xml:"InnerIp,omitempty"`
-	InnerPort             *string                                                       `json:"InnerPort,omitempty" xml:"InnerPort,omitempty"`
-	KmsId                 *string                                                       `json:"KmsId,omitempty" xml:"KmsId,omitempty"`
-	LockMode              *string                                                       `json:"LockMode,omitempty" xml:"LockMode,omitempty"`
-	LockReason            *string                                                       `json:"LockReason,omitempty" xml:"LockReason,omitempty"`
-	MaintainTime          *string                                                       `json:"MaintainTime,omitempty" xml:"MaintainTime,omitempty"`
-	Mode                  *string                                                       `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	PayType               *string                                                       `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	Port                  *int32                                                        `json:"Port,omitempty" xml:"Port,omitempty"`
-	ProductForm           *string                                                       `json:"ProductForm,omitempty" xml:"ProductForm,omitempty"`
-	ProductVersion        *string                                                       `json:"ProductVersion,omitempty" xml:"ProductVersion,omitempty"`
-	RdsInstanceId         *string                                                       `json:"RdsInstanceId,omitempty" xml:"RdsInstanceId,omitempty"`
-	RegionId              *string                                                       `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	ReservedNodeCount     *int32                                                        `json:"ReservedNodeCount,omitempty" xml:"ReservedNodeCount,omitempty"`
-	ReservedNodeSize      *string                                                       `json:"ReservedNodeSize,omitempty" xml:"ReservedNodeSize,omitempty"`
-	ResourceGroupId       *string                                                       `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	SecondaryVSwitchId    *string                                                       `json:"SecondaryVSwitchId,omitempty" xml:"SecondaryVSwitchId,omitempty"`
-	SecondaryZoneId       *string                                                       `json:"SecondaryZoneId,omitempty" xml:"SecondaryZoneId,omitempty"`
-	StorageResource       *string                                                       `json:"StorageResource,omitempty" xml:"StorageResource,omitempty"`
-	Tags                  *DescribeDBClusterAttributeResponseBodyItemsDBClusterTags     `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
-	TaskInfo              *DescribeDBClusterAttributeResponseBodyItemsDBClusterTaskInfo `json:"TaskInfo,omitempty" xml:"TaskInfo,omitempty" type:"Struct"`
-	UserENIStatus         *bool                                                         `json:"UserENIStatus,omitempty" xml:"UserENIStatus,omitempty"`
-	VPCCloudInstanceId    *string                                                       `json:"VPCCloudInstanceId,omitempty" xml:"VPCCloudInstanceId,omitempty"`
-	VPCId                 *string                                                       `json:"VPCId,omitempty" xml:"VPCId,omitempty"`
-	VSwitchId             *string                                                       `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	ZoneId                *string                                                       `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
+	Category              *string `json:"Category,omitempty" xml:"Category,omitempty"`
+	CommodityCode         *string `json:"CommodityCode,omitempty" xml:"CommodityCode,omitempty"`
+	ComputeResource       *string `json:"ComputeResource,omitempty" xml:"ComputeResource,omitempty"`
+	ConnectionString      *string `json:"ConnectionString,omitempty" xml:"ConnectionString,omitempty"`
+	CreationTime          *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
+	DBClusterDescription  *string `json:"DBClusterDescription,omitempty" xml:"DBClusterDescription,omitempty"`
+	DBClusterId           *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
+	DBClusterNetworkType  *string `json:"DBClusterNetworkType,omitempty" xml:"DBClusterNetworkType,omitempty"`
+	DBClusterStatus       *string `json:"DBClusterStatus,omitempty" xml:"DBClusterStatus,omitempty"`
+	DBClusterType         *string `json:"DBClusterType,omitempty" xml:"DBClusterType,omitempty"`
+	DBNodeClass           *string `json:"DBNodeClass,omitempty" xml:"DBNodeClass,omitempty"`
+	DBNodeCount           *int64  `json:"DBNodeCount,omitempty" xml:"DBNodeCount,omitempty"`
+	DBNodeStorage         *int64  `json:"DBNodeStorage,omitempty" xml:"DBNodeStorage,omitempty"`
+	DBVersion             *string `json:"DBVersion,omitempty" xml:"DBVersion,omitempty"`
+	DiskEncryption        *bool   `json:"DiskEncryption,omitempty" xml:"DiskEncryption,omitempty"`
+	DiskPerformanceLevel  *string `json:"DiskPerformanceLevel,omitempty" xml:"DiskPerformanceLevel,omitempty"`
+	DiskType              *string `json:"DiskType,omitempty" xml:"DiskType,omitempty"`
+	DtsJobId              *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
+	ElasticIOResource     *int32  `json:"ElasticIOResource,omitempty" xml:"ElasticIOResource,omitempty"`
+	ElasticIOResourceSize *string `json:"ElasticIOResourceSize,omitempty" xml:"ElasticIOResourceSize,omitempty"`
+	EnableAirflow         *bool   `json:"EnableAirflow,omitempty" xml:"EnableAirflow,omitempty"`
+	EnableSpark           *bool   `json:"EnableSpark,omitempty" xml:"EnableSpark,omitempty"`
+	Engine                *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
+	EngineVersion         *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
+	ExecutorCount         *string `json:"ExecutorCount,omitempty" xml:"ExecutorCount,omitempty"`
+	ExpireTime            *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
+	Expired               *string `json:"Expired,omitempty" xml:"Expired,omitempty"`
+	InnerIp               *string `json:"InnerIp,omitempty" xml:"InnerIp,omitempty"`
+	InnerPort             *string `json:"InnerPort,omitempty" xml:"InnerPort,omitempty"`
+	KmsId                 *string `json:"KmsId,omitempty" xml:"KmsId,omitempty"`
+	LockMode              *string `json:"LockMode,omitempty" xml:"LockMode,omitempty"`
+	LockReason            *string `json:"LockReason,omitempty" xml:"LockReason,omitempty"`
+	MaintainTime          *string `json:"MaintainTime,omitempty" xml:"MaintainTime,omitempty"`
+	// 部署在 ASI 上的普通实例返回 MCP 访问开关。true 表示已开启，false 表示已关闭。
+	McpAccessEnabled   *bool   `json:"McpAccessEnabled,omitempty" xml:"McpAccessEnabled,omitempty"`
+	Mode               *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	PayType            *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
+	Port               *int32  `json:"Port,omitempty" xml:"Port,omitempty"`
+	ProductForm        *string `json:"ProductForm,omitempty" xml:"ProductForm,omitempty"`
+	ProductVersion     *string `json:"ProductVersion,omitempty" xml:"ProductVersion,omitempty"`
+	RdsInstanceId      *string `json:"RdsInstanceId,omitempty" xml:"RdsInstanceId,omitempty"`
+	RegionId           *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	ReservedNodeCount  *int32  `json:"ReservedNodeCount,omitempty" xml:"ReservedNodeCount,omitempty"`
+	ReservedNodeSize   *string `json:"ReservedNodeSize,omitempty" xml:"ReservedNodeSize,omitempty"`
+	ResourceGroupId    *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	SecondaryVSwitchId *string `json:"SecondaryVSwitchId,omitempty" xml:"SecondaryVSwitchId,omitempty"`
+	SecondaryZoneId    *string `json:"SecondaryZoneId,omitempty" xml:"SecondaryZoneId,omitempty"`
+	StorageResource    *string `json:"StorageResource,omitempty" xml:"StorageResource,omitempty"`
+	// 实例支持的功能。McpAccess 与 AutoMC、ClickhouseEngine 取值格式相同。true 表示该普通实例部署在 ASI 上，支持 MCP；false 表示不支持。当前开关状态见 McpAccessEnabled。
+	SupportedFeatures  map[string]*string                                            `json:"SupportedFeatures,omitempty" xml:"SupportedFeatures,omitempty"`
+	Tags               *DescribeDBClusterAttributeResponseBodyItemsDBClusterTags     `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
+	TaskInfo           *DescribeDBClusterAttributeResponseBodyItemsDBClusterTaskInfo `json:"TaskInfo,omitempty" xml:"TaskInfo,omitempty" type:"Struct"`
+	UserENIStatus      *bool                                                         `json:"UserENIStatus,omitempty" xml:"UserENIStatus,omitempty"`
+	VPCCloudInstanceId *string                                                       `json:"VPCCloudInstanceId,omitempty" xml:"VPCCloudInstanceId,omitempty"`
+	VPCId              *string                                                       `json:"VPCId,omitempty" xml:"VPCId,omitempty"`
+	VSwitchId          *string                                                       `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
+	ZoneId             *string                                                       `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
 }
 
 func (s DescribeDBClusterAttributeResponseBodyItemsDBCluster) String() string {
@@ -290,6 +294,10 @@ func (s *DescribeDBClusterAttributeResponseBodyItemsDBCluster) GetMaintainTime()
 	return s.MaintainTime
 }
 
+func (s *DescribeDBClusterAttributeResponseBodyItemsDBCluster) GetMcpAccessEnabled() *bool {
+	return s.McpAccessEnabled
+}
+
 func (s *DescribeDBClusterAttributeResponseBodyItemsDBCluster) GetMode() *string {
 	return s.Mode
 }
@@ -340,6 +348,10 @@ func (s *DescribeDBClusterAttributeResponseBodyItemsDBCluster) GetSecondaryZoneI
 
 func (s *DescribeDBClusterAttributeResponseBodyItemsDBCluster) GetStorageResource() *string {
 	return s.StorageResource
+}
+
+func (s *DescribeDBClusterAttributeResponseBodyItemsDBCluster) GetSupportedFeatures() map[string]*string {
+	return s.SupportedFeatures
 }
 
 func (s *DescribeDBClusterAttributeResponseBodyItemsDBCluster) GetTags() *DescribeDBClusterAttributeResponseBodyItemsDBClusterTags {
@@ -535,6 +547,11 @@ func (s *DescribeDBClusterAttributeResponseBodyItemsDBCluster) SetMaintainTime(v
 	return s
 }
 
+func (s *DescribeDBClusterAttributeResponseBodyItemsDBCluster) SetMcpAccessEnabled(v bool) *DescribeDBClusterAttributeResponseBodyItemsDBCluster {
+	s.McpAccessEnabled = &v
+	return s
+}
+
 func (s *DescribeDBClusterAttributeResponseBodyItemsDBCluster) SetMode(v string) *DescribeDBClusterAttributeResponseBodyItemsDBCluster {
 	s.Mode = &v
 	return s
@@ -597,6 +614,11 @@ func (s *DescribeDBClusterAttributeResponseBodyItemsDBCluster) SetSecondaryZoneI
 
 func (s *DescribeDBClusterAttributeResponseBodyItemsDBCluster) SetStorageResource(v string) *DescribeDBClusterAttributeResponseBodyItemsDBCluster {
 	s.StorageResource = &v
+	return s
+}
+
+func (s *DescribeDBClusterAttributeResponseBodyItemsDBCluster) SetSupportedFeatures(v map[string]*string) *DescribeDBClusterAttributeResponseBodyItemsDBCluster {
+	s.SupportedFeatures = v
 	return s
 }
 

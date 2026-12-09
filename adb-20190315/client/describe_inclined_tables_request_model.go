@@ -34,7 +34,7 @@ type iDescribeInclinedTablesRequest interface {
 }
 
 type DescribeInclinedTablesRequest struct {
-	// The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.
+	// The ID of the Data Warehouse Edition cluster.
 	//
 	// This parameter is required.
 	//
@@ -42,19 +42,17 @@ type DescribeInclinedTablesRequest struct {
 	//
 	// am-k2jofo4pi5zhd****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The language in which you want to send requests and receive messages. Default value: zh. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The order by which to sort query results. Specify the parameter value in the JSON format.
-	//
-	// Example:
+	// The sort order of the results. The value must be an ordered JSON array. Specify the fields and the sort order in sequence. Example:
 	//
 	// ```
 	//
@@ -72,9 +70,11 @@ type DescribeInclinedTablesRequest struct {
 	//
 	// ```
 	//
-	// Field specifies the field by which to sort the query results. Set the value to Name. Type specifies the sorting order. Valid values: Desc and Asc.
+	// Field: the name of the field by which to sort the results. Only the Name field is supported.
 	//
-	// Field and Type are case-insensitive.
+	// Type: the sort order. Valid values: Desc for descending order, and Asc for ascending order.
+	//
+	// The values are not case-sensitive.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type DescribeInclinedTablesRequest struct {
 	Order        *string `json:"Order,omitempty" xml:"Order,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Pages start from page 1. Default value: 1.
+	// The page number. The value must be a positive integer that does not exceed the maximum value of the INTEGER data type. Default value: 1.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type DescribeInclinedTablesRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The region ID.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
 	//
 	// example:
 	//
@@ -112,12 +112,11 @@ type DescribeInclinedTablesRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The type of the table. Valid values:
+	// The table type. Valid values:
 	//
+	// - **FactTable**: partitioned table
 	//
-	// - **FactTable**: the partitioned table.
-	//
-	// - **DimensionTable**: the dimension table.
+	// - **DimensionTable**: dimension table
 	//
 	// This parameter is required.
 	//
