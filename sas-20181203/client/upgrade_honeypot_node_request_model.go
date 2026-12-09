@@ -18,7 +18,7 @@ type iUpgradeHoneypotNodeRequest interface {
 }
 
 type UpgradeHoneypotNodeRequest struct {
-	// Specifies whether to allow the honeypot to access the Internet. Valid values:
+	// Specifies whether to allow honeypots to access the Internet. Valid values:
 	//
 	// - **true**: Allowed.
 	//
@@ -28,7 +28,7 @@ type UpgradeHoneypotNodeRequest struct {
 	//
 	// true
 	AllowHoneypotAccessInternet *bool `json:"AllowHoneypotAccessInternet,omitempty" xml:"AllowHoneypotAccessInternet,omitempty"`
-	// The language of the request and response. Valid values:
+	// The language of the request and response messages. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -42,7 +42,7 @@ type UpgradeHoneypotNodeRequest struct {
 	//
 	// > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
 	//
-	// Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (400).
+	// Note: This parameter is actually required. If it is not provided, the API returns InvalidParam(400).
 	//
 	// example:
 	//

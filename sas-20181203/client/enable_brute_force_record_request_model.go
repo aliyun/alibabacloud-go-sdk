@@ -24,7 +24,7 @@ type iEnableBruteForceRecordRequest interface {
 }
 
 type EnableBruteForceRecordRequest struct {
-  // The IP address that is specified in the policy.
+  // The IP address blocked to prevent brute-force attacks.
   // 
   // This parameter is required.
   // 
@@ -32,19 +32,19 @@ type EnableBruteForceRecordRequest struct {
   // 
   // 61.155.XX.XX
   BlockIp *string `json:"BlockIp,omitempty" xml:"BlockIp,omitempty"`
-  // The traffic direction that is specified in the policy. Valid values:
+  // The direction of the IP address blocked by the brute-force attacks blocking policy for the server. Valid values:
   // 
-  // 	- **in**: inbound
+  // - **in**: Inbound.
   // 
-  // 	- **out**: outbound
+  // - **out**: Outbound.
   // 
   // example:
   // 
   // in
   Bound *string `json:"Bound,omitempty" xml:"Bound,omitempty"`
-  // The ID of the policy that you want to enable.
+  // The ID of the blocking record for brute-force attacks to be enabled.
   // 
-  // > You can call the [DescribeBruteForceRecords](~~DescribeBruteForceRecords~~) operation to query the IDs of policies.
+  // > This parameter must be the ID of a system-generated blocking record returned by [DescribeBruteForceRecords](~~DescribeBruteForceRecords~~) and does not apply to custom blocking records returned by [DescribeCustomBlockRecords](~~DescribeCustomBlockRecords~~). For custom blocking records, use the [EnableCustomBlockRecord](~~EnableCustomBlockRecord~~) operation.
   // 
   // example:
   // 
@@ -57,7 +57,7 @@ type EnableBruteForceRecordRequest struct {
   // 22/22
   Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
   ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-  // The UUID of the server.
+  // The UUID of the server to which the brute-force attacks prevention rule applies.
   // 
   // This parameter is required.
   // 

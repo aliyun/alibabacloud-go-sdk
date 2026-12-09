@@ -30,7 +30,7 @@ type UpdatePublishBatchRequest struct {
 	//
 	// example:
 	//
-	// 批次1
+	// Batch 1
 	BatchName *string `json:"BatchName,omitempty" xml:"BatchName,omitempty"`
 	// The interval between release batches.
 	//

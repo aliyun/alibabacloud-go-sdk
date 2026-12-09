@@ -26,7 +26,7 @@ type SetSensitiveDefineRuleConfigRequest struct {
 	//
 	// example:
 	//
-	// [{\\"classKey\\": \\"password\\", \\"ruleList\\": [\\"huaweicloud_ak\\", \\"ak_leak\\"]}]
+	// [{\"classKey\": \"password\", \"ruleList\": [\"huaweicloud_ak\", \"ak_leak\"]}]
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
 	// Specifies whether to enable the new ruled for automatic check only on agentless detection. Valid values:
 	//

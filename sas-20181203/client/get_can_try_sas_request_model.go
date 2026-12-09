@@ -16,7 +16,7 @@ type iGetCanTrySasRequest interface {
 }
 
 type GetCanTrySasRequest struct {
-	// Specifies whether the request is from the ECS console. Valid values:
+	// Specifies whether the request is initiated from the ECS console. Valid values:
 	//
 	// - **true**: Yes.
 	//

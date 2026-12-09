@@ -16,7 +16,7 @@ type iGetCheckCountStatisticResponseBody interface {
 }
 
 type GetCheckCountStatisticResponseBody struct {
-	// The risk item statistics.
+	// The list of statistical results for risk items.
 	CheckCountStatisticDTO *GetCheckCountStatisticResponseBodyCheckCountStatisticDTO `json:"CheckCountStatisticDTO,omitempty" xml:"CheckCountStatisticDTO,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,15 +62,17 @@ func (s *GetCheckCountStatisticResponseBody) Validate() error {
 }
 
 type GetCheckCountStatisticResponseBodyCheckCountStatisticDTO struct {
-	// The risk item statistics.
+	// The statistical results for risk items.
 	CheckCountStatisticItems []*GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountStatisticItems `json:"CheckCountStatisticItems,omitempty" xml:"CheckCountStatisticItems,omitempty" type:"Repeated"`
-	// The type of the statistics. Valid values:
+	// The data statistics type. Valid values:
 	//
-	// - **user**: the top five users that are granted excessive permissions.
+	// - **user**: The top 5 over-authorized users.
 	//
-	// - **role**: the top five roles that are granted excessive permissions.
+	// - **role**: The top 5 over-authorized roles.
 	//
-	// - **instance**: the top five cloud services on which risks are detected.
+	// - **instance**: The top 5 risky cloud services.
+	//
+	// - **host**: The top 5 servers with baseline risks.
 	//
 	// example:
 	//
@@ -118,13 +120,13 @@ func (s *GetCheckCountStatisticResponseBodyCheckCountStatisticDTO) Validate() er
 }
 
 type GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountStatisticItems struct {
-	// Check item display name
+	// The display name of the check item.
 	//
 	// example:
 	//
-	// 开启公网访问
+	// Enable public network access
 	CheckShowName *string `json:"CheckShowName,omitempty" xml:"CheckShowName,omitempty"`
-	// The number of the CPU cores used by the host instance.
+	// The number of CPU cores of the server instance.
 	//
 	// example:
 	//
@@ -150,37 +152,37 @@ type GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountStatistic
 	InstanceSubType *int32 `json:"InstanceSubType,omitempty" xml:"InstanceSubType,omitempty"`
 	// The asset subtype of the cloud service. Valid values:
 	//
-	// - If **InstanceTypeName*	- is set to **ECS**, this parameter supports the following valid values:
+	// - If **InstanceType*	- is set to **ECS**, valid values:
 	//
-	//   - **INSTANCE**
+	//     - **INSTANCE**
 	//
-	//   - **DISK**
+	//     - **DISK**
 	//
-	//   - **SECURITY_GROUP**
+	//     - **SECURITY_GROUP**
 	//
-	// - If **InstanceTypeName*	- is set to **ACR**, this parameter supports the following valid values:
+	// - If **InstanceType*	- is set to **ACR**, valid values:
 	//
-	//   - **REPOSITORY_ENTERPRISE**
+	//     - **REPOSITORY_ENTERPRISE**
 	//
-	//   - **REPOSITORY_PERSON**
+	//     - **REPOSITORY_PERSON**
 	//
-	// - If **InstanceTypeName*	- is set to **RAM**, this parameter supports the following valid values:
+	// - If **InstanceType*	- is set to **RAM**, valid values:
 	//
-	//   - **ALIAS**
+	//     - **ALIAS**
 	//
-	//   - **USER**
+	//     - **USER**
 	//
-	//   - **POLICY**
+	//     - **POLICY**
 	//
-	//   - **GROUP**
+	//     - **GROUP**
 	//
-	// - If **InstanceTypeName*	- is set to **WAF**, this parameter supports the following valid value:
+	// - If **InstanceType*	- is set to **WAF**, valid values:
 	//
-	//   - **DOMAIN**
+	//     - **DOMAIN**
 	//
-	// - If **InstanceTypeName*	- is set to other values, this parameter supports the following valid values:
+	// - If **InstanceType*	- is set to other values, valid values:
 	//
-	//   - **INSTANCE**
+	//     - **INSTANCE**
 	//
 	// example:
 	//
@@ -188,21 +190,21 @@ type GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountStatistic
 	InstanceSubTypeName *string `json:"InstanceSubTypeName,omitempty" xml:"InstanceSubTypeName,omitempty"`
 	// The asset type. Valid values:
 	//
-	// - **0**: Elastic Compute Service (ECS) instance.
+	// - **0**: Cloud server
 	//
-	// - **1**: Server Load Balancer (SLB) instance.
+	// - **1**: load balancing
 	//
-	// - **2**: NAT gateway.
+	// - **2**: NAT gateway
 	//
-	// - **3**: ApsaraDB RDS instance.
+	// - **3**: ApsaraDB RDS database
 	//
-	// - **4**: ApsaraDB for MongoDB (MongoDB) instance.
+	// - **4**: ApsaraDB for MongoDB database
 	//
-	// - **5**: Tair (Redis OSS-compatible) (Tair) instance.
+	// - **5**: ApsaraDB for Redis database
 	//
-	// - **6**: container image.
+	// - **6**: Container image
 	//
-	// - **7**: container.
+	// - **7**: Container
 	//
 	// example:
 	//
@@ -210,85 +212,85 @@ type GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountStatistic
 	InstanceType *int32 `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
 	// The asset type of the cloud service. Valid values:
 	//
-	// - **ECS**: ECS.
+	// - **ECS**: Elastic Compute Service (ECS)
 	//
-	// - **SLB**: SLB.
+	// - **SLB**: Server Load Balancer (SLB)
 	//
-	// - **RDS**: ApsaraDB RDS.
+	// - **RDS**: ApsaraDB RDS
 	//
-	// - **MONGODB**: ApsaraDB for MongoDB.
+	// - **MONGODB**: ApsaraDB for MongoDB
 	//
-	// - **KVSTORE**: Tair.
+	// - **KVSTORE**: ApsaraDB for Redis
 	//
-	// - **ACR**: Container Registry.
+	// - **ACR**: Container Registry
 	//
-	// - **CSK**: Container Service for Kubernetes (ACK).
+	// - **CSK**: Container Service for Kubernetes
 	//
-	// - **VPC**: Virtual Private Cloud (VPC).
+	// - **VPC**: Virtual Private Cloud
 	//
-	// - **ACTIONTRAIL**: ActionTrail.
+	// - **ACTIONTRAIL**: ActionTrail
 	//
-	// - **CDN**: Alibaba Cloud CDN (CDN).
+	// - **CDN**: Content Delivery Network
 	//
-	// - **CAS**: Certificate Management Service (formerly SSL Certificates Service).
+	// - **CAS**: Certificate Management Service (formerly SSL Certificates Service)
 	//
-	// - **RDC**: Alibaba Cloud DevOps.
+	// - **RDC**: Apsara DevOps
 	//
-	// - **RAM**: Resource Access Management (RAM).
+	// - **RAM**: Resource Access Management
 	//
-	// - **DDOS**: Anti-DDoS.
+	// - **DDOS**: Anti-DDoS
 	//
-	// - **WAF**: Web Application Firewall (WAF).
+	// - **WAF**: Web Application Firewall
 	//
-	// - **OSS**: Object Storage Service (OSS).
+	// - **OSS**: Object Storage Service
 	//
-	// - **POLARDB**: PolarDB.
+	// - **POLARDB**: PolarDB
 	//
-	// - **POSTGRESQL**: ApsaraDB RDS for PostgreSQL.
+	// - **POSTGRESQL**: PostgreSQL
 	//
-	// - **MSE**: Microservices Engine (MSE).
+	// - **MSE**: Microservices Engine
 	//
-	// - **NAS**: File Storage NAS (NAS).
+	// - **NAS**: Apsara File Storage NAS
 	//
-	// - **SDDP**: Sensitive Data Discovery and Protection (SDDP).
+	// - **SDDP**: Sensitive Data Discovery and Protection
 	//
-	// - **EIP**: Elastic IP Address (EIP).
+	// - **EIP**: Elastic IP Address
 	//
 	// example:
 	//
 	// ECS
 	InstanceTypeName *string `json:"InstanceTypeName,omitempty" xml:"InstanceTypeName,omitempty"`
-	// The public IP address of the host instance.
+	// The public IP address of the server instance.
 	//
 	// example:
 	//
 	// 1.2.XX.XX
 	InternetIp *string `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
-	// The private IP address of the host instance.
+	// The private IP address of the server instance.
 	//
 	// example:
 	//
 	// 1.2.XX.XX
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
-	// The version of the operating system that the host instance runs.
+	// The kernel version of the instance.
 	//
 	// example:
 	//
 	// linux
 	Os *string `json:"Os,omitempty" xml:"Os,omitempty"`
-	// The region.
+	// The region ID.
 	//
 	// example:
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The number of risk items.
+	// The number of risks.
 	//
 	// example:
 	//
 	// 22
 	RiskCount *int32 `json:"RiskCount,omitempty" xml:"RiskCount,omitempty"`
-	// The UUID of the host instance.
+	// The UUID of the server instance.
 	//
 	// example:
 	//
@@ -296,25 +298,41 @@ type GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountStatistic
 	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
 	// The cloud service provider. Valid values:
 	//
-	// - **ALIYUN**: Alibaba Cloud.
+	// - **0**: Alibaba Cloud
 	//
-	// - **TENCENT**: Tencent Cloud.
+	// - **3**: Tencent Cloud
 	//
-	// - **MICROSOFT**: Microsoft Azure.
+	// - **4**: Huawei Cloud
 	//
-	// - **AWS**: AWS.
+	// - **5**: Microsoft Azure
+	//
+	// - **7**: Amazon Web Services (AWS)
+	//
+	// - **14**: Volcengine
+	//
+	// - **16**: Google Cloud
+	//
+	// - **17**: CTyun
+	//
+	// - **18**: Baidu Cloud
+	//
+	// - **19**: UCloud
+	//
+	// - **20**: Kingsoft Cloud
+	//
+	// - **21**: Oracle Cloud
 	//
 	// example:
 	//
-	// ALIYUN
+	// 0
 	Vendor *int32 `json:"Vendor,omitempty" xml:"Vendor,omitempty"`
-	// Vendor name
+	// The name of the cloud service provider.
 	//
 	// example:
 	//
-	// 阿里云
+	// Alibaba Cloud
 	VendorShowName *string `json:"VendorShowName,omitempty" xml:"VendorShowName,omitempty"`
-	// The ID of the VPC to which the host instance belongs.
+	// The ID of the VPC to which the server instance belongs.
 	//
 	// example:
 	//

@@ -24,9 +24,9 @@ type ListPublishBatchRequest struct {
 	//
 	// example:
 	//
-	// 批次1
+	// Batch 1
 	BatchName *string `json:"BatchName,omitempty" xml:"BatchName,omitempty"`
-	// The page number of the current page when paging is used.
+	// The page number of the current page in a paging query.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type ListPublishBatchRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries per page when paging is used.
+	// The maximum number of entries to return per page in a paging query.
 	//
 	// This parameter is required.
 	//

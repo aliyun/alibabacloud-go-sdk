@@ -30,29 +30,29 @@ type iListCloudAssetInstancesRequest interface {
 }
 
 type ListCloudAssetInstancesRequest struct {
-	// The data list queried based on keywords.
+	// The data list to query by keyword.
 	CloudAssetQueryData []*ListCloudAssetInstancesRequestCloudAssetQueryData `json:"CloudAssetQueryData,omitempty" xml:"CloudAssetQueryData,omitempty" type:"Repeated"`
 	// The list of cloud assets.
 	CloudAssetTypes []*ListCloudAssetInstancesRequestCloudAssetTypes `json:"CloudAssetTypes,omitempty" xml:"CloudAssetTypes,omitempty" type:"Repeated"`
 	// Specifies the conditions for searching assets. This parameter is in JSON format and contains the following fields:
 	//
-	// - **name**: the search field.
+	// - **name**: the search criterion.
 	//
-	// - **value**: the value of the search field.
+	// - **value**: the value of the search criterion.
 	//
-	// - **logicalExp**: the logical relationship among multiple search field values. Valid values:
+	// - **logicalExp**: the logical relationship among multiple values of the search criterion. Valid values:
 	//
-	//     - **OR**: specifies an **OR*	- logical relationship among multiple search field values.
+	//     - **OR**: specifies an **OR*	- relationship among multiple values.
 	//
-	//     - **AND**: specifies an **AND*	- logical relationship among multiple search field values.
+	//     - **AND**: specifies an **AND*	- relationship among multiple values.
 	//
 	// > You can call the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation to query the supported search conditions.
 	//
 	// example:
 	//
-	// [{\\"name\\":\\"internetIp\\",\\"value\\":\\"192.168\\",\\"logicalExp\\":\\"OR\\"}]
+	// [{\"name\":\"internetIp\",\"value\":\"192.168\",\"logicalExp\":\"OR\"}]
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
-	// The page number of the current page in a paged query.
+	// The page number of the current page returned for a paged query.
 	//
 	// example:
 	//
@@ -60,15 +60,15 @@ type ListCloudAssetInstancesRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// Specifies whether to return sales-related data. Valid values:
 	//
-	// - **true**: returns sales-related data.
+	// - **true**: The data is returned.
 	//
-	// - **false**: does not return sales-related data.
+	// - **false**: The data is not returned.
 	IsSaleData *bool `json:"IsSaleData,omitempty" xml:"IsSaleData,omitempty"`
 	// Specifies the logical relationship among multiple search conditions. Valid values:
 	//
-	// - **OR**: specifies an **OR*	- logical relationship among multiple search conditions.
+	// - **OR**: specifies an **OR*	- relationship among multiple search conditions.
 	//
-	// - **AND**: specifies an **AND*	- logical relationship among multiple search conditions.
+	// - **AND**: specifies an **AND*	- relationship among multiple search conditions.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type ListCloudAssetInstancesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the Alibaba Cloud account for the member account in the resource directory.
+	// The ID of the Alibaba Cloud account of the member accounts in the resource directory.
 	//
 	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
@@ -214,7 +214,7 @@ type ListCloudAssetInstancesRequestCloudAssetQueryData struct {
 	//
 	// 163.8.8.9
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The query operator. Currently, only INCLUDE is supported.
+	// The query operator. Only INCLUDE is supported.
 	//
 	// example:
 	//
@@ -253,9 +253,9 @@ func (s *ListCloudAssetInstancesRequestCloudAssetQueryData) Validate() error {
 }
 
 type ListCloudAssetInstancesRequestCloudAssetTypes struct {
-	// The subtype of the cloud product.
+	// The subtype of the cloud service.
 	//
-	// > For more information, refer to the AssetSubType parameter in the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation.
+	// > For more information, see the AssetSubType parameter of the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation.
 	//
 	// example:
 	//
@@ -263,21 +263,21 @@ type ListCloudAssetInstancesRequestCloudAssetTypes struct {
 	AssetSubType *int32 `json:"AssetSubType,omitempty" xml:"AssetSubType,omitempty"`
 	// The type of the cloud asset.
 	//
-	// > For more information, refer to the AssetType parameter in the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation.
+	// > For more information, see the AssetType parameter of the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation.
 	//
 	// example:
 	//
 	// 18
 	AssetType *int32 `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
-	// The asset vendor. Valid values:
+	// The vendor of the server. Valid values:
 	//
 	// - **0**: Alibaba Cloud asset
 	//
-	// - **1**: non-Alibaba Cloud asset
+	// - **1**: non-cloud asset
 	//
 	// - **2**: IDC asset
 	//
-	// - **3**, **4**, **5**, and **7**: other cloud asset
+	// - **3**, **4**, **5**, and **7**: other cloud assets
 	//
 	// - **8**: lightweight asset
 	//

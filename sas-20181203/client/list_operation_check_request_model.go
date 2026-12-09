@@ -17,6 +17,8 @@ type iListOperationCheckRequest interface {
 	GetLang() *string
 	SetOperationTaskInstances(v []*ListOperationCheckRequestOperationTaskInstances) *ListOperationCheckRequest
 	GetOperationTaskInstances() []*ListOperationCheckRequestOperationTaskInstances
+	SetResourceDirectoryAccountId(v int64) *ListOperationCheckRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStartTime(v int64) *ListOperationCheckRequest
 	GetStartTime() *int64
 	SetType(v string) *ListOperationCheckRequest
@@ -26,7 +28,7 @@ type iListOperationCheckRequest interface {
 type ListOperationCheckRequest struct {
 	// The ID of the check item.
 	//
-	// > Call the [ListCheckResult](~~ListCheckResult~~) operation to retrieve this parameter.
+	// > Call the [ListCheckResult](~~ListCheckResult~~) operation to obtain this parameter.
 	//
 	// This parameter is required. If this parameter is not provided, the operation returns the CspmParamIllegal (invalid parameter) error.
 	//
@@ -34,7 +36,7 @@ type ListOperationCheckRequest struct {
 	//
 	// 23
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
-	// The timestamp of the end time of the queried task. Unit: milliseconds.
+	// The timestamp of the end time of the queried task, in milliseconds.
 	//
 	// example:
 	//
@@ -52,11 +54,12 @@ type ListOperationCheckRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The information about the instances to be operated.
 	//
-	// > The information about each instance must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns the CspmParamIllegal (invalid parameter) error.
+	// > Each instance information must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns the CspmParamIllegal (invalid parameter) error.
 	//
 	// This parameter is required.
-	OperationTaskInstances []*ListOperationCheckRequestOperationTaskInstances `json:"OperationTaskInstances,omitempty" xml:"OperationTaskInstances,omitempty" type:"Repeated"`
-	// The timestamp of the start time of the queried task. Unit: milliseconds.
+	OperationTaskInstances     []*ListOperationCheckRequestOperationTaskInstances `json:"OperationTaskInstances,omitempty" xml:"OperationTaskInstances,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64                                             `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The timestamp of the start time of the queried task, in milliseconds.
 	//
 	// example:
 	//
@@ -102,6 +105,10 @@ func (s *ListOperationCheckRequest) GetOperationTaskInstances() []*ListOperation
 	return s.OperationTaskInstances
 }
 
+func (s *ListOperationCheckRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListOperationCheckRequest) GetStartTime() *int64 {
 	return s.StartTime
 }
@@ -127,6 +134,11 @@ func (s *ListOperationCheckRequest) SetLang(v string) *ListOperationCheckRequest
 
 func (s *ListOperationCheckRequest) SetOperationTaskInstances(v []*ListOperationCheckRequestOperationTaskInstances) *ListOperationCheckRequest {
 	s.OperationTaskInstances = v
+	return s
+}
+
+func (s *ListOperationCheckRequest) SetResourceDirectoryAccountId(v int64) *ListOperationCheckRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -166,7 +178,7 @@ type ListOperationCheckRequestOperationTaskInstances struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The vendor of the asset. Valid values:
+	// The asset vendor. Valid values:
 	//
 	// - **ALIYUN**: Alibaba Cloud
 	//

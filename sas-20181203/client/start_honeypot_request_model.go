@@ -16,9 +16,9 @@ type iStartHoneypotRequest interface {
 }
 
 type StartHoneypotRequest struct {
-	// The ID of the honeypot.
+	// The honeypot ID.
 	//
-	// >  You can call the [ListHoneypot](~~ListHoneypot~~) operation to query the IDs of honeypots.
+	// > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
 	//
 	// This parameter is required.
 	//
@@ -26,11 +26,11 @@ type StartHoneypotRequest struct {
 	//
 	// dba7d44775be8e0e5888ee3b1a62554a93d2512247cabc38ddeac17a3b3f****
 	HoneypotId *string `json:"HoneypotId,omitempty" xml:"HoneypotId,omitempty"`
-	// The language of the content in the request and response messages. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//

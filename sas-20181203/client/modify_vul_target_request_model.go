@@ -30,7 +30,7 @@ type ModifyVulTargetRequest struct {
 	//
 	// example:
 	//
-	// {\\"vulType\\":\\"sys\\"}
+	// {\"vulType\":\"sys\"}
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
 	// The operation target. This parameter is in JSON format and contains the following fields:
 	//
@@ -46,7 +46,7 @@ type ModifyVulTargetRequest struct {
 	//
 	// example:
 	//
-	// [{\\"target\\": \\"9cd5c684-7201-4de5-ad2c-cea89a5e****\\", \\"targetType\\": \\"uuid\\", \\"flag\\": \\"add\\"}]
+	// [{\"target\": \"9cd5c684-7201-4de5-ad2c-cea89a5e****\", \"targetType\": \"uuid\", \"flag\": \"add\"}]
 	Target *string `json:"Target,omitempty" xml:"Target,omitempty"`
 }
 

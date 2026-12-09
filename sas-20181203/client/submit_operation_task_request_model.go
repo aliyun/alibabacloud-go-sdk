@@ -19,6 +19,8 @@ type iSubmitOperationTaskRequest interface {
 	GetRelationKey() *string
 	SetRepairTempParam(v []*SubmitOperationTaskRequestRepairTempParam) *SubmitOperationTaskRequest
 	GetRepairTempParam() []*SubmitOperationTaskRequestRepairTempParam
+	SetResourceDirectoryAccountId(v int64) *SubmitOperationTaskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *SubmitOperationTaskRequest
 	GetType() *string
 }
@@ -55,7 +57,8 @@ type SubmitOperationTaskRequest struct {
 	// CSPM_OPERATION_RELATION_KEY_173***
 	RelationKey *string `json:"RelationKey,omitempty" xml:"RelationKey,omitempty"`
 	// The temporary parameters required for the remediation task.
-	RepairTempParam []*SubmitOperationTaskRequestRepairTempParam `json:"RepairTempParam,omitempty" xml:"RepairTempParam,omitempty" type:"Repeated"`
+	RepairTempParam            []*SubmitOperationTaskRequestRepairTempParam `json:"RepairTempParam,omitempty" xml:"RepairTempParam,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64                                       `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The task type for the submitted task. Valid values:
 	//
 	// - REPAIR: remediation task
@@ -98,6 +101,10 @@ func (s *SubmitOperationTaskRequest) GetRepairTempParam() []*SubmitOperationTask
 	return s.RepairTempParam
 }
 
+func (s *SubmitOperationTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *SubmitOperationTaskRequest) GetType() *string {
 	return s.Type
 }
@@ -124,6 +131,11 @@ func (s *SubmitOperationTaskRequest) SetRelationKey(v string) *SubmitOperationTa
 
 func (s *SubmitOperationTaskRequest) SetRepairTempParam(v []*SubmitOperationTaskRequestRepairTempParam) *SubmitOperationTaskRequest {
 	s.RepairTempParam = v
+	return s
+}
+
+func (s *SubmitOperationTaskRequest) SetResourceDirectoryAccountId(v int64) *SubmitOperationTaskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

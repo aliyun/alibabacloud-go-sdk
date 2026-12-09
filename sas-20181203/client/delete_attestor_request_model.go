@@ -18,14 +18,14 @@ type iDeleteAttestorRequest interface {
 }
 
 type DeleteAttestorRequest struct {
-	// The name of the attestor.
+	// The name of the attester. This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400), and the fault message is "The parameter Name should not be empty."
 	//
 	// example:
 	//
 	// attestor
 	Name            *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The IP address of the access source.
+	// The source IP address.
 	//
 	// example:
 	//

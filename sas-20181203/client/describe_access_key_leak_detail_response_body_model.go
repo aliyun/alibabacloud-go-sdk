@@ -72,7 +72,7 @@ type DescribeAccessKeyLeakDetailResponseBody struct {
 	//
 	// example:
 	//
-	// \\n1231 \\nak=yourAccessKeyID \\n12311123 \\nsk1999 \\nsk1999sk1999 \\nsk1999sk1999 \\n\\n\\ntest001 ak hht \\nak=yourAccessKeyID \\nsk=yourAccessKeySecret
+	// \n1231 \nak=yourAccessKeyID \n12311123 \nsk1999 \nsk1999sk1999 \nsk1999sk1999 \n\n\ntest001 ak hht \nak=yourAccessKeyID \nsk=yourAccessKeySecret
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The time when the AccessKey pair leak event was handled. The value is in the YYYY-MM-DD HH:mm:ss format.
 	//

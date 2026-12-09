@@ -16,9 +16,9 @@ type iGetHoneypotPresetRequest interface {
 }
 
 type GetHoneypotPresetRequest struct {
-	// The ID of the honeypot template.
+	// The unique ID of the honeypot template.
 	//
-	// > You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to query the IDs of honeypot templates.
+	// > You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to query the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -26,11 +26,11 @@ type GetHoneypotPresetRequest struct {
 	//
 	// 207ca117-44b9-495d-84e7-50289b4cxxxx
 	HoneypotPresetId *string `json:"HoneypotPresetId,omitempty" xml:"HoneypotPresetId,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//

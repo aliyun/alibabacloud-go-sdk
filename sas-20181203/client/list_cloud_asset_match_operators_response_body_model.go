@@ -445,7 +445,7 @@ type ListCloudAssetMatchOperatorsResponseBodyMatchTypeOperatorsMatchOperators st
 	//
 	// 7. <: less than
 	//
-	// 8. <=: less than or equal to (Note: There seems to be a repetition here, likely meant to be \\"<=\\" for \\"less than or equal to\\")
+	// 8. <=: less than or equal to (Note: There seems to be a repetition here, likely meant to be \"<=\" for \"less than or equal to\")
 	//
 	// - For INTEGER type:
 	//

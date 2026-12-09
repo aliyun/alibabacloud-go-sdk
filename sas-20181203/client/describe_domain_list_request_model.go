@@ -22,7 +22,7 @@ type iDescribeDomainListRequest interface {
 }
 
 type DescribeDomainListRequest struct {
-	// The page number of the page to return in a paged query. Default value: **1**, which indicates that the first page is returned.
+	// The number of the page to return. Default value: **1**, which indicates that the query results are displayed starting from the first page.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type DescribeDomainListRequest struct {
 	//
 	// - **root**: root domain name
 	//
-	// - **sub**: subdomain name.
+	// - **sub**: subdomain
 	//
 	// example:
 	//
@@ -44,13 +44,13 @@ type DescribeDomainListRequest struct {
 	//
 	// sas
 	FuzzyDomain *string `json:"FuzzyDomain,omitempty" xml:"FuzzyDomain,omitempty"`
-	// The number of domain names to display on each page in a paged query. Default value: **10**, which indicates that 10 domain names are displayed on each page.
+	// The Settings for paging in a paged query. This parameter specifies the number of domain names to return on each page. Default value: **10**, which indicates that 10 domain names are displayed on each page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The IP address of the access source.
+	// The source IP address.
 	//
 	// example:
 	//

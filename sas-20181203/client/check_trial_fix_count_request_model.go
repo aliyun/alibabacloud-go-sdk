@@ -38,7 +38,7 @@ type CheckTrialFixCountRequest struct {
 	//
 	// example:
 	//
-	// [{\\"name\\":\\"oval:com.redhat.rhsa:def:20192143\\",\\"uuid\\":\\"80ee3226-1f96-4da0-a3ed-55c104e2****\\",\\"tag\\":\\"oval\\"}]
+	// [{\"name\":\"oval:com.redhat.rhsa:def:20192143\",\"uuid\":\"80ee3226-1f96-4da0-a3ed-55c104e2****\",\"tag\":\"oval\"}]
 	Info *string `json:"Info,omitempty" xml:"Info,omitempty"`
 	// The type of the vulnerability that you want to fix. Valid values:
 	//

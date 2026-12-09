@@ -26,7 +26,7 @@ type iDescribeTraceInfoDetailRequest interface {
 }
 
 type DescribeTraceInfoDetailRequest struct {
-	// The identifier of the request source. Set the value to **sas**.
+	// The identifier of the request source. The value is fixed as **sas**.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type DescribeTraceInfoDetailRequest struct {
 	//
 	// sas
 	From *string `json:"From,omitempty" xml:"From,omitempty"`
-	// The detection timestamp. Unit: milliseconds.
+	// The timestamp when the detection was performed. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type DescribeTraceInfoDetailRequest struct {
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type DescribeTraceInfoDetailRequest struct {
 	//
 	// 127.0.0.1
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The vertex type. Set the value to **SAS_INCIDENT*	- for security alerts.
+	// The type of the vertex. For alerts, the value is fixed as **SAS_INCIDENT**.
 	//
 	// This parameter is required.
 	//
@@ -72,7 +72,7 @@ type DescribeTraceInfoDetailRequest struct {
 	//
 	// 1627f2d7-aaa2-4ed1-b07a-xxxxxxxxxxxxxx
 	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
-	// The vertex ID. You can obtain this value from the AlarmUniqueInfo parameter returned by the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation.
+	// The ID of the vertex. You can obtain the value from the AlarmUniqueInfo parameter returned by the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation.
 	//
 	// This parameter is required.
 	//

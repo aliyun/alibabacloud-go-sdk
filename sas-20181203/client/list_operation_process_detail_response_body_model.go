@@ -22,7 +22,7 @@ type ListOperationProcessDetailResponseBody struct {
 	PageInfo *ListOperationProcessDetailResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
 	// The list of operation subtask information.
 	ProcessDetails []*ListOperationProcessDetailResponseBodyProcessDetails `json:"ProcessDetails,omitempty" xml:"ProcessDetails,omitempty" type:"Repeated"`
-	// The request ID.
+	// The unique ID of the request.
 	//
 	// example:
 	//
@@ -84,13 +84,13 @@ func (s *ListOperationProcessDetailResponseBody) Validate() error {
 }
 
 type ListOperationProcessDetailResponseBodyPageInfo struct {
-	// The number of entries on the current page.
+	// The number of entries returned on the current page.
 	//
 	// example:
 	//
 	// 10
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page in a paged query.
+	// The page number of the current page for paging in a paged query.
 	//
 	// example:
 	//
@@ -185,7 +185,7 @@ type ListOperationProcessDetailResponseBodyProcessDetails struct {
 	//
 	// 1706544199000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The operation subtask ID.
+	// The ID of the operation subtask.
 	//
 	// example:
 	//
@@ -203,13 +203,13 @@ type ListOperationProcessDetailResponseBodyProcessDetails struct {
 	//
 	// 1730335622000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The operation subtask status code. Valid values:
+	// The status code of the operation subtask. Valid values:
 	//
 	// - 0: Not started.
 	//
 	// - 1: Checking.
 	//
-	// - 2: Succeeded.
+	// - 2: Successful.
 	//
 	// - 3: Timed out.
 	//
@@ -219,7 +219,7 @@ type ListOperationProcessDetailResponseBodyProcessDetails struct {
 	//
 	// 0
 	StatusCode *int32 `json:"StatusCode,omitempty" xml:"StatusCode,omitempty"`
-	// The operation subtask ID.
+	// The ID of the operation subtask.
 	//
 	// example:
 	//

@@ -26,33 +26,35 @@ type iCreateBinarySecurityPolicyRequest interface {
 }
 
 type CreateBinarySecurityPolicyRequest struct {
-	// The information about the cluster.
+	// The cluster information.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// [{\\"ClusterId\\":\\"cc12429dbb8f644f690b0623fb52b4737\\",\\"Namespaces\\":[\\"default\\"]},{\\"ClusterId\\":\\"c9f5b93a8da8f4341b774d79fdbcedb3c\\",\\"Namespaces\\":[\\"default\\"]}]
+	// [{\"ClusterId\":\"cc12429dbb8f644f690b0623fb52b4737\",\"Namespaces\":[\"default\"]},{\"ClusterId\":\"c9f5b93a8da8f4341b774d79fdbcedb3c\",\"Namespaces\":[\"default\"]}]
 	Clusters *string `json:"Clusters,omitempty" xml:"Clusters,omitempty"`
-	// The name of the policy.
+	// The policy name.
 	//
 	// example:
 	//
 	// mv-test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The content of the policy. Specify a value in the JSON format. You can specify the following keys:
+	// The policy content in JSON format. Valid keys:
 	//
-	// 	- **policyMode**: the type of the policy. Default value: requireAttestor.
+	// - **policyMode**: the policy type. Default value: requireAttestor.
 	//
-	// 	- **requiredAttestors**: the required witnesses.
+	// - **requiredAttestors**: the required attestors.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// {\\"PolicyMode\\":\\"requireAttestor\\",\\"RequiredAttestors\\":[\\"test-xcs-04-12-heyuan\\"]}
+	// {\"PolicyMode\":\"requireAttestor\",\"RequiredAttestors\":[\"test-xcs-04-12-heyuan\"]}
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
-	// The description.
+	// The remark.
+	//
+	// > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter Remark should not be empty.
 	//
 	// example:
 	//
@@ -65,15 +67,15 @@ type CreateBinarySecurityPolicyRequest struct {
 	//
 	// 59.82.XXX.XXX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The status of the policy. Valid values:
+	// The policy status. Valid values:
 	//
-	// 	- **enable**
+	// - **enabled**: Enables the policy.
 	//
-	// 	- **disable**
+	// - **disabled**: Disables the policy.
 	//
 	// example:
 	//
-	// enable
+	// enabled
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 

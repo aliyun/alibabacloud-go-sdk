@@ -20,7 +20,7 @@ type iDeleteSecurityEventMarkMissListRequest interface {
 type DeleteSecurityEventMarkMissListRequest struct {
 	// The list of alert whitelist rule IDs.
 	Ids []*int64 `json:"Ids,omitempty" xml:"Ids,omitempty" type:"Repeated"`
-	// The Alibaba Cloud account ID of the member accounts in the resource folder.
+	// The ID of the Alibaba Cloud account to which the member account in the resource directory belongs.
 	//
 	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//

@@ -23,6 +23,8 @@ type iCreateCheckItemShrinkRequest interface {
 	GetInstanceType() *string
 	SetRemark(v string) *CreateCheckItemShrinkRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *CreateCheckItemShrinkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskLevel(v string) *CreateCheckItemShrinkRequest
 	GetRiskLevel() *string
 	SetSectionIds(v []*int64) *CreateCheckItemShrinkRequest
@@ -38,7 +40,7 @@ type iCreateCheckItemShrinkRequest interface {
 type CreateCheckItemShrinkRequest struct {
 	// The help information of the check item.
 	AssistInfoShrink *string `json:"AssistInfo,omitempty" xml:"AssistInfo,omitempty"`
-	// The rule definition of the custom check item.
+	// The definition rule of the custom check item.
 	//
 	// This parameter is required.
 	//
@@ -82,6 +84,14 @@ type CreateCheckItemShrinkRequest struct {
 	//
 	// remark
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The risk level of the check item. Valid values:
 	//
 	// - **HIGH**: High risk.
@@ -96,7 +106,7 @@ type CreateCheckItemShrinkRequest struct {
 	//
 	// LOW
 	RiskLevel *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
-	// The IDs of the sections associated with the check item.
+	// The array of section IDs associated with the check item.
 	//
 	// This parameter is required.
 	SectionIds []*int64 `json:"SectionIds,omitempty" xml:"SectionIds,omitempty" type:"Repeated"`
@@ -104,13 +114,13 @@ type CreateCheckItemShrinkRequest struct {
 	SolutionShrink *string `json:"Solution,omitempty" xml:"Solution,omitempty"`
 	// The status of the check item. Valid values:
 	//
-	// - **EDIT**: Being edited.
+	// - **EDIT**: Editing.
 	//
 	// - **RELEASE**: Published.
 	//
-	// > - Changing the status from **Published*	- to **Being edited*	- will purge all historical records.
+	// > - Changing the status from **Published*	- to **Editing*	- clears all historical records.
 	//
-	// > - Only check items in the **Published*	- status can be used for checks.
+	// > - You can use the check item to perform checks only when it is in the **Published*	- state.
 	//
 	// This parameter is required.
 	//
@@ -166,6 +176,10 @@ func (s *CreateCheckItemShrinkRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *CreateCheckItemShrinkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateCheckItemShrinkRequest) GetRiskLevel() *string {
 	return s.RiskLevel
 }
@@ -218,6 +232,11 @@ func (s *CreateCheckItemShrinkRequest) SetInstanceType(v string) *CreateCheckIte
 
 func (s *CreateCheckItemShrinkRequest) SetRemark(v string) *CreateCheckItemShrinkRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *CreateCheckItemShrinkRequest) SetResourceDirectoryAccountId(v int64) *CreateCheckItemShrinkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

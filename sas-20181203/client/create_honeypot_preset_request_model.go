@@ -30,23 +30,23 @@ type CreateHoneypotPresetRequest struct {
 	//
 	// webmin
 	HoneypotImageName *string `json:"HoneypotImageName,omitempty" xml:"HoneypotImageName,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The custom configurations of the honeypot template. The value is a JSON string that contains the following fields:
+	// The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:
 	//
-	// 	- **portrait_option**: Social Source Tracing
+	// - **portrait_option**: social tracing
 	//
-	// 	- **burp**: Burp-specific Defense
+	// - **burp**: Burp countermeasure
 	//
-	// 	- **trojan_git**: Git-specific Defense
+	// - **trojan_git**: Git countermeasure
 	//
 	// This parameter is required.
 	//
@@ -54,9 +54,9 @@ type CreateHoneypotPresetRequest struct {
 	//
 	// {"burp":"close","trojan_git":"close","portrait_option":"true"}
 	Meta *string `json:"Meta,omitempty" xml:"Meta,omitempty"`
-	// The ID of the management node to which you want to deploy honeypots.
+	// The unique ID of the honeypot management node.
 	//
-	// > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to query the IDs of management nodes.
+	// > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//

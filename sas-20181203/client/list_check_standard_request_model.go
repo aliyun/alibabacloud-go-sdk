@@ -17,6 +17,8 @@ type iListCheckStandardRequest interface {
 	GetInstanceTypes() []*string
 	SetLang(v string) *ListCheckStandardRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *ListCheckStandardRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTaskSources(v []*string) *ListCheckStandardRequest
 	GetTaskSources() []*string
 	SetVendors(v []*string) *ListCheckStandardRequest
@@ -24,35 +26,41 @@ type iListCheckStandardRequest interface {
 }
 
 type ListCheckStandardRequest struct {
-	// The target cloud service instance ID for the check item.
+	// The instance ID of the target cloud service for the check items.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
-	// The subtype of the cloud service.
+	// The subtypes of cloud services.
 	InstanceSubTypes []*string `json:"InstanceSubTypes,omitempty" xml:"InstanceSubTypes,omitempty" type:"Repeated"`
-	// The asset type of the cloud service.
+	// The asset types of cloud services.
 	InstanceTypes []*string `json:"InstanceTypes,omitempty" xml:"InstanceTypes,omitempty" type:"Repeated"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of task sources.
 	TaskSources []*string `json:"TaskSources,omitempty" xml:"TaskSources,omitempty" type:"Repeated"`
-	// The list of cloud vendors. Valid values:
+	// The list of cloud providers. Valid values:
 	//
-	// - **ALIYUN**: Alibaba Cloud.
+	// - **ALIYUN**: Alibaba Cloud
 	//
-	// - **TENCENT**: Tencent Cloud.
+	// - **TENCENT**: Tencent Cloud
 	//
-	// - **HUAWEICLOUD**: Huawei Cloud.
+	// - **HUAWEICLOUD**: Huawei Cloud
 	//
-	// - **MICROSOFT**: Azure.
+	// - **MICROSOFT**: Azure
 	//
-	// - **AWS**: Amazon Web Services (AWS).
+	// - **AWS**: Amazon Web Services (AWS)
 	Vendors []*string `json:"Vendors,omitempty" xml:"Vendors,omitempty" type:"Repeated"`
 }
 
@@ -80,6 +88,10 @@ func (s *ListCheckStandardRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *ListCheckStandardRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListCheckStandardRequest) GetTaskSources() []*string {
 	return s.TaskSources
 }
@@ -105,6 +117,11 @@ func (s *ListCheckStandardRequest) SetInstanceTypes(v []*string) *ListCheckStand
 
 func (s *ListCheckStandardRequest) SetLang(v string) *ListCheckStandardRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *ListCheckStandardRequest) SetResourceDirectoryAccountId(v int64) *ListCheckStandardRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

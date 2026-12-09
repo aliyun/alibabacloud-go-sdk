@@ -9,8 +9,6 @@ type iDescribeCheckWarningCountRequest interface {
 	dara.Model
 	String() string
 	GoString() string
-	SetAliUid(v int64) *DescribeCheckWarningCountRequest
-	GetAliUid() *int64
 	SetCheckId(v int64) *DescribeCheckWarningCountRequest
 	GetCheckId() *int64
 	SetRiskId(v int64) *DescribeCheckWarningCountRequest
@@ -20,15 +18,9 @@ type iDescribeCheckWarningCountRequest interface {
 }
 
 type DescribeCheckWarningCountRequest struct {
-	// The ID of the Alibaba Cloud account.
-	//
-	// example:
-	//
-	// 103784262032****
-	AliUid *int64 `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
 	// The ID of the check item.
 	//
-	// >  You can call the [ListCheckItemWarningSummary](~~ListCheckItemWarningSummary~~) operation to query the IDs of check items.
+	// > You can call the [ListCheckItemWarningSummary](~~ListCheckItemWarningSummary~~) operation to obtain the ID of the check item.
 	//
 	// example:
 	//
@@ -36,21 +28,21 @@ type DescribeCheckWarningCountRequest struct {
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
 	// The ID of the risk item.
 	//
-	// >  You can call the [DescribeCheckWarningSummary](~~DescribeCheckWarningSummary~~) operation to query the IDs of risk items.
+	// > You can call the [DescribeCheckWarningSummary](~~DescribeCheckWarningSummary~~) operation to obtain the ID of the risk item.
 	//
 	// example:
 	//
 	// 43
 	RiskId *int64 `json:"RiskId,omitempty" xml:"RiskId,omitempty"`
-	// The status of the check item. Valid values:
+	// The status of the check item alert.
 	//
-	// 	- **1**: failed
+	// - **1**: Failed.
 	//
-	// 	- **2**: verifying
+	// - **2**: Verifying.
 	//
-	// 	- **3**: passed
+	// - **3**: Passed.
 	//
-	// 	- **6**: ignored
+	// - **6**: Ignored.
 	//
 	// example:
 	//
@@ -66,10 +58,6 @@ func (s DescribeCheckWarningCountRequest) GoString() string {
 	return s.String()
 }
 
-func (s *DescribeCheckWarningCountRequest) GetAliUid() *int64 {
-	return s.AliUid
-}
-
 func (s *DescribeCheckWarningCountRequest) GetCheckId() *int64 {
 	return s.CheckId
 }
@@ -80,11 +68,6 @@ func (s *DescribeCheckWarningCountRequest) GetRiskId() *int64 {
 
 func (s *DescribeCheckWarningCountRequest) GetStatus() *int32 {
 	return s.Status
-}
-
-func (s *DescribeCheckWarningCountRequest) SetAliUid(v int64) *DescribeCheckWarningCountRequest {
-	s.AliUid = &v
-	return s
 }
 
 func (s *DescribeCheckWarningCountRequest) SetCheckId(v int64) *DescribeCheckWarningCountRequest {

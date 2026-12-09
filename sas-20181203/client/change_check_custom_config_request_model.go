@@ -17,6 +17,8 @@ type iChangeCheckCustomConfigRequest interface {
 	GetRegionId() *string
 	SetRepairConfigs(v []*ChangeCheckCustomConfigRequestRepairConfigs) *ChangeCheckCustomConfigRequest
 	GetRepairConfigs() []*ChangeCheckCustomConfigRequestRepairConfigs
+	SetResourceDirectoryAccountId(v int64) *ChangeCheckCustomConfigRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ChangeCheckCustomConfigRequest struct {
@@ -32,16 +34,24 @@ type ChangeCheckCustomConfigRequest struct {
 	CustomConfigs []*ChangeCheckCustomConfigRequestCustomConfigs `json:"CustomConfigs,omitempty" xml:"CustomConfigs,omitempty" type:"Repeated"`
 	// The region of the Security Center instance. Valid values:
 	//
-	// - **cn-hangzhou:*	- China
+	// - **cn-hangzhou**: China (Hangzhou)
 	//
-	// - **ap-southeast-1:*	- Singapore
+	// - **ap-southeast-1**: Singapore
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The repair parameters supported by the repair feature of the check item.
+	// The repair parameters supported by the check item repair feature.
 	RepairConfigs []*ChangeCheckCustomConfigRequestRepairConfigs `json:"RepairConfigs,omitempty" xml:"RepairConfigs,omitempty" type:"Repeated"`
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ChangeCheckCustomConfigRequest) String() string {
@@ -68,6 +78,10 @@ func (s *ChangeCheckCustomConfigRequest) GetRepairConfigs() []*ChangeCheckCustom
 	return s.RepairConfigs
 }
 
+func (s *ChangeCheckCustomConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ChangeCheckCustomConfigRequest) SetCheckId(v int64) *ChangeCheckCustomConfigRequest {
 	s.CheckId = &v
 	return s
@@ -85,6 +99,11 @@ func (s *ChangeCheckCustomConfigRequest) SetRegionId(v string) *ChangeCheckCusto
 
 func (s *ChangeCheckCustomConfigRequest) SetRepairConfigs(v []*ChangeCheckCustomConfigRequestRepairConfigs) *ChangeCheckCustomConfigRequest {
 	s.RepairConfigs = v
+	return s
+}
+
+func (s *ChangeCheckCustomConfigRequest) SetResourceDirectoryAccountId(v int64) *ChangeCheckCustomConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -111,19 +130,19 @@ func (s *ChangeCheckCustomConfigRequest) Validate() error {
 }
 
 type ChangeCheckCustomConfigRequestCustomConfigs struct {
-	// The name of the custom configuration item, which is unique within the check item.
+	// The name of the custom configuration item for the check item. The name must be unique within the same check item.
 	//
 	// example:
 	//
 	// SessionTimeMax
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The operation type of the custom configuration item. Set this parameter to DELETE only when deleting a configuration item. You do not need to specify this parameter for create or update operations.
+	// The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when you delete the item. You do not need to set this parameter when you create or update the item.
 	//
 	// example:
 	//
 	// DELETE
 	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
-	// The user-configured value string of the custom configuration item.
+	// The user-configured string value of the custom configuration item for the check item.
 	//
 	// example:
 	//
@@ -171,25 +190,25 @@ func (s *ChangeCheckCustomConfigRequestCustomConfigs) Validate() error {
 }
 
 type ChangeCheckCustomConfigRequestRepairConfigs struct {
-	// The ID of the repair flow used during the repair process.
+	// The ID of the repair flow corresponding to the repair operation.
 	//
 	// example:
 	//
 	// ascgrmscyjgs*********
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// The name of the repair parameter, which is unique within the check item.
+	// The name of the repair parameter for the check item. The name must be unique within the same check item.
 	//
 	// example:
 	//
 	// Port
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The operation type of the custom configuration item. Set this parameter to DELETE only when deleting a configuration item. You do not need to specify this parameter for create or update operations.
+	// The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when you delete the item. You do not need to set this parameter when you create or update the item.
 	//
 	// example:
 	//
 	// DELETE
 	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
-	// The user-configured value string of the repair configuration item.
+	// The user-configured string value of the repair configuration item for the check item.
 	//
 	// example:
 	//

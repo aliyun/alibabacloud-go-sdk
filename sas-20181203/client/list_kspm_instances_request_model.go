@@ -26,41 +26,41 @@ type iListKspmInstancesRequest interface {
 type ListKspmInstancesRequest struct {
 	// The list of asset type information for Kubernetes assets.
 	CloudAssetTypes []*ListKspmInstancesRequestCloudAssetTypes `json:"CloudAssetTypes,omitempty" xml:"CloudAssetTypes,omitempty" type:"Repeated"`
-	// The search conditions for assets. This parameter is in JSON format. Pay attention to letter case when you specify this parameter. The following fields are included:
+	// Specifies the conditions for searching assets. This parameter is in JSON format and is case-sensitive. It includes the following fields:
 	//
-	// - **name**: the search item.
+	// - **name**: the search field.
 	//
-	// - **value**: the value of the search item.
+	// - **value**: the value of the search field.
 	//
 	// - **logicalExp**: the logical relationship between multiple conditions. Valid values:
 	//
-	//     - **OR**: The conditions are in an OR relationship.
+	//     - **OR**: The conditions have an **OR*	- logical relationship.
 	//
-	//     - **AND**: The conditions are in an AND relationship.
+	//     - **AND**: The conditions have an **AND*	- logical relationship.
 	//
-	// > You can search by region, instance name, instance ID, alert status, risk status, or tag.
+	// > You can search by region, instance name, instance ID, alert status, risk status, and tags.
 	//
 	// example:
 	//
 	// [{"name":"vulStatus","value":"YES","logicalExp":"AND"}]
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
-	// The page number of the page to return in the query results. Default value: 1, which indicates that the results are returned starting from page 1.
+	// The page number of the page to return. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The logical relationship between multiple search conditions. Valid values:
+	// Specifies the logical relationship between multiple search conditions. Valid values:
 	//
-	// - **OR**: The search conditions are in an OR relationship.
+	// - **OR**: The search conditions have an **OR*	- logical relationship.
 	//
-	// - **AND**: The search conditions are in an AND relationship.
+	// - **AND**: The search conditions have an **AND*	- logical relationship.
 	//
 	// example:
 	//
 	// OR
 	LogicalExp *string `json:"LogicalExp,omitempty" xml:"LogicalExp,omitempty"`
-	// The maximum number of entries per page in a paged query. Default value: 20.
+	// The maximum number of entries to return on each page in a paged query. Default value: 20.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ func (s *ListKspmInstancesRequest) Validate() error {
 }
 
 type ListKspmInstancesRequestCloudAssetTypes struct {
-	// The subtype of the asset. The value is in the format of asset type - subtype. Valid values:
+	// The subtype of the product. The asset type and subtype. Valid values:
 	//
 	// - **0**: Workload
 	//
@@ -206,7 +206,7 @@ type ListKspmInstancesRequestCloudAssetTypes struct {
 	//
 	//     	- **0**: LimitRanges
 	//
-	//     	- **1**: ResourceQuota.
+	//     	- **1**: ResourceQuota
 	//
 	// example:
 	//
@@ -230,13 +230,13 @@ type ListKspmInstancesRequestCloudAssetTypes struct {
 	//
 	// - **7**: Configuration
 	//
-	// - **8**: Policies.
+	// - **8**: Policies
 	//
 	// example:
 	//
 	// 0
 	AssetType *int32 `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
-	// The asset vendor. This parameter is fixed to **200**.
+	// The vendor of the asset. Set the value to **200**.
 	//
 	// example:
 	//

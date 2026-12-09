@@ -18,7 +18,7 @@ type iAddCheckInstanceResultWhiteListResponseBody interface {
 }
 
 type AddCheckInstanceResultWhiteListResponseBody struct {
-	// **[Deprecated]*	- The result of adding the instances to the whitelist. This field is deprecated and can be ignored.
+	// **[Deprecated]*	- The result of adding the instance to the whitelist. You can ignore this field.
 	//
 	// example:
 	//

@@ -13,6 +13,8 @@ type iListAssetSelectionTargetRequest interface {
 	GetCurrentPage() *int32
 	SetPageSize(v int32) *ListAssetSelectionTargetRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListAssetSelectionTargetRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSelectionKey(v string) *ListAssetSelectionTargetRequest
 	GetSelectionKey() *string
 }
@@ -33,7 +35,8 @@ type ListAssetSelectionTargetRequest struct {
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The globally unique identifier (GUID) of the asset.
 	//
 	// This parameter is required.
@@ -60,6 +63,10 @@ func (s *ListAssetSelectionTargetRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListAssetSelectionTargetRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListAssetSelectionTargetRequest) GetSelectionKey() *string {
 	return s.SelectionKey
 }
@@ -71,6 +78,11 @@ func (s *ListAssetSelectionTargetRequest) SetCurrentPage(v int32) *ListAssetSele
 
 func (s *ListAssetSelectionTargetRequest) SetPageSize(v int32) *ListAssetSelectionTargetRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListAssetSelectionTargetRequest) SetResourceDirectoryAccountId(v int64) *ListAssetSelectionTargetRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

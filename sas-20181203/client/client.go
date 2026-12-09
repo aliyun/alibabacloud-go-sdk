@@ -138,6 +138,10 @@ func (client *Client) AddAssetSelectionCriteriaWithOptions(request *AddAssetSele
 		query["DryRun"] = request.DryRun
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SelectionKey) {
 		query["SelectionKey"] = request.SelectionKey
 	}
@@ -298,6 +302,18 @@ func (client *Client) AddCheckInstanceResultWhiteListWithOptions(request *AddChe
 		query["DryRun"] = request.DryRun
 	}
 
+	if !dara.IsNil(request.EffectEndTime) {
+		query["EffectEndTime"] = request.EffectEndTime
+	}
+
+	if !dara.IsNil(request.EffectStartTime) {
+		query["EffectStartTime"] = request.EffectStartTime
+	}
+
+	if !dara.IsNil(request.EffectType) {
+		query["EffectType"] = request.EffectType
+	}
+
 	if !dara.IsNil(request.InstanceIds) {
 		query["InstanceIds"] = request.InstanceIds
 	}
@@ -308,6 +324,10 @@ func (client *Client) AddCheckInstanceResultWhiteListWithOptions(request *AddChe
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleType) {
@@ -357,7 +377,7 @@ func (client *Client) AddCheckInstanceResultWhiteList(request *AddCheckInstanceR
 
 // Summary:
 //
-// Adds check items to the whitelist for cloud platform configuration checks.
+// Adds check items to the whitelist for cloud service configuration checks.
 //
 // @param request - AddCheckResultWhiteListRequest
 //
@@ -384,12 +404,28 @@ func (client *Client) AddCheckResultWhiteListWithOptions(request *AddCheckResult
 		query["DryRun"] = request.DryRun
 	}
 
+	if !dara.IsNil(request.EffectEndTime) {
+		query["EffectEndTime"] = request.EffectEndTime
+	}
+
+	if !dara.IsNil(request.EffectStartTime) {
+		query["EffectStartTime"] = request.EffectStartTime
+	}
+
+	if !dara.IsNil(request.EffectType) {
+		query["EffectType"] = request.EffectType
+	}
+
 	if !dara.IsNil(request.InstanceIds) {
 		query["InstanceIds"] = request.InstanceIds
 	}
 
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleType) {
@@ -421,7 +457,7 @@ func (client *Client) AddCheckResultWhiteListWithOptions(request *AddCheckResult
 
 // Summary:
 //
-// Adds check items to the whitelist for cloud platform configuration checks.
+// Adds check items to the whitelist for cloud service configuration checks.
 //
 // @param request - AddCheckResultWhiteListRequest
 //
@@ -439,7 +475,7 @@ func (client *Client) AddCheckResultWhiteList(request *AddCheckResultWhiteListRe
 
 // Summary:
 //
-// Creates a user-defined defense rule.
+// Creates a custom defense rule.
 //
 // @param request - AddClientUserDefineRuleRequest
 //
@@ -460,6 +496,10 @@ func (client *Client) AddClientUserDefineRuleWithOptions(request *AddClientUserD
 
 	if !dara.IsNil(request.Cmdline) {
 		query["Cmdline"] = request.Cmdline
+	}
+
+	if !dara.IsNil(request.Direction) {
+		query["Direction"] = request.Direction
 	}
 
 	if !dara.IsNil(request.Domain) {
@@ -551,7 +591,7 @@ func (client *Client) AddClientUserDefineRuleWithOptions(request *AddClientUserD
 
 // Summary:
 //
-// Creates a user-defined defense rule.
+// Creates a custom defense rule.
 //
 // @param request - AddClientUserDefineRuleRequest
 //
@@ -1361,11 +1401,11 @@ func (client *Client) AddInstallCode(request *AddInstallCodeRequest) (_result *A
 
 // Summary:
 //
-// Connects to a self-managed image registry.
+// Connects to a self-managed image repository.
 //
 // Description:
 //
-// When you call this operation, the service connects to and verifies the target image registry. Make sure that the image registry address is accessible and that the username and password are valid.
+// When you call this operation, the service connects to and verifies the target image repository. Make sure that the image repository address is accessible and that the username and password are valid.
 //
 // @param request - AddPrivateRegistryRequest
 //
@@ -1457,11 +1497,11 @@ func (client *Client) AddPrivateRegistryWithOptions(request *AddPrivateRegistryR
 
 // Summary:
 //
-// Connects to a self-managed image registry.
+// Connects to a self-managed image repository.
 //
 // Description:
 //
-// When you call this operation, the service connects to and verifies the target image registry. Make sure that the image registry address is accessible and that the username and password are valid.
+// When you call this operation, the service connects to and verifies the target image repository. Make sure that the image repository address is accessible and that the username and password are valid.
 //
 // @param request - AddPrivateRegistryRequest
 //
@@ -1629,6 +1669,10 @@ func (client *Client) AddPublishBatch(request *AddPublishBatchRequest) (_result 
 //
 // Creates a rule for container tamper-proofing.
 //
+// Description:
+//
+// 调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。
+//
 // @param request - AddSasContainerWebDefenseRuleRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -1676,6 +1720,10 @@ func (client *Client) AddSasContainerWebDefenseRuleWithOptions(request *AddSasCo
 // Summary:
 //
 // Creates a rule for container tamper-proofing.
+//
+// Description:
+//
+// 调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。
 //
 // @param request - AddSasContainerWebDefenseRuleRequest
 //
@@ -1911,7 +1959,7 @@ func (client *Client) AddUninstallClientsByUuids(request *AddUninstallClientsByU
 
 // Summary:
 //
-// Adds a process to behavior analytics.
+// Adds intelligent behavior analytics processes.
 //
 // @param request - AddUnknownThreatDetectProcessRequest
 //
@@ -1967,7 +2015,7 @@ func (client *Client) AddUnknownThreatDetectProcessWithOptions(request *AddUnkno
 
 // Summary:
 //
-// Adds a process to behavior analytics.
+// Adds intelligent behavior analytics processes.
 //
 // @param request - AddUnknownThreatDetectProcessRequest
 //
@@ -1985,7 +2033,7 @@ func (client *Client) AddUnknownThreatDetectProcess(request *AddUnknownThreatDet
 
 // Summary:
 //
-// Creates a honeypot.
+// Creates a cloud honeypot instance.
 //
 // @param request - AddVpcHoneyPotRequest
 //
@@ -2029,7 +2077,7 @@ func (client *Client) AddVpcHoneyPotWithOptions(request *AddVpcHoneyPotRequest, 
 
 // Summary:
 //
-// Creates a honeypot.
+// Creates a cloud honeypot instance.
 //
 // @param request - AddVpcHoneyPotRequest
 //
@@ -2377,7 +2425,7 @@ func (client *Client) BatchUpdateMaliciousFileWhitelistConfig(request *BatchUpda
 
 // Summary:
 //
-// Binds authorization information to servers.
+// Binds authorization licenses to servers.
 //
 // @param request - BindAuthToMachineRequest
 //
@@ -2473,7 +2521,7 @@ func (client *Client) BindAuthToMachineWithOptions(request *BindAuthToMachineReq
 
 // Summary:
 //
-// Binds authorization information to servers.
+// Binds authorization licenses to servers.
 //
 // @param request - BindAuthToMachineRequest
 //
@@ -2642,6 +2690,10 @@ func (client *Client) ChangeAssetRefreshTaskConfigWithOptions(request *ChangeAss
 		query["RegionId"] = request.RegionId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -2689,7 +2741,7 @@ func (client *Client) ChangeAssetRefreshTaskConfig(request *ChangeAssetRefreshTa
 //
 // Description:
 //
-// Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the system returns IllegalParam (paramName=configId). If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns NoDefaultStrategy. In this case, use CreateCheckConfig to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be switched. The system only accepts 6HOURLY and four on-the-hour time windows for requests to the default policy, and will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed scheduling will execute tasks sequentially by second within the same minute, and the concurrency is 1. During periods of high concurrency, the system may skip and not execute some policies in the current run without makeup runs on the same day. Callers that have strong consistency requirements for the time to execute should avoid peak hours.
+// Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the IllegalParam error (paramName=configId) is returned. If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns the NoDefaultStrategy error. In this case, you must invoke the CreateCheckConfig operation to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be changed. Requests for the default policy only accept 6HOURLY and four hourly time windows. The system will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed schedules execute sequentially by the second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip the current execution of some policies without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as hourly marks.
 //
 // @param tmpReq - ChangeCheckConfigRequest
 //
@@ -2835,7 +2887,7 @@ func (client *Client) ChangeCheckConfigWithOptions(tmpReq *ChangeCheckConfigRequ
 //
 // Description:
 //
-// Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the system returns IllegalParam (paramName=configId). If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns NoDefaultStrategy. In this case, use CreateCheckConfig to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be switched. The system only accepts 6HOURLY and four on-the-hour time windows for requests to the default policy, and will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed scheduling will execute tasks sequentially by second within the same minute, and the concurrency is 1. During periods of high concurrency, the system may skip and not execute some policies in the current run without makeup runs on the same day. Callers that have strong consistency requirements for the time to execute should avoid peak hours.
+// Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the IllegalParam error (paramName=configId) is returned. If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns the NoDefaultStrategy error. In this case, you must invoke the CreateCheckConfig operation to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be changed. Requests for the default policy only accept 6HOURLY and four hourly time windows. The system will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed schedules execute sequentially by the second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip the current execution of some policies without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as hourly marks.
 //
 // @param request - ChangeCheckConfigRequest
 //
@@ -2853,7 +2905,7 @@ func (client *Client) ChangeCheckConfig(request *ChangeCheckConfigRequest) (_res
 
 // Summary:
 //
-// Modifies the custom configuration of a check item.
+// Modifies the custom configurations of a check item.
 //
 // @param request - ChangeCheckCustomConfigRequest
 //
@@ -2884,6 +2936,10 @@ func (client *Client) ChangeCheckCustomConfigWithOptions(request *ChangeCheckCus
 		query["RepairConfigs"] = request.RepairConfigs
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -2909,7 +2965,7 @@ func (client *Client) ChangeCheckCustomConfigWithOptions(request *ChangeCheckCus
 
 // Summary:
 //
-// Modifies the custom configuration of a check item.
+// Modifies the custom configurations of a check item.
 //
 // @param request - ChangeCheckCustomConfigRequest
 //
@@ -2927,7 +2983,7 @@ func (client *Client) ChangeCheckCustomConfig(request *ChangeCheckCustomConfigRe
 
 // Summary:
 //
-// Modifies the instances in a check scope configuration.
+// Modifies the scan scope configuration instance.
 //
 // @param request - ChangeCheckScopeConfigInstanceRequest
 //
@@ -2952,6 +3008,10 @@ func (client *Client) ChangeCheckScopeConfigInstanceWithOptions(request *ChangeC
 
 	if !dara.IsNil(request.DeleteAssetUuids) {
 		query["DeleteAssetUuids"] = request.DeleteAssetUuids
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SelectionKey) {
@@ -2983,7 +3043,7 @@ func (client *Client) ChangeCheckScopeConfigInstanceWithOptions(request *ChangeC
 
 // Summary:
 //
-// Modifies the instances in a check scope configuration.
+// Modifies the scan scope configuration instance.
 //
 // @param request - ChangeCheckScopeConfigInstanceRequest
 //
@@ -3207,13 +3267,28 @@ func (client *Client) CheckSecurityEventId(request *CheckSecurityEventIdRequest)
 
 // Summary:
 //
-// Authenticates an STS token and returns the Alibaba Cloud account ID.
+// Authenticates the STS token and returns the Alibaba Cloud account ID.
+//
+// @param request - CheckStsTokenAuthRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CheckStsTokenAuthResponse
-func (client *Client) CheckStsTokenAuthWithOptions(runtime *dara.RuntimeOptions) (_result *CheckStsTokenAuthResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) CheckStsTokenAuthWithOptions(request *CheckStsTokenAuthRequest, runtime *dara.RuntimeOptions) (_result *CheckStsTokenAuthResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("CheckStsTokenAuth"),
 		Version:     dara.String("2018-12-03"),
@@ -3236,13 +3311,15 @@ func (client *Client) CheckStsTokenAuthWithOptions(runtime *dara.RuntimeOptions)
 
 // Summary:
 //
-// Authenticates an STS token and returns the Alibaba Cloud account ID.
+// Authenticates the STS token and returns the Alibaba Cloud account ID.
+//
+// @param request - CheckStsTokenAuthRequest
 //
 // @return CheckStsTokenAuthResponse
-func (client *Client) CheckStsTokenAuth() (_result *CheckStsTokenAuthResponse, _err error) {
+func (client *Client) CheckStsTokenAuth(request *CheckStsTokenAuthRequest) (_result *CheckStsTokenAuthResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &CheckStsTokenAuthResponse{}
-	_body, _err := client.CheckStsTokenAuthWithOptions(runtime)
+	_body, _err := client.CheckStsTokenAuthWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3769,6 +3846,10 @@ func (client *Client) CreateAssetSelectionConfigWithOptions(request *CreateAsset
 		query["Platform"] = request.Platform
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TargetType) {
 		query["TargetType"] = request.TargetType
 	}
@@ -3964,7 +4045,7 @@ func (client *Client) CreateAttackPathWhitelist(request *CreateAttackPathWhiteli
 
 // Summary:
 //
-// Creates a witness.
+// Creates an attester.
 //
 // @param request - CreateAttestorRequest
 //
@@ -4032,7 +4113,7 @@ func (client *Client) CreateAttestorWithOptions(request *CreateAttestorRequest, 
 
 // Summary:
 //
-// Creates a witness.
+// Creates an attester.
 //
 // @param request - CreateAttestorRequest
 //
@@ -4142,7 +4223,7 @@ func (client *Client) CreateBackupPolicy(request *CreateBackupPolicyRequest) (_r
 
 // Summary:
 //
-// Queries the parameters that are required to upload a file for detection.
+// Retrieves file upload parameters in batches.
 //
 // @param request - CreateBatchUploadUrlRequest
 //
@@ -4190,7 +4271,7 @@ func (client *Client) CreateBatchUploadUrlWithOptions(request *CreateBatchUpload
 
 // Summary:
 //
-// Queries the parameters that are required to upload a file for detection.
+// Retrieves file upload parameters in batches.
 //
 // @param request - CreateBatchUploadUrlRequest
 //
@@ -4294,7 +4375,155 @@ func (client *Client) CreateBinarySecurityPolicy(request *CreateBinarySecurityPo
 
 // Summary:
 //
-// Creates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.
+// Creates a check policy configuration for the cloud platform.
+//
+// Description:
+//
+// Creates a check policy configuration for the cloud platform. The policy ConfigId is generated by the server as a UUID and cannot be specified when you call the operation. When SystemConfig is set to true, the server completes the check cycle, time window, and check items based on the system-recommended configuration (Frequency is fixed to DAILY). In this case, StrategyName, Frequency, StartTime, EndTime, and AddedCheck are optional. This operation is the only way for a new tenant to create the first policy. The server converts the hourly time window of the system template into seconds of the current day by multiplying by 3600 before storing it in the database. The maximum number of policies is 20, which includes the system default policy. If the limit is exceeded, an IllegalParam error (paramName=strategyCount) is returned. The time window supports two sets of parameters: hourly (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. For multiple policy frequencies, the server does not have independent second-level storage columns. If only hourly parameters are provided, they are converted by multiplying StartTime and EndTime by 3600 and then written to the existing startTime and endTime columns. Note: Scan results in the current phase do not include the policy dimension, and detection results are not attributed to specific policies. Timed scheduling executes sequentially by the second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip executing some policies for the current run without retrying them later that day. Callers with strong consistency requirements for when to execute should avoid peak hours such as the top of the hour. Type specifies the policy type. Valid values: ai_recommend (intelligent recommendation policy, with a maximum of one per Alibaba Cloud account), user (user-configured policy), and default (default policy). If the caller does not provide this parameter, the API layer processes it as user, whereas the default value in the database column is default. The two are intentionally different.
+//
+// @param tmpReq - CreateCheckConfigRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateCheckConfigResponse
+func (client *Client) CreateCheckConfigWithOptions(tmpReq *CreateCheckConfigRequest, runtime *dara.RuntimeOptions) (_result *CreateCheckConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateCheckConfigShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ConfigRequirementIds) {
+		request.ConfigRequirementIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ConfigRequirementIds, dara.String("ConfigRequirementIds"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.ConfigStandardIds) {
+		request.ConfigStandardIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ConfigStandardIds, dara.String("ConfigStandardIds"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AddedCheck) {
+		query["AddedCheck"] = request.AddedCheck
+	}
+
+	if !dara.IsNil(request.ConfigRequirementIdsShrink) {
+		query["ConfigRequirementIds"] = request.ConfigRequirementIdsShrink
+	}
+
+	if !dara.IsNil(request.ConfigStandardIdsShrink) {
+		query["ConfigStandardIds"] = request.ConfigStandardIdsShrink
+	}
+
+	if !dara.IsNil(request.CycleDays) {
+		query["CycleDays"] = request.CycleDays
+	}
+
+	if !dara.IsNil(request.DaysOfMonth) {
+		query["DaysOfMonth"] = request.DaysOfMonth
+	}
+
+	if !dara.IsNil(request.EnableAddCheck) {
+		query["EnableAddCheck"] = request.EnableAddCheck
+	}
+
+	if !dara.IsNil(request.EnableAutoCheck) {
+		query["EnableAutoCheck"] = request.EnableAutoCheck
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.EndTimeSeconds) {
+		query["EndTimeSeconds"] = request.EndTimeSeconds
+	}
+
+	if !dara.IsNil(request.Frequency) {
+		query["Frequency"] = request.Frequency
+	}
+
+	if !dara.IsNil(request.RemovedCheck) {
+		query["RemovedCheck"] = request.RemovedCheck
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.StartTimeSeconds) {
+		query["StartTimeSeconds"] = request.StartTimeSeconds
+	}
+
+	if !dara.IsNil(request.StrategyName) {
+		query["StrategyName"] = request.StrategyName
+	}
+
+	if !dara.IsNil(request.SystemConfig) {
+		query["SystemConfig"] = request.SystemConfig
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["Type"] = request.Type
+	}
+
+	if !dara.IsNil(request.Vendors) {
+		query["Vendors"] = request.Vendors
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateCheckConfig"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateCheckConfigResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a check policy configuration for the cloud platform.
+//
+// Description:
+//
+// Creates a check policy configuration for the cloud platform. The policy ConfigId is generated by the server as a UUID and cannot be specified when you call the operation. When SystemConfig is set to true, the server completes the check cycle, time window, and check items based on the system-recommended configuration (Frequency is fixed to DAILY). In this case, StrategyName, Frequency, StartTime, EndTime, and AddedCheck are optional. This operation is the only way for a new tenant to create the first policy. The server converts the hourly time window of the system template into seconds of the current day by multiplying by 3600 before storing it in the database. The maximum number of policies is 20, which includes the system default policy. If the limit is exceeded, an IllegalParam error (paramName=strategyCount) is returned. The time window supports two sets of parameters: hourly (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. For multiple policy frequencies, the server does not have independent second-level storage columns. If only hourly parameters are provided, they are converted by multiplying StartTime and EndTime by 3600 and then written to the existing startTime and endTime columns. Note: Scan results in the current phase do not include the policy dimension, and detection results are not attributed to specific policies. Timed scheduling executes sequentially by the second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip executing some policies for the current run without retrying them later that day. Callers with strong consistency requirements for when to execute should avoid peak hours such as the top of the hour. Type specifies the policy type. Valid values: ai_recommend (intelligent recommendation policy, with a maximum of one per Alibaba Cloud account), user (user-configured policy), and default (default policy). If the caller does not provide this parameter, the API layer processes it as user, whereas the default value in the database column is default. The two are intentionally different.
+//
+// @param request - CreateCheckConfigRequest
+//
+// @return CreateCheckConfigResponse
+func (client *Client) CreateCheckConfig(request *CreateCheckConfigRequest) (_result *CreateCheckConfigResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateCheckConfigResponse{}
+	_body, _err := client.CreateCheckConfigWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a custom check item in Cloud Security Posture Management (CSPM).
 //
 // @param tmpReq - CreateCheckItemRequest
 //
@@ -4351,6 +4580,10 @@ func (client *Client) CreateCheckItemWithOptions(tmpReq *CreateCheckItemRequest,
 		query["Remark"] = request.Remark
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RiskLevel) {
 		query["RiskLevel"] = request.RiskLevel
 	}
@@ -4396,7 +4629,7 @@ func (client *Client) CreateCheckItemWithOptions(tmpReq *CreateCheckItemRequest,
 
 // Summary:
 //
-// Creates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.
+// Creates a custom check item in Cloud Security Posture Management (CSPM).
 //
 // @param request - CreateCheckItemRequest
 //
@@ -4414,7 +4647,7 @@ func (client *Client) CreateCheckItem(request *CreateCheckItemRequest) (_result 
 
 // Summary:
 //
-// # Create Policy
+// Creates a standard, requirement, or section for custom check item classifications in Cloud Security Posture Management (CSPM).
 //
 // @param request - CreateCheckPolicyRequest
 //
@@ -4439,6 +4672,10 @@ func (client *Client) CreateCheckPolicyWithOptions(request *CreateCheckPolicyReq
 
 	if !dara.IsNil(request.PolicyType) {
 		query["PolicyType"] = request.PolicyType
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Type) {
@@ -4470,7 +4707,7 @@ func (client *Client) CreateCheckPolicyWithOptions(request *CreateCheckPolicyReq
 
 // Summary:
 //
-// # Create Policy
+// Creates a standard, requirement, or section for custom check item classifications in Cloud Security Posture Management (CSPM).
 //
 // @param request - CreateCheckPolicyRequest
 //
@@ -4714,7 +4951,11 @@ func (client *Client) CreateCustomBlockRecord(request *CreateCustomBlockRecordRe
 
 // Summary:
 //
-// Creates custom weak password rules.
+// Adds a custom weak password rule.
+//
+// Description:
+//
+// Before calling this operation, call DescribeCustomizedDictUploadInfo to obtain the dictionary file upload information, including the host, key, and temporary access credentials. Upload the weak password dictionary file to the specified Object Storage Service (OSS) address, and then call this operation to import the file. After the dictionary is imported, you can query it by calling DescribeCustomizedDict or delete it by calling DeleteCustomizedDict.
 //
 // @param request - CreateCustomizedDictRequest
 //
@@ -4766,7 +5007,11 @@ func (client *Client) CreateCustomizedDictWithOptions(request *CreateCustomizedD
 
 // Summary:
 //
-// Creates custom weak password rules.
+// Adds a custom weak password rule.
+//
+// Description:
+//
+// Before calling this operation, call DescribeCustomizedDictUploadInfo to obtain the dictionary file upload information, including the host, key, and temporary access credentials. Upload the weak password dictionary file to the specified Object Storage Service (OSS) address, and then call this operation to import the file. After the dictionary is imported, you can query it by calling DescribeCustomizedDict or delete it by calling DeleteCustomizedDict.
 //
 // @param request - CreateCustomizedDictRequest
 //
@@ -4961,15 +5206,15 @@ func (client *Client) CreateDynamicDict(request *CreateDynamicDictRequest) (_res
 
 // Summary:
 //
-// Initiates deep analysis for a malicious file.
+// Initiates a deep analysis of a malicious file.
 //
 // Description:
 //
-// Initiates deep analysis for a specified file and streams the progress of each analysis phase in real time by using Server-Sent Events (SSE).
+// Initiates a deep analysis of a specified malicious file and streams the progress of each analysis stage in real time by using Server-Sent Events (SSE).
 //
-// [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the corresponding alert details. Otherwise, the provided Hash (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
+// [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the details of the corresponding alert. Otherwise, the provided Hash parameter (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
 //
-// [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing phase. Valid values for the event name (event):
+// [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing stages. Valid values for the event name (event):
 //
 // - accepted: The request is accepted.
 //
@@ -4981,13 +5226,13 @@ func (client *Client) CreateDynamicDict(request *CreateDynamicDictRequest) (_res
 //
 // - dispatched: The file is delivered to the detection engine, including the requestId.
 //
-// - result: The analysis result is matched. This is optional and pushed after asynchronous processing is complete.
+// - result: The analysis result is hit. This is optional and pushed after the asynchronous task is ready.
 //
-// - done: The current analysis process is complete.
+// - done: The current analysis process is completed.
 //
 // - error: A processing exception occurs, including the error code and message.
 //
-// The data body of each event is a JSON object in the data field. The fields vary depending on the event type. For more information, see the response structure description.
+// The data body of each event is a JSON object in the data field. The fields vary based on the event type. For more information, see the response structure description.
 //
 // @param request - CreateFileDeepAnalyzeRequest
 //
@@ -5002,15 +5247,15 @@ func (client *Client) CreateFileDeepAnalyzeWithSSE(request *CreateFileDeepAnalyz
 
 // Summary:
 //
-// Initiates deep analysis for a malicious file.
+// Initiates a deep analysis of a malicious file.
 //
 // Description:
 //
-// Initiates deep analysis for a specified file and streams the progress of each analysis phase in real time by using Server-Sent Events (SSE).
+// Initiates a deep analysis of a specified malicious file and streams the progress of each analysis stage in real time by using Server-Sent Events (SSE).
 //
-// [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the corresponding alert details. Otherwise, the provided Hash (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
+// [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the details of the corresponding alert. Otherwise, the provided Hash parameter (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
 //
-// [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing phase. Valid values for the event name (event):
+// [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing stages. Valid values for the event name (event):
 //
 // - accepted: The request is accepted.
 //
@@ -5022,13 +5267,13 @@ func (client *Client) CreateFileDeepAnalyzeWithSSE(request *CreateFileDeepAnalyz
 //
 // - dispatched: The file is delivered to the detection engine, including the requestId.
 //
-// - result: The analysis result is matched. This is optional and pushed after asynchronous processing is complete.
+// - result: The analysis result is hit. This is optional and pushed after the asynchronous task is ready.
 //
-// - done: The current analysis process is complete.
+// - done: The current analysis process is completed.
 //
 // - error: A processing exception occurs, including the error code and message.
 //
-// The data body of each event is a JSON object in the data field. The fields vary depending on the event type. For more information, see the response structure description.
+// The data body of each event is a JSON object in the data field. The fields vary based on the event type. For more information, see the response structure description.
 //
 // @param request - CreateFileDeepAnalyzeRequest
 //
@@ -5088,15 +5333,15 @@ func (client *Client) CreateFileDeepAnalyzeWithOptions(request *CreateFileDeepAn
 
 // Summary:
 //
-// Initiates deep analysis for a malicious file.
+// Initiates a deep analysis of a malicious file.
 //
 // Description:
 //
-// Initiates deep analysis for a specified file and streams the progress of each analysis phase in real time by using Server-Sent Events (SSE).
+// Initiates a deep analysis of a specified malicious file and streams the progress of each analysis stage in real time by using Server-Sent Events (SSE).
 //
-// [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the corresponding alert details. Otherwise, the provided Hash (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
+// [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the details of the corresponding alert. Otherwise, the provided Hash parameter (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
 //
-// [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing phase. Valid values for the event name (event):
+// [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing stages. Valid values for the event name (event):
 //
 // - accepted: The request is accepted.
 //
@@ -5108,13 +5353,13 @@ func (client *Client) CreateFileDeepAnalyzeWithOptions(request *CreateFileDeepAn
 //
 // - dispatched: The file is delivered to the detection engine, including the requestId.
 //
-// - result: The analysis result is matched. This is optional and pushed after asynchronous processing is complete.
+// - result: The analysis result is hit. This is optional and pushed after the asynchronous task is ready.
 //
-// - done: The current analysis process is complete.
+// - done: The current analysis process is completed.
 //
 // - error: A processing exception occurs, including the error code and message.
 //
-// The data body of each event is a JSON object in the data field. The fields vary depending on the event type. For more information, see the response structure description.
+// The data body of each event is a JSON object in the data field. The fields vary based on the event type. For more information, see the response structure description.
 //
 // @param request - CreateFileDeepAnalyzeRequest
 //
@@ -5593,6 +5838,10 @@ func (client *Client) CreateFileUploadLimitWithOptions(request *CreateFileUpload
 		query["Limit"] = request.Limit
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -5738,7 +5987,7 @@ func (client *Client) CreateHoneypot(request *CreateHoneypotRequest) (_result *C
 //
 // Description:
 //
-// Before creating a management node, make sure that your account has a sufficient honeypot probe quota. Call [DescribeHoneyPotAuth](~~DescribeHoneyPotAuth~~) and [ListHoneypotNode](~~ListHoneypotNode~~) to query the quota and node usage. If the quota is insufficient, call [DeleteHoneypotNode](~~DeleteHoneypotNode~~) to release existing nodes or purchase more probe capacity.
+// Before you create a management node, ensure that your account has a sufficient honeypot probe quota. You can call the DescribeHoneyPotAuth and ListHoneypotNode operations to query the quota and node usage. If the quota is insufficient, you can call the DeleteHoneypotNode operation to release existing nodes or purchase additional probe capacity.
 //
 // @param request - CreateHoneypotNodeRequest
 //
@@ -5798,7 +6047,7 @@ func (client *Client) CreateHoneypotNodeWithOptions(request *CreateHoneypotNodeR
 //
 // Description:
 //
-// Before creating a management node, make sure that your account has a sufficient honeypot probe quota. Call [DescribeHoneyPotAuth](~~DescribeHoneyPotAuth~~) and [ListHoneypotNode](~~ListHoneypotNode~~) to query the quota and node usage. If the quota is insufficient, call [DeleteHoneypotNode](~~DeleteHoneypotNode~~) to release existing nodes or purchase more probe capacity.
+// Before you create a management node, ensure that your account has a sufficient honeypot probe quota. You can call the DescribeHoneyPotAuth and ListHoneypotNode operations to query the quota and node usage. If the quota is insufficient, you can call the DeleteHoneypotNode operation to release existing nodes or purchase additional probe capacity.
 //
 // @param request - CreateHoneypotNodeRequest
 //
@@ -5996,11 +6245,11 @@ func (client *Client) CreateHoneypotProbe(request *CreateHoneypotProbeRequest) (
 
 // Summary:
 //
-// Creates a listener or forwarding service for a specified probe.
+// Creates a listening or forwarding service for a specified probe.
 //
 // Description:
 //
-// Before calling this operation to create a probe service, prepare the honeypot infrastructure: purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance. After creating these resources, you can call this operation.
+// Before you call this operation to create a probe service, you must prepare the honeypot infrastructure. Purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance in sequence. You can call this operation only after the preceding resources are created.
 //
 // @param request - CreateHoneypotProbeBindRequest
 //
@@ -6060,11 +6309,11 @@ func (client *Client) CreateHoneypotProbeBindWithOptions(request *CreateHoneypot
 
 // Summary:
 //
-// Creates a listener or forwarding service for a specified probe.
+// Creates a listening or forwarding service for a specified probe.
 //
 // Description:
 //
-// Before calling this operation to create a probe service, prepare the honeypot infrastructure: purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance. After creating these resources, you can call this operation.
+// Before you call this operation to create a probe service, you must prepare the honeypot infrastructure. Purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance in sequence. You can call this operation only after the preceding resources are created.
 //
 // @param request - CreateHoneypotProbeBindRequest
 //
@@ -6152,7 +6401,7 @@ func (client *Client) CreateHybridProxyCluster(request *CreateHybridProxyCluster
 
 // Summary:
 //
-// Creates a container firewall blocking rule.
+// Creates a micro-segmentation interception rule.
 //
 // @param tmpReq - CreateInterceptionRuleRequest
 //
@@ -6238,7 +6487,7 @@ func (client *Client) CreateInterceptionRuleWithOptions(tmpReq *CreateIntercepti
 
 // Summary:
 //
-// Creates a container firewall blocking rule.
+// Creates a micro-segmentation interception rule.
 //
 // @param request - CreateInterceptionRuleRequest
 //
@@ -6866,7 +7115,7 @@ func (client *Client) CreateOpaClusterPlugin(request *CreateOpaClusterPluginRequ
 
 // Summary:
 //
-// Creates a rule to block at-risk images.
+// Creates a policy to block risky images.
 //
 // @param tmpReq - CreateOpaStrategyNewRequest
 //
@@ -6884,6 +7133,10 @@ func (client *Client) CreateOpaStrategyNewWithOptions(tmpReq *CreateOpaStrategyN
 	openapiutil.Convert(tmpReq, request)
 	if !dara.IsNil(tmpReq.AlarmDetail) {
 		request.AlarmDetailShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AlarmDetail, dara.String("AlarmDetail"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.RegistryScope) {
+		request.RegistryScopeShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.RegistryScope, dara.String("RegistryScope"), dara.String("json"))
 	}
 
 	query := map[string]interface{}{}
@@ -6913,6 +7166,10 @@ func (client *Client) CreateOpaStrategyNewWithOptions(tmpReq *CreateOpaStrategyN
 
 	if !dara.IsNil(request.MaliciousImage) {
 		query["MaliciousImage"] = request.MaliciousImage
+	}
+
+	if !dara.IsNil(request.RegistryScopeShrink) {
+		query["RegistryScope"] = request.RegistryScopeShrink
 	}
 
 	if !dara.IsNil(request.RuleAction) {
@@ -6968,7 +7225,7 @@ func (client *Client) CreateOpaStrategyNewWithOptions(tmpReq *CreateOpaStrategyN
 
 // Summary:
 //
-// Creates a rule to block at-risk images.
+// Creates a policy to block risky images.
 //
 // @param request - CreateOpaStrategyNewRequest
 //
@@ -7504,11 +7761,11 @@ func (client *Client) CreateOssScanConfig(request *CreateOssScanConfigRequest) (
 
 // Summary:
 //
-// Creates an automatic control policy for new accounts in the multi-account security management feature of Security Center. Member accounts under the automatic control policy folder are automatically added to the monitored account list.
+// Creates an automatic control policy for new accounts in Security Center for the multi-account management feature. Member accounts in the folders specified by the automatic control policy are automatically added to the monitored account list.
 //
 // Description:
 //
-// Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center. Before calling this operation, enable the multi-account security management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~).
+// You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation. Before you call this operation, you must enable the multi-account management feature by calling the [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~) operation.
 //
 // @param request - CreateRdDefaultSyncListRequest
 //
@@ -7552,11 +7809,11 @@ func (client *Client) CreateRdDefaultSyncListWithOptions(request *CreateRdDefaul
 
 // Summary:
 //
-// Creates an automatic control policy for new accounts in the multi-account security management feature of Security Center. Member accounts under the automatic control policy folder are automatically added to the monitored account list.
+// Creates an automatic control policy for new accounts in Security Center for the multi-account management feature. Member accounts in the folders specified by the automatic control policy are automatically added to the monitored account list.
 //
 // Description:
 //
-// Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center. Before calling this operation, enable the multi-account security management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~).
+// You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation. Before you call this operation, you must enable the multi-account management feature by calling the [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~) operation.
 //
 // @param request - CreateRdDefaultSyncListRequest
 //
@@ -7575,6 +7832,10 @@ func (client *Client) CreateRdDefaultSyncList(request *CreateRdDefaultSyncListRe
 // Summary:
 //
 // Creates a restoration task.
+//
+// Description:
+//
+// 调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。
 //
 // @param request - CreateRestoreJobRequest
 //
@@ -7648,6 +7909,10 @@ func (client *Client) CreateRestoreJobWithOptions(request *CreateRestoreJobReque
 //
 // Creates a restoration task.
 //
+// Description:
+//
+// 调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。
+//
 // @param request - CreateRestoreJobRequest
 //
 // @return CreateRestoreJobResponse
@@ -7664,11 +7929,11 @@ func (client *Client) CreateRestoreJob(request *CreateRestoreJobRequest) (_resul
 
 // Summary:
 //
-// Starts a Security Center trial.
+// Enables the Security Center trial.
 //
 // Description:
 //
-// Starts a Security Center trial. Before calling this operation, call GetCanTrySas to check trial eligibility and retrieve the TryVersion and TryType values. You can start a trial only when TryType is not 0.
+// Enables the Security Center trial. Before you call this operation, call GetCanTrySas to check the trial eligibility and use the returned TryVersion and TryType values. You can enable the trial only when both CanTry and TryType are not 0.
 //
 // @param tmpReq - CreateSasTrialRequest
 //
@@ -7744,11 +8009,11 @@ func (client *Client) CreateSasTrialWithOptions(tmpReq *CreateSasTrialRequest, r
 
 // Summary:
 //
-// Starts a Security Center trial.
+// Enables the Security Center trial.
 //
 // Description:
 //
-// Starts a Security Center trial. Before calling this operation, call GetCanTrySas to check trial eligibility and retrieve the TryVersion and TryType values. You can start a trial only when TryType is not 0.
+// Enables the Security Center trial. Before you call this operation, call GetCanTrySas to check the trial eligibility and use the returned TryVersion and TryType values. You can enable the trial only when both CanTry and TryType are not 0.
 //
 // @param request - CreateSasTrialRequest
 //
@@ -7766,7 +8031,7 @@ func (client *Client) CreateSasTrial(request *CreateSasTrialRequest) (_result *C
 
 // Summary:
 //
-// Creates a service-linked role and authorizes Security Center to access cloud resources.
+// Creates a service-linked role and grants Security Center access to cloud resources.
 //
 // Description:
 //
@@ -7791,6 +8056,10 @@ func (client *Client) CreateServiceLinkedRoleWithOptions(request *CreateServiceL
 
 	if !dara.IsNil(request.DryRun) {
 		query["DryRun"] = request.DryRun
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.ServiceLinkedRole) {
@@ -7822,7 +8091,7 @@ func (client *Client) CreateServiceLinkedRoleWithOptions(request *CreateServiceL
 
 // Summary:
 //
-// Creates a service-linked role and authorizes Security Center to access cloud resources.
+// Creates a service-linked role and grants Security Center access to cloud resources.
 //
 // Description:
 //
@@ -7848,13 +8117,13 @@ func (client *Client) CreateServiceLinkedRole(request *CreateServiceLinkedRoleRe
 //
 // Description:
 //
-// The **ActionTrail data delivery*	- feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the **ActionTrail data delivery*	- switch in the Security Center console and authorize the service-linked role for Security Center (**AliyunServiceRoleForSas**) to deliver ActionTrail data to the Logstore of Security Center.
+// The **ActionTrail data delivery*	- feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the **ActionTrail data delivery*	- switch in the Security Center console and authorize the service-linked role for Security Center (**AliyunServiceRoleForSas**) to deliver ActionTrail data to a Logstore in Security Center.
 //
-// For more information about the **AliyunServiceRoleForSas*	- service-linked role for Security Center, see [Service-linked role for Security Center](https://help.aliyun.com/document_detail/460226.html).
+// For more information about the **AliyunServiceRoleForSas*	- service-linked role, see [Service-linked role for Security Center](https://help.aliyun.com/document_detail/460226.html).
 //
 // ### Before you begin ###
 //
-// Before you call this operation, make sure that the **ActionTrail data delivery*	- switch is turned on. For more information, see [Access control](https://help.aliyun.com/document_detail/197302.html).
+// Before you call this operation, you must turn on the **ActionTrail data delivery*	- switch. For more information, see [Access control](https://help.aliyun.com/document_detail/197302.html).
 //
 // @param request - CreateServiceTrailRequest
 //
@@ -7871,6 +8140,10 @@ func (client *Client) CreateServiceTrailWithOptions(request *CreateServiceTrailR
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -7902,13 +8175,13 @@ func (client *Client) CreateServiceTrailWithOptions(request *CreateServiceTrailR
 //
 // Description:
 //
-// The **ActionTrail data delivery*	- feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the **ActionTrail data delivery*	- switch in the Security Center console and authorize the service-linked role for Security Center (**AliyunServiceRoleForSas**) to deliver ActionTrail data to the Logstore of Security Center.
+// The **ActionTrail data delivery*	- feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the **ActionTrail data delivery*	- switch in the Security Center console and authorize the service-linked role for Security Center (**AliyunServiceRoleForSas**) to deliver ActionTrail data to a Logstore in Security Center.
 //
-// For more information about the **AliyunServiceRoleForSas*	- service-linked role for Security Center, see [Service-linked role for Security Center](https://help.aliyun.com/document_detail/460226.html).
+// For more information about the **AliyunServiceRoleForSas*	- service-linked role, see [Service-linked role for Security Center](https://help.aliyun.com/document_detail/460226.html).
 //
 // ### Before you begin ###
 //
-// Before you call this operation, make sure that the **ActionTrail data delivery*	- switch is turned on. For more information, see [Access control](https://help.aliyun.com/document_detail/197302.html).
+// Before you call this operation, you must turn on the **ActionTrail data delivery*	- switch. For more information, see [Access control](https://help.aliyun.com/document_detail/197302.html).
 //
 // @param request - CreateServiceTrailRequest
 //
@@ -8748,7 +9021,7 @@ func (client *Client) DeleteAntiBruteForceRule(request *DeleteAntiBruteForceRule
 
 // Summary:
 //
-// Delete attack path sensitive asset.
+// Deletes sensitive assets in an attack path.
 //
 // @param request - DeleteAttackPathSensitiveAssetConfigRequest
 //
@@ -8792,7 +9065,7 @@ func (client *Client) DeleteAttackPathSensitiveAssetConfigWithOptions(request *D
 
 // Summary:
 //
-// Delete attack path sensitive asset.
+// Deletes sensitive assets in an attack path.
 //
 // @param request - DeleteAttackPathSensitiveAssetConfigRequest
 //
@@ -8810,7 +9083,7 @@ func (client *Client) DeleteAttackPathSensitiveAssetConfig(request *DeleteAttack
 
 // Summary:
 //
-// Deletes an attack path whitelist entry.
+// Deletes an attack path whitelist.
 //
 // @param request - DeleteAttackPathWhitelistRequest
 //
@@ -8854,7 +9127,7 @@ func (client *Client) DeleteAttackPathWhitelistWithOptions(request *DeleteAttack
 
 // Summary:
 //
-// Deletes an attack path whitelist entry.
+// Deletes an attack path whitelist.
 //
 // @param request - DeleteAttackPathWhitelistRequest
 //
@@ -8872,7 +9145,7 @@ func (client *Client) DeleteAttackPathWhitelist(request *DeleteAttackPathWhiteli
 
 // Summary:
 //
-// Deletes an attestor.
+// Deletes an attester.
 //
 // @param request - DeleteAttestorRequest
 //
@@ -8924,7 +9197,7 @@ func (client *Client) DeleteAttestorWithOptions(request *DeleteAttestorRequest, 
 
 // Summary:
 //
-// Deletes an attestor.
+// Deletes an attester.
 //
 // @param request - DeleteAttestorRequest
 //
@@ -9288,7 +9561,7 @@ func (client *Client) DeleteBaselineCheckWhiteRecord(request *DeleteBaselineChec
 
 // Summary:
 //
-// Deletes a binary security policy from the container signature feature.
+// Deletes a binary security policy in container image signing.
 //
 // @param request - DeleteBinarySecurityPolicyRequest
 //
@@ -9340,7 +9613,7 @@ func (client *Client) DeleteBinarySecurityPolicyWithOptions(request *DeleteBinar
 
 // Summary:
 //
-// Deletes a binary security policy from the container signature feature.
+// Deletes a binary security policy in container image signing.
 //
 // @param request - DeleteBinarySecurityPolicyRequest
 //
@@ -9358,7 +9631,81 @@ func (client *Client) DeleteBinarySecurityPolicy(request *DeleteBinarySecurityPo
 
 // Summary:
 //
-// Deletes user-defined check items in the Cloud Security Posture Management (CSPM) custom check item feature.
+// Deletes a cloud platform configuration check policy.
+//
+// Description:
+//
+// Deletes the specified check policy and performs a cascade delete on the check item details under the policy. When a scan node starts to execute, it will not break. You can also delete the default system policy (ConfigId=default). You cannot recover deleted policies. You cannot recreate a deleted default system policy, and you can only invoke CreateCheckConfig to create a custom policy. If ConfigId is empty, the IllegalParam error is returned.
+//
+// @param request - DeleteCheckConfigRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteCheckConfigResponse
+func (client *Client) DeleteCheckConfigWithOptions(request *DeleteCheckConfigRequest, runtime *dara.RuntimeOptions) (_result *DeleteCheckConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ConfigId) {
+		query["ConfigId"] = request.ConfigId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteCheckConfig"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteCheckConfigResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a cloud platform configuration check policy.
+//
+// Description:
+//
+// Deletes the specified check policy and performs a cascade delete on the check item details under the policy. When a scan node starts to execute, it will not break. You can also delete the default system policy (ConfigId=default). You cannot recover deleted policies. You cannot recreate a deleted default system policy, and you can only invoke CreateCheckConfig to create a custom policy. If ConfigId is empty, the IllegalParam error is returned.
+//
+// @param request - DeleteCheckConfigRequest
+//
+// @return DeleteCheckConfigResponse
+func (client *Client) DeleteCheckConfig(request *DeleteCheckConfigRequest) (_result *DeleteCheckConfigResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteCheckConfigResponse{}
+	_body, _err := client.DeleteCheckConfigWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes one or more custom check items in Cloud Security Posture Management (CSPM).
 //
 // @param request - DeleteCheckItemRequest
 //
@@ -9375,6 +9722,10 @@ func (client *Client) DeleteCheckItemWithOptions(request *DeleteCheckItemRequest
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.CheckIds) {
 		query["CheckIds"] = request.CheckIds
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -9402,7 +9753,7 @@ func (client *Client) DeleteCheckItemWithOptions(request *DeleteCheckItemRequest
 
 // Summary:
 //
-// Deletes user-defined check items in the Cloud Security Posture Management (CSPM) custom check item feature.
+// Deletes one or more custom check items in Cloud Security Posture Management (CSPM).
 //
 // @param request - DeleteCheckItemRequest
 //
@@ -9420,7 +9771,7 @@ func (client *Client) DeleteCheckItem(request *DeleteCheckItemRequest) (_result 
 
 // Summary:
 //
-// Delete custom scope directories in Cloud Security Posture Management (CSPM) custom checks. You can remove assigned standards, requirements, or sections.
+// Deletes custom categories for custom check items in Cloud Security Posture Management (CSPM), including standards, requirements, and sections.
 //
 // @param request - DeleteCheckPolicyRequest
 //
@@ -9441,6 +9792,10 @@ func (client *Client) DeleteCheckPolicyWithOptions(request *DeleteCheckPolicyReq
 
 	if !dara.IsNil(request.PolicyType) {
 		query["PolicyType"] = request.PolicyType
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -9468,7 +9823,7 @@ func (client *Client) DeleteCheckPolicyWithOptions(request *DeleteCheckPolicyReq
 
 // Summary:
 //
-// Delete custom scope directories in Cloud Security Posture Management (CSPM) custom checks. You can remove assigned standards, requirements, or sections.
+// Deletes custom categories for custom check items in Cloud Security Posture Management (CSPM), including standards, requirements, and sections.
 //
 // @param request - DeleteCheckPolicyRequest
 //
@@ -10056,7 +10411,7 @@ func (client *Client) DeleteDingTalk(request *DeleteDingTalkRequest) (_result *D
 
 // Summary:
 //
-// Deletes a web tamper-proofing rule.
+// Deletes a file protection rule.
 //
 // @param request - DeleteFileProtectClientRuleRequest
 //
@@ -10077,6 +10432,10 @@ func (client *Client) DeleteFileProtectClientRuleWithOptions(request *DeleteFile
 
 	if !dara.IsNil(request.ExcludeIdList) {
 		query["ExcludeIdList"] = request.ExcludeIdList
+	}
+
+	if !dara.IsNil(request.FileName) {
+		query["FileName"] = request.FileName
 	}
 
 	if !dara.IsNil(request.IdList) {
@@ -10124,7 +10483,7 @@ func (client *Client) DeleteFileProtectClientRuleWithOptions(request *DeleteFile
 
 // Summary:
 //
-// Deletes a web tamper-proofing rule.
+// Deletes a file protection rule.
 //
 // @param request - DeleteFileProtectClientRuleRequest
 //
@@ -10410,7 +10769,7 @@ func (client *Client) DeleteHoneypotNode(request *DeleteHoneypotNodeRequest) (_r
 
 // Summary:
 //
-// Deletes a specified honeypot template configuration.
+// Deletes the configuration of a specified honeypot template.
 //
 // @param request - DeleteHoneypotPresetRequest
 //
@@ -10458,7 +10817,7 @@ func (client *Client) DeleteHoneypotPresetWithOptions(request *DeleteHoneypotPre
 
 // Summary:
 //
-// Deletes a specified honeypot template configuration.
+// Deletes the configuration of a specified honeypot template.
 //
 // @param request - DeleteHoneypotPresetRequest
 //
@@ -10476,7 +10835,7 @@ func (client *Client) DeleteHoneypotPreset(request *DeleteHoneypotPresetRequest)
 
 // Summary:
 //
-// Deletes a specified probe.
+// Deletes a specified honeypot probe.
 //
 // @param request - DeleteHoneypotProbeRequest
 //
@@ -10524,7 +10883,7 @@ func (client *Client) DeleteHoneypotProbeWithOptions(request *DeleteHoneypotProb
 
 // Summary:
 //
-// Deletes a specified probe.
+// Deletes a specified honeypot probe.
 //
 // @param request - DeleteHoneypotProbeRequest
 //
@@ -10542,7 +10901,7 @@ func (client *Client) DeleteHoneypotProbe(request *DeleteHoneypotProbeRequest) (
 
 // Summary:
 //
-// Delete the probe service.
+// Deletes the probe service.
 //
 // @param request - DeleteHoneypotProbeBindRequest
 //
@@ -10594,7 +10953,7 @@ func (client *Client) DeleteHoneypotProbeBindWithOptions(request *DeleteHoneypot
 
 // Summary:
 //
-// Delete the probe service.
+// Deletes the probe service.
 //
 // @param request - DeleteHoneypotProbeBindRequest
 //
@@ -11145,6 +11504,10 @@ func (client *Client) DeleteK8sAccessInfoWithOptions(request *DeleteK8sAccessInf
 
 	if !dara.IsNil(request.AliyunYundunGatewayProjectName) {
 		query["AliyunYundunGatewayProjectName"] = request.AliyunYundunGatewayProjectName
+	}
+
+	if !dara.IsNil(request.ClusterId) {
+		query["ClusterId"] = request.ClusterId
 	}
 
 	if !dara.IsNil(request.Id) {
@@ -11851,7 +12214,7 @@ func (client *Client) DeleteSecurityEventMarkMissList(request *DeleteSecurityEve
 
 // Summary:
 //
-// Deletes ActionTrail data delivery.
+// Deletes the ActionTrail data delivery.
 //
 // @param request - DeleteServiceTrailRequest
 //
@@ -11868,6 +12231,10 @@ func (client *Client) DeleteServiceTrailWithOptions(request *DeleteServiceTrailR
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -11895,7 +12262,7 @@ func (client *Client) DeleteServiceTrailWithOptions(request *DeleteServiceTrailR
 
 // Summary:
 //
-// Deletes ActionTrail data delivery.
+// Deletes the ActionTrail data delivery.
 //
 // @param request - DeleteServiceTrailRequest
 //
@@ -11913,11 +12280,11 @@ func (client *Client) DeleteServiceTrail(request *DeleteServiceTrailRequest) (_r
 
 // Summary:
 //
-// Deletes a policy task that is in the waiting state from the task center.
+// Deletes policy tasks in the waiting state from the task center.
 //
 // Description:
 //
-// Only the Enterprise and Ultimate editions of Security Center support this API call. Other editions are not supported.
+// This API operation is supported only by the Business and Ultimate editions of Security Center. Other editions are not supported.
 //
 // @param request - DeleteSoarStrategyTaskRequest
 //
@@ -11961,11 +12328,11 @@ func (client *Client) DeleteSoarStrategyTaskWithOptions(request *DeleteSoarStrat
 
 // Summary:
 //
-// Deletes a policy task that is in the waiting state from the task center.
+// Deletes policy tasks in the waiting state from the task center.
 //
 // Description:
 //
-// Only the Enterprise and Ultimate editions of Security Center support this API call. Other editions are not supported.
+// This API operation is supported only by the Business and Ultimate editions of Security Center. Other editions are not supported.
 //
 // @param request - DeleteSoarStrategyTaskRequest
 //
@@ -12259,7 +12626,7 @@ func (client *Client) DeleteUniBackupPolicy(request *DeleteUniBackupPolicyReques
 
 // Summary:
 //
-// Deletes one or more Unknown Threat Detect processes.
+// Deletes an intelligent behavior analytics process.
 //
 // @param request - DeleteUnknownThreatDetectProcessRequest
 //
@@ -12303,7 +12670,7 @@ func (client *Client) DeleteUnknownThreatDetectProcessWithOptions(request *Delet
 
 // Summary:
 //
-// Deletes one or more Unknown Threat Detect processes.
+// Deletes an intelligent behavior analytics process.
 //
 // @param request - DeleteUnknownThreatDetectProcessRequest
 //
@@ -12321,7 +12688,7 @@ func (client *Client) DeleteUnknownThreatDetectProcess(request *DeleteUnknownThr
 
 // Summary:
 //
-// Deletes a behavior analytics policy.
+// Deletes the intelligent behavior analytics policy.
 //
 // @param request - DeleteUnknownThreatDetectStrategyRequest
 //
@@ -12365,7 +12732,7 @@ func (client *Client) DeleteUnknownThreatDetectStrategyWithOptions(request *Dele
 
 // Summary:
 //
-// Deletes a behavior analytics policy.
+// Deletes the intelligent behavior analytics policy.
 //
 // @param request - DeleteUnknownThreatDetectStrategyRequest
 //
@@ -12585,13 +12952,28 @@ func (client *Client) DeleteVulWhitelist(request *DeleteVulWhitelistRequest) (_r
 
 // Summary:
 //
-// Queries the overview of user AI assets.
+// Retrieves an overview of AI assets.
+//
+// @param request - DescribeAIAssetSummaryRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeAIAssetSummaryResponse
-func (client *Client) DescribeAIAssetSummaryWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeAIAssetSummaryResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeAIAssetSummaryWithOptions(request *DescribeAIAssetSummaryRequest, runtime *dara.RuntimeOptions) (_result *DescribeAIAssetSummaryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeAIAssetSummary"),
 		Version:     dara.String("2018-12-03"),
@@ -12614,13 +12996,15 @@ func (client *Client) DescribeAIAssetSummaryWithOptions(runtime *dara.RuntimeOpt
 
 // Summary:
 //
-// Queries the overview of user AI assets.
+// Retrieves an overview of AI assets.
+//
+// @param request - DescribeAIAssetSummaryRequest
 //
 // @return DescribeAIAssetSummaryResponse
-func (client *Client) DescribeAIAssetSummary() (_result *DescribeAIAssetSummaryResponse, _err error) {
+func (client *Client) DescribeAIAssetSummary(request *DescribeAIAssetSummaryRequest) (_result *DescribeAIAssetSummaryResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeAIAssetSummaryResponse{}
-	_body, _err := client.DescribeAIAssetSummaryWithOptions(runtime)
+	_body, _err := client.DescribeAIAssetSummaryWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12696,7 +13080,7 @@ func (client *Client) DescribeAccessKeyLeakDetail(request *DescribeAccessKeyLeak
 
 // Summary:
 //
-// Queries information about leaked AccessKey pairs in your assets.
+// Queries the leaked AccessKey information in your assets.
 //
 // @param request - DescribeAccesskeyLeakListRequest
 //
@@ -12760,7 +13144,7 @@ func (client *Client) DescribeAccesskeyLeakListWithOptions(request *DescribeAcce
 
 // Summary:
 //
-// Queries information about leaked AccessKey pairs in your assets.
+// Queries the leaked AccessKey information in your assets.
 //
 // @param request - DescribeAccesskeyLeakListRequest
 //
@@ -13297,13 +13681,28 @@ func (client *Client) DescribeAlarmEventStackInfo(request *DescribeAlarmEventSta
 
 // Summary:
 //
-// Retrieves the list of all server assets, including asset group IDs and asset names.
+// Queries a list of all server assets, including asset group IDs and asset names.
+//
+// @param request - DescribeAllEntityRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeAllEntityResponse
-func (client *Client) DescribeAllEntityWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeAllEntityResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeAllEntityWithOptions(request *DescribeAllEntityRequest, runtime *dara.RuntimeOptions) (_result *DescribeAllEntityResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeAllEntity"),
 		Version:     dara.String("2018-12-03"),
@@ -13326,13 +13725,15 @@ func (client *Client) DescribeAllEntityWithOptions(runtime *dara.RuntimeOptions)
 
 // Summary:
 //
-// Retrieves the list of all server assets, including asset group IDs and asset names.
+// Queries a list of all server assets, including asset group IDs and asset names.
+//
+// @param request - DescribeAllEntityRequest
 //
 // @return DescribeAllEntityResponse
-func (client *Client) DescribeAllEntity() (_result *DescribeAllEntityResponse, _err error) {
+func (client *Client) DescribeAllEntity(request *DescribeAllEntityRequest) (_result *DescribeAllEntityResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeAllEntityResponse{}
-	_body, _err := client.DescribeAllEntityWithOptions(runtime)
+	_body, _err := client.DescribeAllEntityWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13404,7 +13805,7 @@ func (client *Client) DescribeAllGroups(request *DescribeAllGroupsRequest) (_res
 
 // Summary:
 //
-// Retrieves the list of all image baseline check items.
+// Queries the list of all image baseline checks.
 //
 // @param request - DescribeAllImageBaselineRequest
 //
@@ -13448,7 +13849,7 @@ func (client *Client) DescribeAllImageBaselineWithOptions(request *DescribeAllIm
 
 // Summary:
 //
-// Retrieves the list of all image baseline check items.
+// Queries the list of all image baseline checks.
 //
 // @param request - DescribeAllImageBaselineRequest
 //
@@ -13544,7 +13945,7 @@ func (client *Client) DescribeAllRegionsStatistics(request *DescribeAllRegionsSt
 
 // Summary:
 //
-// Queries the brute-force attacks prevention rules that you have created.
+// Queries the rules against brute-force attacks that you have created.
 //
 // @param request - DescribeAntiBruteForceRulesRequest
 //
@@ -13608,7 +14009,7 @@ func (client *Client) DescribeAntiBruteForceRulesWithOptions(request *DescribeAn
 
 // Summary:
 //
-// Queries the brute-force attacks prevention rules that you have created.
+// Queries the rules against brute-force attacks that you have created.
 //
 // @param request - DescribeAntiBruteForceRulesRequest
 //
@@ -13628,11 +14029,26 @@ func (client *Client) DescribeAntiBruteForceRules(request *DescribeAntiBruteForc
 //
 // Queries the application vulnerability scanning epoch.
 //
+// @param request - DescribeAppVulScanCycleRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeAppVulScanCycleResponse
-func (client *Client) DescribeAppVulScanCycleWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeAppVulScanCycleResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeAppVulScanCycleWithOptions(request *DescribeAppVulScanCycleRequest, runtime *dara.RuntimeOptions) (_result *DescribeAppVulScanCycleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeAppVulScanCycle"),
 		Version:     dara.String("2018-12-03"),
@@ -13657,11 +14073,13 @@ func (client *Client) DescribeAppVulScanCycleWithOptions(runtime *dara.RuntimeOp
 //
 // Queries the application vulnerability scanning epoch.
 //
+// @param request - DescribeAppVulScanCycleRequest
+//
 // @return DescribeAppVulScanCycleResponse
-func (client *Client) DescribeAppVulScanCycle() (_result *DescribeAppVulScanCycleResponse, _err error) {
+func (client *Client) DescribeAppVulScanCycle(request *DescribeAppVulScanCycleRequest) (_result *DescribeAppVulScanCycleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeAppVulScanCycleResponse{}
-	_body, _err := client.DescribeAppVulScanCycleWithOptions(runtime)
+	_body, _err := client.DescribeAppVulScanCycleWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13673,11 +14091,11 @@ func (client *Client) DescribeAppVulScanCycle() (_result *DescribeAppVulScanCycl
 //
 // Summary:
 //
-// Queries the details and extended information of a server asset by UUID.
+// Queries the details and extended information of a server asset based on the UUID.
 //
 // Description:
 //
-// This operation is about to be deprecated. Call the [GetAssetDetailByUuid](~~GetAssetDetailByUuid~~) operation to obtain asset details.
+// This service will be retired soon. Call the [GetAssetDetailByUuid](~~GetAssetDetailByUuid~~) operation to obtain asset details.
 //
 // @param request - DescribeAssetDetailByUuidRequest
 //
@@ -13731,11 +14149,11 @@ func (client *Client) DescribeAssetDetailByUuidWithOptions(request *DescribeAsse
 //
 // Summary:
 //
-// Queries the details and extended information of a server asset by UUID.
+// Queries the details and extended information of a server asset based on the UUID.
 //
 // Description:
 //
-// This operation is about to be deprecated. Call the [GetAssetDetailByUuid](~~GetAssetDetailByUuid~~) operation to obtain asset details.
+// This service will be retired soon. Call the [GetAssetDetailByUuid](~~GetAssetDetailByUuid~~) operation to obtain asset details.
 //
 // @param request - DescribeAssetDetailByUuidRequest
 //
@@ -13824,13 +14242,28 @@ func (client *Client) DescribeAssetDetailByUuids(request *DescribeAssetDetailByU
 
 // Summary:
 //
-// Queries the core count statistics information of assets that are protected by Security Center.
+// Queries the core count statistics information of assets protected by Security Center.
+//
+// @param request - DescribeAssetSummaryRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeAssetSummaryResponse
-func (client *Client) DescribeAssetSummaryWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeAssetSummaryResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeAssetSummaryWithOptions(request *DescribeAssetSummaryRequest, runtime *dara.RuntimeOptions) (_result *DescribeAssetSummaryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeAssetSummary"),
 		Version:     dara.String("2018-12-03"),
@@ -13853,13 +14286,15 @@ func (client *Client) DescribeAssetSummaryWithOptions(runtime *dara.RuntimeOptio
 
 // Summary:
 //
-// Queries the core count statistics information of assets that are protected by Security Center.
+// Queries the core count statistics information of assets protected by Security Center.
+//
+// @param request - DescribeAssetSummaryRequest
 //
 // @return DescribeAssetSummaryResponse
-func (client *Client) DescribeAssetSummary() (_result *DescribeAssetSummaryResponse, _err error) {
+func (client *Client) DescribeAssetSummary(request *DescribeAssetSummaryRequest) (_result *DescribeAssetSummaryResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeAssetSummaryResponse{}
-	_body, _err := client.DescribeAssetSummaryWithOptions(runtime)
+	_body, _err := client.DescribeAssetSummaryWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -13935,7 +14370,7 @@ func (client *Client) DescribeAssetsScaProcessNum(request *DescribeAssetsScaProc
 
 // Summary:
 //
-// Queries risk statistics for container assets.
+// Queries the risk statistics of container assets.
 //
 // @param request - DescribeAssetsSecurityEventSummaryRequest
 //
@@ -13995,7 +14430,7 @@ func (client *Client) DescribeAssetsSecurityEventSummaryWithOptions(request *Des
 
 // Summary:
 //
-// Queries risk statistics for container assets.
+// Queries the risk statistics of container assets.
 //
 // @param request - DescribeAssetsSecurityEventSummaryRequest
 //
@@ -14015,7 +14450,7 @@ func (client *Client) DescribeAssetsSecurityEventSummary(request *DescribeAssets
 //
 // Summary:
 //
-// Queries the statistics of attack analysis.
+// Queries attack analysis data.
 //
 // @param request - DescribeAttackAnalysisDataRequest
 //
@@ -14089,7 +14524,7 @@ func (client *Client) DescribeAttackAnalysisDataWithOptions(request *DescribeAtt
 //
 // Summary:
 //
-// Queries the statistics of attack analysis.
+// Queries attack analysis data.
 //
 // @param request - DescribeAttackAnalysisDataRequest
 //
@@ -14108,7 +14543,7 @@ func (client *Client) DescribeAttackAnalysisData(request *DescribeAttackAnalysis
 
 // Summary:
 //
-// Queries a list of witnesses.
+// Queries attestors.
 //
 // @param request - DescribeAttestorsRequest
 //
@@ -14168,7 +14603,7 @@ func (client *Client) DescribeAttestorsWithOptions(request *DescribeAttestorsReq
 
 // Summary:
 //
-// Queries a list of witnesses.
+// Queries attestors.
 //
 // @param request - DescribeAttestorsRequest
 //
@@ -14186,13 +14621,28 @@ func (client *Client) DescribeAttestors(request *DescribeAttestorsRequest) (_res
 
 // Summary:
 //
-// Queries the number of days during which a detected vulnerability is retained before the vulnerability is automatically deleted.
+// Queries the number of days that Security Center retains vulnerabilities before automatic deletion.
+//
+// @param request - DescribeAutoDelConfigRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeAutoDelConfigResponse
-func (client *Client) DescribeAutoDelConfigWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeAutoDelConfigResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeAutoDelConfigWithOptions(request *DescribeAutoDelConfigRequest, runtime *dara.RuntimeOptions) (_result *DescribeAutoDelConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeAutoDelConfig"),
 		Version:     dara.String("2018-12-03"),
@@ -14215,13 +14665,15 @@ func (client *Client) DescribeAutoDelConfigWithOptions(runtime *dara.RuntimeOpti
 
 // Summary:
 //
-// Queries the number of days during which a detected vulnerability is retained before the vulnerability is automatically deleted.
+// Queries the number of days that Security Center retains vulnerabilities before automatic deletion.
+//
+// @param request - DescribeAutoDelConfigRequest
 //
 // @return DescribeAutoDelConfigResponse
-func (client *Client) DescribeAutoDelConfig() (_result *DescribeAutoDelConfigResponse, _err error) {
+func (client *Client) DescribeAutoDelConfig(request *DescribeAutoDelConfigRequest) (_result *DescribeAutoDelConfigResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeAutoDelConfigResponse{}
-	_body, _err := client.DescribeAutoDelConfigWithOptions(runtime)
+	_body, _err := client.DescribeAutoDelConfigWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14375,7 +14827,11 @@ func (client *Client) DescribeBackupClients(request *DescribeBackupClientsReques
 
 // Summary:
 //
-// Queries backup files.
+// Queries recoverable backup files.
+//
+// Description:
+//
+// Before calling this operation, ensure that a backup client is installed on the server specified by the Uuid parameter. The client record is created when the server is added to an anti-ransomware policy. If no backup client record exists, the DataNotExist (BackupClient) error is returned.
 //
 // @param request - DescribeBackupFilesRequest
 //
@@ -14435,7 +14891,11 @@ func (client *Client) DescribeBackupFilesWithOptions(request *DescribeBackupFile
 
 // Summary:
 //
-// Queries backup files.
+// Queries recoverable backup files.
+//
+// Description:
+//
+// Before calling this operation, ensure that a backup client is installed on the server specified by the Uuid parameter. The client record is created when the server is added to an anti-ransomware policy. If no backup client record exists, the DataNotExist (BackupClient) error is returned.
 //
 // @param request - DescribeBackupFilesRequest
 //
@@ -14663,17 +15123,32 @@ func (client *Client) DescribeBackupPolicy(request *DescribeBackupPolicyRequest)
 
 // Summary:
 //
-// Queries the data of anti-ransomware restoration tasks.
+// Queries the statistics of anti-ransomware restoration tasks.
 //
 // Description:
 //
-// If you have created anti-ransomware restoration tasks, you can call this operation to query the number of anti-ransomware restoration tasks in the **Restored*	- and **Restoring*	- states.
+// If you have created anti-ransomware restoration tasks, you can call this operation to query the number of **restored*	- and **restoring*	- tasks.
+//
+// @param request - DescribeBackupRestoreCountRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeBackupRestoreCountResponse
-func (client *Client) DescribeBackupRestoreCountWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeBackupRestoreCountResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeBackupRestoreCountWithOptions(request *DescribeBackupRestoreCountRequest, runtime *dara.RuntimeOptions) (_result *DescribeBackupRestoreCountResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeBackupRestoreCount"),
 		Version:     dara.String("2018-12-03"),
@@ -14696,17 +15171,19 @@ func (client *Client) DescribeBackupRestoreCountWithOptions(runtime *dara.Runtim
 
 // Summary:
 //
-// Queries the data of anti-ransomware restoration tasks.
+// Queries the statistics of anti-ransomware restoration tasks.
 //
 // Description:
 //
-// If you have created anti-ransomware restoration tasks, you can call this operation to query the number of anti-ransomware restoration tasks in the **Restored*	- and **Restoring*	- states.
+// If you have created anti-ransomware restoration tasks, you can call this operation to query the number of **restored*	- and **restoring*	- tasks.
+//
+// @param request - DescribeBackupRestoreCountRequest
 //
 // @return DescribeBackupRestoreCountResponse
-func (client *Client) DescribeBackupRestoreCount() (_result *DescribeBackupRestoreCountResponse, _err error) {
+func (client *Client) DescribeBackupRestoreCount(request *DescribeBackupRestoreCountRequest) (_result *DescribeBackupRestoreCountResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeBackupRestoreCountResponse{}
-	_body, _err := client.DescribeBackupRestoreCountWithOptions(runtime)
+	_body, _err := client.DescribeBackupRestoreCountWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14950,13 +15427,28 @@ func (client *Client) DescribeBruteForceSummary(request *DescribeBruteForceSumma
 
 // Summary:
 //
-// # Check if the asset can be sold by VPC
+// Determines whether purchasing by VPC is supported. If supported, you only need to purchase authorizations for assets in the whitelisted VPCs.
+//
+// @param request - DescribeCanAccessVpcSaleRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeCanAccessVpcSaleResponse
-func (client *Client) DescribeCanAccessVpcSaleWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeCanAccessVpcSaleResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeCanAccessVpcSaleWithOptions(request *DescribeCanAccessVpcSaleRequest, runtime *dara.RuntimeOptions) (_result *DescribeCanAccessVpcSaleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeCanAccessVpcSale"),
 		Version:     dara.String("2018-12-03"),
@@ -14979,13 +15471,15 @@ func (client *Client) DescribeCanAccessVpcSaleWithOptions(runtime *dara.RuntimeO
 
 // Summary:
 //
-// # Check if the asset can be sold by VPC
+// Determines whether purchasing by VPC is supported. If supported, you only need to purchase authorizations for assets in the whitelisted VPCs.
+//
+// @param request - DescribeCanAccessVpcSaleRequest
 //
 // @return DescribeCanAccessVpcSaleResponse
-func (client *Client) DescribeCanAccessVpcSale() (_result *DescribeCanAccessVpcSaleResponse, _err error) {
+func (client *Client) DescribeCanAccessVpcSale(request *DescribeCanAccessVpcSaleRequest) (_result *DescribeCanAccessVpcSaleResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeCanAccessVpcSaleResponse{}
-	_body, _err := client.DescribeCanAccessVpcSaleWithOptions(runtime)
+	_body, _err := client.DescribeCanAccessVpcSaleWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15165,13 +15659,28 @@ func (client *Client) DescribeCanFixVulList(request *DescribeCanFixVulListReques
 
 // Summary:
 //
-// Checks the permissions on the trial use of Security Center.
+// Queries the trial permissions of Security Center.
+//
+// @param request - DescribeCanTrySasRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeCanTrySasResponse
-func (client *Client) DescribeCanTrySasWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeCanTrySasResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeCanTrySasWithOptions(request *DescribeCanTrySasRequest, runtime *dara.RuntimeOptions) (_result *DescribeCanTrySasResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeCanTrySas"),
 		Version:     dara.String("2018-12-03"),
@@ -15194,13 +15703,15 @@ func (client *Client) DescribeCanTrySasWithOptions(runtime *dara.RuntimeOptions)
 
 // Summary:
 //
-// Checks the permissions on the trial use of Security Center.
+// Queries the trial permissions of Security Center.
+//
+// @param request - DescribeCanTrySasRequest
 //
 // @return DescribeCanTrySasResponse
-func (client *Client) DescribeCanTrySas() (_result *DescribeCanTrySasResponse, _err error) {
+func (client *Client) DescribeCanTrySas(request *DescribeCanTrySasRequest) (_result *DescribeCanTrySasResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeCanTrySasResponse{}
-	_body, _err := client.DescribeCanTrySasWithOptions(runtime)
+	_body, _err := client.DescribeCanTrySasWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15563,7 +16074,7 @@ func (client *Client) DescribeCheckResult() (_result *DescribeCheckResultRespons
 
 // Summary:
 //
-// Queries the number of alerts that are triggered by a check item.
+// Queries the number of alerts for a check item.
 //
 // @param request - DescribeCheckWarningCountRequest
 //
@@ -15578,10 +16089,6 @@ func (client *Client) DescribeCheckWarningCountWithOptions(request *DescribeChec
 		}
 	}
 	query := map[string]interface{}{}
-	if !dara.IsNil(request.AliUid) {
-		query["AliUid"] = request.AliUid
-	}
-
 	if !dara.IsNil(request.CheckId) {
 		query["CheckId"] = request.CheckId
 	}
@@ -15619,7 +16126,7 @@ func (client *Client) DescribeCheckWarningCountWithOptions(request *DescribeChec
 
 // Summary:
 //
-// Queries the number of alerts that are triggered by a check item.
+// Queries the number of alerts for a check item.
 //
 // @param request - DescribeCheckWarningCountRequest
 //
@@ -15670,6 +16177,10 @@ func (client *Client) DescribeCheckWarningDetailWithOptions(request *DescribeChe
 
 	if !dara.IsNil(request.ResourceDirectoryAccountId) {
 		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	if !dara.IsNil(request.Source) {
+		query["Source"] = request.Source
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -15821,7 +16332,7 @@ func (client *Client) DescribeCheckWarningMachines(request *DescribeCheckWarning
 
 // Summary:
 //
-// Queries the statistics of baseline check results, such as the number of servers checked, the number of check items, and the latest check pass rate.
+// Queries the statistics of baseline check results, such as the number of servers checked, the number of baseline check items, and the recent check pass rate.
 //
 // @param request - DescribeCheckWarningSummaryRequest
 //
@@ -15921,7 +16432,7 @@ func (client *Client) DescribeCheckWarningSummaryWithOptions(request *DescribeCh
 
 // Summary:
 //
-// Queries the statistics of baseline check results, such as the number of servers checked, the number of check items, and the latest check pass rate.
+// Queries the statistics of baseline check results, such as the number of servers checked, the number of baseline check items, and the recent check pass rate.
 //
 // @param request - DescribeCheckWarningSummaryRequest
 //
@@ -16056,6 +16567,10 @@ func (client *Client) DescribeClientConfSetupWithOptions(request *DescribeClient
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.StrategyTag) {
 		query["StrategyTag"] = request.StrategyTag
 	}
@@ -16107,7 +16622,7 @@ func (client *Client) DescribeClientConfSetup(request *DescribeClientConfSetupRe
 
 // Summary:
 //
-// Queries the server configuration information for clients with different tags.
+// Queries the machine configuration information for clients with different tags.
 //
 // @param request - DescribeClientConfStrategyRequest
 //
@@ -16122,6 +16637,10 @@ func (client *Client) DescribeClientConfStrategyWithOptions(request *DescribeCli
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Tag) {
 		query["Tag"] = request.Tag
 	}
@@ -16155,7 +16674,7 @@ func (client *Client) DescribeClientConfStrategyWithOptions(request *DescribeCli
 
 // Summary:
 //
-// Queries the server configuration information for clients with different tags.
+// Queries the machine configuration information for clients with different tags.
 //
 // @param request - DescribeClientConfStrategyRequest
 //
@@ -16235,11 +16754,11 @@ func (client *Client) DescribeClientProblemType(request *DescribeClientProblemTy
 
 // Summary:
 //
-// Queries asset information that meets the conditional criteria through Settings, such as searching for specified assets by conditions like the asset instance name or the area to which the asset instance belongs. Currently, both paging and NextToken methods are provided for conditional query, and the NextToken method is recommended.
+// Performs a conditional query to retrieve conditional asset information based on search Settings, such as the asset instance name or the area to which the asset instance belongs. Both paging and the NextToken method are supported, but the NextToken method is recommended.
 //
 // Description:
 //
-// You can search for assets by conditions such as instance ID, instance name, VPC ID, region, and public IP address. You can also set logical relationships between different search conditions to search for assets that meet multiple conditions.
+// You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can also specify the logical relationship between different search conditions to search for assets that meet multiple conditions.
 //
 // @param request - DescribeCloudCenterInstancesRequest
 //
@@ -16331,11 +16850,11 @@ func (client *Client) DescribeCloudCenterInstancesWithOptions(request *DescribeC
 
 // Summary:
 //
-// Queries asset information that meets the conditional criteria through Settings, such as searching for specified assets by conditions like the asset instance name or the area to which the asset instance belongs. Currently, both paging and NextToken methods are provided for conditional query, and the NextToken method is recommended.
+// Performs a conditional query to retrieve conditional asset information based on search Settings, such as the asset instance name or the area to which the asset instance belongs. Both paging and the NextToken method are supported, but the NextToken method is recommended.
 //
 // Description:
 //
-// You can search for assets by conditions such as instance ID, instance name, VPC ID, region, and public IP address. You can also set logical relationships between different search conditions to search for assets that meet multiple conditions.
+// You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can also specify the logical relationship between different search conditions to search for assets that meet multiple conditions.
 //
 // @param request - DescribeCloudCenterInstancesRequest
 //
@@ -17136,7 +17655,7 @@ func (client *Client) DescribeClusterVulStatistics(request *DescribeClusterVulSt
 
 // Summary:
 //
-// Queries the global configuration of the main switch.
+// Queries the global configuration of the master switch.
 //
 // @param request - DescribeCommonOverallConfigRequest
 //
@@ -17151,6 +17670,10 @@ func (client *Client) DescribeCommonOverallConfigWithOptions(request *DescribeCo
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -17184,7 +17707,7 @@ func (client *Client) DescribeCommonOverallConfigWithOptions(request *DescribeCo
 
 // Summary:
 //
-// Queries the global configuration of the main switch.
+// Queries the global configuration of the master switch.
 //
 // @param request - DescribeCommonOverallConfigRequest
 //
@@ -17330,7 +17853,7 @@ func (client *Client) DescribeCommonTargetConfig(request *DescribeCommonTargetCo
 
 // Summary:
 //
-// Queries the servers configured for a specified switch type.
+// Queries the server information configured for a specified switch type.
 //
 // @param request - DescribeCommonTargetResultListRequest
 //
@@ -17345,6 +17868,10 @@ func (client *Client) DescribeCommonTargetResultListWithOptions(request *Describ
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -17378,7 +17905,7 @@ func (client *Client) DescribeCommonTargetResultListWithOptions(request *Describ
 
 // Summary:
 //
-// Queries the servers configured for a specified switch type.
+// Queries the server information configured for a specified switch type.
 //
 // @param request - DescribeCommonTargetResultListRequest
 //
@@ -17551,6 +18078,10 @@ func (client *Client) DescribeContainerCriteriaWithOptions(request *DescribeCont
 		query["GroupField"] = request.GroupField
 	}
 
+	if !dara.IsNil(request.IncludeMulticloud) {
+		query["IncludeMulticloud"] = request.IncludeMulticloud
+	}
+
 	if !dara.IsNil(request.Value) {
 		query["Value"] = request.Value
 	}
@@ -17598,13 +18129,28 @@ func (client *Client) DescribeContainerCriteria(request *DescribeContainerCriter
 
 // Summary:
 //
-// Queries the statistical information about containers.
+// Queries container statistics.
+//
+// @param request - DescribeContainerFieldStatisticsRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeContainerFieldStatisticsResponse
-func (client *Client) DescribeContainerFieldStatisticsWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeContainerFieldStatisticsResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeContainerFieldStatisticsWithOptions(request *DescribeContainerFieldStatisticsRequest, runtime *dara.RuntimeOptions) (_result *DescribeContainerFieldStatisticsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeContainerFieldStatistics"),
 		Version:     dara.String("2018-12-03"),
@@ -17627,13 +18173,15 @@ func (client *Client) DescribeContainerFieldStatisticsWithOptions(runtime *dara.
 
 // Summary:
 //
-// Queries the statistical information about containers.
+// Queries container statistics.
+//
+// @param request - DescribeContainerFieldStatisticsRequest
 //
 // @return DescribeContainerFieldStatisticsResponse
-func (client *Client) DescribeContainerFieldStatistics() (_result *DescribeContainerFieldStatisticsResponse, _err error) {
+func (client *Client) DescribeContainerFieldStatistics(request *DescribeContainerFieldStatisticsRequest) (_result *DescribeContainerFieldStatisticsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeContainerFieldStatisticsResponse{}
-	_body, _err := client.DescribeContainerFieldStatisticsWithOptions(runtime)
+	_body, _err := client.DescribeContainerFieldStatisticsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17847,6 +18395,10 @@ func (client *Client) DescribeContainerScanConfig(request *DescribeContainerScan
 //
 // Queries the Kritis status of a Container Service for Kubernetes cluster.
 //
+// Description:
+//
+// 调用前需确保当前账号已开通容器服务 ACK 且目标集群已接入云安全中心；未开通 ACK 时本接口返回 AckFailure。
+//
 // @param request - DescribeContainerServiceK8sClusterKritisStatusRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -17898,6 +18450,10 @@ func (client *Client) DescribeContainerServiceK8sClusterKritisStatusWithOptions(
 // Summary:
 //
 // Queries the Kritis status of a Container Service for Kubernetes cluster.
+//
+// Description:
+//
+// 调用前需确保当前账号已开通容器服务 ACK 且目标集群已接入云安全中心；未开通 ACK 时本接口返回 AckFailure。
 //
 // @param request - DescribeContainerServiceK8sClusterKritisStatusRequest
 //
@@ -18215,13 +18771,28 @@ func (client *Client) DescribeContainerTags(request *DescribeContainerTagsReques
 
 // Summary:
 //
-// Queries the number of images that are not scanned.
+// Queries the number of unscanned images.
+//
+// @param request - DescribeCountNotScannedImageRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeCountNotScannedImageResponse
-func (client *Client) DescribeCountNotScannedImageWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeCountNotScannedImageResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeCountNotScannedImageWithOptions(request *DescribeCountNotScannedImageRequest, runtime *dara.RuntimeOptions) (_result *DescribeCountNotScannedImageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeCountNotScannedImage"),
 		Version:     dara.String("2018-12-03"),
@@ -18244,13 +18815,15 @@ func (client *Client) DescribeCountNotScannedImageWithOptions(runtime *dara.Runt
 
 // Summary:
 //
-// Queries the number of images that are not scanned.
+// Queries the number of unscanned images.
+//
+// @param request - DescribeCountNotScannedImageRequest
 //
 // @return DescribeCountNotScannedImageResponse
-func (client *Client) DescribeCountNotScannedImage() (_result *DescribeCountNotScannedImageResponse, _err error) {
+func (client *Client) DescribeCountNotScannedImage(request *DescribeCountNotScannedImageRequest) (_result *DescribeCountNotScannedImageResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeCountNotScannedImageResponse{}
-	_body, _err := client.DescribeCountNotScannedImageWithOptions(runtime)
+	_body, _err := client.DescribeCountNotScannedImageWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18262,11 +18835,26 @@ func (client *Client) DescribeCountNotScannedImage() (_result *DescribeCountNotS
 //
 // Retrieves statistics on scanned images.
 //
+// @param request - DescribeCountScannedImageRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeCountScannedImageResponse
-func (client *Client) DescribeCountScannedImageWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeCountScannedImageResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeCountScannedImageWithOptions(request *DescribeCountScannedImageRequest, runtime *dara.RuntimeOptions) (_result *DescribeCountScannedImageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeCountScannedImage"),
 		Version:     dara.String("2018-12-03"),
@@ -18291,11 +18879,13 @@ func (client *Client) DescribeCountScannedImageWithOptions(runtime *dara.Runtime
 //
 // Retrieves statistics on scanned images.
 //
+// @param request - DescribeCountScannedImageRequest
+//
 // @return DescribeCountScannedImageResponse
-func (client *Client) DescribeCountScannedImage() (_result *DescribeCountScannedImageResponse, _err error) {
+func (client *Client) DescribeCountScannedImage(request *DescribeCountScannedImageRequest) (_result *DescribeCountScannedImageResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeCountScannedImageResponse{}
-	_body, _err := client.DescribeCountScannedImageWithOptions(runtime)
+	_body, _err := client.DescribeCountScannedImageWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18761,7 +19351,7 @@ func (client *Client) DescribeCustomizedDict(request *DescribeCustomizedDictRequ
 
 // Summary:
 //
-// Queries the information about the OSS bucket that stores custom weak password files.
+// Retrieves the OSS bucket information for storing custom weak password files.
 //
 // @param request - DescribeCustomizedDictUploadInfoRequest
 //
@@ -18805,7 +19395,7 @@ func (client *Client) DescribeCustomizedDictUploadInfoWithOptions(request *Descr
 
 // Summary:
 //
-// Queries the information about the OSS bucket that stores custom weak password files.
+// Retrieves the OSS bucket information for storing custom weak password files.
 //
 // @param request - DescribeCustomizedDictUploadInfoRequest
 //
@@ -19037,7 +19627,7 @@ func (client *Client) DescribeDataSource(request *DescribeDataSourceRequest) (_r
 
 // Summary:
 //
-// Retrieves the keywords used to generate a custom dictionary in custom weak password detection.
+// Retrieves the keywords used to generate custom dictionaries for custom weak passwords.
 //
 // @param request - DescribeDefaultKeyInfoRequest
 //
@@ -19081,7 +19671,7 @@ func (client *Client) DescribeDefaultKeyInfoWithOptions(request *DescribeDefault
 
 // Summary:
 //
-// Retrieves the keywords used to generate a custom dictionary in custom weak password detection.
+// Retrieves the keywords used to generate custom dictionaries for custom weak passwords.
 //
 // @param request - DescribeDefaultKeyInfoRequest
 //
@@ -19099,13 +19689,28 @@ func (client *Client) DescribeDefaultKeyInfo(request *DescribeDefaultKeyInfoRequ
 
 // Summary:
 //
-// Queries the default installation version of the hybrid cloud proxy.
+// Queries the default installation version of the hybrid cloud agent.
+//
+// @param request - DescribeDefaultProxyInstallVersionRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeDefaultProxyInstallVersionResponse
-func (client *Client) DescribeDefaultProxyInstallVersionWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeDefaultProxyInstallVersionResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeDefaultProxyInstallVersionWithOptions(request *DescribeDefaultProxyInstallVersionRequest, runtime *dara.RuntimeOptions) (_result *DescribeDefaultProxyInstallVersionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeDefaultProxyInstallVersion"),
 		Version:     dara.String("2018-12-03"),
@@ -19128,13 +19733,15 @@ func (client *Client) DescribeDefaultProxyInstallVersionWithOptions(runtime *dar
 
 // Summary:
 //
-// Queries the default installation version of the hybrid cloud proxy.
+// Queries the default installation version of the hybrid cloud agent.
+//
+// @param request - DescribeDefaultProxyInstallVersionRequest
 //
 // @return DescribeDefaultProxyInstallVersionResponse
-func (client *Client) DescribeDefaultProxyInstallVersion() (_result *DescribeDefaultProxyInstallVersionResponse, _err error) {
+func (client *Client) DescribeDefaultProxyInstallVersion(request *DescribeDefaultProxyInstallVersionRequest) (_result *DescribeDefaultProxyInstallVersionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeDefaultProxyInstallVersionResponse{}
-	_body, _err := client.DescribeDefaultProxyInstallVersionWithOptions(runtime)
+	_body, _err := client.DescribeDefaultProxyInstallVersionWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -19214,7 +19821,7 @@ func (client *Client) DescribeDingTalk(request *DescribeDingTalkRequest) (_resul
 
 // Summary:
 //
-// Queries the number of your domain name assets.
+// Queries the number of domain name assets.
 //
 // @param request - DescribeDomainCountRequest
 //
@@ -19258,7 +19865,7 @@ func (client *Client) DescribeDomainCountWithOptions(request *DescribeDomainCoun
 
 // Summary:
 //
-// Queries the number of your domain name assets.
+// Queries the number of domain name assets.
 //
 // @param request - DescribeDomainCountRequest
 //
@@ -19276,7 +19883,11 @@ func (client *Client) DescribeDomainCount(request *DescribeDomainCountRequest) (
 
 // Summary:
 //
-// Queries the details of your domain name assets.
+// Queries the details of your domain assets.
+//
+// Description:
+//
+// DomainName 需为已接入云安全中心的域名资产，可通过 DescribeDomainList 查询当前账号的域名资产；资产列表中不存在的域名无法查询到详情。
 //
 // @param request - DescribeDomainDetailRequest
 //
@@ -19324,7 +19935,11 @@ func (client *Client) DescribeDomainDetailWithOptions(request *DescribeDomainDet
 
 // Summary:
 //
-// Queries the details of your domain name assets.
+// Queries the details of your domain assets.
+//
+// Description:
+//
+// DomainName 需为已接入云安全中心的域名资产，可通过 DescribeDomainList 查询当前账号的域名资产；资产列表中不存在的域名无法查询到详情。
 //
 // @param request - DescribeDomainDetailRequest
 //
@@ -19342,7 +19957,7 @@ func (client *Client) DescribeDomainDetail(request *DescribeDomainDetailRequest)
 
 // Summary:
 //
-// Queries information about your domain name assets.
+// Queries the information about your domain name assets.
 //
 // @param request - DescribeDomainListRequest
 //
@@ -19402,7 +20017,7 @@ func (client *Client) DescribeDomainListWithOptions(request *DescribeDomainListR
 
 // Summary:
 //
-// Queries information about your domain name assets.
+// Queries the information about your domain name assets.
 //
 // @param request - DescribeDomainListRequest
 //
@@ -19490,7 +20105,7 @@ func (client *Client) DescribeDomainSecureAlarmList(request *DescribeDomainSecur
 
 // Summary:
 //
-// Queries websites with risks and their associated security information from the website security report, including the number of vulnerabilities and alerts.
+// Queries the websites with risks in the website security report and their associated security information, including the number of vulnerabilities and alerts.
 //
 // @param request - DescribeDomainSecureRiskListRequest
 //
@@ -19542,7 +20157,7 @@ func (client *Client) DescribeDomainSecureRiskListWithOptions(request *DescribeD
 
 // Summary:
 //
-// Queries websites with risks and their associated security information from the website security report, including the number of vulnerabilities and alerts.
+// Queries the websites with risks in the website security report and their associated security information, including the number of vulnerabilities and alerts.
 //
 // @param request - DescribeDomainSecureRiskListRequest
 //
@@ -19630,7 +20245,7 @@ func (client *Client) DescribeDomainSecureScore(request *DescribeDomainSecureSco
 
 // Summary:
 //
-// Queries the statistics of a website security report, including the number of websites and security events.
+// Queries the statistical data of website security reports, including the number of websites and security events.
 //
 // @param request - DescribeDomainSecureStatisticsRequest
 //
@@ -19678,7 +20293,7 @@ func (client *Client) DescribeDomainSecureStatisticsWithOptions(request *Describ
 
 // Summary:
 //
-// Queries the statistics of a website security report, including the number of websites and security events.
+// Queries the statistical data of website security reports, including the number of websites and security events.
 //
 // @param request - DescribeDomainSecureStatisticsRequest
 //
@@ -19696,7 +20311,7 @@ func (client *Client) DescribeDomainSecureStatistics(request *DescribeDomainSecu
 
 // Summary:
 //
-// Queries the security suggestions in a website security report.
+// Queries the security recommendations in the website security report.
 //
 // @param request - DescribeDomainSecureSuggestsRequest
 //
@@ -19744,7 +20359,7 @@ func (client *Client) DescribeDomainSecureSuggestsWithOptions(request *DescribeD
 
 // Summary:
 //
-// Queries the security suggestions in a website security report.
+// Queries the security recommendations in the website security report.
 //
 // @param request - DescribeDomainSecureSuggestsRequest
 //
@@ -19762,7 +20377,7 @@ func (client *Client) DescribeDomainSecureSuggests(request *DescribeDomainSecure
 
 // Summary:
 //
-// Queries the vulnerability list in a website security report.
+// Queries the list of vulnerabilities in the website security report.
 //
 // @param request - DescribeDomainSecureVulListRequest
 //
@@ -19818,7 +20433,7 @@ func (client *Client) DescribeDomainSecureVulListWithOptions(request *DescribeDo
 
 // Summary:
 //
-// Queries the vulnerability list in a website security report.
+// Queries the list of vulnerabilities in the website security report.
 //
 // @param request - DescribeDomainSecureVulListRequest
 //
@@ -19970,13 +20585,28 @@ func (client *Client) DescribeDynamicDictUploadInfo(request *DescribeDynamicDict
 
 // Summary:
 //
-// Queries the emergency vulnerability user authorization agreement.
+// Queries the user authorization agreement for urgent vulnerabilities.
+//
+// @param request - DescribeEmgUserAgreementRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeEmgUserAgreementResponse
-func (client *Client) DescribeEmgUserAgreementWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeEmgUserAgreementResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeEmgUserAgreementWithOptions(request *DescribeEmgUserAgreementRequest, runtime *dara.RuntimeOptions) (_result *DescribeEmgUserAgreementResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeEmgUserAgreement"),
 		Version:     dara.String("2018-12-03"),
@@ -19999,13 +20629,15 @@ func (client *Client) DescribeEmgUserAgreementWithOptions(runtime *dara.RuntimeO
 
 // Summary:
 //
-// Queries the emergency vulnerability user authorization agreement.
+// Queries the user authorization agreement for urgent vulnerabilities.
+//
+// @param request - DescribeEmgUserAgreementRequest
 //
 // @return DescribeEmgUserAgreementResponse
-func (client *Client) DescribeEmgUserAgreement() (_result *DescribeEmgUserAgreementResponse, _err error) {
+func (client *Client) DescribeEmgUserAgreement(request *DescribeEmgUserAgreementRequest) (_result *DescribeEmgUserAgreementResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeEmgUserAgreementResponse{}
-	_body, _err := client.DescribeEmgUserAgreementWithOptions(runtime)
+	_body, _err := client.DescribeEmgUserAgreementWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20715,11 +21347,26 @@ func (client *Client) DescribeExposedInstanceList(request *DescribeExposedInstan
 //
 // Queries the statistics of asset exposure analysis.
 //
+// @param request - DescribeExposedStatisticsRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeExposedStatisticsResponse
-func (client *Client) DescribeExposedStatisticsWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeExposedStatisticsResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeExposedStatisticsWithOptions(request *DescribeExposedStatisticsRequest, runtime *dara.RuntimeOptions) (_result *DescribeExposedStatisticsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeExposedStatistics"),
 		Version:     dara.String("2018-12-03"),
@@ -20744,11 +21391,13 @@ func (client *Client) DescribeExposedStatisticsWithOptions(runtime *dara.Runtime
 //
 // Queries the statistics of asset exposure analysis.
 //
+// @param request - DescribeExposedStatisticsRequest
+//
 // @return DescribeExposedStatisticsResponse
-func (client *Client) DescribeExposedStatistics() (_result *DescribeExposedStatisticsResponse, _err error) {
+func (client *Client) DescribeExposedStatistics(request *DescribeExposedStatisticsRequest) (_result *DescribeExposedStatisticsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeExposedStatisticsResponse{}
-	_body, _err := client.DescribeExposedStatisticsWithOptions(runtime)
+	_body, _err := client.DescribeExposedStatisticsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20926,13 +21575,28 @@ func (client *Client) DescribeFieldStatistics(request *DescribeFieldStatisticsRe
 
 // Summary:
 //
-// Queries the number of vulnerability fixes used by a pay-as-you-go user.
+// Queries the number of vulnerability fixes used by pay-as-you-go users.
+//
+// @param request - DescribeFixUsedCountRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeFixUsedCountResponse
-func (client *Client) DescribeFixUsedCountWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeFixUsedCountResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeFixUsedCountWithOptions(request *DescribeFixUsedCountRequest, runtime *dara.RuntimeOptions) (_result *DescribeFixUsedCountResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeFixUsedCount"),
 		Version:     dara.String("2018-12-03"),
@@ -20955,13 +21619,15 @@ func (client *Client) DescribeFixUsedCountWithOptions(runtime *dara.RuntimeOptio
 
 // Summary:
 //
-// Queries the number of vulnerability fixes used by a pay-as-you-go user.
+// Queries the number of vulnerability fixes used by pay-as-you-go users.
+//
+// @param request - DescribeFixUsedCountRequest
 //
 // @return DescribeFixUsedCountResponse
-func (client *Client) DescribeFixUsedCount() (_result *DescribeFixUsedCountResponse, _err error) {
+func (client *Client) DescribeFixUsedCount(request *DescribeFixUsedCountRequest) (_result *DescribeFixUsedCountResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeFixUsedCountResponse{}
-	_body, _err := client.DescribeFixUsedCountWithOptions(runtime)
+	_body, _err := client.DescribeFixUsedCountWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21185,7 +21851,7 @@ func (client *Client) DescribeGroupStruct(request *DescribeGroupStructRequest) (
 
 // Summary:
 //
-// Queries the list of containers based on the specified group type.
+// Queries a list of containers based on the group type.
 //
 // @param request - DescribeGroupedContainerInstancesRequest
 //
@@ -21214,6 +21880,10 @@ func (client *Client) DescribeGroupedContainerInstancesWithOptions(request *Desc
 
 	if !dara.IsNil(request.GroupField) {
 		query["GroupField"] = request.GroupField
+	}
+
+	if !dara.IsNil(request.IncludeMulticloud) {
+		query["IncludeMulticloud"] = request.IncludeMulticloud
 	}
 
 	if !dara.IsNil(request.LogicalExp) {
@@ -21249,7 +21919,7 @@ func (client *Client) DescribeGroupedContainerInstancesWithOptions(request *Desc
 
 // Summary:
 //
-// Queries the list of containers based on the specified group type.
+// Queries a list of containers based on the group type.
 //
 // @param request - DescribeGroupedContainerInstancesRequest
 //
@@ -21749,7 +22419,7 @@ func (client *Client) DescribeHcExportInfo(request *DescribeHcExportInfoRequest)
 
 // Summary:
 //
-// Queries the number of authorized honeypot instances.
+// Queries the number of honeypot instance authorizations.
 //
 // @param request - DescribeHoneyPotAuthRequest
 //
@@ -21793,7 +22463,7 @@ func (client *Client) DescribeHoneyPotAuthWithOptions(request *DescribeHoneyPotA
 
 // Summary:
 //
-// Queries the number of authorized honeypot instances.
+// Queries the number of honeypot instance authorizations.
 //
 // @param request - DescribeHoneyPotAuthRequest
 //
@@ -21811,7 +22481,7 @@ func (client *Client) DescribeHoneyPotAuth(request *DescribeHoneyPotAuthRequest)
 
 // Summary:
 //
-// Queries the top 5 VPCs or assets by number of security alerts.
+// Queries the top 5 VPCs or assets ranked by the number of security alerts.
 //
 // @param request - DescribeHoneyPotSuspStatisticsRequest
 //
@@ -21867,7 +22537,7 @@ func (client *Client) DescribeHoneyPotSuspStatisticsWithOptions(request *Describ
 
 // Summary:
 //
-// Queries the top 5 VPCs or assets by number of security alerts.
+// Queries the top 5 VPCs or assets ranked by the number of security alerts.
 //
 // @param request - DescribeHoneyPotSuspStatisticsRequest
 //
@@ -22397,6 +23067,10 @@ func (client *Client) DescribeIdcProbeScanResultList(request *DescribeIdcProbeSc
 //
 // Queries the digest of an image.
 //
+// Description:
+//
+// Queries the digest of an image in Container Registry Enterprise Edition. Before you invoke this operation, make sure that Container Registry Enterprise Edition is activated, an Enterprise instance with an ID in the cri-xxx format is created in the target region, and an image is pushed to an image repository with an ID in the crr-xxx format under the instance. The server verifies the image by invoking the GetRepository and GetRepoTag operations of Container Registry Enterprise Edition. If the verification fails, a data not found fault is returned.
+//
 // @param request - DescribeImageRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -22452,6 +23126,10 @@ func (client *Client) DescribeImageWithOptions(request *DescribeImageRequest, ru
 // Summary:
 //
 // Queries the digest of an image.
+//
+// Description:
+//
+// Queries the digest of an image in Container Registry Enterprise Edition. Before you invoke this operation, make sure that Container Registry Enterprise Edition is activated, an Enterprise instance with an ID in the cri-xxx format is created in the target region, and an image is pushed to an image repository with an ID in the crr-xxx format under the instance. The server verifies the image by invoking the GetRepository and GetRepoTag operations of Container Registry Enterprise Edition. If the verification fails, a data not found fault is returned.
 //
 // @param request - DescribeImageRequest
 //
@@ -23265,13 +23943,28 @@ func (client *Client) DescribeImageEventOperationPage(request *DescribeImageEven
 
 // Summary:
 //
-// Queries the scheduled image fix configuration.
+// Queries the scheduled image repair configuration.
+//
+// @param request - DescribeImageFixCycleConfigRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeImageFixCycleConfigResponse
-func (client *Client) DescribeImageFixCycleConfigWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeImageFixCycleConfigResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeImageFixCycleConfigWithOptions(request *DescribeImageFixCycleConfigRequest, runtime *dara.RuntimeOptions) (_result *DescribeImageFixCycleConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeImageFixCycleConfig"),
 		Version:     dara.String("2018-12-03"),
@@ -23294,13 +23987,15 @@ func (client *Client) DescribeImageFixCycleConfigWithOptions(runtime *dara.Runti
 
 // Summary:
 //
-// Queries the scheduled image fix configuration.
+// Queries the scheduled image repair configuration.
+//
+// @param request - DescribeImageFixCycleConfigRequest
 //
 // @return DescribeImageFixCycleConfigResponse
-func (client *Client) DescribeImageFixCycleConfig() (_result *DescribeImageFixCycleConfigResponse, _err error) {
+func (client *Client) DescribeImageFixCycleConfig(request *DescribeImageFixCycleConfigRequest) (_result *DescribeImageFixCycleConfigResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeImageFixCycleConfigResponse{}
-	_body, _err := client.DescribeImageFixCycleConfigWithOptions(runtime)
+	_body, _err := client.DescribeImageFixCycleConfigWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -23608,7 +24303,7 @@ func (client *Client) DescribeImageInfoList(request *DescribeImageInfoListReques
 
 // Summary:
 //
-// Retrieves a list of image information.
+// Retrieves a list of images.
 //
 // @param request - DescribeImageInstancesRequest
 //
@@ -23668,7 +24363,7 @@ func (client *Client) DescribeImageInstancesWithOptions(request *DescribeImageIn
 
 // Summary:
 //
-// Retrieves a list of image information.
+// Retrieves a list of images.
 //
 // @param request - DescribeImageInstancesRequest
 //
@@ -24306,13 +25001,28 @@ func (client *Client) DescribeImageRepoList(request *DescribeImageRepoListReques
 
 // Summary:
 //
-// Queries the number of images that have security risk alerts, including vulnerabilities, baselines, and malicious sample risks.
+// Queries the number of images that have security risk alerts, including vulnerability, baseline, and malicious sample risks.
+//
+// @param request - DescribeImageRiskLevelStatisticRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeImageRiskLevelStatisticResponse
-func (client *Client) DescribeImageRiskLevelStatisticWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeImageRiskLevelStatisticResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeImageRiskLevelStatisticWithOptions(request *DescribeImageRiskLevelStatisticRequest, runtime *dara.RuntimeOptions) (_result *DescribeImageRiskLevelStatisticResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeImageRiskLevelStatistic"),
 		Version:     dara.String("2018-12-03"),
@@ -24335,13 +25045,15 @@ func (client *Client) DescribeImageRiskLevelStatisticWithOptions(runtime *dara.R
 
 // Summary:
 //
-// Queries the number of images that have security risk alerts, including vulnerabilities, baselines, and malicious sample risks.
+// Queries the number of images that have security risk alerts, including vulnerability, baseline, and malicious sample risks.
+//
+// @param request - DescribeImageRiskLevelStatisticRequest
 //
 // @return DescribeImageRiskLevelStatisticResponse
-func (client *Client) DescribeImageRiskLevelStatistic() (_result *DescribeImageRiskLevelStatisticResponse, _err error) {
+func (client *Client) DescribeImageRiskLevelStatistic(request *DescribeImageRiskLevelStatisticRequest) (_result *DescribeImageRiskLevelStatisticResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeImageRiskLevelStatisticResponse{}
-	_body, _err := client.DescribeImageRiskLevelStatisticWithOptions(runtime)
+	_body, _err := client.DescribeImageRiskLevelStatisticWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24353,11 +25065,26 @@ func (client *Client) DescribeImageRiskLevelStatistic() (_result *DescribeImageR
 //
 // Queries the authorization quota information for image security scanning.
 //
+// @param request - DescribeImageScanAuthCountRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeImageScanAuthCountResponse
-func (client *Client) DescribeImageScanAuthCountWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeImageScanAuthCountResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeImageScanAuthCountWithOptions(request *DescribeImageScanAuthCountRequest, runtime *dara.RuntimeOptions) (_result *DescribeImageScanAuthCountResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeImageScanAuthCount"),
 		Version:     dara.String("2018-12-03"),
@@ -24382,11 +25109,13 @@ func (client *Client) DescribeImageScanAuthCountWithOptions(runtime *dara.Runtim
 //
 // Queries the authorization quota information for image security scanning.
 //
+// @param request - DescribeImageScanAuthCountRequest
+//
 // @return DescribeImageScanAuthCountResponse
-func (client *Client) DescribeImageScanAuthCount() (_result *DescribeImageScanAuthCountResponse, _err error) {
+func (client *Client) DescribeImageScanAuthCount(request *DescribeImageScanAuthCountRequest) (_result *DescribeImageScanAuthCountResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeImageScanAuthCountResponse{}
-	_body, _err := client.DescribeImageScanAuthCountWithOptions(runtime)
+	_body, _err := client.DescribeImageScanAuthCountWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24682,19 +25411,34 @@ func (client *Client) DescribeImageSensitiveFileList(request *DescribeImageSensi
 
 // Summary:
 //
-// Queries the risk statistics information of container image assets.
+// Invokes the DescribeImageStatistics operation to query the risk statistics information for container image assets.
 //
 // Description:
 //
-// Security Center supports scanning container images only in **Enterprise instances*	- of Container Registry for security risks and provides statistics.
+// Security Center only supports scanning container images in **Enterprise Edition instances*	- of Container Registry for security risks and providing statistical data.
 //
-// > Security Center does not support scanning container images in **default instances*	- of Container Registry for security risks and does not provide statistics for **default instances**.
+// > Security Center does not support scanning container images in **Enterprise instances*	- of Container Registry for security risks, and does not provide statistical data for **Enterprise instances**.
+//
+// @param request - DescribeImageStatisticsRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeImageStatisticsResponse
-func (client *Client) DescribeImageStatisticsWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeImageStatisticsResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeImageStatisticsWithOptions(request *DescribeImageStatisticsRequest, runtime *dara.RuntimeOptions) (_result *DescribeImageStatisticsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeImageStatistics"),
 		Version:     dara.String("2018-12-03"),
@@ -24717,19 +25461,21 @@ func (client *Client) DescribeImageStatisticsWithOptions(runtime *dara.RuntimeOp
 
 // Summary:
 //
-// Queries the risk statistics information of container image assets.
+// Invokes the DescribeImageStatistics operation to query the risk statistics information for container image assets.
 //
 // Description:
 //
-// Security Center supports scanning container images only in **Enterprise instances*	- of Container Registry for security risks and provides statistics.
+// Security Center only supports scanning container images in **Enterprise Edition instances*	- of Container Registry for security risks and providing statistical data.
 //
-// > Security Center does not support scanning container images in **default instances*	- of Container Registry for security risks and does not provide statistics for **default instances**.
+// > Security Center does not support scanning container images in **Enterprise instances*	- of Container Registry for security risks, and does not provide statistical data for **Enterprise instances**.
+//
+// @param request - DescribeImageStatisticsRequest
 //
 // @return DescribeImageStatisticsResponse
-func (client *Client) DescribeImageStatistics() (_result *DescribeImageStatisticsResponse, _err error) {
+func (client *Client) DescribeImageStatistics(request *DescribeImageStatisticsRequest) (_result *DescribeImageStatisticsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeImageStatisticsResponse{}
-	_body, _err := client.DescribeImageStatisticsWithOptions(runtime)
+	_body, _err := client.DescribeImageStatisticsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25079,11 +25825,26 @@ func (client *Client) DescribeInstallCaptcha(request *DescribeInstallCaptchaRequ
 //
 // Retrieves the installation verification key for the agent client installation command.
 //
+// @param request - DescribeInstallCodeRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeInstallCodeResponse
-func (client *Client) DescribeInstallCodeWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeInstallCodeResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeInstallCodeWithOptions(request *DescribeInstallCodeRequest, runtime *dara.RuntimeOptions) (_result *DescribeInstallCodeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeInstallCode"),
 		Version:     dara.String("2018-12-03"),
@@ -25108,11 +25869,13 @@ func (client *Client) DescribeInstallCodeWithOptions(runtime *dara.RuntimeOption
 //
 // Retrieves the installation verification key for the agent client installation command.
 //
+// @param request - DescribeInstallCodeRequest
+//
 // @return DescribeInstallCodeResponse
-func (client *Client) DescribeInstallCode() (_result *DescribeInstallCodeResponse, _err error) {
+func (client *Client) DescribeInstallCode(request *DescribeInstallCodeRequest) (_result *DescribeInstallCodeResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeInstallCodeResponse{}
-	_body, _err := client.DescribeInstallCodeWithOptions(runtime)
+	_body, _err := client.DescribeInstallCodeWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25122,21 +25885,36 @@ func (client *Client) DescribeInstallCode() (_result *DescribeInstallCodeRespons
 
 // Summary:
 //
-// Queries the list of installation commands for manually installing the Security Center agent.
+// Queries the installation commands for manually installing the Security Center agent.
 //
 // Description:
 //
-// This operation queries the installation commands used to manually install the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
+// This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
 //
 // ### QPS limits
 //
-// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+//
+// @param request - DescribeInstallCodesRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeInstallCodesResponse
-func (client *Client) DescribeInstallCodesWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeInstallCodesResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeInstallCodesWithOptions(request *DescribeInstallCodesRequest, runtime *dara.RuntimeOptions) (_result *DescribeInstallCodesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeInstallCodes"),
 		Version:     dara.String("2018-12-03"),
@@ -25159,21 +25937,23 @@ func (client *Client) DescribeInstallCodesWithOptions(runtime *dara.RuntimeOptio
 
 // Summary:
 //
-// Queries the list of installation commands for manually installing the Security Center agent.
+// Queries the installation commands for manually installing the Security Center agent.
 //
 // Description:
 //
-// This operation queries the installation commands used to manually install the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
+// This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
 //
 // ### QPS limits
 //
-// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+//
+// @param request - DescribeInstallCodesRequest
 //
 // @return DescribeInstallCodesResponse
-func (client *Client) DescribeInstallCodes() (_result *DescribeInstallCodesResponse, _err error) {
+func (client *Client) DescribeInstallCodes(request *DescribeInstallCodesRequest) (_result *DescribeInstallCodesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeInstallCodesResponse{}
-	_body, _err := client.DescribeInstallCodesWithOptions(runtime)
+	_body, _err := client.DescribeInstallCodesWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25463,13 +26243,28 @@ func (client *Client) DescribeInstanceVulStatistics(request *DescribeInstanceVul
 
 // Summary:
 //
-// Queries the progress of the most recent virus scan task.
+// Queries the progress of the latest virus scan task.
+//
+// @param request - DescribeLatestScanTaskRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeLatestScanTaskResponse
-func (client *Client) DescribeLatestScanTaskWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeLatestScanTaskResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeLatestScanTaskWithOptions(request *DescribeLatestScanTaskRequest, runtime *dara.RuntimeOptions) (_result *DescribeLatestScanTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeLatestScanTask"),
 		Version:     dara.String("2018-12-03"),
@@ -25492,13 +26287,15 @@ func (client *Client) DescribeLatestScanTaskWithOptions(runtime *dara.RuntimeOpt
 
 // Summary:
 //
-// Queries the progress of the most recent virus scan task.
+// Queries the progress of the latest virus scan task.
+//
+// @param request - DescribeLatestScanTaskRequest
 //
 // @return DescribeLatestScanTaskResponse
-func (client *Client) DescribeLatestScanTask() (_result *DescribeLatestScanTaskResponse, _err error) {
+func (client *Client) DescribeLatestScanTask(request *DescribeLatestScanTaskRequest) (_result *DescribeLatestScanTaskResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeLatestScanTaskResponse{}
-	_body, _err := client.DescribeLatestScanTaskWithOptions(runtime)
+	_body, _err := client.DescribeLatestScanTaskWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25599,6 +26396,10 @@ func (client *Client) DescribeLogShipperStatusWithOptions(request *DescribeLogSh
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.From) {
 		query["From"] = request.From
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -25718,13 +26519,28 @@ func (client *Client) DescribeLoginBaseConfigs(request *DescribeLoginBaseConfigs
 
 // Summary:
 //
-// Queries the alerting status for unapproved logon IP addresses, unapproved logon time ranges, or unapproved logon accounts.
+// Queries the alert switch information for unusual logon IP addresses, unusual logon times, and unusual logon accounts.
+//
+// @param request - DescribeLoginSwitchConfigsRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeLoginSwitchConfigsResponse
-func (client *Client) DescribeLoginSwitchConfigsWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeLoginSwitchConfigsResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeLoginSwitchConfigsWithOptions(request *DescribeLoginSwitchConfigsRequest, runtime *dara.RuntimeOptions) (_result *DescribeLoginSwitchConfigsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeLoginSwitchConfigs"),
 		Version:     dara.String("2018-12-03"),
@@ -25747,13 +26563,15 @@ func (client *Client) DescribeLoginSwitchConfigsWithOptions(runtime *dara.Runtim
 
 // Summary:
 //
-// Queries the alerting status for unapproved logon IP addresses, unapproved logon time ranges, or unapproved logon accounts.
+// Queries the alert switch information for unusual logon IP addresses, unusual logon times, and unusual logon accounts.
+//
+// @param request - DescribeLoginSwitchConfigsRequest
 //
 // @return DescribeLoginSwitchConfigsResponse
-func (client *Client) DescribeLoginSwitchConfigs() (_result *DescribeLoginSwitchConfigsResponse, _err error) {
+func (client *Client) DescribeLoginSwitchConfigs(request *DescribeLoginSwitchConfigsRequest) (_result *DescribeLoginSwitchConfigsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeLoginSwitchConfigsResponse{}
-	_body, _err := client.DescribeLoginSwitchConfigsWithOptions(runtime)
+	_body, _err := client.DescribeLoginSwitchConfigsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -25963,11 +26781,26 @@ func (client *Client) DescribeMatchedMaliciousNames(request *DescribeMatchedMali
 //
 // Queries the settings of the Asset Fingerprints module.
 //
+// @param request - DescribeModuleConfigRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeModuleConfigResponse
-func (client *Client) DescribeModuleConfigWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeModuleConfigResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeModuleConfigWithOptions(request *DescribeModuleConfigRequest, runtime *dara.RuntimeOptions) (_result *DescribeModuleConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeModuleConfig"),
 		Version:     dara.String("2018-12-03"),
@@ -25992,11 +26825,13 @@ func (client *Client) DescribeModuleConfigWithOptions(runtime *dara.RuntimeOptio
 //
 // Queries the settings of the Asset Fingerprints module.
 //
+// @param request - DescribeModuleConfigRequest
+//
 // @return DescribeModuleConfigResponse
-func (client *Client) DescribeModuleConfig() (_result *DescribeModuleConfigResponse, _err error) {
+func (client *Client) DescribeModuleConfig(request *DescribeModuleConfigRequest) (_result *DescribeModuleConfigResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeModuleConfigResponse{}
-	_body, _err := client.DescribeModuleConfigWithOptions(runtime)
+	_body, _err := client.DescribeModuleConfigWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26010,13 +26845,28 @@ func (client *Client) DescribeModuleConfig() (_result *DescribeModuleConfigRespo
 //
 // Description:
 //
-// The caller must be a resource directory management account or a Security Center delegated administrator account. Before invoking this operation, verify the role of the current account in the resource directory. Member accounts must be configured as delegated administrators by the management account before they can execute management operations.
+// The caller must be a Resource Directory management account or a delegated administrator account of Security Center. Before calling this operation, verify the role of the current account in the resource directory. Member accounts must be assigned the corresponding delegated administrator identity by the management account before performing management operations.
+//
+// @param request - DescribeMonitorAccountsRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeMonitorAccountsResponse
-func (client *Client) DescribeMonitorAccountsWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeMonitorAccountsResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeMonitorAccountsWithOptions(request *DescribeMonitorAccountsRequest, runtime *dara.RuntimeOptions) (_result *DescribeMonitorAccountsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeMonitorAccounts"),
 		Version:     dara.String("2018-12-03"),
@@ -26043,13 +26893,15 @@ func (client *Client) DescribeMonitorAccountsWithOptions(runtime *dara.RuntimeOp
 //
 // Description:
 //
-// The caller must be a resource directory management account or a Security Center delegated administrator account. Before invoking this operation, verify the role of the current account in the resource directory. Member accounts must be configured as delegated administrators by the management account before they can execute management operations.
+// The caller must be a Resource Directory management account or a delegated administrator account of Security Center. Before calling this operation, verify the role of the current account in the resource directory. Member accounts must be assigned the corresponding delegated administrator identity by the management account before performing management operations.
+//
+// @param request - DescribeMonitorAccountsRequest
 //
 // @return DescribeMonitorAccountsResponse
-func (client *Client) DescribeMonitorAccounts() (_result *DescribeMonitorAccountsResponse, _err error) {
+func (client *Client) DescribeMonitorAccounts(request *DescribeMonitorAccountsRequest) (_result *DescribeMonitorAccountsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeMonitorAccountsResponse{}
-	_body, _err := client.DescribeMonitorAccountsWithOptions(runtime)
+	_body, _err := client.DescribeMonitorAccountsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -26400,6 +27252,10 @@ func (client *Client) DescribeOnceTaskWithOptions(request *DescribeOnceTaskReque
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RootTaskId) {
@@ -27223,7 +28079,7 @@ func (client *Client) DescribePropertyProcItem(request *DescribePropertyProcItem
 
 // Summary:
 //
-// Queries the details of the middleware list on the Asset Fingerprints investigation page.
+// Queries the details of the middleware list on the asset fingerprints investigation page.
 //
 // @param request - DescribePropertyScaDetailRequest
 //
@@ -27359,7 +28215,7 @@ func (client *Client) DescribePropertyScaDetailWithOptions(request *DescribeProp
 
 // Summary:
 //
-// Queries the details of the middleware list on the Asset Fingerprints investigation page.
+// Queries the details of the middleware list on the asset fingerprints investigation page.
 //
 // @param request - DescribePropertyScaDetailRequest
 //
@@ -27791,7 +28647,7 @@ func (client *Client) DescribePropertySoftwareItem(request *DescribePropertySoft
 
 // Summary:
 //
-// Queries middleware types.
+// Queries the middleware types for Asset Fingerprints.
 //
 // @param request - DescribePropertyTypeScaItemRequest
 //
@@ -27843,7 +28699,7 @@ func (client *Client) DescribePropertyTypeScaItemWithOptions(request *DescribePr
 
 // Summary:
 //
-// Queries middleware types.
+// Queries the middleware types for Asset Fingerprints.
 //
 // @param request - DescribePropertyTypeScaItemRequest
 //
@@ -27931,7 +28787,7 @@ func (client *Client) DescribePropertyUsageTop(request *DescribePropertyUsageTop
 
 // Summary:
 //
-// Queries the asset fingerprint information of server accounts.
+// Queries the fingerprint information of account assets on a server.
 //
 // @param request - DescribePropertyUserDetailRequest
 //
@@ -28019,7 +28875,7 @@ func (client *Client) DescribePropertyUserDetailWithOptions(request *DescribePro
 
 // Summary:
 //
-// Queries the asset fingerprint information of server accounts.
+// Queries the fingerprint information of account assets on a server.
 //
 // @param request - DescribePropertyUserDetailRequest
 //
@@ -28574,11 +29430,11 @@ func (client *Client) DescribeRiskCheckItemResult(request *DescribeRiskCheckItem
 //
 // Summary:
 //
-// Queries the check results of cloud service configurations by check item type or name.
+// Queries the check results of check items. You can perform a filtered query by category or name.
 //
 // Description:
 //
-// This operation is phased out. You can use the [ListCheckResult](~~ListCheckResult~~) operation.
+// This API operation is deprecated. Use the upgraded operation [ListCheckResult](~~ListCheckResult~~) instead.
 //
 // @param request - DescribeRiskCheckResultRequest
 //
@@ -28668,11 +29524,11 @@ func (client *Client) DescribeRiskCheckResultWithOptions(request *DescribeRiskCh
 //
 // Summary:
 //
-// Queries the check results of cloud service configurations by check item type or name.
+// Queries the check results of check items. You can perform a filtered query by category or name.
 //
 // Description:
 //
-// This operation is phased out. You can use the [ListCheckResult](~~ListCheckResult~~) operation.
+// This API operation is deprecated. Use the upgraded operation [ListCheckResult](~~ListCheckResult~~) instead.
 //
 // @param request - DescribeRiskCheckResultRequest
 //
@@ -28697,7 +29553,7 @@ func (client *Client) DescribeRiskCheckResult(request *DescribeRiskCheckResultRe
 //
 // Description:
 //
-// This operation is deprecated. Use the GetCheckSummary operation instead.
+// This API operation is deprecated. Use the upgraded GetCheckSummary operation instead.
 //
 // @param request - DescribeRiskCheckSummaryRequest
 //
@@ -28759,7 +29615,7 @@ func (client *Client) DescribeRiskCheckSummaryWithOptions(request *DescribeRiskC
 //
 // Description:
 //
-// This operation is deprecated. Use the GetCheckSummary operation instead.
+// This API operation is deprecated. Use the upgraded GetCheckSummary operation instead.
 //
 // @param request - DescribeRiskCheckSummaryRequest
 //
@@ -30207,7 +31063,7 @@ func (client *Client) DescribeSnapshots(request *DescribeSnapshotsRequest) (_res
 
 // Summary:
 //
-// Retrieves the execution results of the playbook corresponding to a policy in Task Center.
+// Retrieves the execution results of the playbook corresponding to the policy in the task center.
 //
 // Description:
 //
@@ -30263,7 +31119,7 @@ func (client *Client) DescribeSoarPlaybookTaskDetailWithOptions(request *Describ
 
 // Summary:
 //
-// Retrieves the execution results of the playbook corresponding to a policy in Task Center.
+// Retrieves the execution results of the playbook corresponding to the policy in the task center.
 //
 // Description:
 //
@@ -30569,11 +31425,11 @@ func (client *Client) DescribeSoarStrategyTaskParams(request *DescribeSoarStrate
 
 // Summary:
 //
-// Queries the execution results of a policy task in the task center.
+// Queries the execution results of strategy tasks in the task center.
 //
 // Description:
 //
-// Only the Enterprise and Ultimate editions of Security Center support this API call. Other editions are not supported.
+// Only the Enterprise and Ultimate editions of Security Center support this API operation.
 //
 // @param request - DescribeSoarStrategyTaskResultRequest
 //
@@ -30613,11 +31469,11 @@ func (client *Client) DescribeSoarStrategyTaskResultWithOptions(request *Describ
 
 // Summary:
 //
-// Queries the execution results of a policy task in the task center.
+// Queries the execution results of strategy tasks in the task center.
 //
 // Description:
 //
-// Only the Enterprise and Ultimate editions of Security Center support this API call. Other editions are not supported.
+// Only the Enterprise and Ultimate editions of Security Center support this API operation.
 //
 // @param request - DescribeSoarStrategyTaskResultRequest
 //
@@ -30783,7 +31639,7 @@ func (client *Client) DescribeSoarSubscribedStrategy(request *DescribeSoarSubscr
 
 // Summary:
 //
-// Queries baseline check policies.
+// Queries baseline check strategies.
 //
 // @param request - DescribeStrategyRequest
 //
@@ -30839,7 +31695,7 @@ func (client *Client) DescribeStrategyWithOptions(request *DescribeStrategyReque
 
 // Summary:
 //
-// Queries baseline check policies.
+// Queries baseline check strategies.
 //
 // @param request - DescribeStrategyRequest
 //
@@ -30857,7 +31713,7 @@ func (client *Client) DescribeStrategy(request *DescribeStrategyRequest) (_resul
 
 // Summary:
 //
-// Retrieves the details of a baseline check policy.
+// Retrieves the details of a baseline policy.
 //
 // @param request - DescribeStrategyDetailRequest
 //
@@ -30909,7 +31765,7 @@ func (client *Client) DescribeStrategyDetailWithOptions(request *DescribeStrateg
 
 // Summary:
 //
-// Retrieves the details of a baseline check policy.
+// Retrieves the details of a baseline policy.
 //
 // @param request - DescribeStrategyDetailRequest
 //
@@ -31197,11 +32053,26 @@ func (client *Client) DescribeSummaryInfo(request *DescribeSummaryInfoRequest) (
 //
 // Queries the discovery time of the latest system vulnerability.
 //
+// @param request - DescribeSupervisonInfoRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeSupervisonInfoResponse
-func (client *Client) DescribeSupervisonInfoWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeSupervisonInfoResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeSupervisonInfoWithOptions(request *DescribeSupervisonInfoRequest, runtime *dara.RuntimeOptions) (_result *DescribeSupervisonInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeSupervisonInfo"),
 		Version:     dara.String("2018-12-03"),
@@ -31226,11 +32097,13 @@ func (client *Client) DescribeSupervisonInfoWithOptions(runtime *dara.RuntimeOpt
 //
 // Queries the discovery time of the latest system vulnerability.
 //
+// @param request - DescribeSupervisonInfoRequest
+//
 // @return DescribeSupervisonInfoResponse
-func (client *Client) DescribeSupervisonInfo() (_result *DescribeSupervisonInfoResponse, _err error) {
+func (client *Client) DescribeSupervisonInfo(request *DescribeSupervisonInfoRequest) (_result *DescribeSupervisonInfoResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeSupervisonInfoResponse{}
-	_body, _err := client.DescribeSupervisonInfoWithOptions(runtime)
+	_body, _err := client.DescribeSupervisonInfoWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31242,11 +32115,26 @@ func (client *Client) DescribeSupervisonInfo() (_result *DescribeSupervisonInfoR
 //
 // Queries the regions supported by anti-ransomware.
 //
+// @param request - DescribeSupportRegionRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeSupportRegionResponse
-func (client *Client) DescribeSupportRegionWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeSupportRegionResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeSupportRegionWithOptions(request *DescribeSupportRegionRequest, runtime *dara.RuntimeOptions) (_result *DescribeSupportRegionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeSupportRegion"),
 		Version:     dara.String("2018-12-03"),
@@ -31271,11 +32159,13 @@ func (client *Client) DescribeSupportRegionWithOptions(runtime *dara.RuntimeOpti
 //
 // Queries the regions supported by anti-ransomware.
 //
+// @param request - DescribeSupportRegionRequest
+//
 // @return DescribeSupportRegionResponse
-func (client *Client) DescribeSupportRegion() (_result *DescribeSupportRegionResponse, _err error) {
+func (client *Client) DescribeSupportRegion(request *DescribeSupportRegionRequest) (_result *DescribeSupportRegionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeSupportRegionResponse{}
-	_body, _err := client.DescribeSupportRegionWithOptions(runtime)
+	_body, _err := client.DescribeSupportRegionWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31814,6 +32704,10 @@ func (client *Client) DescribeSuspiciousOverallConfigWithOptions(request *Descri
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -31867,11 +32761,26 @@ func (client *Client) DescribeSuspiciousOverallConfig(request *DescribeSuspiciou
 //
 // Queries the statistics on security alert events.
 //
+// @param request - DescribeSuspiciousSecurityEventyStatisticsRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeSuspiciousSecurityEventyStatisticsResponse
-func (client *Client) DescribeSuspiciousSecurityEventyStatisticsWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeSuspiciousSecurityEventyStatisticsResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeSuspiciousSecurityEventyStatisticsWithOptions(request *DescribeSuspiciousSecurityEventyStatisticsRequest, runtime *dara.RuntimeOptions) (_result *DescribeSuspiciousSecurityEventyStatisticsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeSuspiciousSecurityEventyStatistics"),
 		Version:     dara.String("2018-12-03"),
@@ -31896,11 +32805,13 @@ func (client *Client) DescribeSuspiciousSecurityEventyStatisticsWithOptions(runt
 //
 // Queries the statistics on security alert events.
 //
+// @param request - DescribeSuspiciousSecurityEventyStatisticsRequest
+//
 // @return DescribeSuspiciousSecurityEventyStatisticsResponse
-func (client *Client) DescribeSuspiciousSecurityEventyStatistics() (_result *DescribeSuspiciousSecurityEventyStatisticsResponse, _err error) {
+func (client *Client) DescribeSuspiciousSecurityEventyStatistics(request *DescribeSuspiciousSecurityEventyStatisticsRequest) (_result *DescribeSuspiciousSecurityEventyStatisticsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeSuspiciousSecurityEventyStatisticsResponse{}
-	_body, _err := client.DescribeSuspiciousSecurityEventyStatisticsWithOptions(runtime)
+	_body, _err := client.DescribeSuspiciousSecurityEventyStatisticsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31910,7 +32821,7 @@ func (client *Client) DescribeSuspiciousSecurityEventyStatistics() (_result *Des
 
 // Summary:
 //
-// Queries the UUIDs of assets for which proactive defense is enabled based on the defense type.
+// Queries the UUIDs of assets for which proactive defense is effective based on the defense type.
 //
 // @param request - DescribeSuspiciousUUIDConfigRequest
 //
@@ -31925,6 +32836,10 @@ func (client *Client) DescribeSuspiciousUUIDConfigWithOptions(request *DescribeS
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -31954,7 +32869,7 @@ func (client *Client) DescribeSuspiciousUUIDConfigWithOptions(request *DescribeS
 
 // Summary:
 //
-// Queries the UUIDs of assets for which proactive defense is enabled based on the defense type.
+// Queries the UUIDs of assets for which proactive defense is effective based on the defense type.
 //
 // @param request - DescribeSuspiciousUUIDConfigRequest
 //
@@ -32330,7 +33245,7 @@ func (client *Client) DescribeTotalStatistics(request *DescribeTotalStatisticsRe
 
 // Summary:
 //
-// Queries the tracing information of a security alert.
+// Queries the tracing information of security alerts.
 //
 // @param request - DescribeTraceInfoDetailRequest
 //
@@ -32398,7 +33313,7 @@ func (client *Client) DescribeTraceInfoDetailWithOptions(request *DescribeTraceI
 
 // Summary:
 //
-// Queries the tracing information of a security alert.
+// Queries the tracing information of security alerts.
 //
 // @param request - DescribeTraceInfoDetailRequest
 //
@@ -32720,13 +33635,28 @@ func (client *Client) DescribeUniBackupPolicyDetail(request *DescribeUniBackupPo
 
 // Summary:
 //
-// Queries the statistics information of anti-ransomware backup for databases.
+// Queries the statistics information on database anti-ransomware backups.
+//
+// @param request - DescribeUniBackupStatisticsRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeUniBackupStatisticsResponse
-func (client *Client) DescribeUniBackupStatisticsWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeUniBackupStatisticsResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeUniBackupStatisticsWithOptions(request *DescribeUniBackupStatisticsRequest, runtime *dara.RuntimeOptions) (_result *DescribeUniBackupStatisticsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeUniBackupStatistics"),
 		Version:     dara.String("2018-12-03"),
@@ -32749,13 +33679,15 @@ func (client *Client) DescribeUniBackupStatisticsWithOptions(runtime *dara.Runti
 
 // Summary:
 //
-// Queries the statistics information of anti-ransomware backup for databases.
+// Queries the statistics information on database anti-ransomware backups.
+//
+// @param request - DescribeUniBackupStatisticsRequest
 //
 // @return DescribeUniBackupStatisticsResponse
-func (client *Client) DescribeUniBackupStatistics() (_result *DescribeUniBackupStatisticsResponse, _err error) {
+func (client *Client) DescribeUniBackupStatistics(request *DescribeUniBackupStatisticsRequest) (_result *DescribeUniBackupStatisticsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeUniBackupStatisticsResponse{}
-	_body, _err := client.DescribeUniBackupStatisticsWithOptions(runtime)
+	_body, _err := client.DescribeUniBackupStatisticsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -32839,13 +33771,28 @@ func (client *Client) DescribeUniRecoverableList(request *DescribeUniRecoverable
 
 // Summary:
 //
-// Queries the region that is supported by anti-ransomware for databases.
+// Queries the regions supported by database anti-ransomware.
+//
+// @param request - DescribeUniSupportRegionRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeUniSupportRegionResponse
-func (client *Client) DescribeUniSupportRegionWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeUniSupportRegionResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeUniSupportRegionWithOptions(request *DescribeUniSupportRegionRequest, runtime *dara.RuntimeOptions) (_result *DescribeUniSupportRegionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeUniSupportRegion"),
 		Version:     dara.String("2018-12-03"),
@@ -32868,13 +33815,15 @@ func (client *Client) DescribeUniSupportRegionWithOptions(runtime *dara.RuntimeO
 
 // Summary:
 //
-// Queries the region that is supported by anti-ransomware for databases.
+// Queries the regions supported by database anti-ransomware.
+//
+// @param request - DescribeUniSupportRegionRequest
 //
 // @return DescribeUniSupportRegionResponse
-func (client *Client) DescribeUniSupportRegion() (_result *DescribeUniSupportRegionResponse, _err error) {
+func (client *Client) DescribeUniSupportRegion(request *DescribeUniSupportRegionRequest) (_result *DescribeUniSupportRegionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeUniSupportRegionResponse{}
-	_body, _err := client.DescribeUniSupportRegionWithOptions(runtime)
+	_body, _err := client.DescribeUniSupportRegionWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -32884,13 +33833,28 @@ func (client *Client) DescribeUniSupportRegion() (_result *DescribeUniSupportReg
 
 // Summary:
 //
-// Queries the servers that have the anti-ransomware backup policy enabled.
+// Queries servers that have the anti-ransomware backup policy enabled.
+//
+// @param request - DescribeUserBackupMachinesRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeUserBackupMachinesResponse
-func (client *Client) DescribeUserBackupMachinesWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeUserBackupMachinesResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeUserBackupMachinesWithOptions(request *DescribeUserBackupMachinesRequest, runtime *dara.RuntimeOptions) (_result *DescribeUserBackupMachinesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeUserBackupMachines"),
 		Version:     dara.String("2018-12-03"),
@@ -32913,13 +33877,15 @@ func (client *Client) DescribeUserBackupMachinesWithOptions(runtime *dara.Runtim
 
 // Summary:
 //
-// Queries the servers that have the anti-ransomware backup policy enabled.
+// Queries servers that have the anti-ransomware backup policy enabled.
+//
+// @param request - DescribeUserBackupMachinesRequest
 //
 // @return DescribeUserBackupMachinesResponse
-func (client *Client) DescribeUserBackupMachines() (_result *DescribeUserBackupMachinesResponse, _err error) {
+func (client *Client) DescribeUserBackupMachines(request *DescribeUserBackupMachinesRequest) (_result *DescribeUserBackupMachinesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeUserBackupMachinesResponse{}
-	_body, _err := client.DescribeUserBackupMachinesWithOptions(runtime)
+	_body, _err := client.DescribeUserBackupMachinesWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33061,7 +34027,7 @@ func (client *Client) DescribeUserSetting(request *DescribeUserSettingRequest) (
 
 // Summary:
 //
-// Queries vulnerability count statistics by UUID.
+// Queries the statistics on the number of vulnerabilities by UUID.
 //
 // @param request - DescribeUuidVulNumClassifyStatisticRequest
 //
@@ -33109,7 +34075,7 @@ func (client *Client) DescribeUuidVulNumClassifyStatisticWithOptions(request *De
 
 // Summary:
 //
-// Queries vulnerability count statistics by UUID.
+// Queries the statistics on the number of vulnerabilities by UUID.
 //
 // @param request - DescribeUuidVulNumClassifyStatisticRequest
 //
@@ -33249,13 +34215,28 @@ func (client *Client) DescribeUuidsByVulNames(request *DescribeUuidsByVulNamesRe
 
 // Summary:
 //
-// Retrieves the supported vendor information for Security Center.
+// Retrieves the information about service providers supported by Security Center.
+//
+// @param request - DescribeVendorListRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeVendorListResponse
-func (client *Client) DescribeVendorListWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeVendorListResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeVendorListWithOptions(request *DescribeVendorListRequest, runtime *dara.RuntimeOptions) (_result *DescribeVendorListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeVendorList"),
 		Version:     dara.String("2018-12-03"),
@@ -33278,13 +34259,15 @@ func (client *Client) DescribeVendorListWithOptions(runtime *dara.RuntimeOptions
 
 // Summary:
 //
-// Retrieves the supported vendor information for Security Center.
+// Retrieves the information about service providers supported by Security Center.
+//
+// @param request - DescribeVendorListRequest
 //
 // @return DescribeVendorListResponse
-func (client *Client) DescribeVendorList() (_result *DescribeVendorListResponse, _err error) {
+func (client *Client) DescribeVendorList(request *DescribeVendorListRequest) (_result *DescribeVendorListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeVendorListResponse{}
-	_body, _err := client.DescribeVendorListWithOptions(runtime)
+	_body, _err := client.DescribeVendorListWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33488,11 +34471,11 @@ func (client *Client) DescribeVpcHoneyPotCriteria(request *DescribeVpcHoneyPotCr
 
 // Summary:
 //
-// Queries the list of VPC honeypot probes.
+// Queries the list of honeypot probes in VPCs.
 //
 // Description:
 //
-// If you specify only the Action parameter without specifying any other request parameters, Security Center returns the list of all VPCs regardless of whether honeypot instances are created in the VPCs.
+// If you specify only the Action parameter in the request and do not specify any other request parameters, Security Center returns all VPCs regardless of whether honeypot instances are created in the VPCs.
 //
 // @param request - DescribeVpcHoneyPotListRequest
 //
@@ -33556,11 +34539,11 @@ func (client *Client) DescribeVpcHoneyPotListWithOptions(request *DescribeVpcHon
 
 // Summary:
 //
-// Queries the list of VPC honeypot probes.
+// Queries the list of honeypot probes in VPCs.
 //
 // Description:
 //
-// If you specify only the Action parameter without specifying any other request parameters, Security Center returns the list of all VPCs regardless of whether honeypot instances are created in the VPCs.
+// If you specify only the Action parameter in the request and do not specify any other request parameters, Security Center returns all VPCs regardless of whether honeypot instances are created in the VPCs.
 //
 // @param request - DescribeVpcHoneyPotListRequest
 //
@@ -33578,13 +34561,28 @@ func (client *Client) DescribeVpcHoneyPotList(request *DescribeVpcHoneyPotListRe
 
 // Summary:
 //
-// Queries the information about virtual private clouds (VPCs).
+// Queries the list of VPCs protected by Security Center.
+//
+// @param request - DescribeVpcListRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeVpcListResponse
-func (client *Client) DescribeVpcListWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeVpcListResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeVpcListWithOptions(request *DescribeVpcListRequest, runtime *dara.RuntimeOptions) (_result *DescribeVpcListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeVpcList"),
 		Version:     dara.String("2018-12-03"),
@@ -33607,13 +34605,15 @@ func (client *Client) DescribeVpcListWithOptions(runtime *dara.RuntimeOptions) (
 
 // Summary:
 //
-// Queries the information about virtual private clouds (VPCs).
+// Queries the list of VPCs protected by Security Center.
+//
+// @param request - DescribeVpcListRequest
 //
 // @return DescribeVpcListResponse
-func (client *Client) DescribeVpcList() (_result *DescribeVpcListResponse, _err error) {
+func (client *Client) DescribeVpcList(request *DescribeVpcListRequest) (_result *DescribeVpcListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeVpcListResponse{}
-	_body, _err := client.DescribeVpcListWithOptions(runtime)
+	_body, _err := client.DescribeVpcListWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33977,13 +34977,28 @@ func (client *Client) DescribeVulExportInfo(request *DescribeVulExportInfoReques
 
 // Summary:
 //
-// Queries the statistics of vulnerability fixes.
+// Retrieves vulnerability fix statistics.
+//
+// @param request - DescribeVulFixStatisticsRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeVulFixStatisticsResponse
-func (client *Client) DescribeVulFixStatisticsWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeVulFixStatisticsResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeVulFixStatisticsWithOptions(request *DescribeVulFixStatisticsRequest, runtime *dara.RuntimeOptions) (_result *DescribeVulFixStatisticsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeVulFixStatistics"),
 		Version:     dara.String("2018-12-03"),
@@ -34006,13 +35021,15 @@ func (client *Client) DescribeVulFixStatisticsWithOptions(runtime *dara.RuntimeO
 
 // Summary:
 //
-// Queries the statistics of vulnerability fixes.
+// Retrieves vulnerability fix statistics.
+//
+// @param request - DescribeVulFixStatisticsRequest
 //
 // @return DescribeVulFixStatisticsResponse
-func (client *Client) DescribeVulFixStatistics() (_result *DescribeVulFixStatisticsResponse, _err error) {
+func (client *Client) DescribeVulFixStatistics(request *DescribeVulFixStatisticsRequest) (_result *DescribeVulFixStatisticsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeVulFixStatisticsResponse{}
-	_body, _err := client.DescribeVulFixStatisticsWithOptions(runtime)
+	_body, _err := client.DescribeVulFixStatisticsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34248,11 +35265,26 @@ func (client *Client) DescribeVulListPage(request *DescribeVulListPageRequest) (
 //
 // Queries the statistics of vulnerabilities in Security Center.
 //
+// @param request - DescribeVulMetaCountStatisticsRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeVulMetaCountStatisticsResponse
-func (client *Client) DescribeVulMetaCountStatisticsWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeVulMetaCountStatisticsResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeVulMetaCountStatisticsWithOptions(request *DescribeVulMetaCountStatisticsRequest, runtime *dara.RuntimeOptions) (_result *DescribeVulMetaCountStatisticsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeVulMetaCountStatistics"),
 		Version:     dara.String("2018-12-03"),
@@ -34277,11 +35309,13 @@ func (client *Client) DescribeVulMetaCountStatisticsWithOptions(runtime *dara.Ru
 //
 // Queries the statistics of vulnerabilities in Security Center.
 //
+// @param request - DescribeVulMetaCountStatisticsRequest
+//
 // @return DescribeVulMetaCountStatisticsResponse
-func (client *Client) DescribeVulMetaCountStatistics() (_result *DescribeVulMetaCountStatisticsResponse, _err error) {
+func (client *Client) DescribeVulMetaCountStatistics(request *DescribeVulMetaCountStatisticsRequest) (_result *DescribeVulMetaCountStatisticsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeVulMetaCountStatisticsResponse{}
-	_body, _err := client.DescribeVulMetaCountStatisticsWithOptions(runtime)
+	_body, _err := client.DescribeVulMetaCountStatisticsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34895,13 +35929,28 @@ func (client *Client) DescribeWebLockConfigList(request *DescribeWebLockConfigLi
 
 // Summary:
 //
-// Queries the types of files that are excluded from web tamper proofing.
+// Queries the excluded file types.
+//
+// @param request - DescribeWebLockExclusiveFileTypeRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeWebLockExclusiveFileTypeResponse
-func (client *Client) DescribeWebLockExclusiveFileTypeWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeWebLockExclusiveFileTypeResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeWebLockExclusiveFileTypeWithOptions(request *DescribeWebLockExclusiveFileTypeRequest, runtime *dara.RuntimeOptions) (_result *DescribeWebLockExclusiveFileTypeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeWebLockExclusiveFileType"),
 		Version:     dara.String("2018-12-03"),
@@ -34924,13 +35973,15 @@ func (client *Client) DescribeWebLockExclusiveFileTypeWithOptions(runtime *dara.
 
 // Summary:
 //
-// Queries the types of files that are excluded from web tamper proofing.
+// Queries the excluded file types.
+//
+// @param request - DescribeWebLockExclusiveFileTypeRequest
 //
 // @return DescribeWebLockExclusiveFileTypeResponse
-func (client *Client) DescribeWebLockExclusiveFileType() (_result *DescribeWebLockExclusiveFileTypeResponse, _err error) {
+func (client *Client) DescribeWebLockExclusiveFileType(request *DescribeWebLockExclusiveFileTypeRequest) (_result *DescribeWebLockExclusiveFileTypeResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeWebLockExclusiveFileTypeResponse{}
-	_body, _err := client.DescribeWebLockExclusiveFileTypeWithOptions(runtime)
+	_body, _err := client.DescribeWebLockExclusiveFileTypeWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -35092,13 +36143,28 @@ func (client *Client) DescribeWebLockFileEvents(request *DescribeWebLockFileEven
 
 // Summary:
 //
-// Queries the summary of WebLock file types.
+// Queries the WebLock file type summary.
+//
+// @param request - DescribeWebLockFileTypeSummaryRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeWebLockFileTypeSummaryResponse
-func (client *Client) DescribeWebLockFileTypeSummaryWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeWebLockFileTypeSummaryResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeWebLockFileTypeSummaryWithOptions(request *DescribeWebLockFileTypeSummaryRequest, runtime *dara.RuntimeOptions) (_result *DescribeWebLockFileTypeSummaryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeWebLockFileTypeSummary"),
 		Version:     dara.String("2018-12-03"),
@@ -35121,13 +36187,15 @@ func (client *Client) DescribeWebLockFileTypeSummaryWithOptions(runtime *dara.Ru
 
 // Summary:
 //
-// Queries the summary of WebLock file types.
+// Queries the WebLock file type summary.
+//
+// @param request - DescribeWebLockFileTypeSummaryRequest
 //
 // @return DescribeWebLockFileTypeSummaryResponse
-func (client *Client) DescribeWebLockFileTypeSummary() (_result *DescribeWebLockFileTypeSummaryResponse, _err error) {
+func (client *Client) DescribeWebLockFileTypeSummary(request *DescribeWebLockFileTypeSummaryRequest) (_result *DescribeWebLockFileTypeSummaryResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeWebLockFileTypeSummaryResponse{}
-	_body, _err := client.DescribeWebLockFileTypeSummaryWithOptions(runtime)
+	_body, _err := client.DescribeWebLockFileTypeSummaryWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -35137,13 +36205,28 @@ func (client *Client) DescribeWebLockFileTypeSummary() (_result *DescribeWebLock
 
 // Summary:
 //
-// Queries the file types supported by tamper-proofing protection.
+// Queries the file types protected by tamper-proofing.
+//
+// @param request - DescribeWebLockInclusiveFileTypeRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeWebLockInclusiveFileTypeResponse
-func (client *Client) DescribeWebLockInclusiveFileTypeWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeWebLockInclusiveFileTypeResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeWebLockInclusiveFileTypeWithOptions(request *DescribeWebLockInclusiveFileTypeRequest, runtime *dara.RuntimeOptions) (_result *DescribeWebLockInclusiveFileTypeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeWebLockInclusiveFileType"),
 		Version:     dara.String("2018-12-03"),
@@ -35166,13 +36249,15 @@ func (client *Client) DescribeWebLockInclusiveFileTypeWithOptions(runtime *dara.
 
 // Summary:
 //
-// Queries the file types supported by tamper-proofing protection.
+// Queries the file types protected by tamper-proofing.
+//
+// @param request - DescribeWebLockInclusiveFileTypeRequest
 //
 // @return DescribeWebLockInclusiveFileTypeResponse
-func (client *Client) DescribeWebLockInclusiveFileType() (_result *DescribeWebLockInclusiveFileTypeResponse, _err error) {
+func (client *Client) DescribeWebLockInclusiveFileType(request *DescribeWebLockInclusiveFileTypeRequest) (_result *DescribeWebLockInclusiveFileTypeResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeWebLockInclusiveFileTypeResponse{}
-	_body, _err := client.DescribeWebLockInclusiveFileTypeWithOptions(runtime)
+	_body, _err := client.DescribeWebLockInclusiveFileTypeWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -35392,13 +36477,28 @@ func (client *Client) DescribeWebLockStatus(request *DescribeWebLockStatusReques
 
 // Summary:
 //
-// Queries the number of times that the files protected by web tamper proofing are changed.
+// Queries the statistics on modified web tamper-proofed files.
+//
+// @param request - DescribeWebLockTotalFileChangeCountRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DescribeWebLockTotalFileChangeCountResponse
-func (client *Client) DescribeWebLockTotalFileChangeCountWithOptions(runtime *dara.RuntimeOptions) (_result *DescribeWebLockTotalFileChangeCountResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) DescribeWebLockTotalFileChangeCountWithOptions(request *DescribeWebLockTotalFileChangeCountRequest, runtime *dara.RuntimeOptions) (_result *DescribeWebLockTotalFileChangeCountResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("DescribeWebLockTotalFileChangeCount"),
 		Version:     dara.String("2018-12-03"),
@@ -35421,13 +36521,15 @@ func (client *Client) DescribeWebLockTotalFileChangeCountWithOptions(runtime *da
 
 // Summary:
 //
-// Queries the number of times that the files protected by web tamper proofing are changed.
+// Queries the statistics on modified web tamper-proofed files.
+//
+// @param request - DescribeWebLockTotalFileChangeCountRequest
 //
 // @return DescribeWebLockTotalFileChangeCountResponse
-func (client *Client) DescribeWebLockTotalFileChangeCount() (_result *DescribeWebLockTotalFileChangeCountResponse, _err error) {
+func (client *Client) DescribeWebLockTotalFileChangeCount(request *DescribeWebLockTotalFileChangeCountRequest) (_result *DescribeWebLockTotalFileChangeCountResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeWebLockTotalFileChangeCountResponse{}
-	_body, _err := client.DescribeWebLockTotalFileChangeCountWithOptions(runtime)
+	_body, _err := client.DescribeWebLockTotalFileChangeCountWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -35945,11 +37047,11 @@ func (client *Client) DescribeWhiteListStrategyList(request *DescribeWhiteListSt
 
 // Summary:
 //
-// Queries the statistics of application whitelist policy.
+// Queries the statistics information of the application whitelist policy.
 //
 // Description:
 //
-// Application whitelist is a China-site public preview feature that is no longer open for new applications. Users who have already applied for or are using this feature can call this operation as usual.
+// The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
 //
 // @param request - DescribeWhiteListStrategyStatisticsRequest
 //
@@ -36009,11 +37111,11 @@ func (client *Client) DescribeWhiteListStrategyStatisticsWithOptions(request *De
 
 // Summary:
 //
-// Queries the statistics of application whitelist policy.
+// Queries the statistics information of the application whitelist policy.
 //
 // Description:
 //
-// Application whitelist is a China-site public preview feature that is no longer open for new applications. Users who have already applied for or are using this feature can call this operation as usual.
+// The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
 //
 // @param request - DescribeWhiteListStrategyStatisticsRequest
 //
@@ -36031,11 +37133,11 @@ func (client *Client) DescribeWhiteListStrategyStatistics(request *DescribeWhite
 
 // Summary:
 //
-// Queries the number of the servers on which an application whitelist policy takes effect.
+// Queries the number of servers to which an application whitelist policy is applied.
 //
 // Description:
 //
-// The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in-use, you can call this operation.
+// The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
 //
 // @param request - DescribeWhiteListStrategyUuidCountRequest
 //
@@ -36091,11 +37193,11 @@ func (client *Client) DescribeWhiteListStrategyUuidCountWithOptions(request *Des
 
 // Summary:
 //
-// Queries the number of the servers on which an application whitelist policy takes effect.
+// Queries the number of servers to which an application whitelist policy is applied.
 //
 // Description:
 //
-// The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in-use, you can call this operation.
+// The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
 //
 // @param request - DescribeWhiteListStrategyUuidCountRequest
 //
@@ -36114,6 +37216,10 @@ func (client *Client) DescribeWhiteListStrategyUuidCount(request *DescribeWhiteL
 // Summary:
 //
 // Tests whether DingTalk notification configurations are valid.
+//
+// Description:
+//
+// 被测试的钉钉通知配置需已通过 CreateOrUpdateDingTalk 设置通知范围（ConfigList），否则本接口返回 400 错误。
 //
 // @param request - DingTalkOnlineTestRequest
 //
@@ -36159,6 +37265,10 @@ func (client *Client) DingTalkOnlineTestWithOptions(request *DingTalkOnlineTestR
 //
 // Tests whether DingTalk notification configurations are valid.
 //
+// Description:
+//
+// 被测试的钉钉通知配置需已通过 CreateOrUpdateDingTalk 设置通知范围（ConfigList），否则本接口返回 400 错误。
+//
 // @param request - DingTalkOnlineTestRequest
 //
 // @return DingTalkOnlineTestResponse
@@ -36176,6 +37286,10 @@ func (client *Client) DingTalkOnlineTest(request *DingTalkOnlineTestRequest) (_r
 // Summary:
 //
 // Disables an IP address blocking policy that is in effect.
+//
+// Description:
+//
+// 暴力破解拦截记录由系统在检测到暴力破解攻击时自动生成，无法通过 API 创建；可通过 DescribeBruteForceRecords 查询当前账号已有的记录。CreateCustomBlockRecord 创建的是自定义拦截记录，与暴力破解拦截记录不是同一类数据，不能互相替代。
 //
 // @param request - DisableBruteForceRecordRequest
 //
@@ -36240,6 +37354,10 @@ func (client *Client) DisableBruteForceRecordWithOptions(request *DisableBruteFo
 // Summary:
 //
 // Disables an IP address blocking policy that is in effect.
+//
+// Description:
+//
+// 暴力破解拦截记录由系统在检测到暴力破解攻击时自动生成，无法通过 API 创建；可通过 DescribeBruteForceRecords 查询当前账号已有的记录。CreateCustomBlockRecord 创建的是自定义拦截记录，与暴力破解拦截记录不是同一类数据，不能互相替代。
 //
 // @param request - DisableBruteForceRecordRequest
 //
@@ -36327,7 +37445,11 @@ func (client *Client) DisableCustomBlockRecord(request *DisableCustomBlockRecord
 
 // Summary:
 //
-// Enables an IP address blocking policy for a specified server.
+// Enables the blocking record for an IP address blocked due to brute-force attacks on a specific server.
+//
+// Description:
+//
+// Brute-force blocking records are automatically generated by the system when actual brute-force attacks are detected and cannot be manually created by using the API. If DescribeBruteForceRecords returns an empty list, it indicates that the current account has no records that can be enabled.
 //
 // @param request - EnableBruteForceRecordRequest
 //
@@ -36391,7 +37513,11 @@ func (client *Client) EnableBruteForceRecordWithOptions(request *EnableBruteForc
 
 // Summary:
 //
-// Enables an IP address blocking policy for a specified server.
+// Enables the blocking record for an IP address blocked due to brute-force attacks on a specific server.
+//
+// Description:
+//
+// Brute-force blocking records are automatically generated by the system when actual brute-force attacks are detected and cannot be manually created by using the API. If DescribeBruteForceRecords returns an empty list, it indicates that the current account has no records that can be enabled.
 //
 // @param request - EnableBruteForceRecordRequest
 //
@@ -36409,7 +37535,7 @@ func (client *Client) EnableBruteForceRecord(request *EnableBruteForceRecordRequ
 
 // Summary:
 //
-// Enables a custom IP address blocking policy.
+// Enables the recording of specific custom blocked IP addresses.
 //
 // @param request - EnableCustomBlockRecordRequest
 //
@@ -36461,7 +37587,7 @@ func (client *Client) EnableCustomBlockRecordWithOptions(request *EnableCustomBl
 
 // Summary:
 //
-// Enables a custom IP address blocking policy.
+// Enables the recording of specific custom blocked IP addresses.
 //
 // @param request - EnableCustomBlockRecordRequest
 //
@@ -36483,7 +37609,7 @@ func (client *Client) EnableCustomBlockRecord(request *EnableCustomBlockRecordRe
 //
 // Description:
 //
-// Before calling this operation, associate the target instance with a specified blocking rule by calling [ModifyCustomBlockRecord](~~ModifyCustomBlockRecord~~). You can call [CreateCustomBlockRecord](~~CreateCustomBlockRecord~~) to create a rule, call [DescribeCustomBlockRecords](~~DescribeCustomBlockRecords~~) to query rules, and then perform the association and enablement operations.
+// Before calling this operation, associate the target instance with a specified blocking rule by calling ModifyCustomBlockRecord. You can create a rule by calling CreateCustomBlockRecord and query rules by calling DescribeCustomBlockRecords before performing the association and enabling operations.
 //
 // @param request - EnableCustomInstanceBlockRecordRequest
 //
@@ -36543,7 +37669,7 @@ func (client *Client) EnableCustomInstanceBlockRecordWithOptions(request *Enable
 //
 // Description:
 //
-// Before calling this operation, associate the target instance with a specified blocking rule by calling [ModifyCustomBlockRecord](~~ModifyCustomBlockRecord~~). You can call [CreateCustomBlockRecord](~~CreateCustomBlockRecord~~) to create a rule, call [DescribeCustomBlockRecords](~~DescribeCustomBlockRecords~~) to query rules, and then perform the association and enablement operations.
+// Before calling this operation, associate the target instance with a specified blocking rule by calling ModifyCustomBlockRecord. You can create a rule by calling CreateCustomBlockRecord and query rules by calling DescribeCustomBlockRecords before performing the association and enabling operations.
 //
 // @param request - EnableCustomInstanceBlockRecordRequest
 //
@@ -36561,17 +37687,32 @@ func (client *Client) EnableCustomInstanceBlockRecord(request *EnableCustomInsta
 
 // Summary:
 //
-// Enables the multi-account security management feature of Security Center.
+// Enables the multi-account management feature of Security Center.
 //
 // Description:
 //
 // You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.
 //
+// @param request - EnableServiceAccessResourceDirectoryRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return EnableServiceAccessResourceDirectoryResponse
-func (client *Client) EnableServiceAccessResourceDirectoryWithOptions(runtime *dara.RuntimeOptions) (_result *EnableServiceAccessResourceDirectoryResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) EnableServiceAccessResourceDirectoryWithOptions(request *EnableServiceAccessResourceDirectoryRequest, runtime *dara.RuntimeOptions) (_result *EnableServiceAccessResourceDirectoryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("EnableServiceAccessResourceDirectory"),
 		Version:     dara.String("2018-12-03"),
@@ -36594,17 +37735,19 @@ func (client *Client) EnableServiceAccessResourceDirectoryWithOptions(runtime *d
 
 // Summary:
 //
-// Enables the multi-account security management feature of Security Center.
+// Enables the multi-account management feature of Security Center.
 //
 // Description:
 //
 // You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.
 //
+// @param request - EnableServiceAccessResourceDirectoryRequest
+//
 // @return EnableServiceAccessResourceDirectoryResponse
-func (client *Client) EnableServiceAccessResourceDirectory() (_result *EnableServiceAccessResourceDirectoryResponse, _err error) {
+func (client *Client) EnableServiceAccessResourceDirectory(request *EnableServiceAccessResourceDirectoryRequest) (_result *EnableServiceAccessResourceDirectoryResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &EnableServiceAccessResourceDirectoryResponse{}
-	_body, _err := client.EnableServiceAccessResourceDirectoryWithOptions(runtime)
+	_body, _err := client.EnableServiceAccessResourceDirectoryWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -37533,6 +38676,10 @@ func (client *Client) FixCheckWarnings(request *FixCheckWarningsRequest) (_resul
 //
 // Generate K8s cluster scan access configuration.
 //
+// Description:
+//
+// 调用前需已开通容器服务 ACK 并存在可用的 ACK 集群，可通过 DescribeContainerServiceK8sClusters 查询 ACK 集群的 ClusterId。
+//
 // @param request - GenerateClusterScannerWebhookYamlRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -37580,6 +38727,10 @@ func (client *Client) GenerateClusterScannerWebhookYamlWithOptions(request *Gene
 // Summary:
 //
 // Generate K8s cluster scan access configuration.
+//
+// Description:
+//
+// 调用前需已开通容器服务 ACK 并存在可用的 ACK 集群，可通过 DescribeContainerServiceK8sClusters 查询 ACK 集群的 ClusterId。
 //
 // @param request - GenerateClusterScannerWebhookYamlRequest
 //
@@ -37671,7 +38822,11 @@ func (client *Client) GenerateDynamicDict(request *GenerateDynamicDictRequest) (
 
 // Summary:
 //
-// Generates an access command for a self-managed Kubernetes cluster.
+// Generates the access command for a self-managed Kubernetes cluster.
+//
+// Description:
+//
+// If ClusterId is provided, the system reuses the discovered multi-cloud cluster identity of the current tenant. If ClusterId is not provided, the system generates installation information based on the original access method for self-managed clusters.
 //
 // @param request - GenerateK8sAccessInfoRequest
 //
@@ -37710,6 +38865,10 @@ func (client *Client) GenerateK8sAccessInfoWithOptions(request *GenerateK8sAcces
 		query["AuditRegionId"] = request.AuditRegionId
 	}
 
+	if !dara.IsNil(request.ClusterId) {
+		query["ClusterId"] = request.ClusterId
+	}
+
 	if !dara.IsNil(request.ClusterName) {
 		query["ClusterName"] = request.ClusterName
 	}
@@ -37718,12 +38877,20 @@ func (client *Client) GenerateK8sAccessInfoWithOptions(request *GenerateK8sAcces
 		query["CpuArch"] = request.CpuArch
 	}
 
+	if !dara.IsNil(request.DeploymentProfileCodes) {
+		query["DeploymentProfileCodes"] = request.DeploymentProfileCodes
+	}
+
 	if !dara.IsNil(request.ExpireDate) {
 		query["ExpireDate"] = request.ExpireDate
 	}
 
 	if !dara.IsNil(request.GroupId) {
 		query["GroupId"] = request.GroupId
+	}
+
+	if !dara.IsNil(request.InstallPolicyVersion) {
+		query["InstallPolicyVersion"] = request.InstallPolicyVersion
 	}
 
 	if !dara.IsNil(request.Vendor) {
@@ -37755,7 +38922,11 @@ func (client *Client) GenerateK8sAccessInfoWithOptions(request *GenerateK8sAcces
 
 // Summary:
 //
-// Generates an access command for a self-managed Kubernetes cluster.
+// Generates the access command for a self-managed Kubernetes cluster.
+//
+// Description:
+//
+// If ClusterId is provided, the system reuses the discovered multi-cloud cluster identity of the current tenant. If ClusterId is not provided, the system generates installation information based on the original access method for self-managed clusters.
 //
 // @param request - GenerateK8sAccessInfoRequest
 //
@@ -37790,6 +38961,10 @@ func (client *Client) GenerateOnceTaskWithOptions(request *GenerateOnceTaskReque
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Param) {
 		query["Param"] = request.Param
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Source) {
@@ -38123,11 +39298,11 @@ func (client *Client) GetAgentlessTaskCount(request *GetAgentlessTaskCountReques
 
 // Summary:
 //
-// Retrieves the agentless detection risk statistics for 1 to 100 resources in a single batch.
+// Retrieves the risk statistics of resources for agentless detection in batches, querying 1 to 100 resources at a time.
 //
 // Description:
 //
-// Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data is keyed by UUID, and the results for multiple resources are not aggregated. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.
+// Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data uses UUIDs as keys and does not aggregate the results of multiple resources. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.
 //
 // @param request - GetAgentlessTaskCountBatchRequest
 //
@@ -38177,11 +39352,11 @@ func (client *Client) GetAgentlessTaskCountBatchWithOptions(request *GetAgentles
 
 // Summary:
 //
-// Retrieves the agentless detection risk statistics for 1 to 100 resources in a single batch.
+// Retrieves the risk statistics of resources for agentless detection in batches, querying 1 to 100 resources at a time.
 //
 // Description:
 //
-// Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data is keyed by UUID, and the results for multiple resources are not aggregated. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.
+// Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data uses UUIDs as keys and does not aggregate the results of multiple resources. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.
 //
 // @param request - GetAgentlessTaskCountBatchRequest
 //
@@ -38517,7 +39692,7 @@ func (client *Client) GetAssetSelectionConfig(request *GetAssetSelectionConfigRe
 
 // Summary:
 //
-// Queries the details of Asset Fingerprints for startup items, kernel modules, or web sites.
+// Queries the details of asset fingerprints for startup items, kernel modules, or web servers.
 //
 // @param request - GetAssetsPropertyDetailRequest
 //
@@ -38597,7 +39772,7 @@ func (client *Client) GetAssetsPropertyDetailWithOptions(request *GetAssetsPrope
 
 // Summary:
 //
-// Queries the details of Asset Fingerprints for startup items, kernel modules, or web sites.
+// Queries the details of asset fingerprints for startup items, kernel modules, or web servers.
 //
 // @param request - GetAssetsPropertyDetailRequest
 //
@@ -38701,7 +39876,7 @@ func (client *Client) GetAssetsPropertyItem(request *GetAssetsPropertyItemReques
 
 // Summary:
 //
-// Retrieves attack analysis dashboard information.
+// Retrieves the attack analysis dashboard information.
 //
 // @param request - GetAttackEventDashboardRequest
 //
@@ -38753,7 +39928,7 @@ func (client *Client) GetAttackEventDashboardWithOptions(request *GetAttackEvent
 
 // Summary:
 //
-// Retrieves attack analysis dashboard information.
+// Retrieves the attack analysis dashboard information.
 //
 // @param request - GetAttackEventDashboardRequest
 //
@@ -38775,7 +39950,7 @@ func (client *Client) GetAttackEventDashboard(request *GetAttackEventDashboardRe
 //
 // Description:
 //
-// Before calling this operation to retrieve the details of an attack analysis event, call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.
+// Before calling this operation to retrieve the details of an attack analysis event, you must call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.
 //
 // @param request - GetAttackEventDetailRequest
 //
@@ -38827,7 +40002,7 @@ func (client *Client) GetAttackEventDetailWithOptions(request *GetAttackEventDet
 //
 // Description:
 //
-// Before calling this operation to retrieve the details of an attack analysis event, call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.
+// Before calling this operation to retrieve the details of an attack analysis event, you must call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.
 //
 // @param request - GetAttackEventDetailRequest
 //
@@ -38917,11 +40092,26 @@ func (client *Client) GetAttackPathEventDetail(request *GetAttackPathEventDetail
 //
 // Queries the statistics of attack path events.
 //
+// @param request - GetAttackPathEventStatisticsRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetAttackPathEventStatisticsResponse
-func (client *Client) GetAttackPathEventStatisticsWithOptions(runtime *dara.RuntimeOptions) (_result *GetAttackPathEventStatisticsResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetAttackPathEventStatisticsWithOptions(request *GetAttackPathEventStatisticsRequest, runtime *dara.RuntimeOptions) (_result *GetAttackPathEventStatisticsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetAttackPathEventStatistics"),
 		Version:     dara.String("2018-12-03"),
@@ -38946,11 +40136,13 @@ func (client *Client) GetAttackPathEventStatisticsWithOptions(runtime *dara.Runt
 //
 // Queries the statistics of attack path events.
 //
+// @param request - GetAttackPathEventStatisticsRequest
+//
 // @return GetAttackPathEventStatisticsResponse
-func (client *Client) GetAttackPathEventStatistics() (_result *GetAttackPathEventStatisticsResponse, _err error) {
+func (client *Client) GetAttackPathEventStatistics(request *GetAttackPathEventStatisticsRequest) (_result *GetAttackPathEventStatisticsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetAttackPathEventStatisticsResponse{}
-	_body, _err := client.GetAttackPathEventStatisticsWithOptions(runtime)
+	_body, _err := client.GetAttackPathEventStatisticsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -38960,7 +40152,7 @@ func (client *Client) GetAttackPathEventStatistics() (_result *GetAttackPathEven
 
 // Summary:
 //
-// Queries the sensitive assets in an attack path.
+// Queries sensitive assets in attack paths.
 //
 // @param request - GetAttackPathSensitiveAssetConfigRequest
 //
@@ -39008,7 +40200,7 @@ func (client *Client) GetAttackPathSensitiveAssetConfigWithOptions(request *GetA
 
 // Summary:
 //
-// Queries the sensitive assets in an attack path.
+// Queries sensitive assets in attack paths.
 //
 // @param request - GetAttackPathSensitiveAssetConfigRequest
 //
@@ -39088,13 +40280,28 @@ func (client *Client) GetAttackPathWhitelist(request *GetAttackPathWhitelistRequ
 
 // Summary:
 //
-// Retrieves the list of attack types for the attack analysis event display.
+// Retrieves the list of attack types for attack analysis events.
+//
+// @param request - GetAttackTypeListRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetAttackTypeListResponse
-func (client *Client) GetAttackTypeListWithOptions(runtime *dara.RuntimeOptions) (_result *GetAttackTypeListResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetAttackTypeListWithOptions(request *GetAttackTypeListRequest, runtime *dara.RuntimeOptions) (_result *GetAttackTypeListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetAttackTypeList"),
 		Version:     dara.String("2018-12-03"),
@@ -39117,13 +40324,15 @@ func (client *Client) GetAttackTypeListWithOptions(runtime *dara.RuntimeOptions)
 
 // Summary:
 //
-// Retrieves the list of attack types for the attack analysis event display.
+// Retrieves the list of attack types for attack analysis events.
+//
+// @param request - GetAttackTypeListRequest
 //
 // @return GetAttackTypeListResponse
-func (client *Client) GetAttackTypeList() (_result *GetAttackTypeListResponse, _err error) {
+func (client *Client) GetAttackTypeList(request *GetAttackTypeListRequest) (_result *GetAttackTypeListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetAttackTypeListResponse{}
-	_body, _err := client.GetAttackTypeListWithOptions(runtime)
+	_body, _err := client.GetAttackTypeListWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -39135,11 +40344,26 @@ func (client *Client) GetAttackTypeList() (_result *GetAttackTypeListResponse, _
 //
 // Retrieves authorization statistics.
 //
+// @param request - GetAuthSummaryRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetAuthSummaryResponse
-func (client *Client) GetAuthSummaryWithOptions(runtime *dara.RuntimeOptions) (_result *GetAuthSummaryResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetAuthSummaryWithOptions(request *GetAuthSummaryRequest, runtime *dara.RuntimeOptions) (_result *GetAuthSummaryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetAuthSummary"),
 		Version:     dara.String("2018-12-03"),
@@ -39164,11 +40388,13 @@ func (client *Client) GetAuthSummaryWithOptions(runtime *dara.RuntimeOptions) (_
 //
 // Retrieves authorization statistics.
 //
+// @param request - GetAuthSummaryRequest
+//
 // @return GetAuthSummaryResponse
-func (client *Client) GetAuthSummary() (_result *GetAuthSummaryResponse, _err error) {
+func (client *Client) GetAuthSummary(request *GetAuthSummaryRequest) (_result *GetAuthSummaryResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetAuthSummaryResponse{}
-	_body, _err := client.GetAuthSummaryWithOptions(runtime)
+	_body, _err := client.GetAuthSummaryWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -39178,13 +40404,28 @@ func (client *Client) GetAuthSummary() (_result *GetAuthSummaryResponse, _err er
 
 // Summary:
 //
-// Query asset authorization quantity statistics.
+// Queries the statistics information on the number of asset authorizations.
+//
+// @param request - GetAuthVersionStatisticRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetAuthVersionStatisticResponse
-func (client *Client) GetAuthVersionStatisticWithOptions(runtime *dara.RuntimeOptions) (_result *GetAuthVersionStatisticResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetAuthVersionStatisticWithOptions(request *GetAuthVersionStatisticRequest, runtime *dara.RuntimeOptions) (_result *GetAuthVersionStatisticResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetAuthVersionStatistic"),
 		Version:     dara.String("2018-12-03"),
@@ -39207,13 +40448,15 @@ func (client *Client) GetAuthVersionStatisticWithOptions(runtime *dara.RuntimeOp
 
 // Summary:
 //
-// Query asset authorization quantity statistics.
+// Queries the statistics information on the number of asset authorizations.
+//
+// @param request - GetAuthVersionStatisticRequest
 //
 // @return GetAuthVersionStatisticResponse
-func (client *Client) GetAuthVersionStatistic() (_result *GetAuthVersionStatisticResponse, _err error) {
+func (client *Client) GetAuthVersionStatistic(request *GetAuthVersionStatisticRequest) (_result *GetAuthVersionStatisticResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetAuthVersionStatisticResponse{}
-	_body, _err := client.GetAuthVersionStatisticWithOptions(runtime)
+	_body, _err := client.GetAuthVersionStatisticWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -39223,13 +40466,28 @@ func (client *Client) GetAuthVersionStatistic() (_result *GetAuthVersionStatisti
 
 // Summary:
 //
-// Queries whether the anti-ransomware managed service supports automatic configuration of anti-ransomware server backup policies.
+// Queries whether the managed anti-ransomware service supports automatic configuration of anti-ransomware server backup policies.
+//
+// @param request - GetBackupAutoConfigStatusRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetBackupAutoConfigStatusResponse
-func (client *Client) GetBackupAutoConfigStatusWithOptions(runtime *dara.RuntimeOptions) (_result *GetBackupAutoConfigStatusResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetBackupAutoConfigStatusWithOptions(request *GetBackupAutoConfigStatusRequest, runtime *dara.RuntimeOptions) (_result *GetBackupAutoConfigStatusResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetBackupAutoConfigStatus"),
 		Version:     dara.String("2018-12-03"),
@@ -39252,13 +40510,15 @@ func (client *Client) GetBackupAutoConfigStatusWithOptions(runtime *dara.Runtime
 
 // Summary:
 //
-// Queries whether the anti-ransomware managed service supports automatic configuration of anti-ransomware server backup policies.
+// Queries whether the managed anti-ransomware service supports automatic configuration of anti-ransomware server backup policies.
+//
+// @param request - GetBackupAutoConfigStatusRequest
 //
 // @return GetBackupAutoConfigStatusResponse
-func (client *Client) GetBackupAutoConfigStatus() (_result *GetBackupAutoConfigStatusResponse, _err error) {
+func (client *Client) GetBackupAutoConfigStatus(request *GetBackupAutoConfigStatusRequest) (_result *GetBackupAutoConfigStatusResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetBackupAutoConfigStatusResponse{}
-	_body, _err := client.GetBackupAutoConfigStatusWithOptions(runtime)
+	_body, _err := client.GetBackupAutoConfigStatusWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -39270,11 +40530,26 @@ func (client *Client) GetBackupAutoConfigStatus() (_result *GetBackupAutoConfigS
 //
 // Queries the used anti-ransomware storage capacity.
 //
+// @param request - GetBackupStorageCountRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetBackupStorageCountResponse
-func (client *Client) GetBackupStorageCountWithOptions(runtime *dara.RuntimeOptions) (_result *GetBackupStorageCountResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetBackupStorageCountWithOptions(request *GetBackupStorageCountRequest, runtime *dara.RuntimeOptions) (_result *GetBackupStorageCountResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetBackupStorageCount"),
 		Version:     dara.String("2018-12-03"),
@@ -39299,11 +40574,13 @@ func (client *Client) GetBackupStorageCountWithOptions(runtime *dara.RuntimeOpti
 //
 // Queries the used anti-ransomware storage capacity.
 //
+// @param request - GetBackupStorageCountRequest
+//
 // @return GetBackupStorageCountResponse
-func (client *Client) GetBackupStorageCount() (_result *GetBackupStorageCountResponse, _err error) {
+func (client *Client) GetBackupStorageCount(request *GetBackupStorageCountRequest) (_result *GetBackupStorageCountResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetBackupStorageCountResponse{}
-	_body, _err := client.GetBackupStorageCountWithOptions(runtime)
+	_body, _err := client.GetBackupStorageCountWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -39375,7 +40652,7 @@ func (client *Client) GetBuildRiskDefineRuleConfig(request *GetBuildRiskDefineRu
 
 // Summary:
 //
-// Queries whether you have trial permissions for Security Center.
+// Queries the trial eligibility for Security Center.
 //
 // @param request - GetCanTrySasRequest
 //
@@ -39423,7 +40700,7 @@ func (client *Client) GetCanTrySasWithOptions(request *GetCanTrySasRequest, runt
 
 // Summary:
 //
-// Queries whether you have trial permissions for Security Center.
+// Queries the trial eligibility for Security Center.
 //
 // @param request - GetCanTrySasRequest
 //
@@ -39445,7 +40722,7 @@ func (client *Client) GetCanTrySas(request *GetCanTrySasRequest) (_result *GetCa
 //
 // Description:
 //
-// Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, IllegalParam is no longer returned. Instead, a success response is returned with empty configuration fields and Exists set to false. Callers must determine whether the policy exists based on Exists. API contract: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds and are directly passed through from the database. StartTime and EndTime on multi-policy rows are derived approximate values obtained by rounding the second-level values and are not active for reverse-engineering the exact window. For the system default policy (Frequency=6HOURLY) row, the second-level output parameters are always null (not 0), and callers must perform null checks. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During periods of high concurrency, the current execution of some policies may be skipped without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as the top of the hour.
+// Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, IllegalParam is no longer returned. Instead, a success response is returned with empty configuration fields and Exists=false. The caller must determine whether the policy exists based on Exists. Contract solidification: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds, and the original database values are directly passed through. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to reverse-engineer the exact window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform null checks. Timed scheduling tasks execute sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip and not execute some policies for the current run without makeup runs on the same day. Callers with strong consistency requirements for when to execute should avoid concentrated periods such as the top of the hour.
 //
 // @param request - GetCheckConfigRequest
 //
@@ -39497,7 +40774,7 @@ func (client *Client) GetCheckConfigWithOptions(request *GetCheckConfigRequest, 
 //
 // Description:
 //
-// Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, IllegalParam is no longer returned. Instead, a success response is returned with empty configuration fields and Exists set to false. Callers must determine whether the policy exists based on Exists. API contract: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds and are directly passed through from the database. StartTime and EndTime on multi-policy rows are derived approximate values obtained by rounding the second-level values and are not active for reverse-engineering the exact window. For the system default policy (Frequency=6HOURLY) row, the second-level output parameters are always null (not 0), and callers must perform null checks. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During periods of high concurrency, the current execution of some policies may be skipped without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as the top of the hour.
+// Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, IllegalParam is no longer returned. Instead, a success response is returned with empty configuration fields and Exists=false. The caller must determine whether the policy exists based on Exists. Contract solidification: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds, and the original database values are directly passed through. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to reverse-engineer the exact window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform null checks. Timed scheduling tasks execute sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip and not execute some policies for the current run without makeup runs on the same day. Callers with strong consistency requirements for when to execute should avoid concentrated periods such as the top of the hour.
 //
 // @param request - GetCheckConfigRequest
 //
@@ -39515,7 +40792,7 @@ func (client *Client) GetCheckConfig(request *GetCheckConfigRequest) (_result *G
 
 // Summary:
 //
-// Queries statistics on the number of risk items in cloud security posture management (CSPM) for cloud services.
+// Queries the statistics on the number of Cloud Security Posture Management (CSPM) risk items across cloud services.
 //
 // @param request - GetCheckCountStatisticRequest
 //
@@ -39532,6 +40809,10 @@ func (client *Client) GetCheckCountStatisticWithOptions(request *GetCheckCountSt
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.StatisticType) {
@@ -39571,7 +40852,7 @@ func (client *Client) GetCheckCountStatisticWithOptions(request *GetCheckCountSt
 
 // Summary:
 //
-// Queries statistics on the number of risk items in cloud security posture management (CSPM) for cloud services.
+// Queries the statistics on the number of Cloud Security Posture Management (CSPM) risk items across cloud services.
 //
 // @param request - GetCheckCountStatisticRequest
 //
@@ -39589,7 +40870,7 @@ func (client *Client) GetCheckCountStatistic(request *GetCheckCountStatisticRequ
 
 // Summary:
 //
-// Queries the details about a check item that is used for configuration assessment.
+// Queries the details of a cloud platform configuration check item.
 //
 // @param request - GetCheckDetailRequest
 //
@@ -39614,6 +40895,10 @@ func (client *Client) GetCheckDetailWithOptions(request *GetCheckDetailRequest, 
 
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -39641,7 +40926,7 @@ func (client *Client) GetCheckDetailWithOptions(request *GetCheckDetailRequest, 
 
 // Summary:
 //
-// Queries the details about a check item that is used for configuration assessment.
+// Queries the details of a cloud platform configuration check item.
 //
 // @param request - GetCheckDetailRequest
 //
@@ -39725,7 +41010,7 @@ func (client *Client) GetCheckProcess(request *GetCheckProcessRequest) (_result 
 
 // Summary:
 //
-// Queries the statistics on risk scenarios and check items that are used in the risk scenarios, including the statistics on low-risk, medium-risk, and high-risk items by baseline type.
+// Queries the statistics information of high, medium, and low baseline check items for risk scenarios and their corresponding baseline categorization.
 //
 // @param request - GetCheckRiskStatisticsRequest
 //
@@ -39750,6 +41035,10 @@ func (client *Client) GetCheckRiskStatisticsWithOptions(request *GetCheckRiskSta
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -39777,7 +41066,7 @@ func (client *Client) GetCheckRiskStatisticsWithOptions(request *GetCheckRiskSta
 
 // Summary:
 //
-// Queries the statistics on risk scenarios and check items that are used in the risk scenarios, including the statistics on low-risk, medium-risk, and high-risk items by baseline type.
+// Queries the statistics information of high, medium, and low baseline check items for risk scenarios and their corresponding baseline categorization.
 //
 // @param request - GetCheckRiskStatisticsRequest
 //
@@ -39857,7 +41146,7 @@ func (client *Client) GetCheckSale(request *GetCheckSaleRequest) (_result *GetCh
 
 // Summary:
 //
-// Queries the check scope configuration.
+// Queries the scan scope configuration.
 //
 // @param request - GetCheckScopeConfigRequest
 //
@@ -39905,7 +41194,7 @@ func (client *Client) GetCheckScopeConfigWithOptions(request *GetCheckScopeConfi
 
 // Summary:
 //
-// Queries the check scope configuration.
+// Queries the scan scope configuration.
 //
 // @param request - GetCheckScopeConfigRequest
 //
@@ -39927,7 +41216,7 @@ func (client *Client) GetCheckScopeConfig(request *GetCheckScopeConfigRequest) (
 //
 // Description:
 //
-// The cloud platform configuration check feature requires a purchase before use.
+// The cloud configuration check feature must be purchased before use.
 //
 // @param request - GetCheckStructureRequest
 //
@@ -39956,6 +41245,10 @@ func (client *Client) GetCheckStructureWithOptions(request *GetCheckStructureReq
 
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TaskSources) {
@@ -39991,7 +41284,7 @@ func (client *Client) GetCheckStructureWithOptions(request *GetCheckStructureReq
 //
 // Description:
 //
-// The cloud platform configuration check feature requires a purchase before use.
+// The cloud configuration check feature must be purchased before use.
 //
 // @param request - GetCheckStructureRequest
 //
@@ -40239,7 +41532,7 @@ func (client *Client) GetClientRatioStatistic(request *GetClientRatioStatisticRe
 
 // Summary:
 //
-// Queries custom rules for malicious behavior defense.
+// Queries the custom rules for malicious behavior defense.
 //
 // @param request - GetClientUserDefineRuleRequest
 //
@@ -40283,7 +41576,7 @@ func (client *Client) GetClientUserDefineRuleWithOptions(request *GetClientUserD
 
 // Summary:
 //
-// Queries custom rules for malicious behavior defense.
+// Queries the custom rules for malicious behavior defense.
 //
 // @param request - GetClientUserDefineRuleRequest
 //
@@ -40301,7 +41594,7 @@ func (client *Client) GetClientUserDefineRule(request *GetClientUserDefineRuleRe
 
 // Summary:
 //
-// Queries the filter conditions that are used to search for cloud assets.
+// Retrieves the query conditions for a list of cloud assets.
 //
 // @param request - GetCloudAssetCriteriaRequest
 //
@@ -40318,6 +41611,10 @@ func (client *Client) GetCloudAssetCriteriaWithOptions(request *GetCloudAssetCri
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.CloudAssetTypes) {
 		query["CloudAssetTypes"] = request.CloudAssetTypes
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Value) {
@@ -40349,7 +41646,7 @@ func (client *Client) GetCloudAssetCriteriaWithOptions(request *GetCloudAssetCri
 
 // Summary:
 //
-// Queries the filter conditions that are used to search for cloud assets.
+// Retrieves the query conditions for a list of cloud assets.
 //
 // @param request - GetCloudAssetCriteriaRequest
 //
@@ -40367,7 +41664,7 @@ func (client *Client) GetCloudAssetCriteria(request *GetCloudAssetCriteriaReques
 
 // Summary:
 //
-// Obtains the details of cloud assets.
+// Retrieves the details of cloud assets.
 //
 // @param request - GetCloudAssetDetailRequest
 //
@@ -40392,6 +41689,10 @@ func (client *Client) GetCloudAssetDetailWithOptions(request *GetCloudAssetDetai
 
 	if !dara.IsNil(request.CloudAssetInstances) {
 		query["CloudAssetInstances"] = request.CloudAssetInstances
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Vendor) {
@@ -40423,7 +41724,7 @@ func (client *Client) GetCloudAssetDetailWithOptions(request *GetCloudAssetDetai
 
 // Summary:
 //
-// Obtains the details of cloud assets.
+// Retrieves the details of cloud assets.
 //
 // @param request - GetCloudAssetDetailRequest
 //
@@ -40581,7 +41882,7 @@ func (client *Client) GetClusterCheckItemWarningStatistics(request *GetClusterCh
 
 // Summary:
 //
-// Queries the risk statistics of check items for a cluster.
+// Queries the risk statistics for cluster check items.
 //
 // @param request - GetClusterCheckSummaryRequest
 //
@@ -40625,7 +41926,7 @@ func (client *Client) GetClusterCheckSummaryWithOptions(request *GetClusterCheck
 
 // Summary:
 //
-// Queries the risk statistics of check items for a cluster.
+// Queries the risk statistics for cluster check items.
 //
 // @param request - GetClusterCheckSummaryRequest
 //
@@ -40705,7 +42006,7 @@ func (client *Client) GetClusterRuleSummary(request *GetClusterRuleSummaryReques
 
 // Summary:
 //
-// Queries the scan integration configuration for a Kubernetes cluster.
+// Queries the scan integration configuration of a Kubernetes cluster.
 //
 // @param request - GetClusterScannerYamlRequest
 //
@@ -40749,7 +42050,7 @@ func (client *Client) GetClusterScannerYamlWithOptions(request *GetClusterScanne
 
 // Summary:
 //
-// Queries the scan integration configuration for a Kubernetes cluster.
+// Queries the scan integration configuration of a Kubernetes cluster.
 //
 // @param request - GetClusterScannerYamlRequest
 //
@@ -40767,13 +42068,28 @@ func (client *Client) GetClusterScannerYaml(request *GetClusterScannerYamlReques
 
 // Summary:
 //
-// Queries the number of policies in each cluster.
+// Queries the number of policies contained in each cluster.
+//
+// @param request - GetClusterStrategyCountRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetClusterStrategyCountResponse
-func (client *Client) GetClusterStrategyCountWithOptions(runtime *dara.RuntimeOptions) (_result *GetClusterStrategyCountResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetClusterStrategyCountWithOptions(request *GetClusterStrategyCountRequest, runtime *dara.RuntimeOptions) (_result *GetClusterStrategyCountResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetClusterStrategyCount"),
 		Version:     dara.String("2018-12-03"),
@@ -40796,13 +42112,15 @@ func (client *Client) GetClusterStrategyCountWithOptions(runtime *dara.RuntimeOp
 
 // Summary:
 //
-// Queries the number of policies in each cluster.
+// Queries the number of policies contained in each cluster.
+//
+// @param request - GetClusterStrategyCountRequest
 //
 // @return GetClusterStrategyCountResponse
-func (client *Client) GetClusterStrategyCount() (_result *GetClusterStrategyCountResponse, _err error) {
+func (client *Client) GetClusterStrategyCount(request *GetClusterStrategyCountRequest) (_result *GetClusterStrategyCountResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetClusterStrategyCountResponse{}
-	_body, _err := client.GetClusterStrategyCountWithOptions(runtime)
+	_body, _err := client.GetClusterStrategyCountWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -40893,6 +42211,10 @@ func (client *Client) GetCommonSwitchConfigWithOptions(request *GetCommonSwitchC
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -41074,11 +42396,26 @@ func (client *Client) GetContainerDefenseRuleDetail(request *GetContainerDefense
 //
 // Retrieves the release information of the current client version.
 //
+// @param request - GetCurrentVersionPublishRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetCurrentVersionPublishResponse
-func (client *Client) GetCurrentVersionPublishWithOptions(runtime *dara.RuntimeOptions) (_result *GetCurrentVersionPublishResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetCurrentVersionPublishWithOptions(request *GetCurrentVersionPublishRequest, runtime *dara.RuntimeOptions) (_result *GetCurrentVersionPublishResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetCurrentVersionPublish"),
 		Version:     dara.String("2018-12-03"),
@@ -41103,11 +42440,13 @@ func (client *Client) GetCurrentVersionPublishWithOptions(runtime *dara.RuntimeO
 //
 // Retrieves the release information of the current client version.
 //
+// @param request - GetCurrentVersionPublishRequest
+//
 // @return GetCurrentVersionPublishResponse
-func (client *Client) GetCurrentVersionPublish() (_result *GetCurrentVersionPublishResponse, _err error) {
+func (client *Client) GetCurrentVersionPublish(request *GetCurrentVersionPublishRequest) (_result *GetCurrentVersionPublishResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetCurrentVersionPublishResponse{}
-	_body, _err := client.GetCurrentVersionPublishWithOptions(runtime)
+	_body, _err := client.GetCurrentVersionPublishWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -41195,13 +42534,28 @@ func (client *Client) GetDataTrend(request *GetDataTrendRequest) (_result *GetDa
 
 // Summary:
 //
-// Queries the number of alerting events handled by accurate access control and web tamper-proofing.
+// Queries the number of alerts handled by precision defense and web tamper-proofing.
+//
+// @param request - GetDefenceCountRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetDefenceCountResponse
-func (client *Client) GetDefenceCountWithOptions(runtime *dara.RuntimeOptions) (_result *GetDefenceCountResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetDefenceCountWithOptions(request *GetDefenceCountRequest, runtime *dara.RuntimeOptions) (_result *GetDefenceCountResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetDefenceCount"),
 		Version:     dara.String("2018-12-03"),
@@ -41224,13 +42578,15 @@ func (client *Client) GetDefenceCountWithOptions(runtime *dara.RuntimeOptions) (
 
 // Summary:
 //
-// Queries the number of alerting events handled by accurate access control and web tamper-proofing.
+// Queries the number of alerts handled by precision defense and web tamper-proofing.
+//
+// @param request - GetDefenceCountRequest
 //
 // @return GetDefenceCountResponse
-func (client *Client) GetDefenceCount() (_result *GetDefenceCountResponse, _err error) {
+func (client *Client) GetDefenceCount(request *GetDefenceCountRequest) (_result *GetDefenceCountResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetDefenceCountResponse{}
-	_body, _err := client.GetDefenceCountWithOptions(runtime)
+	_body, _err := client.GetDefenceCountWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -41366,11 +42722,26 @@ func (client *Client) GetDockerhubImageRiskStatistic(request *GetDockerhubImageR
 //
 // Retrieves the usage information of the malicious file detection SDK.
 //
+// @param request - GetFileDetectApiInvokeInfoRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetFileDetectApiInvokeInfoResponse
-func (client *Client) GetFileDetectApiInvokeInfoWithOptions(runtime *dara.RuntimeOptions) (_result *GetFileDetectApiInvokeInfoResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetFileDetectApiInvokeInfoWithOptions(request *GetFileDetectApiInvokeInfoRequest, runtime *dara.RuntimeOptions) (_result *GetFileDetectApiInvokeInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetFileDetectApiInvokeInfo"),
 		Version:     dara.String("2018-12-03"),
@@ -41395,11 +42766,13 @@ func (client *Client) GetFileDetectApiInvokeInfoWithOptions(runtime *dara.Runtim
 //
 // Retrieves the usage information of the malicious file detection SDK.
 //
+// @param request - GetFileDetectApiInvokeInfoRequest
+//
 // @return GetFileDetectApiInvokeInfoResponse
-func (client *Client) GetFileDetectApiInvokeInfo() (_result *GetFileDetectApiInvokeInfoResponse, _err error) {
+func (client *Client) GetFileDetectApiInvokeInfo(request *GetFileDetectApiInvokeInfoRequest) (_result *GetFileDetectApiInvokeInfoResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetFileDetectApiInvokeInfoResponse{}
-	_body, _err := client.GetFileDetectApiInvokeInfoWithOptions(runtime)
+	_body, _err := client.GetFileDetectApiInvokeInfoWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -41733,7 +43106,7 @@ func (client *Client) GetFileProtectClientEventDashboard(request *GetFileProtect
 
 // Summary:
 //
-// Retrieves the details of a file protection rule.
+// Retrieves file protection rules.
 //
 // @param request - GetFileProtectClientRuleRequest
 //
@@ -41777,7 +43150,7 @@ func (client *Client) GetFileProtectClientRuleWithOptions(request *GetFileProtec
 
 // Summary:
 //
-// Retrieves the details of a file protection rule.
+// Retrieves file protection rules.
 //
 // @param request - GetFileProtectClientRuleRequest
 //
@@ -41795,7 +43168,7 @@ func (client *Client) GetFileProtectClientRule(request *GetFileProtectClientRule
 
 // Summary:
 //
-// Retrieves the overview dashboard of file protection rules.
+// Retrieves the dashboard for file tamper-proofing rules.
 //
 // @param request - GetFileProtectClientRuleDashboardRequest
 //
@@ -41832,7 +43205,7 @@ func (client *Client) GetFileProtectClientRuleDashboardWithOptions(request *GetF
 
 // Summary:
 //
-// Retrieves the overview dashboard of file protection rules.
+// Retrieves the dashboard for file tamper-proofing rules.
 //
 // @param request - GetFileProtectClientRuleDashboardRequest
 //
@@ -41850,13 +43223,28 @@ func (client *Client) GetFileProtectClientRuleDashboard(request *GetFileProtectC
 
 // Summary:
 //
-// Retrieves information about the core file monitoring feature, including the number of effective rules and the installation status of the Security Center agent on servers.
+// Retrieves the dashboard information for the core file monitoring feature, including the number of active rules and the plug-in installation status.
+//
+// @param request - GetFileProtectDashboardRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetFileProtectDashboardResponse
-func (client *Client) GetFileProtectDashboardWithOptions(runtime *dara.RuntimeOptions) (_result *GetFileProtectDashboardResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetFileProtectDashboardWithOptions(request *GetFileProtectDashboardRequest, runtime *dara.RuntimeOptions) (_result *GetFileProtectDashboardResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetFileProtectDashboard"),
 		Version:     dara.String("2018-12-03"),
@@ -41879,13 +43267,15 @@ func (client *Client) GetFileProtectDashboardWithOptions(runtime *dara.RuntimeOp
 
 // Summary:
 //
-// Retrieves information about the core file monitoring feature, including the number of effective rules and the installation status of the Security Center agent on servers.
+// Retrieves the dashboard information for the core file monitoring feature, including the number of active rules and the plug-in installation status.
+//
+// @param request - GetFileProtectDashboardRequest
 //
 // @return GetFileProtectDashboardResponse
-func (client *Client) GetFileProtectDashboard() (_result *GetFileProtectDashboardResponse, _err error) {
+func (client *Client) GetFileProtectDashboard(request *GetFileProtectDashboardRequest) (_result *GetFileProtectDashboardResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetFileProtectDashboardResponse{}
-	_body, _err := client.GetFileProtectDashboardWithOptions(runtime)
+	_body, _err := client.GetFileProtectDashboardWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -42083,11 +43473,26 @@ func (client *Client) GetFileProtectRule(request *GetFileProtectRuleRequest) (_r
 //
 // Retrieves the QPS limit for file uploads configured by the user.
 //
+// @param request - GetFileUploadLimitRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetFileUploadLimitResponse
-func (client *Client) GetFileUploadLimitWithOptions(runtime *dara.RuntimeOptions) (_result *GetFileUploadLimitResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetFileUploadLimitWithOptions(request *GetFileUploadLimitRequest, runtime *dara.RuntimeOptions) (_result *GetFileUploadLimitResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetFileUploadLimit"),
 		Version:     dara.String("2018-12-03"),
@@ -42112,11 +43517,13 @@ func (client *Client) GetFileUploadLimitWithOptions(runtime *dara.RuntimeOptions
 //
 // Retrieves the QPS limit for file uploads configured by the user.
 //
+// @param request - GetFileUploadLimitRequest
+//
 // @return GetFileUploadLimitResponse
-func (client *Client) GetFileUploadLimit() (_result *GetFileUploadLimitResponse, _err error) {
+func (client *Client) GetFileUploadLimit(request *GetFileUploadLimitRequest) (_result *GetFileUploadLimitResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetFileUploadLimitResponse{}
-	_body, _err := client.GetFileUploadLimitWithOptions(runtime)
+	_body, _err := client.GetFileUploadLimitWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -42188,7 +43595,7 @@ func (client *Client) GetFunctionTrialStatus(request *GetFunctionTrialStatusRequ
 
 // Summary:
 //
-// Obtains the URL that is used to upload a file to a honeypot.
+// Retrieves the file upload policy information, such as the upload address, for uploading files to a honeypot.
 //
 // @param request - GetHoneyPotUploadPolicyInfoRequest
 //
@@ -42232,7 +43639,7 @@ func (client *Client) GetHoneyPotUploadPolicyInfoWithOptions(request *GetHoneyPo
 
 // Summary:
 //
-// Obtains the URL that is used to upload a file to a honeypot.
+// Retrieves the file upload policy information, such as the upload address, for uploading files to a honeypot.
 //
 // @param request - GetHoneyPotUploadPolicyInfoRequest
 //
@@ -42250,7 +43657,7 @@ func (client *Client) GetHoneyPotUploadPolicyInfo(request *GetHoneyPotUploadPoli
 
 // Summary:
 //
-// Retrieves the statistics on attack events from honeypot attack sources.
+// Retrieves the statistics information of attack events from honeypot attack sources.
 //
 // @param request - GetHoneypotAttackStatisticsRequest
 //
@@ -42322,7 +43729,7 @@ func (client *Client) GetHoneypotAttackStatisticsWithOptions(request *GetHoneypo
 
 // Summary:
 //
-// Retrieves the statistics on attack events from honeypot attack sources.
+// Retrieves the statistics information of attack events from honeypot attack sources.
 //
 // @param request - GetHoneypotAttackStatisticsRequest
 //
@@ -42340,7 +43747,7 @@ func (client *Client) GetHoneypotAttackStatistics(request *GetHoneypotAttackStat
 
 // Summary:
 //
-// Obtain attack trend statistics for a single attack source.
+// Retrieves the attack trend statistics information for a single attack source.
 //
 // @param request - GetHoneypotEventTrendRequest
 //
@@ -42400,7 +43807,7 @@ func (client *Client) GetHoneypotEventTrendWithOptions(request *GetHoneypotEvent
 
 // Summary:
 //
-// Obtain attack trend statistics for a single attack source.
+// Retrieves the attack trend statistics information for a single attack source.
 //
 // @param request - GetHoneypotEventTrendRequest
 //
@@ -42418,7 +43825,7 @@ func (client *Client) GetHoneypotEventTrend(request *GetHoneypotEventTrendReques
 
 // Summary:
 //
-// Retrieves the details of a specified management node.
+// Queries the details of a honeypot management node.
 //
 // @param request - GetHoneypotNodeRequest
 //
@@ -42466,7 +43873,7 @@ func (client *Client) GetHoneypotNodeWithOptions(request *GetHoneypotNodeRequest
 
 // Summary:
 //
-// Retrieves the details of a specified management node.
+// Queries the details of a honeypot management node.
 //
 // @param request - GetHoneypotNodeRequest
 //
@@ -42484,7 +43891,7 @@ func (client *Client) GetHoneypotNode(request *GetHoneypotNodeRequest) (_result 
 
 // Summary:
 //
-// Queries the monitoring data of cloud honeypot management nodes.
+// Queries the monitoring data of a cloud honeypot management node.
 //
 // @param request - GetHoneypotNodeMetricListRequest
 //
@@ -42556,7 +43963,7 @@ func (client *Client) GetHoneypotNodeMetricListWithOptions(request *GetHoneypotN
 
 // Summary:
 //
-// Queries the monitoring data of cloud honeypot management nodes.
+// Queries the monitoring data of a cloud honeypot management node.
 //
 // @param request - GetHoneypotNodeMetricListRequest
 //
@@ -42574,7 +43981,7 @@ func (client *Client) GetHoneypotNodeMetricList(request *GetHoneypotNodeMetricLi
 
 // Summary:
 //
-// Queries the configurations of a specified honeypot template.
+// Retrieves the configuration of a specified honeypot template.
 //
 // @param request - GetHoneypotPresetRequest
 //
@@ -42622,7 +44029,7 @@ func (client *Client) GetHoneypotPresetWithOptions(request *GetHoneypotPresetReq
 
 // Summary:
 //
-// Queries the configurations of a specified honeypot template.
+// Retrieves the configuration of a specified honeypot template.
 //
 // @param request - GetHoneypotPresetRequest
 //
@@ -42644,7 +44051,7 @@ func (client *Client) GetHoneypotPreset(request *GetHoneypotPresetRequest) (_res
 //
 // Description:
 //
-// Retrieves the details of a specified honeypot probe. Before calling this operation, call ListHoneypotProbe to query the probe status. Call this operation only for ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.
+// Retrieves the details of a specified honeypot probe. Call ListHoneypotProbe to query the probe status before calling this operation. Call this operation only on ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.
 //
 // @param request - GetHoneypotProbeRequest
 //
@@ -42696,7 +44103,7 @@ func (client *Client) GetHoneypotProbeWithOptions(request *GetHoneypotProbeReque
 //
 // Description:
 //
-// Retrieves the details of a specified honeypot probe. Before calling this operation, call ListHoneypotProbe to query the probe status. Call this operation only for ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.
+// Retrieves the details of a specified honeypot probe. Call ListHoneypotProbe to query the probe status before calling this operation. Call this operation only on ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.
 //
 // @param request - GetHoneypotProbeRequest
 //
@@ -42904,7 +44311,15 @@ func (client *Client) GetImageScanNumInPeriod(request *GetImageScanNumInPeriodRe
 
 // Summary:
 //
-// Queries the Security Center agent installation code for a specified asset by UUID.
+// Queries the Security Center client installation code for a specified asset by UUID.
+//
+// Description:
+//
+// Prerequisites: The Uuid must belong to an existing third-party cloud asset under the current account. You can query the asset by invoking the DescribeCloudCenterInstances operation, where the Vendor is not ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC or OUT assets. If you pass the UUID of such an asset, an IllegalParameter error is returned. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke AddInstallCode in advance. If the asset does not have a valid installation code, the system performs automatic creation and returns one.
+//
+// > Invoke the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+//
+// Note: This operation supports only third-party cloud assets, such as assets from Tencent Cloud, Huawei Cloud, AWS, Azure, and Volcano Engine, where the Vendor is not ALIYUN, OUT, or IDC. If you pass the UUID of an Alibaba Cloud ECS instance, an on-premises IDC asset, or an OUT asset, an IllegalParameter error (HTTP 400, error code -101) is returned. You do not need to invoke AddInstallCode to create an installation code in advance. If the asset does not have a valid installation code, the system automatically creates one.
 //
 // @param request - GetInstallCodeForUuidRequest
 //
@@ -42948,7 +44363,15 @@ func (client *Client) GetInstallCodeForUuidWithOptions(request *GetInstallCodeFo
 
 // Summary:
 //
-// Queries the Security Center agent installation code for a specified asset by UUID.
+// Queries the Security Center client installation code for a specified asset by UUID.
+//
+// Description:
+//
+// Prerequisites: The Uuid must belong to an existing third-party cloud asset under the current account. You can query the asset by invoking the DescribeCloudCenterInstances operation, where the Vendor is not ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC or OUT assets. If you pass the UUID of such an asset, an IllegalParameter error is returned. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke AddInstallCode in advance. If the asset does not have a valid installation code, the system performs automatic creation and returns one.
+//
+// > Invoke the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+//
+// Note: This operation supports only third-party cloud assets, such as assets from Tencent Cloud, Huawei Cloud, AWS, Azure, and Volcano Engine, where the Vendor is not ALIYUN, OUT, or IDC. If you pass the UUID of an Alibaba Cloud ECS instance, an on-premises IDC asset, or an OUT asset, an IllegalParameter error (HTTP 400, error code -101) is returned. You do not need to invoke AddInstallCode to create an installation code in advance. If the asset does not have a valid installation code, the system automatically creates one.
 //
 // @param request - GetInstallCodeForUuidRequest
 //
@@ -43038,11 +44461,26 @@ func (client *Client) GetInstanceAlarmStatistics(request *GetInstanceAlarmStatis
 //
 // Retrieves the valid value ranges for instance authorizations.
 //
+// @param request - GetInstanceAuthRangeRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetInstanceAuthRangeResponse
-func (client *Client) GetInstanceAuthRangeWithOptions(runtime *dara.RuntimeOptions) (_result *GetInstanceAuthRangeResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetInstanceAuthRangeWithOptions(request *GetInstanceAuthRangeRequest, runtime *dara.RuntimeOptions) (_result *GetInstanceAuthRangeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetInstanceAuthRange"),
 		Version:     dara.String("2018-12-03"),
@@ -43067,11 +44505,13 @@ func (client *Client) GetInstanceAuthRangeWithOptions(runtime *dara.RuntimeOptio
 //
 // Retrieves the valid value ranges for instance authorizations.
 //
+// @param request - GetInstanceAuthRangeRequest
+//
 // @return GetInstanceAuthRangeResponse
-func (client *Client) GetInstanceAuthRange() (_result *GetInstanceAuthRangeResponse, _err error) {
+func (client *Client) GetInstanceAuthRange(request *GetInstanceAuthRangeRequest) (_result *GetInstanceAuthRangeResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetInstanceAuthRangeResponse{}
-	_body, _err := client.GetInstanceAuthRangeWithOptions(runtime)
+	_body, _err := client.GetInstanceAuthRangeWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -43801,7 +45241,7 @@ func (client *Client) GetObjectScanEvent(request *GetObjectScanEventRequest) (_r
 
 // Summary:
 //
-// Queries the execution results of a one-time scan task, such as an asset fingerprint collection task, a vulnerability scan, or an image security scan.
+// Queries the results after you execute one-time scan nodes, including Asset Fingerprints collection, vulnerability scanning, and image security scanning nodes.
 //
 // @param request - GetOnceTaskResultInfoRequest
 //
@@ -43816,6 +45256,10 @@ func (client *Client) GetOnceTaskResultInfoWithOptions(request *GetOnceTaskResul
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TaskId) {
 		query["TaskId"] = request.TaskId
 	}
@@ -43853,7 +45297,7 @@ func (client *Client) GetOnceTaskResultInfoWithOptions(request *GetOnceTaskResul
 
 // Summary:
 //
-// Queries the execution results of a one-time scan task, such as an asset fingerprint collection task, a vulnerability scan, or an image security scan.
+// Queries the results after you execute one-time scan nodes, including Asset Fingerprints collection, vulnerability scanning, and image security scanning nodes.
 //
 // @param request - GetOnceTaskResultInfoRequest
 //
@@ -43873,11 +45317,26 @@ func (client *Client) GetOnceTaskResultInfo(request *GetOnceTaskResultInfoReques
 //
 // Queries the baselines that are supported by at-risk image blocking.
 //
+// @param request - GetOpaClusterBaseLineListRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetOpaClusterBaseLineListResponse
-func (client *Client) GetOpaClusterBaseLineListWithOptions(runtime *dara.RuntimeOptions) (_result *GetOpaClusterBaseLineListResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetOpaClusterBaseLineListWithOptions(request *GetOpaClusterBaseLineListRequest, runtime *dara.RuntimeOptions) (_result *GetOpaClusterBaseLineListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetOpaClusterBaseLineList"),
 		Version:     dara.String("2018-12-03"),
@@ -43902,11 +45361,13 @@ func (client *Client) GetOpaClusterBaseLineListWithOptions(runtime *dara.Runtime
 //
 // Queries the baselines that are supported by at-risk image blocking.
 //
+// @param request - GetOpaClusterBaseLineListRequest
+//
 // @return GetOpaClusterBaseLineListResponse
-func (client *Client) GetOpaClusterBaseLineList() (_result *GetOpaClusterBaseLineListResponse, _err error) {
+func (client *Client) GetOpaClusterBaseLineList(request *GetOpaClusterBaseLineListRequest) (_result *GetOpaClusterBaseLineListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetOpaClusterBaseLineListResponse{}
-	_body, _err := client.GetOpaClusterBaseLineListWithOptions(runtime)
+	_body, _err := client.GetOpaClusterBaseLineListWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -44264,11 +45725,26 @@ func (client *Client) GetOpaStrategyDetailNew(request *GetOpaStrategyDetailNewRe
 //
 // Queries the usage statistics information of risky image blocking policy templates for container proactive defense.
 //
+// @param request - GetOpaStrategyTemplateSummaryRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetOpaStrategyTemplateSummaryResponse
-func (client *Client) GetOpaStrategyTemplateSummaryWithOptions(runtime *dara.RuntimeOptions) (_result *GetOpaStrategyTemplateSummaryResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetOpaStrategyTemplateSummaryWithOptions(request *GetOpaStrategyTemplateSummaryRequest, runtime *dara.RuntimeOptions) (_result *GetOpaStrategyTemplateSummaryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetOpaStrategyTemplateSummary"),
 		Version:     dara.String("2018-12-03"),
@@ -44293,11 +45769,13 @@ func (client *Client) GetOpaStrategyTemplateSummaryWithOptions(runtime *dara.Run
 //
 // Queries the usage statistics information of risky image blocking policy templates for container proactive defense.
 //
+// @param request - GetOpaStrategyTemplateSummaryRequest
+//
 // @return GetOpaStrategyTemplateSummaryResponse
-func (client *Client) GetOpaStrategyTemplateSummary() (_result *GetOpaStrategyTemplateSummaryResponse, _err error) {
+func (client *Client) GetOpaStrategyTemplateSummary(request *GetOpaStrategyTemplateSummaryRequest) (_result *GetOpaStrategyTemplateSummaryResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetOpaStrategyTemplateSummaryResponse{}
-	_body, _err := client.GetOpaStrategyTemplateSummaryWithOptions(runtime)
+	_body, _err := client.GetOpaStrategyTemplateSummaryWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -44373,7 +45851,7 @@ func (client *Client) GetOssBucketScanStatistic(request *GetOssBucketScanStatist
 
 // Summary:
 //
-// Retrieves the scan policy configuration.
+// Retrieves the configuration of a scan policy.
 //
 // @param request - GetOssScanConfigRequest
 //
@@ -44421,7 +45899,7 @@ func (client *Client) GetOssScanConfigWithOptions(request *GetOssScanConfigReque
 
 // Summary:
 //
-// Retrieves the scan policy configuration.
+// Retrieves the configuration of a scan policy.
 //
 // @param request - GetOssScanConfigRequest
 //
@@ -44507,11 +45985,26 @@ func (client *Client) GetPropertyScheduleConfig(request *GetPropertyScheduleConf
 //
 // Retrieves the client upgrade time configuration.
 //
+// @param request - GetPublishCronRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetPublishCronResponse
-func (client *Client) GetPublishCronWithOptions(runtime *dara.RuntimeOptions) (_result *GetPublishCronResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetPublishCronWithOptions(request *GetPublishCronRequest, runtime *dara.RuntimeOptions) (_result *GetPublishCronResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetPublishCron"),
 		Version:     dara.String("2018-12-03"),
@@ -44536,11 +46029,13 @@ func (client *Client) GetPublishCronWithOptions(runtime *dara.RuntimeOptions) (_
 //
 // Retrieves the client upgrade time configuration.
 //
+// @param request - GetPublishCronRequest
+//
 // @return GetPublishCronResponse
-func (client *Client) GetPublishCron() (_result *GetPublishCronResponse, _err error) {
+func (client *Client) GetPublishCron(request *GetPublishCronRequest) (_result *GetPublishCronResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetPublishCronResponse{}
-	_body, _err := client.GetPublishCronWithOptions(runtime)
+	_body, _err := client.GetPublishCronWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -44550,17 +46045,32 @@ func (client *Client) GetPublishCron() (_result *GetPublishCronResponse, _err er
 
 // Summary:
 //
-// Queries the directory structure of the resource organization under a resource directory by using the multi-account management feature.
+// Queries the directory structure of resource organizations in a resource directory for multi-account security management.
 //
 // Description:
 //
-// Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
+// You must call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
+//
+// @param request - GetRdTreeRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetRdTreeResponse
-func (client *Client) GetRdTreeWithOptions(runtime *dara.RuntimeOptions) (_result *GetRdTreeResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetRdTreeWithOptions(request *GetRdTreeRequest, runtime *dara.RuntimeOptions) (_result *GetRdTreeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetRdTree"),
 		Version:     dara.String("2018-12-03"),
@@ -44583,17 +46093,19 @@ func (client *Client) GetRdTreeWithOptions(runtime *dara.RuntimeOptions) (_resul
 
 // Summary:
 //
-// Queries the directory structure of the resource organization under a resource directory by using the multi-account management feature.
+// Queries the directory structure of resource organizations in a resource directory for multi-account security management.
 //
 // Description:
 //
-// Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
+// You must call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
+//
+// @param request - GetRdTreeRequest
 //
 // @return GetRdTreeResponse
-func (client *Client) GetRdTree() (_result *GetRdTreeResponse, _err error) {
+func (client *Client) GetRdTree(request *GetRdTreeRequest) (_result *GetRdTreeResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRdTreeResponse{}
-	_body, _err := client.GetRdTreeWithOptions(runtime)
+	_body, _err := client.GetRdTreeWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -44603,13 +46115,28 @@ func (client *Client) GetRdTree() (_result *GetRdTreeResponse, _err error) {
 
 // Summary:
 //
-// Queries the time range for image security scanning.
+// Queries the time range for image security scans.
+//
+// @param request - GetRegistryScanDayNumRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetRegistryScanDayNumResponse
-func (client *Client) GetRegistryScanDayNumWithOptions(runtime *dara.RuntimeOptions) (_result *GetRegistryScanDayNumResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetRegistryScanDayNumWithOptions(request *GetRegistryScanDayNumRequest, runtime *dara.RuntimeOptions) (_result *GetRegistryScanDayNumResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetRegistryScanDayNum"),
 		Version:     dara.String("2018-12-03"),
@@ -44632,13 +46159,15 @@ func (client *Client) GetRegistryScanDayNumWithOptions(runtime *dara.RuntimeOpti
 
 // Summary:
 //
-// Queries the time range for image security scanning.
+// Queries the time range for image security scans.
+//
+// @param request - GetRegistryScanDayNumRequest
 //
 // @return GetRegistryScanDayNumResponse
-func (client *Client) GetRegistryScanDayNum() (_result *GetRegistryScanDayNumResponse, _err error) {
+func (client *Client) GetRegistryScanDayNum(request *GetRegistryScanDayNumRequest) (_result *GetRegistryScanDayNumResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRegistryScanDayNumResponse{}
-	_body, _err := client.GetRegistryScanDayNumWithOptions(runtime)
+	_body, _err := client.GetRegistryScanDayNumWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -44648,13 +46177,28 @@ func (client *Client) GetRegistryScanDayNum() (_result *GetRegistryScanDayNumRes
 
 // Summary:
 //
-// Queries the number of system defense rules and user-defined rules.
+// Counts the number of system defense rules and user-defined rules.
+//
+// @param request - GetRulesCountRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetRulesCountResponse
-func (client *Client) GetRulesCountWithOptions(runtime *dara.RuntimeOptions) (_result *GetRulesCountResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetRulesCountWithOptions(request *GetRulesCountRequest, runtime *dara.RuntimeOptions) (_result *GetRulesCountResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetRulesCount"),
 		Version:     dara.String("2018-12-03"),
@@ -44677,13 +46221,15 @@ func (client *Client) GetRulesCountWithOptions(runtime *dara.RuntimeOptions) (_r
 
 // Summary:
 //
-// Queries the number of system defense rules and user-defined rules.
+// Counts the number of system defense rules and user-defined rules.
+//
+// @param request - GetRulesCountRequest
 //
 // @return GetRulesCountResponse
-func (client *Client) GetRulesCount() (_result *GetRulesCountResponse, _err error) {
+func (client *Client) GetRulesCount(request *GetRulesCountRequest) (_result *GetRulesCountResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetRulesCountResponse{}
-	_body, _err := client.GetRulesCountWithOptions(runtime)
+	_body, _err := client.GetRulesCountWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -44949,7 +46495,7 @@ func (client *Client) GetSecurityScoreRule(request *GetSecurityScoreRuleRequest)
 
 // Summary:
 //
-// Queries custom check items for sensitive file tampering.
+// Queries custom check items for sensitive files.
 //
 // @param request - GetSensitiveDefineRuleConfigRequest
 //
@@ -44997,7 +46543,7 @@ func (client *Client) GetSensitiveDefineRuleConfigWithOptions(request *GetSensit
 
 // Summary:
 //
-// Queries custom check items for sensitive file tampering.
+// Queries custom check items for sensitive files.
 //
 // @param request - GetSensitiveDefineRuleConfigRequest
 //
@@ -45178,6 +46724,10 @@ func (client *Client) GetServiceTrailWithOptions(request *GetServiceTrailRequest
 		query["RegionId"] = request.RegionId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -45283,7 +46833,7 @@ func (client *Client) GetStrategyTemplateDetail(request *GetStrategyTemplateDeta
 
 // Summary:
 //
-// Retrieves the list of modules supported for authorization.
+// Retrieves the list of authorized modules.
 //
 // @param request - GetSupportedModulesRequest
 //
@@ -45327,7 +46877,7 @@ func (client *Client) GetSupportedModulesWithOptions(request *GetSupportedModule
 
 // Summary:
 //
-// Retrieves the list of modules supported for authorization.
+// Retrieves the list of authorized modules.
 //
 // @param request - GetSupportedModulesRequest
 //
@@ -45481,13 +47031,24 @@ func (client *Client) GetSwitchRegionDetail(request *GetSwitchRegionDetailReques
 
 // Summary:
 //
-// Queries whether a free one-click scan can be submitted. The scan scope includes free vulnerability scanning categories and free CSPM check items.
+// Queries whether you can submit a free one-click check. The check scope includes free vulnerability check categories and free Cloud Security Posture Management (CSPM) check items.
+//
+// @param request - GetTenantCheckAvailableRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetTenantCheckAvailableResponse
-func (client *Client) GetTenantCheckAvailableWithOptions(runtime *dara.RuntimeOptions) (_result *GetTenantCheckAvailableResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetTenantCheckAvailableWithOptions(request *GetTenantCheckAvailableRequest, runtime *dara.RuntimeOptions) (_result *GetTenantCheckAvailableResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := openapiutil.Query(dara.ToMap(request))
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetTenantCheckAvailable"),
 		Version:     dara.String("2018-12-03"),
@@ -45510,13 +47071,15 @@ func (client *Client) GetTenantCheckAvailableWithOptions(runtime *dara.RuntimeOp
 
 // Summary:
 //
-// Queries whether a free one-click scan can be submitted. The scan scope includes free vulnerability scanning categories and free CSPM check items.
+// Queries whether you can submit a free one-click check. The check scope includes free vulnerability check categories and free Cloud Security Posture Management (CSPM) check items.
+//
+// @param request - GetTenantCheckAvailableRequest
 //
 // @return GetTenantCheckAvailableResponse
-func (client *Client) GetTenantCheckAvailable() (_result *GetTenantCheckAvailableResponse, _err error) {
+func (client *Client) GetTenantCheckAvailable(request *GetTenantCheckAvailableRequest) (_result *GetTenantCheckAvailableResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetTenantCheckAvailableResponse{}
-	_body, _err := client.GetTenantCheckAvailableWithOptions(runtime)
+	_body, _err := client.GetTenantCheckAvailableWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -45526,7 +47089,7 @@ func (client *Client) GetTenantCheckAvailable() (_result *GetTenantCheckAvailabl
 
 // Summary:
 //
-// Retrieves behavior analytics statistics information.
+// Retrieves intelligent behavior analytics statistics information.
 //
 // @param request - GetUnknownThreatDetectStatisticRequest
 //
@@ -45563,7 +47126,7 @@ func (client *Client) GetUnknownThreatDetectStatisticWithOptions(request *GetUnk
 
 // Summary:
 //
-// Retrieves behavior analytics statistics information.
+// Retrieves intelligent behavior analytics statistics information.
 //
 // @param request - GetUnknownThreatDetectStatisticRequest
 //
@@ -45581,13 +47144,28 @@ func (client *Client) GetUnknownThreatDetectStatistic(request *GetUnknownThreatD
 
 // Summary:
 //
-// Queries the log analysis language settings.
+// Queries the language settings for log analysis.
+//
+// @param request - GetUserLangRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetUserLangResponse
-func (client *Client) GetUserLangWithOptions(runtime *dara.RuntimeOptions) (_result *GetUserLangResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetUserLangWithOptions(request *GetUserLangRequest, runtime *dara.RuntimeOptions) (_result *GetUserLangResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetUserLang"),
 		Version:     dara.String("2018-12-03"),
@@ -45610,13 +47188,15 @@ func (client *Client) GetUserLangWithOptions(runtime *dara.RuntimeOptions) (_res
 
 // Summary:
 //
-// Queries the log analysis language settings.
+// Queries the language settings for log analysis.
+//
+// @param request - GetUserLangRequest
 //
 // @return GetUserLangResponse
-func (client *Client) GetUserLang() (_result *GetUserLangResponse, _err error) {
+func (client *Client) GetUserLang(request *GetUserLangRequest) (_result *GetUserLangResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetUserLangResponse{}
-	_body, _err := client.GetUserLangWithOptions(runtime)
+	_body, _err := client.GetUserLangWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -45758,13 +47338,28 @@ func (client *Client) GetVirusScanConfig(request *GetVirusScanConfigRequest) (_r
 
 // Summary:
 //
-// Retrieves the scan information of the latest virus scan.
+// Retrieves the information about the latest virus scan.
+//
+// @param request - GetVirusScanLatestTaskStatisticRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetVirusScanLatestTaskStatisticResponse
-func (client *Client) GetVirusScanLatestTaskStatisticWithOptions(runtime *dara.RuntimeOptions) (_result *GetVirusScanLatestTaskStatisticResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) GetVirusScanLatestTaskStatisticWithOptions(request *GetVirusScanLatestTaskStatisticRequest, runtime *dara.RuntimeOptions) (_result *GetVirusScanLatestTaskStatisticResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetVirusScanLatestTaskStatistic"),
 		Version:     dara.String("2018-12-03"),
@@ -45787,13 +47382,15 @@ func (client *Client) GetVirusScanLatestTaskStatisticWithOptions(runtime *dara.R
 
 // Summary:
 //
-// Retrieves the scan information of the latest virus scan.
+// Retrieves the information about the latest virus scan.
+//
+// @param request - GetVirusScanLatestTaskStatisticRequest
 //
 // @return GetVirusScanLatestTaskStatisticResponse
-func (client *Client) GetVirusScanLatestTaskStatistic() (_result *GetVirusScanLatestTaskStatisticResponse, _err error) {
+func (client *Client) GetVirusScanLatestTaskStatistic(request *GetVirusScanLatestTaskStatisticRequest) (_result *GetVirusScanLatestTaskStatisticResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetVirusScanLatestTaskStatisticResponse{}
-	_body, _err := client.GetVirusScanLatestTaskStatisticWithOptions(runtime)
+	_body, _err := client.GetVirusScanLatestTaskStatisticWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -45877,7 +47474,7 @@ func (client *Client) GetVulStatistics(request *GetVulStatisticsRequest) (_resul
 
 // Summary:
 //
-// Retrieves information about a vulnerability whitelist.
+// Queries the details of a vulnerability whitelist.
 //
 // @param request - GetVulWhitelistRequest
 //
@@ -45921,7 +47518,7 @@ func (client *Client) GetVulWhitelistWithOptions(request *GetVulWhitelistRequest
 
 // Summary:
 //
-// Retrieves information about a vulnerability whitelist.
+// Queries the details of a vulnerability whitelist.
 //
 // @param request - GetVulWhitelistRequest
 //
@@ -46898,11 +48495,13 @@ func (client *Client) InstallBackupClient(request *InstallBackupClientRequest) (
 
 // Summary:
 //
-// Installs the CloudMonitor agent on specified servers.
+// Installs the CloudMonitor agent on a specified server.
 //
 // Description:
 //
-// > Before installation, ensure that the Security Center agent on your server is online and that your server has Normal access to Alibaba Cloud services.
+// > Before installation, ensure that the Security Center agent on your server is online and that the server network can access Alibaba Cloud services.
+//
+// Before calling this operation, ensure that the Security Center agent is installed on the target server by calling OperateAgentClientInstall and is online as confirmed by DescribeAgentInstallStatus. If the agent is offline, this operation returns AgentNotOnline.
 //
 // @param request - InstallCloudMonitorRequest
 //
@@ -46962,11 +48561,13 @@ func (client *Client) InstallCloudMonitorWithOptions(request *InstallCloudMonito
 
 // Summary:
 //
-// Installs the CloudMonitor agent on specified servers.
+// Installs the CloudMonitor agent on a specified server.
 //
 // Description:
 //
-// > Before installation, ensure that the Security Center agent on your server is online and that your server has Normal access to Alibaba Cloud services.
+// > Before installation, ensure that the Security Center agent on your server is online and that the server network can access Alibaba Cloud services.
+//
+// Before calling this operation, ensure that the Security Center agent is installed on the target server by calling OperateAgentClientInstall and is online as confirmed by DescribeAgentInstallStatus. If the agent is offline, this operation returns AgentNotOnline.
 //
 // @param request - InstallCloudMonitorRequest
 //
@@ -46985,6 +48586,10 @@ func (client *Client) InstallCloudMonitor(request *InstallCloudMonitorRequest) (
 // Summary:
 //
 // Installs the Security Center agent on a proxy server in a hybrid cloud.
+//
+// Description:
+//
+// 调用前需完成以下准备：(1) 通过 CreateHybridProxyCluster 创建混合云代理集群，或通过 DescribeHybridProxyClusterList 查询已有集群，得到 ClusterName；(2) 确认目标机器已安装云安全中心客户端，并通过 DescribeCloudCenterInstances 获取机器 UUID 列表；(3) 通过 DescribeInstallCode 获取客户端安装码。
 //
 // @param request - InstallHybridProxyRequest
 //
@@ -47037,6 +48642,10 @@ func (client *Client) InstallHybridProxyWithOptions(request *InstallHybridProxyR
 // Summary:
 //
 // Installs the Security Center agent on a proxy server in a hybrid cloud.
+//
+// Description:
+//
+// 调用前需完成以下准备：(1) 通过 CreateHybridProxyCluster 创建混合云代理集群，或通过 DescribeHybridProxyClusterList 查询已有集群，得到 ClusterName；(2) 确认目标机器已安装云安全中心客户端，并通过 DescribeCloudCenterInstances 获取机器 UUID 列表；(3) 通过 DescribeInstallCode 获取客户端安装码。
 //
 // @param request - InstallHybridProxyRequest
 //
@@ -47256,17 +48865,32 @@ func (client *Client) JoinWebLockProcessWhiteList(request *JoinWebLockProcessWhi
 
 // Summary:
 //
-// Obtient la liste des comptes gérés pour la gouvernance multi-comptes.
+// Queries the list of multi-account management accounts.
 //
 // Description:
 //
-// Appelez cette opération à l\\"aide du compte de gestion du répertoire de ressources ou du compte administrateur délégué de Security Center.
+// You must use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.
+//
+// @param request - ListAccountsInResourceDirectoryRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListAccountsInResourceDirectoryResponse
-func (client *Client) ListAccountsInResourceDirectoryWithOptions(runtime *dara.RuntimeOptions) (_result *ListAccountsInResourceDirectoryResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) ListAccountsInResourceDirectoryWithOptions(request *ListAccountsInResourceDirectoryRequest, runtime *dara.RuntimeOptions) (_result *ListAccountsInResourceDirectoryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("ListAccountsInResourceDirectory"),
 		Version:     dara.String("2018-12-03"),
@@ -47289,17 +48913,19 @@ func (client *Client) ListAccountsInResourceDirectoryWithOptions(runtime *dara.R
 
 // Summary:
 //
-// Obtient la liste des comptes gérés pour la gouvernance multi-comptes.
+// Queries the list of multi-account management accounts.
 //
 // Description:
 //
-// Appelez cette opération à l\\"aide du compte de gestion du répertoire de ressources ou du compte administrateur délégué de Security Center.
+// You must use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.
+//
+// @param request - ListAccountsInResourceDirectoryRequest
 //
 // @return ListAccountsInResourceDirectoryResponse
-func (client *Client) ListAccountsInResourceDirectory() (_result *ListAccountsInResourceDirectoryResponse, _err error) {
+func (client *Client) ListAccountsInResourceDirectory(request *ListAccountsInResourceDirectoryRequest) (_result *ListAccountsInResourceDirectoryResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListAccountsInResourceDirectoryResponse{}
-	_body, _err := client.ListAccountsInResourceDirectoryWithOptions(runtime)
+	_body, _err := client.ListAccountsInResourceDirectoryWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -47309,7 +48935,7 @@ func (client *Client) ListAccountsInResourceDirectory() (_result *ListAccountsIn
 
 // Summary:
 //
-// Query user configurations.
+// Queries user configurations.
 //
 // @param request - ListAegisContainerPluginRuleRequest
 //
@@ -47369,7 +48995,7 @@ func (client *Client) ListAegisContainerPluginRuleWithOptions(request *ListAegis
 
 // Summary:
 //
-// Query user configurations.
+// Queries user configurations.
 //
 // @param request - ListAegisContainerPluginRuleRequest
 //
@@ -47455,11 +49081,11 @@ func (client *Client) ListAegisForLingjunStatus(request *ListAegisForLingjunStat
 
 // Summary:
 //
-// Queries agentless scan assets.
+// Queries agentless detection assets.
 //
 // Description:
 //
-// Queries the list of assets for agentless scanning.
+// Queries the list of assets for agentless detection.
 //
 // @param request - ListAgentlessAssetRequest
 //
@@ -47535,11 +49161,11 @@ func (client *Client) ListAgentlessAssetWithOptions(request *ListAgentlessAssetR
 
 // Summary:
 //
-// Queries agentless scan assets.
+// Queries agentless detection assets.
 //
 // Description:
 //
-// Queries the list of assets for agentless scanning.
+// Queries the list of assets for agentless detection.
 //
 // @param request - ListAgentlessAssetRequest
 //
@@ -47557,7 +49183,7 @@ func (client *Client) ListAgentlessAsset(request *ListAgentlessAssetRequest) (_r
 
 // Summary:
 //
-// Retrieves the list of malicious files detected by agentless detection.
+// Retrieves the list of malicious files detected by agentless scans.
 //
 // @param request - ListAgentlessMaliciousFilesRequest
 //
@@ -47645,7 +49271,7 @@ func (client *Client) ListAgentlessMaliciousFilesWithOptions(request *ListAgentl
 
 // Summary:
 //
-// Retrieves the list of malicious files detected by agentless detection.
+// Retrieves the list of malicious files detected by agentless scans.
 //
 // @param request - ListAgentlessMaliciousFilesRequest
 //
@@ -47663,13 +49289,28 @@ func (client *Client) ListAgentlessMaliciousFiles(request *ListAgentlessMaliciou
 
 // Summary:
 //
-// Retrieves the regions supported by agentless detection.
+// Retrieves the regions supported for agentless detection.
+//
+// @param request - ListAgentlessRegionRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListAgentlessRegionResponse
-func (client *Client) ListAgentlessRegionWithOptions(runtime *dara.RuntimeOptions) (_result *ListAgentlessRegionResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) ListAgentlessRegionWithOptions(request *ListAgentlessRegionRequest, runtime *dara.RuntimeOptions) (_result *ListAgentlessRegionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("ListAgentlessRegion"),
 		Version:     dara.String("2018-12-03"),
@@ -47692,13 +49333,15 @@ func (client *Client) ListAgentlessRegionWithOptions(runtime *dara.RuntimeOption
 
 // Summary:
 //
-// Retrieves the regions supported by agentless detection.
+// Retrieves the regions supported for agentless detection.
+//
+// @param request - ListAgentlessRegionRequest
 //
 // @return ListAgentlessRegionResponse
-func (client *Client) ListAgentlessRegion() (_result *ListAgentlessRegionResponse, _err error) {
+func (client *Client) ListAgentlessRegion(request *ListAgentlessRegionRequest) (_result *ListAgentlessRegionResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListAgentlessRegionResponse{}
-	_body, _err := client.ListAgentlessRegionWithOptions(runtime)
+	_body, _err := client.ListAgentlessRegionWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -48018,11 +49661,26 @@ func (client *Client) ListAgentlessTask(request *ListAgentlessTaskRequest) (_res
 //
 // Queries the configurations for cleaning offline hosts whose provider cannot be identified.
 //
+// @param request - ListAssetCleanConfigRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListAssetCleanConfigResponse
-func (client *Client) ListAssetCleanConfigWithOptions(runtime *dara.RuntimeOptions) (_result *ListAssetCleanConfigResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) ListAssetCleanConfigWithOptions(request *ListAssetCleanConfigRequest, runtime *dara.RuntimeOptions) (_result *ListAssetCleanConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("ListAssetCleanConfig"),
 		Version:     dara.String("2018-12-03"),
@@ -48047,11 +49705,13 @@ func (client *Client) ListAssetCleanConfigWithOptions(runtime *dara.RuntimeOptio
 //
 // Queries the configurations for cleaning offline hosts whose provider cannot be identified.
 //
+// @param request - ListAssetCleanConfigRequest
+//
 // @return ListAssetCleanConfigResponse
-func (client *Client) ListAssetCleanConfig() (_result *ListAssetCleanConfigResponse, _err error) {
+func (client *Client) ListAssetCleanConfig(request *ListAssetCleanConfigRequest) (_result *ListAssetCleanConfigResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListAssetCleanConfigResponse{}
-	_body, _err := client.ListAssetCleanConfigWithOptions(runtime)
+	_body, _err := client.ListAssetCleanConfigWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -48150,6 +49810,10 @@ func (client *Client) ListAssetRefreshTaskConfigWithOptions(request *ListAssetRe
 		query["RegionId"] = request.RegionId
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TargetId) {
 		query["TargetId"] = request.TargetId
 	}
@@ -48212,6 +49876,10 @@ func (client *Client) ListAssetSelectionSelectedTargetWithOptions(request *ListA
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SelectionKey) {
 		query["SelectionKey"] = request.SelectionKey
 	}
@@ -48286,6 +49954,10 @@ func (client *Client) ListAssetSelectionTargetWithOptions(request *ListAssetSele
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SelectionKey) {
 		query["SelectionKey"] = request.SelectionKey
 	}
@@ -48333,7 +50005,7 @@ func (client *Client) ListAssetSelectionTarget(request *ListAssetSelectionTarget
 
 // Summary:
 //
-// Retrieves the list of attack analysis events.
+// Retrieves a list of attack analysis events.
 //
 // @param request - ListAttackEventInfoRequest
 //
@@ -48409,7 +50081,7 @@ func (client *Client) ListAttackEventInfoWithOptions(request *ListAttackEventInf
 
 // Summary:
 //
-// Retrieves the list of attack analysis events.
+// Retrieves a list of attack analysis events.
 //
 // @param request - ListAttackEventInfoRequest
 //
@@ -48427,7 +50099,7 @@ func (client *Client) ListAttackEventInfo(request *ListAttackEventInfoRequest) (
 
 // Summary:
 //
-// Queries the attack path events.
+// Queries the list of attack path events.
 //
 // @param request - ListAttackPathEventRequest
 //
@@ -48503,7 +50175,7 @@ func (client *Client) ListAttackPathEventWithOptions(request *ListAttackPathEven
 
 // Summary:
 //
-// Queries the attack path events.
+// Queries the list of attack path events.
 //
 // @param request - ListAttackPathEventRequest
 //
@@ -48673,7 +50345,7 @@ func (client *Client) ListAutoTagRules(request *ListAutoTagRulesRequest) (_resul
 
 // Summary:
 //
-// Query Attack Path List.
+// Queries the list of attack paths.
 //
 // @param request - ListAvailableAttackPathRequest
 //
@@ -48717,7 +50389,7 @@ func (client *Client) ListAvailableAttackPathWithOptions(request *ListAvailableA
 
 // Summary:
 //
-// Query Attack Path List.
+// Queries the list of attack paths.
 //
 // @param request - ListAvailableAttackPathRequest
 //
@@ -48975,6 +50647,92 @@ func (client *Client) ListBaselineCheckWhiteRecord(request *ListBaselineCheckWhi
 
 // Summary:
 //
+// Queries the cloud platform configuration check policies.
+//
+// Description:
+//
+// Queries the cloud platform check policies of the current account in pages. Both TotalCount and CheckConfigs include the system default policy row (ConfigId=default, IsDefault=true). TotalCount represents the total number of policy rows under the Alibaba Cloud account, including the system default policy. The maximum number of policies is 20, which includes the system default policy row. Therefore, the threshold for disabling the creation button is 20, and you do not need to subtract one from TotalCount to calculate the available quota. The minimum value of PageNumber is 1. Valid values of PageSize: 1 to 20. If the value exceeds the limit, IllegalParam is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds, and the original database values are passed through for multiple policies. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to deduce the exact time window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform a null check. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip executing some policies for the current run and will not rerun them on the same day. Callers with strong consistency requirements for the time to execute should avoid concentrated periods such as the top of the hour. Type can be used as a filter input parameter. If this parameter is not specified, no filtering by type is performed and all policies under the account are returned. It is also returned as an output parameter of CheckConfigs with the original database column value. Valid values: ai_recommend (intelligent recommendation policy), user (user-configured policy), and default (default policy).
+//
+// @param request - ListCheckConfigsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListCheckConfigsResponse
+func (client *Client) ListCheckConfigsWithOptions(request *ListCheckConfigsRequest, runtime *dara.RuntimeOptions) (_result *ListCheckConfigsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	if !dara.IsNil(request.StrategyName) {
+		query["StrategyName"] = request.StrategyName
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["Type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListCheckConfigs"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListCheckConfigsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the cloud platform configuration check policies.
+//
+// Description:
+//
+// Queries the cloud platform check policies of the current account in pages. Both TotalCount and CheckConfigs include the system default policy row (ConfigId=default, IsDefault=true). TotalCount represents the total number of policy rows under the Alibaba Cloud account, including the system default policy. The maximum number of policies is 20, which includes the system default policy row. Therefore, the threshold for disabling the creation button is 20, and you do not need to subtract one from TotalCount to calculate the available quota. The minimum value of PageNumber is 1. Valid values of PageSize: 1 to 20. If the value exceeds the limit, IllegalParam is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds, and the original database values are passed through for multiple policies. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to deduce the exact time window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform a null check. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip executing some policies for the current run and will not rerun them on the same day. Callers with strong consistency requirements for the time to execute should avoid concentrated periods such as the top of the hour. Type can be used as a filter input parameter. If this parameter is not specified, no filtering by type is performed and all policies under the account are returned. It is also returned as an output parameter of CheckConfigs with the original database column value. Valid values: ai_recommend (intelligent recommendation policy), user (user-configured policy), and default (default policy).
+//
+// @param request - ListCheckConfigsRequest
+//
+// @return ListCheckConfigsResponse
+func (client *Client) ListCheckConfigs(request *ListCheckConfigsRequest) (_result *ListCheckConfigsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListCheckConfigsResponse{}
+	_body, _err := client.ListCheckConfigsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the instances that failed the cloud platform configuration check items.
 //
 // @param request - ListCheckInstanceResultRequest
@@ -49020,6 +50778,10 @@ func (client *Client) ListCheckInstanceResultWithOptions(request *ListCheckInsta
 
 	if !dara.IsNil(request.RegionIdKey) {
 		query["RegionIdKey"] = request.RegionIdKey
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SortTypes) {
@@ -49073,7 +50835,7 @@ func (client *Client) ListCheckInstanceResult(request *ListCheckInstanceResultRe
 
 // Summary:
 //
-// Retrieves the list of check items that support custom configuration.
+// Queries the list of check items that support custom configuration.
 //
 // @param request - ListCheckItemRequest
 //
@@ -49098,6 +50860,10 @@ func (client *Client) ListCheckItemWithOptions(request *ListCheckItemRequest, ru
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TaskSources) {
@@ -49129,7 +50895,7 @@ func (client *Client) ListCheckItemWithOptions(request *ListCheckItemRequest, ru
 
 // Summary:
 //
-// Retrieves the list of check items that support custom configuration.
+// Queries the list of check items that support custom configuration.
 //
 // @param request - ListCheckItemRequest
 //
@@ -49379,7 +51145,7 @@ func (client *Client) ListCheckItemWarningSummary(request *ListCheckItemWarningS
 
 // Summary:
 //
-// # List custom check items for situational awareness
+// Queries the custom check items of Cloud Security Posture Management (CSPM).
 //
 // @param request - ListCheckItemsRequest
 //
@@ -49419,7 +51185,7 @@ func (client *Client) ListCheckItemsWithOptions(request *ListCheckItemsRequest, 
 
 // Summary:
 //
-// # List custom check items for situational awareness
+// Queries the custom check items of Cloud Security Posture Management (CSPM).
 //
 // @param request - ListCheckItemsRequest
 //
@@ -49437,7 +51203,7 @@ func (client *Client) ListCheckItems(request *ListCheckItemsRequest) (_result *L
 
 // Summary:
 //
-// # List User Policies
+// Queries the standards, requirements, or sections in the classification settings of custom check items in Cloud Security Posture Management (CSPM).
 //
 // @param request - ListCheckPoliciesRequest
 //
@@ -49477,7 +51243,7 @@ func (client *Client) ListCheckPoliciesWithOptions(request *ListCheckPoliciesReq
 
 // Summary:
 //
-// # List User Policies
+// Queries the standards, requirements, or sections in the classification settings of custom check items in Cloud Security Posture Management (CSPM).
 //
 // @param request - ListCheckPoliciesRequest
 //
@@ -49495,7 +51261,7 @@ func (client *Client) ListCheckPolicies(request *ListCheckPoliciesRequest) (_res
 
 // Summary:
 //
-// Retrieves the details of the risk items that are detected in the configuration checks on cloud services.
+// Queries the details of cloud platform configuration check risk items for cloud services.
 //
 // @param request - ListCheckResultRequest
 //
@@ -49522,6 +51288,10 @@ func (client *Client) ListCheckResultWithOptions(request *ListCheckResultRequest
 		query["CheckTypes"] = request.CheckTypes
 	}
 
+	if !dara.IsNil(request.ConfigIds) {
+		query["ConfigIds"] = request.ConfigIds
+	}
+
 	if !dara.IsNil(request.CurrentPage) {
 		query["CurrentPage"] = request.CurrentPage
 	}
@@ -49540,6 +51310,14 @@ func (client *Client) ListCheckResultWithOptions(request *ListCheckResultRequest
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.LastCheckTimeEnd) {
+		query["LastCheckTimeEnd"] = request.LastCheckTimeEnd
+	}
+
+	if !dara.IsNil(request.LastCheckTimeStart) {
+		query["LastCheckTimeStart"] = request.LastCheckTimeStart
 	}
 
 	if !dara.IsNil(request.OperationTypes) {
@@ -49615,7 +51393,7 @@ func (client *Client) ListCheckResultWithOptions(request *ListCheckResultRequest
 
 // Summary:
 //
-// Retrieves the details of the risk items that are detected in the configuration checks on cloud services.
+// Queries the details of cloud platform configuration check risk items for cloud services.
 //
 // @param request - ListCheckResultRequest
 //
@@ -49633,7 +51411,7 @@ func (client *Client) ListCheckResult(request *ListCheckResultRequest) (_result 
 
 // Summary:
 //
-// # Display cloud product configuration check rules
+// Queries the check rules for Cloud Security Posture Management.
 //
 // @param request - ListCheckRuleRequest
 //
@@ -49673,7 +51451,7 @@ func (client *Client) ListCheckRuleWithOptions(request *ListCheckRuleRequest, ru
 
 // Summary:
 //
-// # Display cloud product configuration check rules
+// Queries the check rules for Cloud Security Posture Management.
 //
 // @param request - ListCheckRuleRequest
 //
@@ -49691,7 +51469,7 @@ func (client *Client) ListCheckRule(request *ListCheckRuleRequest) (_result *Lis
 
 // Summary:
 //
-// Queries all instances under a Cloud Security Posture Management (CSPM) rule.
+// Queries all instances associated with a Cloud Security Posture Management (CSPM) rule.
 //
 // @param request - ListCheckRuleInstanceRequest
 //
@@ -49731,7 +51509,7 @@ func (client *Client) ListCheckRuleInstanceWithOptions(request *ListCheckRuleIns
 
 // Summary:
 //
-// Queries all instances under a Cloud Security Posture Management (CSPM) rule.
+// Queries all instances associated with a Cloud Security Posture Management (CSPM) rule.
 //
 // @param request - ListCheckRuleInstanceRequest
 //
@@ -49778,6 +51556,10 @@ func (client *Client) ListCheckStandardWithOptions(request *ListCheckStandardReq
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TaskSources) {
@@ -49917,7 +51699,7 @@ func (client *Client) ListCheckTypes(request *ListCheckTypesRequest) (_result *L
 
 // Summary:
 //
-// Queries the alert settings of assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.
+// Queries the alert settings for assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.
 //
 // @param request - ListClientAlertModeRequest
 //
@@ -49957,7 +51739,7 @@ func (client *Client) ListClientAlertModeWithOptions(request *ListClientAlertMod
 
 // Summary:
 //
-// Queries the alert settings of assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.
+// Queries the alert settings for assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.
 //
 // @param request - ListClientAlertModeRequest
 //
@@ -49977,11 +51759,26 @@ func (client *Client) ListClientAlertMode(request *ListClientAlertModeRequest) (
 //
 // Queries the supported types of custom defense rules.
 //
+// @param request - ListClientUserDefineRuleTypesRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListClientUserDefineRuleTypesResponse
-func (client *Client) ListClientUserDefineRuleTypesWithOptions(runtime *dara.RuntimeOptions) (_result *ListClientUserDefineRuleTypesResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) ListClientUserDefineRuleTypesWithOptions(request *ListClientUserDefineRuleTypesRequest, runtime *dara.RuntimeOptions) (_result *ListClientUserDefineRuleTypesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("ListClientUserDefineRuleTypes"),
 		Version:     dara.String("2018-12-03"),
@@ -50006,11 +51803,13 @@ func (client *Client) ListClientUserDefineRuleTypesWithOptions(runtime *dara.Run
 //
 // Queries the supported types of custom defense rules.
 //
+// @param request - ListClientUserDefineRuleTypesRequest
+//
 // @return ListClientUserDefineRuleTypesResponse
-func (client *Client) ListClientUserDefineRuleTypes() (_result *ListClientUserDefineRuleTypesResponse, _err error) {
+func (client *Client) ListClientUserDefineRuleTypes(request *ListClientUserDefineRuleTypesRequest) (_result *ListClientUserDefineRuleTypesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListClientUserDefineRuleTypesResponse{}
-	_body, _err := client.ListClientUserDefineRuleTypesWithOptions(runtime)
+	_body, _err := client.ListClientUserDefineRuleTypesWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -50020,7 +51819,7 @@ func (client *Client) ListClientUserDefineRuleTypes() (_result *ListClientUserDe
 
 // Summary:
 //
-// Queries custom defense rules.
+// Queries the list of user-defined defense rules.
 //
 // @param request - ListClientUserDefineRulesRequest
 //
@@ -50045,6 +51844,10 @@ func (client *Client) ListClientUserDefineRulesWithOptions(request *ListClientUs
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.RuleCategory) {
+		query["RuleCategory"] = request.RuleCategory
 	}
 
 	if !dara.IsNil(request.Type) {
@@ -50076,7 +51879,7 @@ func (client *Client) ListClientUserDefineRulesWithOptions(request *ListClientUs
 
 // Summary:
 //
-// Queries custom defense rules.
+// Queries the list of user-defined defense rules.
 //
 // @param request - ListClientUserDefineRulesRequest
 //
@@ -50094,7 +51897,7 @@ func (client *Client) ListClientUserDefineRules(request *ListClientUserDefineRul
 
 // Summary:
 //
-// Retrieves the list of cloud product assets.
+// Queries the list of cloud service assets.
 //
 // @param request - ListCloudAssetInstancesRequest
 //
@@ -50170,7 +51973,7 @@ func (client *Client) ListCloudAssetInstancesWithOptions(request *ListCloudAsset
 
 // Summary:
 //
-// Retrieves the list of cloud product assets.
+// Queries the list of cloud service assets.
 //
 // @param request - ListCloudAssetInstancesRequest
 //
@@ -50209,6 +52012,10 @@ func (client *Client) ListCloudAssetMatchOperatorsWithOptions(request *ListCloud
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -50258,7 +52065,7 @@ func (client *Client) ListCloudAssetMatchOperators(request *ListCloudAssetMatchO
 
 // Summary:
 //
-// # Get the list of cloud product asset structure
+// Queries the asset schemas of cloud services.
 //
 // @param request - ListCloudAssetSchemasRequest
 //
@@ -50297,6 +52104,10 @@ func (client *Client) ListCloudAssetSchemasWithOptions(request *ListCloudAssetSc
 		query["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -50322,7 +52133,7 @@ func (client *Client) ListCloudAssetSchemasWithOptions(request *ListCloudAssetSc
 
 // Summary:
 //
-// # Get the list of cloud product asset structure
+// Queries the asset schemas of cloud services.
 //
 // @param request - ListCloudAssetSchemasRequest
 //
@@ -50496,7 +52307,7 @@ func (client *Client) ListClusterCheckResult(request *ListClusterCheckResultRequ
 
 // Summary:
 //
-// Queries the status details of the container firewall.
+// Queries the details of the container firewall status.
 //
 // @param request - ListClusterCnnfStatusDetailRequest
 //
@@ -50540,7 +52351,7 @@ func (client *Client) ListClusterCnnfStatusDetailWithOptions(request *ListCluste
 
 // Summary:
 //
-// Queries the status details of the container firewall.
+// Queries the details of the container firewall status.
 //
 // @param request - ListClusterCnnfStatusDetailRequest
 //
@@ -50640,7 +52451,7 @@ func (client *Client) ListClusterInterceptionConfig(request *ListClusterIntercep
 
 // Summary:
 //
-// Queries the status of plug-ins on clusters.
+// Lists the status of cluster plugins.
 //
 // @param request - ListClusterPluginInfoRequest
 //
@@ -50692,7 +52503,7 @@ func (client *Client) ListClusterPluginInfoWithOptions(request *ListClusterPlugi
 
 // Summary:
 //
-// Queries the status of plug-ins on clusters.
+// Lists the status of cluster plugins.
 //
 // @param request - ListClusterPluginInfoRequest
 //
@@ -50832,7 +52643,7 @@ func (client *Client) ListCompressFileDetectResult(request *ListCompressFileDete
 
 // Summary:
 //
-// Queries a list of non-image program defense rules.
+// Queries the defense rules for non-image programs.
 //
 // @param request - ListContainerDefenseRuleRequest
 //
@@ -50896,7 +52707,7 @@ func (client *Client) ListContainerDefenseRuleWithOptions(request *ListContainer
 
 // Summary:
 //
-// Queries a list of non-image program defense rules.
+// Queries the defense rules for non-image programs.
 //
 // @param request - ListContainerDefenseRuleRequest
 //
@@ -50914,13 +52725,28 @@ func (client *Client) ListContainerDefenseRule(request *ListContainerDefenseRule
 
 // Summary:
 //
-// Retrieves all clusters associated with non-image-based program defense rules.
+// Retrieves a list of all clusters included in non-image program defense rules.
+//
+// @param request - ListContainerDefenseRuleClustersRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListContainerDefenseRuleClustersResponse
-func (client *Client) ListContainerDefenseRuleClustersWithOptions(runtime *dara.RuntimeOptions) (_result *ListContainerDefenseRuleClustersResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) ListContainerDefenseRuleClustersWithOptions(request *ListContainerDefenseRuleClustersRequest, runtime *dara.RuntimeOptions) (_result *ListContainerDefenseRuleClustersResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("ListContainerDefenseRuleClusters"),
 		Version:     dara.String("2018-12-03"),
@@ -50943,13 +52769,15 @@ func (client *Client) ListContainerDefenseRuleClustersWithOptions(runtime *dara.
 
 // Summary:
 //
-// Retrieves all clusters associated with non-image-based program defense rules.
+// Retrieves a list of all clusters included in non-image program defense rules.
+//
+// @param request - ListContainerDefenseRuleClustersRequest
 //
 // @return ListContainerDefenseRuleClustersResponse
-func (client *Client) ListContainerDefenseRuleClusters() (_result *ListContainerDefenseRuleClustersResponse, _err error) {
+func (client *Client) ListContainerDefenseRuleClusters(request *ListContainerDefenseRuleClustersRequest) (_result *ListContainerDefenseRuleClustersResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListContainerDefenseRuleClustersResponse{}
-	_body, _err := client.ListContainerDefenseRuleClustersWithOptions(runtime)
+	_body, _err := client.ListContainerDefenseRuleClustersWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -51099,7 +52927,7 @@ func (client *Client) ListDockerhubImage(request *ListDockerhubImageRequest) (_r
 
 // Summary:
 //
-// Retrieves the list of servers associated with tamper-proofing.
+// Queries the list of servers bound to tamper-proofing.
 //
 // @param request - ListFileProtectBindMachineRequest
 //
@@ -51139,7 +52967,7 @@ func (client *Client) ListFileProtectBindMachineWithOptions(request *ListFilePro
 
 // Summary:
 //
-// Retrieves the list of servers associated with tamper-proofing.
+// Queries the list of servers bound to tamper-proofing.
 //
 // @param request - ListFileProtectBindMachineRequest
 //
@@ -51157,7 +52985,7 @@ func (client *Client) ListFileProtectBindMachine(request *ListFileProtectBindMac
 
 // Summary:
 //
-// Retrieves the list of file protection events.
+// Queries the list of file protection events.
 //
 // @param request - ListFileProtectClientEventRequest
 //
@@ -51197,7 +53025,7 @@ func (client *Client) ListFileProtectClientEventWithOptions(request *ListFilePro
 
 // Summary:
 //
-// Retrieves the list of file protection events.
+// Queries the list of file protection events.
 //
 // @param request - ListFileProtectClientEventRequest
 //
@@ -51215,7 +53043,7 @@ func (client *Client) ListFileProtectClientEvent(request *ListFileProtectClientE
 
 // Summary:
 //
-// Retrieves the list of file protection rules.
+// Queries a list of file protection rules.
 //
 // @param request - ListFileProtectClientRuleRequest
 //
@@ -51236,6 +53064,10 @@ func (client *Client) ListFileProtectClientRuleWithOptions(request *ListFileProt
 
 	if !dara.IsNil(request.CurrentPage) {
 		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.FileName) {
+		query["FileName"] = request.FileName
 	}
 
 	if !dara.IsNil(request.PageSize) {
@@ -51279,7 +53111,7 @@ func (client *Client) ListFileProtectClientRuleWithOptions(request *ListFileProt
 
 // Summary:
 //
-// Retrieves the list of file protection rules.
+// Queries a list of file protection rules.
 //
 // @param request - ListFileProtectClientRuleRequest
 //
@@ -51692,7 +53524,7 @@ func (client *Client) ListGroups(request *ListGroupsRequest) (_result *ListGroup
 
 // Summary:
 //
-// Queries a list of honeypots.
+// Queries the list of honeypots.
 //
 // @param request - ListHoneypotRequest
 //
@@ -51756,7 +53588,7 @@ func (client *Client) ListHoneypotWithOptions(request *ListHoneypotRequest, runt
 
 // Summary:
 //
-// Queries a list of honeypots.
+// Queries the list of honeypots.
 //
 // @param request - ListHoneypotRequest
 //
@@ -51774,7 +53606,7 @@ func (client *Client) ListHoneypot(request *ListHoneypotRequest) (_result *ListH
 
 // Summary:
 //
-// Queries the information about alert events that are generated.
+// Retrieves information about honeypot alert events.
 //
 // @param request - ListHoneypotAlarmEventsRequest
 //
@@ -51814,7 +53646,7 @@ func (client *Client) ListHoneypotAlarmEventsWithOptions(request *ListHoneypotAl
 
 // Summary:
 //
-// Queries the information about alert events that are generated.
+// Retrieves information about honeypot alert events.
 //
 // @param request - ListHoneypotAlarmEventsRequest
 //
@@ -51914,7 +53746,7 @@ func (client *Client) ListHoneypotAttackerPortrait(request *ListHoneypotAttacker
 
 // Summary:
 //
-// Retrieves a list of attack sources that launched attacks on honeypots.
+// Retrieves the list of attack sources that attacked honeypots.
 //
 // @param request - ListHoneypotAttackerSourceRequest
 //
@@ -51982,7 +53814,7 @@ func (client *Client) ListHoneypotAttackerSourceWithOptions(request *ListHoneypo
 
 // Summary:
 //
-// Retrieves a list of attack sources that launched attacks on honeypots.
+// Retrieves the list of attack sources that attacked honeypots.
 //
 // @param request - ListHoneypotAttackerSourceRequest
 //
@@ -52000,7 +53832,7 @@ func (client *Client) ListHoneypotAttackerSource(request *ListHoneypotAttackerSo
 
 // Summary:
 //
-// Retrieves the details of a honeypot attack event.
+// Queries the details of a honeypot attack event.
 //
 // @param request - ListHoneypotEventFlowsRequest
 //
@@ -52064,7 +53896,7 @@ func (client *Client) ListHoneypotEventFlowsWithOptions(request *ListHoneypotEve
 
 // Summary:
 //
-// Retrieves the details of a honeypot attack event.
+// Queries the details of a honeypot attack event.
 //
 // @param request - ListHoneypotEventFlowsRequest
 //
@@ -52082,7 +53914,7 @@ func (client *Client) ListHoneypotEventFlows(request *ListHoneypotEventFlowsRequ
 
 // Summary:
 //
-// Retrieves intrusion events of a honeypot.
+// Queries the intrusion events of honeypots.
 //
 // @param request - ListHoneypotEventsRequest
 //
@@ -52122,7 +53954,7 @@ func (client *Client) ListHoneypotEventsWithOptions(request *ListHoneypotEventsR
 
 // Summary:
 //
-// Retrieves intrusion events of a honeypot.
+// Queries the intrusion events of honeypots.
 //
 // @param request - ListHoneypotEventsRequest
 //
@@ -52140,7 +53972,7 @@ func (client *Client) ListHoneypotEvents(request *ListHoneypotEventsRequest) (_r
 
 // Summary:
 //
-// Queries the information about management nodes.
+// Queries a list of honeypot nodes.
 //
 // @param request - ListHoneypotNodeRequest
 //
@@ -52196,7 +54028,7 @@ func (client *Client) ListHoneypotNodeWithOptions(request *ListHoneypotNodeReque
 
 // Summary:
 //
-// Queries the information about management nodes.
+// Queries a list of honeypot nodes.
 //
 // @param request - ListHoneypotNodeRequest
 //
@@ -52214,7 +54046,7 @@ func (client *Client) ListHoneypotNode(request *ListHoneypotNodeRequest) (_resul
 
 // Summary:
 //
-// Queries honeypot templates.
+// Queries the list of honeypot templates.
 //
 // @param request - ListHoneypotPresetRequest
 //
@@ -52282,7 +54114,7 @@ func (client *Client) ListHoneypotPresetWithOptions(request *ListHoneypotPresetR
 
 // Summary:
 //
-// Queries honeypot templates.
+// Queries the list of honeypot templates.
 //
 // @param request - ListHoneypotPresetRequest
 //
@@ -52382,7 +54214,7 @@ func (client *Client) ListHoneypotProbe(request *ListHoneypotProbeRequest) (_res
 
 // Summary:
 //
-// Queries probe IDs by probe type and node ID.
+// Queries probe IDs based on the probe type and node ID.
 //
 // @param request - ListHoneypotProbeUuidRequest
 //
@@ -52434,7 +54266,7 @@ func (client *Client) ListHoneypotProbeUuidWithOptions(request *ListHoneypotProb
 
 // Summary:
 //
-// Queries probe IDs by probe type and node ID.
+// Queries probe IDs based on the probe type and node ID.
 //
 // @param request - ListHoneypotProbeUuidRequest
 //
@@ -52930,7 +54762,7 @@ func (client *Client) ListInstanceRiskNum(request *ListInstanceRiskNumRequest) (
 
 // Summary:
 //
-// Queries container firewall interception records.
+// Queries micro-segmentation interception records.
 //
 // @param request - ListInterceptionHistoryRequest
 //
@@ -53002,7 +54834,7 @@ func (client *Client) ListInterceptionHistoryWithOptions(request *ListIntercepti
 
 // Summary:
 //
-// Queries container firewall interception records.
+// Queries micro-segmentation interception records.
 //
 // @param request - ListInterceptionHistoryRequest
 //
@@ -53188,11 +55020,11 @@ func (client *Client) ListInterceptionTargetPage(request *ListInterceptionTarget
 
 // Summary:
 //
-// Lists K8s access information.
+// Lists the Kubernetes access information.
 //
 // Description:
 //
-// Lists K8s access information.
+// Queries the Kubernetes access information.
 //
 // @param request - ListK8sAccessInfoRequest
 //
@@ -53217,6 +55049,10 @@ func (client *Client) ListK8sAccessInfoWithOptions(request *ListK8sAccessInfoReq
 
 	if !dara.IsNil(request.AliyunYundunGatewayProjectName) {
 		query["AliyunYundunGatewayProjectName"] = request.AliyunYundunGatewayProjectName
+	}
+
+	if !dara.IsNil(request.ClusterId) {
+		query["ClusterId"] = request.ClusterId
 	}
 
 	if !dara.IsNil(request.Lang) {
@@ -53248,11 +55084,11 @@ func (client *Client) ListK8sAccessInfoWithOptions(request *ListK8sAccessInfoReq
 
 // Summary:
 //
-// Lists K8s access information.
+// Lists the Kubernetes access information.
 //
 // Description:
 //
-// Lists K8s access information.
+// Queries the Kubernetes access information.
 //
 // @param request - ListK8sAccessInfoRequest
 //
@@ -53354,11 +55190,26 @@ func (client *Client) ListKspmInstances(request *ListKspmInstancesRequest) (_res
 //
 // Queries the regions supported for log delivery in pay-as-you-go mode.
 //
+// @param request - ListLogShipperRegionsRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListLogShipperRegionsResponse
-func (client *Client) ListLogShipperRegionsWithOptions(runtime *dara.RuntimeOptions) (_result *ListLogShipperRegionsResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) ListLogShipperRegionsWithOptions(request *ListLogShipperRegionsRequest, runtime *dara.RuntimeOptions) (_result *ListLogShipperRegionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("ListLogShipperRegions"),
 		Version:     dara.String("2018-12-03"),
@@ -53383,11 +55234,13 @@ func (client *Client) ListLogShipperRegionsWithOptions(runtime *dara.RuntimeOpti
 //
 // Queries the regions supported for log delivery in pay-as-you-go mode.
 //
+// @param request - ListLogShipperRegionsRequest
+//
 // @return ListLogShipperRegionsResponse
-func (client *Client) ListLogShipperRegions() (_result *ListLogShipperRegionsResponse, _err error) {
+func (client *Client) ListLogShipperRegions(request *ListLogShipperRegionsRequest) (_result *ListLogShipperRegionsResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListLogShipperRegionsResponse{}
-	_body, _err := client.ListLogShipperRegionsWithOptions(runtime)
+	_body, _err := client.ListLogShipperRegionsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -53909,7 +55762,7 @@ func (client *Client) ListOperationCheck(request *ListOperationCheckRequest) (_r
 
 // Summary:
 //
-// Queries a list of operation tasks.
+// Queries the list of operation tasks.
 //
 // Description:
 //
@@ -53928,6 +55781,10 @@ func (client *Client) ListOperationProcessWithOptions(request *ListOperationProc
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.CheckId) {
+		query["CheckId"] = request.CheckId
+	}
+
 	if !dara.IsNil(request.CurrentPage) {
 		query["CurrentPage"] = request.CurrentPage
 	}
@@ -53936,8 +55793,24 @@ func (client *Client) ListOperationProcessWithOptions(request *ListOperationProc
 		query["EndTime"] = request.EndTime
 	}
 
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Realtime) {
+		query["Realtime"] = request.Realtime
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	if !dara.IsNil(request.ServiceName) {
+		query["ServiceName"] = request.ServiceName
 	}
 
 	if !dara.IsNil(request.StartTime) {
@@ -53985,7 +55858,7 @@ func (client *Client) ListOperationProcessWithOptions(request *ListOperationProc
 
 // Summary:
 //
-// Queries a list of operation tasks.
+// Queries the list of operation tasks.
 //
 // Description:
 //
@@ -54007,11 +55880,11 @@ func (client *Client) ListOperationProcess(request *ListOperationProcessRequest)
 
 // Summary:
 //
-// Queries the subtask list of an operation task.
+// Queries the subtasks of an operation task.
 //
 // Description:
 //
-// Currently, only check operation subtask queries are supported. Before calling this operation, call the ListOperationProcess operation to obtain operation tasks. The TaskIds parameter of this operation can be obtained from the ListOperationProcess operation.
+// Currently, only the query of check operation subtasks is supported. Before you call this operation, you must call the ListOperationProcess operation to obtain operation tasks. You can obtain valid task IDs for the TaskIds parameter of this operation from the ListOperationProcess operation.
 //
 // @param request - ListOperationProcessDetailRequest
 //
@@ -54040,6 +55913,10 @@ func (client *Client) ListOperationProcessDetailWithOptions(request *ListOperati
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.StartTime) {
@@ -54079,11 +55956,11 @@ func (client *Client) ListOperationProcessDetailWithOptions(request *ListOperati
 
 // Summary:
 //
-// Queries the subtask list of an operation task.
+// Queries the subtasks of an operation task.
 //
 // Description:
 //
-// Currently, only check operation subtask queries are supported. Before calling this operation, call the ListOperationProcess operation to obtain operation tasks. The TaskIds parameter of this operation can be obtained from the ListOperationProcess operation.
+// Currently, only the query of check operation subtasks is supported. Before you call this operation, you must call the ListOperationProcess operation to obtain operation tasks. You can obtain valid task IDs for the TaskIds parameter of this operation from the ListOperationProcess operation.
 //
 // @param request - ListOperationProcessDetailRequest
 //
@@ -54101,7 +55978,7 @@ func (client *Client) ListOperationProcessDetail(request *ListOperationProcessDe
 
 // Summary:
 //
-// # Display the list of cloud product configuration check, repair, and rollback tasks
+// Queries the list of repair and rollback tasks for Cloud Security Posture Management (CSPM).
 //
 // @param request - ListOperationTaskRequest
 //
@@ -54141,7 +56018,7 @@ func (client *Client) ListOperationTaskWithOptions(request *ListOperationTaskReq
 
 // Summary:
 //
-// # Display the list of cloud product configuration check, repair, and rollback tasks
+// Queries the list of repair and rollback tasks for Cloud Security Posture Management (CSPM).
 //
 // @param request - ListOperationTaskRequest
 //
@@ -54537,11 +56414,26 @@ func (client *Client) ListPodRisk(request *ListPodRiskRequest) (_result *ListPod
 //
 // Retrieves information about self-managed Kubernetes clusters that are connected to Security Center.
 //
+// @param request - ListPrivateK8sRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListPrivateK8sResponse
-func (client *Client) ListPrivateK8sWithOptions(runtime *dara.RuntimeOptions) (_result *ListPrivateK8sResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) ListPrivateK8sWithOptions(request *ListPrivateK8sRequest, runtime *dara.RuntimeOptions) (_result *ListPrivateK8sResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("ListPrivateK8s"),
 		Version:     dara.String("2018-12-03"),
@@ -54566,11 +56458,13 @@ func (client *Client) ListPrivateK8sWithOptions(runtime *dara.RuntimeOptions) (_
 //
 // Retrieves information about self-managed Kubernetes clusters that are connected to Security Center.
 //
+// @param request - ListPrivateK8sRequest
+//
 // @return ListPrivateK8sResponse
-func (client *Client) ListPrivateK8s() (_result *ListPrivateK8sResponse, _err error) {
+func (client *Client) ListPrivateK8s(request *ListPrivateK8sRequest) (_result *ListPrivateK8sResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListPrivateK8sResponse{}
-	_body, _err := client.ListPrivateK8sWithOptions(runtime)
+	_body, _err := client.ListPrivateK8sWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -54704,7 +56598,7 @@ func (client *Client) ListPrivateRegistryType(request *ListPrivateRegistryTypeRe
 
 // Summary:
 //
-// Queries the custom upgrade and release batches of the current user.
+// Queries the custom upgrade release batches of the current user.
 //
 // @param request - ListPublishBatchRequest
 //
@@ -54760,7 +56654,7 @@ func (client *Client) ListPublishBatchWithOptions(request *ListPublishBatchReque
 
 // Summary:
 //
-// Queries the custom upgrade and release batches of the current user.
+// Queries the custom upgrade release batches of the current user.
 //
 // @param request - ListPublishBatchRequest
 //
@@ -54778,19 +56672,34 @@ func (client *Client) ListPublishBatch(request *ListPublishBatchRequest) (_resul
 
 // Summary:
 //
-// Queries the automatic control policy for new accounts in Security Center under the multi-account security management feature. Member accounts under the automatic control policy folder are automatically added to the monitoring account list.
+// Queries the automatic control policy for newly added accounts in Security Center for the multi-account management feature. Member accounts under the automatic control policy directory are automatically added to the monitored account list.
 //
 // Description:
 //
-// Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
+// Use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.
 //
-// Before calling this operation, enable the multi-account security management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~). Otherwise, the API returns a ServiceDisable error.
+// Before calling this operation, enable the multi-account management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~). Otherwise, the API returns a ServiceDisable error.
+//
+// @param request - ListRdDefaultSyncListRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListRdDefaultSyncListResponse
-func (client *Client) ListRdDefaultSyncListWithOptions(runtime *dara.RuntimeOptions) (_result *ListRdDefaultSyncListResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) ListRdDefaultSyncListWithOptions(request *ListRdDefaultSyncListRequest, runtime *dara.RuntimeOptions) (_result *ListRdDefaultSyncListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("ListRdDefaultSyncList"),
 		Version:     dara.String("2018-12-03"),
@@ -54813,19 +56722,21 @@ func (client *Client) ListRdDefaultSyncListWithOptions(runtime *dara.RuntimeOpti
 
 // Summary:
 //
-// Queries the automatic control policy for new accounts in Security Center under the multi-account security management feature. Member accounts under the automatic control policy folder are automatically added to the monitoring account list.
+// Queries the automatic control policy for newly added accounts in Security Center for the multi-account management feature. Member accounts under the automatic control policy directory are automatically added to the monitored account list.
 //
 // Description:
 //
-// Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
+// Use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.
 //
-// Before calling this operation, enable the multi-account security management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~). Otherwise, the API returns a ServiceDisable error.
+// Before calling this operation, enable the multi-account management feature by calling [EnableServiceAccessResourceDirectory](~~EnableServiceAccessResourceDirectory~~). Otherwise, the API returns a ServiceDisable error.
+//
+// @param request - ListRdDefaultSyncListRequest
 //
 // @return ListRdDefaultSyncListResponse
-func (client *Client) ListRdDefaultSyncList() (_result *ListRdDefaultSyncListResponse, _err error) {
+func (client *Client) ListRdDefaultSyncList(request *ListRdDefaultSyncListRequest) (_result *ListRdDefaultSyncListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListRdDefaultSyncListResponse{}
-	_body, _err := client.ListRdDefaultSyncListWithOptions(runtime)
+	_body, _err := client.ListRdDefaultSyncListWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -54971,7 +56882,7 @@ func (client *Client) ListSasContainerWebDefenseRule(request *ListSasContainerWe
 
 // Summary:
 //
-// Queries the cloud service asset types supported by attack path analysis.
+// Queries the cloud service asset types supported by attack paths.
 //
 // @param request - ListSupportAttackPathAssetRequest
 //
@@ -55027,7 +56938,7 @@ func (client *Client) ListSupportAttackPathAssetWithOptions(request *ListSupport
 
 // Summary:
 //
-// Queries the cloud service asset types supported by attack path analysis.
+// Queries the cloud service asset types supported by attack paths.
 //
 // @param request - ListSupportAttackPathAssetRequest
 //
@@ -55045,13 +56956,28 @@ func (client *Client) ListSupportAttackPathAsset(request *ListSupportAttackPathA
 
 // Summary:
 //
-// Queries the supported file type suffixes.
+// Queries the supported file name extensions.
+//
+// @param request - ListSupportObjectSuffixRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListSupportObjectSuffixResponse
-func (client *Client) ListSupportObjectSuffixWithOptions(runtime *dara.RuntimeOptions) (_result *ListSupportObjectSuffixResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) ListSupportObjectSuffixWithOptions(request *ListSupportObjectSuffixRequest, runtime *dara.RuntimeOptions) (_result *ListSupportObjectSuffixResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("ListSupportObjectSuffix"),
 		Version:     dara.String("2018-12-03"),
@@ -55074,13 +57000,15 @@ func (client *Client) ListSupportObjectSuffixWithOptions(runtime *dara.RuntimeOp
 
 // Summary:
 //
-// Queries the supported file type suffixes.
+// Queries the supported file name extensions.
+//
+// @param request - ListSupportObjectSuffixRequest
 //
 // @return ListSupportObjectSuffixResponse
-func (client *Client) ListSupportObjectSuffix() (_result *ListSupportObjectSuffixResponse, _err error) {
+func (client *Client) ListSupportObjectSuffix(request *ListSupportObjectSuffixRequest) (_result *ListSupportObjectSuffixResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListSupportObjectSuffixResponse{}
-	_body, _err := client.ListSupportObjectSuffixWithOptions(runtime)
+	_body, _err := client.ListSupportObjectSuffixWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -55150,11 +57078,26 @@ func (client *Client) ListSystemAggregationRules(request *ListSystemAggregationR
 //
 // Queries the system rule types.
 //
+// @param request - ListSystemClientRuleTypesRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListSystemClientRuleTypesResponse
-func (client *Client) ListSystemClientRuleTypesWithOptions(runtime *dara.RuntimeOptions) (_result *ListSystemClientRuleTypesResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) ListSystemClientRuleTypesWithOptions(request *ListSystemClientRuleTypesRequest, runtime *dara.RuntimeOptions) (_result *ListSystemClientRuleTypesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("ListSystemClientRuleTypes"),
 		Version:     dara.String("2018-12-03"),
@@ -55179,11 +57122,13 @@ func (client *Client) ListSystemClientRuleTypesWithOptions(runtime *dara.Runtime
 //
 // Queries the system rule types.
 //
+// @param request - ListSystemClientRuleTypesRequest
+//
 // @return ListSystemClientRuleTypesResponse
-func (client *Client) ListSystemClientRuleTypes() (_result *ListSystemClientRuleTypesResponse, _err error) {
+func (client *Client) ListSystemClientRuleTypes(request *ListSystemClientRuleTypesRequest) (_result *ListSystemClientRuleTypesResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListSystemClientRuleTypesResponse{}
-	_body, _err := client.ListSystemClientRuleTypesWithOptions(runtime)
+	_body, _err := client.ListSystemClientRuleTypesWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -55649,7 +57594,7 @@ func (client *Client) ListUninstallAegisMachines(request *ListUninstallAegisMach
 
 // Summary:
 //
-// Queries the list of intelligent behavior analytics alerting events.
+// Queries the intelligent behavior analytics alerting list.
 //
 // @param request - ListUnknownThreatDetectEventRequest
 //
@@ -55729,7 +57674,7 @@ func (client *Client) ListUnknownThreatDetectEventWithOptions(request *ListUnkno
 
 // Summary:
 //
-// Queries the list of intelligent behavior analytics alerting events.
+// Queries the intelligent behavior analytics alerting list.
 //
 // @param request - ListUnknownThreatDetectEventRequest
 //
@@ -56649,7 +58594,13 @@ func (client *Client) ListVulGlobalConfig(request *ListVulGlobalConfigRequest) (
 
 // Summary:
 //
-// Tags member accounts in multi-account management. Tags selected member accounts as accounts of interest. Accounts of interest are displayed at the top of the drop-down list above the left-side navigation pane in the Security Center console.
+// Tags member accounts in multi-account management by marking selected member accounts as key accounts, which are prioritized in the drop-down list above the left-side navigation pane in the Security Center console.
+//
+// Description:
+//
+// Before you call this operation, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory, and ensure that the accounts specified in AccountIds exist in the resource directory. You can call ListAccountsInResourceDirectory to query the IDs of member accounts.
+//
+// Only the management account or delegated administrator account of a resource directory can call EnableServiceAccessResourceDirectory. Otherwise, the ManageOnly error is returned. The accounts specified in AccountIds must be added to the monitored account list of the resource directory. Otherwise, the AccountIdNotInResourceDirectory error is returned.
 //
 // @param request - MarkMonitorAccountsRequest
 //
@@ -56693,7 +58644,13 @@ func (client *Client) MarkMonitorAccountsWithOptions(request *MarkMonitorAccount
 
 // Summary:
 //
-// Tags member accounts in multi-account management. Tags selected member accounts as accounts of interest. Accounts of interest are displayed at the top of the drop-down list above the left-side navigation pane in the Security Center console.
+// Tags member accounts in multi-account management by marking selected member accounts as key accounts, which are prioritized in the drop-down list above the left-side navigation pane in the Security Center console.
+//
+// Description:
+//
+// Before you call this operation, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory, and ensure that the accounts specified in AccountIds exist in the resource directory. You can call ListAccountsInResourceDirectory to query the IDs of member accounts.
+//
+// Only the management account or delegated administrator account of a resource directory can call EnableServiceAccessResourceDirectory. Otherwise, the ManageOnly error is returned. The accounts specified in AccountIds must be added to the monitored account list of the resource directory. Otherwise, the AccountIdNotInResourceDirectory error is returned.
 //
 // @param request - MarkMonitorAccountsRequest
 //
@@ -57573,7 +59530,7 @@ func (client *Client) ModifyBinarySecurityPolicy(request *ModifyBinarySecurityPo
 
 // Summary:
 //
-// Modifies the rule settings of Cloud Security Posture Management (CSPM).
+// Modifies the rule settings of Cloud Security Posture Management.
 //
 // @param request - ModifyCheckRuleRequest
 //
@@ -57596,8 +59553,24 @@ func (client *Client) ModifyCheckRuleWithOptions(request *ModifyCheckRuleRequest
 		query["DeleteInstanceList"] = request.DeleteInstanceList
 	}
 
+	if !dara.IsNil(request.EffectEndTime) {
+		query["EffectEndTime"] = request.EffectEndTime
+	}
+
+	if !dara.IsNil(request.EffectStartTime) {
+		query["EffectStartTime"] = request.EffectStartTime
+	}
+
+	if !dara.IsNil(request.EffectType) {
+		query["EffectType"] = request.EffectType
+	}
+
 	if !dara.IsNil(request.Remark) {
 		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleId) {
@@ -57637,7 +59610,7 @@ func (client *Client) ModifyCheckRuleWithOptions(request *ModifyCheckRuleRequest
 
 // Summary:
 //
-// Modifies the rule settings of Cloud Security Posture Management (CSPM).
+// Modifies the rule settings of Cloud Security Posture Management.
 //
 // @param request - ModifyCheckRuleRequest
 //
@@ -57737,7 +59710,7 @@ func (client *Client) ModifyClearLogstoreStorage(request *ModifyClearLogstoreSto
 
 // Summary:
 //
-// Modifies the resource configurations of the Security Center agent.
+// Modifies the resource configuration of the client.
 //
 // @param request - ModifyClientConfSetupRequest
 //
@@ -57752,6 +59725,10 @@ func (client *Client) ModifyClientConfSetupWithOptions(request *ModifyClientConf
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.StrategyConfig) {
 		query["StrategyConfig"] = request.StrategyConfig
 	}
@@ -57789,7 +59766,7 @@ func (client *Client) ModifyClientConfSetupWithOptions(request *ModifyClientConf
 
 // Summary:
 //
-// Modifies the resource configurations of the Security Center agent.
+// Modifies the resource configuration of the client.
 //
 // @param request - ModifyClientConfSetupRequest
 //
@@ -57822,6 +59799,10 @@ func (client *Client) ModifyClientConfStrategyWithOptions(request *ModifyClientC
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Tag) {
 		query["Tag"] = request.Tag
 	}
@@ -57906,6 +59887,10 @@ func (client *Client) ModifyClientUserDefineRuleWithOptions(request *ModifyClien
 
 	if !dara.IsNil(request.Cmdline) {
 		query["Cmdline"] = request.Cmdline
+	}
+
+	if !dara.IsNil(request.Direction) {
+		query["Direction"] = request.Direction
 	}
 
 	if !dara.IsNil(request.Domain) {
@@ -58333,6 +60318,10 @@ func (client *Client) ModifyConcernNecessity(request *ModifyConcernNecessityRequ
 //
 // Modifies a rule for non-image program defense.
 //
+// Description:
+//
+// 修改规则时，需同时提供 **RuleId**（规则的唯一标识）和 **Scope**（规则生效范围），未提供时服务返回 HTTP 400 错误。
+//
 // @param tmpReq - ModifyContainerDefenseRuleRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -58410,6 +60399,10 @@ func (client *Client) ModifyContainerDefenseRuleWithOptions(tmpReq *ModifyContai
 // Summary:
 //
 // Modifies a rule for non-image program defense.
+//
+// Description:
+//
+// 修改规则时，需同时提供 **RuleId**（规则的唯一标识）和 **Scope**（规则生效范围），未提供时服务返回 HTTP 400 错误。
 //
 // @param request - ModifyContainerDefenseRuleRequest
 //
@@ -58731,7 +60724,7 @@ func (client *Client) ModifyCreateVulWhitelist(request *ModifyCreateVulWhitelist
 
 // Summary:
 //
-// Modifies the rule record of a custom blocked IP address.
+// Modifies custom IP blocking rule records.
 //
 // @param request - ModifyCustomBlockRecordRequest
 //
@@ -58791,7 +60784,7 @@ func (client *Client) ModifyCustomBlockRecordWithOptions(request *ModifyCustomBl
 
 // Summary:
 //
-// Modifies the rule record of a custom blocked IP address.
+// Modifies custom IP blocking rule records.
 //
 // @param request - ModifyCustomBlockRecordRequest
 //
@@ -59425,7 +61418,7 @@ func (client *Client) ModifyImageFixCycleConfig(request *ModifyImageFixCycleConf
 
 // Summary:
 //
-// Modifies the configuration of an image registry.
+// Modifies the transfer time configuration of an image registry.
 //
 // @param request - ModifyImageRegistryRequest
 //
@@ -59495,7 +61488,7 @@ func (client *Client) ModifyImageRegistryWithOptions(request *ModifyImageRegistr
 
 // Summary:
 //
-// Modifies the configuration of an image registry.
+// Modifies the transfer time configuration of an image registry.
 //
 // @param request - ModifyImageRegistryRequest
 //
@@ -60237,7 +62230,7 @@ func (client *Client) ModifyOpenLogShipper(request *ModifyOpenLogShipperRequest)
 
 // Summary:
 //
-// Handles detected vulnerabilities. Supported operations include fixing, verifying, and ignoring vulnerabilities.
+// Processes detected vulnerabilities by performing operations such as fixing, verifying, and ignoring them.
 //
 // @param request - ModifyOperateVulRequest
 //
@@ -60309,7 +62302,7 @@ func (client *Client) ModifyOperateVulWithOptions(request *ModifyOperateVulReque
 
 // Summary:
 //
-// Handles detected vulnerabilities. Supported operations include fixing, verifying, and ignoring vulnerabilities.
+// Processes detected vulnerabilities by performing operations such as fixing, verifying, and ignoring them.
 //
 // @param request - ModifyOperateVulRequest
 //
@@ -60435,7 +62428,7 @@ func (client *Client) ModifyPostPayModuleSwitch(request *ModifyPostPayModuleSwit
 //
 // Description:
 //
-// The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
+// The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation normally.
 //
 // @param request - ModifyProcessWhiteListRequest
 //
@@ -60499,7 +62492,7 @@ func (client *Client) ModifyProcessWhiteListWithOptions(request *ModifyProcessWh
 //
 // Description:
 //
-// The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.
+// The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation normally.
 //
 // @param request - ModifyProcessWhiteListRequest
 //
@@ -61238,7 +63231,7 @@ func (client *Client) ModifySoarStrategySubscribe(request *ModifySoarStrategySub
 
 // Summary:
 //
-// Enables the quick scan feature on the Vulnerability Management page in the console.
+// Enables the one-click scan feature on the Vulnerability Management page in the console.
 //
 // @param request - ModifyStartVulScanRequest
 //
@@ -61298,7 +63291,7 @@ func (client *Client) ModifyStartVulScanWithOptions(request *ModifyStartVulScanR
 
 // Summary:
 //
-// Enables the quick scan feature on the Vulnerability Management page in the console.
+// Enables the one-click scan feature on the Vulnerability Management page in the console.
 //
 // @param request - ModifyStartVulScanRequest
 //
@@ -61676,7 +63669,7 @@ func (client *Client) ModifyUniBackupPolicy(request *ModifyUniBackupPolicyReques
 //
 // Summary:
 //
-// Enables or disables a honeypot.
+// Suspends or starts a cloud honeypot instance.
 //
 // @param request - ModifyVpcHoneyPotRequest
 //
@@ -61726,7 +63719,7 @@ func (client *Client) ModifyVpcHoneyPotWithOptions(request *ModifyVpcHoneyPotReq
 //
 // Summary:
 //
-// Enables or disables a honeypot.
+// Suspends or starts a cloud honeypot instance.
 //
 // @param request - ModifyVpcHoneyPotRequest
 //
@@ -61959,7 +63952,7 @@ func (client *Client) ModifyVulTargetConfig(request *ModifyVulTargetConfigReques
 
 // Summary:
 //
-// Modifies the servers that are added to a vulnerability whitelist.
+// Modifies the list of servers in the vulnerability whitelist.
 //
 // @param request - ModifyVulWhitelistTargetRequest
 //
@@ -62015,7 +64008,7 @@ func (client *Client) ModifyVulWhitelistTargetWithOptions(request *ModifyVulWhit
 
 // Summary:
 //
-// Modifies the servers that are added to a vulnerability whitelist.
+// Modifies the list of servers in the vulnerability whitelist.
 //
 // @param request - ModifyVulWhitelistTargetRequest
 //
@@ -62223,6 +64216,10 @@ func (client *Client) ModifyWebLockDeleteConfig(request *ModifyWebLockDeleteConf
 //
 // Sets the status of a tamper-proofing process.
 //
+// Description:
+//
+// 调用前需确保：目标服务器已安装云安全中心客户端并已接入云安全中心；已购买网页防篡改授权且已通过 BindAuthToMachine 绑定到目标服务器；网页防篡改防护已开启。可通过 DescribeWebLockBindList、DescribeWebLockProcessList 查询绑定关系与被拦截进程，前置条件不满足时本接口返回错误码 -108。
+//
 // @param request - ModifyWebLockProcessStatusRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -62282,6 +64279,10 @@ func (client *Client) ModifyWebLockProcessStatusWithOptions(request *ModifyWebLo
 // Summary:
 //
 // Sets the status of a tamper-proofing process.
+//
+// Description:
+//
+// 调用前需确保：目标服务器已安装云安全中心客户端并已接入云安全中心；已购买网页防篡改授权且已通过 BindAuthToMachine 绑定到目标服务器；网页防篡改防护已开启。可通过 DescribeWebLockBindList、DescribeWebLockProcessList 查询绑定关系与被拦截进程，前置条件不满足时本接口返回错误码 -108。
 //
 // @param request - ModifyWebLockProcessStatusRequest
 //
@@ -62373,7 +64374,9 @@ func (client *Client) ModifyWebLockRefresh(request *ModifyWebLockRefreshRequest)
 //
 // Description:
 //
-// Before you invoke this operation, purchase and allocate the web tamper-proofing value-added service authorization for the specified server. You can query the number of active authorizations by using the WhiteCount field of [DescribeWebLockStatus](~~DescribeWebLockStatus~~), and allocate authorizations through the console or by invoking [BindAuthToMachine](~~BindAuthToMachine~~).
+// Before you invoke this operation, you must purchase and allocate web tamper-proofing value-added service authorizations for the specified server. You can query the number of available authorizations by using the WhiteCount field in [DescribeWebLockStatus](~~DescribeWebLockStatus~~), and allocate authorizations by using the console or [BindAuthToMachine](~~BindAuthToMachine~~).
+//
+// The number of purchased authorizations must be greater than 0. Otherwise, the error code -300 (need buy) is returned. The number of servers for which protection is enabled must be less than the number of purchased authorizations. Otherwise, the error code -2002 (WebLock auth is up to limit.) is returned.
 //
 // @param request - ModifyWebLockStartRequest
 //
@@ -62453,7 +64456,9 @@ func (client *Client) ModifyWebLockStartWithOptions(request *ModifyWebLockStartR
 //
 // Description:
 //
-// Before you invoke this operation, purchase and allocate the web tamper-proofing value-added service authorization for the specified server. You can query the number of active authorizations by using the WhiteCount field of [DescribeWebLockStatus](~~DescribeWebLockStatus~~), and allocate authorizations through the console or by invoking [BindAuthToMachine](~~BindAuthToMachine~~).
+// Before you invoke this operation, you must purchase and allocate web tamper-proofing value-added service authorizations for the specified server. You can query the number of available authorizations by using the WhiteCount field in [DescribeWebLockStatus](~~DescribeWebLockStatus~~), and allocate authorizations by using the console or [BindAuthToMachine](~~BindAuthToMachine~~).
+//
+// The number of purchased authorizations must be greater than 0. Otherwise, the error code -300 (need buy) is returned. The number of servers for which protection is enabled must be less than the number of purchased authorizations. Otherwise, the error code -2002 (WebLock auth is up to limit.) is returned.
 //
 // @param request - ModifyWebLockStartRequest
 //
@@ -62973,7 +64978,7 @@ func (client *Client) OpenSensitiveFileScan(request *OpenSensitiveFileScanReques
 
 // Summary:
 //
-// Installs the Security Center agent on servers.
+// Installs the Security Center agent on a server.
 //
 // @param request - OperateAgentClientInstallRequest
 //
@@ -63033,7 +65038,7 @@ func (client *Client) OperateAgentClientInstallWithOptions(request *OperateAgent
 
 // Summary:
 //
-// Installs the Security Center agent on servers.
+// Installs the Security Center agent on a server.
 //
 // @param request - OperateAgentClientInstallRequest
 //
@@ -63052,6 +65057,10 @@ func (client *Client) OperateAgentClientInstall(request *OperateAgentClientInsta
 // Summary:
 //
 // Adds or deletes container applications for tamper proofing.
+//
+// Description:
+//
+// 调用前需确保当前账号的云安全中心订阅已包含新版容器防护，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回 -103。
 //
 // @param request - OperateApplicationRequest
 //
@@ -63101,6 +65110,10 @@ func (client *Client) OperateApplicationWithOptions(request *OperateApplicationR
 //
 // Adds or deletes container applications for tamper proofing.
 //
+// Description:
+//
+// 调用前需确保当前账号的云安全中心订阅已包含新版容器防护，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回 -103。
+//
 // @param request - OperateApplicationRequest
 //
 // @return OperateApplicationResponse
@@ -63117,17 +65130,17 @@ func (client *Client) OperateApplication(request *OperateApplicationRequest) (_r
 
 // Summary:
 //
-// Operates on a bucket scan task.
+// Operates a bucket scan task.
 //
 // Description:
 //
-// Before calling this operation, the following prerequisites must be met:
+// Before you call this operation to manage a bucket scan task, make sure that the following prerequisites are met:
 //
-// 1. The OSS bucket has been discovered by Security Center (SAS). You can call the ListOssBucket operation to query the bucket.
+// 1. The OSS bucket has been discovered by Security Center. You can query the bucket by calling the ListOssBucket operation.
 //
-// 2. An active scan task exists for the bucket. You can call the CreateOssBucketScanTask operation to create a scan task.
+// 2. An active scan task exists for the bucket. The scan task is created by calling the CreateOssBucketScanTask operation.
 //
-// The complete API call chain is: PutBucket → RefreshOssBucketScanInfo → CreateOssBucketScanTask → OperateBucketScanTask. Additional implicit prerequisites, such as activating the service in the console, may also apply.
+// The complete dependent API call chain is: PutBucket → RefreshOssBucketScanInfo → CreateOssBucketScanTask → OperateBucketScanTask. In addition, implicit prerequisites such as service activation in the console may exist.
 //
 // @param request - OperateBucketScanTaskRequest
 //
@@ -63179,17 +65192,17 @@ func (client *Client) OperateBucketScanTaskWithOptions(request *OperateBucketSca
 
 // Summary:
 //
-// Operates on a bucket scan task.
+// Operates a bucket scan task.
 //
 // Description:
 //
-// Before calling this operation, the following prerequisites must be met:
+// Before you call this operation to manage a bucket scan task, make sure that the following prerequisites are met:
 //
-// 1. The OSS bucket has been discovered by Security Center (SAS). You can call the ListOssBucket operation to query the bucket.
+// 1. The OSS bucket has been discovered by Security Center. You can query the bucket by calling the ListOssBucket operation.
 //
-// 2. An active scan task exists for the bucket. You can call the CreateOssBucketScanTask operation to create a scan task.
+// 2. An active scan task exists for the bucket. The scan task is created by calling the CreateOssBucketScanTask operation.
 //
-// The complete API call chain is: PutBucket → RefreshOssBucketScanInfo → CreateOssBucketScanTask → OperateBucketScanTask. Additional implicit prerequisites, such as activating the service in the console, may also apply.
+// The complete dependent API call chain is: PutBucket → RefreshOssBucketScanInfo → CreateOssBucketScanTask → OperateBucketScanTask. In addition, implicit prerequisites such as service activation in the console may exist.
 //
 // @param request - OperateBucketScanTaskRequest
 //
@@ -63236,6 +65249,10 @@ func (client *Client) OperateCommonOverallConfigWithOptions(request *OperateComm
 
 	if !dara.IsNil(request.NoTargetAsOn) {
 		query["NoTargetAsOn"] = request.NoTargetAsOn
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -63310,6 +65327,10 @@ func (client *Client) OperateCommonTargetConfigWithOptions(request *OperateCommo
 
 	if !dara.IsNil(request.FieldValue) {
 		query["FieldValue"] = request.FieldValue
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -63546,6 +65567,10 @@ func (client *Client) OperateSuspiciousOverallConfigWithOptions(request *Operate
 		query["NoTargetAsOn"] = request.NoTargetAsOn
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SourceIp) {
 		query["SourceIp"] = request.SourceIp
 	}
@@ -63614,6 +65639,10 @@ func (client *Client) OperateSuspiciousTargetConfigWithOptions(request *OperateS
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SourceIp) {
@@ -63741,7 +65770,7 @@ func (client *Client) OperateSwitchStatus(request *OperateSwitchStatusRequest) (
 
 // Summary:
 //
-// Modifies the unknown threat detection settings for specified servers.
+// Modifies the server settings for intelligent behavior analytics.
 //
 // @param request - OperateUnknownThreatDetectMachineRequest
 //
@@ -63793,7 +65822,7 @@ func (client *Client) OperateUnknownThreatDetectMachineWithOptions(request *Oper
 
 // Summary:
 //
-// Modifies the unknown threat detection settings for specified servers.
+// Modifies the server settings for intelligent behavior analytics.
 //
 // @param request - OperateUnknownThreatDetectMachineRequest
 //
@@ -64475,11 +66504,11 @@ func (client *Client) ProcessSoarStrategyTask(request *ProcessSoarStrategyTaskRe
 
 // Summary:
 //
-// Creates an image scan task that is not limited by a single primary task.
+// Creates an image scan task that is not limited by a single main task.
 //
 // Description:
 //
-// Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of container images covered by the image scan node and the number of authorizations consumed. This ensures that sufficient authorizations are available for the image scan node and prevents the image scan node from a break due to insufficient authorizations.
+// Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the [PublicSyncAndCreateImageScanTask](~~PublicSyncAndCreateImageScanTask~~) operation to synchronize the target images to Security Center before creating a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.
 //
 // @param request - PublicCreateImageScanTaskRequest
 //
@@ -64555,11 +66584,11 @@ func (client *Client) PublicCreateImageScanTaskWithOptions(request *PublicCreate
 
 // Summary:
 //
-// Creates an image scan task that is not limited by a single primary task.
+// Creates an image scan task that is not limited by a single main task.
 //
 // Description:
 //
-// Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of container images covered by the image scan node and the number of authorizations consumed. This ensures that sufficient authorizations are available for the image scan node and prevents the image scan node from a break due to insufficient authorizations.
+// Before calling this operation, call the [PublicPreCheckImageScanTask](~~PublicPreCheckImageScanTask~~) operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the [PublicSyncAndCreateImageScanTask](~~PublicSyncAndCreateImageScanTask~~) operation to synchronize the target images to Security Center before creating a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.
 //
 // @param request - PublicCreateImageScanTaskRequest
 //
@@ -64683,7 +66712,7 @@ func (client *Client) PublicPreCheckImageScanTask(request *PublicPreCheckImageSc
 
 // Summary:
 //
-// Adds images to Security Center and creates an image scan task to scan the images.
+// Imports an image to the asset center and creates a scan task for the image.
 //
 // @param request - PublicSyncAndCreateImageScanTaskRequest
 //
@@ -64731,7 +66760,7 @@ func (client *Client) PublicSyncAndCreateImageScanTaskWithOptions(request *Publi
 
 // Summary:
 //
-// Adds images to Security Center and creates an image scan task to scan the images.
+// Imports an image to the asset center and creates a scan task for the image.
 //
 // @param request - PublicSyncAndCreateImageScanTaskRequest
 //
@@ -65065,13 +67094,28 @@ func (client *Client) QueryGroupedSecurityEventMarkMissList(request *QueryGroupe
 
 // Summary:
 //
-// Queries the completion status and reward information of onboarding tasks. Security Center provides rewards such as value-added service authorizations and log analysis storage capacity for users who complete tasks. You can call this API operation to query the completion status and reward information of configured tasks.
+// Security Center provides rewards such as value-added service authorization quotas and log analysis storage capacity for users who complete tasks. Call this operation to query the completion status and reward information of configured tasks.
+//
+// @param request - QueryGuidTaskListRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryGuidTaskListResponse
-func (client *Client) QueryGuidTaskListWithOptions(runtime *dara.RuntimeOptions) (_result *QueryGuidTaskListResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) QueryGuidTaskListWithOptions(request *QueryGuidTaskListRequest, runtime *dara.RuntimeOptions) (_result *QueryGuidTaskListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("QueryGuidTaskList"),
 		Version:     dara.String("2018-12-03"),
@@ -65094,13 +67138,15 @@ func (client *Client) QueryGuidTaskListWithOptions(runtime *dara.RuntimeOptions)
 
 // Summary:
 //
-// Queries the completion status and reward information of onboarding tasks. Security Center provides rewards such as value-added service authorizations and log analysis storage capacity for users who complete tasks. You can call this API operation to query the completion status and reward information of configured tasks.
+// Security Center provides rewards such as value-added service authorization quotas and log analysis storage capacity for users who complete tasks. Call this operation to query the completion status and reward information of configured tasks.
+//
+// @param request - QueryGuidTaskListRequest
 //
 // @return QueryGuidTaskListResponse
-func (client *Client) QueryGuidTaskList() (_result *QueryGuidTaskListResponse, _err error) {
+func (client *Client) QueryGuidTaskList(request *QueryGuidTaskListRequest) (_result *QueryGuidTaskListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &QueryGuidTaskListResponse{}
-	_body, _err := client.QueryGuidTaskListWithOptions(runtime)
+	_body, _err := client.QueryGuidTaskListWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -65389,6 +67435,14 @@ func (client *Client) RefreshAssetsWithOptions(request *RefreshAssetsRequest, ru
 		query["AssetType"] = request.AssetType
 	}
 
+	if !dara.IsNil(request.AuthIds) {
+		query["AuthIds"] = request.AuthIds
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
 	if !dara.IsNil(request.CloudAssetSubType) {
 		query["CloudAssetSubType"] = request.CloudAssetSubType
 	}
@@ -65397,8 +67451,16 @@ func (client *Client) RefreshAssetsWithOptions(request *RefreshAssetsRequest, ru
 		query["CloudAssetType"] = request.CloudAssetType
 	}
 
+	if !dara.IsNil(request.ClusterIds) {
+		query["ClusterIds"] = request.ClusterIds
+	}
+
 	if !dara.IsNil(request.ResourceDirectoryAccountId) {
 		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	if !dara.IsNil(request.ScopeIds) {
+		query["ScopeIds"] = request.ScopeIds
 	}
 
 	if !dara.IsNil(request.Vendor) {
@@ -65448,7 +67510,7 @@ func (client *Client) RefreshAssets(request *RefreshAssetsRequest) (_result *Ref
 
 // Summary:
 //
-// Refreshes container asset data in the asset center.
+// Refreshes the container asset data in the asset center.
 //
 // @param request - RefreshContainerAssetsRequest
 //
@@ -65492,7 +67554,7 @@ func (client *Client) RefreshContainerAssetsWithOptions(request *RefreshContaine
 
 // Summary:
 //
-// Refreshes container asset data in the asset center.
+// Refreshes the container asset data in the asset center.
 //
 // @param request - RefreshContainerAssetsRequest
 //
@@ -65700,7 +67762,7 @@ func (client *Client) ReleaseSasInstance(request *ReleaseSasInstanceRequest) (_r
 
 // Summary:
 //
-// Removes the whitelist status at the instance dimension.
+// Removes the instance-level whitelist status.
 //
 // @param request - RemoveCheckInstanceResultWhiteListRequest
 //
@@ -65721,6 +67783,10 @@ func (client *Client) RemoveCheckInstanceResultWhiteListWithOptions(request *Rem
 
 	if !dara.IsNil(request.InstanceIds) {
 		query["InstanceIds"] = request.InstanceIds
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -65748,7 +67814,7 @@ func (client *Client) RemoveCheckInstanceResultWhiteListWithOptions(request *Rem
 
 // Summary:
 //
-// Removes the whitelist status at the instance dimension.
+// Removes the instance-level whitelist status.
 //
 // @param request - RemoveCheckInstanceResultWhiteListRequest
 //
@@ -65766,7 +67832,7 @@ func (client *Client) RemoveCheckInstanceResultWhiteList(request *RemoveCheckIns
 
 // Summary:
 //
-// Removes the check items of the configuration assessment feature from the whitelist.
+// Removes a check item from the whitelist for cloud platform configuration checks.
 //
 // @param request - RemoveCheckResultWhiteListRequest
 //
@@ -65791,6 +67857,10 @@ func (client *Client) RemoveCheckResultWhiteListWithOptions(request *RemoveCheck
 
 	if !dara.IsNil(request.InstanceIds) {
 		query["InstanceIds"] = request.InstanceIds
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.RuleId) {
@@ -65826,7 +67896,7 @@ func (client *Client) RemoveCheckResultWhiteListWithOptions(request *RemoveCheck
 
 // Summary:
 //
-// Removes the check items of the configuration assessment feature from the whitelist.
+// Removes a check item from the whitelist for cloud platform configuration checks.
 //
 // @param request - RemoveCheckResultWhiteListRequest
 //
@@ -65912,6 +67982,10 @@ func (client *Client) ResetHoneypot(request *ResetHoneypotRequest) (_result *Res
 //
 // Resets and upgrades the log analysis feature. You can invoke this operation only in the pay-as-you-go pattern for logs.
 //
+// Description:
+//
+// 调用前需确认账户已开通日志后付费模式：可调用 [DescribeLogShipperStatus](~~DescribeLogShipperStatus~~) 接口（From 固定传 sas）查询返回的 LogShipperStatus.PostPaidSupportStatus 字段，值为 yes 表示已支持；若为 no，需先在云安全中心控制台开通日志后付费模式后再调用本接口。
+//
 // @param request - ResetLogShipperRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -65963,6 +68037,10 @@ func (client *Client) ResetLogShipperWithOptions(request *ResetLogShipperRequest
 // Summary:
 //
 // Resets and upgrades the log analysis feature. You can invoke this operation only in the pay-as-you-go pattern for logs.
+//
+// Description:
+//
+// 调用前需确认账户已开通日志后付费模式：可调用 [DescribeLogShipperStatus](~~DescribeLogShipperStatus~~) 接口（From 固定传 sas）查询返回的 LogShipperStatus.PostPaidSupportStatus 字段，值为 yes 表示已支持；若为 no，需先在云安全中心控制台开通日志后付费模式后再调用本接口。
 //
 // @param request - ResetLogShipperRequest
 //
@@ -66620,7 +68698,7 @@ func (client *Client) SaveWhiteListStrategy(request *SaveWhiteListStrategyReques
 
 // Summary:
 //
-// Manages the servers to which an application whitelist policy is applied.
+// Modifies the servers configured in an application whitelist policy.
 //
 // @param request - SaveWhiteListStrategyAssetsRequest
 //
@@ -66680,7 +68758,7 @@ func (client *Client) SaveWhiteListStrategyAssetsWithOptions(request *SaveWhiteL
 
 // Summary:
 //
-// Manages the servers to which an application whitelist policy is applied.
+// Modifies the servers configured in an application whitelist policy.
 //
 // @param request - SaveWhiteListStrategyAssetsRequest
 //
@@ -67182,7 +69260,7 @@ func (client *Client) SetSensitiveDefineRuleConfig(request *SetSensitiveDefineRu
 
 // Summary:
 //
-// Sets the region list for asset refresh and synchronization.
+// Sets the list of regions for asset refresh synchronization.
 //
 // @param request - SetSyncRefreshRegionRequest
 //
@@ -67203,6 +69281,10 @@ func (client *Client) SetSyncRefreshRegionWithOptions(request *SetSyncRefreshReg
 
 	if !dara.IsNil(request.RegionIds) {
 		query["RegionIds"] = request.RegionIds
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Vendor) {
@@ -67234,7 +69316,7 @@ func (client *Client) SetSyncRefreshRegionWithOptions(request *SetSyncRefreshReg
 
 // Summary:
 //
-// Sets the region list for asset refresh and synchronization.
+// Sets the list of regions for asset refresh synchronization.
 //
 // @param request - SetSyncRefreshRegionRequest
 //
@@ -67345,11 +69427,26 @@ func (client *Client) StartBaselineSecurityCheck(request *StartBaselineSecurityC
 //
 // Starts a database scan task.
 //
+// @param request - StartDiscoverDatabaseTaskRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return StartDiscoverDatabaseTaskResponse
-func (client *Client) StartDiscoverDatabaseTaskWithOptions(runtime *dara.RuntimeOptions) (_result *StartDiscoverDatabaseTaskResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) StartDiscoverDatabaseTaskWithOptions(request *StartDiscoverDatabaseTaskRequest, runtime *dara.RuntimeOptions) (_result *StartDiscoverDatabaseTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("StartDiscoverDatabaseTask"),
 		Version:     dara.String("2018-12-03"),
@@ -67374,11 +69471,13 @@ func (client *Client) StartDiscoverDatabaseTaskWithOptions(runtime *dara.Runtime
 //
 // Starts a database scan task.
 //
+// @param request - StartDiscoverDatabaseTaskRequest
+//
 // @return StartDiscoverDatabaseTaskResponse
-func (client *Client) StartDiscoverDatabaseTask() (_result *StartDiscoverDatabaseTaskResponse, _err error) {
+func (client *Client) StartDiscoverDatabaseTask(request *StartDiscoverDatabaseTaskRequest) (_result *StartDiscoverDatabaseTaskResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &StartDiscoverDatabaseTaskResponse{}
-	_body, _err := client.StartDiscoverDatabaseTaskWithOptions(runtime)
+	_body, _err := client.StartDiscoverDatabaseTaskWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -67388,7 +69487,7 @@ func (client *Client) StartDiscoverDatabaseTask() (_result *StartDiscoverDatabas
 
 // Summary:
 //
-// Starts a honeypot.
+// Enables a honeypot.
 //
 // @param request - StartHoneypotRequest
 //
@@ -67436,7 +69535,7 @@ func (client *Client) StartHoneypotWithOptions(request *StartHoneypotRequest, ru
 
 // Summary:
 //
-// Starts a honeypot.
+// Enables a honeypot.
 //
 // @param request - StartHoneypotRequest
 //
@@ -67456,11 +69555,30 @@ func (client *Client) StartHoneypot(request *StartHoneypotRequest) (_result *Sta
 //
 // Starts an IDC scan task.
 //
+// Description:
+//
+// 调用前需已通过 AddIdcProbe 创建 IDC 探针配置；可通过 DescribeIdcProbeList 查询已有的探针配置列表。
+//
+// @param request - StartIdcProbeScanRequest
+//
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return StartIdcProbeScanResponse
-func (client *Client) StartIdcProbeScanWithOptions(runtime *dara.RuntimeOptions) (_result *StartIdcProbeScanResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) StartIdcProbeScanWithOptions(request *StartIdcProbeScanRequest, runtime *dara.RuntimeOptions) (_result *StartIdcProbeScanResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("StartIdcProbeScan"),
 		Version:     dara.String("2018-12-03"),
@@ -67485,11 +69603,17 @@ func (client *Client) StartIdcProbeScanWithOptions(runtime *dara.RuntimeOptions)
 //
 // Starts an IDC scan task.
 //
+// Description:
+//
+// 调用前需已通过 AddIdcProbe 创建 IDC 探针配置；可通过 DescribeIdcProbeList 查询已有的探针配置列表。
+//
+// @param request - StartIdcProbeScanRequest
+//
 // @return StartIdcProbeScanResponse
-func (client *Client) StartIdcProbeScan() (_result *StartIdcProbeScanResponse, _err error) {
+func (client *Client) StartIdcProbeScan(request *StartIdcProbeScanRequest) (_result *StartIdcProbeScanResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &StartIdcProbeScanResponse{}
-	_body, _err := client.StartIdcProbeScanWithOptions(runtime)
+	_body, _err := client.StartIdcProbeScanWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -67635,7 +69759,7 @@ func (client *Client) StartVirusScanTask(request *StartVirusScanTaskRequest) (_r
 //
 // Description:
 //
-// Before calling this operation, ensure that you have sufficient honeypot probe quota. First, create a management node by calling CreateHoneypotNode, then create a honeypot by calling CreateHoneypot. Wait until the honeypot enters the running state before calling this operation.
+// Before you call this operation, ensure that you have sufficient honeypot probe quotas. First, call CreateHoneypotNode to create a management node, and then call CreateHoneypot to create a honeypot. Call this operation after the honeypot enters the running state.
 //
 // @param request - StopHoneypotRequest
 //
@@ -67687,7 +69811,7 @@ func (client *Client) StopHoneypotWithOptions(request *StopHoneypotRequest, runt
 //
 // Description:
 //
-// Before calling this operation, ensure that you have sufficient honeypot probe quota. First, create a management node by calling CreateHoneypotNode, then create a honeypot by calling CreateHoneypot. Wait until the honeypot enters the running state before calling this operation.
+// Before you call this operation, ensure that you have sufficient honeypot probe quotas. First, call CreateHoneypotNode to create a management node, and then call CreateHoneypot to create a honeypot. Call this operation after the honeypot enters the running state.
 //
 // @param request - StopHoneypotRequest
 //
@@ -67822,6 +69946,10 @@ func (client *Client) SubmitOperationTaskWithOptions(request *SubmitOperationTas
 		query["RepairTempParam"] = request.RepairTempParam
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -67869,13 +69997,28 @@ func (client *Client) SubmitOperationTask(request *SubmitOperationTaskRequest) (
 
 // Summary:
 //
-// Submits a free one-click scan. The scan scope includes free vulnerability scanning categories and free Cloud Security Posture Management (CSPM) check items.
+// Submits a free one-click detection task. The detection scope includes free vulnerability detection categories and free Cloud Security Posture Management (CSPM) check items.
+//
+// @param request - SubmitTenantCheckRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return SubmitTenantCheckResponse
-func (client *Client) SubmitTenantCheckWithOptions(runtime *dara.RuntimeOptions) (_result *SubmitTenantCheckResponse, _err error) {
-	req := &openapiutil.OpenApiRequest{}
+func (client *Client) SubmitTenantCheckWithOptions(request *SubmitTenantCheckRequest, runtime *dara.RuntimeOptions) (_result *SubmitTenantCheckResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
 	params := &openapiutil.Params{
 		Action:      dara.String("SubmitTenantCheck"),
 		Version:     dara.String("2018-12-03"),
@@ -67898,13 +70041,15 @@ func (client *Client) SubmitTenantCheckWithOptions(runtime *dara.RuntimeOptions)
 
 // Summary:
 //
-// Submits a free one-click scan. The scan scope includes free vulnerability scanning categories and free Cloud Security Posture Management (CSPM) check items.
+// Submits a free one-click detection task. The detection scope includes free vulnerability detection categories and free Cloud Security Posture Management (CSPM) check items.
+//
+// @param request - SubmitTenantCheckRequest
 //
 // @return SubmitTenantCheckResponse
-func (client *Client) SubmitTenantCheck() (_result *SubmitTenantCheckResponse, _err error) {
+func (client *Client) SubmitTenantCheck(request *SubmitTenantCheckRequest) (_result *SubmitTenantCheckResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &SubmitTenantCheckResponse{}
-	_body, _err := client.SubmitTenantCheckWithOptions(runtime)
+	_body, _err := client.SubmitTenantCheckWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -68025,7 +70170,11 @@ func (client *Client) UnBindHybridProxy(request *UnBindHybridProxyRequest) (_res
 
 // Summary:
 //
-// Cancel marking for members. Remove followed members from the list. In the Security Center console, the drop-down list above the left-side navigation pane no longer displays the members.
+// Cancels the tagging of member accounts, removes the focus on the accounts, and prevents them from being prioritized in the drop-down list above the left-side navigation pane in the Security Center console.
+//
+// Description:
+//
+// You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation. The accounts specified in AccountIds must exist in the resource directory. You can call ListAccountsInResourceDirectory to query the accounts. Before using this operation for the first time, you must call EnableServiceAccessResourceDirectory to enable the multi-account management feature.
 //
 // @param request - UnMarkMonitorAccountsRequest
 //
@@ -68069,7 +70218,11 @@ func (client *Client) UnMarkMonitorAccountsWithOptions(request *UnMarkMonitorAcc
 
 // Summary:
 //
-// Cancel marking for members. Remove followed members from the list. In the Security Center console, the drop-down list above the left-side navigation pane no longer displays the members.
+// Cancels the tagging of member accounts, removes the focus on the accounts, and prevents them from being prioritized in the drop-down list above the left-side navigation pane in the Security Center console.
+//
+// Description:
+//
+// You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation. The accounts specified in AccountIds must exist in the resource directory. You can call ListAccountsInResourceDirectory to query the accounts. Before using this operation for the first time, you must call EnableServiceAccessResourceDirectory to enable the multi-account management feature.
 //
 // @param request - UnMarkMonitorAccountsRequest
 //
@@ -68381,7 +70534,7 @@ func (client *Client) UpdateAlarmEvent(request *UpdateAlarmEventRequest) (_resul
 
 // Summary:
 //
-// Updates the sensitive asset configuration for attack path analysis.
+// Updates the sensitive asset configuration for attack paths.
 //
 // @param request - UpdateAttackPathSensitiveAssetConfigRequest
 //
@@ -68429,7 +70582,7 @@ func (client *Client) UpdateAttackPathSensitiveAssetConfigWithOptions(request *U
 
 // Summary:
 //
-// Updates the sensitive asset configuration for attack path analysis.
+// Updates the sensitive asset configuration for attack paths.
 //
 // @param request - UpdateAttackPathSensitiveAssetConfigRequest
 //
@@ -68619,7 +70772,7 @@ func (client *Client) UpdateBaselineCheckWhiteRecord(request *UpdateBaselineChec
 
 // Summary:
 //
-// Updates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.
+// Updates a custom check item in the custom check item feature of Cloud Security Posture Management (CSPM).
 //
 // @param tmpReq - UpdateCheckItemRequest
 //
@@ -68680,6 +70833,10 @@ func (client *Client) UpdateCheckItemWithOptions(tmpReq *UpdateCheckItemRequest,
 		query["Remark"] = request.Remark
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.RiskLevel) {
 		query["RiskLevel"] = request.RiskLevel
 	}
@@ -68725,7 +70882,7 @@ func (client *Client) UpdateCheckItemWithOptions(tmpReq *UpdateCheckItemRequest,
 
 // Summary:
 //
-// Updates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.
+// Updates a custom check item in the custom check item feature of Cloud Security Posture Management (CSPM).
 //
 // @param request - UpdateCheckItemRequest
 //
@@ -68743,7 +70900,7 @@ func (client *Client) UpdateCheckItem(request *UpdateCheckItemRequest) (_result 
 
 // Summary:
 //
-// # Update Custom Policy
+// Modifies the standard, requirement, or section in the classification settings of a custom check item in Cloud Security Posture Management (CSPM).
 //
 // @param request - UpdateCheckPolicyRequest
 //
@@ -68772,6 +70929,10 @@ func (client *Client) UpdateCheckPolicyWithOptions(request *UpdateCheckPolicyReq
 
 	if !dara.IsNil(request.PolicyType) {
 		query["PolicyType"] = request.PolicyType
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.Type) {
@@ -68803,7 +70964,7 @@ func (client *Client) UpdateCheckPolicyWithOptions(request *UpdateCheckPolicyReq
 
 // Summary:
 //
-// # Update Custom Policy
+// Modifies the standard, requirement, or section in the classification settings of a custom check item in Cloud Security Posture Management (CSPM).
 //
 // @param request - UpdateCheckPolicyRequest
 //
@@ -68918,6 +71079,10 @@ func (client *Client) UpdateClientAlertModeWithOptions(request *UpdateClientAler
 		query["Mode"] = request.Mode
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Uuids) {
 		query["Uuids"] = request.Uuids
 	}
@@ -68980,6 +71145,10 @@ func (client *Client) UpdateCommonSwitchConfigWithOptions(request *UpdateCommonS
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.TargetDefault) {
 		query["TargetDefault"] = request.TargetDefault
 	}
@@ -69101,7 +71270,7 @@ func (client *Client) UpdateCustomizeReportStatus(request *UpdateCustomizeReport
 
 // Summary:
 //
-// Updates the status of file tamper-proofing events.
+// Updates the status of a file protection event.
 //
 // @param request - UpdateFileProtectClientEventRequest
 //
@@ -69213,7 +71382,7 @@ func (client *Client) UpdateFileProtectClientEventWithOptions(request *UpdateFil
 
 // Summary:
 //
-// Updates the status of file tamper-proofing events.
+// Updates the status of a file protection event.
 //
 // @param request - UpdateFileProtectClientEventRequest
 //
@@ -69329,7 +71498,7 @@ func (client *Client) UpdateFileProtectClientRule(request *UpdateFileProtectClie
 
 // Summary:
 //
-// Updates the status of file tamper-proofing rules.
+// Updates the status of file protection rules.
 //
 // @param request - UpdateFileProtectClientRuleStatusRequest
 //
@@ -69350,6 +71519,10 @@ func (client *Client) UpdateFileProtectClientRuleStatusWithOptions(request *Upda
 
 	if !dara.IsNil(request.ExcludeIdList) {
 		query["ExcludeIdList"] = request.ExcludeIdList
+	}
+
+	if !dara.IsNil(request.FileName) {
+		query["FileName"] = request.FileName
 	}
 
 	if !dara.IsNil(request.IdList) {
@@ -69401,7 +71574,7 @@ func (client *Client) UpdateFileProtectClientRuleStatusWithOptions(request *Upda
 
 // Summary:
 //
-// Updates the status of file tamper-proofing rules.
+// Updates the status of file protection rules.
 //
 // @param request - UpdateFileProtectClientRuleStatusRequest
 //
@@ -69752,6 +71925,10 @@ func (client *Client) UpdateFileUploadLimitWithOptions(request *UpdateFileUpload
 		query["Limit"] = request.Limit
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -70021,7 +72198,11 @@ func (client *Client) UpdateHoneypotPreset(request *UpdateHoneypotPresetRequest)
 
 // Summary:
 //
-// Updates the properties of a specified probe.
+// Updates the attributes of a specified probe.
+//
+// Description:
+//
+// The target probe must be initialized. If you call this operation during initialization, the HoneypotProbeNotExist error is returned. Call ListHoneypotProbe to query the probe status and update the probe after initialization is complete.
 //
 // @param request - UpdateHoneypotProbeRequest
 //
@@ -70085,7 +72266,11 @@ func (client *Client) UpdateHoneypotProbeWithOptions(request *UpdateHoneypotProb
 
 // Summary:
 //
-// Updates the properties of a specified probe.
+// Updates the attributes of a specified probe.
+//
+// Description:
+//
+// The target probe must be initialized. If you call this operation during initialization, the HoneypotProbeNotExist error is returned. Call ListHoneypotProbe to query the probe status and update the probe after initialization is complete.
 //
 // @param request - UpdateHoneypotProbeRequest
 //
@@ -70103,7 +72288,7 @@ func (client *Client) UpdateHoneypotProbe(request *UpdateHoneypotProbeRequest) (
 
 // Summary:
 //
-// Modifies a probe service.
+// Modifies a honeypot probe service.
 //
 // @param request - UpdateHoneypotProbeBindRequest
 //
@@ -70191,7 +72376,7 @@ func (client *Client) UpdateHoneypotProbeBindWithOptions(request *UpdateHoneypot
 
 // Summary:
 //
-// Modifies a probe service.
+// Modifies a honeypot probe service.
 //
 // @param request - UpdateHoneypotProbeBindRequest
 //
@@ -70665,7 +72850,7 @@ func (client *Client) UpdateMaliciousFileWhitelistConfig(request *UpdateMaliciou
 
 // Summary:
 //
-// Manages multi-account authorization by editing allocation assignments in the administrator account.
+// Modifies the authorization allocation in multi-account authorization management.
 //
 // @param request - UpdateMultiUserInstancesRequest
 //
@@ -70709,7 +72894,7 @@ func (client *Client) UpdateMultiUserInstancesWithOptions(request *UpdateMultiUs
 
 // Summary:
 //
-// Manages multi-account authorization by editing allocation assignments in the administrator account.
+// Modifies the authorization allocation in multi-account authorization management.
 //
 // @param request - UpdateMultiUserInstancesRequest
 //
@@ -70747,6 +72932,10 @@ func (client *Client) UpdateOpaStrategyNewWithOptions(tmpReq *UpdateOpaStrategyN
 		request.AlarmDetailShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AlarmDetail, dara.String("AlarmDetail"), dara.String("json"))
 	}
 
+	if !dara.IsNil(tmpReq.RegistryScope) {
+		request.RegistryScopeShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.RegistryScope, dara.String("RegistryScope"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AlarmDetailShrink) {
 		query["AlarmDetail"] = request.AlarmDetailShrink
@@ -70774,6 +72963,10 @@ func (client *Client) UpdateOpaStrategyNewWithOptions(tmpReq *UpdateOpaStrategyN
 
 	if !dara.IsNil(request.MaliciousImage) {
 		query["MaliciousImage"] = request.MaliciousImage
+	}
+
+	if !dara.IsNil(request.RegistryScopeShrink) {
+		query["RegistryScope"] = request.RegistryScopeShrink
 	}
 
 	if !dara.IsNil(request.RuleAction) {
@@ -70975,6 +73168,10 @@ func (client *Client) UpdateOssScanConfig(request *UpdateOssScanConfigRequest) (
 //
 // Changes the protection edition bound to a server after you enable pay-as-you-go billing for Host and Container Security.
 //
+// Description:
+//
+// 调用前需通过 ModifyPostPayModuleSwitch 将按量付费模块开关（PostPayModuleSwitch）中的 POST_HOST 置为 1；若账号已购买包含主机安全的包年包月版本，按量付费与包年包月配置冲突时按量付费不可用，接口返回 ResultCode=7。
+//
 // @param request - UpdatePostPaidBindRelRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -71042,6 +73239,10 @@ func (client *Client) UpdatePostPaidBindRelWithOptions(request *UpdatePostPaidBi
 // Summary:
 //
 // Changes the protection edition bound to a server after you enable pay-as-you-go billing for Host and Container Security.
+//
+// Description:
+//
+// 调用前需通过 ModifyPostPayModuleSwitch 将按量付费模块开关（PostPayModuleSwitch）中的 POST_HOST 置为 1；若账号已购买包含主机安全的包年包月版本，按量付费与包年包月配置冲突时按量付费不可用，接口返回 ResultCode=7。
 //
 // @param request - UpdatePostPaidBindRelRequest
 //
@@ -71436,6 +73637,10 @@ func (client *Client) UpdateStrictEventNameWithOptions(request *UpdateStrictEven
 		query["Operator"] = request.Operator
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -71480,6 +73685,10 @@ func (client *Client) UpdateStrictEventName(request *UpdateStrictEventNameReques
 // Summary:
 //
 // Updates the machines included in a batch.
+//
+// Description:
+//
+// 调用前需先通过 AddPublishBatch 创建发布批次取得 BatchId；本接口与 AddPublishBatch 均要求账号具备大客户（BigCustomer）资质，可通过 GetCurrentVersionPublish 返回的 Data.BigCustomer 确认。
 //
 // @param request - UpdateTargetListByBatchRequest
 //
@@ -71529,6 +73738,10 @@ func (client *Client) UpdateTargetListByBatchWithOptions(request *UpdateTargetLi
 //
 // Updates the machines included in a batch.
 //
+// Description:
+//
+// 调用前需先通过 AddPublishBatch 创建发布批次取得 BatchId；本接口与 AddPublishBatch 均要求账号具备大客户（BigCustomer）资质，可通过 GetCurrentVersionPublish 返回的 Data.BigCustomer 确认。
+//
 // @param request - UpdateTargetListByBatchRequest
 //
 // @return UpdateTargetListByBatchResponse
@@ -71545,7 +73758,11 @@ func (client *Client) UpdateTargetListByBatch(request *UpdateTargetListByBatchRe
 
 // Summary:
 //
-// Updates the remark for a specified unknown threat detection process.
+// Updates the process details of intelligent behavior analytics.
+//
+// Description:
+//
+// 调用前需先通过 ListUnknownThreatDetectMachine 获取服务器 UUID，再通过 AddUnknownThreatDetectProcess 创建进程并取得进程 ID 作为 ProcessId。
 //
 // @param request - UpdateUnknownThreatDetectProcessRequest
 //
@@ -71593,7 +73810,11 @@ func (client *Client) UpdateUnknownThreatDetectProcessWithOptions(request *Updat
 
 // Summary:
 //
-// Updates the remark for a specified unknown threat detection process.
+// Updates the process details of intelligent behavior analytics.
+//
+// Description:
+//
+// 调用前需先通过 ListUnknownThreatDetectMachine 获取服务器 UUID，再通过 AddUnknownThreatDetectProcess 创建进程并取得进程 ID 作为 ProcessId。
 //
 // @param request - UpdateUnknownThreatDetectProcessRequest
 //
@@ -71611,7 +73832,7 @@ func (client *Client) UpdateUnknownThreatDetectProcess(request *UpdateUnknownThr
 
 // Summary:
 //
-// Updates an intelligent behavior analytics policy.
+// Updates the intelligent behavior analytics policy.
 //
 // @param request - UpdateUnknownThreatDetectStrategyRequest
 //
@@ -71671,7 +73892,7 @@ func (client *Client) UpdateUnknownThreatDetectStrategyWithOptions(request *Upda
 
 // Summary:
 //
-// Updates an intelligent behavior analytics policy.
+// Updates the intelligent behavior analytics policy.
 //
 // @param request - UpdateUnknownThreatDetectStrategyRequest
 //
@@ -71689,7 +73910,7 @@ func (client *Client) UpdateUnknownThreatDetectStrategy(request *UpdateUnknownTh
 
 // Summary:
 //
-// Updates the IP address whitelist of an image repository.
+// Updates the IP address whitelist of an image registry.
 //
 // @param request - UpdateWhiteListRequest
 //
@@ -71737,7 +73958,7 @@ func (client *Client) UpdateWhiteListWithOptions(request *UpdateWhiteListRequest
 
 // Summary:
 //
-// Updates the IP address whitelist of an image repository.
+// Updates the IP address whitelist of an image registry.
 //
 // @param request - UpdateWhiteListRequest
 //
@@ -71759,7 +73980,7 @@ func (client *Client) UpdateWhiteList(request *UpdateWhiteListRequest) (_result 
 //
 // Description:
 //
-// Application whitelist is a China-site public preview feature that no longer accepts new applications. Users who have already applied for or are using this feature can call this operation as usual.
+// The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this API operation as usual.
 //
 // @param request - UpdateWhiteListStrategyStatusRequest
 //
@@ -71819,7 +74040,7 @@ func (client *Client) UpdateWhiteListStrategyStatusWithOptions(request *UpdateWh
 //
 // Description:
 //
-// Application whitelist is a China-site public preview feature that no longer accepts new applications. Users who have already applied for or are using this feature can call this operation as usual.
+// The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this API operation as usual.
 //
 // @param request - UpdateWhiteListStrategyStatusRequest
 //
@@ -71939,13 +74160,13 @@ func (client *Client) UpgradeBackupPolicyVersion(request *UpgradeBackupPolicyVer
 //
 // Description:
 //
-// Before calling this operation to upgrade a honeypot management node version, ensure the following prerequisites are met:
+// Before you call this operation to upgrade the version of a honeypot management node, make sure that the following prerequisites are met:
 //
-// 1. A honeypot management node already exists. If no node exists, call the CreateHoneypotNode operation to create one first.
+// 1. A honeypot management node exists. If no node is available, call the CreateHoneypotNode operation to create one.
 //
 // 2. The probe quota is greater than zero (TotalProbeCount is greater than 0). The probe quota is allocated by purchasing a Security Center honeypot subscription.
 //
-// 3. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain the NodeId of the management node to be upgraded.
+// 3. You can call the ListHoneypotNode operation to obtain the NodeId of the management node to be upgraded.
 //
 // @param request - UpgradeHoneypotNodeRequest
 //
@@ -72001,13 +74222,13 @@ func (client *Client) UpgradeHoneypotNodeWithOptions(request *UpgradeHoneypotNod
 //
 // Description:
 //
-// Before calling this operation to upgrade a honeypot management node version, ensure the following prerequisites are met:
+// Before you call this operation to upgrade the version of a honeypot management node, make sure that the following prerequisites are met:
 //
-// 1. A honeypot management node already exists. If no node exists, call the CreateHoneypotNode operation to create one first.
+// 1. A honeypot management node exists. If no node is available, call the CreateHoneypotNode operation to create one.
 //
 // 2. The probe quota is greater than zero (TotalProbeCount is greater than 0). The probe quota is allocated by purchasing a Security Center honeypot subscription.
 //
-// 3. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain the NodeId of the management node to be upgraded.
+// 3. You can call the ListHoneypotNode operation to obtain the NodeId of the management node to be upgraded.
 //
 // @param request - UpgradeHoneypotNodeRequest
 //
@@ -72095,7 +74316,7 @@ func (client *Client) UpgradeVersionByUuids(request *UpgradeVersionByUuidsReques
 //
 // Description:
 //
-// Before calling this operation, complete the following steps in order:
+// Before you call this operation, complete the following steps in sequence:
 //
 // 1. Call [CreateHoneypotNode](~~CreateHoneypotNode~~) to create a management node, or call [ListHoneypotNode](~~ListHoneypotNode~~) to query existing nodes and obtain a valid NodeId.
 //
@@ -72175,7 +74396,7 @@ func (client *Client) UploadedHoneyPotFileWithOptions(request *UploadedHoneyPotF
 //
 // Description:
 //
-// Before calling this operation, complete the following steps in order:
+// Before you call this operation, complete the following steps in sequence:
 //
 // 1. Call [CreateHoneypotNode](~~CreateHoneypotNode~~) to create a management node, or call [ListHoneypotNode](~~ListHoneypotNode~~) to query existing nodes and obtain a valid NodeId.
 //
@@ -72201,7 +74422,7 @@ func (client *Client) UploadedHoneyPotFile(request *UploadedHoneyPotFileRequest)
 
 // Summary:
 //
-// Verifies existing baseline risks. If the verification passes, the status of the risk items is updated to passed.
+// Verifies existing baseline risks. If the verification succeeds, the status of the risk item is updated to passed.
 //
 // @param request - ValidateHcWarningsRequest
 //
@@ -72257,7 +74478,7 @@ func (client *Client) ValidateHcWarningsWithOptions(request *ValidateHcWarningsR
 
 // Summary:
 //
-// Verifies existing baseline risks. If the verification passes, the status of the risk items is updated to passed.
+// Verifies existing baseline risks. If the verification succeeds, the status of the risk item is updated to passed.
 //
 // @param request - ValidateHcWarningsRequest
 //
@@ -72275,7 +74496,7 @@ func (client *Client) ValidateHcWarnings(request *ValidateHcWarningsRequest) (_r
 
 // Summary:
 //
-// Authenticates whether the configuration information entered by a user is compliant with the requirements of the corresponding parameter settings.
+// Authenticates whether the configuration information entered by the user is in compliance with the requirements of the corresponding parameter settings.
 //
 // @param tmpReq - VerifyCheckCustomConfigRequest
 //
@@ -72312,6 +74533,10 @@ func (client *Client) VerifyCheckCustomConfigWithOptions(tmpReq *VerifyCheckCust
 		query["RepairConfigs"] = request.RepairConfigs
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.Type) {
 		query["Type"] = request.Type
 	}
@@ -72341,7 +74566,7 @@ func (client *Client) VerifyCheckCustomConfigWithOptions(tmpReq *VerifyCheckCust
 
 // Summary:
 //
-// Authenticates whether the configuration information entered by a user is compliant with the requirements of the corresponding parameter settings.
+// Authenticates whether the configuration information entered by the user is in compliance with the requirements of the corresponding parameter settings.
 //
 // @param request - VerifyCheckCustomConfigRequest
 //
@@ -72392,6 +74617,10 @@ func (client *Client) VerifyCheckInstanceResultWithOptions(request *VerifyCheckI
 
 	if !dara.IsNil(request.InstanceIds) {
 		query["InstanceIds"] = request.InstanceIds
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TaskSource) {
@@ -72466,6 +74695,10 @@ func (client *Client) VerifyCheckResultWithOptions(request *VerifyCheckResultReq
 
 	if !dara.IsNil(request.InstanceIds) {
 		query["InstanceIds"] = request.InstanceIds
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.TaskSource) {

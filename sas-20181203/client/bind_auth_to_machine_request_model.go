@@ -40,17 +40,17 @@ type iBindAuthToMachineRequest interface {
 }
 
 type BindAuthToMachineRequest struct {
-	// The authorization version of the asset. Valid values:
+	// Specifies the authorization version of the asset. Valid values:
 	//
-	// - **6**: Anti-virus Edition
+	// - **6**: Anti-virus Edition.
 	//
-	// - **5**: Advanced Edition
+	// - **5**: Premium Edition.
 	//
-	// - **3**: Enterprise Edition
+	// - **3**: Enterprise Edition.
 	//
-	// - **7**: Ultimate Edition
+	// - **7**: Ultimate Edition.
 	//
-	// - **10**: Value-added Service Edition
+	// - **10**: Value-added Service Edition.
 	//
 	// example:
 	//
@@ -58,31 +58,35 @@ type BindAuthToMachineRequest struct {
 	AuthVersion *int32 `json:"AuthVersion,omitempty" xml:"AuthVersion,omitempty"`
 	// Specifies whether to enable automatic binding. Valid values:
 	//
-	// - **0**: Disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: Enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//
 	// 1
 	AutoBind *int32 `json:"AutoBind,omitempty" xml:"AutoBind,omitempty"`
-	// The set of UUIDs to be bound.
+	// The collection of UUIDs to be bound.
 	//
-	// > **Bind*	- and **UnBind*	- cannot be empty at the same time.
+	// > **Bind*	- and **UnBind*	- cannot be left empty at the same time.
 	Bind []*string `json:"Bind,omitempty" xml:"Bind,omitempty" type:"Repeated"`
 	// Specifies whether to bind all assets. Default value: **false**. Valid values:
 	//
-	// - **true**: Yes
+	// - **true**: Yes.
 	//
-	// - **false**: No
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	BindAll *bool `json:"BindAll,omitempty" xml:"BindAll,omitempty"`
 	// The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	//
+	// example:
+	//
+	// 02fb3da4-130e-11e9-8e44-0016e04115b
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Sets the conditions for searching assets. This parameter is in JSON format. Pay attention to the case sensitivity when you specify this parameter.
+	// Specifies the conditions for searching assets. This parameter is in JSON format and is case-sensitive.
 	//
 	// > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
 	//
@@ -90,16 +94,16 @@ type BindAuthToMachineRequest struct {
 	//
 	// [{"name":"riskStatus","value":"YES"},{"name":"internetIp","value":"1.2.XX.XX"}]
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
-	// Specifies whether to only precheck the request. true: only prechecks the request and does not perform the actual operation. false: performs the request normally. Default value: false.
+	// Specifies whether to perform a dry run on the request. A value of true indicates that only the request is checked and the actual operation is not performed. A value of false indicates that the request is normally executed. Default value: false.
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// Specifies whether the operation is a pre-binding operation. Valid values:
 	//
-	// - **0**: No
+	// - **0**: No.
 	//
-	// - **1**: Yes
+	// - **1**: Yes.
 	//
 	//
-	// > After pre-binding is enabled, the system automatically binds the corresponding number of licenses of the specified version to the specified servers after the purchase is completed.
+	// > After you enable pre-binding, the system automatically binds the corresponding version of authorization licenses to the specified servers after the purchase is completed.
 	//
 	// example:
 	//
@@ -107,38 +111,43 @@ type BindAuthToMachineRequest struct {
 	IsPreBind *int32 `json:"IsPreBind,omitempty" xml:"IsPreBind,omitempty"`
 	// Specifies the logical relationship among multiple search conditions. Default value: **OR**. Valid values:
 	//
-	// - **OR**: Specifies the **OR*	- logical relationship among multiple conditions.
+	// - **OR**: The conditions have an **OR*	- logical relationship.
 	//
-	// - **AND**: Specifies the **AND*	- logical relationship among multiple conditions.
+	// - **AND**: The conditions have an **AND*	- logical relationship.
 	//
 	// example:
 	//
 	// OR
 	LogicalExp *string `json:"LogicalExp,omitempty" xml:"LogicalExp,omitempty"`
-	// The version of the order associated with the pre-binding operation. Valid values:
+	// Specifies the order version associated with the pre-binding operation. Valid values:
 	//
-	// - **level7**: Anti-virus Edition
+	// - **level7**: Anti-virus Edition.
 	//
-	// - **level3**: Advanced Edition
+	// - **level3**: Premium Edition.
 	//
-	// - **level2**: Enterprise Edition
+	// - **level2**: Enterprise Edition.
 	//
-	// - **level8**: Ultimate Edition
+	// - **level8**: Ultimate Edition.
 	//
-	// - **level10**: Value-added services only
+	// - **level10**: Value-added services only.
 	//
 	// example:
 	//
 	// level2
 	NtmVersion *string `json:"NtmVersion,omitempty" xml:"NtmVersion,omitempty"`
-	// The ID of the order associated with the pre-binding operation.
+	// The order ID associated with the pre-binding operation.
 	//
 	// example:
 	//
 	// 233016**0482
-	PreBindOrderId *int64  `json:"PreBindOrderId,omitempty" xml:"PreBindOrderId,omitempty"`
-	ProductCode    *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
-	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	PreBindOrderId *int64 `json:"PreBindOrderId,omitempty" xml:"PreBindOrderId,omitempty"`
+	// The product code, which specifies the product for which the authorization is bound. For example, EDR indicates that the EDR authorization is bound.
+	//
+	// example:
+	//
+	// EDR
+	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
 	//
 	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
@@ -146,9 +155,9 @@ type BindAuthToMachineRequest struct {
 	//
 	// 16670360956*****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The set of UUIDs to be unbound.
+	// The collection of UUIDs to be unbound.
 	//
-	// > **Bind*	- and **UnBind*	- cannot be empty at the same time.
+	// > **Bind*	- and **UnBind*	- cannot be left empty at the same time.
 	UnBind []*string `json:"UnBind,omitempty" xml:"UnBind,omitempty" type:"Repeated"`
 }
 

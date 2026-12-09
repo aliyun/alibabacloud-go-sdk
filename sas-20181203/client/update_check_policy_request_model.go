@@ -17,22 +17,24 @@ type iUpdateCheckPolicyRequest interface {
 	GetPolicyShowName() *string
 	SetPolicyType(v string) *UpdateCheckPolicyRequest
 	GetPolicyType() *string
+	SetResourceDirectoryAccountId(v int64) *UpdateCheckPolicyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *UpdateCheckPolicyRequest
 	GetType() *string
 }
 
 type UpdateCheckPolicyRequest struct {
-	// ID of the associated parent policy.
+	// The ID of the associated parent policy.
 	//
-	// (The specific dependency hierarchy, from low to high, is Section -> Requirement -> Standard).
+	// (The dependency hierarchy from lowest to highest is section, requirement, and standard.)
 	//
 	// example:
 	//
 	// 1000000000002
 	DependentPolicyId *int64 `json:"DependentPolicyId,omitempty" xml:"DependentPolicyId,omitempty"`
-	// ID of the custom policy.
+	// The ID of the custom policy.
 	//
-	// > You can obtain this parameter by calling the [ListCheckPolicies](~~ListCheckPolicies~~) API.
+	// >You can call the [ListCheckPolicies](~~ListCheckPolicies~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -40,19 +42,19 @@ type UpdateCheckPolicyRequest struct {
 	//
 	// 1000000000001
 	PolicyId *int64 `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
-	// Name of the custom classification.
+	// The name of the custom classification.
 	//
 	// example:
 	//
 	// testPolicyName
 	PolicyShowName *string `json:"PolicyShowName,omitempty" xml:"PolicyShowName,omitempty"`
-	// Classification type of the custom check item rule:
+	// The policy classification type of the custom check item rule. Valid values:
 	//
-	// - **STANDARD**: Add to standard.
+	// - **STANDARD**: Standard.
 	//
-	// - **REQUIREMENT**: Add to requirement.
+	// - **REQUIREMENT**: Requirement.
 	//
-	// - **SECTION**: Add to section.
+	// - **SECTION**: Section.
 	//
 	// This parameter is required.
 	//
@@ -60,13 +62,21 @@ type UpdateCheckPolicyRequest struct {
 	//
 	// STANDARD
 	PolicyType *string `json:"PolicyType,omitempty" xml:"PolicyType,omitempty"`
-	// Name of the associated major policy category (required when PolicyType is STANDARD):
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
 	//
-	// - **AISPM**: AI Configuration Management (AISPM).
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
-	// - **RISK**: Security Risk.
+	// example:
 	//
-	// - **COMPLIANCE**: Compliance Risk.
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:
+	//
+	// - **AISPM**: AI configuration management (AISPM).
+	//
+	// - **RISK**: Security risk.
+	//
+	// - **COMPLIANCE**: Compliance risk.
 	//
 	// example:
 	//
@@ -98,6 +108,10 @@ func (s *UpdateCheckPolicyRequest) GetPolicyType() *string {
 	return s.PolicyType
 }
 
+func (s *UpdateCheckPolicyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateCheckPolicyRequest) GetType() *string {
 	return s.Type
 }
@@ -119,6 +133,11 @@ func (s *UpdateCheckPolicyRequest) SetPolicyShowName(v string) *UpdateCheckPolic
 
 func (s *UpdateCheckPolicyRequest) SetPolicyType(v string) *UpdateCheckPolicyRequest {
 	s.PolicyType = &v
+	return s
+}
+
+func (s *UpdateCheckPolicyRequest) SetResourceDirectoryAccountId(v int64) *UpdateCheckPolicyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

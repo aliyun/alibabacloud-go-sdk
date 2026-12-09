@@ -24,13 +24,13 @@ type iListHoneypotProbeRequest interface {
 }
 
 type ListHoneypotProbeRequest struct {
-	// The page number of the page to return. Minimum value: **1**. Default value: **1**, which indicates that the first page is returned.
+	// The page number of the returned page. Pages start from page **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The probe name.
+	// The name of the probe.
 	//
 	// example:
 	//
@@ -46,41 +46,41 @@ type ListHoneypotProbeRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries per page for a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
+	// The maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned on each page.
 	//
-	// > Do not leave PageSize empty.
+	// > Do not leave this parameter empty.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The probe status. Valid values:
+	// The status of the probe. Valid values:
 	//
-	// - **installed**: Installation succeeded.
+	// - **installed**: installed successfully
 	//
-	// - **install_failed**: Installation failed.
+	// - **install_failed**: installation failed
 	//
-	// - **online**: Normal.
+	// - **online**: online
 	//
-	// - **offline**: Offline.
+	// - **offline**: offline
 	//
-	// - **unnormal**: Service exception.
+	// - **unnormal**: service exception
 	//
-	// - **unprobe**: Unauthorized.
+	// - **unprobe**: unauthorized
 	//
-	// - **uninstalling**: Uninstalling.
+	// - **uninstalling**: uninstalling
 	//
-	// - **uninstalled**: Uninstallation succeeded.
+	// - **uninstalled**: uninstalled successfully
 	//
-	// - **uninstall_failed**: Uninstallation failed.
+	// - **uninstall_failed**: uninstallation failed
 	//
-	// - **not_exist**: Not installed.
+	// - **not_exist**: not installed
 	//
 	// example:
 	//
 	// online
 	ProbeStatus *string `json:"ProbeStatus,omitempty" xml:"ProbeStatus,omitempty"`
-	// The probe type. Valid values:
+	// The type of the probe. Valid values:
 	//
 	// - **host_probe**: host probe
 	//

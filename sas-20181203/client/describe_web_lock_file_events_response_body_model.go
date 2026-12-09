@@ -217,7 +217,7 @@ type DescribeWebLockFileEventsResponseBodyList struct {
 	//
 	// example:
 	//
-	// D:\\test-tamper-proofing\\123.html
+	// D:\test-tamper-proofing\123.html
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
 	// The name of the process.
 	//
@@ -229,7 +229,7 @@ type DescribeWebLockFileEventsResponseBodyList struct {
 	//
 	// example:
 	//
-	// C:\\Windows\\explorer.exe
+	// C:\Windows\explorer.exe
 	ProcessPath *string `json:"ProcessPath,omitempty" xml:"ProcessPath,omitempty"`
 	// The status of the event on web tamper proofing. Valid values:
 	//

@@ -85,7 +85,7 @@ func (s *DeleteBackupSnapshotRequest) Validate() error {
 type DeleteBackupSnapshotRequestBackupSnapshotList struct {
 	// The ID of the backup client.
 	//
-	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -115,9 +115,9 @@ type DeleteBackupSnapshotRequestBackupSnapshotList struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the snapshot to be deleted.
+	// The ID of the snapshot to delete.
 	//
-	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -127,13 +127,13 @@ type DeleteBackupSnapshotRequestBackupSnapshotList struct {
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
 	// The type of the data source. Valid values:
 	//
-	// - **ECS_FILE**: backup snapshots of ECS files
+	// - **ECS_FILE**: backup snapshots of ECS files.
 	//
-	// - **OSS**: backup snapshots of Alibaba Cloud OSS
+	// - **OSS**: backup snapshots of Alibaba Cloud OSS.
 	//
-	// - **NAS**: backup snapshots of Alibaba Cloud NAS
+	// - **NAS**: backup snapshots of Alibaba Cloud NAS.
 	//
-	// - **OTS_TABLE**: backup snapshots of Alibaba Cloud Tablestore
+	// - **OTS_TABLE**: backup snapshots of Alibaba Cloud Tablestore.
 	//
 	// This parameter is required.
 	//
@@ -143,7 +143,7 @@ type DeleteBackupSnapshotRequestBackupSnapshotList struct {
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
 	// The ID of the backup vault for the restoration task.
 	//
-	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to obtain this parameter.
+	// > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
 	//
 	// This parameter is required.
 	//

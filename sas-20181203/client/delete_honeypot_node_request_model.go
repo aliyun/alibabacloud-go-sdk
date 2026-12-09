@@ -16,7 +16,7 @@ type iDeleteHoneypotNodeRequest interface {
 }
 
 type DeleteHoneypotNodeRequest struct {
-	// The language of the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - zh: Chinese
 	//

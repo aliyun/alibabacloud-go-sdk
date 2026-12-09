@@ -24,13 +24,13 @@ type iListHoneypotEventFlowsRequest interface {
 }
 
 type ListHoneypotEventFlowsRequest struct {
-	// The page number of the current page in a paged query. Default value: **1**.
+	// The page number of the current page for paging. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies whether the event has been handled. Valid values:
+	// Specifies whether the event is handled. Valid values:
 	//
 	// - **y**: Handled.
 	//
@@ -44,7 +44,7 @@ type ListHoneypotEventFlowsRequest struct {
 	Dealed *string `json:"Dealed,omitempty" xml:"Dealed,omitempty"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
@@ -52,15 +52,15 @@ type ListHoneypotEventFlowsRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return per page in a paged query. Default value: 100. If the PageSize parameter is left empty, 100 entries are returned by default.
+	// The maximum number of entries to return on each page for paging. Default value: 100. If this parameter is left empty, 100 entries are returned by default.
 	//
-	// > Do not leave PageSize empty.
+	// > Do not leave this parameter empty.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Invalid parameter.
+	// An invalid parameter.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type ListHoneypotEventFlowsRequest struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The ID of the alert event.
 	//
-	// >You can call the [ListHoneypotEvents](~~ListHoneypotEvents~~) operation to obtain this parameter.
+	// > You can call the [ListHoneypotEvents](~~ListHoneypotEvents~~) operation to query this parameter.
 	//
 	// example:
 	//

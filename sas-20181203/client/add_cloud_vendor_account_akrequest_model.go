@@ -90,7 +90,7 @@ type AddCloudVendorAccountAKRequest struct {
 	//
 	// example:
 	//
-	// {\\"product\\":\\"webFirewall\\",\\"remark\\":\\"remark\\"}
+	// {\"product\":\"webFirewall\",\"remark\":\"remark\"}
 	ExtendInfo *string `json:"ExtendInfo,omitempty" xml:"ExtendInfo,omitempty"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//

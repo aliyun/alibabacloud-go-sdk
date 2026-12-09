@@ -18,11 +18,11 @@ type iDescribeAttestorsResponseBody interface {
 }
 
 type DescribeAttestorsResponseBody struct {
-	// The witnesses.
+	// The attestors.
 	Attestors []*DescribeAttestorsResponseBodyAttestors `json:"Attestors,omitempty" xml:"Attestors,omitempty" type:"Repeated"`
 	// The pagination information.
 	PageInfo *DescribeAttestorsResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -96,19 +96,19 @@ type DescribeAttestorsResponseBodyAttestors struct {
 	//
 	// cn-hangzhou
 	KeyRegionId *string `json:"KeyRegionId,omitempty" xml:"KeyRegionId,omitempty"`
-	// The version ID of the Key Management Service (KMS) key.
+	// The ID of the KMS key version.
 	//
 	// example:
 	//
 	// 8d7c9c91-57ce-4cf4-a959-1e700e13****
 	KeyVersionId *string `json:"KeyVersionId,omitempty" xml:"KeyVersionId,omitempty"`
-	// The name of the witness.
+	// The name of the attestor.
 	//
 	// example:
 	//
 	// attestor-123
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The description.
+	// The remarks.
 	//
 	// example:
 	//
@@ -180,19 +180,19 @@ type DescribeAttestorsResponseBodyPageInfo struct {
 	//
 	// 20
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number.
+	// The page number of the current page returned in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries per page.
+	// The maximum number of entries returned on each page in a paging query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//

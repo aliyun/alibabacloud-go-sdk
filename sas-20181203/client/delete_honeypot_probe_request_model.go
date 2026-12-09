@@ -16,19 +16,17 @@ type iDeleteHoneypotProbeRequest interface {
 }
 
 type DeleteHoneypotProbeRequest struct {
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response messages. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the probe.
-	//
-	// > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to query the IDs of probes.
+	// The probe ID. You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//

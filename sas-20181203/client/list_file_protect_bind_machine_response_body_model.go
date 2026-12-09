@@ -20,7 +20,7 @@ type iListFileProtectBindMachineResponseBody interface {
 type ListFileProtectBindMachineResponseBody struct {
 	// The list of servers. The UUID of each server is returned.
 	List []*string `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// The paging information for the paged query.
+	// The paging information for a paged query.
 	PageInfo *ListFileProtectBindMachineResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
 	// Id of the request
 	//
@@ -75,7 +75,7 @@ func (s *ListFileProtectBindMachineResponseBody) Validate() error {
 }
 
 type ListFileProtectBindMachineResponseBodyPageInfo struct {
-	// The number of entries on the current page for a paged query.
+	// The number of entries returned on the current page during paging in a paged query.
 	//
 	// example:
 	//

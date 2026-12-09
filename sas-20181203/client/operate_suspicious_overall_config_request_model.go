@@ -15,6 +15,8 @@ type iOperateSuspiciousOverallConfigRequest interface {
 	GetLang() *string
 	SetNoTargetAsOn(v bool) *OperateSuspiciousOverallConfigRequest
 	GetNoTargetAsOn() *bool
+	SetResourceDirectoryAccountId(v int64) *OperateSuspiciousOverallConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *OperateSuspiciousOverallConfigRequest
 	GetSourceIp() *string
 	SetType(v string) *OperateSuspiciousOverallConfigRequest
@@ -55,7 +57,8 @@ type OperateSuspiciousOverallConfigRequest struct {
 	// example:
 	//
 	// true
-	NoTargetAsOn *bool `json:"NoTargetAsOn,omitempty" xml:"NoTargetAsOn,omitempty"`
+	NoTargetAsOn               *bool  `json:"NoTargetAsOn,omitempty" xml:"NoTargetAsOn,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -104,6 +107,10 @@ func (s *OperateSuspiciousOverallConfigRequest) GetNoTargetAsOn() *bool {
 	return s.NoTargetAsOn
 }
 
+func (s *OperateSuspiciousOverallConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *OperateSuspiciousOverallConfigRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -124,6 +131,11 @@ func (s *OperateSuspiciousOverallConfigRequest) SetLang(v string) *OperateSuspic
 
 func (s *OperateSuspiciousOverallConfigRequest) SetNoTargetAsOn(v bool) *OperateSuspiciousOverallConfigRequest {
 	s.NoTargetAsOn = &v
+	return s
+}
+
+func (s *OperateSuspiciousOverallConfigRequest) SetResourceDirectoryAccountId(v int64) *OperateSuspiciousOverallConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

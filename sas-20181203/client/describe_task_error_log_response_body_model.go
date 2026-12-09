@@ -70,7 +70,7 @@ type DescribeTaskErrorLogResponseBodyLogs struct {
 	//
 	// example:
 	//
-	// mv: cannot move \\"CentOS-Base.repo\\" to \\"CentOS-Base.repo.backup\\": Permission denied
+	// mv: cannot move \"CentOS-Base.repo\" to \"CentOS-Base.repo.backup\": Permission denied
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 

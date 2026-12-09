@@ -22,49 +22,45 @@ type iUpdateCheckScopeConfigRequest interface {
 }
 
 type UpdateCheckScopeConfigRequest struct {
-	// The JSON string of the automatic scan configuration. The following fields are included:
+	// The JSON string for the automatic scan configuration. Fields:
 	//
-	// - **autoInclude**: specifies whether to enable automatic scanning. Valid values: **true**: enabled. **false**: disabled.
+	// - **autoInclude**: specifies whether to enable automatic scanning. Valid values: **true*	- (enabled) and **false*	- (disabled).
 	//
-	// - **autoRule**: the configuration for enabling automatic scanning.
+	// - **autoRule**: the enablement configuration.
 	//
-	// - **ruleOperator**: the rule operator for the configuration. Set the value to **include**.
+	// - **ruleOperator**: the enablement configuration rule. Valid value: **include**.
 	//
-	// - **operator**: the logical operator. Set the value to **or**.
+	// - **operator**: the logical operator. Valid value: **or**.
 	//
 	// - **rule**: the rule.
 	//
-	// - **condition**: the rule condition. Valid values: **vendor**: vendor, **assetType**: primary asset type, **assetSubType**: secondary asset type.
+	// - **condition**: the rule condition. Valid values: **vendor*	- (vendor), **assetType*	- (primary asset type), and **assetSubType*	- (secondary asset type).
 	//
-	// > For specific meanings, refer to the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation.
+	// > For more information about the specific meanings, refer to the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation.
 	//
-	// This parameter is required when AutoType is set to 1 (automatic scan enabled). Provide a valid JSON configuration string. This parameter is not required when AutoType is set to 0.
+	// If AutoType is set to 1 (enable automatic scanning), this parameter is required and must be a valid JSON configuration string. If AutoType is set to 0, this parameter is optional.
 	//
 	// example:
 	//
-	// "{\\"autoInclude\\":true,\\"autoRule\\":{\\"ruleOperator\\":\\"include\\",\\"operator\\":\\"or\\",\\"rule\\":[{\\"condition\\":\\"assetSubType\\",\\"ruleOperator\\":\\"include\\",\\"value\\":[{\\"vendor\\":\\"0\\",\\"assetType\\":\\"0\\",\\"assetSubType\\":\\"100\\"}]}]}}"
+	// "{\"autoInclude\":true,\"autoRule\":{\"ruleOperator\":\"include\",\"operator\":\"or\",\"rule\":[{\"condition\":\"assetSubType\",\"ruleOperator\":\"include\",\"value\":[{\"vendor\":\"0\",\"assetType\":\"0\",\"assetSubType\":\"100\"}]}]}}"
 	AutoConfig *string `json:"AutoConfig,omitempty" xml:"AutoConfig,omitempty"`
 	// The type of the automatic scan configuration. Valid values:
 	//
-	// - **0**: Automatic scan is disabled.
+	// - **0**: disable automatic scanning
 	//
-	// - **1**: Automatically scan newly added cloud assets.
+	// - **1**: automatically scan new cloud assets
 	//
 	// example:
 	//
 	// 1
 	AutoType *int32 `json:"AutoType,omitempty" xml:"AutoType,omitempty"`
-	// The ID of the configuration.
-	//
-	// >Call the [GetCheckScopeConfig](~~GetCheckScopeConfig~~) operation to obtain this parameter.
+	// The configuration ID. You can call the [GetCheckScopeConfig](~~GetCheckScopeConfig~~) operation to query this parameter.
 	//
 	// example:
 	//
 	// 00cfa8161da093089e6804ba6a33****
 	ConfigId *string `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
-	// The ID of the Alibaba Cloud account that corresponds to the member accounts in the resource folder.
-	//
-	// >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	// The ID of the Alibaba Cloud account that is the primary account of the member accounts of the resource folder. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
 	//
 	// example:
 	//

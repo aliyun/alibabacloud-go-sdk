@@ -94,7 +94,7 @@ type DescribeSuspEventsShrinkRequest struct {
 	//
 	// 8df914418f4211fb****
 	AlarmUniqueInfo *string `json:"AlarmUniqueInfo,omitempty" xml:"AlarmUniqueInfo,omitempty"`
-	// The list of asset types.
+	// The collection of asset types.
 	AssetsTypeList []*string `json:"AssetsTypeList,omitempty" xml:"AssetsTypeList,omitempty" type:"Repeated"`
 	// The ID of the cluster for which you want to query alert events.
 	//
@@ -138,7 +138,7 @@ type DescribeSuspEventsShrinkRequest struct {
 	//
 	// ccf9769c22b844ff9b8d57417683b****
 	ContainerFieldValue *string `json:"ContainerFieldValue,omitempty" xml:"ContainerFieldValue,omitempty"`
-	// The page number of the page to return. Default value: **1**.
+	// The page number of the returned page. Default value: **1**.
 	//
 	// example:
 	//
@@ -166,7 +166,7 @@ type DescribeSuspEventsShrinkRequest struct {
 	//
 	// WEBSHELL
 	EventNames *string `json:"EventNames,omitempty" xml:"EventNames,omitempty"`
-	// The identifier of the data source to which the alert event belongs. Set the value to sas.
+	// The data source identifier of the alert event. Set the value to sas.
 	//
 	// example:
 	//
@@ -222,7 +222,7 @@ type DescribeSuspEventsShrinkRequest struct {
 	//
 	// ecs-xxx
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The list of alert event handling result codes.
+	// The collection of alert event handling result codes.
 	OperateErrorCodeList []*string `json:"OperateErrorCodeList,omitempty" xml:"OperateErrorCodeList,omitempty" type:"Repeated"`
 	// The end timestamp of the handling time.
 	//
@@ -236,13 +236,13 @@ type DescribeSuspEventsShrinkRequest struct {
 	//
 	// 2022-07-05 13:50:38
 	OperateTimeStart *string `json:"OperateTimeStart,omitempty" xml:"OperateTimeStart,omitempty"`
-	// The settings for the paged query, specifying the number of alert events to return on each page. Default value: **20**, which indicates that 20 alert events are returned on each page. Maximum value: 100.
+	// The number of alert events to return on each page. Default value: **20**, which indicates that 20 alert events are returned per page. Maximum value: 100.
 	//
 	// example:
 	//
 	// 20
 	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The Alarm Metric of the alert events to query. Valid values:
+	// The alert types of the alert events to query. Valid values:
 	//
 	// - **Abnormal process behavior**
 	//
@@ -256,7 +256,7 @@ type DescribeSuspEventsShrinkRequest struct {
 	//
 	// - **Malicious process (cloud scan)**
 	//
-	// - **Suspicious network connection**
+	// - **Suspicious network connectivity**
 	//
 	// - **Abnormal accounts**
 	//
@@ -286,7 +286,7 @@ type DescribeSuspEventsShrinkRequest struct {
 	//
 	// - **Malicious process (local scan)**
 	//
-	// - **Trusted exceptions**
+	// - **Trusted anomalies**
 	//
 	// - **Others**
 	//
@@ -302,9 +302,9 @@ type DescribeSuspEventsShrinkRequest struct {
 	//
 	// 192.168.XX.XX
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The ID of the Alibaba Cloud account to which the resource folder member accounts belong.
+	// The ID of the primary Alibaba Cloud account of the member account in the resource directory.
 	//
-	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -360,7 +360,7 @@ type DescribeSuspEventsShrinkRequest struct {
 	//
 	// - **8**: Marked as false positive.
 	//
-	// - **16**: Processing.
+	// - **16**: Handling.
 	//
 	// - **32**: Handled.
 	//
@@ -378,9 +378,9 @@ type DescribeSuspEventsShrinkRequest struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// Specifies whether the alert is in strict mode. Valid values:
 	//
-	// - N: No.
+	// - **N**: No.
 	//
-	// - Y: Yes.
+	// - **Y**: Yes.
 	//
 	// example:
 	//

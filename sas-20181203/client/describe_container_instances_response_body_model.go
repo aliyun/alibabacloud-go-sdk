@@ -144,7 +144,7 @@ type DescribeContainerInstancesResponseBodyContainerInstanceList struct {
 	//
 	// example:
 	//
-	// [{\\"exposedName\\":\\"nginx-ingress-lb\\",\\"exposedType\\":\\"LoadBalancer\\",\\"portDOList\\":[{\\"name\\":\\"http\\",\\"nodePort\\":32268,\\"port\\":80,\\"targetPort\\":80},{\\"name\\":\\"https\\",\\"nodePort\\":32376,\\"port\\":443,\\"targetPort\\":443}]}]
+	// [{\"exposedName\":\"nginx-ingress-lb\",\"exposedType\":\"LoadBalancer\",\"portDOList\":[{\"name\":\"http\",\"nodePort\":32268,\"port\":80,\"targetPort\":80},{\"name\":\"https\",\"nodePort\":32376,\"port\":443,\"targetPort\":443}]}]
 	ExposedDetail *string `json:"ExposedDetail,omitempty" xml:"ExposedDetail,omitempty"`
 	// The number of baseline risks.
 	//

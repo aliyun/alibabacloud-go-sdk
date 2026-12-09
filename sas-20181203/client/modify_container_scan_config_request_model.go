@@ -22,7 +22,7 @@ type ModifyContainerScanConfigRequest struct {
 	//
 	// example:
 	//
-	// [\\"logtail-ds\\",\\"alicloud-monitor-controller\\",\\"storage-snapshot-manager\\"]
+	// [\"logtail-ds\",\"alicloud-monitor-controller\",\"storage-snapshot-manager\"]
 	AppNames *string `json:"AppNames,omitempty" xml:"AppNames,omitempty"`
 	// The ID of the container cluster.
 	//

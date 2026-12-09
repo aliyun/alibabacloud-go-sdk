@@ -50,11 +50,11 @@ type CreateFileProtectClientRuleRequest struct {
 	//
 	// 0
 	AlertLevel *int32 `json:"AlertLevel,omitempty" xml:"AlertLevel,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
-	// xxx
+	// 8d4a7c16-25d9-4b74-b5a7-4b97d277e246
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The list of excluded users.
 	ExcludeUsers []*string `json:"ExcludeUsers,omitempty" xml:"ExcludeUsers,omitempty" type:"Repeated"`
@@ -78,17 +78,17 @@ type CreateFileProtectClientRuleRequest struct {
 	//
 	// linux
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
-	// The list of process monitoring paths. Wildcards are supported.
+	// The list of paths monitored by processes. Wildcards are supported.
 	//
 	// This parameter is required.
 	ProcPaths []*string `json:"ProcPaths,omitempty" xml:"ProcPaths,omitempty" type:"Repeated"`
-	// The action to take when the policy is hit. Valid values:
+	// The action to perform when the rule is matched. Valid values:
 	//
-	// - **monitor**: Alert.
+	// - **monitor**: Generates an alert.
 	//
-	// - **block**: Block.
+	// - **block**: Blocks the operation.
 	//
-	// - **pass**: Allow.
+	// - **pass**: Allows the operation.
 	//
 	// This parameter is required.
 	//
@@ -104,7 +104,7 @@ type CreateFileProtectClientRuleRequest struct {
 	//
 	// Rule****
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The rule status. Valid values:
+	// The status of the rule. Valid values:
 	//
 	// - **0**: Disabled.
 	//
@@ -116,7 +116,7 @@ type CreateFileProtectClientRuleRequest struct {
 	//
 	// 0
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The switch ID that corresponds to the rule.
+	// The ID of the switch associated with the rule.
 	//
 	// example:
 	//

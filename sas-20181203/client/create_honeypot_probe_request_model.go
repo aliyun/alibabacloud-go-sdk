@@ -34,11 +34,11 @@ type iCreateHoneypotProbeRequest interface {
 }
 
 type CreateHoneypotProbeRequest struct {
-	// Specifies whether to enable ARP spoof detection. Valid values:
+	// Specifies whether to enable ARP spoofing detection. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: enabled
 	//
-	// - **false**: Disabled.
+	// - **false**: disabled
 	//
 	// example:
 	//
@@ -50,9 +50,9 @@ type CreateHoneypotProbeRequest struct {
 	//
 	// 2022011817324588686
 	BusinessGroupId *string `json:"BusinessGroupId,omitempty" xml:"BusinessGroupId,omitempty"`
-	// The management node ID.
+	// The ID of the management node.
 	//
-	// > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
+	// > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain the value.
 	//
 	// This parameter is required.
 	//
@@ -60,7 +60,7 @@ type CreateHoneypotProbeRequest struct {
 	//
 	// a882e590-b87b-45a6-87b9-d0a3e5a0****
 	ControlNodeId *string `json:"ControlNodeId,omitempty" xml:"ControlNodeId,omitempty"`
-	// The probe name.
+	// The name of the probe.
 	//
 	// This parameter is required.
 	//
@@ -68,19 +68,19 @@ type CreateHoneypotProbeRequest struct {
 	//
 	// testHoneyPotProbe
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The collection of service configurations.
+	// The configuration service collection.
 	HoneypotBindList []*CreateHoneypotProbeRequestHoneypotBindList `json:"HoneypotBindList,omitempty" xml:"HoneypotBindList,omitempty" type:"Repeated"`
 	// Specifies whether to enable ping scan detection. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: enabled
 	//
-	// - **false**: Disabled.
+	// - **false**: disabled
 	//
 	// example:
 	//
 	// true
 	Ping *bool `json:"Ping,omitempty" xml:"Ping,omitempty"`
-	// The probe type. Valid values:
+	// The type of the probe. Valid values:
 	//
 	// - **host_probe**: host probe
 	//
@@ -92,7 +92,7 @@ type CreateHoneypotProbeRequest struct {
 	//
 	// host_probe
 	ProbeType *string `json:"ProbeType,omitempty" xml:"ProbeType,omitempty"`
-	// The probe version.
+	// The version of the probe.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type CreateHoneypotProbeRequest struct {
 	//
 	// 192.168.XX.XX
 	ProxyIp *string `json:"ProxyIp,omitempty" xml:"ProxyIp,omitempty"`
-	// The instance UUID.
+	// The UUID of the instance.
 	//
 	// > This parameter is required when **ProbeType*	- is set to **host_probe**.
 	//
@@ -114,7 +114,7 @@ type CreateHoneypotProbeRequest struct {
 	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
 	// The ID of the virtual private cloud (VPC).
 	//
-	// > This parameter is required when **ProbeType*	- is set to **vpc_black_hole_probe**. You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to obtain this value.
+	// > This parameter is required when **ProbeType*	- is set to **vpc_black_hole_probe**. You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to obtain the value.
 	//
 	// example:
 	//
@@ -245,9 +245,9 @@ func (s *CreateHoneypotProbeRequest) Validate() error {
 type CreateHoneypotProbeRequestHoneypotBindList struct {
 	// The list of listening ports.
 	BindPortList []*CreateHoneypotProbeRequestHoneypotBindListBindPortList `json:"BindPortList,omitempty" xml:"BindPortList,omitempty" type:"Repeated"`
-	// The honeypot ID.
+	// The ID of the honeypot.
 	//
-	// > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
+	// > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain the value.
 	//
 	// example:
 	//
@@ -297,9 +297,9 @@ func (s *CreateHoneypotProbeRequestHoneypotBindList) Validate() error {
 type CreateHoneypotProbeRequestHoneypotBindListBindPortList struct {
 	// Specifies whether to bind the port. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: yes
 	//
-	// - **false**: No.
+	// - **false**: no
 	//
 	// example:
 	//
@@ -313,9 +313,9 @@ type CreateHoneypotProbeRequestHoneypotBindListBindPortList struct {
 	EndPort *int32 `json:"EndPort,omitempty" xml:"EndPort,omitempty"`
 	// Specifies whether the port is fixed. Valid values:
 	//
-	// - **0**: No.
+	// - **0**: no
 	//
-	// - **1**: Yes.
+	// - **1**: yes
 	//
 	// example:
 	//
@@ -329,7 +329,7 @@ type CreateHoneypotProbeRequestHoneypotBindListBindPortList struct {
 	StartPort *int32 `json:"StartPort,omitempty" xml:"StartPort,omitempty"`
 	// The destination port.
 	//
-	// > This parameter is required when **HoneypotId*	- is not empty.
+	// > This parameter is required when **HoneypotId*	- is specified.
 	//
 	// example:
 	//

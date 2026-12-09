@@ -19,6 +19,8 @@ type iListOperationTaskRequest interface {
 	GetOperationTaskInstances() []*ListOperationTaskRequestOperationTaskInstances
 	SetPageSize(v int32) *ListOperationTaskRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListOperationTaskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatuses(v []*string) *ListOperationTaskRequest
 	GetStatuses() []*string
 	SetTaskId(v string) *ListOperationTaskRequest
@@ -30,89 +32,90 @@ type iListOperationTaskRequest interface {
 type ListOperationTaskRequest struct {
 	// The ID of the check item.
 	//
-	// > You can call the [ListCheckResult](~~ListCheckResult~~) API to obtain the check item ID.
+	// > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the check item ID.
 	//
 	// example:
 	//
 	// 76
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
-	// The page number to display in a paginated query.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Set the language type for the request and response messages. The default value is **zh**. Values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The instance information of the operation tasks to be queried.
+	// The instance information of the operation tasks to query.
 	OperationTaskInstances []*ListOperationTaskRequestOperationTaskInstances `json:"OperationTaskInstances,omitempty" xml:"OperationTaskInstances,omitempty" type:"Repeated"`
-	// The maximum number of items to display per page in a paginated query.
+	// The maximum number of entries to return on each page in a paging query.
 	//
 	// example:
 	//
 	// 10
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// A list of task statuses. Multiple statuses should be separated by commas (,). Values:
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The list of task statuses. Separate multiple statuses with commas (,). Valid values:
 	//
-	// - **INIT**: Initialization
+	// - **INIT**: Initialized.
 	//
-	// - **FAIL**: Processing failed
+	// - **FAIL**: Processing failed.
 	//
-	// - **THROTTLING**: Repairing concurrently
+	// - **THROTTLING**: Repairing concurrently.
 	//
-	// - **IN_BACKUP**: Backing up
+	// - **IN_BACKUP**: Backing up.
 	//
-	// - **BACKED_UP**: Backed up
+	// - **BACKED_UP**: Backed up.
 	//
-	// - **BACKUP_FAIL**: Backup failed
+	// - **BACKUP_FAIL**: Backup failed.
 	//
-	// - **REPAIRING**: Repairing
+	// - **REPAIRING**: Repairing.
 	//
-	// - **REPAIR_SUCCESS**: Repair succeeded
+	// - **REPAIR_SUCCESS**: Repair succeeded.
 	//
-	// - **REPAIR_FAIL**: Repair failed
+	// - **REPAIR_FAIL**: Repair failed.
 	//
-	// - **REPAIR_SUCCESS_VERIFYING**: Verifying repair success
+	// - **REPAIR_SUCCESS_VERIFYING**: Verifying repair success.
 	//
-	// - **REPAIR_SUCCESS_UNVERIFIED**: Repair success verification failed
+	// - **REPAIR_SUCCESS_UNVERIFIED**: Verification of repair success failed.
 	//
-	// - **REPAIR_SUCCESS_VERIFIED**: Repair success verified
+	// - **REPAIR_SUCCESS_VERIFIED**: Verification of repair success succeeded.
 	//
-	// - **REPAIR_RE_EXECUTE**: Re-executing repair
+	// - **REPAIR_RE_EXECUTE**: Re-executing repair.
 	//
-	// - **ROLL_BACKING**: Rolling back
+	// - **ROLL_BACKING**: Rolling back.
 	//
-	// - **ROLL_BACKED**: Rolled back
+	// - **ROLL_BACKED**: Rolled back.
 	//
-	// - **ROLL_BACK_FAIL**: Rollback failed
+	// - **ROLL_BACK_FAIL**: Rollback failed.
 	//
-	// - **ROLL_BACK_INIT**: Rollback initiated
+	// - **ROLL_BACK_INIT**: Rollback initiated.
 	//
-	// - **ROLL_BACK_VERIFYING**: Verifying rollback success
+	// - **ROLL_BACK_VERIFYING**: Verifying rollback success.
 	//
-	// - **ROLL_BACK_UNVERIFIED**: Rollback success verification failed
+	// - **ROLL_BACK_UNVERIFIED**: Verification of rollback success failed.
 	//
-	// - **ROLL_BACK_VERIFIED**: Rollback success verified
+	// - **ROLL_BACK_VERIFIED**: Rollback success verified.
 	Statuses []*string `json:"Statuses,omitempty" xml:"Statuses,omitempty" type:"Repeated"`
-	// The ID of the task to be queried.
+	// The ID of the task to query.
 	//
 	// example:
 	//
 	// d7b2acf8d362742123e4a84e1bf8****
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The type of operation task to be queried:
+	// The type of the operation task to query. Valid values:
 	//
-	// - REPAIR: Repair
+	// - REPAIR: Repair.
 	//
-	// - ROLLBACK: Rollback
+	// - ROLLBACK: Rollback.
 	//
 	// example:
 	//
@@ -146,6 +149,10 @@ func (s *ListOperationTaskRequest) GetOperationTaskInstances() []*ListOperationT
 
 func (s *ListOperationTaskRequest) GetPageSize() *int32 {
 	return s.PageSize
+}
+
+func (s *ListOperationTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ListOperationTaskRequest) GetStatuses() []*string {
@@ -185,6 +192,11 @@ func (s *ListOperationTaskRequest) SetPageSize(v int32) *ListOperationTaskReques
 	return s
 }
 
+func (s *ListOperationTaskRequest) SetResourceDirectoryAccountId(v int64) *ListOperationTaskRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
+}
+
 func (s *ListOperationTaskRequest) SetStatuses(v []*string) *ListOperationTaskRequest {
 	s.Statuses = v
 	return s
@@ -220,13 +232,13 @@ type ListOperationTaskRequestOperationTaskInstances struct {
 	//
 	// am-bp1vy2yaj1nvx****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the region where the instance is located.
+	// The region ID of the instance.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Cloud asset vendor.
+	// The cloud asset vendor.
 	//
 	// example:
 	//

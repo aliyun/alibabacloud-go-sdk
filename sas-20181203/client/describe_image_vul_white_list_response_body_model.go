@@ -205,7 +205,7 @@ type DescribeImageVulWhiteListResponseBodyImageVulWhitelist struct {
 	//
 	// example:
 	//
-	// {\\"type\\":\\"repo\\",\\"target\\":[\\"sas_test/script_0209\\",\\"sas_test/script\\"]}
+	// {\"type\":\"repo\",\"target\":[\"sas_test/script_0209\",\"sas_test/script\"]}
 	Target *string `json:"Target,omitempty" xml:"Target,omitempty"`
 	// The type of the vulnerability. Valid values:
 	//

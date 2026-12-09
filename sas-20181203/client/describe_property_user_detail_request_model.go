@@ -36,13 +36,13 @@ type iDescribePropertyUserDetailRequest interface {
 }
 
 type DescribePropertyUserDetailRequest struct {
-	// The number of the page to return. Default value: **1**.
+	// Specifies the page number from which to display the query results. Default value: **1**, which indicates that the results are displayed starting from the first page.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies whether fuzzy match is supported for the account name. To enable fuzzy match, set this parameter to **1**. Other values or an empty value indicate that fuzzy match is not supported.
+	// Specifies whether fuzzy match is supported for the account name. To enable fuzzy match, set this parameter to **1**. Any other value or an empty value indicates that fuzzy match is not supported.
 	//
 	// example:
 	//
@@ -50,9 +50,9 @@ type DescribePropertyUserDetailRequest struct {
 	Extend *string `json:"Extend,omitempty" xml:"Extend,omitempty"`
 	// Specifies whether the account to query has root permissions. Valid values:
 	//
-	// - **0**: No.
+	// - **0**: no
 	//
-	// - **1**: Yes.
+	// - **1**: yes
 	//
 	// example:
 	//
@@ -70,15 +70,15 @@ type DescribePropertyUserDetailRequest struct {
 	//
 	// 164922523600
 	LastLoginTimeStart *int64 `json:"LastLoginTimeStart,omitempty" xml:"LastLoginTimeStart,omitempty"`
-	// The token that specifies the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.
+	// The token that marks the position from which to start reading. An empty value indicates that the reading starts from the beginning.
 	//
-	// > You do not need to specify this parameter for the first call. The response will contain the NextToken for the second call, and each subsequent response will contain the NextToken for the next call.
+	// > You do not need to specify this parameter for the first call. The response to the first call includes the NextToken for the second call. The response to each subsequent call includes the NextToken for the next call.
 	//
 	// example:
 	//
 	// E17B501887A2D3AA5E8360A6EFA3B***
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The Settings for the number of account Asset fingerprint entries to return on each page during paging for a paged query. Default value: **10**, which indicates that 10 account Asset fingerprint entries are returned on each page.
+	// The number of account Asset Fingerprints returned on each page in a paged query. Default value: **10**, which indicates that 10 account Asset Fingerprints are returned on each page.
 	//
 	// example:
 	//
@@ -90,19 +90,19 @@ type DescribePropertyUserDetailRequest struct {
 	//
 	// 192.168.XX.XX
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The ID of the management account for the member accounts in the resource folder.
+	// The ID of the Alibaba Cloud account of the member account in the resource directory.
 	//
-	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// 1234567890123456
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// Specifies whether to use the NextToken method to retrieve vulnerability list data. If this parameter is used, TotalCount is no longer returned. Valid values:
+	// Specifies whether to use the NextToken method to retrieve the vulnerability list. If this parameter is used, TotalCount is not returned. Valid values:
 	//
-	// - **true**: Use the NextToken method.
+	// - **true**: uses the NextToken method.
 	//
-	// - **false**: Do not use the NextToken method.
+	// - **false**: does not use the NextToken method.
 	//
 	// example:
 	//

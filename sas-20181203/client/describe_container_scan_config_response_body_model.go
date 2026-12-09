@@ -89,7 +89,7 @@ type DescribeContainerScanConfigResponseBodyData struct {
 	//
 	// example:
 	//
-	// [\\"alicloud-monitor-controller\\"]
+	// [\"alicloud-monitor-controller\"]
 	AppNames *string `json:"AppNames,omitempty" xml:"AppNames,omitempty"`
 	// The number of selected applications.
 	//

@@ -15,30 +15,44 @@ type iDeleteK8sAccessInfoRequest interface {
 	GetAliyunYundunGatewayPopName() *string
 	SetAliyunYundunGatewayProjectName(v string) *DeleteK8sAccessInfoRequest
 	GetAliyunYundunGatewayProjectName() *string
+	SetClusterId(v string) *DeleteK8sAccessInfoRequest
+	GetClusterId() *string
 	SetId(v int64) *DeleteK8sAccessInfoRequest
 	GetId() *int64
 }
 
 type DeleteK8sAccessInfoRequest struct {
-	// This parameter is deprecated and can be ignored.
+	// Deprecated
+	//
+	// **[Deprecated]*	- This parameter is deprecated and can be ignored.
 	//
 	// example:
 	//
 	// None
 	AliyunYundunGatewayApiName *string `json:"AliyunYundunGatewayApiName,omitempty" xml:"AliyunYundunGatewayApiName,omitempty"`
-	// This parameter is deprecated and can be ignored.
+	// Deprecated
+	//
+	// **[Deprecated]*	- This parameter is deprecated and can be ignored.
 	//
 	// example:
 	//
 	// None
 	AliyunYundunGatewayPopName *string `json:"AliyunYundunGatewayPopName,omitempty" xml:"AliyunYundunGatewayPopName,omitempty"`
-	// This parameter is deprecated and can be ignored.
+	// Deprecated
+	//
+	// **[Deprecated]*	- This parameter is deprecated and can be ignored.
 	//
 	// example:
 	//
 	// None
 	AliyunYundunGatewayProjectName *string `json:"AliyunYundunGatewayProjectName,omitempty" xml:"AliyunYundunGatewayProjectName,omitempty"`
-	// The default value generated when accessing Kubernetes. You can obtain the ID by calling the [GenerateK8sAccessInfo](https://help.aliyun.com/document_detail/2623602.html) operation.
+	// The cluster ID. To delete a multi-cloud installation, you must provide both the folder ClusterId and the record Id. If this parameter is omitted, the legacy self-managed path is retained.
+	//
+	// example:
+	//
+	// cf3824769c85441b4bf3****
+	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	// The default value generated when connecting to Kubernetes. You can obtain the ID by calling the [GenerateK8sAccessInfo](https://help.aliyun.com/document_detail/2623602.html) operation.
 	//
 	// This parameter is required.
 	//
@@ -68,6 +82,10 @@ func (s *DeleteK8sAccessInfoRequest) GetAliyunYundunGatewayProjectName() *string
 	return s.AliyunYundunGatewayProjectName
 }
 
+func (s *DeleteK8sAccessInfoRequest) GetClusterId() *string {
+	return s.ClusterId
+}
+
 func (s *DeleteK8sAccessInfoRequest) GetId() *int64 {
 	return s.Id
 }
@@ -84,6 +102,11 @@ func (s *DeleteK8sAccessInfoRequest) SetAliyunYundunGatewayPopName(v string) *De
 
 func (s *DeleteK8sAccessInfoRequest) SetAliyunYundunGatewayProjectName(v string) *DeleteK8sAccessInfoRequest {
 	s.AliyunYundunGatewayProjectName = &v
+	return s
+}
+
+func (s *DeleteK8sAccessInfoRequest) SetClusterId(v string) *DeleteK8sAccessInfoRequest {
+	s.ClusterId = &v
 	return s
 }
 

@@ -93,7 +93,7 @@ type DescribeVulListPageResponseBodyData struct {
 	//
 	// example:
 	//
-	// {\\"relatedType\\":[{\\"type\\":\\"sys\\"}]}
+	// {\"relatedType\":[{\"type\":\"sys\"}]}
 	ExtAegis *string `json:"ExtAegis,omitempty" xml:"ExtAegis,omitempty"`
 	// The primary key ID in the database.
 	//

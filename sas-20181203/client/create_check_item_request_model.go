@@ -23,6 +23,8 @@ type iCreateCheckItemRequest interface {
 	GetInstanceType() *string
 	SetRemark(v string) *CreateCheckItemRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *CreateCheckItemRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskLevel(v string) *CreateCheckItemRequest
 	GetRiskLevel() *string
 	SetSectionIds(v []*int64) *CreateCheckItemRequest
@@ -38,7 +40,7 @@ type iCreateCheckItemRequest interface {
 type CreateCheckItemRequest struct {
 	// The help information of the check item.
 	AssistInfo *CreateCheckItemRequestAssistInfo `json:"AssistInfo,omitempty" xml:"AssistInfo,omitempty" type:"Struct"`
-	// The rule definition of the custom check item.
+	// The definition rule of the custom check item.
 	//
 	// This parameter is required.
 	//
@@ -82,6 +84,14 @@ type CreateCheckItemRequest struct {
 	//
 	// remark
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The risk level of the check item. Valid values:
 	//
 	// - **HIGH**: High risk.
@@ -96,7 +106,7 @@ type CreateCheckItemRequest struct {
 	//
 	// LOW
 	RiskLevel *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
-	// The IDs of the sections associated with the check item.
+	// The array of section IDs associated with the check item.
 	//
 	// This parameter is required.
 	SectionIds []*int64 `json:"SectionIds,omitempty" xml:"SectionIds,omitempty" type:"Repeated"`
@@ -104,13 +114,13 @@ type CreateCheckItemRequest struct {
 	Solution *CreateCheckItemRequestSolution `json:"Solution,omitempty" xml:"Solution,omitempty" type:"Struct"`
 	// The status of the check item. Valid values:
 	//
-	// - **EDIT**: Being edited.
+	// - **EDIT**: Editing.
 	//
 	// - **RELEASE**: Published.
 	//
-	// > - Changing the status from **Published*	- to **Being edited*	- will purge all historical records.
+	// > - Changing the status from **Published*	- to **Editing*	- clears all historical records.
 	//
-	// > - Only check items in the **Published*	- status can be used for checks.
+	// > - You can use the check item to perform checks only when it is in the **Published*	- state.
 	//
 	// This parameter is required.
 	//
@@ -164,6 +174,10 @@ func (s *CreateCheckItemRequest) GetInstanceType() *string {
 
 func (s *CreateCheckItemRequest) GetRemark() *string {
 	return s.Remark
+}
+
+func (s *CreateCheckItemRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *CreateCheckItemRequest) GetRiskLevel() *string {
@@ -221,6 +235,11 @@ func (s *CreateCheckItemRequest) SetRemark(v string) *CreateCheckItemRequest {
 	return s
 }
 
+func (s *CreateCheckItemRequest) SetResourceDirectoryAccountId(v int64) *CreateCheckItemRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
+}
+
 func (s *CreateCheckItemRequest) SetRiskLevel(v string) *CreateCheckItemRequest {
 	s.RiskLevel = &v
 	return s
@@ -268,7 +287,7 @@ func (s *CreateCheckItemRequest) Validate() error {
 type CreateCheckItemRequestAssistInfo struct {
 	// The type of the help information for the check item risk. Valid values:
 	//
-	// - **text**: text
+	// - **text**: Text.
 	//
 	// example:
 	//
@@ -315,13 +334,13 @@ func (s *CreateCheckItemRequestAssistInfo) Validate() error {
 type CreateCheckItemRequestDescription struct {
 	// The type of the check item description. Valid values:
 	//
-	// - **text**: text
+	// - **text**: Text.
 	//
 	// example:
 	//
 	// text
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The content of the description.
+	// The specific content of the description.
 	//
 	// example:
 	//
@@ -360,9 +379,9 @@ func (s *CreateCheckItemRequestDescription) Validate() error {
 }
 
 type CreateCheckItemRequestSolution struct {
-	// The type of the check item solution information. Valid values:
+	// The type of the solution information for the check item. Valid values:
 	//
-	// - **text**: text
+	// - **text**: Text.
 	//
 	// example:
 	//

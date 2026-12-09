@@ -100,7 +100,7 @@ type ListAutoTagRulesResponseBodyAutoTagRuleList struct {
 	//
 	// example:
 	//
-	// [{\\"groups\\":\\"0\\",\\"fieldValueType\\":\\"string\\",\\"field\\":\\"internetIp\\",\\"operator\\":\\"equals\\",\\"value\\":\\"12.0.0.1\\"}]
+	// [{\"groups\":\"0\",\"fieldValueType\":\"string\",\"field\":\"internetIp\",\"operator\":\"equals\",\"value\":\"12.0.0.1\"}]
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The ID of the rule.
 	//
@@ -130,7 +130,7 @@ type ListAutoTagRulesResponseBodyAutoTagRuleList struct {
 	//
 	// example:
 	//
-	// {\\"tagId\\":4577447}
+	// {\"tagId\":4577447}
 	TagContext *string `json:"TagContext,omitempty" xml:"TagContext,omitempty"`
 	// The type of the tag. Valid values:
 	//

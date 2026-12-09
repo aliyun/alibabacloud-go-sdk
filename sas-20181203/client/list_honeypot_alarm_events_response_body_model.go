@@ -18,7 +18,7 @@ type iListHoneypotAlarmEventsResponseBody interface {
 }
 
 type ListHoneypotAlarmEventsResponseBody struct {
-	// The alert events.
+	// The list of alert events.
 	HoneypotAlarmEvents []*ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEvents `json:"HoneypotAlarmEvents,omitempty" xml:"HoneypotAlarmEvents,omitempty" type:"Repeated"`
 	// The pagination information.
 	PageInfo *ListHoneypotAlarmEventsResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
@@ -90,13 +90,13 @@ type ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEvents struct {
 	//
 	// 940272
 	AlarmEventId *int64 `json:"AlarmEventId,omitempty" xml:"AlarmEventId,omitempty"`
-	// The name of the alert event.
+	// The alert event name.
 	//
 	// example:
 	//
 	// Attack Honeypot
 	AlarmEventName *string `json:"AlarmEventName,omitempty" xml:"AlarmEventName,omitempty"`
-	// The type of the alert event.
+	// The alert event type.
 	//
 	// example:
 	//
@@ -108,33 +108,33 @@ type ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEvents struct {
 	//
 	// 167e6fc0d931917d2059efcd1d00f6ab
 	AlarmUniqueInfo *string `json:"AlarmUniqueInfo,omitempty" xml:"AlarmUniqueInfo,omitempty"`
-	// The total number of times that the alert event was generated.
+	// The total number of occurrences of the event.
 	//
 	// example:
 	//
 	// 11
 	EventCount *int32 `json:"EventCount,omitempty" xml:"EventCount,omitempty"`
-	// The timestamp that indicates the time when the alert event was first detected. Unit: milliseconds.
+	// The timestamp when the event was first detected. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1658193602000
 	FirstTime *int64 `json:"FirstTime,omitempty" xml:"FirstTime,omitempty"`
-	// The timestamp that indicates the time when the alert event was last detected. Unit: milliseconds.
+	// The timestamp when the event was last detected. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1660610772000
 	LastTime *int64 `json:"LastTime,omitempty" xml:"LastTime,omitempty"`
-	// The risk information.
+	// The list of risk summaries.
 	MergeFieldList []*ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEventsMergeFieldList `json:"MergeFieldList,omitempty" xml:"MergeFieldList,omitempty" type:"Repeated"`
-	// The handling status of the alert event. Valid values:
+	// The processing status of the alert event. Valid values:
 	//
-	// 	- **1**: pending
+	// - **1**: Pending
 	//
-	// 	- **2**: ignored
+	// - **2**: Ignored
 	//
-	// 	- **4**: confirmed
+	// - **4**: Confirmed
 	//
 	// example:
 	//
@@ -142,11 +142,11 @@ type ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEvents struct {
 	OperateStatus *int32 `json:"OperateStatus,omitempty" xml:"OperateStatus,omitempty"`
 	// The risk level. Valid values:
 	//
-	// 	- **2**: low
+	// - **2**: Low risk
 	//
-	// 	- **3**: medium
+	// - **3**: Medium risk
 	//
-	// 	- **4**: high
+	// - **4**: High risk
 	//
 	// example:
 	//
@@ -266,7 +266,7 @@ func (s *ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEvents) Validate() erro
 }
 
 type ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEventsMergeFieldList struct {
-	// The extended value that corresponds to the field key.
+	// The extended value of the field key.
 	//
 	// example:
 	//
@@ -278,13 +278,13 @@ type ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEventsMergeFieldList struct
 	//
 	// dest_ip_count
 	FieldKey *string `json:"FieldKey,omitempty" xml:"FieldKey,omitempty"`
-	// The type of the field. You can ignore this internal parameter.
+	// The field type. This is an internal field and can be ignored.
 	//
 	// example:
 	//
 	// level1_item3
 	FieldType *string `json:"FieldType,omitempty" xml:"FieldType,omitempty"`
-	// The value that corresponds to the field key.
+	// The value of the field key.
 	//
 	// example:
 	//
@@ -341,13 +341,13 @@ func (s *ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEventsMergeFieldList) V
 }
 
 type ListHoneypotAlarmEventsResponseBodyPageInfo struct {
-	// The number of entries returned on the current page.
+	// The number of entries returned on the current page when paging.
 	//
 	// example:
 	//
 	// 2
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the returned page.
+	// The current page number.
 	//
 	// example:
 	//
@@ -359,7 +359,7 @@ type ListHoneypotAlarmEventsResponseBodyPageInfo struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//

@@ -11,6 +11,8 @@ type iDescribeContainerCriteriaRequest interface {
 	GoString() string
 	SetGroupField(v string) *DescribeContainerCriteriaRequest
 	GetGroupField() *string
+	SetIncludeMulticloud(v bool) *DescribeContainerCriteriaRequest
+	GetIncludeMulticloud() *bool
 	SetValue(v string) *DescribeContainerCriteriaRequest
 	GetValue() *string
 }
@@ -18,23 +20,29 @@ type iDescribeContainerCriteriaRequest interface {
 type DescribeContainerCriteriaRequest struct {
 	// The search field. Valid values:
 	//
-	// - **pod**: pod.
+	// - **pod**: Pod.
 	//
-	// - **appName**: application name.
+	// - **appName**: Application name.
 	//
-	// - **clusterId**: cluster ID.
+	// - **clusterId**: Cluster ID.
 	//
-	// - **namespace**: namespace.
+	// - **namespace**: Namespace.
 	//
-	// - **image**: image.
+	// - **image**: Image.
 	//
-	// - **containerScan**: container scan.
+	// - **containerScan**: Container scan.
 	//
 	// example:
 	//
 	// clusterId
 	GroupField *string `json:"GroupField,omitempty" xml:"GroupField,omitempty"`
-	// The value of the search field. Fuzzy match is supported for application names, node names, namespaces, cluster names, public IP addresses, pod addresses, regions, pods, instance IDs, cluster IDs, and container IDs.
+	// Specifies whether to include connected multi-cloud clusters in the cluster search criteria. If this parameter is set to true, GroupField must be set to clusterId. If this parameter is not specified or is set to false, the original search criteria are used.
+	//
+	// example:
+	//
+	// true
+	IncludeMulticloud *bool `json:"IncludeMulticloud,omitempty" xml:"IncludeMulticloud,omitempty"`
+	// The value of the search field. Fuzzy search is supported for application names, node names, namespaces, cluster names, public IP addresses, pod IP addresses, regions, pods, instance IDs, cluster IDs, and container IDs.
 	//
 	// example:
 	//
@@ -54,12 +62,21 @@ func (s *DescribeContainerCriteriaRequest) GetGroupField() *string {
 	return s.GroupField
 }
 
+func (s *DescribeContainerCriteriaRequest) GetIncludeMulticloud() *bool {
+	return s.IncludeMulticloud
+}
+
 func (s *DescribeContainerCriteriaRequest) GetValue() *string {
 	return s.Value
 }
 
 func (s *DescribeContainerCriteriaRequest) SetGroupField(v string) *DescribeContainerCriteriaRequest {
 	s.GroupField = &v
+	return s
+}
+
+func (s *DescribeContainerCriteriaRequest) SetIncludeMulticloud(v bool) *DescribeContainerCriteriaRequest {
+	s.IncludeMulticloud = &v
 	return s
 }
 

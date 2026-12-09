@@ -17,6 +17,8 @@ type iVerifyCheckCustomConfigShrinkRequest interface {
 	GetCustomConfigs() []*VerifyCheckCustomConfigShrinkRequestCustomConfigs
 	SetRepairConfigs(v []*VerifyCheckCustomConfigShrinkRequestRepairConfigs) *VerifyCheckCustomConfigShrinkRequest
 	GetRepairConfigs() []*VerifyCheckCustomConfigShrinkRequestRepairConfigs
+	SetResourceDirectoryAccountId(v int64) *VerifyCheckCustomConfigShrinkRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *VerifyCheckCustomConfigShrinkRequest
 	GetType() *string
 }
@@ -33,8 +35,9 @@ type VerifyCheckCustomConfigShrinkRequest struct {
 	// The list of custom parameter configuration items for the check item.
 	CustomConfigs []*VerifyCheckCustomConfigShrinkRequestCustomConfigs `json:"CustomConfigs,omitempty" xml:"CustomConfigs,omitempty" type:"Repeated"`
 	// The repair parameters supported by the repair feature of the check item.
-	RepairConfigs []*VerifyCheckCustomConfigShrinkRequestRepairConfigs `json:"RepairConfigs,omitempty" xml:"RepairConfigs,omitempty" type:"Repeated"`
-	// The validation type for Threat Detection Service parameters. Valid values:
+	RepairConfigs              []*VerifyCheckCustomConfigShrinkRequestRepairConfigs `json:"RepairConfigs,omitempty" xml:"RepairConfigs,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64                                               `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The parameter validation type for Threat Detection Service. Valid values:
 	//
 	// - **REPAIR_CONFIG**: repair and custom parameter validation (default).
 	//
@@ -70,6 +73,10 @@ func (s *VerifyCheckCustomConfigShrinkRequest) GetRepairConfigs() []*VerifyCheck
 	return s.RepairConfigs
 }
 
+func (s *VerifyCheckCustomConfigShrinkRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *VerifyCheckCustomConfigShrinkRequest) GetType() *string {
 	return s.Type
 }
@@ -91,6 +98,11 @@ func (s *VerifyCheckCustomConfigShrinkRequest) SetCustomConfigs(v []*VerifyCheck
 
 func (s *VerifyCheckCustomConfigShrinkRequest) SetRepairConfigs(v []*VerifyCheckCustomConfigShrinkRequestRepairConfigs) *VerifyCheckCustomConfigShrinkRequest {
 	s.RepairConfigs = v
+	return s
+}
+
+func (s *VerifyCheckCustomConfigShrinkRequest) SetResourceDirectoryAccountId(v int64) *VerifyCheckCustomConfigShrinkRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -122,13 +134,13 @@ func (s *VerifyCheckCustomConfigShrinkRequest) Validate() error {
 }
 
 type VerifyCheckCustomConfigShrinkRequestCustomConfigs struct {
-	// The name of the custom configuration item for the check item. The name is unique within the check item.
+	// The name of the custom configuration item for the check item. The name is unique within the same check item.
 	//
 	// example:
 	//
 	// IPList
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The operation type of the custom configuration item for the check item. Set this parameter to DELETE only for deletion operations. You do not need to specify this parameter for creation or update operations.
+	// The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
 	//
 	// example:
 	//
@@ -182,19 +194,19 @@ func (s *VerifyCheckCustomConfigShrinkRequestCustomConfigs) Validate() error {
 }
 
 type VerifyCheckCustomConfigShrinkRequestRepairConfigs struct {
-	// The ID of the repair flow that corresponds to the repair operation.
+	// The ID of the repair flow corresponding to the repair operation.
 	//
 	// example:
 	//
 	// 7fec0a3395b345c18f108ffc9fc0****
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// The name of the repair parameter for the check item. The name is unique within the check item.
+	// The name of the repair parameter for the check item. The name is unique within the same check item.
 	//
 	// example:
 	//
 	// IPLists
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The operation type of the custom configuration item for the check item. Set this parameter to DELETE only for deletion operations. You do not need to specify this parameter for creation or update operations.
+	// The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iListClusterCnnfStatusDetailRequest interface {
 }
 
 type ListClusterCnnfStatusDetailRequest struct {
-	// The list of cluster IDs.
+	// The list of cluster IDs. Note: This parameter is actually required. If it is not provided, the API returns an HTTP 400 error (Code: -101, Message: missing clusterIds).
 	ClusterIds []*string `json:"ClusterIds,omitempty" xml:"ClusterIds,omitempty" type:"Repeated"`
 }
 

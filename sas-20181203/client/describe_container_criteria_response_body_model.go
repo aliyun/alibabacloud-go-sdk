@@ -66,63 +66,69 @@ func (s *DescribeContainerCriteriaResponseBody) Validate() error {
 }
 
 type DescribeContainerCriteriaResponseBodyCriteriaList struct {
-	// The name of the query condition.
+	// The JSON string of multi-level filter values. The region filter returns available regions grouped by cloud provider ID (vendor) and region group (regionIds). This parameter can be empty if there are no multi-level filter values.
 	//
-	// - **instanceId**: container instance ID.
+	// example:
 	//
-	// - **clusterId**: cluster ID.
+	// [{"vendor":7,"regionIds":{"default":["cn-north-1"]}}]
+	MultiValues *string `json:"MultiValues,omitempty" xml:"MultiValues,omitempty"`
+	// The name of the search criterion. Valid values:
 	//
-	// - **regionId**: container region.
+	// - **instanceId**: Container instance ID.
 	//
-	// - **clusterName**: cluster name.
+	// - **clusterId**: Cluster ID.
 	//
-	// - **image**: image name.
+	// - **regionId**: Container region.
 	//
-	// - **imageRepoName**: image repository name.
+	// - **clusterName**: Cluster name.
 	//
-	// - **imageRepoNamespace**: image repository namespace.
+	// - **image**: Image name.
 	//
-	// - **imageRepoTag**: image repository tag.
+	// - **imageRepoName**: Image repository name.
 	//
-	// - **imageDigest**: image digest.
+	// - **imageRepoNamespace**: Image repository namespace.
 	//
-	// - **clusterType**: cluster type.
+	// - **imageRepoTag**: Image repository tag.
 	//
-	// - **hostIp**: public IP address.
+	// - **imageDigest**: Image digest.
 	//
-	// - **pod**: pod.
+	// - **clusterType**: Cluster type.
 	//
-	// - **podIp**: pod IP address.
+	// - **hostIp**: Public IP address.
 	//
-	// - **containerId**: container ID.
+	// - **pod**: Pod.
 	//
-	// - **vulStatus**: whether the container has vulnerabilities.
+	// - **podIp**: Pod IP address.
 	//
-	// - **alarmStatus**: whether the container has security alerts.
+	// - **containerId**: Container ID.
 	//
-	// - **riskStatus**: whether the container has risks.
+	// - **vulStatus**: Whether the container has vulnerabilities.
 	//
-	// - **riskLevel**: container risk level.
+	// - **alarmStatus**: Whether the container has security alerts.
 	//
-	// - **containerScope**: container type.
+	// - **riskStatus**: Whether the container has risks.
+	//
+	// - **riskLevel**: Container risk level.
+	//
+	// - **containerScope**: Container type.
 	//
 	// example:
 	//
 	// clusterId
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The type of the query condition. Valid values:
+	// The type of the search criterion. Valid values:
 	//
-	// - **input**: You must manually enter the query field.
+	// - **input**: Requires manual input for the search field.
 	//
-	// - **select**: You must select a subtype of the query condition from a drop-down list.
+	// - **select**: Requires selecting the subtype of the search criterion from a drop-down list.
 	//
 	// example:
 	//
 	// input
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The available options when **Type*	- (the type of the query condition) is **select**.
+	// The available options when **Type*	- is **select**.
 	//
-	// > When **Type*	- (the type of the query condition) is **input**, this parameter returns an empty value.
+	// > If **Type*	- is **input**, this parameter is empty.
 	//
 	// example:
 	//
@@ -138,6 +144,10 @@ func (s DescribeContainerCriteriaResponseBodyCriteriaList) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeContainerCriteriaResponseBodyCriteriaList) GetMultiValues() *string {
+	return s.MultiValues
+}
+
 func (s *DescribeContainerCriteriaResponseBodyCriteriaList) GetName() *string {
 	return s.Name
 }
@@ -148,6 +158,11 @@ func (s *DescribeContainerCriteriaResponseBodyCriteriaList) GetType() *string {
 
 func (s *DescribeContainerCriteriaResponseBodyCriteriaList) GetValues() *string {
 	return s.Values
+}
+
+func (s *DescribeContainerCriteriaResponseBodyCriteriaList) SetMultiValues(v string) *DescribeContainerCriteriaResponseBodyCriteriaList {
+	s.MultiValues = &v
+	return s
 }
 
 func (s *DescribeContainerCriteriaResponseBodyCriteriaList) SetName(v string) *DescribeContainerCriteriaResponseBodyCriteriaList {

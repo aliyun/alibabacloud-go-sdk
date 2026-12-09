@@ -15,6 +15,8 @@ type iListClientUserDefineRulesRequest interface {
 	GetName() *string
 	SetPageSize(v int32) *ListClientUserDefineRulesRequest
 	GetPageSize() *int32
+	SetRuleCategory(v string) *ListClientUserDefineRulesRequest
+	GetRuleCategory() *string
 	SetType(v []*int32) *ListClientUserDefineRulesRequest
 	GetType() []*int32
 }
@@ -32,7 +34,7 @@ type ListClientUserDefineRulesRequest struct {
 	//
 	// example:
 	//
-	// 规则****
+	// Rule****
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The number of entries to return on each page.
 	//
@@ -42,7 +44,13 @@ type ListClientUserDefineRulesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The types of rules.
+	// The rule category. process indicates process rules, and network indicates network rules. If this parameter is not specified, all categories are queried.
+	//
+	// example:
+	//
+	// network
+	RuleCategory *string `json:"RuleCategory,omitempty" xml:"RuleCategory,omitempty"`
+	// The list of rule types.
 	Type []*int32 `json:"Type,omitempty" xml:"Type,omitempty" type:"Repeated"`
 }
 
@@ -66,6 +74,10 @@ func (s *ListClientUserDefineRulesRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListClientUserDefineRulesRequest) GetRuleCategory() *string {
+	return s.RuleCategory
+}
+
 func (s *ListClientUserDefineRulesRequest) GetType() []*int32 {
 	return s.Type
 }
@@ -82,6 +94,11 @@ func (s *ListClientUserDefineRulesRequest) SetName(v string) *ListClientUserDefi
 
 func (s *ListClientUserDefineRulesRequest) SetPageSize(v int32) *ListClientUserDefineRulesRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListClientUserDefineRulesRequest) SetRuleCategory(v string) *ListClientUserDefineRulesRequest {
+	s.RuleCategory = &v
 	return s
 }
 

@@ -20,9 +20,9 @@ type iDescribeImageRequest interface {
 }
 
 type DescribeImageRequest struct {
-	// The image instance ID.
+	// The ID of the Container Registry Enterprise Edition instance. The ID is in the cri-xxx format.
 	//
-	// > You can call the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
+	// > You can obtain the instance ID by calling the ListInstance operation of Container Registry. The SAS asset ID returned by DescribeImageInstances is not applicable to this parameter.
 	//
 	// This parameter is required.
 	//
@@ -30,9 +30,9 @@ type DescribeImageRequest struct {
 	//
 	// cri-hfs6gaawhyu6****
 	ImageInstanceId *string `json:"ImageInstanceId,omitempty" xml:"ImageInstanceId,omitempty"`
-	// The region ID of the image.
+	// The region ID of the Container Registry Enterprise Enterprise instance.
 	//
-	// > You can call the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
+	// > The region ID must be the same as the region where the Enterprise Enterprise instance specified by ImageInstanceId is deployed, such as cn-hangzhou.
 	//
 	// This parameter is required.
 	//
@@ -40,9 +40,9 @@ type DescribeImageRequest struct {
 	//
 	// cn-hangzhou
 	ImageRegionId *string `json:"ImageRegionId,omitempty" xml:"ImageRegionId,omitempty"`
-	// The image repository ID.
+	// The ID of the Container Registry Enterprise Edition repository. The ID is in the crr-xxx format.
 	//
-	// > You can call the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
+	// > You can obtain the repository ID by calling the ListRepository operation of Container Registry. The repository ID returned by DescribeImageInstances is not applicable to this parameter.
 	//
 	// This parameter is required.
 	//
@@ -50,9 +50,9 @@ type DescribeImageRequest struct {
 	//
 	// crr-7i88t7lx3fmf****
 	ImageRepoId *string `json:"ImageRepoId,omitempty" xml:"ImageRepoId,omitempty"`
-	// The image tag.
+	// The tag of the image in the Container Registry Enterprise Edition repository.
 	//
-	// > You can call the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
+	// > You can obtain the image tag by calling the ListRepoTag operation of Container Registry. The server verifies that the tag exists in the specified repository.
 	//
 	// This parameter is required.
 	//

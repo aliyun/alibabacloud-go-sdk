@@ -18,11 +18,11 @@ type iDescribeAssetDetailByUuidRequest interface {
 }
 
 type DescribeAssetDetailByUuidRequest struct {
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type DescribeAssetDetailByUuidRequest struct {
 	//
 	// 192.0.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The UUID of the asset that you want to query.
+	// The UUID of the asset to query.
 	//
 	// > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
 	//

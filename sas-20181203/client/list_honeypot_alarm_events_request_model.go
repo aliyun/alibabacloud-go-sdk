@@ -24,19 +24,19 @@ type iListHoneypotAlarmEventsRequest interface {
 }
 
 type ListHoneypotAlarmEventsRequest struct {
-	// The page number. Default value: **1**.
+	// Specifies the number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The status of the alert event. Default value: **a**. Valid values:
+	// Specifies whether the event is handled. Default value: **a**. Valid values:
 	//
-	// 	- **a**: all states
+	// - **a**: All
 	//
-	// 	- **y**: handled
+	// - **y**: Handled
 	//
-	// 	- **n**: unhandled
+	// - **n**: Unhandled
 	//
 	// example:
 	//
@@ -48,15 +48,15 @@ type ListHoneypotAlarmEventsRequest struct {
 	//
 	// 183.224.XX.XX
 	DstIp *string `json:"DstIp,omitempty" xml:"DstIp,omitempty"`
-	// The number of entries per page. Default value: 100. If you leave this parameter empty, 100 entries are returned on each page.
+	// Specifies the maximum number of entries to return on each page when paging. The default number of entries per page is 100. If the PageSize parameter is left empty, 100 entries are returned by default.
 	//
-	// >  We recommend that you do not leave this parameter empty. We recommend that you set the value to a value no greater than 100.
+	// > Set PageSize to a value up to 100.
 	//
 	// example:
 	//
 	// 100
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The risk levels.
+	// The list of risk levels.
 	RiskLevelList []*string `json:"RiskLevelList,omitempty" xml:"RiskLevelList,omitempty" type:"Repeated"`
 	// The source IP address.
 	//

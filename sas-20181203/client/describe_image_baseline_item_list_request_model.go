@@ -40,7 +40,7 @@ type DescribeImageBaselineItemListRequest struct {
 	//
 	// example:
 	//
-	// Access Key泄露
+	// Access key leakage
 	BaselineNameKey *string `json:"BaselineNameKey,omitempty" xml:"BaselineNameKey,omitempty"`
 	// The page number of the current page in a paged query.
 	//

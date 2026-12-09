@@ -32,11 +32,17 @@ type iListUnknownThreatDetectEventRequest interface {
 }
 
 type ListUnknownThreatDetectEventRequest struct {
+	// The analysis result. Valid values:
+	//
+	// - **black**: Abnormal process
+	//
+	// - **white**: Normal process
+	//
 	// example:
 	//
 	// white
 	AnalyzeResult *string `json:"AnalyzeResult,omitempty" xml:"AnalyzeResult,omitempty"`
-	// The page number of the current page in a paging query.
+	// The page number of the current page for paging in a paged query.
 	//
 	// example:
 	//
@@ -48,35 +54,41 @@ type ListUnknownThreatDetectEventRequest struct {
 	//
 	// 0a212417e65c26ff133cfff28f6c****
 	HashKey *string `json:"HashKey,omitempty" xml:"HashKey,omitempty"`
+	// The language of the request and response. Default value: **zh**. Valid values:
+	//
+	// - **zh**: Chinese
+	//
+	// - **en**: English
+	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page in a paging query.
+	// The maximum number of entries to return on each page for paging in a paged query.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The parent process path.
+	// The path of the parent process.
 	//
 	// example:
 	//
 	// /bin/bash
 	ParentProcessPath *string `json:"ParentProcessPath,omitempty" xml:"ParentProcessPath,omitempty"`
-	// The process path.
+	// The path of the process.
 	//
 	// example:
 	//
 	// /test
 	ProcessPath *string `json:"ProcessPath,omitempty" xml:"ProcessPath,omitempty"`
-	// The filter condition based on instance name or IP address.
+	// The keyword used to filter results by instance name or IP address.
 	//
 	// example:
 	//
 	// 10.167.XX.XX
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The event status. Valid values:
+	// The status of the event. Valid values:
 	//
 	// - **1**: Unhandled.
 	//

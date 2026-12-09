@@ -15,30 +15,44 @@ type iListK8sAccessInfoRequest interface {
 	GetAliyunYundunGatewayPopName() *string
 	SetAliyunYundunGatewayProjectName(v string) *ListK8sAccessInfoRequest
 	GetAliyunYundunGatewayProjectName() *string
+	SetClusterId(v string) *ListK8sAccessInfoRequest
+	GetClusterId() *string
 	SetLang(v string) *ListK8sAccessInfoRequest
 	GetLang() *string
 }
 
 type ListK8sAccessInfoRequest struct {
-	// This parameter is deprecated and does not need to be specified.
+	// Deprecated
+	//
+	// **[Deprecated]*	- This parameter is deprecated and can be ignored.
 	//
 	// example:
 	//
-	// None
+	// deprecated
 	AliyunYundunGatewayApiName *string `json:"AliyunYundunGatewayApiName,omitempty" xml:"AliyunYundunGatewayApiName,omitempty"`
-	// This parameter is deprecated and does not need to be specified.
+	// Deprecated
+	//
+	// **[Deprecated]*	- This parameter is deprecated and can be ignored.
 	//
 	// example:
 	//
-	// None
+	// deprecated
 	AliyunYundunGatewayPopName *string `json:"AliyunYundunGatewayPopName,omitempty" xml:"AliyunYundunGatewayPopName,omitempty"`
-	// This parameter is deprecated and does not need to be specified.
+	// Deprecated
+	//
+	// **[Deprecated]*	- This parameter is deprecated and can be ignored.
 	//
 	// example:
 	//
-	// None
+	// deprecated
 	AliyunYundunGatewayProjectName *string `json:"AliyunYundunGatewayProjectName,omitempty" xml:"AliyunYundunGatewayProjectName,omitempty"`
-	// The language type for requests and responses. Valid values:
+	// Optional. If you specify this parameter, only the standalone installation records for the current multi-cloud lifecycle under the trusted tenant are queried.
+	//
+	// example:
+	//
+	// cf3824769c85441b4bf3****
+	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	// The language of the request and response messages. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -70,6 +84,10 @@ func (s *ListK8sAccessInfoRequest) GetAliyunYundunGatewayProjectName() *string {
 	return s.AliyunYundunGatewayProjectName
 }
 
+func (s *ListK8sAccessInfoRequest) GetClusterId() *string {
+	return s.ClusterId
+}
+
 func (s *ListK8sAccessInfoRequest) GetLang() *string {
 	return s.Lang
 }
@@ -86,6 +104,11 @@ func (s *ListK8sAccessInfoRequest) SetAliyunYundunGatewayPopName(v string) *List
 
 func (s *ListK8sAccessInfoRequest) SetAliyunYundunGatewayProjectName(v string) *ListK8sAccessInfoRequest {
 	s.AliyunYundunGatewayProjectName = &v
+	return s
+}
+
+func (s *ListK8sAccessInfoRequest) SetClusterId(v string) *ListK8sAccessInfoRequest {
+	s.ClusterId = &v
 	return s
 }
 

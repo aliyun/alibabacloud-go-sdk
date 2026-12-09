@@ -40,7 +40,7 @@ type CreateFileDeepAnalyzeResponseBody struct {
 	//
 	//     "summary": {
 	//
-	//       "ai_interpretation": "The file is a JetBrains PhpStorm stub generation tool script, which is a legitimate developer tool. The code uses the PhpParser library to parse PHP source code and generate the PhpStormStubsMap.php mapping file. Engine analysis did not find any dangerous function invocations, external input processing, encoding obfuscation, or malicious behavior characteristics. It is determined to be a normal file."
+	//       "ai_interpretation": "This file is a JetBrains PhpStorm stub generation tool script and belongs to a legitimate developer tool. The code uses the PhpParser library to parse PHP source code and generate the PhpStormStubsMap.php mapping file. The engine analysis did not find any dangerous function invocations, external input processing, encoding obfuscation, or malicious behavior characteristics, and determined it to be a normal file."
 	//
 	//     }
 	//
@@ -48,7 +48,7 @@ type CreateFileDeepAnalyzeResponseBody struct {
 	//
 	// }
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The phase description.
+	// The stage description.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type CreateFileDeepAnalyzeResponseBody struct {
 	//
 	// E7F9C0A1-2B3D-4E5F-8A90-123456XXXXXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The phase status.
+	// The stage status.
 	//
 	// example:
 	//

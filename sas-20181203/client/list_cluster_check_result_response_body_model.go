@@ -102,7 +102,7 @@ type ListClusterCheckResultResponseBodyChecks struct {
 	//
 	// 5
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
-	// The standards, regulations, and sections associated with the check result.
+	// The standard, regulation, and section information associated with the check result.
 	CheckPolicies []*ListClusterCheckResultResponseBodyChecksCheckPolicies `json:"CheckPolicies,omitempty" xml:"CheckPolicies,omitempty" type:"Repeated"`
 	// The name of the check item.
 	//
@@ -164,7 +164,7 @@ type ListClusterCheckResultResponseBodyChecks struct {
 	//
 	// Workload
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The timestamp of the latest check. Unit: milliseconds.
+	// The timestamp of the last check. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -216,15 +216,15 @@ type ListClusterCheckResultResponseBodyChecks struct {
 	TrialPermissionType *int32 `json:"TrialPermissionType,omitempty" xml:"TrialPermissionType,omitempty"`
 	// The vendor of the asset. Valid values:
 	//
-	// 0: Alibaba Cloud.
+	// 0: Alibaba Cloud
 	//
-	// 3: Other cloud.
+	// 3: Third-party cloud
 	//
-	// 4: Other cloud.
+	// 4: Third-party cloud
 	//
-	// 5: Other cloud.
+	// 5: Third-party cloud
 	//
-	// 7: Other cloud.
+	// 7: Third-party cloud
 	//
 	// example:
 	//
@@ -380,7 +380,7 @@ func (s *ListClusterCheckResultResponseBodyChecks) Validate() error {
 }
 
 type ListClusterCheckResultResponseBodyChecksCheckPolicies struct {
-	// The ID of the regulation for the check item.
+	// The regulation ID of the check item.
 	//
 	// example:
 	//
@@ -392,7 +392,7 @@ type ListClusterCheckResultResponseBodyChecksCheckPolicies struct {
 	//
 	// Alibaba cloud OSS best security practices
 	RequirementShowName *string `json:"RequirementShowName,omitempty" xml:"RequirementShowName,omitempty"`
-	// The ID of the section for the check item.
+	// The section ID of the check item.
 	//
 	// example:
 	//
@@ -404,7 +404,7 @@ type ListClusterCheckResultResponseBodyChecksCheckPolicies struct {
 	//
 	// Log Audit
 	SectionShowName *string `json:"SectionShowName,omitempty" xml:"SectionShowName,omitempty"`
-	// The ID of the standard for the check item.
+	// The standard ID of the check item.
 	//
 	// example:
 	//
@@ -485,7 +485,7 @@ func (s *ListClusterCheckResultResponseBodyChecksCheckPolicies) Validate() error
 }
 
 type ListClusterCheckResultResponseBodyPageInfo struct {
-	// The number of data entries displayed on the current page during paging in a paged query.
+	// The number of data entries returned on the current page during paging in a paged query.
 	//
 	// example:
 	//
@@ -497,7 +497,7 @@ type ListClusterCheckResultResponseBodyPageInfo struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of alerting events to display on each page during paging in a paged query. Default value: **20**, which indicates that 20 alerting events are displayed on each page.
+	// The number of alerting events to return on each page during paging in a paged query. Default value: **20**, which indicates that 20 alerting events are displayed on each page.
 	//
 	// example:
 	//

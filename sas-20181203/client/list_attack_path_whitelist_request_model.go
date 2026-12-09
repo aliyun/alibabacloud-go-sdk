@@ -24,7 +24,7 @@ type iListAttackPathWhitelistRequest interface {
 }
 
 type ListAttackPathWhitelistRequest struct {
-	// The page number Settings of the current page for paging in a paged query. Default value: **1**.
+	// The page number Settings for the current page during paging in a paged query. Default value: **1**.
 	//
 	// example:
 	//
@@ -40,29 +40,25 @@ type ListAttackPathWhitelistRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return per page for paging in a paged query. Default value: 20.
+	// The maximum number of entries per page during paging in a paged query. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The path name description.
-	//
-	// > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path name descriptions.
+	// The description of the path name. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path name descriptions.
 	//
 	// example:
 	//
 	// ECS Instance Can Obtain Long-term Access Credential by Enabling Console Logon for RAM User
 	PathNameDesc *string `json:"PathNameDesc,omitempty" xml:"PathNameDesc,omitempty"`
-	// The path type.
-	//
-	// > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path types.
+	// The path type. You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path types.
 	//
 	// example:
 	//
 	// role_escalation
 	PathType *string `json:"PathType,omitempty" xml:"PathType,omitempty"`
-	// The whitelist name.
+	// The name of the whitelist.
 	//
 	// example:
 	//

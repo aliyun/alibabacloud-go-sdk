@@ -48,7 +48,7 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// - **Source**: the server directories to be protected. To protect all directories, set this field to [].
 	//
-	// - **Include**: the types of files to be protected. Examples: "\\*.jpg" and "\\*.doc".
+	// - **Include**: the types of files to be protected. Examples: "\*.jpg" and "\*.doc".
 	//
 	// - **Exclude**: the custom directories to be excluded. To exclude the "/home/user" directory, call the DescribeExcludeSystemPath operation to obtain all directories and then add the directories to be excluded. Example: exclude the "/home/user" directory.
 	//

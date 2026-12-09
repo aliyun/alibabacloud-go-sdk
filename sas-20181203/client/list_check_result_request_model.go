@@ -15,6 +15,8 @@ type iListCheckResultRequest interface {
 	GetCheckKey() *string
 	SetCheckTypes(v []*string) *ListCheckResultRequest
 	GetCheckTypes() []*string
+	SetConfigIds(v []*string) *ListCheckResultRequest
+	GetConfigIds() []*string
 	SetCurrentPage(v int32) *ListCheckResultRequest
 	GetCurrentPage() *int32
 	SetCustomParam(v bool) *ListCheckResultRequest
@@ -25,6 +27,10 @@ type iListCheckResultRequest interface {
 	GetInstanceTypes() []*string
 	SetLang(v string) *ListCheckResultRequest
 	GetLang() *string
+	SetLastCheckTimeEnd(v int64) *ListCheckResultRequest
+	GetLastCheckTimeEnd() *int64
+	SetLastCheckTimeStart(v int64) *ListCheckResultRequest
+	GetLastCheckTimeStart() *int64
 	SetOperationTypes(v []*string) *ListCheckResultRequest
 	GetOperationTypes() []*string
 	SetPageSize(v int32) *ListCheckResultRequest
@@ -52,17 +58,19 @@ type iListCheckResultRequest interface {
 }
 
 type ListCheckResultRequest struct {
-	// The IDs of the check items.
+	// The list of check item IDs.
 	CheckIds []*int64 `json:"CheckIds,omitempty" xml:"CheckIds,omitempty" type:"Repeated"`
-	// The key that you want to use to search for check items in fuzzy match mode.
+	// The keyword for fuzzy search of check items.
 	//
 	// example:
 	//
 	// OSS
 	CheckKey *string `json:"CheckKey,omitempty" xml:"CheckKey,omitempty"`
-	// Source type of the situation awareness check item.
+	// The source type of the Threat Detection Service check item.
 	CheckTypes []*string `json:"CheckTypes,omitempty" xml:"CheckTypes,omitempty" type:"Repeated"`
-	// The page number.
+	// The list of policy IDs.
+	ConfigIds []*string `json:"ConfigIds,omitempty" xml:"ConfigIds,omitempty" type:"Repeated"`
+	// The page number of the current page for a paging query.
 	//
 	// example:
 	//
@@ -70,79 +78,91 @@ type ListCheckResultRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// Specifies whether the check item supports custom parameters. Valid values:
 	//
-	// - **true**
+	// - **true**: Supported.
 	//
-	// - **false**
+	// - **false**: Not supported.
 	//
 	// example:
 	//
 	// true
 	CustomParam *bool `json:"CustomParam,omitempty" xml:"CustomParam,omitempty"`
-	// The instance IDs of the cloud services that you want to query. Separate multiple IDs with commas (,).
+	// The instance IDs of the cloud services to query. Separate multiple instance IDs with commas (,).
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
-	// The asset type of the cloud services. Valid values:
+	// The asset types of the cloud services. Valid values:
 	//
-	// - **ECS**: Elastic Compute Service (ECS)
+	// - **ECS**: Elastic Compute Service (ECS) server.
 	//
-	// - **SLB**: Server Load Balancer (SLB)
+	// - **SLB**: load balancing.
 	//
-	// - **RDS**: ApsaraDB RDS
+	// - **RDS**: RDS database.
 	//
-	// - **MONGODB**: ApsaraDB for MongoDB (MongoDB)
+	// - **MONGODB**: MongoDB database.
 	//
-	// - **KVSTORE**: ApsaraDB for Redis (Redis)
+	// - **KVSTORE**: Redis database.
 	//
-	// - **ACR**: Container Registry
+	// - **ACR**: Container Registry.
 	//
-	// - **CSK**: Container Service for Kubernetes (ACK)
+	// - **CSK**: Container Service for Kubernetes.
 	//
-	// - **VPC**: Virtual Private Cloud (VPC)
+	// - **VPC**: Virtual Private Cloud (VPC).
 	//
-	// - **ACTIONTRAIL**: ActionTrail
+	// - **ACTIONTRAIL**: ActionTrail.
 	//
-	// - **CDN**: Alibaba Cloud CDN (CDN)
+	// - **CDN**: Content Delivery Network (CDN).
 	//
-	// - **CAS**: Certificate Management Service (formerly SSL Certificates Service)
+	// - **CAS**: Certificate Management Service.
 	//
-	// - **RDC**: Apsara Devops
+	// - **RDC**: Apsara Devops.
 	//
-	// - **RAM**: Resource Access Management (RAM)
+	// - **RAM**: Resource Access Management (RAM).
 	//
-	// - **DDOS**: Anti-DDoS
+	// - **DDOS**: distributed deny of service.
 	//
-	// - **WAF**: Web Application Firewall (WAF)
+	// - **WAF**: Web Application Firewall (WAF).
 	//
-	// - **OSS**: Object Storage Service (OSS)
+	// - **OSS**: Object Storage Service (OSS).
 	//
-	// - **POLARDB**: PolarDB
+	// - **POLARDB**: PolarDB.
 	//
-	// - **POSTGRESQL**: ApsaraDB RDS for PostgreSQL
+	// - **POSTGRESQL**: PostgreSQL.
 	//
-	// - **MSE**: Microservices Engine (MSE)
+	// - **MSE**: Microservices Engine (MSE).
 	//
-	// - **NAS**: File Storage NAS (NAS)
+	// - **NAS**: File Storage NAS.
 	//
-	// - **SDDP**: Sensitive Data Discovery and Protection (SDDP)
+	// - **SDDP**: Data Security Center.
 	//
-	// - **EIP**: Elastic IP Address (EIP)
+	// - **EIP**: Elastic IP Address (EIP).
 	InstanceTypes []*string `json:"InstanceTypes,omitempty" xml:"InstanceTypes,omitempty" type:"Repeated"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Specifies whether fixing is supported. Valid values:
+	// The end time for the last check filter.
 	//
-	// - **SUPPORT_REPAIR**
+	// example:
 	//
-	// - **NOT_SUPPORT_REPAIR**
+	// 1794153700000
+	LastCheckTimeEnd *int64 `json:"LastCheckTimeEnd,omitempty" xml:"LastCheckTimeEnd,omitempty"`
+	// The start time for the last check filter.
+	//
+	// example:
+	//
+	// 1794153600000
+	LastCheckTimeStart *int64 `json:"LastCheckTimeStart,omitempty" xml:"LastCheckTimeStart,omitempty"`
+	// Specifies whether repair is supported. Valid values:
+	//
+	// - **SUPPORT_REPAIR**: Supported.
+	//
+	// - **NOT_SUPPORT_REPAIR**: Not supported.
 	OperationTypes []*string `json:"OperationTypes,omitempty" xml:"OperationTypes,omitempty" type:"Repeated"`
-	// The number of entries per page. Maximum value: 100.
+	// The maximum number of entries per page for a paging query. Maximum value: 100.
 	//
 	// example:
 	//
@@ -150,65 +170,67 @@ type ListCheckResultRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The region ID of the instance. Valid values:
 	//
-	// - **cn-hangzhou**: International
+	// - **cn-hangzhou**: China (Hangzhou).
 	//
-	// - **ap-southeast-1**: Singapore
+	// - **ap-southeast-1**: Singapore.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The IDs of the requirements.
+	// The list of requirement IDs.
 	RequirementIds []*int64 `json:"RequirementIds,omitempty" xml:"RequirementIds,omitempty" type:"Repeated"`
-	// The Alibaba Cloud account ID of the member in the resource directory.
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
 	//
-	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the IDs.
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The risk levels of check items. Separate multiple risk levels with commas (,). Valid values:
+	// The risk levels of the check items. Separate multiple risk levels with commas (,). Valid values:
 	//
-	// - **HIGH**
+	// - **HIGH**: High.
 	//
-	// - **MEDIUM**
+	// - **MEDIUM**: Medium.
 	//
-	// - **LOW**
+	// - **LOW**: Low.
 	RiskLevels []*string `json:"RiskLevels,omitempty" xml:"RiskLevels,omitempty" type:"Repeated"`
-	// The types of the conditions based on which check items are sorted. Valid values:
+	// The sort type for check items. Valid values:
 	//
-	// - **RISK_LEVEL**: risk level
+	// - **RISK_LEVEL**: Risk level.
 	//
-	// - **STATUS**: status
+	// - **STATUS**: Check item status.
 	SortTypes []*string `json:"SortTypes,omitempty" xml:"SortTypes,omitempty" type:"Repeated"`
-	// The standard IDs.
+	// The list of standard IDs.
 	StandardIds []*int64 `json:"StandardIds,omitempty" xml:"StandardIds,omitempty" type:"Repeated"`
-	// The statuses of check items. Separate multiple statuses with commas (,). Valid values:
+	// The list of check item statuses. Separate multiple statuses with commas (,). Valid values:
 	//
-	// - **PASS**
+	// - **PASS**: Passed.
 	//
-	// - **NOT_PASS**
+	// - **NOT_PASS**: Not passed.
 	//
-	// - **CHECKING**
+	// - **CHECKING**: Checking.
 	//
-	// - **NOT_CHECK**
+	// - **NOT_CHECK**: Not checked.
 	//
-	// - **WHITELIST**
+	// - **WHITELIST**: Whitelisted.
+	//
+	// - **FAILED**: Failed.
 	Statuses []*string `json:"Statuses,omitempty" xml:"Statuses,omitempty" type:"Repeated"`
-	// Delete the custom category in a custom inspection item.
+	// Deletes the custom category in custom check items.
 	TaskSources []*string `json:"TaskSources,omitempty" xml:"TaskSources,omitempty" type:"Repeated"`
-	// The types of check standards.
+	// The list of check standard types.
 	Types []*string `json:"Types,omitempty" xml:"Types,omitempty" type:"Repeated"`
-	// The cloud service providers. Valid values:
+	// The cloud provider. Valid values:
 	//
-	// - **ALIYUN**: Alibaba Cloud
+	// - **ALIYUN**: Alibaba Cloud.
 	//
-	// - **TENCENT**: Tencent Cloud
+	// - **TENCENT**: Other cloud providers.
 	//
-	// - **AWS**: Amazon Web Services (AWS)
+	// - **AWS**: Other cloud providers.
 	//
-	// - **MICROSOFT**: Microsoft Azure
+	// - **MICROSOFT**: Other cloud providers.
 	Vendors []*string `json:"Vendors,omitempty" xml:"Vendors,omitempty" type:"Repeated"`
 }
 
@@ -232,6 +254,10 @@ func (s *ListCheckResultRequest) GetCheckTypes() []*string {
 	return s.CheckTypes
 }
 
+func (s *ListCheckResultRequest) GetConfigIds() []*string {
+	return s.ConfigIds
+}
+
 func (s *ListCheckResultRequest) GetCurrentPage() *int32 {
 	return s.CurrentPage
 }
@@ -250,6 +276,14 @@ func (s *ListCheckResultRequest) GetInstanceTypes() []*string {
 
 func (s *ListCheckResultRequest) GetLang() *string {
 	return s.Lang
+}
+
+func (s *ListCheckResultRequest) GetLastCheckTimeEnd() *int64 {
+	return s.LastCheckTimeEnd
+}
+
+func (s *ListCheckResultRequest) GetLastCheckTimeStart() *int64 {
+	return s.LastCheckTimeStart
 }
 
 func (s *ListCheckResultRequest) GetOperationTypes() []*string {
@@ -315,6 +349,11 @@ func (s *ListCheckResultRequest) SetCheckTypes(v []*string) *ListCheckResultRequ
 	return s
 }
 
+func (s *ListCheckResultRequest) SetConfigIds(v []*string) *ListCheckResultRequest {
+	s.ConfigIds = v
+	return s
+}
+
 func (s *ListCheckResultRequest) SetCurrentPage(v int32) *ListCheckResultRequest {
 	s.CurrentPage = &v
 	return s
@@ -337,6 +376,16 @@ func (s *ListCheckResultRequest) SetInstanceTypes(v []*string) *ListCheckResultR
 
 func (s *ListCheckResultRequest) SetLang(v string) *ListCheckResultRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *ListCheckResultRequest) SetLastCheckTimeEnd(v int64) *ListCheckResultRequest {
+	s.LastCheckTimeEnd = &v
+	return s
+}
+
+func (s *ListCheckResultRequest) SetLastCheckTimeStart(v int64) *ListCheckResultRequest {
+	s.LastCheckTimeStart = &v
 	return s
 }
 

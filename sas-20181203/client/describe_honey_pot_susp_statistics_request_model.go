@@ -46,7 +46,7 @@ type DescribeHoneyPotSuspStatisticsRequest struct {
 	//
 	// 30
 	StatisticsDays *int32 `json:"StatisticsDays,omitempty" xml:"StatisticsDays,omitempty"`
-	// Specifies the asset type to query. Valid values:
+	// Specifies the Asset Type to query. Valid values:
 	//
 	// - **vpcInstanceId**: VPC-connected instance
 	//

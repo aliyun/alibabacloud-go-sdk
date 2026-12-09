@@ -15,6 +15,8 @@ type iDescribeOnceTaskRequest interface {
 	GetEndTimeQuery() *int64
 	SetPageSize(v int32) *DescribeOnceTaskRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribeOnceTaskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRootTaskId(v string) *DescribeOnceTaskRequest
 	GetRootTaskId() *string
 	SetSource(v string) *DescribeOnceTaskRequest
@@ -34,23 +36,31 @@ type DescribeOnceTaskRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The timestamp when the root task ends. Unit: milliseconds.
+	// The timestamp when the root task ended. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1651766520000
 	EndTimeQuery *int64 `json:"EndTimeQuery,omitempty" xml:"EndTimeQuery,omitempty"`
-	// The number of client tasks per page for paging. Default value: **20**, which indicates that each page contains 20 client tasks.
+	// The number of client tasks per page in a paged query. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 176618589410****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The root task ID.
 	//
-	// > You can call the [DescribeOnceTask](~~DescribeOnceTask~~) operation and specify TaskType to query the root task list. You can obtain this parameter from TaskManageResponseList[].TaskId in the response.
+	// > You can call the [DescribeOnceTask](~~DescribeOnceTask~~) operation and specify TaskType to query the root task list. Obtain this parameter from TaskManageResponseList[].TaskId in the response.
 	//
-	// > **TaskType*	- and **RootTaskId*	- cannot be empty at the same time. If neither is provided, the API returns HTTP 400 with the error code -101.
+	// > You must specify at least one of **TaskType*	- and **RootTaskId**. If neither is specified, the API returns an HTTP 400 error with the error code -101.
 	//
 	// example:
 	//
@@ -58,7 +68,7 @@ type DescribeOnceTaskRequest struct {
 	RootTaskId *string `json:"RootTaskId,omitempty" xml:"RootTaskId,omitempty"`
 	// The source of the task. Valid values include but are not limited to:
 	//
-	// - **schedule**: automatic scheduling of vulnerability scanning
+	// - **schedule**: automatic scheduling for vulnerability scanning
 	//
 	// - **console**: one-click detection in the vulnerability scanning console
 	//
@@ -66,7 +76,7 @@ type DescribeOnceTaskRequest struct {
 	//
 	// console
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The timestamp when the root task starts. Unit: milliseconds.
+	// The timestamp when the root task started. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -90,7 +100,7 @@ type DescribeOnceTaskRequest struct {
 	//
 	// - **ASSET_REFRESH_HOST**: host asset synchronization task
 	//
-	// > **TaskType*	- and **RootTaskId*	- cannot be empty at the same time. If neither is provided, the API returns HTTP 400 with the error code -101.
+	// > You must specify at least one of **TaskType*	- and **RootTaskId**. If neither is specified, the API returns an HTTP 400 error with the error code -101.
 	//
 	// example:
 	//
@@ -116,6 +126,10 @@ func (s *DescribeOnceTaskRequest) GetEndTimeQuery() *int64 {
 
 func (s *DescribeOnceTaskRequest) GetPageSize() *int32 {
 	return s.PageSize
+}
+
+func (s *DescribeOnceTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *DescribeOnceTaskRequest) GetRootTaskId() *string {
@@ -150,6 +164,11 @@ func (s *DescribeOnceTaskRequest) SetEndTimeQuery(v int64) *DescribeOnceTaskRequ
 
 func (s *DescribeOnceTaskRequest) SetPageSize(v int32) *DescribeOnceTaskRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribeOnceTaskRequest) SetResourceDirectoryAccountId(v int64) *DescribeOnceTaskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

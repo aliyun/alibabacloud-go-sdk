@@ -88,7 +88,7 @@ type CreateUniRestorePlanRequest struct {
 	//
 	// example:
 	//
-	// {"files": {"qtc":"F:\\\\database\\\\qtc.mdf","qtc_log":"F:\\\\database\\\\qtc_0.ldf"},
+	// {"files": {"qtc":"F:\\database\\qtc.mdf","qtc_log":"F:\\database\\qtc_0.ldf"},
 	//
 	// "name":"qtc"}
 	RestoreInfo *string `json:"RestoreInfo,omitempty" xml:"RestoreInfo,omitempty"`

@@ -13,17 +13,27 @@ type iChangeAssetRefreshTaskConfigRequest interface {
 	GetAssetRefreshConfigs() []*ChangeAssetRefreshTaskConfigRequestAssetRefreshConfigs
 	SetRegionId(v string) *ChangeAssetRefreshTaskConfigRequest
 	GetRegionId() *string
+	SetResourceDirectoryAccountId(v int64) *ChangeAssetRefreshTaskConfigRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ChangeAssetRefreshTaskConfigRequest struct {
 	// The list of asset refresh configurations.
 	AssetRefreshConfigs []*ChangeAssetRefreshTaskConfigRequestAssetRefreshConfigs `json:"AssetRefreshConfigs,omitempty" xml:"AssetRefreshConfigs,omitempty" type:"Repeated"`
-	// The region of the Security Center instance.
+	// The region ID of the Security Center instance.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ChangeAssetRefreshTaskConfigRequest) String() string {
@@ -42,6 +52,10 @@ func (s *ChangeAssetRefreshTaskConfigRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *ChangeAssetRefreshTaskConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ChangeAssetRefreshTaskConfigRequest) SetAssetRefreshConfigs(v []*ChangeAssetRefreshTaskConfigRequestAssetRefreshConfigs) *ChangeAssetRefreshTaskConfigRequest {
 	s.AssetRefreshConfigs = v
 	return s
@@ -49,6 +63,11 @@ func (s *ChangeAssetRefreshTaskConfigRequest) SetAssetRefreshConfigs(v []*Change
 
 func (s *ChangeAssetRefreshTaskConfigRequest) SetRegionId(v string) *ChangeAssetRefreshTaskConfigRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *ChangeAssetRefreshTaskConfigRequest) SetResourceDirectoryAccountId(v int64) *ChangeAssetRefreshTaskConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -72,7 +91,7 @@ type ChangeAssetRefreshTaskConfigRequestAssetRefreshConfigs struct {
 	//
 	// - **1**: Cloud service refresh task
 	//
-	// - **2**: AccessKey scheduled check task
+	// - **2**: Scheduled AccessKey (AK) verification task
 	//
 	// example:
 	//
@@ -106,7 +125,7 @@ type ChangeAssetRefreshTaskConfigRequestAssetRefreshConfigs struct {
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The ID of the specified AccessKey record when you configure an AccessKey scheduled check task.
+	// The ID of the specified AccessKey (AK) record when a scheduled AK verification task is configured.
 	//
 	// example:
 	//

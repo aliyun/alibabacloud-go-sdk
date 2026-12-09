@@ -16,9 +16,9 @@ type iDescribeImageFixCycleConfigResponseBody interface {
 }
 
 type DescribeImageFixCycleConfigResponseBody struct {
-	// The response data.
+	// The returned data.
 	Data *DescribeImageFixCycleConfigResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
@@ -62,13 +62,13 @@ func (s *DescribeImageFixCycleConfigResponseBody) Validate() error {
 }
 
 type DescribeImageFixCycleConfigResponseBodyData struct {
-	// The scheduled fix cycle. Unit: days.
+	// The scheduled repair cycle. Unit: days.
 	//
 	// example:
 	//
 	// 7
 	ImageFixCycle *int32 `json:"ImageFixCycle,omitempty" xml:"ImageFixCycle,omitempty"`
-	// The scheduled image fix switch. Valid values:
+	// The switch for scheduled image repair. Valid values:
 	//
 	// - **on**: Enabled.
 	//
@@ -78,15 +78,15 @@ type DescribeImageFixCycleConfigResponseBodyData struct {
 	//
 	// on
 	ImageFixSwitch *string `json:"ImageFixSwitch,omitempty" xml:"ImageFixSwitch,omitempty"`
-	// The scope of the scheduled image fix. This parameter is in JSON format and contains the following fields:
+	// The scope of scheduled image repair. This parameter is in JSON format and contains the following fields:
 	//
-	// - **type**: The target type. The value is fixed as repo.
+	// - **type**: The target type, which is fixed to repo.
 	//
-	// - **target**: The target content. Format: namespace/image repository.
+	// - **target**: The target content, in the format of namespace/image repository.
 	//
 	// example:
 	//
-	// {\\"type\\":\\"repo\\",\\"target\\":[\\"qa-dac/yyuan9\\",\\"cdp-uat/zentao\\",\\"cafdms-qa/xxl-job-admin\\",\\"cafdms-qa/utils/jdk\\",\\"cafmfbi/ui\\",\\"cdp-uat/tradingdesk-webapp\\"]}
+	// {\"type\":\"repo\",\"target\":[\"qa-dac/yyuan9\",\"cdp-uat/zentao\",\"cafdms-qa/xxl-job-admin\",\"cafdms-qa/utils/jdk\",\"cafmfbi/ui\",\"cdp-uat/tradingdesk-webapp\"]}
 	ImageFixTarget *string `json:"ImageFixTarget,omitempty" xml:"ImageFixTarget,omitempty"`
 	// The time range during which the image was modified. Unit: days.
 	//

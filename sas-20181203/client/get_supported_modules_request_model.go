@@ -14,9 +14,9 @@ type iGetSupportedModulesRequest interface {
 }
 
 type GetSupportedModulesRequest struct {
-	// The language type for the request and response messages. Default value: **zh**. Valid values:
+	// Specifies the language type for requests and response messages. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//

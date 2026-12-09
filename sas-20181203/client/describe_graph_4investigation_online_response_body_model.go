@@ -533,7 +533,7 @@ type DescribeGraph4InvestigationOnlineResponseBodyDataVertexList struct {
 	//
 	// example:
 	//
-	// {\\"DomainName\\": {\\"SupportScratchDetection\\": False, \\"Description\\": \\"The name of the domain.\\", \\"Required\\": True, \\"UpdateAllowed\\": False, \\"Type\\": \\"string\\", \\"Immutable\\": False}}
+	// {\"DomainName\": {\"SupportScratchDetection\": False, \"Description\": \"The name of the domain.\", \"Required\": True, \"UpdateAllowed\": False, \"Type\": \"string\", \"Immutable\": False}}
 	Properties *string `json:"Properties,omitempty" xml:"Properties,omitempty"`
 	// The time. Format: YYYY-MM-DD HH:mm:ss.
 	//

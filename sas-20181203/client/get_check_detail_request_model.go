@@ -15,12 +15,14 @@ type iGetCheckDetailRequest interface {
 	GetLang() *string
 	SetRegionId(v string) *GetCheckDetailRequest
 	GetRegionId() *string
+	SetResourceDirectoryAccountId(v int64) *GetCheckDetailRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type GetCheckDetailRequest struct {
 	// The ID of the check item.
 	//
-	// >  You can call the [ListCheckResult](~~ListCheckResult~~) operation to query the IDs of check items.
+	// > You can call the [ListCheckResult](~~ListCheckResult~~) operation to retrieve this data.
 	//
 	// This parameter is required.
 	//
@@ -28,24 +30,25 @@ type GetCheckDetailRequest struct {
 	//
 	// 2
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The region ID of the instance.
+	// The ID of the region where the instance resides.
 	//
-	// >  You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID.
+	// > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to retrieve this data.
 	//
 	// example:
 	//
 	// cn-hangzhou
-	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	RegionId                   *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetCheckDetailRequest) String() string {
@@ -68,6 +71,10 @@ func (s *GetCheckDetailRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *GetCheckDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetCheckDetailRequest) SetCheckId(v int64) *GetCheckDetailRequest {
 	s.CheckId = &v
 	return s
@@ -80,6 +87,11 @@ func (s *GetCheckDetailRequest) SetLang(v string) *GetCheckDetailRequest {
 
 func (s *GetCheckDetailRequest) SetRegionId(v string) *GetCheckDetailRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *GetCheckDetailRequest) SetResourceDirectoryAccountId(v int64) *GetCheckDetailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

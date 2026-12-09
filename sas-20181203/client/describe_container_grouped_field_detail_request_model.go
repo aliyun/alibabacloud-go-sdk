@@ -24,7 +24,7 @@ type DescribeContainerGroupedFieldDetailRequest struct {
 	//
 	// example:
 	//
-	// [{\\"name\\":\\"clusterId\\",\\"value\\":\\"cfd26658431084c73a48dd97328ba8acf\\"}]
+	// [{\"name\":\"clusterId\",\"value\":\"cfd26658431084c73a48dd97328ba8acf\"}]
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
 	// The search item. Valid values:
 	//

@@ -20,13 +20,13 @@ type iListHoneypotNodeRequest interface {
 }
 
 type ListHoneypotNodeRequest struct {
-	// The number of the page to return.
+	// The page number for the paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The ID of the management node.
+	// The ID of the node.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ListHoneypotNodeRequest struct {
 	//
 	// cyct_cnymu
 	NodeName *string `json:"NodeName,omitempty" xml:"NodeName,omitempty"`
-	// The number of entries to return on each page.
+	// The maximum number of entries to return per page in a paging query.
 	//
 	// example:
 	//

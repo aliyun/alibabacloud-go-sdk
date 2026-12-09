@@ -13,6 +13,8 @@ type iListFileProtectClientRuleRequest interface {
 	GetAlertLevel() *int32
 	SetCurrentPage(v int32) *ListFileProtectClientRuleRequest
 	GetCurrentPage() *int32
+	SetFileName(v string) *ListFileProtectClientRuleRequest
+	GetFileName() *string
 	SetPageSize(v int32) *ListFileProtectClientRuleRequest
 	GetPageSize() *int32
 	SetPlatform(v string) *ListFileProtectClientRuleRequest
@@ -38,13 +40,19 @@ type ListFileProtectClientRuleRequest struct {
 	//
 	// 0
 	AlertLevel *int32 `json:"AlertLevel,omitempty" xml:"AlertLevel,omitempty"`
-	// The page number of the current page in a paged query.
+	// The page number of the current page during paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries per page for a paged query.
+	// The name of the file.
+	//
+	// example:
+	//
+	// test
+	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
+	// The maximum number of entries to return per page during paging in a paged query.
 	//
 	// example:
 	//
@@ -62,17 +70,17 @@ type ListFileProtectClientRuleRequest struct {
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
 	// The rule action. Valid values:
 	//
-	// - **block**: Block.
+	// - **block**: block
 	//
-	// - **monitor**: Monitor.
+	// - **monitor**: monitor
 	//
-	// - **pass**: Allow.
+	// - **pass**: allow
 	//
 	// example:
 	//
 	// pass
 	RuleAction *string `json:"RuleAction,omitempty" xml:"RuleAction,omitempty"`
-	// The rule name.
+	// The name of the rule.
 	//
 	// example:
 	//
@@ -94,6 +102,10 @@ func (s *ListFileProtectClientRuleRequest) GetAlertLevel() *int32 {
 
 func (s *ListFileProtectClientRuleRequest) GetCurrentPage() *int32 {
 	return s.CurrentPage
+}
+
+func (s *ListFileProtectClientRuleRequest) GetFileName() *string {
+	return s.FileName
 }
 
 func (s *ListFileProtectClientRuleRequest) GetPageSize() *int32 {
@@ -119,6 +131,11 @@ func (s *ListFileProtectClientRuleRequest) SetAlertLevel(v int32) *ListFileProte
 
 func (s *ListFileProtectClientRuleRequest) SetCurrentPage(v int32) *ListFileProtectClientRuleRequest {
 	s.CurrentPage = &v
+	return s
+}
+
+func (s *ListFileProtectClientRuleRequest) SetFileName(v string) *ListFileProtectClientRuleRequest {
+	s.FileName = &v
 	return s
 }
 

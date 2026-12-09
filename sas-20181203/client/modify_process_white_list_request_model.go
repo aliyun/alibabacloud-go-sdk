@@ -50,9 +50,9 @@ type ModifyProcessWhiteListRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// Specifies the whitelist status of the process. Valid values:
 	//
-	// - **1**: remove from the whitelist
+	// - **1**: remove from whitelist
 	//
-	// - **2**: add to the whitelist
+	// - **2**: add to whitelist
 	//
 	// This parameter is required.
 	//
@@ -60,7 +60,7 @@ type ModifyProcessWhiteListRequest struct {
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The ID of the policy.
+	// The policy ID.
 	//
 	// > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to query the ID.
 	//

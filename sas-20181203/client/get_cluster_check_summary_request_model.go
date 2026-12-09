@@ -14,7 +14,7 @@ type iGetClusterCheckSummaryRequest interface {
 }
 
 type GetClusterCheckSummaryRequest struct {
-	// The ID of the cluster to query.
+	// The ID of the cluster.
 	//
 	// This parameter is required.
 	//

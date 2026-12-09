@@ -36,7 +36,7 @@ type iUpdateHoneypotProbeBindRequest interface {
 }
 
 type UpdateHoneypotProbeBindRequest struct {
-	// The unique ID of the bound service.
+	// The unique ID of the service binding.
 	//
 	// example:
 	//
@@ -46,29 +46,29 @@ type UpdateHoneypotProbeBindRequest struct {
 	BindPortList []*UpdateHoneypotProbeBindRequestBindPortList `json:"BindPortList,omitempty" xml:"BindPortList,omitempty" type:"Repeated"`
 	// The service binding type. Valid values:
 	//
-	// - **forward_honey**: forwards traffic to the honeypot.
+	// - **forward_honey**: Forwards traffic to a honeypot.
 	//
-	// - **scan_port**: listens for scans.
+	// - **scan_port**: Listens for scans.
 	//
 	// example:
 	//
 	// forward_honey
 	BindType *string `json:"BindType,omitempty" xml:"BindType,omitempty"`
-	// The page number of the page to return. The value starts from **1**. Default value: **1**, which indicates that the first page is returned.
+	// The page number of the page to return. Pages start from page **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The honeypot ID.
+	// The ID of the honeypot.
 	//
-	// > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
+	// > You can call the [ListHoneypot](~~ListHoneypot~~) operation to retrieve the value.
 	//
 	// example:
 	//
 	// dba7d44775be8e0e5888ee3b1a62554a93d2512247cabc38ddeac17a3b3f****
 	HoneypotId *string `json:"HoneypotId,omitempty" xml:"HoneypotId,omitempty"`
-	// The probe service port ID.
+	// The ID of the probe service port.
 	//
 	// example:
 	//
@@ -84,9 +84,9 @@ type UpdateHoneypotProbeBindRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page by default.
+	// The maximum number of entries to return on each page in a paged query. Default value: **20**. If you leave this paging parameter empty, 20 entries are returned by default.
 	//
-	// > Do not leave PageSize empty.
+	// > Do not leave this parameter empty.
 	//
 	// example:
 	//
@@ -96,19 +96,19 @@ type UpdateHoneypotProbeBindRequest struct {
 	//
 	// example:
 	//
-	// {\\"tcp\\":\\"1-65535\\",\\"udp\\":\\"1-65535\\"}
+	// {\"tcp\":\"1-65535\",\"udp\":\"1-65535\"}
 	Ports *string `json:"Ports,omitempty" xml:"Ports,omitempty"`
-	// The probe ID.
+	// The ID of the probe.
 	//
-	// >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+	// > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to retrieve the value of this parameter.
 	//
 	// example:
 	//
 	// 36bad711-d1ac-4419-ac68-c1aa280f****
 	ProbeId *string `json:"ProbeId,omitempty" xml:"ProbeId,omitempty"`
-	// The list of listening IP addresses.
+	// The list of listener IP addresses.
 	ServiceIpList []*string `json:"ServiceIpList,omitempty" xml:"ServiceIpList,omitempty" type:"Repeated"`
-	// The listening port status setting.
+	// The status setting of the listening port.
 	//
 	// example:
 	//
@@ -246,7 +246,7 @@ func (s *UpdateHoneypotProbeBindRequest) Validate() error {
 }
 
 type UpdateHoneypotProbeBindRequestBindPortList struct {
-	// Specifies whether to bind the port. Valid values:
+	// Specifies whether the port is bound. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -256,7 +256,7 @@ type UpdateHoneypotProbeBindRequestBindPortList struct {
 	//
 	// false
 	BindPort *bool `json:"BindPort,omitempty" xml:"BindPort,omitempty"`
-	// The end port that the probe listens on.
+	// The ending listening port of the probe.
 	//
 	// example:
 	//
@@ -288,7 +288,7 @@ type UpdateHoneypotProbeBindRequestBindPortList struct {
 	//
 	// tcp
 	Proto *string `json:"Proto,omitempty" xml:"Proto,omitempty"`
-	// The start port that the probe listens on.
+	// The starting listening port of the probe.
 	//
 	// example:
 	//

@@ -13,8 +13,16 @@ type iModifyCheckRuleRequest interface {
 	GetAddInstanceList() []*ModifyCheckRuleRequestAddInstanceList
 	SetDeleteInstanceList(v []*ModifyCheckRuleRequestDeleteInstanceList) *ModifyCheckRuleRequest
 	GetDeleteInstanceList() []*ModifyCheckRuleRequestDeleteInstanceList
+	SetEffectEndTime(v int64) *ModifyCheckRuleRequest
+	GetEffectEndTime() *int64
+	SetEffectStartTime(v int64) *ModifyCheckRuleRequest
+	GetEffectStartTime() *int64
+	SetEffectType(v string) *ModifyCheckRuleRequest
+	GetEffectType() *string
 	SetRemark(v string) *ModifyCheckRuleRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *ModifyCheckRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleId(v int64) *ModifyCheckRuleRequest
 	GetRuleId() *int64
 	SetRuleType(v string) *ModifyCheckRuleRequest
@@ -24,16 +32,42 @@ type iModifyCheckRuleRequest interface {
 }
 
 type ModifyCheckRuleRequest struct {
-	// The list of instances to add in this rule update. If no instances need to be added, you do not need to specify this parameter.
+	// The list of instances to be added in this rule update. If no instances need to be added, you do not need to specify this parameter.
 	AddInstanceList []*ModifyCheckRuleRequestAddInstanceList `json:"AddInstanceList,omitempty" xml:"AddInstanceList,omitempty" type:"Repeated"`
-	// The list of instances to delete in this rule update. If no instances need to be deleted, you do not need to specify this parameter.
+	// The list of instances to be removed in this rule update. If no instances need to be removed, you do not need to specify this parameter.
 	DeleteInstanceList []*ModifyCheckRuleRequestDeleteInstanceList `json:"DeleteInstanceList,omitempty" xml:"DeleteInstanceList,omitempty" type:"Repeated"`
-	// The remarks.
+	// The end time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.
+	//
+	// example:
+	//
+	// 1774915200000
+	EffectEndTime *int64 `json:"EffectEndTime,omitempty" xml:"EffectEndTime,omitempty"`
+	// The start time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.
+	//
+	// example:
+	//
+	// 1767225600000
+	EffectStartTime *int64 `json:"EffectStartTime,omitempty" xml:"EffectStartTime,omitempty"`
+	// The whitelist effective mode.
+	//
+	// example:
+	//
+	// CUSTOM
+	EffectType *string `json:"EffectType,omitempty" xml:"EffectType,omitempty"`
+	// The remark.
 	//
 	// example:
 	//
 	// testRemark
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The rule ID.
 	//
 	// > You can call the [ListCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
@@ -46,15 +80,15 @@ type ModifyCheckRuleRequest struct {
 	RuleId *int64 `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
 	// The rule type. Default value: **WHITE**. Valid values:
 	//
-	// - **WHITE**: whitelist.
+	// - **WHITE**: Adds to the whitelist.
 	//
 	// example:
 	//
 	// WHITE
 	RuleType *string `json:"RuleType,omitempty" xml:"RuleType,omitempty"`
-	// The scope of the rule. Valid values:
+	// The effective scope of the modified rule:
 	//
-	// - **INSTNACE**: instance
+	// - **INSTNACE**: instance.
 	//
 	// - **ITEM**: check item.
 	//
@@ -80,8 +114,24 @@ func (s *ModifyCheckRuleRequest) GetDeleteInstanceList() []*ModifyCheckRuleReque
 	return s.DeleteInstanceList
 }
 
+func (s *ModifyCheckRuleRequest) GetEffectEndTime() *int64 {
+	return s.EffectEndTime
+}
+
+func (s *ModifyCheckRuleRequest) GetEffectStartTime() *int64 {
+	return s.EffectStartTime
+}
+
+func (s *ModifyCheckRuleRequest) GetEffectType() *string {
+	return s.EffectType
+}
+
 func (s *ModifyCheckRuleRequest) GetRemark() *string {
 	return s.Remark
+}
+
+func (s *ModifyCheckRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ModifyCheckRuleRequest) GetRuleId() *int64 {
@@ -106,8 +156,28 @@ func (s *ModifyCheckRuleRequest) SetDeleteInstanceList(v []*ModifyCheckRuleReque
 	return s
 }
 
+func (s *ModifyCheckRuleRequest) SetEffectEndTime(v int64) *ModifyCheckRuleRequest {
+	s.EffectEndTime = &v
+	return s
+}
+
+func (s *ModifyCheckRuleRequest) SetEffectStartTime(v int64) *ModifyCheckRuleRequest {
+	s.EffectStartTime = &v
+	return s
+}
+
+func (s *ModifyCheckRuleRequest) SetEffectType(v string) *ModifyCheckRuleRequest {
+	s.EffectType = &v
+	return s
+}
+
 func (s *ModifyCheckRuleRequest) SetRemark(v string) *ModifyCheckRuleRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *ModifyCheckRuleRequest) SetResourceDirectoryAccountId(v int64) *ModifyCheckRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

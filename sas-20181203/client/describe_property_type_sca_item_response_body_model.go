@@ -20,7 +20,7 @@ type iDescribePropertyTypeScaItemResponseBody interface {
 type DescribePropertyTypeScaItemResponseBody struct {
 	// The pagination information.
 	PageInfo *DescribePropertyTypeScaItemResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// An array that consists of the middleware types.
+	// The middleware types.
 	PropertyTypeItems []*DescribePropertyTypeScaItemResponseBodyPropertyTypeItems `json:"PropertyTypeItems,omitempty" xml:"PropertyTypeItems,omitempty" type:"Repeated"`
 	// The ID of the request, which is used to locate and troubleshoot issues.
 	//
@@ -84,25 +84,25 @@ func (s *DescribePropertyTypeScaItemResponseBody) Validate() error {
 }
 
 type DescribePropertyTypeScaItemResponseBodyPageInfo struct {
-	// The number of entries returned on the current page.
+	// The number of middleware types returned on the current page.
 	//
 	// example:
 	//
 	// 20
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the returned page.
+	// The current page number for paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries returned per page.
+	// The number of middleware types returned per page for paging in a paged query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of middleware types returned.
 	//
 	// example:
 	//
@@ -167,19 +167,19 @@ type DescribePropertyTypeScaItemResponseBodyPropertyTypeItems struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The type of the middleware. Valid values:
 	//
-	// 	- **system_service**: system service
+	// - **system_service**: System service
 	//
-	// 	- **software_library**: software library
+	// - **software_library**: Software library
 	//
-	// 	- **docker_component**: container component
+	// - **docker_component**: Container component
 	//
-	// 	- **database**: database
+	// - **database**: Database
 	//
-	// 	- **web_container**: web container
+	// - **web_container**: Web container
 	//
-	// 	- **jar**: JAR package
+	// - **jar**: JAR package
 	//
-	// 	- **web_framework**: web framework
+	// - **web_framework**: Web framework
 	//
 	// example:
 	//

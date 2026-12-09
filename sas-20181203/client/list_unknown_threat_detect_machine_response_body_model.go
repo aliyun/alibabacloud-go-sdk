@@ -84,7 +84,7 @@ func (s *ListUnknownThreatDetectMachineResponseBody) Validate() error {
 }
 
 type ListUnknownThreatDetectMachineResponseBodyData struct {
-	// The duration for which the policy has been in effect, in days.
+	// The number of days the policy has been in effect.
 	//
 	// example:
 	//
@@ -154,9 +154,9 @@ type ListUnknownThreatDetectMachineResponseBodyData struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The whitelist mode. Valid values:
 	//
-	// - **hash**: the hash of the process
+	// - **hash**: process hash
 	//
-	// - **path**: the path of the process
+	// - **path**: process path
 	//
 	// example:
 	//

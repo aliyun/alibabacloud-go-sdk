@@ -14,7 +14,7 @@ type iDeleteAttackPathSensitiveAssetConfigRequest interface {
 }
 
 type DeleteAttackPathSensitiveAssetConfigRequest struct {
-	// ID of the attack path sensitive asset configuration.
+	// The ID of the attack path sensitive asset setting.
 	//
 	// This parameter is required.
 	//

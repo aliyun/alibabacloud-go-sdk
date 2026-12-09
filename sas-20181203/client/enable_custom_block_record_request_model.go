@@ -18,7 +18,7 @@ type iEnableCustomBlockRecordRequest interface {
 }
 
 type EnableCustomBlockRecordRequest struct {
-  // The IP address that is specified in the policy.
+  // The IP address blocked to prevent brute-force attacks.
   // 
   // This parameter is required.
   // 
@@ -26,11 +26,11 @@ type EnableCustomBlockRecordRequest struct {
   // 
   // 43.248.XX.XX
   BlockIp *string `json:"BlockIp,omitempty" xml:"BlockIp,omitempty"`
-  // The traffic direction that is specified in the policy. Valid values:
+  // The direction of the blocked IP address in the server brute-force attacks blocking policy. Valid values:
   // 
-  // 	- **in**: inbound
+  // - **in**: Inbound.
   // 
-  // 	- **out**: outbound
+  // - **out**: Outbound.
   // 
   // This parameter is required.
   // 

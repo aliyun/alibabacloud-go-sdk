@@ -11,13 +11,16 @@ type iDeleteCheckItemRequest interface {
 	GoString() string
 	SetCheckIds(v []*int64) *DeleteCheckItemRequest
 	GetCheckIds() []*int64
+	SetResourceDirectoryAccountId(v int64) *DeleteCheckItemRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteCheckItemRequest struct {
-	// The list of check item IDs.
+	// The IDs of the check items.
 	//
 	// This parameter is required.
-	CheckIds []*int64 `json:"CheckIds,omitempty" xml:"CheckIds,omitempty" type:"Repeated"`
+	CheckIds                   []*int64 `json:"CheckIds,omitempty" xml:"CheckIds,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64   `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteCheckItemRequest) String() string {
@@ -32,8 +35,17 @@ func (s *DeleteCheckItemRequest) GetCheckIds() []*int64 {
 	return s.CheckIds
 }
 
+func (s *DeleteCheckItemRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteCheckItemRequest) SetCheckIds(v []*int64) *DeleteCheckItemRequest {
 	s.CheckIds = v
+	return s
+}
+
+func (s *DeleteCheckItemRequest) SetResourceDirectoryAccountId(v int64) *DeleteCheckItemRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

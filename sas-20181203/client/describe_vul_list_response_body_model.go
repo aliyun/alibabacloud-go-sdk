@@ -868,7 +868,7 @@ type DescribeVulListResponseBodyVulRecordsExtendContentJson struct {
 	//
 	// example:
 	//
-	// com.xxl.rpc.util.XxlRpcException: xxl-rpc request data is empty.\\n\\tat com.xxl.rpc.remoting.net.impl.servlet.serve"
+	// com.xxl.rpc.util.XxlRpcException: xxl-rpc request data is empty.\n\tat com.xxl.rpc.remoting.net.impl.servlet.serve"
 	EmgProof *string `json:"EmgProof,omitempty" xml:"EmgProof,omitempty"`
 	// The public IP address of the asset that is associated with the vulnerability.
 	//

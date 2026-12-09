@@ -22,7 +22,7 @@ type iListAegisContainerPluginRuleRequest interface {
 }
 
 type ListAegisContainerPluginRuleRequest struct {
-	// The query conditions. The format is as follows:
+	// The query conditions. Format:
 	//
 	// ```json
 	//
@@ -40,17 +40,17 @@ type ListAegisContainerPluginRuleRequest struct {
 	//
 	// ```
 	//
-	// **- name**: The condition name. The following conditions are supported:
+	// **- name**: the name of the condition. Valid values:
 	//
-	// - **ruleName**: The rule name.
+	// - **ruleName**: the name of the rule
 	//
-	// **- value**: The condition value.
+	// **- value**: the value of the condition
 	//
 	// example:
 	//
-	// [{\\"name\\": \\"name\\", \\"value\\": \\"test-1818\\"}]
+	// [{\"name\": \"name\", \"value\": \"test-1818\"}]
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
-	// The page number of the current page in a paginated query.
+	// The page number of the current page in a paging query.
 	//
 	// This parameter is required.
 	//
@@ -58,17 +58,17 @@ type ListAegisContainerPluginRuleRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of entries to return on each page in a paginated query.
+	// The number of entries to return on each page in a paging query.
 	//
 	// This parameter is required.
 	//
@@ -76,11 +76,11 @@ type ListAegisContainerPluginRuleRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The rule type. Valid values:
+	// The type of the rule. Valid values:
 	//
-	// - **0**: User-defined.
+	// - **0**: custom rule
 	//
-	// - **1**: System built-in.
+	// - **1**: built-in rule
 	//
 	// example:
 	//

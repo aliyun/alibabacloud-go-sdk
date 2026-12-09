@@ -100,7 +100,7 @@ type DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPolicies struct {
 	//
 	// example:
 	//
-	// {\\"PolicyMode\\":\\"requireAttestor\\",\\"RequiredAttestors\\":[\\"test-xcs-04-11-hhht\\"]}
+	// {\"PolicyMode\":\"requireAttestor\",\"RequiredAttestors\":[\"test-xcs-04-11-hhht\"]}
 	Policy map[string]interface{} `json:"Policy,omitempty" xml:"Policy,omitempty"`
 	// The description.
 	//

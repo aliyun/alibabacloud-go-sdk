@@ -20,9 +20,9 @@ type iUpdateHoneypotRequest interface {
 }
 
 type UpdateHoneypotRequest struct {
-	// The honeypot ID.
+	// The ID of the honeypot.
 	//
-	// > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
+	// > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain the value.
 	//
 	// This parameter is required.
 	//
@@ -36,11 +36,11 @@ type UpdateHoneypotRequest struct {
 	//
 	// ExtMail
 	HoneypotName *string `json:"HoneypotName,omitempty" xml:"HoneypotName,omitempty"`
-	// The language of the content in the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
@@ -48,11 +48,11 @@ type UpdateHoneypotRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The custom configuration of the honeypot.
 	//
-	// >The value of this parameter is obtained from the **Template*	- field returned by the [ListAvailableHoneypot](~~ListAvailableHoneypot~~) operation.
+	// > The value of this parameter is derived from the **Template*	- field returned by the [ListAvailableHoneypot](~~ListAvailableHoneypot~~) operation.
 	//
 	// example:
 	//
-	// {\\"burp\\":\\"open\\",\\"webshell\\":\\"open\\",\\"trojan_git\\":\\"close\\",\\"portrait_option\\":\\"true\\"}
+	// {\"burp\":\"open\",\"webshell\":\"open\",\"trojan_git\":\"close\",\"portrait_option\":\"true\"}
 	Meta *string `json:"Meta,omitempty" xml:"Meta,omitempty"`
 }
 

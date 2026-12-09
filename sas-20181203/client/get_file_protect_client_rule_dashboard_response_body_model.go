@@ -62,25 +62,25 @@ func (s *GetFileProtectClientRuleDashboardResponseBody) Validate() error {
 }
 
 type GetFileProtectClientRuleDashboardResponseBodyData struct {
-	// The total number of web tamper-proofing licenses.
+	// The total number of file tamper-proofing authorizations.
 	//
 	// example:
 	//
 	// 5
 	AuthTotal *string `json:"AuthTotal,omitempty" xml:"AuthTotal,omitempty"`
-	// The number of bound tamper-proofing licenses.
+	// The number of bound tamper-proofing authorizations.
 	//
 	// example:
 	//
 	// 4
 	BindCount *int32 `json:"BindCount,omitempty" xml:"BindCount,omitempty"`
-	// The total number of web tamper-proofing rules.
+	// The total number of file tamper-proofing rules.
 	//
 	// example:
 	//
 	// 3
 	ProtectedDirectoriesCount *int32 `json:"ProtectedDirectoriesCount,omitempty" xml:"ProtectedDirectoriesCount,omitempty"`
-	// The total number of online web tamper-proofing clients.
+	// The total number of online file tamper-proofing clients.
 	//
 	// example:
 	//

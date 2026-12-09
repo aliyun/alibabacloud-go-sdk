@@ -153,13 +153,13 @@ type DescribeDomainSecureAlarmListResponseBodyAlarmList struct {
 	//
 	// example:
 	//
-	// y
+	// true
 	Dealed *bool `json:"Dealed,omitempty" xml:"Dealed,omitempty"`
 	// The description of the alert event.
 	//
 	// example:
 	//
-	// The detection model finds that there is a Trojan horse program on your server. The Trojan horse program is a program specially used to invade the user\\"s host. Generally, it will download and release another malicious program after being implanted into the system through disguise.
+	// The detection model finds that there is a Trojan horse program on your server. The Trojan horse program is a program specially used to invade the user\"s host. Generally, it will download and release another malicious program after being implanted into the system through disguise.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The timestamp of the most recent occurrence of the alert event. Unit: milliseconds.
 	//
@@ -259,7 +259,7 @@ type DescribeDomainSecureAlarmListResponseBodyAlarmList struct {
 	//
 	// example:
 	//
-	// [\\"authority_maintenance\\"]
+	// [\"authority_maintenance\"]
 	Stages *string `json:"Stages,omitempty" xml:"Stages,omitempty"`
 	// The start timestamp of the alert event. Unit: milliseconds.
 	//

@@ -34,7 +34,7 @@ type ListInterceptionHistoryRequest struct {
 	//
 	// c7c190a82d9a048be9038d352840f****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The page number of the current page in a paged query.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
@@ -50,21 +50,21 @@ type ListInterceptionHistoryRequest struct {
 	//
 	// example:
 	//
-	// 异常访问。
+	// Abnormal access
 	HistoryName *string `json:"HistoryName,omitempty" xml:"HistoryName,omitempty"`
-	// The types of exception events.
+	// The type of the abnormal event.
 	InterceptionTypes []*int32 `json:"InterceptionTypes,omitempty" xml:"InterceptionTypes,omitempty" type:"Repeated"`
-	// The language type for the request and response messages. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries per page for a paged query.
+	// The maximum number of entries to return on each page in a paging query.
 	//
 	// example:
 	//

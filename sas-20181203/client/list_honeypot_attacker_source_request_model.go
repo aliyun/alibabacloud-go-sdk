@@ -32,7 +32,7 @@ type ListHoneypotAttackerSourceRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The end time in UNIX timestamp format.
+	// The end time. The value is a UNIX timestamp.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type ListHoneypotAttackerSourceRequest struct {
 	EndTimeStamp *int64 `json:"EndTimeStamp,omitempty" xml:"EndTimeStamp,omitempty"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type ListHoneypotAttackerSourceRequest struct {
 	//
 	// 175.136.230.***
 	SrcIp *string `json:"SrcIp,omitempty" xml:"SrcIp,omitempty"`
-	// The start time in UNIX timestamp format.
+	// The start time. The value is a UNIX timestamp.
 	//
 	// example:
 	//

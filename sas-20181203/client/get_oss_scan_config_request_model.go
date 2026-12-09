@@ -16,13 +16,13 @@ type iGetOssScanConfigRequest interface {
 }
 
 type GetOssScanConfigRequest struct {
-	// The bucket name.
+	// The name of the bucket. You must specify at least one of BucketName and Id. If neither is specified, the API returns InvalidBucketName (HTTP 400).
 	//
 	// example:
 	//
 	// iboxpublic****
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The policy ID.
+	// The ID of the policy.
 	//
 	// example:
 	//

@@ -96,19 +96,19 @@ type ListUnknownThreatDetectProcessResponseBodyData struct {
 	//
 	// white
 	AnalyzeResult *string `json:"AnalyzeResult,omitempty" xml:"AnalyzeResult,omitempty"`
-	// The English description of the process behavior.
+	// The description of the process behavior in English.
 	//
 	// example:
 	//
 	// Normal system process
 	ExplanationEn *string `json:"ExplanationEn,omitempty" xml:"ExplanationEn,omitempty"`
-	// The Chinese description of the process behavior.
+	// The description of the process behavior in Chinese.
 	//
 	// example:
 	//
 	// 正常系统进程
 	ExplanationZh *string `json:"ExplanationZh,omitempty" xml:"ExplanationZh,omitempty"`
-	// The timestamp of the first occurrence.
+	// The timestamp when the event first occurred.
 	//
 	// example:
 	//
@@ -260,13 +260,13 @@ func (s *ListUnknownThreatDetectProcessResponseBodyData) Validate() error {
 }
 
 type ListUnknownThreatDetectProcessResponseBodyDataTags struct {
-	// The English tag of the process.
+	// The process tag in English.
 	//
 	// example:
 	//
 	// System Process
 	TagEn *string `json:"TagEn,omitempty" xml:"TagEn,omitempty"`
-	// The Chinese tag of the process.
+	// The process tag in Chinese.
 	//
 	// example:
 	//
@@ -305,19 +305,19 @@ func (s *ListUnknownThreatDetectProcessResponseBodyDataTags) Validate() error {
 }
 
 type ListUnknownThreatDetectProcessResponseBodyPageInfo struct {
-	// The number of entries returned on the current page.
+	// The number of entries on the current page.
 	//
 	// example:
 	//
 	// 2
 	Count *string `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page returned during paging for a paged query.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries returned on each page during paging for a paged query.
+	// The maximum number of entries per page in a paging query.
 	//
 	// example:
 	//

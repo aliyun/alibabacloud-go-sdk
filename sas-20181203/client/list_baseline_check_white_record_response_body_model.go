@@ -124,7 +124,7 @@ type ListBaselineCheckWhiteRecordResponseBodyList struct {
 	//
 	// example:
 	//
-	// 暂时忽略
+	// Temporarily ignored
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
 	// The ID of the whitelist record.
 	//

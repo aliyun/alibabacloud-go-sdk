@@ -26,39 +26,39 @@ type iDescribeRiskCheckResultResponseBody interface {
 }
 
 type DescribeRiskCheckResultResponseBody struct {
-	// The number of entries returned on the current page.
+	// The number of data entries displayed on the current page during a paged query.
 	//
 	// example:
 	//
 	// 10
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the returned page.
+	// The page number of the current page during a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The check items.
+	// The list of check items.
 	List []*DescribeRiskCheckResultResponseBodyList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// The total number of pages returned.
+	// The total number of returned pages.
 	//
 	// example:
 	//
 	// 20
 	PageCount *int32 `json:"PageCount,omitempty" xml:"PageCount,omitempty"`
-	// The number of entries returned per page. Default value: **20**.
+	// The number of check results displayed per page during a paged query. Default value: **20**, which indicates that 20 check results are displayed per page.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request, which is used to locate and troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// AD271C07-4ACE-413D-AA9B-F14FD3B7717F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of returned check results.
 	//
 	// example:
 	//
@@ -157,83 +157,83 @@ type DescribeRiskCheckResultResponseBodyList struct {
 	//
 	// 0
 	AffectedCount *int32 `json:"AffectedCount,omitempty" xml:"AffectedCount,omitempty"`
-	// The timestamp when the last check was performed. Unit: milliseconds.
+	// The timestamp of the latest check, in milliseconds.
 	//
 	// example:
 	//
 	// 1639429164000
 	CheckTime *int64 `json:"CheckTime,omitempty" xml:"CheckTime,omitempty"`
-	// The ID of the check item. For more information about the check item, see the check item table in the "Response parameters" section of this topic.
+	// The ID of the check item. For more information about the risk check items corresponding to the IDs, see the risk check item table after the response parameters in this topic.
 	//
 	// example:
 	//
 	// 1
 	ItemId *int64 `json:"ItemId,omitempty" xml:"ItemId,omitempty"`
-	// The time when the next check will be performed.
+	// The estimated remaining execution time, in seconds. The value is 0 if the task is not in the running or waiting state.
 	//
 	// example:
 	//
 	// 0
 	RemainingTime *int32 `json:"RemainingTime,omitempty" xml:"RemainingTime,omitempty"`
-	// Indicates whether the risks that are detected based on the check item can be fixed. Valid values:
+	// Specifies whether the check item supports the fix feature. Valid values:
 	//
-	// - **enabled**: yes
+	// - **enabled**: Supported
 	//
-	// - **disabled**: no
+	// - **disabled**: Not supported
 	//
 	// example:
 	//
 	// disabled
 	RepairStatus *string `json:"RepairStatus,omitempty" xml:"RepairStatus,omitempty"`
-	// The type of the affected assets.
+	// The affected asset type.
 	//
 	// example:
 	//
 	// ECS
 	RiskAssertType *string `json:"RiskAssertType,omitempty" xml:"RiskAssertType,omitempty"`
-	// An array that consists of the details about the check item.
+	// The details of the check item.
 	RiskItemResources []*DescribeRiskCheckResultResponseBodyListRiskItemResources `json:"RiskItemResources,omitempty" xml:"RiskItemResources,omitempty" type:"Repeated"`
 	// The risk level of the check item. Valid values:
 	//
-	// - **high**
+	// - **high**: High
 	//
-	// - **medium**
+	// - **medium**: Medium
 	//
-	// - **low**
+	// - **low**: Low
 	//
 	// example:
 	//
 	// high
 	RiskLevel *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
-	// The sequence number in the check results. The check items are sorted based on the sequence number.
+	// The sort order of the check result. This parameter only determines the display order of the check items.
 	//
 	// example:
 	//
 	// 1
 	Sort *int32 `json:"Sort,omitempty" xml:"Sort,omitempty"`
-	// Indicates whether the check item is supported by the edition of Security Center that you purchase. Valid values:
+	// The enabling status of the check item. Valid values:
 	//
-	// - **enabled**: yes
+	// - **enabled**: The edition of the service that you use supports the check item.
 	//
-	// - **disable**: no
+	// - **disable**: The edition of the service that you use does not support the check item.
 	//
 	// example:
 	//
 	// enabled
 	StartStatus *string `json:"StartStatus,omitempty" xml:"StartStatus,omitempty"`
-	// The status of the check results. Valid values:
+	// The check status of the check item. Valid values:
 	//
-	// - **pass**
+	// - **pass**: Passed
 	//
-	// - **failed**
+	// - **failed**: Failed
 	//
-	// - **running**
+	// - **running**: Running
 	//
-	// - **waiting**
+	// - **waiting**: Waiting
 	//
-	// - **ignored**
+	// - **ignored**: Ignored
 	//
-	// - **falsePositive**
+	// - **falsePositive**: Marked as false positive
 	//
 	// example:
 	//
@@ -253,7 +253,23 @@ type DescribeRiskCheckResultResponseBodyList struct {
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 	// The type of the check item. Valid values:
 	//
+	// <props="china">
+	//
 	// - Identity authentication and permissions
+	//
+	// - Network access control
+	//
+	// - Log audit
+	//
+	// - Data security
+	//
+	// - Monitoring and alerting
+	//
+	// - Basic security protection
+	//
+	// <props="intl">
+	//
+	// - Identity and permissions
 	//
 	// - Network access control
 	//
@@ -419,21 +435,21 @@ func (s *DescribeRiskCheckResultResponseBodyList) Validate() error {
 }
 
 type DescribeRiskCheckResultResponseBodyListRiskItemResources struct {
-	// The details about the check results.
+	// The details of the check result.
 	//
 	// example:
 	//
-	// {   "type": "link",   "value": "未开启多因素认证，存在风险\\n",   "url": "https://***.aliyun.com/#/secure\\n" }
+	// {   "type": "link",   "value": "Multi-factor authentication is not enabled. Risks exist.\n",   "url": "https://***.aliyun.com/#/secure\n" }
 	ContentResource map[string]interface{} `json:"ContentResource,omitempty" xml:"ContentResource,omitempty"`
-	// The title in the details. Valid values:
+	// The title of the detail. Valid values:
 	//
-	// - **bestPractice**: description
+	// - **bestPractice**: Check description
 	//
-	// - **influence**: risk
+	// - **influence**: Threat impact
 	//
-	// - **suggestion**: solution
+	// - **suggestion**: Solution
 	//
-	// - **helpResource**: reference
+	// - **helpResource**: Help resource
 	//
 	// example:
 	//

@@ -50,11 +50,11 @@ type GetCheckConfigResponseBody struct {
 	//
 	// 22222f91-57af-4907-87f1-f9046da4****
 	ConfigId *string `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
-	// The periodic check time.
+	// The days of the week for periodic checks.
 	CycleDays []*int32 `json:"CycleDays,omitempty" xml:"CycleDays,omitempty" type:"Repeated"`
-	// The list of days when the policy cycle is monthly.
+	// The list of days of the month when the policy cycle is monthly.
 	DaysOfMonth []*int32 `json:"DaysOfMonth,omitempty" xml:"DaysOfMonth,omitempty" type:"Repeated"`
-	// Specifies whether to check new check items by default when new check items are added to the selected regulations. Valid values:
+	// Specifies whether to enable checks by default when new check items are added to the selected regulations. Valid values:
 	//
 	// - **true**: Enabled.
 	//
@@ -74,7 +74,7 @@ type GetCheckConfigResponseBody struct {
 	//
 	// true
 	EnableAutoCheck *bool `json:"EnableAutoCheck,omitempty" xml:"EnableAutoCheck,omitempty"`
-	// The end time of the check time period, which indicates the hour of the day. The start time and end time of the query can only be selected from the following time intervals.
+	// The end time of the check period, indicating the hour of the day. The start time and end time of the query can only be selected from the following time intervals:
 	//
 	// - **0 to 6**: When the start time is 0, the end time must be set to 6 on the same day.
 	//
@@ -82,19 +82,19 @@ type GetCheckConfigResponseBody struct {
 	//
 	// - **12 to 18**: When the start time is 12, the end time must be set to 18 on the same day.
 	//
-	// - **18 to 24**: When the start time is 18, the end time must be set to 24 on the same day. The unit is hours (h).
+	// - **18 to 24**: When the start time is 18, the end time must be set to 24 on the same day. Unit: hours.
 	//
 	// example:
 	//
 	// 6
 	EndTime *int32 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The end time of the check, in seconds from 00:00:00 on the current day. Valid values: 1 to 86400. The value 86400 indicates 00:00:00 on the next day. This value is directly passed through from the database and is the only authoritative source for the exact window. For the system default policy (Frequency=6HOURLY) row, this value is always null (not 0), and callers must perform null checks.
+	// The end time of policy execution.
 	//
 	// example:
 	//
 	// 32399
 	EndTimeSeconds *int32 `json:"EndTimeSeconds,omitempty" xml:"EndTimeSeconds,omitempty"`
-	// Indicates whether the requested ConfigId has a corresponding policy. When the value is false, the operation still returns a success response and the remaining configuration fields are empty. Callers should render an empty state based on this value and not rely on error codes.
+	// Indicates whether a policy corresponding to the requested ConfigId exists.
 	Exists *bool `json:"Exists,omitempty" xml:"Exists,omitempty"`
 	// The frequency type. Valid values:
 	//
@@ -122,13 +122,13 @@ type GetCheckConfigResponseBody struct {
 	SelectedChecks []*GetCheckConfigResponseBodySelectedChecks `json:"SelectedChecks,omitempty" xml:"SelectedChecks,omitempty" type:"Repeated"`
 	// The list of check item information.
 	Standards []*GetCheckConfigResponseBodyStandards `json:"Standards,omitempty" xml:"Standards,omitempty" type:"Repeated"`
-	// The start time of the check time period, which indicates the hour of the day. The unit is hours (h).
+	// The start time of the check period, indicating the hour of the day. Unit: hours.
 	//
 	// example:
 	//
 	// 0
 	StartTime *int32 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The start time of the check, in seconds from 00:00:00 on the current day. Valid values: 0 to 86399. This value is directly passed through from the database and is the only authoritative source for the exact window. For the system default policy (Frequency=6HOURLY) row, this value is always null (not 0), and callers must perform null checks. Do not use the derived StartTime to reverse-engineer this value because the conversion is irreversible.
+	// The start time of policy execution.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type GetCheckConfigResponseBody struct {
 	//
 	// example:
 	//
-	// test
+	// Default policy
 	StrategyName *string `json:"StrategyName,omitempty" xml:"StrategyName,omitempty"`
 }
 

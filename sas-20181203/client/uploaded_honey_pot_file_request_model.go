@@ -26,11 +26,11 @@ type iUploadedHoneyPotFileRequest interface {
 }
 
 type UploadedHoneyPotFileRequest struct {
-	// The FileKey used for the uploaded file.
+	// The FileKey used to upload the file.
 	//
-	// > Format: HONEYPOT_FILE/{timestamp}_{custom_file_name}
+	// > Format: HONEYPOT_FILE/{timestamp}_{custom file name}
 	//
-	// You must obtain this value by calling GetHoneyPotUploadPolicyInfo and use the returned Data.Key. Do not construct this value manually based on the format. First obtain the upload policy, then upload the file by using the policy, and finally call this operation to register the upload result.
+	// You must obtain this value by calling GetHoneyPotUploadPolicyInfo and using the returned Data.Key. Do not construct this value based on the format. Obtain the upload policy first, use the policy to upload the file, and then call this operation to register the upload result.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type UploadedHoneyPotFileRequest struct {
 	//
 	// trojan.zip
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The file type.
+	// The type of the file.
 	//
 	// This parameter is required.
 	//
@@ -54,9 +54,9 @@ type UploadedHoneyPotFileRequest struct {
 	//
 	// application/zip
 	FileType *string `json:"FileType,omitempty" xml:"FileType,omitempty"`
-	// The honeypot image name.
+	// The name of the honeypot image.
 	//
-	// Obtain valid values by calling ListAvailableHoneypot and using the HoneypotImageName field value from the response.
+	// Valid values must be obtained by calling ListAvailableHoneypot. Use the value of the HoneypotImageName field in the response.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +64,7 @@ type UploadedHoneyPotFileRequest struct {
 	//
 	// ruoyi
 	HoneypotImageName *string `json:"HoneypotImageName,omitempty" xml:"HoneypotImageName,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -76,9 +76,9 @@ type UploadedHoneyPotFileRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The ID of the honeypot management node.
 	//
-	// > Call [ListHoneypotNode](~~ListHoneypotNode~~) to obtain this value.
+	// > Call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
 	//
-	// Note: This parameter is required. If this parameter is not specified, the API returns InvalidParam(400). Call ListHoneypotNode to obtain a valid NodeId.
+	// Note: This parameter is required. If it is not provided, the API returns InvalidParam(400). Call ListHoneypotNode to obtain a valid NodeId.
 	//
 	// example:
 	//
@@ -90,7 +90,7 @@ type UploadedHoneyPotFileRequest struct {
 	//
 	// example:
 	//
-	// {\\"help\\":\\".zip\\",\\"label\\":\\"file\\",\\"type\\":\\"file\\",\\"key\\":\\"ftpfiles.zip\\"}
+	// {\"help\":\".zip\",\"label\":\"file\",\"type\":\"file\",\"key\":\"ftpfiles.zip\"}
 	TemplateExtra *string `json:"TemplateExtra,omitempty" xml:"TemplateExtra,omitempty"`
 }
 

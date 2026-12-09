@@ -11,6 +11,8 @@ type iDeleteServiceTrailRequest interface {
 	GoString() string
 	SetRegionId(v string) *DeleteServiceTrailRequest
 	GetRegionId() *string
+	SetResourceDirectoryAccountId(v int64) *DeleteServiceTrailRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DeleteServiceTrailRequest struct {
@@ -24,6 +26,14 @@ type DeleteServiceTrailRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 1766185894104675
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DeleteServiceTrailRequest) String() string {
@@ -38,8 +48,17 @@ func (s *DeleteServiceTrailRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *DeleteServiceTrailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DeleteServiceTrailRequest) SetRegionId(v string) *DeleteServiceTrailRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *DeleteServiceTrailRequest) SetResourceDirectoryAccountId(v int64) *DeleteServiceTrailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

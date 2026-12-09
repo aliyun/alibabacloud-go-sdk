@@ -163,7 +163,7 @@ type DescribeSoarStrategyTasksResponseBodySoarStrategyTasks struct {
 	RunMode *string `json:"RunMode,omitempty" xml:"RunMode,omitempty"`
 	// The status of the policy task. Valid values:
 	//
-	// 	- \\-1: waiting
+	// 	- \-1: waiting
 	//
 	// 	- 0: starting
 	//

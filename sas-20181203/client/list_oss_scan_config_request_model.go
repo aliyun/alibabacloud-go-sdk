@@ -20,7 +20,7 @@ type iListOssScanConfigRequest interface {
 }
 
 type ListOssScanConfigRequest struct {
-	// The current page number for paged queries.
+	// The current page number for the paging query.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type ListOssScanConfigRequest struct {
 	//
 	// testName
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The maximum number of entries to display on each page for paged queries.
+	// The number of entries per page for the paging query.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type ListOssScanConfigRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The business source. Valid values:
 	//
-	// - **OSS**: OSS
+	// - **OSS**: OSS.
 	//
-	// - **NAS**: NAS
+	// - **NAS**: NAS.
 	//
 	// example:
 	//

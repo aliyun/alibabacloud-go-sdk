@@ -38,7 +38,7 @@ type iDescribeVulNumStatisticsResponseBody interface {
 }
 
 type DescribeVulNumStatisticsResponseBody struct {
-	// The number of scanner application vulnerability records in the assets.
+	// The number of records for scanner application vulnerabilities in the assets.
 	//
 	// example:
 	//
@@ -50,19 +50,19 @@ type DescribeVulNumStatisticsResponseBody struct {
 	//
 	// 0
 	AppNum *int32 `json:"AppNum,omitempty" xml:"AppNum,omitempty"`
-	// The number of handled Web-CMS vulnerabilities.
+	// The number of handled CMS vulnerabilities.
 	//
 	// example:
 	//
 	// 0
 	CmsDealedTotalNum *int32 `json:"CmsDealedTotalNum,omitempty" xml:"CmsDealedTotalNum,omitempty"`
-	// The number of the Web-CMS vulnerability in the assets.
+	// The number of Web-CMS vulnerability records in the assets.
 	//
 	// example:
 	//
 	// 0
 	CmsNum *int32 `json:"CmsNum,omitempty" xml:"CmsNum,omitempty"`
-	// The number of the Linux system vulnerability in the assets.
+	// The number of Linux system vulnerability records in the assets.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type DescribeVulNumStatisticsResponseBody struct {
 	//
 	// 0
 	ScaNum *int32 `json:"ScaNum,omitempty" xml:"ScaNum,omitempty"`
-	// The number of the Windows system vulnerability in the assets.
+	// The number of Windows system vulnerability records in the assets.
 	//
 	// example:
 	//
@@ -98,7 +98,9 @@ type DescribeVulNumStatisticsResponseBody struct {
 	//
 	// 0
 	VulAsapSum *int32 `json:"VulAsapSum,omitempty" xml:"VulAsapSum,omitempty"`
-	// **[Deprecated]*	- This field is deprecated.
+	// Deprecated
+	//
+	// **[Deprecated]**
 	//
 	// example:
 	//

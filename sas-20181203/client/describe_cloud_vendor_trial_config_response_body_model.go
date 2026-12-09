@@ -70,7 +70,7 @@ type DescribeCloudVendorTrialConfigResponseBodyData struct {
 	//
 	// example:
 	//
-	// {\\"sqsRegion\\":\\"us-west-2\\",\\"sqsQueueName\\":\\"****\\"}
+	// {\"sqsRegion\":\"us-west-2\",\"sqsQueueName\":\"****\"}
 	AuthInfo *string `json:"AuthInfo,omitempty" xml:"AuthInfo,omitempty"`
 	// The error message returned when an integration error occurs.
 	//

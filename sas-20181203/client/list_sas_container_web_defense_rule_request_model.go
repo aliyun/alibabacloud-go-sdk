@@ -34,7 +34,7 @@ type ListSasContainerWebDefenseRuleRequest struct {
 	//
 	// example:
 	//
-	// [{\\"name\\":\\"ruleName\\",\\"value\\":\\"test-1818\\",\\"logicalExp\\":\\"AND\\"}]
+	// [{\"name\":\"ruleName\",\"value\":\"test-1818\",\"logicalExp\":\"AND\"}]
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
 	// The page number of the current page in a paged query. Minimum value: 1. Default value: 1.
 	//

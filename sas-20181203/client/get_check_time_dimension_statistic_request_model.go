@@ -28,9 +28,9 @@ type GetCheckTimeDimensionStatisticRequest struct {
 	//
 	// 1672285044000
 	EndTimeStamp *int64 `json:"EndTimeStamp,omitempty" xml:"EndTimeStamp,omitempty"`
-	// The ID of the Alibaba Cloud account to which the member accounts in the resource folder belong.
+	// The ID of the Alibaba Cloud account of the member accounts in the resource folder.
 	//
-	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
 	//
 	// example:
 	//
@@ -44,15 +44,15 @@ type GetCheckTimeDimensionStatisticRequest struct {
 	StartTimeStamp *int64 `json:"StartTimeStamp,omitempty" xml:"StartTimeStamp,omitempty"`
 	// The data statistics type. Valid values:
 	//
-	// - **CheckPassRate**: The pass rate of check items.
+	// - **CheckPassRate**: the pass rate of check items
 	//
-	// - **AssetPassRate**: The pass rate of assets.
+	// - **AssetPassRate**: the pass rate of assets
 	//
 	// example:
 	//
 	// AssetPassRate
 	StatisticType *string `json:"StatisticType,omitempty" xml:"StatisticType,omitempty"`
-	// The list of cloud providers.
+	// The list of cloud service providers.
 	Vendors []*string `json:"Vendors,omitempty" xml:"Vendors,omitempty" type:"Repeated"`
 }
 

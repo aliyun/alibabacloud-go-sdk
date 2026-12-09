@@ -14,7 +14,7 @@ type iDeleteUnknownThreatDetectProcessRequest interface {
 }
 
 type DeleteUnknownThreatDetectProcessRequest struct {
-	// The IDs of the processes to delete.
+	// The list of process IDs. This parameter is required. If it is not provided, the service returns InvalidId (HTTP 400) with the error message: Id must not be null idList must not be null!
 	ProcessIdList []*string `json:"ProcessIdList,omitempty" xml:"ProcessIdList,omitempty" type:"Repeated"`
 }
 

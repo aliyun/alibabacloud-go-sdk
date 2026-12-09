@@ -38,7 +38,7 @@ type iAddPrivateRegistryRequest interface {
 }
 
 type AddPrivateRegistryRequest struct {
-	// The domain name of the registry.
+	// The domain name of the repository.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type AddPrivateRegistryRequest struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The additional parameters for the image registry. This parameter is required when you use **quay**. The parameters include:
+	// The additional parameters of the image repository. This parameter is required when **quay*	- is used. The parameters include:
 	//
 	// - **namespace**: The namespace.
 	//
@@ -74,7 +74,7 @@ type AddPrivateRegistryRequest struct {
 	//
 	// example:
 	//
-	// ******
+	// Demo****pwd
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
 	// The port number.
 	//
@@ -94,15 +94,15 @@ type AddPrivateRegistryRequest struct {
 	//
 	// 2
 	ProtocolType *int64 `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty"`
-	// The IP address of the registry.
+	// The IP address of the repository.
 	//
-	// Enter a valid IPv4 address that can be used to connect to the image registry. To specify a domain name for the image registry, use the DomainName parameter.
+	// Enter a valid IPv4 address that can be used to connect to the image repository. If you want to specify a domain name for the image repository, use the DomainName parameter.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// ``114.55.**.**``
+	// `114.55.**.**`
 	RegistryHostIp *string `json:"RegistryHostIp,omitempty" xml:"RegistryHostIp,omitempty"`
 	// The region ID.
 	//
@@ -114,11 +114,11 @@ type AddPrivateRegistryRequest struct {
 	//
 	// cn-hangzhou
 	RegistryRegionId *string `json:"RegistryRegionId,omitempty" xml:"RegistryRegionId,omitempty"`
-	// The type of the private image registry. Valid values:
+	// The type of the private image repository. Valid values:
 	//
-	// - **harbor**: Harbor environment.
+	// - **harbor**: harbor environment.
 	//
-	// - **quay**: Quay environment.
+	// - **quay**: quay environment.
 	//
 	// This parameter is required.
 	//
@@ -126,8 +126,7 @@ type AddPrivateRegistryRequest struct {
 	//
 	// harbor
 	RegistryType *string `json:"RegistryType,omitempty" xml:"RegistryType,omitempty"`
-	// The version of the image registry. Valid values:
-	//
+	// The version of the image repository. Valid values:
 	//
 	// - **V1**: Version 1.0.
 	//
@@ -145,13 +144,13 @@ type AddPrivateRegistryRequest struct {
 	//
 	// 10
 	TransPerHour *int32 `json:"TransPerHour,omitempty" xml:"TransPerHour,omitempty"`
-	// The username of the image registry.
+	// The username of the image repository.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// xxxxx
+	// demo_user
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
 	// The instance ID of the VPC.
 	//

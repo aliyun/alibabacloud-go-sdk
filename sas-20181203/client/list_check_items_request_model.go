@@ -21,6 +21,8 @@ type iListCheckItemsRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *ListCheckItemsRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListCheckItemsRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatuses(v []*string) *ListCheckItemsRequest
 	GetStatuses() []*string
 }
@@ -38,32 +40,40 @@ type ListCheckItemsRequest struct {
 	//
 	// testCheckItemName
 	CheckShowName *string `json:"CheckShowName,omitempty" xml:"CheckShowName,omitempty"`
-	// The source type of the situational awareness check item.
+	// The source type of the Threat Detection Service check item.
 	CheckTypes []*string `json:"CheckTypes,omitempty" xml:"CheckTypes,omitempty" type:"Repeated"`
-	// Specifies the page number to display when performing a paginated query. The starting value is **1**, and the default value is **1**.
+	// The page number of the current page to return during a paged query. For paging, pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The language type for requests and responses. The default value is **zh**. Values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Specifies the maximum number of data entries to display per page when performing a paginated query. The default number of data entries displayed per page is 20, and if the PageSize parameter is empty, it will default to returning 20 data entries.
+	// The maximum number of entries to return on each page during a paged query. The default paging size is 20. If this parameter is left empty, 20 entries are returned by default.
 	//
-	// > It is recommended that the PageSize value is not left empty.
+	// > Specify a value for this parameter.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The status of the check item.
 	Statuses []*string `json:"Statuses,omitempty" xml:"Statuses,omitempty" type:"Repeated"`
 }
@@ -100,6 +110,10 @@ func (s *ListCheckItemsRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListCheckItemsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListCheckItemsRequest) GetStatuses() []*string {
 	return s.Statuses
 }
@@ -131,6 +145,11 @@ func (s *ListCheckItemsRequest) SetLang(v string) *ListCheckItemsRequest {
 
 func (s *ListCheckItemsRequest) SetPageSize(v int32) *ListCheckItemsRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListCheckItemsRequest) SetResourceDirectoryAccountId(v int64) *ListCheckItemsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

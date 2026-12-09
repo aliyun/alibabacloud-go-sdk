@@ -28,7 +28,7 @@ type iDescribeAttackAnalysisDataRequest interface {
 }
 
 type DescribeAttackAnalysisDataRequest struct {
-	// Specifies whether to encode the value of the **client_url*	- field in the query results by using the Base64 algorithm. Valid values:
+	// Specifies whether to perform Base64 encoding on **client_url*	- in the query results. Valid values:
 	//
 	// - **true**: yes
 	//
@@ -38,67 +38,67 @@ type DescribeAttackAnalysisDataRequest struct {
 	//
 	// true
 	Base64 *string `json:"Base64,omitempty" xml:"Base64,omitempty"`
-	// The number of the page to return. Pages start from page **1**.
+	// The number of the page to return. Pages start from **1**.
 	//
-	// > If the Type parameter is set to **DETAILS**, you must specify the CurrentPage parameter.
+	// > If you set Type to **DETAILS**, this parameter is required.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The condition that is used to filter attack events.
+	// The filter conditions for attack events.
 	//
-	// > The following list describes the valid values of crack_type:
+	// > Description of the crack_type field:
 	//
-	// - 3: brute-force attack on MySQL
+	// > - 3: MySQL brute-force attacks
 	//
-	// - 4: FTP brute-force attack
+	// > - 4: FTP brute-force attacks
 	//
-	// - 5: SSH brute-force attack
+	// > - 5: SSH brute-force attacks
 	//
-	// - 6: RDP brute-force attack
+	// > - 6: RDP brute-force attacks
 	//
-	// - 9: brute-force attack on Microsoft SQL Server
+	// > - 9: SQL Server brute-force attacks
 	//
-	// - 101: intercepted attack on Java Struts 2
+	// > - 101: Java Struts2 attack interception
 	//
-	// - 102: intercepted attack on Redis
+	// > - 102: Redis attack interception
 	//
-	// - 103: communication with AntSword Webshell
+	// > - 103: AntSword WebShell communication
 	//
-	// - 104: communication with China Chopper Webshell
+	// > - 104: China Chopper WebShell communication
 	//
-	// - 133: communication with XISE Webshell
+	// > - 133: XISE WebShell communication
 	//
-	// - sqli: SQL injection
+	// > - sqli: SQL injection
 	//
-	// - codei: code execution
+	// > - codei: code execution
 	//
-	// - xss: cross-site scripting (XSS)
+	// > - xss: XSS attack
 	//
-	// - lfi: local file inclusion
+	// > - lfi: local file inclusion (LFI)
 	//
-	// - rfi: remote file inclusion
+	// > - rfi: remote file inclusion (RFI)
 	//
-	// - webshell: trojan script
+	// > - webshell: web shell
 	//
-	// - upload: vulnerability upload
+	// > - upload: upload vulnerability
 	//
-	// - path: directory traversal
+	// > - path: directory traversal
 	//
-	// - bypass: unauthorized access
+	// > - bypass: unauthorized access
 	//
-	// - csrf: cross-site request forgery (CSRF)
+	// > - csrf: CSRF
 	//
-	// - crlf: carriage return line feed (CRLF)
+	// > - crlf: CRLF
 	//
-	// - other: others
+	// > - other: other
 	//
 	// example:
 	//
 	// {"crack_type":"9"}
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The timestamp when the attack stops. Unit: seconds.
+	// The timestamp when the attack ended. Unit: seconds.
 	//
 	// This parameter is required.
 	//
@@ -106,7 +106,7 @@ type DescribeAttackAnalysisDataRequest struct {
 	//
 	// 1649040221
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response messages. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -116,17 +116,17 @@ type DescribeAttackAnalysisDataRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of entries to return on each page.
+	// Settings for the paged query: the number of attack events to return on each paging page.
 	//
-	// > If the Type parameter is set to **DETAILS**, you must specify the PageSize parameter.
+	// > If you set Type to **DETAILS**, this parameter is required.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The timestamp at which the attack starts. By default, the statistics of the previous seven days are queried. Unit: seconds.
+	// The timestamp when the attack started. By default, the data of the last 7 days is queried. Unit: seconds.
 	//
-	// > The start time that you specify must be within the previous 40 days.
+	// > The start time can only be within the last 40 days.
 	//
 	// This parameter is required.
 	//
@@ -134,21 +134,21 @@ type DescribeAttackAnalysisDataRequest struct {
 	//
 	// 1644027670
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The details of attack analysis. Valid values:
+	// The details of the attack analysis. Valid values:
 	//
-	// - **TOTAL**: number of attacks
+	// - **TOTAL**: the number of attacks
 	//
-	// - **TREND**: attack trend
+	// - **TREND**: the attack trend
 	//
-	// - **PIE_CHART**: distribution of attacks by type
+	// - **PIE_CHART**: Attack Type Distribution
 	//
-	// - **SOURCE_TOP**: top 5 attack sources
+	// - **SOURCE_TOP**: the top 5 attack sources
 	//
-	// - **CLIENT_TOP**: top 5 attacked assets
+	// - **CLIENT_TOP**: the top 5 attacked assets
 	//
-	// - **DETAILS**: attack details
+	// - **DETAILS**: the list of attack details
 	//
-	// > If the Type parameter is set to **DETAILS**, you must specify the CurrentPage and PageSize parameters.
+	// > If you set Type to **DETAILS**, the paging parameters are required.
 	//
 	// This parameter is required.
 	//

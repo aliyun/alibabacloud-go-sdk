@@ -26,7 +26,7 @@ type DeleteContainerPluginRuleRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the rule. You can call the addContainerWebDefenseRule operation to obtain the rule ID.
+	// The ID of the rule. You can obtain the rule ID by calling the addContainerWebDefenseRule operation.
 	//
 	// This parameter is required.
 	//

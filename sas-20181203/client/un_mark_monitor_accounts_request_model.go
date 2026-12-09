@@ -14,7 +14,9 @@ type iUnMarkMonitorAccountsRequest interface {
 }
 
 type UnMarkMonitorAccountsRequest struct {
-	// The IDs of the members.
+	// The IDs of the member accounts.
+	//
+	// > You can invoke the [ListAccountsInResourceDirectory](~~ListAccountsInResourceDirectory~~) operation to obtain the IDs of the member accounts.
 	//
 	// This parameter is required.
 	//

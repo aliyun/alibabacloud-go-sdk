@@ -62,13 +62,13 @@ func (s *GetUnknownThreatDetectStatisticResponseBody) Validate() error {
 }
 
 type GetUnknownThreatDetectStatisticResponseBodyData struct {
-	// The number of servers that have blocking events.
+	// The number of servers with blocking events.
 	//
 	// example:
 	//
 	// 0
 	BlockEventMachineCount *int32 `json:"BlockEventMachineCount,omitempty" xml:"BlockEventMachineCount,omitempty"`
-	// The number of servers under control.
+	// The number of blocked servers.
 	//
 	// example:
 	//
@@ -80,13 +80,13 @@ type GetUnknownThreatDetectStatisticResponseBodyData struct {
 	//
 	// 1
 	MachineCount *int32 `json:"MachineCount,omitempty" xml:"MachineCount,omitempty"`
-	// The number of servers in warning mode.
+	// The number of servers with alerts.
 	//
 	// example:
 	//
 	// 1
 	MonitorMachineCount *int32 `json:"MonitorMachineCount,omitempty" xml:"MonitorMachineCount,omitempty"`
-	// The number of servers with the service enabled.
+	// The number of enabled servers.
 	//
 	// example:
 	//

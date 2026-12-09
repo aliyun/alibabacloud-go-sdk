@@ -14,7 +14,7 @@ type iListAvailableAttackPathRequest interface {
 }
 
 type ListAvailableAttackPathRequest struct {
-	// The language type for requests and responses. Values:
+	// The language of the request and response messages. Valid values:
 	//
 	// - **zh**: Chinese
 	//

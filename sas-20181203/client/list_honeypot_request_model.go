@@ -24,13 +24,13 @@ type iListHoneypotRequest interface {
 }
 
 type ListHoneypotRequest struct {
-	// The page number of the current page in a paged query.
+	// The page number of the current page when paging is used.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The list of honeypot IDs.
+	// The honeypot IDs.
 	HoneypotIds []*string `json:"HoneypotIds,omitempty" xml:"HoneypotIds,omitempty" type:"Repeated"`
 	// The name of the honeypot.
 	//
@@ -50,7 +50,7 @@ type ListHoneypotRequest struct {
 	//
 	// honeypot_master
 	NodeName *string `json:"NodeName,omitempty" xml:"NodeName,omitempty"`
-	// The maximum number of entries to return per page in a paged query.
+	// The maximum number of entries to return on each page when paging is used.
 	//
 	// example:
 	//

@@ -22,9 +22,9 @@ type iDescribeAssetsSecurityEventSummaryRequest interface {
 }
 
 type DescribeAssetsSecurityEventSummaryRequest struct {
-	// The ID of the container cluster that you want to query.
+	// The ID of the container cluster to query.
 	//
-	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to retrieve this parameter.
 	//
 	// example:
 	//
@@ -32,33 +32,33 @@ type DescribeAssetsSecurityEventSummaryRequest struct {
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
 	// The container search field. Valid values:
 	//
-	// - **instanceId**: container instance ID
+	// - **instanceId**: instance ID of the container instance
 	//
-	// - **clusterId**: cluster ID
+	// - **clusterId**: instance ID of the cluster
 	//
-	// - **regionId**: container region
+	// - **regionId**: the region of the container
 	//
-	// - **clusterName**: cluster name
+	// - **clusterName**: the name of the cluster
 	//
-	// - **image**: image name
+	// - **image**: the name of the image
 	//
-	// - **imageRepoName**: image repository name
+	// - **imageRepoName**: the name of the image repository
 	//
-	// - **imageRepoNamespace**: image repository namespace
+	// - **imageRepoNamespace**: the namespace of the image repository
 	//
-	// - **imageRepoTag**: image repository tag
+	// - **imageRepoTag**: the tag of the image repository
 	//
-	// - **imageDigest**: image digest
+	// - **imageDigest**: the digest of the image
 	//
-	// - **clusterType**: cluster type
+	// - **clusterType**: the type of the cluster
 	//
-	// - **hostIp**: public IP address
+	// - **hostIp**: the public IP address
 	//
-	// - **pod**: pod
+	// - **pod**: the pod
 	//
-	// - **podIp**: pod IP address
+	// - **podIp**: the IP address of the pod
 	//
-	// - **containerId**: container ID
+	// - **containerId**: instance ID of the container
 	//
 	// - **vulStatus**: whether the container has vulnerabilities
 	//
@@ -66,9 +66,9 @@ type DescribeAssetsSecurityEventSummaryRequest struct {
 	//
 	// - **riskStatus**: whether the container has risks
 	//
-	// - **riskLevel**: container risk level
+	// - **riskLevel**: the risk level of the container
 	//
-	// - **containerScope**: container type.
+	// - **containerScope**: the type of the container
 	//
 	// example:
 	//
@@ -81,7 +81,7 @@ type DescribeAssetsSecurityEventSummaryRequest struct {
 	// arms-prom-operator
 	ContainerFieldValue *string `json:"ContainerFieldValue,omitempty" xml:"ContainerFieldValue,omitempty"`
 	ResourceOwnerId     *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The IP address of the access source.
+	// The source IP address.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iEnableCustomInstanceBlockRecordRequest interface {
 }
 
 type EnableCustomInstanceBlockRecordRequest struct {
-  // The IP address for brute-force attacks prevention that you want to enable on the server.
+  // The IP address for which to enable protection against brute-force attacks on the server.
   // 
   // This parameter is required.
   // 
@@ -28,13 +28,11 @@ type EnableCustomInstanceBlockRecordRequest struct {
   // 
   // 192.168.xx.xx
   BlockIp *string `json:"BlockIp,omitempty" xml:"BlockIp,omitempty"`
-  // The direction in which the brute-force attacks blocking policy blocks the IP address on the server.
+  // The direction of the IP address blocked by the blocking policy for brute-force attacks on the server. Valid values:
   // 
-  // Valid values:
+  // - **in**: Inbound.
   // 
-  // - **in**: inbound
-  // 
-  // - **out**: outbound
+  // - **out**: Outbound.
   // 
   // example:
   // 

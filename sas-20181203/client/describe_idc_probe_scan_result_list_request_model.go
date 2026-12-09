@@ -32,7 +32,7 @@ type DescribeIdcProbeScanResultListRequest struct {
 	//
 	// example:
 	//
-	// [{\\"name\\":\\"scannedIp\\",\\"value\\":\\"192.168.2.11\\"}]
+	// [{\"name\":\"scannedIp\",\"value\":\"192.168.2.11\"}]
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
 	// The page number in a paging query.
 	//

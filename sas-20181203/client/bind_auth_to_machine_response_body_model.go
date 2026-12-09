@@ -30,13 +30,13 @@ type BindAuthToMachineResponseBody struct {
 	//
 	// 1
 	BindCount *int32 `json:"BindCount,omitempty" xml:"BindCount,omitempty"`
-	// The number of cores for which the core license quota is insufficient.
+	// The number of cores for which the authorization licenses are insufficient.
 	//
 	// example:
 	//
 	// 1
 	InsufficientCoreCount *int32 `json:"InsufficientCoreCount,omitempty" xml:"InsufficientCoreCount,omitempty"`
-	// The number of servers for which the license quota is insufficient.
+	// The number of servers for which the authorization licenses are insufficient.
 	//
 	// example:
 	//
@@ -50,13 +50,13 @@ type BindAuthToMachineResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status code of the binding result. Valid values:
 	//
-	// - **0**: Success
+	// - **0**: Success.
 	//
-	// - **1**: Parameter error
+	// - **1**: Parameter error.
 	//
-	// - **2**: Insufficient server licenses
+	// - **2**: Insufficient server authorization licenses.
 	//
-	// - **3**: Insufficient server core licenses
+	// - **3**: Insufficient server authorization cores.
 	//
 	// example:
 	//

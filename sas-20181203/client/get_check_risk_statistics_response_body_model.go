@@ -26,15 +26,15 @@ type GetCheckRiskStatisticsResponseBody struct {
 	//
 	// 3
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// An array consisting of the statistics on check items that are used in risk scenarios.
+	// The list of statistics information for check items in risk scenarios.
 	Data []*GetCheckRiskStatisticsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The ID of the request, which is used to locate and troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 2C455672-2490-5211-84EC-420C7818****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Historical check item statistics.
+	// The historical statistics of check items.
 	Summary *GetCheckRiskStatisticsResponseBodySummary `json:"Summary,omitempty" xml:"Summary,omitempty" type:"Struct"`
 }
 
@@ -101,19 +101,19 @@ func (s *GetCheckRiskStatisticsResponseBody) Validate() error {
 }
 
 type GetCheckRiskStatisticsResponseBodyData struct {
-	// The number of high-risk items.
+	// The number of high-risk check items.
 	//
 	// example:
 	//
 	// 43
 	HighWarningCount *int32 `json:"HighWarningCount,omitempty" xml:"HighWarningCount,omitempty"`
-	// The number of low-risk items.
+	// The number of low-risk check items.
 	//
 	// example:
 	//
 	// 3
 	LowWarningCount *int32 `json:"LowWarningCount,omitempty" xml:"LowWarningCount,omitempty"`
-	// The number of medium-risk items.
+	// The number of medium-risk check items.
 	//
 	// example:
 	//
@@ -131,7 +131,7 @@ type GetCheckRiskStatisticsResponseBodyData struct {
 	//
 	// SECURITY
 	SceneName *string `json:"SceneName,omitempty" xml:"SceneName,omitempty"`
-	// The statistics on check items that are used in the risk scenario by baseline type.
+	// The list of statistics information for baseline categorization check items in the risk scenario.
 	SubStatistics []*GetCheckRiskStatisticsResponseBodyDataSubStatistics `json:"SubStatistics,omitempty" xml:"SubStatistics,omitempty" type:"Repeated"`
 	// The total number of check items.
 	//
@@ -226,25 +226,25 @@ func (s *GetCheckRiskStatisticsResponseBodyData) Validate() error {
 }
 
 type GetCheckRiskStatisticsResponseBodyDataSubStatistics struct {
-	// The name of the baseline type.
+	// The name of the baseline category.
 	//
 	// example:
 	//
 	// weak_password
 	Alias *string `json:"Alias,omitempty" xml:"Alias,omitempty"`
-	// The number of high-risk items.
+	// The number of high-risk check items.
 	//
 	// example:
 	//
 	// 3
 	HighWarningCount *int32 `json:"HighWarningCount,omitempty" xml:"HighWarningCount,omitempty"`
-	// The number of low-risk items.
+	// The number of low-risk check items.
 	//
 	// example:
 	//
 	// 0
 	LowWarningCount *int32 `json:"LowWarningCount,omitempty" xml:"LowWarningCount,omitempty"`
-	// The number of medium-risk items.
+	// The number of medium-risk check items.
 	//
 	// example:
 	//
@@ -262,7 +262,7 @@ type GetCheckRiskStatisticsResponseBodyDataSubStatistics struct {
 	//
 	// 5
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The baseline type.
+	// The baseline category.
 	//
 	// example:
 	//
@@ -346,37 +346,37 @@ func (s *GetCheckRiskStatisticsResponseBodyDataSubStatistics) Validate() error {
 }
 
 type GetCheckRiskStatisticsResponseBodySummary struct {
-	// Check items handled today.
+	// The number of check items handled today.
 	//
 	// example:
 	//
 	// 0
 	HandledCheckToday *int32 `json:"HandledCheckToday,omitempty" xml:"HandledCheckToday,omitempty"`
-	// A risk item exists.
+	// The total number of historically handled check items.
 	//
 	// example:
 	//
 	// 3
 	HandledCheckTotal *int32 `json:"HandledCheckTotal,omitempty" xml:"HandledCheckTotal,omitempty"`
-	// Total days since check items were handled.
+	// The number of days for which historically handled check items are counted.
 	//
 	// example:
 	//
 	// 365
 	HandledDays *int32 `json:"HandledDays,omitempty" xml:"HandledDays,omitempty"`
-	// Check items that failed to pass the check.
+	// The number of failed check items.
 	//
 	// example:
 	//
 	// 1
 	RiskCheckCnt *int32 `json:"RiskCheckCnt,omitempty" xml:"RiskCheckCnt,omitempty"`
-	// Days since check items failed.
+	// The number of days for which failed check items are counted.
 	//
 	// example:
 	//
 	// 30
 	RiskDays *int32 `json:"RiskDays,omitempty" xml:"RiskDays,omitempty"`
-	// Risks to be handled.
+	// The number of pending risks.
 	//
 	// example:
 	//

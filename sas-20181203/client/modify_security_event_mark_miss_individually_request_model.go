@@ -28,7 +28,7 @@ type ModifySecurityEventMarkMissIndividuallyRequest struct {
 	//
 	// example:
 	//
-	// [{\\"field\\":\\"loginSourceIp\\",\\"operate\\":\\"contains\\",\\"eventType\\":\\"SIL_AI_ALERT\\",\\"eventName\\":\\"login_common_ip\\",\\"fieldValue\\":\\"10.12.XX.XX\\",\\"uuids\\":\\"\\"}]
+	// [{\"field\":\"loginSourceIp\",\"operate\":\"contains\",\"eventType\":\"SIL_AI_ALERT\",\"eventName\":\"login_common_ip\",\"fieldValue\":\"10.12.XX.XX\",\"uuids\":\"\"}]
 	DeleteMarkMissParam *string `json:"DeleteMarkMissParam,omitempty" xml:"DeleteMarkMissParam,omitempty"`
 	// The source identifier of the request. Set the value to **sas**.
 	//
@@ -40,7 +40,7 @@ type ModifySecurityEventMarkMissIndividuallyRequest struct {
 	//
 	// example:
 	//
-	// [{\\"field\\":\\"location\\",\\"operate\\":\\"contains\\",\\"eventType\\":\\"SIL_AI_ALERT\\",\\"eventName\\":\\"login_common_ip\\",\\"fieldValue\\":\\"xx\\",\\"uuids\\":\\"4296ee47-bf19-4fa4-a4a6-6bxxxxxxxxx\\"}]
+	// [{\"field\":\"location\",\"operate\":\"contains\",\"eventType\":\"SIL_AI_ALERT\",\"eventName\":\"login_common_ip\",\"fieldValue\":\"xx\",\"uuids\":\"4296ee47-bf19-4fa4-a4a6-6bxxxxxxxxx\"}]
 	InsertMarkMissParam *string `json:"InsertMarkMissParam,omitempty" xml:"InsertMarkMissParam,omitempty"`
 	// The language type for the request and response messages. Default value: **zh**. Valid values:
 	//

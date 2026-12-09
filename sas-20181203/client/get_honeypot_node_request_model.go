@@ -16,7 +16,7 @@ type iGetHoneypotNodeRequest interface {
 }
 
 type GetHoneypotNodeRequest struct {
-	// The language of the content within the request and response. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -26,9 +26,7 @@ type GetHoneypotNodeRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the management node.
-	//
-	// > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to query the IDs of management nodes.
+	// The ID of the management node. > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to query this parameter.
 	//
 	// This parameter is required.
 	//

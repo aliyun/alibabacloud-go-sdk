@@ -15,6 +15,8 @@ type iVerifyCheckResultRequest interface {
 	GetForce() *bool
 	SetInstanceIds(v []*string) *VerifyCheckResultRequest
 	GetInstanceIds() []*string
+	SetResourceDirectoryAccountId(v int64) *VerifyCheckResultRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTaskSource(v string) *VerifyCheckResultRequest
 	GetTaskSource() *string
 }
@@ -24,12 +26,13 @@ type VerifyCheckResultRequest struct {
 	CheckIds []*int64 `json:"CheckIds,omitempty" xml:"CheckIds,omitempty" type:"Repeated"`
 	// Specifies whether to forcibly execute the specified check item. Default value: false.
 	//
-	// - true: Forcibly executes the specified check item. Forcible execution bypasses frequency and quantity limits and directly initiates the check, which may result in repeated executions within a short period.
+	// - true: Forcibly executes the specified check item. Forcible execution means that the check item is initiated directly without being subject to frequency or quantity limits, which may result in repeated executions of the same check within a short period of time.
 	//
-	// - false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period.
+	// - false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period of time.
 	Force *bool `json:"Force,omitempty" xml:"Force,omitempty"`
-	// The list of instance IDs for the check item assets.
-	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
+	// The list of instance IDs for the assets of the check items.
+	InstanceIds                []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64    `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source of the task. Valid values:
 	//
 	// - **YAO_CHI**: ApsaraDB console.
@@ -60,6 +63,10 @@ func (s *VerifyCheckResultRequest) GetInstanceIds() []*string {
 	return s.InstanceIds
 }
 
+func (s *VerifyCheckResultRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *VerifyCheckResultRequest) GetTaskSource() *string {
 	return s.TaskSource
 }
@@ -76,6 +83,11 @@ func (s *VerifyCheckResultRequest) SetForce(v bool) *VerifyCheckResultRequest {
 
 func (s *VerifyCheckResultRequest) SetInstanceIds(v []*string) *VerifyCheckResultRequest {
 	s.InstanceIds = v
+	return s
+}
+
+func (s *VerifyCheckResultRequest) SetResourceDirectoryAccountId(v int64) *VerifyCheckResultRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

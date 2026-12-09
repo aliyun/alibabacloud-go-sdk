@@ -13,6 +13,8 @@ type iAddClientUserDefineRuleRequest interface {
 	GetActionType() *int32
 	SetCmdline(v string) *AddClientUserDefineRuleRequest
 	GetCmdline() *string
+	SetDirection(v string) *AddClientUserDefineRuleRequest
+	GetDirection() *string
 	SetDomain(v string) *AddClientUserDefineRuleRequest
 	GetDomain() *string
 	SetFilePath(v string) *AddClientUserDefineRuleRequest
@@ -50,9 +52,9 @@ type iAddClientUserDefineRuleRequest interface {
 type AddClientUserDefineRuleRequest struct {
 	// The action type. Valid values:
 	//
-	// - **0**: allow
+	// - **0**: allowlist
 	//
-	// - **1**: block
+	// - **1**: blocklist
 	//
 	// This parameter is required.
 	//
@@ -66,6 +68,12 @@ type AddClientUserDefineRuleRequest struct {
 	//
 	// /usr/sbin/s****
 	Cmdline *string `json:"Cmdline,omitempty" xml:"Cmdline,omitempty"`
+	// The traffic direction for common IP rules (Type is 9). in indicates inbound traffic, and out indicates outbound traffic.
+	//
+	// example:
+	//
+	// out
+	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
 	// The domain name.
 	//
 	// example:
@@ -96,9 +104,9 @@ type AddClientUserDefineRuleRequest struct {
 	//
 	// example:
 	//
-	// Rule1
+	// Rule 1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The new file path for file rename.
+	// The new file path for file renaming.
 	//
 	// example:
 	//
@@ -128,13 +136,15 @@ type AddClientUserDefineRuleRequest struct {
 	//
 	// linux
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	// Deprecated
+	//
 	// The port number. This parameter is deprecated.
 	//
 	// example:
 	//
 	// 22
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The port number. Valid values: **1 to 65535**.
+	// The port number. Valid values: **1*	- to **65535**.
 	//
 	// example:
 	//
@@ -158,11 +168,11 @@ type AddClientUserDefineRuleRequest struct {
 	//
 	// HKEY_DYN_****
 	RegistryKey *string `json:"RegistryKey,omitempty" xml:"RegistryKey,omitempty"`
-	// Specifies whether machines are automatically added to the rule. Default value: add. Valid values:
+	// Specifies whether to automatically add the machine to the rule. Default value: add. Valid values:
 	//
-	// - **add**: Automatically added by default.
+	// - **add**: add by default
 	//
-	// - **del**: Not automatically added by default.
+	// - **del**: do not add by default
 	//
 	// example:
 	//
@@ -176,17 +186,17 @@ type AddClientUserDefineRuleRequest struct {
 	//
 	// - **3**: process network
 	//
-	// - **4**: file read/write
+	// - **4**: file read and write
 	//
 	// - **5**: registry operation
 	//
 	// - **6**: dynamic-link library loading
 	//
-	// - **7**: file rename
+	// - **7**: file renaming
 	//
 	// - **8**: network domain name
 	//
-	// - **9**: network IP
+	// - **9**: network IP address
 	//
 	// - **10**: file path
 	//
@@ -212,6 +222,10 @@ func (s *AddClientUserDefineRuleRequest) GetActionType() *int32 {
 
 func (s *AddClientUserDefineRuleRequest) GetCmdline() *string {
 	return s.Cmdline
+}
+
+func (s *AddClientUserDefineRuleRequest) GetDirection() *string {
+	return s.Direction
 }
 
 func (s *AddClientUserDefineRuleRequest) GetDomain() *string {
@@ -285,6 +299,11 @@ func (s *AddClientUserDefineRuleRequest) SetActionType(v int32) *AddClientUserDe
 
 func (s *AddClientUserDefineRuleRequest) SetCmdline(v string) *AddClientUserDefineRuleRequest {
 	s.Cmdline = &v
+	return s
+}
+
+func (s *AddClientUserDefineRuleRequest) SetDirection(v string) *AddClientUserDefineRuleRequest {
+	s.Direction = &v
 	return s
 }
 

@@ -158,29 +158,29 @@ type DescribeBackupPolicyResponseBodyBackupPolicyDetail struct {
 	//
 	//             "/var/lib/container",
 	//
-	//             "Windows\\\\",
+	//             "Windows\\",
 	//
-	//             "Python27\\\\",
+	//             "Python27\\",
 	//
-	//             "Program Files (x86)\\\\",
+	//             "Program Files (x86)\\",
 	//
-	//             "Program Files\\\\",
+	//             "Program Files\\",
 	//
-	//             "Boot\\\\",
+	//             "Boot\\",
 	//
 	//             "$RECYCLE.BIN",
 	//
-	//             "System Volume Information\\\\",
+	//             "System Volume Information\\",
 	//
-	//             "Users\\\\Administrator\\\\NTUSER.DAT*",
+	//             "Users\\Administrator\\NTUSER.DAT*",
 	//
-	//             "ProgramData\\\\",
+	//             "ProgramData\\",
 	//
 	//             "pagefile.sys",
 	//
-	//             "Users\\\\Default\\\\NTUSER.DAT*",
+	//             "Users\\Default\\NTUSER.DAT*",
 	//
-	//             "Users\\\\Administrator\\\\ntuser.*"
+	//             "Users\\Administrator\\ntuser.*"
 	//
 	//       ],
 	//

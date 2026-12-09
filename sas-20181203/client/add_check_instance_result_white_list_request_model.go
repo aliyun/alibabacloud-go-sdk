@@ -17,12 +17,20 @@ type iAddCheckInstanceResultWhiteListRequest interface {
 	GetClientToken() *string
 	SetDryRun(v bool) *AddCheckInstanceResultWhiteListRequest
 	GetDryRun() *bool
+	SetEffectEndTime(v int64) *AddCheckInstanceResultWhiteListRequest
+	GetEffectEndTime() *int64
+	SetEffectStartTime(v int64) *AddCheckInstanceResultWhiteListRequest
+	GetEffectStartTime() *int64
+	SetEffectType(v string) *AddCheckInstanceResultWhiteListRequest
+	GetEffectType() *string
 	SetInstanceIds(v []*string) *AddCheckInstanceResultWhiteListRequest
 	GetInstanceIds() []*string
 	SetInstanceList(v []*AddCheckInstanceResultWhiteListRequestInstanceList) *AddCheckInstanceResultWhiteListRequest
 	GetInstanceList() []*AddCheckInstanceResultWhiteListRequestInstanceList
 	SetRemark(v string) *AddCheckInstanceResultWhiteListRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *AddCheckInstanceResultWhiteListRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleType(v string) *AddCheckInstanceResultWhiteListRequest
 	GetRuleType() *string
 }
@@ -42,23 +50,53 @@ type AddCheckInstanceResultWhiteListRequest struct {
 	//
 	// 132
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length.
+	//
+	// example:
+	//
+	// 02fb3da4-130e-11e9-8e44-0016e04115b
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to perform only a dry run. A value of true indicates that only a dry run is performed and the actual operation is not performed. A value of false indicates that the actual operation is performed. Default value: false.
+	// Specifies whether to only precheck the request. A value of true indicates that only the request is prechecked and the actual operation is not performed. A value of false indicates that the request is normally executed. Default value: false.
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	// The end time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM, and the value must be greater than or equal to the value of EffectStartTime.
+	//
+	// example:
+	//
+	// 1774915200000
+	EffectEndTime *int64 `json:"EffectEndTime,omitempty" xml:"EffectEndTime,omitempty"`
+	// The start time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.
+	//
+	// example:
+	//
+	// 1767225600000
+	EffectStartTime *int64 `json:"EffectStartTime,omitempty" xml:"EffectStartTime,omitempty"`
+	// The effective mode of the whitelist.
+	//
+	// example:
+	//
+	// PERMANENT
+	EffectType *string `json:"EffectType,omitempty" xml:"EffectType,omitempty"`
 	// The instance IDs of the assets.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
 	// The information about the asset instances.
 	InstanceList []*AddCheckInstanceResultWhiteListRequestInstanceList `json:"InstanceList,omitempty" xml:"InstanceList,omitempty" type:"Repeated"`
-	// The remarks. The value can be up to 65,535 bytes in length.
+	// The remark. The maximum length is 65,535 bytes.
 	//
 	// example:
 	//
-	// test
+	// Sample whitelist remark
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The type of the rule. Default value: **WHITE**. Valid values:
 	//
-	// - WHITE: Adds the instances to the whitelist.
+	// - WHITE: Adds the instance to the whitelist.
 	//
 	// example:
 	//
@@ -90,6 +128,18 @@ func (s *AddCheckInstanceResultWhiteListRequest) GetDryRun() *bool {
 	return s.DryRun
 }
 
+func (s *AddCheckInstanceResultWhiteListRequest) GetEffectEndTime() *int64 {
+	return s.EffectEndTime
+}
+
+func (s *AddCheckInstanceResultWhiteListRequest) GetEffectStartTime() *int64 {
+	return s.EffectStartTime
+}
+
+func (s *AddCheckInstanceResultWhiteListRequest) GetEffectType() *string {
+	return s.EffectType
+}
+
 func (s *AddCheckInstanceResultWhiteListRequest) GetInstanceIds() []*string {
 	return s.InstanceIds
 }
@@ -100,6 +150,10 @@ func (s *AddCheckInstanceResultWhiteListRequest) GetInstanceList() []*AddCheckIn
 
 func (s *AddCheckInstanceResultWhiteListRequest) GetRemark() *string {
 	return s.Remark
+}
+
+func (s *AddCheckInstanceResultWhiteListRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *AddCheckInstanceResultWhiteListRequest) GetRuleType() *string {
@@ -126,6 +180,21 @@ func (s *AddCheckInstanceResultWhiteListRequest) SetDryRun(v bool) *AddCheckInst
 	return s
 }
 
+func (s *AddCheckInstanceResultWhiteListRequest) SetEffectEndTime(v int64) *AddCheckInstanceResultWhiteListRequest {
+	s.EffectEndTime = &v
+	return s
+}
+
+func (s *AddCheckInstanceResultWhiteListRequest) SetEffectStartTime(v int64) *AddCheckInstanceResultWhiteListRequest {
+	s.EffectStartTime = &v
+	return s
+}
+
+func (s *AddCheckInstanceResultWhiteListRequest) SetEffectType(v string) *AddCheckInstanceResultWhiteListRequest {
+	s.EffectType = &v
+	return s
+}
+
 func (s *AddCheckInstanceResultWhiteListRequest) SetInstanceIds(v []*string) *AddCheckInstanceResultWhiteListRequest {
 	s.InstanceIds = v
 	return s
@@ -138,6 +207,11 @@ func (s *AddCheckInstanceResultWhiteListRequest) SetInstanceList(v []*AddCheckIn
 
 func (s *AddCheckInstanceResultWhiteListRequest) SetRemark(v string) *AddCheckInstanceResultWhiteListRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *AddCheckInstanceResultWhiteListRequest) SetResourceDirectoryAccountId(v int64) *AddCheckInstanceResultWhiteListRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

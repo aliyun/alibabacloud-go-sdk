@@ -9,6 +9,8 @@ type iDescribeSuspiciousOverallConfigRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeSuspiciousOverallConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *DescribeSuspiciousOverallConfigRequest
 	GetSourceIp() *string
 	SetType(v string) *DescribeSuspiciousOverallConfigRequest
@@ -16,6 +18,14 @@ type iDescribeSuspiciousOverallConfigRequest interface {
 }
 
 type DescribeSuspiciousOverallConfigRequest struct {
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 1766185894104675
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source IP address.
 	//
 	// example:
@@ -24,17 +34,17 @@ type DescribeSuspiciousOverallConfigRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// The switch type. Valid values:
 	//
-	// - **auto_breaking**: anti-virus
+	// - **auto_breaking**: Anti-virus.
 	//
-	// - **ransomware_breaking**: anti-ransomware (decoy capture)
+	// - **ransomware_breaking**: Anti-ransomware (decoy capture).
 	//
-	// - **webshell_cloud_breaking**: web shell connection defense
+	// - **webshell_cloud_breaking**: Web shell connection defense.
 	//
-	// - **alinet**: malicious network behavior defense
+	// - **alinet**: Malicious network behavior defense.
 	//
-	// - **k8s_log_analysis**: container Kubernetes threat detection
+	// - **k8s_log_analysis**: Container K8s threat detection.
 	//
-	// - **alisecguard**: client self-protection mode
+	// - **alisecguard**: Client self-protection defense mode.
 	//
 	// This parameter is required.
 	//
@@ -52,12 +62,21 @@ func (s DescribeSuspiciousOverallConfigRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeSuspiciousOverallConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeSuspiciousOverallConfigRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
 
 func (s *DescribeSuspiciousOverallConfigRequest) GetType() *string {
 	return s.Type
+}
+
+func (s *DescribeSuspiciousOverallConfigRequest) SetResourceDirectoryAccountId(v int64) *DescribeSuspiciousOverallConfigRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeSuspiciousOverallConfigRequest) SetSourceIp(v string) *DescribeSuspiciousOverallConfigRequest {

@@ -24,25 +24,25 @@ type iDescribeImageSensitiveFileByKeyShrinkRequest interface {
 }
 
 type DescribeImageSensitiveFileByKeyShrinkRequest struct {
-	// Specifies the page number of the returned results. Default value: **1**.
+	// The number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The image UUID.
+	// The UUID of the image.
 	//
 	// > You can call the [DescribeImageListBySensitiveFile](~~DescribeImageListBySensitiveFile~~) operation to obtain this parameter from the ImageInfos[].Uuid field in the response.
 	//
 	// This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code -101.
 	//
-	// The ByKey suffix in the operation name indicates filtering by sensitive file type. To locate an image, you must specify this parameter (imageUuid). SensitiveFileKey is an optional filter condition for the sensitive file type.
+	// The "ByKey" in the operation name indicates filtering by sensitive file type. To locate the image, you must specify this parameter (imageUuid). SensitiveFileKey is an optional filter condition for the sensitive file type.
 	//
 	// example:
 	//
 	// 0083a31ccf7c10367a6e783e8601****
 	ImageUuid *string `json:"ImageUuid,omitempty" xml:"ImageUuid,omitempty"`
-	// Specifies the language of the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -52,7 +52,7 @@ type DescribeImageSensitiveFileByKeyShrinkRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Specifies the maximum number of entries to return on each page in a paging query. Default value: **20**.
+	// The maximum number of entries to return on each page during paging in a paged query. Default value: **20**.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type DescribeImageSensitiveFileByKeyShrinkRequest struct {
 	//
 	// - **container**: container
 	ScanRangeShrink *string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty"`
-	// The sensitive file alerting type. Valid values:
+	// The Alarm Metric for sensitive file alerting. Valid values:
 	//
 	// - **npm_token**: NPM access token
 	//
@@ -98,9 +98,9 @@ type DescribeImageSensitiveFileByKeyShrinkRequest struct {
 	//
 	// - **docker_registry_cfg**: Docker image repository configuration
 	//
-	// - **pem**: PEM file
+	// - **pem**: PEM
 	//
-	// - **common_cred**: common credential
+	// - **common_cred**: Common credential
 	//
 	// - **sftp_cfg**: SFTP connection configuration
 	//
@@ -128,15 +128,15 @@ type DescribeImageSensitiveFileByKeyShrinkRequest struct {
 	//
 	// - **typeform_token**: Typeform token
 	//
-	// - **common_database_cfg**: common database connection configuration
+	// - **common_database_cfg**: Common database connection configuration
 	//
 	// - **wordpress_database_cfg**: WordPress database configuration
 	//
 	// - **googlecloud_api_key**: Google Cloud API key
 	//
-	// - **vscode_sftp**: VSCode SFTP configuration
+	// - **vscode_sftp**: VS Code SFTP configuration
 	//
-	// - **apache_htpasswd**: Apache htpasswd file
+	// - **apache_htpasswd**: Apache htpasswd
 	//
 	// - **planetscale_token**: PlanetScale token
 	//
@@ -164,7 +164,7 @@ type DescribeImageSensitiveFileByKeyShrinkRequest struct {
 	//
 	// - **square_token**: Square access token
 	//
-	// - **rails_carrierwave**: Rails Carrierwave file upload credential
+	// - **rails_carrierwave**: Rails CarrierWave file upload credential
 	//
 	// - **dbeaver_database_cfg**: DBeaver database configuration
 	//
@@ -190,7 +190,7 @@ type DescribeImageSensitiveFileByKeyShrinkRequest struct {
 	//
 	// - **atlassian_token**: Atlassian token
 	//
-	// - **rdp**: Remote Desktop Protocol (RDP) connection
+	// - **rdp**: remote desktop connection RDP
 	//
 	// - **mailgun_key**: Mailgun webhook signing key
 	//
@@ -218,7 +218,7 @@ type DescribeImageSensitiveFileByKeyShrinkRequest struct {
 	//
 	// - **rails_master_key**: Rails master key
 	//
-	// - **sqlite**: SQLite3/SQLite database
+	// - **sqlite**: SQLite3 or SQLite database
 	//
 	// - **firefox_logins**: Firefox logon configuration
 	//
@@ -248,7 +248,7 @@ type DescribeImageSensitiveFileByKeyShrinkRequest struct {
 	//
 	// - **php_config**: PHP configuration
 	//
-	// - **common_private_key**: common private key type
+	// - **common_private_key**: Common private key type
 	//
 	// - **microsoft_mdf**: Microsoft SQL database
 	//
@@ -286,7 +286,7 @@ type DescribeImageSensitiveFileByKeyShrinkRequest struct {
 	//
 	// - **newrelic_api_key**: New Relic user API key
 	//
-	// - **github_hub**: hub configuration that stores GitHub tokens
+	// - **github_hub**: Hub configuration that stores GitHub tokens
 	//
 	// - **rubygem**: RubyGems token
 	//

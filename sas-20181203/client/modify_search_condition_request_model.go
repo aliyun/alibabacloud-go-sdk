@@ -54,7 +54,7 @@ type ModifySearchConditionRequest struct {
 	//
 	//             "label": "UUID：xxx",
 	//
-	//             "value": "{\\"name\\":\\"uuidList\\",\\"value\\":\\"xxx\\"}"
+	//             "value": "{\"name\":\"uuidList\",\"value\":\"xxx\"}"
 	//
 	//         }
 	//

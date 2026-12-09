@@ -22,19 +22,19 @@ type iDescribeAttestorsRequest interface {
 }
 
 type DescribeAttestorsRequest struct {
-	// The page number.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The name of the witness.
+	// The name of the attestor.
 	//
 	// example:
 	//
 	// attestor-auto-ad5316
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The number of entries per page.
+	// The maximum number of entries to return on each page in a paging query.
 	//
 	// example:
 	//

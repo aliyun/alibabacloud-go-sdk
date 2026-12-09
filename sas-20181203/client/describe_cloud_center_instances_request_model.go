@@ -38,9 +38,9 @@ type iDescribeCloudCenterInstancesRequest interface {
 }
 
 type DescribeCloudCenterInstancesRequest struct {
-	// The search conditions for assets. This parameter is in JSON format. Pay attention to the case sensitivity when you specify this parameter.
+	// The search conditions for assets. This parameter is in JSON format. Note that the parameter is case-sensitive.
 	//
-	// > You can search for assets by conditions such as instance ID, instance name, VPC ID, region, and public IP address. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
+	// > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type DescribeCloudCenterInstancesRequest struct {
 	//
 	// - **2**: IDC asset
 	//
-	// - **3**, **4**, **5**, **7**, **14**, and **16**: asset on other cloud platforms
+	// - **3**, **4**, **5**, **7**, **14**, and **16**: other cloud assets
 	//
 	// - **8**: lightweight asset
 	//
@@ -72,7 +72,7 @@ type DescribeCloudCenterInstancesRequest struct {
 	//
 	// 1,2,3
 	Flags *string `json:"Flags,omitempty" xml:"Flags,omitempty"`
-	// The importance of the asset. Valid values:
+	// The importance level of the asset. Valid values:
 	//
 	// - **2**: important asset
 	//
@@ -96,9 +96,9 @@ type DescribeCloudCenterInstancesRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The logical relationship between multiple search conditions. Default value: **OR**. Valid values:
 	//
-	// - **OR**: The logical relationship between multiple search conditions is **OR**.
+	// - **OR**: The logical relationship between multiple search conditions is OR.
 	//
-	// - **AND**: The logical relationship between multiple search conditions is **AND**.
+	// - **AND**: The logical relationship between multiple search conditions is AND.
 	//
 	// example:
 	//
@@ -120,7 +120,7 @@ type DescribeCloudCenterInstancesRequest struct {
 	//
 	// ecs
 	MachineTypes *string `json:"MachineTypes,omitempty" xml:"MachineTypes,omitempty"`
-	// The NextToken value returned when the NextToken method is used. Leave this parameter empty for the first query.
+	// The NextToken value returned when the NextToken method is used. Leave this parameter empty for the first retrieval.
 	//
 	// example:
 	//
@@ -128,15 +128,15 @@ type DescribeCloudCenterInstancesRequest struct {
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// Specifies whether to internationalize the default group **Ungrouped**. Default value: **false**. Valid values:
 	//
-	// - **true**: does not internationalize the default group. If the value of the GroupTrace response parameter is the default group **Ungrouped*	- in Security Center, **Ungrouped*	- is still displayed as **Ungrouped**.
+	// - **true**: Does not internationalize the default group. If the value of the GroupTrace response parameter is the default group **Ungrouped*	- in Security Center, **Ungrouped*	- is displayed.
 	//
-	// - **false**: internationalizes the default group. If the value of the GroupTrace response parameter is the default group **Ungrouped*	- in Security Center, **Ungrouped*	- is displayed as **default**.
+	// - **false**: Internationalizes the default group. If the value of the GroupTrace response parameter is the default group **Ungrouped*	- in Security Center, **default*	- is displayed.
 	//
 	// example:
 	//
 	// false
 	NoGroupTrace *bool `json:"NoGroupTrace,omitempty" xml:"NoGroupTrace,omitempty"`
-	// The number of Asset entries to display on each page when you configure paging for a paged query through Settings. Default value: **20**, which indicates that 20 pieces of Asset information are displayed on each page.
+	// The Settings for the number of assets to return on each page during a paged query. Default value: **20**, which indicates that 20 entries of asset information are displayed during paging.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type DescribeCloudCenterInstancesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the Alibaba Cloud account to which the member accounts in the resource folder belong.
+	// The ID of the Alibaba Cloud account that is one of the member accounts in the resource folder.
 	//
 	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
@@ -158,11 +158,11 @@ type DescribeCloudCenterInstancesRequest struct {
 	//
 	// 1232428423234****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// Specifies whether to use the NextToken method to pull asset list data. If you use this parameter, TotalCount is not returned. Valid values:
+	// Specifies whether to use the NextToken method to retrieve the asset list. If you use this parameter, the TotalCount parameter is not returned. Valid values:
 	//
-	// - **true**: uses the NextToken method.
+	// - **true**: Uses the NextToken method.
 	//
-	// - **false**: does not use the NextToken method.
+	// - **false**: Does not use the NextToken method.
 	//
 	// example:
 	//

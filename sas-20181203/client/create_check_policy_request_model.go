@@ -15,16 +15,18 @@ type iCreateCheckPolicyRequest interface {
 	GetPolicyShowName() *string
 	SetPolicyType(v string) *CreateCheckPolicyRequest
 	GetPolicyType() *string
+	SetResourceDirectoryAccountId(v int64) *CreateCheckPolicyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *CreateCheckPolicyRequest
 	GetType() *string
 }
 
 type CreateCheckPolicyRequest struct {
-	// The ID of the parent policy.
+	// The ID of the associated parent policy.
 	//
 	//
 	//
-	// (The specific dependency order from low to high is Section -> Requirement -> Standard)
+	// (The dependency hierarchy from lowest to highest is section > requirement > standard.)
 	//
 	// example:
 	//
@@ -38,13 +40,13 @@ type CreateCheckPolicyRequest struct {
 	//
 	// TestPolicyName
 	PolicyShowName *string `json:"PolicyShowName,omitempty" xml:"PolicyShowName,omitempty"`
-	// The policy category type for custom check rules:
+	// The policy classification type of the custom check item rule. Valid values:
 	//
-	// - **STANDARD**: Add to a standard.
+	// - **STANDARD**: Adds a standard.
 	//
-	// - **REQUIREMENT**: Add to a requirement.
+	// - **REQUIREMENT**: Adds a requirement.
 	//
-	// - **SECTION**: Add to a section.
+	// - **SECTION**: Adds a section.
 	//
 	// This parameter is required.
 	//
@@ -52,15 +54,23 @@ type CreateCheckPolicyRequest struct {
 	//
 	// STANDARD
 	PolicyType *string `json:"PolicyType,omitempty" xml:"PolicyType,omitempty"`
-	// The name of the major policy category (required when PolicyType is STANDARD):
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
 	//
-	// - **AISPM**: AI Configuration Management (AISPM).
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
 	//
-	// - **IDENTITY_PERMISSION**: Identity and Permission Management (CIEM).
+	// example:
 	//
-	// - **RISK**: Security Risk.
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:
 	//
-	// - **COMPLIANCE**: Compliance Risk.
+	// - **AISPM**: AI configuration management (AISPM).
+	//
+	// - **IDENTITY_PERMISSION**: Identity and permission management (CIEM).
+	//
+	// - **RISK**: Security risk.
+	//
+	// - **COMPLIANCE**: Compliance risk.
 	//
 	// example:
 	//
@@ -88,6 +98,10 @@ func (s *CreateCheckPolicyRequest) GetPolicyType() *string {
 	return s.PolicyType
 }
 
+func (s *CreateCheckPolicyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateCheckPolicyRequest) GetType() *string {
 	return s.Type
 }
@@ -104,6 +118,11 @@ func (s *CreateCheckPolicyRequest) SetPolicyShowName(v string) *CreateCheckPolic
 
 func (s *CreateCheckPolicyRequest) SetPolicyType(v string) *CreateCheckPolicyRequest {
 	s.PolicyType = &v
+	return s
+}
+
+func (s *CreateCheckPolicyRequest) SetResourceDirectoryAccountId(v int64) *CreateCheckPolicyRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

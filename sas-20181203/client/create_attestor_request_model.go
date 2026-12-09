@@ -32,7 +32,7 @@ type CreateAttestorRequest struct {
 	//
 	// 2e81355b-f8e7-4090-8082-a8f8124a****
 	KeyId *string `json:"KeyId,omitempty" xml:"KeyId,omitempty"`
-	// The region ID of the Key Management Service (KMS) key.
+	// The region ID of the KMS key.
 	//
 	// example:
 	//
@@ -44,13 +44,17 @@ type CreateAttestorRequest struct {
 	//
 	// 8d7c9c91-57ce-4cf4-a959-1e700e13****
 	KeyVersionId *string `json:"KeyVersionId,omitempty" xml:"KeyVersionId,omitempty"`
-	// The name of the witness.
+	// The name of the attester.
+	//
+	// > Note: This parameter is required. If you do not specify this parameter, the API returns an InvalidParam fault (HTTP 400) with the error message "The parameter Name should not be empty".
 	//
 	// example:
 	//
 	// attestor-auto-ad5316
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The description.
+	// The remark.
+	//
+	// This parameter is required. If you do not specify this parameter, the service returns an InvalidParam fault (HTTP 400) with the error message "The parameter Remark should not be empty".
 	//
 	// example:
 	//

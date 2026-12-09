@@ -40,7 +40,7 @@ type CreateFileDeepAnalyzeRequest struct {
 	//
 	// d41d8cd98f00b204e9800998ecf8427e
 	Hash *string `json:"Hash,omitempty" xml:"Hash,omitempty"`
-	// The request source. The system verifies the purchased edition based on the request source. Valid values:
+	// The request source. The system verifies the purchased edition based on different request sources. Valid values:
 	//
 	// - **edr**: AgenticEDR
 	//

@@ -24,19 +24,19 @@ type iDescribeSuspEventsResponseBody interface {
 }
 
 type DescribeSuspEventsResponseBody struct {
-	// The number of entries displayed on the current page in a paging query.
+	// The number of entries displayed on the current page during a paging query.
 	//
 	// example:
 	//
 	// 20
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page in a paging query.
+	// The page number of the current page during a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries that can be displayed on each page in a paging query.
+	// The maximum number of entries displayed per page during a paging query.
 	//
 	// example:
 	//
@@ -164,7 +164,7 @@ type DescribeSuspEventsResponseBodySuspEvents struct {
 	//
 	// Unusual Logon
 	AlarmEventTypeDisplay *string `json:"AlarmEventTypeDisplay,omitempty" xml:"AlarmEventTypeDisplay,omitempty"`
-	// The unique ID of the alert event.
+	// The unique identifier of the alert event.
 	//
 	// example:
 	//
@@ -182,7 +182,7 @@ type DescribeSuspEventsResponseBodySuspEvents struct {
 	//
 	// true
 	AutoBreaking *bool `json:"AutoBreaking,omitempty" xml:"AutoBreaking,omitempty"`
-	// Indicates whether the alert event can be handled online, such as isolation. Valid values:
+	// Indicates whether the alert event can be handled online, such as by isolation. Valid values:
 	//
 	// - **true**: Supported.
 	//
@@ -192,11 +192,11 @@ type DescribeSuspEventsResponseBodySuspEvents struct {
 	//
 	// true
 	CanBeDealOnLine *bool `json:"CanBeDealOnLine,omitempty" xml:"CanBeDealOnLine,omitempty"`
-	// Indicates whether the false positive mark can be unmarked. Valid values:
+	// Indicates whether you can unmark the alerting event as a false positive. Valid values:
 	//
-	// - **true**: The mark can be unmarked.
+	// - **true**: You can unmark the event.
 	//
-	// - **false**: The mark cannot be unmarked.
+	// - **false**: You cannot unmark the event.
 	//
 	// example:
 	//
@@ -212,19 +212,19 @@ type DescribeSuspEventsResponseBodySuspEvents struct {
 	//
 	// false
 	ContainHwMode *bool `json:"ContainHwMode,omitempty" xml:"ContainHwMode,omitempty"`
-	// The ID of the container.
+	// The container ID.
 	//
 	// example:
 	//
 	// container_1648601865161_14925_02_000****
 	ContainerId *string `json:"ContainerId,omitempty" xml:"ContainerId,omitempty"`
-	// The ID of the container image.
+	// The container image ID.
 	//
 	// example:
 	//
 	// sha256:2e5a3b0ae5f452b3cb458789a9a7542ef40035a84318469a8528c5e444db1****
 	ContainerImageId *string `json:"ContainerImageId,omitempty" xml:"ContainerImageId,omitempty"`
-	// The name of the container image.
+	// The container image name.
 	//
 	// example:
 	//
@@ -272,21 +272,21 @@ type DescribeSuspEventsResponseBodySuspEvents struct {
 	EventNotes []*DescribeSuspEventsResponseBodySuspEventsEventNotes `json:"EventNotes,omitempty" xml:"EventNotes,omitempty" type:"Repeated"`
 	// The status of the alert event. Valid values:
 	//
-	// - **1**: Pending.
+	// - **1**: PENDING (Pending)
 	//
-	// - **2**: Ignored.
+	// - **2**: IGNORE (Ignored)
 	//
-	// - **4**: Handled.
+	// - **4**: HANDLED (Confirmed)
 	//
-	// - **8**: Marked as false positive.
+	// - **8**: FAULT (Marked as false positive)
 	//
-	// - **16**: Processing.
+	// - **16**: DEALING (Processing)
 	//
-	// - **32**: Processed.
+	// - **32**: DONE (Handled)
 	//
-	// - **64**: Expired.
+	// - **64**: EXPIRE (Expired)
 	//
-	// - **604**: Marked as false positive by the system.
+	// - **604**: SYSTEM_FAULT (Marked as false positive by the system)
 	//
 	// example:
 	//
@@ -308,7 +308,7 @@ type DescribeSuspEventsResponseBodySuspEvents struct {
 	//
 	// true
 	HasTraceInfo *bool `json:"HasTraceInfo,omitempty" xml:"HasTraceInfo,omitempty"`
-	// The unique ID of the alert event.
+	// The unique identifier of the alert event.
 	//
 	// example:
 	//
@@ -372,7 +372,7 @@ type DescribeSuspEventsResponseBodySuspEvents struct {
 	//
 	// example:
 	//
-	// N/A
+	// cn-hangzhou.10.188.139.**
 	K8sNodeName *string `json:"K8sNodeName,omitempty" xml:"K8sNodeName,omitempty"`
 	// The name of the Kubernetes pod.
 	//
@@ -390,7 +390,7 @@ type DescribeSuspEventsResponseBodySuspEvents struct {
 	//
 	// true
 	LargeModel *bool `json:"LargeModel,omitempty" xml:"LargeModel,omitempty"`
-	// The last time when the alert event occurred. The time is in the YYYY-MM-DD HH:mm:ss format.
+	// The last time when the alert event occurred. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -404,11 +404,11 @@ type DescribeSuspEventsResponseBodySuspEvents struct {
 	LastTimeStamp *int64 `json:"LastTimeStamp,omitempty" xml:"LastTimeStamp,omitempty"`
 	// The severity level of the alert event. Valid values:
 	//
-	// - **serious**: Critical.
+	// - **serious**: Urgent
 	//
-	// - **suspicious**: Suspicious.
+	// - **suspicious**: Suspicious
 	//
-	// - **remind**: Reminder.
+	// - **remind**: Reminder
 	//
 	// example:
 	//
@@ -416,9 +416,9 @@ type DescribeSuspEventsResponseBodySuspEvents struct {
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
 	// The status of the malicious behavior defense rule. Valid values:
 	//
-	// - **open**: Enabled.
+	// - **open**: Enabled
 	//
-	// - **close**: Disabled.
+	// - **close**: Disabled
 	//
 	// example:
 	//
@@ -438,7 +438,7 @@ type DescribeSuspEventsResponseBodySuspEvents struct {
 	//
 	// Unusual Logon-Login with unusual location
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The time when the alert event first occurred. The time is in the YYYY-MM-DD HH:mm:ss format.
+	// The time when the alert event first occurred. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -470,9 +470,9 @@ type DescribeSuspEventsResponseBodySuspEvents struct {
 	OperateTime *int64 `json:"OperateTime,omitempty" xml:"OperateTime,omitempty"`
 	// The product edition that supports the detection of the alert event. Valid values:
 	//
-	// - **0**: Basic edition.
+	// - **0**: Basic edition
 	//
-	// - **1**: Enterprise edition.
+	// - **1**: Enterprise edition
 	//
 	// example:
 	//
@@ -484,7 +484,7 @@ type DescribeSuspEventsResponseBodySuspEvents struct {
 	//
 	// 270789
 	SecurityEventIds *string `json:"SecurityEventIds,omitempty" xml:"SecurityEventIds,omitempty"`
-	// The Alibaba Cloud account ID that generated the alerting.
+	// The Alibaba Cloud account ID that generated the alerting event.
 	//
 	// example:
 	//
@@ -522,7 +522,7 @@ type DescribeSuspEventsResponseBodySuspEvents struct {
 	//
 	// bf6b30d3-eea8-4924-9f0a-****
 	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
-	// The ID of the cluster.
+	// The cluster ID.
 	//
 	// example:
 	//
@@ -1167,11 +1167,11 @@ func (s *DescribeSuspEventsResponseBodySuspEventsDetails) Validate() error {
 }
 
 type DescribeSuspEventsResponseBodySuspEventsEventNotes struct {
-	// The note content.
+	// The note.
 	//
 	// example:
 	//
-	// Test
+	// The alert is confirmed as a false positive and added to the whitelist
 	Note *string `json:"Note,omitempty" xml:"Note,omitempty"`
 	// The ID of the event record.
 	//
@@ -1179,7 +1179,7 @@ type DescribeSuspEventsResponseBodySuspEventsEventNotes struct {
 	//
 	// 123
 	NoteId *int64 `json:"NoteId,omitempty" xml:"NoteId,omitempty"`
-	// The time when the event was recorded. The time is in the YYYY-MM-DD HH:mm:ss format.
+	// The time when the event was recorded. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//

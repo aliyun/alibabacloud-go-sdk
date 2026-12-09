@@ -22,9 +22,9 @@ type iListSupportAttackPathAssetRequest interface {
 type ListSupportAttackPathAssetRequest struct {
 	// The node type. Valid values:
 	//
-	// - **start**: start node.
+	// - **start**: start node
 	//
-	// - **end**: end node.
+	// - **end**: end node
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type ListSupportAttackPathAssetRequest struct {
 	NodeType *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
 	// The path name.
 	//
-	// > Call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path names.
+	// > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path name.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListSupportAttackPathAssetRequest struct {
 	PathName *string `json:"PathName,omitempty" xml:"PathName,omitempty"`
 	// The path type.
 	//
-	// > Call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query path types.
+	// > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path type.
 	//
 	// example:
 	//
@@ -48,11 +48,11 @@ type ListSupportAttackPathAssetRequest struct {
 	PathType *string `json:"PathType,omitempty" xml:"PathType,omitempty"`
 	// The support type. Valid values:
 	//
-	// - **event**: attack path alert event.
+	// - **event**: attack path alert events
 	//
-	// - **whitelist**: attack path whitelist.
+	// - **whitelist**: attack path whitelists
 	//
-	// - **sensitive**: attack path sensitive asset.
+	// - **sensitive**: sensitive assets in attack paths
 	//
 	// This parameter is required.
 	//

@@ -25,62 +25,64 @@ type iListCheckPoliciesRequest interface {
 	GetPolicyShowName() *string
 	SetPolicyType(v string) *ListCheckPoliciesRequest
 	GetPolicyType() *string
+	SetResourceDirectoryAccountId(v int64) *ListCheckPoliciesRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *ListCheckPoliciesRequest
 	GetType() *string
 }
 
 type ListCheckPoliciesRequest struct {
-	// The types of policies to be queried (default queries both custom and system predefined policies).
+	// The types of policies to query. By default, both custom and system predefined policies are queried.
 	CheckTypes []*string `json:"CheckTypes,omitempty" xml:"CheckTypes,omitempty" type:"Repeated"`
-	// Specifies the page number from which to start displaying the query results. The starting value is **1**. The default value is **1**, indicating that the display starts from the **1st*	- page.
+	// The page number of the page to return. Pages start from page **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// ID of the associated parent policy.
+	// The ID of the associated parent policy.
 	//
-	// (The specific dependency relationship from low to high is: Section -> Requirement -> Standard)
+	// The dependency hierarchy from lowest to highest is section > requirement > standard.
 	//
 	// example:
 	//
 	// 1000000000002
 	DependentPolicyId *int64 `json:"DependentPolicyId,omitempty" xml:"DependentPolicyId,omitempty"`
-	// Language type for request and response messages, with a default value of **zh**. Possible values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Number of check item information entries displayed per page during pagination. The default value is **50**, indicating 50 entries per page.
+	// The number of check item entries displayed per page during paging in a paged query. Default value: **50**, which indicates that 50 check item entries are displayed per page.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// ID of the newly added classification setting.
+	// The ID of the added classification setting.
 	//
 	// example:
 	//
 	// 1000000000001
 	PolicyId *int64 `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
-	// Name of the newly added classification setting.
+	// The name of the added classification setting.
 	//
 	// example:
 	//
 	// testPolicyName
 	PolicyShowName *string `json:"PolicyShowName,omitempty" xml:"PolicyShowName,omitempty"`
-	// Policy type of the custom check item rule:
+	// The policy type of the custom check item rule. Valid values:
 	//
-	// - **STANDARD**: New standard
+	// - **STANDARD**: standard.
 	//
-	// - **REQUIREMENT**: New requirement
+	// - **REQUIREMENT**: requirement.
 	//
-	// - **SECTION**: New section
+	// - **SECTION**: section.
 	//
 	// This parameter is required.
 	//
@@ -88,15 +90,23 @@ type ListCheckPoliciesRequest struct {
 	//
 	// STANDARD
 	PolicyType *string `json:"PolicyType,omitempty" xml:"PolicyType,omitempty"`
-	// Name of the associated major policy category (required when PolicyType is STANDARD):
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
 	//
-	// - **AISPM**: AI Configuration Management (AI-SPM)
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
 	//
-	// - **IDENTITY_PERMISSION**: Identity and Permission Management (CIEM)
+	// example:
 	//
-	// - **RISK**: Security Risk
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:
 	//
-	// - **COMPLIANCE**: Compliance Risk
+	// - **AISPM**: AI security posture management (AI-SPM).
+	//
+	// - **IDENTITY_PERMISSION**: identity and permission management (CIEM).
+	//
+	// - **RISK**: security risk.
+	//
+	// - **COMPLIANCE**: compliance risk.
 	//
 	// example:
 	//
@@ -144,6 +154,10 @@ func (s *ListCheckPoliciesRequest) GetPolicyType() *string {
 	return s.PolicyType
 }
 
+func (s *ListCheckPoliciesRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListCheckPoliciesRequest) GetType() *string {
 	return s.Type
 }
@@ -185,6 +199,11 @@ func (s *ListCheckPoliciesRequest) SetPolicyShowName(v string) *ListCheckPolicie
 
 func (s *ListCheckPoliciesRequest) SetPolicyType(v string) *ListCheckPoliciesRequest {
 	s.PolicyType = &v
+	return s
+}
+
+func (s *ListCheckPoliciesRequest) SetResourceDirectoryAccountId(v int64) *ListCheckPoliciesRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

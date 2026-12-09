@@ -26,7 +26,7 @@ type iUpdateAttackPathWhitelistRequest interface {
 }
 
 type UpdateAttackPathWhitelistRequest struct {
-	// The list of cloud assets in the attack path.
+	// The list of cloud service assets in the attack path.
 	AttackPathAssetList []*UpdateAttackPathWhitelistRequestAttackPathAssetList `json:"AttackPathAssetList,omitempty" xml:"AttackPathAssetList,omitempty" type:"Repeated"`
 	// The ID of the attack path whitelist.
 	//
@@ -68,9 +68,9 @@ type UpdateAttackPathWhitelistRequest struct {
 	WhitelistName *string `json:"WhitelistName,omitempty" xml:"WhitelistName,omitempty"`
 	// The whitelist type. Valid values:
 	//
-	// - **ALL_ASSET**: all assets.
+	// - **ALL_ASSET**: All assets.
 	//
-	// - **PART_ASSET**: partial assets.
+	// - **PART_ASSET**: Partial assets.
 	//
 	// example:
 	//
@@ -163,25 +163,25 @@ func (s *UpdateAttackPathWhitelistRequest) Validate() error {
 }
 
 type UpdateAttackPathWhitelistRequestAttackPathAssetList struct {
-	// The subtype of the cloud asset.
+	// The subtype of the cloud service asset.
 	//
-	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the subtype of the cloud asset.
+	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the subtype of the cloud service asset.
 	//
 	// example:
 	//
 	// 0
 	AssetSubType *int32 `json:"AssetSubType,omitempty" xml:"AssetSubType,omitempty"`
-	// The type of the cloud asset.
+	// The type of the cloud service asset.
 	//
-	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the type of the cloud asset.
+	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the type of the cloud service asset.
 	//
 	// example:
 	//
 	// 0
 	AssetType *int32 `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
-	// Instance ID of the cloud asset instance.
+	// Instance ID of the cloud service asset instance.
 	//
-	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud asset instance.
+	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
 	//
 	// example:
 	//
@@ -189,25 +189,25 @@ type UpdateAttackPathWhitelistRequestAttackPathAssetList struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The node type. Valid values:
 	//
-	// - **start**: start node.
+	// - **start**: The start node.
 	//
-	// - **end**: end node.
+	// - **end**: The end node.
 	//
 	// example:
 	//
 	// start
 	NodeType *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
-	// The region ID of the cloud asset instance.
+	// The region ID of the cloud service asset instance.
 	//
-	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the region ID of the cloud asset instance.
+	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the region ID of the cloud service asset instance.
 	//
 	// example:
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The vendor of the cloud asset.
+	// The vendor of the cloud service asset.
 	//
-	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the vendor of the cloud asset.
+	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the vendor of the cloud service asset.
 	//
 	// example:
 	//

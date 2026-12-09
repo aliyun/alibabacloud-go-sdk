@@ -64,13 +64,13 @@ func (s *GetCanTrySasResponseBody) Validate() error {
 type GetCanTrySasResponseBodyData struct {
 	// Indicates whether you are eligible for a trial. Valid values:
 	//
-	// - **true**: Eligible.
+	// - **1**: Eligible.
 	//
-	// - **false**: Not eligible.
+	// - **0**: Not eligible.
 	//
 	// example:
 	//
-	// true
+	// 0
 	CanTry *int32 `json:"CanTry,omitempty" xml:"CanTry,omitempty"`
 	// The list of editions available for trial.
 	CanTryVersions []*int32 `json:"CanTryVersions,omitempty" xml:"CanTryVersions,omitempty" type:"Repeated"`
@@ -78,7 +78,7 @@ type GetCanTrySasResponseBodyData struct {
 	PostPaidCanTry *bool `json:"PostPaidCanTry,omitempty" xml:"PostPaidCanTry,omitempty"`
 	// The trial type. Valid values:
 	//
-	// - **0**: Not allowed.
+	// - **0**: Trial not allowed.
 	//
 	// - **1**: First trial.
 	//

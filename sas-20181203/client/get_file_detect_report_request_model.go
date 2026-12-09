@@ -44,7 +44,7 @@ type GetFileDetectReportRequest struct {
 	//
 	// example:
 	//
-	// Basic,,ThreatTypes,Intelligences,Sandbox
+	// Basic,ThreatTypes,Intelligences,Sandbox
 	Field *string `json:"Field,omitempty" xml:"Field,omitempty"`
 	// The hash value of the file to be detected.
 	//

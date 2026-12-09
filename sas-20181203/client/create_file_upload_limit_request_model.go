@@ -11,6 +11,8 @@ type iCreateFileUploadLimitRequest interface {
 	GoString() string
 	SetLimit(v int64) *CreateFileUploadLimitRequest
 	GetLimit() *int64
+	SetResourceDirectoryAccountId(v int64) *CreateFileUploadLimitRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type CreateFileUploadLimitRequest struct {
@@ -22,6 +24,12 @@ type CreateFileUploadLimitRequest struct {
 	//
 	// 100
 	Limit *int64 `json:"Limit,omitempty" xml:"Limit,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 1766185894104675
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s CreateFileUploadLimitRequest) String() string {
@@ -36,8 +44,17 @@ func (s *CreateFileUploadLimitRequest) GetLimit() *int64 {
 	return s.Limit
 }
 
+func (s *CreateFileUploadLimitRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateFileUploadLimitRequest) SetLimit(v int64) *CreateFileUploadLimitRequest {
 	s.Limit = &v
+	return s
+}
+
+func (s *CreateFileUploadLimitRequest) SetResourceDirectoryAccountId(v int64) *CreateFileUploadLimitRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

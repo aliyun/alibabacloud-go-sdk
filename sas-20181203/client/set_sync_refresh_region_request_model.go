@@ -13,6 +13,8 @@ type iSetSyncRefreshRegionRequest interface {
 	GetDefaultRegion() *int32
 	SetRegionIds(v []*string) *SetSyncRefreshRegionRequest
 	GetRegionIds() []*string
+	SetResourceDirectoryAccountId(v int64) *SetSyncRefreshRegionRequest
+	GetResourceDirectoryAccountId() *int64
 	SetVendor(v string) *SetSyncRefreshRegionRequest
 	GetVendor() *string
 }
@@ -20,25 +22,33 @@ type iSetSyncRefreshRegionRequest interface {
 type SetSyncRefreshRegionRequest struct {
 	// The access type of the multi-cloud site. Valid values:
 	//
-	// - **0**: no default site is configured, and you can select regions as needed.
+	// - **0**: No default site is set. You can select this option.
 	//
-	// - **1**: the current site is already the default site.
+	// - **1**: The current site is already the default site.
 	//
 	// example:
 	//
 	// 0
 	DefaultRegion *int32 `json:"DefaultRegion,omitempty" xml:"DefaultRegion,omitempty"`
-	// The list of regions to be synchronized for the current site.
+	// The list of regions to synchronize for the current site.
 	RegionIds []*string `json:"RegionIds,omitempty" xml:"RegionIds,omitempty" type:"Repeated"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The cloud asset vendor. Valid values:
 	//
-	// - **Tencent**: Tencent Cloud.
+	// - **Tencent**: Tencent Cloud
 	//
-	// - **HUAWEICLOUD**: Huawei Cloud.
+	// - **HUAWEICLOUD**: Huawei Cloud
 	//
-	// - **Azure**: Azure.
+	// - **Azure**: Azure
 	//
-	// - **AWS**: AWS.
+	// - **AWS**: AWS
 	//
 	// example:
 	//
@@ -62,6 +72,10 @@ func (s *SetSyncRefreshRegionRequest) GetRegionIds() []*string {
 	return s.RegionIds
 }
 
+func (s *SetSyncRefreshRegionRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *SetSyncRefreshRegionRequest) GetVendor() *string {
 	return s.Vendor
 }
@@ -73,6 +87,11 @@ func (s *SetSyncRefreshRegionRequest) SetDefaultRegion(v int32) *SetSyncRefreshR
 
 func (s *SetSyncRefreshRegionRequest) SetRegionIds(v []*string) *SetSyncRefreshRegionRequest {
 	s.RegionIds = v
+	return s
+}
+
+func (s *SetSyncRefreshRegionRequest) SetResourceDirectoryAccountId(v int64) *SetSyncRefreshRegionRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

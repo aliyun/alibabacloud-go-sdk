@@ -20,9 +20,9 @@ type iDescribeTotalStatisticsRequest interface {
 type DescribeTotalStatisticsRequest struct {
 	// The source of the data request. Default value: **aqs**. Valid values:
 	//
-	// - **sas**: The data request comes from Security Center.
+	// - **sas**: The data request source is Security Center.
 	//
-	// - **aqs**: The data request comes from Server Guard.
+	// - **aqs**: The data request source is Server Guard.
 	//
 	// example:
 	//
@@ -30,13 +30,13 @@ type DescribeTotalStatisticsRequest struct {
 	From *string `json:"From,omitempty" xml:"From,omitempty"`
 	// The ID of the asset group to query.
 	//
-	// > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to obtain this parameter.
+	// > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to obtain the value of this parameter.
 	//
 	// example:
 	//
 	// 8076980
 	GroupId *int64 `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The asset name or public IP address.
+	// The name or public IP address of the asset.
 	//
 	// example:
 	//

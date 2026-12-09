@@ -30,13 +30,13 @@ type iPublicCreateImageScanTaskRequest interface {
 }
 
 type PublicCreateImageScanTaskRequest struct {
-	// The SHA256 digest values of the images. Separate multiple SHA256 values with commas (,).
+	// The SHA-256 values of the image digests. Separate multiple SHA-256 values with commas (,).
 	//
 	// example:
 	//
 	// 6a5e103187b31a94592a47a5858617f7a6c
 	Digests *string `json:"Digests,omitempty" xml:"Digests,omitempty"`
-	// The IDs of the Container Registry (ACR) instances. Separate multiple IDs with commas (,).
+	// The IDs of the ACR image repository instances. Separate multiple instance IDs with commas (,).
 	//
 	// example:
 	//
@@ -48,31 +48,31 @@ type PublicCreateImageScanTaskRequest struct {
 	//
 	// cn-hangzhou
 	RegionIds *string `json:"RegionIds,omitempty" xml:"RegionIds,omitempty"`
-	// The types of image registries. Separate multiple types with commas (,). Valid values:
+	// The types of image repositories. Separate multiple types with commas (,). Valid values:
 	//
 	// - **acr**
 	//
 	// - **harbor**
 	//
-	// - **quay**.
+	// - **quay**
 	//
 	// example:
 	//
 	// acr
 	RegistryTypes *string `json:"RegistryTypes,omitempty" xml:"RegistryTypes,omitempty"`
-	// The IDs of the image registries. Separate multiple IDs with commas (,).
+	// The IDs of the image repositories. Separate multiple image repository IDs with commas (,).
 	//
 	// example:
 	//
 	// crr-vridcl4****
 	RepoIds *string `json:"RepoIds,omitempty" xml:"RepoIds,omitempty"`
-	// The names of the image registries. Separate multiple names with commas (,).
+	// The names of the image repositories. Separate multiple image repository names with commas (,).
 	//
 	// example:
 	//
 	// centos
 	RepoNames *string `json:"RepoNames,omitempty" xml:"RepoNames,omitempty"`
-	// The namespaces of the image registries. Separate multiple namespaces with commas (,).
+	// The namespaces of the image repositories. Separate multiple namespaces with commas (,).
 	//
 	// example:
 	//

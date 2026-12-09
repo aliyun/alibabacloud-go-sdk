@@ -28,9 +28,7 @@ type UpdateHoneypotNodeRequest struct {
 	//
 	// 20
 	AvailableProbeNum *int32 `json:"AvailableProbeNum,omitempty" xml:"AvailableProbeNum,omitempty"`
-	// The ID of the management node.
-	//
-	// >You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
+	// The ID of the management node. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//

@@ -11,10 +11,12 @@ type iCreateServiceTrailRequest interface {
 	GoString() string
 	SetRegionId(v string) *CreateServiceTrailRequest
 	GetRegionId() *string
+	SetResourceDirectoryAccountId(v int64) *CreateServiceTrailRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type CreateServiceTrailRequest struct {
-	// The ID of the region where the instance to be queried resides. Valid values:
+	// The ID of the region where the instance to query resides. Valid values:
 	//
 	// - **cn-hangzhou*	- (default): China.
 	//
@@ -24,6 +26,14 @@ type CreateServiceTrailRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+	//
+	// example:
+	//
+	// 1766185894104675
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s CreateServiceTrailRequest) String() string {
@@ -38,8 +48,17 @@ func (s *CreateServiceTrailRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *CreateServiceTrailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *CreateServiceTrailRequest) SetRegionId(v string) *CreateServiceTrailRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *CreateServiceTrailRequest) SetResourceDirectoryAccountId(v int64) *CreateServiceTrailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

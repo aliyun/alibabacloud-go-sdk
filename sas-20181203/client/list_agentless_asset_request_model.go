@@ -30,13 +30,13 @@ type iListAgentlessAssetRequest interface {
 }
 
 type ListAgentlessAssetRequest struct {
-	// The page number of the current page for paging in a paged query.
+	// The page number of the current page during paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The type of the cloud disk. Valid values:
+	// The cloud disk type. Valid values:
 	//
 	// - **system**: system cloud disk
 	//
@@ -52,7 +52,7 @@ type ListAgentlessAssetRequest struct {
 	//
 	// s-bp1g6wxdwps7s9dz****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The IDs of the asset instances to query.
+	// The list of asset instance IDs to query.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
 	// The name of the asset instance.
 	//
@@ -60,13 +60,13 @@ type ListAgentlessAssetRequest struct {
 	//
 	// ca_cpm_******
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The maximum number of entries to return on each page for paging in a paged query.
+	// The maximum number of entries to return on each page during paging in a paged query.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The type of the operating system.
+	// The operating system type.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type ListAgentlessAssetRequest struct {
 	//
 	// cn-beijing
 	ScanRegionId *string `json:"ScanRegionId,omitempty" xml:"ScanRegionId,omitempty"`
-	// The object type to scan. Valid values:
+	// The object type of the detection. Valid values:
 	//
 	// - **3**: user snapshot
 	//

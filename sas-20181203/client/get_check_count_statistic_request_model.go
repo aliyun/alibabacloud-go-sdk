@@ -11,6 +11,8 @@ type iGetCheckCountStatisticRequest interface {
 	GoString() string
 	SetLang(v string) *GetCheckCountStatisticRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *GetCheckCountStatisticRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStatisticType(v string) *GetCheckCountStatisticRequest
 	GetStatisticType() *string
 	SetTaskSources(v []*string) *GetCheckCountStatisticRequest
@@ -20,33 +22,41 @@ type iGetCheckCountStatisticRequest interface {
 }
 
 type GetCheckCountStatisticRequest struct {
-	// Language parameter
+	// The language.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The type of the statistics. Valid values:
+	// The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.
 	//
-	// - **user**: the top five users that are granted excessive permissions.
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
-	// - **role**: the top five roles that are granted excessive permissions.
+	// example:
 	//
-	// - **instance**: the top five cloud services on which risks are detected.
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The data statistics type. Valid values:
 	//
-	// - **host**: the top five servers on which baseline risks are detected.
+	// - **user**: The top 5 over-authorized users.
+	//
+	// - **role**: The top 5 over-authorized roles.
+	//
+	// - **instance**: The top 5 risky cloud services.
+	//
+	// - **host**: The top 5 servers with baseline risks.
 	//
 	// example:
 	//
 	// instance
 	StatisticType *string `json:"StatisticType,omitempty" xml:"StatisticType,omitempty"`
-	// Task source.
+	// The task source.
 	//
 	// example:
 	//
-	// zh
+	// ["YAO_CHI"]
 	TaskSources []*string `json:"TaskSources,omitempty" xml:"TaskSources,omitempty" type:"Repeated"`
-	// The cloud service providers.
+	// The list of cloud service providers.
 	Vendors []*string `json:"Vendors,omitempty" xml:"Vendors,omitempty" type:"Repeated"`
 }
 
@@ -60,6 +70,10 @@ func (s GetCheckCountStatisticRequest) GoString() string {
 
 func (s *GetCheckCountStatisticRequest) GetLang() *string {
 	return s.Lang
+}
+
+func (s *GetCheckCountStatisticRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *GetCheckCountStatisticRequest) GetStatisticType() *string {
@@ -76,6 +90,11 @@ func (s *GetCheckCountStatisticRequest) GetVendors() []*string {
 
 func (s *GetCheckCountStatisticRequest) SetLang(v string) *GetCheckCountStatisticRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *GetCheckCountStatisticRequest) SetResourceDirectoryAccountId(v int64) *GetCheckCountStatisticRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -84,7 +84,7 @@ type DescribeCustomizedStrategyTargetsResponseBodyStartegyTargets struct {
 	//
 	// example:
 	//
-	// 白名单
+	// Whitelist
 	StrategyName *string `json:"StrategyName,omitempty" xml:"StrategyName,omitempty"`
 	// The UUID of the asset.
 	//

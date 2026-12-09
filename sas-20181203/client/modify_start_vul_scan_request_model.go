@@ -22,29 +22,31 @@ type iModifyStartVulScanRequest interface {
 }
 
 type ModifyStartVulScanRequest struct {
-	// The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
 	// 02fb3da4-130e-11e9-8e44-0016e04115b
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to perform a dry run on the request. Valid values:
+	// Specifies whether to only precheck the request. Valid values:
 	//
-	// - true: performs a dry run only. The system checks the request but does not perform the actual operation.
+	// - true: Only prechecks the request and does not perform the actual operation.
 	//
-	// - false: performs the request.
-	//
-	// Default value: false.
-	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The ID of the main account of the member accounts in the resource folder.
-	//
-	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	// - false: Performs the actual operation.
 	//
 	// example:
 	//
-	// 1234567890123456
+	// true
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	// The ID of the primary account of the resource folder member accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the parameter.
+	//
+	// example:
+	//
+	// "1234567890123456"
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// Settings for the vulnerability types to be detected by the quick scan feature. Valid values:
+	// Settings for the vulnerability types detected by the one-click scan feature. Valid values:
 	//
 	// - **cve**: Linux software vulnerability.
 	//
@@ -69,7 +71,7 @@ type ModifyStartVulScanRequest struct {
 	// The list of server UUIDs. Separate multiple UUIDs with commas (,).
 	//
 	//
-	// > You can call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/421726.html) operation to obtain the UUIDs.
+	// > You can call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/421726.html) operation to query the UUIDs.
 	//
 	// example:
 	//

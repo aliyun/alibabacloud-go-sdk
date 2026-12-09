@@ -20,7 +20,7 @@ type iListHoneypotProbeUuidRequest interface {
 type ListHoneypotProbeUuidRequest struct {
 	// The ID of the management node.
 	//
-	// > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
+	// > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to retrieve this value.
 	//
 	// example:
 	//
@@ -28,7 +28,7 @@ type ListHoneypotProbeUuidRequest struct {
 	ControlNodeId *string `json:"ControlNodeId,omitempty" xml:"ControlNodeId,omitempty"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
@@ -38,7 +38,7 @@ type ListHoneypotProbeUuidRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The probe type. Valid values:
 	//
-	// - **host_probe**: host probe
+	// - **host_probe**: host probe.
 	//
 	// - **vpc_black_hole_probe**: VPC blackhole probe.
 	//

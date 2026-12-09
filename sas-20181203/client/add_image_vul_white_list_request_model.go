@@ -58,7 +58,7 @@ type AddImageVulWhiteListRequest struct {
 	//
 	// example:
 	//
-	// {\\"type\\":\\"repo\\",\\"target\\":[\\"sas_test/script_0209\\",\\"sas_test/script\\"]}
+	// {\"type\":\"repo\",\"target\":[\"sas_test/script_0209\",\"sas_test/script\"]}
 	Target *string `json:"Target,omitempty" xml:"Target,omitempty"`
 	// The vulnerability type. Valid values:
 	//
@@ -80,7 +80,7 @@ type AddImageVulWhiteListRequest struct {
 	//
 	// example:
 	//
-	// [{\\"Type\\":\\"sca\\",\\"Name\\":\\"imgsca:java:spring-core:AVD-2022-1124599\\",\\"AliasName\\":\\"Spring Framework JDK >= 9 (CVE-2022-22965)\\"}]
+	// [{\"Type\":\"sca\",\"Name\":\"imgsca:java:spring-core:AVD-2022-1124599\",\"AliasName\":\"Spring Framework JDK >= 9 (CVE-2022-22965)\"}]
 	Whitelist *string `json:"Whitelist,omitempty" xml:"Whitelist,omitempty"`
 }
 

@@ -19,6 +19,8 @@ type iVerifyCheckInstanceResultRequest interface {
 	GetDryRun() *bool
 	SetInstanceIds(v []*string) *VerifyCheckInstanceResultRequest
 	GetInstanceIds() []*string
+	SetResourceDirectoryAccountId(v int64) *VerifyCheckInstanceResultRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTaskSource(v string) *VerifyCheckInstanceResultRequest
 	GetTaskSource() *string
 }
@@ -49,7 +51,8 @@ type VerifyCheckInstanceResultRequest struct {
 	// The list of instance IDs of the assets affected by the check item.
 	//
 	// Note: This parameter is actually required. If it is not provided, the API returns a 400 error (Code: -101).
-	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
+	InstanceIds                []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64    `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source of the task. Valid values:
 	//
 	// - **YAO_CHI**: ApsaraDB console.
@@ -88,6 +91,10 @@ func (s *VerifyCheckInstanceResultRequest) GetInstanceIds() []*string {
 	return s.InstanceIds
 }
 
+func (s *VerifyCheckInstanceResultRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *VerifyCheckInstanceResultRequest) GetTaskSource() *string {
 	return s.TaskSource
 }
@@ -114,6 +121,11 @@ func (s *VerifyCheckInstanceResultRequest) SetDryRun(v bool) *VerifyCheckInstanc
 
 func (s *VerifyCheckInstanceResultRequest) SetInstanceIds(v []*string) *VerifyCheckInstanceResultRequest {
 	s.InstanceIds = v
+	return s
+}
+
+func (s *VerifyCheckInstanceResultRequest) SetResourceDirectoryAccountId(v int64) *VerifyCheckInstanceResultRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

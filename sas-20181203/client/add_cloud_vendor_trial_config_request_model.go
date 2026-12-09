@@ -40,7 +40,7 @@ type AddCloudVendorTrialConfigRequest struct {
 	//
 	// example:
 	//
-	// {\\"sqsRegion\\":\\"us-west-2\\",\\"sqsQueueName\\":\\"****\\"}
+	// {\"sqsRegion\":\"us-west-2\",\"sqsQueueName\":\"****\"}
 	AuthInfo *string `json:"AuthInfo,omitempty" xml:"AuthInfo,omitempty"`
 	// The cloud asset vendor. Valid values:
 	//

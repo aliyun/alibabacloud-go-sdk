@@ -32,7 +32,7 @@ type ModifyBinarySecurityPolicyRequest struct {
 	//
 	// example:
 	//
-	// [{\\"Namespaces\\":[\\"default\\"],\\"ClusterId\\":\\"c9f5b93a8da8f4341b77***********\\"},{\\"Namespaces\\":[\\"default\\"],\\"ClusterId\\":\\"cc12429dbb8f644f690b0***********\\"}]
+	// [{\"Namespaces\":[\"default\"],\"ClusterId\":\"c9f5b93a8da8f4341b77***********\"},{\"Namespaces\":[\"default\"],\"ClusterId\":\"cc12429dbb8f644f690b0***********\"}]
 	Clusters *string `json:"Clusters,omitempty" xml:"Clusters,omitempty"`
 	// The policy name.
 	//
@@ -50,7 +50,7 @@ type ModifyBinarySecurityPolicyRequest struct {
 	//
 	// example:
 	//
-	// {\\"PolicyMode\\":\\"requireAttestor\\",\\"RequiredAttestors\\":[\\"test-xcs-04-11-****\\"]}
+	// {\"PolicyMode\":\"requireAttestor\",\"RequiredAttestors\":[\"test-xcs-04-11-****\"]}
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
 	// The remarks.
 	//

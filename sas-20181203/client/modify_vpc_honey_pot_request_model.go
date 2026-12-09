@@ -16,11 +16,11 @@ type iModifyVpcHoneyPotRequest interface {
 }
 
 type ModifyVpcHoneyPotRequest struct {
-	// Specifies whether to enable or disable the honeypot. Valid values:
+	// Specifies the action to perform on the cloud honeypot instance. Valid values:
 	//
-	// 	- **disable**
+	// - **disable**: Suspends the instance.
 	//
-	// 	- **enable**
+	// - **enable**: Starts the instance.
 	//
 	// This parameter is required.
 	//
@@ -28,9 +28,9 @@ type ModifyVpcHoneyPotRequest struct {
 	//
 	// disable
 	HoneyPotAction *string `json:"HoneyPotAction,omitempty" xml:"HoneyPotAction,omitempty"`
-	// The ID of the virtual private cloud (VPC) on which the honeypot is deployed.
+	// The VPC ID of the cloud honeypot instance to take effect.
 	//
-	// >  You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to query the IDs of VPCs.
+	// > You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to obtain the VPC ID.
 	//
 	// This parameter is required.
 	//

@@ -22,27 +22,27 @@ type iSaveWhiteListStrategyAssetsRequest interface {
 }
 
 type SaveWhiteListStrategyAssetsRequest struct {
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The operation that you want to perform. This parameter is in the JSON format. The value is case-sensitive. The value contains the following fields:
+	// The operations. This parameter is in JSON format. Pay attention to the case sensitivity when you specify this parameter. This parameter includes the following fields:
 	//
-	// 	- **status**: the operation. Valid values:
+	// - **status**: the operation. Valid values:
 	//
-	//     	- **0**: the delete operation.
+	//   - **0**: delete
 	//
-	//     	- **1**: the add operation.
+	//   - **1**: add
 	//
-	// 	- **target**: the UUID of the server.
+	// - **target**: the UUID of the asset. For more information about the valid values of this field, see the description.
 	//
-	// >  You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the value of **target*	- from the response parameter Uuid.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the value of the **target*	- field.
 	//
 	// This parameter is required.
 	//
@@ -52,9 +52,9 @@ type SaveWhiteListStrategyAssetsRequest struct {
 	Operations *string `json:"Operations,omitempty" xml:"Operations,omitempty"`
 	// The type of the policy. Valid values:
 	//
-	// 	- **1**: learning policy.
+	// - **1**: learning policy
 	//
-	// 	- **2**: application policy.
+	// - **2**: application policy
 	//
 	// This parameter is required.
 	//
@@ -62,7 +62,7 @@ type SaveWhiteListStrategyAssetsRequest struct {
 	//
 	// 1
 	RelationType *int32 `json:"RelationType,omitempty" xml:"RelationType,omitempty"`
-	// The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+	// The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type SaveWhiteListStrategyAssetsRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// The ID of the policy.
 	//
-	// >  You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to query the ID.
+	// > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//

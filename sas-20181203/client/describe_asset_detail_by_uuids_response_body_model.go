@@ -240,7 +240,7 @@ type DescribeAssetDetailByUuidsResponseBodyAssetList struct {
 	//
 	// example:
 	//
-	// CentOS  7.6 64位
+	// CentOS  7.6 64-bit
 	OsName *string `json:"OsName,omitempty" xml:"OsName,omitempty"`
 	// The region in which the server resides.
 	//

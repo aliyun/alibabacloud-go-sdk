@@ -9,6 +9,8 @@ type iListAssetSelectionSelectedTargetRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *ListAssetSelectionSelectedTargetRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSelectionKey(v string) *ListAssetSelectionSelectedTargetRequest
 	GetSelectionKey() *string
 	SetTargetList(v []*string) *ListAssetSelectionSelectedTargetRequest
@@ -16,7 +18,8 @@ type iListAssetSelectionSelectedTargetRequest interface {
 }
 
 type ListAssetSelectionSelectedTargetRequest struct {
-	// The unique identifier for the current asset selection.
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The unique identifier for this asset selection.
 	//
 	// This parameter is required.
 	//
@@ -36,12 +39,21 @@ func (s ListAssetSelectionSelectedTargetRequest) GoString() string {
 	return s.String()
 }
 
+func (s *ListAssetSelectionSelectedTargetRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListAssetSelectionSelectedTargetRequest) GetSelectionKey() *string {
 	return s.SelectionKey
 }
 
 func (s *ListAssetSelectionSelectedTargetRequest) GetTargetList() []*string {
 	return s.TargetList
+}
+
+func (s *ListAssetSelectionSelectedTargetRequest) SetResourceDirectoryAccountId(v int64) *ListAssetSelectionSelectedTargetRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *ListAssetSelectionSelectedTargetRequest) SetSelectionKey(v string) *ListAssetSelectionSelectedTargetRequest {

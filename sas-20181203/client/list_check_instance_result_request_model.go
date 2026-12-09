@@ -25,6 +25,8 @@ type iListCheckInstanceResultRequest interface {
 	GetPageSize() *int32
 	SetRegionIdKey(v string) *ListCheckInstanceResultRequest
 	GetRegionIdKey() *string
+	SetResourceDirectoryAccountId(v int64) *ListCheckInstanceResultRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSortTypes(v []*string) *ListCheckInstanceResultRequest
 	GetSortTypes() []*string
 	SetStatuses(v []*string) *ListCheckInstanceResultRequest
@@ -40,13 +42,13 @@ type ListCheckInstanceResultRequest struct {
 	//
 	// 23
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
-	// The page number of the current page for a paging query.
+	// The page number of the current page returned for a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The instance ID for the check item.
+	// The instance ID of the check item.
 	//
 	// example:
 	//
@@ -54,7 +56,7 @@ type ListCheckInstanceResultRequest struct {
 	InstanceIdKey *string `json:"InstanceIdKey,omitempty" xml:"InstanceIdKey,omitempty"`
 	// The instance IDs of the cloud services to query.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
-	// The instance name for the check item.
+	// The name of the instance for the check item.
 	//
 	// example:
 	//
@@ -62,9 +64,9 @@ type ListCheckInstanceResultRequest struct {
 	InstanceNameKey *string `json:"InstanceNameKey,omitempty" xml:"InstanceNameKey,omitempty"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
@@ -81,7 +83,8 @@ type ListCheckInstanceResultRequest struct {
 	// example:
 	//
 	// cn-qingdao
-	RegionIdKey *string `json:"RegionIdKey,omitempty" xml:"RegionIdKey,omitempty"`
+	RegionIdKey                *string `json:"RegionIdKey,omitempty" xml:"RegionIdKey,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The sort types for the check items.
 	SortTypes []*string `json:"SortTypes,omitempty" xml:"SortTypes,omitempty" type:"Repeated"`
 	// The statuses of the check items.
@@ -126,6 +129,10 @@ func (s *ListCheckInstanceResultRequest) GetPageSize() *int32 {
 
 func (s *ListCheckInstanceResultRequest) GetRegionIdKey() *string {
 	return s.RegionIdKey
+}
+
+func (s *ListCheckInstanceResultRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ListCheckInstanceResultRequest) GetSortTypes() []*string {
@@ -173,6 +180,11 @@ func (s *ListCheckInstanceResultRequest) SetPageSize(v int32) *ListCheckInstance
 
 func (s *ListCheckInstanceResultRequest) SetRegionIdKey(v string) *ListCheckInstanceResultRequest {
 	s.RegionIdKey = &v
+	return s
+}
+
+func (s *ListCheckInstanceResultRequest) SetResourceDirectoryAccountId(v int64) *ListCheckInstanceResultRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

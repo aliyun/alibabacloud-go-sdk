@@ -50,7 +50,7 @@ type iUpdateFileProtectClientEventRequest interface {
 type UpdateFileProtectClientEventRequest struct {
 	// The list of alert notification levels.
 	AlertLevels []*int32 `json:"AlertLevels,omitempty" xml:"AlertLevels,omitempty" type:"Repeated"`
-	// The end time. The value is a UNIX timestamp.
+	// The timestamp of the end time.
 	//
 	// example:
 	//

@@ -30,27 +30,23 @@ type iModifyPostPayModuleSwitchRequest interface {
 }
 
 type ModifyPostPayModuleSwitchRequest struct {
-	// The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
 	// 02fb3da4-130e-11e9-8e44-0016e04115b
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to perform a dry run on the request. Valid values:
-	//
-	// - **true**: Performs a dry run only and does not perform the actual operation.
-	//
-	// - **false**: Performs the actual operation.
+	// Specifies whether to only precheck the request. Valid values: true (only prechecks the request and does not perform the actual operation) and false (performs the actual operation).
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The switch configuration of the EDR module.
+	// The switch configurations for the EDR module.
 	EdrModuleSwitch *ModifyPostPayModuleSwitchRequestEdrModuleSwitch `json:"EdrModuleSwitch,omitempty" xml:"EdrModuleSwitch,omitempty" type:"Struct"`
-	// Specifies whether to enable the free trial. Default value: false. You cannot modify this parameter.
+	// Specifies whether to use the free trial. Default value: false. You cannot modify this parameter.
 	//
 	// example:
 	//
 	// false
 	FreeTrial *bool `json:"FreeTrial,omitempty" xml:"FreeTrial,omitempty"`
-	// Specifies whether to automatically bind new assets to the host and container protection feature. Valid values:
+	// Specifies whether to automatically bind new assets to host and container protection. Valid values:
 	//
 	// - **0**: disabled
 	//
@@ -78,7 +74,7 @@ type ModifyPostPayModuleSwitchRequest struct {
 	PostPaidHostAutoBindVersion *int32 `json:"PostPaidHostAutoBindVersion,omitempty" xml:"PostPaidHostAutoBindVersion,omitempty"`
 	// The pay-as-you-go instance ID. This parameter is required.
 	//
-	// > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain this parameter.
+	// > Invoke the [DescribeVersionConfig](~~DescribeVersionConfig~~) operation to obtain the value of this parameter.
 	//
 	// example:
 	//
@@ -88,39 +84,39 @@ type ModifyPostPayModuleSwitchRequest struct {
 	//
 	// - Key:
 	//
-	//   - **VUL**: Vulnerability remediation module
+	//   - **VUL**: vulnerability fixing module
 	//
-	//   - **CSPM**: Cloud Security Posture Management (CSPM) module
+	//   - **CSPM**: cloud security posture management module
 	//
-	//   - **AGENTLESS**: Agentless detection module
+	//   - **AGENTLESS**: agentless detection module
 	//
-	//   - **SERVERLESS**: Serverless security module
+	//   - **SERVERLESS**: serverless security module
 	//
-	//   - **CTDR**: Cloud Threat Detection and Response (CTDR) module
+	//   - **CTDR**: threat analysis and response module
 	//
-	//   - **POST_HOST**: Host and container security module
+	//   - **POST_HOST**: host and container security module
 	//
-	//   - **SDK**: Malicious file detection SDK module
+	//   - **SDK**: malicious file detection SDK module
 	//
-	//   - **RASP**: Application protection module
+	//   - **RASP**: application protection module
 	//
-	//   - **CTDR_STORAGE**: Log management module
+	//   - **CTDR_STORAGE**: log management module
 	//
-	//   - **ANTI_RANSOMWARE**: Anti-ransomware module
+	//   - **ANTI_RANSOMWARE**: anti-ransomware management
 	//
 	// - Value: 0 indicates disabled, and 1 indicates enabled.
 	//
 	// > The values of modules that are not specified remain unchanged.
 	//
-	// <notice>This parameter has the same meaning as the PostPayModuleSwitchObj parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.
+	// <notice>This parameter has the same meaning as the PostPayModuleSwitchObj parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
 	//
 	// example:
 	//
 	// {"VUL":1,"CSPM":0}
 	PostPayModuleSwitch *string `json:"PostPayModuleSwitch,omitempty" xml:"PostPayModuleSwitch,omitempty"`
-	// The switch status of pay-as-you-go modules.
+	// The switches of pay-as-you-go modules.
 	//
-	// 	Notice: This parameter has the same meaning as the PostPayModuleSwitch parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.
+	// 	Notice: This parameter has the same meaning as the PostPayModuleSwitch parameter. If both parameters are specified, the value of PostPayModuleSwitch takes precedence.</notice>
 	PostPayModuleSwitchObj *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj `json:"PostPayModuleSwitchObj,omitempty" xml:"PostPayModuleSwitchObj,omitempty" type:"Struct"`
 }
 
@@ -228,11 +224,7 @@ func (s *ModifyPostPayModuleSwitchRequest) Validate() error {
 }
 
 type ModifyPostPayModuleSwitchRequestEdrModuleSwitch struct {
-	// Specifies whether to enable automatic binding of new assets to EDR. Valid values:
-	//
-	// - **0**: disabled
-	//
-	// - **1**: enabled
+	// Specifies whether to enable automatic binding of new assets to EDR. Valid values: 0 (disabled) and 1 (enabled).
 	//
 	// example:
 	//
@@ -277,7 +269,7 @@ func (s *ModifyPostPayModuleSwitchRequestEdrModuleSwitch) Validate() error {
 }
 
 type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
-	// The Agentless detection module. Valid values:
+	// The agentless detection module. Valid values:
 	//
 	// - **0**: disabled
 	//
@@ -287,7 +279,7 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	//
 	// 1
 	Agentless *int32 `json:"Agentless,omitempty" xml:"Agentless,omitempty"`
-	// The AI digitalization feature.
+	// The AI digital human module.
 	//
 	// example:
 	//
@@ -309,7 +301,7 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	//
 	// - **1**: enabled
 	//
-	// 	Notice: You cannot manually modify the switch of the basic service module. If any other module is in the enabling status, this module is in the enabling status. If all other modules are in shutdown, this module is in shutdown.
+	// 	Notice: You cannot manually modify the switch of the basic service module. If any other module is in the enabling status, this module is in the enabling status. If all other modules are shutdown, this module is shutdown.</notice>
 	//
 	// example:
 	//
@@ -325,7 +317,17 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	//
 	// 1
 	Cspm *int32 `json:"Cspm,omitempty" xml:"Cspm,omitempty"`
-	// The Cloud Threat Detection and Response (CTDR) module. Valid values:
+	// The Agentic cloud security configuration check module. Valid values:
+	//
+	// - **0**: disabled
+	//
+	// - **1**: enabled
+	//
+	// example:
+	//
+	// 1
+	CspmInstance *int32 `json:"CspmInstance,omitempty" xml:"CspmInstance,omitempty"`
+	// The threat analysis and response module. Valid values:
 	//
 	// - **0**: disabled
 	//
@@ -345,6 +347,16 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	//
 	// 1
 	CtdrStorage *int32 `json:"CtdrStorage,omitempty" xml:"CtdrStorage,omitempty"`
+	// The image scan module. Valid values:
+	//
+	// - **0**: disabled
+	//
+	// - **1**: enabled
+	//
+	// example:
+	//
+	// 1
+	ImageScan *int32 `json:"ImageScan,omitempty" xml:"ImageScan,omitempty"`
 	// The host and container security module. Valid values:
 	//
 	// - **0**: disabled
@@ -375,7 +387,7 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	//
 	// 1
 	Sdk *int32 `json:"Sdk,omitempty" xml:"Sdk,omitempty"`
-	// The Serverless security module. Valid values:
+	// The serverless security module. Valid values:
 	//
 	// - **0**: disabled
 	//
@@ -385,7 +397,7 @@ type ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj struct {
 	//
 	// 1
 	Serverless *int32 `json:"Serverless,omitempty" xml:"Serverless,omitempty"`
-	// The vulnerability remediation module. Valid values:
+	// The vulnerability fixing module. Valid values:
 	//
 	// - **0**: disabled
 	//
@@ -435,12 +447,20 @@ func (s *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj) GetCspm() *int3
 	return s.Cspm
 }
 
+func (s *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj) GetCspmInstance() *int32 {
+	return s.CspmInstance
+}
+
 func (s *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj) GetCtdr() *int32 {
 	return s.Ctdr
 }
 
 func (s *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj) GetCtdrStorage() *int32 {
 	return s.CtdrStorage
+}
+
+func (s *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj) GetImageScan() *int32 {
+	return s.ImageScan
 }
 
 func (s *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj) GetPostHost() *int32 {
@@ -492,6 +512,11 @@ func (s *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj) SetCspm(v int32
 	return s
 }
 
+func (s *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj) SetCspmInstance(v int32) *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj {
+	s.CspmInstance = &v
+	return s
+}
+
 func (s *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj) SetCtdr(v int32) *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj {
 	s.Ctdr = &v
 	return s
@@ -499,6 +524,11 @@ func (s *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj) SetCtdr(v int32
 
 func (s *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj) SetCtdrStorage(v int32) *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj {
 	s.CtdrStorage = &v
+	return s
+}
+
+func (s *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj) SetImageScan(v int32) *ModifyPostPayModuleSwitchRequestPostPayModuleSwitchObj {
+	s.ImageScan = &v
 	return s
 }
 

@@ -9,6 +9,8 @@ type iModifyClientConfStrategyRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *ModifyClientConfStrategyRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTag(v string) *ModifyClientConfStrategyRequest
 	GetTag() *string
 	SetTagExt(v string) *ModifyClientConfStrategyRequest
@@ -22,6 +24,7 @@ type iModifyClientConfStrategyRequest interface {
 }
 
 type ModifyClientConfStrategyRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The client configuration tag.
 	//
 	// This parameter is required.
@@ -68,6 +71,10 @@ func (s ModifyClientConfStrategyRequest) GoString() string {
 	return s.String()
 }
 
+func (s *ModifyClientConfStrategyRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyClientConfStrategyRequest) GetTag() *string {
 	return s.Tag
 }
@@ -86,6 +93,11 @@ func (s *ModifyClientConfStrategyRequest) GetUuid() *string {
 
 func (s *ModifyClientConfStrategyRequest) GetUuids() []*string {
 	return s.Uuids
+}
+
+func (s *ModifyClientConfStrategyRequest) SetResourceDirectoryAccountId(v int64) *ModifyClientConfStrategyRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *ModifyClientConfStrategyRequest) SetTag(v string) *ModifyClientConfStrategyRequest {

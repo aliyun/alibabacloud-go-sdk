@@ -11,6 +11,8 @@ type iGenerateOnceTaskRequest interface {
 	GoString() string
 	SetParam(v string) *GenerateOnceTaskRequest
 	GetParam() *string
+	SetResourceDirectoryAccountId(v int64) *GenerateOnceTaskRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSource(v string) *GenerateOnceTaskRequest
 	GetSource() *string
 	SetTaskName(v string) *GenerateOnceTaskRequest
@@ -28,6 +30,14 @@ type GenerateOnceTaskRequest struct {
 	//
 	// {"mode":1,"problemType":"offline","uuids":"inet-795dcad1-360f-49d2-b01e-b7da7f1c****"}
 	Param *string `json:"Param,omitempty" xml:"Param,omitempty"`
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+	//
+	// example:
+	//
+	// 176618589410****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source of the task.
 	//
 	// example:
@@ -36,25 +46,25 @@ type GenerateOnceTaskRequest struct {
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
 	// The node name. Valid values:
 	//
-	// - **CLIENT_PROBLEM_CHECK**: Client troubleshooting node.
+	// - **CLIENT_PROBLEM_CHECK**: client troubleshooting node
 	//
-	// - **CLIENT_DEV_OPS**: Cloud O&M node.
+	// - **CLIENT_DEV_OPS**: cloud O&M node
 	//
-	// - **ASSET_SECURITY_CHECK**: Asset collection node.
+	// - **ASSET_SECURITY_CHECK**: asset collection node
 	//
-	// - **ASSETS_COLLECTION**: Asset Fingerprints collection node.
+	// - **ASSETS_COLLECTION**: Asset Fingerprints collection node
 	//
-	// - **IMAGE_SCAN**: Container image scan node.
+	// - **IMAGE_SCAN**: container image scan node
 	//
-	// - **AI_SECURITY_CHECK**: AI asset synchronization node.
+	// - **AI_SECURITY_CHECK**: AI asset synchronization node
 	//
-	// - **IDC_PROBE_SCAN**: IDC probe scan node.
+	// - **IDC_PROBE_SCAN**: IDC probe scan node
 	//
-	// - **ATTACK_SURFACE_SCAN**: Attack surface border asset scan node.
+	// - **ATTACK_SURFACE_SCAN**: attack surface border asset scan node
 	//
-	// - **ASSET_EXPOSURE_SCAN**: Asset exposure scan node.
+	// - **ASSET_EXPOSURE_SCAN**: asset exposure scan node
 	//
-	// - **VUL_CHECK_TASK**: Vulnerability scanning node.
+	// - **VUL_CHECK_TASK**: vulnerability scanning node
 	//
 	// This parameter is required.
 	//
@@ -64,25 +74,25 @@ type GenerateOnceTaskRequest struct {
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
 	// The node type. Valid values:
 	//
-	// - **CLIENT_PROBLEM_CHECK**: Client troubleshooting node.
+	// - **CLIENT_PROBLEM_CHECK**: client troubleshooting node
 	//
-	// - **CLIENT_DEV_OPS**: Cloud O&M node.
+	// - **CLIENT_DEV_OPS**: cloud O&M node
 	//
-	// - **ASSET_SECURITY_CHECK**: Asset collection node.
+	// - **ASSET_SECURITY_CHECK**: asset collection node
 	//
-	// - **ASSETS_COLLECTION**: Asset Fingerprints collection node.
+	// - **ASSETS_COLLECTION**: Asset Fingerprints collection node
 	//
-	// - **IMAGE_SCAN**: Container image scan node.
+	// - **IMAGE_SCAN**: container image scan node
 	//
-	// - **AI_SECURITY_CHECK**: AI asset synchronization node.
+	// - **AI_SECURITY_CHECK**: AI asset synchronization node
 	//
-	// - **IDC_PROBE_SCAN**: IDC probe scan node.
+	// - **IDC_PROBE_SCAN**: IDC probe scan node
 	//
-	// - **ATTACK_SURFACE_SCAN**: Attack surface border asset scan node.
+	// - **ATTACK_SURFACE_SCAN**: attack surface border asset scan node
 	//
-	// - **ASSET_EXPOSURE_SCAN**: Asset exposure scan node.
+	// - **ASSET_EXPOSURE_SCAN**: asset exposure scan node
 	//
-	// - **VUL_CHECK_TASK**: Vulnerability scanning node.
+	// - **VUL_CHECK_TASK**: vulnerability scanning node
 	//
 	// This parameter is required.
 	//
@@ -104,6 +114,10 @@ func (s *GenerateOnceTaskRequest) GetParam() *string {
 	return s.Param
 }
 
+func (s *GenerateOnceTaskRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GenerateOnceTaskRequest) GetSource() *string {
 	return s.Source
 }
@@ -118,6 +132,11 @@ func (s *GenerateOnceTaskRequest) GetTaskType() *string {
 
 func (s *GenerateOnceTaskRequest) SetParam(v string) *GenerateOnceTaskRequest {
 	s.Param = &v
+	return s
+}
+
+func (s *GenerateOnceTaskRequest) SetResourceDirectoryAccountId(v int64) *GenerateOnceTaskRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

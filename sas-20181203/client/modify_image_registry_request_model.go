@@ -32,7 +32,7 @@ type ModifyImageRegistryRequest struct {
 	//
 	// 114.55.xxx.xxx
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The image registry ID. Call the [ListImageRegistry](https://help.aliyun.com/document_detail/471986.html) operation to obtain this ID.
+	// The ID of the image registry. You can call the [PageImageRegistry](https://help.aliyun.com/document_detail/471986.html) operation to obtain the ID.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ModifyImageRegistryRequest struct {
 	//
 	// example:
 	//
-	// ********************
+	// Demo****pwd
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
 	// The port number.
 	//
@@ -50,13 +50,13 @@ type ModifyImageRegistryRequest struct {
 	//
 	// 80
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The registry IP address.
+	// The IP address of the registry.
 	//
 	// example:
 	//
 	// 192.168.0.1
 	RegistryHostIp *string `json:"RegistryHostIp,omitempty" xml:"RegistryHostIp,omitempty"`
-	// The number of images to scan per hour.
+	// The number of images scanned per hour.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type ModifyImageRegistryRequest struct {
 	//
 	// example:
 	//
-	// xxxx
+	// demo_user
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
 }
 

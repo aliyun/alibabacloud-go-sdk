@@ -84,7 +84,7 @@ func (s *ListAttackPathEventResponseBody) Validate() error {
 }
 
 type ListAttackPathEventResponseBodyAttackPathEventList struct {
-	// The destination asset.
+	// The end asset.
 	DstAsset *ListAttackPathEventResponseBodyAttackPathEventListDstAsset `json:"DstAsset,omitempty" xml:"DstAsset,omitempty" type:"Struct"`
 	// The ID of the alert event.
 	//
@@ -92,7 +92,7 @@ type ListAttackPathEventResponseBodyAttackPathEventList struct {
 	//
 	// 123
 	EventId *int64 `json:"EventId,omitempty" xml:"EventId,omitempty"`
-	// The timestamp of the latest detection. Unit: milliseconds.
+	// The timestamp when the event was last detected. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -128,7 +128,7 @@ type ListAttackPathEventResponseBodyAttackPathEventList struct {
 	//
 	// suspicious
 	RiskLevel *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
-	// The source asset.
+	// The start asset.
 	SrcAsset *ListAttackPathEventResponseBodyAttackPathEventListSrcAsset `json:"SrcAsset,omitempty" xml:"SrcAsset,omitempty" type:"Struct"`
 }
 
@@ -266,11 +266,11 @@ type ListAttackPathEventResponseBodyAttackPathEventListDstAsset struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The sensitive asset flag. Valid values:
+	// Indicates whether the asset is sensitive. Valid values:
 	//
-	// - **0**: non-sensitive asset
+	// - **0**: The asset is not sensitive.
 	//
-	// - **1**: sensitive asset
+	// - **1**: The asset is sensitive.
 	//
 	// example:
 	//
@@ -390,11 +390,11 @@ type ListAttackPathEventResponseBodyAttackPathEventListSrcAsset struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The sensitive asset flag. Valid values:
+	// Indicates whether the asset is sensitive. Valid values:
 	//
-	// - **0**: non-sensitive asset
+	// - **0**: The asset is not sensitive.
 	//
-	// - **1**: sensitive asset
+	// - **1**: The asset is sensitive.
 	//
 	// example:
 	//
@@ -484,13 +484,13 @@ func (s *ListAttackPathEventResponseBodyAttackPathEventListSrcAsset) Validate() 
 }
 
 type ListAttackPathEventResponseBodyPageInfo struct {
-	// The number of entries returned on the current page in a paging query.
+	// The number of entries returned on the current page for a paging query.
 	//
 	// example:
 	//
 	// 20
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page in a paging query.
+	// The current page number for a paging query.
 	//
 	// example:
 	//

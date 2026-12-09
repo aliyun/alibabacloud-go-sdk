@@ -17,6 +17,8 @@ type iVerifyCheckCustomConfigRequest interface {
 	GetCustomConfigs() []*VerifyCheckCustomConfigRequestCustomConfigs
 	SetRepairConfigs(v []*VerifyCheckCustomConfigRequestRepairConfigs) *VerifyCheckCustomConfigRequest
 	GetRepairConfigs() []*VerifyCheckCustomConfigRequestRepairConfigs
+	SetResourceDirectoryAccountId(v int64) *VerifyCheckCustomConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetType(v string) *VerifyCheckCustomConfigRequest
 	GetType() *string
 }
@@ -33,8 +35,9 @@ type VerifyCheckCustomConfigRequest struct {
 	// The list of custom parameter configuration items for the check item.
 	CustomConfigs []*VerifyCheckCustomConfigRequestCustomConfigs `json:"CustomConfigs,omitempty" xml:"CustomConfigs,omitempty" type:"Repeated"`
 	// The repair parameters supported by the repair feature of the check item.
-	RepairConfigs []*VerifyCheckCustomConfigRequestRepairConfigs `json:"RepairConfigs,omitempty" xml:"RepairConfigs,omitempty" type:"Repeated"`
-	// The validation type for Threat Detection Service parameters. Valid values:
+	RepairConfigs              []*VerifyCheckCustomConfigRequestRepairConfigs `json:"RepairConfigs,omitempty" xml:"RepairConfigs,omitempty" type:"Repeated"`
+	ResourceDirectoryAccountId *int64                                         `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The parameter validation type for Threat Detection Service. Valid values:
 	//
 	// - **REPAIR_CONFIG**: repair and custom parameter validation (default).
 	//
@@ -70,6 +73,10 @@ func (s *VerifyCheckCustomConfigRequest) GetRepairConfigs() []*VerifyCheckCustom
 	return s.RepairConfigs
 }
 
+func (s *VerifyCheckCustomConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *VerifyCheckCustomConfigRequest) GetType() *string {
 	return s.Type
 }
@@ -91,6 +98,11 @@ func (s *VerifyCheckCustomConfigRequest) SetCustomConfigs(v []*VerifyCheckCustom
 
 func (s *VerifyCheckCustomConfigRequest) SetRepairConfigs(v []*VerifyCheckCustomConfigRequestRepairConfigs) *VerifyCheckCustomConfigRequest {
 	s.RepairConfigs = v
+	return s
+}
+
+func (s *VerifyCheckCustomConfigRequest) SetResourceDirectoryAccountId(v int64) *VerifyCheckCustomConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -127,13 +139,13 @@ func (s *VerifyCheckCustomConfigRequest) Validate() error {
 }
 
 type VerifyCheckCustomConfigRequestCustomCheckConfig struct {
-	// The definition rule of the custom check item.
+	// The definition rule for the custom check item.
 	//
 	// example:
 	//
 	// {"AssociatedData":{"ToDataList":[{"DataName":"ACS_ECS_Instance","PropertyPath":"InstanceId","FromPropertyPath":"InstanceId"}]},"MatchProperty":{"Operator":"AND","MatchProperties":[{"DataName":"ACS_ECS_Disk","PropertyPath":"DiskId","MatchOperator":"EQ","MatchPropertyValue":"testId"}]}}
 	CheckRule *string `json:"CheckRule,omitempty" xml:"CheckRule,omitempty"`
-	// The asset instance on which you want to test the rule.
+	// The asset instance used to test the rule.
 	CloudAssetInstance *VerifyCheckCustomConfigRequestCustomCheckConfigCloudAssetInstance `json:"CloudAssetInstance,omitempty" xml:"CloudAssetInstance,omitempty" type:"Struct"`
 	// The asset subtype of the cloud service.
 	//
@@ -143,49 +155,49 @@ type VerifyCheckCustomConfigRequestCustomCheckConfig struct {
 	InstanceSubType *string `json:"InstanceSubType,omitempty" xml:"InstanceSubType,omitempty"`
 	// The asset type of the cloud service. Valid values:
 	//
-	// - **ECS**: server
+	// - **ECS**: cloud server.
 	//
-	// - **SLB**: load balancing
+	// - **SLB**: load balancing.
 	//
-	// - **RDS**: ApsaraDB RDS database
+	// - **RDS**: RDS database.
 	//
-	// - **MONGODB**: ApsaraDB for MongoDB database
+	// - **MONGODB**: MongoDB database.
 	//
-	// - **KVSTORE**: ApsaraDB for Redis database
+	// - **KVSTORE**: Redis database.
 	//
-	// - **ACR**: ACR
+	// - **ACR**: Container Registry (ACR).
 	//
-	// - **CSK**: CSK
+	// - **CSK**: Container Service for Kubernetes (CSK).
 	//
-	// - **VPC**: VPC
+	// - **VPC**: Virtual Private Cloud (VPC).
 	//
-	// - **ACTIONTRAIL**: ActionTrail
+	// - **ACTIONTRAIL**: ActionTrail.
 	//
-	// - **CDN**: CDN
+	// - **CDN**: Content Delivery Network (CDN).
 	//
-	// - **CAS**: Certificate Management Service (formerly SSL Certificates Service)
+	// - **CAS**: SSL Certificates Service.
 	//
-	// - **RDC**: Apsara Devops
+	// - **RDC**: Apsara Devops.
 	//
-	// - **RAM**: RAM
+	// - **RAM**: Resource Access Management (RAM).
 	//
-	// - **DDOS**: distributed deny of service
+	// - **DDOS**: distributed denial of service.
 	//
-	// - **WAF**: WAF
+	// - **WAF**: Web Application Firewall (WAF).
 	//
-	// - **OSS**: access control
+	// - **OSS**: Object Storage Service (OSS).
 	//
-	// - **POLARDB**: POLARDB
+	// - **POLARDB**: PolarDB.
 	//
-	// - **POSTGRESQL**: PostgreSQL
+	// - **POSTGRESQL**: PostgreSQL.
 	//
-	// - **MSE**: MSE
+	// - **MSE**: Microservices Engine (MSE).
 	//
-	// - **NAS**: NAS
+	// - **NAS**: File Storage NAS.
 	//
-	// - **SDDP**: SDDP
+	// - **SDDP**: Sensitive Data Discovery and Protection (SDDP).
 	//
-	// - **EIP**: EIP.
+	// - **EIP**: Elastic IP Address (EIP).
 	//
 	// example:
 	//
@@ -193,13 +205,13 @@ type VerifyCheckCustomConfigRequestCustomCheckConfig struct {
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
 	// The cloud asset vendor. Valid values:
 	//
-	// - **ALIYUN**: Alibaba Cloud
+	// - **ALIYUN**: Alibaba Cloud.
 	//
-	// - **Tencent**: Tencent Cloud
+	// - **Tencent**: Tencent Cloud.
 	//
-	// - **HUAWEICLOUD**: Huawei Cloud
+	// - **HUAWEICLOUD**: Huawei Cloud.
 	//
-	// - **Azure**: Microsoft Azure
+	// - **Azure**: Microsoft Azure.
 	//
 	// - **AWS**: Amazon Web Services (AWS).
 	//
@@ -317,13 +329,13 @@ func (s *VerifyCheckCustomConfigRequestCustomCheckConfigCloudAssetInstance) Vali
 }
 
 type VerifyCheckCustomConfigRequestCustomConfigs struct {
-	// The name of the custom configuration item for the check item. The name is unique within the check item.
+	// The name of the custom configuration item for the check item. The name is unique within the same check item.
 	//
 	// example:
 	//
 	// IPList
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The operation type of the custom configuration item for the check item. Set this parameter to DELETE only for deletion operations. You do not need to specify this parameter for creation or update operations.
+	// The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
 	//
 	// example:
 	//
@@ -377,19 +389,19 @@ func (s *VerifyCheckCustomConfigRequestCustomConfigs) Validate() error {
 }
 
 type VerifyCheckCustomConfigRequestRepairConfigs struct {
-	// The ID of the repair flow that corresponds to the repair operation.
+	// The ID of the repair flow corresponding to the repair operation.
 	//
 	// example:
 	//
 	// 7fec0a3395b345c18f108ffc9fc0****
 	FlowId *string `json:"FlowId,omitempty" xml:"FlowId,omitempty"`
-	// The name of the repair parameter for the check item. The name is unique within the check item.
+	// The name of the repair parameter for the check item. The name is unique within the same check item.
 	//
 	// example:
 	//
 	// IPLists
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The operation type of the custom configuration item for the check item. Set this parameter to DELETE only for deletion operations. You do not need to specify this parameter for creation or update operations.
+	// The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.
 	//
 	// example:
 	//

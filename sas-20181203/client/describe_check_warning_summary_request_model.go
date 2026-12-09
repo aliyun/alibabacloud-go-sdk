@@ -44,7 +44,7 @@ type iDescribeCheckWarningSummaryRequest interface {
 type DescribeCheckWarningSummaryRequest struct {
 	// The ID of the container cluster to query.
 	//
-	// > Call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query this parameter.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type DescribeCheckWarningSummaryRequest struct {
 	//
 	// - **imageId**: image ID
 	//
-	// - **namespace**: namespace.
+	// - **namespace**: namespace
 	//
 	// example:
 	//
@@ -70,15 +70,15 @@ type DescribeCheckWarningSummaryRequest struct {
 	//
 	// c819391d2d520485fa3e81e2dc2ea****
 	ContainerFieldValue *string `json:"ContainerFieldValue,omitempty" xml:"ContainerFieldValue,omitempty"`
-	// The page number for a paged query.
+	// The page number for a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The group ID of the server to query.
+	// The ID of the server group to query.
 	//
-	// > Call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to obtain the group ID of the server.
+	// > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the server group ID.
 	//
 	// example:
 	//
@@ -88,13 +88,13 @@ type DescribeCheckWarningSummaryRequest struct {
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries per page for a paged query.
+	// The maximum number of entries to return per page in a paging query.
 	//
 	// example:
 	//
@@ -108,15 +108,15 @@ type DescribeCheckWarningSummaryRequest struct {
 	RiskName *string `json:"RiskName,omitempty" xml:"RiskName,omitempty"`
 	// The status of the baseline check. Valid values:
 	//
-	// - **1**: failed
+	// - **1**: Failed
 	//
-	// - **3**: passed.
+	// - **3**: Passed
 	//
 	// example:
 	//
 	// 1
 	RiskStatus *int32 `json:"RiskStatus,omitempty" xml:"RiskStatus,omitempty"`
-	// The source IP address of the request.
+	// The source IP address.
 	//
 	// example:
 	//
@@ -124,15 +124,15 @@ type DescribeCheckWarningSummaryRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// The status of the check item. Valid values:
 	//
-	// - **1**: failed
+	// - **1**: Failed
 	//
-	// - **2**: verifying
+	// - **2**: Verifying
 	//
-	// - **3**: passed
+	// - **3**: Passed
 	//
-	// - **5**: expired
+	// - **5**: Invalid
 	//
-	// - **6**: ignored.
+	// - **6**: Ignored
 	//
 	// example:
 	//
@@ -146,15 +146,15 @@ type DescribeCheckWarningSummaryRequest struct {
 	StrategyId *int64 `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
 	// The query type. Valid values:
 	//
-	// - **uuid**: asset ID.
+	// - **uuid**: asset ID
 	//
 	// example:
 	//
 	// uuid
 	TargetType *string `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
-	// The level-1 type of the baseline.
+	// The primary type of the baseline.
 	//
-	// > Call the [DescribeRiskType](~~DescribeRiskType~~) operation to obtain this parameter.
+	// > You can call the [DescribeRiskType](~~DescribeRiskType~~) operation to query this parameter.
 	//
 	// example:
 	//
@@ -162,7 +162,7 @@ type DescribeCheckWarningSummaryRequest struct {
 	TypeName *string `json:"TypeName,omitempty" xml:"TypeName,omitempty"`
 	// The UUID of the asset.
 	//
-	// > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query this parameter.
 	//
 	// example:
 	//

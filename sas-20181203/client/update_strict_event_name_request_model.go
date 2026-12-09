@@ -15,6 +15,8 @@ type iUpdateStrictEventNameRequest interface {
 	GetLang() *string
 	SetOperator(v string) *UpdateStrictEventNameRequest
 	GetOperator() *string
+	SetResourceDirectoryAccountId(v int64) *UpdateStrictEventNameRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type UpdateStrictEventNameRequest struct {
@@ -45,7 +47,8 @@ type UpdateStrictEventNameRequest struct {
 	// example:
 	//
 	// on
-	Operator *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
+	Operator                   *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s UpdateStrictEventNameRequest) String() string {
@@ -68,6 +71,10 @@ func (s *UpdateStrictEventNameRequest) GetOperator() *string {
 	return s.Operator
 }
 
+func (s *UpdateStrictEventNameRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateStrictEventNameRequest) SetEventNameList(v []*string) *UpdateStrictEventNameRequest {
 	s.EventNameList = v
 	return s
@@ -80,6 +87,11 @@ func (s *UpdateStrictEventNameRequest) SetLang(v string) *UpdateStrictEventNameR
 
 func (s *UpdateStrictEventNameRequest) SetOperator(v string) *UpdateStrictEventNameRequest {
 	s.Operator = &v
+	return s
+}
+
+func (s *UpdateStrictEventNameRequest) SetResourceDirectoryAccountId(v int64) *UpdateStrictEventNameRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

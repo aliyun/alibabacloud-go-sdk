@@ -24,13 +24,13 @@ type iGetHoneypotAttackStatisticsResponseBody interface {
 }
 
 type GetHoneypotAttackStatisticsResponseBody struct {
-	// The result code. A value of **200*	- indicates success, and other values indicate failure. You can use this field to identify the cause of the failure.
+	// The result code. A value of **200*	- indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The statistics data.
+	// The statistics information data.
 	Data *GetHoneypotAttackStatisticsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The HTTP status code of the response.
 	//
@@ -38,7 +38,7 @@ type GetHoneypotAttackStatisticsResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The message returned for the request.
+	// The response message.
 	//
 	// example:
 	//
@@ -50,11 +50,11 @@ type GetHoneypotAttackStatisticsResponseBody struct {
 	//
 	// 3FACC60A-3FE4-5F49-9184-50730C8B****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call is successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: The API call is successful.
+	// - **true**: The request is successful.
 	//
-	// - **false**: The API call fails.
+	// - **false**: The request fails.
 	//
 	// example:
 	//
@@ -134,23 +134,23 @@ func (s *GetHoneypotAttackStatisticsResponseBody) Validate() error {
 }
 
 type GetHoneypotAttackStatisticsResponseBodyData struct {
-	// The number of entries returned on the current page in a paging query.
+	// The number of entries returned on the current page in a paged query.
 	//
 	// example:
 	//
 	// 2
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The list of statistics.
+	// The list of statistics information.
 	HoneypotAttackStatistics []*GetHoneypotAttackStatisticsResponseBodyDataHoneypotAttackStatistics `json:"HoneypotAttackStatistics,omitempty" xml:"HoneypotAttackStatistics,omitempty" type:"Repeated"`
-	// The type of statistics for the attack source. Valid values:
+	// The type of statistics information for the attack source. Valid values:
 	//
-	// - **TOP_ATTACKED_AGENT**: The top 5 probes that are attacked most frequently.
+	// - **TOP_ATTACKED_AGENT**: The top 5 most attacked probes.
 	//
-	// - **TOP_ATTACKED_IP**: The top 5 IP addresses that are attacked most frequently.
+	// - **TOP_ATTACKED_IP**: The top 5 most attacked IP addresses.
 	//
 	// - **ATTACK_EVENT_TYPE**: The intrusion event type.
 	//
-	// - **ATTACK_HONEYPOT_TYPE**: The type of the attacked honeypot.
+	// - **ATTACK_HONEYPOT_TYPE**: The type of the compromised honeypot.
 	//
 	// example:
 	//
@@ -207,7 +207,7 @@ func (s *GetHoneypotAttackStatisticsResponseBodyData) Validate() error {
 }
 
 type GetHoneypotAttackStatisticsResponseBodyDataHoneypotAttackStatistics struct {
-	// The count of the statistical value.
+	// The number of occurrences of the statistical value.
 	//
 	// example:
 	//

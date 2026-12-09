@@ -14,7 +14,7 @@ type iDeleteUnknownThreatDetectProcessResponseBody interface {
 }
 
 type DeleteUnknownThreatDetectProcessResponseBody struct {
-	// The unique ID of the request.
+	// Id of the request
 	//
 	// example:
 	//

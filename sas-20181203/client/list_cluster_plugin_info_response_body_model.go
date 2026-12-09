@@ -16,9 +16,9 @@ type iListClusterPluginInfoResponseBody interface {
 }
 
 type ListClusterPluginInfoResponseBody struct {
-	// The information about the plug-in.
+	// The plugin information.
 	Data []*ListClusterPluginInfoResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ func (s *ListClusterPluginInfoResponseBody) Validate() error {
 }
 
 type ListClusterPluginInfoResponseBodyData struct {
-	// The ID of the cluster.
+	// The cluster ID.
 	//
 	// example:
 	//
@@ -78,19 +78,19 @@ type ListClusterPluginInfoResponseBodyData struct {
 	//
 	// lmftest
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The status of the cluster. Valid values:
+	// The running status of the cluster. Valid values:
 	//
-	// 	- 1: normal
+	// - 1: Normal.
 	//
-	// 	- 2: abnormal
+	// - 2: Abnormal.
 	//
-	// 	- 3: offline
+	// - 3: Offline.
 	//
 	// example:
 	//
 	// ABNORMAL
 	ClusterStatus *string `json:"ClusterStatus,omitempty" xml:"ClusterStatus,omitempty"`
-	// The plug-ins.
+	// The list of cluster plugins.
 	NodePluginInfoList []*ListClusterPluginInfoResponseBodyDataNodePluginInfoList `json:"NodePluginInfoList,omitempty" xml:"NodePluginInfoList,omitempty" type:"Repeated"`
 }
 
@@ -152,23 +152,23 @@ func (s *ListClusterPluginInfoResponseBodyData) Validate() error {
 }
 
 type ListClusterPluginInfoResponseBodyDataNodePluginInfoList struct {
-	// The error code returned.
+	// The error code.
 	//
 	// example:
 	//
 	// kenerl not support
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned.
+	// The error message.
 	//
 	// example:
 	//
 	// kenerl not support
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
-	// Indicates whether the plug-in is installed. Valid values:
+	// Indicates whether the plugin is installed. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Installed.
 	//
-	// 	- **false**
+	// - **false**: Not installed.
 	//
 	// example:
 	//
@@ -186,41 +186,41 @@ type ListClusterPluginInfoResponseBodyDataNodePluginInfoList struct {
 	//
 	// 10.XXX.XXX.XX
 	MachineIntranetIp *string `json:"MachineIntranetIp,omitempty" xml:"MachineIntranetIp,omitempty"`
-	// The name of the server.
+	// The hostname of the server.
 	//
 	// example:
 	//
 	// npznas05
 	MachineName *string `json:"MachineName,omitempty" xml:"MachineName,omitempty"`
-	// The type of the instance. Valid values include:
+	// The machine type of the instance. Valid values include but are not limited to:
 	//
-	// 	- **ecs**: Elastic Compute Service (ECS) instance
+	// - **0**: ECS.
 	//
-	// 	- **slb**: Server Load Balancer (SLB) instance
+	// - **1**: SLB.
 	//
 	// example:
 	//
-	// ECS
+	// 0
 	MachineType *int64 `json:"MachineType,omitempty" xml:"MachineType,omitempty"`
 	// Indicates whether the Security Center agent is online. Valid values:
 	//
-	// 	- **true**
+	// - **true**: Yes.
 	//
-	// 	- **false**
+	// - **false**: No.
 	//
-	// >  If the Security Center agent of the server is offline, Security Center does not protect the server.
+	// > If the agent is offline, Security Center cannot provide security protection for the server.
 	//
 	// example:
 	//
 	// true
 	Online *bool `json:"Online,omitempty" xml:"Online,omitempty"`
-	// The name of the plug-in.
+	// The name of the plugin.
 	//
 	// example:
 	//
 	// alihips
 	PluginName *string `json:"PluginName,omitempty" xml:"PluginName,omitempty"`
-	// The version of the plug-in.
+	// The plugin version.
 	//
 	// example:
 	//

@@ -34,7 +34,7 @@ type CreateInterceptionRuleShrinkRequest struct {
 	//
 	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
 	//
-	// This parameter must be from an ACK cluster. You can call the DescribeClustersV1 operation of Container Service for Kubernetes (ACK) to query existing clusters, or call the CreateCluster operation to create a cluster, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of a managed cluster.
+	// This parameter must be from an ACK cluster. You can call the DescribeClustersV1 operation of Container Service for Kubernetes (CS) to query existing clusters, or call the CreateCluster operation to create a cluster, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of a managed cluster.
 	//
 	// This parameter is required.
 	//
@@ -50,11 +50,13 @@ type CreateInterceptionRuleShrinkRequest struct {
 	//
 	// sas-test-cnnf
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The list of destination objects. The metric descriptions are as follows:
+	// The list of destination objects. The included metric descriptions are as follows:
 	//
-	// - targetId: The ID of the destination object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to obtain this parameter.
+	// - targetId: the ID of the destination object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to obtain this parameter.
 	//
-	// - ports: The list of destination port ranges.
+	// - ports: the list of destination port ranges.
+	//
+	// The value of this parameter is a JSON array character string.
 	//
 	// example:
 	//
@@ -74,9 +76,9 @@ type CreateInterceptionRuleShrinkRequest struct {
 	//
 	// ]
 	DstTargetListShrink *string `json:"DstTargetList,omitempty" xml:"DstTargetList,omitempty"`
-	// The interception mode. Valid values:
+	// The block mode. Valid values:
 	//
-	// - **1**: Block Mode.
+	// - **1**: Block mode.
 	//
 	// - **2**: Alert mode.
 	//
@@ -104,7 +106,7 @@ type CreateInterceptionRuleShrinkRequest struct {
 	//
 	// test-rule-1
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// Specifies whether to enable the rule. Valid values:
+	// Specifies whether the rule is enabled. Valid values:
 	//
 	// - **0**: Disabled.
 	//
@@ -118,15 +120,15 @@ type CreateInterceptionRuleShrinkRequest struct {
 	RuleSwitch *int32 `json:"RuleSwitch,omitempty" xml:"RuleSwitch,omitempty"`
 	// The type of the rule. Valid values:
 	//
-	// - customize: user-defined rule
+	// - customize: custom rule.
 	//
 	// example:
 	//
 	// customize
 	RuleType *string `json:"RuleType,omitempty" xml:"RuleType,omitempty"`
-	// The source object. The metric description is as follows:
+	// The source object. The included metric descriptions are as follows:
 	//
-	// - targetId: The ID of the source object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to obtain this parameter.
+	// - targetId: the ID of the source object. You can invoke the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to obtain this parameter.
 	//
 	// example:
 	//

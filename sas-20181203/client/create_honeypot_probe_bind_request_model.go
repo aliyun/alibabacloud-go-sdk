@@ -24,11 +24,11 @@ type iCreateHoneypotProbeBindRequest interface {
 type CreateHoneypotProbeBindRequest struct {
 	// The list of port bindings.
 	BindPortList []*CreateHoneypotProbeBindRequestBindPortList `json:"BindPortList,omitempty" xml:"BindPortList,omitempty" type:"Repeated"`
-	// The honeypot ID.
+	// The ID of the honeypot.
 	//
-	// > Call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
+	// > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain the value of this parameter.
 	//
-	// This parameter is required. If this parameter is not specified, the API returns InternalError (400).
+	// This parameter is required. If you do not specify this parameter, the API returns InternalError(400).
 	//
 	// example:
 	//
@@ -36,25 +36,25 @@ type CreateHoneypotProbeBindRequest struct {
 	HoneypotId *string `json:"HoneypotId,omitempty" xml:"HoneypotId,omitempty"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The probe ID.
+	// The ID of the probe.
 	//
-	// >Call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+	// > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain the value of this parameter.
 	//
-	// This parameter is required. If this parameter is not specified, the API returns InvalidParam (400).
+	// This parameter is required. If you do not specify this parameter, the API returns InvalidParam(400).
 	//
 	// example:
 	//
 	// 36bad711-d1ac-4419-ac68-c1aa280f****
 	ProbeId *string `json:"ProbeId,omitempty" xml:"ProbeId,omitempty"`
-	// The list of listener IP addresses.
+	// The list of listening IP addresses.
 	ServiceIpList []*string `json:"ServiceIpList,omitempty" xml:"ServiceIpList,omitempty" type:"Repeated"`
 }
 
@@ -127,15 +127,15 @@ func (s *CreateHoneypotProbeBindRequest) Validate() error {
 type CreateHoneypotProbeBindRequestBindPortList struct {
 	// Specifies whether to bind the port. Valid values:
 	//
-	// - **true**: The port is bound.
+	// - **true**: Yes.
 	//
-	// - **false**: The port is not bound.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// false
 	BindPort *bool `json:"BindPort,omitempty" xml:"BindPort,omitempty"`
-	// The end port of the probe listener.
+	// The end port for probe listening.
 	//
 	// example:
 	//
@@ -143,9 +143,9 @@ type CreateHoneypotProbeBindRequestBindPortList struct {
 	EndPort *int32 `json:"EndPort,omitempty" xml:"EndPort,omitempty"`
 	// Specifies whether the port is fixed. Valid values:
 	//
-	// - **true**: The port is fixed.
+	// - **true**: Yes.
 	//
-	// - **false**: The port is not fixed.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -153,15 +153,15 @@ type CreateHoneypotProbeBindRequestBindPortList struct {
 	Fixed *bool `json:"Fixed,omitempty" xml:"Fixed,omitempty"`
 	// The protocol type. Valid values:
 	//
-	// - **tcp**: TCP protocol.
+	// - **tcp**: TCP.
 	//
-	// - **udp**: UDP protocol.
+	// - **udp**: UDP.
 	//
 	// example:
 	//
 	// tcp
 	Proto *string `json:"Proto,omitempty" xml:"Proto,omitempty"`
-	// The start port of the probe listener.
+	// The start port for probe listening.
 	//
 	// example:
 	//

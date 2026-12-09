@@ -22,13 +22,13 @@ type iGetSensitiveDefineRuleConfigResponseBody interface {
 }
 
 type GetSensitiveDefineRuleConfigResponseBody struct {
-	// The status code returned by the API request.
+	// The status code returned for the request.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned data details.
+	// The details of the returned data.
 	Data *GetSensitiveDefineRuleConfigResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The message returned for the request.
 	//
@@ -36,7 +36,7 @@ type GetSensitiveDefineRuleConfigResponseBody struct {
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *GetSensitiveDefineRuleConfigResponseBody) Validate() error {
 }
 
 type GetSensitiveDefineRuleConfigResponseBodyData struct {
-	// Indicates whether automatic check is enabled for new rules. This parameter takes effect only for agentless checks. Valid values:
+	// Specifies whether automatic checking is enabled for new rules. This takes effect only for agentless checks. Valid values:
 	//
 	// - **0**: Disabled.
 	//
@@ -127,7 +127,7 @@ type GetSensitiveDefineRuleConfigResponseBodyData struct {
 	//
 	// 0
 	EnableNewRule *int32 `json:"EnableNewRule,omitempty" xml:"EnableNewRule,omitempty"`
-	// The custom configuration ID.
+	// The ID of the custom configuration.
 	//
 	// example:
 	//
@@ -216,13 +216,13 @@ func (s *GetSensitiveDefineRuleConfigResponseBodyData) Validate() error {
 }
 
 type GetSensitiveDefineRuleConfigResponseBodyDataRuleTree struct {
-	// The classification keyword of the check item.
+	// The keyword of the check item category.
 	//
 	// example:
 	//
 	// password
 	ClassKey *string `json:"ClassKey,omitempty" xml:"ClassKey,omitempty"`
-	// The classification name of the check item.
+	// The name of the check item category.
 	//
 	// example:
 	//
@@ -281,19 +281,19 @@ func (s *GetSensitiveDefineRuleConfigResponseBodyDataRuleTree) Validate() error 
 }
 
 type GetSensitiveDefineRuleConfigResponseBodyDataRuleTreeRuleList struct {
-	// The rule keyword.
+	// The keyword of the rule.
 	//
 	// example:
 	//
 	// huaweicloud_ak
 	RuleKey *string `json:"RuleKey,omitempty" xml:"RuleKey,omitempty"`
-	// The rule name.
+	// The name of the rule.
 	//
 	// example:
 	//
 	// huaweicloud_ak
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// Indicates whether the rule is selected. Valid values:
+	// Specifies whether the rule is selected. Valid values:
 	//
 	// - **true**: Selected.
 	//

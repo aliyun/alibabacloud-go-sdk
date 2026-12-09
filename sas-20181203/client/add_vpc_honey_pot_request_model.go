@@ -14,9 +14,9 @@ type iAddVpcHoneyPotRequest interface {
 }
 
 type AddVpcHoneyPotRequest struct {
-	// The ID of the virtual private cloud (VPC) in which you want to create a honeypot.
+	// The ID of the VPC where the cloud honeypot is created.
 	//
-	// > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC ID. The VPC ID is the value of the InstanceId parameter.
+	// > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC ID from the InstanceId response parameter.
 	//
 	// This parameter is required.
 	//

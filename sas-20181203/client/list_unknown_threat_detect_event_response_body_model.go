@@ -18,7 +18,7 @@ type iListUnknownThreatDetectEventResponseBody interface {
 }
 
 type ListUnknownThreatDetectEventResponseBody struct {
-	// The returned data details.
+	// The details of the returned data.
 	Data []*ListUnknownThreatDetectEventResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The pagination information.
 	PageInfo *ListUnknownThreatDetectEventResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
@@ -84,10 +84,20 @@ func (s *ListUnknownThreatDetectEventResponseBody) Validate() error {
 }
 
 type ListUnknownThreatDetectEventResponseBodyData struct {
+	// The description of the analysis result.
+	//
 	// example:
 	//
-	// 检测结果为正常进程
+	// The detection result is a normal process
 	AnalyzeDesc *string `json:"AnalyzeDesc,omitempty" xml:"AnalyzeDesc,omitempty"`
+	// The analysis result. Valid values:
+	//
+	// - **black**: Malicious process
+	//
+	// - **white**: Normal process
+	//
+	// - **abnormal**: Abnormal process
+	//
 	// example:
 	//
 	// white
@@ -98,7 +108,7 @@ type ListUnknownThreatDetectEventResponseBodyData struct {
 	//
 	// [{"5133":"pickup -l -t unix -u"},{"1077":"/usr/libexec/postfix/master -w"},{"1":"/usr/lib/systemd/systemd --switched-root --system --deserialize 22"}]
 	CmdChain *string `json:"CmdChain,omitempty" xml:"CmdChain,omitempty"`
-	// The process command line.
+	// The command line of the process.
 	//
 	// example:
 	//
@@ -110,30 +120,37 @@ type ListUnknownThreatDetectEventResponseBodyData struct {
 	//
 	// 5
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The timestamp of the first occurrence.
+	// The timestamp when the event first occurred.
 	//
 	// example:
 	//
 	// 1694576692000
 	FirstTime *int64 `json:"FirstTime,omitempty" xml:"FirstTime,omitempty"`
+	// The remarks on the handling.
+	//
 	// example:
 	//
-	// 确认处理
+	// Confirmed and handled
 	HandleRemark *string `json:"HandleRemark,omitempty" xml:"HandleRemark,omitempty"`
-	HandleType   *string `json:"HandleType,omitempty" xml:"HandleType,omitempty"`
+	// The type of action taken to handle the alert event.
+	//
+	// example:
+	//
+	// AI
+	HandleType *string `json:"HandleType,omitempty" xml:"HandleType,omitempty"`
 	// The unique identifier of the file.
 	//
 	// example:
 	//
 	// 30368144069e7567bbb10eabc2******
 	HashKey *string `json:"HashKey,omitempty" xml:"HashKey,omitempty"`
-	// The event ID.
+	// The ID of the event.
 	//
 	// example:
 	//
 	// 1
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The instance name.
+	// The name of the instance.
 	//
 	// example:
 	//
@@ -151,55 +168,55 @@ type ListUnknownThreatDetectEventResponseBodyData struct {
 	//
 	// 10.42.XX.XX
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
-	// The timestamp of the most recent occurrence.
+	// The timestamp when the event was last detected.
 	//
 	// example:
 	//
 	// 1694576692000
 	LastTime *int64 `json:"LastTime,omitempty" xml:"LastTime,omitempty"`
-	// The MD5 hash of the file.
+	// The MD5 hash value of the file.
 	//
 	// example:
 	//
 	// 5b394b54ca632fe51c4ab4a6dbaf****
 	Md5 *string `json:"Md5,omitempty" xml:"Md5,omitempty"`
-	// The parent command line.
+	// The command line of the parent process.
 	//
 	// example:
 	//
 	// /usr/sbin/sshd -D
 	ParentCmdline *string `json:"ParentCmdline,omitempty" xml:"ParentCmdline,omitempty"`
-	// The parent process ID.
+	// The ID of the parent process.
 	//
 	// example:
 	//
 	// 12
 	ParentPid *string `json:"ParentPid,omitempty" xml:"ParentPid,omitempty"`
-	// The parent process path.
+	// The path of the parent process.
 	//
 	// example:
 	//
 	// /usr/bin/tar
 	ParentProcessPath *string `json:"ParentProcessPath,omitempty" xml:"ParentProcessPath,omitempty"`
-	// The process ID.
+	// The ID of the process.
 	//
 	// example:
 	//
 	// 11
 	Pid *string `json:"Pid,omitempty" xml:"Pid,omitempty"`
-	// The process path.
+	// The path of the process.
 	//
 	// example:
 	//
 	// /usr/bin/tar
 	ProcessPath *string `json:"ProcessPath,omitempty" xml:"ProcessPath,omitempty"`
-	// The SHA-256 hash of the file.
+	// The SHA-256 hash value of the file.
 	//
 	// example:
 	//
 	// 3a6fed5fc11392b3ee9f81caf017b48640d7458766a8eb0382899a605b41****
 	Sha256 *string `json:"Sha256,omitempty" xml:"Sha256,omitempty"`
-	// The event status. Valid values:
+	// The status of the event. Valid values:
 	//
 	// - **1**: Unhandled.
 	//
@@ -439,19 +456,19 @@ func (s *ListUnknownThreatDetectEventResponseBodyData) Validate() error {
 }
 
 type ListUnknownThreatDetectEventResponseBodyPageInfo struct {
-	// The number of alerting events displayed on the current page in a paging query.
+	// The number of alerting events returned on the current page for paging in a paged query.
 	//
 	// example:
 	//
 	// 2
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page in a paging query.
+	// The page number of the current page for paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries displayed on each page in a paging query.
+	// The maximum number of entries returned on each page for paging in a paged query.
 	//
 	// example:
 	//

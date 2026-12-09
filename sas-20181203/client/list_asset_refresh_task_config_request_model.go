@@ -13,6 +13,8 @@ type iListAssetRefreshTaskConfigRequest interface {
 	GetRefreshConfigType() *int32
 	SetRegionId(v string) *ListAssetRefreshTaskConfigRequest
 	GetRegionId() *string
+	SetResourceDirectoryAccountId(v int64) *ListAssetRefreshTaskConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTargetId(v int64) *ListAssetRefreshTaskConfigRequest
 	GetTargetId() *int64
 }
@@ -24,7 +26,7 @@ type ListAssetRefreshTaskConfigRequest struct {
 	//
 	// - **1**: cloud service refresh task
 	//
-	// - **2**: AccessKey scheduled verification task.
+	// - **2**: AccessKey scheduled verification task
 	//
 	// example:
 	//
@@ -36,7 +38,15 @@ type ListAssetRefreshTaskConfigRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the AccessKey record specified when querying an AccessKey scheduled verification task.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The ID of the specified AccessKey record when querying the AccessKey scheduled verification task.
 	//
 	// example:
 	//
@@ -60,6 +70,10 @@ func (s *ListAssetRefreshTaskConfigRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *ListAssetRefreshTaskConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListAssetRefreshTaskConfigRequest) GetTargetId() *int64 {
 	return s.TargetId
 }
@@ -71,6 +85,11 @@ func (s *ListAssetRefreshTaskConfigRequest) SetRefreshConfigType(v int32) *ListA
 
 func (s *ListAssetRefreshTaskConfigRequest) SetRegionId(v string) *ListAssetRefreshTaskConfigRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *ListAssetRefreshTaskConfigRequest) SetResourceDirectoryAccountId(v int64) *ListAssetRefreshTaskConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

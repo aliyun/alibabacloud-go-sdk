@@ -68,7 +68,7 @@ type DescribeSoarStrategyTaskDetailResponseBodyTaskDetail struct {
 	//
 	// {
 	//
-	// "resultContent": "{\\"failedNum\\":0,\\"totalNum\\":1,\\"successNum\\":1}",
+	// "resultContent": "{\"failedNum\":0,\"totalNum\":1,\"successNum\":1}",
 	//
 	// "resultStatus": 0,
 	//

@@ -24,13 +24,13 @@ type DescribeHoneyPotAuthResponseBody struct {
 	//
 	// 10
 	HoneyPotAuthCount *int64 `json:"HoneyPotAuthCount,omitempty" xml:"HoneyPotAuthCount,omitempty"`
-	// The number of consumed authorizations.
+	// The number of used authorizations.
 	//
 	// example:
 	//
 	// 4
 	HoneyPotCount *int32 `json:"HoneyPotCount,omitempty" xml:"HoneyPotCount,omitempty"`
-	// The request ID. Alibaba Cloud generates a unique identifier for each API request. You can use this ID to troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//

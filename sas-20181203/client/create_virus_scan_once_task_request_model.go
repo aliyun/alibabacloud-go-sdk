@@ -24,39 +24,35 @@ type iCreateVirusScanOnceTaskRequest interface {
 }
 
 type CreateVirusScanOnceTaskRequest struct {
-	// The client token that is used to ensure the idempotence of the request. Different requests should use different tokens. The token supports only ASCII characters and cannot exceed 64 characters in length.
-	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to perform only a dry run of the request. Valid values:
-	//
-	// - true: performs only a dry run without executing the actual operation.
-	//
-	// - false: performs the actual request.
-	//
-	// Default value: false.
-	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The extended information field:
-	//
-	// - **additionType**: the extended scan type
+	// The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
-	// {\\"additionType\\":[\\"SCAN_MEMORY\\"]}
+	// 02fb3da4-130e-11e9-8e44-0016e04115b
+	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false.
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	// The extended information fields:
+	//
+	// - **additionType**: The extended scan type.
+	//
+	// example:
+	//
+	// {\"additionType\":[\"SCAN_MEMORY\"]}
 	Param *string `json:"Param,omitempty" xml:"Param,omitempty"`
-	// The scan path information to be transmitted if the scan type is custom scan.
+	// The scan path information required for a custom scan.
 	ScanPath []*string `json:"ScanPath,omitempty" xml:"ScanPath,omitempty" type:"Repeated"`
 	// The scan type of the virus scan. Valid values:
 	//
-	// - **system**: system scan
+	// - **system**: System scan.
 	//
-	// - **user**: custom scan
+	// - **user**: Custom scan.
 	//
 	// example:
 	//
 	// system
 	ScanType *string `json:"ScanType,omitempty" xml:"ScanType,omitempty"`
-	// The key that stores asset information.
-	//
-	// > You can call the [GetAssetSelectionConfig](~~GetAssetSelectionConfig~~) operation to obtain this parameter.
+	// The key that stores asset information. You can call the [GetAssetSelectionConfig](~~GetAssetSelectionConfig~~) operation to obtain this parameter.
 	//
 	// example:
 	//

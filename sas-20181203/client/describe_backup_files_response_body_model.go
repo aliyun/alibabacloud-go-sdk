@@ -18,11 +18,11 @@ type iDescribeBackupFilesResponseBody interface {
 }
 
 type DescribeBackupFilesResponseBody struct {
-	// An array that consists of the backup files returned.
+	// The information about the anti-ransomware backup data.
 	BackupFiles []*DescribeBackupFilesResponseBodyBackupFiles `json:"BackupFiles,omitempty" xml:"BackupFiles,omitempty" type:"Repeated"`
 	// The pagination information.
 	PageInfo *DescribeBackupFilesResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// The ID of the request, which is used to locate and troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ func (s *DescribeBackupFilesResponseBody) Validate() error {
 }
 
 type DescribeBackupFilesResponseBodyBackupFiles struct {
-	// The name of the anti-ransomware policy.
+	// The Policy Name.
 	//
 	// example:
 	//
@@ -96,17 +96,17 @@ type DescribeBackupFilesResponseBodyBackupFiles struct {
 	//
 	// 100
 	Size *int64 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The path to the subdirectory of the backup file.
+	// The path of the subdirectory of the backup file.
 	//
 	// example:
 	//
-	// Python27\\
+	// Python27\
 	Subtree *string `json:"Subtree,omitempty" xml:"Subtree,omitempty"`
 	// The type of the protected file. Valid values:
 	//
-	// 	- **file**: files
+	// - **file**: file
 	//
-	// 	- **dir**: folders
+	// - **dir**: folder
 	//
 	// example:
 	//
@@ -169,19 +169,19 @@ type DescribeBackupFilesResponseBodyPageInfo struct {
 	//
 	// 10
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the returned page.
+	// The page number of the current page during paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of entries returned per page. Default value: **10**.
+	// The number of backup files returned per page during paging in a paged query. Default value: **10**, which indicates that 10 backup files are returned on each page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of backup files returned.
+	// The total number of backup files.
 	//
 	// example:
 	//

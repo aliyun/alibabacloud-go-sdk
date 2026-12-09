@@ -18,17 +18,21 @@ type iCreateCustomizedDictRequest interface {
 }
 
 type CreateCustomizedDictRequest struct {
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// Specifies the language for requests and responses. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// 	- **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Whether to overwrite. Value range: - true: Overwrite. - false: Do not overwrite.
+	// Specifies whether to overwrite the existing dictionary. Valid values:
+	//
+	// - true: Overwrites the existing dictionary.
+	//
+	// - false: Does not overwrite the existing dictionary.
 	//
 	// example:
 	//

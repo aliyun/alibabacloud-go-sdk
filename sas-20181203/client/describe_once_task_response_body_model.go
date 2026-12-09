@@ -84,19 +84,19 @@ func (s *DescribeOnceTaskResponseBody) Validate() error {
 }
 
 type DescribeOnceTaskResponseBodyPageInfo struct {
-	// The number of client tasks displayed on the current page for paging.
+	// The number of client tasks displayed on the current page in a paged query.
 	//
 	// example:
 	//
 	// 2
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page for paging.
+	// The current page number in a paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of client tasks per page for paging. Default value: **20**, which indicates that each page contains 20 client tasks.
+	// The number of client tasks per page in a paged query. Default value: **20**.
 	//
 	// example:
 	//
@@ -161,29 +161,29 @@ func (s *DescribeOnceTaskResponseBodyPageInfo) Validate() error {
 type DescribeOnceTaskResponseBodyTaskManageResponseList struct {
 	// The task execution details. This parameter is in JSON format.
 	//
-	// - **causeCode**: The return code for the troubleshooting cause.
+	// - **causeCode**: return code for the troubleshooting cause
 	//
-	// - **causeMsg**: The return message for the troubleshooting cause.
+	// - **causeMsg**: return message for the troubleshooting cause
 	//
-	// - **resCode**: The troubleshooting return code.
+	// - **resCode**: troubleshooting return code
 	//
-	// - **resMsg**: The troubleshooting return message.
+	// - **resMsg**: troubleshooting return message
 	//
-	// - **problemType**: The problem type.
+	// - **problemType**: problem type
 	//
-	// - **dispatchType**: The task dispatch method.
+	// - **dispatchType**: task delivery method
 	//
-	// - **uuid**: The server UUID.
+	// - **uuid**: server UUID
 	//
-	// - **instanceId**: The server instance ID.
+	// - **instanceId**: server instance ID
 	//
-	// - **internetIp**: The public IP address of the server.
+	// - **internetIp**: public IP address of the server
 	//
-	// - **intranetIp**: The private IP address of the server.
+	// - **intranetIp**: private IP address of the server
 	//
-	// - **instanceName**: The server instance name.
+	// - **instanceName**: server instance name
 	//
-	// - **url**: The download link for the troubleshooting log.
+	// - **url**: download link for the troubleshooting log
 	//
 	// example:
 	//
@@ -205,7 +205,7 @@ type DescribeOnceTaskResponseBodyTaskManageResponseList struct {
 	//
 	//             "resMsg": [
 	//
-	//                   "powershell -executionpolicy bypass -c \\"(New-Object Net.WebClient).DownloadFile(\\"http://aegis.alicdn.com/download/aegis_client_self_check/win32/aegis_checker.exe\\", $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath(\\".\\\\\\\\aegis_checker.exe\\"))\\"; \\"./aegis_checker.exe -b eyJtb2RlIjoxLCJqc3J2X2RvbWFpbiI6W10sImlzc3VlIjoib2ZmbGluZSIsInVwZGF0ZV9kb21haW4iOltdLCJ1dWlkIjoiaW5ldC1lYWUwNDg2Ny0wMDJmLTQyM2QtYWYwMC1jNzJjZDYyOWIyNDgiLCJjbWRfaWR4IjoiNDRjZThiZWI3ZGYyYTQxMjQ1NGM4ZDc5OTE1ODI1MzMifQ==\\""
+	//                   "powershell -executionpolicy bypass -c \"(New-Object Net.WebClient).DownloadFile(\"http://aegis.alicdn.com/download/aegis_client_self_check/win32/aegis_checker.exe\", $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath(\".\\\\aegis_checker.exe\"))\"; \"./aegis_checker.exe -b eyJtb2RlIjoxLCJqc3J2X2RvbWFpbiI6W10sImlzc3VlIjoib2ZmbGluZSIsInVwZGF0ZV9kb21haW4iOltdLCJ1dWlkIjoiaW5ldC1lYWUwNDg2Ny0wMDJmLTQyM2QtYWYwMC1jNzJjZDYyOWIyNDgiLCJjbWRfaWR4IjoiNDRjZThiZWI3ZGYyYTQxMjQ1NGM4ZDc5OTE1ODI1MzMifQ==\""
 	//
 	//             ],
 	//
@@ -241,7 +241,7 @@ type DescribeOnceTaskResponseBodyTaskManageResponseList struct {
 	//
 	// 7
 	SuccessCount *int32 `json:"SuccessCount,omitempty" xml:"SuccessCount,omitempty"`
-	// The timestamp when the task actually ends. Unit: milliseconds.
+	// The timestamp when the task actually ended. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -259,7 +259,7 @@ type DescribeOnceTaskResponseBodyTaskManageResponseList struct {
 	//
 	// CLIENT_PROBLEM_CHECK
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The timestamp when the task actually starts. Unit: milliseconds.
+	// The timestamp when the task actually started. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -267,13 +267,13 @@ type DescribeOnceTaskResponseBodyTaskManageResponseList struct {
 	TaskStartTime *int64 `json:"TaskStartTime,omitempty" xml:"TaskStartTime,omitempty"`
 	// The task status. Valid values:
 	//
-	// - **1**: Started.
+	// - **1**: started
 	//
-	// - **2**: Completed.
+	// - **2**: completed
 	//
-	// - **3**: Failed.
+	// - **3**: failed
 	//
-	// - **4**: Timed out.
+	// - **4**: timed out
 	//
 	// example:
 	//
@@ -281,17 +281,17 @@ type DescribeOnceTaskResponseBodyTaskManageResponseList struct {
 	TaskStatus *int32 `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
 	// The text object of the task status. Valid values:
 	//
-	// - **INIT**: Pending.
+	// - **INIT**: pending
 	//
-	// - **START**: Started.
+	// - **START**: started
 	//
-	// - **DISPATCH**: Self-check command issued.
+	// - **DISPATCH**: self-check command delivered
 	//
-	// - **SUCCESS**: Self-check completed.
+	// - **SUCCESS**: self-check completed
 	//
-	// - **FAIL**: Execution failed.
+	// - **FAIL**: execution failed
 	//
-	// - **TIMEOUT**: Timed out.
+	// - **TIMEOUT**: timed out
 	//
 	// example:
 	//

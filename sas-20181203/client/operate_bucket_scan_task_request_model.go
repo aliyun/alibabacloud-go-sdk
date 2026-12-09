@@ -18,9 +18,7 @@ type iOperateBucketScanTaskRequest interface {
 }
 
 type OperateBucketScanTaskRequest struct {
-	// The bucket name.
-	//
-	// > Note: This parameter is required. If this parameter is not specified, the API returns the InvalidBucketName (400) error.
+	// The name of the bucket. Note: This parameter is required. If it is not provided, the API returns InvalidBucketName (400).
 	//
 	// example:
 	//
@@ -28,7 +26,7 @@ type OperateBucketScanTaskRequest struct {
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
 	// The operation to perform on the bucket. Valid values:
 	//
-	// - **1**: Cancel the scan task.
+	// - **1**: Cancel the scan.
 	//
 	// example:
 	//

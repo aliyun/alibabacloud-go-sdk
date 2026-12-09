@@ -86,13 +86,13 @@ func (s *ListFileProtectClientEventResponseBody) Validate() error {
 type ListFileProtectClientEventResponseBodyEventList struct {
 	// The alert notification level. Valid values:
 	//
-	// - 0: no alert
+	// - 0: No alert.
 	//
-	// - 1: reminder
+	// - 1: Reminder.
 	//
-	// - 2: suspicious
+	// - 2: Suspicious.
 	//
-	// - 3: high-risk
+	// - 3: High-risk.
 	//
 	// example:
 	//
@@ -110,25 +110,25 @@ type ListFileProtectClientEventResponseBodyEventList struct {
 	//
 	// 3
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The file path.
+	// The path of the file.
 	//
 	// example:
 	//
 	// /data/*
 	FilePath *string `json:"FilePath,omitempty" xml:"FilePath,omitempty"`
-	// The timestamp when the event was first detected. Unit: milliseconds.
+	// The time when the event was first detected. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1694576692000
 	FirstTime *int64 `json:"FirstTime,omitempty" xml:"FirstTime,omitempty"`
-	// The time when the event was handled. This value is a UNIX timestamp in milliseconds.
+	// The time when the event was handled. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1694576692000
 	HandleTime *int64 `json:"HandleTime,omitempty" xml:"HandleTime,omitempty"`
-	// The event ID.
+	// The ID of the event.
 	//
 	// example:
 	//
@@ -152,7 +152,7 @@ type ListFileProtectClientEventResponseBodyEventList struct {
 	//
 	// 172.22.XX.XX
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
-	// The most recent time when the event occurred. This value is a UNIX timestamp in milliseconds.
+	// The time when the event last occurred. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -168,13 +168,13 @@ type ListFileProtectClientEventResponseBodyEventList struct {
 	//
 	// - **RENAME**: File rename.
 	//
-	// - **CHOWN**: Setting the file owner and file group.
+	// - **CHOWN**: Change of file owner and group.
 	//
 	// example:
 	//
 	// DELETE
 	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
-	// The operating system type. Valid values:
+	// The type of the operating system. Valid values:
 	//
 	// - **windows**: Windows.
 	//
@@ -184,13 +184,13 @@ type ListFileProtectClientEventResponseBodyEventList struct {
 	//
 	// linux
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
-	// The process path.
+	// The path of the process.
 	//
 	// example:
 	//
 	// c:/*Unity*
 	ProcPath *string `json:"ProcPath,omitempty" xml:"ProcPath,omitempty"`
-	// The process permission.
+	// The permissions of the process.
 	//
 	// example:
 	//
@@ -208,7 +208,7 @@ type ListFileProtectClientEventResponseBodyEventList struct {
 	//
 	// test
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The rule action. Valid values:
+	// The action of the rule. Valid values:
 	//
 	// - **block**: Block.
 	//
@@ -218,13 +218,13 @@ type ListFileProtectClientEventResponseBodyEventList struct {
 	//
 	// block
 	RuleAction *string `json:"RuleAction,omitempty" xml:"RuleAction,omitempty"`
-	// The rule name.
+	// The name of the rule.
 	//
 	// example:
 	//
 	// test-rule-1
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The event status. Valid values:
+	// The status of the event. Valid values:
 	//
 	// - 0: Unhandled.
 	//
@@ -446,13 +446,13 @@ func (s *ListFileProtectClientEventResponseBodyEventList) Validate() error {
 }
 
 type ListFileProtectClientEventResponseBodyPageInfo struct {
-	// The number of the page to return in a paged query.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries to return on each page in a paged query.
+	// The maximum number of entries to return per page in a paging query.
 	//
 	// example:
 	//

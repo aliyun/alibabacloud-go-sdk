@@ -22,25 +22,25 @@ type iGetHoneypotEventTrendRequest interface {
 }
 
 type GetHoneypotEventTrendRequest struct {
-	// End time, timestamp format.
+	// The end time in timestamp format.
 	//
 	// example:
 	//
 	// 1687831329169
 	EndTimeStamp *int64 `json:"EndTimeStamp,omitempty" xml:"EndTimeStamp,omitempty"`
-	// The language of the content within the request and response. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The risk levels of the alert events.
+	// The list of risk levels.
 	RiskLevelList []*string `json:"RiskLevelList,omitempty" xml:"RiskLevelList,omitempty" type:"Repeated"`
-	// The source IP address of the attack.
+	// The IP address of the attack source.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type GetHoneypotEventTrendRequest struct {
 	//
 	// 10.91.254.***
 	SrcIp *string `json:"SrcIp,omitempty" xml:"SrcIp,omitempty"`
-	// Start time, timestamp format.
+	// The start time in timestamp format.
 	//
 	// example:
 	//

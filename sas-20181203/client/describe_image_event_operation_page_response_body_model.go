@@ -178,7 +178,7 @@ type DescribeImageEventOperationPageResponseBodyDataList struct {
 	//
 	// example:
 	//
-	// [{\\"condition\\": \\"MD5\\", \\"type\\": \\"equals\\", \\"value\\": \\"0083a31cc0083a31ccf7c10367a6e783e\\"}]
+	// [{\"condition\": \"MD5\", \"type\": \"equals\", \"value\": \"0083a31cc0083a31ccf7c10367a6e783e\"}]
 	Conditions *string `json:"Conditions,omitempty" xml:"Conditions,omitempty"`
 	// The keyword of the alert metric.
 	//
@@ -210,7 +210,7 @@ type DescribeImageEventOperationPageResponseBodyDataList struct {
 	//
 	// example:
 	//
-	// xxx
+	// 已检查该告警。
 	Note *string `json:"Note,omitempty" xml:"Note,omitempty"`
 	// The operation code. Valid values:
 	//
@@ -228,7 +228,7 @@ type DescribeImageEventOperationPageResponseBodyDataList struct {
 	//
 	// example:
 	//
-	// {\\"type\\": \\"repo\\", \\"value\\": \\"test-aaa/shenzhen-repo-01\\"}
+	// {\"type\": \"repo\", \"value\": \"test-aaa/shenzhen-repo-01\"}
 	Scenarios *string `json:"Scenarios,omitempty" xml:"Scenarios,omitempty"`
 	// The source of the alert handling rule. Valid values:
 	//

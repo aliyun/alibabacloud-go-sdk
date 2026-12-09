@@ -14,11 +14,11 @@ type iRefreshContainerAssetsRequest interface {
 }
 
 type RefreshContainerAssetsRequest struct {
-	// The Asset Type of the container asset to refresh. Valid values:
+	// Specifies the Asset Type of the container assets to refresh. Valid values:
 	//
-	// - **IMAGE**: container image.
+	// - **IMAGE**: Container images.
 	//
-	// - **CONTAINER**: container.
+	// - **CONTAINER**: Containers.
 	//
 	// This parameter is required.
 	//

@@ -13,6 +13,8 @@ type iUpdateFileProtectClientRuleStatusRequest interface {
 	GetAlertLevel() *int32
 	SetExcludeIdList(v []*int64) *UpdateFileProtectClientRuleStatusRequest
 	GetExcludeIdList() []*int64
+	SetFileName(v string) *UpdateFileProtectClientRuleStatusRequest
+	GetFileName() *string
 	SetIdList(v []*int64) *UpdateFileProtectClientRuleStatusRequest
 	GetIdList() []*int64
 	SetPlatform(v string) *UpdateFileProtectClientRuleStatusRequest
@@ -36,7 +38,7 @@ type UpdateFileProtectClientRuleStatusRequest struct {
 	//
 	// - 2: Suspicious.
 	//
-	// - 3: High-risk.
+	// - 3: High risk.
 	//
 	// example:
 	//
@@ -44,9 +46,15 @@ type UpdateFileProtectClientRuleStatusRequest struct {
 	AlertLevel *int32 `json:"AlertLevel,omitempty" xml:"AlertLevel,omitempty"`
 	// The list of excluded rule IDs.
 	ExcludeIdList []*int64 `json:"ExcludeIdList,omitempty" xml:"ExcludeIdList,omitempty" type:"Repeated"`
+	// The name of the file.
+	//
+	// example:
+	//
+	// test
+	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
 	// The list of rule IDs.
 	IdList []*int64 `json:"IdList,omitempty" xml:"IdList,omitempty" type:"Repeated"`
-	// The operating system type. Valid values:
+	// The type of the operating system. Valid values:
 	//
 	// - **windows**: Windows.
 	//
@@ -56,7 +64,7 @@ type UpdateFileProtectClientRuleStatusRequest struct {
 	//
 	// linux
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
-	// The rule action. Valid values:
+	// The action of the rule. Valid values:
 	//
 	// - **block**: Block.
 	//
@@ -68,13 +76,13 @@ type UpdateFileProtectClientRuleStatusRequest struct {
 	//
 	// pass
 	RuleAction *string `json:"RuleAction,omitempty" xml:"RuleAction,omitempty"`
-	// The rule name.
+	// The name of the rule.
 	//
 	// example:
 	//
 	// test
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// Specifies whether to select all rules.
+	// Specifies whether to select all.
 	//
 	// This parameter is required.
 	//
@@ -112,6 +120,10 @@ func (s *UpdateFileProtectClientRuleStatusRequest) GetExcludeIdList() []*int64 {
 	return s.ExcludeIdList
 }
 
+func (s *UpdateFileProtectClientRuleStatusRequest) GetFileName() *string {
+	return s.FileName
+}
+
 func (s *UpdateFileProtectClientRuleStatusRequest) GetIdList() []*int64 {
 	return s.IdList
 }
@@ -143,6 +155,11 @@ func (s *UpdateFileProtectClientRuleStatusRequest) SetAlertLevel(v int32) *Updat
 
 func (s *UpdateFileProtectClientRuleStatusRequest) SetExcludeIdList(v []*int64) *UpdateFileProtectClientRuleStatusRequest {
 	s.ExcludeIdList = v
+	return s
+}
+
+func (s *UpdateFileProtectClientRuleStatusRequest) SetFileName(v string) *UpdateFileProtectClientRuleStatusRequest {
+	s.FileName = &v
 	return s
 }
 

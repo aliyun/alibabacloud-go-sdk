@@ -16,9 +16,9 @@ type iDescribeDomainSecureSuggestsRequest interface {
 }
 
 type DescribeDomainSecureSuggestsRequest struct {
-	// The language of the request and response. Default value: **zh**. Valid values:
+	// Specifies the language for requests and responses. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
@@ -26,7 +26,7 @@ type DescribeDomainSecureSuggestsRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The IP address of the access source.
+	// The source IP address.
 	//
 	// example:
 	//

@@ -13,6 +13,8 @@ type iOperateCommonTargetConfigRequest interface {
 	GetFieldName() *string
 	SetFieldValue(v string) *OperateCommonTargetConfigRequest
 	GetFieldValue() *string
+	SetResourceDirectoryAccountId(v int64) *OperateCommonTargetConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *OperateCommonTargetConfigRequest
 	GetSourceIp() *string
 	SetTargetOperations(v string) *OperateCommonTargetConfigRequest
@@ -26,33 +28,41 @@ type iOperateCommonTargetConfigRequest interface {
 type OperateCommonTargetConfigRequest struct {
 	// The target type of the image switch. Valid values:
 	//
-	// - **repoName**: The name of the repository.
+	// - **repoName**: the repository name
 	//
-	// - **repoNamespace**: The namespace of the repository.
+	// - **repoNamespace**: the repository namespace name
 	//
 	// example:
 	//
 	// repoName
 	FieldName *string `json:"FieldName,omitempty" xml:"FieldName,omitempty"`
-	// The name of the repository or the namespace of the repository.
+	// The repository name or the repository namespace name.
 	//
 	// example:
 	//
 	// cafcmc-dev
 	FieldValue *string `json:"FieldValue,omitempty" xml:"FieldValue,omitempty"`
-	// The IP address of the access source.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 1766185894104675
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The source IP address.
 	//
 	// example:
 	//
 	// 182.92.XXX.XXX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The parameters for configuring proactive defense for servers, including the following parameters:
+	// The parameters for configuring proactive defense for servers. This includes the following parameters:
 	//
-	// - **targetType**: The dimension of the defense configuration. Currently, only the UUID dimension is supported. Set the value to **uuid**.
+	// - **targetType**: the dimension of the defense configuration. Currently, only the UUID dimension is supported. Set the value to **uuid**.
 	//
-	// - **target**: The UUID of the server for which you want to configure the defense settings.
+	// - **target**: the UUID of the server for which you want to configure defense settings
 	//
-	// - **flag**: Specifies whether to enable or disable proactive defense for the server. Valid values: **add*	- (enable) and **del*	- (disable).
+	// - **flag**: specifies whether to enable or disable proactive defense for the server. Valid values: **add*	- (enable) and **del*	- (disable).
 	//
 	// This parameter is required.
 	//
@@ -72,13 +82,13 @@ type OperateCommonTargetConfigRequest struct {
 	//
 	// ]
 	TargetOperations *string `json:"TargetOperations,omitempty" xml:"TargetOperations,omitempty"`
-	// The target Asset Type. Valid values:
+	// The target asset type. Valid values:
 	//
-	// - **uuid**: The UUID of the server.
+	// - **uuid**: the server UUID
 	//
-	// - **Cluster**: The ID of the cluster.
+	// - **Cluster**: the cluster ID
 	//
-	// - **image_repo**: The name of the image repository.
+	// - **image_repo**: the image repository name
 	//
 	// example:
 	//
@@ -86,27 +96,27 @@ type OperateCommonTargetConfigRequest struct {
 	TargetType *string `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
 	// The switch type. Valid values:
 	//
-	// - **alidetect-scan-enable**: Local file detection is performed only locally.
+	// - **alidetect-scan-enable**: local-only file detection
 	//
-	// - **ACTION-TRIAL-PERMISSION**: ActionTrail data delivery.
+	// - **ACTION-TRIAL-PERMISSION**: ActionTrail data delivery
 	//
-	// - **alidetect**: Local file detection engine.
+	// - **alidetect**: the local file detection engine
 	//
-	// - **container_prevent_escape**: Container escape prevention.
+	// - **container_prevent_escape**: container escape prevention
 	//
-	// - **image_repo**: Repository image scanning.
+	// - **image_repo**: repository image scanning
 	//
-	// - **proc_filter_switch**: Log filtering.
+	// - **proc_filter_switch**: log filtering
 	//
-	// - **agentless**: Agentless detection.
+	// - **agentless**: agentless detection
 	//
-	// - **rasp**: Application defense.
+	// - **rasp**: application protection
 	//
-	// - **sensitiveFile**: Sensitive information scanning.
+	// - **sensitiveFile**: sensitive information scanning
 	//
-	// - **aliscriptengine**: Deep detection engine.
+	// - **aliscriptengine**: the deep detection engine
 	//
-	// - **containerNetwork**: Container visualization.
+	// - **containerNetwork**: container visualization
 	//
 	// This parameter is required.
 	//
@@ -132,6 +142,10 @@ func (s *OperateCommonTargetConfigRequest) GetFieldValue() *string {
 	return s.FieldValue
 }
 
+func (s *OperateCommonTargetConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *OperateCommonTargetConfigRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -155,6 +169,11 @@ func (s *OperateCommonTargetConfigRequest) SetFieldName(v string) *OperateCommon
 
 func (s *OperateCommonTargetConfigRequest) SetFieldValue(v string) *OperateCommonTargetConfigRequest {
 	s.FieldValue = &v
+	return s
+}
+
+func (s *OperateCommonTargetConfigRequest) SetResourceDirectoryAccountId(v int64) *OperateCommonTargetConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

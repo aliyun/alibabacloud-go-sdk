@@ -24,13 +24,13 @@ type iDescribeAntiBruteForceRulesRequest interface {
 }
 
 type DescribeAntiBruteForceRulesRequest struct {
-	// The page number of the page to return. Default value: **1**, which indicates the first page.
+	// Specifies the number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The ID of the brute-force attacks prevention rule.
+	// The ID of the rule against brute-force attacks.
 	//
 	// >You can invoke the [DescribeAntiBruteForceRules](~~DescribeAntiBruteForceRules~~) operation to obtain this parameter.
 	//
@@ -38,13 +38,13 @@ type DescribeAntiBruteForceRulesRequest struct {
 	//
 	// 1141****
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the brute-force attacks prevention rule.
+	// The name of the rule against brute-force attacks.
 	//
 	// example:
 	//
 	// testName
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The maximum number of entries to return on each page in a paged query. This parameter is used for paging.
+	// The maximum number of entries to display per page during paging in a paged query.
 	//
 	// example:
 	//

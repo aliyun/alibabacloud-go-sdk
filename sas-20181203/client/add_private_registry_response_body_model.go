@@ -68,7 +68,7 @@ type AddPrivateRegistryResponseBodyData struct {
 	//
 	// 1766185894104***
 	AliUid *int64 `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The domain name of the registry.
+	// The domain name of the repository.
 	//
 	// example:
 	//
@@ -94,7 +94,7 @@ type AddPrivateRegistryResponseBodyData struct {
 	//
 	// example:
 	//
-	// ***********
+	// Demo****pwd
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
 	// The protocol type. Valid values:
 	//
@@ -106,31 +106,31 @@ type AddPrivateRegistryResponseBodyData struct {
 	//
 	// 2
 	ProtocolType *int64 `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty"`
-	// The region ID of the registry.
+	// The region ID of the repository.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The IP address of the registry.
+	// The IP address of the repository.
 	//
 	// example:
 	//
-	// ``114.55.**.**``
+	// `114.55.**.**`
 	RegistryHostIp *string `json:"RegistryHostIp,omitempty" xml:"RegistryHostIp,omitempty"`
-	// The type of the image registry. Valid values:
+	// The type of the image repository. Valid values:
 	//
-	// - **harbor**: Harbor environment.
+	// - **harbor**: harbor environment.
 	//
-	// - **quay**: Quay environment.
+	// - **quay**: quay environment.
 	//
 	// example:
 	//
 	// harbor
 	RegistryType *string `json:"RegistryType,omitempty" xml:"RegistryType,omitempty"`
-	// The version of the image registry. Default value: **-**. Valid values:
+	// The version of the image repository. Default value: **-**. Valid values:
 	//
-	// - **\\-**: Default.
+	// - **\-**: Default.
 	//
 	// - **V1**: Version 1.0.
 	//
@@ -156,7 +156,7 @@ type AddPrivateRegistryResponseBodyData struct {
 	//
 	// example:
 	//
-	// ******
+	// demo_user
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
 	// The instance ID of the VPC.
 	//

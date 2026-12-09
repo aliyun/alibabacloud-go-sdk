@@ -50,7 +50,7 @@ type OperateVirusEventsRequest struct {
 	//
 	// example:
 	//
-	// [{\\"type\\":\\"machine\\",\\"list\\":[\\"xxxxxxxxx-4cbf-4ca6-a1b7-8a09d1f86ab0\\"]}]
+	// [{\"type\":\"machine\",\"list\":[\"xxxxxxxxx-4cbf-4ca6-a1b7-8a09d1f86ab0\"]}]
 	OperationRange *string `json:"OperationRange,omitempty" xml:"OperationRange,omitempty"`
 }
 

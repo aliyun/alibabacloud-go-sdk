@@ -1,0 +1,39 @@
+// This file is auto-generated, don't edit it. Thanks.
+package client
+
+import (
+	"github.com/alibabacloud-go/tea/dara"
+)
+
+type iGetAuthSummaryRequest interface {
+	dara.Model
+	String() string
+	GoString() string
+	SetResourceDirectoryAccountId(v int64) *GetAuthSummaryRequest
+	GetResourceDirectoryAccountId() *int64
+}
+
+type GetAuthSummaryRequest struct {
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+}
+
+func (s GetAuthSummaryRequest) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetAuthSummaryRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetAuthSummaryRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
+func (s *GetAuthSummaryRequest) SetResourceDirectoryAccountId(v int64) *GetAuthSummaryRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
+}
+
+func (s *GetAuthSummaryRequest) Validate() error {
+	return dara.Validate(s)
+}

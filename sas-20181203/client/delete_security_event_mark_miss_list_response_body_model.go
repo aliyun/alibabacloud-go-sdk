@@ -14,7 +14,7 @@ type iDeleteSecurityEventMarkMissListResponseBody interface {
 }
 
 type DeleteSecurityEventMarkMissListResponseBody struct {
-	// The unique request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

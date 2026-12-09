@@ -38,7 +38,7 @@ type ModifyCloudVendorTrialConfigRequest struct {
 	//
 	// example:
 	//
-	// {\\"sqsRegion\\":\\"us-west-2\\",\\"sqsQueueName\\":\\"****\\"}
+	// {\"sqsRegion\":\"us-west-2\",\"sqsQueueName\":\"****\"}
 	AuthInfo *string `json:"AuthInfo,omitempty" xml:"AuthInfo,omitempty"`
 	// Whether to delete this audit log configuration:
 	//

@@ -34,7 +34,7 @@ type DescribeTraceInfoDetailResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The details of the trace graph.
+	// The details of the tracing graph.
 	TraceInfoDetail *DescribeTraceInfoDetailResponseBodyTraceInfoDetail `json:"TraceInfoDetail,omitempty" xml:"TraceInfoDetail,omitempty" type:"Struct"`
 }
 
@@ -83,13 +83,13 @@ func (s *DescribeTraceInfoDetailResponseBody) Validate() error {
 }
 
 type DescribeTraceInfoDetailResponseBodyTraceInfoDetail struct {
-	// The edge information in the trace graph.
+	// The edge information in the tracing graph.
 	EdgeList []*DescribeTraceInfoDetailResponseBodyTraceInfoDetailEdgeList `json:"EdgeList,omitempty" xml:"EdgeList,omitempty" type:"Repeated"`
-	// The metadata configuration of vertex types.
+	// The metadata configuration information of the vertex type.
 	EntityTypeList []*DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList `json:"EntityTypeList,omitempty" xml:"EntityTypeList,omitempty" type:"Repeated"`
-	// The metadata configuration of edge types.
+	// The metadata configuration information of the edge type.
 	RelationTypeList []*DescribeTraceInfoDetailResponseBodyTraceInfoDetailRelationTypeList `json:"RelationTypeList,omitempty" xml:"RelationTypeList,omitempty" type:"Repeated"`
-	// The information about all vertices in the trace graph.
+	// The information about all vertices in the tracing graph.
 	VertexList []*DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexList `json:"VertexList,omitempty" xml:"VertexList,omitempty" type:"Repeated"`
 }
 
@@ -184,25 +184,25 @@ type DescribeTraceInfoDetailResponseBodyTraceInfoDetailEdgeList struct {
 	//
 	// 1
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The end vertex ID of the edge in the trace graph.
+	// The ID of the end vertex of the edge in the tracing graph.
 	//
 	// example:
 	//
 	// a1d1fa39e5345dcef3f9712172cxxxxx
 	EndId *string `json:"EndId,omitempty" xml:"EndId,omitempty"`
-	// The start vertex ID of the edge in the trace graph.
+	// The ID of the start vertex of the edge in the tracing graph.
 	//
 	// example:
 	//
 	// 02b4bf933c8e3bb8b9465eee502xxxxx
 	StartId *string `json:"StartId,omitempty" xml:"StartId,omitempty"`
-	// The point in time.
+	// The time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2022-12-21 10:24:42
 	Time *string `json:"Time,omitempty" xml:"Time,omitempty"`
-	// The type of the edge in the trace graph.
+	// The type of the edge in the tracing graph.
 	//
 	// example:
 	//
@@ -268,7 +268,7 @@ func (s *DescribeTraceInfoDetailResponseBodyTraceInfoDetailEdgeList) Validate() 
 }
 
 type DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList struct {
-	// Deprecated.
+	// **[Deprecated]**
 	//
 	// example:
 	//
@@ -286,7 +286,9 @@ type DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList struct {
 	//
 	// https://img.alicdn.com/tfs/TB176P5OgDqK1RjSZSyXXaxEVXa-49-48.png
 	DisplayIcon *string `json:"DisplayIcon,omitempty" xml:"DisplayIcon,omitempty"`
-	// Deprecated.
+	// Deprecated
+	//
+	// **[Deprecated]**
 	//
 	// example:
 	//
@@ -296,13 +298,13 @@ type DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList struct {
 	//
 	// example:
 	//
-	// 2022-10-09T11:47Z
+	// Deprecated
 	GmtCreate *int64 `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
 	// The last modification time.
 	//
 	// example:
 	//
-	// 2022-10-09T11:47Z
+	// Deprecated
 	GmtModified *int64 `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
 	// The ID of the vertex type record.
 	//
@@ -310,7 +312,7 @@ type DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList struct {
 	//
 	// Alert
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Deprecated.
+	// **[Deprecated]**
 	//
 	// example:
 	//
@@ -326,9 +328,9 @@ type DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList struct {
 	//
 	// example:
 	//
-	// *
+	// testNamespace
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// Deprecated.
+	// **[Deprecated]**
 	//
 	// example:
 	//
@@ -450,9 +452,9 @@ func (s *DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList) Valid
 type DescribeTraceInfoDetailResponseBodyTraceInfoDetailRelationTypeList struct {
 	// Indicates whether the edge is directed. Valid values:
 	//
-	// - **1**: yes
+	// - **1**: Yes.
 	//
-	// - **0**: no.
+	// - **0**: No.
 	//
 	// example:
 	//
@@ -476,7 +478,9 @@ type DescribeTraceInfoDetailResponseBodyTraceInfoDetailRelationTypeList struct {
 	//
 	// netflow_to_process
 	RelationTypeId *string `json:"RelationTypeId,omitempty" xml:"RelationTypeId,omitempty"`
-	// Deprecated.
+	// Deprecated
+	//
+	// **[Deprecated]**
 	//
 	// example:
 	//
@@ -548,7 +552,7 @@ type DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexList struct {
 	//
 	// 1
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The vertex ID.
+	// The ID of the vertex.
 	//
 	// example:
 	//
@@ -560,9 +564,9 @@ type DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexList struct {
 	//
 	// /usr/local/tomcat
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The information about neighbor nodes.
+	// The information about the neighbor nodes.
 	NeighborList []*DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexListNeighborList `json:"NeighborList,omitempty" xml:"NeighborList,omitempty" type:"Repeated"`
-	// The point in time.
+	// The time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -658,7 +662,7 @@ type DescribeTraceInfoDetailResponseBodyTraceInfoDetailVertexListNeighborList st
 	//
 	// 1
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// Indicates whether there is a next page.
+	// Indicates whether more pages exist.
 	//
 	// example:
 	//

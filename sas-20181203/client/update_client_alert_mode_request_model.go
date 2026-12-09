@@ -11,6 +11,8 @@ type iUpdateClientAlertModeRequest interface {
 	GoString() string
 	SetMode(v string) *UpdateClientAlertModeRequest
 	GetMode() *string
+	SetResourceDirectoryAccountId(v int64) *UpdateClientAlertModeRequest
+	GetResourceDirectoryAccountId() *int64
 	SetUuids(v []*string) *UpdateClientAlertModeRequest
 	GetUuids() []*string
 }
@@ -25,7 +27,8 @@ type UpdateClientAlertModeRequest struct {
 	// example:
 	//
 	// balance
-	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	Mode                       *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of server UUIDs.
 	Uuids []*string `json:"Uuids,omitempty" xml:"Uuids,omitempty" type:"Repeated"`
 }
@@ -42,12 +45,21 @@ func (s *UpdateClientAlertModeRequest) GetMode() *string {
 	return s.Mode
 }
 
+func (s *UpdateClientAlertModeRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *UpdateClientAlertModeRequest) GetUuids() []*string {
 	return s.Uuids
 }
 
 func (s *UpdateClientAlertModeRequest) SetMode(v string) *UpdateClientAlertModeRequest {
 	s.Mode = &v
+	return s
+}
+
+func (s *UpdateClientAlertModeRequest) SetResourceDirectoryAccountId(v int64) *UpdateClientAlertModeRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

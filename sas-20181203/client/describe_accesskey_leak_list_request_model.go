@@ -24,7 +24,7 @@ type iDescribeAccesskeyLeakListRequest interface {
 }
 
 type DescribeAccesskeyLeakListRequest struct {
-	// The page number of the current page in a paged query. Default value: **1**.
+	// Specifies the page number of the current page in a paged query. Default value: **1**.
 	//
 	// This parameter is required.
 	//
@@ -32,9 +32,11 @@ type DescribeAccesskeyLeakListRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries per page for a paged query. The maximum value of PageSize is 100. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default.
+	// Specifies the maximum number of entries to return on each page in a paged query.
 	//
-	// > Do not leave PageSize empty.
+	// The maximum value of the PageSize parameter is 100. The default value is 20. If you leave this parameter empty, 20 entries are returned by default.
+	//
+	// > Do not leave the PageSize parameter empty.
 	//
 	// This parameter is required.
 	//
@@ -42,13 +44,13 @@ type DescribeAccesskeyLeakListRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The AccessKey ID that you want to query. Only exact match is supported.
+	// Specifies the AccessKey ID to query. Only exact match is supported.
 	//
 	// example:
 	//
 	// yourAccessKeyID
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
-	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
 	//
 	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
@@ -56,17 +58,17 @@ type DescribeAccesskeyLeakListRequest struct {
 	//
 	// 1232428423234****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
-	// The discovery time of the leaked information that you want to query. All AccessKey leak information discovered after this point in time is returned. This parameter is a UNIX timestamp. Unit: milliseconds.
+	// Specifies the discovery time of the leak information to query. You can query all AccessKey leak information discovered after this point in time. This parameter is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1614155361489
 	StartTs *int64 `json:"StartTs,omitempty" xml:"StartTs,omitempty"`
-	// The processing status of the leaked AccessKey information that you want to query. Valid values:
+	// Specifies the processing status of the leaked AccessKey information to query. Valid values:
 	//
-	// - **pending**: unprocessed
+	// - **pending**: Unprocessed.
 	//
-	// - **dealed**: processed.
+	// - **dealed**: Processed.
 	//
 	// example:
 	//

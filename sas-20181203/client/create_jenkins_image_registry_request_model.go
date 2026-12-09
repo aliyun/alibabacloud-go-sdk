@@ -58,7 +58,7 @@ type CreateJenkinsImageRegistryRequest struct {
 	//
 	// example:
 	//
-	// [{\\"namespace\\":\\"aa\\",\\"authToken\\":\\"aa\\"}]
+	// [{\"namespace\":\"aa\",\"authToken\":\"aa\"}]
 	ExtraParam *string `json:"ExtraParam,omitempty" xml:"ExtraParam,omitempty"`
 	// The network type. Valid values:
 	//

@@ -15,12 +15,14 @@ type iListCheckRuleInstanceRequest interface {
 	GetInstanceList() []*ListCheckRuleInstanceRequestInstanceList
 	SetPageSize(v int32) *ListCheckRuleInstanceRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListCheckRuleInstanceRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleId(v int64) *ListCheckRuleInstanceRequest
 	GetRuleId() *int64
 }
 
 type ListCheckRuleInstanceRequest struct {
-	// The page number to return when paging is used.
+	// The page number of the current page for a paged query.
 	//
 	// example:
 	//
@@ -28,15 +30,16 @@ type ListCheckRuleInstanceRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The list of instances.
 	InstanceList []*ListCheckRuleInstanceRequestInstanceList `json:"InstanceList,omitempty" xml:"InstanceList,omitempty" type:"Repeated"`
-	// The maximum number of entries to return per page when paging is used. Default value: **20**.
+	// The maximum number of entries to return on each page for a paged query. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
-	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The rule ID.
+	PageSize                   *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The ID of the rule.
 	//
-	// > Call the [LisCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
+	// > You can call the [LisCheckRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -66,6 +69,10 @@ func (s *ListCheckRuleInstanceRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListCheckRuleInstanceRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListCheckRuleInstanceRequest) GetRuleId() *int64 {
 	return s.RuleId
 }
@@ -82,6 +89,11 @@ func (s *ListCheckRuleInstanceRequest) SetInstanceList(v []*ListCheckRuleInstanc
 
 func (s *ListCheckRuleInstanceRequest) SetPageSize(v int32) *ListCheckRuleInstanceRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListCheckRuleInstanceRequest) SetResourceDirectoryAccountId(v int64) *ListCheckRuleInstanceRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -106,7 +118,7 @@ func (s *ListCheckRuleInstanceRequest) Validate() error {
 type ListCheckRuleInstanceRequestInstanceList struct {
 	// The instance ID of the asset.
 	//
-	// > Call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
+	// > You can invoke the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -114,7 +126,7 @@ type ListCheckRuleInstanceRequestInstanceList struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The region where the asset resides.
 	//
-	// > Call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
+	// > You can call the [ListCheckInstanceResult](~~ListCheckInstanceResult~~) operation to obtain this parameter.
 	//
 	// example:
 	//

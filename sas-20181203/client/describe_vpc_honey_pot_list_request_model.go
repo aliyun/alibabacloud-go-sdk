@@ -24,31 +24,31 @@ type iDescribeVpcHoneyPotListRequest interface {
 }
 
 type DescribeVpcHoneyPotListRequest struct {
-	// The page number. Pages start from page 1.
+	// Specifies the page number of the current page during paging for a paged query.
 	//
 	// example:
 	//
 	// 2
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies whether the VPCs to query have cloud honeypot enabled. Valid values:
+	// Specifies whether the cloud honeypot feature is enabled for the VPCs to be queried. Valid values:
 	//
-	// - **true**: enabled
+	// - **true**: Enabled.
 	//
-	// - **false**: disabled
+	// - **false**: Disabled.
 	//
 	// example:
 	//
 	// true
 	HoneyPotExistence *bool `json:"HoneyPotExistence,omitempty" xml:"HoneyPotExistence,omitempty"`
-	// The number of entries per page. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.
+	// Specifies the maximum number of entries to return on each page during paging for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
 	//
-	// > We recommend that you specify this parameter.
+	// > Specify a value for PageSize.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the VPC in which the honeypot instance that you want to query resides.
+	// The ID of the VPC where the honeypot instance resides.
 	//
 	// > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC ID.
 	//
@@ -56,7 +56,7 @@ type DescribeVpcHoneyPotListRequest struct {
 	//
 	// vpc-d7o009q63fqy21r8u****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The name of the VPC in which the honeypot instance that you want to query resides.
+	// The name of the VPC where the honeypot instance resides.
 	//
 	// > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the VPC name.
 	//
@@ -64,7 +64,7 @@ type DescribeVpcHoneyPotListRequest struct {
 	//
 	// abcnet
 	VpcName *string `json:"VpcName,omitempty" xml:"VpcName,omitempty"`
-	// The region ID of the VPC in which the honeypot instance that you want to query resides.
+	// The region ID of the VPC where the honeypot instance resides.
 	//
 	// > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the region ID of the VPC.
 	//

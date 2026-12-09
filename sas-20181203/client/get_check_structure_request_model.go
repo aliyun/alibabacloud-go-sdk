@@ -17,6 +17,8 @@ type iGetCheckStructureRequest interface {
 	GetPageSize() *int32
 	SetRegionId(v string) *GetCheckStructureRequest
 	GetRegionId() *string
+	SetResourceDirectoryAccountId(v int64) *GetCheckStructureRequest
+	GetResourceDirectoryAccountId() *int64
 	SetTaskSources(v []*string) *GetCheckStructureRequest
 	GetTaskSources() []*string
 }
@@ -28,32 +30,40 @@ type GetCheckStructureRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The language type for requests and responses. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries per page in a paging query.
+	// The maximum number of entries to return on each page in a paging query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region where the asset resides. Valid values:
+	// The region of the asset. Valid values:
 	//
 	// - cn-hangzhou: China
 	//
-	// - ap-southeast-1: outside China.
+	// - ap-southeast-1: Global (excluding China)
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of task sources.
 	TaskSources []*string `json:"TaskSources,omitempty" xml:"TaskSources,omitempty" type:"Repeated"`
 }
@@ -82,6 +92,10 @@ func (s *GetCheckStructureRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *GetCheckStructureRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetCheckStructureRequest) GetTaskSources() []*string {
 	return s.TaskSources
 }
@@ -103,6 +117,11 @@ func (s *GetCheckStructureRequest) SetPageSize(v int32) *GetCheckStructureReques
 
 func (s *GetCheckStructureRequest) SetRegionId(v string) *GetCheckStructureRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *GetCheckStructureRequest) SetResourceDirectoryAccountId(v int64) *GetCheckStructureRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

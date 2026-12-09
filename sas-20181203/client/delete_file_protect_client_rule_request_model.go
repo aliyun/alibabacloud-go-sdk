@@ -13,6 +13,8 @@ type iDeleteFileProtectClientRuleRequest interface {
 	GetAlertLevel() *int32
 	SetExcludeIdList(v []*int64) *DeleteFileProtectClientRuleRequest
 	GetExcludeIdList() []*int64
+	SetFileName(v string) *DeleteFileProtectClientRuleRequest
+	GetFileName() *string
 	SetIdList(v []*int64) *DeleteFileProtectClientRuleRequest
 	GetIdList() []*int64
 	SetPlatform(v string) *DeleteFileProtectClientRuleRequest
@@ -28,13 +30,13 @@ type iDeleteFileProtectClientRuleRequest interface {
 type DeleteFileProtectClientRuleRequest struct {
 	// The alert notification level. Valid values:
 	//
-	// - 0: No alerts.
+	// - 0: no alert
 	//
-	// - 1: Reminder.
+	// - 1: reminder
 	//
-	// - 2: Suspicious.
+	// - 2: suspicious
 	//
-	// - 3: High-risk.
+	// - 3: high-risk
 	//
 	// example:
 	//
@@ -42,25 +44,31 @@ type DeleteFileProtectClientRuleRequest struct {
 	AlertLevel *int32 `json:"AlertLevel,omitempty" xml:"AlertLevel,omitempty"`
 	// The list of excluded policy IDs.
 	ExcludeIdList []*int64 `json:"ExcludeIdList,omitempty" xml:"ExcludeIdList,omitempty" type:"Repeated"`
+	// The file name.
+	//
+	// example:
+	//
+	// test
+	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
 	// The list of policy IDs.
 	IdList []*int64 `json:"IdList,omitempty" xml:"IdList,omitempty" type:"Repeated"`
-	// The type of the operating system. Valid values:
+	// The operating system type. Valid values:
 	//
-	// - **windows**: Windows.
+	// - **windows**: Windows
 	//
-	// - **linux**: Linux.
+	// - **linux**: Linux
 	//
 	// example:
 	//
 	// linux
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
-	// The action of the policy. Valid values:
+	// The action to be performed by the policy. Valid values:
 	//
-	// - **monitor**: Alert.
+	// - **monitor**: alert
 	//
-	// - **block**: Block.
+	// - **block**: block
 	//
-	// - **pass**: Allow.
+	// - **pass**: allow
 	//
 	// example:
 	//
@@ -72,7 +80,7 @@ type DeleteFileProtectClientRuleRequest struct {
 	//
 	// text-001
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// Specifies whether to select all.
+	// Specifies whether to select all items.
 	//
 	// This parameter is required.
 	//
@@ -96,6 +104,10 @@ func (s *DeleteFileProtectClientRuleRequest) GetAlertLevel() *int32 {
 
 func (s *DeleteFileProtectClientRuleRequest) GetExcludeIdList() []*int64 {
 	return s.ExcludeIdList
+}
+
+func (s *DeleteFileProtectClientRuleRequest) GetFileName() *string {
+	return s.FileName
 }
 
 func (s *DeleteFileProtectClientRuleRequest) GetIdList() []*int64 {
@@ -125,6 +137,11 @@ func (s *DeleteFileProtectClientRuleRequest) SetAlertLevel(v int32) *DeleteFileP
 
 func (s *DeleteFileProtectClientRuleRequest) SetExcludeIdList(v []*int64) *DeleteFileProtectClientRuleRequest {
 	s.ExcludeIdList = v
+	return s
+}
+
+func (s *DeleteFileProtectClientRuleRequest) SetFileName(v string) *DeleteFileProtectClientRuleRequest {
+	s.FileName = &v
 	return s
 }
 

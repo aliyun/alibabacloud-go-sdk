@@ -100,7 +100,7 @@ type AdvanceSecurityEventOperationsResponseBodySecurityEventOperationsResponse s
 	//
 	// example:
 	//
-	// {\\"subOperation\\":\\"killByMd5andPath\\"}
+	// {\"subOperation\":\"killByMd5andPath\"}
 	OperationParams *string `json:"OperationParams,omitempty" xml:"OperationParams,omitempty"`
 	// Indicates whether the operation is available.
 	//

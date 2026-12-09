@@ -16,9 +16,9 @@ type iOperateAgentClientInstallResponseBody interface {
 }
 
 type OperateAgentClientInstallResponseBody struct {
-	// An array that consists of the returned results.
+	// The installation results of the agent.
 	AegisCelintInstallResposeList []*OperateAgentClientInstallResponseBodyAegisCelintInstallResposeList `json:"AegisCelintInstallResposeList,omitempty" xml:"AegisCelintInstallResposeList,omitempty" type:"Repeated"`
-	// The ID of the request, which is used to locate and troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -66,13 +66,13 @@ func (s *OperateAgentClientInstallResponseBody) Validate() error {
 }
 
 type OperateAgentClientInstallResponseBodyAegisCelintInstallResposeList struct {
-	// The ID of the server.
+	// The instance ID of the server.
 	//
 	// example:
 	//
 	// i-uf6j8vq9l4r5ntht****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the installation task.
+	// The ID of the agent installation task.
 	//
 	// example:
 	//

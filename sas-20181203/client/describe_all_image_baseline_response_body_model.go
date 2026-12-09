@@ -18,7 +18,7 @@ type iDescribeAllImageBaselineResponseBody interface {
 type DescribeAllImageBaselineResponseBody struct {
 	// The details of the image baseline check list.
 	ImageBaselines *DescribeAllImageBaselineResponseBodyImageBaselines `json:"ImageBaselines,omitempty" xml:"ImageBaselines,omitempty" type:"Struct"`
-	// The ID of the request. The ID is used to locate logs and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -101,9 +101,9 @@ type DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassList struct 
 	//
 	// example:
 	//
-	// 身份鉴别
+	// Identity authentication
 	Alias *string `json:"Alias,omitempty" xml:"Alias,omitempty"`
-	// The list of baseline main items.
+	// The list of primary baseline items.
 	BaselineNameList []*DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassListBaselineNameList `json:"BaselineNameList,omitempty" xml:"BaselineNameList,omitempty" type:"Repeated"`
 	// The type key of the baseline category.
 	//
@@ -162,21 +162,21 @@ func (s *DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassList) Va
 }
 
 type DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassListBaselineNameList struct {
-	// The alias of the baseline main item.
+	// The alias of the primary baseline item.
 	//
 	// example:
 	//
-	// 身份鉴别
+	// Identity authentication
 	Alias *string `json:"Alias,omitempty" xml:"Alias,omitempty"`
 	// The list of baseline sub-items.
 	BaselineItemList []*DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassListBaselineNameListBaselineItemList `json:"BaselineItemList,omitempty" xml:"BaselineItemList,omitempty" type:"Repeated"`
-	// The type key of the baseline main item.
+	// The type key of the primary baseline item.
 	//
 	// example:
 	//
 	// identification
 	ClassKey *string `json:"ClassKey,omitempty" xml:"ClassKey,omitempty"`
-	// The name key of the baseline main item.
+	// The name key of the primary baseline item.
 	//
 	// example:
 	//
@@ -246,9 +246,9 @@ type DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassListBaseline
 	//
 	// example:
 	//
-	// 确保不存在相同密码Hash的账户
+	// Ensure that no accounts have the same password hash
 	Alias *string `json:"Alias,omitempty" xml:"Alias,omitempty"`
-	// The type key of the baseline main item.
+	// The type key of the primary baseline item.
 	//
 	// example:
 	//
@@ -260,7 +260,7 @@ type DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassListBaseline
 	//
 	// duplicate_pwd_hash
 	ItemKey *string `json:"ItemKey,omitempty" xml:"ItemKey,omitempty"`
-	// The name key of the baseline main item.
+	// The name key of the primary baseline item.
 	//
 	// example:
 	//

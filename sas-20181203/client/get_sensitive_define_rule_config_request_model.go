@@ -16,10 +16,9 @@ type iGetSensitiveDefineRuleConfigRequest interface {
 }
 
 type GetSensitiveDefineRuleConfigRequest struct {
-	// The language type for the request and response. Default value: **zh**. Valid values:
+	// Specifies the language for the request and response. Default value: **zh**. Valid values:
 	//
-	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
@@ -27,11 +26,13 @@ type GetSensitiveDefineRuleConfigRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The source of the sensitive file check item. Valid values:
+	// The source of the sensitive file check items. Valid values:
 	//
-	// - **image**: image
+	// - **image**: Image.
 	//
-	// - **agentless**: agentless.
+	// - **agentless**: Agentless.
+	//
+	// This parameter is optional. If this parameter is omitted or set to a value other than **agentless**, the system processes the request based on the image source (default) and returns only the check item configurations for the image source, not all sources.
 	//
 	// example:
 	//

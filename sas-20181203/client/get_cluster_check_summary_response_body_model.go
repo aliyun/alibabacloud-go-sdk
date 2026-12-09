@@ -62,25 +62,25 @@ func (s *GetClusterCheckSummaryResponseBody) Validate() error {
 }
 
 type GetClusterCheckSummaryResponseBodyData struct {
-	// The total number of check items that failed the check.
+	// The total number of failed check items.
 	//
 	// example:
 	//
 	// 6
 	NotPassCount *int32 `json:"NotPassCount,omitempty" xml:"NotPassCount,omitempty"`
-	// The number of check items with a high-risk level that failed the check.
+	// The number of failed high-risk check items.
 	//
 	// example:
 	//
 	// 1
 	NotPassHighCount *int32 `json:"NotPassHighCount,omitempty" xml:"NotPassHighCount,omitempty"`
-	// The number of check items with a low-risk level that failed the check.
+	// The number of failed low-risk check items.
 	//
 	// example:
 	//
 	// 3
 	NotPassLowCount *int32 `json:"NotPassLowCount,omitempty" xml:"NotPassLowCount,omitempty"`
-	// The number of check items with a medium-risk level that failed the check.
+	// The number of failed medium-risk check items.
 	//
 	// example:
 	//

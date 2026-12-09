@@ -18,14 +18,16 @@ type iDeleteBinarySecurityPolicyRequest interface {
 }
 
 type DeleteBinarySecurityPolicyRequest struct {
-	// The name of the binary security policy.
+	// The name of the binary policy.
+	//
+	// This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400) with the error message The parameter Name should not be empty.
 	//
 	// example:
 	//
 	// policy-auto-bfu7pm
 	Name            *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The source IP address of the request.
+	// The source IP address.
 	//
 	// example:
 	//

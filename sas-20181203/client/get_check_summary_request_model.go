@@ -22,7 +22,7 @@ type iGetCheckSummaryRequest interface {
 }
 
 type GetCheckSummaryRequest struct {
-	// Specifies whether to return check item statistics information, including the number of check items published by the system and the number of check items currently owned by the user. Default value: **false**. Valid values:
+	// Specifies whether to return the statistics information of check items, including the number of check items published by the system and the number of check items currently owned by the user. Default value: **false**. Valid values:
 	//
 	// - **true**: Returns the statistics information.
 	//
@@ -32,23 +32,23 @@ type GetCheckSummaryRequest struct {
 	//
 	// false
 	IsItemStatistic *bool `json:"IsItemStatistic,omitempty" xml:"IsItemStatistic,omitempty"`
-	// The language type for requests and responses.
+	// The language of the request and response.
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the member accounts in the resource directory.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
 	//
-	// >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
 	//
 	// example:
 	//
-	// 000
+	// 127608589417****
 	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The list of task sources.
 	TaskSources []*string `json:"TaskSources,omitempty" xml:"TaskSources,omitempty" type:"Repeated"`

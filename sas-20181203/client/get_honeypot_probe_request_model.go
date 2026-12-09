@@ -16,7 +16,7 @@ type iGetHoneypotProbeRequest interface {
 }
 
 type GetHoneypotProbeRequest struct {
-	// Specifies the language of the request and response. Default value: **zh**. Valid values:
+	// Specifies the language type for requests and responses. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -28,7 +28,7 @@ type GetHoneypotProbeRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The ID of the probe.
 	//
-	// >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain the value of this parameter.
+	// >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//

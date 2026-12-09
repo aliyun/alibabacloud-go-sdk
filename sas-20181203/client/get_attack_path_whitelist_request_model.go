@@ -14,9 +14,9 @@ type iGetAttackPathWhitelistRequest interface {
 }
 
 type GetAttackPathWhitelistRequest struct {
-	// The attack path whitelist ID.
+	// The ID of the attack path whitelist.
 	//
-	// > You can call [ListAttackPathWhitelist](~~ListAttackPathWhitelist~~) to query attack path whitelist IDs.
+	// > You can call the [ListAttackPathWhitelist](~~ListAttackPathWhitelist~~) operation to query the attack path whitelist ID.
 	//
 	// This parameter is required.
 	//

@@ -46,15 +46,15 @@ type ListAttackPathEventRequest struct {
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page in a paging query. Default value: **20**.
+	// The maximum number of entries to return on each page for a paging query. Default value: **20**.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type ListAttackPathEventRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The description of the path name.
 	//
-	// > You can call the [ListAvailableAttackPath](~~ListAvailableAttackPath~~) operation to query the description of the path name.
+	// > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the description of the path name.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type ListAttackPathEventRequest struct {
 	PathNameDesc *string `json:"PathNameDesc,omitempty" xml:"PathNameDesc,omitempty"`
 	// The path type.
 	//
-	// > You can call the [ListAvailableAttackPath](~~ListAvailableAttackPath~~) operation to query the path type.
+	// > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path type.
 	//
 	// example:
 	//
@@ -191,7 +191,7 @@ func (s *ListAttackPathEventRequest) Validate() error {
 type ListAttackPathEventRequestAttackPathAssetList struct {
 	// The subtype of the cloud service asset.
 	//
-	// > You can call the [ListSupportAttackPathAsset](~~ListSupportAttackPathAsset~~) operation to query the subtype of the cloud service asset.
+	// > You can call [ListSupportAttackPathAsset](~~ListSupportAttackPathAsset~~) to query the subtype of the cloud service asset.
 	//
 	// example:
 	//
@@ -199,7 +199,7 @@ type ListAttackPathEventRequestAttackPathAssetList struct {
 	AssetSubType *int32 `json:"AssetSubType,omitempty" xml:"AssetSubType,omitempty"`
 	// The type of the cloud service asset.
 	//
-	// > You can call the [ListSupportAttackPathAsset](~~ListSupportAttackPathAsset~~) operation to query the type of the cloud service asset.
+	// > You can call [ListSupportAttackPathAsset](~~ListSupportAttackPathAsset~~) to query the type of the cloud service asset.
 	//
 	// example:
 	//
@@ -207,9 +207,9 @@ type ListAttackPathEventRequestAttackPathAssetList struct {
 	AssetType *int32 `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
 	// The node type. Valid values:
 	//
-	// - **start**: the start node
+	// - **start**: Start node.
 	//
-	// - **end**: the end node
+	// - **end**: End node.
 	//
 	// example:
 	//
@@ -217,7 +217,7 @@ type ListAttackPathEventRequestAttackPathAssetList struct {
 	NodeType *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
 	// The vendor of the cloud service asset.
 	//
-	// > You can call the [ListSupportAttackPathAsset](~~ListSupportAttackPathAsset~~) operation to query the vendor of the cloud service asset.
+	// > You can call [ListSupportAttackPathAsset](~~ListSupportAttackPathAsset~~) to query the vendor of the cloud service asset.
 	//
 	// example:
 	//

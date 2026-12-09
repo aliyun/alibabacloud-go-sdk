@@ -14,7 +14,7 @@ type iDescribeDefaultKeyInfoRequest interface {
 }
 
 type DescribeDefaultKeyInfoRequest struct {
-	// The IP address of the access source.
+	// The source IP address.
 	//
 	// example:
 	//

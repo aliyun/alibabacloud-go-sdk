@@ -190,7 +190,7 @@ type ListSystemClientRulesResponseBodyRuleList struct {
 	//
 	// example:
 	//
-	// alihips
+	// 1
 	RuleType *int32 `json:"RuleType,omitempty" xml:"RuleType,omitempty"`
 	// The status of the system defense rule. Valid values:
 	//
@@ -200,7 +200,7 @@ type ListSystemClientRulesResponseBodyRuleList struct {
 	//
 	// example:
 	//
-	// online
+	// 0
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
 	// Whether the current rule switch takes effect. Valid values:
 	//

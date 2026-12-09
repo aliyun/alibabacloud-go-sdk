@@ -16,7 +16,7 @@ type iDescribeEventOnStageRequest interface {
 }
 
 type DescribeEventOnStageRequest struct {
-	// The language type for the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -26,9 +26,9 @@ type DescribeEventOnStageRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The Alibaba Cloud account ID of the member accounts in the resource directory folder.
+	// The ID of the Alibaba Cloud account to which the member accounts in the resource folder belong.
 	//
-	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
 	// example:
 	//

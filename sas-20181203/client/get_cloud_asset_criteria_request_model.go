@@ -11,14 +11,24 @@ type iGetCloudAssetCriteriaRequest interface {
 	GoString() string
 	SetCloudAssetTypes(v []*GetCloudAssetCriteriaRequestCloudAssetTypes) *GetCloudAssetCriteriaRequest
 	GetCloudAssetTypes() []*GetCloudAssetCriteriaRequestCloudAssetTypes
+	SetResourceDirectoryAccountId(v int64) *GetCloudAssetCriteriaRequest
+	GetResourceDirectoryAccountId() *int64
 	SetValue(v string) *GetCloudAssetCriteriaRequest
 	GetValue() *string
 }
 
 type GetCloudAssetCriteriaRequest struct {
-	// The types of cloud assets.
+	// The list of asset type information for cloud assets.
 	CloudAssetTypes []*GetCloudAssetCriteriaRequestCloudAssetTypes `json:"CloudAssetTypes,omitempty" xml:"CloudAssetTypes,omitempty" type:"Repeated"`
-	// The keyword for fuzzy search when you query the asset.
+	// The ID of the member account in the resource directory (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The fuzzy match value entered when querying cloud assets.
 	//
 	// example:
 	//
@@ -38,12 +48,21 @@ func (s *GetCloudAssetCriteriaRequest) GetCloudAssetTypes() []*GetCloudAssetCrit
 	return s.CloudAssetTypes
 }
 
+func (s *GetCloudAssetCriteriaRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetCloudAssetCriteriaRequest) GetValue() *string {
 	return s.Value
 }
 
 func (s *GetCloudAssetCriteriaRequest) SetCloudAssetTypes(v []*GetCloudAssetCriteriaRequestCloudAssetTypes) *GetCloudAssetCriteriaRequest {
 	s.CloudAssetTypes = v
+	return s
+}
+
+func (s *GetCloudAssetCriteriaRequest) SetResourceDirectoryAccountId(v int64) *GetCloudAssetCriteriaRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -66,117 +85,117 @@ func (s *GetCloudAssetCriteriaRequest) Validate() error {
 }
 
 type GetCloudAssetCriteriaRequestCloudAssetTypes struct {
-	// The subtype of the cloud service or asset. Valid values:
+	// The subtype of the cloud service. The asset type and subtype. Valid values:
 	//
-	// 	- **0**: ECS
+	// - **0**: cloud server ECS
 	//
-	//     	- **0**: instance
+	//     	- **1**: Disk (storage)
 	//
-	//     	- **1**: disk (storage)
+	//     	- **2**: Security group
 	//
-	//     	- **2**: security group
+	//     	- **100**: Instance
 	//
-	// 	- **1**: SLB
+	// - **1**: Server Load Balancer
 	//
-	//     	- **0**: SLB
+	//     	- **0**: Server Load Balancer
 	//
-	//     	- **1**: Application Load Balancer (ALB)
+	//     	- **1**: Application Load Balancer
 	//
-	// 	- **3**: ApsaraDB RDS
+	// - **3**: ApsaraDB RDS
 	//
-	//     	- **0**: instance
+	//     	- **0**: Instance
 	//
-	// 	- **4**: MongoDB
+	// - **4**: ApsaraDB for MongoDB
 	//
-	//     	- **0**: instance
+	//     	- **0**: Instance
 	//
-	// 	- **5**: Redis
+	// - **5**: Tair (Redis® OSS-Compatible)
 	//
-	//     	- **0**: instance
+	//     	- **0**: Instance
 	//
-	// 	- **6**: Container Registry
+	// - **6**: Container Registry
 	//
 	//     	- **1**: Enterprise Edition
 	//
 	//     	- **2**: Personal Edition
 	//
-	// 	- **8**: ACK
+	// - **8**: Container Service for Kubernetes (ACK)
 	//
-	//     	- **0**: cluster
+	//     	- **0**: Cluster
 	//
-	// 	- **9**: VPC
+	// - **9**: Virtual Private Cloud (VPC)
 	//
 	//     	- **0**: NAT gateway
 	//
-	//     	- **1**: Elastic IP address (EIP)
+	//     	- **1**: EIP
 	//
 	//     	- **2**: VPN
 	//
-	//     	- **3**: VPC Flow Logs
+	//     	- **3**: Flow log
 	//
-	// 	- **11**: ActionTrail
+	// - **11**: ActionTrail
 	//
-	//     	- **0**: trail
+	//     	- **0**: Trail
 	//
-	// 	- **12**: CDN
+	// - **12**: Alibaba Cloud CDN
 	//
-	//     	- **0**: instance
+	//     	- **0**: Instance
 	//
-	// 	- **13**: Certificate Management Service (formerly SSL Certificates Service)
+	// - **13**: Certificate Management Service
 	//
-	//     	- **0**: certificate
+	//     	- **0**: Certificate
 	//
-	// 	- **14**: Apsara Devops
+	// - **14**: Apsara DevOps
 	//
-	//     	- **0**: organization
+	//     	- **0**: Organization
 	//
-	// 	- **16**: Anti-DDoS
+	// - **16**: Anti-DDoS
 	//
-	//     	- **0**: instance
+	//     	- **0**: Instance
 	//
-	// 	- **17**: WAF
+	// - **17**: Web Application Firewall (WAF)
 	//
-	//     	- **0**: domain name
+	//     	- **0**: Domain name
 	//
-	// 	- **18**: OSS
+	// - **18**: Object Storage Service (OSS)
 	//
-	//     	- **0**: bucket
+	//     	- **0**: Bucket
 	//
-	// 	- **19**: PolarDB
+	// - **19**: PolarDB
 	//
-	//     	- **0**: cluster
+	//     	- **0**: Cluster
 	//
-	// 	- **20**: ApsaraDB RDS for PostgreSQL
+	// - **20**: ApsaraDB for PostgreSQL
 	//
-	//     	- **0**: instance
+	//     	- **0**: Instance
 	//
-	// 	- **21**: MSE
+	// - **21**: Microservices Engine
 	//
-	//     	- **0**: cluster
+	//     	- **0**: Cluster
 	//
-	// 	- **22**: NAS
+	// - **22**: File Storage NAS
 	//
-	//     	- **0**: file system
+	//     	- **0**: File system
 	//
-	// 	- **23**: DSC
+	// - **23**: Data Security Center (DSC)
 	//
-	//     	- **0**: instance
+	//     	- **0**: Instance
 	//
-	// 	- **24**: EIP
+	// - **24**: Elastic IP Address (EIP)
 	//
 	//     	- **0**: Anycast EIP
 	//
-	// 	- **25**: IDaaS EIAM
+	// - **25**: Identity as a Service (IDaaS) EIAM
 	//
-	//     	- **0**: instance
+	//     	- **0**: Instance
 	//
-	// 	- **26**: PolarDB-X
+	// - **26**: PolarDB-X
 	//
-	//     	- **0**: instance
+	//     	- **0**: Instance
 	//
-	// 	- **27**: Elasticsearch
+	// - **27**: Elasticsearch
 	//
-	//     	- **0**: instance
+	//     	- **0**: Instance
 	//
 	// example:
 	//
@@ -184,53 +203,53 @@ type GetCloudAssetCriteriaRequestCloudAssetTypes struct {
 	AssetSubType *int32 `json:"AssetSubType,omitempty" xml:"AssetSubType,omitempty"`
 	// The type of the asset. Valid values:
 	//
-	// 	- **0**: Elastic Compute Service (ECS)
+	// - **0**: cloud server ECS
 	//
-	// 	- **1**: Server Load Balancer (SLB)
+	// - **1**: Server Load Balancer
 	//
-	// 	- **3**: ApsaraDB RDS
+	// - **3**: ApsaraDB RDS
 	//
-	// 	- **4**: ApsaraDB for MongoDB (MongoDB)
+	// - **4**: ApsaraDB for MongoDB
 	//
-	// 	- **5**: ApsaraDB for Redis (Redis)
+	// - **5**: Tair (Redis® OSS-Compatible)
 	//
-	// 	- **6**: Container Registry
+	// - **6**: Container Registry
 	//
-	// 	- **8**: Container Service for Kubernetes (ACK)
+	// - **8**: Container Service for Kubernetes (ACK)
 	//
-	// 	- **9**: Virtual Private Cloud (VPC)
+	// - **9**: Virtual Private Cloud (VPC)
 	//
-	// 	- **11**: ActionTrail
+	// - **11**: ActionTrail
 	//
-	// 	- **12**: Alibaba Cloud CDN (CDN)
+	// - **12**: Alibaba Cloud CDN
 	//
-	// 	- **13**: Certificate Management Service (formerly SSL Certificates Service)
+	// - **13**: Certificate Management Service
 	//
-	// 	- **14**: Apsara Devops
+	// - **14**: Apsara DevOps
 	//
-	// 	- **16**: Anti-DDoS
+	// - **16**: Anti-DDoS
 	//
-	// 	- **17**: Web Application Firewall (WAF)
+	// - **17**: Web Application Firewall (WAF)
 	//
-	// 	- **18**: Object Storage Service (OSS)
+	// - **18**: Object Storage Service (OSS)
 	//
-	// 	- **19**: PolarDB
+	// - **19**: PolarDB
 	//
-	// 	- **20**: ApsaraDB RDS for PostgreSQL
+	// - **20**: ApsaraDB for PostgreSQL
 	//
-	// 	- **21**: Microservices Engine (MSE)
+	// - **21**: Microservices Engine
 	//
-	// 	- **22**: File Storage NAS (NAS)
+	// - **22**: File Storage NAS
 	//
-	// 	- **23**: Data Security Center (DSC)
+	// - **23**: Data Security Center (DSC)
 	//
-	// 	- **24**: Elastic IP Address (EIP)
+	// - **24**: Elastic IP Address (EIP)
 	//
-	// 	- **25**: IDaaS EIAM
+	// - **25**: Identity as a Service (IDaaS) EIAM
 	//
-	// 	- **26**: PolarDB-X
+	// - **26**: PolarDB-X
 	//
-	// 	- **27**: Elasticsearch
+	// - **27**: Elasticsearch
 	//
 	// example:
 	//

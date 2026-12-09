@@ -32,7 +32,7 @@ type DescribeCloudCenterInstancesResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The result status of the API call. Valid values:
 	//
-	// - **true**: The API call succeeded.
+	// - **true**: The API call is successful.
 	//
 	// - **false**: The API call failed.
 	//
@@ -105,7 +105,7 @@ func (s *DescribeCloudCenterInstancesResponseBody) Validate() error {
 }
 
 type DescribeCloudCenterInstancesResponseBodyInstances struct {
-	// Indicates whether security alerts exist on the asset. Valid values:
+	// Indicates whether the asset has security alerts. Valid values:
 	//
 	// - **YES**: Security alerts exist.
 	//
@@ -117,15 +117,15 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	AlarmStatus *string `json:"AlarmStatus,omitempty" xml:"AlarmStatus,omitempty"`
 	// The application ID.
 	//
-	// > This field is returned only when **Vendor*	- is set to 9.
+	// > This data is available only when **Vendor*	- is set to 9.
 	//
 	// example:
 	//
-	// test
+	// 123456
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
 	// The application name.
 	//
-	// > This field is returned only when **Vendor*	- is set to 9.
+	// > This data is available only when **Vendor*	- is set to 9.
 	//
 	// example:
 	//
@@ -133,21 +133,21 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
 	// The type of the asset. Valid values:
 	//
-	// - **0**: Cloud server.
+	// - **0**: Cloud server
 	//
-	// - **1**: Load balancing.
+	// - **1**: Load balancing
 	//
-	// - **2**: NAT gateway.
+	// - **2**: NAT gateway
 	//
-	// - **3**: RDS database.
+	// - **3**: RDS database
 	//
-	// - **4**: MongoDB database.
+	// - **4**: MongoDB database
 	//
-	// - **5**: Redis database.
+	// - **5**: Redis database
 	//
-	// - **6**: Container image.
+	// - **6**: Container image
 	//
-	// - **7**: Container.
+	// - **7**: Container
 	//
 	// example:
 	//
@@ -165,7 +165,7 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	//
 	// 1627974044000
 	AuthModifyTime *int64 `json:"AuthModifyTime,omitempty" xml:"AuthModifyTime,omitempty"`
-	// The authorization version of the asset. Valid values:
+	// The authorization edition of the asset. Valid values:
 	//
 	// <props="china">
 	//
@@ -173,7 +173,7 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	//
 	// - **6**: Anti-virus Edition
 	//
-	// - **5**: Advanced
+	// - **5**: Advanced Edition
 	//
 	// - **3**: Enterprise Edition
 	//
@@ -196,13 +196,13 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	//
 	// 1
 	AuthVersion *int32 `json:"AuthVersion,omitempty" xml:"AuthVersion,omitempty"`
-	// The specific name of the authorization version of the asset. Valid values:
+	// The specific name of the authorization edition of the asset. Valid values:
 	//
 	// - Free Edition
 	//
 	// - Anti-virus Edition
 	//
-	// - Advanced
+	// - Advanced Edition
 	//
 	// - Enterprise Edition
 	//
@@ -214,15 +214,15 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	AuthVersionName *string `json:"AuthVersionName,omitempty" xml:"AuthVersionName,omitempty"`
 	// Indicates whether the asset is bound to an authorization. Valid values:
 	//
-	// - **true**: Bound.
+	// - **true**: The asset is bound to an authorization.
 	//
-	// - **false**: Unbound.
+	// - **false**: The asset is not bound to an authorization.
 	//
 	// example:
 	//
 	// true
 	Bind *bool `json:"Bind,omitempty" xml:"Bind,omitempty"`
-	// Indicates whether the tamper-proofing authorization is bound. Valid values:
+	// Indicates whether the asset is bound to a web tamper-proofing authorization. Valid values:
 	//
 	// - **block**: Yes.
 	//
@@ -234,11 +234,11 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	BindFileProtectType *string `json:"BindFileProtectType,omitempty" xml:"BindFileProtectType,omitempty"`
 	// The online status of the client on the instance. Valid values:
 	//
-	// - **online**: Online, which indicates that the Security Center agent on the asset is enabled.
+	// - **online**: Online, which indicates that the agent on the asset is enabled.
 	//
-	// - **offline**: Offline, which indicates that the Security Center agent on the asset is disabled.
+	// - **offline**: Offline, which indicates that the agent on the asset is disabled.
 	//
-	// - **pause**: Paused, which indicates that the Security Center agent on the asset is paused.
+	// - **pause**: Paused, which indicates that the agent on the asset is paused.
 	//
 	// example:
 	//
@@ -246,15 +246,15 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	ClientStatus *string `json:"ClientStatus,omitempty" xml:"ClientStatus,omitempty"`
 	// The sub-status of the client on the instance. Valid values:
 	//
-	// - **online**: Online, which indicates that the Security Center agent on the asset is enabled.
+	// - **online**: Online, which indicates that the agent on the asset is enabled.
 	//
-	// - **offline**: Offline, which indicates that the Security Center agent on the asset is disabled.
+	// - **offline**: Offline, which indicates that the agent on the asset is disabled.
 	//
-	// - **pause**: Paused, which indicates that the Security Center agent on the asset is paused.
+	// - **pause**: Paused, which indicates that the agent on the asset is paused.
 	//
-	// - **uninstalled**: Uninstalled, which indicates that the Security Center agent on the asset is not installed.
+	// - **uninstalled**: Uninstalled, which indicates that the agent on the asset is not installed.
 	//
-	// - **stopped**: Stopped, which indicates that the server is shut down and the Security Center agent is stopped.
+	// - **stopped**: Stopped, which indicates that the server where the asset resides is shut down.
 	//
 	// example:
 	//
@@ -290,11 +290,15 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	//
 	// 1607365213000
 	CreatedTime *int64 `json:"CreatedTime,omitempty" xml:"CreatedTime,omitempty"`
-	// The identifier of the EDR authorization version currently used by the asset.
+	// The identifier of the EDR authorization edition currently used by the asset.
+	//
+	// example:
+	//
+	// 1
 	EdrAuthVersion *string `json:"EdrAuthVersion,omitempty" xml:"EdrAuthVersion,omitempty"`
 	// The exposure status of the asset. Valid values:
 	//
-	// - **0**: Unexposed.
+	// - **0**: Not exposed.
 	//
 	// - **1**: Exposed.
 	//
@@ -345,6 +349,10 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	// ASK
 	FlagName *string `json:"FlagName,omitempty" xml:"FlagName,omitempty"`
 	// The type of free quota used by the asset.
+	//
+	// example:
+	//
+	// freeEnterprise
 	FreeType *string `json:"FreeType,omitempty" xml:"FreeType,omitempty"`
 	// The ID of the group to which the instance belongs.
 	//
@@ -468,11 +476,11 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	//
 	// Linux
 	Os *string `json:"Os,omitempty" xml:"Os,omitempty"`
-	// The kernel version of the instance.
+	// The operating system name of the instance.
 	//
 	// example:
 	//
-	// -
+	// CentOS 7.2 64-bit
 	OsName *string `json:"OsName,omitempty" xml:"OsName,omitempty"`
 	// The number of pods.
 	//
@@ -480,7 +488,7 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	//
 	// 1
 	PodCount *int32 `json:"PodCount,omitempty" xml:"PodCount,omitempty"`
-	// The billing method of the protection version attached to the asset. Valid values:
+	// The billing method of the protection edition bound to the current asset. Valid values:
 	//
 	// - **0**: Subscription.
 	//
@@ -514,7 +522,7 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	//
 	// - **appNum**: The number of scanner vulnerabilities.
 	//
-	// - **asapVulCount**: The total number of high-severity vulnerabilities.
+	// - **asapVulCount**: The total number of high-priority vulnerabilities.
 	//
 	// - **baselineHigh**: The number of high-risk baseline risks.
 	//
@@ -526,23 +534,23 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	//
 	// - **cmsNum**: The number of Web-CMS vulnerabilities.
 	//
-	// - **containerAsap**: The number of high-severity container vulnerabilities.
+	// - **containerAsap**: The number of high-priority container vulnerabilities.
 	//
-	// - **containerLater**: The number of medium-severity container vulnerabilities.
+	// - **containerLater**: The number of medium-priority container vulnerabilities.
 	//
-	// - **containerNntf**: The number of low-severity container vulnerabilities.
+	// - **containerNntf**: The number of low-priority container vulnerabilities.
 	//
-	// - **containerRemind**: The number of reminder alerting for containers.
+	// - **containerRemind**: The number of reminder alertings for containers.
 	//
-	// - **containerSerious**: The number of urgent alerting for containers.
+	// - **containerSerious**: The number of urgent alertings for containers.
 	//
-	// - **containerSuspicious**: The number of suspicious alerting for containers.
+	// - **containerSuspicious**: The number of suspicious alertings for containers.
 	//
 	// - **cveNum**: The number of Linux software vulnerabilities.
 	//
 	// - **emgNum**: The number of emergency vulnerabilities.
 	//
-	// - **health**: The number of unhandled baseline alerting.
+	// - **health**: The number of unhandled baseline alertings.
 	//
 	// - **imageBaselineHigh**: The number of high-risk image baseline risks.
 	//
@@ -558,27 +566,27 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	//
 	// - **imageMaliciousFileSuspicious**: The number of suspicious malicious files in images.
 	//
-	// - **imageVulAsap**: The number of high-severity image vulnerabilities.
+	// - **imageVulAsap**: The number of high-priority image vulnerabilities.
 	//
-	// - **imageVulLater**: The number of medium-severity image vulnerabilities.
+	// - **imageVulLater**: The number of medium-priority image vulnerabilities.
 	//
-	// - **imageVulNntf**: The number of low-severity image vulnerabilities.
+	// - **imageVulNntf**: The number of low-priority image vulnerabilities.
 	//
-	// - **laterVulCount**: The number of medium-severity vulnerabilities.
+	// - **laterVulCount**: The number of medium-priority vulnerabilities.
 	//
-	// - **newSuspicious**: The number of alerting.
+	// - **newSuspicious**: The number of alertings.
 	//
-	// - **nntfVulCount**: The number of low-severity vulnerabilities.
+	// - **nntfVulCount**: The number of low-priority vulnerabilities.
 	//
-	// - **remindNum**: The number of reminder alerting.
+	// - **remindNum**: The number of reminder alertings.
 	//
 	// - **scaNum**: The number of software constituency parsing vulnerabilities.
 	//
-	// - **seriousNum**: The number of urgent alerting.
+	// - **seriousNum**: The number of urgent alertings.
 	//
-	// - **suspNum**: The number of suspicious alerting.
+	// - **suspNum**: The number of suspicious alertings.
 	//
-	// - **suspicious**: The total number of alerting.
+	// - **suspicious**: The total number of alertings.
 	//
 	// - **sysNum**: The number of Windows system vulnerabilities.
 	//
@@ -676,7 +684,7 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	//
 	// }
 	RiskCount *string `json:"RiskCount,omitempty" xml:"RiskCount,omitempty"`
-	// Indicates whether security risks exist on the asset. Valid values:
+	// Indicates whether the asset has security risks. Valid values:
 	//
 	// - **YES**: Yes.
 	//
@@ -692,7 +700,7 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	//
 	// 5
 	SafeEventCount *int32 `json:"SafeEventCount,omitempty" xml:"SafeEventCount,omitempty"`
-	// The service ID. This field has a value only when the instance is a serverless instance and belongs to the Machine Learning Platform for AI (PAI).
+	// The service ID. This parameter has a value only when the instance is a serverless instance and belongs to the PAI platform.
 	//
 	// example:
 	//
@@ -700,9 +708,9 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	ServiceId *string `json:"ServiceId,omitempty" xml:"ServiceId,omitempty"`
 	// The running status of the instance. Valid values:
 	//
-	// - **Running**: Running.
+	// - **Running**: The instance is running.
 	//
-	// - **notRunning**: Stopped.
+	// - **notRunning**: The instance is stopped.
 	//
 	// example:
 	//
@@ -720,7 +728,7 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	//
 	// 121313,41412
 	TagId *string `json:"TagId,omitempty" xml:"TagId,omitempty"`
-	// The custom tags of the Lingjun node. This field is returned only when the instance is a Lingjun instance.
+	// The custom tags of the Lingjun node. This value is returned only when the instance is a Lingjun instance.
 	//
 	// example:
 	//
@@ -734,19 +742,19 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
 	// The vendor of the asset. Valid values:
 	//
-	// - **0**: Alibaba Cloud.
+	// - **0**: Alibaba Cloud asset
 	//
-	// - **1**: Non-Alibaba Cloud.
+	// - **1**: Non-Alibaba Cloud asset
 	//
-	// - **2**: IDC.
+	// - **2**: IDC asset
 	//
-	// - **3**, **4**, **5**, **7**, **14**, **16**: Other cloud providers.
+	// - **3**, **4**, **5**, **7**, **14**, **16**: Other cloud assets
 	//
-	// - **8**: Simple Application Server.
+	// - **8**: Lightweight asset
 	//
-	// - **9**: Serverless App Engine (SAE).
+	// - **9**: SAE
 	//
-	// - **10**: Machine Learning Platform for AI (PAI).
+	// - **10**: PAI
 	//
 	// example:
 	//
@@ -756,29 +764,29 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	//
 	// Valid values:
 	//
-	// - **ALIYUN**: Alibaba Cloud.
+	// - **ALIYUN**: Alibaba Cloud
 	//
-	// - **OUT**: Third-party.
+	// - **OUT**: Non-Alibaba Cloud
 	//
-	// - **IDC**: IDC.
+	// - **IDC**: IDC
 	//
-	// - **TENCENT**: Tencent Cloud.
+	// - **TENCENT**: Other cloud providers
 	//
-	// - **HUAWEICLOUD**: Huawei Cloud.
+	// - **HUAWEICLOUD**: Other cloud providers
 	//
-	// - **Microsoft**: Microsoft Azure.
+	// - **Microsoft**: Other cloud providers
 	//
-	// - **AWS**: AWS.
+	// - **AWS**: Other cloud providers
 	//
-	// - **TRIPARTITE**: Simple Application Server.
+	// - **TRIPARTITE**: Simple Application Server
 	//
-	// - **SAE**: SAE.
+	// - **SAE**: SAE
 	//
-	// - **PAI**: PAI.
+	// - **PAI**: PAI
 	//
-	// - **VOLCENGINE**: Volcengine.
+	// - **VOLCENGINE**: Other cloud providers
 	//
-	// - **google**: Google Cloud.
+	// - **google**: Other cloud providers
 	//
 	// example:
 	//
@@ -808,7 +816,7 @@ type DescribeCloudCenterInstancesResponseBodyInstances struct {
 	//
 	// 2
 	VulCount *int32 `json:"VulCount,omitempty" xml:"VulCount,omitempty"`
-	// Indicates whether vulnerabilities exist on the instance. Valid values:
+	// Indicates whether the instance has vulnerabilities. Valid values:
 	//
 	// - **YES**: Vulnerabilities exist.
 	//
@@ -1391,31 +1399,31 @@ func (s *DescribeCloudCenterInstancesResponseBodyInstances) Validate() error {
 }
 
 type DescribeCloudCenterInstancesResponseBodyPageInfo struct {
-	// The number of assets returned on the current page.
+	// The number of assets displayed on the current page.
 	//
 	// example:
 	//
 	// 10
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page in a paging query.
+	// The current page number for a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The NextToken value returned when the NextToken pagination method is used.
+	// The NextToken value returned for pagination.
 	//
 	// example:
 	//
 	// B604532DEF982B875E8360A6EFA3B***
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The number of assets returned per page in a paging query. Default value: **20**, which indicates that 20 assets are displayed on each page.
+	// The number of assets displayed on each page for a paging query. Default value: **20**, which indicates that 20 assets are displayed on each page.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of queried assets.
+	// The total number of assets returned.
 	//
 	// example:
 	//

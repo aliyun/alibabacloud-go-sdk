@@ -20,27 +20,27 @@ type iDescribeSoarStrategyTaskResultRequest interface {
 }
 
 type DescribeSoarStrategyTaskResultRequest struct {
-	// The condition parameter for task scheduling.
+	// The condition parameters for task scheduling.
 	//
 	// example:
 	//
 	// {"status":1}
 	Condition *string `json:"Condition,omitempty" xml:"Condition,omitempty"`
-	// The page number of the current page for a paged query.
+	// The current page number in a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries per page for a paged query.
+	// The maximum number of entries to return per page in a paging query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the policy task.
+	// The ID of the strategy task.
 	//
-	// >Call the [DescribeSoarStrategyTasks](~~DescribeSoarStrategyTasks~~) operation to obtain this parameter.
+	// >You can call the [DescribeSoarStrategyTasks](~~DescribeSoarStrategyTasks~~) operation to obtain this parameter.
 	//
 	// example:
 	//

@@ -17,6 +17,8 @@ type iAddAssetSelectionCriteriaRequest interface {
 	GetCriteriaOperation() *string
 	SetDryRun(v bool) *AddAssetSelectionCriteriaRequest
 	GetDryRun() *bool
+	SetResourceDirectoryAccountId(v int64) *AddAssetSelectionCriteriaRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSelectionKey(v string) *AddAssetSelectionCriteriaRequest
 	GetSelectionKey() *string
 	SetTargetOperationList(v []*AddAssetSelectionCriteriaRequestTargetOperationList) *AddAssetSelectionCriteriaRequest
@@ -24,15 +26,19 @@ type iAddAssetSelectionCriteriaRequest interface {
 }
 
 type AddAssetSelectionCriteriaRequest struct {
-	// The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
-	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies the conditions for searching for assets. The value of this parameter is in JSON format. Note that the parameter value is case-sensitive.
-	//
-	// > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
+	// The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
-	// {"LogicalExp":"AND","Criteria":"[{\\"name\\":\\"osType\\",\\"value\\":\\"linux\\",\\"logicalExp\\":\\"AND\\"},{\\"name\\":\\"alarmStatus\\",\\"value\\":\\"YES\\",\\"logicalExp\\":\\"AND\\"}]"}
+	// 02fb3da4-130e-11e9-8e44-0016e04115b
+	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// Specifies the conditions for searching assets. This parameter is in JSON format and is case-sensitive.
+	//
+	// > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
+	//
+	// example:
+	//
+	// {"LogicalExp":"AND","Criteria":"[{\"name\":\"osType\",\"value\":\"linux\",\"logicalExp\":\"AND\"},{\"name\":\"alarmStatus\",\"value\":\"YES\",\"logicalExp\":\"AND\"}]"}
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
 	// The operation type for the criteria. Valid values:
 	//
@@ -44,15 +50,17 @@ type AddAssetSelectionCriteriaRequest struct {
 	//
 	// add
 	CriteriaOperation *string `json:"CriteriaOperation,omitempty" xml:"CriteriaOperation,omitempty"`
-	// Specifies whether to perform a dry run. Valid values:
-	//
-	// - true: performs a dry run. The system checks the request but does not perform the actual operation.
-	//
-	// - false: performs the actual operation.
-	//
-	// Default value: false.
+	// Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is executed. Default value: false.
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The unique identifier for this asset selection.
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The unique identifier for the current asset selection.
 	//
 	// This parameter is required.
 	//
@@ -60,7 +68,7 @@ type AddAssetSelectionCriteriaRequest struct {
 	//
 	// 5196d280-5bfa-496a-ba70-8a3935e3****
 	SelectionKey *string `json:"SelectionKey,omitempty" xml:"SelectionKey,omitempty"`
-	// The asset list.
+	// The list of assets.
 	TargetOperationList []*AddAssetSelectionCriteriaRequestTargetOperationList `json:"TargetOperationList,omitempty" xml:"TargetOperationList,omitempty" type:"Repeated"`
 }
 
@@ -86,6 +94,10 @@ func (s *AddAssetSelectionCriteriaRequest) GetCriteriaOperation() *string {
 
 func (s *AddAssetSelectionCriteriaRequest) GetDryRun() *bool {
 	return s.DryRun
+}
+
+func (s *AddAssetSelectionCriteriaRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *AddAssetSelectionCriteriaRequest) GetSelectionKey() *string {
@@ -116,6 +128,11 @@ func (s *AddAssetSelectionCriteriaRequest) SetDryRun(v bool) *AddAssetSelectionC
 	return s
 }
 
+func (s *AddAssetSelectionCriteriaRequest) SetResourceDirectoryAccountId(v int64) *AddAssetSelectionCriteriaRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
+}
+
 func (s *AddAssetSelectionCriteriaRequest) SetSelectionKey(v string) *AddAssetSelectionCriteriaRequest {
 	s.SelectionKey = &v
 	return s
@@ -142,9 +159,9 @@ func (s *AddAssetSelectionCriteriaRequest) Validate() error {
 type AddAssetSelectionCriteriaRequestTargetOperationList struct {
 	// The operation type. Valid values:
 	//
-	// - **add**: Add.
+	// - **add**: Adds.
 	//
-	// - **del**: Delete.
+	// - **del**: Deletes.
 	//
 	// example:
 	//

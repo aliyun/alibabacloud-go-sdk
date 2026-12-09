@@ -46,7 +46,7 @@ type DescribeCheckWarningMachinesRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The instance ID of the asset that you don\\"t want to query.
+	// The instance ID of the asset that you don\"t want to query.
 	//
 	// example:
 	//

@@ -108,7 +108,7 @@ type ListAgentlessRelateMaliciousResponseBodyList struct {
 	//
 	// example:
 	//
-	// {\\"highlight\\":{\\"ruleVersion\\":\\"20230223\\",\\"ruleId\\":600139,\\"events\\":[[207,284]]}}
+	// {\"highlight\":{\"ruleVersion\":\"20230223\",\"ruleId\":600139,\"events\":[[207,284]]}}
 	HighLight *string `json:"HighLight,omitempty" xml:"HighLight,omitempty"`
 	// The event ID.
 	//

@@ -36,7 +36,7 @@ type iListAgentlessMaliciousFilesRequest interface {
 }
 
 type ListAgentlessMaliciousFilesRequest struct {
-	// The page number of the current page in a paged query.
+	// The page number of the current page in a paged query. This parameter is used for paging.
 	//
 	// This parameter is required.
 	//
@@ -44,11 +44,11 @@ type ListAgentlessMaliciousFilesRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies whether the alert has been handled. Valid values:
+	// Specifies whether the alert is handled. Valid values:
 	//
-	// - Y: handled
+	// - Y: Handled.
 	//
-	// - N: not handled
+	// - N: Unhandled.
 	//
 	// example:
 	//
@@ -62,29 +62,29 @@ type ListAgentlessMaliciousFilesRequest struct {
 	EventId *int64 `json:"EventId,omitempty" xml:"EventId,omitempty"`
 	// The name of the malicious file to query.
 	//
-	// > Fuzzy match is supported.
+	// > Fuzzy search is supported.
 	//
 	// example:
 	//
 	// WebShell
 	FuzzyMaliciousName *string `json:"FuzzyMaliciousName,omitempty" xml:"FuzzyMaliciousName,omitempty"`
-	// The language type for the request and response messages. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The severity levels. Separate multiple values with commas (,). Valid values:
+	// The urgency levels. Separate multiple values with commas (,). Valid values:
 	//
-	// - serious: urgent
+	// - serious: Urgent.
 	//
-	// - suspicious: suspicious
+	// - suspicious: Suspicious.
 	//
-	// - remind: reminder
+	// - remind: Reminder.
 	//
 	// example:
 	//
@@ -100,25 +100,25 @@ type ListAgentlessMaliciousFilesRequest struct {
 	//
 	// If Lang is set to zh, valid values:
 	//
-	// - WebShell: WebShell
+	// - WebShell: WebShell.
 	//
-	// - 恶意软件: malware
+	// - 恶意软件: Malicious software.
 	//
-	// - 恶意脚本: malicious script
+	// - 恶意脚本: Malicious script.
 	//
 	// If Lang is set to en, valid values:
 	//
-	// - WebShell: WebShell
+	// - WebShell: WebShell.
 	//
-	// - Malicious Software: malware
+	// - Malicious Software: Malicious software.
 	//
-	// - Malicious Script: malicious script
+	// - Malicious Script: Malicious script.
 	//
 	// example:
 	//
 	// WebShell
 	MaliciousType *string `json:"MaliciousType,omitempty" xml:"MaliciousType,omitempty"`
-	// The maximum number of entries to return per page in a paged query.
+	// The maximum number of entries to return on each page in a paged query. This parameter is used for paging.
 	//
 	// This parameter is required.
 	//
@@ -126,15 +126,15 @@ type ListAgentlessMaliciousFilesRequest struct {
 	//
 	// 20
 	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The asset information to query. You can set this parameter to the asset name, public IP address, or private IP address. Fuzzy match is supported.
+	// The asset information for the vulnerability query. You can specify the asset name, public IP address, or private IP address. Fuzzy search is supported.
 	//
 	// example:
 	//
 	// 192.168.XX.XX
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The file sources.
+	// The source of the file.
 	ScanRange []*string `json:"ScanRange,omitempty" xml:"ScanRange,omitempty" type:"Repeated"`
-	// The unique identifier of the asset.
+	// The UUID of the asset.
 	//
 	// example:
 	//

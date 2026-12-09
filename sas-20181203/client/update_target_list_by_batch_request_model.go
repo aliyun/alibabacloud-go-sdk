@@ -72,7 +72,7 @@ func (s *UpdateTargetListByBatchRequest) Validate() error {
 type UpdateTargetListByBatchRequestOperationList struct {
 	// The ID of the server group.
 	//
-	// > Call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the server group ID.
+	// > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the server group ID.
 	//
 	// example:
 	//
@@ -80,9 +80,9 @@ type UpdateTargetListByBatchRequestOperationList struct {
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
 	// The operation type. Valid values:
 	//
-	// - **add**: increase.
+	// - **add**: Add.
 	//
-	// - **del**: delete.
+	// - **del**: Delete.
 	//
 	// example:
 	//
@@ -90,13 +90,13 @@ type UpdateTargetListByBatchRequestOperationList struct {
 	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
 	// The UUID of the server.
 	//
-	// > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// de393767-6fe1-4a8d-837d-927a2b******
 	Uuid *string `json:"Uuid,omitempty" xml:"Uuid,omitempty"`
-	// The ID of the VPC-connected instance.
+	// The VPC-connected instance ID.
 	//
 	// example:
 	//

@@ -18,21 +18,21 @@ type iListClusterPluginInfoRequest interface {
 }
 
 type ListClusterPluginInfoRequest struct {
-	// The IDs of the clusters.
+	// The cluster IDs.
 	//
 	// This parameter is required.
 	ClusterIds []*string `json:"ClusterIds,omitempty" xml:"ClusterIds,omitempty" type:"Repeated"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// 	- **en**: English
+	// - **en**: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The name of the plug-in.
+	// The name of the plugin.
 	//
 	// example:
 	//

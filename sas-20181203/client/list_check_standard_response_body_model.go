@@ -66,17 +66,17 @@ func (s *ListCheckStandardResponseBody) Validate() error {
 }
 
 type ListCheckStandardResponseBodyStandards struct {
-	// The vendor bound to the standard. Valid values:
+	// The cloud provider bound to the standard. Valid values:
 	//
-	// - **0**: Alibaba Cloud.
+	// - **0**: Alibaba Cloud
 	//
-	// - **3**: Tencent Cloud.
+	// - **3**: Tencent Cloud
 	//
-	// - **4**: Huawei Cloud.
+	// - **4**: Huawei Cloud
 	//
-	// - **5**: Azure.
+	// - **5**: Azure
 	//
-	// - **7**: Amazon Web Services (AWS).
+	// - **7**: Amazon Web Services (AWS)
 	//
 	// example:
 	//

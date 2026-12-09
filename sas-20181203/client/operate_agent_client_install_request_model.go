@@ -22,53 +22,53 @@ type iOperateAgentClientInstallRequest interface {
 }
 
 type OperateAgentClientInstallRequest struct {
-	// The IDs of the servers on which you want to install the Security Center agent. Separate multiple IDs with commas (,).
+	// The list of IDs of the server instances on which you want to install the Security Center agent. Separate multiple instance IDs with commas (,).
 	//
-	// > : You must specify at least one of **InstanceIds*	- and **Uuids**. If you specify **InstanceIds**, you must also specify **Region*	- and **Os**.
+	// > You must specify either **InstanceIds*	- or **Uuids*	- to successfully call this operation. If you specify **InstanceIds**, you must also specify **Region*	- and **Os**.
 	//
 	// example:
 	//
 	// i-uf6j8vq9l4r5ntht****
 	InstanceIds *string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty"`
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The operating system of the servers. Valid values:
+	// The operating system of the instance. Valid values:
 	//
-	// 	- **linux**
+	// - **linux**: Linux
 	//
-	// 	- **windows**
+	// - **windows**: Windows
 	//
 	// example:
 	//
 	// linux
 	Os *string `json:"Os,omitempty" xml:"Os,omitempty"`
-	// The region where the servers reside. Valid values include the following regions:
+	// The region where the server resides. This includes but is not limited to the following regions:
 	//
-	// 	- cn-hangzhou: China (Hangzhou)
+	// - cn-hangzhou: Hangzhou
 	//
-	// 	- cn-beijing: China (Beijing)
+	// - cn-beijing: Beijing
 	//
-	// 	- cn-shanghai: China (Shanghai)
+	// - cn-shanghai: Shanghai
 	//
-	// 	- cn-zhangjiakou: China (Zhangjiakou)
+	// - cn-zhangjiakou: Zhangjiakou
 	//
-	// 	- cn-shenzhen: China (Shenzhen)
+	// - cn-shenzhen: Shenzhen
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The UUIDs of the servers on which you want to install the Security Center agent. Separate multiple UUIDs with commas (,).
+	// The list of UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).
 	//
-	// > You must specify at least one of the **InstanceIds*	- and **Uuids*	- parameters before you can call this operation.
+	// > You must specify either **InstanceIds*	- or **Uuids*	- to successfully call this operation.
 	//
 	// example:
 	//

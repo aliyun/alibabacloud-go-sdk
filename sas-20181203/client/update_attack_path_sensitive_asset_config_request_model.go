@@ -16,11 +16,11 @@ type iUpdateAttackPathSensitiveAssetConfigRequest interface {
 }
 
 type UpdateAttackPathSensitiveAssetConfigRequest struct {
-	// The list of cloud service assets for attack path analysis.
+	// The list of cloud service assets in the attack path.
 	//
 	// This parameter is required.
 	AttackPathAssetList []*UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList `json:"AttackPathAssetList,omitempty" xml:"AttackPathAssetList,omitempty" type:"Repeated"`
-	// The ID of the attack path sensitive asset configuration.
+	// The ID of the sensitive asset configuration for the attack path.
 	//
 	// This parameter is required.
 	//
@@ -90,9 +90,9 @@ type UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList struct {
 	//
 	// 18
 	AssetType *int32 `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
-	// The instance ID of the cloud service asset.
+	// Instance ID of the cloud service asset instance.
 	//
-	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the instance ID of the cloud service asset.
+	// > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
 	//
 	// This parameter is required.
 	//

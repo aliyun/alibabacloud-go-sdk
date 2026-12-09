@@ -44,7 +44,7 @@ type iListFileProtectClientEventRequest interface {
 type ListFileProtectClientEventRequest struct {
 	// The list of alert notification levels.
 	AlertLevels []*int32 `json:"AlertLevels,omitempty" xml:"AlertLevels,omitempty" type:"Repeated"`
-	// The number of the page to return in a paged query.
+	// The page number of the current page in a paging query.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type ListFileProtectClientEventRequest struct {
 	//
 	// 1650470399999
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The file path.
+	// The path of the file.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type ListFileProtectClientEventRequest struct {
 	//
 	// 120.27.XX.XX
 	InternetIp *string `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
-	// The private IP address.
+	// The internal IP address.
 	//
 	// example:
 	//
@@ -96,37 +96,37 @@ type ListFileProtectClientEventRequest struct {
 	//
 	// - **RENAME**: File rename.
 	//
-	// - **CHOWN**: Setting the file owner and file group.
+	// - **CHOWN**: Change of file owner and group.
 	//
 	// example:
 	//
 	// READ
 	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
-	// The maximum number of entries to return on each page in a paged query.
+	// The maximum number of entries to return per page in a paging query.
 	//
 	// example:
 	//
 	// 100
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The process path.
+	// The path of the process.
 	//
 	// example:
 	//
 	// c:/windows/system32/i****
 	ProcPath *string `json:"ProcPath,omitempty" xml:"ProcPath,omitempty"`
-	// The name of the configuration rule.
+	// The name of the configured rule.
 	//
 	// example:
 	//
 	// text-001
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The start time. This value is a UNIX timestamp in milliseconds.
+	// The start time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1650470399999
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The event status. Valid values:
+	// The status of the event. Valid values:
 	//
 	// - **0**: Unhandled.
 	//
@@ -140,7 +140,7 @@ type ListFileProtectClientEventRequest struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The UUID of the server to query.
 	//
-	// >You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
 	//
 	// example:
 	//

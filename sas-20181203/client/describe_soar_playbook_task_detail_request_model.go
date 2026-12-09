@@ -18,9 +18,9 @@ type iDescribeSoarPlaybookTaskDetailRequest interface {
 }
 
 type DescribeSoarPlaybookTaskDetailRequest struct {
-	// The ID of the playbook.
+	// The playbook ID.
 	//
-	// >You can call the [DescribePlaybooks](https://help.aliyun.com/document_detail/3000306.html) operation to obtain this parameter.
+	// >You can call the [DescribePlaybooks](https://help.aliyun.com/document_detail/3000306.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -28,9 +28,9 @@ type DescribeSoarPlaybookTaskDetailRequest struct {
 	//
 	// 123
 	PlaybookId *int64 `json:"PlaybookId,omitempty" xml:"PlaybookId,omitempty"`
-	// The ID of the vulnerability passed when creating the policy task.
+	// The ID of the vulnerability that is passed when the policy task is created.
 	//
-	// >You can call the [DescribeVulList](~~DescribeVulList~~) operation to obtain this parameter.
+	// >You can call the [DescribeVulList](~~DescribeVulList~~) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type DescribeSoarPlaybookTaskDetailRequest struct {
 	RecordId *int64 `json:"RecordId,omitempty" xml:"RecordId,omitempty"`
 	// The UUID of the playbook task execution.
 	//
-	// >You can call the [DescribeSoarRecords](https://help.aliyun.com/document_detail/2627455.html) operation to obtain this parameter.
+	// >You can call the [DescribeSoarRecords](https://help.aliyun.com/document_detail/2627455.html) operation to obtain the value of this parameter.
 	//
 	// This parameter is required.
 	//

@@ -20,9 +20,9 @@ type iModifyVulWhitelistTargetRequest interface {
 }
 
 type ModifyVulWhitelistTargetRequest struct {
-	// The ID of the whitelist.
+	// The ID of the vulnerability whitelist.
 	//
-	// >  You can call the [DescribeVulWhitelist](~~DescribeVulWhitelist~~) operation to query the IDs of whitelists.
+	// > You can call the [DescribeVulWhitelist](~~DescribeVulWhitelist~~) operation to obtain the ID of the vulnerability whitelist.
 	//
 	// This parameter is required.
 	//
@@ -30,31 +30,31 @@ type ModifyVulWhitelistTargetRequest struct {
 	//
 	// 2533681
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The reason why you add the server to the whitelist.
+	// The reason for adding the whitelist.
 	//
 	// example:
 	//
 	// 1221
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
-	// The source IP address of the request.
+	// The source IP address.
 	//
 	// example:
 	//
 	// 42.120.75.150
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The applicable scope of the whitelist. The value of this parameter is in the JSON format and contains the following fields:
+	// Specifies the scope where the whitelist takes effect. This field is in JSON format and contains the following fields:
 	//
-	// 	- **type**: the type of the applicable scope. Valid values:
+	// - **type**: the scope type. Valid values:
 	//
-	//     	- **GroupId**: the ID of a server group
+	//     - **GroupId**: group
 	//
-	//     	- **Uuid**: the UUID of a server
+	//     - **Uuid**: server asset
 	//
-	// 	- **uuids**: the UUIDs of servers
+	// - **uuids**: the collection of server asset UUIDs.
 	//
-	// 	- **groupIds**: the IDs of server groups
+	// - **groupIds**: the collection of group IDs.
 	//
-	// >  If you leave this parameter empty, all servers are added to the whitelist. If you set the **type*	- field to **GroupId**, you must also specify the **groupIds*	- field. If you set the **type*	- field to **Uuid**, you must also specify the **uuids*	- field.
+	// > If this value is empty, the whitelist applies to all servers. If **type*	- is set to **GroupId**, **groupIds*	- cannot be empty. If **type*	- is set to **Uuid**, **uuids*	- cannot be empty.
 	//
 	// example:
 	//

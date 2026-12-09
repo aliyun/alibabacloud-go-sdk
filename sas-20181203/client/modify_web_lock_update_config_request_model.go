@@ -180,7 +180,7 @@ type ModifyWebLockUpdateConfigRequest struct {
 	//
 	//  - Linux server: /usr/local/aegis/bak
 	//
-	//  - Windows server: C:\\Program Files (x86)\\Alibaba\\Aegis\\bak.
+	//  - Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak.
 	//
 	// This parameter is required.
 	//

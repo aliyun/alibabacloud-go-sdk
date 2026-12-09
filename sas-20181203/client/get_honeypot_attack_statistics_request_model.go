@@ -28,7 +28,7 @@ type iGetHoneypotAttackStatisticsRequest interface {
 }
 
 type GetHoneypotAttackStatisticsRequest struct {
-	// The page number of the returned page. Pages start from page **1**. Default value: **1**.
+	// The number of the page to return. Pages start from page **1**. Default value: **1**.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type GetHoneypotAttackStatisticsRequest struct {
 	//
 	// 1675058931215
 	EndTimeStamp *int64 `json:"EndTimeStamp,omitempty" xml:"EndTimeStamp,omitempty"`
-	// The language of the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response messages. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -50,7 +50,7 @@ type GetHoneypotAttackStatisticsRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave this parameter empty.
+	// The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave the paging parameter empty.
 	//
 	// example:
 	//
@@ -72,15 +72,15 @@ type GetHoneypotAttackStatisticsRequest struct {
 	//
 	// 1681624877761
 	StartTimeStamp *int64 `json:"StartTimeStamp,omitempty" xml:"StartTimeStamp,omitempty"`
-	// The type of statistics for the attack source. Valid values:
+	// The type of statistics information for the attack source. Valid values:
 	//
-	// - **TOP_ATTACKED_AGENT**: The top 5 probes that are attacked most frequently.
+	// - **TOP_ATTACKED_AGENT**: The top 5 most attacked probes.
 	//
-	// - **TOP_ATTACKED_IP**: The top 5 IP addresses that are attacked most frequently.
+	// - **TOP_ATTACKED_IP**: The top 5 most attacked IP addresses.
 	//
 	// - **ATTACK_EVENT_TYPE**: The intrusion event type.
 	//
-	// - **ATTACK_HONEYPOT_TYPE**: The type of the attacked honeypot.
+	// - **ATTACK_HONEYPOT_TYPE**: The type of the compromised honeypot.
 	//
 	// This parameter is required.
 	//

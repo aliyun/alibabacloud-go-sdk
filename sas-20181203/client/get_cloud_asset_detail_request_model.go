@@ -15,12 +15,14 @@ type iGetCloudAssetDetailRequest interface {
 	GetAssetType() *int32
 	SetCloudAssetInstances(v []*GetCloudAssetDetailRequestCloudAssetInstances) *GetCloudAssetDetailRequest
 	GetCloudAssetInstances() []*GetCloudAssetDetailRequestCloudAssetInstances
+	SetResourceDirectoryAccountId(v int64) *GetCloudAssetDetailRequest
+	GetResourceDirectoryAccountId() *int64
 	SetVendor(v int32) *GetCloudAssetDetailRequest
 	GetVendor() *int32
 }
 
 type GetCloudAssetDetailRequest struct {
-	// The subtype of the cloud service.
+	// The subtype of the cloud asset.
 	//
 	// example:
 	//
@@ -28,73 +30,81 @@ type GetCloudAssetDetailRequest struct {
 	AssetSubType *int32 `json:"AssetSubType,omitempty" xml:"AssetSubType,omitempty"`
 	// The type of the cloud asset. Valid values:
 	//
-	// 	- **0**: Elastic Compute Service (ECS).
+	// - **0**: Elastic Compute Service (ECS) server
 	//
-	// 	- **1**: Server Load Balancer (SLB).
+	// - **1**: load balancing
 	//
-	// 	- **3**: ApsaraDB RDS.
+	// - **3**: ApsaraDB RDS database
 	//
-	// 	- **4**: ApsaraDB for MongoDB.
+	// - **4**: ApsaraDB for MongoDB database
 	//
-	// 	- **5**: ApsaraDB for Redis.
+	// - **5**: Tair (Redis® OSS-Compatible) database
 	//
-	// 	- **6**: Container Registry.
+	// - **6**: Container Registry
 	//
-	// 	- **8**: Container Service for Kubernetes.
+	// - **8**: Container Service for Kubernetes (ACK)
 	//
-	// 	- **9**: Virtual Private Cloud (VPC).
+	// - **9**: Virtual Private Cloud (VPC)
 	//
-	// 	- **11**: ActionTrail.
+	// - **11**: ActionTrail
 	//
-	// 	- **12**: Alibaba Cloud CDN (CDN).
+	// - **12**: Content Delivery Network (CDN)
 	//
-	// 	- **13**: Certificate Management Service.
+	// - **13**: Certificate Management Service
 	//
-	// 	- **14**: Apsara Devops.
+	// - **14**: Yunxiao
 	//
-	// 	- **15**: Resource Access Management (RAM).
+	// - **15**: Resource Access Management (RAM)
 	//
-	// 	- **16**: Anti-DDoS.
+	// - **16**: Anti-DDoS
 	//
-	// 	- **17**: Web Application Firewall (WAF).
+	// - **17**: Web Application Firewall (WAF)
 	//
-	// 	- **18**: Object Storage Service (OSS).
+	// - **18**: Object Storage Service (OSS)
 	//
-	// 	- **19**: PolarDB.
+	// - **19**: PolarDB cloud-native relational database
 	//
-	// 	- **20**: ApsaraDB RDS for PostgreSQL.
+	// - **20**: ApsaraDB RDS for PostgreSQL database
 	//
-	// 	- **21**: Microservices Engine (MSE).
+	// - **21**: Microservices DPI engine
 	//
-	// 	- **22**: File Storage NAS (NAS).
+	// - **22**: Apsara File Storage NAS
 	//
-	// 	- **23**: Data Security Center (DSC).
+	// - **23**: Data Security Center (DSC)
 	//
-	// 	- **24**: Elastic IP Address (EIP).
+	// - **24**: Elastic IP Address (EIP)
 	//
-	// 	- **25**: Identity as a Service (IDaaS)-Employee Identity and Access Management (EIAM).
+	// - **25**: Identity as a Service (IDaaS) EIAM
 	//
-	// 	- **26**: PolarDB-X.
+	// - **26**: PolarDB-X
 	//
-	// 	- **27**: Elasticsearch.
+	// - **27**: Elasticsearch
 	//
 	// example:
 	//
 	// 14
 	AssetType *int32 `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
-	// The details of the assets.
+	// The list of detailed asset information.
 	CloudAssetInstances []*GetCloudAssetDetailRequestCloudAssetInstances `json:"CloudAssetInstances,omitempty" xml:"CloudAssetInstances,omitempty" type:"Repeated"`
-	// The service provider of the cloud asset. Valid values:
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
 	//
-	// 	- **0**: Alibaba Cloud.
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
 	//
-	// 	- **1**: service provider that is unrecognized.
+	// example:
 	//
-	// 	- **2**: data center.
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The vendor of the cloud asset. Valid values:
 	//
-	// 	- **3**, **4**, **5**, and **7**: third-party service provider.
+	// - **0**: Alibaba Cloud assets
 	//
-	// 	- **8**: simple application server.
+	// - **1**: Non-cloud assets
+	//
+	// - **2**: IDC assets
+	//
+	// - **3**, **4**, **5**, and **7**: Other cloud assets
+	//
+	// - **8**: Simple Application Server
 	//
 	// example:
 	//
@@ -122,6 +132,10 @@ func (s *GetCloudAssetDetailRequest) GetCloudAssetInstances() []*GetCloudAssetDe
 	return s.CloudAssetInstances
 }
 
+func (s *GetCloudAssetDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetCloudAssetDetailRequest) GetVendor() *int32 {
 	return s.Vendor
 }
@@ -138,6 +152,11 @@ func (s *GetCloudAssetDetailRequest) SetAssetType(v int32) *GetCloudAssetDetailR
 
 func (s *GetCloudAssetDetailRequest) SetCloudAssetInstances(v []*GetCloudAssetDetailRequestCloudAssetInstances) *GetCloudAssetDetailRequest {
 	s.CloudAssetInstances = v
+	return s
+}
+
+func (s *GetCloudAssetDetailRequest) SetResourceDirectoryAccountId(v int64) *GetCloudAssetDetailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -166,9 +185,9 @@ type GetCloudAssetDetailRequestCloudAssetInstances struct {
 	//
 	// sg-wz9hf86vbzbrrde7****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The region in which the cloud asset resides.
+	// The region where the cloud asset is located.
 	//
-	// > For more information about the mapping between region IDs and region names, see [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
+	// > For the mappings between region IDs and region names, see [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
 	//
 	// example:
 	//

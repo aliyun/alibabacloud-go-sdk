@@ -15,10 +15,14 @@ type iListCheckRuleRequest interface {
 	GetCheckName() *string
 	SetCurrentPage(v int32) *ListCheckRuleRequest
 	GetCurrentPage() *int32
+	SetEffectStatus(v string) *ListCheckRuleRequest
+	GetEffectStatus() *string
 	SetLang(v string) *ListCheckRuleRequest
 	GetLang() *string
 	SetPageSize(v int32) *ListCheckRuleRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *ListCheckRuleRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRuleType(v string) *ListCheckRuleRequest
 	GetRuleType() *string
 	SetScopeType(v string) *ListCheckRuleRequest
@@ -30,7 +34,7 @@ type iListCheckRuleRequest interface {
 type ListCheckRuleRequest struct {
 	// The ID of the check item.
 	//
-	// > You can call the [ListCheckResult](~~ListCheckResult~~) API to get the check item ID.
+	// > You can call the [ListCheckResult](~~ListCheckResult~~) operation to obtain the check item ID.
 	//
 	// example:
 	//
@@ -42,47 +46,61 @@ type ListCheckRuleRequest struct {
 	//
 	// checkName
 	CheckName *string `json:"CheckName,omitempty" xml:"CheckName,omitempty"`
-	// The page number displayed in a paginated query.
+	// The page number of the current page returned for a paging query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Set the language type for the request and response messages. The default is **zh**. Values:
+	// The effective status of the whitelist.
 	//
-	// - zh: Chinese
+	// example:
 	//
-	// - en: English
+	// EFFECTIVE
+	EffectStatus *string `json:"EffectStatus,omitempty" xml:"EffectStatus,omitempty"`
+	// The language of the request and response. Default value: **zh**. Valid values:
+	//
+	// - zh: Chinese.
+	//
+	// - en: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of check items displayed per page in a paginated query. The default value is **20**, indicating 20 check items per page.
+	// The number of check items to return on each page for a paging query. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The type of rule. Default is **WHITE**. Values:
+	// The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
 	//
-	// - **WHITE**: Add to whitelist
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The rule type. Default value: **WHITE**. Valid values:
+	//
+	// - **WHITE**: Whitelist.
 	//
 	// example:
 	//
 	// WHITE
 	RuleType *string `json:"RuleType,omitempty" xml:"RuleType,omitempty"`
-	// The scope where the rule applies. Values:
+	// The effective scope of the rule. Valid values:
 	//
-	// - **INSTNACE**: Instance
+	// - **INSTNACE**: Instance.
 	//
-	// - **ITEM**: Check item
+	// - **ITEM**: Check item.
 	//
 	// example:
 	//
 	// INSTANCE
 	ScopeType *string `json:"ScopeType,omitempty" xml:"ScopeType,omitempty"`
-	// List of task sources.
+	// The list of task sources.
 	TaskSources []*string `json:"TaskSources,omitempty" xml:"TaskSources,omitempty" type:"Repeated"`
 }
 
@@ -106,12 +124,20 @@ func (s *ListCheckRuleRequest) GetCurrentPage() *int32 {
 	return s.CurrentPage
 }
 
+func (s *ListCheckRuleRequest) GetEffectStatus() *string {
+	return s.EffectStatus
+}
+
 func (s *ListCheckRuleRequest) GetLang() *string {
 	return s.Lang
 }
 
 func (s *ListCheckRuleRequest) GetPageSize() *int32 {
 	return s.PageSize
+}
+
+func (s *ListCheckRuleRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *ListCheckRuleRequest) GetRuleType() *string {
@@ -141,6 +167,11 @@ func (s *ListCheckRuleRequest) SetCurrentPage(v int32) *ListCheckRuleRequest {
 	return s
 }
 
+func (s *ListCheckRuleRequest) SetEffectStatus(v string) *ListCheckRuleRequest {
+	s.EffectStatus = &v
+	return s
+}
+
 func (s *ListCheckRuleRequest) SetLang(v string) *ListCheckRuleRequest {
 	s.Lang = &v
 	return s
@@ -148,6 +179,11 @@ func (s *ListCheckRuleRequest) SetLang(v string) *ListCheckRuleRequest {
 
 func (s *ListCheckRuleRequest) SetPageSize(v int32) *ListCheckRuleRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListCheckRuleRequest) SetResourceDirectoryAccountId(v int64) *ListCheckRuleRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

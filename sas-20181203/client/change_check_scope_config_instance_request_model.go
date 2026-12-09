@@ -15,14 +15,18 @@ type iChangeCheckScopeConfigInstanceRequest interface {
 	GetConfigId() *string
 	SetDeleteAssetUuids(v []*string) *ChangeCheckScopeConfigInstanceRequest
 	GetDeleteAssetUuids() []*string
+	SetResourceDirectoryAccountId(v int64) *ChangeCheckScopeConfigInstanceRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSelectionKey(v string) *ChangeCheckScopeConfigInstanceRequest
 	GetSelectionKey() *string
 }
 
 type ChangeCheckScopeConfigInstanceRequest struct {
-	// The UUIDs of the cloud assets to add.
+	// The list of UUIDs of the cloud assets to add.
 	AddAssetUuids []*string `json:"AddAssetUuids,omitempty" xml:"AddAssetUuids,omitempty" type:"Repeated"`
-	// The ID of the scan scope configuration. You can call the [GetCheckScopeConfig](~~GetCheckScopeConfig~~) operation to obtain the ID.
+	// The ID of the scan scope configuration.
+	//
+	// >You can call the [GetCheckScopeConfig](~~GetCheckScopeConfig~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -30,8 +34,16 @@ type ChangeCheckScopeConfigInstanceRequest struct {
 	//
 	// 00cfa8161da093089e6804ba6a33****
 	ConfigId *string `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
-	// The UUIDs of the cloud assets to delete.
+	// The list of UUIDs of the cloud assets to delete.
 	DeleteAssetUuids []*string `json:"DeleteAssetUuids,omitempty" xml:"DeleteAssetUuids,omitempty" type:"Repeated"`
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
+	//
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The cross-page select-all key.
 	//
 	// example:
@@ -60,6 +72,10 @@ func (s *ChangeCheckScopeConfigInstanceRequest) GetDeleteAssetUuids() []*string 
 	return s.DeleteAssetUuids
 }
 
+func (s *ChangeCheckScopeConfigInstanceRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ChangeCheckScopeConfigInstanceRequest) GetSelectionKey() *string {
 	return s.SelectionKey
 }
@@ -76,6 +92,11 @@ func (s *ChangeCheckScopeConfigInstanceRequest) SetConfigId(v string) *ChangeChe
 
 func (s *ChangeCheckScopeConfigInstanceRequest) SetDeleteAssetUuids(v []*string) *ChangeCheckScopeConfigInstanceRequest {
 	s.DeleteAssetUuids = v
+	return s
+}
+
+func (s *ChangeCheckScopeConfigInstanceRequest) SetResourceDirectoryAccountId(v int64) *ChangeCheckScopeConfigInstanceRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

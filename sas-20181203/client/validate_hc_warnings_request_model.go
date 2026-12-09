@@ -20,9 +20,9 @@ type iValidateHcWarningsRequest interface {
 }
 
 type ValidateHcWarningsRequest struct {
-	// The IDs of the check items. Separate multiple check item IDs with commas (,).
+	// The IDs of the check items. Separate multiple IDs with commas (,).
 	//
-	// > You can call the [DescribeCheckWarningSummary](https://help.aliyun.com/document_detail/116179.html) operation to obtain check item IDs.
+	// > You can call the [DescribeCheckWarningSummary](https://help.aliyun.com/document_detail/116179.html) operation to obtain the IDs of the check items.
 	//
 	// Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns the HcIllegalParameter error.
 	//
@@ -30,9 +30,9 @@ type ValidateHcWarningsRequest struct {
 	//
 	// 695,234
 	CheckIds *string `json:"CheckIds,omitempty" xml:"CheckIds,omitempty"`
-	// The IDs of the risk items to verify. Separate multiple IDs with commas (,).
+	// The list of IDs of the risk items to be verified. Separate multiple IDs with commas (,).
 	//
-	// >  You can call the [DescribeCheckWarnings](~~DescribeCheckWarnings~~) operation to obtain this parameter.
+	// > You can call the [DescribeCheckWarnings](~~DescribeCheckWarnings~~) operation to obtain the parameter value.
 	//
 	// Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns the HcIllegalParameter error.
 	//
@@ -40,21 +40,21 @@ type ValidateHcWarningsRequest struct {
 	//
 	// 43
 	RiskIds *string `json:"RiskIds,omitempty" xml:"RiskIds,omitempty"`
-	// The status of the check items to verify.
+	// The status of the check items. Valid values:
 	//
-	// - 1: Not passed
+	// - 1: Failed.
 	//
-	// - 3: Passed
+	// - 3: Passed.
 	//
-	// - 5: Expired
+	// - 5: Invalid.
 	//
 	// example:
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The UUIDs of the servers to verify. Separate multiple UUIDs with commas (,).
+	// The UUIDs of the servers to be verified. Separate multiple UUIDs with commas (,).
 	//
-	// >  You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain server UUIDs.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUIDs of the servers.
 	//
 	// example:
 	//

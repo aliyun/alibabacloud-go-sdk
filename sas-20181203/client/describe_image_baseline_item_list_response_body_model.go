@@ -88,7 +88,7 @@ type DescribeImageBaselineItemListResponseBodyBaselineItemInfos struct {
 	//
 	// example:
 	//
-	// Access Key泄漏
+	// Access key leakage
 	BaselineClassAlias *string `json:"BaselineClassAlias,omitempty" xml:"BaselineClassAlias,omitempty"`
 	// The key of the baseline category.
 	//
@@ -100,7 +100,7 @@ type DescribeImageBaselineItemListResponseBodyBaselineItemInfos struct {
 	//
 	// example:
 	//
-	// Access Key泄漏
+	// Access key leakage
 	BaselineItemAlias *string `json:"BaselineItemAlias,omitempty" xml:"BaselineItemAlias,omitempty"`
 	// The key of the baseline sub-item.
 	//
@@ -112,7 +112,7 @@ type DescribeImageBaselineItemListResponseBodyBaselineItemInfos struct {
 	//
 	// example:
 	//
-	// Access Key泄漏
+	// Access key leakage
 	BaselineNameAlias *string `json:"BaselineNameAlias,omitempty" xml:"BaselineNameAlias,omitempty"`
 	// The key of the baseline name.
 	//

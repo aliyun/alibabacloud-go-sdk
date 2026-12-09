@@ -20,17 +20,17 @@ type iDescribeWhiteListStrategyUuidCountRequest interface {
 }
 
 type DescribeWhiteListStrategyUuidCountRequest struct {
-	// The language of the content within the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+	// The source IP address of the request. You do not need to specify this parameter because the system automatically retrieves the value.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type DescribeWhiteListStrategyUuidCountRequest struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// The ID of the policy.
 	//
-	// >  You can call the [DescribeWhiteListStrategyStatistics](~~DescribeWhiteListStrategyStatistics~~) operation to obtain the ID.
+	// > You can call the [DescribeWhiteListStrategyStatistics](~~DescribeWhiteListStrategyStatistics~~) operation to query the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -48,9 +48,9 @@ type DescribeWhiteListStrategyUuidCountRequest struct {
 	StrategyId *int64 `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
 	// The type of the policy. Valid values:
 	//
-	// 	- **1**: learning policy
+	// - **1**: learning policy
 	//
-	// 	- **2**: application policy
+	// - **2**: application policy
 	//
 	// This parameter is required.
 	//

@@ -101,7 +101,7 @@ type GetServerlessAuthSummaryResponseBodyData struct {
 	//
 	// example:
 	//
-	// 1
+	// true
 	HasPreBindSetting *bool `json:"HasPreBindSetting,omitempty" xml:"HasPreBindSetting,omitempty"`
 	// Indicates whether the instance is a pay-as-you-go instance. Valid values:
 	//

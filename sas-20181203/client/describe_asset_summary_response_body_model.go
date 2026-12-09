@@ -18,7 +18,7 @@ type iDescribeAssetSummaryResponseBody interface {
 type DescribeAssetSummaryResponseBody struct {
 	// The asset statistics information.
 	AssetsSummary *DescribeAssetSummaryResponseBodyAssetsSummary `json:"AssetsSummary,omitempty" xml:"AssetsSummary,omitempty" type:"Struct"`
-	// The ID of the request. The ID is a unique identifier that Alibaba Cloud generates for the request. You can use the ID to troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -62,25 +62,25 @@ func (s *DescribeAssetSummaryResponseBody) Validate() error {
 }
 
 type DescribeAssetSummaryResponseBodyAssetsSummary struct {
-	// The total number of assets across all regions.
+	// The total number of assets in all regions.
 	//
-	// >Security Center uses independent service centers in the Chinese mainland and outside the Chinese mainland. You can check the endpoint to which you are connected to determine the current service region. For more information about the regions included in each service region, see [What is Security Center?](https://help.aliyun.com/document_detail/42302.html).
+	// Security Center uses independent service centers in the Chinese mainland and outside the Chinese mainland. You can determine the service region you are accessing based on the endpoint. For details about the regions included in different service regions, see [What is Security Center](https://help.aliyun.com/document_detail/42302.html).
 	//
 	// example:
 	//
 	// 2064
 	TotalAssetAllRegion *int32 `json:"TotalAssetAllRegion,omitempty" xml:"TotalAssetAllRegion,omitempty"`
-	// The total number of cores of assets across all regions.
+	// The total number of cores for assets in all regions.
 	//
-	// >Security Center uses independent service centers in the Chinese mainland and outside the Chinese mainland. You can check the endpoint to which you are connected to determine the current service region. For more information about the regions included in each service region, see [What is Security Center?](https://help.aliyun.com/document_detail/42302.html).
+	// Security Center uses independent service centers in the Chinese mainland and outside the Chinese mainland. You can determine the service region you are accessing based on the endpoint. For details about the regions included in different service regions, see [What is Security Center](https://help.aliyun.com/document_detail/42302.html).
 	//
 	// example:
 	//
 	// 3200
 	TotalCoreAllRegion *int32 `json:"TotalCoreAllRegion,omitempty" xml:"TotalCoreAllRegion,omitempty"`
-	// The total number of cores of assets in the current region.
+	// The total number of cores for assets in the current region.
 	//
-	// >Security Center uses independent service centers in the Chinese mainland and outside the Chinese mainland. You can check the endpoint to which you are connected to determine the current service region. For more information about the regions included in each service region, see [What is Security Center?](https://help.aliyun.com/document_detail/42302.html).
+	// Security Center uses independent service centers in the Chinese mainland and outside the Chinese mainland. You can determine the service region you are accessing based on the endpoint. For details about the regions included in different service regions, see [What is Security Center](https://help.aliyun.com/document_detail/42302.html).
 	//
 	// example:
 	//

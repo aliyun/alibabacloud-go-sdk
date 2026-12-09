@@ -23,6 +23,8 @@ type iUpdateOpaStrategyNewShrinkRequest interface {
 	GetLabel() []*string
 	SetMaliciousImage(v bool) *UpdateOpaStrategyNewShrinkRequest
 	GetMaliciousImage() *bool
+	SetRegistryScopeShrink(v string) *UpdateOpaStrategyNewShrinkRequest
+	GetRegistryScopeShrink() *string
 	SetRuleAction(v int32) *UpdateOpaStrategyNewShrinkRequest
 	GetRuleAction() *int32
 	SetScopes(v []*UpdateOpaStrategyNewShrinkRequestScopes) *UpdateOpaStrategyNewShrinkRequest
@@ -40,25 +42,29 @@ type iUpdateOpaStrategyNewShrinkRequest interface {
 }
 
 type UpdateOpaStrategyNewShrinkRequest struct {
-	// The alert content details included in the policy.
+	// The details of the alert content included in the policy.
 	AlarmDetailShrink *string `json:"AlarmDetail,omitempty" xml:"AlarmDetail,omitempty"`
-	// The cluster ID.
+	// Deprecated
 	//
-	// 	Notice: This parameter is deprecated. Use the Scopes parameter to specify the scope of clusters to which the policy applies..
+	// The ID of the cluster.
+	//
+	// 	Notice: This parameter is deprecated. Use the Scopes parameter to specify the effective cluster scope.</notice>
 	//
 	// example:
 	//
 	// c870ec78ecbcb41d2a35c679823ef****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The cluster name.
+	// Deprecated
 	//
-	// 	Notice: This parameter is deprecated..
+	// The name of the cluster.
+	//
+	// 	Notice: This parameter is deprecated.</notice>
 	//
 	// example:
 	//
 	// docker-law
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The policy description.
+	// The description of the policy.
 	//
 	// example:
 	//
@@ -68,7 +74,7 @@ type UpdateOpaStrategyNewShrinkRequest struct {
 	ImageName []*string `json:"ImageName,omitempty" xml:"ImageName,omitempty" type:"Repeated"`
 	// The list of image tags included in the policy.
 	Label []*string `json:"Label,omitempty" xml:"Label,omitempty" type:"Repeated"`
-	// Specifies whether the policy supports Internet malicious images. Valid values:
+	// Specifies whether the policy applies to malicious images from the Internet. Valid values:
 	//
 	// - **true**: Supported.
 	//
@@ -78,7 +84,9 @@ type UpdateOpaStrategyNewShrinkRequest struct {
 	//
 	// true
 	MaliciousImage *bool `json:"MaliciousImage,omitempty" xml:"MaliciousImage,omitempty"`
-	// The action to take when the policy is hit. Valid values:
+	// The ACR image sources to which the restriction rules apply. If omitted during creation, no source filtering is applied. If omitted during an update, the original configuration is retained.
+	RegistryScopeShrink *string `json:"RegistryScope,omitempty" xml:"RegistryScope,omitempty"`
+	// The action to perform when the policy is matched. Valid values:
 	//
 	// - **1**: Alert.
 	//
@@ -90,11 +98,11 @@ type UpdateOpaStrategyNewShrinkRequest struct {
 	//
 	// 1
 	RuleAction *int32 `json:"RuleAction,omitempty" xml:"RuleAction,omitempty"`
-	// The scope of the policy.
+	// The scope.
 	Scopes []*UpdateOpaStrategyNewShrinkRequestScopes `json:"Scopes,omitempty" xml:"Scopes,omitempty" type:"Repeated"`
-	// The policy ID.
+	// The ID of the policy.
 	//
-	// >Call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+	// >You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -106,15 +114,15 @@ type UpdateOpaStrategyNewShrinkRequest struct {
 	//
 	// test
 	StrategyName *string `json:"StrategyName,omitempty" xml:"StrategyName,omitempty"`
-	// The policy template ID.
+	// The ID of the policy template.
 	//
-	// >Call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
+	// >You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// 109
 	StrategyTemplateId *int64 `json:"StrategyTemplateId,omitempty" xml:"StrategyTemplateId,omitempty"`
-	// Specifies whether the policy supports unscanned images. Valid values:
+	// Specifies whether the policy applies to unscanned images. Valid values:
 	//
 	// - **true**: Supported.
 	//
@@ -162,6 +170,10 @@ func (s *UpdateOpaStrategyNewShrinkRequest) GetLabel() []*string {
 
 func (s *UpdateOpaStrategyNewShrinkRequest) GetMaliciousImage() *bool {
 	return s.MaliciousImage
+}
+
+func (s *UpdateOpaStrategyNewShrinkRequest) GetRegistryScopeShrink() *string {
+	return s.RegistryScopeShrink
 }
 
 func (s *UpdateOpaStrategyNewShrinkRequest) GetRuleAction() *int32 {
@@ -227,6 +239,11 @@ func (s *UpdateOpaStrategyNewShrinkRequest) SetMaliciousImage(v bool) *UpdateOpa
 	return s
 }
 
+func (s *UpdateOpaStrategyNewShrinkRequest) SetRegistryScopeShrink(v string) *UpdateOpaStrategyNewShrinkRequest {
+	s.RegistryScopeShrink = &v
+	return s
+}
+
 func (s *UpdateOpaStrategyNewShrinkRequest) SetRuleAction(v int32) *UpdateOpaStrategyNewShrinkRequest {
 	s.RuleAction = &v
 	return s
@@ -278,13 +295,13 @@ func (s *UpdateOpaStrategyNewShrinkRequest) Validate() error {
 type UpdateOpaStrategyNewShrinkRequestScopes struct {
 	// The policy instance ID in the cluster.
 	//
-	// > Call the [GetOpaStrategyDetailNew](~~GetOpaStrategyDetailNew~~) operation to obtain this parameter.
+	// > You can invoke the [GetOpaStrategyDetailNew](~~GetOpaStrategyDetailNew~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// ack-1
 	AckPolicyInstanceId *string `json:"AckPolicyInstanceId,omitempty" xml:"AckPolicyInstanceId,omitempty"`
-	// Specifies whether all namespaces are included. Valid values:
+	// Specifies whether to include all namespaces. Valid values:
 	//
 	// - **0**: No.
 	//
@@ -296,7 +313,7 @@ type UpdateOpaStrategyNewShrinkRequestScopes struct {
 	AllNamespace *int32 `json:"AllNamespace,omitempty" xml:"AllNamespace,omitempty"`
 	// The ID of the container cluster.
 	//
-	// > Call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -304,7 +321,7 @@ type UpdateOpaStrategyNewShrinkRequestScopes struct {
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
 	// The list of namespaces.
 	//
-	// 	Notice: This parameter takes effect only when AllNamespace is set to 0..
+	// 	Notice: This parameter is valid only when AllNamespace is set to 0.</notice>
 	NamespaceList []*string `json:"NamespaceList,omitempty" xml:"NamespaceList,omitempty" type:"Repeated"`
 }
 

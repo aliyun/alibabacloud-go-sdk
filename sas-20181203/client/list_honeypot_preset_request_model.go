@@ -26,7 +26,7 @@ type iListHoneypotPresetRequest interface {
 }
 
 type ListHoneypotPresetRequest struct {
-	// The number of the page to return. Default value: **1**.
+	// The page number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
@@ -38,31 +38,31 @@ type ListHoneypotPresetRequest struct {
 	//
 	// ruoyi
 	HoneypotImageName *string `json:"HoneypotImageName,omitempty" xml:"HoneypotImageName,omitempty"`
-	// The language of the content within the request and response. Valid values:
+	// The language of the request and response. Valid values:
 	//
-	// 	- **zh**: Chinese
+	// - **zh**: Chinese
 	//
-	// 	- **en**: English
+	// - **en**: English
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the management node.
+	// The unique ID of the honeypot management node.
 	//
 	// example:
 	//
 	// d892b4fe-af0d-4486-ab2a-8a518045****
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// The name of the management node.
+	// The name of the honeypot management node.
 	//
 	// example:
 	//
 	// Node1
 	NodeName *string `json:"NodeName,omitempty" xml:"NodeName,omitempty"`
-	// The number of entries to return on each page. Default value: 20. If you leave this parameter empty, 20 entries are returned on each page.
+	// The maximum number of entries to return on each page in a paged query. The default number of entries per page in paging is 20. If the pagesize parameter is empty, 20 entries are returned by default.
 	//
-	// > We recommend that you do not leave this parameter empty.
+	// > Do not leave this parameter empty.
 	//
 	// example:
 	//

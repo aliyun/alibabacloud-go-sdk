@@ -132,7 +132,7 @@ type ListAgentlessTaskResponseBodyList struct {
 	//
 	// example:
 	//
-	// "{\\"scaVul\\":100,\\"binary\\":100,\\"baseline\\":100,\\"vul\\":100,\\"webshell\\":100,\\"script\\":100,\\"sensitiveInfo\\":100}"
+	// "{\"scaVul\":100,\"binary\":100,\"baseline\":100,\"vul\":100,\"webshell\":100,\"script\":100,\"sensitiveInfo\":100}"
 	ProgressByProject *string `json:"ProgressByProject,omitempty" xml:"ProgressByProject,omitempty"`
 	// The download URL of the report.
 	//

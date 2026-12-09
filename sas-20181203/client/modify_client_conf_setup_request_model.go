@@ -9,6 +9,8 @@ type iModifyClientConfSetupRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *ModifyClientConfSetupRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStrategyConfig(v string) *ModifyClientConfSetupRequest
 	GetStrategyConfig() *string
 	SetStrategyTag(v string) *ModifyClientConfSetupRequest
@@ -18,11 +20,19 @@ type iModifyClientConfSetupRequest interface {
 }
 
 type ModifyClientConfSetupRequest struct {
-	// The configurations of the Security Center agent.
+	// The ID of the resource folder member accounts (Alibaba Cloud account).
 	//
-	// 	- cpu: the maximum CPU utilization that can be occupied by the Security Center agent on the server
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
 	//
-	// 	- mem: the maximum memory usage that can be occupied by the Security Center agent on the server
+	// example:
+	//
+	// 1766185894104675
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The client policy configuration specified by the user.
+	//
+	// - cpu: the maximum CPU percentage of host resources occupied by the client.
+	//
+	// - mem: the maximum memory size of host resources occupied by the client.
 	//
 	// example:
 	//
@@ -32,7 +42,7 @@ type ModifyClientConfSetupRequest struct {
 	//
 	// }
 	StrategyConfig *string `json:"StrategyConfig,omitempty" xml:"StrategyConfig,omitempty"`
-	// The type of the tag.
+	// The policy tag type.
 	//
 	// This parameter is required.
 	//
@@ -40,13 +50,13 @@ type ModifyClientConfSetupRequest struct {
 	//
 	// machineResource
 	StrategyTag *string `json:"StrategyTag,omitempty" xml:"StrategyTag,omitempty"`
-	// The value of the tag. Valid values:
+	// The client policy tag value. Valid values:
 	//
-	// 	- major
+	// - major
 	//
-	// 	- advanced
+	// - advanced
 	//
-	// 	- basic
+	// - basic
 	//
 	// This parameter is required.
 	//
@@ -64,6 +74,10 @@ func (s ModifyClientConfSetupRequest) GoString() string {
 	return s.String()
 }
 
+func (s *ModifyClientConfSetupRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ModifyClientConfSetupRequest) GetStrategyConfig() *string {
 	return s.StrategyConfig
 }
@@ -74,6 +88,11 @@ func (s *ModifyClientConfSetupRequest) GetStrategyTag() *string {
 
 func (s *ModifyClientConfSetupRequest) GetStrategyTagValue() *string {
 	return s.StrategyTagValue
+}
+
+func (s *ModifyClientConfSetupRequest) SetResourceDirectoryAccountId(v int64) *ModifyClientConfSetupRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *ModifyClientConfSetupRequest) SetStrategyConfig(v string) *ModifyClientConfSetupRequest {

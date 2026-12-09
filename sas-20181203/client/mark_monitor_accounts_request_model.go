@@ -14,7 +14,7 @@ type iMarkMonitorAccountsRequest interface {
 }
 
 type MarkMonitorAccountsRequest struct {
-	// The list of member account IDs.
+	// The IDs of the member accounts.
 	//
 	// This parameter is required.
 	//

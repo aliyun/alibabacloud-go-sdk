@@ -11,6 +11,8 @@ type iListCloudAssetMatchOperatorsRequest interface {
 	GoString() string
 	SetLang(v string) *ListCloudAssetMatchOperatorsRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *ListCloudAssetMatchOperatorsRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListCloudAssetMatchOperatorsRequest struct {
@@ -23,7 +25,8 @@ type ListCloudAssetMatchOperatorsRequest struct {
 	// example:
 	//
 	// zh
-	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Lang                       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListCloudAssetMatchOperatorsRequest) String() string {
@@ -38,8 +41,17 @@ func (s *ListCloudAssetMatchOperatorsRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *ListCloudAssetMatchOperatorsRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListCloudAssetMatchOperatorsRequest) SetLang(v string) *ListCloudAssetMatchOperatorsRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *ListCloudAssetMatchOperatorsRequest) SetResourceDirectoryAccountId(v int64) *ListCloudAssetMatchOperatorsRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

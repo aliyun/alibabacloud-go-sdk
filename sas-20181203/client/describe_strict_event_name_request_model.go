@@ -11,6 +11,8 @@ type iDescribeStrictEventNameRequest interface {
 	GoString() string
 	SetLang(v string) *DescribeStrictEventNameRequest
 	GetLang() *string
+	SetResourceDirectoryAccountId(v int64) *DescribeStrictEventNameRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribeStrictEventNameRequest struct {
@@ -24,6 +26,14 @@ type DescribeStrictEventNameRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.
+	//
+	// >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 1766185894104675
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribeStrictEventNameRequest) String() string {
@@ -38,8 +48,17 @@ func (s *DescribeStrictEventNameRequest) GetLang() *string {
 	return s.Lang
 }
 
+func (s *DescribeStrictEventNameRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeStrictEventNameRequest) SetLang(v string) *DescribeStrictEventNameRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *DescribeStrictEventNameRequest) SetResourceDirectoryAccountId(v int64) *DescribeStrictEventNameRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -92,7 +92,7 @@ type DescribeChartDataResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"totalCount\\": \\"0\\"}
+	// {\"totalCount\": \"0\"}
 	PropertyValue *string `json:"PropertyValue,omitempty" xml:"PropertyValue,omitempty"`
 	// The property array of the chart.
 	//

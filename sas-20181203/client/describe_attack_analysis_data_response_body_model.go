@@ -22,179 +22,179 @@ type iDescribeAttackAnalysisDataResponseBody interface {
 }
 
 type DescribeAttackAnalysisDataResponseBody struct {
-	// The attack events. Valid values:
+	// The list of attack events. This parameter contains the following fields:
 	//
-	// - **client_url**: the URL of the attack request.
+	// - **client_url**: the URL of the attack request
 	//
-	// - **internetIp**: the IP address of the asset.
+	// - **internetIp**: the IP address of the asset instance
 	//
-	// - **instanceName**: the name of the asset.
+	// - **instanceName**: the name of the asset instance
 	//
-	// - **table_src**: the data source.
+	// - **table_src**: the data source
 	//
-	// - **uuid**: the UUID of the asset.
+	// - **uuid**: the UUID of the asset instance
 	//
-	// - **crack_method**: the method of the attack request.
+	// - **crack_method**: the attack request method
 	//
-	// - **crack_hour**: the attack time.
+	// - **crack_hour**: the attack time
 	//
-	// - **crack_src_ip**: the IP address from which the attack is launched.
+	// - **crack_src_ip**: the IP address of the attacker
 	//
-	// - **instanceId**: the ID of the asset.
+	// - **instanceId**: the instance ID
 	//
-	// - **dst_port**: the attacked port.
+	// - **dst_port**: the attacked port
 	//
-	// - **client_ip**: the attacked IP address.
+	// - **client_ip**: the attacked IP address
 	//
-	// - **location**: the region from which the attack is launched.
+	// - **location**: the region of the attacker
 	//
-	// - **aliuid**: the ID of the Alibaba Cloud account.
+	// - **aliuid**: the Alibaba Cloud account ID
 	//
-	// - **crack_cnt**: the number of times that the attack is launched.
+	// - **crack_cnt**: the number of attacks
 	//
-	// - **crack_type**: the type of the attack. Valid values:
+	// - **crack_type**: the attack type. Valid values:
 	//
-	//   - **113**: improper authorization.
+	//     - **113**: improper permissions
 	//
-	//   - **112**: redirection attack.
+	//     - **112**: redirect attack
 	//
-	//   - **upload**: vulnerability upload.
+	//     - **upload**: upload vulnerability
 	//
-	//   - **other**: others.
+	//     - **other**: other
 	//
-	//   - **webshell**: trojan script.
+	//     - **webshell**: web shell
 	//
-	//   - **201**: suspicious connection.
+	//     - **201**: abnormal connection attack
 	//
-	//   - **9**: brute-force attack on Microsoft SQL Server.
+	//     - **9**: SQL Server brute-force attacks
 	//
-	//   - **5**: SSH brute-force attack.
+	//     - **5**: SSH brute-force attacks
 	//
-	//   - **6**: RDP brute-force attack.
+	//     - **6**: RDP brute-force attacks
 	//
-	//   - **lfi**: local file inclusion.
+	//     - **lfi**: local file inclusion (LFI)
 	//
-	//   - **7**: code execution.
+	//     - **7**: code execution attack
 	//
-	//   - **sqli**: SQL injection.
+	//     - **sqli**: SQL injection
 	//
-	//   - **209**: web attack.
+	//     - **209**: web attack
 	//
-	//   - **31**: buffer overflow.
+	//     - **31**: buffer overflow attack
 	//
-	//   - **3**: brute-force attack on MySQL.
+	//     - **3**: MySQL brute-force attacks
 	//
-	//   - **30**: clickjacking.
+	//     - **30**: clickjacking
 	//
-	//   - **4**: FTP brute-force attack.
+	//     - **4**: FTP brute-force attacks
 	//
-	//   - **bypass**: unauthorized access.
+	//     - **bypass**: unauthorized access
 	//
-	//   - **33**: format string.
+	//     - **33**: format character string
 	//
-	//   - **deeplearning**: others.
+	//     - **deeplearning**: other
 	//
-	//   - **32**: integer overflow.
+	//     - **32**: integer overflow attack
 	//
-	//   - **203**: brute-force attack.
+	//     - **203**: brute-force attacks
 	//
-	//   - **34**: race condition.
+	//     - **34**: race condition
 	//
-	//   - **rfi**: remote file inclusion.
+	//     - **rfi**: remote file inclusion (RFI)
 	//
-	//   - **0**: SQL injection attack.
+	//     - **0**: SQL injection attack
 	//
-	//   - **212**: mining behavior.
+	//     - **212**: mining behavior
 	//
-	//   - **213**: reverse shell.
+	//     - **213**: reverse shell attack
 	//
-	//   - **211**: worm.
+	//     - **211**: worms virus request
 	//
-	//   - **61**: session timeout.
+	//     - **61**: timeout attack
 	//
-	//   - **20**: directory traversal.
+	//     - **20**: directory traversal attack
 	//
-	//   - **xss**: XSS attack.
+	//     - **xss**: XSS attack
 	//
-	//   - **22**: unauthorized access.
+	//     - **22**: unauthorized access attack
 	//
-	//   - **21**: scan attack.
+	//     - **21**: scan attack
 	//
-	//   - **24**: file modification.
+	//     - **24**: file modification attack
 	//
-	//   - **26**: file deletion.
+	//     - **26**: file delete attack
 	//
-	//   - **25**: file reading.
+	//     - **25**: file read attack
 	//
-	//   - **28**: CRLF injection.
+	//     - **28**: CRLF injection attack
 	//
-	//   - **27**: logic error.
+	//     - **27**: logic error
 	//
-	//   - **29**: template injection.
+	//     - **29**: template injection attack
 	//
-	//   - **csrf**: CSRF.
+	//     - **csrf**: CSRF
 	//
-	//   - **path**: directory traversal.
+	//     - **path**: directory traversal
 	//
-	//   - **crlf**: CRLF.
+	//     - **crlf**: CRLF
 	//
-	//   - **102**: CSRF.
+	//     - **102**: cross-site request forgery attack
 	//
-	//   - **103**: server-side request forgery (SSRF).
+	//     - **103**: server-side request forgery (SSRF) attack
 	//
-	//   - **101**: XSS.
+	//     - **101**: cross-site scripting (XSS) attack
 	//
-	//   - **11**: file inclusion.
+	//     - **11**: file inclusion attack
 	//
-	//   - **10**: file upload.
+	//     - **10**: file upload attack
 	//
-	//   - **12**: vulnerability upload.
+	//     - **12**: upload vulnerability
 	//
-	//   - **15**: unauthorized access.
+	//     - **15**: access without authorization
 	//
-	//   - **14**: information leakage.
+	//     - **14**: information leak attack
 	//
-	//   - **17**: XML entity injection.
+	//     - **17**: XML entity injection attack
 	//
-	//   - **16**: insecure configuration.
+	//     - **16**: insecure configuration
 	//
-	//   - **19**: Lightweight Directory Access Protocol (LDAP) injection.
+	//     - **19**: LDAP injection attack
 	//
-	//   - **18**: XPath injection.
+	//     - **18**: XPath injection attack
 	//
-	//   - **codei**: code execution.
+	//     - **codei**: code execution
 	//
-	//   - **ai_webshell**: intelligent defense against webshell upload.
+	//     - **ai_webshell**: intelligent defense against web shell upload
 	//
-	//   - **alinet_webrce**: adaptive web attack defense.
+	//     - **alinet_webrce**: adaptive web attack defense
 	//
-	//   - **210**: JSP webshell upload.
+	//     - **210**: JSP web shell upload
 	//
-	//   - **161**: webshell upload.
+	//     - **161**: web shell upload
 	//
 	// example:
 	//
-	// [{\\"crack_hour\\":1662480000000,\\"crack_cnt\\":471},{\\"crack_hour\\":1662483600000,\\"crack_cnt\\":461},{\\"crack_hour\\":1662487200000,\\"crack_cnt\\":445},{\\"crack_hour\\":1662490800000,\\"crack_cnt\\":471},{\\"crack_hour\\":1662494400000,\\"crack_cnt\\":534},{\\"crack_hour\\":1662498000000,\\"crack_cnt\\":652},{\\"crack_hour\\":1662501600000,\\"crack_cnt\\":706},{\\"crack_hour\\":1662505200000,\\"crack_cnt\\":613},{\\"crack_hour\\":1662508800000,\\"crack_cnt\\":578},{\\"crack_hour\\":1662512400000,\\"crack_cnt\\":577},{\\"crack_hour\\":1662516000000,\\"crack_cnt\\":616},{\\"crack_hour\\":1662519600000,\\"crack_cnt\\":597},{\\"crack_hour\\":1662523200000,\\"crack_cnt\\":575},{\\"crack_hour\\":1662526800000,\\"crack_cnt\\":507}]
+	// [{\"crack_hour\":1662480000000,\"crack_cnt\":471},{\"crack_hour\":1662483600000,\"crack_cnt\":461},{\"crack_hour\":1662487200000,\"crack_cnt\":445},{\"crack_hour\":1662490800000,\"crack_cnt\":471},{\"crack_hour\":1662494400000,\"crack_cnt\":534},{\"crack_hour\":1662498000000,\"crack_cnt\":652},{\"crack_hour\":1662501600000,\"crack_cnt\":706},{\"crack_hour\":1662505200000,\"crack_cnt\":613},{\"crack_hour\":1662508800000,\"crack_cnt\":578},{\"crack_hour\":1662512400000,\"crack_cnt\":577},{\"crack_hour\":1662516000000,\"crack_cnt\":616},{\"crack_hour\":1662519600000,\"crack_cnt\":597},{\"crack_hour\":1662523200000,\"crack_cnt\":575},{\"crack_hour\":1662526800000,\"crack_cnt\":507}]
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The page number of the returned page.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	Page *int32 `json:"Page,omitempty" xml:"Page,omitempty"`
-	// The number of entries returned per page. Default value: 10.
+	// The number of attack events returned per page during a paged query. Default value: 10, which indicates that 10 attack events are displayed per paging page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request, which is used to locate and troubleshoot issues.
+	// The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
 	//
 	// example:
 	//
 	// 4C1AE3F3-18FA-4108-BBB9-AFA1A032756C
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of attack events returned.
+	// The total number of queried attack events.
 	//
 	// example:
 	//

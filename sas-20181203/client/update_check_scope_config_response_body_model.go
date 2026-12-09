@@ -22,7 +22,7 @@ type iUpdateCheckScopeConfigResponseBody interface {
 }
 
 type UpdateCheckScopeConfigResponseBody struct {
-	// The result code. A value of **200*	- indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.
+	// The result code. A value of **200*	- indicates success. Other values indicate failure. You can use this field to determine the cause of the failure.
 	//
 	// example:
 	//
@@ -30,13 +30,13 @@ type UpdateCheckScopeConfigResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *UpdateCheckScopeConfigResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message of the request result.
+	// The message returned for the request.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The unique ID of the request.
 	//
 	// example:
 	//
@@ -117,37 +117,37 @@ func (s *UpdateCheckScopeConfigResponseBody) Validate() error {
 }
 
 type UpdateCheckScopeConfigResponseBodyData struct {
-	// The JSON string of the automatic scan configuration. The following fields are included:
+	// The JSON string for the automatic scan configuration. Fields:
 	//
-	// - **autoInclude**: specifies whether to enable automatic scanning. Valid values: **true**: enabled. **false**: disabled.
+	// - **autoInclude**: specifies whether to enable automatic scanning. Valid values: **true*	- (enabled) and **false*	- (disabled).
 	//
-	// - **autoRule**: the configuration for enabling automatic scanning.
+	// - **autoRule**: the enablement configuration.
 	//
-	// - **ruleOperator**: the rule operator for the configuration. Set the value to **include**.
+	// - **ruleOperator**: the enablement configuration rule. Valid value: **include**.
 	//
-	// - **operator**: the logical operator. Set the value to **or**.
+	// - **operator**: the logical operator. Valid value: **or**.
 	//
 	// - **rule**: the rule.
 	//
-	// - **condition**: the rule condition. Valid values: **vendor**: vendor, **assetType**: primary asset type, **assetSubType**: secondary asset type.
+	// - **condition**: the rule condition. Valid values: **vendor*	- (vendor), **assetType*	- (primary asset type), and **assetSubType*	- (secondary asset type).
 	//
-	// > For specific meanings, refer to the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation.
+	// > For more information about the specific meanings, refer to the [GetCloudAssetCriteria](~~GetCloudAssetCriteria~~) operation.
 	//
 	// example:
 	//
-	// "{\\"autoInclude\\":true,\\"autoRule\\":{\\"ruleOperator\\":\\"include\\",\\"operator\\":\\"or\\",\\"rule\\":[{\\"condition\\":\\"assetSubType\\",\\"ruleOperator\\":\\"include\\",\\"value\\":[{\\"vendor\\":\\"0\\",\\"assetType\\":\\"0\\",\\"assetSubType\\":\\"100\\"}]}]}}"
+	// "{\"autoInclude\":true,\"autoRule\":{\"ruleOperator\":\"include\",\"operator\":\"or\",\"rule\":[{\"condition\":\"assetSubType\",\"ruleOperator\":\"include\",\"value\":[{\"vendor\":\"0\",\"assetType\":\"0\",\"assetSubType\":\"100\"}]}]}}"
 	AutoConfig *string `json:"AutoConfig,omitempty" xml:"AutoConfig,omitempty"`
 	// The type of the automatic scan configuration. Valid values:
 	//
-	// - **0**: Automatic scan is disabled.
+	// - **0**: disable automatic scanning
 	//
-	// - **1**: Automatically scan newly added cloud assets.
+	// - **1**: automatically scan new cloud assets
 	//
 	// example:
 	//
 	// 1
 	AutoType *int32 `json:"AutoType,omitempty" xml:"AutoType,omitempty"`
-	// The ID of the configuration.
+	// The configuration ID.
 	//
 	// example:
 	//

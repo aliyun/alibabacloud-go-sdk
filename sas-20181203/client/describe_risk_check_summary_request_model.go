@@ -24,20 +24,20 @@ type DescribeRiskCheckSummaryRequest struct {
 	//
 	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The Alibaba Cloud account ID of the member account in the resource directory for multi-account security management.
+	// The Alibaba Cloud account ID of the member account for multi-account security management.
 	//
 	// example:
 	//
 	// 1232428423234****
 	ResourceDirectoryAccountId *string `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	ResourceOwnerId            *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The IP address of the access source that you want to query.
+	// The IP address of the access source to query.
 	//
 	// example:
 	//

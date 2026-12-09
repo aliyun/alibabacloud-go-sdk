@@ -16,7 +16,7 @@ type iCreateUnknownThreatDetectStrategyResponseBody interface {
 }
 
 type CreateUnknownThreatDetectStrategyResponseBody struct {
-	// The ID of the policy.
+	// The policy ID.
 	//
 	// example:
 	//

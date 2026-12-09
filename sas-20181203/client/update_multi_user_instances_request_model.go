@@ -55,7 +55,7 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	//
 	// 1766185894104675
 	AliUid *int64 `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The anti-ransomware capacity allocated to the member, in GB.
+	// The anti-ransomware capacity allocated to the member. Unit: GB.
 	//
 	// example:
 	//
@@ -63,21 +63,21 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	AntiRansomwareCapacity *int64 `json:"AntiRansomwareCapacity,omitempty" xml:"AntiRansomwareCapacity,omitempty"`
 	// The billing method. Valid values:
 	//
-	// 	- **PREPAID**: subscription.
+	// - **PREPAID**: subscription
 	//
-	// 	- **POSTPAID*	- (default): pay-as-you-go.
+	// - **POSTPAID*	- (default): pay-as-you-go
 	//
 	// example:
 	//
 	// PREPAID
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The number of Cloud Security Posture Management (CSPM) scans allocated to the member. Unit: scans per month.
+	// The number of Cloud Security Posture Management (CSPM) scans allocated to the member. Unit: scans/month.
 	//
 	// example:
 	//
 	// 0
 	CspmCapacity *int64 `json:"CspmCapacity,omitempty" xml:"CspmCapacity,omitempty"`
-	// The number of platform configuration check instance authorizations allocated to the member accounts.
+	// The number of cloud platform configuration check instance authorizations allocated to the member accounts.
 	//
 	// example:
 	//
@@ -103,17 +103,17 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The operation type. Valid values:
 	//
-	// - **ADD**: adds an authorization.
+	// - **ADD**: add
 	//
-	// - **CHANGE**: modifies an authorization.
+	// - **CHANGE**: change
 	//
-	// - **DEL**: deletes an authorization.
+	// - **DEL**: delete
 	//
 	// example:
 	//
 	// CHANGE
 	OptType *string `json:"OptType,omitempty" xml:"OptType,omitempty"`
-	// The number of application protection authorizations allocated to the member. Unit: instances per month.
+	// The number of application protection quotas allocated to the member. Unit: quotas/month.
 	//
 	// example:
 	//
@@ -125,7 +125,7 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	//
 	// 10
 	SdkCapacity *int64 `json:"SdkCapacity,omitempty" xml:"SdkCapacity,omitempty"`
-	// The log storage capacity allocated to the member, in GB.
+	// The log storage capacity allocated to the member. Unit: GB.
 	//
 	// example:
 	//
@@ -133,9 +133,9 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	SlsCapacity *int64 `json:"SlsCapacity,omitempty" xml:"SlsCapacity,omitempty"`
 	// The instance status of the member accounts. Valid values:
 	//
-	// - **1**: active.
+	// - **1**: valid.
 	//
-	// - **2**: expired.
+	// - **2**: invalid.
 	//
 	// example:
 	//
@@ -147,19 +147,19 @@ type UpdateMultiUserInstancesRequestMemberInstances struct {
 	//
 	// 10
 	ThreatAnalysisCapacity *int64 `json:"ThreatAnalysisCapacity,omitempty" xml:"ThreatAnalysisCapacity,omitempty"`
-	// The log ingestion traffic for threat detection and response allocated to the member. Unit: GB/day.
+	// The log ingestion traffic for threat analysis and response allocated to the member. Unit: GB/day.
 	//
 	// example:
 	//
 	// 0
 	ThreatAnalysisFlow *int64 `json:"ThreatAnalysisFlow,omitempty" xml:"ThreatAnalysisFlow,omitempty"`
-	// The Security Center edition to bind. Valid values:
+	// The Security Center edition to be bound. Valid values:
 	//
 	// - **1**: Free Edition.
 	//
 	// - **3**: Enterprise Edition.
 	//
-	// - **5**: Advanced Edition.
+	// - **5**: Premium Edition.
 	//
 	// - **6**: Anti-virus Edition.
 	//
@@ -363,13 +363,13 @@ func (s *UpdateMultiUserInstancesRequestMemberInstances) Validate() error {
 }
 
 type UpdateMultiUserInstancesRequestMemberInstancesVersionSummary struct {
-	// The number of core authorizations allocated to the member.
+	// The number of authorized cores allocated to the member.
 	//
 	// example:
 	//
 	// 6
 	CoreCount *int64 `json:"CoreCount,omitempty" xml:"CoreCount,omitempty"`
-	// The number of instance authorizations allocated to the member.
+	// The number of authorized instances allocated to the member.
 	//
 	// example:
 	//
@@ -387,9 +387,9 @@ type UpdateMultiUserInstancesRequestMemberInstancesVersionSummary struct {
 	//
 	// - **7**: Ultimate Edition.
 	//
-	// - **8**: multi-edition.
+	// - **8**: Multiple editions.
 	//
-	// - **10**: value-added services only.
+	// - **10**: Value-added services only.
 	//
 	// example:
 	//

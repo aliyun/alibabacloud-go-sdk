@@ -18,15 +18,15 @@ type iDescribeVulNumStatisticsRequest interface {
 type DescribeVulNumStatisticsRequest struct {
 	// The source of the request.
 	//
-	// 	- When querying data related to Security Center, set this parameter to **sas**.
+	// 	- To query data related to Security Center, set this parameter to **sas**.
 	//
-	// 	- When querying data related to Server Guard, you do not need to specify this parameter.
+	// 	- To query data related to Server Guard, you do not need to specify this parameter.
 	//
 	// example:
 	//
 	// sas
 	From *string `json:"From,omitempty" xml:"From,omitempty"`
-	// The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
 	//
 	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
 	//

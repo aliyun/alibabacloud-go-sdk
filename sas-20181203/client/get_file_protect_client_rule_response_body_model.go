@@ -70,7 +70,7 @@ type GetFileProtectClientRuleResponseBodyData struct {
 	//
 	// - 2: suspicious
 	//
-	// - 3: high-risk.
+	// - 3: high-risk
 	//
 	// example:
 	//
@@ -94,7 +94,7 @@ type GetFileProtectClientRuleResponseBodyData struct {
 	//
 	// - **windows**: Windows
 	//
-	// - **linux**: Linux.
+	// - **linux**: Linux
 	//
 	// example:
 	//
@@ -102,13 +102,13 @@ type GetFileProtectClientRuleResponseBodyData struct {
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
 	// The process paths. Wildcards are supported.
 	ProcPaths []*string `json:"ProcPaths,omitempty" xml:"ProcPaths,omitempty" type:"Repeated"`
-	// The action that the rule takes on the client. Valid values:
+	// The behavior of the rule on the client. Valid values:
 	//
 	// - monitor: alert
 	//
 	// - block: block
 	//
-	// - pass: allow.
+	// - pass: allow
 	//
 	// example:
 	//
@@ -122,15 +122,15 @@ type GetFileProtectClientRuleResponseBodyData struct {
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
 	// The rule status. Valid values:
 	//
-	// - **0**: disabled.
+	// - **0**: disabled
 	//
-	// - **1**: enabled.
+	// - **1**: enabled
 	//
 	// example:
 	//
 	// 0
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The switch ID that corresponds to the rule.
+	// The ID of the switch associated with the rule.
 	//
 	// example:
 	//

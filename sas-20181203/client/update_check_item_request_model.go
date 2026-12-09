@@ -25,6 +25,8 @@ type iUpdateCheckItemRequest interface {
 	GetInstanceType() *string
 	SetRemark(v string) *UpdateCheckItemRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *UpdateCheckItemRequest
+	GetResourceDirectoryAccountId() *int64
 	SetRiskLevel(v string) *UpdateCheckItemRequest
 	GetRiskLevel() *string
 	SetSectionIds(v []*int64) *UpdateCheckItemRequest
@@ -38,9 +40,9 @@ type iUpdateCheckItemRequest interface {
 }
 
 type UpdateCheckItemRequest struct {
-	// The help information for the check item.
+	// The help information of the check item.
 	AssistInfo *UpdateCheckItemRequestAssistInfo `json:"AssistInfo,omitempty" xml:"AssistInfo,omitempty" type:"Struct"`
-	// The ID of the custom check item to update.
+	// The ID of the custom check item to be updated.
 	//
 	// > You can call the [ListCheckItems](~~ListCheckItems~~) operation to obtain this parameter.
 	//
@@ -50,7 +52,7 @@ type UpdateCheckItemRequest struct {
 	//
 	// 10000000001
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
-	// The definition rule of the custom check item.
+	// The definition rules of the custom check item.
 	//
 	// example:
 	//
@@ -86,6 +88,14 @@ type UpdateCheckItemRequest struct {
 	//
 	// remark.
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the resource directory member account (Alibaba Cloud account).
+	//
+	// > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The risk level of the check item. Valid values:
 	//
 	// - **HIGH**: High.
@@ -98,19 +108,19 @@ type UpdateCheckItemRequest struct {
 	//
 	// high
 	RiskLevel *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
-	// The IDs of the sections associated with the check item.
+	// The array of section IDs associated with the check item.
 	SectionIds []*int64 `json:"SectionIds,omitempty" xml:"SectionIds,omitempty" type:"Repeated"`
-	// The solution information for the check item.
+	// The solution information of the check item.
 	Solution *UpdateCheckItemRequestSolution `json:"Solution,omitempty" xml:"Solution,omitempty" type:"Struct"`
 	// The status of the check item. Valid values:
 	//
-	// - **EDIT**: Being edited.
+	// - **EDIT**: Editing.
 	//
 	// - **RELEASE**: Published.
 	//
-	// > - Changing the status from **Published*	- to **Being edited*	- purges all historical records.
+	// > - Changing the status from **Published*	- to **Editing*	- purges all historical records.
 	//
-	// > - Only check items in the **Published*	- status can be used for checks.
+	// > - Only check items in the **Published*	- state can be used for checks.
 	//
 	// example:
 	//
@@ -118,7 +128,7 @@ type UpdateCheckItemRequest struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The cloud asset vendor.
 	//
-	// > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to obtain the available vendors.
+	// > You can call the [ListCloudAssetSchemas](~~ListCloudAssetSchemas~~) operation to query the available vendors.
 	//
 	// example:
 	//
@@ -164,6 +174,10 @@ func (s *UpdateCheckItemRequest) GetInstanceType() *string {
 
 func (s *UpdateCheckItemRequest) GetRemark() *string {
 	return s.Remark
+}
+
+func (s *UpdateCheckItemRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
 }
 
 func (s *UpdateCheckItemRequest) GetRiskLevel() *string {
@@ -223,6 +237,11 @@ func (s *UpdateCheckItemRequest) SetInstanceType(v string) *UpdateCheckItemReque
 
 func (s *UpdateCheckItemRequest) SetRemark(v string) *UpdateCheckItemRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *UpdateCheckItemRequest) SetResourceDirectoryAccountId(v int64) *UpdateCheckItemRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 
@@ -373,7 +392,7 @@ type UpdateCheckItemRequestSolution struct {
 	//
 	// text
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The solution content for the check item risk.
+	// The content of the solution for the check item risk.
 	//
 	// example:
 	//

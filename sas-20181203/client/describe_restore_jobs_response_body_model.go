@@ -359,7 +359,7 @@ type DescribeRestoreJobsResponseBodyRestoreJobs struct {
 	//
 	// example:
 	//
-	// ["/home/admin","\\\\\\\\servername\\\\sharename"]
+	// ["/home/admin","\\\\servername\\sharename"]
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
 	// The ID of the anti-ransomware agent that is used to back up data.
 	//

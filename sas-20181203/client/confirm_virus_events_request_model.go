@@ -50,7 +50,7 @@ type ConfirmVirusEventsRequest struct {
 	//
 	// example:
 	//
-	// [{\\"type\\":\\"machine\\",\\"list\\":[\\"3aedba3d-bd4d-4dfb-bb0d-xxxxxxxxxxxx\\"]}]
+	// [{\"type\":\"machine\",\"list\":[\"3aedba3d-bd4d-4dfb-bb0d-xxxxxxxxxxxx\"]}]
 	OperationRange *string `json:"OperationRange,omitempty" xml:"OperationRange,omitempty"`
 }
 

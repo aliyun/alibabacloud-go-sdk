@@ -17,6 +17,8 @@ type iOperateCommonOverallConfigRequest interface {
 	GetDryRun() *bool
 	SetNoTargetAsOn(v bool) *OperateCommonOverallConfigRequest
 	GetNoTargetAsOn() *bool
+	SetResourceDirectoryAccountId(v int64) *OperateCommonOverallConfigRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSourceIp(v string) *OperateCommonOverallConfigRequest
 	GetSourceIp() *string
 	SetType(v string) *OperateCommonOverallConfigRequest
@@ -55,7 +57,8 @@ type OperateCommonOverallConfigRequest struct {
 	// example:
 	//
 	// true
-	NoTargetAsOn *bool `json:"NoTargetAsOn,omitempty" xml:"NoTargetAsOn,omitempty"`
+	NoTargetAsOn               *bool  `json:"NoTargetAsOn,omitempty" xml:"NoTargetAsOn,omitempty"`
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IP address of the access source.
 	//
 	// example:
@@ -236,6 +239,10 @@ func (s *OperateCommonOverallConfigRequest) GetNoTargetAsOn() *bool {
 	return s.NoTargetAsOn
 }
 
+func (s *OperateCommonOverallConfigRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *OperateCommonOverallConfigRequest) GetSourceIp() *string {
 	return s.SourceIp
 }
@@ -261,6 +268,11 @@ func (s *OperateCommonOverallConfigRequest) SetDryRun(v bool) *OperateCommonOver
 
 func (s *OperateCommonOverallConfigRequest) SetNoTargetAsOn(v bool) *OperateCommonOverallConfigRequest {
 	s.NoTargetAsOn = &v
+	return s
+}
+
+func (s *OperateCommonOverallConfigRequest) SetResourceDirectoryAccountId(v int64) *OperateCommonOverallConfigRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

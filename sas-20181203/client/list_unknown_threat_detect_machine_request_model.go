@@ -48,7 +48,7 @@ type ListUnknownThreatDetectMachineRequest struct {
 	//
 	// - **16**: processing
 	//
-	// - **32**: handled
+	// - **32**: resolved
 	//
 	// - **64**: expired
 	//
@@ -86,9 +86,9 @@ type ListUnknownThreatDetectMachineRequest struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The whitelist mode. Valid values:
 	//
-	// - **hash**: the hash of the process
+	// - **hash**: process hash
 	//
-	// - **path**: the path of the process
+	// - **path**: process path
 	//
 	// example:
 	//

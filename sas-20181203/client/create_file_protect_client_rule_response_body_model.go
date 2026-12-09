@@ -16,7 +16,7 @@ type iCreateFileProtectClientRuleResponseBody interface {
 }
 
 type CreateFileProtectClientRuleResponseBody struct {
-	// The policy ID.
+	// The ID of the rule.
 	//
 	// example:
 	//

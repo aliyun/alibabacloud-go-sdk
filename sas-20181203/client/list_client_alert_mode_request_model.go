@@ -11,6 +11,8 @@ type iListClientAlertModeRequest interface {
 	GoString() string
 	SetMode(v string) *ListClientAlertModeRequest
 	GetMode() *string
+	SetResourceDirectoryAccountId(v int64) *ListClientAlertModeRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type ListClientAlertModeRequest struct {
@@ -24,6 +26,14 @@ type ListClientAlertModeRequest struct {
 	//
 	// strict
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+	//
+	// example:
+	//
+	// 1766185894104675
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s ListClientAlertModeRequest) String() string {
@@ -38,8 +48,17 @@ func (s *ListClientAlertModeRequest) GetMode() *string {
 	return s.Mode
 }
 
+func (s *ListClientAlertModeRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *ListClientAlertModeRequest) SetMode(v string) *ListClientAlertModeRequest {
 	s.Mode = &v
+	return s
+}
+
+func (s *ListClientAlertModeRequest) SetResourceDirectoryAccountId(v int64) *ListClientAlertModeRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

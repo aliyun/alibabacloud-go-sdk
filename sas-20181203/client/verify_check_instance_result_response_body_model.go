@@ -68,7 +68,7 @@ type VerifyCheckInstanceResultResponseBodyData struct {
 	//
 	// - **Throttling**: Throttling.
 	//
-	// - **ActionTrailUnauthorized**: Unauthorized error.
+	// - **ActionTrialUnauthorized**: Unauthorized error.
 	//
 	// example:
 	//

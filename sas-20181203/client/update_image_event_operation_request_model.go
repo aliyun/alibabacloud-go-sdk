@@ -32,7 +32,7 @@ type UpdateImageEventOperationRequest struct {
 	//
 	// example:
 	//
-	// [{\\"condition\\": \\"MD5\\", \\"type\\": \\"equals\\", \\"value\\": \\"0083a31cc0083a31ccf7c10367a6e****\\"}]
+	// [{\"condition\": \"MD5\", \"type\": \"equals\", \"value\": \"0083a31cc0083a31ccf7c10367a6e****\"}]
 	Conditions *string `json:"Conditions,omitempty" xml:"Conditions,omitempty"`
 	// The ID of the alert handling rule.
 	//
@@ -58,7 +58,7 @@ type UpdateImageEventOperationRequest struct {
 	//
 	// example:
 	//
-	// {\\"type\\": \\"repo\\", \\"value\\": \\"test-aaa/shenzhen-repo-01\\"}
+	// {\"type\": \"repo\", \"value\": \"test-aaa/shenzhen-repo-01\"}
 	Scenarios *string `json:"Scenarios,omitempty" xml:"Scenarios,omitempty"`
 	// The whitelist source. Valid values:
 	//

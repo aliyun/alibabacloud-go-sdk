@@ -78,7 +78,7 @@ type CreateHoneypotRequest struct {
 	//
 	// example:
 	//
-	// {\\"trojan_git\\":\\"close\\",\\"burp\\":\\"close\\",\\"portrait_option\\":\\"false\\"}
+	// {\"trojan_git\":\"close\",\"burp\":\"close\",\"portrait_option\":\"false\"}
 	Meta *string `json:"Meta,omitempty" xml:"Meta,omitempty"`
 	// The ID of the honeypot management node.
 	//

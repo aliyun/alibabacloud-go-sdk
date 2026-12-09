@@ -16,7 +16,7 @@ type iGetAttackPathSensitiveAssetConfigRequest interface {
 }
 
 type GetAttackPathSensitiveAssetConfigRequest struct {
-	// The ID of the attack path sensitive asset configuration.
+	// The ID of the sensitive asset setting for the attack path.
 	//
 	// example:
 	//
@@ -24,7 +24,7 @@ type GetAttackPathSensitiveAssetConfigRequest struct {
 	AttackPathSensitiveAssetConfigId *string `json:"AttackPathSensitiveAssetConfigId,omitempty" xml:"AttackPathSensitiveAssetConfigId,omitempty"`
 	// The configuration type. Valid values:
 	//
-	// - asset_instance: asset.
+	// - asset_instance: Asset.
 	//
 	// This parameter is required.
 	//

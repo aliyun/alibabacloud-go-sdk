@@ -13,6 +13,8 @@ type iModifyClientUserDefineRuleRequest interface {
 	GetActionType() *int32
 	SetCmdline(v string) *ModifyClientUserDefineRuleRequest
 	GetCmdline() *string
+	SetDirection(v string) *ModifyClientUserDefineRuleRequest
+	GetDirection() *string
 	SetDomain(v string) *ModifyClientUserDefineRuleRequest
 	GetDomain() *string
 	SetFilePath(v string) *ModifyClientUserDefineRuleRequest
@@ -48,11 +50,11 @@ type iModifyClientUserDefineRuleRequest interface {
 }
 
 type ModifyClientUserDefineRuleRequest struct {
-	// The action type. Valid values:
+	// The operation type. Valid values:
 	//
-	// - **0**: allow
+	// - **0**: Add to the allowlist.
 	//
-	// - **1**: block.
+	// - **1**: Add to the blocklist.
 	//
 	// This parameter is required.
 	//
@@ -66,6 +68,12 @@ type ModifyClientUserDefineRuleRequest struct {
 	//
 	// /usr/sbin/s****
 	Cmdline *string `json:"Cmdline,omitempty" xml:"Cmdline,omitempty"`
+	// The traffic direction for common IP rules (Type 9). in indicates inbound traffic, and out indicates outbound traffic.
+	//
+	// example:
+	//
+	// out
+	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
 	// The domain name.
 	//
 	// example:
@@ -86,7 +94,7 @@ type ModifyClientUserDefineRuleRequest struct {
 	IP *string `json:"IP,omitempty" xml:"IP,omitempty"`
 	// The ID of the custom rule.
 	//
-	// >Call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to obtain this parameter.
+	// > You can call the [ListClientUserDefineRules](~~ListClientUserDefineRules~~) operation to retrieve this parameter.
 	//
 	// This parameter is required.
 	//
@@ -102,17 +110,19 @@ type ModifyClientUserDefineRuleRequest struct {
 	Md5List *string `json:"Md5List,omitempty" xml:"Md5List,omitempty"`
 	// The rule name.
 	//
+	// > Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) with the error message "The custom rule name is too long."
+	//
 	// example:
 	//
-	// 规则****
+	// Rule****
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The new file path for file rename.
+	// The new file path for file renaming.
 	//
 	// example:
 	//
 	// /etc/pam****
 	NewFilePath *string `json:"NewFilePath,omitempty" xml:"NewFilePath,omitempty"`
-	// The parent process command line.
+	// The parent command line.
 	//
 	// example:
 	//
@@ -126,17 +136,19 @@ type ModifyClientUserDefineRuleRequest struct {
 	ParentProcPath *string `json:"ParentProcPath,omitempty" xml:"ParentProcPath,omitempty"`
 	// The operating system type. Valid values:
 	//
-	// - **windows**: Windows
+	// - **windows**: Windows.
 	//
-	// - **linux**: Linux
+	// - **linux**: Linux.
 	//
-	// - **all**: all.
+	// - **all**: All.
 	//
 	// example:
 	//
 	// linux
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
-	// The port number. This parameter is deprecated.
+	// Deprecated
+	//
+	// **[Deprecated]*	- The port number.
 	//
 	// example:
 	//
@@ -171,19 +183,21 @@ type ModifyClientUserDefineRuleRequest struct {
 	RegistryKey *string `json:"RegistryKey,omitempty" xml:"RegistryKey,omitempty"`
 	// The rule type. Valid values:
 	//
-	// - **1**: process hash
+	// - **1**: Process hash.
 	//
-	// - **2**: command line
+	// - **2**: Command line.
 	//
-	// - **3**: process network
+	// - **3**: Process network.
 	//
-	// - **4**: file read/write
+	// - **4**: File read and write.
 	//
-	// - **5**: registry operation
+	// - **5**: Registry operation.
 	//
-	// - **6**: dynamic-link library loading
+	// - **6**: Dynamic-link library loading.
 	//
-	// - **7**: file rename.
+	// - **7**: File rename.
+	//
+	// This parameter is required. If it is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message "Invalid Type value."
 	//
 	// example:
 	//
@@ -205,6 +219,10 @@ func (s *ModifyClientUserDefineRuleRequest) GetActionType() *int32 {
 
 func (s *ModifyClientUserDefineRuleRequest) GetCmdline() *string {
 	return s.Cmdline
+}
+
+func (s *ModifyClientUserDefineRuleRequest) GetDirection() *string {
+	return s.Direction
 }
 
 func (s *ModifyClientUserDefineRuleRequest) GetDomain() *string {
@@ -278,6 +296,11 @@ func (s *ModifyClientUserDefineRuleRequest) SetActionType(v int32) *ModifyClient
 
 func (s *ModifyClientUserDefineRuleRequest) SetCmdline(v string) *ModifyClientUserDefineRuleRequest {
 	s.Cmdline = &v
+	return s
+}
+
+func (s *ModifyClientUserDefineRuleRequest) SetDirection(v string) *ModifyClientUserDefineRuleRequest {
+	s.Direction = &v
 	return s
 }
 

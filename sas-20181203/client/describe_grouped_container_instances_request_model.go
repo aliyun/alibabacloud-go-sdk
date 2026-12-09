@@ -17,6 +17,8 @@ type iDescribeGroupedContainerInstancesRequest interface {
 	GetFieldValue() *string
 	SetGroupField(v string) *DescribeGroupedContainerInstancesRequest
 	GetGroupField() *string
+	SetIncludeMulticloud(v bool) *DescribeGroupedContainerInstancesRequest
+	GetIncludeMulticloud() *bool
 	SetLogicalExp(v string) *DescribeGroupedContainerInstancesRequest
 	GetLogicalExp() *string
 	SetPageSize(v int32) *DescribeGroupedContainerInstancesRequest
@@ -24,33 +26,33 @@ type iDescribeGroupedContainerInstancesRequest interface {
 }
 
 type DescribeGroupedContainerInstancesRequest struct {
-	// The conditions for searching assets. This parameter is in JSON format. Separate multiple conditions with commas (,). Example: `[{"name":"riskStatus","value":"YES"},{"name":"riskLevel","value":"2"}]`.
+	// The conditions for searching assets. The value is in JSON format. Separate multiple conditions with commas (,). Example: `[{"name":"riskStatus","value":"YES"},{"name":"riskLevel","value":"2"}]`.
 	//
-	// > You can search for assets by instance ID, instance name, VPC ID, region, public IP address, and other conditions. Call [DescribeCriteria](~~DescribeCriteria~~) to query the supported search conditions.
+	// > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
 	//
 	// example:
 	//
 	// [{"name":"riskStatus","value":"YES"},{"name":"riskLevel","value":"2"}]
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
-	// The page number of the page to return. Default value: **1**, which indicates that the first page is returned.
+	// The page number of the page to return. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The search condition for the specified group type. Set the search condition based on the type specified by GroupField:
+	// The search condition for different group types. Specify the search condition based on the value of GroupField:
 	//
-	// - If **GroupField*	- is set to **pod**: specify the pod name to query.
+	// - If **GroupField*	- is set to **pod**, specify the name of the pod to query.
 	//
-	// - If **GroupField*	- is set to **appName**: specify the application name to query.
+	// - If **GroupField*	- is set to **appName**, specify the name of the application to query.
 	//
-	// - If **GroupField*	- is set to **namespace**: specify the namespace to query.
+	// - If **GroupField*	- is set to **namespace**, specify the namespace to query.
 	//
-	// - If **GroupField*	- is set to **clusterId**: specify the cluster ID to query.
+	// - If **GroupField*	- is set to **clusterId**, specify the ID of the cluster to query.
 	//
-	// - If **GroupField*	- is set to **image**: specify the image name to query.
+	// - If **GroupField*	- is set to **image**, specify the name of the image to query.
 	//
-	// > All the preceding search conditions support fuzzy match.
+	// > Fuzzy search is supported for all the preceding search conditions.
 	//
 	// example:
 	//
@@ -58,13 +60,13 @@ type DescribeGroupedContainerInstancesRequest struct {
 	FieldValue *string `json:"FieldValue,omitempty" xml:"FieldValue,omitempty"`
 	// The group type to query. Valid values:
 	//
-	// - **pod**: pod
+	// - **pod**: pod.
 	//
-	// - **appName**: application name
+	// - **appName**: application name.
 	//
-	// - **namespace**: namespace
+	// - **namespace**: namespace.
 	//
-	// - **clusterId**: cluster ID
+	// - **clusterId**: cluster ID.
 	//
 	// - **image**: image.
 	//
@@ -74,17 +76,19 @@ type DescribeGroupedContainerInstancesRequest struct {
 	//
 	// pod
 	GroupField *string `json:"GroupField,omitempty" xml:"GroupField,omitempty"`
+	// Specifies whether to enable the unified multi-cloud directory. This parameter takes effect only when GroupField is set to clusterId. If this parameter is omitted or set to false, the historical query logic is used.
+	IncludeMulticloud *bool `json:"IncludeMulticloud,omitempty" xml:"IncludeMulticloud,omitempty"`
 	// The logical relationship among multiple search conditions. Valid values:
 	//
-	// - **OR**: The search conditions are evaluated with a logical OR.
+	// - **OR**: The logical relationship among multiple conditions is **OR**.
 	//
-	// - **AND**: The search conditions are evaluated with a logical AND.
+	// - **AND**: The logical relationship among multiple conditions is **AND**.
 	//
 	// example:
 	//
 	// OR
 	LogicalExp *string `json:"LogicalExp,omitempty" xml:"LogicalExp,omitempty"`
-	// The number of container assets to display on each page when paging is used. Default value: **20**, which indicates that 20 container assets are displayed on each page.
+	// Settings for paging in a paged query, specifying the number of container assets to return on each page. Default value: **20**, which indicates that 20 container asset entries are displayed on each page.
 	//
 	// > Do not leave PageSize empty.
 	//
@@ -118,6 +122,10 @@ func (s *DescribeGroupedContainerInstancesRequest) GetGroupField() *string {
 	return s.GroupField
 }
 
+func (s *DescribeGroupedContainerInstancesRequest) GetIncludeMulticloud() *bool {
+	return s.IncludeMulticloud
+}
+
 func (s *DescribeGroupedContainerInstancesRequest) GetLogicalExp() *string {
 	return s.LogicalExp
 }
@@ -143,6 +151,11 @@ func (s *DescribeGroupedContainerInstancesRequest) SetFieldValue(v string) *Desc
 
 func (s *DescribeGroupedContainerInstancesRequest) SetGroupField(v string) *DescribeGroupedContainerInstancesRequest {
 	s.GroupField = &v
+	return s
+}
+
+func (s *DescribeGroupedContainerInstancesRequest) SetIncludeMulticloud(v bool) *DescribeGroupedContainerInstancesRequest {
+	s.IncludeMulticloud = &v
 	return s
 }
 

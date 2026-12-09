@@ -100,7 +100,7 @@ type ListPodRiskResponseBodyPageInfo struct {
 	//
 	// example:
 	//
-	// 2-
+	// 2
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The total number of entries.
 	//

@@ -22,9 +22,9 @@ type GetCheckScopeConfigRequest struct {
 	//
 	// 435f626256ebf564cf5ba966a539****
 	ConfigId *int64 `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
-	// The ID of the member accounts in the resource directory.
+	// The ID of the Alibaba Cloud account to which the member accounts in the resource folder belong.
 	//
-	// >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
 	// example:
 	//

@@ -9,6 +9,8 @@ type iDescribeClientConfSetupRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetResourceDirectoryAccountId(v int64) *DescribeClientConfSetupRequest
+	GetResourceDirectoryAccountId() *int64
 	SetStrategyTag(v string) *DescribeClientConfSetupRequest
 	GetStrategyTag() *string
 	SetStrategyTagValue(v string) *DescribeClientConfSetupRequest
@@ -16,6 +18,14 @@ type iDescribeClientConfSetupRequest interface {
 }
 
 type DescribeClientConfSetupRequest struct {
+	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 1766185894104675
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Specifies the client resource tag to query.
 	//
 	// This parameter is required.
@@ -48,12 +58,21 @@ func (s DescribeClientConfSetupRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeClientConfSetupRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribeClientConfSetupRequest) GetStrategyTag() *string {
 	return s.StrategyTag
 }
 
 func (s *DescribeClientConfSetupRequest) GetStrategyTagValue() *string {
 	return s.StrategyTagValue
+}
+
+func (s *DescribeClientConfSetupRequest) SetResourceDirectoryAccountId(v int64) *DescribeClientConfSetupRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
 }
 
 func (s *DescribeClientConfSetupRequest) SetStrategyTag(v string) *DescribeClientConfSetupRequest {
