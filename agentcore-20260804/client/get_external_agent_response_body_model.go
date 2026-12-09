@@ -24,7 +24,7 @@ type iGetExternalAgentResponseBody interface {
 }
 
 type GetExternalAgentResponseBody struct {
-	// The business status code. A value of SUCCESS indicates success.
+	// The business status code. The value is SUCCESS for a successful request.
 	//
 	// example:
 	//
@@ -32,13 +32,13 @@ type GetExternalAgentResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The details of the managed agent.
 	Data *GetExternalAgentResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code. A value of 200 indicates success.
+	// The HTTP status code. The value is 200 for a successful request.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The message about the request processing result.
+	// The request processing result message.
 	//
 	// example:
 	//
@@ -126,6 +126,18 @@ func (s *GetExternalAgentResponseBody) Validate() error {
 }
 
 type GetExternalAgentResponseBodyData struct {
+	// The runtime selected during adoption. This field may be omitted in historical records.
+	//
+	// example:
+	//
+	// codex
+	AdoptRuntime *string `json:"adoptRuntime,omitempty" xml:"adoptRuntime,omitempty"`
+	// The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.
+	//
+	// example:
+	//
+	// CONNECTED
+	AdoptionMode *string `json:"adoptionMode,omitempty" xml:"adoptionMode,omitempty"`
 	// The managed agent ID.
 	//
 	// example:
@@ -174,7 +186,7 @@ type GetExternalAgentResponseBodyData struct {
 	//
 	// 1
 	LatestSpecVersion *int64 `json:"latestSpecVersion,omitempty" xml:"latestSpecVersion,omitempty"`
-	// The processing status of the latest specification version. Valid values: pending (pending), processing (processing), waiting_retry (waiting for retry), succeeded (succeeded), failed (failed), and superseded (superseded by a new version).
+	// The processing status of the latest specification version. Valid values: pending, processing, waiting_retry, succeeded, failed, and superseded.
 	//
 	// example:
 	//
@@ -182,7 +194,7 @@ type GetExternalAgentResponseBodyData struct {
 	LatestVersionStatus *string `json:"latestVersionStatus,omitempty" xml:"latestVersionStatus,omitempty"`
 	// The model configuration. This parameter is available only when modelSource is set to PLATFORM.
 	Model *GetExternalAgentResponseBodyDataModel `json:"model,omitempty" xml:"model,omitempty" type:"Struct"`
-	// The source of the model configuration. A value of PLATFORM indicates that the platform parses and delivers the model configuration. A value of RUNTIME indicates that the external runtime manages the model, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
+	// The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM and RUNTIME.
 	//
 	// example:
 	//
@@ -194,6 +206,12 @@ type GetExternalAgentResponseBodyData struct {
 	//
 	// my-external-agent
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The managed operating system, such as linux-macos or windows. This field may be omitted in historical records.
+	//
+	// example:
+	//
+	// linux-macos
+	OperatingSystem *string `json:"operatingSystem,omitempty" xml:"operatingSystem,omitempty"`
 	// The region ID.
 	//
 	// example:
@@ -208,7 +226,7 @@ type GetExternalAgentResponseBodyData struct {
 	Runtime *string `json:"runtime,omitempty" xml:"runtime,omitempty"`
 	// The list of skill configurations.
 	Skills []*GetExternalAgentResponseBodyDataSkills `json:"skills,omitempty" xml:"skills,omitempty" type:"Repeated"`
-	// The status of the managed agent. Valid values: Creating (creating), Running (running), Failed (failed), Updating (updating), Deleting (deleting), and Deleted (deleted).
+	// The status of the managed agent. Valid values: Creating, Running, Failed, Updating, Deleting, and Deleted.
 	//
 	// example:
 	//
@@ -238,6 +256,14 @@ func (s GetExternalAgentResponseBodyData) String() string {
 
 func (s GetExternalAgentResponseBodyData) GoString() string {
 	return s.String()
+}
+
+func (s *GetExternalAgentResponseBodyData) GetAdoptRuntime() *string {
+	return s.AdoptRuntime
+}
+
+func (s *GetExternalAgentResponseBodyData) GetAdoptionMode() *string {
+	return s.AdoptionMode
 }
 
 func (s *GetExternalAgentResponseBodyData) GetAgentId() *string {
@@ -296,6 +322,10 @@ func (s *GetExternalAgentResponseBodyData) GetName() *string {
 	return s.Name
 }
 
+func (s *GetExternalAgentResponseBodyData) GetOperatingSystem() *string {
+	return s.OperatingSystem
+}
+
 func (s *GetExternalAgentResponseBodyData) GetRegionId() *string {
 	return s.RegionId
 }
@@ -326,6 +356,16 @@ func (s *GetExternalAgentResponseBodyData) GetUpdatedAt() *string {
 
 func (s *GetExternalAgentResponseBodyData) GetWorkspaceId() *string {
 	return s.WorkspaceId
+}
+
+func (s *GetExternalAgentResponseBodyData) SetAdoptRuntime(v string) *GetExternalAgentResponseBodyData {
+	s.AdoptRuntime = &v
+	return s
+}
+
+func (s *GetExternalAgentResponseBodyData) SetAdoptionMode(v string) *GetExternalAgentResponseBodyData {
+	s.AdoptionMode = &v
+	return s
 }
 
 func (s *GetExternalAgentResponseBodyData) SetAgentId(v string) *GetExternalAgentResponseBodyData {
@@ -395,6 +435,11 @@ func (s *GetExternalAgentResponseBodyData) SetModelSource(v string) *GetExternal
 
 func (s *GetExternalAgentResponseBodyData) SetName(v string) *GetExternalAgentResponseBodyData {
 	s.Name = &v
+	return s
+}
+
+func (s *GetExternalAgentResponseBodyData) SetOperatingSystem(v string) *GetExternalAgentResponseBodyData {
+	s.OperatingSystem = &v
 	return s
 }
 
@@ -498,19 +543,19 @@ type GetExternalAgentResponseBodyDataConfiguredSkills struct {
 	//
 	// web-search
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The skill source type. Valid values: REFERENCE (references AI Registry assets) and STATIC (statically provided with the deployment artifact).
+	// The skill source type. REFERENCE indicates referencing AI Registry assets. STATIC indicates static provision with the package. Valid values: REFERENCE and STATIC.
 	//
 	// example:
 	//
 	// REFERENCE
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The version. This is a legacy compatibility field. For new requests, use sourceType and versionSelector.
+	// A legacy compatibility field. For new requests, use sourceType and versionSelector.
 	//
 	// example:
 	//
 	// 1.0.0
 	Version *string `json:"version,omitempty" xml:"version,omitempty"`
-	// The skill reference version selector, which supports LABEL and VERSION. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+	// The version selector referenced by the skill. Supports LABEL for tags and VERSION for specific versions. Defaults to LABEL/latest when omitted. Selectors are not provided for STATIC sources.
 	VersionSelector *GetExternalAgentResponseBodyDataConfiguredSkillsVersionSelector `json:"versionSelector,omitempty" xml:"versionSelector,omitempty" type:"Struct"`
 }
 
@@ -568,13 +613,13 @@ func (s *GetExternalAgentResponseBodyDataConfiguredSkills) Validate() error {
 }
 
 type GetExternalAgentResponseBodyDataConfiguredSkillsVersionSelector struct {
-	// The version selector type. A value of LABEL indicates selection by label, and a value of VERSION indicates selection by specific version.
+	// The type of the version selector.
 	//
 	// example:
 	//
 	// LABEL
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The value of the selector. If the type is LABEL, the value is a label name such as latest. If the type is VERSION, the value is a specific version number.
+	// The value of the version selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
 	//
 	// example:
 	//
@@ -613,7 +658,7 @@ func (s *GetExternalAgentResponseBodyDataConfiguredSkillsVersionSelector) Valida
 }
 
 type GetExternalAgentResponseBodyDataEnvironment struct {
-	// The list of credential references. You must explicitly provide this list when passing the environment object, and it cannot be null. The list is replaced as a whole. If you do not pass the environment object during an update, the original bindings are retained. If you pass an empty list or set environment to null, the bindings are cleared. Pass only the credential ID, not the actual secret.
+	// This list must be explicitly provided when the environment object is passed and cannot be null. The entire list is replaced during updates. If the environment object is omitted during an update, the original bindings are retained. If an empty list is passed or the environment object is null, the bindings are cleared. Only the credential ID is passed, not the actual secret.
 	CredentialReferences []*GetExternalAgentResponseBodyDataEnvironmentCredentialReferences `json:"credentialReferences,omitempty" xml:"credentialReferences,omitempty" type:"Repeated"`
 }
 
@@ -648,7 +693,7 @@ func (s *GetExternalAgentResponseBodyDataEnvironment) Validate() error {
 }
 
 type GetExternalAgentResponseBodyDataEnvironmentCredentialReferences struct {
-	// Required when passing a credential reference item. This field is validated by the backend.
+	// Required when a credential reference item is passed. Validated by the backend.
 	//
 	// example:
 	//
@@ -678,13 +723,7 @@ func (s *GetExternalAgentResponseBodyDataEnvironmentCredentialReferences) Valida
 }
 
 type GetExternalAgentResponseBodyDataExternalAgentStatus struct {
-	// The heartbeat status. ONLINE indicates that the most recent heartbeat did not exceed the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values:
-	//
-	// - ONLINE: Online.
-	//
-	// - STALE: Heartbeat expired.
-	//
-	// - UNKNOWN: Unknown.
+	// The heartbeat status. ONLINE indicates that the latest heartbeat is within the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values: ONLINE, STALE, and UNKNOWN.
 	//
 	// example:
 	//
@@ -696,7 +735,7 @@ type GetExternalAgentResponseBodyDataExternalAgentStatus struct {
 	//
 	// 2026-01-01T00:00:00Z
 	LastActiveAt *string `json:"lastActiveAt,omitempty" xml:"lastActiveAt,omitempty"`
-	// The time of the most recent heartbeat from the managed agent, in RFC 3339 format.
+	// The time of the last heartbeat from the managed agent, in RFC 3339 format.
 	//
 	// example:
 	//
@@ -786,7 +825,7 @@ type GetExternalAgentResponseBodyDataModel struct {
 	//
 	// qwen-max
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The model token quota configuration and usage status in the current cycle. This field is empty if no quota is configured.
+	// The model token quota configuration and the quota usage status in the current cycle. This field is empty if no quota is configured.
 	Quota *GetExternalAgentResponseBodyDataModelQuota `json:"quota,omitempty" xml:"quota,omitempty" type:"Struct"`
 }
 
@@ -853,7 +892,7 @@ type GetExternalAgentResponseBodyDataModelQuota struct {
 	//
 	// false
 	OverLimit *bool `json:"overLimit,omitempty" xml:"overLimit,omitempty"`
-	// The quota statistical period. A value of day indicates daily statistics, and a value of month indicates monthly statistics.
+	// The quota statistical period. Valid values: day and month.
 	//
 	// example:
 	//
@@ -955,13 +994,13 @@ func (s *GetExternalAgentResponseBodyDataModelQuota) Validate() error {
 }
 
 type GetExternalAgentResponseBodyDataSkills struct {
-	// The version applied at runtime. This field is read-only.
+	// The effective version at runtime. This field is read-only.
 	//
 	// example:
 	//
 	// 1.0.0
 	AppliedVersion *string `json:"appliedVersion,omitempty" xml:"appliedVersion,omitempty"`
-	// Indicates whether the skill is from a fixed template. This field is read-only. Items from a template cannot be removed.
+	// Indicates whether the skill originates from a fixed template. This field is read-only. Items from templates cannot be removed.
 	//
 	// example:
 	//
@@ -979,7 +1018,7 @@ type GetExternalAgentResponseBodyDataSkills struct {
 	//
 	// 1.0.0
 	ResolvedVersion *string `json:"resolvedVersion,omitempty" xml:"resolvedVersion,omitempty"`
-	// The skill source type. Valid values: REFERENCE (references AI Registry assets) and STATIC (statically provided with the deployment artifact).
+	// The skill source type. REFERENCE indicates referencing AI Registry assets. STATIC indicates static provision with the package. Valid values: REFERENCE and STATIC.
 	//
 	// example:
 	//
@@ -991,7 +1030,7 @@ type GetExternalAgentResponseBodyDataSkills struct {
 	//
 	// 1.0.0
 	Version *string `json:"version,omitempty" xml:"version,omitempty"`
-	// The skill reference version selector, which supports LABEL and VERSION. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+	// The version selector referenced by the skill. Supports LABEL for tags and VERSION for specific versions. Defaults to LABEL/latest when omitted. Selectors are not provided for STATIC sources.
 	VersionSelector *GetExternalAgentResponseBodyDataSkillsVersionSelector `json:"versionSelector,omitempty" xml:"versionSelector,omitempty" type:"Struct"`
 }
 
@@ -1076,13 +1115,13 @@ func (s *GetExternalAgentResponseBodyDataSkills) Validate() error {
 }
 
 type GetExternalAgentResponseBodyDataSkillsVersionSelector struct {
-	// The version selector type. A value of LABEL indicates selection by label, and a value of VERSION indicates selection by specific version.
+	// The type of the version selector.
 	//
 	// example:
 	//
 	// LABEL
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The value of the selector. If the type is LABEL, the value is a label name such as latest. If the type is VERSION, the value is a specific version number.
+	// The value of the version selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
 	//
 	// example:
 	//
@@ -1209,7 +1248,7 @@ type GetExternalAgentResponseBodyDataTools struct {
 	//
 	// code-reviewer
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The tool type. Valid values: MCP (MCP tool).
+	// The tool type. Valid values: MCP.
 	//
 	// This parameter is required.
 	//

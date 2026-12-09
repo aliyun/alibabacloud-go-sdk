@@ -78,7 +78,7 @@ type ListExternalAgentsResponseBody struct {
 	//
 	// true
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The total number of records that meet the conditions.
+	// The total number of records that meet the filter conditions.
 	//
 	// example:
 	//
@@ -189,7 +189,19 @@ func (s *ListExternalAgentsResponseBody) Validate() error {
 }
 
 type ListExternalAgentsResponseBodyItems struct {
-	// The managed agent ID.
+	// The runtime selected during adoption. This field may be omitted in historical records.
+	//
+	// example:
+	//
+	// codex
+	AdoptRuntime *string `json:"adoptRuntime,omitempty" xml:"adoptRuntime,omitempty"`
+	// The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.
+	//
+	// example:
+	//
+	// CONNECTED
+	AdoptionMode *string `json:"adoptionMode,omitempty" xml:"adoptionMode,omitempty"`
+	// The ID of the managed agent.
 	//
 	// example:
 	//
@@ -265,6 +277,14 @@ func (s ListExternalAgentsResponseBodyItems) GoString() string {
 	return s.String()
 }
 
+func (s *ListExternalAgentsResponseBodyItems) GetAdoptRuntime() *string {
+	return s.AdoptRuntime
+}
+
+func (s *ListExternalAgentsResponseBodyItems) GetAdoptionMode() *string {
+	return s.AdoptionMode
+}
+
 func (s *ListExternalAgentsResponseBodyItems) GetAgentId() *string {
 	return s.AgentId
 }
@@ -307,6 +327,16 @@ func (s *ListExternalAgentsResponseBodyItems) GetUpdatedAt() *string {
 
 func (s *ListExternalAgentsResponseBodyItems) GetWorkspaceId() *string {
 	return s.WorkspaceId
+}
+
+func (s *ListExternalAgentsResponseBodyItems) SetAdoptRuntime(v string) *ListExternalAgentsResponseBodyItems {
+	s.AdoptRuntime = &v
+	return s
+}
+
+func (s *ListExternalAgentsResponseBodyItems) SetAdoptionMode(v string) *ListExternalAgentsResponseBodyItems {
+	s.AdoptionMode = &v
+	return s
 }
 
 func (s *ListExternalAgentsResponseBodyItems) SetAgentId(v string) *ListExternalAgentsResponseBodyItems {

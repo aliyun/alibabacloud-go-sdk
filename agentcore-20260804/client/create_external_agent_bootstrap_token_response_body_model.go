@@ -24,15 +24,15 @@ type iCreateExternalAgentBootstrapTokenResponseBody interface {
 }
 
 type CreateExternalAgentBootstrapTokenResponseBody struct {
-	// The business status code. A value of SUCCESS indicates success.
+	// The business status code. The value is SUCCESS if the request is successful.
 	//
 	// example:
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The bootstrap token and CMS configuration required for the managed agent onboarding.
+	// The bootstrap token and CMS configuration required for the managed agent to access the service.
 	Data *CreateExternalAgentBootstrapTokenResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code. A value of 200 indicates success.
+	// The HTTP status code. The value is 200 if the request is successful.
 	//
 	// example:
 	//
@@ -132,15 +132,15 @@ type CreateExternalAgentBootstrapTokenResponseBodyData struct {
 	//
 	// agent-1
 	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
-	// The bootstrap token used for the managed agent onboarding.
+	// The bootstrap token used for the managed agent to access the service.
 	//
 	// example:
 	//
 	// bootstrap-token
 	BootstrapToken *string `json:"bootstrapToken,omitempty" xml:"bootstrapToken,omitempty"`
-	// The CMS configuration used for the managed agent onboarding.
+	// The CMS configuration used for the managed agent to access the service.
 	Cms *CreateExternalAgentBootstrapTokenResponseBodyDataCms `json:"cms,omitempty" xml:"cms,omitempty" type:"Struct"`
-	// The network type for access. Valid values: INTRANET (internal network) and INTERNET (Internet).
+	// The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet).
 	//
 	// example:
 	//

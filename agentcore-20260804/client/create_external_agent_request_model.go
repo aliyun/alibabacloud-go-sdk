@@ -18,7 +18,7 @@ type iCreateExternalAgentRequest interface {
 type CreateExternalAgentRequest struct {
 	// The request body.
 	Body *CreateExternalAgentRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
-	// The reserved query parameter. The backend does not provide idempotency guarantees for deduplication or restoring the original acceptance result based on this identifier at this time.
+	// The reserved query parameter. Currently, the backend does not provide idempotency guarantees for deduplication or restoration of the original acceptance result based on this identifier.
 	//
 	// example:
 	//
@@ -62,23 +62,41 @@ func (s *CreateExternalAgentRequest) Validate() error {
 }
 
 type CreateExternalAgentRequestBody struct {
+	// The managed runtime. workbuddy and qwen-work-cn use the collection-only mode. claude-code, openclaw, qodercli, codex, pi, dsh, hermes, and opencode use standard management. Null or empty strings are not accepted.
+	//
+	// if can be null:
+	// true
+	//
+	// example:
+	//
+	// codex
+	AdoptRuntime *string `json:"adoptRuntime,omitempty" xml:"adoptRuntime,omitempty"`
+	// The legacy client compatibility field. If omitted, it is derived from adoptRuntime. The explicit value must match the derived result. Null or empty strings are not accepted.
+	//
+	// if can be null:
+	// true
+	//
+	// example:
+	//
+	// CONNECTED
+	AdoptionMode *string `json:"adoptionMode,omitempty" xml:"adoptionMode,omitempty"`
 	// The description of the managed agent.
 	//
 	// example:
 	//
-	// Code review agent running in the user environment
+	// A code review agent that runs in the user environment
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Optional. Credentials can be bound to both PLATFORM and RUNTIME model sources. When passing the object, you must explicitly provide a non-null credentialReferences list. Common environment variables are not supported.
+	// Optional. Credentials can be bound to both PLATFORM and RUNTIME model sources. When passing this object, you must explicitly provide a non-null credentialReferences list. Common environment variables are not supported.
 	Environment *CreateExternalAgentRequestBodyEnvironment `json:"environment,omitempty" xml:"environment,omitempty" type:"Struct"`
-	// The agent instruction, used to guide the behavior of the agent.
+	// The agent instruction, which is used to guide the behavior of the agent.
 	//
 	// example:
 	//
 	// You are a code review assistant
 	Instruction *string `json:"instruction,omitempty" xml:"instruction,omitempty"`
-	// The model configuration. Available only when modelSource is PLATFORM.
+	// The model configuration. This parameter is available only when modelSource is set to PLATFORM.
 	Model *CreateExternalAgentRequestBodyModel `json:"model,omitempty" xml:"model,omitempty" type:"Struct"`
-	// The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model itself, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
+	// The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
 	//
 	// example:
 	//
@@ -92,6 +110,15 @@ type CreateExternalAgentRequestBody struct {
 	//
 	// my-external-agent
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The managed operating system, such as linux-macos or windows. It must be provided or omitted together with adoptRuntime. Null or empty strings are not accepted.
+	//
+	// if can be null:
+	// true
+	//
+	// example:
+	//
+	// linux-macos
+	OperatingSystem *string `json:"operatingSystem,omitempty" xml:"operatingSystem,omitempty"`
 	// The list of skill configurations.
 	Skills []*CreateExternalAgentRequestBodySkills `json:"skills,omitempty" xml:"skills,omitempty" type:"Repeated"`
 	// The agent template configuration.
@@ -106,6 +133,14 @@ func (s CreateExternalAgentRequestBody) String() string {
 
 func (s CreateExternalAgentRequestBody) GoString() string {
 	return s.String()
+}
+
+func (s *CreateExternalAgentRequestBody) GetAdoptRuntime() *string {
+	return s.AdoptRuntime
+}
+
+func (s *CreateExternalAgentRequestBody) GetAdoptionMode() *string {
+	return s.AdoptionMode
 }
 
 func (s *CreateExternalAgentRequestBody) GetDescription() *string {
@@ -132,6 +167,10 @@ func (s *CreateExternalAgentRequestBody) GetName() *string {
 	return s.Name
 }
 
+func (s *CreateExternalAgentRequestBody) GetOperatingSystem() *string {
+	return s.OperatingSystem
+}
+
 func (s *CreateExternalAgentRequestBody) GetSkills() []*CreateExternalAgentRequestBodySkills {
 	return s.Skills
 }
@@ -142,6 +181,16 @@ func (s *CreateExternalAgentRequestBody) GetTemplate() *CreateExternalAgentReque
 
 func (s *CreateExternalAgentRequestBody) GetTools() []*CreateExternalAgentRequestBodyTools {
 	return s.Tools
+}
+
+func (s *CreateExternalAgentRequestBody) SetAdoptRuntime(v string) *CreateExternalAgentRequestBody {
+	s.AdoptRuntime = &v
+	return s
+}
+
+func (s *CreateExternalAgentRequestBody) SetAdoptionMode(v string) *CreateExternalAgentRequestBody {
+	s.AdoptionMode = &v
+	return s
 }
 
 func (s *CreateExternalAgentRequestBody) SetDescription(v string) *CreateExternalAgentRequestBody {
@@ -171,6 +220,11 @@ func (s *CreateExternalAgentRequestBody) SetModelSource(v string) *CreateExterna
 
 func (s *CreateExternalAgentRequestBody) SetName(v string) *CreateExternalAgentRequestBody {
 	s.Name = &v
+	return s
+}
+
+func (s *CreateExternalAgentRequestBody) SetOperatingSystem(v string) *CreateExternalAgentRequestBody {
+	s.OperatingSystem = &v
 	return s
 }
 
@@ -227,7 +281,7 @@ func (s *CreateExternalAgentRequestBody) Validate() error {
 }
 
 type CreateExternalAgentRequestBodyEnvironment struct {
-	// This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced as a whole. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Only the credential ID is passed, not the actual secret key.
+	// This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced as a whole. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Only the credential ID is passed, not the actual key.
 	CredentialReferences []*CreateExternalAgentRequestBodyEnvironmentCredentialReferences `json:"credentialReferences,omitempty" xml:"credentialReferences,omitempty" type:"Repeated"`
 }
 
@@ -262,7 +316,7 @@ func (s *CreateExternalAgentRequestBodyEnvironment) Validate() error {
 }
 
 type CreateExternalAgentRequestBodyEnvironmentCredentialReferences struct {
-	// Required when a credential reference item is passed. Validated by the backend.
+	// Required when a credential reference item is passed. Verified by the backend.
 	//
 	// example:
 	//
@@ -308,7 +362,7 @@ type CreateExternalAgentRequestBodyModel struct {
 	//
 	// qwen-max
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The model token quota configuration. If not passed, no quota is configured.
+	// The model token quota configuration. If this parameter is not passed, no quota is configured.
 	Quota *CreateExternalAgentRequestBodyModelQuota `json:"quota,omitempty" xml:"quota,omitempty" type:"Struct"`
 }
 
@@ -357,25 +411,25 @@ func (s *CreateExternalAgentRequestBodyModel) Validate() error {
 }
 
 type CreateExternalAgentRequestBodyModelQuota struct {
-	// Specifies whether to enable the token quota. Defaults to true if not specified. Passing false disables and deletes existing quota rules.
+	// Specifies whether to enable the token quota. If this parameter is not specified, the default value is true. If you set this parameter to false, the quota is disabled and existing quota rules are deleted.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The quota limit type. Required and validated by the backend when the quota is enabled. Fixed value: token.
+	// The quota limit type. This parameter is required and verified by the backend when the quota is enabled. Fixed value: token.
 	//
 	// example:
 	//
 	// token
 	LimitType *string `json:"limitType,omitempty" xml:"limitType,omitempty"`
-	// The quota statistical period. Required and validated by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
+	// The quota statistical period. This parameter is required and verified by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
 	//
 	// example:
 	//
 	// day
 	PeriodType *string `json:"periodType,omitempty" xml:"periodType,omitempty"`
-	// The maximum number of tokens allowed to be consumed in a single period. Required and validated by the backend when the quota is enabled, and must be greater than 0.
+	// The maximum number of tokens allowed to be consumed in a single period. This parameter is required and verified by the backend when the quota is enabled. The value must be greater than 0.
 	//
 	// example:
 	//
@@ -440,19 +494,19 @@ type CreateExternalAgentRequestBodySkills struct {
 	//
 	// code-analysis
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The skill source type. REFERENCE references the AI Registry. STATIC is statically provided with the deployment package.
+	// The skill source type. REFERENCE references the AI registry. STATIC is statically provided with the deployment artifact.
 	//
 	// example:
 	//
 	// REFERENCE
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The skill version field for compatibility with legacy requests. Use sourceType and versionSelector for new requests. Do not submit it in combination with sourceType.
+	// The skill version field compatible with legacy requests. New requests use sourceType and versionSelector, and this parameter is not submitted in combination with sourceType.
 	//
 	// example:
 	//
 	// 1.0.0
 	Version *string `json:"version,omitempty" xml:"version,omitempty"`
-	// The skill reference version selector. Supports LABEL tags and VERSION specific versions. Defaults to LABEL/latest if omitted. Selectors are not provided for STATIC sources.
+	// The skill reference version selector, which supports the LABEL tag and the specific VERSION. If omitted, LABEL/latest is used. STATIC sources do not provide a selector.
 	VersionSelector *CreateExternalAgentRequestBodySkillsVersionSelector `json:"versionSelector,omitempty" xml:"versionSelector,omitempty" type:"Struct"`
 }
 
@@ -516,7 +570,7 @@ type CreateExternalAgentRequestBodySkillsVersionSelector struct {
 	//
 	// LABEL
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The selector value. For LABEL, it is the tag name (such as latest). For VERSION, it is the specific version number.
+	// The selector value. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
 	//
 	// example:
 	//
@@ -555,7 +609,7 @@ func (s *CreateExternalAgentRequestBodySkillsVersionSelector) Validate() error {
 }
 
 type CreateExternalAgentRequestBodyTemplate struct {
-	// The AI Registry template configuration.
+	// The AI registry template configuration.
 	AiRegistry *CreateExternalAgentRequestBodyTemplateAiRegistry `json:"aiRegistry,omitempty" xml:"aiRegistry,omitempty" type:"Struct"`
 }
 
@@ -586,7 +640,7 @@ func (s *CreateExternalAgentRequestBodyTemplate) Validate() error {
 }
 
 type CreateExternalAgentRequestBodyTemplateAiRegistry struct {
-	// The name of the template in the AI Registry.
+	// The name of the template in the AI registry.
 	//
 	// This parameter is required.
 	//
@@ -594,7 +648,7 @@ type CreateExternalAgentRequestBodyTemplateAiRegistry struct {
 	//
 	// code-review-template
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The version of the template in the AI Registry.
+	// The version of the template in the AI registry.
 	//
 	// This parameter is required.
 	//

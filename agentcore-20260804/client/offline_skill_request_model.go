@@ -45,7 +45,9 @@ func (s *OfflineSkillRequest) Validate() error {
 }
 
 type OfflineSkillRequestBody struct {
-	// The scope of the operation. Valid values: skill (the entire skill) and version (a specified version).
+	// Specifies whether to ignore associated agents and agent templates and forcibly take the skill offline.
+	Force *bool `json:"force,omitempty" xml:"force,omitempty"`
+	// The operation scope. Valid values: skill (the entire skill) and version (a specified version).
 	//
 	// example:
 	//
@@ -67,12 +69,21 @@ func (s OfflineSkillRequestBody) GoString() string {
 	return s.String()
 }
 
+func (s *OfflineSkillRequestBody) GetForce() *bool {
+	return s.Force
+}
+
 func (s *OfflineSkillRequestBody) GetScope() *string {
 	return s.Scope
 }
 
 func (s *OfflineSkillRequestBody) GetSkillVersion() *string {
 	return s.SkillVersion
+}
+
+func (s *OfflineSkillRequestBody) SetForce(v bool) *OfflineSkillRequestBody {
+	s.Force = &v
+	return s
 }
 
 func (s *OfflineSkillRequestBody) SetScope(v string) *OfflineSkillRequestBody {

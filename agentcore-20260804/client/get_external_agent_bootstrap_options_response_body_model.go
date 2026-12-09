@@ -24,7 +24,7 @@ type iGetExternalAgentBootstrapOptionsResponseBody interface {
 }
 
 type GetExternalAgentBootstrapOptionsResponseBody struct {
-	// The business status code. The value is SUCCESS for a successful request.
+	// The business status code. The value is SUCCESS if the request is successful.
 	//
 	// example:
 	//
@@ -32,13 +32,13 @@ type GetExternalAgentBootstrapOptionsResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The available access network information for the managed agent.
 	Data *GetExternalAgentBootstrapOptionsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code. The value is 200 for a successful request.
+	// The HTTP status code. The value is 200 if the request is successful.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The request processing result message.
+	// The message about the request result.
 	//
 	// example:
 	//
@@ -193,12 +193,18 @@ func (s *GetExternalAgentBootstrapOptionsResponseBodyData) Validate() error {
 type GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions struct {
 	// Indicates whether the access network is available.
 	Available *bool `json:"available,omitempty" xml:"available,omitempty"`
-	// The access network type. Valid values: INTRANET (internal network) and INTERNET (public network).
+	// The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet)
 	//
 	// example:
 	//
 	// INTERNET
 	NetworkType *string `json:"networkType,omitempty" xml:"networkType,omitempty"`
+	// The CMS reason code when the network is unavailable.
+	//
+	// example:
+	//
+	// CMS_ENDPOINT_UNAVAILABLE
+	UnavailableReasonCode *string `json:"unavailableReasonCode,omitempty" xml:"unavailableReasonCode,omitempty"`
 }
 
 func (s GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions) String() string {
@@ -217,6 +223,10 @@ func (s *GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions) GetNetw
 	return s.NetworkType
 }
 
+func (s *GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions) GetUnavailableReasonCode() *string {
+	return s.UnavailableReasonCode
+}
+
 func (s *GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions) SetAvailable(v bool) *GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions {
 	s.Available = &v
 	return s
@@ -224,6 +234,11 @@ func (s *GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions) SetAvai
 
 func (s *GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions) SetNetworkType(v string) *GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions {
 	s.NetworkType = &v
+	return s
+}
+
+func (s *GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions) SetUnavailableReasonCode(v string) *GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions {
+	s.UnavailableReasonCode = &v
 	return s
 }
 

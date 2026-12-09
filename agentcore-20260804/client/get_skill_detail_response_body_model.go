@@ -72,7 +72,7 @@ type GetSkillDetailResponseBodyData struct {
 	//
 	// example:
 	//
-	// Sample description to illustrate the resource purpose
+	// Sample description to illustrate the purpose of the resource
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The total number of downloads.
 	//
@@ -80,21 +80,21 @@ type GetSkillDetailResponseBodyData struct {
 	//
 	// 10
 	DownloadCount *int64 `json:"downloadCount,omitempty" xml:"downloadCount,omitempty"`
-	// The draft pattern. HEAD indicates that the skill has a persistent draft, and VERSIONED indicates that a draft with a version number is created for each edit. This is determined by the server, and clients invoke What to do next by routing based on this value.
+	// The draft pattern. HEAD indicates that the skill has a persistent draft, and VERSIONED indicates that each edit creates a draft with a version number. This is determined by the server, and the invoker determines the routing for What to do next based on this value.
 	//
 	// example:
 	//
 	// HEAD
 	DraftMode *string `json:"draftMode,omitempty" xml:"draftMode,omitempty"`
-	// Indicates whether the root data is editable.
+	// Specifies whether the root data is editable.
 	Editable *bool `json:"editable,omitempty" xml:"editable,omitempty"`
-	// The version being edited. The value is HEAD in HEAD draft mode.
+	// The version being edited.
 	//
 	// example:
 	//
 	// 1.0.0
 	EditingVersion *string `json:"editingVersion,omitempty" xml:"editingVersion,omitempty"`
-	// Indicates whether the skill is enabled.
+	// Specifies whether the skill is enabled.
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
 	// The source tag.
 	//
@@ -128,7 +128,7 @@ type GetSkillDetailResponseBodyData struct {
 	//
 	// alice
 	Owner *string `json:"owner,omitempty" xml:"owner,omitempty"`
-	// The version under review. The value is HEAD in HEAD draft mode.
+	// The version under review.
 	//
 	// example:
 	//
@@ -154,7 +154,7 @@ type GetSkillDetailResponseBodyData struct {
 	//
 	// ws-1234567890abcdef
 	WorkspaceId *string `json:"workspaceId,omitempty" xml:"workspaceId,omitempty"`
-	// Indicates whether the current user has write permissions.
+	// Specifies whether the current user has write permissions.
 	Writeable *bool `json:"writeable,omitempty" xml:"writeable,omitempty"`
 }
 
@@ -379,7 +379,7 @@ type GetSkillDetailResponseBodyDataVersions struct {
 	//
 	// example:
 	//
-	// Sample description to illustrate the resource purpose
+	// Sample description to illustrate the purpose of the resource
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The number of downloads.
 	//
@@ -405,7 +405,7 @@ type GetSkillDetailResponseBodyDataVersions struct {
 	//
 	// 1787671022000
 	UpdateTime *int64 `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
-	// The version number. A value of HEAD indicates a persistent draft, which should be displayed as a draft in the user interface.
+	// The version number.
 	//
 	// example:
 	//

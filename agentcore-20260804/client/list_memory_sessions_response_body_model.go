@@ -30,39 +30,39 @@ type iListMemorySessionsResponseBody interface {
 }
 
 type ListMemorySessionsResponseBody struct {
-	// The business status code.
+	// The code of the request processing result.
 	//
 	// example:
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The HTTP status code.
+	// The HTTP status code corresponding to the request processing result.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The list of sessions.
+	// A record on the current page.
 	Items []*ListMemorySessionsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The maximum number of records per page.
+	// The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The response message.
+	// The description of the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The pagination token for the next page.
+	// The token for the next page. If this parameter is not returned, no more results are available.
 	//
 	// example:
 	//
 	// eyJvZmZzZXQiOjEwMH0=
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The request ID.
+	// The unique ID of the request. You can provide this value when troubleshooting call issues.
 	//
 	// example:
 	//
@@ -70,11 +70,11 @@ type ListMemorySessionsResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 	// Indicates whether the request is successful.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The total number of records.
+	// The total number of records that meet the filter conditions. This field may be empty if statistics are not provided.
 	//
 	// example:
 	//
-	// null
+	// 20
 	TotalCount *int64 `json:"totalCount,omitempty" xml:"totalCount,omitempty"`
 }
 
@@ -181,7 +181,7 @@ func (s *ListMemorySessionsResponseBody) Validate() error {
 }
 
 type ListMemorySessionsResponseBodyItems struct {
-	// The agent ID. This field is not returned if the session is not associated with an agent ID.
+	// The agent ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
 	//
 	// example:
 	//
@@ -199,25 +199,25 @@ type ListMemorySessionsResponseBodyItems struct {
 	//
 	// {"topic":"hiking"}
 	Metadata map[string]*string `json:"metadata,omitempty" xml:"metadata,omitempty"`
-	// The session ID.
+	// The session ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
 	//
 	// example:
 	//
 	// session-001
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// The business team ID defined by the caller. If specified, the value cannot be empty and can be up to 128 UTF-8 bytes in length.
+	// The business team ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
 	//
 	// example:
 	//
 	// team-001
 	TeamId *string `json:"teamId,omitempty" xml:"teamId,omitempty"`
-	// The session title.
+	// The title of the session.
 	//
 	// example:
 	//
 	// Travel plan
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The user ID. This field is not returned if the session is not associated with a user ID.
+	// The business user ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.
 	//
 	// example:
 	//

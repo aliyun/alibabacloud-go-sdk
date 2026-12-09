@@ -24,7 +24,7 @@ type iUpdateExternalAgentResponseBody interface {
 }
 
 type UpdateExternalAgentResponseBody struct {
-	// The business status code. The value is SUCCESS for a successful request.
+	// The business status code. A value of SUCCESS indicates success.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type UpdateExternalAgentResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The details of the updated managed agent.
 	Data *UpdateExternalAgentResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code. The value is 200 for a successful request.
+	// The HTTP status code. A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -126,6 +126,18 @@ func (s *UpdateExternalAgentResponseBody) Validate() error {
 }
 
 type UpdateExternalAgentResponseBodyData struct {
+	// The runtime selected during onboarding. This field may be omitted in historical records.
+	//
+	// example:
+	//
+	// codex
+	AdoptRuntime *string `json:"adoptRuntime,omitempty" xml:"adoptRuntime,omitempty"`
+	// The adoption mode, such as CONNECTED or COLLECTION_ONLY. This value is determined by the server.
+	//
+	// example:
+	//
+	// CONNECTED
+	AdoptionMode *string `json:"adoptionMode,omitempty" xml:"adoptionMode,omitempty"`
 	// The managed agent ID.
 	//
 	// example:
@@ -156,7 +168,7 @@ type UpdateExternalAgentResponseBodyData struct {
 	//
 	// example:
 	//
-	// A code review agent that runs in the user environment
+	// A code review agent running in the user environment
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The credential binding configuration.
 	Environment *UpdateExternalAgentResponseBodyDataEnvironment `json:"environment,omitempty" xml:"environment,omitempty" type:"Struct"`
@@ -182,7 +194,7 @@ type UpdateExternalAgentResponseBodyData struct {
 	LatestVersionStatus *string `json:"latestVersionStatus,omitempty" xml:"latestVersionStatus,omitempty"`
 	// The model configuration. This parameter is available only when modelSource is set to PLATFORM.
 	Model *UpdateExternalAgentResponseBodyDataModel `json:"model,omitempty" xml:"model,omitempty" type:"Struct"`
-	// The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model itself, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
+	// The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).
 	//
 	// example:
 	//
@@ -194,6 +206,12 @@ type UpdateExternalAgentResponseBodyData struct {
 	//
 	// my-external-agent
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The managed operating system, such as Linux, macOS, or Windows. This field may be omitted in historical records.
+	//
+	// example:
+	//
+	// linux-macos
+	OperatingSystem *string `json:"operatingSystem,omitempty" xml:"operatingSystem,omitempty"`
 	// The region ID.
 	//
 	// example:
@@ -238,6 +256,14 @@ func (s UpdateExternalAgentResponseBodyData) String() string {
 
 func (s UpdateExternalAgentResponseBodyData) GoString() string {
 	return s.String()
+}
+
+func (s *UpdateExternalAgentResponseBodyData) GetAdoptRuntime() *string {
+	return s.AdoptRuntime
+}
+
+func (s *UpdateExternalAgentResponseBodyData) GetAdoptionMode() *string {
+	return s.AdoptionMode
 }
 
 func (s *UpdateExternalAgentResponseBodyData) GetAgentId() *string {
@@ -296,6 +322,10 @@ func (s *UpdateExternalAgentResponseBodyData) GetName() *string {
 	return s.Name
 }
 
+func (s *UpdateExternalAgentResponseBodyData) GetOperatingSystem() *string {
+	return s.OperatingSystem
+}
+
 func (s *UpdateExternalAgentResponseBodyData) GetRegionId() *string {
 	return s.RegionId
 }
@@ -326,6 +356,16 @@ func (s *UpdateExternalAgentResponseBodyData) GetUpdatedAt() *string {
 
 func (s *UpdateExternalAgentResponseBodyData) GetWorkspaceId() *string {
 	return s.WorkspaceId
+}
+
+func (s *UpdateExternalAgentResponseBodyData) SetAdoptRuntime(v string) *UpdateExternalAgentResponseBodyData {
+	s.AdoptRuntime = &v
+	return s
+}
+
+func (s *UpdateExternalAgentResponseBodyData) SetAdoptionMode(v string) *UpdateExternalAgentResponseBodyData {
+	s.AdoptionMode = &v
+	return s
 }
 
 func (s *UpdateExternalAgentResponseBodyData) SetAgentId(v string) *UpdateExternalAgentResponseBodyData {
@@ -395,6 +435,11 @@ func (s *UpdateExternalAgentResponseBodyData) SetModelSource(v string) *UpdateEx
 
 func (s *UpdateExternalAgentResponseBodyData) SetName(v string) *UpdateExternalAgentResponseBodyData {
 	s.Name = &v
+	return s
+}
+
+func (s *UpdateExternalAgentResponseBodyData) SetOperatingSystem(v string) *UpdateExternalAgentResponseBodyData {
+	s.OperatingSystem = &v
 	return s
 }
 
@@ -504,13 +549,13 @@ type UpdateExternalAgentResponseBodyDataConfiguredSkills struct {
 	//
 	// REFERENCE
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The legacy compatibility field. For new requests, use sourceType and versionSelector.
+	// The legacy compatibility field. Use sourceType and versionSelector for new requests.
 	//
 	// example:
 	//
 	// 1.0.0
 	Version *string `json:"version,omitempty" xml:"version,omitempty"`
-	// The skill reference version selector, which supports LABEL tags and VERSION specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+	// The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
 	VersionSelector *UpdateExternalAgentResponseBodyDataConfiguredSkillsVersionSelector `json:"versionSelector,omitempty" xml:"versionSelector,omitempty" type:"Struct"`
 }
 
@@ -613,7 +658,7 @@ func (s *UpdateExternalAgentResponseBodyDataConfiguredSkillsVersionSelector) Val
 }
 
 type UpdateExternalAgentResponseBodyDataEnvironment struct {
-	// The list of credential references. You must explicitly provide this list when passing the environment object, and it cannot be null. The list is replaced in its entirety. If you do not pass environment during an update, the original binding is retained. If you pass an empty list or set environment to null, the binding is cleared. Pass only the credential ID, not the actual key.
+	// When the environment object is passed, you must explicitly provide this list, and it cannot be null. The list is replaced in its entirety. If the environment parameter is not passed during an update, the original binding is retained. If an empty list is passed or the environment parameter is null, the binding is cleared. Pass only the credential ID, not the actual key.
 	CredentialReferences []*UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences `json:"credentialReferences,omitempty" xml:"credentialReferences,omitempty" type:"Repeated"`
 }
 
@@ -648,7 +693,7 @@ func (s *UpdateExternalAgentResponseBodyDataEnvironment) Validate() error {
 }
 
 type UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences struct {
-	// The credential ID. This parameter is required when passing a credential reference item and is verified by the backend.
+	// This parameter is required when a credential reference item is passed and is validated by the backend.
 	//
 	// example:
 	//
@@ -786,7 +831,7 @@ type UpdateExternalAgentResponseBodyDataModel struct {
 	//
 	// qwen-max
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The model token quota configuration and usage status for the current period. This field is empty if no quota is configured.
+	// The model token quota configuration and the quota usage status for the current period. This field is empty if no quota is configured.
 	Quota *UpdateExternalAgentResponseBodyDataModelQuota `json:"quota,omitempty" xml:"quota,omitempty" type:"Struct"`
 }
 
@@ -955,13 +1000,13 @@ func (s *UpdateExternalAgentResponseBodyDataModelQuota) Validate() error {
 }
 
 type UpdateExternalAgentResponseBodyDataSkills struct {
-	// The effective version applied at runtime. This field is read-only.
+	// The effective runtime version. This field is read-only.
 	//
 	// example:
 	//
 	// 1.0.0
 	AppliedVersion *string `json:"appliedVersion,omitempty" xml:"appliedVersion,omitempty"`
-	// Indicates whether the skill is from a fixed template. This field is read-only, and template items cannot be removed.
+	// Indicates whether the skill is from a fixed template. This field is read-only. Template items cannot be removed.
 	//
 	// example:
 	//
@@ -985,13 +1030,13 @@ type UpdateExternalAgentResponseBodyDataSkills struct {
 	//
 	// REFERENCE
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
+	// The current target version compatible with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
 	//
 	// example:
 	//
 	// 1.0.0
 	Version *string `json:"version,omitempty" xml:"version,omitempty"`
-	// The skill reference version selector, which supports LABEL tags and VERSION specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+	// The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
 	VersionSelector *UpdateExternalAgentResponseBodyDataSkillsVersionSelector `json:"versionSelector,omitempty" xml:"versionSelector,omitempty" type:"Struct"`
 }
 
