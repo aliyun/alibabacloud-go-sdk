@@ -1,7 +1,5 @@
-2026-12-08 Version: v6.3.7
-- Update API DescribeClientEvents: add response parameters Body.Events.$.City.
-- Update API DescribeClientEvents: add response parameters Body.Events.$.CityEn.
-
+2026-12-09 Version: v6.3.7
+- Generated golang 2020-09-30 for ecd.
 
 2026-12-08 Version: v6.3.7
 - Generated golang 2020-09-30 for ecd.
