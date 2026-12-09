@@ -475,6 +475,76 @@ func (client *Client) CheckServiceLinkedRole(request *CheckServiceLinkedRoleRequ
 
 // Summary:
 //
+// Enables the AI function and creates built-in AI resources.
+//
+// @param request - CreateAIResourceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateAIResourceResponse
+func (client *Client) CreateAIResourceWithOptions(request *CreateAIResourceRequest, runtime *dara.RuntimeOptions) (_result *CreateAIResourceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.Product) {
+		query["Product"] = request.Product
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateAIResource"),
+		Version:     dara.String("2023-05-22"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateAIResourceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Enables the AI function and creates built-in AI resources.
+//
+// @param request - CreateAIResourceRequest
+//
+// @return CreateAIResourceResponse
+func (client *Client) CreateAIResource(request *CreateAIResourceRequest) (_result *CreateAIResourceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateAIResourceResponse{}
+	_body, _err := client.CreateAIResourceWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a cluster for a specified ApsaraDB for SelectDB instance.
 //
 // Description:
@@ -1538,6 +1608,76 @@ func (client *Client) DeleteVirtualCluster(request *DeleteVirtualClusterRequest)
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteVirtualClusterResponse{}
 	_body, _err := client.DeleteVirtualClusterWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves AI resources.
+//
+// @param request - DescribeAIResourceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeAIResourceResponse
+func (client *Client) DescribeAIResourceWithOptions(request *DescribeAIResourceRequest, runtime *dara.RuntimeOptions) (_result *DescribeAIResourceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.Product) {
+		query["Product"] = request.Product
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeAIResource"),
+		Version:     dara.String("2023-05-22"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeAIResourceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves AI resources.
+//
+// @param request - DescribeAIResourceRequest
+//
+// @return DescribeAIResourceResponse
+func (client *Client) DescribeAIResource(request *DescribeAIResourceRequest) (_result *DescribeAIResourceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeAIResourceResponse{}
+	_body, _err := client.DescribeAIResourceWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
