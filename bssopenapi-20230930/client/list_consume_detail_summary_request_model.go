@@ -26,25 +26,49 @@ type iListConsumeDetailSummaryRequest interface {
 }
 
 type ListConsumeDetailSummaryRequest struct {
+	// The list of bill filter conditions. Each item specifies a field, a matching method, and candidate values. Multiple fields can be combined for filtering.
+	//
+	// example:
+	//
+	// [{"FilterField":"ProductCode","Operation":"IN","Values":["ecs"]}]
 	CommonFilters []*ListConsumeDetailSummaryRequestCommonFilters `json:"CommonFilters,omitempty" xml:"CommonFilters,omitempty" type:"Repeated"`
+	// The summary dimension. BILLING_ITEM summarizes by billing item, which is the default value. RESOURCE summarizes by resource. PRODUCT summarizes by product. ACCOUNT summarizes by account.
+	//
 	// example:
 	//
 	// BILLING_ITEM
-	DimensionType  *string                                          `json:"DimensionType,omitempty" xml:"DimensionType,omitempty"`
+	DimensionType *string `json:"DimensionType,omitempty" xml:"DimensionType,omitempty"`
+	// The enterprises and their accounts to query. If omitted or an empty list is passed, the current account is queried.
+	//
+	// example:
+	//
+	// [{"EcId":"100001","AccountIds":[1234567890123456]}]
 	EcIdAccountIds []*ListConsumeDetailSummaryRequestEcIdAccountIds `json:"EcIdAccountIds,omitempty" xml:"EcIdAccountIds,omitempty" type:"Repeated"`
+	// The maximum number of summary records returned per page. Pass in a positive integer.
+	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The level-1 marketplace ID. If omitted, the marketplace to which the current user belongs is used.
+	//
 	// example:
 	//
 	// 26842
 	Nbid *string `json:"Nbid,omitempty" xml:"Nbid,omitempty"`
+	// The pagination token. Omit this parameter for the first query. For subsequent queries, pass in the NextToken returned in the previous response.
+	//
 	// example:
 	//
 	// eyJwYWdlIjoyfQ==
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The billing period and time granularity for the query. Query a date range within the same billing month by day, or query a single billing month by month.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// {"Granularity":"DAILY","StartTime":"2025-08-06","EndTime":"2025-08-06"}
 	Period *ListConsumeDetailSummaryRequestPeriod `json:"Period,omitempty" xml:"Period,omitempty" type:"Struct"`
 }
 
@@ -147,15 +171,24 @@ func (s *ListConsumeDetailSummaryRequest) Validate() error {
 }
 
 type ListConsumeDetailSummaryRequestCommonFilters struct {
+	// The name of the filter field. For example, use ProductCode to filter cloud products and CommodityCode to filter commodities. For optional fields and operations, refer to the supplementary description of request parameters.
+	//
 	// example:
 	//
 	// ProductCode
 	FilterField *string `json:"FilterField,omitempty" xml:"FilterField,omitempty"`
+	// The matching method. The operator is case-insensitive. IN indicates including any candidate value, which is the default value. NOT indicates excluding candidate values. PREFIX indicates matching a specified prefix. For operations supported by each field, refer to the supplementary description of request parameters.
+	//
 	// example:
 	//
 	// IN
-	Operation *string   `json:"Operation,omitempty" xml:"Operation,omitempty"`
-	Values    []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
+	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
+	// The candidate values for the field. The elements are strings. For example, pass in product codes when filtering by cloud product.
+	//
+	// example:
+	//
+	// ["ecs"]
+	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
 func (s ListConsumeDetailSummaryRequestCommonFilters) String() string {
@@ -198,7 +231,14 @@ func (s *ListConsumeDetailSummaryRequestCommonFilters) Validate() error {
 }
 
 type ListConsumeDetailSummaryRequestEcIdAccountIds struct {
+	// The list of account IDs to query under the enterprise. Leave it empty to select all accounts that you have permission to query under the enterprise.
+	//
+	// example:
+	//
+	// [1234567890123456]
 	AccountIds []*int64 `json:"AccountIds,omitempty" xml:"AccountIds,omitempty" type:"Repeated"`
+	// The ID of the enterprise entity to query. Use this parameter together with AccountIds in the same item.
+	//
 	// example:
 	//
 	// 100001
@@ -236,14 +276,20 @@ func (s *ListConsumeDetailSummaryRequestEcIdAccountIds) Validate() error {
 }
 
 type ListConsumeDetailSummaryRequestPeriod struct {
+	// Required for daily summary in YYYY-MM-DD format. The end date can be the same as the start date, must be within the same billing month, and must not be earlier than the start date. Optional for monthly summary. If specified, it must be the same as StartTime.
+	//
 	// example:
 	//
 	// 2025-08-06
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// Required. DAILY indicates summary by day, and MONTHLY indicates summary by month.
+	//
 	// example:
 	//
 	// DAILY
 	Granularity *string `json:"Granularity,omitempty" xml:"Granularity,omitempty"`
+	// Required. Specify the start date in YYYY-MM-DD format for daily summary, or the billing month in YYYY-MM format for monthly summary.
+	//
 	// example:
 	//
 	// 2025-08-06

@@ -20,15 +20,22 @@ type iListSplitDetailSummaryResponseBody interface {
 }
 
 type ListSplitDetailSummaryResponseBody struct {
+	// The split bill summary records for the current page. Each record corresponds to a split bill summary result at the selected daily or monthly granularity.
 	Data []*ListSplitDetailSummaryResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
+	// The maximum number of records returned per page for this query.
+	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The pagination cursor for the next page. An empty value indicates that the last page is reached.
+	//
 	// example:
 	//
 	// example-next-token
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The unique identifier for this API request. You can provide this value when troubleshooting issues.
+	//
 	// example:
 	//
 	// 00000000-0000-4000-8000-000000000001
@@ -93,193 +100,299 @@ func (s *ListSplitDetailSummaryResponseBody) Validate() error {
 }
 
 type ListSplitDetailSummaryResponseBodyData struct {
+	// The amount after discount. The amount after deducting the subscription-covered portion and the bill discount, which still includes the portion that can be offset by coupons.
+	//
+	// AmountAfterDiscount = GrossAmount - SubscriptionDeductGrossAmount - DiscountAmount.
+	//
 	// example:
 	//
 	// 0
 	AmountAfterDiscount *string `json:"AmountAfterDiscount,omitempty" xml:"AmountAfterDiscount,omitempty"`
+	// The amount after subscription deduction. The remaining pay-as-you-go cost after deducting the gross amount of the subscription-covered portion from the total gross amount.
+	//
+	// AmountAfterSubscriptionDeduction = GrossAmount - SubscriptionDeductGrossAmount.
+	//
+	// In the example, the 5 CNY pay-as-you-go cost is fully covered by the savings plan, leaving 0 CNY.
+	//
 	// example:
 	//
 	// 0
 	AmountAfterSubscriptionDeduction *string `json:"AmountAfterSubscriptionDeduction,omitempty" xml:"AmountAfterSubscriptionDeduction,omitempty"`
+	// The billing date. The date when the customer incurred consumption by using cloud products. For daily summaries, this value is returned in the yyyy-MM-dd format. For example, August 6, 2025 is returned as 2025-08-06.
+	//
 	// example:
 	//
 	// 2025-08-06
 	BillingDate *string `json:"BillingDate,omitempty" xml:"BillingDate,omitempty"`
+	// The billing item code. Identifies the specific item within the commodity that incurred the cost. In the new version of the bill, the billing item code for the instance type of the ECS commodity is instance_type.
+	//
 	// example:
 	//
 	// instance_type
 	BillingItemCode *string `json:"BillingItemCode,omitempty" xml:"BillingItemCode,omitempty"`
+	// The billing item name. Indicates the specific charge item to which this cloud resource cost belongs, such as the instance type of ECS.
+	//
 	// example:
 	//
-	// 实例规格
+	// Instance type
 	BillingItemName *string `json:"BillingItemName,omitempty" xml:"BillingItemName,omitempty"`
+	// The billing month. The month to which the bill belongs as listed in the contract. The API returns this value in the yyyy-MM format. For example, August 2025 is returned as 2025-08.
+	//
 	// example:
 	//
 	// 2025-08
 	BillingMonth *string `json:"BillingMonth,omitempty" xml:"BillingMonth,omitempty"`
+	// The duration. The duration that is billed when purchasing or using the cloud product. If the duration is offset by benefits such as reserved instances, the billed duration is equal to the duration before the offset minus the offset duration.
+	//
 	// example:
 	//
 	// 1
 	ChargeDuration *string `json:"ChargeDuration,omitempty" xml:"ChargeDuration,omitempty"`
+	// The duration unit. Used to explain the value of ChargeDuration. For example, 1 hour corresponds to the value 1 and the unit Hour.
+	//
 	// example:
 	//
-	// 小时
+	// Hour
 	ChargeDurationUnit *string `json:"ChargeDurationUnit,omitempty" xml:"ChargeDurationUnit,omitempty"`
+	// The commodity code. Identifies a specific commodity sold under the cloud product. For example, the ECS product also includes the snapshot commodity with the code snapshot.
+	//
 	// example:
 	//
 	// ecs
 	CommodityCode *string `json:"CommodityCode,omitempty" xml:"CommodityCode,omitempty"`
+	// The commodity name. The name of the commodity sold corresponding to CommodityCode. For example, when the commodity code is snapshot, the commodity name is snapshot.
+	//
 	// example:
 	//
-	// 云服务器ECS-按量付费
+	// Elastic Computing Service server - Pay-as-you-go
 	CommodityName *string `json:"CommodityName,omitempty" xml:"CommodityName,omitempty"`
+	// The transaction type. A subscription order can correspond to a new purchase, renewal, downgrade, upgrade, unsubscription, or exchange. Pay-as-you-go corresponds to postpaid. An increase or decrease in a historical bill corresponds to an adjustment. An installment business can correspond to a fixed-fee installment.
+	//
 	// example:
 	//
-	// 后付费
+	// Postpaid
 	ConsumeType *string `json:"ConsumeType,omitempty" xml:"ConsumeType,omitempty"`
+	// The cost category. Records the name and value of the cost category that this cost matches, returned as a string. The example indicates that this cost is classified under the Retail value in the Business Line category.
+	//
 	// example:
 	//
-	// {"业务线":"零售"}
+	// {"Business Line":"Retail"}
 	CostCategories *string `json:"CostCategories,omitempty" xml:"CostCategories,omitempty"`
+	// The cost center. A cost classification unit maintained by the customer, which can be used to allocate split bill costs by department or project.
+	//
 	// example:
 	//
-	// 研发部
+	// R&D Department
 	CostCenter *string `json:"CostCenter,omitempty" xml:"CostCenter,omitempty"`
+	// The coupon deduction amount. The amount offset by coupons for this bill. This amount cannot be used for invoicing.
+	//
 	// example:
 	//
 	// 0
 	CouponDeductionAmount *string `json:"CouponDeductionAmount,omitempty" xml:"CouponDeductionAmount,omitempty"`
+	// The currency. Indicates the currency used for the list price. CNY indicates Chinese Yuan.
+	//
 	// example:
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
+	// The discount amount. The total amount of discounts enjoyed by this bill, including official website discounts and contract discounts. The coupon deduction amount is separately listed in CouponDeductionAmount.
+	//
 	// example:
 	//
 	// 0
 	DiscountAmount *string `json:"DiscountAmount,omitempty" xml:"DiscountAmount,omitempty"`
+	// The gross amount. The total cost calculated based on the list price of the resource configuration selected by the customer. In the savings plan example in the documentation, 5 instances run for 1 hour each, and the list price per instance per hour is 1 CNY, resulting in a total gross amount of 5 CNY.
+	//
 	// example:
 	//
 	// 5
 	GrossAmount *string `json:"GrossAmount,omitempty" xml:"GrossAmount,omitempty"`
+	// The instance ID at the billing granularity. The cloud product aggregates costs based on this object. The billing granularity varies for different products. If the billing object is inconsistent with the resource granularity managed by the enterprise, costs can be further aggregated by attached resource.
+	//
 	// example:
 	//
 	// i-example001
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The instance specification. Indicates the cloud resource specification corresponding to this billing item. For example, ecs.g6.xlarge is an ECS instance type.
+	//
 	// example:
 	//
 	// ecs.g6.xlarge
 	InstanceSpec *string `json:"InstanceSpec,omitempty" xml:"InstanceSpec,omitempty"`
+	// The public IP address. The public IP address of the cloud resource corresponding to the bill.
+	//
 	// example:
 	//
 	// 203.0.113.10
 	InternetIp *string `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
+	// The private IP address. The IP address of the cloud resource corresponding to the bill in the private network.
+	//
 	// example:
 	//
 	// 10.0.0.10
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
+	// The ID of the split bill summary record. Used to identify a record in the current daily or monthly summary result.
+	//
 	// example:
 	//
 	// example-line-001
 	LineItemId *string `json:"LineItemId,omitempty" xml:"LineItemId,omitempty"`
+	// The line item type. Indicates the cause of the cost. Subscription prepaid costs are incurred when paying for subscription, resource plan, or savings plan orders. Subscription postpaid costs correspond to the postpaid portion of a subscription. Subscription unsubscription costs correspond to unsubscription refunds. Pay-as-you-go costs for cloud resources are generated based on the actual usage within the billing cycle. Other types include adjustment costs, rounding costs, minimum commitment and cap costs, and commission costs.
+	//
 	// example:
 	//
-	// 云资源按量费用
+	// Pay-as-you-go costs for cloud resources
 	LineItemType *string `json:"LineItemType,omitempty" xml:"LineItemType,omitempty"`
+	// The list price. The list unit price applicable to the commodity billing item. For example, when ECS is priced by instance and by hour, this parameter specifies the list unit price per instance per hour.
+	//
 	// example:
 	//
 	// 1
 	ListPrice *string `json:"ListPrice,omitempty" xml:"ListPrice,omitempty"`
+	// The price unit. The pricing unit of the list price, corresponding to the usage and duration units of the billing item.
+	//
 	// example:
 	//
-	// 元/台/小时
+	// CNY/Instance/Hour
 	ListPriceUnit *string `json:"ListPriceUnit,omitempty" xml:"ListPriceUnit,omitempty"`
+	// <props="china">The payable amount (tax-inclusive): the actual amount payable by the user after enjoying subscription deduction, discounts, and coupon deduction.
+	//
+	// Payable amount = GrossAmount - SubscriptionDeductGrossAmount - DiscountAmount - CouponDeductionAmount.
+	//
+	// <props="intl">The payable amount: the actual amount payable by the user after enjoying subscription deduction, discounts, and coupon deduction. Taxes are listed separately as an independent line item type, so the payable amount in a single bill line is tax-exclusive.
+	//
+	// Payable amount = GrossAmount - SubscriptionDeductGrossAmount - DiscountAmount - CouponDeductionAmount.
+	//
 	// example:
 	//
 	// 0
 	PayableAmount *string `json:"PayableAmount,omitempty" xml:"PayableAmount,omitempty"`
+	// The product code. Identifies the Alibaba Cloud product that incurred the cost. You can also verify the cost by specific commodity and billing item under the product.
+	//
 	// example:
 	//
 	// ecs
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
+	// The product name. The name of the cloud product corresponding to ProductCode.
+	//
 	// example:
 	//
-	// 云服务器 ECS
+	// Elastic Compute Service
 	ProductName *string `json:"ProductName,omitempty" xml:"ProductName,omitempty"`
+	// The purchase configuration. Describes the configuration adopted for the current billing item, such as the vCPU and memory combination corresponding to the instance type.
+	//
 	// example:
 	//
 	// 4 vCPU 16 GiB
 	PurchaseConfiguration *string `json:"PurchaseConfiguration,omitempty" xml:"PurchaseConfiguration,omitempty"`
+	// The region. The region selected when placing an order for a product deployed across regions, corresponding to RegionCode.
+	//
 	// example:
 	//
-	// 华东2（上海）
+	// China (Shanghai)
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
+	// The region code. The standard code of the logical region to which the cloud resource belongs. For example, cn-beijing indicates China (Beijing) and cn-shanghai indicates China (Shanghai).
+	//
 	// example:
 	//
 	// cn-shanghai
 	RegionCode *string `json:"RegionCode,omitempty" xml:"RegionCode,omitempty"`
+	// The resource group. The group specified by the customer for the cloud resource in the Resource Management console.
+	//
 	// example:
 	//
-	// 生产环境
+	// Production environment
 	ResourceGroup *string `json:"ResourceGroup,omitempty" xml:"ResourceGroup,omitempty"`
+	// The resource ID. The identifier used to uniquely identify the resource in the cloud product, allowing the customer to verify the cost by actual cloud resource.
+	//
 	// example:
 	//
 	// i-example001
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
+	// The resource name. The name set by the customer for the cloud resource, which can be used to identify the resource in the bill.
+	//
 	// example:
 	//
 	// web-prod-01
 	ResourceName *string `json:"ResourceName,omitempty" xml:"ResourceName,omitempty"`
+	// The resource ownership account. The name of the account that actually uses the cloud resource instance, corresponding to ResourceOwnerAccountId.
+	//
 	// example:
 	//
 	// owner@example.com
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
+	// The ID of the resource ownership account. Identifies the account that actually uses the cloud resource instance, which can be different from the ID of the account that purchased the instance.
+	//
 	// example:
 	//
 	// 1000000000000002
 	ResourceOwnerAccountId *string `json:"ResourceOwnerAccountId,omitempty" xml:"ResourceOwnerAccountId,omitempty"`
+	// The resource purchase account. The name of the Alibaba Cloud account that purchased the cloud resource instance, corresponding to ResourcePurchaseAccountId.
+	//
 	// example:
 	//
 	// purchase@example.com
 	ResourcePurchaseAccount *string `json:"ResourcePurchaseAccount,omitempty" xml:"ResourcePurchaseAccount,omitempty"`
+	// The ID of the resource purchase account. Identifies the Alibaba Cloud account that purchased the cloud resource instance.
+	//
 	// example:
 	//
 	// 1000000000000001
 	ResourcePurchaseAccountId *string `json:"ResourcePurchaseAccountId,omitempty" xml:"ResourcePurchaseAccountId,omitempty"`
+	// The resource tag. The key-value pair added by the customer to the cloud resource. In the example, the tag key is department and the tag value is R&D.
+	//
 	// example:
 	//
-	// {"department":"研发"}
+	// {"department":"R&D"}
 	ResourceTag *string `json:"ResourceTag,omitempty" xml:"ResourceTag,omitempty"`
+	// The service entity. The company that provides the product or service listed in the bill. The service entity may vary for different products.
+	//
 	// example:
 	//
-	// 阿里云计算有限公司
+	// Alibaba Cloud Computing Ltd
 	ServiceEntity *string `json:"ServiceEntity,omitempty" xml:"ServiceEntity,omitempty"`
+	// The ID of the attached resource. The identity of the specific object to which the cost is split. When billed by OSS bucket, this parameter returns the identity of the corresponding bucket. When billed by elastic IP address (EIP) under an Internet Shared Bandwidth, this parameter returns the identity of the corresponding EIP.
+	//
 	// example:
 	//
 	// example-bucket
 	SplitItemId *string `json:"SplitItemId,omitempty" xml:"SplitItemId,omitempty"`
+	// The name of the attached resource. The name of the specific object to which this cost is split. For example, when Object Storage Service (OSS) is billed by bucket, this parameter returns the name of the corresponding bucket.
+	//
 	// example:
 	//
 	// example-bucket
 	SplitItemName *string `json:"SplitItemName,omitempty" xml:"SplitItemName,omitempty"`
+	// The subscription deduction amount. The committed spend actually consumed by the savings plan to cover the pay-as-you-go costs. In the example, the 5 CNY list price is offset at a 40% discount, consuming 2 CNY of the committed spend.
+	//
 	// example:
 	//
 	// 2
 	SubscriptionDeductAmount *string `json:"SubscriptionDeductAmount,omitempty" xml:"SubscriptionDeductAmount,omitempty"`
+	// The subscription deducted gross amount. The pay-as-you-go resource costs covered by the savings plan are valued at the list price. In the documentation example, 5 instances run for 1 hour each, and the list price per instance per hour is 1 CNY, resulting in a total deducted gross amount of 5 CNY.
+	//
 	// example:
 	//
 	// 5
 	SubscriptionDeductGrossAmount *string `json:"SubscriptionDeductGrossAmount,omitempty" xml:"SubscriptionDeductGrossAmount,omitempty"`
+	// The usage. The actual quantity that enters the billing formula after purchasing or using the cloud product. When the usage is offset by a resource plan or free quota, the billed usage is equal to the usage before the offset minus the offset usage.
+	//
 	// example:
 	//
 	// 5
 	Usage *string `json:"Usage,omitempty" xml:"Usage,omitempty"`
+	// The usage unit. Used to explain the value of Usage. The specific unit varies depending on the billing item.
+	//
 	// example:
 	//
-	// 台
+	// Instance
 	UsageUnit *string `json:"UsageUnit,omitempty" xml:"UsageUnit,omitempty"`
+	// The zone. The specific zone within the region where the cloud resource is deployed.
+	//
 	// example:
 	//
-	// 上海可用区 B
+	// Shanghai Zone B
 	Zone *string `json:"Zone,omitempty" xml:"Zone,omitempty"`
 }
 

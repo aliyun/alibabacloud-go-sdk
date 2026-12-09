@@ -30,33 +30,33 @@ type ListConsumeSummaryShrinkRequest struct {
 	//
 	// [{"FilterField":"ProductCode","Operation":"IN","Values":["ecs"]}]
 	CommonFiltersShrink *string `json:"CommonFilters,omitempty" xml:"CommonFilters,omitempty"`
-	// The aggregation dimension. Valid values:
+	// The summary dimension. Valid values:
 	//
-	// - `BILLING_ITEM`: Aggregates data by billing item. This is the default value.
+	// `BILLING_ITEM`: Summarizes by billing item. This is the default value.
 	//
-	// - `RESOURCE`: Aggregates data by resource.
+	// `RESOURCE`: Summarizes by resource.
 	//
-	// - `PRODUCT`: Aggregates data by product.
+	// `PRODUCT`: Summarizes by product.
 	//
-	// - `ACCOUNT`: Aggregates data by account.
+	// `ACCOUNT`: Summarizes by account.
 	//
 	// example:
 	//
 	// BILLING_ITEM
 	DimensionType *string `json:"DimensionType,omitempty" xml:"DimensionType,omitempty"`
-	// The query scope for enterprises and accounts. If this parameter is not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request, and the actual scope is limited by permissions.
+	// The query scope for enterprises and accounts. If not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request. The actual scope is limited by permissions.
 	//
 	// example:
 	//
 	// [{"EcId":"123456","AccountIds":[1234567890123456]}]
 	EcIdAccountIdsShrink *string `json:"EcIdAccountIds,omitempty" xml:"EcIdAccountIds,omitempty"`
-	// The maximum number of records expected to be returned for a single query. We recommend that you explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.
+	// The maximum number of records expected to be returned in a single query. Explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next page query. Do not specify this parameter for the first query. For subsequent queries, pass the value returned in the previous response.
+	// The token for the next page query. Omit this parameter for the first query. For subsequent queries, pass the value returned in the previous response.
 	//
 	// example:
 	//

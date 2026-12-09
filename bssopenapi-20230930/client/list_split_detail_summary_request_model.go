@@ -28,23 +28,35 @@ type iListSplitDetailSummaryRequest interface {
 }
 
 type ListSplitDetailSummaryRequest struct {
-	CommonFilters         []*ListSplitDetailSummaryRequestCommonFilters         `json:"CommonFilters,omitempty" xml:"CommonFilters,omitempty" type:"Repeated"`
+	// The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, refer to the supplementary description of request parameters below.
+	CommonFilters []*ListSplitDetailSummaryRequestCommonFilters `json:"CommonFilters,omitempty" xml:"CommonFilters,omitempty" type:"Repeated"`
+	// Filters results by cost category. Each condition specifies a cost category name and the category values to match.
 	CostCategoriesFilters []*ListSplitDetailSummaryRequestCostCategoriesFilters `json:"CostCategoriesFilters,omitempty" xml:"CostCategoriesFilters,omitempty" type:"Repeated"`
-	EcIdAccountIds        []*ListSplitDetailSummaryRequestEcIdAccountIds        `json:"EcIdAccountIds,omitempty" xml:"EcIdAccountIds,omitempty" type:"Repeated"`
+	// The list of enterprises and accounts. If this parameter is empty, the current account is queried.
+	EcIdAccountIds []*ListSplitDetailSummaryRequestEcIdAccountIds `json:"EcIdAccountIds,omitempty" xml:"EcIdAccountIds,omitempty" type:"Repeated"`
+	// The maximum number of split bill summary records returned per page.
+	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The ID of the primary sales site. If this parameter is empty, the ID of the sales site to which the current user belongs is used by default.
+	//
 	// example:
 	//
 	// 26842
 	Nbid *string `json:"Nbid,omitempty" xml:"Nbid,omitempty"`
+	// The pagination cursor. Omit this parameter for the first query. To query the next page, pass the NextToken returned from the previous page as is, and keep the billing cycle and filter conditions consistent.
+	//
 	// example:
 	//
 	// example-next-token
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The billing cycle and time granularity for the query. For daily queries, specify a date range within the same billing month. For monthly queries, specify a single billing month.
+	//
 	// This parameter is required.
-	Period     *ListSplitDetailSummaryRequestPeriod       `json:"Period,omitempty" xml:"Period,omitempty" type:"Struct"`
+	Period *ListSplitDetailSummaryRequestPeriod `json:"Period,omitempty" xml:"Period,omitempty" type:"Struct"`
+	// Filters results by custom tags on cloud resources. Each condition specifies a tag key and the values to match.
 	TagFilters []*ListSplitDetailSummaryRequestTagFilters `json:"TagFilters,omitempty" xml:"TagFilters,omitempty" type:"Repeated"`
 }
 
@@ -174,15 +186,20 @@ func (s *ListSplitDetailSummaryRequest) Validate() error {
 }
 
 type ListSplitDetailSummaryRequestCommonFilters struct {
+	// The name of the field used for filtering. For example, ProductCode represents the product code, and FinanceUnitId represents the financial unit ID.
+	//
 	// example:
 	//
 	// ProductCode
 	FilterField *string `json:"FilterField,omitempty" xml:"FilterField,omitempty"`
+	// The matching operation. IN matches the given values. NOT excludes the given values. PREFIX matches by literal prefix. If omitted, IN is used. For the operations supported by each field, refer to the description below.
+	//
 	// example:
 	//
 	// IN
-	Operation *string   `json:"Operation,omitempty" xml:"Operation,omitempty"`
-	Values    []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
+	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
+	// The list of string values to match with the FilterField. For example, to query Elastic Compute Service (ECS) by ProductCode, pass `["ecs"]`.
+	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
 func (s ListSplitDetailSummaryRequestCommonFilters) String() string {
@@ -225,12 +242,15 @@ func (s *ListSplitDetailSummaryRequestCommonFilters) Validate() error {
 }
 
 type ListSplitDetailSummaryRequestCostCategoriesFilters struct {
+	// The cost category name used for filtering.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 业务线
-	CostCategoriesKey    *string   `json:"CostCategoriesKey,omitempty" xml:"CostCategoriesKey,omitempty"`
+	// Business line
+	CostCategoriesKey *string `json:"CostCategoriesKey,omitempty" xml:"CostCategoriesKey,omitempty"`
+	// The list of cost category values to match. If this parameter is omitted or an empty array is passed, records are filtered by the CostCategoriesKey, matching all records that have this cost category.
 	CostCategoriesValues []*string `json:"CostCategoriesValues,omitempty" xml:"CostCategoriesValues,omitempty" type:"Repeated"`
 }
 
@@ -265,7 +285,10 @@ func (s *ListSplitDetailSummaryRequestCostCategoriesFilters) Validate() error {
 }
 
 type ListSplitDetailSummaryRequestEcIdAccountIds struct {
+	// The list of account IDs to access. If this parameter is empty, all accounts under the current entity ID are selected.
 	AccountIds []*int64 `json:"AccountIds,omitempty" xml:"AccountIds,omitempty" type:"Repeated"`
+	// The ID of the enterprise entity.
+	//
 	// example:
 	//
 	// 100001
@@ -303,14 +326,20 @@ func (s *ListSplitDetailSummaryRequestEcIdAccountIds) Validate() error {
 }
 
 type ListSplitDetailSummaryRequestPeriod struct {
+	// Required for daily aggregation. Specify the end date in the YYYY-MM-DD format. The end date can be the same as the start date, but it must fall within the same billing month and cannot be earlier than the start date. For monthly aggregation, this parameter is optional. If specified, it must be the same as StartTime.
+	//
 	// example:
 	//
 	// 2025-08-06
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The aggregation granularity. DAILY aggregates data by billing date. MONTHLY aggregates data by billing month.
+	//
 	// example:
 	//
 	// DAILY
 	Granularity *string `json:"Granularity,omitempty" xml:"Granularity,omitempty"`
+	// Required. For daily aggregation, specify the start date in the YYYY-MM-DD format. For monthly aggregation, specify the billing month in the YYYY-MM format.
+	//
 	// example:
 	//
 	// 2025-08-06
@@ -357,12 +386,15 @@ func (s *ListSplitDetailSummaryRequestPeriod) Validate() error {
 }
 
 type ListSplitDetailSummaryRequestTagFilters struct {
+	// The resource tag key used for filtering.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// department
-	TagKey    *string   `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
+	TagKey *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
+	// The list of tag values to match. If this parameter is omitted or an empty array is passed, resources are filtered by the TagKey, matching all resources that have this tag key.
 	TagValues []*string `json:"TagValues,omitempty" xml:"TagValues,omitempty" type:"Repeated"`
 }
 
