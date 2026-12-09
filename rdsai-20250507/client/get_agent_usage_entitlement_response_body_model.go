@@ -16,9 +16,9 @@ type iGetAgentUsageEntitlementResponseBody interface {
 }
 
 type GetAgentUsageEntitlementResponseBody struct {
-	// The current plan, free quota, and pay-as-you-go instances. If a subscription plan is active, the plan edition is returned. Otherwise, the free quota for the current month and available pay-as-you-go instances are returned. The credit value is returned as a string with one decimal place.
+	// The active subscription plan version if a subscription is active. Otherwise, the free quota and available pay-as-you-go instances for the current month, with credits returned as a string with one decimal place.
 	Data *GetAgentUsageEntitlementResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -70,13 +70,13 @@ type GetAgentUsageEntitlementResponseBodyData struct {
 	DeductedCredits *string `json:"DeductedCredits,omitempty" xml:"DeductedCredits,omitempty"`
 	// The list of available pay-as-you-go instance IDs.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
-	// The month to which the free quota belongs, in YYYY-MM format.
+	// The month to which the free quota belongs, in the YYYY-MM format.
 	//
 	// example:
 	//
 	// 2026-12
 	Period *string `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The edition of the currently active subscription plan. For example, PRO indicates the Professional Edition.
+	// The version of the active subscription plan. For example, PRO indicates the Professional Edition.
 	//
 	// example:
 	//
@@ -90,7 +90,7 @@ type GetAgentUsageEntitlementResponseBodyData struct {
 	//
 	// 837.6
 	RemainingCredits *string `json:"RemainingCredits,omitempty" xml:"RemainingCredits,omitempty"`
-	// The date when the free quota is next reset, in YYYY-MM-DD format, calculated based on the time zone specified by Timezone.
+	// The next reset date for the free quota, in the YYYY-MM-DD format, calculated based on the specified time zone.
 	//
 	// example:
 	//

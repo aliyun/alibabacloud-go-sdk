@@ -24,13 +24,13 @@ type iListAgentUsageConversationsRequest interface {
 }
 
 type ListAgentUsageConversationsRequest struct {
-	// The UUIDs of the IM channels. Separate multiple values with commas. This parameter takes effect only when the IM source is selected.
+	// The UUIDs of the IM channels. Separate multiple UUIDs with commas (,). This parameter takes effect only when the IM source is selected.
 	//
 	// example:
 	//
 	// c72ca8e4-70f7-4a2a-9a09-c3c35c4738ec
 	ChannelIds *string `json:"ChannelIds,omitempty" xml:"ChannelIds,omitempty"`
-	// The NextCursor value returned from the previous query.
+	// The cursor returned from the previous query.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListAgentUsageConversationsRequest struct {
 	//
 	// 50
 	Limit *int32 `json:"Limit,omitempty" xml:"Limit,omitempty"`
-	// The model IDs. Separate multiple values with commas. If a match is found, the total consumption of the session or message is displayed.
+	// The model IDs. Separate multiple IDs with commas (,). If a match is found, the total consumption of the session or message is displayed.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ListAgentUsageConversationsRequest struct {
 	//
 	// 2026-12
 	Month *string `json:"Month,omitempty" xml:"Month,omitempty"`
-	// The usage sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas.
+	// The sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas (,).
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iModifyScheduledTaskResponseBody interface {
 }
 
 type ModifyScheduledTaskResponseBody struct {
-	// The response message.
+	// The returned message.
 	//
 	// example:
 	//

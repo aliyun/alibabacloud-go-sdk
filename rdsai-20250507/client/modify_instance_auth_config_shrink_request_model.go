@@ -21,6 +21,10 @@ type iModifyInstanceAuthConfigShrinkRequest interface {
 
 type ModifyInstanceAuthConfigShrinkRequest struct {
 	// A reserved parameter.
+	//
+	// example:
+	//
+	// ra-branch-123456789012abcd
 	BranchName *string `json:"BranchName,omitempty" xml:"BranchName,omitempty"`
 	// The list of authentication configurations.
 	ConfigListShrink *string `json:"ConfigList,omitempty" xml:"ConfigList,omitempty"`

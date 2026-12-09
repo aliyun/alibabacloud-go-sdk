@@ -121,6 +121,10 @@ type ChatMessagesResponseBody struct {
 	// 01c3d43d-9466-4bd5-8196-4cbbce08****
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 	// The tool invocation parameters.
+	//
+	// example:
+	//
+	// {"query": "实例磁盘使用率"}
 	ToolArguments map[string]interface{} `json:"ToolArguments,omitempty" xml:"ToolArguments,omitempty"`
 	// The tool name.
 	//

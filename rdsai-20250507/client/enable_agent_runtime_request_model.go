@@ -25,6 +25,10 @@ type iEnableAgentRuntimeRequest interface {
 
 type EnableAgentRuntimeRequest struct {
   // The reserved parameter.
+  // 
+  // example:
+  // 
+  // ra-branch-123456789012abcd
   BranchName *string `json:"BranchName,omitempty" xml:"BranchName,omitempty"`
   // The idempotency parameter.
   // 

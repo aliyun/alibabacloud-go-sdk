@@ -28,7 +28,7 @@ type StartContextDatabaseSyncSourceDiscoveryResponseBody struct {
 	//
 	// example:
 	//
-	// Example value
+	// Sample value
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *StartContextDatabaseSyncSourceDiscoveryResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
@@ -42,7 +42,7 @@ type StartContextDatabaseSyncSourceDiscoveryResponseBody struct {
 	//
 	// example:
 	//
-	// Example value
+	// Sample value
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -50,7 +50,7 @@ type StartContextDatabaseSyncSourceDiscoveryResponseBody struct {
 	//
 	// id-001
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 

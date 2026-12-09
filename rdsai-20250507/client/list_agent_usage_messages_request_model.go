@@ -30,13 +30,13 @@ type ListAgentUsageMessagesRequest struct {
 	//
 	// 14bd2b24-0cb1-4b13-8c58-ec472830824f
 	ConversationId *string `json:"ConversationId,omitempty" xml:"ConversationId,omitempty"`
-	// The cursor returned by the previous query.
+	// The NextCursor returned by the previous query.
 	//
 	// example:
 	//
 	// 2026-12-02T08:15:42|7f4a9b2c-63de-4e81-9a27-5cb8d103e6f2
 	Cursor *string `json:"Cursor,omitempty" xml:"Cursor,omitempty"`
-	// The number of entries per page. Valid values: 1 to 100. Default value: 50.
+	// The number of items per page. Valid values: 1 to 100. Default value: 50.
 	//
 	// example:
 	//

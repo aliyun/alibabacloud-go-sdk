@@ -368,6 +368,10 @@ type GetMessagesResponseBodyDataEvents struct {
 	// round-example
 	RoundId *string `json:"RoundId,omitempty" xml:"RoundId,omitempty"`
 	// The tool invocation parameters.
+	//
+	// example:
+	//
+	// {"query": "实例磁盘使用率"}
 	ToolArguments map[string]interface{} `json:"ToolArguments,omitempty" xml:"ToolArguments,omitempty"`
 	// The tool name.
 	//

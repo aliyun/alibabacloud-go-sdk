@@ -24,7 +24,7 @@ type DescribeCommonSandboxTemplatesRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.
+	// The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
 	//
 	// example:
 	//

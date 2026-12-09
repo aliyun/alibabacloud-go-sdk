@@ -50,7 +50,7 @@ type ListContextDatabaseSyncRunsResponseBody struct {
 	//
 	// id-001
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -126,7 +126,7 @@ func (s *ListContextDatabaseSyncRunsResponseBody) Validate() error {
 }
 
 type ListContextDatabaseSyncRunsResponseBodyData struct {
-	// The page number. Pages start from 1.
+	// The page number, starting from 1.
 	//
 	// example:
 	//
@@ -234,6 +234,8 @@ type ListContextDatabaseSyncRunsResponseBodyDataRuns struct {
 	//
 	// 2026-09-23T10:00:00+08:00
 	FinishedAt *string `json:"FinishedAt,omitempty" xml:"FinishedAt,omitempty"`
+	// Specifies whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.
+	Force *bool `json:"Force,omitempty" xml:"Force,omitempty"`
 	// The configuration version number of the import job.
 	//
 	// example:
@@ -262,7 +264,7 @@ type ListContextDatabaseSyncRunsResponseBodyDataRuns struct {
 	//
 	// example:
 	//
-	// Data source authorization has expired
+	// The data source authorization has expired
 	LastError *string `json:"LastError,omitempty" xml:"LastError,omitempty"`
 	// The plugin reference.
 	//
@@ -338,6 +340,10 @@ func (s *ListContextDatabaseSyncRunsResponseBodyDataRuns) GetFinishedAt() *strin
 	return s.FinishedAt
 }
 
+func (s *ListContextDatabaseSyncRunsResponseBodyDataRuns) GetForce() *bool {
+	return s.Force
+}
+
 func (s *ListContextDatabaseSyncRunsResponseBodyDataRuns) GetJobConfigVersion() *int32 {
 	return s.JobConfigVersion
 }
@@ -407,6 +413,11 @@ func (s *ListContextDatabaseSyncRunsResponseBodyDataRuns) SetDryRun(v bool) *Lis
 
 func (s *ListContextDatabaseSyncRunsResponseBodyDataRuns) SetFinishedAt(v string) *ListContextDatabaseSyncRunsResponseBodyDataRuns {
 	s.FinishedAt = &v
+	return s
+}
+
+func (s *ListContextDatabaseSyncRunsResponseBodyDataRuns) SetForce(v bool) *ListContextDatabaseSyncRunsResponseBodyDataRuns {
+	s.Force = &v
 	return s
 }
 
@@ -527,7 +538,7 @@ type ListContextDatabaseSyncRunsResponseBodyDataRunsSummary struct {
 	//
 	// 3
 	Unchanged *int32 `json:"Unchanged,omitempty" xml:"Unchanged,omitempty"`
-	// The number of accepted uploads.
+	// The number of accepted items.
 	//
 	// example:
 	//

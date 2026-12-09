@@ -18,12 +18,17 @@ type iModifyInstanceConfigResponseBody interface {
 }
 
 type ModifyInstanceConfigResponseBody struct {
-	// The reserved parameter.
+	// A reserved parameter.
 	//
 	// example:
 	//
 	// Reserved parameter
-	BranchName   *string `json:"BranchName,omitempty" xml:"BranchName,omitempty"`
+	BranchName *string `json:"BranchName,omitempty" xml:"BranchName,omitempty"`
+	// The ID of the AI application instance.
+	//
+	// example:
+	//
+	// ra-supabase-8moov5lxba****
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
 	// Id of the request
 	//

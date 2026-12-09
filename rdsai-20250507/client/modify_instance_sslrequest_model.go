@@ -27,6 +27,10 @@ type iModifyInstanceSSLRequest interface {
 
 type ModifyInstanceSSLRequest struct {
 	// The reserved parameter.
+	//
+	// example:
+	//
+	// ra-branch-123456789012abcd
 	BranchName *string `json:"BranchName,omitempty" xml:"BranchName,omitempty"`
 	// The certificate type. Only **custom*	- is supported, which indicates that a custom certificate is used.
 	//

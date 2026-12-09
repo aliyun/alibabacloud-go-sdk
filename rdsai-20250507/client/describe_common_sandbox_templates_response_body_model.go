@@ -24,9 +24,9 @@ type DescribeCommonSandboxTemplatesResponseBody struct {
 	//
 	// example:
 	//
-	// None
+	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.
+	// The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type DescribeCommonSandboxTemplatesResponseBodyTemplates struct {
 	//
 	// 30Gi
 	DefaultDisk *string `json:"DefaultDisk,omitempty" xml:"DefaultDisk,omitempty"`
-	// The default memory size for sandboxes created by using this template, in Gi.
+	// The default memory size for sandboxes created by using this template. The unit is Gi.
 	//
 	// example:
 	//

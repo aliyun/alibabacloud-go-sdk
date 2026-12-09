@@ -44,7 +44,7 @@ type CreateScheduledTaskRequest struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:
 	//
-	// 	- DAILY: every day.
+	// 	- DAILY: Every day.
 	//
 	// 	- Monday: Monday.
 	//
@@ -60,27 +60,37 @@ type CreateScheduledTaskRequest struct {
 	//
 	// 	- Sunday: Sunday.
 	//
-	// ### Note: DAILY overrides weekly values. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.
+	// ### Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.
 	//
 	// example:
 	//
 	// Monday
-	Frequency       *string `json:"Frequency,omitempty" xml:"Frequency,omitempty"`
+	Frequency *string `json:"Frequency,omitempty" xml:"Frequency,omitempty"`
+	// The filter parameter for legacy inspection items. Separate multiple values with commas (,). This parameter takes effect only in the default MySQL template scenario. For custom templates, the inspection is executed based on the template content. If this parameter is not specified or no valid items are provided, the default template is not trimmed.
+	//
+	// example:
+	//
+	// instance_info, resource_usage
 	InspectionItems *string `json:"InspectionItems,omitempty" xml:"InspectionItems,omitempty"`
-	// The list of associated instance IDs. Separate multiple IDs with commas (,).
+	// The list of associated instance IDs. Separate multiple instance IDs with commas (,).
 	//
 	// example:
 	//
 	// rm-2ze6mk259v322****,rm-2zef3b65430j0****
 	InstanceIds *string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty"`
-	// The name of the scheduled inspection task. The name can be up to 64 characters in length.
+	// The name of the scheduled inspection task. The name cannot exceed 64 characters in length.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// RDS Inspection
-	Name     *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The region ID for the API request.
+	//
+	// example:
+	//
+	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The language of the report. Default value: zh-CN. Valid values: zh-CN, zh-TW, ja-JP, and en-US.
 	//
@@ -88,14 +98,29 @@ type CreateScheduledTaskRequest struct {
 	//
 	// zh-CN
 	ReportLanguage *string `json:"ReportLanguage,omitempty" xml:"ReportLanguage,omitempty"`
+	// The region ID to which the report business belongs. This parameter takes effect only when ReportType is set to rds_custom_report. You do not need to specify this parameter for standard inspections.
+	//
+	// example:
+	//
+	// cn-beijing
 	ReportRegionId *string `json:"ReportRegionId,omitempty" xml:"ReportRegionId,omitempty"`
-	ReportType     *string `json:"ReportType,omitempty" xml:"ReportType,omitempty"`
-	// The time at which the inspection task is executed. Format: HH:mm:ssZ (UTC). Default value: 02:00:00Z.
+	// The type of the report. A value of mysql indicates the standard inspection compatibility type. A value of rds_custom_report indicates the extended report type. If this parameter is not specified, the standard inspection pipeline is used.
+	//
+	// example:
+	//
+	// mysql
+	ReportType *string `json:"ReportType,omitempty" xml:"ReportType,omitempty"`
+	// The time when the inspection task is executed. Format: HH:mm:ssZ (UTC). Default value: 02:00:00.
 	//
 	// example:
 	//
 	// 02:00:00Z
-	StartTime  *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
+	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
+	// The ID of the inspection template. You can call the ListInspectionConfigs operation with ConfigType set to template to query the templates accessible to the current user. If this parameter is not specified for standard MySQL inspections, the system default template is used. For other database engines, specify a template that matches the target engine.
+	//
+	// example:
+	//
+	// system-default-mysql-template
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
 	// The time range for the inspection. Default value: the last 24 hours. Valid values: 1 to 168 (up to 7 days).
 	//

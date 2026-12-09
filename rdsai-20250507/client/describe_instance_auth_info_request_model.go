@@ -19,6 +19,10 @@ type iDescribeInstanceAuthInfoRequest interface {
 
 type DescribeInstanceAuthInfoRequest struct {
 	// A reserved parameter.
+	//
+	// example:
+	//
+	// ra-branch-123456789012abcd
 	BranchName *string `json:"BranchName,omitempty" xml:"BranchName,omitempty"`
 	// The ID of the AI application instance.
 	//

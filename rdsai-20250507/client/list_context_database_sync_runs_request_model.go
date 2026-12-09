@@ -26,7 +26,7 @@ type ListContextDatabaseSyncRunsRequest struct {
 	//
 	// 550e8400-e29b-41d4-a716-446655440000
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The page number. Pages start from 1.
+	// The page number, starting from 1.
 	//
 	// example:
 	//

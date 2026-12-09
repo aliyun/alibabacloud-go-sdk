@@ -28,7 +28,7 @@ type ListContextDatabaseSyncSourceTreeNodesResponseBody struct {
 	//
 	// example:
 	//
-	// Example value
+	// Sample value
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data []*ListContextDatabaseSyncSourceTreeNodesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
@@ -42,7 +42,7 @@ type ListContextDatabaseSyncSourceTreeNodesResponseBody struct {
 	//
 	// example:
 	//
-	// Example value
+	// Sample value
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -130,12 +130,24 @@ func (s *ListContextDatabaseSyncSourceTreeNodesResponseBody) Validate() error {
 }
 
 type ListContextDatabaseSyncSourceTreeNodesResponseBodyData struct {
+	// The time when the most recent expansion and discovery of the direct child nodes of the node was completed. The time is in UTC and formatted as yyyy-MM-ddTHH:mm:ss.SSSZ. This field is empty if the nodes have not been expanded.
+	//
+	// example:
+	//
+	// 2026-12-02T08:00:00.000Z
+	ChildrenDiscoveredAt *string `json:"ChildrenDiscoveredAt,omitempty" xml:"ChildrenDiscoveredAt,omitempty"`
 	// The discovery time.
 	//
 	// example:
 	//
 	// 2026-09-23T10:00:00+08:00
 	DiscoveredAt *string `json:"DiscoveredAt,omitempty" xml:"DiscoveredAt,omitempty"`
+	// Indicates whether the direct child nodes of the node have been expanded and discovered. A value of true indicates that the nodes have been expanded, and you can use DiscoveryScope=children to directly read the cache for this level. A value of false indicates that the nodes have not been expanded, and you must first initiate a children discovery task. This field does not indicate whether the cache is up to date.
+	//
+	// example:
+	//
+	// true
+	Expanded *bool `json:"Expanded,omitempty" xml:"Expanded,omitempty"`
 	// The file name extension.
 	//
 	// example:
@@ -194,8 +206,16 @@ func (s ListContextDatabaseSyncSourceTreeNodesResponseBodyData) GoString() strin
 	return s.String()
 }
 
+func (s *ListContextDatabaseSyncSourceTreeNodesResponseBodyData) GetChildrenDiscoveredAt() *string {
+	return s.ChildrenDiscoveredAt
+}
+
 func (s *ListContextDatabaseSyncSourceTreeNodesResponseBodyData) GetDiscoveredAt() *string {
 	return s.DiscoveredAt
+}
+
+func (s *ListContextDatabaseSyncSourceTreeNodesResponseBodyData) GetExpanded() *bool {
+	return s.Expanded
 }
 
 func (s *ListContextDatabaseSyncSourceTreeNodesResponseBodyData) GetExtension() *string {
@@ -230,8 +250,18 @@ func (s *ListContextDatabaseSyncSourceTreeNodesResponseBodyData) GetUnsupportedR
 	return s.UnsupportedReason
 }
 
+func (s *ListContextDatabaseSyncSourceTreeNodesResponseBodyData) SetChildrenDiscoveredAt(v string) *ListContextDatabaseSyncSourceTreeNodesResponseBodyData {
+	s.ChildrenDiscoveredAt = &v
+	return s
+}
+
 func (s *ListContextDatabaseSyncSourceTreeNodesResponseBodyData) SetDiscoveredAt(v string) *ListContextDatabaseSyncSourceTreeNodesResponseBodyData {
 	s.DiscoveredAt = &v
+	return s
+}
+
+func (s *ListContextDatabaseSyncSourceTreeNodesResponseBodyData) SetExpanded(v bool) *ListContextDatabaseSyncSourceTreeNodesResponseBodyData {
+	s.Expanded = &v
 	return s
 }
 

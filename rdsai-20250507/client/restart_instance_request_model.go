@@ -19,6 +19,10 @@ type iRestartInstanceRequest interface {
 
 type RestartInstanceRequest struct {
 	// Reserved parameter.
+	//
+	// example:
+	//
+	// ra-branch-123456789012abcd
 	BranchName *string `json:"BranchName,omitempty" xml:"BranchName,omitempty"`
 	// The instance ID of the AI application.
 	//

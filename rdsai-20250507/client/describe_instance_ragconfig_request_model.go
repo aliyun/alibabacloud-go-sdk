@@ -19,6 +19,10 @@ type iDescribeInstanceRAGConfigRequest interface {
 
 type DescribeInstanceRAGConfigRequest struct {
 	// The reserved parameter.
+	//
+	// example:
+	//
+	// ra-branch-123456789012abcd
 	BranchName *string `json:"BranchName,omitempty" xml:"BranchName,omitempty"`
 	// The instance ID of the AI application.
 	//

@@ -21,6 +21,10 @@ type iModifyInstanceAuthConfigRequest interface {
 
 type ModifyInstanceAuthConfigRequest struct {
 	// A reserved parameter.
+	//
+	// example:
+	//
+	// ra-branch-123456789012abcd
 	BranchName *string `json:"BranchName,omitempty" xml:"BranchName,omitempty"`
 	// The list of authentication configurations.
 	ConfigList []*ModifyInstanceAuthConfigRequestConfigList `json:"ConfigList,omitempty" xml:"ConfigList,omitempty" type:"Repeated"`

@@ -28,7 +28,7 @@ type GetContextDatabaseSyncDiscoveryTaskResponseBody struct {
 	//
 	// example:
 	//
-	// Example value
+	// Sample value
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *GetContextDatabaseSyncDiscoveryTaskResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
@@ -38,11 +38,11 @@ type GetContextDatabaseSyncDiscoveryTaskResponseBody struct {
 	//
 	// 1
 	HttpStatusCode *int64 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The response message.
+	// The message.
 	//
 	// example:
 	//
-	// Example value
+	// Sample value
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -50,7 +50,7 @@ type GetContextDatabaseSyncDiscoveryTaskResponseBody struct {
 	//
 	// id-001
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -144,7 +144,7 @@ type GetContextDatabaseSyncDiscoveryTaskResponseBodyData struct {
 	//
 	// 1000000000000000
 	Containers *int64 `json:"Containers,omitempty" xml:"Containers,omitempty"`
-	// The time when the task was created.
+	// The creation time.
 	//
 	// example:
 	//
@@ -156,7 +156,7 @@ type GetContextDatabaseSyncDiscoveryTaskResponseBodyData struct {
 	//
 	// File size exceeds the limit
 	Error *string `json:"Error,omitempty" xml:"Error,omitempty"`
-	// The plug-in reference.
+	// The plugin reference.
 	//
 	// example:
 	//
@@ -168,7 +168,7 @@ type GetContextDatabaseSyncDiscoveryTaskResponseBodyData struct {
 	//
 	// 1000000000000000
 	Scanned *int64 `json:"Scanned,omitempty" xml:"Scanned,omitempty"`
-	// The datasource config. The structure varies depending on the plug-in.
+	// The datasource config. The structure varies depending on the plugin.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ type GetContextDatabaseSyncDiscoveryTaskResponseBodyData struct {
 	//
 	// 550e8400-e29b-41d4-a716-446655440000
 	SourceId *string `json:"SourceId,omitempty" xml:"SourceId,omitempty"`
-	// The discovery task status. Valid values: queued, running, succeeded, cancelled, and failed.
+	// The status of the discovery task. Valid values: queued, running, succeeded, cancelled, and failed. The queued status indicates that the task is enqueued for execution. This is a normal state when concurrent discovery tasks for the same data source reach the limit. Continue polling.
 	//
 	// example:
 	//
@@ -192,7 +192,7 @@ type GetContextDatabaseSyncDiscoveryTaskResponseBodyData struct {
 	//
 	// 550e8400-e29b-41d4-a716-446655440000
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The time when the task was last updated.
+	// The update time.
 	//
 	// example:
 	//

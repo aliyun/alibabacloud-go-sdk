@@ -62,13 +62,13 @@ func (s *GetAgentUsageOverviewResponseBody) Validate() error {
 }
 
 type GetAgentUsageOverviewResponseBodyData struct {
-	// The grouping dimension for usage trends. Valid values: source (source), model (model), or usage_type (usage type).
+	// The grouping dimension for usage trends. Valid values: source, model, and usage_type.
 	//
 	// example:
 	//
 	// source
 	GroupBy *string `json:"GroupBy,omitempty" xml:"GroupBy,omitempty"`
-	// The month to which the usage belongs in YYYY-MM format.
+	// The month to which the usage belongs, in YYYY-MM format.
 	//
 	// example:
 	//
@@ -76,13 +76,13 @@ type GetAgentUsageOverviewResponseBodyData struct {
 	Month *string `json:"Month,omitempty" xml:"Month,omitempty"`
 	// The usage records grouped by day and the specified dimension.
 	Series []*GetAgentUsageOverviewResponseBodyDataSeries `json:"Series,omitempty" xml:"Series,omitempty" type:"Repeated"`
-	// The sum of free, pay-as-you-go, and plan-included usage for the specified month, measured in Credits.
+	// The sum of free, pay-as-you-go, and plan-included usage for the specified month, in Credits.
 	//
 	// example:
 	//
 	// 248.8
 	TotalCredits *string `json:"TotalCredits,omitempty" xml:"TotalCredits,omitempty"`
-	// The Credits aggregated by usage type for the specified month.
+	// The Credit usage aggregated by usage type for the specified month.
 	Totals *GetAgentUsageOverviewResponseBodyDataTotals `json:"Totals,omitempty" xml:"Totals,omitempty" type:"Struct"`
 }
 
@@ -158,19 +158,19 @@ func (s *GetAgentUsageOverviewResponseBodyData) Validate() error {
 }
 
 type GetAgentUsageOverviewResponseBodyDataSeries struct {
-	// The settled usage for the grouping item on the specified day, measured in Credits.
+	// The settled daily usage for the grouping item, in Credits.
 	//
 	// example:
 	//
 	// 48.5
 	Credits *string `json:"Credits,omitempty" xml:"Credits,omitempty"`
-	// The date to which the usage belongs in YYYY-MM-DD format.
+	// The date to which the usage belongs, in YYYY-MM-DD format.
 	//
 	// example:
 	//
 	// 2026-12-02
 	Day *string `json:"Day,omitempty" xml:"Day,omitempty"`
-	// The grouping item. The value is determined by GroupBy. For example, when grouped by source, chat indicates a regular conversation.
+	// The grouping item. The value is determined by the GroupBy parameter. For example, when grouped by source, chat indicates a regular conversation.
 	//
 	// example:
 	//
@@ -218,19 +218,19 @@ func (s *GetAgentUsageOverviewResponseBodyDataSeries) Validate() error {
 }
 
 type GetAgentUsageOverviewResponseBodyDataTotals struct {
-	// The free quota deducted for the specified month, measured in Credits.
+	// The free quota deducted in the specified month, in Credits.
 	//
 	// example:
 	//
 	// 162.4
 	Free *string `json:"Free,omitempty" xml:"Free,omitempty"`
-	// The settled plan-included usage for the specified month, measured in Credits.
+	// The settled plan-included usage for the specified month, in Credits.
 	//
 	// example:
 	//
 	// 0.0
 	Included *string `json:"Included,omitempty" xml:"Included,omitempty"`
-	// The settled pay-as-you-go usage for the specified month, measured in Credits.
+	// The settled pay-as-you-go usage for the specified month, in Credits.
 	//
 	// example:
 	//

@@ -23,6 +23,10 @@ type iResetInstancePasswordRequest interface {
 
 type ResetInstancePasswordRequest struct {
 	// The reserved parameter.
+	//
+	// example:
+	//
+	// ra-branch-123456789012abcd
 	BranchName *string `json:"BranchName,omitempty" xml:"BranchName,omitempty"`
 	// The password for the Supabase Dashboard.
 	//

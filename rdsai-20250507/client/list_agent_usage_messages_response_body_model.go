@@ -16,7 +16,7 @@ type iListAgentUsageMessagesResponseBody interface {
 }
 
 type ListAgentUsageMessagesResponseBody struct {
-	// The settled message usage for the specified conversation. The usage type can be free, postpay, included, or mixed.
+	// The settled message usage of the specified conversation. The usage type can be free, postpay, included, or mixed.
 	Data *ListAgentUsageMessagesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The unique identifier of the API request.
 	//
@@ -64,7 +64,7 @@ func (s *ListAgentUsageMessagesResponseBody) Validate() error {
 type ListAgentUsageMessagesResponseBodyData struct {
 	// The settled message usage records on the current page.
 	Items []*ListAgentUsageMessagesResponseBodyDataItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The cursor for the next page. This parameter is empty when the end of the list is reached.
+	// The cursor for the next page. This parameter is empty when the list ends.
 	//
 	// example:
 	//
@@ -112,13 +112,13 @@ func (s *ListAgentUsageMessagesResponseBodyData) Validate() error {
 }
 
 type ListAgentUsageMessagesResponseBodyDataItems struct {
-	// The UUID of the associated instant messaging (IM) channel. This parameter can be empty if there is no associated IM channel or if the channel is invisible to the caller.
+	// The UUID of the associated IM channel. This parameter is empty if there is no associated IM channel or if it is invisible to the caller.
 	//
 	// example:
 	//
 	// c72ca8e4-70f7-4a2a-9a09-c3c35c4738ec
 	ChannelId *string `json:"ChannelId,omitempty" xml:"ChannelId,omitempty"`
-	// The ID of the associated flow. This parameter can be empty if no visible association exists.
+	// The ID of the associated connection flow. This parameter is empty if there is no visible association.
 	//
 	// example:
 	//
@@ -138,19 +138,19 @@ type ListAgentUsageMessagesResponseBodyDataItems struct {
 	MessageId *string `json:"MessageId,omitempty" xml:"MessageId,omitempty"`
 	// The list of model IDs that generated the usage.
 	Models []*string `json:"Models,omitempty" xml:"Models,omitempty" type:"Repeated"`
-	// The message source. A value of chat indicates a regular conversation, im indicates instant messaging, and scheduled_task indicates a scheduled task.
+	// The message source. A value of chat indicates a regular conversation, im indicates an IM message, and scheduled_task indicates a scheduled task.
 	//
 	// example:
 	//
 	// im
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The settled usage for the record, in credits, rounded to one decimal place.
+	// The settled usage of the record in credits, rounded to one decimal place.
 	//
 	// example:
 	//
 	// 48.5
 	TotalCredits *string `json:"TotalCredits,omitempty" xml:"TotalCredits,omitempty"`
-	// The usage type. A value of free indicates free quota, postpay indicates pay-as-you-go, included indicates usage within a plan, and mixed indicates a combination of multiple usage types.
+	// The usage type. A value of free indicates free quota, postpay indicates pay-as-you-go billing, included indicates usage within a plan, and mixed indicates a combination of multiple usage types.
 	//
 	// example:
 	//
