@@ -1260,6 +1260,94 @@ func (client *Client) CreateExperimentRun(agentSpace *string, request *CreateExp
 
 // Summary:
 //
+// Creates a gym.
+//
+// @param request - CreateGymRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateGymResponse
+func (client *Client) CreateGymWithOptions(agentSpace *string, request *CreateGymRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateGymResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["clientToken"] = request.ClientToken
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Config) {
+		body["config"] = request.Config
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !dara.IsNil(request.GymId) {
+		body["gymId"] = request.GymId
+	}
+
+	if !dara.IsNil(request.Type) {
+		body["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateGym"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/gyms"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateGymResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a gym.
+//
+// @param request - CreateGymRequest
+//
+// @return CreateGymResponse
+func (client *Client) CreateGym(agentSpace *string, request *CreateGymRequest) (_result *CreateGymResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateGymResponse{}
+	_body, _err := client.CreateGymWithOptions(agentSpace, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Performs a synchronous multimodal evaluation on a single image or audio/video file and directly returns the score.
 //
 // @param request - CreateMultiModalTaskRequest
@@ -2382,6 +2470,72 @@ func (client *Client) DeleteExperimentRun(agentSpace *string, recordId *string, 
 
 // Summary:
 //
+// Deletes a gym.
+//
+// @param request - DeleteGymRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteGymResponse
+func (client *Client) DeleteGymWithOptions(agentSpace *string, gymId *string, request *DeleteGymRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteGymResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Force) {
+		query["force"] = request.Force
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteGym"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/gyms/" + dara.PercentEncode(dara.StringValue(gymId))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteGymResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a gym.
+//
+// @param request - DeleteGymRequest
+//
+// @return DeleteGymResponse
+func (client *Client) DeleteGym(agentSpace *string, gymId *string, request *DeleteGymRequest) (_result *DeleteGymResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteGymResponse{}
+	_body, _err := client.DeleteGymWithOptions(agentSpace, gymId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes an optimization task in a specified AgentSpace.
 //
 // @param request - DeleteOptimizeTaskRequest
@@ -3430,6 +3584,72 @@ func (client *Client) GetExperimentRun(agentSpace *string, recordId *string, req
 
 // Summary:
 //
+// Queries the details of a gym.
+//
+// @param request - GetGymRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetGymResponse
+func (client *Client) GetGymWithOptions(agentSpace *string, gymId *string, request *GetGymRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetGymResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.IncludeAssets) {
+		query["includeAssets"] = request.IncludeAssets
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetGym"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/gyms/" + dara.PercentEncode(dara.StringValue(gymId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetGymResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a gym.
+//
+// @param request - GetGymRequest
+//
+// @return GetGymResponse
+func (client *Client) GetGym(agentSpace *string, gymId *string, request *GetGymRequest) (_result *GetGymResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetGymResponse{}
+	_body, _err := client.GetGymWithOptions(agentSpace, gymId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the status, errors, execution progress, type-related results, and artifact references of a specified run.
 //
 // @param request - GetOptimizeRunRequest
@@ -3751,6 +3971,86 @@ func (client *Client) GetPipelineStats(agentSpace *string, pipelineName *string,
 	headers := make(map[string]*string)
 	_result = &GetPipelineStatsResponse{}
 	_body, _err := client.GetPipelineStatsWithOptions(agentSpace, pipelineName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Triggers a gym action.
+//
+// @param request - InvokeGymActionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return InvokeGymActionResponse
+func (client *Client) InvokeGymActionWithOptions(agentSpace *string, gymId *string, request *InvokeGymActionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *InvokeGymActionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["clientToken"] = request.ClientToken
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Action) {
+		body["action"] = request.Action
+	}
+
+	if !dara.IsNil(request.Params) {
+		body["params"] = request.Params
+	}
+
+	if !dara.IsNil(request.TriggerId) {
+		body["triggerId"] = request.TriggerId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("InvokeGymAction"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/gyms/" + dara.PercentEncode(dara.StringValue(gymId)) + "/actions"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &InvokeGymActionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Triggers a gym action.
+//
+// @param request - InvokeGymActionRequest
+//
+// @return InvokeGymActionResponse
+func (client *Client) InvokeGymAction(agentSpace *string, gymId *string, request *InvokeGymActionRequest) (_result *InvokeGymActionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &InvokeGymActionResponse{}
+	_body, _err := client.InvokeGymActionWithOptions(agentSpace, gymId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4693,6 +4993,92 @@ func (client *Client) ListExperimentRuns(agentSpace *string, request *ListExperi
 	headers := make(map[string]*string)
 	_result = &ListExperimentRunsResponse{}
 	_body, _err := client.ListExperimentRunsWithOptions(agentSpace, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a list of training gyms.
+//
+// @param request - ListGymsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListGymsResponse
+func (client *Client) ListGymsWithOptions(agentSpace *string, request *ListGymsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListGymsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DesiredState) {
+		query["desiredState"] = request.DesiredState
+	}
+
+	if !dara.IsNil(request.Keyword) {
+		query["keyword"] = request.Keyword
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["status"] = request.Status
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListGyms"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/gyms"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListGymsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a list of training gyms.
+//
+// @param request - ListGymsRequest
+//
+// @return ListGymsResponse
+func (client *Client) ListGyms(agentSpace *string, request *ListGymsRequest) (_result *ListGymsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListGymsResponse{}
+	_body, _err := client.ListGymsWithOptions(agentSpace, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6783,6 +7169,90 @@ func (client *Client) UpdateExperimentRun(agentSpace *string, recordId *string, 
 	headers := make(map[string]*string)
 	_result = &UpdateExperimentRunResponse{}
 	_body, _err := client.UpdateExperimentRunWithOptions(agentSpace, recordId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates a gym.
+//
+// @param request - UpdateGymRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateGymResponse
+func (client *Client) UpdateGymWithOptions(agentSpace *string, gymId *string, request *UpdateGymRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateGymResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["clientToken"] = request.ClientToken
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Config) {
+		body["config"] = request.Config
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DesiredState) {
+		body["desiredState"] = request.DesiredState
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["displayName"] = request.DisplayName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateGym"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/gyms/" + dara.PercentEncode(dara.StringValue(gymId))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateGymResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates a gym.
+//
+// @param request - UpdateGymRequest
+//
+// @return UpdateGymResponse
+func (client *Client) UpdateGym(agentSpace *string, gymId *string, request *UpdateGymRequest) (_result *UpdateGymResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateGymResponse{}
+	_body, _err := client.UpdateGymWithOptions(agentSpace, gymId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
