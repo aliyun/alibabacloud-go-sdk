@@ -26,19 +26,19 @@ type ChangeDetailListOfBuyerRequest struct {
 	//
 	// 1
 	PageIndex *int32 `json:"page_index,omitempty" xml:"page_index,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"page_size,omitempty" xml:"page_size,omitempty"`
-	// The start time for change order creation. The value is a 13-digit UTC timestamp.
+	// The start time of change order creation, specified as a 13-digit UTC timestamp.
 	//
 	// example:
 	//
 	// 1677415276000
 	UtcCreateBegin *int64 `json:"utc_create_begin,omitempty" xml:"utc_create_begin,omitempty"`
-	// The end time for change order creation. The value is a 13-digit UTC timestamp.
+	// The end time of change order creation, specified as a 13-digit UTC timestamp.
 	//
 	// example:
 	//

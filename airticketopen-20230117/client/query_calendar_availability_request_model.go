@@ -30,50 +30,68 @@ type iQueryCalendarAvailabilityRequest interface {
 }
 
 type QueryCalendarAvailabilityRequest struct {
+	// The distributor account ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	AccountNo *int64 `json:"AccountNo,omitempty" xml:"AccountNo,omitempty"`
+	// The number of adults.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 2
 	AdultCount *int32 `json:"AdultCount,omitempty" xml:"AdultCount,omitempty"`
+	// The end check-in date for the query (yyyy-MM-dd).
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 2026-08-03
 	CheckInDateEnd *string `json:"CheckInDateEnd,omitempty" xml:"CheckInDateEnd,omitempty"`
+	// The start check-in date for the query (yyyy-MM-dd).
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 2026-08-01
 	CheckInDateStart *string `json:"CheckInDateStart,omitempty" xml:"CheckInDateStart,omitempty"`
+	// The number of children.
+	//
 	// example:
 	//
 	// 0
 	ChildCount *int32 `json:"ChildCount,omitempty" xml:"ChildCount,omitempty"`
+	// The ages of the children.
+	//
 	// example:
 	//
 	// []
 	ChildrenAges []*int32 `json:"ChildrenAges,omitempty" xml:"ChildrenAges,omitempty" type:"Repeated"`
+	// The number of rooms.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1
 	RoomCount *int32 `json:"RoomCount,omitempty" xml:"RoomCount,omitempty"`
+	// The standard hotel IDs.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// ["H001"]
 	StandardHotelIds []*string `json:"StandardHotelIds,omitempty" xml:"StandardHotelIds,omitempty" type:"Repeated"`
+	// TraceId
+	//
 	// example:
 	//
 	// TraceId

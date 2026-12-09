@@ -24,23 +24,34 @@ type iCreateAndPayResponseBody interface {
 }
 
 type CreateAndPayResponseBody struct {
+	// The business data.
 	Data *CreateAndPayResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error code.
+	//
 	// example:
 	//
 	// CreateOrderFailed
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
-	// 创建订单失败
+	// Failed to create the order
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
+	// The unique identifier of the request.
+	//
 	// example:
 	//
 	// 260E4F99-983D-1919-834C-5C42E98E5B2B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request was successful.
+	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
+	// TracerId
+	//
 	// example:
 	//
 	// TracerId
@@ -119,10 +130,14 @@ func (s *CreateAndPayResponseBody) Validate() error {
 }
 
 type CreateAndPayResponseBodyData struct {
+	// The sales order number.
+	//
 	// example:
 	//
 	// SO202606290001
 	OrderNo *string `json:"OrderNo,omitempty" xml:"OrderNo,omitempty"`
+	// TracerId
+	//
 	// example:
 	//
 	// TracerId

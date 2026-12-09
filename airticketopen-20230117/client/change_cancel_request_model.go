@@ -14,7 +14,7 @@ type iChangeCancelRequest interface {
 }
 
 type ChangeCancelRequest struct {
-	// Change order number
+	// The change order number.
 	//
 	// This parameter is required.
 	//

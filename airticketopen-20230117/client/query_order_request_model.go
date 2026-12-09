@@ -20,20 +20,28 @@ type iQueryOrderRequest interface {
 }
 
 type QueryOrderRequest struct {
+	// The distributor account ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	AccountNo *int64 `json:"AccountNo,omitempty" xml:"AccountNo,omitempty"`
+	// The external order number. You must specify at least one of OrderNo and ExternalOrderNo.
+	//
 	// example:
 	//
 	// EXT_ORDER_001
 	ExternalOrderNo *string `json:"ExternalOrderNo,omitempty" xml:"ExternalOrderNo,omitempty"`
+	// The sales order number. You must specify at least one of OrderNo and ExternalOrderNo.
+	//
 	// example:
 	//
 	// SO202606290001
 	OrderNo *string `json:"OrderNo,omitempty" xml:"OrderNo,omitempty"`
+	// TracerId
+	//
 	// example:
 	//
 	// TracerId

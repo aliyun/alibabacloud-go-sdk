@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("airticketOpen")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
@@ -529,7 +537,7 @@ func (client *Client) ChangeApply(request *ChangeApplyRequest) (_result *ChangeA
 
 // Summary:
 //
-// Cancel the change order.
+// Cancels a change order.
 //
 // @param request - ChangeCancelRequest
 //
@@ -589,7 +597,7 @@ func (client *Client) ChangeCancelWithOptions(request *ChangeCancelRequest, head
 
 // Summary:
 //
-// Cancel the change order.
+// Cancels a change order.
 //
 // @param request - ChangeCancelRequest
 //
@@ -608,7 +616,7 @@ func (client *Client) ChangeCancel(request *ChangeCancelRequest) (_result *Chang
 
 // Summary:
 //
-// Confirms a flight change order.
+// Confirms a change order.
 //
 // @param request - ChangeConfirmRequest
 //
@@ -668,7 +676,7 @@ func (client *Client) ChangeConfirmWithOptions(request *ChangeConfirmRequest, he
 
 // Summary:
 //
-// Confirms a flight change order.
+// Confirms a change order.
 //
 // @param request - ChangeConfirmRequest
 //
@@ -766,7 +774,7 @@ func (client *Client) ChangeDetail(request *ChangeDetailRequest) (_result *Chang
 
 // Summary:
 //
-// Queries a paging list of change order summaries by buyer account.
+// Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.
 //
 // @param request - ChangeDetailListOfBuyerRequest
 //
@@ -838,7 +846,7 @@ func (client *Client) ChangeDetailListOfBuyerWithOptions(request *ChangeDetailLi
 
 // Summary:
 //
-// Queries a paging list of change order summaries by buyer account.
+// Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.
 //
 // @param request - ChangeDetailListOfBuyerRequest
 //
@@ -2229,7 +2237,7 @@ func (client *Client) StandardSearch(request *StandardSearchRequest) (_result *S
 
 // Summary:
 //
-// 申请退款。
+// Requests a refund.
 //
 // @param request - TicketApplyRefundRequest
 //
@@ -2288,7 +2296,7 @@ func (client *Client) TicketApplyRefundWithOptions(request *TicketApplyRefundReq
 
 // Summary:
 //
-// 申请退款。
+// Requests a refund.
 //
 // @param request - TicketApplyRefundRequest
 //
@@ -2307,7 +2315,7 @@ func (client *Client) TicketApplyRefund(request *TicketApplyRefundRequest) (_res
 
 // Summary:
 //
-// 取消订单。
+// Cancels an order.
 //
 // @param request - TicketCancelOrderRequest
 //
@@ -2358,7 +2366,7 @@ func (client *Client) TicketCancelOrderWithOptions(request *TicketCancelOrderReq
 
 // Summary:
 //
-// 取消订单。
+// Cancels an order.
 //
 // @param request - TicketCancelOrderRequest
 //
@@ -2377,7 +2385,7 @@ func (client *Client) TicketCancelOrder(request *TicketCancelOrderRequest) (_res
 
 // Summary:
 //
-// 检查退款。
+// Checks refund eligibility.
 //
 // @param request - TicketCheckRefundRequest
 //
@@ -2436,7 +2444,7 @@ func (client *Client) TicketCheckRefundWithOptions(request *TicketCheckRefundReq
 
 // Summary:
 //
-// 检查退款。
+// Checks refund eligibility.
 //
 // @param request - TicketCheckRefundRequest
 //
@@ -2455,7 +2463,7 @@ func (client *Client) TicketCheckRefund(request *TicketCheckRefundRequest) (_res
 
 // Summary:
 //
-// 创建订单。
+// Creates an order.
 //
 // @param tmpReq - TicketCreateOrderRequest
 //
@@ -2544,7 +2552,7 @@ func (client *Client) TicketCreateOrderWithOptions(tmpReq *TicketCreateOrderRequ
 
 // Summary:
 //
-// 创建订单。
+// Creates an order.
 //
 // @param request - TicketCreateOrderRequest
 //
@@ -2563,7 +2571,7 @@ func (client *Client) TicketCreateOrder(request *TicketCreateOrderRequest) (_res
 
 // Summary:
 //
-// 分页查询门票产品。
+// Queries ticket products by paging.
 //
 // @param request - TicketPageQueryProductRequest
 //
@@ -2622,7 +2630,7 @@ func (client *Client) TicketPageQueryProductWithOptions(request *TicketPageQuery
 
 // Summary:
 //
-// 分页查询门票产品。
+// Queries ticket products by paging.
 //
 // @param request - TicketPageQueryProductRequest
 //
@@ -2641,7 +2649,7 @@ func (client *Client) TicketPageQueryProduct(request *TicketPageQueryProductRequ
 
 // Summary:
 //
-// 分页查询景区。
+// Queries scenic spots with paging.
 //
 // @param request - TicketPageQueryScenicRequest
 //
@@ -2696,7 +2704,7 @@ func (client *Client) TicketPageQueryScenicWithOptions(request *TicketPageQueryS
 
 // Summary:
 //
-// 分页查询景区。
+// Queries scenic spots with paging.
 //
 // @param request - TicketPageQueryScenicRequest
 //
@@ -2715,7 +2723,7 @@ func (client *Client) TicketPageQueryScenic(request *TicketPageQueryScenicReques
 
 // Summary:
 //
-// 支付订单。
+// Pays an order.
 //
 // @param request - TicketPayOrderRequest
 //
@@ -2766,7 +2774,7 @@ func (client *Client) TicketPayOrderWithOptions(request *TicketPayOrderRequest, 
 
 // Summary:
 //
-// 支付订单。
+// Pays an order.
 //
 // @param request - TicketPayOrderRequest
 //
@@ -2785,7 +2793,7 @@ func (client *Client) TicketPayOrder(request *TicketPayOrderRequest) (_result *T
 
 // Summary:
 //
-// 查询订单。
+// Queries an order.
 //
 // @param request - TicketQueryOrderRequest
 //
@@ -2836,7 +2844,7 @@ func (client *Client) TicketQueryOrderWithOptions(request *TicketQueryOrderReque
 
 // Summary:
 //
-// 查询订单。
+// Queries an order.
 //
 // @param request - TicketQueryOrderRequest
 //
@@ -2855,7 +2863,7 @@ func (client *Client) TicketQueryOrder(request *TicketQueryOrderRequest) (_resul
 
 // Summary:
 //
-// 查询门票价库。
+// Queries the ticket pricing inventory.
 //
 // @param request - TicketQueryPriceStockRequest
 //
@@ -2914,7 +2922,7 @@ func (client *Client) TicketQueryPriceStockWithOptions(request *TicketQueryPrice
 
 // Summary:
 //
-// 查询门票价库。
+// Queries the ticket pricing inventory.
 //
 // @param request - TicketQueryPriceStockRequest
 //
@@ -2933,7 +2941,7 @@ func (client *Client) TicketQueryPriceStock(request *TicketQueryPriceStockReques
 
 // Summary:
 //
-// 查询门票产品。
+// Queries ticket products.
 //
 // @param request - TicketQueryProductRequest
 //
@@ -2984,7 +2992,7 @@ func (client *Client) TicketQueryProductWithOptions(request *TicketQueryProductR
 
 // Summary:
 //
-// 查询门票产品。
+// Queries ticket products.
 //
 // @param request - TicketQueryProductRequest
 //
@@ -3003,7 +3011,7 @@ func (client *Client) TicketQueryProduct(request *TicketQueryProductRequest) (_r
 
 // Summary:
 //
-// 查询退款单。
+// Queries refund orders.
 //
 // @param request - TicketQueryRefundOrderRequest
 //
@@ -3054,7 +3062,7 @@ func (client *Client) TicketQueryRefundOrderWithOptions(request *TicketQueryRefu
 
 // Summary:
 //
-// 查询退款单。
+// Queries refund orders.
 //
 // @param request - TicketQueryRefundOrderRequest
 //
@@ -3073,7 +3081,7 @@ func (client *Client) TicketQueryRefundOrder(request *TicketQueryRefundOrderRequ
 
 // Summary:
 //
-// 查询门票景区。
+// Queries scenic spots.
 //
 // @param request - TicketQueryScenicRequest
 //
@@ -3124,7 +3132,7 @@ func (client *Client) TicketQueryScenicWithOptions(request *TicketQueryScenicReq
 
 // Summary:
 //
-// 查询门票景区。
+// Queries scenic spots.
 //
 // @param request - TicketQueryScenicRequest
 //
@@ -3143,7 +3151,7 @@ func (client *Client) TicketQueryScenic(request *TicketQueryScenicRequest) (_res
 
 // Summary:
 //
-// 查询货架。
+// Queries the shelves.
 //
 // @param request - TicketQueryShelfRequest
 //
@@ -3194,7 +3202,7 @@ func (client *Client) TicketQueryShelfWithOptions(request *TicketQueryShelfReque
 
 // Summary:
 //
-// 查询货架。
+// Queries the shelves.
 //
 // @param request - TicketQueryShelfRequest
 //
@@ -3213,7 +3221,7 @@ func (client *Client) TicketQueryShelf(request *TicketQueryShelfRequest) (_resul
 
 // Summary:
 //
-// Pays for and issues a ticket.
+// Processes payment and issues tickets.
 //
 // @param request - TicketingRequest
 //
@@ -3273,7 +3281,7 @@ func (client *Client) TicketingWithOptions(request *TicketingRequest, headers *T
 
 // Summary:
 //
-// Pays for and issues a ticket.
+// Processes payment and issues tickets.
 //
 // @param request - TicketingRequest
 //
@@ -3472,7 +3480,7 @@ func (client *Client) TransitVisa(request *TransitVisaRequest) (_result *Transit
 
 // Summary:
 //
-// 申请退款
+// Applies for a refund.
 //
 // @param request - ApplyRefundRequest
 //
@@ -3531,7 +3539,7 @@ func (client *Client) ApplyRefundWithOptions(request *ApplyRefundRequest, header
 
 // Summary:
 //
-// 申请退款
+// Applies for a refund.
 //
 // @param request - ApplyRefundRequest
 //
@@ -3550,7 +3558,7 @@ func (client *Client) ApplyRefund(request *ApplyRefundRequest) (_result *ApplyRe
 
 // Summary:
 //
-// 批量查询酒店详情
+// Queries the details of hotels in batches.
 //
 // @param tmpReq - BatchGetHotelDetailRequest
 //
@@ -3615,7 +3623,7 @@ func (client *Client) BatchGetHotelDetailWithOptions(tmpReq *BatchGetHotelDetail
 
 // Summary:
 //
-// 批量查询酒店详情
+// Queries the details of hotels in batches.
 //
 // @param request - BatchGetHotelDetailRequest
 //
@@ -3634,7 +3642,7 @@ func (client *Client) BatchGetHotelDetail(request *BatchGetHotelDetailRequest) (
 
 // Summary:
 //
-// 取消或退款
+// Cancels or refunds an order.
 //
 // @param request - CancelOrRefundRequest
 //
@@ -3689,7 +3697,7 @@ func (client *Client) CancelOrRefundWithOptions(request *CancelOrRefundRequest, 
 
 // Summary:
 //
-// 取消或退款
+// Cancels or refunds an order.
 //
 // @param request - CancelOrRefundRequest
 //
@@ -3708,7 +3716,7 @@ func (client *Client) CancelOrRefund(request *CancelOrRefundRequest) (_result *C
 
 // Summary:
 //
-// 取消订单
+// Cancels an order.
 //
 // @param request - CancelOrderRequest
 //
@@ -3763,7 +3771,7 @@ func (client *Client) CancelOrderWithOptions(request *CancelOrderRequest, header
 
 // Summary:
 //
-// 取消订单
+// Cancels an order.
 //
 // @param request - CancelOrderRequest
 //
@@ -3782,7 +3790,7 @@ func (client *Client) CancelOrder(request *CancelOrderRequest) (_result *CancelO
 
 // Summary:
 //
-// 创单并支付
+// Creates an order and processes payment.
 //
 // @param tmpReq - CreateAndPayRequest
 //
@@ -3863,7 +3871,7 @@ func (client *Client) CreateAndPayWithOptions(tmpReq *CreateAndPayRequest, heade
 
 // Summary:
 //
-// 创单并支付
+// Creates an order and processes payment.
 //
 // @param request - CreateAndPayRequest
 //
@@ -3882,7 +3890,7 @@ func (client *Client) CreateAndPay(request *CreateAndPayRequest) (_result *Creat
 
 // Summary:
 //
-// 创建订单
+// Creates an order.
 //
 // @param tmpReq - CreateOrderRequest
 //
@@ -3963,7 +3971,7 @@ func (client *Client) CreateOrderWithOptions(tmpReq *CreateOrderRequest, headers
 
 // Summary:
 //
-// 创建订单
+// Creates an order.
 //
 // @param request - CreateOrderRequest
 //
@@ -5120,7 +5128,7 @@ func (client *Client) GlobalHotelValidatePrice(request *GlobalHotelValidatePrice
 
 // Summary:
 //
-// 分销支付
+// Processes a distribution payment.
 //
 // @param request - PayRequest
 //
@@ -5175,7 +5183,7 @@ func (client *Client) PayWithOptions(request *PayRequest, headers map[string]*st
 
 // Summary:
 //
-// 分销支付
+// Processes a distribution payment.
 //
 // @param request - PayRequest
 //
@@ -5194,7 +5202,7 @@ func (client *Client) Pay(request *PayRequest) (_result *PayResponse, _err error
 
 // Summary:
 //
-// 查询酒店报价可用性
+// Queries hotel rate availability.
 //
 // @param tmpReq - QueryAvailabilityRequest
 //
@@ -5283,7 +5291,7 @@ func (client *Client) QueryAvailabilityWithOptions(tmpReq *QueryAvailabilityRequ
 
 // Summary:
 //
-// 查询酒店报价可用性
+// Queries hotel rate availability.
 //
 // @param request - QueryAvailabilityRequest
 //
@@ -5302,7 +5310,7 @@ func (client *Client) QueryAvailability(request *QueryAvailabilityRequest) (_res
 
 // Summary:
 //
-// 批量日历报价查询
+// Queries calendar rates in batches.
 //
 // @param tmpReq - QueryCalendarAvailabilityRequest
 //
@@ -5391,7 +5399,7 @@ func (client *Client) QueryCalendarAvailabilityWithOptions(tmpReq *QueryCalendar
 
 // Summary:
 //
-// 批量日历报价查询
+// Queries calendar rates in batches.
 //
 // @param request - QueryCalendarAvailabilityRequest
 //
@@ -5410,7 +5418,7 @@ func (client *Client) QueryCalendarAvailability(request *QueryCalendarAvailabili
 
 // Summary:
 //
-// 查询订单
+// Queries an order.
 //
 // @param request - QueryOrderRequest
 //
@@ -5469,7 +5477,7 @@ func (client *Client) QueryOrderWithOptions(request *QueryOrderRequest, headers 
 
 // Summary:
 //
-// 查询订单
+// Queries an order.
 //
 // @param request - QueryOrderRequest
 //
@@ -5488,7 +5496,7 @@ func (client *Client) QueryOrder(request *QueryOrderRequest) (_result *QueryOrde
 
 // Summary:
 //
-// 分页查询城市行政区划（中英文）
+// Queries city administrative divisions in Chinese and English by using paging.
 //
 // @param request - SearchCityPageRequest
 //
@@ -5551,7 +5559,7 @@ func (client *Client) SearchCityPageWithOptions(request *SearchCityPageRequest, 
 
 // Summary:
 //
-// 分页查询城市行政区划（中英文）
+// Queries city administrative divisions in Chinese and English by using paging.
 //
 // @param request - SearchCityPageRequest
 //
@@ -5570,7 +5578,7 @@ func (client *Client) SearchCityPage(request *SearchCityPageRequest) (_result *S
 
 // Summary:
 //
-// 按城市分页查询酒店列表
+// Queries a list of hotels by city using paging.
 //
 // @param request - SearchHotelListRequest
 //
@@ -5633,7 +5641,7 @@ func (client *Client) SearchHotelListWithOptions(request *SearchHotelListRequest
 
 // Summary:
 //
-// 按城市分页查询酒店列表
+// Queries a list of hotels by city using paging.
 //
 // @param request - SearchHotelListRequest
 //
@@ -5652,7 +5660,7 @@ func (client *Client) SearchHotelList(request *SearchHotelListRequest) (_result 
 
 // Summary:
 //
-// 验价
+// Validates the price.
 //
 // @param tmpReq - ValidatePriceRequest
 //
@@ -5729,7 +5737,7 @@ func (client *Client) ValidatePriceWithOptions(tmpReq *ValidatePriceRequest, hea
 
 // Summary:
 //
-// 验价
+// Validates the price.
 //
 // @param request - ValidatePriceRequest
 //

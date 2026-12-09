@@ -22,19 +22,28 @@ type iTicketQueryScenicResponseBody interface {
 }
 
 type TicketQueryScenicResponseBody struct {
+	// The response data.
 	Data *TicketQueryScenicResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error code.
+	//
 	// example:
 	//
 	// ScenicIdInvalid
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
-	// ScenicId不合法
+	// Invalid ScenicId
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful.
+	//
 	// example:
 	//
 	// true
@@ -104,6 +113,7 @@ func (s *TicketQueryScenicResponseBody) Validate() error {
 }
 
 type TicketQueryScenicResponseBodyData struct {
+	// The scenic spot information.
 	Scenic *TicketQueryScenicResponseBodyDataScenic `json:"Scenic,omitempty" xml:"Scenic,omitempty" type:"Struct"`
 }
 
@@ -134,66 +144,98 @@ func (s *TicketQueryScenicResponseBodyData) Validate() error {
 }
 
 type TicketQueryScenicResponseBodyDataScenic struct {
+	// The address of the scenic spot.
+	//
 	// example:
 	//
-	// 杭州市西湖区龙井路1号
+	// No. 1 Longjing Road, Xihu District, Hangzhou
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
+	// The city where the scenic spot is located.
+	//
 	// example:
 	//
-	// 杭州市
+	// Hangzhou
 	City *string `json:"City,omitempty" xml:"City,omitempty"`
+	// The country where the scenic spot is located.
+	//
 	// example:
 	//
-	// 中国
+	// China
 	Country *string `json:"Country,omitempty" xml:"Country,omitempty"`
+	// The description of the scenic spot.
+	//
 	// example:
 	//
-	// 国家5A级旅游景区
+	// National 5A-level tourist attraction
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The list of image URLs for the scenic spot.
+	//
 	// example:
 	//
 	// ["https://example.com/img1.jpg"]
 	Images []*string `json:"Images,omitempty" xml:"Images,omitempty" type:"Repeated"`
+	// The latitude. The number of decimal places is consistent with the upstream system.
+	//
 	// example:
 	//
 	// 31.138026
 	Latitude *float64 `json:"Latitude,omitempty" xml:"Latitude,omitempty"`
+	// The level of the scenic spot.
+	//
 	// example:
 	//
 	// AAAAA
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
+	// The longitude. The number of decimal places is consistent with the upstream system.
+	//
 	// example:
 	//
 	// 121.658793
 	Longitude *float64 `json:"Longitude,omitempty" xml:"Longitude,omitempty"`
+	// The name of the scenic spot.
+	//
 	// example:
 	//
-	// 西湖风景区
+	// West Lake Scenic Area
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The opening hours of the scenic spot. The format is not fixed.
+	//
 	// example:
 	//
 	// 08:00-17:30
 	OpeningTime *string `json:"OpeningTime,omitempty" xml:"OpeningTime,omitempty"`
+	// The contact phone number of the scenic spot.
+	//
 	// example:
 	//
 	// 0571-12345678
 	Phone *string `json:"Phone,omitempty" xml:"Phone,omitempty"`
+	// The preferential policies. The value is a JSON string.
+	//
 	// example:
 	//
-	// [{"type":"儿童","typeDesc":"3周岁(含)至11周岁(含)享受优惠票"},{"type":"老年人","typeDesc":"65周岁(含)以上享受优惠票"}]
+	// [{"type":"Children","typeDesc":"Discounted tickets are available for children aged 3 (inclusive) to 11 (inclusive)"},{"type":"Seniors","typeDesc":"Discounted tickets are available for seniors aged 65 (inclusive) and above"}]
 	PreferentialPolicy *string `json:"PreferentialPolicy,omitempty" xml:"PreferentialPolicy,omitempty"`
+	// The province where the scenic spot is located.
+	//
 	// example:
 	//
-	// 浙江省
+	// Zhejiang
 	Province *string `json:"Province,omitempty" xml:"Province,omitempty"`
+	// The recommended visit duration.
+	//
 	// example:
 	//
-	// 1天
+	// 1 day
 	ResidenceTime *string `json:"ResidenceTime,omitempty" xml:"ResidenceTime,omitempty"`
+	// The ID of the scenic spot.
+	//
 	// example:
 	//
 	// 123456
 	ScenicId *int64 `json:"ScenicId,omitempty" xml:"ScenicId,omitempty"`
+	// The time zone where the scenic spot is located.
+	//
 	// example:
 	//
 	// Asia/Shanghai

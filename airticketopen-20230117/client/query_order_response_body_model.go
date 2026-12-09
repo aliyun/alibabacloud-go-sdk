@@ -24,23 +24,34 @@ type iQueryOrderResponseBody interface {
 }
 
 type QueryOrderResponseBody struct {
+	// The business data.
 	Data *QueryOrderResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error code.
+	//
 	// example:
 	//
 	// CreateOrderFailed
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
-	// 创建订单失败
+	// Failed to create order
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 260E4F99-983D-1919-834C-5C42E98E5B2B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful.
+	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
+	// TracerId
+	//
 	// example:
 	//
 	// TracerId
@@ -119,34 +130,52 @@ func (s *QueryOrderResponseBody) Validate() error {
 }
 
 type QueryOrderResponseBodyData struct {
+	// The buyer ID.
+	//
 	// example:
 	//
 	// 123456
 	BuyerId *string `json:"BuyerId,omitempty" xml:"BuyerId,omitempty"`
+	// The external order number of the buyer.
+	//
 	// example:
 	//
 	// EXT_ORDER_001
 	ExternalOrderNo *string `json:"ExternalOrderNo,omitempty" xml:"ExternalOrderNo,omitempty"`
+	// The creation time (UTC timestamp in milliseconds).
+	//
 	// example:
 	//
 	// 1672531200000
-	GmtCreate *int64                              `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	ItemInfo  *QueryOrderResponseBodyDataItemInfo `json:"ItemInfo,omitempty" xml:"ItemInfo,omitempty" type:"Struct"`
+	GmtCreate *int64 `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
+	// The item information.
+	ItemInfo *QueryOrderResponseBodyDataItemInfo `json:"ItemInfo,omitempty" xml:"ItemInfo,omitempty" type:"Struct"`
+	// The order number.
+	//
 	// example:
 	//
 	// SO202606290001
-	OrderNo      *string                                   `json:"OrderNo,omitempty" xml:"OrderNo,omitempty"`
-	Payment      *QueryOrderResponseBodyDataPayment        `json:"Payment,omitempty" xml:"Payment,omitempty" type:"Struct"`
+	OrderNo *string `json:"OrderNo,omitempty" xml:"OrderNo,omitempty"`
+	// The payment information.
+	Payment *QueryOrderResponseBodyDataPayment `json:"Payment,omitempty" xml:"Payment,omitempty" type:"Struct"`
+	// The list of refund orders.
 	RefundOrders []*QueryOrderResponseBodyDataRefundOrders `json:"RefundOrders,omitempty" xml:"RefundOrders,omitempty" type:"Repeated"`
-	RoomStays    []*QueryOrderResponseBodyDataRoomStays    `json:"RoomStays,omitempty" xml:"RoomStays,omitempty" type:"Repeated"`
+	// The list of room stays.
+	RoomStays []*QueryOrderResponseBodyDataRoomStays `json:"RoomStays,omitempty" xml:"RoomStays,omitempty" type:"Repeated"`
+	// The sales channel.
+	//
 	// example:
 	//
 	// POP
 	SalesChannel *string `json:"SalesChannel,omitempty" xml:"SalesChannel,omitempty"`
+	// The unified order status.
+	//
 	// example:
 	//
 	// CONFIRMED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// TracerId
+	//
 	// example:
 	//
 	// TracerId
@@ -293,25 +322,37 @@ func (s *QueryOrderResponseBodyData) Validate() error {
 }
 
 type QueryOrderResponseBodyDataItemInfo struct {
+	// The cancellation and modification policy.
 	CancelPolicy *QueryOrderResponseBodyDataItemInfoCancelPolicy `json:"CancelPolicy,omitempty" xml:"CancelPolicy,omitempty" type:"Struct"`
+	// The check-in date in yyyy-MM-dd format.
+	//
 	// example:
 	//
 	// 2026-07-01
 	CheckIn *string `json:"CheckIn,omitempty" xml:"CheckIn,omitempty"`
+	// The number of guests.
+	//
 	// example:
 	//
 	// 2
 	CheckInNumber *int32 `json:"CheckInNumber,omitempty" xml:"CheckInNumber,omitempty"`
+	// The check-out date in yyyy-MM-dd format.
+	//
 	// example:
 	//
 	// 2026-07-03
-	CheckOut    *string                                          `json:"CheckOut,omitempty" xml:"CheckOut,omitempty"`
+	CheckOut *string `json:"CheckOut,omitempty" xml:"CheckOut,omitempty"`
+	// The daily room rates.
 	DailyPrices []*QueryOrderResponseBodyDataItemInfoDailyPrices `json:"DailyPrices,omitempty" xml:"DailyPrices,omitempty" type:"Repeated"`
-	Meal        *QueryOrderResponseBodyDataItemInfoMeal          `json:"Meal,omitempty" xml:"Meal,omitempty" type:"Struct"`
+	// The meal information.
+	Meal *QueryOrderResponseBodyDataItemInfoMeal `json:"Meal,omitempty" xml:"Meal,omitempty" type:"Struct"`
+	// The number of rooms.
+	//
 	// example:
 	//
 	// 1
-	RoomCount         *int32                                               `json:"RoomCount,omitempty" xml:"RoomCount,omitempty"`
+	RoomCount *int32 `json:"RoomCount,omitempty" xml:"RoomCount,omitempty"`
+	// The total selling price.
 	SellingTotalPrice *QueryOrderResponseBodyDataItemInfoSellingTotalPrice `json:"SellingTotalPrice,omitempty" xml:"SellingTotalPrice,omitempty" type:"Struct"`
 }
 
@@ -424,11 +465,16 @@ func (s *QueryOrderResponseBodyDataItemInfo) Validate() error {
 }
 
 type QueryOrderResponseBodyDataItemInfoCancelPolicy struct {
+	// The details of the cancellation and modification penalties.
 	Penalties []*QueryOrderResponseBodyDataItemInfoCancelPolicyPenalties `json:"Penalties,omitempty" xml:"Penalties,omitempty" type:"Repeated"`
+	// The type of the cancellation and modification policy.
+	//
 	// example:
 	//
 	// FREE_CANCELLATION
 	PolicyType *string `json:"PolicyType,omitempty" xml:"PolicyType,omitempty"`
+	// TracerId
+	//
 	// example:
 	//
 	// TracerId
@@ -484,26 +530,38 @@ func (s *QueryOrderResponseBodyDataItemInfoCancelPolicy) Validate() error {
 }
 
 type QueryOrderResponseBodyDataItemInfoCancelPolicyPenalties struct {
+	// The currency code. This parameter has a value only when the penalty type is AMOUNT.
+	//
 	// example:
 	//
 	// USD
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
+	// The effective end time (UTC timestamp in milliseconds).
+	//
 	// example:
 	//
 	// 1672617600000
 	End *int64 `json:"End,omitempty" xml:"End,omitempty"`
+	// The penalty type.
+	//
 	// example:
 	//
 	// PERCENTAGE
 	PenaltyType *string `json:"PenaltyType,omitempty" xml:"PenaltyType,omitempty"`
+	// The penalty value, which can be a percentage, an amount, or a number of nights.
+	//
 	// example:
 	//
 	// 50
 	PenaltyValue *string `json:"PenaltyValue,omitempty" xml:"PenaltyValue,omitempty"`
+	// The effective start time (UTC timestamp in milliseconds).
+	//
 	// example:
 	//
 	// 1672531200000
 	Start *int64 `json:"Start,omitempty" xml:"Start,omitempty"`
+	// TracerId
+	//
 	// example:
 	//
 	// TracerId
@@ -577,10 +635,13 @@ func (s *QueryOrderResponseBodyDataItemInfoCancelPolicyPenalties) Validate() err
 }
 
 type QueryOrderResponseBodyDataItemInfoDailyPrices struct {
+	// The date.
+	//
 	// example:
 	//
 	// LocalDate
-	Date  *string                                             `json:"Date,omitempty" xml:"Date,omitempty"`
+	Date *string `json:"Date,omitempty" xml:"Date,omitempty"`
+	// The price.
 	Price *QueryOrderResponseBodyDataItemInfoDailyPricesPrice `json:"Price,omitempty" xml:"Price,omitempty" type:"Struct"`
 }
 
@@ -620,10 +681,13 @@ func (s *QueryOrderResponseBodyDataItemInfoDailyPrices) Validate() error {
 }
 
 type QueryOrderResponseBodyDataItemInfoDailyPricesPrice struct {
+	// cent
+	//
 	// example:
 	//
 	// 1
-	Cent     *int64                                                      `json:"Cent,omitempty" xml:"Cent,omitempty"`
+	Cent *int64 `json:"Cent,omitempty" xml:"Cent,omitempty"`
+	// The currency.
 	Currency *QueryOrderResponseBodyDataItemInfoDailyPricesPriceCurrency `json:"Currency,omitempty" xml:"Currency,omitempty" type:"Struct"`
 }
 
@@ -663,14 +727,20 @@ func (s *QueryOrderResponseBodyDataItemInfoDailyPricesPrice) Validate() error {
 }
 
 type QueryOrderResponseBodyDataItemInfoDailyPricesPriceCurrency struct {
+	// The currency code.
+	//
 	// example:
 	//
 	// USD
 	CurrencyCode *string `json:"CurrencyCode,omitempty" xml:"CurrencyCode,omitempty"`
+	// DefaultFractionDigits
+	//
 	// example:
 	//
 	// 1
 	DefaultFractionDigits *int32 `json:"DefaultFractionDigits,omitempty" xml:"DefaultFractionDigits,omitempty"`
+	// NumericCode
+	//
 	// example:
 	//
 	// 1
@@ -717,14 +787,20 @@ func (s *QueryOrderResponseBodyDataItemInfoDailyPricesPriceCurrency) Validate() 
 }
 
 type QueryOrderResponseBodyDataItemInfoMeal struct {
+	// The description.
+	//
 	// example:
 	//
-	// 含早餐
+	// Breakfast included
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The meal type.
+	//
 	// example:
 	//
 	// BREAKFAST
 	MealType *string `json:"MealType,omitempty" xml:"MealType,omitempty"`
+	// TracerId
+	//
 	// example:
 	//
 	// TracerId
@@ -771,14 +847,20 @@ func (s *QueryOrderResponseBodyDataItemInfoMeal) Validate() error {
 }
 
 type QueryOrderResponseBodyDataItemInfoSellingTotalPrice struct {
+	// The amount in the smallest currency unit.
+	//
 	// example:
 	//
 	// 10000
 	Amount *string `json:"Amount,omitempty" xml:"Amount,omitempty"`
+	// The currency code based on ISO 4217.
+	//
 	// example:
 	//
 	// USD
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
+	// TracerId
+	//
 	// example:
 	//
 	// TraceId
@@ -825,15 +907,22 @@ func (s *QueryOrderResponseBodyDataItemInfoSellingTotalPrice) Validate() error {
 }
 
 type QueryOrderResponseBodyDataPayment struct {
+	// The payment amount.
 	Amount *QueryOrderResponseBodyDataPaymentAmount `json:"Amount,omitempty" xml:"Amount,omitempty" type:"Struct"`
+	// The payment completion time (UTC timestamp in milliseconds).
+	//
 	// example:
 	//
 	// 1672531200000
 	GmtPaid *int64 `json:"GmtPaid,omitempty" xml:"GmtPaid,omitempty"`
+	// The payment method.
+	//
 	// example:
 	//
 	// BALANCE
 	PaymentMethod *string `json:"PaymentMethod,omitempty" xml:"PaymentMethod,omitempty"`
+	// The payment transaction ID.
+	//
 	// example:
 	//
 	// PAY202606290001
@@ -894,14 +983,20 @@ func (s *QueryOrderResponseBodyDataPayment) Validate() error {
 }
 
 type QueryOrderResponseBodyDataPaymentAmount struct {
+	// The amount in the smallest currency unit.
+	//
 	// example:
 	//
 	// 10000
 	Amount *string `json:"Amount,omitempty" xml:"Amount,omitempty"`
+	// The currency code based on ISO 4217.
+	//
 	// example:
 	//
 	// USD
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
+	// TracerId
+	//
 	// example:
 	//
 	// TracerId
@@ -948,28 +1043,40 @@ func (s *QueryOrderResponseBodyDataPaymentAmount) Validate() error {
 }
 
 type QueryOrderResponseBodyDataRefundOrders struct {
+	// The creation time of the refund order. The value is a UTC timestamp in milliseconds.
+	//
 	// example:
 	//
 	// 1672531200000
 	GmtCreate *int64 `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
+	// The refund transaction ID.
+	//
 	// example:
 	//
 	// TXN001
 	RefundTransactionId *string `json:"RefundTransactionId,omitempty" xml:"RefundTransactionId,omitempty"`
+	// The rejection reason.
+	//
 	// example:
 	//
-	// 不符合条件
+	// Does not meet the conditions
 	RejectReason *string `json:"RejectReason,omitempty" xml:"RejectReason,omitempty"`
+	// The external refund order number.
+	//
 	// example:
 	//
 	// RF202606290001
 	SellRefundOrderNo *string `json:"SellRefundOrderNo,omitempty" xml:"SellRefundOrderNo,omitempty"`
+	// The unified refund status.
+	//
 	// example:
 	//
 	// REFUNDED
-	Status             *string                                                   `json:"Status,omitempty" xml:"Status,omitempty"`
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The total penalty amount on the sales side.
 	TotalPenaltyAmount *QueryOrderResponseBodyDataRefundOrdersTotalPenaltyAmount `json:"TotalPenaltyAmount,omitempty" xml:"TotalPenaltyAmount,omitempty" type:"Struct"`
-	TotalRefundAmount  *QueryOrderResponseBodyDataRefundOrdersTotalRefundAmount  `json:"TotalRefundAmount,omitempty" xml:"TotalRefundAmount,omitempty" type:"Struct"`
+	// The actual refund amount.
+	TotalRefundAmount *QueryOrderResponseBodyDataRefundOrdersTotalRefundAmount `json:"TotalRefundAmount,omitempty" xml:"TotalRefundAmount,omitempty" type:"Struct"`
 }
 
 func (s QueryOrderResponseBodyDataRefundOrders) String() string {
@@ -1058,14 +1165,20 @@ func (s *QueryOrderResponseBodyDataRefundOrders) Validate() error {
 }
 
 type QueryOrderResponseBodyDataRefundOrdersTotalPenaltyAmount struct {
+	// The amount in the smallest currency unit.
+	//
 	// example:
 	//
 	// 10000
 	Amount *string `json:"Amount,omitempty" xml:"Amount,omitempty"`
+	// The currency code based on ISO 4217.
+	//
 	// example:
 	//
 	// USD
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
+	// TracerId
+	//
 	// example:
 	//
 	// TraceId
@@ -1112,14 +1225,20 @@ func (s *QueryOrderResponseBodyDataRefundOrdersTotalPenaltyAmount) Validate() er
 }
 
 type QueryOrderResponseBodyDataRefundOrdersTotalRefundAmount struct {
+	// The amount in the smallest currency unit.
+	//
 	// example:
 	//
 	// 10000
 	Amount *string `json:"Amount,omitempty" xml:"Amount,omitempty"`
+	// The currency code based on ISO 4217.
+	//
 	// example:
 	//
 	// USD
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
+	// TracerId
+	//
 	// example:
 	//
 	// TraceId
@@ -1166,18 +1285,25 @@ func (s *QueryOrderResponseBodyDataRefundOrdersTotalRefundAmount) Validate() err
 }
 
 type QueryOrderResponseBodyDataRoomStays struct {
+	// The room confirmation ID.
+	//
 	// example:
 	//
 	// CONF001
-	ConfirmationId *string                                      `json:"ConfirmationId,omitempty" xml:"ConfirmationId,omitempty"`
-	Guests         []*QueryOrderResponseBodyDataRoomStaysGuests `json:"Guests,omitempty" xml:"Guests,omitempty" type:"Repeated"`
+	ConfirmationId *string `json:"ConfirmationId,omitempty" xml:"ConfirmationId,omitempty"`
+	// The list of guests.
+	Guests []*QueryOrderResponseBodyDataRoomStaysGuests `json:"Guests,omitempty" xml:"Guests,omitempty" type:"Repeated"`
+	// The room index, starting from 1.
+	//
 	// example:
 	//
 	// 1
 	RoomIndex *int32 `json:"RoomIndex,omitempty" xml:"RoomIndex,omitempty"`
+	// The room name.
+	//
 	// example:
 	//
-	// 豪华大床房
+	// Deluxe king room
 	RoomName *string `json:"RoomName,omitempty" xml:"RoomName,omitempty"`
 }
 
@@ -1239,14 +1365,20 @@ func (s *QueryOrderResponseBodyDataRoomStays) Validate() error {
 }
 
 type QueryOrderResponseBodyDataRoomStaysGuests struct {
+	// The first name.
+	//
 	// example:
 	//
 	// John
 	FirstName *string `json:"FirstName,omitempty" xml:"FirstName,omitempty"`
+	// The last name.
+	//
 	// example:
 	//
 	// Doe
 	LastName *string `json:"LastName,omitempty" xml:"LastName,omitempty"`
+	// TraceId
+	//
 	// example:
 	//
 	// TracerId

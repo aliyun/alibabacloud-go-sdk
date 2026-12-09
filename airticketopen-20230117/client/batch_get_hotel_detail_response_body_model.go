@@ -24,23 +24,34 @@ type iBatchGetHotelDetailResponseBody interface {
 }
 
 type BatchGetHotelDetailResponseBody struct {
+	// The business data.
 	Data *BatchGetHotelDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error code.
+	//
 	// example:
 	//
 	// CityCodeRequired
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
-	// 城市编码不能为空
+	// The city code cannot be empty
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 260E4F99-983D-1919-834C-5C42E98E5B2B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful.
+	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
+	// TraceId
+	//
 	// example:
 	//
 	// TraceId
@@ -119,6 +130,7 @@ func (s *BatchGetHotelDetailResponseBody) Validate() error {
 }
 
 type BatchGetHotelDetailResponseBodyData struct {
+	// The list of hotel details.
 	Hotels []*BatchGetHotelDetailResponseBodyDataHotels `json:"Hotels,omitempty" xml:"Hotels,omitempty" type:"Repeated"`
 }
 
@@ -153,90 +165,136 @@ func (s *BatchGetHotelDetailResponseBodyData) Validate() error {
 }
 
 type BatchGetHotelDetailResponseBodyDataHotels struct {
+	// The address.
+	//
 	// example:
 	//
 	// No.33 East Chang An Avenue
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
+	// The default check-in time.
+	//
 	// example:
 	//
 	// 14:00
 	CheckInTime *string `json:"CheckInTime,omitempty" xml:"CheckInTime,omitempty"`
+	// The default check-out time.
+	//
 	// example:
 	//
 	// 12:00
 	CheckOutTime *string `json:"CheckOutTime,omitempty" xml:"CheckOutTime,omitempty"`
+	// The city name.
+	//
 	// example:
 	//
 	// Beijing
 	CityName *string `json:"CityName,omitempty" xml:"CityName,omitempty"`
+	// The country name.
+	//
 	// example:
 	//
 	// China
 	CountryName *string `json:"CountryName,omitempty" xml:"CountryName,omitempty"`
+	// The hotel description.
+	//
 	// example:
 	//
-	// 五星级豪华酒店
+	// Five-star luxury hotel
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The single hotel error code.
+	//
 	// example:
 	//
 	// HOTEL_NOT_FOUND
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The single hotel error description.
+	//
 	// example:
 	//
-	// 酒店不存在
-	ErrorMessage *string                                                `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	Facilities   []*BatchGetHotelDetailResponseBodyDataHotelsFacilities `json:"Facilities,omitempty" xml:"Facilities,omitempty" type:"Repeated"`
+	// Hotel does not exist
+	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
+	// The list of facilities.
+	Facilities []*BatchGetHotelDetailResponseBodyDataHotelsFacilities `json:"Facilities,omitempty" xml:"Facilities,omitempty" type:"Repeated"`
+	// The hotel name.
+	//
 	// example:
 	//
 	// Beijing Hotel
 	HotelName *string `json:"HotelName,omitempty" xml:"HotelName,omitempty"`
+	// The Chinese hotel name.
+	//
 	// example:
 	//
 	// 北京饭店
 	HotelNameCn *string `json:"HotelNameCn,omitempty" xml:"HotelNameCn,omitempty"`
+	// The hotel type (LUXURY/DELUXE/COMFORT).
+	//
 	// example:
 	//
 	// LUXURY
 	HotelType *string `json:"HotelType,omitempty" xml:"HotelType,omitempty"`
+	// The latitude.
+	//
 	// example:
 	//
 	// 39.9042
 	Latitude *string `json:"Latitude,omitempty" xml:"Latitude,omitempty"`
+	// The longitude.
+	//
 	// example:
 	//
 	// 116.4074
 	Longitude *string `json:"Longitude,omitempty" xml:"Longitude,omitempty"`
+	// The opening year.
+	//
 	// example:
 	//
 	// 2018
-	OpeningTime *int32                                               `json:"OpeningTime,omitempty" xml:"OpeningTime,omitempty"`
-	Pictures    []*BatchGetHotelDetailResponseBodyDataHotelsPictures `json:"Pictures,omitempty" xml:"Pictures,omitempty" type:"Repeated"`
-	Policies    []*BatchGetHotelDetailResponseBodyDataHotelsPolicies `json:"Policies,omitempty" xml:"Policies,omitempty" type:"Repeated"`
+	OpeningTime *int32 `json:"OpeningTime,omitempty" xml:"OpeningTime,omitempty"`
+	// The list of pictures.
+	Pictures []*BatchGetHotelDetailResponseBodyDataHotelsPictures `json:"Pictures,omitempty" xml:"Pictures,omitempty" type:"Repeated"`
+	// The hotel policy information.
+	Policies []*BatchGetHotelDetailResponseBodyDataHotelsPolicies `json:"Policies,omitempty" xml:"Policies,omitempty" type:"Repeated"`
+	// The source of the coordinates.
+	//
 	// example:
 	//
 	// GOOGLE
 	PositionType *string `json:"PositionType,omitempty" xml:"PositionType,omitempty"`
+	// The renovation year.
+	//
 	// example:
 	//
 	// 2021
-	RenovationTime *int32                                                `json:"RenovationTime,omitempty" xml:"RenovationTime,omitempty"`
-	RoomTypes      []*BatchGetHotelDetailResponseBodyDataHotelsRoomTypes `json:"RoomTypes,omitempty" xml:"RoomTypes,omitempty" type:"Repeated"`
+	RenovationTime *int32 `json:"RenovationTime,omitempty" xml:"RenovationTime,omitempty"`
+	// The room type list.
+	RoomTypes []*BatchGetHotelDetailResponseBodyDataHotelsRoomTypes `json:"RoomTypes,omitempty" xml:"RoomTypes,omitempty" type:"Repeated"`
+	// The standard hotel ID on the platform.
+	//
 	// example:
 	//
 	// H001
 	StandardHotelId *string `json:"StandardHotelId,omitempty" xml:"StandardHotelId,omitempty"`
+	// The star rating.
+	//
 	// example:
 	//
 	// 5
 	Star *string `json:"Star,omitempty" xml:"Star,omitempty"`
+	// The hotel status (ONLINE/OFFLINE).
+	//
 	// example:
 	//
 	// ONLINE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The contact number.
+	//
 	// example:
 	//
 	// +86-10-65137766
 	Tel *string `json:"Tel,omitempty" xml:"Tel,omitempty"`
+	// The hotel time zone (IANA ID).
+	//
 	// example:
 	//
 	// Asia/Shanghai
@@ -517,17 +575,23 @@ func (s *BatchGetHotelDetailResponseBodyDataHotels) Validate() error {
 }
 
 type BatchGetHotelDetailResponseBodyDataHotelsFacilities struct {
+	// The facility description.
+	//
 	// example:
 	//
-	// 室外恒温泳池
+	// Outdoor heated swimming pool
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The facility ID.
+	//
 	// example:
 	//
 	// F001
 	FacilityId *string `json:"FacilityId,omitempty" xml:"FacilityId,omitempty"`
+	// The facility name.
+	//
 	// example:
 	//
-	// 游泳池
+	// Swimming pool
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 }
 
@@ -571,31 +635,46 @@ func (s *BatchGetHotelDetailResponseBodyDataHotelsFacilities) Validate() error {
 }
 
 type BatchGetHotelDetailResponseBodyDataHotelsPictures struct {
+	// The picture description.
+	//
 	// example:
 	//
-	// 酒店大堂
+	// Hotel lobby
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The level-1 category code.
+	//
 	// example:
 	//
 	// HOTEL
 	FirstCategoryCode *string `json:"FirstCategoryCode,omitempty" xml:"FirstCategoryCode,omitempty"`
+	// The level-1 category name.
+	//
 	// example:
 	//
-	// 酒店
+	// Hotel
 	FirstCategoryName *string `json:"FirstCategoryName,omitempty" xml:"FirstCategoryName,omitempty"`
-	IsHeadPic         *bool   `json:"IsHeadPic,omitempty" xml:"IsHeadPic,omitempty"`
+	// Indicates whether the picture is the cover image.
+	IsHeadPic *bool `json:"IsHeadPic,omitempty" xml:"IsHeadPic,omitempty"`
+	// The picture ID (based on the URL).
+	//
 	// example:
 	//
 	// PIC001
 	PictureId *string `json:"PictureId,omitempty" xml:"PictureId,omitempty"`
+	// The level-2 category code.
+	//
 	// example:
 	//
 	// LOBBY
 	SecondCategoryCode *string `json:"SecondCategoryCode,omitempty" xml:"SecondCategoryCode,omitempty"`
+	// The level-2 category name.
+	//
 	// example:
 	//
-	// 大堂
+	// Lobby
 	SecondCategoryName *string `json:"SecondCategoryName,omitempty" xml:"SecondCategoryName,omitempty"`
+	// The picture URL.
+	//
 	// example:
 	//
 	// https://img.example.com/1.jpg
@@ -687,15 +766,20 @@ func (s *BatchGetHotelDetailResponseBodyDataHotelsPictures) Validate() error {
 }
 
 type BatchGetHotelDetailResponseBodyDataHotelsPolicies struct {
+	// The group name.
+	//
 	// example:
 	//
-	// 入住政策
+	// Check-in policy
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
+	// The group type ID.
+	//
 	// example:
 	//
 	// CHECK_IN
-	GroupTypeId *string                                                   `json:"GroupTypeId,omitempty" xml:"GroupTypeId,omitempty"`
-	Items       []*BatchGetHotelDetailResponseBodyDataHotelsPoliciesItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
+	GroupTypeId *string `json:"GroupTypeId,omitempty" xml:"GroupTypeId,omitempty"`
+	// The policy item list.
+	Items []*BatchGetHotelDetailResponseBodyDataHotelsPoliciesItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
 }
 
 func (s BatchGetHotelDetailResponseBodyDataHotelsPolicies) String() string {
@@ -747,15 +831,22 @@ func (s *BatchGetHotelDetailResponseBodyDataHotelsPolicies) Validate() error {
 }
 
 type BatchGetHotelDetailResponseBodyDataHotelsPoliciesItems struct {
+	// The sub-item list.
 	Children []interface{} `json:"Children,omitempty" xml:"Children,omitempty" type:"Repeated"`
+	// The item name.
+	//
 	// example:
 	//
-	// 入住时间
+	// Check-in time
 	ItemName *string `json:"ItemName,omitempty" xml:"ItemName,omitempty"`
+	// The item type ID.
+	//
 	// example:
 	//
 	// CHECK_IN_TIME
 	ItemTypeId *string `json:"ItemTypeId,omitempty" xml:"ItemTypeId,omitempty"`
+	// The text value.
+	//
 	// example:
 	//
 	// 14:00
@@ -811,32 +902,48 @@ func (s *BatchGetHotelDetailResponseBodyDataHotelsPoliciesItems) Validate() erro
 }
 
 type BatchGetHotelDetailResponseBodyDataHotelsRoomTypes struct {
-	BedType  []*BatchGetHotelDetailResponseBodyDataHotelsRoomTypesBedType  `json:"BedType,omitempty" xml:"BedType,omitempty" type:"Repeated"`
+	// The bed type list.
+	BedType []*BatchGetHotelDetailResponseBodyDataHotelsRoomTypesBedType `json:"BedType,omitempty" xml:"BedType,omitempty" type:"Repeated"`
+	// The room type image list.
 	Pictures []*BatchGetHotelDetailResponseBodyDataHotelsRoomTypesPictures `json:"Pictures,omitempty" xml:"Pictures,omitempty" type:"Repeated"`
+	// The room type name.
+	//
 	// example:
 	//
 	// Deluxe King Room
 	RoomName *string `json:"RoomName,omitempty" xml:"RoomName,omitempty"`
+	// The Chinese room type name.
+	//
 	// example:
 	//
 	// 豪华大床房
 	RoomNameCn *string `json:"RoomNameCn,omitempty" xml:"RoomNameCn,omitempty"`
+	// The room size.
+	//
 	// example:
 	//
 	// 35.0
 	RoomSize *float64 `json:"RoomSize,omitempty" xml:"RoomSize,omitempty"`
+	// The area unit (SQM/SQFT).
+	//
 	// example:
 	//
 	// SQM
 	RoomSizeUnit *string `json:"RoomSizeUnit,omitempty" xml:"RoomSizeUnit,omitempty"`
+	// The platform standard room type ID.
+	//
 	// example:
 	//
 	// standardRoomId
 	StandardRoomId *string `json:"StandardRoomId,omitempty" xml:"StandardRoomId,omitempty"`
+	// The window type.
+	//
 	// example:
 	//
 	// WINDOW
 	WindowType *string `json:"WindowType,omitempty" xml:"WindowType,omitempty"`
+	// The defect window type code.
+	//
 	// example:
 	//
 	// SMALL_WINDOW
@@ -955,17 +1062,23 @@ func (s *BatchGetHotelDetailResponseBodyDataHotelsRoomTypes) Validate() error {
 }
 
 type BatchGetHotelDetailResponseBodyDataHotelsRoomTypesBedType struct {
+	// The number of beds.
+	//
 	// example:
 	//
 	// 1
 	BedCount *int32 `json:"BedCount,omitempty" xml:"BedCount,omitempty"`
+	// The bed width in meters.
+	//
 	// example:
 	//
 	// 1.9
 	BedSize *string `json:"BedSize,omitempty" xml:"BedSize,omitempty"`
+	// The bed type name.
+	//
 	// example:
 	//
-	// 大床
+	// King bed
 	BedType *string `json:"BedType,omitempty" xml:"BedType,omitempty"`
 }
 
@@ -1009,31 +1122,46 @@ func (s *BatchGetHotelDetailResponseBodyDataHotelsRoomTypesBedType) Validate() e
 }
 
 type BatchGetHotelDetailResponseBodyDataHotelsRoomTypesPictures struct {
+	// The picture description.
+	//
 	// example:
 	//
-	// 酒店大堂
+	// Hotel lobby
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The level-1 category code.
+	//
 	// example:
 	//
 	// HOTEL
 	FirstCategoryCode *string `json:"FirstCategoryCode,omitempty" xml:"FirstCategoryCode,omitempty"`
+	// The level-1 category name.
+	//
 	// example:
 	//
-	// 酒店
+	// Hotel
 	FirstCategoryName *string `json:"FirstCategoryName,omitempty" xml:"FirstCategoryName,omitempty"`
-	IsHeadPic         *bool   `json:"IsHeadPic,omitempty" xml:"IsHeadPic,omitempty"`
+	// Indicates whether the picture is the cover image.
+	IsHeadPic *bool `json:"IsHeadPic,omitempty" xml:"IsHeadPic,omitempty"`
+	// The picture ID (based on the URL).
+	//
 	// example:
 	//
 	// PIC001
 	PictureId *string `json:"PictureId,omitempty" xml:"PictureId,omitempty"`
+	// The level-2 category code.
+	//
 	// example:
 	//
 	// LOBBY
 	SecondCategoryCode *string `json:"SecondCategoryCode,omitempty" xml:"SecondCategoryCode,omitempty"`
+	// The level-2 category name.
+	//
 	// example:
 	//
-	// 大堂
+	// Lobby
 	SecondCategoryName *string `json:"SecondCategoryName,omitempty" xml:"SecondCategoryName,omitempty"`
+	// The picture URL.
+	//
 	// example:
 	//
 	// https://img.example.com/1.jpg

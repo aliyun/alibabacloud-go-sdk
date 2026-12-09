@@ -32,7 +32,7 @@ type BookResponseBody struct {
 	//
 	// 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The data returned for a successful request.
+	// The data returned when the request is successfully processed.
 	Data *BookResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The business error code.
 	//
@@ -40,7 +40,7 @@ type BookResponseBody struct {
 	//
 	// null
 	ErrorCode *string `json:"error_code,omitempty" xml:"error_code,omitempty"`
-	// The data returned with the error.
+	// The data carried in the error response.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type BookResponseBody struct {
 	//
 	// null
 	ErrorMsg *string `json:"error_msg,omitempty" xml:"error_msg,omitempty"`
-	// The HTTP status code. The value is always 200 for successful HTTP requests.
+	// The HTTP request status. The value is always 200.
 	//
 	// example:
 	//
@@ -187,6 +187,7 @@ func (s *BookResponseBodyData) Validate() error {
 }
 
 type BookResponseBodyDataOrderList struct {
+	// The order attributes.
 	OrderAttribute *BookResponseBodyDataOrderListOrderAttribute `json:"order_attribute,omitempty" xml:"order_attribute,omitempty" type:"Struct"`
 	// The order number.
 	//
@@ -232,6 +233,7 @@ func (s *BookResponseBodyDataOrderList) Validate() error {
 }
 
 type BookResponseBodyDataOrderListOrderAttribute struct {
+	// The ABA locked exchange rate information. This parameter has a value only when the payment method is ABA payment and the quotation currency is different from the deduction currency.
 	AbaPayLockRateInfo *BookResponseBodyDataOrderListOrderAttributeAbaPayLockRateInfo `json:"aba_pay_lock_rate_info,omitempty" xml:"aba_pay_lock_rate_info,omitempty" type:"Struct"`
 }
 
@@ -262,18 +264,26 @@ func (s *BookResponseBodyDataOrderListOrderAttribute) Validate() error {
 }
 
 type BookResponseBodyDataOrderListOrderAttributeAbaPayLockRateInfo struct {
+	// The intended payment amount, which is the deduction price converted from the quotation price.
+	//
 	// example:
 	//
 	// 14.2854
 	PayIntendedAmount *string `json:"pay_intended_amount,omitempty" xml:"pay_intended_amount,omitempty"`
+	// The intended payment currency code, which is the deduction currency and the actual currency paid by the user.
+	//
 	// example:
 	//
 	// CNY
 	PayIntendedCurrencyCode *string `json:"pay_intended_currency_code,omitempty" xml:"pay_intended_currency_code,omitempty"`
+	// The quotation currency code.
+	//
 	// example:
 	//
 	// USD
 	QuotationCurrencyCode *string `json:"quotation_currency_code,omitempty" xml:"quotation_currency_code,omitempty"`
+	// The locked exchange rate, which is the exchange rate used to convert the quotation price to the actual payment price.
+	//
 	// example:
 	//
 	// 7.1427
@@ -329,7 +339,7 @@ func (s *BookResponseBodyDataOrderListOrderAttributeAbaPayLockRateInfo) Validate
 }
 
 type BookResponseBodyErrorData struct {
-	// The list of order information. If you call the Book operation again with the same parameters after a successful booking, the order number is returned.
+	// The list of order information. If a booking request is repeatedly submitted with the same input parameters and the previous booking was successful, the order number is returned.
 	OrderList []*BookResponseBodyErrorDataOrderList `json:"order_list,omitempty" xml:"order_list,omitempty" type:"Repeated"`
 }
 
@@ -364,6 +374,7 @@ func (s *BookResponseBodyErrorData) Validate() error {
 }
 
 type BookResponseBodyErrorDataOrderList struct {
+	// The order attributes.
 	OrderAttribute *BookResponseBodyErrorDataOrderListOrderAttribute `json:"order_attribute,omitempty" xml:"order_attribute,omitempty" type:"Struct"`
 	// The order number.
 	//
@@ -409,6 +420,7 @@ func (s *BookResponseBodyErrorDataOrderList) Validate() error {
 }
 
 type BookResponseBodyErrorDataOrderListOrderAttribute struct {
+	// The ABA locked exchange rate information. This parameter has a value only when the payment method is ABA payment and the quotation currency is different from the deduction currency.
 	AbaPayLockRateInfo *BookResponseBodyErrorDataOrderListOrderAttributeAbaPayLockRateInfo `json:"aba_pay_lock_rate_info,omitempty" xml:"aba_pay_lock_rate_info,omitempty" type:"Struct"`
 }
 
@@ -439,18 +451,26 @@ func (s *BookResponseBodyErrorDataOrderListOrderAttribute) Validate() error {
 }
 
 type BookResponseBodyErrorDataOrderListOrderAttributeAbaPayLockRateInfo struct {
+	// The intended payment amount, which is the deduction price converted from the quotation price.
+	//
 	// example:
 	//
 	// 14.2854
 	PayIntendedAmount *string `json:"pay_intended_amount,omitempty" xml:"pay_intended_amount,omitempty"`
+	// The intended payment currency code, which is the deduction currency and the actual currency paid by the user.
+	//
 	// example:
 	//
 	// CNY
 	PayIntendedCurrencyCode *string `json:"pay_intended_currency_code,omitempty" xml:"pay_intended_currency_code,omitempty"`
+	// The quotation currency code.
+	//
 	// example:
 	//
 	// USD
 	QuotationCurrencyCode *string `json:"quotation_currency_code,omitempty" xml:"quotation_currency_code,omitempty"`
+	// The locked exchange rate, which is the exchange rate used to convert the quotation price to the actual payment price.
+	//
 	// example:
 	//
 	// 7.1427

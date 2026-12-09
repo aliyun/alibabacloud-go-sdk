@@ -22,19 +22,28 @@ type iTicketQueryPriceStockResponseBody interface {
 }
 
 type TicketQueryPriceStockResponseBody struct {
+	// The data.
 	Data *TicketQueryPriceStockResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error code.
+	//
 	// example:
 	//
 	// ScenicIdInvalid
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
-	// ScenicId不合法
+	// Invalid ScenicId
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful.
+	//
 	// example:
 	//
 	// true
@@ -104,12 +113,18 @@ func (s *TicketQueryPriceStockResponseBody) Validate() error {
 }
 
 type TicketQueryPriceStockResponseBodyData struct {
+	// The calendar inventory pricing information.
 	CalendarPriceStocks []*TicketQueryPriceStockResponseBodyDataCalendarPriceStocks `json:"CalendarPriceStocks,omitempty" xml:"CalendarPriceStocks,omitempty" type:"Repeated"`
-	NormalPriceStock    *TicketQueryPriceStockResponseBodyDataNormalPriceStock      `json:"NormalPriceStock,omitempty" xml:"NormalPriceStock,omitempty" type:"Struct"`
+	// The regular inventory pricing information.
+	NormalPriceStock *TicketQueryPriceStockResponseBodyDataNormalPriceStock `json:"NormalPriceStock,omitempty" xml:"NormalPriceStock,omitempty" type:"Struct"`
+	// The product ID.
+	//
 	// example:
 	//
 	// 123456
 	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
+	// The inventory type.
+	//
 	// example:
 	//
 	// 1
@@ -179,16 +194,23 @@ func (s *TicketQueryPriceStockResponseBodyData) Validate() error {
 }
 
 type TicketQueryPriceStockResponseBodyDataCalendarPriceStocks struct {
+	// The date. Format: yyyy-MM-dd.
+	//
 	// example:
 	//
 	// 2026-10-01
-	Date              *string                                                                    `json:"Date,omitempty" xml:"Date,omitempty"`
+	Date *string `json:"Date,omitempty" xml:"Date,omitempty"`
+	// The distribution price.
 	DistributionPrice *TicketQueryPriceStockResponseBodyDataCalendarPriceStocksDistributionPrice `json:"DistributionPrice,omitempty" xml:"DistributionPrice,omitempty" type:"Struct"`
-	MarketPrice       *TicketQueryPriceStockResponseBodyDataCalendarPriceStocksMarketPrice       `json:"MarketPrice,omitempty" xml:"MarketPrice,omitempty" type:"Struct"`
+	// The market price.
+	MarketPrice *TicketQueryPriceStockResponseBodyDataCalendarPriceStocksMarketPrice `json:"MarketPrice,omitempty" xml:"MarketPrice,omitempty" type:"Struct"`
+	// The inventory quantity.
+	//
 	// example:
 	//
 	// 100
-	Stock          *int64                                                                  `json:"Stock,omitempty" xml:"Stock,omitempty"`
+	Stock *int64 `json:"Stock,omitempty" xml:"Stock,omitempty"`
+	// The suggested retail price.
 	SuggestedPrice *TicketQueryPriceStockResponseBodyDataCalendarPriceStocksSuggestedPrice `json:"SuggestedPrice,omitempty" xml:"SuggestedPrice,omitempty" type:"Struct"`
 }
 
@@ -265,10 +287,14 @@ func (s *TicketQueryPriceStockResponseBodyDataCalendarPriceStocks) Validate() er
 }
 
 type TicketQueryPriceStockResponseBodyDataCalendarPriceStocksDistributionPrice struct {
+	// The amount in the smallest unit of the currency.
+	//
 	// example:
 	//
 	// 10000
 	Amount *int64 `json:"Amount,omitempty" xml:"Amount,omitempty"`
+	// The currency code, such as USD or CNY.
+	//
 	// example:
 	//
 	// USD
@@ -306,10 +332,14 @@ func (s *TicketQueryPriceStockResponseBodyDataCalendarPriceStocksDistributionPri
 }
 
 type TicketQueryPriceStockResponseBodyDataCalendarPriceStocksMarketPrice struct {
+	// The amount in the smallest unit of the currency.
+	//
 	// example:
 	//
 	// 10000
 	Amount *int64 `json:"Amount,omitempty" xml:"Amount,omitempty"`
+	// The currency code, such as USD or CNY.
+	//
 	// example:
 	//
 	// USD
@@ -347,10 +377,14 @@ func (s *TicketQueryPriceStockResponseBodyDataCalendarPriceStocksMarketPrice) Va
 }
 
 type TicketQueryPriceStockResponseBodyDataCalendarPriceStocksSuggestedPrice struct {
+	// The amount in the smallest unit of the currency.
+	//
 	// example:
 	//
 	// 10000
 	Amount *int64 `json:"Amount,omitempty" xml:"Amount,omitempty"`
+	// The currency code, such as USD or CNY.
+	//
 	// example:
 	//
 	// USD
@@ -388,12 +422,17 @@ func (s *TicketQueryPriceStockResponseBodyDataCalendarPriceStocksSuggestedPrice)
 }
 
 type TicketQueryPriceStockResponseBodyDataNormalPriceStock struct {
+	// The distribution price.
 	DistributionPrice *TicketQueryPriceStockResponseBodyDataNormalPriceStockDistributionPrice `json:"DistributionPrice,omitempty" xml:"DistributionPrice,omitempty" type:"Struct"`
-	MarketPrice       *TicketQueryPriceStockResponseBodyDataNormalPriceStockMarketPrice       `json:"MarketPrice,omitempty" xml:"MarketPrice,omitempty" type:"Struct"`
+	// The market price.
+	MarketPrice *TicketQueryPriceStockResponseBodyDataNormalPriceStockMarketPrice `json:"MarketPrice,omitempty" xml:"MarketPrice,omitempty" type:"Struct"`
+	// The inventory quantity.
+	//
 	// example:
 	//
 	// 100
-	Stock          *int64                                                               `json:"Stock,omitempty" xml:"Stock,omitempty"`
+	Stock *int64 `json:"Stock,omitempty" xml:"Stock,omitempty"`
+	// The suggested selling price.
 	SuggestedPrice *TicketQueryPriceStockResponseBodyDataNormalPriceStockSuggestedPrice `json:"SuggestedPrice,omitempty" xml:"SuggestedPrice,omitempty" type:"Struct"`
 }
 
@@ -461,10 +500,14 @@ func (s *TicketQueryPriceStockResponseBodyDataNormalPriceStock) Validate() error
 }
 
 type TicketQueryPriceStockResponseBodyDataNormalPriceStockDistributionPrice struct {
+	// The amount in the smallest unit of the currency.
+	//
 	// example:
 	//
 	// 10000
 	Amount *int64 `json:"Amount,omitempty" xml:"Amount,omitempty"`
+	// The currency code, such as USD or CNY.
+	//
 	// example:
 	//
 	// USD
@@ -502,10 +545,14 @@ func (s *TicketQueryPriceStockResponseBodyDataNormalPriceStockDistributionPrice)
 }
 
 type TicketQueryPriceStockResponseBodyDataNormalPriceStockMarketPrice struct {
+	// The amount in the smallest unit of the currency.
+	//
 	// example:
 	//
 	// 10000
 	Amount *int64 `json:"Amount,omitempty" xml:"Amount,omitempty"`
+	// The currency code, such as USD or CNY.
+	//
 	// example:
 	//
 	// USD
@@ -543,10 +590,14 @@ func (s *TicketQueryPriceStockResponseBodyDataNormalPriceStockMarketPrice) Valid
 }
 
 type TicketQueryPriceStockResponseBodyDataNormalPriceStockSuggestedPrice struct {
+	// The amount in the smallest unit of the currency.
+	//
 	// example:
 	//
 	// 10000
 	Amount *int64 `json:"Amount,omitempty" xml:"Amount,omitempty"`
+	// The currency code, such as USD or CNY.
+	//
 	// example:
 	//
 	// USD

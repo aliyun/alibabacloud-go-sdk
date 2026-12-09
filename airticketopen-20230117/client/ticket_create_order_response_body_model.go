@@ -22,19 +22,28 @@ type iTicketCreateOrderResponseBody interface {
 }
 
 type TicketCreateOrderResponseBody struct {
+	// The data.
 	Data *TicketCreateOrderResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error code.
+	//
 	// example:
 	//
 	// DistributorOrderIdInvalid
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
-	// 分销商订单号不合法
+	// Invalid distributor order number
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful.
+	//
 	// example:
 	//
 	// true
@@ -104,6 +113,8 @@ func (s *TicketCreateOrderResponseBody) Validate() error {
 }
 
 type TicketCreateOrderResponseBodyData struct {
+	// The Fliggy order ID.
+	//
 	// example:
 	//
 	// 123456

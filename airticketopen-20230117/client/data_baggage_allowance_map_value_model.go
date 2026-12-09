@@ -44,49 +44,49 @@ type iDataBaggageAllowanceMapValue interface {
 }
 
 type DataBaggageAllowanceMapValue struct {
-	// 托运行李件数
+	// The number of checked baggage pieces.
 	//
 	// example:
 	//
 	// 1
 	BaggageAmount *int32 `json:"baggage_amount,omitempty" xml:"baggage_amount,omitempty"`
-	// 托运行李重量
+	// The weight of checked baggage.
 	//
 	// example:
 	//
 	// 10
 	BaggageWeight *int32 `json:"baggage_weight,omitempty" xml:"baggage_weight,omitempty"`
-	// 托运行李重量单位
+	// The unit of the weight of checked baggage.
 	//
 	// example:
 	//
 	// KG
 	BaggageWeightUnit *string `json:"baggage_weight_unit,omitempty" xml:"baggage_weight_unit,omitempty"`
-	// 是否所有托运行李重量
+	// Indicates whether the weight applies to all checked baggage.
 	//
 	// example:
 	//
 	// true
 	IsAllWeight *bool `json:"is_all_weight,omitempty" xml:"is_all_weight,omitempty"`
-	// 手提行李件数
+	// The number of carry-on baggage pieces.
 	//
 	// example:
 	//
 	// 1
 	CarryOnAmount *int32 `json:"carry_on_amount,omitempty" xml:"carry_on_amount,omitempty"`
-	// 手提行李重量
+	// The weight of carry-on baggage.
 	//
 	// example:
 	//
 	// 5
 	CarryOnWeight *int32 `json:"carry_on_weight,omitempty" xml:"carry_on_weight,omitempty"`
-	// 手提行李重量单位
+	// The unit of the weight of carry-on baggage.
 	//
 	// example:
 	//
 	// KG
 	CarryOnWeightUnit *string `json:"carry_on_weight_unit,omitempty" xml:"carry_on_weight_unit,omitempty"`
-	// 是否所有手提行李重量
+	// Indicates whether the weight applies to all carry-on baggage.
 	//
 	// example:
 	//

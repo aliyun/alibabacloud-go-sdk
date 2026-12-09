@@ -273,13 +273,13 @@ type ChangeApplyRequestChangedJourneysSegmentList struct {
 	//
 	// T1
 	ArriveTerminal *string `json:"arrive_terminal,omitempty" xml:"arrive_terminal,omitempty"`
-	// (该属性废弃)航班到达日期时间，utc时间戳
+	// (Deprecated) The arrival date and time of the flight. The value is a UTC timestamp.
 	//
 	// example:
 	//
 	// 1677232999000
 	ArriveTime *int64 `json:"arrive_time,omitempty" xml:"arrive_time,omitempty"`
-	// (必填参数)航班到达日期时间，航班的旅行时间，格式：yyyy-MM-dd HH:mm:ss
+	// (Required) The arrival date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
@@ -327,13 +327,13 @@ type ChangeApplyRequestChangedJourneysSegmentList struct {
 	//
 	// T2
 	DepartureTerminal *string `json:"departure_terminal,omitempty" xml:"departure_terminal,omitempty"`
-	// (该属性废弃)航班起飞日期，utc时间戳
+	// (Deprecated) The departure date of the flight. The value is a UTC timestamp.
 	//
 	// example:
 	//
 	// 1677232998000
 	DepartureTime *int64 `json:"departure_time,omitempty" xml:"departure_time,omitempty"`
-	// (必填参数)航班起飞日期时间，航班的旅行时间，格式：yyyy-MM-dd HH:mm:ss
+	// (Required) The departure date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//

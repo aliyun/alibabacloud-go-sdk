@@ -26,11 +26,13 @@ type iChangeDetailListOfBuyerResponseBody interface {
 }
 
 type ChangeDetailListOfBuyerResponseBody struct {
+	// The ID of the request.
+	//
 	// example:
 	//
 	// 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The data returned for a successful request.
+	// The data returned when the request is successful.
 	Data *ChangeDetailListOfBuyerResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The business error code.
 	//
@@ -38,7 +40,7 @@ type ChangeDetailListOfBuyerResponseBody struct {
 	//
 	// null
 	ErrorCode *string `json:"error_code,omitempty" xml:"error_code,omitempty"`
-	// The data returned with the error.
+	// The data returned in the error response.
 	//
 	// example:
 	//
@@ -50,7 +52,7 @@ type ChangeDetailListOfBuyerResponseBody struct {
 	//
 	// null
 	ErrorMsg *string `json:"error_msg,omitempty" xml:"error_msg,omitempty"`
-	// The HTTP status code. The value is always 200 for successful HTTP requests.
+	// The HTTP status code. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//
@@ -145,7 +147,7 @@ func (s *ChangeDetailListOfBuyerResponseBody) Validate() error {
 }
 
 type ChangeDetailListOfBuyerResponseBodyData struct {
-	// The data list.
+	// The list of data.
 	List []*ChangeDetailListOfBuyerResponseBodyDataList `json:"list,omitempty" xml:"list,omitempty" type:"Repeated"`
 	// The pagination information.
 	Pagination *ChangeDetailListOfBuyerResponseBodyDataPagination `json:"pagination,omitempty" xml:"pagination,omitempty" type:"Struct"`
@@ -208,7 +210,7 @@ type ChangeDetailListOfBuyerResponseBodyDataList struct {
 	//
 	// 4988430***971
 	OrderNum *int64 `json:"order_num,omitempty" xml:"order_num,omitempty"`
-	// The application order status. Valid values:
+	// The status of the application. Valid values:
 	//
 	// - 0: initial state
 	//
@@ -218,7 +220,7 @@ type ChangeDetailListOfBuyerResponseBodyDataList struct {
 	//
 	// - 3: change successful
 	//
-	// - 4: change closed.
+	// - 4: change closed
 	//
 	// example:
 	//
@@ -236,19 +238,19 @@ type ChangeDetailListOfBuyerResponseBodyDataList struct {
 	//
 	// - 4: paid order closed successfully
 	//
-	// - 5: unpaid order closed successfully.
+	// - 5: unpaid order closed successfully
 	//
 	// example:
 	//
 	// 2
 	PayStatus *int32 `json:"pay_status,omitempty" xml:"pay_status,omitempty"`
-	// The transaction number.
+	// The transaction serial number.
 	//
 	// example:
 	//
 	// hkduendkd-2023-dj0
 	TransactionNo *string `json:"transaction_no,omitempty" xml:"transaction_no,omitempty"`
-	// The order creation time. The value is a UTC timestamp.
+	// The time when the order was created, specified as a UTC timestamp.
 	//
 	// example:
 	//
@@ -329,13 +331,13 @@ type ChangeDetailListOfBuyerResponseBodyDataPagination struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"current_page,omitempty" xml:"current_page,omitempty"`
-	// The number of records per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"page_size,omitempty" xml:"page_size,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//

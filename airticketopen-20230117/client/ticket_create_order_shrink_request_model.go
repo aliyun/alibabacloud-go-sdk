@@ -26,31 +26,44 @@ type iTicketCreateOrderShrinkRequest interface {
 }
 
 type TicketCreateOrderShrinkRequest struct {
+	// The distributor account.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	AccountNo *int64 `json:"AccountNo,omitempty" xml:"AccountNo,omitempty"`
+	// The contact person.
+	//
 	// This parameter is required.
 	ContactShrink *string `json:"Contact,omitempty" xml:"Contact,omitempty"`
+	// The distributor order ID. This value must be unique.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	DistributorOrderId *string `json:"DistributorOrderId,omitempty" xml:"DistributorOrderId,omitempty"`
+	// The ticket product.
+	//
 	// This parameter is required.
 	OrderProductShrink *string `json:"OrderProduct,omitempty" xml:"OrderProduct,omitempty"`
+	// The purchase quantity.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1
 	Quantity *int32 `json:"Quantity,omitempty" xml:"Quantity,omitempty"`
+	// The total distribution price of the order.
+	//
 	// This parameter is required.
 	TotalDistributionPriceShrink *string `json:"TotalDistributionPrice,omitempty" xml:"TotalDistributionPrice,omitempty"`
-	TravelersShrink              *string `json:"Travelers,omitempty" xml:"Travelers,omitempty"`
+	// The list of travelers.
+	TravelersShrink *string `json:"Travelers,omitempty" xml:"Travelers,omitempty"`
 }
 
 func (s TicketCreateOrderShrinkRequest) String() string {

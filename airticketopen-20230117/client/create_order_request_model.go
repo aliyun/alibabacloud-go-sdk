@@ -26,32 +26,46 @@ type iCreateOrderRequest interface {
 }
 
 type CreateOrderRequest struct {
+	// The reseller account ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	AccountNo *int64 `json:"AccountNo,omitempty" xml:"AccountNo,omitempty"`
+	// The contact information.
+	//
 	// This parameter is required.
 	Contact *CreateOrderRequestContact `json:"Contact,omitempty" xml:"Contact,omitempty" type:"Struct"`
+	// The external order number.
+	//
 	// example:
 	//
 	// EXT_ORDER_001
 	ExternalOrderNo *string `json:"ExternalOrderNo,omitempty" xml:"ExternalOrderNo,omitempty"`
+	// The guests, grouped by room.
+	//
 	// This parameter is required.
 	Guests [][]*CreateOrderRequestGuests `json:"Guests,omitempty" xml:"Guests,omitempty" type:"Repeated"`
+	// The offer ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// itemOffer_123
 	ItemOfferId *string `json:"ItemOfferId,omitempty" xml:"ItemOfferId,omitempty"`
+	// The number of rooms.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1
 	RoomCount *int32 `json:"RoomCount,omitempty" xml:"RoomCount,omitempty"`
+	// TraceId
+	//
 	// example:
 	//
 	// TraceId
@@ -139,22 +153,32 @@ func (s *CreateOrderRequest) Validate() error {
 }
 
 type CreateOrderRequestContact struct {
+	// The mailbox of the contact.
+	//
 	// example:
 	//
 	// john@example.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
+	// The first name of the contact.
+	//
 	// example:
 	//
 	// John
 	FirstName *string `json:"FirstName,omitempty" xml:"FirstName,omitempty"`
+	// The last name of the contact.
+	//
 	// example:
 	//
 	// Doe
 	LastName *string `json:"LastName,omitempty" xml:"LastName,omitempty"`
+	// The phone number of the contact.
+	//
 	// example:
 	//
 	// +86-13800138000
 	Phone *string `json:"Phone,omitempty" xml:"Phone,omitempty"`
+	// TraceId
+	//
 	// example:
 	//
 	// TraceId
@@ -219,14 +243,20 @@ func (s *CreateOrderRequestContact) Validate() error {
 }
 
 type CreateOrderRequestGuests struct {
+	// The first name.
+	//
 	// example:
 	//
 	// John
 	FirstName *string `json:"FirstName,omitempty" xml:"FirstName,omitempty"`
+	// The last name.
+	//
 	// example:
 	//
 	// Doe
 	LastName *string `json:"LastName,omitempty" xml:"LastName,omitempty"`
+	// TraceId
+	//
 	// example:
 	//
 	// TraceId

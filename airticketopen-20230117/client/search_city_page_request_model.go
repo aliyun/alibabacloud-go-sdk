@@ -22,26 +22,36 @@ type iSearchCityPageRequest interface {
 }
 
 type SearchCityPageRequest struct {
+	// The ID of the reseller account.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	AccountNo *int64 `json:"AccountNo,omitempty" xml:"AccountNo,omitempty"`
+	// The number of items per page.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 20
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
+	// The country code based on ISO 3166-1 alpha-2.
+	//
 	// example:
 	//
 	// CN
 	CountryCode *string `json:"CountryCode,omitempty" xml:"CountryCode,omitempty"`
+	// The pagination offset, starting from 0.
+	//
 	// example:
 	//
 	// 0
 	Start *int32 `json:"Start,omitempty" xml:"Start,omitempty"`
+	// traceId
+	//
 	// example:
 	//
 	// TraceId

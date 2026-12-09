@@ -26,31 +26,44 @@ type iTicketCreateOrderRequest interface {
 }
 
 type TicketCreateOrderRequest struct {
+	// The distributor account.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	AccountNo *int64 `json:"AccountNo,omitempty" xml:"AccountNo,omitempty"`
+	// The contact person.
+	//
 	// This parameter is required.
 	Contact *TicketCreateOrderRequestContact `json:"Contact,omitempty" xml:"Contact,omitempty" type:"Struct"`
+	// The distributor order ID. This value must be unique.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	DistributorOrderId *string `json:"DistributorOrderId,omitempty" xml:"DistributorOrderId,omitempty"`
+	// The ticket product.
+	//
 	// This parameter is required.
 	OrderProduct *TicketCreateOrderRequestOrderProduct `json:"OrderProduct,omitempty" xml:"OrderProduct,omitempty" type:"Struct"`
+	// The purchase quantity.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1
 	Quantity *int32 `json:"Quantity,omitempty" xml:"Quantity,omitempty"`
+	// The total distribution price of the order.
+	//
 	// This parameter is required.
 	TotalDistributionPrice *TicketCreateOrderRequestTotalDistributionPrice `json:"TotalDistributionPrice,omitempty" xml:"TotalDistributionPrice,omitempty" type:"Struct"`
-	Travelers              []*TicketCreateOrderRequestTravelers            `json:"Travelers,omitempty" xml:"Travelers,omitempty" type:"Repeated"`
+	// The list of travelers.
+	Travelers []*TicketCreateOrderRequestTravelers `json:"Travelers,omitempty" xml:"Travelers,omitempty" type:"Repeated"`
 }
 
 func (s TicketCreateOrderRequest) String() string {
@@ -153,37 +166,91 @@ func (s *TicketCreateOrderRequest) Validate() error {
 }
 
 type TicketCreateOrderRequestContact struct {
+	// The certificate number.
+	//
 	// example:
 	//
 	// 11010519900301001X
 	CertificateNo *string `json:"CertificateNo,omitempty" xml:"CertificateNo,omitempty"`
+	// The certificate type. Valid values:
+	//
+	// - 1: ID card.
+	//
+	// - 2: Passport.
+	//
+	// - 3: Student ID card.
+	//
+	// - 4: Military ID card.
+	//
+	// - 5: Home Return Permit.
+	//
+	// - 6: Mainland Travel Permit for Taiwan Residents.
+	//
+	// - 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao.
+	//
+	// - 8: International Seafarer Certificate.
+	//
+	// - 9: Permanent Residence Identity Card for Aliens.
+	//
+	// - 10: Police Officer Certificate.
+	//
+	// - 11: Soldier Certificate.
+	//
+	// - 12: Exit-Entry Permit for Travelling to and from Taiwan.
+	//
+	// - 13: Entry Permit for Taiwan.
+	//
+	// - 14: Household register.
+	//
+	// - 15: Birth certificate.
+	//
+	// - 16: Driver\"s license.
+	//
+	// - 17: Residence Permit for Hong Kong and Macao Residents.
+	//
+	// - 18: Residence Permit for Taiwan Residents.
+	//
+	// - 1000: Other.
+	//
 	// example:
 	//
 	// 1
 	CertificateType *int32 `json:"CertificateType,omitempty" xml:"CertificateType,omitempty"`
+	// The country calling code.
+	//
 	// example:
 	//
 	// 86
 	DialingCode *string `json:"DialingCode,omitempty" xml:"DialingCode,omitempty"`
+	// The email address.
+	//
 	// example:
 	//
 	// test@example.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
+	// The last name in English.
+	//
 	// example:
 	//
 	// ZHANG
 	FirstName *string `json:"FirstName,omitempty" xml:"FirstName,omitempty"`
+	// The first name in English.
+	//
 	// example:
 	//
 	// SAN
 	LastName *string `json:"LastName,omitempty" xml:"LastName,omitempty"`
+	// The mobile phone number.
+	//
 	// example:
 	//
 	// 13800000000
 	Mobile *string `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
+	// The full name.
+	//
 	// example:
 	//
-	// 张三
+	// John Doe
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 }
 
@@ -272,14 +339,20 @@ func (s *TicketCreateOrderRequestContact) Validate() error {
 }
 
 type TicketCreateOrderRequestOrderProduct struct {
+	// The distribution unit price.
+	//
 	// This parameter is required.
 	DistributionPrice *TicketCreateOrderRequestOrderProductDistributionPrice `json:"DistributionPrice,omitempty" xml:"DistributionPrice,omitempty" type:"Struct"`
+	// The product ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
+	// The travel date. Format: yyyy-MM-dd.
+	//
 	// This parameter is required.
 	//
 	// example:
@@ -333,12 +406,16 @@ func (s *TicketCreateOrderRequestOrderProduct) Validate() error {
 }
 
 type TicketCreateOrderRequestOrderProductDistributionPrice struct {
+	// The amount in the smallest unit of the currency.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 10000
 	Amount *int64 `json:"Amount,omitempty" xml:"Amount,omitempty"`
+	// The currency code, such as USD or CNY.
+	//
 	// This parameter is required.
 	//
 	// example:
@@ -378,12 +455,16 @@ func (s *TicketCreateOrderRequestOrderProductDistributionPrice) Validate() error
 }
 
 type TicketCreateOrderRequestTotalDistributionPrice struct {
+	// The amount in the smallest unit of the currency.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 10000
 	Amount *int64 `json:"Amount,omitempty" xml:"Amount,omitempty"`
+	// The currency code, such as USD or CNY.
+	//
 	// This parameter is required.
 	//
 	// example:
@@ -423,46 +504,110 @@ func (s *TicketCreateOrderRequestTotalDistributionPrice) Validate() error {
 }
 
 type TicketCreateOrderRequestTravelers struct {
+	// The birthday. Format: yyyy-MM-dd.
+	//
 	// example:
 	//
 	// 1990-01-01
 	Birthday *string `json:"Birthday,omitempty" xml:"Birthday,omitempty"`
+	// The certificate number.
+	//
 	// example:
 	//
 	// 1234567890
 	CertificateNo *string `json:"CertificateNo,omitempty" xml:"CertificateNo,omitempty"`
+	// The certificate type. Valid values:
+	//
+	// - 1: ID card.
+	//
+	// - 2: Passport.
+	//
+	// - 3: Student ID card.
+	//
+	// - 4: Military ID card.
+	//
+	// - 5: Home Return Permit.
+	//
+	// - 6: Mainland Travel Permit for Taiwan Residents.
+	//
+	// - 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao.
+	//
+	// - 8: International Seafarer Certificate.
+	//
+	// - 9: Permanent Residence Identity Card for Aliens.
+	//
+	// - 10: Police Officer Certificate.
+	//
+	// - 11: Soldier Certificate.
+	//
+	// - 12: Exit-Entry Permit for Travelling to and from Taiwan.
+	//
+	// - 13: Entry Permit for Taiwan.
+	//
+	// - 14: Household register.
+	//
+	// - 15: Birth certificate.
+	//
+	// - 16: Driver\"s license.
+	//
+	// - 17: Residence Permit for Hong Kong and Macao Residents.
+	//
+	// - 18: Residence Permit for Taiwan Residents.
+	//
+	// - 1000: Other.
+	//
 	// example:
 	//
 	// 1
 	CertificateType *int32 `json:"CertificateType,omitempty" xml:"CertificateType,omitempty"`
+	// The country calling code.
+	//
 	// example:
 	//
 	// 86
 	DialingCode *string `json:"DialingCode,omitempty" xml:"DialingCode,omitempty"`
+	// The email address.
+	//
 	// example:
 	//
 	// example@example.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
+	// The last name in English.
+	//
 	// example:
 	//
 	// Zhang
 	FirstName *string `json:"FirstName,omitempty" xml:"FirstName,omitempty"`
+	// The gender. Valid values:
+	//
+	// - 1: Male.
+	//
+	// - 2: Female.
+	//
 	// example:
 	//
 	// 1
 	Gender *int32 `json:"Gender,omitempty" xml:"Gender,omitempty"`
+	// The first name in English.
+	//
 	// example:
 	//
 	// San
 	LastName *string `json:"LastName,omitempty" xml:"LastName,omitempty"`
+	// The mobile phone number.
+	//
 	// example:
 	//
 	// 13800000000
 	Mobile *string `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
+	// The full name.
+	//
 	// example:
 	//
-	// 张三
+	// John Doe
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The nationality.
+	//
 	// example:
 	//
 	// CN

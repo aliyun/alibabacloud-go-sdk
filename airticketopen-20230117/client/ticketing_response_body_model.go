@@ -40,7 +40,7 @@ type TicketingResponseBody struct {
 	//
 	// null
 	ErrorCode *string `json:"error_code,omitempty" xml:"error_code,omitempty"`
-	// The data returned for a failed request.
+	// The data returned when an error occurs.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type TicketingResponseBody struct {
 	//
 	// null
 	ErrorMsg *string `json:"error_msg,omitempty" xml:"error_msg,omitempty"`
-	// The HTTP status code. The value is always 200 for successful requests.
+	// The HTTP status code. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//
@@ -153,11 +153,13 @@ type TicketingResponseBodyData struct {
 	//
 	// 496***2617111
 	OrderNum *int64 `json:"order_num,omitempty" xml:"order_num,omitempty"`
+	// The payment time. The value is a 13-digit timestamp.
+	//
 	// example:
 	//
 	// 1757404878000
 	PayTime *int64 `json:"pay_time,omitempty" xml:"pay_time,omitempty"`
-	// The transaction number.
+	// The transaction serial number.
 	//
 	// example:
 	//

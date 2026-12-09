@@ -26,6 +26,8 @@ type iChangeCancelResponseBody interface {
 }
 
 type ChangeCancelResponseBody struct {
+	// The request ID.
+	//
 	// example:
 	//
 	// 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
@@ -36,7 +38,7 @@ type ChangeCancelResponseBody struct {
 	//
 	// null
 	Data interface{} `json:"data,omitempty" xml:"data,omitempty"`
-	// Business error code
+	// The business error code.
 	//
 	// example:
 	//
@@ -48,13 +50,13 @@ type ChangeCancelResponseBody struct {
 	//
 	// null
 	ErrorData interface{} `json:"error_data,omitempty" xml:"error_data,omitempty"`
-	// Error message
+	// The error message.
 	//
 	// example:
 	//
 	// null
 	ErrorMsg *string `json:"error_msg,omitempty" xml:"error_msg,omitempty"`
-	// If the HTTP request is successful, the status value is 200.
+	// The HTTP status code. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//

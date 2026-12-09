@@ -20,20 +20,28 @@ type iTicketPageQueryProductRequest interface {
 }
 
 type TicketPageQueryProductRequest struct {
+	// The account number of the distributor.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	AccountNo *int64 `json:"AccountNo,omitempty" xml:"AccountNo,omitempty"`
+	// The page number.
+	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
+	// The number of entries per page.
+	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the scenic spot.
+	//
 	// example:
 	//
 	// 123456

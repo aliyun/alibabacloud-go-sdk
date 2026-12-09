@@ -34,13 +34,13 @@ type BookRequest struct {
 	//
 	// x091-2023-0220-j-0001
 	OutOrderNum *string `json:"out_order_num,omitempty" xml:"out_order_num,omitempty"`
-	// The mapping between passengers and ancillary purchases.
+	// The passenger-ancillary purchase relationship.
 	PassengerAncillaryPurchaseMapList []*BookRequestPassengerAncillaryPurchaseMapList `json:"passenger_ancillary_purchase_map_list,omitempty" xml:"passenger_ancillary_purchase_map_list,omitempty" type:"Repeated"`
-	// The list of passengers.
+	// The passenger list.
 	//
 	// This parameter is required.
 	PassengerList []*BookRequestPassengerList `json:"passenger_list,omitempty" xml:"passenger_list,omitempty" type:"Repeated"`
-	// solution_id.
+	// solution_id
 	//
 	// This parameter is required.
 	//
@@ -221,9 +221,9 @@ func (s *BookRequestContact) Validate() error {
 }
 
 type BookRequestPassengerAncillaryPurchaseMapList struct {
-	// The ancillary product object for the booking request.
+	// The ancillary service object in the order creation request parameters.
 	BookAncillaryReqItem *BookRequestPassengerAncillaryPurchaseMapListBookAncillaryReqItem `json:"book_ancillary_req_item,omitempty" xml:"book_ancillary_req_item,omitempty" type:"Struct"`
-	// The list of passengers who purchase the same ancillary product.
+	// The list of passengers purchasing the same ancillary service.
 	PassengerList []*BookRequestPassengerAncillaryPurchaseMapListPassengerList `json:"passenger_list,omitempty" xml:"passenger_list,omitempty" type:"Repeated"`
 }
 
@@ -272,13 +272,13 @@ func (s *BookRequestPassengerAncillaryPurchaseMapList) Validate() error {
 }
 
 type BookRequestPassengerAncillaryPurchaseMapListBookAncillaryReqItem struct {
-	// The ancillary product ID.
+	// The ID of the ancillary product.
 	//
 	// example:
 	//
 	// MDY2NTAxLCJleHAiOjE2NxNzM3MDEsIm5ix
 	AncillaryId *string `json:"ancillary_id,omitempty" xml:"ancillary_id,omitempty"`
-	// The ancillary product type. Currently supported value: 4 (paid baggage). More types will be supported in the future.
+	// The type of the ancillary product. Currently, only 4 (paid baggage) is supported. More types will be supported in the future.
 	//
 	// example:
 	//
@@ -317,13 +317,13 @@ func (s *BookRequestPassengerAncillaryPurchaseMapListBookAncillaryReqItem) Valid
 }
 
 type BookRequestPassengerAncillaryPurchaseMapListPassengerList struct {
-	// The date of birth in yyyyMMdd format.
+	// The birthday in yyyyMMdd format.
 	//
 	// example:
 	//
 	// 20020320
 	Birthday *string `json:"birthday,omitempty" xml:"birthday,omitempty"`
-	// The credential information.
+	// The identity document.
 	Credential *BookRequestPassengerAncillaryPurchaseMapListPassengerListCredential `json:"credential,omitempty" xml:"credential,omitempty" type:"Struct"`
 	// The first name.
 	//
@@ -333,11 +333,7 @@ type BookRequestPassengerAncillaryPurchaseMapListPassengerList struct {
 	//
 	// SAN
 	FirstName *string `json:"first_name,omitempty" xml:"first_name,omitempty"`
-	// The gender. Valid values:
-	//
-	// - 0: MALE
-	//
-	// - 1: FEMALE.
+	// The gender. Valid values: 0: male; 1: female.
 	//
 	// example:
 	//
@@ -351,7 +347,7 @@ type BookRequestPassengerAncillaryPurchaseMapListPassengerList struct {
 	//
 	// ZHANG
 	LastName *string `json:"last_name,omitempty" xml:"last_name,omitempty"`
-	// The country calling code for the mobile phone number.
+	// The country calling code for the mobile phone.
 	//
 	// This parameter is required.
 	//
@@ -373,13 +369,7 @@ type BookRequestPassengerAncillaryPurchaseMapListPassengerList struct {
 	//
 	// CN
 	Nationality *string `json:"nationality,omitempty" xml:"nationality,omitempty"`
-	// The passenger type. Valid values:
-	//
-	// - 0: adult
-	//
-	// - 1: child
-	//
-	// - 8: infant.
+	// The passenger type. Valid values: 0: adult; 1: child; 8: infant.
 	//
 	// This parameter is required.
 	//
@@ -488,13 +478,13 @@ func (s *BookRequestPassengerAncillaryPurchaseMapListPassengerList) Validate() e
 }
 
 type BookRequestPassengerAncillaryPurchaseMapListPassengerListCredential struct {
-	// The place of issue. Use a two-letter country code.
+	// The two-letter code for the place of issue.
 	//
 	// example:
 	//
 	// CN
 	CertIssuePlace *string `json:"cert_issue_place,omitempty" xml:"cert_issue_place,omitempty"`
-	// The credential number.
+	// The document number.
 	//
 	// example:
 	//
@@ -504,45 +494,45 @@ type BookRequestPassengerAncillaryPurchaseMapListPassengerListCredential struct 
 	//
 	// - 0: ID card
 	//
-	// - 1: passport
+	// - 1: Passport
 	//
-	// - 2: student ID
+	// - 2: Student ID card
 	//
-	// - 3: military ID
+	// - 3: Military ID card
 	//
 	// - 4: Home Return Permit
 	//
-	// - 5: Taiwan Compatriot Permit
+	// - 5: Mainland Travel Permit for Taiwan Residents
 	//
-	// - 6: Hong Kong and Macau Travel Permit
+	// - 6: Exit-Entry Permit for Hong Kong and Macao
 	//
-	// - 7: international seafarer certificate
+	// - 7: International seafarer
 	//
-	// - 8: foreigner permanent residence permit
+	// - 8: Foreign permanent resident ID card
 	//
-	// - 10: police officer certificate
+	// - 10: Police officer ID card
 	//
-	// - 11: soldier certificate
+	// - 11: Soldier ID card
 	//
-	// - 12: Taiwan Travel Permit
+	// - 12: Travel permit to Taiwan
 	//
-	// - 13: Taiwan Entry Permit
+	// - 13: Entry permit for Taiwan
 	//
-	// - 14: household register
+	// - 14: Household register
 	//
-	// - 15: birth certificate
+	// - 15: Birth certificate
 	//
-	// - 16: driver license
+	// - 16: Driver\"s license
 	//
-	// - 17: Hong Kong and Macau resident residence permit
+	// - 17: Residence permit for Hong Kong and Macao residents
 	//
-	// - 18: Taiwan resident residence permit.
+	// - 18: Residence permit for Taiwan residents
 	//
 	// example:
 	//
 	// 1
 	CredentialType *int32 `json:"credential_type,omitempty" xml:"credential_type,omitempty"`
-	// The expiration date of the credential.
+	// The document expiration date.
 	//
 	// example:
 	//
@@ -599,13 +589,13 @@ func (s *BookRequestPassengerAncillaryPurchaseMapListPassengerListCredential) Va
 }
 
 type BookRequestPassengerList struct {
-	// The date of birth in yyyyMMdd format.
+	// The birthday in yyyyMMdd format.
 	//
 	// example:
 	//
 	// 20200320
 	Birthday *string `json:"birthday,omitempty" xml:"birthday,omitempty"`
-	// The credential information.
+	// The identity document.
 	Credential *BookRequestPassengerListCredential `json:"credential,omitempty" xml:"credential,omitempty" type:"Struct"`
 	// The first name.
 	//
@@ -615,11 +605,7 @@ type BookRequestPassengerList struct {
 	//
 	// SAN
 	FirstName *string `json:"first_name,omitempty" xml:"first_name,omitempty"`
-	// The gender. Valid values:
-	//
-	// - 0: MALE
-	//
-	// - 1: FEMALE.
+	// The gender. Valid values: 0: male; 1: female.
 	//
 	// example:
 	//
@@ -633,7 +619,7 @@ type BookRequestPassengerList struct {
 	//
 	// ZHANG
 	LastName *string `json:"last_name,omitempty" xml:"last_name,omitempty"`
-	// The country calling code for the mobile phone number.
+	// The country calling code for the mobile phone.
 	//
 	// This parameter is required.
 	//
@@ -649,19 +635,13 @@ type BookRequestPassengerList struct {
 	//
 	// 183******95
 	MobilePhoneNumber *string `json:"mobile_phone_number,omitempty" xml:"mobile_phone_number,omitempty"`
-	// The nationality. Use a two-letter country code.
+	// The two-letter nationality code.
 	//
 	// example:
 	//
 	// CN
 	Nationality *string `json:"nationality,omitempty" xml:"nationality,omitempty"`
-	// The passenger type. Valid values:
-	//
-	// - 0: adult
-	//
-	// - 1: child
-	//
-	// - 8: infant.
+	// The passenger type. Valid values: 0: adult; 1: child; 8: infant.
 	//
 	// This parameter is required.
 	//
@@ -770,39 +750,25 @@ func (s *BookRequestPassengerList) Validate() error {
 }
 
 type BookRequestPassengerListCredential struct {
-	// The place of issue. Use a two-letter country code.
+	// The two-letter code for the place of issue.
 	//
 	// example:
 	//
 	// CN
 	CertIssuePlace *string `json:"cert_issue_place,omitempty" xml:"cert_issue_place,omitempty"`
-	// The credential number.
+	// The document number.
 	//
 	// example:
 	//
 	// E1***5674
 	CredentialNum *string `json:"credential_num,omitempty" xml:"credential_num,omitempty"`
-	// The credential type. Valid values:
-	//
-	// - 0: ID card
-	//
-	// - 1: passport
-	//
-	// - 4: Home Return Permit
-	//
-	// - 5: Taiwan Compatriot Permit
-	//
-	// - 6: Hong Kong and Macau Travel Permit
-	//
-	// - 12: Taiwan Travel Permit
-	//
-	// - 19: no credential.
+	// The credential type. Valid values: 0: ID card; 1: passport; 4: Home Return Permit; 5: Mainland Travel Permit for Taiwan Residents; 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao; 12: Exit-Entry Permit for Travelling to and from Taiwan; 19: no document.
 	//
 	// example:
 	//
 	// 1
 	CredentialType *int32 `json:"credential_type,omitempty" xml:"credential_type,omitempty"`
-	// The expiration date of the credential.
+	// The document expiration date.
 	//
 	// example:
 	//

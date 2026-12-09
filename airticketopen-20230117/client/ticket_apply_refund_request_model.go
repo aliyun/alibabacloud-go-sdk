@@ -20,27 +20,35 @@ type iTicketApplyRefundRequest interface {
 }
 
 type TicketApplyRefundRequest struct {
+	// The distributor account.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	AccountNo *int64 `json:"AccountNo,omitempty" xml:"AccountNo,omitempty"`
+	// The distributor order ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	DistributorOrderId *string `json:"DistributorOrderId,omitempty" xml:"DistributorOrderId,omitempty"`
+	// The refund reason.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 计划有变
+	// Change of plans
 	RefundReason *string `json:"RefundReason,omitempty" xml:"RefundReason,omitempty"`
+	// The refund remark.
+	//
 	// example:
 	//
-	// 档期冲突
+	// Schedule conflict
 	RefundRemark *string `json:"RefundRemark,omitempty" xml:"RefundRemark,omitempty"`
 }
 

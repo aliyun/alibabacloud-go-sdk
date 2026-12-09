@@ -68,7 +68,7 @@ type GlobalHotelQueryAvailabilityShrinkRequest struct {
 	//
 	// 1
 	ChildCount *int32 `json:"ChildCount,omitempty" xml:"ChildCount,omitempty"`
-	// The list of children\\"s ages.
+	// The list of children\"s ages.
 	//
 	// example:
 	//

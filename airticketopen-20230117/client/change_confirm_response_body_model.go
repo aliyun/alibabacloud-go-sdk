@@ -26,11 +26,13 @@ type iChangeConfirmResponseBody interface {
 }
 
 type ChangeConfirmResponseBody struct {
+	// The request ID.
+	//
 	// example:
 	//
 	// 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The data returned for a successful request.
+	// The data returned when the request is processed successfully.
 	Data *ChangeConfirmResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The business error code.
 	//
@@ -38,7 +40,7 @@ type ChangeConfirmResponseBody struct {
 	//
 	// null
 	ErrorCode *string `json:"error_code,omitempty" xml:"error_code,omitempty"`
-	// The data returned for a failed request.
+	// The data returned when an error occurs.
 	//
 	// example:
 	//
@@ -50,7 +52,7 @@ type ChangeConfirmResponseBody struct {
 	//
 	// null
 	ErrorMsg *string `json:"error_msg,omitempty" xml:"error_msg,omitempty"`
-	// The HTTP status code. The value is always 200 for successful requests.
+	// The HTTP status code. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//
@@ -145,17 +147,19 @@ func (s *ChangeConfirmResponseBody) Validate() error {
 }
 
 type ChangeConfirmResponseBodyData struct {
-	// The payment amount for the flight change.
+	// The payment amount for the change order.
 	//
 	// example:
 	//
 	// 30
 	PayAmount *float64 `json:"pay_amount,omitempty" xml:"pay_amount,omitempty"`
+	// The payment time for the change order. The value is a 13-digit timestamp.
+	//
 	// example:
 	//
 	// 1756797933000
 	PayTime *int64 `json:"pay_time,omitempty" xml:"pay_time,omitempty"`
-	// The payment transaction number for the flight change.
+	// The payment transaction number for the change order.
 	//
 	// example:
 	//

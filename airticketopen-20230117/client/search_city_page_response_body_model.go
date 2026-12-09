@@ -24,23 +24,34 @@ type iSearchCityPageResponseBody interface {
 }
 
 type SearchCityPageResponseBody struct {
+	// The business data.
 	Data *SearchCityPageResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error code.
+	//
 	// example:
 	//
 	// CityCodeRequired
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
-	// 城市编码不能为空
+	// The city code cannot be empty
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
+	// The unique ID of the request.
+	//
 	// example:
 	//
 	// 260E4F99-983D-1919-834C-5C42E98E5B2B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful.
+	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
+	// TraceId
+	//
 	// example:
 	//
 	// TraceId
@@ -119,14 +130,20 @@ func (s *SearchCityPageResponseBody) Validate() error {
 }
 
 type SearchCityPageResponseBodyData struct {
+	// The list of cities.
+	//
 	// example:
 	//
 	// []
 	Cities []*SearchCityPageResponseBodyDataCities `json:"Cities,omitempty" xml:"Cities,omitempty" type:"Repeated"`
+	// Indicates whether a next page is available.
+	//
 	// example:
 	//
 	// true
 	HasNext *bool `json:"HasNext,omitempty" xml:"HasNext,omitempty"`
+	// The total count.
+	//
 	// example:
 	//
 	// 100
@@ -182,38 +199,56 @@ func (s *SearchCityPageResponseBodyData) Validate() error {
 }
 
 type SearchCityPageResponseBodyDataCities struct {
+	// The Chinese name.
+	//
 	// example:
 	//
 	// 北京市
 	CnName *string `json:"CnName,omitempty" xml:"CnName,omitempty"`
+	// The city code.
+	//
 	// example:
 	//
 	// 110100
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The country code.
+	//
 	// example:
 	//
 	// 156
 	Country *int32 `json:"Country,omitempty" xml:"Country,omitempty"`
+	// The country code based on ISO 3166-1 alpha-2.
+	//
 	// example:
 	//
 	// CN
 	CountryCode *string `json:"CountryCode,omitempty" xml:"CountryCode,omitempty"`
+	// The English name.
+	//
 	// example:
 	//
 	// Beijing
 	EnName *string `json:"EnName,omitempty" xml:"EnName,omitempty"`
+	// The administrative level.
+	//
 	// example:
 	//
 	// 3
 	Level *int32 `json:"Level,omitempty" xml:"Level,omitempty"`
+	// The code of the parent city.
+	//
 	// example:
 	//
 	// 110000
 	ParentCode *int32 `json:"ParentCode,omitempty" xml:"ParentCode,omitempty"`
+	// The region.
+	//
 	// example:
 	//
 	// 1
 	Region *int32 `json:"Region,omitempty" xml:"Region,omitempty"`
+	// The type.
+	//
 	// example:
 	//
 	// 1

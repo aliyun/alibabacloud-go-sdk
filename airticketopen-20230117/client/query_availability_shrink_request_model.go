@@ -30,46 +30,64 @@ type iQueryAvailabilityShrinkRequest interface {
 }
 
 type QueryAvailabilityShrinkRequest struct {
+	// The ID of the distributor account.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	AccountNo *int64 `json:"AccountNo,omitempty" xml:"AccountNo,omitempty"`
+	// The number of adults.
+	//
 	// example:
 	//
 	// 2
 	AdultCount *int32 `json:"AdultCount,omitempty" xml:"AdultCount,omitempty"`
+	// The check-in date in the yyyy-MM-dd format.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 2026-07-01
 	CheckInDate *string `json:"CheckInDate,omitempty" xml:"CheckInDate,omitempty"`
+	// The check-out date in the yyyy-MM-dd format.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 2026-07-03
 	CheckOutDate *string `json:"CheckOutDate,omitempty" xml:"CheckOutDate,omitempty"`
+	// The number of children.
+	//
 	// example:
 	//
 	// 1
 	ChildCount *int32 `json:"ChildCount,omitempty" xml:"ChildCount,omitempty"`
+	// The list of children\"s ages.
+	//
 	// example:
 	//
 	// [8]
 	ChildrenAgesShrink *string `json:"ChildrenAges,omitempty" xml:"ChildrenAges,omitempty"`
+	// The number of rooms.
+	//
 	// example:
 	//
 	// 1
 	RoomCount *int32 `json:"RoomCount,omitempty" xml:"RoomCount,omitempty"`
+	// The list of standard hotel IDs.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// ["H001"]
 	StandardHotelIdsShrink *string `json:"StandardHotelIds,omitempty" xml:"StandardHotelIds,omitempty"`
+	// TraceId
+	//
 	// example:
 	//
 	// string

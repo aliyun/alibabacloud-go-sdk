@@ -20,22 +20,30 @@ type iTicketQueryPriceStockRequest interface {
 }
 
 type TicketQueryPriceStockRequest struct {
+	// The distributor account.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	AccountNo *int64 `json:"AccountNo,omitempty" xml:"AccountNo,omitempty"`
+	// The end date of the query. Format: yyyy-MM-dd.
+	//
 	// example:
 	//
 	// 2026-10-30
 	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
+	// The product ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
+	// The start date of the query. Format: yyyy-MM-dd.
+	//
 	// example:
 	//
 	// 2026-10-01

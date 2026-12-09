@@ -34,13 +34,13 @@ type BookShrinkRequest struct {
 	//
 	// x091-2023-0220-j-0001
 	OutOrderNum *string `json:"out_order_num,omitempty" xml:"out_order_num,omitempty"`
-	// The mapping between passengers and ancillary purchases.
+	// The passenger-ancillary purchase relationship.
 	PassengerAncillaryPurchaseMapListShrink *string `json:"passenger_ancillary_purchase_map_list,omitempty" xml:"passenger_ancillary_purchase_map_list,omitempty"`
-	// The list of passengers.
+	// The passenger list.
 	//
 	// This parameter is required.
 	PassengerListShrink *string `json:"passenger_list,omitempty" xml:"passenger_list,omitempty"`
-	// solution_id.
+	// solution_id
 	//
 	// This parameter is required.
 	//

@@ -20,22 +20,30 @@ type iBatchGetHotelDetailRequest interface {
 }
 
 type BatchGetHotelDetailRequest struct {
+	// The ID of the distributor account.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	AccountNo *int64 `json:"AccountNo,omitempty" xml:"AccountNo,omitempty"`
+	// The language, such as en or zh.
+	//
 	// example:
 	//
 	// en
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
+	// The list of standard hotel IDs. You can specify a maximum of 100 IDs.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// ["H001","H002"]
 	StandardHotelIds []*string `json:"StandardHotelIds,omitempty" xml:"StandardHotelIds,omitempty" type:"Repeated"`
+	// TraceId
+	//
 	// example:
 	//
 	// TraceId

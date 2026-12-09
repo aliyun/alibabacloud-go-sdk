@@ -385,7 +385,7 @@ func (client *Client) ChangeApplyWithContext(ctx context.Context, tmpReq *Change
 
 // Summary:
 //
-// Cancel the change order.
+// Cancels a change order.
 //
 // @param request - ChangeCancelRequest
 //
@@ -445,7 +445,7 @@ func (client *Client) ChangeCancelWithContext(ctx context.Context, request *Chan
 
 // Summary:
 //
-// Confirms a flight change order.
+// Confirms a change order.
 //
 // @param request - ChangeConfirmRequest
 //
@@ -565,7 +565,7 @@ func (client *Client) ChangeDetailWithContext(ctx context.Context, request *Chan
 
 // Summary:
 //
-// Queries a paging list of change order summaries by buyer account.
+// Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.
 //
 // @param request - ChangeDetailListOfBuyerRequest
 //
@@ -1712,7 +1712,7 @@ func (client *Client) StandardSearchWithContext(ctx context.Context, tmpReq *Sta
 
 // Summary:
 //
-// 申请退款。
+// Requests a refund.
 //
 // @param request - TicketApplyRefundRequest
 //
@@ -1771,7 +1771,7 @@ func (client *Client) TicketApplyRefundWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// 取消订单。
+// Cancels an order.
 //
 // @param request - TicketCancelOrderRequest
 //
@@ -1822,7 +1822,7 @@ func (client *Client) TicketCancelOrderWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// 检查退款。
+// Checks refund eligibility.
 //
 // @param request - TicketCheckRefundRequest
 //
@@ -1881,7 +1881,7 @@ func (client *Client) TicketCheckRefundWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// 创建订单。
+// Creates an order.
 //
 // @param tmpReq - TicketCreateOrderRequest
 //
@@ -1970,7 +1970,7 @@ func (client *Client) TicketCreateOrderWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
-// 分页查询门票产品。
+// Queries ticket products by paging.
 //
 // @param request - TicketPageQueryProductRequest
 //
@@ -2029,7 +2029,7 @@ func (client *Client) TicketPageQueryProductWithContext(ctx context.Context, req
 
 // Summary:
 //
-// 分页查询景区。
+// Queries scenic spots with paging.
 //
 // @param request - TicketPageQueryScenicRequest
 //
@@ -2084,7 +2084,7 @@ func (client *Client) TicketPageQueryScenicWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// 支付订单。
+// Pays an order.
 //
 // @param request - TicketPayOrderRequest
 //
@@ -2135,7 +2135,7 @@ func (client *Client) TicketPayOrderWithContext(ctx context.Context, request *Ti
 
 // Summary:
 //
-// 查询订单。
+// Queries an order.
 //
 // @param request - TicketQueryOrderRequest
 //
@@ -2186,7 +2186,7 @@ func (client *Client) TicketQueryOrderWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// 查询门票价库。
+// Queries the ticket pricing inventory.
 //
 // @param request - TicketQueryPriceStockRequest
 //
@@ -2245,7 +2245,7 @@ func (client *Client) TicketQueryPriceStockWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// 查询门票产品。
+// Queries ticket products.
 //
 // @param request - TicketQueryProductRequest
 //
@@ -2296,7 +2296,7 @@ func (client *Client) TicketQueryProductWithContext(ctx context.Context, request
 
 // Summary:
 //
-// 查询退款单。
+// Queries refund orders.
 //
 // @param request - TicketQueryRefundOrderRequest
 //
@@ -2347,7 +2347,7 @@ func (client *Client) TicketQueryRefundOrderWithContext(ctx context.Context, req
 
 // Summary:
 //
-// 查询门票景区。
+// Queries scenic spots.
 //
 // @param request - TicketQueryScenicRequest
 //
@@ -2398,7 +2398,7 @@ func (client *Client) TicketQueryScenicWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// 查询货架。
+// Queries the shelves.
 //
 // @param request - TicketQueryShelfRequest
 //
@@ -2449,7 +2449,7 @@ func (client *Client) TicketQueryShelfWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Pays for and issues a ticket.
+// Processes payment and issues tickets.
 //
 // @param request - TicketingRequest
 //
@@ -2643,7 +2643,7 @@ func (client *Client) TransitVisaWithContext(ctx context.Context, tmpReq *Transi
 
 // Summary:
 //
-// 申请退款
+// Applies for a refund.
 //
 // @param request - ApplyRefundRequest
 //
@@ -2702,7 +2702,7 @@ func (client *Client) ApplyRefundWithContext(ctx context.Context, request *Apply
 
 // Summary:
 //
-// 批量查询酒店详情
+// Queries the details of hotels in batches.
 //
 // @param tmpReq - BatchGetHotelDetailRequest
 //
@@ -2767,7 +2767,7 @@ func (client *Client) BatchGetHotelDetailWithContext(ctx context.Context, tmpReq
 
 // Summary:
 //
-// 取消或退款
+// Cancels or refunds an order.
 //
 // @param request - CancelOrRefundRequest
 //
@@ -2822,7 +2822,7 @@ func (client *Client) CancelOrRefundWithContext(ctx context.Context, request *Ca
 
 // Summary:
 //
-// 取消订单
+// Cancels an order.
 //
 // @param request - CancelOrderRequest
 //
@@ -2877,7 +2877,7 @@ func (client *Client) CancelOrderWithContext(ctx context.Context, request *Cance
 
 // Summary:
 //
-// 创单并支付
+// Creates an order and processes payment.
 //
 // @param tmpReq - CreateAndPayRequest
 //
@@ -2958,7 +2958,7 @@ func (client *Client) CreateAndPayWithContext(ctx context.Context, tmpReq *Creat
 
 // Summary:
 //
-// 创建订单
+// Creates an order.
 //
 // @param tmpReq - CreateOrderRequest
 //
@@ -3930,7 +3930,7 @@ func (client *Client) GlobalHotelValidatePriceWithContext(ctx context.Context, t
 
 // Summary:
 //
-// 分销支付
+// Processes a distribution payment.
 //
 // @param request - PayRequest
 //
@@ -3985,7 +3985,7 @@ func (client *Client) PayWithContext(ctx context.Context, request *PayRequest, h
 
 // Summary:
 //
-// 查询酒店报价可用性
+// Queries hotel rate availability.
 //
 // @param tmpReq - QueryAvailabilityRequest
 //
@@ -4074,7 +4074,7 @@ func (client *Client) QueryAvailabilityWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
-// 批量日历报价查询
+// Queries calendar rates in batches.
 //
 // @param tmpReq - QueryCalendarAvailabilityRequest
 //
@@ -4163,7 +4163,7 @@ func (client *Client) QueryCalendarAvailabilityWithContext(ctx context.Context, 
 
 // Summary:
 //
-// 查询订单
+// Queries an order.
 //
 // @param request - QueryOrderRequest
 //
@@ -4222,7 +4222,7 @@ func (client *Client) QueryOrderWithContext(ctx context.Context, request *QueryO
 
 // Summary:
 //
-// 分页查询城市行政区划（中英文）
+// Queries city administrative divisions in Chinese and English by using paging.
 //
 // @param request - SearchCityPageRequest
 //
@@ -4285,7 +4285,7 @@ func (client *Client) SearchCityPageWithContext(ctx context.Context, request *Se
 
 // Summary:
 //
-// 按城市分页查询酒店列表
+// Queries a list of hotels by city using paging.
 //
 // @param request - SearchHotelListRequest
 //
@@ -4348,7 +4348,7 @@ func (client *Client) SearchHotelListWithContext(ctx context.Context, request *S
 
 // Summary:
 //
-// 验价
+// Validates the price.
 //
 // @param tmpReq - ValidatePriceRequest
 //

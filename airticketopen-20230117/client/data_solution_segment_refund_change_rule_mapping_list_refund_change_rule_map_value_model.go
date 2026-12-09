@@ -20,13 +20,13 @@ type iDataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValue int
 }
 
 type DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValue struct {
-	// 全程未使用退票规则
+	// The refund rules for the entirely unused trip.
 	RefundRuleAllUnusedList []*DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRuleAllUnusedList `json:"refund_rule_all_unused_list,omitempty" xml:"refund_rule_all_unused_list,omitempty" type:"Repeated"`
-	// 部分未使用退票规则
+	// The refund rules for the partially unused trip.
 	RefundRulePartUnusedList []*DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRulePartUnusedList `json:"refund_rule_part_unused_list,omitempty" xml:"refund_rule_part_unused_list,omitempty" type:"Repeated"`
-	// 回程未使用改签规则
+	// The change rules for the unused return trip.
 	ChangeRuleInUnusedList []*DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleInUnusedList `json:"change_rule_in_unused_list,omitempty" xml:"change_rule_in_unused_list,omitempty" type:"Repeated"`
-	// 去程未使用改签规则
+	// The change rules for the unused outbound trip.
 	ChangeRuleOutUnusedList []*DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleOutUnusedList `json:"change_rule_out_unused_list,omitempty" xml:"change_rule_out_unused_list,omitempty" type:"Repeated"`
 }
 
@@ -115,49 +115,49 @@ func (s *DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValue)
 }
 
 type DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRuleAllUnusedList struct {
-	// 该退票规则适用航程使用类型 0:全程未使用; 1:部分未使用
+	// The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.
 	//
 	// example:
 	//
 	// 0
 	Type *int32 `json:"type,omitempty" xml:"type,omitempty"`
-	// 时间单位：day/hour
+	// The unit of time: day/hour.
 	//
 	// example:
 	//
 	// hour
 	TimeUnit *string `json:"time_unit,omitempty" xml:"time_unit,omitempty"`
-	// 该退票规则适用于的退票时间区间开始时间，单位（天/小时）
+	// The start time of the refund time range to which the refund rule applies. Unit: day/hour.
 	//
 	// example:
 	//
 	// 36
 	RuleStartTime *int32 `json:"rule_start_time,omitempty" xml:"rule_start_time,omitempty"`
-	// 该退票规则适用于的退票时间区间结束时间，单位（天/小时）
+	// The end time of the refund time range to which the refund rule applies. Unit: day/hour.
 	//
 	// example:
 	//
 	// 12
 	RuleEndTime *int32 `json:"rule_end_time,omitempty" xml:"rule_end_time,omitempty"`
-	// 起飞前X-Y小时(天) 可否退票
+	// Indicates whether the ticket can be refunded within X-Y hours (days) before departure.
 	//
 	// example:
 	//
 	// true
 	CanRefund *bool `json:"can_refund,omitempty" xml:"can_refund,omitempty"`
-	// 起飞前X-Y小时(天) 退票手续费
+	// The refund handling fee within X-Y hours (days) before departure.
 	//
 	// example:
 	//
 	// 200
 	RefundFee *float64 `json:"refund_fee,omitempty" xml:"refund_fee,omitempty"`
-	// 起飞前X-Y小时(天) 是否全额退税
+	// Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.
 	//
 	// example:
 	//
 	// true
 	CanReturnAllTax *bool `json:"can_return_all_tax,omitempty" xml:"can_return_all_tax,omitempty"`
-	// 起飞前X-Y小时(天) 可部分退税金额
+	// The partially refundable tax amount within X-Y hours (days) before departure.
 	//
 	// example:
 	//
@@ -250,49 +250,49 @@ func (s *DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueR
 }
 
 type DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRulePartUnusedList struct {
-	// 该退票规则适用航程使用类型 0:全程未使用; 1:部分未使用
+	// The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.
 	//
 	// example:
 	//
 	// 0
 	Type *int32 `json:"type,omitempty" xml:"type,omitempty"`
-	// 时间单位：day/hour
+	// The unit of time: day/hour.
 	//
 	// example:
 	//
 	// hour
 	TimeUnit *string `json:"time_unit,omitempty" xml:"time_unit,omitempty"`
-	// 该退票规则适用于的退票时间区间开始时间，单位（天/小时）
+	// The start time of the refund time range to which the refund rule applies. Unit: day/hour.
 	//
 	// example:
 	//
 	// 36
 	RuleStartTime *int32 `json:"rule_start_time,omitempty" xml:"rule_start_time,omitempty"`
-	// 该退票规则适用于的退票时间区间结束时间，单位（天/小时）
+	// The end time of the refund time range to which the refund rule applies. Unit: day/hour.
 	//
 	// example:
 	//
 	// 12
 	RuleEndTime *int32 `json:"rule_end_time,omitempty" xml:"rule_end_time,omitempty"`
-	// 起飞前X-Y小时(天) 可否退票
+	// Indicates whether the ticket can be refunded within X-Y hours (days) before departure.
 	//
 	// example:
 	//
 	// true
 	CanRefund *bool `json:"can_refund,omitempty" xml:"can_refund,omitempty"`
-	// 起飞前X-Y小时(天) 退票手续费
+	// The refund handling fee within X-Y hours (days) before departure.
 	//
 	// example:
 	//
 	// 200
 	RefundFee *float64 `json:"refund_fee,omitempty" xml:"refund_fee,omitempty"`
-	// 起飞前X-Y小时(天) 是否全额退税
+	// Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.
 	//
 	// example:
 	//
 	// true
 	CanReturnAllTax *bool `json:"can_return_all_tax,omitempty" xml:"can_return_all_tax,omitempty"`
-	// 起飞前X-Y小时(天) 可部分退税金额
+	// The partially refundable tax amount within X-Y hours (days) before departure.
 	//
 	// example:
 	//
@@ -385,37 +385,37 @@ func (s *DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueR
 }
 
 type DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleInUnusedList struct {
-	// 该改签规则适用航程使用类型 2:去程未使用; 3:回程未使用
+	// The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.
 	//
 	// example:
 	//
 	// 2
 	Type *int32 `json:"type,omitempty" xml:"type,omitempty"`
-	// 时间单位：day/hour
+	// The unit of time: day/hour.
 	//
 	// example:
 	//
 	// hour
 	TimeUnit *string `json:"time_unit,omitempty" xml:"time_unit,omitempty"`
-	// 该退票规则适用于的退票时间区间开始时间，单位（天/小时）
+	// The start time of the refund time range to which the refund rule applies. Unit: day/hour.
 	//
 	// example:
 	//
 	// 36
 	RuleStartTime *int32 `json:"rule_start_time,omitempty" xml:"rule_start_time,omitempty"`
-	// 该退票规则适用于的退票时间区间结束时间，单位（天/小时）
+	// The end time of the refund time range to which the refund rule applies. Unit: day/hour.
 	//
 	// example:
 	//
 	// 12
 	RuleEndTime *int32 `json:"rule_end_time,omitempty" xml:"rule_end_time,omitempty"`
-	// 起飞前X-Y小时(天) 可否可以改签
+	// Indicates whether the ticket can be changed within X-Y hours (days) before departure.
 	//
 	// example:
 	//
 	// true
 	CanChange *bool `json:"can_change,omitempty" xml:"can_change,omitempty"`
-	// 起飞前X-Y小时(天) 改签费
+	// The change fee within X-Y hours (days) before departure.
 	//
 	// example:
 	//
@@ -490,37 +490,37 @@ func (s *DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueC
 }
 
 type DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleOutUnusedList struct {
-	// 该改签规则适用航程使用类型 2:去程未使用; 3:回程未使用
+	// The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.
 	//
 	// example:
 	//
 	// 2
 	Type *int32 `json:"type,omitempty" xml:"type,omitempty"`
-	// 时间单位：day/hour
+	// The unit of time: day/hour.
 	//
 	// example:
 	//
 	// hour
 	TimeUnit *string `json:"time_unit,omitempty" xml:"time_unit,omitempty"`
-	// 该退票规则适用于的退票时间区间开始时间，单位（天/小时）
+	// The start time of the refund time range to which the refund rule applies. Unit: day/hour.
 	//
 	// example:
 	//
 	// 36
 	RuleStartTime *int32 `json:"rule_start_time,omitempty" xml:"rule_start_time,omitempty"`
-	// 该退票规则适用于的退票时间区间结束时间，单位（天/小时）
+	// The end time of the refund time range to which the refund rule applies. Unit: day/hour.
 	//
 	// example:
 	//
 	// 12
 	RuleEndTime *int32 `json:"rule_end_time,omitempty" xml:"rule_end_time,omitempty"`
-	// 起飞前X-Y小时(天) 可否可以改签
+	// Indicates whether the ticket can be changed within X-Y hours (days) before departure.
 	//
 	// example:
 	//
 	// true
 	CanChange *bool `json:"can_change,omitempty" xml:"can_change,omitempty"`
-	// 起飞前X-Y小时(天) 改签费
+	// The change fee within X-Y hours (days) before departure.
 	//
 	// example:
 	//

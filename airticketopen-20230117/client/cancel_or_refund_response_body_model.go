@@ -24,23 +24,34 @@ type iCancelOrRefundResponseBody interface {
 }
 
 type CancelOrRefundResponseBody struct {
+	// The business data.
 	Data *CancelOrRefundResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error code.
+	//
 	// example:
 	//
 	// CreateOrderFailed
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
-	// 创建订单失败
+	// Failed to create the order
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
+	// The unique identifier of the request.
+	//
 	// example:
 	//
 	// 260E4F99-983D-1919-834C-5C42E98E5B2B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request was successful.
+	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
+	// TraceId
+	//
 	// example:
 	//
 	// TraceId
@@ -119,12 +130,18 @@ func (s *CancelOrRefundResponseBody) Validate() error {
 }
 
 type CancelOrRefundResponseBodyData struct {
+	// The after-sales refund order number.
+	//
 	// example:
 	//
 	// RF202606290001
-	RefundOrderId      *string                                           `json:"RefundOrderId,omitempty" xml:"RefundOrderId,omitempty"`
+	RefundOrderId *string `json:"RefundOrderId,omitempty" xml:"RefundOrderId,omitempty"`
+	// The total penalty amount.
 	TotalPenaltyAmount *CancelOrRefundResponseBodyDataTotalPenaltyAmount `json:"TotalPenaltyAmount,omitempty" xml:"TotalPenaltyAmount,omitempty" type:"Struct"`
-	TotalRefundAmount  *CancelOrRefundResponseBodyDataTotalRefundAmount  `json:"TotalRefundAmount,omitempty" xml:"TotalRefundAmount,omitempty" type:"Struct"`
+	// The total refund amount.
+	TotalRefundAmount *CancelOrRefundResponseBodyDataTotalRefundAmount `json:"TotalRefundAmount,omitempty" xml:"TotalRefundAmount,omitempty" type:"Struct"`
+	// TraceId
+	//
 	// example:
 	//
 	// TraceId
@@ -190,14 +207,20 @@ func (s *CancelOrRefundResponseBodyData) Validate() error {
 }
 
 type CancelOrRefundResponseBodyDataTotalPenaltyAmount struct {
+	// The amount in the smallest currency unit.
+	//
 	// example:
 	//
 	// 10000
 	Amount *string `json:"Amount,omitempty" xml:"Amount,omitempty"`
+	// The currency code in ISO 4217 format.
+	//
 	// example:
 	//
 	// USD
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
+	// TraceId
+	//
 	// example:
 	//
 	// TraceId
@@ -244,14 +267,20 @@ func (s *CancelOrRefundResponseBodyDataTotalPenaltyAmount) Validate() error {
 }
 
 type CancelOrRefundResponseBodyDataTotalRefundAmount struct {
+	// The amount in the smallest currency unit.
+	//
 	// example:
 	//
 	// 10000
 	Amount *string `json:"Amount,omitempty" xml:"Amount,omitempty"`
+	// The currency code in ISO 4217 format.
+	//
 	// example:
 	//
 	// USD
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
+	// TraceId
+	//
 	// example:
 	//
 	// TraceId

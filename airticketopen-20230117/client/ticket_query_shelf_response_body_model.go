@@ -22,19 +22,28 @@ type iTicketQueryShelfResponseBody interface {
 }
 
 type TicketQueryShelfResponseBody struct {
+	// The data.
 	Data *TicketQueryShelfResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error code.
+	//
 	// example:
 	//
 	// ScenicIdInvalid
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
-	// ScenicId不合法
+	// Invalid ScenicId
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful.
+	//
 	// example:
 	//
 	// true
@@ -104,6 +113,7 @@ func (s *TicketQueryShelfResponseBody) Validate() error {
 }
 
 type TicketQueryShelfResponseBodyData struct {
+	// The shelves.
 	Shelves []*TicketQueryShelfResponseBodyDataShelves `json:"Shelves,omitempty" xml:"Shelves,omitempty" type:"Repeated"`
 }
 
@@ -138,19 +148,26 @@ func (s *TicketQueryShelfResponseBodyData) Validate() error {
 }
 
 type TicketQueryShelfResponseBodyDataShelves struct {
+	// The shelf ID.
+	//
 	// example:
 	//
 	// 1951890
 	ShelfId *int64 `json:"ShelfId,omitempty" xml:"ShelfId,omitempty"`
+	// The shelf index.
+	//
 	// example:
 	//
 	// 0
 	ShelfIndex *int32 `json:"ShelfIndex,omitempty" xml:"ShelfIndex,omitempty"`
+	// The shelf name.
+	//
 	// example:
 	//
-	// 1日门票
-	ShelfName *string                                        `json:"ShelfName,omitempty" xml:"ShelfName,omitempty"`
-	Tabs      []*TicketQueryShelfResponseBodyDataShelvesTabs `json:"Tabs,omitempty" xml:"Tabs,omitempty" type:"Repeated"`
+	// 1-day ticket
+	ShelfName *string `json:"ShelfName,omitempty" xml:"ShelfName,omitempty"`
+	// The shelf tabs.
+	Tabs []*TicketQueryShelfResponseBodyDataShelvesTabs `json:"Tabs,omitempty" xml:"Tabs,omitempty" type:"Repeated"`
 }
 
 func (s TicketQueryShelfResponseBodyDataShelves) String() string {
@@ -211,14 +228,19 @@ func (s *TicketQueryShelfResponseBodyDataShelves) Validate() error {
 }
 
 type TicketQueryShelfResponseBodyDataShelvesTabs struct {
+	// The shelf cells, which are combinations of SPUs and ticket types.
 	Cells []*TicketQueryShelfResponseBodyDataShelvesTabsCells `json:"Cells,omitempty" xml:"Cells,omitempty" type:"Repeated"`
+	// The tab index.
+	//
 	// example:
 	//
 	// 1
 	TabIndex *int32 `json:"TabIndex,omitempty" xml:"TabIndex,omitempty"`
+	// The tab name.
+	//
 	// example:
 	//
-	// 景点门票
+	// Attraction ticket
 	TabName *string `json:"TabName,omitempty" xml:"TabName,omitempty"`
 }
 
@@ -271,10 +293,14 @@ func (s *TicketQueryShelfResponseBodyDataShelvesTabs) Validate() error {
 }
 
 type TicketQueryShelfResponseBodyDataShelvesTabsCells struct {
+	// The standard product unit (SPU) ID of the charge item.
+	//
 	// example:
 	//
 	// 3507
 	SpuId *int64 `json:"SpuId,omitempty" xml:"SpuId,omitempty"`
+	// The ticket type ID.
+	//
 	// example:
 	//
 	// 60484007

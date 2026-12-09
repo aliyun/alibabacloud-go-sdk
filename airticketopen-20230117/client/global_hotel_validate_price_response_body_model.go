@@ -401,7 +401,7 @@ func (s *GlobalHotelValidatePriceResponseBodyDataCancellationPoliciesPenalties) 
 }
 
 type GlobalHotelValidatePriceResponseBodyDataDailyPrices struct {
-	// The date in yyyy-MM-dd format, based on the hotel\\"s local time zone.
+	// The date in yyyy-MM-dd format, based on the hotel\"s local time zone.
 	//
 	// example:
 	//

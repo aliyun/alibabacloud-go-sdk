@@ -24,23 +24,34 @@ type iValidatePriceResponseBody interface {
 }
 
 type ValidatePriceResponseBody struct {
+	// The business data.
 	Data *ValidatePriceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error code.
+	//
 	// example:
 	//
 	// CreateOrderFailed
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
-	// 创建订单失败
+	// Failed to create the order
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
+	// The unique identifier of the request.
+	//
 	// example:
 	//
 	// 260E4F99-983D-1919-834C-5C42E98E5B2B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request was successful.
+	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
+	// traceId
+	//
 	// example:
 	//
 	// traceId
@@ -119,12 +130,18 @@ func (s *ValidatePriceResponseBody) Validate() error {
 }
 
 type ValidatePriceResponseBodyData struct {
+	// The cancellation policies.
 	CancellationPolicies []*ValidatePriceResponseBodyDataCancellationPolicies `json:"CancellationPolicies,omitempty" xml:"CancellationPolicies,omitempty" type:"Repeated"`
+	// The price validation result ID, used for subsequent order creation.
+	//
 	// example:
 	//
 	// itemOffer_123
-	ItemOfferId *string                               `json:"ItemOfferId,omitempty" xml:"ItemOfferId,omitempty"`
-	Pricing     *ValidatePriceResponseBodyDataPricing `json:"Pricing,omitempty" xml:"Pricing,omitempty" type:"Struct"`
+	ItemOfferId *string `json:"ItemOfferId,omitempty" xml:"ItemOfferId,omitempty"`
+	// The pricing information.
+	Pricing *ValidatePriceResponseBodyDataPricing `json:"Pricing,omitempty" xml:"Pricing,omitempty" type:"Struct"`
+	// traceId
+	//
 	// example:
 	//
 	// traceId
@@ -194,11 +211,16 @@ func (s *ValidatePriceResponseBodyData) Validate() error {
 }
 
 type ValidatePriceResponseBodyDataCancellationPolicies struct {
+	// The list of cancellation penalty details.
 	Penalties []*ValidatePriceResponseBodyDataCancellationPoliciesPenalties `json:"Penalties,omitempty" xml:"Penalties,omitempty" type:"Repeated"`
+	// The cancellation policy type.
+	//
 	// example:
 	//
 	// FREE_CANCELLATION
 	PolicyType *string `json:"PolicyType,omitempty" xml:"PolicyType,omitempty"`
+	// traceId
+	//
 	// example:
 	//
 	// traceId
@@ -254,26 +276,38 @@ func (s *ValidatePriceResponseBodyDataCancellationPolicies) Validate() error {
 }
 
 type ValidatePriceResponseBodyDataCancellationPoliciesPenalties struct {
+	// The currency. This field has a value only when the penalty type is AMOUNT.
+	//
 	// example:
 	//
 	// USD
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
+	// The effective end time, expressed as a UTC millisecond timestamp.
+	//
 	// example:
 	//
 	// 1672617600000
 	End *int64 `json:"End,omitempty" xml:"End,omitempty"`
+	// The penalty type.
+	//
 	// example:
 	//
 	// PERCENTAGE
 	PenaltyType *string `json:"PenaltyType,omitempty" xml:"PenaltyType,omitempty"`
+	// The penalty value, expressed as a ratio, amount, or number of nights.
+	//
 	// example:
 	//
 	// 50
 	PenaltyValue *string `json:"PenaltyValue,omitempty" xml:"PenaltyValue,omitempty"`
+	// The effective start time, expressed as a UTC millisecond timestamp.
+	//
 	// example:
 	//
 	// 1672531200000
 	Start *int64 `json:"Start,omitempty" xml:"Start,omitempty"`
+	// traceId
+	//
 	// example:
 	//
 	// traceId
@@ -347,15 +381,22 @@ func (s *ValidatePriceResponseBodyDataCancellationPoliciesPenalties) Validate() 
 }
 
 type ValidatePriceResponseBodyDataPricing struct {
+	// The currency.
+	//
 	// example:
 	//
 	// USD
-	Currency      *string                                              `json:"Currency,omitempty" xml:"Currency,omitempty"`
+	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
+	// The nightly price breakdown.
 	NightlyPrices []*ValidatePriceResponseBodyDataPricingNightlyPrices `json:"NightlyPrices,omitempty" xml:"NightlyPrices,omitempty" type:"Repeated"`
+	// The total amount, expressed in the smallest currency unit.
+	//
 	// example:
 	//
 	// 10000
 	TotalAmount *string `json:"TotalAmount,omitempty" xml:"TotalAmount,omitempty"`
+	// traceId
+	//
 	// example:
 	//
 	// traceId
@@ -420,14 +461,20 @@ func (s *ValidatePriceResponseBodyDataPricing) Validate() error {
 }
 
 type ValidatePriceResponseBodyDataPricingNightlyPrices struct {
+	// The amount, expressed in the smallest currency unit.
+	//
 	// example:
 	//
 	// 5000
 	Amount *string `json:"Amount,omitempty" xml:"Amount,omitempty"`
+	// The date in yyyy-MM-dd format.
+	//
 	// example:
 	//
 	// 2026-07-01
 	Date *string `json:"Date,omitempty" xml:"Date,omitempty"`
+	// traceId
+	//
 	// example:
 	//
 	// traceId

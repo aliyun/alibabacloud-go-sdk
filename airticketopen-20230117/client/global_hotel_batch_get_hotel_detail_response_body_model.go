@@ -171,13 +171,13 @@ type GlobalHotelBatchGetHotelDetailResponseBodyDataHotels struct {
 	//
 	// No.33 East Chang An Avenue
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
-	// The default check-in time in HH:mm format, based on the hotel\\"s local time zone.
+	// The default check-in time in HH:mm format, based on the hotel\"s local time zone.
 	//
 	// example:
 	//
 	// 14:00
 	CheckInTime *string `json:"CheckInTime,omitempty" xml:"CheckInTime,omitempty"`
-	// The default check-out time in HH:mm format, based on the hotel\\"s local time zone.
+	// The default check-out time in HH:mm format, based on the hotel\"s local time zone.
 	//
 	// example:
 	//

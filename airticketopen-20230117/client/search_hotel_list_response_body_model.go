@@ -24,23 +24,34 @@ type iSearchHotelListResponseBody interface {
 }
 
 type SearchHotelListResponseBody struct {
+	// The business data.
 	Data *SearchHotelListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error code.
+	//
 	// example:
 	//
 	// CityCodeRequired
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
-	// 城市编码不能为空
+	// The city code cannot be empty
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
+	// The unique ID of the request.
+	//
 	// example:
 	//
 	// 260E4F99-983D-1919-834C-5C42E98E5B2B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful.
+	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
+	// traceId
+	//
 	// example:
 	//
 	// traceId
@@ -119,7 +130,10 @@ func (s *SearchHotelListResponseBody) Validate() error {
 }
 
 type SearchHotelListResponseBodyData struct {
+	// The list of hotels.
 	Hotels []*SearchHotelListResponseBodyDataHotels `json:"Hotels,omitempty" xml:"Hotels,omitempty" type:"Repeated"`
+	// The total number of entries.
+	//
 	// example:
 	//
 	// 100
@@ -166,22 +180,32 @@ func (s *SearchHotelListResponseBodyData) Validate() error {
 }
 
 type SearchHotelListResponseBodyDataHotels struct {
+	// The name of the city.
+	//
 	// example:
 	//
-	// 北京市
+	// Beijing
 	CityName *string `json:"CityName,omitempty" xml:"CityName,omitempty"`
+	// The name of the country.
+	//
 	// example:
 	//
-	// 中国
+	// China
 	CountryName *string `json:"CountryName,omitempty" xml:"CountryName,omitempty"`
+	// The name of the hotel.
+	//
 	// example:
 	//
-	// 北京饭店
+	// Beijing Hotel
 	HotelName *string `json:"HotelName,omitempty" xml:"HotelName,omitempty"`
+	// The standard hotel ID on the platform.
+	//
 	// example:
 	//
 	// H001
 	StandardHotelId *string `json:"StandardHotelId,omitempty" xml:"StandardHotelId,omitempty"`
+	// The status of the hotel. Valid values: ONLINE and OFFLINE.
+	//
 	// example:
 	//
 	// ONLINE

@@ -16,12 +16,16 @@ type iTicketQueryScenicRequest interface {
 }
 
 type TicketQueryScenicRequest struct {
+	// The distributor account.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	AccountNo *int64 `json:"AccountNo,omitempty" xml:"AccountNo,omitempty"`
+	// The ID of the scenic spot.
+	//
 	// This parameter is required.
 	//
 	// example:

@@ -22,19 +22,28 @@ type iTicketCheckRefundResponseBody interface {
 }
 
 type TicketCheckRefundResponseBody struct {
+	// The response data.
 	Data *TicketCheckRefundResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error code.
+	//
 	// example:
 	//
 	// DistributorOrderIdInvalid
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message.
+	//
 	// example:
 	//
-	// 分销商订单号不合法
+	// Invalid distributor order ID
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request was successful.
+	//
 	// example:
 	//
 	// true
@@ -104,12 +113,16 @@ func (s *TicketCheckRefundResponseBody) Validate() error {
 }
 
 type TicketCheckRefundResponseBodyData struct {
+	// Indicates whether the order is eligible for a refund.
+	//
 	// example:
 	//
 	// true
-	CanRefund    *bool                                          `json:"CanRefund,omitempty" xml:"CanRefund,omitempty"`
+	CanRefund *bool `json:"CanRefund,omitempty" xml:"CanRefund,omitempty"`
+	// The amount eligible for refund.
 	RefundAmount *TicketCheckRefundResponseBodyDataRefundAmount `json:"RefundAmount,omitempty" xml:"RefundAmount,omitempty" type:"Struct"`
-	RefundRule   *TicketCheckRefundResponseBodyDataRefundRule   `json:"RefundRule,omitempty" xml:"RefundRule,omitempty" type:"Struct"`
+	// The refund rule.
+	RefundRule *TicketCheckRefundResponseBodyDataRefundRule `json:"RefundRule,omitempty" xml:"RefundRule,omitempty" type:"Struct"`
 }
 
 func (s TicketCheckRefundResponseBodyData) String() string {
@@ -162,10 +175,14 @@ func (s *TicketCheckRefundResponseBodyData) Validate() error {
 }
 
 type TicketCheckRefundResponseBodyDataRefundAmount struct {
+	// The amount in the smallest unit of the currency.
+	//
 	// example:
 	//
 	// 10000
 	Amount *int64 `json:"Amount,omitempty" xml:"Amount,omitempty"`
+	// The currency code, such as USD or CNY.
+	//
 	// example:
 	//
 	// USD
@@ -203,7 +220,10 @@ func (s *TicketCheckRefundResponseBodyDataRefundAmount) Validate() error {
 }
 
 type TicketCheckRefundResponseBodyDataRefundRule struct {
+	// The tiered refund rules.
 	RefundStageRules []*TicketCheckRefundResponseBodyDataRefundRuleRefundStageRules `json:"RefundStageRules,omitempty" xml:"RefundStageRules,omitempty" type:"Repeated"`
+	// The refund type. Valid values: 1: refundable at any time. 2: conditionally refundable. 3: non-refundable.
+	//
 	// example:
 	//
 	// 2
@@ -250,20 +270,28 @@ func (s *TicketCheckRefundResponseBodyDataRefundRule) Validate() error {
 }
 
 type TicketCheckRefundResponseBodyDataRefundRuleRefundStageRules struct {
+	// The service fee value. The meaning of this field depends on the value of feeType.
+	//
 	// example:
 	//
 	// 10000
 	Fee *float64 `json:"Fee,omitempty" xml:"Fee,omitempty"`
+	// The billing basis. Valid values: 1: per ticket. 2: per order.
+	//
 	// example:
 	//
 	// 1
 	FeeBase *int32 `json:"FeeBase,omitempty" xml:"FeeBase,omitempty"`
+	// The type of refund service fee. Valid values: 1: percentage. 2: fixed amount.
+	//
 	// example:
 	//
 	// 1
-	FeeType *int32                                                           `json:"FeeType,omitempty" xml:"FeeType,omitempty"`
-	From    *TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesFrom `json:"From,omitempty" xml:"From,omitempty" type:"Struct"`
-	To      *TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesTo   `json:"To,omitempty" xml:"To,omitempty" type:"Struct"`
+	FeeType *int32 `json:"FeeType,omitempty" xml:"FeeType,omitempty"`
+	// The start time of the tier. A null value indicates no restriction.
+	From *TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesFrom `json:"From,omitempty" xml:"From,omitempty" type:"Struct"`
+	// The end time of the tier. A null value indicates no restriction.
+	To *TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesTo `json:"To,omitempty" xml:"To,omitempty" type:"Struct"`
 }
 
 func (s TicketCheckRefundResponseBodyDataRefundRuleRefundStageRules) String() string {
@@ -334,22 +362,32 @@ func (s *TicketCheckRefundResponseBodyDataRefundRuleRefundStageRules) Validate()
 }
 
 type TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesFrom struct {
+	// The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticket issuance time. 4: expiration date.
+	//
 	// example:
 	//
 	// 1
 	Anchor *int32 `json:"Anchor,omitempty" xml:"Anchor,omitempty"`
+	// The fixed time. Required when anchor is set to 1. Format: yyyy-MM-dd.
+	//
 	// example:
 	//
 	// 2026-01-01
 	FixedTime *string `json:"FixedTime,omitempty" xml:"FixedTime,omitempty"`
+	// The time of day on the offset date, in HH:MM format.
+	//
 	// example:
 	//
 	// 18:00
 	OffsetDayOfTime *string `json:"OffsetDayOfTime,omitempty" xml:"OffsetDayOfTime,omitempty"`
+	// The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
+	//
 	// example:
 	//
 	// 1
 	OffsetUnit *int32 `json:"OffsetUnit,omitempty" xml:"OffsetUnit,omitempty"`
+	// The offset value.
+	//
 	// example:
 	//
 	// 1
@@ -414,22 +452,32 @@ func (s *TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesFrom) Valida
 }
 
 type TicketCheckRefundResponseBodyDataRefundRuleRefundStageRulesTo struct {
+	// The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticket issuance time. 4: expiration date.
+	//
 	// example:
 	//
 	// 1
 	Anchor *int32 `json:"Anchor,omitempty" xml:"Anchor,omitempty"`
+	// The fixed time. Required when anchor is set to 1. Format: yyyy-MM-dd.
+	//
 	// example:
 	//
 	// 2026-01-01
 	FixedTime *string `json:"FixedTime,omitempty" xml:"FixedTime,omitempty"`
+	// The time of day on the offset date, in HH:MM format.
+	//
 	// example:
 	//
 	// 18:00
 	OffsetDayOfTime *string `json:"OffsetDayOfTime,omitempty" xml:"OffsetDayOfTime,omitempty"`
+	// The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
+	//
 	// example:
 	//
 	// 1
 	OffsetUnit *int32 `json:"OffsetUnit,omitempty" xml:"OffsetUnit,omitempty"`
+	// The offset value.
+	//
 	// example:
 	//
 	// 1

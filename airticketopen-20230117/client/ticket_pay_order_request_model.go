@@ -16,12 +16,16 @@ type iTicketPayOrderRequest interface {
 }
 
 type TicketPayOrderRequest struct {
+	// The distributor account number.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	AccountNo *int64 `json:"AccountNo,omitempty" xml:"AccountNo,omitempty"`
+	// The distributor order ID.
+	//
 	// This parameter is required.
 	//
 	// example:

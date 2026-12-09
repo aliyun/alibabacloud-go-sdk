@@ -48,7 +48,7 @@ type GlobalHotelValidatePriceShrinkRequest struct {
 	//
 	// 0
 	Children *int32 `json:"Children,omitempty" xml:"Children,omitempty"`
-	// The list of children\\"s ages.
+	// The list of children\"s ages.
 	//
 	// example:
 	//
