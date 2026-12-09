@@ -174,7 +174,7 @@ type GetInstanceAccountResponseBodyData struct {
 	//
 	// example:
 	//
-	// *************
+	// Demo@123456
 	Password *string `json:"password,omitempty" xml:"password,omitempty"`
 	// The remark.
 	//
@@ -186,7 +186,7 @@ type GetInstanceAccountResponseBodyData struct {
 	//
 	// example:
 	//
-	// xxx
+	// demouser
 	Username *string `json:"username,omitempty" xml:"username,omitempty"`
 }
 

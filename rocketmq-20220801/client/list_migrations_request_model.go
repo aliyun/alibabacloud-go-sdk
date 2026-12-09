@@ -30,7 +30,7 @@ type ListMigrationsRequest struct {
 	Filter *string `json:"filter,omitempty" xml:"filter,omitempty"`
 	// The migration type. Valid values:
 	//
-	//  - INSTANCE_MIGRATION: instance migration
+	// - INSTANCE_MIGRATION: instance migration
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type ListMigrationsRequest struct {
 	//
 	// INSTANCE_MIGRATION
 	MigrationType *string `json:"migrationType,omitempty" xml:"migrationType,omitempty"`
-	// The page number of the page to return.
+	// The page number.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type ListMigrationsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of entries to return on each page.
+	// The number of entries per page.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type ListMigrationsRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//

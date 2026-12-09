@@ -28,45 +28,45 @@ type iListMetricMetaResponseBody interface {
 }
 
 type ListMetricMetaResponseBody struct {
-	// Error code
+	// The error code.
 	//
 	// example:
 	//
 	// Topic.NotFound
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// Return result
+	// The returned data.
 	Data *ListMetricMetaResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// Dynamic error code
+	// The dynamic error code.
 	//
 	// example:
 	//
-	// xxx
+	// InstanceId
 	DynamicCode *string `json:"dynamicCode,omitempty" xml:"dynamicCode,omitempty"`
 	// The dynamic error message.
 	//
 	// example:
 	//
-	// xxx
+	// instanceId
 	DynamicMessage *string `json:"dynamicMessage,omitempty" xml:"dynamicMessage,omitempty"`
-	// HTTP status code
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// Error message
+	// The error message.
 	//
 	// example:
 	//
 	// The topic already exists.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// Request ID
+	// The request ID.
 	//
 	// example:
 	//
 	// 8B459455-4A35-5796-BA9D-98EF1AB9A931
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Whether the operation was successful
+	// Indicates whether the request was successful.
 	//
 	// example:
 	//
@@ -164,21 +164,21 @@ func (s *ListMetricMetaResponseBody) Validate() error {
 }
 
 type ListMetricMetaResponseBodyData struct {
-	// Paged data
+	// The paged data.
 	List []*ListMetricMetaResponseBodyDataList `json:"list,omitempty" xml:"list,omitempty" type:"Repeated"`
-	// Current page number
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// Page size
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// Total record count
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -244,19 +244,19 @@ func (s *ListMetricMetaResponseBodyData) Validate() error {
 }
 
 type ListMetricMetaResponseBodyDataList struct {
-	// Monitoring item tag
+	// The tag of the monitoring metric.
 	//
 	// example:
 	//
 	// Bug
 	Category *string `json:"category,omitempty" xml:"category,omitempty"`
-	// Monitoring item description
+	// The description of the monitoring metric.
 	//
 	// example:
 	//
 	// Using Serverless Devs to deploy the infrastructure of project:get-userinfo-v1-infrastructure-as-template-project
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Monitoring item name
+	// The name of the monitoring metric.
 	//
 	// example:
 	//

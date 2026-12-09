@@ -20,13 +20,13 @@ type iListDisasterRecoveryCheckpointsRequest interface {
 }
 
 type ListDisasterRecoveryCheckpointsRequest struct {
-	// The filter condition.
+	// The filter conditions.
 	//
 	// example:
 	//
 	// topic_test
 	Filter *string `json:"filter,omitempty" xml:"filter,omitempty"`
-	// The instance ID of the source instance.
+	// The source instance ID.
 	//
 	// This parameter is required.
 	//
@@ -34,13 +34,13 @@ type ListDisasterRecoveryCheckpointsRequest struct {
 	//
 	// rmq-cn-7e22ody****
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The current page number, starting from 1.
+	// The current page number. Pages start from 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The page size. The maximum number of results to return per page.
+	// The page size, which specifies the maximum number of entries to return per page.
 	//
 	// example:
 	//

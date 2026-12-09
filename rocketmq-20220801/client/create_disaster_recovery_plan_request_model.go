@@ -34,23 +34,25 @@ type CreateDisasterRecoveryPlanRequest struct {
 	AutoSyncCheckpoint *bool `json:"autoSyncCheckpoint,omitempty" xml:"autoSyncCheckpoint,omitempty"`
 	// The instances involved in the backup plan. This parameter is required.
 	Instances []*CreateDisasterRecoveryPlanRequestInstances `json:"instances,omitempty" xml:"instances,omitempty" type:"Repeated"`
-	// The description of the plan.
+	// The description of the backup plan.
 	//
 	// example:
 	//
-	// xxx
+	// Disaster recovery plan for demonstration purposes
 	PlanDesc *string `json:"planDesc,omitempty" xml:"planDesc,omitempty"`
-	// The name of the plan. This parameter is required.
+	// The name of the backup plan. This parameter is required.
 	//
 	// example:
 	//
-	// xxx
+	// Sample disaster recovery plan
 	PlanName *string `json:"planName,omitempty" xml:"planName,omitempty"`
-	// The type of the backup plan. This parameter is required. For more information, see [Global Replicator](https://help.aliyun.com/document_detail/2843187.html). Valid values:
+	// The type of the backup plan. This parameter is required. For more information, see [Global Replicator](https://help.aliyun.com/document_detail/2843187.html).
 	//
-	//   - ACTIVE_PASSIVE: one-way backup
+	// Valid values:
 	//
-	//   - ACTIVE_ACTIVE: two-way backup
+	//   - ACTIVE_PASSIVE: One-way backup.
+	//
+	//   - ACTIVE_ACTIVE: Two-way backup.
 	//
 	// example:
 	//
@@ -142,15 +144,15 @@ func (s *CreateDisasterRecoveryPlanRequest) Validate() error {
 type CreateDisasterRecoveryPlanRequestInstances struct {
 	// The authentication method. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ and the instance version is 4.0. Valid values:
 	//
-	//   - NO_AUTH: no authentication
+	//   - NO_AUTH: No authentication.
 	//
-	//   - ACL_AUTH: ACL authentication
+	//   - ACL_AUTH: ACL authentication.
 	//
 	// example:
 	//
 	// ACL_AUTH
 	AuthType *string `json:"authType,omitempty" xml:"authType,omitempty"`
-	// The ID of the consumer group, which is used to pull messages from the source instance.
+	// The ID of the consumer group used to pull messages from the source instance.
 	//
 	// <notice>This parameter is required for self-managed instances. For Alibaba Cloud instances, this parameter is automatically generated.</notice>
 	//
@@ -162,7 +164,7 @@ type CreateDisasterRecoveryPlanRequestInstances struct {
 	//
 	// example:
 	//
-	// xxx
+	// rmq-cn-20p36ja4m0y-vpc.cn-hangzhou.rmq.aliyuncs.com:8080
 	EndpointUrl *string `json:"endpointUrl,omitempty" xml:"endpointUrl,omitempty"`
 	// The instance ID. This parameter is not required if instanceType is set to EXTERNAL_ROCKETMQ. This parameter is required if instanceType is set to ALIYUN_ROCKETMQ.
 	//
@@ -172,9 +174,9 @@ type CreateDisasterRecoveryPlanRequestInstances struct {
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
 	// The role of the instance. Valid values:
 	//
-	//   - ACTIVE: primary
+	//   - ACTIVE: Primary.
 	//
-	//   - PASSIVE: secondary
+	//   - PASSIVE: Secondary.
 	//
 	// example:
 	//
@@ -182,9 +184,9 @@ type CreateDisasterRecoveryPlanRequestInstances struct {
 	InstanceRole *string `json:"instanceRole,omitempty" xml:"instanceRole,omitempty"`
 	// The type of the instance. Valid values:
 	//
-	//   - ALIYUN_ROCKETMQ: Alibaba Cloud instance
+	//   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
 	//
-	//   - EXTERNAL_ROCKETMQ: external instance, open-source instance, or open-source cluster
+	//   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
 	//
 	// example:
 	//
@@ -194,9 +196,9 @@ type CreateDisasterRecoveryPlanRequestInstances struct {
 	MessageProperty *CreateDisasterRecoveryPlanRequestInstancesMessageProperty `json:"messageProperty,omitempty" xml:"messageProperty,omitempty" type:"Struct"`
 	// The network type. This parameter is not required if instanceType is set to ALIYUN_ROCKETMQ. This parameter is required if instanceType is set to EXTERNAL_ROCKETMQ. Valid values:
 	//
-	//   - TCP_INTERNET: TCP over the Internet
+	//   - TCP_INTERNET: TCP over the Internet.
 	//
-	//   - TCP_VPC: TCP over a VPC
+	//   - TCP_VPC: TCP over a VPC.
 	//
 	// example:
 	//
@@ -206,7 +208,7 @@ type CreateDisasterRecoveryPlanRequestInstances struct {
 	//
 	// example:
 	//
-	// xxx
+	// Demo@123456
 	Password *string `json:"password,omitempty" xml:"password,omitempty"`
 	// The region where the instance is deployed.
 	//
@@ -224,7 +226,7 @@ type CreateDisasterRecoveryPlanRequestInstances struct {
 	//
 	// example:
 	//
-	// xxx
+	// demouser
 	Username *string `json:"username,omitempty" xml:"username,omitempty"`
 	// The ID of the vSwitch with which the instance is associated. This parameter is required only if instanceType is set to EXTERNAL_ROCKETMQ and networkType is set to TCP_VPC.
 	//

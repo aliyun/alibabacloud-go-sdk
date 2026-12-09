@@ -30,11 +30,11 @@ type iDeleteConsumerGroupSubscriptionResponseBody interface {
 }
 
 type DeleteConsumerGroupSubscriptionResponseBody struct {
-	// The access denial details. This parameter is returned only when the request is denied because the RAM user does not have the required permissions.
+	// The access denial details. This parameter is returned only when access is denied due to insufficient RAM permissions.
 	//
 	// example:
 	//
-	// xxx
+	// {"AuthAction":"rocketmq:DeleteConsumerGroupSubscription","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
 	// The error code.
 	//
@@ -42,7 +42,7 @@ type DeleteConsumerGroupSubscriptionResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned result.
+	// The response data.
 	//
 	// example:
 	//

@@ -51,17 +51,17 @@ func (s *AddDisasterRecoveryItemRequest) Validate() error {
 type AddDisasterRecoveryItemRequestTopics struct {
 	// Deprecated
 	//
-	// The ID of the consumer group. Required for ACTIVE_ACTIVE bidirectional backup.
+	// The ID of the consumer group. Required for active-active bidirectional backup.
 	//
 	// example:
 	//
 	// GID_xxx
 	ConsumerGroupId *string `json:"consumerGroupId,omitempty" xml:"consumerGroupId,omitempty"`
-	// The delivery order of messages to the target instance. Valid values for the parameter:
+	// The order in which messages are delivered to the target instance. Valid values for the parameter:
 	//
-	// - Concurrently: concurrent delivery
+	// - Concurrently: Concurrent delivery.
 	//
-	// - Orderly: ordered delivery
+	// - Orderly: Ordered delivery.
 	//
 	// example:
 	//
@@ -75,9 +75,9 @@ type AddDisasterRecoveryItemRequestTopics struct {
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
 	// The instance type. Valid values:
 	//
-	//   - ALIYUN_ROCKETMQ: Alibaba Cloud instance
+	// - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
 	//
-	//   - EXTERNAL_ROCKETMQ: external instance, open-source instance, or open-source cluster
+	// - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
 	//
 	// example:
 	//

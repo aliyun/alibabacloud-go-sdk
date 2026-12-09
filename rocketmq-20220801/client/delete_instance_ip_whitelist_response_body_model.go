@@ -30,11 +30,11 @@ type iDeleteInstanceIpWhitelistResponseBody interface {
 }
 
 type DeleteInstanceIpWhitelistResponseBody struct {
-	// The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.
+	// The access denial details. This field is returned only when access is denied because the RAM user lacks permissions.
 	//
 	// example:
 	//
-	// xxx
+	// {"AuthAction":"rocketmq:DeleteInstanceIpWhitelist","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
 	// The error code.
 	//

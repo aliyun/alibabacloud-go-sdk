@@ -54,13 +54,13 @@ type VerifySendMessageRequest struct {
 	//
 	// example:
 	//
-	// xx
+	// demo-key
 	MessageKey *string `json:"messageKey,omitempty" xml:"messageKey,omitempty"`
 	// The message tag.
 	//
 	// example:
 	//
-	// xx
+	// demo-tag
 	MessageTag *string `json:"messageTag,omitempty" xml:"messageTag,omitempty"`
 	// The user-defined properties of the message.
 	//

@@ -30,11 +30,11 @@ type iGetDisasterRecoveryPlanResponseBody interface {
 }
 
 type GetDisasterRecoveryPlanResponseBody struct {
-	// The access denied details. This field is returned only when the request is denied because the RAM user does not have the required permissions.
+	// The details of the access denial. This parameter is returned only when user access is denied due to lack of RAM permissions.
 	//
 	// example:
 	//
-	// xxx
+	// {"AuthAction":"rocketmq:GetDisasterRecoveryPlan","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
 	// The error code.
 	//
@@ -66,7 +66,7 @@ type GetDisasterRecoveryPlanResponseBody struct {
 	//
 	// example:
 	//
-	// xxx
+	// Sample error: Access denied
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// The request ID.
 	//
@@ -74,7 +74,7 @@ type GetDisasterRecoveryPlanResponseBody struct {
 	//
 	// 7358418D-83BD-507A-8079-611C63E0xxx
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -181,15 +181,15 @@ func (s *GetDisasterRecoveryPlanResponseBody) Validate() error {
 }
 
 type GetDisasterRecoveryPlanResponseBodyData struct {
-	// Specifies whether automatic consumer automatic synchronization is enabled.
+	// Specifies whether automatic synchronization of consumer offsets is enabled.
 	//
-	// > This field is valid only when consumer automatic synchronization is enabled, that is, when the `syncCheckpointEnabled` field is set to true.
+	// > This parameter takes effect only when consumer offset synchronization is enabled. That is, the `syncCheckpointEnabled` field is set to true.
 	//
 	// example:
 	//
 	// true
 	AutoSyncCheckpoint *bool `json:"autoSyncCheckpoint,omitempty" xml:"autoSyncCheckpoint,omitempty"`
-	// The creation time, in YYYY-MM-DD HH:mm:ss format.
+	// The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -197,43 +197,43 @@ type GetDisasterRecoveryPlanResponseBodyData struct {
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
 	// The extended information.
 	ExtInfo map[string]*string `json:"extInfo,omitempty" xml:"extInfo,omitempty"`
-	// The instances participating in the backup plan.
+	// The instances that participate in the backup plan.
 	Instances []*GetDisasterRecoveryPlanResponseBodyDataInstances `json:"instances,omitempty" xml:"instances,omitempty" type:"Repeated"`
-	// The plan description.
+	// The description of the plan.
 	//
 	// example:
 	//
-	// xxxx
+	// This is a sample plan
 	PlanDesc *string `json:"planDesc,omitempty" xml:"planDesc,omitempty"`
-	// The plan ID.
+	// The ID of the plan.
 	//
 	// example:
 	//
 	// 1300000016
 	PlanId *int64 `json:"planId,omitempty" xml:"planId,omitempty"`
-	// The plan name.
+	// The name of the plan.
 	//
 	// example:
 	//
-	// xxx
+	// demo-plan
 	PlanName *string `json:"planName,omitempty" xml:"planName,omitempty"`
-	// The plan status. Valid values:
+	// The status of the plan. Valid values:
 	//
-	//   - CREATED: created.
+	// - CREATED: Created.
 	//
-	//   - RUNNING: running.
+	// - RUNNING: Running.
 	//
-	//   - DELETED: deleted.
+	// - DELETED: Deleted.
 	//
 	// example:
 	//
 	// RUNNING
 	PlanStatus *string `json:"planStatus,omitempty" xml:"planStatus,omitempty"`
-	// The plan type. Valid values:
+	// The type of the plan. Valid values:
 	//
-	//   - ACTIVE_PASSIVE: one-way backup.
+	// - ACTIVE_PASSIVE: One-way backup.
 	//
-	//   - ACTIVE_ACTIVE: two-way backup.
+	// - ACTIVE_ACTIVE: Two-way backup.
 	//
 	// example:
 	//
@@ -245,7 +245,7 @@ type GetDisasterRecoveryPlanResponseBodyData struct {
 	//
 	// true
 	SyncCheckpointEnabled *bool `json:"syncCheckpointEnabled,omitempty" xml:"syncCheckpointEnabled,omitempty"`
-	// The modification time, in YYYY-MM-DD HH:mm:ss format.
+	// The update time. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -380,17 +380,17 @@ type GetDisasterRecoveryPlanResponseBodyDataInstances struct {
 	//
 	// ACL_AUTH
 	AuthType *string `json:"authType,omitempty" xml:"authType,omitempty"`
-	// The consumer group ID used to pull messages from the source instance.
+	// The ID of the consumer group, which is used to pull messages from the source instance.
 	//
 	// example:
 	//
 	// GID_DS_XXX_YYY
 	ConsumerGroupId *string `json:"consumerGroupId,omitempty" xml:"consumerGroupId,omitempty"`
-	// The endpoint address.
+	// The endpoint.
 	//
 	// example:
 	//
-	// xxx
+	// rmq-cn-20p36ja4m0y-vpc.cn-hangzhou.rmq.aliyuncs.com:8080
 	EndpointUrl *string `json:"endpointUrl,omitempty" xml:"endpointUrl,omitempty"`
 	// The instance ID.
 	//
@@ -398,13 +398,13 @@ type GetDisasterRecoveryPlanResponseBodyDataInstances struct {
 	//
 	// rmq-cn-gpz3qtcdxxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The instance role.
+	// The role of the instance.
 	//
 	// example:
 	//
 	// ACTIVE
 	InstanceRole *string `json:"instanceRole,omitempty" xml:"instanceRole,omitempty"`
-	// The instance type.
+	// The type of the instance.
 	//
 	// example:
 	//
@@ -418,31 +418,31 @@ type GetDisasterRecoveryPlanResponseBodyDataInstances struct {
 	//
 	// TCP_INTERNET
 	NetworkType *string `json:"networkType,omitempty" xml:"networkType,omitempty"`
-	// The authentication password.
+	// The password for authentication.
 	//
 	// example:
 	//
-	// xxx
+	// Demo@123456
 	Password *string `json:"password,omitempty" xml:"password,omitempty"`
-	// The region where the instance resides.
+	// The region where the instance is deployed.
 	//
 	// example:
 	//
 	// cn-shanghai
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The security group ID.
+	// The ID of the security group.
 	//
 	// example:
 	//
 	// sg-bp17hpmgz9******
 	SecurityGroupId *string `json:"securityGroupId,omitempty" xml:"securityGroupId,omitempty"`
-	// The authentication username.
+	// The username for authentication.
 	//
 	// example:
 	//
-	// xxx
+	// demouser
 	Username *string `json:"username,omitempty" xml:"username,omitempty"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//
@@ -604,13 +604,13 @@ type GetDisasterRecoveryPlanResponseBodyDataInstancesMessageProperty struct {
 	//
 	// example:
 	//
-	// xxx
+	// aaa
 	PropertyKey *string `json:"propertyKey,omitempty" xml:"propertyKey,omitempty"`
 	// The property value.
 	//
 	// example:
 	//
-	// xxx
+	// bbb
 	PropertyValue *string `json:"propertyValue,omitempty" xml:"propertyValue,omitempty"`
 }
 

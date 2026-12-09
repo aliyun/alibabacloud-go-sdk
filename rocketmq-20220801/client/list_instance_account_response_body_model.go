@@ -34,7 +34,7 @@ type ListInstanceAccountResponseBody struct {
 	//
 	// example:
 	//
-	// xxx
+	// {"AuthAction":"rocketmq:ListInstanceAccount","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
 	// The error code.
 	//

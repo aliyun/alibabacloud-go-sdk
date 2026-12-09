@@ -188,7 +188,7 @@ type ListConsumerGroupSubscriptionsResponseBodyData struct {
 	//
 	// example:
 	//
-	// *
+	// a > 10 AND b = \"abc\"
 	FilterExpression *string `json:"filterExpression,omitempty" xml:"filterExpression,omitempty"`
 	// The type of the filter expression.
 	//

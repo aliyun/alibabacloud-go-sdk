@@ -30,11 +30,11 @@ type iGetDisasterRecoveryItemResponseBody interface {
 }
 
 type GetDisasterRecoveryItemResponseBody struct {
-	// The details of the access denial. This parameter is returned only when the request is denied because the RAM user does not have the required permissions.
+	// The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.
 	//
 	// example:
 	//
-	// xxx
+	// {"AuthAction":"rocketmq:GetDisasterRecoveryItem","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
 	// The error code.
 	//
@@ -66,7 +66,7 @@ type GetDisasterRecoveryItemResponseBody struct {
 	//
 	// example:
 	//
-	// xxx
+	// Sample error: Access denied
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// The request ID.
 	//
@@ -74,7 +74,7 @@ type GetDisasterRecoveryItemResponseBody struct {
 	//
 	// AF9A8B10-C426-530F-A0DD-96320B39****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -181,7 +181,7 @@ func (s *GetDisasterRecoveryItemResponseBody) Validate() error {
 }
 
 type GetDisasterRecoveryItemResponseBodyData struct {
-	// The creation time, in the format of YYYY-MM-DD HH:mm:ss.
+	// The creation time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -195,17 +195,17 @@ type GetDisasterRecoveryItemResponseBodyData struct {
 	//
 	// 100070284
 	ItemId *int64 `json:"itemId,omitempty" xml:"itemId,omitempty"`
-	// The status of the backup mapping. Valid values:
+	// The backup mapping status. Valid values:
 	//
-	// - CREATING: Being created.
+	// - CREATING: The mapping is being created.
 	//
-	// - CHANGING: Being modified.
+	// - CHANGING: The mapping is being changed.
 	//
-	// - RUNNING: Running.
+	// - RUNNING: The mapping is running.
 	//
-	// - MANUAL_STOPPED: Manually stopped.
+	// - MANUAL_STOPPED: The mapping is manually stopped.
 	//
-	// - OVERDUE_STOPPED: Stopped due to overdue payment.
+	// - OVERDUE_STOPPED: The mapping is stopped due to an overdue payment.
 	//
 	// example:
 	//
@@ -219,7 +219,7 @@ type GetDisasterRecoveryItemResponseBodyData struct {
 	PlanId *int64 `json:"planId,omitempty" xml:"planId,omitempty"`
 	// The topics included in the backup mapping.
 	Topics []*GetDisasterRecoveryItemResponseBodyDataTopics `json:"topics,omitempty" xml:"topics,omitempty" type:"Repeated"`
-	// The update time, in the format of YYYY-MM-DD HH:mm:ss.
+	// The update time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -320,9 +320,7 @@ type GetDisasterRecoveryItemResponseBodyDataTopics struct {
 	//
 	// xxx_reserve_group
 	ConsumerGroupId *string `json:"consumerGroupId,omitempty" xml:"consumerGroupId,omitempty"`
-	// The ordering of message delivery to the target instance.
-	//
-	// The parameter has the following valid values:
+	// The order in which messages are delivered to the target instance. Valid values for this parameter:
 	//
 	// - Concurrently: Concurrent delivery.
 	//

@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("RocketMQ")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	client.EndpointMap = map[string]*string{
 		"cn-guangzhou": dara.String("rocketmq.cn-guangzhou.aliyuncs.com\t"),
@@ -205,80 +213,6 @@ func (client *Client) ChangeResourceGroup(request *ChangeResourceGroupRequest) (
 
 // Summary:
 //
-// 创建 Agent 诊断会话
-//
-// @param request - CreateAgentConversationRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return CreateAgentConversationResponse
-func (client *Client) CreateAgentConversationWithOptions(request *CreateAgentConversationRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateAgentConversationResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.ClientToken) {
-		body["clientToken"] = request.ClientToken
-	}
-
-	if !dara.IsNil(request.InitialMessage) {
-		body["initialMessage"] = request.InitialMessage
-	}
-
-	if !dara.IsNil(request.Title) {
-		body["title"] = request.Title
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Body:    openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("CreateAgentConversation"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/conversations"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &CreateAgentConversationResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 创建 Agent 诊断会话
-//
-// @param request - CreateAgentConversationRequest
-//
-// @return CreateAgentConversationResponse
-func (client *Client) CreateAgentConversation(request *CreateAgentConversationRequest) (_result *CreateAgentConversationResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &CreateAgentConversationResponse{}
-	_body, _err := client.CreateAgentConversationWithOptions(request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
 // Creates a consumer group (ConsumerGroup) for ApsaraMQ for RocketMQ. A consumer group is a load balancing group in ApsaraMQ for RocketMQ that contains multiple consumers with consistent consumption behavior. Consumers must subscribe to related topics by specifying a consumer group to implement message subscription.
 //
 // Description:
@@ -379,6 +313,20 @@ func (client *Client) CreateConsumerGroup(instanceId *string, consumerGroupId *s
 //
 // Creates a backup plan.
 //
+// Description:
+//
+// Creates a Global Replicator backup plan to synchronize data between RocketMQ instances involved in the backup.
+//
+// ## Preparations before invoking
+//
+// - Activate the EventBridge event bus: Global Replicator relies on EventBridge for data synchronization. Before invoking this operation, you must activate EventBridge for the current account. You can activate it in the EventBridge console. For more information, see https://www.aliyun.com/product/eventbridge. If EventBridge is not activated, the operation returns the EventBridge.NotOpen error.
+//
+// - Service-linked role: When you create a backup plan for the first time, the system automatically creates the service-linked role AliyunServiceRoleForRMQDisasterRecovery for ApsaraMQ for RocketMQ to associate with and access cloud resources such as EventBridge. Make sure that the current account has the permissions to create service-linked roles.
+//
+// - Request parameters: planName, planType, and instances are required. For instances, you must specify the instance IDs and roles of the source instance and target instance involved in the backup. A backup plan must contain exactly two instances, and you cannot add the same instance more than once.
+//
+// After the backup plan is created, the planId is returned. You must use this planId when you invoke operations such as AddDisasterRecoveryItem and ListDisasterRecoveryCheckpoints.
+//
 // @param request - CreateDisasterRecoveryPlanRequest
 //
 // @param headers - map
@@ -446,6 +394,20 @@ func (client *Client) CreateDisasterRecoveryPlanWithOptions(request *CreateDisas
 //
 // Creates a backup plan.
 //
+// Description:
+//
+// Creates a Global Replicator backup plan to synchronize data between RocketMQ instances involved in the backup.
+//
+// ## Preparations before invoking
+//
+// - Activate the EventBridge event bus: Global Replicator relies on EventBridge for data synchronization. Before invoking this operation, you must activate EventBridge for the current account. You can activate it in the EventBridge console. For more information, see https://www.aliyun.com/product/eventbridge. If EventBridge is not activated, the operation returns the EventBridge.NotOpen error.
+//
+// - Service-linked role: When you create a backup plan for the first time, the system automatically creates the service-linked role AliyunServiceRoleForRMQDisasterRecovery for ApsaraMQ for RocketMQ to associate with and access cloud resources such as EventBridge. Make sure that the current account has the permissions to create service-linked roles.
+//
+// - Request parameters: planName, planType, and instances are required. For instances, you must specify the instance IDs and roles of the source instance and target instance involved in the backup. A backup plan must contain exactly two instances, and you cannot add the same instance more than once.
+//
+// After the backup plan is created, the planId is returned. You must use this planId when you invoke operations such as AddDisasterRecoveryItem and ListDisasterRecoveryCheckpoints.
+//
 // @param request - CreateDisasterRecoveryPlanRequest
 //
 // @return CreateDisasterRecoveryPlanResponse
@@ -467,7 +429,7 @@ func (client *Client) CreateDisasterRecoveryPlan(request *CreateDisasterRecovery
 //
 // Description:
 //
-//	Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query resources of Alibaba Cloud services. Integrate it only into the management and control link. Do not rely on OpenAPI in the core data link for message sending and receiving. Otherwise, risks may occur on the link.
+//	Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Use them only for management workflow integration. Do not rely on OpenAPIs in the core data link for sending and receiving messages. Otherwise, the workflow may be exposed to risks.
 //
 // @param request - CreateInstanceRequest
 //
@@ -584,7 +546,7 @@ func (client *Client) CreateInstanceWithOptions(request *CreateInstanceRequest, 
 //
 // Description:
 //
-//	Notice: The OpenAPI provided by Alibaba Cloud is a management and control API used to manage and query resources of Alibaba Cloud services. Integrate it only into the management and control link. Do not rely on OpenAPI in the core data link for message sending and receiving. Otherwise, risks may occur on the link.
+//	Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Use them only for management workflow integration. Do not rely on OpenAPIs in the core data link for sending and receiving messages. Otherwise, the workflow may be exposed to risks.
 //
 // @param request - CreateInstanceRequest
 //
@@ -759,90 +721,6 @@ func (client *Client) CreateInstanceAcl(instanceId *string, username *string, re
 
 // Summary:
 //
-// 创建实例巡检配置
-//
-// @param request - CreateInstanceInspectionRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return CreateInstanceInspectionResponse
-func (client *Client) CreateInstanceInspectionWithOptions(instanceId *string, request *CreateInstanceInspectionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateInstanceInspectionResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.RegionId) {
-		query["regionId"] = request.RegionId
-	}
-
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.ClientToken) {
-		body["clientToken"] = request.ClientToken
-	}
-
-	if !dara.IsNil(request.Items) {
-		body["items"] = request.Items
-	}
-
-	if !dara.IsNil(request.ResourceScope) {
-		body["resourceScope"] = request.ResourceScope
-	}
-
-	if !dara.IsNil(request.Schedule) {
-		body["schedule"] = request.Schedule
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Query:   openapiutil.Query(query),
-		Body:    openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("CreateInstanceInspection"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/monitoring/instance-inspections/" + dara.PercentEncode(dara.StringValue(instanceId))),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &CreateInstanceInspectionResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 创建实例巡检配置
-//
-// @param request - CreateInstanceInspectionRequest
-//
-// @return CreateInstanceInspectionResponse
-func (client *Client) CreateInstanceInspection(instanceId *string, request *CreateInstanceInspectionRequest) (_result *CreateInstanceInspectionResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &CreateInstanceInspectionResponse{}
-	_body, _err := client.CreateInstanceInspectionWithOptions(instanceId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
 // Creates an IP address whitelist for access control.
 //
 // @param request - CreateInstanceIpWhitelistRequest
@@ -987,66 +865,6 @@ func (client *Client) CreateTopic(instanceId *string, topicName *string, request
 
 // Summary:
 //
-// 删除 Agent 诊断会话
-//
-// @param request - DeleteAgentConversationRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return DeleteAgentConversationResponse
-func (client *Client) DeleteAgentConversationWithOptions(conversationId *string, request *DeleteAgentConversationRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteAgentConversationResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("DeleteAgentConversation"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/conversations/" + dara.PercentEncode(dara.StringValue(conversationId))),
-		Method:      dara.String("DELETE"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &DeleteAgentConversationResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 删除 Agent 诊断会话
-//
-// @param request - DeleteAgentConversationRequest
-//
-// @return DeleteAgentConversationResponse
-func (client *Client) DeleteAgentConversation(conversationId *string, request *DeleteAgentConversationRequest) (_result *DeleteAgentConversationResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &DeleteAgentConversationResponse{}
-	_body, _err := client.DeleteAgentConversationWithOptions(conversationId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
 // Deletes a specified consumer group.
 //
 // Description:
@@ -1109,7 +927,7 @@ func (client *Client) DeleteConsumerGroup(instanceId *string, consumerGroupId *s
 
 // Summary:
 //
-// Deletes the subscription of a consumer group.
+// Deletes a consumer group subscription.
 //
 // @param request - DeleteConsumerGroupSubscriptionRequest
 //
@@ -1164,7 +982,7 @@ func (client *Client) DeleteConsumerGroupSubscriptionWithOptions(instanceId *str
 
 // Summary:
 //
-// Deletes the subscription of a consumer group.
+// Deletes a consumer group subscription.
 //
 // @param request - DeleteConsumerGroupSubscriptionRequest
 //
@@ -1287,11 +1105,11 @@ func (client *Client) DeleteDisasterRecoveryPlan(planId *string) (_result *Delet
 //
 // Description:
 //
-// > API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
+//	Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.
 //
-//   - After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.
+// - An instance cannot be recovered after it is deleted. Proceed with caution.
 //
-//   - This operation is used to delete a pay-as-you-go instance. A subscription instance is automatically released after it expires. You do not need to manually delete a subscription instance.
+// - This operation deletes pay-as-you-go instances. For subscription instances, automatic release occurs after the instance expires, and manual deletion is not required.
 //
 // @param headers - map
 //
@@ -1328,11 +1146,11 @@ func (client *Client) DeleteInstanceWithOptions(instanceId *string, headers map[
 //
 // Description:
 //
-// > API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
+//	Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.
 //
-//   - After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.
+// - An instance cannot be recovered after it is deleted. Proceed with caution.
 //
-//   - This operation is used to delete a pay-as-you-go instance. A subscription instance is automatically released after it expires. You do not need to manually delete a subscription instance.
+// - This operation deletes pay-as-you-go instances. For subscription instances, automatic release occurs after the instance expires, and manual deletion is not required.
 //
 // @return DeleteInstanceResponse
 func (client *Client) DeleteInstance(instanceId *string) (_result *DeleteInstanceResponse, _err error) {
@@ -1399,7 +1217,7 @@ func (client *Client) DeleteInstanceAccount(instanceId *string, username *string
 
 // Summary:
 //
-// Deletes the permissions of a specified account for a specified resource in a specified instance.
+// Revokes the permissions of a specified account for specified resources under a specified instance.
 //
 // @param request - DeleteInstanceAclRequest
 //
@@ -1450,7 +1268,7 @@ func (client *Client) DeleteInstanceAclWithOptions(instanceId *string, username 
 
 // Summary:
 //
-// Deletes the permissions of a specified account for a specified resource in a specified instance.
+// Revokes the permissions of a specified account for specified resources under a specified instance.
 //
 // @param request - DeleteInstanceAclRequest
 //
@@ -1469,73 +1287,7 @@ func (client *Client) DeleteInstanceAcl(instanceId *string, username *string, re
 
 // Summary:
 //
-// 关闭实例巡检配置
-//
-// @param request - DeleteInstanceInspectionRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return DeleteInstanceInspectionResponse
-func (client *Client) DeleteInstanceInspectionWithOptions(instanceId *string, request *DeleteInstanceInspectionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteInstanceInspectionResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.RegionId) {
-		query["regionId"] = request.RegionId
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Query:   openapiutil.Query(query),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("DeleteInstanceInspection"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/monitoring/instance-inspections/" + dara.PercentEncode(dara.StringValue(instanceId))),
-		Method:      dara.String("DELETE"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &DeleteInstanceInspectionResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 关闭实例巡检配置
-//
-// @param request - DeleteInstanceInspectionRequest
-//
-// @return DeleteInstanceInspectionResponse
-func (client *Client) DeleteInstanceInspection(instanceId *string, request *DeleteInstanceInspectionRequest) (_result *DeleteInstanceInspectionResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &DeleteInstanceInspectionResponse{}
-	_body, _err := client.DeleteInstanceInspectionWithOptions(instanceId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// Deletes a specified global IP whitelist under a specified instance.
+// Deletes a specified global IP whitelist for a specified instance.
 //
 // @param tmpReq - DeleteInstanceIpWhitelistRequest
 //
@@ -1592,7 +1344,7 @@ func (client *Client) DeleteInstanceIpWhitelistWithOptions(instanceId *string, t
 
 // Summary:
 //
-// Deletes a specified global IP whitelist under a specified instance.
+// Deletes a specified global IP whitelist for a specified instance.
 //
 // @param request - DeleteInstanceIpWhitelistRequest
 //
@@ -1669,7 +1421,25 @@ func (client *Client) DeleteTopic(instanceId *string, topicName *string) (_resul
 
 // Summary:
 //
-// Performs a specified operation on a specified migration task.
+// Executes a specified operation on a specified migration task.
+//
+// Description:
+//
+// Executes a specified migration operation on a specified migration task.
+//
+// ## Preparations
+//
+// - The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.
+//
+// - The current migration stage must not be completed (currentStage.stageStatus cannot be DONE). Otherwise, MigrationStage.Completed is returned.
+//
+// - stageType must match the migration stage to which operationId belongs. Otherwise, MigrationStageType.Error is returned. You can call ListMigrations to view currentStage.stageType.
+//
+// - operationId must be a migration operation ID generated based on the migrationId and stageType. You can call ListMigrationOperations to query it. If the operation does not exist, MigrationOperation.NotFound is returned.
+//
+// - Operations such as message migration must be executed in the corresponding stage. You cannot obtain operations for subsequent stages if preceding stages (such as network connection and metadata migration) are not completed.
+//
+// - instanceId is a required query parameter. You must specify a valid instance ID that exists in your account and matches the migration task. If the parameter does not match the actual migration task or the instance does not exist, Instance.NotFound may be returned.
 //
 // @param request - ExecuteMigrationOperationRequest
 //
@@ -1722,7 +1492,25 @@ func (client *Client) ExecuteMigrationOperationWithOptions(migrationId *string, 
 
 // Summary:
 //
-// Performs a specified operation on a specified migration task.
+// Executes a specified operation on a specified migration task.
+//
+// Description:
+//
+// Executes a specified migration operation on a specified migration task.
+//
+// ## Preparations
+//
+// - The migration task corresponding to migrationId must exist, and its migrationStatus must be MIGRATING. If the task is completed, canceled, or in an invalid state, MigrationStatus.Error is returned.
+//
+// - The current migration stage must not be completed (currentStage.stageStatus cannot be DONE). Otherwise, MigrationStage.Completed is returned.
+//
+// - stageType must match the migration stage to which operationId belongs. Otherwise, MigrationStageType.Error is returned. You can call ListMigrations to view currentStage.stageType.
+//
+// - operationId must be a migration operation ID generated based on the migrationId and stageType. You can call ListMigrationOperations to query it. If the operation does not exist, MigrationOperation.NotFound is returned.
+//
+// - Operations such as message migration must be executed in the corresponding stage. You cannot obtain operations for subsequent stages if preceding stages (such as network connection and metadata migration) are not completed.
+//
+// - instanceId is a required query parameter. You must specify a valid instance ID that exists in your account and matches the migration task. If the parameter does not match the actual migration task or the instance does not exist, Instance.NotFound may be returned.
 //
 // @param request - ExecuteMigrationOperationRequest
 //
@@ -1807,220 +1595,7 @@ func (client *Client) FinishMigrationStage(migrationId *string, stageType *strin
 
 // Summary:
 //
-// 查询 Agent 诊断会话详情
-//
-// @param request - GetAgentConversationRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return GetAgentConversationResponse
-func (client *Client) GetAgentConversationWithOptions(conversationId *string, request *GetAgentConversationRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAgentConversationResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("GetAgentConversation"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/conversations/" + dara.PercentEncode(dara.StringValue(conversationId))),
-		Method:      dara.String("GET"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &GetAgentConversationResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 查询 Agent 诊断会话详情
-//
-// @param request - GetAgentConversationRequest
-//
-// @return GetAgentConversationResponse
-func (client *Client) GetAgentConversation(conversationId *string, request *GetAgentConversationRequest) (_result *GetAgentConversationResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &GetAgentConversationResponse{}
-	_body, _err := client.GetAgentConversationWithOptions(conversationId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// 订阅 Agent 诊断会话事件
-//
-// @param request - GetAgentConversationEventsRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return GetAgentConversationEventsResponse
-func (client *Client) GetAgentConversationEventsWithSSE(conversationId *string, request *GetAgentConversationEventsRequest, headers map[string]*string, runtime *dara.RuntimeOptions, _yield chan *GetAgentConversationEventsResponse, _yieldErr chan error) {
-	defer close(_yield)
-	client.getAgentConversationEventsWithSSE_opYieldFunc(_yield, _yieldErr, conversationId, request, headers, runtime)
-	return
-}
-
-// Summary:
-//
-// 订阅 Agent 诊断会话事件
-//
-// @param request - GetAgentConversationEventsRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return GetAgentConversationEventsResponse
-func (client *Client) GetAgentConversationEventsWithOptions(conversationId *string, request *GetAgentConversationEventsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAgentConversationEventsResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.After) {
-		query["after"] = request.After
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Query:   openapiutil.Query(query),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("GetAgentConversationEvents"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/conversations/" + dara.PercentEncode(dara.StringValue(conversationId)) + "/events"),
-		Method:      dara.String("GET"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("string"),
-	}
-	_result = &GetAgentConversationEventsResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 订阅 Agent 诊断会话事件
-//
-// @param request - GetAgentConversationEventsRequest
-//
-// @return GetAgentConversationEventsResponse
-func (client *Client) GetAgentConversationEvents(conversationId *string, request *GetAgentConversationEventsRequest) (_result *GetAgentConversationEventsResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &GetAgentConversationEventsResponse{}
-	_body, _err := client.GetAgentConversationEventsWithOptions(conversationId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// 查询 Agent 诊断会话时间线
-//
-// @param request - GetAgentConversationTimelineRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return GetAgentConversationTimelineResponse
-func (client *Client) GetAgentConversationTimelineWithOptions(conversationId *string, request *GetAgentConversationTimelineRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAgentConversationTimelineResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.After) {
-		query["after"] = request.After
-	}
-
-	if !dara.IsNil(request.IncludeImageData) {
-		query["includeImageData"] = request.IncludeImageData
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Query:   openapiutil.Query(query),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("GetAgentConversationTimeline"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/conversations/" + dara.PercentEncode(dara.StringValue(conversationId)) + "/timeline"),
-		Method:      dara.String("GET"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &GetAgentConversationTimelineResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 查询 Agent 诊断会话时间线
-//
-// @param request - GetAgentConversationTimelineRequest
-//
-// @return GetAgentConversationTimelineResponse
-func (client *Client) GetAgentConversationTimeline(conversationId *string, request *GetAgentConversationTimelineRequest) (_result *GetAgentConversationTimelineResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &GetAgentConversationTimelineResponse{}
-	_body, _err := client.GetAgentConversationTimelineWithOptions(conversationId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// Queries the time range in which a consumer offset can be reset for a topic.
+// Queries the resettable time range for a topic.
 //
 // @param headers - map
 //
@@ -2053,7 +1628,7 @@ func (client *Client) GetConsumeTimespanWithOptions(instanceId *string, consumer
 
 // Summary:
 //
-// Queries the time range in which a consumer offset can be reset for a topic.
+// Queries the resettable time range for a topic.
 //
 // @return GetConsumeTimespanResponse
 func (client *Client) GetConsumeTimespan(instanceId *string, consumerGroupId *string, topicName *string) (_result *GetConsumeTimespanResponse, _err error) {
@@ -2198,7 +1773,7 @@ func (client *Client) GetConsumerGroupLag(instanceId *string, consumerGroupId *s
 
 // Summary:
 //
-// Queries the subscriptions of a consumer group.
+// Queries the details of the subscription relationship for a consumer group, including information such as client distribution.
 //
 // @param headers - map
 //
@@ -2231,7 +1806,7 @@ func (client *Client) GetConsumerGroupSubscriptionWithOptions(instanceId *string
 
 // Summary:
 //
-// Queries the subscriptions of a consumer group.
+// Queries the details of the subscription relationship for a consumer group, including information such as client distribution.
 //
 // @return GetConsumerGroupSubscriptionResponse
 func (client *Client) GetConsumerGroupSubscription(instanceId *string, consumerGroupId *string, topicName *string) (_result *GetConsumerGroupSubscriptionResponse, _err error) {
@@ -2368,7 +1943,7 @@ func (client *Client) GetDisasterRecoveryItem(planId *string, itemId *string) (_
 //
 // Description:
 //
-// Before querying, make sure you have created a Global Replicator backup plan. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to grant authorization for ApsaraMQ for RocketMQ to access the EventBridge event bus. The system typically creates this role automatically the first time you use the associated feature. If automatic creation failed, create the role manually.
+// Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.
 //
 // @param headers - map
 //
@@ -2405,7 +1980,7 @@ func (client *Client) GetDisasterRecoveryPlanWithOptions(planId *string, headers
 //
 // Description:
 //
-// Before querying, make sure you have created a Global Replicator backup plan. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to grant authorization for ApsaraMQ for RocketMQ to access the EventBridge event bus. The system typically creates this role automatically the first time you use the associated feature. If automatic creation failed, create the role manually.
+// Before querying, ensure that a Global Replicator backup plan is created. Before using Global Replicator, your account must have the AliyunServiceRoleForRMQDisasterRecovery service-linked role. This role is used to authorize ApsaraMQ for RocketMQ to access EventBridge. The system typically creates this role automatically when you use the related feature for the first time. If automatic creation fails, create the role manually.
 //
 // @return GetDisasterRecoveryPlanResponse
 func (client *Client) GetDisasterRecoveryPlan(planId *string) (_result *GetDisasterRecoveryPlanResponse, _err error) {
@@ -2426,7 +2001,7 @@ func (client *Client) GetDisasterRecoveryPlan(planId *string) (_result *GetDisas
 //
 // Description:
 //
-//	Notice: The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Use them only in management and control workflows. Do not rely on OpenAPI in core data link workflows for message sending and receiving, as this may introduce risks to the data link.</notice>
+//	Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.
 //
 // @param headers - map
 //
@@ -2463,7 +2038,7 @@ func (client *Client) GetInstanceWithOptions(instanceId *string, headers map[str
 //
 // Description:
 //
-//	Notice: The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Use them only in management and control workflows. Do not rely on OpenAPI in core data link workflows for message sending and receiving, as this may introduce risks to the data link.</notice>
+//	Notice: OpenAPIs provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management workflows. Do not rely on OpenAPIs in the core data link for message sending and receiving, because this may introduce risks to the link.
 //
 // @return GetInstanceResponse
 func (client *Client) GetInstance(instanceId *string) (_result *GetInstanceResponse, _err error) {
@@ -2607,198 +2182,6 @@ func (client *Client) GetInstanceAcl(instanceId *string, username *string, reque
 	headers := make(map[string]*string)
 	_result = &GetInstanceAclResponse{}
 	_body, _err := client.GetInstanceAclWithOptions(instanceId, username, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// 查询实例巡检配置
-//
-// @param request - GetInstanceInspectionRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return GetInstanceInspectionResponse
-func (client *Client) GetInstanceInspectionWithOptions(instanceId *string, request *GetInstanceInspectionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetInstanceInspectionResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.RegionId) {
-		query["regionId"] = request.RegionId
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Query:   openapiutil.Query(query),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("GetInstanceInspection"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/monitoring/instance-inspections/" + dara.PercentEncode(dara.StringValue(instanceId))),
-		Method:      dara.String("GET"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &GetInstanceInspectionResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 查询实例巡检配置
-//
-// @param request - GetInstanceInspectionRequest
-//
-// @return GetInstanceInspectionResponse
-func (client *Client) GetInstanceInspection(instanceId *string, request *GetInstanceInspectionRequest) (_result *GetInstanceInspectionResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &GetInstanceInspectionResponse{}
-	_body, _err := client.GetInstanceInspectionWithOptions(instanceId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// 查询实例风险诊断报告
-//
-// @param request - GetInstanceInspectionReportRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return GetInstanceInspectionReportResponse
-func (client *Client) GetInstanceInspectionReportWithOptions(reportId *string, request *GetInstanceInspectionReportRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetInstanceInspectionReportResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("GetInstanceInspectionReport"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/monitoring/instance-inspections/reports/" + dara.PercentEncode(dara.StringValue(reportId))),
-		Method:      dara.String("GET"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &GetInstanceInspectionReportResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 查询实例风险诊断报告
-//
-// @param request - GetInstanceInspectionReportRequest
-//
-// @return GetInstanceInspectionReportResponse
-func (client *Client) GetInstanceInspectionReport(reportId *string, request *GetInstanceInspectionReportRequest) (_result *GetInstanceInspectionReportResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &GetInstanceInspectionReportResponse{}
-	_body, _err := client.GetInstanceInspectionReportWithOptions(reportId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// 查询实例巡检结果
-//
-// @param request - GetInstanceInspectionRunRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return GetInstanceInspectionRunResponse
-func (client *Client) GetInstanceInspectionRunWithOptions(instanceId *string, runId *string, request *GetInstanceInspectionRunRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetInstanceInspectionRunResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.RegionId) {
-		query["regionId"] = request.RegionId
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Query:   openapiutil.Query(query),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("GetInstanceInspectionRun"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/monitoring/instance-inspections/" + dara.PercentEncode(dara.StringValue(instanceId)) + "/runs/" + dara.PercentEncode(dara.StringValue(runId))),
-		Method:      dara.String("GET"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &GetInstanceInspectionRunResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 查询实例巡检结果
-//
-// @param request - GetInstanceInspectionRunRequest
-//
-// @return GetInstanceInspectionRunResponse
-func (client *Client) GetInstanceInspectionRun(instanceId *string, runId *string, request *GetInstanceInspectionRunRequest) (_result *GetInstanceInspectionRunResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &GetInstanceInspectionRunResponse{}
-	_body, _err := client.GetInstanceInspectionRunWithOptions(instanceId, runId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2980,7 +2363,7 @@ func (client *Client) GetTopic(instanceId *string, topicName *string) (_result *
 
 // Summary:
 //
-// Retrieves the message trace for a specified message in a specified topic.
+// Retrieves the message trace of a specified message in a specified topic.
 //
 // @param request - GetTraceRequest
 //
@@ -3031,7 +2414,7 @@ func (client *Client) GetTraceWithOptions(instanceId *string, topicName *string,
 
 // Summary:
 //
-// Retrieves the message trace for a specified message in a specified topic.
+// Retrieves the message trace of a specified message in a specified topic.
 //
 // @param request - GetTraceRequest
 //
@@ -3041,84 +2424,6 @@ func (client *Client) GetTrace(instanceId *string, topicName *string, messageId 
 	headers := make(map[string]*string)
 	_result = &GetTraceResponse{}
 	_body, _err := client.GetTraceWithOptions(instanceId, topicName, messageId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// 查询 Agent 诊断会话列表
-//
-// @param request - ListAgentConversationsRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return ListAgentConversationsResponse
-func (client *Client) ListAgentConversationsWithOptions(request *ListAgentConversationsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAgentConversationsResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.MaxResults) {
-		query["maxResults"] = request.MaxResults
-	}
-
-	if !dara.IsNil(request.NextToken) {
-		query["nextToken"] = request.NextToken
-	}
-
-	if !dara.IsNil(request.Purpose) {
-		query["purpose"] = request.Purpose
-	}
-
-	if !dara.IsNil(request.Q) {
-		query["q"] = request.Q
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Query:   openapiutil.Query(query),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("ListAgentConversations"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/conversations"),
-		Method:      dara.String("GET"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &ListAgentConversationsResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 查询 Agent 诊断会话列表
-//
-// @param request - ListAgentConversationsRequest
-//
-// @return ListAgentConversationsResponse
-func (client *Client) ListAgentConversations(request *ListAgentConversationsRequest) (_result *ListAgentConversationsResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &ListAgentConversationsResponse{}
-	_body, _err := client.ListAgentConversationsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3396,11 +2701,13 @@ func (client *Client) ListConsumerGroups(instanceId *string, request *ListConsum
 
 // Summary:
 //
-// Queries the list of consumer offset synchronization checkpoints.
+// Queries the consumer offset synchronization list.
 //
 // Description:
 //
-// Before you call this operation, create a Global Replicator backup plan and add topic mapping items to the plan. Then use the corresponding planId, itemId, and source instance ID to query consumer offset synchronization checkpoints. To use Global Replicator, make sure that your account has the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system typically performs automatic creation of this role when you first use the associated feature.
+// Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+//
+// The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.
 //
 // @param request - ListDisasterRecoveryCheckpointsRequest
 //
@@ -3459,11 +2766,13 @@ func (client *Client) ListDisasterRecoveryCheckpointsWithOptions(planId *string,
 
 // Summary:
 //
-// Queries the list of consumer offset synchronization checkpoints.
+// Queries the consumer offset synchronization list.
 //
 // Description:
 //
-// Before you call this operation, create a Global Replicator backup plan and add topic mapping items to the plan. Then use the corresponding planId, itemId, and source instance ID to query consumer offset synchronization checkpoints. To use Global Replicator, make sure that your account has the AliyunServiceRoleForRMQDisasterRecovery service-linked role. The system typically performs automatic creation of this role when you first use the associated feature.
+// Before querying, create a global message backup plan and add a topic mapping item to the plan. Then, use the corresponding planId, itemId, and source instance ID to query the consumer offset synchronization checkpoints. To use Global Replicator, ensure that you associate the AliyunServiceRoleForRMQDisasterRecovery service-linked role with your account. The system usually performs automatic creation of this role when you use the related feature for the first time.
+//
+// The complete invoke chain is: Activate EventBridge → CreateDisasterRecoveryPlan (create a backup plan) → AddDisasterRecoveryItem (add a topic mapping item) → ListDisasterRecoveryCheckpoints (query consumer offset synchronization checkpoints). The planId and itemId are obtained from the responses of the first two steps.
 //
 // @param request - ListDisasterRecoveryCheckpointsRequest
 //
@@ -3638,80 +2947,6 @@ func (client *Client) ListDisasterRecoveryPlans(request *ListDisasterRecoveryPla
 
 // Summary:
 //
-// 查询巡检模板列表
-//
-// @param request - ListInspectionTemplatesRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return ListInspectionTemplatesResponse
-func (client *Client) ListInspectionTemplatesWithOptions(request *ListInspectionTemplatesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListInspectionTemplatesResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.MaxResults) {
-		query["maxResults"] = request.MaxResults
-	}
-
-	if !dara.IsNil(request.NextToken) {
-		query["nextToken"] = request.NextToken
-	}
-
-	if !dara.IsNil(request.RegionId) {
-		query["regionId"] = request.RegionId
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Query:   openapiutil.Query(query),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("ListInspectionTemplates"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/monitoring/templates"),
-		Method:      dara.String("GET"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &ListInspectionTemplatesResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 查询巡检模板列表
-//
-// @param request - ListInspectionTemplatesRequest
-//
-// @return ListInspectionTemplatesResponse
-func (client *Client) ListInspectionTemplates(request *ListInspectionTemplatesRequest) (_result *ListInspectionTemplatesResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &ListInspectionTemplatesResponse{}
-	_body, _err := client.ListInspectionTemplatesWithOptions(request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
 // Retrieves the access accounts for a specified instance.
 //
 // @param request - ListInstanceAccountRequest
@@ -3859,264 +3094,6 @@ func (client *Client) ListInstanceAcl(instanceId *string, request *ListInstanceA
 	headers := make(map[string]*string)
 	_result = &ListInstanceAclResponse{}
 	_body, _err := client.ListInstanceAclWithOptions(instanceId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// 查询巡检项关联资源
-//
-// @param request - ListInstanceInspectionResourcesRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return ListInstanceInspectionResourcesResponse
-func (client *Client) ListInstanceInspectionResourcesWithOptions(instanceId *string, request *ListInstanceInspectionResourcesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListInstanceInspectionResourcesResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.MaxResults) {
-		query["maxResults"] = request.MaxResults
-	}
-
-	if !dara.IsNil(request.NextToken) {
-		query["nextToken"] = request.NextToken
-	}
-
-	if !dara.IsNil(request.RegionId) {
-		query["regionId"] = request.RegionId
-	}
-
-	if !dara.IsNil(request.RunId) {
-		query["runId"] = request.RunId
-	}
-
-	if !dara.IsNil(request.TemplateCode) {
-		query["templateCode"] = request.TemplateCode
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Query:   openapiutil.Query(query),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("ListInstanceInspectionResources"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/monitoring/instance-inspections/" + dara.PercentEncode(dara.StringValue(instanceId)) + "/resources"),
-		Method:      dara.String("GET"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &ListInstanceInspectionResourcesResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 查询巡检项关联资源
-//
-// @param request - ListInstanceInspectionResourcesRequest
-//
-// @return ListInstanceInspectionResourcesResponse
-func (client *Client) ListInstanceInspectionResources(instanceId *string, request *ListInstanceInspectionResourcesRequest) (_result *ListInstanceInspectionResourcesResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &ListInstanceInspectionResourcesResponse{}
-	_body, _err := client.ListInstanceInspectionResourcesWithOptions(instanceId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// 查询实例巡检历史
-//
-// @param request - ListInstanceInspectionRunsRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return ListInstanceInspectionRunsResponse
-func (client *Client) ListInstanceInspectionRunsWithOptions(instanceId *string, request *ListInstanceInspectionRunsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListInstanceInspectionRunsResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.EndTime) {
-		query["endTime"] = request.EndTime
-	}
-
-	if !dara.IsNil(request.MaxResults) {
-		query["maxResults"] = request.MaxResults
-	}
-
-	if !dara.IsNil(request.NextToken) {
-		query["nextToken"] = request.NextToken
-	}
-
-	if !dara.IsNil(request.RegionId) {
-		query["regionId"] = request.RegionId
-	}
-
-	if !dara.IsNil(request.ReportStatus) {
-		query["reportStatus"] = request.ReportStatus
-	}
-
-	if !dara.IsNil(request.Result) {
-		query["result"] = request.Result
-	}
-
-	if !dara.IsNil(request.SortBy) {
-		query["sortBy"] = request.SortBy
-	}
-
-	if !dara.IsNil(request.StartTime) {
-		query["startTime"] = request.StartTime
-	}
-
-	if !dara.IsNil(request.Status) {
-		query["status"] = request.Status
-	}
-
-	if !dara.IsNil(request.TemplateCode) {
-		query["templateCode"] = request.TemplateCode
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Query:   openapiutil.Query(query),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("ListInstanceInspectionRuns"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/monitoring/instance-inspections/" + dara.PercentEncode(dara.StringValue(instanceId)) + "/runs"),
-		Method:      dara.String("GET"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &ListInstanceInspectionRunsResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 查询实例巡检历史
-//
-// @param request - ListInstanceInspectionRunsRequest
-//
-// @return ListInstanceInspectionRunsResponse
-func (client *Client) ListInstanceInspectionRuns(instanceId *string, request *ListInstanceInspectionRunsRequest) (_result *ListInstanceInspectionRunsResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &ListInstanceInspectionRunsResponse{}
-	_body, _err := client.ListInstanceInspectionRunsWithOptions(instanceId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// 分页查询已配置的实例诊断；仅返回配置摘要
-//
-// @param request - ListInstanceInspectionsRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return ListInstanceInspectionsResponse
-func (client *Client) ListInstanceInspectionsWithOptions(request *ListInstanceInspectionsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListInstanceInspectionsResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.MaxResults) {
-		query["maxResults"] = request.MaxResults
-	}
-
-	if !dara.IsNil(request.NextToken) {
-		query["nextToken"] = request.NextToken
-	}
-
-	if !dara.IsNil(request.RegionId) {
-		query["regionId"] = request.RegionId
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Query:   openapiutil.Query(query),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("ListInstanceInspections"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/monitoring/instance-inspections"),
-		Method:      dara.String("GET"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &ListInstanceInspectionsResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 分页查询已配置的实例诊断；仅返回配置摘要
-//
-// @param request - ListInstanceInspectionsRequest
-//
-// @return ListInstanceInspectionsResponse
-func (client *Client) ListInstanceInspections(request *ListInstanceInspectionsRequest) (_result *ListInstanceInspectionsResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &ListInstanceInspectionsResponse{}
-	_body, _err := client.ListInstanceInspectionsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4398,7 +3375,7 @@ func (client *Client) ListMessages(instanceId *string, topicName *string, reques
 
 // Summary:
 //
-// # Query Monitoring Items List
+// Queries monitoring metrics.
 //
 // @param request - ListMetricMetaRequest
 //
@@ -4449,7 +3426,7 @@ func (client *Client) ListMetricMetaWithOptions(request *ListMetricMetaRequest, 
 
 // Summary:
 //
-// # Query Monitoring Items List
+// Queries monitoring metrics.
 //
 // @param request - ListMetricMetaRequest
 //
@@ -4568,7 +3545,7 @@ func (client *Client) ListMigrationOperations(migrationId *string, stageType *st
 
 // Summary:
 //
-// Queries the list of migration tasks.
+// Queries migration tasks.
 //
 // @param request - ListMigrationsRequest
 //
@@ -4631,7 +3608,7 @@ func (client *Client) ListMigrationsWithOptions(request *ListMigrationsRequest, 
 
 // Summary:
 //
-// Queries the list of migration tasks.
+// Queries migration tasks.
 //
 // @param request - ListMigrationsRequest
 //
@@ -5084,260 +4061,25 @@ func (client *Client) ResetConsumeOffset(instanceId *string, consumerGroupId *st
 
 // Summary:
 //
-// 响应 Agent 诊断交互
-//
-// @param request - RespondAgentConversationActionRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return RespondAgentConversationActionResponse
-func (client *Client) RespondAgentConversationActionWithOptions(conversationId *string, actionId *string, request *RespondAgentConversationActionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RespondAgentConversationActionResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.Answers) {
-		body["answers"] = request.Answers
-	}
-
-	if !dara.IsNil(request.Decision) {
-		body["decision"] = request.Decision
-	}
-
-	if !dara.IsNil(request.Note) {
-		body["note"] = request.Note
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Body:    openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("RespondAgentConversationAction"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/conversations/" + dara.PercentEncode(dara.StringValue(conversationId)) + "/actions/" + dara.PercentEncode(dara.StringValue(actionId)) + "/respond"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &RespondAgentConversationActionResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 响应 Agent 诊断交互
-//
-// @param request - RespondAgentConversationActionRequest
-//
-// @return RespondAgentConversationActionResponse
-func (client *Client) RespondAgentConversationAction(conversationId *string, actionId *string, request *RespondAgentConversationActionRequest) (_result *RespondAgentConversationActionResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &RespondAgentConversationActionResponse{}
-	_body, _err := client.RespondAgentConversationActionWithOptions(conversationId, actionId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// 立即执行实例巡检
-//
-// @param request - RunInstanceInspectionRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return RunInstanceInspectionResponse
-func (client *Client) RunInstanceInspectionWithOptions(instanceId *string, request *RunInstanceInspectionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RunInstanceInspectionResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.RegionId) {
-		query["regionId"] = request.RegionId
-	}
-
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.ClientToken) {
-		body["clientToken"] = request.ClientToken
-	}
-
-	if !dara.IsNil(request.ItemOverrides) {
-		body["itemOverrides"] = request.ItemOverrides
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Query:   openapiutil.Query(query),
-		Body:    openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("RunInstanceInspection"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/monitoring/instance-inspections/" + dara.PercentEncode(dara.StringValue(instanceId)) + "/runs"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &RunInstanceInspectionResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 立即执行实例巡检
-//
-// @param request - RunInstanceInspectionRequest
-//
-// @return RunInstanceInspectionResponse
-func (client *Client) RunInstanceInspection(instanceId *string, request *RunInstanceInspectionRequest) (_result *RunInstanceInspectionResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &RunInstanceInspectionResponse{}
-	_body, _err := client.RunInstanceInspectionWithOptions(instanceId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// 发送 Agent 诊断消息
-//
-// @param request - SendAgentConversationMessageRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return SendAgentConversationMessageResponse
-func (client *Client) SendAgentConversationMessageWithSSE(conversationId *string, request *SendAgentConversationMessageRequest, headers map[string]*string, runtime *dara.RuntimeOptions, _yield chan *SendAgentConversationMessageResponse, _yieldErr chan error) {
-	defer close(_yield)
-	client.sendAgentConversationMessageWithSSE_opYieldFunc(_yield, _yieldErr, conversationId, request, headers, runtime)
-	return
-}
-
-// Summary:
-//
-// 发送 Agent 诊断消息
-//
-// @param request - SendAgentConversationMessageRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return SendAgentConversationMessageResponse
-func (client *Client) SendAgentConversationMessageWithOptions(conversationId *string, request *SendAgentConversationMessageRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *SendAgentConversationMessageResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.Attachments) {
-		body["attachments"] = request.Attachments
-	}
-
-	if !dara.IsNil(request.ClientContext) {
-		body["clientContext"] = request.ClientContext
-	}
-
-	if !dara.IsNil(request.Images) {
-		body["images"] = request.Images
-	}
-
-	if !dara.IsNil(request.Message) {
-		body["message"] = request.Message
-	}
-
-	if !dara.IsNil(request.MessageType) {
-		body["messageType"] = request.MessageType
-	}
-
-	if !dara.IsNil(request.TicketRequestId) {
-		body["ticketRequestId"] = request.TicketRequestId
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Body:    openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("SendAgentConversationMessage"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/conversations/" + dara.PercentEncode(dara.StringValue(conversationId)) + "/messages"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("string"),
-	}
-	_result = &SendAgentConversationMessageResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 发送 Agent 诊断消息
-//
-// @param request - SendAgentConversationMessageRequest
-//
-// @return SendAgentConversationMessageResponse
-func (client *Client) SendAgentConversationMessage(conversationId *string, request *SendAgentConversationMessageRequest) (_result *SendAgentConversationMessageResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &SendAgentConversationMessageResponse{}
-	_body, _err := client.SendAgentConversationMessageWithOptions(conversationId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
 // Starts a topic mapping of a Global Replicator task.
+//
+// Description:
+//
+// 启用备份计划中的备份映射任务，开始将源实例的消费进度同步到目标实例。
+//
+// ## 调用前准备
+//
+// 调用前需完成以下步骤，并保证资源状态可用：
+//
+// 1. 开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。
+//
+// 2. 调用 CreateDisasterRecoveryPlan 创建备份计划，从响应中获取 planId。
+//
+// 3. 调用 AddDisasterRecoveryItem 为备份计划添加主题映射任务，从响应中获取 itemId。
+//
+// 4. 备份计划状态不能为 DELETING，映射任务不能为 DELETING；计划不存在返回 DisasterRecoveryPlan.NotFound，映射任务不存在返回 DisasterRecoveryItem.NotFound。
+//
+// 如需确认 planId、itemId，可分别调用 ListDisasterRecoveryPlans、ListDisasterRecoveryItems 查询。
 //
 // @param headers - map
 //
@@ -5372,142 +4114,30 @@ func (client *Client) StartDisasterRecoveryItemWithOptions(planId *string, itemI
 //
 // Starts a topic mapping of a Global Replicator task.
 //
+// Description:
+//
+// 启用备份计划中的备份映射任务，开始将源实例的消费进度同步到目标实例。
+//
+// ## 调用前准备
+//
+// 调用前需完成以下步骤，并保证资源状态可用：
+//
+// 1. 开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。
+//
+// 2. 调用 CreateDisasterRecoveryPlan 创建备份计划，从响应中获取 planId。
+//
+// 3. 调用 AddDisasterRecoveryItem 为备份计划添加主题映射任务，从响应中获取 itemId。
+//
+// 4. 备份计划状态不能为 DELETING，映射任务不能为 DELETING；计划不存在返回 DisasterRecoveryPlan.NotFound，映射任务不存在返回 DisasterRecoveryItem.NotFound。
+//
+// 如需确认 planId、itemId，可分别调用 ListDisasterRecoveryPlans、ListDisasterRecoveryItems 查询。
+//
 // @return StartDisasterRecoveryItemResponse
 func (client *Client) StartDisasterRecoveryItem(planId *string, itemId *string) (_result *StartDisasterRecoveryItemResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &StartDisasterRecoveryItemResponse{}
 	_body, _err := client.StartDisasterRecoveryItemWithOptions(planId, itemId, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// 引导 Agent 诊断会话执行
-//
-// @param request - SteerAgentConversationRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return SteerAgentConversationResponse
-func (client *Client) SteerAgentConversationWithOptions(conversationId *string, request *SteerAgentConversationRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *SteerAgentConversationResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.CommandId) {
-		body["commandId"] = request.CommandId
-	}
-
-	if !dara.IsNil(request.Message) {
-		body["message"] = request.Message
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Body:    openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("SteerAgentConversation"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/conversations/" + dara.PercentEncode(dara.StringValue(conversationId)) + "/actions/steer"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &SteerAgentConversationResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 引导 Agent 诊断会话执行
-//
-// @param request - SteerAgentConversationRequest
-//
-// @return SteerAgentConversationResponse
-func (client *Client) SteerAgentConversation(conversationId *string, request *SteerAgentConversationRequest) (_result *SteerAgentConversationResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &SteerAgentConversationResponse{}
-	_body, _err := client.SteerAgentConversationWithOptions(conversationId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// 停止 Agent 诊断会话执行
-//
-// @param request - StopAgentConversationRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return StopAgentConversationResponse
-func (client *Client) StopAgentConversationWithOptions(conversationId *string, request *StopAgentConversationRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *StopAgentConversationResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("StopAgentConversation"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/conversations/" + dara.PercentEncode(dara.StringValue(conversationId)) + "/actions/stop"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &StopAgentConversationResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 停止 Agent 诊断会话执行
-//
-// @param request - StopAgentConversationRequest
-//
-// @return StopAgentConversationResponse
-func (client *Client) StopAgentConversation(conversationId *string, request *StopAgentConversationRequest) (_result *StopAgentConversationResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &StopAgentConversationResponse{}
-	_body, _err := client.StopAgentConversationWithOptions(conversationId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5569,6 +4199,24 @@ func (client *Client) StopDisasterRecoveryItem(planId *string, itemId *string) (
 //
 // # Synchronize Disaster Recovery Plan Consumption Progress
 //
+// Description:
+//
+// 将指定消费进度检查点同步到目标实例。
+//
+// ## 调用前准备
+//
+// 调用前需完成以下链路，并保证相关资源未被删除：
+//
+// 1. 开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。
+//
+// 2. 调用 CreateDisasterRecoveryPlan 创建备份计划，获取 planId。
+//
+// 3. 调用 AddDisasterRecoveryItem 添加主题映射项，获取 itemId。
+//
+// 4. 调用 ListDisasterRecoveryCheckpoints 查询消费进度，获取 checkpointId。
+//
+// 备份计划不存在返回 DisasterRecoveryPlan.NotFound，计划处于删除中返回 DisasterRecoveryPlanStatus.Error，映射任务不存在返回 DisasterRecoveryItem.NotFound，消费进度不存在返回 DisasterRecoveryCheckpoint.NotFound。同步依赖备份计划关联的 EventBridge 事件流，事件流尚未创建完成时返回 DisasterRecoveryEventBridge.Creating。
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -5601,6 +4249,24 @@ func (client *Client) SyncDisasterRecoveryCheckpointWithOptions(planId *string, 
 // Summary:
 //
 // # Synchronize Disaster Recovery Plan Consumption Progress
+//
+// Description:
+//
+// 将指定消费进度检查点同步到目标实例。
+//
+// ## 调用前准备
+//
+// 调用前需完成以下链路，并保证相关资源未被删除：
+//
+// 1. 开通事件总线 EventBridge。全球消息备份功能依赖 EventBridge，未开通时创建备份计划会返回 EventBridge.NotOpen。
+//
+// 2. 调用 CreateDisasterRecoveryPlan 创建备份计划，获取 planId。
+//
+// 3. 调用 AddDisasterRecoveryItem 添加主题映射项，获取 itemId。
+//
+// 4. 调用 ListDisasterRecoveryCheckpoints 查询消费进度，获取 checkpointId。
+//
+// 备份计划不存在返回 DisasterRecoveryPlan.NotFound，计划处于删除中返回 DisasterRecoveryPlanStatus.Error，映射任务不存在返回 DisasterRecoveryItem.NotFound，消费进度不存在返回 DisasterRecoveryCheckpoint.NotFound。同步依赖备份计划关联的 EventBridge 事件流，事件流尚未创建完成时返回 DisasterRecoveryEventBridge.Creating。
 //
 // @return SyncDisasterRecoveryCheckpointResponse
 func (client *Client) SyncDisasterRecoveryCheckpoint(planId *string, itemId *string, checkpointId *string) (_result *SyncDisasterRecoveryCheckpointResponse, _err error) {
@@ -5777,142 +4443,6 @@ func (client *Client) UntagResources(request *UntagResourcesRequest) (_result *U
 
 // Summary:
 //
-// 重命名 Agent 诊断会话
-//
-// @param request - UpdateAgentConversationRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return UpdateAgentConversationResponse
-func (client *Client) UpdateAgentConversationWithOptions(conversationId *string, request *UpdateAgentConversationRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateAgentConversationResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.ClientToken) {
-		body["clientToken"] = request.ClientToken
-	}
-
-	if !dara.IsNil(request.Title) {
-		body["title"] = request.Title
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Body:    openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("UpdateAgentConversation"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/conversations/" + dara.PercentEncode(dara.StringValue(conversationId))),
-		Method:      dara.String("PATCH"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &UpdateAgentConversationResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 重命名 Agent 诊断会话
-//
-// @param request - UpdateAgentConversationRequest
-//
-// @return UpdateAgentConversationResponse
-func (client *Client) UpdateAgentConversation(conversationId *string, request *UpdateAgentConversationRequest) (_result *UpdateAgentConversationResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &UpdateAgentConversationResponse{}
-	_body, _err := client.UpdateAgentConversationWithOptions(conversationId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
-// 更新 Agent 诊断会话分享范围
-//
-// @param request - UpdateAgentConversationShareScopeRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return UpdateAgentConversationShareScopeResponse
-func (client *Client) UpdateAgentConversationShareScopeWithOptions(conversationId *string, request *UpdateAgentConversationShareScopeRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateAgentConversationShareScopeResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.ShareScope) {
-		body["shareScope"] = request.ShareScope
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Body:    openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("UpdateAgentConversationShareScope"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/conversations/" + dara.PercentEncode(dara.StringValue(conversationId)) + "/share-scope"),
-		Method:      dara.String("PUT"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &UpdateAgentConversationShareScopeResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 更新 Agent 诊断会话分享范围
-//
-// @param request - UpdateAgentConversationShareScopeRequest
-//
-// @return UpdateAgentConversationShareScopeResponse
-func (client *Client) UpdateAgentConversationShareScope(conversationId *string, request *UpdateAgentConversationShareScopeRequest) (_result *UpdateAgentConversationShareScopeResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &UpdateAgentConversationShareScopeResponse{}
-	_body, _err := client.UpdateAgentConversationShareScopeWithOptions(conversationId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
 // Updates the basic information and consumption retry policy of a consumer group.
 //
 // Description:
@@ -6001,6 +4531,10 @@ func (client *Client) UpdateConsumerGroup(instanceId *string, consumerGroupId *s
 //
 // Updates a topic mapping in a global message backup plan.
 //
+// Description:
+//
+// 更新备份计划中的备份映射任务（例如主题映射列表）。
+//
 // @param request - UpdateDisasterRecoveryItemRequest
 //
 // @param headers - map
@@ -6047,6 +4581,10 @@ func (client *Client) UpdateDisasterRecoveryItemWithOptions(planId *string, item
 // Summary:
 //
 // Updates a topic mapping in a global message backup plan.
+//
+// Description:
+//
+// 更新备份计划中的备份映射任务（例如主题映射列表）。
 //
 // @param request - UpdateDisasterRecoveryItemRequest
 //
@@ -6397,94 +4935,6 @@ func (client *Client) UpdateInstanceAcl(instanceId *string, username *string, re
 
 // Summary:
 //
-// 修改实例巡检配置
-//
-// @param request - UpdateInstanceInspectionRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return UpdateInstanceInspectionResponse
-func (client *Client) UpdateInstanceInspectionWithOptions(instanceId *string, request *UpdateInstanceInspectionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateInstanceInspectionResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.RegionId) {
-		query["regionId"] = request.RegionId
-	}
-
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.ClientToken) {
-		body["clientToken"] = request.ClientToken
-	}
-
-	if !dara.IsNil(request.Items) {
-		body["items"] = request.Items
-	}
-
-	if !dara.IsNil(request.ResourceScope) {
-		body["resourceScope"] = request.ResourceScope
-	}
-
-	if !dara.IsNil(request.Revision) {
-		body["revision"] = request.Revision
-	}
-
-	if !dara.IsNil(request.Schedule) {
-		body["schedule"] = request.Schedule
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Query:   openapiutil.Query(query),
-		Body:    openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("UpdateInstanceInspection"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/monitoring/instance-inspections/" + dara.PercentEncode(dara.StringValue(instanceId))),
-		Method:      dara.String("PUT"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &UpdateInstanceInspectionResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 修改实例巡检配置
-//
-// @param request - UpdateInstanceInspectionRequest
-//
-// @return UpdateInstanceInspectionResponse
-func (client *Client) UpdateInstanceInspection(instanceId *string, request *UpdateInstanceInspectionRequest) (_result *UpdateInstanceInspectionResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &UpdateInstanceInspectionResponse{}
-	_body, _err := client.UpdateInstanceInspectionWithOptions(instanceId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
 // Updates the remarks for a topic.
 //
 // @param request - UpdateTopicRequest
@@ -6559,85 +5009,23 @@ func (client *Client) UpdateTopic(instanceId *string, topicName *string, request
 
 // Summary:
 //
-// 上传 Agent 会话客户端日志
-//
-// @param request - UploadAgentConversationLogRequest
-//
-// @param headers - map
-//
-// @param runtime - runtime options for this request RuntimeOptions
-//
-// @return UploadAgentConversationLogResponse
-func (client *Client) UploadAgentConversationLogWithOptions(conversationId *string, request *UploadAgentConversationLogRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UploadAgentConversationLogResponse, _err error) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
-		if _err != nil {
-			return _result, _err
-		}
-	}
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.ContentGzipB64) {
-		body["contentGzipB64"] = request.ContentGzipB64
-	}
-
-	if !dara.IsNil(request.FileName) {
-		body["fileName"] = request.FileName
-	}
-
-	if !dara.IsNil(request.TimeRangeEnd) {
-		body["timeRangeEnd"] = request.TimeRangeEnd
-	}
-
-	if !dara.IsNil(request.TimeRangeStart) {
-		body["timeRangeStart"] = request.TimeRangeStart
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Body:    openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("UploadAgentConversationLog"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/conversations/" + dara.PercentEncode(dara.StringValue(conversationId)) + "/logs"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("json"),
-	}
-	_result = &UploadAgentConversationLogResponse{}
-	_body, _err := client.CallApi(params, req, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_err = dara.Convert(_body, &_result)
-	return _result, _err
-}
-
-// Summary:
-//
-// 上传 Agent 会话客户端日志
-//
-// @param request - UploadAgentConversationLogRequest
-//
-// @return UploadAgentConversationLogResponse
-func (client *Client) UploadAgentConversationLog(conversationId *string, request *UploadAgentConversationLogRequest) (_result *UploadAgentConversationLogResponse, _err error) {
-	runtime := &dara.RuntimeOptions{}
-	headers := make(map[string]*string)
-	_result = &UploadAgentConversationLogResponse{}
-	_body, _err := client.UploadAgentConversationLogWithOptions(conversationId, request, headers, runtime)
-	if _err != nil {
-		return _result, _err
-	}
-	_result = _body
-	return _result, _err
-}
-
-// Summary:
-//
 // Verifies the consumption status of a message in a specific topic on a specific instance.
+//
+// Description:
+//
+// 验证指定实例下、指定主题中的一条消息是否已被指定的消费者分组消费。
+//
+// ## 调用前准备
+//
+// 本接口是运行时消费验证接口，依赖实际在线的消费者客户端，不能脱离客户端单独查询。调用前通常需要确认：
+//
+// - 消费者分组 consumerGroupId 下存在在线消费者客户端：可调用 ListConsumerConnections 查询，通常要求返回的 connections 列表不为空。
+//
+// - messageId 对应的消息通常已由该消费者分组消费；消息未被消费或与消费者分组不匹配时，验证可能无法成功。
+//
+// - clientId 建议取自接收验证结果的在线客户端，可通过 ListConsumerConnections 返回的 connections[].clientId 查询。
+//
+// 消费者不在线或消息未被消费时，本接口可能无法返回预期的消费验证结果。
 //
 // @param request - VerifyConsumeMessageRequest
 //
@@ -6689,6 +5077,22 @@ func (client *Client) VerifyConsumeMessageWithOptions(instanceId *string, topicN
 // Summary:
 //
 // Verifies the consumption status of a message in a specific topic on a specific instance.
+//
+// Description:
+//
+// 验证指定实例下、指定主题中的一条消息是否已被指定的消费者分组消费。
+//
+// ## 调用前准备
+//
+// 本接口是运行时消费验证接口，依赖实际在线的消费者客户端，不能脱离客户端单独查询。调用前通常需要确认：
+//
+// - 消费者分组 consumerGroupId 下存在在线消费者客户端：可调用 ListConsumerConnections 查询，通常要求返回的 connections 列表不为空。
+//
+// - messageId 对应的消息通常已由该消费者分组消费；消息未被消费或与消费者分组不匹配时，验证可能无法成功。
+//
+// - clientId 建议取自接收验证结果的在线客户端，可通过 ListConsumerConnections 返回的 connections[].clientId 查询。
+//
+// 消费者不在线或消息未被消费时，本接口可能无法返回预期的消费验证结果。
 //
 // @param request - VerifyConsumeMessageRequest
 //
@@ -6793,122 +5197,4 @@ func (client *Client) VerifySendMessage(instanceId *string, topicName *string, r
 	}
 	_result = _body
 	return _result, _err
-}
-
-func (client *Client) getAgentConversationEventsWithSSE_opYieldFunc(_yield chan *GetAgentConversationEventsResponse, _yieldErr chan error, conversationId *string, request *GetAgentConversationEventsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err := request.Validate()
-		if _err != nil {
-			_yieldErr <- _err
-			return
-		}
-	}
-	query := map[string]interface{}{}
-	if !dara.IsNil(request.After) {
-		query["after"] = request.After
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Query:   openapiutil.Query(query),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("GetAgentConversationEvents"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/conversations/" + dara.PercentEncode(dara.StringValue(conversationId)) + "/events"),
-		Method:      dara.String("GET"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("string"),
-	}
-	sseResp := make(chan *openapi.SSEResponse, 1)
-	go client.CallSSEApi(params, req, runtime, sseResp, _yieldErr)
-	for resp := range sseResp {
-		if !dara.IsNil(resp.Event) && !dara.IsNil(resp.Event.Data) {
-			data := dara.StringValue(resp.Event.Data)
-			_err := dara.ConvertChan(map[string]interface{}{
-				"statusCode": dara.IntValue(resp.StatusCode),
-				"headers":    resp.Headers,
-				"id":         dara.StringValue(resp.Event.Id),
-				"event":      dara.StringValue(resp.Event.Event),
-				"body":       data,
-			}, _yield)
-			if _err != nil {
-				_yieldErr <- _err
-				return
-			}
-		}
-
-	}
-}
-
-func (client *Client) sendAgentConversationMessageWithSSE_opYieldFunc(_yield chan *SendAgentConversationMessageResponse, _yieldErr chan error, conversationId *string, request *SendAgentConversationMessageRequest, headers map[string]*string, runtime *dara.RuntimeOptions) {
-	if dara.BoolValue(client.EnableValidate) == true {
-		_err := request.Validate()
-		if _err != nil {
-			_yieldErr <- _err
-			return
-		}
-	}
-	body := map[string]interface{}{}
-	if !dara.IsNil(request.Attachments) {
-		body["attachments"] = request.Attachments
-	}
-
-	if !dara.IsNil(request.ClientContext) {
-		body["clientContext"] = request.ClientContext
-	}
-
-	if !dara.IsNil(request.Images) {
-		body["images"] = request.Images
-	}
-
-	if !dara.IsNil(request.Message) {
-		body["message"] = request.Message
-	}
-
-	if !dara.IsNil(request.MessageType) {
-		body["messageType"] = request.MessageType
-	}
-
-	if !dara.IsNil(request.TicketRequestId) {
-		body["ticketRequestId"] = request.TicketRequestId
-	}
-
-	req := &openapiutil.OpenApiRequest{
-		Headers: headers,
-		Body:    openapiutil.ParseToMap(body),
-	}
-	params := &openapiutil.Params{
-		Action:      dara.String("SendAgentConversationMessage"),
-		Version:     dara.String("2022-08-01"),
-		Protocol:    dara.String("HTTPS"),
-		Pathname:    dara.String("/api/v1/conversations/" + dara.PercentEncode(dara.StringValue(conversationId)) + "/messages"),
-		Method:      dara.String("POST"),
-		AuthType:    dara.String("AK"),
-		Style:       dara.String("ROA"),
-		ReqBodyType: dara.String("json"),
-		BodyType:    dara.String("string"),
-	}
-	sseResp := make(chan *openapi.SSEResponse, 1)
-	go client.CallSSEApi(params, req, runtime, sseResp, _yieldErr)
-	for resp := range sseResp {
-		if !dara.IsNil(resp.Event) && !dara.IsNil(resp.Event.Data) {
-			data := dara.StringValue(resp.Event.Data)
-			_err := dara.ConvertChan(map[string]interface{}{
-				"statusCode": dara.IntValue(resp.StatusCode),
-				"headers":    resp.Headers,
-				"id":         dara.StringValue(resp.Event.Id),
-				"event":      dara.StringValue(resp.Event.Event),
-				"body":       data,
-			}, _yield)
-			if _err != nil {
-				_yieldErr <- _err
-				return
-			}
-		}
-
-	}
 }

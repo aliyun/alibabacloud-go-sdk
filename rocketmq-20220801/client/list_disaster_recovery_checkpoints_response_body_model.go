@@ -34,7 +34,7 @@ type ListDisasterRecoveryCheckpointsResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned data.
+	// The response data.
 	Data *ListDisasterRecoveryCheckpointsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The dynamic error code.
 	//
@@ -60,7 +60,7 @@ type ListDisasterRecoveryCheckpointsResponseBody struct {
 	//
 	// The instance cannot be found.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -244,7 +244,7 @@ func (s *ListDisasterRecoveryCheckpointsResponseBodyData) Validate() error {
 }
 
 type ListDisasterRecoveryCheckpointsResponseBodyDataList struct {
-	// The consumer offset checkpoint ID.
+	// The ID of the consumer offset.
 	//
 	// example:
 	//
@@ -256,7 +256,7 @@ type ListDisasterRecoveryCheckpointsResponseBodyDataList struct {
 	//
 	// 10000000xx
 	ItemId *int64 `json:"itemId,omitempty" xml:"itemId,omitempty"`
-	// The most recent synchronization time. The value is a UNIX timestamp in milliseconds.
+	// The last synchronization time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -351,7 +351,7 @@ func (s *ListDisasterRecoveryCheckpointsResponseBodyDataList) Validate() error {
 }
 
 type ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress struct {
-	// The consumer group ID.
+	// The ID of the consumer group.
 	//
 	// example:
 	//
@@ -363,17 +363,17 @@ type ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress struct {
 	//
 	// rmq-cn-3mp3vblzxxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The instance type. Valid values:
+	// The instance type.
 	//
-	// - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+	//   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
 	//
-	// - EXTERNAL_ROCKETMQ: external instance, open source instance, or open source cluster.
+	//   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
 	//
 	// example:
 	//
 	// ALIYUN_ROCKETMQ
 	InstanceType *string `json:"instanceType,omitempty" xml:"instanceType,omitempty"`
-	// The most recent fetch time. The value is a UNIX timestamp in milliseconds.
+	// The last fetch time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -387,7 +387,7 @@ type ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The topic name.
+	// The name of the topic.
 	//
 	// example:
 	//
@@ -506,7 +506,7 @@ func (s *ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgressProgre
 }
 
 type ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress struct {
-	// The consumer group ID.
+	// The ID of the consumer group.
 	//
 	// example:
 	//
@@ -518,11 +518,11 @@ type ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress struct {
 	//
 	// rmq-cn-nwy3i065xxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The instance type. Valid values:
+	// The instance type.
 	//
-	// - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+	//   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
 	//
-	// - EXTERNAL_ROCKETMQ: external instance, open source instance, or open source cluster.
+	//   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
 	//
 	// example:
 	//
@@ -542,7 +542,7 @@ type ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The topic name.
+	// The name of the topic.
 	//
 	// example:
 	//

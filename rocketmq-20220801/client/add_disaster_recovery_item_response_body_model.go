@@ -30,11 +30,11 @@ type iAddDisasterRecoveryItemResponseBody interface {
 }
 
 type AddDisasterRecoveryItemResponseBody struct {
-	// The access denial details. This parameter is returned only when user access is denied due to lack of RAM permissions.
+	// The details of the access denial. This parameter is returned only when access is denied due to lack of RAM permissions.
 	//
 	// example:
 	//
-	// xxx
+	// {"AuthAction":"rocketmq:AddDisasterRecoveryItem","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
 	// The error code.
 	//
@@ -70,7 +70,7 @@ type AddDisasterRecoveryItemResponseBody struct {
 	//
 	// example:
 	//
-	// xxx
+	// Sample error message: Processing failed
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// The request ID. Each request ID is unique and can be used for troubleshooting.
 	//
@@ -78,7 +78,7 @@ type AddDisasterRecoveryItemResponseBody struct {
 	//
 	// AF9A8B10-C426-530F-A0DD-96320B39****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the execution was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

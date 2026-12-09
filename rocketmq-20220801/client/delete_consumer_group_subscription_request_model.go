@@ -24,13 +24,13 @@ type DeleteConsumerGroupSubscriptionRequest struct {
 	//
 	// example:
 	//
-	// *
+	// TagA
 	FilterExpression *string `json:"filterExpression,omitempty" xml:"filterExpression,omitempty"`
-	// The type of the filter expression. Valid values:
+	// The filter expression type. Valid values:
 	//
-	// - SQL: SQL filtering
+	// - SQL: SQL filtering.
 	//
-	// - TAG: tag filtering
+	// - TAG: Tag filtering.
 	//
 	// This parameter is required.
 	//

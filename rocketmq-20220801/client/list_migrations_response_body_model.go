@@ -66,7 +66,7 @@ type ListMigrationsResponseBody struct {
 	//
 	// E5897B2E-C3AC-56DC-A482-F0E9E53F48D5
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -164,7 +164,7 @@ func (s *ListMigrationsResponseBody) Validate() error {
 }
 
 type ListMigrationsResponseBodyData struct {
-	// The paged data.
+	// The paginated data.
 	List []*ListMigrationsResponseBodyDataList `json:"list,omitempty" xml:"list,omitempty" type:"Repeated"`
 	// The current page number.
 	//
@@ -172,7 +172,7 @@ type ListMigrationsResponseBodyData struct {
 	//
 	// 1
 	PageNumber *int64 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
@@ -244,7 +244,7 @@ func (s *ListMigrationsResponseBodyData) Validate() error {
 }
 
 type ListMigrationsResponseBodyDataList struct {
-	// The creation time, in YYYY-MM-DD HH:mm:ss format.
+	// The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -262,19 +262,19 @@ type ListMigrationsResponseBodyDataList struct {
 	//
 	// example:
 	//
-	// xxx
+	// demo-migration
 	MigrationName *string `json:"migrationName,omitempty" xml:"migrationName,omitempty"`
 	// The migration source.
 	MigrationSource *ListMigrationsResponseBodyDataListMigrationSource `json:"migrationSource,omitempty" xml:"migrationSource,omitempty" type:"Struct"`
 	// The migration status. Valid values:
 	//
-	//  - CREATED: Created.
+	//  - CREATED: created
 	//
-	//  - MIGRATING: Migrating.
+	//  - MIGRATING: migrating
 	//
-	//  - COMPLETED: Completed.
+	//  - COMPLETED: completed
 	//
-	//  - CANCELLED: Cancelled.
+	//  - CANCELLED: canceled
 	//
 	// example:
 	//
@@ -284,13 +284,13 @@ type ListMigrationsResponseBodyDataList struct {
 	MigrationTarget *ListMigrationsResponseBodyDataListMigrationTarget `json:"migrationTarget,omitempty" xml:"migrationTarget,omitempty" type:"Struct"`
 	// The migration type. Valid values:
 	//
-	//  - INSTANCE_MIGRATION: instance migration
+	// - INSTANCE_MIGRATION: instance migration
 	//
 	// example:
 	//
 	// INSTANCE_MIGRATION
 	MigrationType *string `json:"migrationType,omitempty" xml:"migrationType,omitempty"`
-	// The modification time, in YYYY-MM-DD HH:mm:ss format.
+	// The update time. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -430,11 +430,11 @@ type ListMigrationsResponseBodyDataListCurrentStage struct {
 	StageData interface{} `json:"stageData,omitempty" xml:"stageData,omitempty"`
 	// The stage status. Valid values:
 	//
-	//  - INIT: Not started.
+	//  - INIT: not started
 	//
-	//  - DOING: In progress.
+	//  - DOING: in progress
 	//
-	//  - DONE: Completed.
+	//  - DONE: completed
 	//
 	// example:
 	//
@@ -442,13 +442,13 @@ type ListMigrationsResponseBodyDataListCurrentStage struct {
 	StageStatus *string `json:"stageStatus,omitempty" xml:"stageStatus,omitempty"`
 	// The stage type. Valid values:
 	//
-	//  - CONNECT_NETWORK: Network connection.
+	//  - CONNECT_NETWORK: network connection
 	//
-	//  - MIGRATE_METADATA: Metadata migration.
+	//  - MIGRATE_METADATA: metadata migration
 	//
-	//  - REPLACE_ENDPOINT: Endpoint replacement.
+	//  - REPLACE_ENDPOINT: endpoint replacement
 	//
-	//  - MIGRATE_MESSAGE: Message migration.
+	//  - MIGRATE_MESSAGE: message migration
 	//
 	// example:
 	//
@@ -496,7 +496,7 @@ func (s *ListMigrationsResponseBodyDataListCurrentStage) Validate() error {
 }
 
 type ListMigrationsResponseBodyDataListMigrationSource struct {
-	// The migration source data.
+	// The source data.
 	//
 	// example:
 	//
@@ -514,11 +514,11 @@ type ListMigrationsResponseBodyDataListMigrationSource struct {
 	//
 	// }
 	SourceData interface{} `json:"sourceData,omitempty" xml:"sourceData,omitempty"`
-	// The migration source type. Valid values:
+	// The source type. Valid values:
 	//
-	//  - EXTERNAL_INSTANCE: External instance.
+	//  - EXTERNAL_INSTANCE: external instance
 	//
-	//  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.
+	//  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance
 	//
 	// example:
 	//
@@ -557,7 +557,7 @@ func (s *ListMigrationsResponseBodyDataListMigrationSource) Validate() error {
 }
 
 type ListMigrationsResponseBodyDataListMigrationTarget struct {
-	// The migration target data.
+	// The target data.
 	//
 	// example:
 	//
@@ -571,9 +571,9 @@ type ListMigrationsResponseBodyDataListMigrationTarget struct {
 	//
 	// }
 	TargetData interface{} `json:"targetData,omitempty" xml:"targetData,omitempty"`
-	// The migration target type. Valid values:
+	// The target type. Valid values:
 	//
-	//  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.
+	//  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance
 	//
 	// example:
 	//

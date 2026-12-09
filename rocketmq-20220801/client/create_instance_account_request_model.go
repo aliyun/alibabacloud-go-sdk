@@ -24,7 +24,7 @@ type CreateInstanceAccountRequest struct {
 	//
 	// example:
 	//
-	// xxx
+	// Demo@123456
 	Password *string `json:"password,omitempty" xml:"password,omitempty"`
 	// The remark.
 	//
@@ -38,7 +38,7 @@ type CreateInstanceAccountRequest struct {
 	//
 	// example:
 	//
-	// xxx
+	// demouser
 	Username *string `json:"username,omitempty" xml:"username,omitempty"`
 }
 

@@ -34,7 +34,7 @@ type CreateInstanceAccountResponseBody struct {
 	//
 	// example:
 	//
-	// xxx
+	// {"AuthAction":"rocketmq:CreateInstanceAccount","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
 	// The error code.
 	//
@@ -42,7 +42,7 @@ type CreateInstanceAccountResponseBody struct {
 	//
 	// MissingInstanceId
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The returned result.
 	//
 	// example:
 	//

@@ -34,7 +34,7 @@ type ListMigrationOperationsResponseBody struct {
 	//
 	// Instance.NotFound
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The returned data.
 	Data *ListMigrationOperationsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The dynamic error code.
 	//
@@ -66,7 +66,7 @@ type ListMigrationOperationsResponseBody struct {
 	//
 	// C7E8AE3A-219B-52EE-BE32-4036F5F88833
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -244,13 +244,13 @@ func (s *ListMigrationOperationsResponseBodyData) Validate() error {
 }
 
 type ListMigrationOperationsResponseBodyDataList struct {
-	// The operation business status.
+	// The business status of the operation.
 	//
 	// example:
 	//
 	// DOUBLE_READ
 	BusinessStatus *string `json:"businessStatus,omitempty" xml:"businessStatus,omitempty"`
-	// The creation time, in the format of YYYY-MM-DD HH:mm:ss.
+	// The creation time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -273,13 +273,13 @@ type ListMigrationOperationsResponseBodyDataList struct {
 	//
 	// >
 	//
-	// > - During the message migration stage, the operation object is the topic name.
+	// > - In the message migration stage, the operation object is the topic name.
 	//
 	// example:
 	//
 	// normal-topic-1
 	OperationKey *string `json:"operationKey,omitempty" xml:"operationKey,omitempty"`
-	// The operation parameter.
+	// The operation parameters.
 	OperationParam *ListMigrationOperationsResponseBodyDataListOperationParam `json:"operationParam,omitempty" xml:"operationParam,omitempty" type:"Struct"`
 	// The operation result.
 	OperationResult *ListMigrationOperationsResponseBodyDataListOperationResult `json:"operationResult,omitempty" xml:"operationResult,omitempty" type:"Struct"`
@@ -301,7 +301,7 @@ type ListMigrationOperationsResponseBodyDataList struct {
 	//
 	// MIGRATE_MESSAGE
 	StageType *string `json:"stageType,omitempty" xml:"stageType,omitempty"`
-	// The update time, in the format of YYYY-MM-DD HH:mm:ss.
+	// The update time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//

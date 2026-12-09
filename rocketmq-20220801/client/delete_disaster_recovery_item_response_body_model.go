@@ -30,11 +30,11 @@ type iDeleteDisasterRecoveryItemResponseBody interface {
 }
 
 type DeleteDisasterRecoveryItemResponseBody struct {
-	// The details of the access denial. This field is returned only when the request is denied due to insufficient RAM permissions.
+	// The details of the access denial. This field is returned only when access is denied because the RAM user does not have the required permissions.
 	//
 	// example:
 	//
-	// xxx
+	// {"AuthAction":"rocketmq:DeleteDisasterRecoveryItem","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
 	// The error code.
 	//
@@ -42,7 +42,7 @@ type DeleteDisasterRecoveryItemResponseBody struct {
 	//
 	// DisasterRecoveryItemStatus.Error
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned data.
+	// The response data.
 	//
 	// example:
 	//

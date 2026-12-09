@@ -34,7 +34,7 @@ type GetConsumerGroupSubscriptionResponseBody struct {
 	//
 	// Instance.NotFound
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The data returned.
+	// The response data.
 	Data []*GetConsumerGroupSubscriptionResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The dynamic error code.
 	//
@@ -48,7 +48,7 @@ type GetConsumerGroupSubscriptionResponseBody struct {
 	//
 	// instanceId
 	DynamicMessage *string `json:"dynamicMessage,omitempty" xml:"dynamicMessage,omitempty"`
-	// The response code.
+	// The HTTP status code.
 	//
 	// example:
 	//
@@ -170,7 +170,7 @@ func (s *GetConsumerGroupSubscriptionResponseBody) Validate() error {
 type GetConsumerGroupSubscriptionResponseBodyData struct {
 	// The connection details.
 	ConnectionDTO *GetConsumerGroupSubscriptionResponseBodyDataConnectionDTO `json:"connectionDTO,omitempty" xml:"connectionDTO,omitempty" type:"Struct"`
-	// The subscription details.
+	// The subscription information.
 	SubscriptionDTO *GetConsumerGroupSubscriptionResponseBodyDataSubscriptionDTO `json:"subscriptionDTO,omitempty" xml:"subscriptionDTO,omitempty" type:"Struct"`
 }
 
@@ -221,19 +221,19 @@ type GetConsumerGroupSubscriptionResponseBodyDataConnectionDTO struct {
 	//
 	// 192.168.50.191@19908#-2093249153#1534215565#40385215750900
 	ClientId *string `json:"clientId,omitempty" xml:"clientId,omitempty"`
-	// The public IP address of the host.
+	// The IP address of the host or the Internet egress IP address.
 	//
 	// example:
 	//
 	// xx.xx.xx.xx
 	EgressIp *string `json:"egressIp,omitempty" xml:"egressIp,omitempty"`
-	// The host name.
+	// The hostname.
 	//
 	// example:
 	//
 	// nginx
 	Hostname *string `json:"hostname,omitempty" xml:"hostname,omitempty"`
-	// The language used by the client.
+	// The client language.
 	//
 	// example:
 	//
@@ -241,9 +241,9 @@ type GetConsumerGroupSubscriptionResponseBodyDataConnectionDTO struct {
 	Language *string `json:"language,omitempty" xml:"language,omitempty"`
 	// The consumption mode of the consumer group. Valid values:
 	//
-	// 	- BROADCASTING: broadcasting consumption
+	// - BROADCASTING: Broadcasting consumption.
 	//
-	// 	- CLUSTERING: clustering consumption
+	// - CLUSTERING: Clustering consumption.
 	//
 	// example:
 	//
@@ -334,13 +334,13 @@ type GetConsumerGroupSubscriptionResponseBodyDataSubscriptionDTO struct {
 	//
 	// example:
 	//
-	// *
+	// TagA
 	FilterExpression *string `json:"filterExpression,omitempty" xml:"filterExpression,omitempty"`
-	// The type of the filter expression. Valid values:
+	// The filter expression type. Valid values:
 	//
-	// 	- SQL: filters messages by using SQL expressions.
+	// - SQL: SQL filtering.
 	//
-	// 	- TAG: filters messages by using tags.
+	// - TAG: Tag filtering.
 	//
 	// example:
 	//
@@ -348,9 +348,9 @@ type GetConsumerGroupSubscriptionResponseBodyDataSubscriptionDTO struct {
 	FilterExpressionType *string `json:"filterExpressionType,omitempty" xml:"filterExpressionType,omitempty"`
 	// The consumption mode of the consumer group. Valid values:
 	//
-	// 	- BROADCASTING: broadcasting consumption
+	// - BROADCASTING: Broadcasting consumption.
 	//
-	// 	- CLUSTERING: clustering consumption
+	// - CLUSTERING: Clustering consumption.
 	//
 	// example:
 	//
@@ -358,15 +358,15 @@ type GetConsumerGroupSubscriptionResponseBodyDataSubscriptionDTO struct {
 	MessageModel *string `json:"messageModel,omitempty" xml:"messageModel,omitempty"`
 	// The subscription status. Valid values:
 	//
-	// 	- ONLINE: The consumer group is online. If the consumer group contains multiple consumers, this value is returned if at least one of the consumers is online.
+	// - ONLINE: Online. If the consumer group contains multiple consumers, the subscription status is displayed as online as long as at least one consumer is online.
 	//
-	// 	- OFFLINE: The consumer group is offline. If the consumer group contains multiple consumers, this value is returned only if all consumers are offline.
+	// - OFFLINE: Offline. If the consumer group contains multiple consumers, the subscription status is displayed as offline only when all consumers are offline.
 	//
 	// example:
 	//
 	// ONLINE
 	SubscriptionStatus *string `json:"subscriptionStatus,omitempty" xml:"subscriptionStatus,omitempty"`
-	// The topic to which the consumer group subscribes.
+	// The subscribed topic.
 	//
 	// example:
 	//

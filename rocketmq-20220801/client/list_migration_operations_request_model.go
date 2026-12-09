@@ -26,13 +26,13 @@ type iListMigrationOperationsRequest interface {
 }
 
 type ListMigrationOperationsRequest struct {
-	// The operation business status.
+	// The business status of the operation.
 	BusinessStatus []*string `json:"businessStatus,omitempty" xml:"businessStatus,omitempty" type:"Repeated"`
-	// The filter condition for the query.
+	// The filter conditions for the query.
 	//
 	// >
 	//
-	// > - Supports filtering by operationKey, which is the topic name.
+	// > - Supports filtering based on the operationKey, which is the topic name.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ListMigrationOperationsRequest struct {
 	//
 	// MIGRATE_MESSAGE
 	OperationType *string `json:"operationType,omitempty" xml:"operationType,omitempty"`
-	// The page number of the results to return.
+	// The page number.
 	//
 	// This parameter is required.
 	//
@@ -62,7 +62,7 @@ type ListMigrationOperationsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The page size, which specifies the maximum number of results to return per page.
+	// The number of entries per page.
 	//
 	// This parameter is required.
 	//

@@ -30,11 +30,11 @@ type iUpdateInstanceAccountResponseBody interface {
 }
 
 type UpdateInstanceAccountResponseBody struct {
-	// The access denial details. This field is returned only when user access is denied due to lack of RAM permissions.
+	// The access denial details. This field is returned only when user access is denied due to insufficient RAM permissions.
 	//
 	// example:
 	//
-	// xxx
+	// {"AuthAction":"rocketmq:UpdateInstanceAccount","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
 	// The error code.
 	//

@@ -30,11 +30,11 @@ type iCreateInstanceIpWhitelistResponseBody interface {
 }
 
 type CreateInstanceIpWhitelistResponseBody struct {
-	// The details about the access denial. This field is returned only when access is denied due to insufficient RAM permissions.
+	// The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.
 	//
 	// example:
 	//
-	// xxx
+	// {"AuthAction":"rocketmq:CreateInstanceIpWhitelist","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
 	// The error code.
 	//
@@ -42,7 +42,7 @@ type CreateInstanceIpWhitelistResponseBody struct {
 	//
 	// MissingInstanceId
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned data.
+	// The returned result.
 	//
 	// example:
 	//

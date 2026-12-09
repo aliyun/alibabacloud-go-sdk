@@ -34,7 +34,7 @@ type ExecuteMigrationOperationResponseBody struct {
   // 
   // Topic.NotFound
   Code *string `json:"code,omitempty" xml:"code,omitempty"`
-  // The return result.
+  // The response data.
   Data *ExecuteMigrationOperationResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
   // The dynamic error code.
   // 
@@ -66,7 +66,7 @@ type ExecuteMigrationOperationResponseBody struct {
   // 
   // 814BCD66-2D76-5080-AAD2-E50E5BDB0995
   RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-  // Indicates whether the request was successful.
+  // Indicates whether the request is successful.
   // 
   // example:
   // 
@@ -164,13 +164,13 @@ func (s *ExecuteMigrationOperationResponseBody) Validate() error {
 }
 
 type ExecuteMigrationOperationResponseBodyData struct {
-  // The operation business status.
+  // The business status of the operation.
   // 
   // example:
   // 
   // MIGRATE_WAIT
   BusinessStatus *string `json:"businessStatus,omitempty" xml:"businessStatus,omitempty"`
-  // The creation time, in YYYY-MM-DD HH:mm:ss format.
+  // The creation time. The format is YYYY-MM-DD HH:mm:ss.
   // 
   // example:
   // 
@@ -194,7 +194,7 @@ type ExecuteMigrationOperationResponseBodyData struct {
   // 
   // normal-topic-1
   OperationKey *string `json:"operationKey,omitempty" xml:"operationKey,omitempty"`
-  // The operation parameter.
+  // The operation parameters.
   OperationParam *ExecuteMigrationOperationResponseBodyDataOperationParam `json:"operationParam,omitempty" xml:"operationParam,omitempty" type:"Struct"`
   // The operation result.
   OperationResult *ExecuteMigrationOperationResponseBodyDataOperationResult `json:"operationResult,omitempty" xml:"operationResult,omitempty" type:"Struct"`
@@ -216,7 +216,7 @@ type ExecuteMigrationOperationResponseBodyData struct {
   // 
   // MIGRATE_MESSAGE
   StageType *string `json:"stageType,omitempty" xml:"stageType,omitempty"`
-  // The modification time, in YYYY-MM-DD HH:mm:ss format.
+  // The update time. The format is YYYY-MM-DD HH:mm:ss.
   // 
   // example:
   // 

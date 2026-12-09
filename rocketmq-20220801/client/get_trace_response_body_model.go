@@ -34,7 +34,7 @@ type GetTraceResponseBody struct {
 	//
 	// InvalidConsumerGroupId
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned result.
+	// The response data.
 	Data *GetTraceResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The dynamic error code.
 	//
@@ -60,13 +60,13 @@ type GetTraceResponseBody struct {
 	//
 	// The instance cannot be found.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID. Each request has a unique ID that you can use to troubleshoot issues.
+	// The request ID. Each request ID is unique and can be used for troubleshooting.
 	//
 	// example:
 	//
 	// 7779A8FC-1BCD-5A1D-A603-C4A9BD8ADC49
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -164,9 +164,9 @@ func (s *GetTraceResponseBody) Validate() error {
 }
 
 type GetTraceResponseBodyData struct {
-	// The broker message trace information.
+	// The broker trace information.
 	BrokerInfo *GetTraceResponseBodyDataBrokerInfo `json:"brokerInfo,omitempty" xml:"brokerInfo,omitempty" type:"Struct"`
-	// The consumer message trace information.
+	// The consumer trace information.
 	ConsumerInfos []*GetTraceResponseBodyDataConsumerInfos `json:"consumerInfos,omitempty" xml:"consumerInfos,omitempty" type:"Repeated"`
 	// The instance ID.
 	//
@@ -176,7 +176,7 @@ type GetTraceResponseBodyData struct {
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
 	// The message information.
 	MessageInfo *GetTraceResponseBodyDataMessageInfo `json:"messageInfo,omitempty" xml:"messageInfo,omitempty" type:"Struct"`
-	// The producer message trace information.
+	// The producer trace information.
 	ProducerInfo *GetTraceResponseBodyDataProducerInfo `json:"producerInfo,omitempty" xml:"producerInfo,omitempty" type:"Struct"`
 	// The region ID.
 	//
@@ -292,7 +292,7 @@ func (s *GetTraceResponseBodyData) Validate() error {
 }
 
 type GetTraceResponseBodyDataBrokerInfo struct {
-	// The scheduled message status.
+	// The scheduled status.
 	//
 	// example:
 	//
@@ -300,13 +300,13 @@ type GetTraceResponseBodyDataBrokerInfo struct {
 	DelayStatus *string `json:"delayStatus,omitempty" xml:"delayStatus,omitempty"`
 	// The list of operations.
 	Operations []*GetTraceResponseBodyDataBrokerInfoOperations `json:"operations,omitempty" xml:"operations,omitempty" type:"Repeated"`
-	// The preset delivery time, in YYYY-MM-DD HH:mm:ss format.
+	// The preset delivery time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2023-03-22 12:17:08
 	PresetDelayTime *string `json:"presetDelayTime,omitempty" xml:"presetDelayTime,omitempty"`
-	// The recall result. This field is non-empty when a recall record exists.
+	// The recall result. This field is not empty when a recall record exists.
 	//
 	// example:
 	//
@@ -372,7 +372,7 @@ func (s *GetTraceResponseBodyDataBrokerInfo) Validate() error {
 }
 
 type GetTraceResponseBodyDataBrokerInfoOperations struct {
-	// The operation time, in YYYY-MM-DD HH:mm:ss format.
+	// The operation time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -429,7 +429,7 @@ type GetTraceResponseBodyDataConsumerInfos struct {
 	//
 	// GID_inspector_group
 	ConsumerGroupId *string `json:"consumerGroupId,omitempty" xml:"consumerGroupId,omitempty"`
-	// The dead-letter message information.
+	// The dead-letter information.
 	DeadLetterInfo *GetTraceResponseBodyDataConsumerInfosDeadLetterInfo `json:"deadLetterInfo,omitempty" xml:"deadLetterInfo,omitempty" type:"Struct"`
 	// Indicates whether the message is a dead-letter message.
 	//
@@ -519,7 +519,7 @@ type GetTraceResponseBodyDataConsumerInfosDeadLetterInfo struct {
 	//
 	// 7F000001001F7A4F0F29463F0376047D
 	MessageId *string `json:"messageId,omitempty" xml:"messageId,omitempty"`
-	// The time when the message arrived in the dead-letter queue, in YYYY-MM-DD HH:mm:ss format.
+	// The time when the message was sent to the dead-letter queue. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -689,13 +689,13 @@ type GetTraceResponseBodyDataConsumerInfosRecordsOperations struct {
 	//
 	// true
 	DeadMessage *bool `json:"deadMessage,omitempty" xml:"deadMessage,omitempty"`
-	// The invisible time, in milliseconds.
+	// The invisibility duration in milliseconds.
 	//
 	// example:
 	//
 	// 100
 	InvisibleTime *int64 `json:"invisibleTime,omitempty" xml:"invisibleTime,omitempty"`
-	// The operation time, in YYYY-MM-DD HH:mm:ss format.
+	// The operation time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -764,13 +764,13 @@ type GetTraceResponseBodyDataMessageInfo struct {
 	//
 	// {}
 	Body *string `json:"body,omitempty" xml:"body,omitempty"`
-	// The origin of the message.
+	// The host that generated the message.
 	//
 	// example:
 	//
 	// x.x.x.x
 	BornHost *string `json:"bornHost,omitempty" xml:"bornHost,omitempty"`
-	// The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.
+	// The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -788,11 +788,11 @@ type GetTraceResponseBodyDataMessageInfo struct {
 	//
 	// abc
 	LiteTopicName *string `json:"liteTopicName,omitempty" xml:"liteTopicName,omitempty"`
-	// The previous sharding key. This field is exclusive to ordered messages.
+	// The message group. This field was previously known as the sharding key and is specific to ordered messages.
 	//
 	// example:
 	//
-	// xx
+	// demo-group
 	MessageGroup *string `json:"messageGroup,omitempty" xml:"messageGroup,omitempty"`
 	// The message ID.
 	//
@@ -806,7 +806,7 @@ type GetTraceResponseBodyDataMessageInfo struct {
 	//
 	// example:
 	//
-	// xx
+	// demo-tag
 	MessageTag *string `json:"messageTag,omitempty" xml:"messageTag,omitempty"`
 	// The message type.
 	//
@@ -820,13 +820,13 @@ type GetTraceResponseBodyDataMessageInfo struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The log broker address where the message is stored.
+	// The log broker where the message is stored.
 	//
 	// example:
 	//
 	// x.x.x.x
 	StoreHost *string `json:"storeHost,omitempty" xml:"storeHost,omitempty"`
-	// The time when the message was stored in the log broker, in YYYY-MM-DD HH:mm:ss format.
+	// The time when the message was stored in the log broker. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -842,7 +842,7 @@ type GetTraceResponseBodyDataMessageInfo struct {
 	//
 	// example:
 	//
-	// xx
+	// c1a5b3n9i2o9a***
 	TransactionId *string `json:"transactionId,omitempty" xml:"transactionId,omitempty"`
 	// The user properties.
 	UserProperties map[string]*string `json:"userProperties,omitempty" xml:"userProperties,omitempty"`
@@ -1005,7 +1005,7 @@ func (s *GetTraceResponseBodyDataMessageInfo) Validate() error {
 }
 
 type GetTraceResponseBodyDataProducerInfo struct {
-	// The list of producer records.
+	// The list of production records.
 	Records []*GetTraceResponseBodyDataProducerInfoRecords `json:"records,omitempty" xml:"records,omitempty" type:"Repeated"`
 }
 
@@ -1040,7 +1040,7 @@ func (s *GetTraceResponseBodyDataProducerInfo) Validate() error {
 }
 
 type GetTraceResponseBodyDataProducerInfoRecords struct {
-	// The time when the message arrived, in YYYY-MM-DD HH:mm:ss format.
+	// The arrival time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -1052,7 +1052,7 @@ type GetTraceResponseBodyDataProducerInfoRecords struct {
 	//
 	// xx.xx.xx.xx
 	ClientHost *string `json:"clientHost,omitempty" xml:"clientHost,omitempty"`
-	// The dead-letter queue message ID.
+	// The message ID in the dead-letter queue.
 	//
 	// example:
 	//
@@ -1070,7 +1070,7 @@ type GetTraceResponseBodyDataProducerInfoRecords struct {
 	//
 	// CONSOLE
 	MessageSource *string `json:"messageSource,omitempty" xml:"messageSource,omitempty"`
-	// The time taken to send the message.
+	// The send duration.
 	//
 	// example:
 	//
@@ -1082,13 +1082,13 @@ type GetTraceResponseBodyDataProducerInfoRecords struct {
 	//
 	// SUCCESS
 	ProduceStatus *string `json:"produceStatus,omitempty" xml:"produceStatus,omitempty"`
-	// The time when the message was sent, in YYYY-MM-DD HH:mm:ss format.
+	// The time when the message was sent. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2023-03-22 12:17:08
 	ProduceTime *string `json:"produceTime,omitempty" xml:"produceTime,omitempty"`
-	// The time when the recall request was initiated. This field is non-empty when messageSource is "recall".
+	// The time when the recall request was initiated. This field is not empty when the messageSource is recall.
 	//
 	// example:
 	//
@@ -1098,7 +1098,7 @@ type GetTraceResponseBodyDataProducerInfoRecords struct {
 	//
 	// example:
 	//
-	// xxx
+	// demo-producer
 	UserName *string `json:"userName,omitempty" xml:"userName,omitempty"`
 }
 

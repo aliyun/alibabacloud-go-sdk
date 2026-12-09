@@ -22,19 +22,15 @@ type iCreateInstanceAclRequest interface {
 }
 
 type CreateInstanceAclRequest struct {
-	// The type of the authorized operation.
+	// The authorized operation types.
 	//
-	// Valid operations vary by resource type:
+	// The following operation types are supported for different resource types:
 	//
-	// - Topic: Pub, Sub, and Pub|Sub
+	// - Topic: Pub, Sub, and Pub|Sub.
 	//
-	// - Consumer group: Sub
+	// - Consumer group: Sub.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// Pub
 	Actions []*string `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
 	// The authorization decision.
 	//
@@ -54,7 +50,7 @@ type CreateInstanceAclRequest struct {
 	//
 	// test
 	ResourceName *string `json:"resourceName,omitempty" xml:"resourceName,omitempty"`
-	// The type of the authorized resource.
+	// The authorized resource type.
 	//
 	// This parameter is required.
 	//

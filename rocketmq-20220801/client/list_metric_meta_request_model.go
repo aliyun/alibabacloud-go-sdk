@@ -16,7 +16,7 @@ type iListMetricMetaRequest interface {
 }
 
 type ListMetricMetaRequest struct {
-	// Page number, indicating which page of the results to return.
+	// The page number of the returned results.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type ListMetricMetaRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// Page size, indicating the maximum number of results per page.
+	// The number of entries to return on each page.
 	//
 	// This parameter is required.
 	//

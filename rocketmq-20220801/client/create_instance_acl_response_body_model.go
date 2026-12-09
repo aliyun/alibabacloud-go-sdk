@@ -30,11 +30,11 @@ type iCreateInstanceAclResponseBody interface {
 }
 
 type CreateInstanceAclResponseBody struct {
-	// The access denial details. This field is returned only when access is denied because the user lacks RAM permissions.
+	// The access denial details. This field is returned only when user access is denied due to insufficient RAM permissions.
 	//
 	// example:
 	//
-	// xxx
+	// {"AuthAction":"rocketmq:CreateInstanceAcl","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
 	// The error code.
 	//

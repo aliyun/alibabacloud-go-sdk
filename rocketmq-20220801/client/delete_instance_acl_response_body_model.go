@@ -30,11 +30,11 @@ type iDeleteInstanceAclResponseBody interface {
 }
 
 type DeleteInstanceAclResponseBody struct {
-	// The access denial details. This field is returned only when user access is denied due to insufficient RAM permissions.
+	// The access denial details. This field is returned only when access is denied due to insufficient RAM permissions.
 	//
 	// example:
 	//
-	// xxx
+	// {"AuthAction":"rocketmq:DeleteInstanceAcl","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
 	AccessDeniedDetail *string `json:"accessDeniedDetail,omitempty" xml:"accessDeniedDetail,omitempty"`
 	// The error code.
 	//
