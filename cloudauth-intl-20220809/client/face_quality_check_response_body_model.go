@@ -20,10 +20,30 @@ type iFaceQualityCheckResponseBody interface {
 }
 
 type FaceQualityCheckResponseBody struct {
-	Code      *string                             `json:"Code,omitempty" xml:"Code,omitempty"`
-	Message   *string                             `json:"Message,omitempty" xml:"Message,omitempty"`
-	RequestId *string                             `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Result    *FaceQualityCheckResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
+	// The return code.
+	//
+	// example:
+	//
+	// Success
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The return message.
+	//
+	// example:
+	//
+	// success
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The request ID.
+	//
+	// example:
+	//
+	// 01A1E753-4906-5161-B1E5-80EB688D5920
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The return result.
+	//
+	// example:
+	//
+	// {\"SubCode\": \"200\", \"ExtFaceInfo\": \"***\", \"Passed\": \"Y\"}
+	Result *FaceQualityCheckResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 }
 
 func (s FaceQualityCheckResponseBody) String() string {
@@ -80,10 +100,46 @@ func (s *FaceQualityCheckResponseBody) Validate() error {
 }
 
 type FaceQualityCheckResponseBodyResult struct {
-	ExtFaceInfo   *FaceQualityCheckResponseBodyResultExtFaceInfo `json:"ExtFaceInfo,omitempty" xml:"ExtFaceInfo,omitempty" type:"Struct"`
-	Passed        *string                                        `json:"Passed,omitempty" xml:"Passed,omitempty"`
-	SubCode       *string                                        `json:"SubCode,omitempty" xml:"SubCode,omitempty"`
-	TransactionId *string                                        `json:"TransactionId,omitempty" xml:"TransactionId,omitempty"`
+	// The related result information.
+	//
+	// example:
+	//
+	// {
+	//
+	//   "FaceQualityScore": 76.69,
+	//
+	//   "SharpnessScore": 60.78,
+	//
+	//   "KaOcclusionScore": 100,
+	//
+	//   "OcclusionScore": 99.99,
+	//
+	//   "IlluminationScore": 97.43
+	//
+	// }
+	ExtFaceInfo *FaceQualityCheckResponseBodyResultExtFaceInfo `json:"ExtFaceInfo,omitempty" xml:"ExtFaceInfo,omitempty" type:"Struct"`
+	// Indicates whether the verification is passed. Valid values:
+	//
+	// - Y: Passed.
+	//
+	// - N: Failed.
+	//
+	// example:
+	//
+	// Y
+	Passed *string `json:"Passed,omitempty" xml:"Passed,omitempty"`
+	// The description of the verification result.
+	//
+	// example:
+	//
+	// 200
+	SubCode *string `json:"SubCode,omitempty" xml:"SubCode,omitempty"`
+	// The unique identifier of the verification request.
+	//
+	// example:
+	//
+	// shsf35a86887d3c3e937a2fed304764e
+	TransactionId *string `json:"TransactionId,omitempty" xml:"TransactionId,omitempty"`
 }
 
 func (s FaceQualityCheckResponseBodyResult) String() string {
@@ -140,22 +196,32 @@ func (s *FaceQualityCheckResponseBodyResult) Validate() error {
 }
 
 type FaceQualityCheckResponseBodyResultExtFaceInfo struct {
+	// The overall quality score.
+	//
 	// example:
 	//
 	// 39.04
 	FaceQualityScore *float64 `json:"FaceQualityScore,omitempty" xml:"FaceQualityScore,omitempty"`
+	// The illumination score.
+	//
 	// example:
 	//
 	// 0.02
 	IlluminationScore *float64 `json:"IlluminationScore,omitempty" xml:"IlluminationScore,omitempty"`
+	// The key area occlusion score.
+	//
 	// example:
 	//
 	// 20
 	KaOcclusionScore *float64 `json:"KaOcclusionScore,omitempty" xml:"KaOcclusionScore,omitempty"`
+	// The occlusion score.
+	//
 	// example:
 	//
 	// 50.26
 	OcclusionScore *float64 `json:"OcclusionScore,omitempty" xml:"OcclusionScore,omitempty"`
+	// The sharpness score.
+	//
 	// example:
 	//
 	// 86.47

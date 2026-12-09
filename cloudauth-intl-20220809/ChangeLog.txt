@@ -1,3 +1,7 @@
+2026-12-09 Version: v3.24.0
+- Support API AddressVerifyPro.
+
+
 2026-12-08 Version: v3.23.0
 - Support API FaceAttributeCheck.
 - Support API FaceQualityCheck.

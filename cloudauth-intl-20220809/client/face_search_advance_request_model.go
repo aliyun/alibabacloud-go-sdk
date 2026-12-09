@@ -27,17 +27,58 @@ type iFaceSearchAdvanceRequest interface {
 }
 
 type FaceSearchAdvanceRequest struct {
+	// The codes of the face databases created in the console. You can query up to 10 face databases at a time. Separate multiple face database codes with commas.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// shopk1ixr2
 	FaceGroupCodes *string `json:"FaceGroupCodes,omitempty" xml:"FaceGroupCodes,omitempty"`
+	// Specifies whether to enable the face quality check feature. By default, this feature is disabled. Valid values:
+	//
+	// - N: disabled
+	//
+	// - Y: enabled
+	//
 	// example:
 	//
 	// Y
-	FaceQualityCheck            *string   `json:"FaceQualityCheck,omitempty" xml:"FaceQualityCheck,omitempty"`
-	MerchantUserId              *string   `json:"MerchantUserId,omitempty" xml:"MerchantUserId,omitempty"`
-	ReturnFaces                 *string   `json:"ReturnFaces,omitempty" xml:"ReturnFaces,omitempty"`
-	SourceFacePicture           *string   `json:"SourceFacePicture,omitempty" xml:"SourceFacePicture,omitempty"`
+	FaceQualityCheck *string `json:"FaceQualityCheck,omitempty" xml:"FaceQualityCheck,omitempty"`
+	// The custom user identifier defined by the merchant, or other identifiers that can identify the user, such as a phone number or email address. Desensitize or hash this field in advance.
+	//
+	// example:
+	//
+	// 123456789
+	MerchantUserId *string `json:"MerchantUserId,omitempty" xml:"MerchantUserId,omitempty"`
+	// The number of faces to return when multiple faces exceed the matching threshold.
+	//
+	// - Default value: 1.
+	//
+	// - Maximum value: 5.
+	//
+	// example:
+	//
+	// 1
+	ReturnFaces *string `json:"ReturnFaces,omitempty" xml:"ReturnFaces,omitempty"`
+	// The Base64-encoded string of the image. If you pass the face image as a Base64-encoded string, check the image size and do not upload oversized images.
+	//
+	// example:
+	//
+	// base64
+	SourceFacePicture *string `json:"SourceFacePicture,omitempty" xml:"SourceFacePicture,omitempty"`
+	// The file stream of the face image.
+	//
+	// example:
+	//
+	// InputStream
 	SourceFacePictureFileObject io.Reader `json:"SourceFacePictureFile,omitempty" xml:"SourceFacePictureFile,omitempty"`
-	SourceFacePictureUrl        *string   `json:"SourceFacePictureUrl,omitempty" xml:"SourceFacePictureUrl,omitempty"`
+	// The URL of the face image. The URL must be a publicly accessible HTTPS link.
+	//
+	// example:
+	//
+	// https://***face1.jpeg
+	SourceFacePictureUrl *string `json:"SourceFacePictureUrl,omitempty" xml:"SourceFacePictureUrl,omitempty"`
 }
 
 func (s FaceSearchAdvanceRequest) String() string {

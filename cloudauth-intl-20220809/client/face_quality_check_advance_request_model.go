@@ -21,10 +21,30 @@ type iFaceQualityCheckAdvanceRequest interface {
 }
 
 type FaceQualityCheckAdvanceRequest struct {
-	MerchantUserId              *string   `json:"MerchantUserId,omitempty" xml:"MerchantUserId,omitempty"`
-	SourceFacePicture           *string   `json:"SourceFacePicture,omitempty" xml:"SourceFacePicture,omitempty"`
+	// The custom user ID or other identifier that can identify a specific user, such as a phone number or email address. Mask the value of this field in advance, such as by hashing the value.
+	//
+	// example:
+	//
+	// 123456789
+	MerchantUserId *string `json:"MerchantUserId,omitempty" xml:"MerchantUserId,omitempty"`
+	// The Base64-encoded string of the image. If you use Base64 encoding to pass the face image, check the image size and do not upload oversized images.
+	//
+	// example:
+	//
+	// base64
+	SourceFacePicture *string `json:"SourceFacePicture,omitempty" xml:"SourceFacePicture,omitempty"`
+	// The file stream of the face image.
+	//
+	// example:
+	//
+	// InputStream
 	SourceFacePictureFileObject io.Reader `json:"SourceFacePictureFile,omitempty" xml:"SourceFacePictureFile,omitempty"`
-	SourceFacePictureUrl        *string   `json:"SourceFacePictureUrl,omitempty" xml:"SourceFacePictureUrl,omitempty"`
+	// The URL of the face image. The URL must be a publicly accessible HTTP or HTTPS link.
+	//
+	// example:
+	//
+	// https://***face1.jpeg
+	SourceFacePictureUrl *string `json:"SourceFacePictureUrl,omitempty" xml:"SourceFacePictureUrl,omitempty"`
 }
 
 func (s FaceQualityCheckAdvanceRequest) String() string {

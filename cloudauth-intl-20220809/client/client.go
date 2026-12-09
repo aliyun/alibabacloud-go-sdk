@@ -537,6 +537,84 @@ func (client *Client) AddressVerifyIntl(request *AddressVerifyIntlRequest) (_res
 
 // Summary:
 //
+// 地址核验
+//
+// Description:
+//
+// 基于设备相关信息判断当前设备是否位于允许的国家
+//
+// @param request - AddressVerifyProRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AddressVerifyProResponse
+func (client *Client) AddressVerifyProWithOptions(request *AddressVerifyProRequest, runtime *dara.RuntimeOptions) (_result *AddressVerifyProResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AllowedCountry) {
+		body["AllowedCountry"] = request.AllowedCountry
+	}
+
+	if !dara.IsNil(request.DeviceToken) {
+		body["DeviceToken"] = request.DeviceToken
+	}
+
+	if !dara.IsNil(request.ProductCode) {
+		body["ProductCode"] = request.ProductCode
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AddressVerifyPro"),
+		Version:     dara.String("2022-08-09"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AddressVerifyProResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 地址核验
+//
+// Description:
+//
+// 基于设备相关信息判断当前设备是否位于允许的国家
+//
+// @param request - AddressVerifyProRequest
+//
+// @return AddressVerifyProResponse
+func (client *Client) AddressVerifyPro(request *AddressVerifyProRequest) (_result *AddressVerifyProResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &AddressVerifyProResponse{}
+	_body, _err := client.AddressVerifyProWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Verifies an address.
 //
 // @param request - AddressVerifyV2IntlRequest
@@ -3595,7 +3673,11 @@ func (client *Client) EkycVerifyV2Advance(request *EkycVerifyV2AdvanceRequest, r
 
 // Summary:
 //
-// 人脸属性检查
+// Checks face attributes.
+//
+// Description:
+//
+// Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.
 //
 // @param request - FaceAttributeCheckRequest
 //
@@ -3651,7 +3733,11 @@ func (client *Client) FaceAttributeCheckWithOptions(request *FaceAttributeCheckR
 
 // Summary:
 //
-// 人脸属性检查
+// Checks face attributes.
+//
+// Description:
+//
+// Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.
 //
 // @param request - FaceAttributeCheckRequest
 //
@@ -4722,7 +4808,11 @@ func (client *Client) FaceLivenessV2Advance(request *FaceLivenessV2AdvanceReques
 
 // Summary:
 //
-// 人脸质量检查
+// Checks the quality of a face.
+//
+// Description:
+//
+// Submits a face image and returns the quality score and qualification result.
 //
 // @param request - FaceQualityCheckRequest
 //
@@ -4778,7 +4868,11 @@ func (client *Client) FaceQualityCheckWithOptions(request *FaceQualityCheckReque
 
 // Summary:
 //
-// 人脸质量检查
+// Checks the quality of a face.
+//
+// Description:
+//
+// Submits a face image and returns the quality score and qualification result.
 //
 // @param request - FaceQualityCheckRequest
 //
@@ -4903,7 +4997,11 @@ func (client *Client) FaceQualityCheckAdvance(request *FaceQualityCheckAdvanceRe
 
 // Summary:
 //
-// 人脸检索
+// Searches for a face.
+//
+// Description:
+//
+// Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.
 //
 // @param request - FaceSearchRequest
 //
@@ -4971,7 +5069,11 @@ func (client *Client) FaceSearchWithOptions(request *FaceSearchRequest, runtime 
 
 // Summary:
 //
-// 人脸检索
+// Searches for a face.
+//
+// Description:
+//
+// Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.
 //
 // @param request - FaceSearchRequest
 //

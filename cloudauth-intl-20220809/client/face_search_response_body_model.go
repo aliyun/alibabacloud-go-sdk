@@ -20,10 +20,30 @@ type iFaceSearchResponseBody interface {
 }
 
 type FaceSearchResponseBody struct {
-	Code      *string                       `json:"Code,omitempty" xml:"Code,omitempty"`
-	Message   *string                       `json:"Message,omitempty" xml:"Message,omitempty"`
-	RequestId *string                       `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Result    *FaceSearchResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
+	// The return code.
+	//
+	// example:
+	//
+	// Success
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The returned message.
+	//
+	// example:
+	//
+	// success
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The request ID.
+	//
+	// example:
+	//
+	// 01A2106E-8705-599A-8435-E2F11C18D96C
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The returned result.
+	//
+	// example:
+	//
+	// {\"SubCode\": \"200\", \"ExtFaceInfo\": \"***\", \"Passed\": \"Y\"}
+	Result *FaceSearchResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 }
 
 func (s FaceSearchResponseBody) String() string {
@@ -80,11 +100,74 @@ func (s *FaceSearchResponseBody) Validate() error {
 }
 
 type FaceSearchResponseBodyResult struct {
-	DuplicateFace *string                                  `json:"DuplicateFace,omitempty" xml:"DuplicateFace,omitempty"`
-	ExtFaceInfo   *FaceSearchResponseBodyResultExtFaceInfo `json:"ExtFaceInfo,omitempty" xml:"ExtFaceInfo,omitempty" type:"Struct"`
-	Passed        *string                                  `json:"Passed,omitempty" xml:"Passed,omitempty"`
-	SubCode       *string                                  `json:"SubCode,omitempty" xml:"SubCode,omitempty"`
-	TransactionId *string                                  `json:"TransactionId,omitempty" xml:"TransactionId,omitempty"`
+	// The duplicate face search result. This parameter is returned when a similar face is retrieved.
+	//
+	// The following fields are returned:
+	//
+	// - faceGroupCode: the code of the face database to which the similar face belongs.
+	//
+	// - faceId: the ID of the similar face.
+	//
+	// - merchantUserId: the unique user ID of the similar face.
+	//
+	// - score: the similarity score of the similar face.
+	//
+	// example:
+	//
+	// [
+	//
+	//     {
+	//
+	//         "faceGroupCode": "sg7****uzt",
+	//
+	//         "faceId": "f5a921*******9e792ec84c8f0ca592a",
+	//
+	//         "merchantUserId": "fa****01"
+	//
+	//     }
+	//
+	// ]
+	DuplicateFace *string `json:"DuplicateFace,omitempty" xml:"DuplicateFace,omitempty"`
+	// The related result information.
+	//
+	// example:
+	//
+	// {
+	//
+	//   "FaceQualityScore": 76.69,
+	//
+	//   "SharpnessScore": 60.78,
+	//
+	//   "KaOcclusionScore": 100,
+	//
+	//   "OcclusionScore": 99.99,
+	//
+	//   "IlluminationScore": 97.43
+	//
+	// }
+	ExtFaceInfo *FaceSearchResponseBodyResultExtFaceInfo `json:"ExtFaceInfo,omitempty" xml:"ExtFaceInfo,omitempty" type:"Struct"`
+	// Indicates whether the authentication is passed. Valid values:
+	//
+	// - Y: passed
+	//
+	// - N: failed
+	//
+	// example:
+	//
+	// Y
+	Passed *string `json:"Passed,omitempty" xml:"Passed,omitempty"`
+	// The description of the authentication result.
+	//
+	// example:
+	//
+	// 200
+	SubCode *string `json:"SubCode,omitempty" xml:"SubCode,omitempty"`
+	// The unique identifier of the authentication request.
+	//
+	// example:
+	//
+	// hksb7ba1b28130d24e015d694361****
+	TransactionId *string `json:"TransactionId,omitempty" xml:"TransactionId,omitempty"`
 }
 
 func (s FaceSearchResponseBodyResult) String() string {
@@ -150,22 +233,32 @@ func (s *FaceSearchResponseBodyResult) Validate() error {
 }
 
 type FaceSearchResponseBodyResultExtFaceInfo struct {
+	// The overall quality score.
+	//
 	// example:
 	//
 	// 39.04
 	FaceQualityScore *float64 `json:"FaceQualityScore,omitempty" xml:"FaceQualityScore,omitempty"`
+	// The illumination score.
+	//
 	// example:
 	//
 	// 0.02
 	IlluminationScore *float64 `json:"IlluminationScore,omitempty" xml:"IlluminationScore,omitempty"`
+	// The key area occlusion score.
+	//
 	// example:
 	//
 	// 20
 	KaOcclusionScore *float64 `json:"KaOcclusionScore,omitempty" xml:"KaOcclusionScore,omitempty"`
+	// The occlusion score.
+	//
 	// example:
 	//
 	// 50.26
 	OcclusionScore *float64 `json:"OcclusionScore,omitempty" xml:"OcclusionScore,omitempty"`
+	// The sharpness score.
+	//
 	// example:
 	//
 	// 86.47
