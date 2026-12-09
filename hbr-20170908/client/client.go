@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("hbr")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	client.EndpointMap = map[string]*string{
 		"ap-northeast-2-pop":          dara.String("hbr.aliyuncs.com"),
@@ -91,7 +99,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Registers a Container Service for Kubernetes (ACK) cluster.
+// Registers a container cluster.
 //
 // @param request - AddContainerClusterRequest
 //
@@ -151,7 +159,7 @@ func (client *Client) AddContainerClusterWithOptions(request *AddContainerCluste
 
 // Summary:
 //
-// Registers a Container Service for Kubernetes (ACK) cluster.
+// Registers a container cluster.
 //
 // @param request - AddContainerClusterRequest
 //
@@ -169,7 +177,7 @@ func (client *Client) AddContainerCluster(request *AddContainerClusterRequest) (
 
 // Summary:
 //
-// Create a cross-account management relationship.
+// Adds a cross-account management relationship.
 //
 // @param request - AddCrossAccountRequest
 //
@@ -225,7 +233,7 @@ func (client *Client) AddCrossAccountWithOptions(request *AddCrossAccountRequest
 
 // Summary:
 //
-// Create a cross-account management relationship.
+// Adds a cross-account management relationship.
 //
 // @param request - AddCrossAccountRequest
 //
@@ -247,11 +255,11 @@ func (client *Client) AddCrossAccount(request *AddCrossAccountRequest) (_result 
 //
 // Description:
 //
-// - The local NAS backup feature supports the local NAS (`COMMON_NAS`) data source type.
+// - For the on-premises NAS backup feature, the supported data source type is on-premises NAS (COMMON_NAS).
 //
-// - The CPFS backup feature supports the following data source types: CPFS (`CPFS`), CPFS AI-Computing Edition (`BMCPFS`), and other large-scale file system (`COMMON_FILE_SYSTEM`).
+// - For the CPFS backup feature, the supported data source types are Cloud Parallel File Storage (CPFS), CPFS for AI (BMCPFS), and other large-scale file systems (COMMON_FILE_SYSTEM).
 //
-// - The archive feature supports the following data source types: local NAS (`COMMON_NAS`), HDFS (`HDFS`), and S3 (`S3`).
+// - For the archiving feature, the supported data source types are on-premises NAS (COMMON_NAS), HDFS (HDFS), and S3 (S3).
 //
 // @param request - AddDataSourceRequest
 //
@@ -343,11 +351,11 @@ func (client *Client) AddDataSourceWithOptions(request *AddDataSourceRequest, ru
 //
 // Description:
 //
-// - The local NAS backup feature supports the local NAS (`COMMON_NAS`) data source type.
+// - For the on-premises NAS backup feature, the supported data source type is on-premises NAS (COMMON_NAS).
 //
-// - The CPFS backup feature supports the following data source types: CPFS (`CPFS`), CPFS AI-Computing Edition (`BMCPFS`), and other large-scale file system (`COMMON_FILE_SYSTEM`).
+// - For the CPFS backup feature, the supported data source types are Cloud Parallel File Storage (CPFS), CPFS for AI (BMCPFS), and other large-scale file systems (COMMON_FILE_SYSTEM).
 //
-// - The archive feature supports the following data source types: local NAS (`COMMON_NAS`), HDFS (`HDFS`), and S3 (`S3`).
+// - For the archiving feature, the supported data source types are on-premises NAS (COMMON_NAS), HDFS (HDFS), and S3 (S3).
 //
 // @param request - AddDataSourceRequest
 //
@@ -365,7 +373,7 @@ func (client *Client) AddDataSource(request *AddDataSourceRequest) (_result *Add
 
 // Summary:
 //
-// Browses the list of backup files in a specified backup snapshot.
+// Browses the backup file list.
 //
 // @param request - BrowseFilesRequest
 //
@@ -461,7 +469,7 @@ func (client *Client) BrowseFilesWithOptions(request *BrowseFilesRequest, runtim
 
 // Summary:
 //
-// Browses the list of backup files in a specified backup snapshot.
+// Browses the backup file list.
 //
 // @param request - BrowseFilesRequest
 //
@@ -619,15 +627,15 @@ func (client *Client) CancelRestoreJob(request *CancelRestoreJobRequest) (_resul
 
 // Summary:
 //
-// Changes the resource group to which an instance belongs.
+// Modifies the resource group of an instance.
 //
 // Description:
 //
-//	  In the Cloud Backup console, you can use resource groups to manage resources such as backup vaults, Cloud Backup clients, and SAP HANA instances.
+// - In Cloud Backup, you can use resource groups to conveniently manage resources such as backup vaults, backup clients, and SAP HANA instances.
 //
-//		- A resource is a cloud service entity that you create on Alibaba Cloud, such as an Elastic Compute Service (ECS) instance, a backup vault, or an SAP HANA instance.
+// - A resource is a cloud service entity that you create in Alibaba Cloud, such as an ECS instance, a backup vault, or an SAP HANA instance.
 //
-//		- You can sort resources owned by your Alibaba Cloud account into various resource groups. Resource groups facilitate resource management among multiple projects or applications within your Alibaba Cloud account and simplify permission management.
+// - A resource group is a mechanism for grouping and managing resources within an Alibaba Cloud account. Resource groups help you resolve the complexities of grouping resources for multiple projects or applications and managing user authorizations within a single cloud account.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -679,15 +687,15 @@ func (client *Client) ChangeResourceGroupWithOptions(request *ChangeResourceGrou
 
 // Summary:
 //
-// Changes the resource group to which an instance belongs.
+// Modifies the resource group of an instance.
 //
 // Description:
 //
-//	  In the Cloud Backup console, you can use resource groups to manage resources such as backup vaults, Cloud Backup clients, and SAP HANA instances.
+// - In Cloud Backup, you can use resource groups to conveniently manage resources such as backup vaults, backup clients, and SAP HANA instances.
 //
-//		- A resource is a cloud service entity that you create on Alibaba Cloud, such as an Elastic Compute Service (ECS) instance, a backup vault, or an SAP HANA instance.
+// - A resource is a cloud service entity that you create in Alibaba Cloud, such as an ECS instance, a backup vault, or an SAP HANA instance.
 //
-//		- You can sort resources owned by your Alibaba Cloud account into various resource groups. Resource groups facilitate resource management among multiple projects or applications within your Alibaba Cloud account and simplify permission management.
+// - A resource group is a mechanism for grouping and managing resources within an Alibaba Cloud account. Resource groups help you resolve the complexities of grouping resources for multiple projects or applications and managing user authorizations within a single cloud account.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -705,7 +713,7 @@ func (client *Client) ChangeResourceGroup(request *ChangeResourceGroupRequest) (
 
 // Summary:
 //
-// Checks whether the current user has permissions to access a specific resource or page.
+// Checks whether the user has permissions to access the current resource or page.
 //
 // @param request - CheckRoleRequest
 //
@@ -757,7 +765,7 @@ func (client *Client) CheckRoleWithOptions(request *CheckRoleRequest, runtime *d
 
 // Summary:
 //
-// Checks whether the current user has permissions to access a specific resource or page.
+// Checks whether the user has permissions to access the current resource or page.
 //
 // @param request - CheckRoleRequest
 //
@@ -775,7 +783,7 @@ func (client *Client) CheckRole(request *CheckRoleRequest) (_result *CheckRoleRe
 
 // Summary:
 //
-// Creates a backup job.
+// Creates a manual backup job.
 //
 // @param tmpReq - CreateBackupJobRequest
 //
@@ -893,7 +901,7 @@ func (client *Client) CreateBackupJobWithOptions(tmpReq *CreateBackupJobRequest,
 
 // Summary:
 //
-// Creates a backup job.
+// Creates a manual backup job.
 //
 // @param request - CreateBackupJobRequest
 //
@@ -1153,11 +1161,11 @@ func (client *Client) CreateBackupPlan(request *CreateBackupPlanRequest) (_resul
 
 // Summary:
 //
-// Installs one or more Cloud Backup clients on specified instances.
+// Installs one or more Cloud Backup clients on a specified instance.
 //
 // Description:
 //
-// Before you call this operation, make sure that you fully understand the billing methods and pricing of Cloud Backup. For more information, see [Billing methods and billable items](https://help.aliyun.com/document_detail/89062.html).
+// Before calling this operation, make sure that you fully understand the Billable methods and pricing of Cloud Backup. For more information, see [Billable methods and billable items](https://help.aliyun.com/document_detail/89062.html).
 //
 // @param request - CreateClientsRequest
 //
@@ -1229,11 +1237,11 @@ func (client *Client) CreateClientsWithOptions(request *CreateClientsRequest, ru
 
 // Summary:
 //
-// Installs one or more Cloud Backup clients on specified instances.
+// Installs one or more Cloud Backup clients on a specified instance.
 //
 // Description:
 //
-// Before you call this operation, make sure that you fully understand the billing methods and pricing of Cloud Backup. For more information, see [Billing methods and billable items](https://help.aliyun.com/document_detail/89062.html).
+// Before calling this operation, make sure that you fully understand the Billable methods and pricing of Cloud Backup. For more information, see [Billable methods and billable items](https://help.aliyun.com/document_detail/89062.html).
 //
 // @param request - CreateClientsRequest
 //
@@ -1251,17 +1259,17 @@ func (client *Client) CreateClients(request *CreateClientsRequest) (_result *Cre
 
 // Summary:
 //
-// Creates a backup plan for an SAP HANA instance.
+// Creates an SAP HANA backup plan.
 //
 // Description:
 //
-//	  A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.
+// - A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
 //
-//		- You can specify only one type of data source in a backup plan.
+// - A backup plan supports only one data source.
 //
-//		- You can specify only one interval as a backup cycle in a backup plan.
+// - A backup plan supports only a single backup cycle policy with a fixed time interval.
 //
-//		- Each backup plan allows you to back up data to only one backup vault.
+// - A backup plan can back up data to only one backup vault.
 //
 // @param request - CreateHanaBackupPlanRequest
 //
@@ -1333,17 +1341,17 @@ func (client *Client) CreateHanaBackupPlanWithOptions(request *CreateHanaBackupP
 
 // Summary:
 //
-// Creates a backup plan for an SAP HANA instance.
+// Creates an SAP HANA backup plan.
 //
 // Description:
 //
-//	  A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.
+// - A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
 //
-//		- You can specify only one type of data source in a backup plan.
+// - A backup plan supports only one data source.
 //
-//		- You can specify only one interval as a backup cycle in a backup plan.
+// - A backup plan supports only a single backup cycle policy with a fixed time interval.
 //
-//		- Each backup plan allows you to back up data to only one backup vault.
+// - A backup plan can back up data to only one backup vault.
 //
 // @param request - CreateHanaBackupPlanRequest
 //
@@ -1365,7 +1373,7 @@ func (client *Client) CreateHanaBackupPlan(request *CreateHanaBackupPlanRequest)
 //
 // Description:
 //
-// To register an SAP HANA instance, you must configure the SAP HANA connection information. After the SAP HANA instance is registered, Cloud Backup installs a backup client on the node of the SAP HANA instance.
+// Registering an SAP HANA instance requires configuring the SAP HANA connection information. After the instance is registered, Cloud Backup installs a backup client on the nodes of the SAP HANA instance.
 //
 // @param request - CreateHanaInstanceRequest
 //
@@ -1469,7 +1477,7 @@ func (client *Client) CreateHanaInstanceWithOptions(request *CreateHanaInstanceR
 //
 // Description:
 //
-// To register an SAP HANA instance, you must configure the SAP HANA connection information. After the SAP HANA instance is registered, Cloud Backup installs a backup client on the node of the SAP HANA instance.
+// Registering an SAP HANA instance requires configuring the SAP HANA connection information. After the instance is registered, Cloud Backup installs a backup client on the nodes of the SAP HANA instance.
 //
 // @param request - CreateHanaInstanceRequest
 //
@@ -1491,7 +1499,7 @@ func (client *Client) CreateHanaInstance(request *CreateHanaInstanceRequest) (_r
 //
 // Description:
 //
-// If you call this operation to restore a database, the database is restored to a specified state. Proceed with caution. For more information, see [Restore databases to an SAP HANA instance](https://help.aliyun.com/document_detail/101178.html).
+// Calls CreateHanaRestore to restore a specified database to a specified state. Proceed with caution. For more information, see [Restore SAP HANA](https://help.aliyun.com/document_detail/101178.html).
 //
 // @param request - CreateHanaRestoreRequest
 //
@@ -1607,7 +1615,7 @@ func (client *Client) CreateHanaRestoreWithOptions(request *CreateHanaRestoreReq
 //
 // Description:
 //
-// If you call this operation to restore a database, the database is restored to a specified state. Proceed with caution. For more information, see [Restore databases to an SAP HANA instance](https://help.aliyun.com/document_detail/101178.html).
+// Calls CreateHanaRestore to restore a specified database to a specified state. Proceed with caution. For more information, see [Restore SAP HANA](https://help.aliyun.com/document_detail/101178.html).
 //
 // @param request - CreateHanaRestoreRequest
 //
@@ -1629,9 +1637,9 @@ func (client *Client) CreateHanaRestore(request *CreateHanaRestoreRequest) (_res
 //
 // Description:
 //
-// - Each call supports binding only data sources of the same type to a single policy.
+// - Each call supports binding only data sources of the same type to the same policy.
 //
-// - ECS instances (full server backup) can be bound to only one policy.
+// - An ECS instance can be bound to only one policy.
 //
 // @param tmpReq - CreatePolicyBindingsRequest
 //
@@ -1691,9 +1699,9 @@ func (client *Client) CreatePolicyBindingsWithOptions(tmpReq *CreatePolicyBindin
 //
 // Description:
 //
-// - Each call supports binding only data sources of the same type to a single policy.
+// - Each call supports binding only data sources of the same type to the same policy.
 //
-// - ECS instances (full server backup) can be bound to only one policy.
+// - An ECS instance can be bound to only one policy.
 //
 // @param request - CreatePolicyBindingsRequest
 //
@@ -1715,9 +1723,9 @@ func (client *Client) CreatePolicyBindings(request *CreatePolicyBindingsRequest)
 //
 // Description:
 //
-// A backup policy records the information required for backup. After a backup policy is executed, a backup job is generated to record the backup progress and result. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
+// A backup policy records the information required for backups. After a backup policy is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
 //
-// - A backup policy supports multiple data source types, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Essential Edition, local file backup, Tablestore backup, and CPFS backup.
+// - A backup policy supports multiple data sources, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Standard Edition, local file backup, Tablestore backup, and CPFS backup.
 //
 // - A backup policy supports only a single backup cycle policy with a fixed interval.
 //
@@ -1787,9 +1795,9 @@ func (client *Client) CreatePolicyV2WithOptions(tmpReq *CreatePolicyV2Request, r
 //
 // Description:
 //
-// A backup policy records the information required for backup. After a backup policy is executed, a backup job is generated to record the backup progress and result. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
+// A backup policy records the information required for backups. After a backup policy is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
 //
-// - A backup policy supports multiple data source types, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Essential Edition, local file backup, Tablestore backup, and CPFS backup.
+// - A backup policy supports multiple data sources, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Standard Edition, local file backup, Tablestore backup, and CPFS backup.
 //
 // - A backup policy supports only a single backup cycle policy with a fixed interval.
 //
@@ -1811,13 +1819,13 @@ func (client *Client) CreatePolicyV2(request *CreatePolicyV2Request) (_result *C
 
 // Summary:
 //
-// *[Deprecated]*	- Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication instead for full capabilities.
+// *[Deprecated]*	- Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication to access full capabilities.
 //
 // Description:
 //
 // After the backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the vault status changes to CREATED.
 //
-// Call this operation in the region where the replication target vault resides (VaultRegionId).
+// Call this operation in the region where the replication target vault is located (VaultRegionId).
 //
 // @param request - CreateReplicationVaultRequest
 //
@@ -1893,13 +1901,13 @@ func (client *Client) CreateReplicationVaultWithOptions(request *CreateReplicati
 
 // Summary:
 //
-// *[Deprecated]*	- Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication instead for full capabilities.
+// *[Deprecated]*	- Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication to access full capabilities.
 //
 // Description:
 //
 // After the backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the vault status changes to CREATED.
 //
-// Call this operation in the region where the replication target vault resides (VaultRegionId).
+// Call this operation in the region where the replication target vault is located (VaultRegionId).
 //
 // @param request - CreateReplicationVaultRequest
 //
@@ -1923,7 +1931,7 @@ func (client *Client) CreateReplicationVault(request *CreateReplicationVaultRequ
 //
 // - Creates a restore job based on the selected snapshot and restore destination.
 //
-// - The data source type and the restore destination data source type must be the same.
+// - The data source type must match the data source type of the restore destination.
 //
 // @param tmpReq - CreateRestoreJobRequest
 //
@@ -2097,7 +2105,7 @@ func (client *Client) CreateRestoreJobWithOptions(tmpReq *CreateRestoreJobReques
 //
 // - Creates a restore job based on the selected snapshot and restore destination.
 //
-// - The data source type and the restore destination data source type must be the same.
+// - The data source type must match the data source type of the restore destination.
 //
 // @param request - CreateRestoreJobRequest
 //
@@ -2119,11 +2127,11 @@ func (client *Client) CreateRestoreJob(request *CreateRestoreJobRequest) (_resul
 //
 // Description:
 //
-// 1.  You can directly upload a file to Object Storage Service (OSS) by using a form based on the returned value of this operation.
+// 1. You can use the return values of this operation to upload files directly to the Object Storage Service (OSS) bucket of the service by using a form.
 //
-// 2.  For more information about how to upload a file to OSS by using a form, see OSS documentation.
+// 2. For more information about how to upload files to OSS by using a form, refer to the OSS documentation.
 //
-// 3.  The system periodically deletes files that are uploaded to OSS.
+// 3. The service periodically purges files uploaded to OSS.
 //
 // @param request - CreateTempFileUploadUrlRequest
 //
@@ -2171,11 +2179,11 @@ func (client *Client) CreateTempFileUploadUrlWithOptions(request *CreateTempFile
 //
 // Description:
 //
-// 1.  You can directly upload a file to Object Storage Service (OSS) by using a form based on the returned value of this operation.
+// 1. You can use the return values of this operation to upload files directly to the Object Storage Service (OSS) bucket of the service by using a form.
 //
-// 2.  For more information about how to upload a file to OSS by using a form, see OSS documentation.
+// 2. For more information about how to upload files to OSS by using a form, refer to the OSS documentation.
 //
-// 3.  The system periodically deletes files that are uploaded to OSS.
+// 3. The service periodically purges files uploaded to OSS.
 //
 // @param request - CreateTempFileUploadUrlRequest
 //
@@ -2197,13 +2205,11 @@ func (client *Client) CreateTempFileUploadUrl(request *CreateTempFileUploadUrlRe
 //
 // Description:
 //
-// - Each Alibaba Cloud account can create a maximum of 100 backup vaults.
+// - Each Alibaba Cloud account can create up to 100 backup vaults.
 //
-// - After a backup vault is created, its status is INITIALIZING and an initialization task automatically starts. After the task is successfully completed, the status changes to CREATED. The backup vault can be used for backup jobs only when its status is CREATED.
+// - After a backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the status of the backup vault changes to CREATED. Only then can the vault be used for backup jobs.
 //
-//		Notice:
-//
-//	Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/detail/hbr?) of Cloud Backup.
+//	Notice: Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/detail/hbr?)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybrid-backup-recovery/pricing?) of Cloud Backup.</notice>
 //
 // @param request - CreateVaultRequest
 //
@@ -2283,13 +2289,11 @@ func (client *Client) CreateVaultWithOptions(request *CreateVaultRequest, runtim
 //
 // Description:
 //
-// - Each Alibaba Cloud account can create a maximum of 100 backup vaults.
+// - Each Alibaba Cloud account can create up to 100 backup vaults.
 //
-// - After a backup vault is created, its status is INITIALIZING and an initialization task automatically starts. After the task is successfully completed, the status changes to CREATED. The backup vault can be used for backup jobs only when its status is CREATED.
+// - After a backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the status of the backup vault changes to CREATED. Only then can the vault be used for backup jobs.
 //
-//		Notice:
-//
-//	Before you call this operation, make sure that you understand the billing methods and [pricing](https://www.aliyun.com/price/detail/hbr?) of Cloud Backup.
+//	Notice: Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/detail/hbr?)<props="intl">[pricing](https://www.alibabacloud.com/zh/product/hybrid-backup-recovery/pricing?) of Cloud Backup.</notice>
 //
 // @param request - CreateVaultRequest
 //
@@ -2311,7 +2315,9 @@ func (client *Client) CreateVault(request *CreateVaultRequest) (_result *CreateV
 //
 // Description:
 //
-// Call this method in the region where the destination backup vault is located. Before you use this API, review the billing methods and pricing of Cloud Backup.
+// Call this operation in the region where the replication target vault is located.
+//
+// Make sure that you fully understand the billing methods and pricing of Cloud Backup before you call this operation.
 //
 // @param request - CreateVaultReplicationRequest
 //
@@ -2367,7 +2373,9 @@ func (client *Client) CreateVaultReplicationWithOptions(request *CreateVaultRepl
 //
 // Description:
 //
-// Call this method in the region where the destination backup vault is located. Before you use this API, review the billing methods and pricing of Cloud Backup.
+// Call this operation in the region where the replication target vault is located.
+//
+// Make sure that you fully understand the billing methods and pricing of Cloud Backup before you call this operation.
 //
 // @param request - CreateVaultReplicationRequest
 //
@@ -2462,13 +2470,13 @@ func (client *Client) DeleteAirEcsInstance(request *DeleteAirEcsInstanceRequest)
 
 // Summary:
 //
-// Deletes a Cloud Backup client.
+// Deletes a backup client.
 //
 // Description:
 //
-// - You cannot delete the active Cloud Backup clients that receive heartbeat packets within 1 hour. You can call the UninstallBackupClients operation to uninstall a Cloud Backup client. Then, the client becomes inactive.
+// - You cannot delete an active client that has received a heartbeat within the past hour. Use UninstallBackupClients to uninstall the client and change its state to inactive.
 //
-// - When you perform this operation, resources that are associated with the client are also deleted, including:
+// - This operation cascade deletes resources associated with the client, including:
 //
 //   - Backup plans
 //
@@ -2518,13 +2526,13 @@ func (client *Client) DeleteBackupClientWithOptions(request *DeleteBackupClientR
 
 // Summary:
 //
-// Deletes a Cloud Backup client.
+// Deletes a backup client.
 //
 // Description:
 //
-// - You cannot delete the active Cloud Backup clients that receive heartbeat packets within 1 hour. You can call the UninstallBackupClients operation to uninstall a Cloud Backup client. Then, the client becomes inactive.
+// - You cannot delete an active client that has received a heartbeat within the past hour. Use UninstallBackupClients to uninstall the client and change its state to inactive.
 //
-// - When you perform this operation, resources that are associated with the client are also deleted, including:
+// - This operation cascade deletes resources associated with the client, including:
 //
 //   - Backup plans
 //
@@ -2548,11 +2556,11 @@ func (client *Client) DeleteBackupClient(request *DeleteBackupClientRequest) (_r
 
 // Summary:
 //
-// Deletes the resources of a backup client.
+// Deletes the resources associated with a backup client.
 //
 // Description:
 //
-// This operation does not delete the backup client. It only deletes the resources of the backup client, such as backup plans, backup jobs, and snapshots.
+// Deletes only the resources associated with a backup client, including backup plans, backup jobs, and snapshots, without deleting the backup client itself.
 //
 // @param tmpReq - DeleteBackupClientResourceRequest
 //
@@ -2602,11 +2610,11 @@ func (client *Client) DeleteBackupClientResourceWithOptions(tmpReq *DeleteBackup
 
 // Summary:
 //
-// Deletes the resources of a backup client.
+// Deletes the resources associated with a backup client.
 //
 // Description:
 //
-// This operation does not delete the backup client. It only deletes the resources of the backup client, such as backup plans, backup jobs, and snapshots.
+// Deletes only the resources associated with a backup client, including backup plans, backup jobs, and snapshots, without deleting the backup client itself.
 //
 // @param request - DeleteBackupClientResourceRequest
 //
@@ -2628,9 +2636,9 @@ func (client *Client) DeleteBackupClientResource(request *DeleteBackupClientReso
 //
 // Description:
 //
-// - Deleting a backup plan also deletes the associated backup jobs.
+// - Deleting a backup plan performs a cascade delete on the associated backup jobs.
 //
-// - Deleting a backup plan does not delete existing snapshots.
+// - Deleting a backup plan does not delete existing snapshot files.
 //
 // @param request - DeleteBackupPlanRequest
 //
@@ -2694,9 +2702,9 @@ func (client *Client) DeleteBackupPlanWithOptions(request *DeleteBackupPlanReque
 //
 // Description:
 //
-// - Deleting a backup plan also deletes the associated backup jobs.
+// - Deleting a backup plan performs a cascade delete on the associated backup jobs.
 //
-// - Deleting a backup plan does not delete existing snapshots.
+// - Deleting a backup plan does not delete existing snapshot files.
 //
 // @param request - DeleteBackupPlanRequest
 //
@@ -2784,7 +2792,7 @@ func (client *Client) DeleteClient(request *DeleteClientRequest) (_result *Delet
 
 // Summary:
 //
-// Unregisters a container cluster record in Cloud Backup. After you unregister the cluster, you cannot recover backups of the cluster.
+// Unregisters a container cluster record in Cloud Backup container backup. After the cluster is unregistered, backups under this container cluster cannot be restored.
 //
 // @param request - DeleteContainerClusterRequest
 //
@@ -2832,7 +2840,7 @@ func (client *Client) DeleteContainerClusterWithOptions(request *DeleteContainer
 
 // Summary:
 //
-// Unregisters a container cluster record in Cloud Backup. After you unregister the cluster, you cannot recover backups of the cluster.
+// Unregisters a container cluster record in Cloud Backup container backup. After the cluster is unregistered, backups under this container cluster cannot be restored.
 //
 // @param request - DeleteContainerClusterRequest
 //
@@ -2922,6 +2930,10 @@ func (client *Client) DeleteCrossAccount(request *DeleteCrossAccountRequest) (_r
 //
 // Deletes an SAP HANA backup plan.
 //
+// Description:
+//
+// 备份计划关联了数据源与备份策略以及其他备份所需的信息。备份计划执行后会产生备份任务，记载备份进度与备份结果。如果备份任务成功，会产生一个备份快照。可以使用备份快照创建恢复任务。 一个备份计划仅支持一种数据源。 一个备份计划仅支持单个固定时间间隔的备份周期策略。 一个备份计划仅能向一个备份仓库进行备份。
+//
 // @param request - DeleteHanaBackupPlanRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -2978,6 +2990,10 @@ func (client *Client) DeleteHanaBackupPlanWithOptions(request *DeleteHanaBackupP
 //
 // Deletes an SAP HANA backup plan.
 //
+// Description:
+//
+// 备份计划关联了数据源与备份策略以及其他备份所需的信息。备份计划执行后会产生备份任务，记载备份进度与备份结果。如果备份任务成功，会产生一个备份快照。可以使用备份快照创建恢复任务。 一个备份计划仅支持一种数据源。 一个备份计划仅支持单个固定时间间隔的备份周期策略。 一个备份计划仅能向一个备份仓库进行备份。
+//
 // @param request - DeleteHanaBackupPlanRequest
 //
 // @return DeleteHanaBackupPlanResponse
@@ -2998,7 +3014,7 @@ func (client *Client) DeleteHanaBackupPlan(request *DeleteHanaBackupPlanRequest)
 //
 // Description:
 //
-// If you delete an SAP HANA instance, the existing backup data is also deleted and the running backup and restore jobs fail to be completed. Before you delete the SAP HANA instance, make sure that you no longer need the backup data of the instance and no backup or restore jobs are running for the instance. To delete an SAP HANA instance, you must specify the security identifier (SID) of the instance. The SID is three characters in length and starts with a letter. For more information, see [How to find sid user and instance number of HANA db?](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?)
+// Deleting an instance deletes existing backup data and causes running backup and restore jobs to fail. Before you delete an instance, make sure that you no longer need the backup data of the instance and that no backup or restore jobs are running on the instance. In addition, you must enter the SID to confirm the deletion. The SID must match the HANA instance, start with a letter, and be exactly 3 characters in length. For more information, see [How to find SID](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?).
 //
 // @param request - DeleteHanaInstanceRequest
 //
@@ -3058,7 +3074,7 @@ func (client *Client) DeleteHanaInstanceWithOptions(request *DeleteHanaInstanceR
 //
 // Description:
 //
-// If you delete an SAP HANA instance, the existing backup data is also deleted and the running backup and restore jobs fail to be completed. Before you delete the SAP HANA instance, make sure that you no longer need the backup data of the instance and no backup or restore jobs are running for the instance. To delete an SAP HANA instance, you must specify the security identifier (SID) of the instance. The SID is three characters in length and starts with a letter. For more information, see [How to find sid user and instance number of HANA db?](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?)
+// Deleting an instance deletes existing backup data and causes running backup and restore jobs to fail. Before you delete an instance, make sure that you no longer need the backup data of the instance and that no backup or restore jobs are running on the instance. In addition, you must enter the SID to confirm the deletion. The SID must match the HANA instance, start with a letter, and be exactly 3 characters in length. For more information, see [How to find SID](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?).
 //
 // @param request - DeleteHanaInstanceRequest
 //
@@ -3158,7 +3174,7 @@ func (client *Client) DeletePolicyBinding(request *DeletePolicyBindingRequest) (
 //
 // Description:
 //
-// When you delete a policy, it is detached from all associated data sources. Proceed with caution.
+// Deletes a policy and disassociates it from all data sources bound to the policy. Proceed with caution.
 //
 // @param request - DeletePolicyV2Request
 //
@@ -3206,7 +3222,7 @@ func (client *Client) DeletePolicyV2WithOptions(request *DeletePolicyV2Request, 
 //
 // Description:
 //
-// When you delete a policy, it is detached from all associated data sources. Proceed with caution.
+// Deletes a policy and disassociates it from all data sources bound to the policy. Proceed with caution.
 //
 // @param request - DeletePolicyV2Request
 //
@@ -3372,7 +3388,7 @@ func (client *Client) DeleteUdmDisk(request *DeleteUdmDiskRequest) (_result *Del
 
 // Summary:
 //
-// Stops protection for Elastic Compute Service (ECS) instance backup.
+// Cancels protection for an ECS instance backup.
 //
 // @param request - DeleteUdmEcsInstanceRequest
 //
@@ -3416,7 +3432,7 @@ func (client *Client) DeleteUdmEcsInstanceWithOptions(request *DeleteUdmEcsInsta
 
 // Summary:
 //
-// Stops protection for Elastic Compute Service (ECS) instance backup.
+// Cancels protection for an ECS instance backup.
 //
 // @param request - DeleteUdmEcsInstanceRequest
 //
@@ -3438,9 +3454,9 @@ func (client *Client) DeleteUdmEcsInstance(request *DeleteUdmEcsInstanceRequest)
 //
 // Description:
 //
-//	  You cannot delete a backup vault within 2 hours after the backup vault is created or a backup vault that is in the INITIALIZING state.
+// - You cannot delete a vault that was created within the last 2 hours and is in the INITIALIZING state.
 //
-//		- After you delete a backup vault, all resources that are associated with the backup vault are deleted. The resources include the Cloud Backup client of the old version, backup plans, backup jobs, snapshots, and restore jobs.
+// - Resources associated with the backup vault are also deleted, including legacy file clients, backup plans, backup jobs, snapshots, and restore jobs.
 //
 // @param request - DeleteVaultRequest
 //
@@ -3496,9 +3512,9 @@ func (client *Client) DeleteVaultWithOptions(request *DeleteVaultRequest, runtim
 //
 // Description:
 //
-//	  You cannot delete a backup vault within 2 hours after the backup vault is created or a backup vault that is in the INITIALIZING state.
+// - You cannot delete a vault that was created within the last 2 hours and is in the INITIALIZING state.
 //
-//		- After you delete a backup vault, all resources that are associated with the backup vault are deleted. The resources include the Cloud Backup client of the old version, backup plans, backup jobs, snapshots, and restore jobs.
+// - Resources associated with the backup vault are also deleted, including legacy file clients, backup plans, backup jobs, snapshots, and restore jobs.
 //
 // @param request - DeleteVaultRequest
 //
@@ -3520,7 +3536,7 @@ func (client *Client) DeleteVault(request *DeleteVaultRequest) (_result *DeleteV
 //
 // Description:
 //
-// You can call this method in the region of the destination backup vault.
+// Call this operation in the region where the replication target vault is located.
 //
 // @param request - DeleteVaultReplicationRequest
 //
@@ -3576,7 +3592,7 @@ func (client *Client) DeleteVaultReplicationWithOptions(request *DeleteVaultRepl
 //
 // Description:
 //
-// You can call this method in the region of the destination backup vault.
+// Call this operation in the region where the replication target vault is located.
 //
 // @param request - DeleteVaultReplicationRequest
 //
@@ -3594,7 +3610,7 @@ func (client *Client) DeleteVaultReplication(request *DeleteVaultReplicationRequ
 
 // Summary:
 //
-// Retrieves information about one or more backup clients that meet the specified conditions.
+// Queries the details of one or more backup clients that meet the specified conditions.
 //
 // @param tmpReq - DescribeBackupClientsRequest
 //
@@ -3690,7 +3706,7 @@ func (client *Client) DescribeBackupClientsWithOptions(tmpReq *DescribeBackupCli
 
 // Summary:
 //
-// Retrieves information about one or more backup clients that meet the specified conditions.
+// Queries the details of one or more backup clients that meet the specified conditions.
 //
 // @param request - DescribeBackupClientsRequest
 //
@@ -3708,7 +3724,7 @@ func (client *Client) DescribeBackupClients(request *DescribeBackupClientsReques
 
 // Summary:
 //
-// Queries backup jobs that meet the specified criteria.
+// Queries one or more backup jobs that meet the specified conditions.
 //
 // @param request - DescribeBackupJobs2Request
 //
@@ -3772,7 +3788,7 @@ func (client *Client) DescribeBackupJobs2WithOptions(request *DescribeBackupJobs
 
 // Summary:
 //
-// Queries backup jobs that meet the specified criteria.
+// Queries one or more backup jobs that meet the specified conditions.
 //
 // @param request - DescribeBackupJobs2Request
 //
@@ -3790,7 +3806,7 @@ func (client *Client) DescribeBackupJobs2(request *DescribeBackupJobs2Request) (
 
 // Summary:
 //
-// Retrieves one or more backup plans that meet the specified conditions.
+// Queries one or more backup plans that meet the specified conditions.
 //
 // @param request - DescribeBackupPlansRequest
 //
@@ -3850,7 +3866,7 @@ func (client *Client) DescribeBackupPlansWithOptions(request *DescribeBackupPlan
 
 // Summary:
 //
-// Retrieves one or more backup plans that meet the specified conditions.
+// Queries one or more backup plans that meet the specified conditions.
 //
 // @param request - DescribeBackupPlansRequest
 //
@@ -3970,7 +3986,7 @@ func (client *Client) DescribeClients(request *DescribeClientsRequest) (_result 
 //
 // Description:
 //
-// Supported only for Container Service for Kubernetes (ACK) integration.
+// Used only for integration with Container Service for Kubernetes (ACK).
 //
 // @param request - DescribeContainerClusterRequest
 //
@@ -4030,7 +4046,7 @@ func (client *Client) DescribeContainerClusterWithOptions(request *DescribeConta
 //
 // Description:
 //
-// Supported only for Container Service for Kubernetes (ACK) integration.
+// Used only for integration with Container Service for Kubernetes (ACK).
 //
 // @param request - DescribeContainerClusterRequest
 //
@@ -4048,7 +4064,7 @@ func (client *Client) DescribeContainerCluster(request *DescribeContainerCluster
 
 // Summary:
 //
-// Queries the list of container cluster resources.
+// Queries the resources in a container cluster.
 //
 // @param request - DescribeContainerResourceRequest
 //
@@ -4108,7 +4124,7 @@ func (client *Client) DescribeContainerResourceWithOptions(request *DescribeCont
 
 // Summary:
 //
-// Queries the list of container cluster resources.
+// Queries the resources in a container cluster.
 //
 // @param request - DescribeContainerResourceRequest
 //
@@ -4192,7 +4208,7 @@ func (client *Client) DescribeCrossAccounts(request *DescribeCrossAccountsReques
 
 // Summary:
 //
-// Queries a list of data sources. Filter results by data source type, data source ID, data source name, or client group ID.
+// Queries the list of data sources.
 //
 // @param request - DescribeDataSourcesRequest
 //
@@ -4256,7 +4272,7 @@ func (client *Client) DescribeDataSourcesWithOptions(request *DescribeDataSource
 
 // Summary:
 //
-// Queries a list of data sources. Filter results by data source type, data source ID, data source name, or client group ID.
+// Queries the list of data sources.
 //
 // @param request - DescribeDataSourcesRequest
 //
@@ -4274,7 +4290,7 @@ func (client *Client) DescribeDataSources(request *DescribeDataSourcesRequest) (
 
 // Summary:
 //
-// Queries the free trial activation status and expiration time of a specified feature. Currently, only the free trial information of Tablestore backup can be queried.
+// Queries the free trial activation status and expiration time of a specified feature. Currently, only free trial information for Tablestore backup is supported.
 //
 // @param request - DescribeFeatureTrialInfoRequest
 //
@@ -4318,7 +4334,7 @@ func (client *Client) DescribeFeatureTrialInfoWithOptions(request *DescribeFeatu
 
 // Summary:
 //
-// Queries the free trial activation status and expiration time of a specified feature. Currently, only the free trial information of Tablestore backup can be queried.
+// Queries the free trial activation status and expiration time of a specified feature. Currently, only free trial information for Tablestore backup is supported.
 //
 // @param request - DescribeFeatureTrialInfoRequest
 //
@@ -4422,7 +4438,7 @@ func (client *Client) DescribeHanaBackupPlans(request *DescribeHanaBackupPlansRe
 //
 // Description:
 //
-// If you want to query the backup retention period of a database, you can call the DescribeHanaRetentionSetting operation.
+// To query the backup retention period of a database, call DescribeHanaRetentionSetting.
 //
 // @param request - DescribeHanaBackupSettingRequest
 //
@@ -4478,7 +4494,7 @@ func (client *Client) DescribeHanaBackupSettingWithOptions(request *DescribeHana
 //
 // Description:
 //
-// If you want to query the backup retention period of a database, you can call the DescribeHanaRetentionSetting operation.
+// To query the backup retention period of a database, call DescribeHanaRetentionSetting.
 //
 // @param request - DescribeHanaBackupSettingRequest
 //
@@ -4500,7 +4516,7 @@ func (client *Client) DescribeHanaBackupSetting(request *DescribeHanaBackupSetti
 //
 // Description:
 //
-// After you call the DescribeHanaBackupsAsync operation to query the SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.
+// After you call DescribeHanaBackupsAsync to query SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.
 //
 // @param request - DescribeHanaBackupsAsyncRequest
 //
@@ -4612,7 +4628,7 @@ func (client *Client) DescribeHanaBackupsAsyncWithOptions(request *DescribeHanaB
 //
 // Description:
 //
-// After you call the DescribeHanaBackupsAsync operation to query the SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.
+// After you call DescribeHanaBackupsAsync to query SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.
 //
 // @param request - DescribeHanaBackupsAsyncRequest
 //
@@ -4630,11 +4646,11 @@ func (client *Client) DescribeHanaBackupsAsync(request *DescribeHanaBackupsAsync
 
 // Summary:
 //
-// Queries the information about SAP HANA databases.
+// Queries SAP HANA database information.
 //
 // Description:
 //
-// After you register an SAP HANA instance and install a Cloud Backup client on the instance, you can call this operation to query the information about SAP HANA databases. You can call the StartHanaDatabaseAsync operation to start a database and call the StopHanaDatabaseAsync operation to stop a database.
+// After you register an SAP HANA instance and install a backup client, you can call this operation to query SAP HANA database information. To start or stop a database, call the StartHanaDatabaseAsync or StopHanaDatabaseAsync operation.
 //
 // @param request - DescribeHanaDatabasesRequest
 //
@@ -4694,11 +4710,11 @@ func (client *Client) DescribeHanaDatabasesWithOptions(request *DescribeHanaData
 
 // Summary:
 //
-// Queries the information about SAP HANA databases.
+// Queries SAP HANA database information.
 //
 // Description:
 //
-// After you register an SAP HANA instance and install a Cloud Backup client on the instance, you can call this operation to query the information about SAP HANA databases. You can call the StartHanaDatabaseAsync operation to start a database and call the StopHanaDatabaseAsync operation to stop a database.
+// After you register an SAP HANA instance and install a backup client, you can call this operation to query SAP HANA database information. To start or stop a database, call the StartHanaDatabaseAsync or StopHanaDatabaseAsync operation.
 //
 // @param request - DescribeHanaDatabasesRequest
 //
@@ -4800,7 +4816,7 @@ func (client *Client) DescribeHanaInstances(request *DescribeHanaInstancesReques
 
 // Summary:
 //
-// Queries one or more SAP HANA restore jobs that meet the specified conditions.
+// Queries SAP HANA restore jobs that meet the specified conditions.
 //
 // @param request - DescribeHanaRestoresRequest
 //
@@ -4876,7 +4892,7 @@ func (client *Client) DescribeHanaRestoresWithOptions(request *DescribeHanaResto
 
 // Summary:
 //
-// Queries one or more SAP HANA restore jobs that meet the specified conditions.
+// Queries SAP HANA restore jobs that meet the specified conditions.
 //
 // @param request - DescribeHanaRestoresRequest
 //
@@ -4894,13 +4910,13 @@ func (client *Client) DescribeHanaRestores(request *DescribeHanaRestoresRequest)
 
 // Summary:
 //
-// Queries the backup retention period of an SAP HANA database.
+// Queries the retention period of a database.
 //
 // Description:
 //
-//	  If you want to query the backup parameters of a database, you can call the DescribeHanaBackupSetting operation.
+// - To query the backup parameters of a database, call DescribeHanaBackupSetting.
 //
-//		- Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.
+// - After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Configure the backup retention period based on your business requirements.
 //
 // @param request - DescribeHanaRetentionSettingRequest
 //
@@ -4952,13 +4968,13 @@ func (client *Client) DescribeHanaRetentionSettingWithOptions(request *DescribeH
 
 // Summary:
 //
-// Queries the backup retention period of an SAP HANA database.
+// Queries the retention period of a database.
 //
 // Description:
 //
-//	  If you want to query the backup parameters of a database, you can call the DescribeHanaBackupSetting operation.
+// - To query the backup parameters of a database, call DescribeHanaBackupSetting.
 //
-//		- Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.
+// - After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Configure the backup retention period based on your business requirements.
 //
 // @param request - DescribeHanaRetentionSettingRequest
 //
@@ -5253,7 +5269,7 @@ func (client *Client) DescribePolicyBindings(request *DescribePolicyBindingsRequ
 
 // Summary:
 //
-// Queries the tables of a restorable Tablestore instance.
+// Queries the tables of recoverable Tablestore instances.
 //
 // @param request - DescribeRecoverableOtsInstancesRequest
 //
@@ -5305,7 +5321,7 @@ func (client *Client) DescribeRecoverableOtsInstancesWithOptions(request *Descri
 
 // Summary:
 //
-// Queries the tables of a restorable Tablestore instance.
+// Queries the tables of recoverable Tablestore instances.
 //
 // @param request - DescribeRecoverableOtsInstancesRequest
 //
@@ -5323,7 +5339,7 @@ func (client *Client) DescribeRecoverableOtsInstances(request *DescribeRecoverab
 
 // Summary:
 //
-// Queries available regions.
+// Queries the available regions.
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
@@ -5352,7 +5368,7 @@ func (client *Client) DescribeRegionsWithOptions(runtime *dara.RuntimeOptions) (
 
 // Summary:
 //
-// Queries available regions.
+// Queries the available regions.
 //
 // @return DescribeRegionsResponse
 func (client *Client) DescribeRegions() (_result *DescribeRegionsResponse, _err error) {
@@ -5368,7 +5384,7 @@ func (client *Client) DescribeRegions() (_result *DescribeRegionsResponse, _err 
 
 // Summary:
 //
-// Queries restore jobs that match specified criteria.
+// Queries one or more restore jobs that match the specified conditions.
 //
 // @param request - DescribeRestoreJobs2Request
 //
@@ -5428,7 +5444,7 @@ func (client *Client) DescribeRestoreJobs2WithOptions(request *DescribeRestoreJo
 
 // Summary:
 //
-// Queries restore jobs that match specified criteria.
+// Queries one or more restore jobs that match the specified conditions.
 //
 // @param request - DescribeRestoreJobs2Request
 //
@@ -5614,7 +5630,7 @@ func (client *Client) DescribeUdmSnapshots(request *DescribeUdmSnapshotsRequest)
 
 // Summary:
 //
-// Queries the regions that support cross-region replication.
+// Queries the regions available for cross-region replication of a backup vault.
 //
 // @param request - DescribeVaultReplicationRegionsRequest
 //
@@ -5662,7 +5678,7 @@ func (client *Client) DescribeVaultReplicationRegionsWithOptions(request *Descri
 
 // Summary:
 //
-// Queries the regions that support cross-region replication.
+// Queries the regions available for cross-region replication of a backup vault.
 //
 // @param request - DescribeVaultReplicationRegionsRequest
 //
@@ -5680,7 +5696,7 @@ func (client *Client) DescribeVaultReplicationRegions(request *DescribeVaultRepl
 
 // Summary:
 //
-// Retrieves information about one or more backup vaults that meet the specified conditions.
+// Queries the details of one or more backup vaults that meet specific conditions.
 //
 // @param request - DescribeVaultsRequest
 //
@@ -5766,7 +5782,7 @@ func (client *Client) DescribeVaultsWithOptions(request *DescribeVaultsRequest, 
 
 // Summary:
 //
-// Retrieves information about one or more backup vaults that meet the specified conditions.
+// Queries the details of one or more backup vaults that meet specific conditions.
 //
 // @param request - DescribeVaultsRequest
 //
@@ -5782,15 +5798,17 @@ func (client *Client) DescribeVaults(request *DescribeVaultsRequest) (_result *D
 	return _result, _err
 }
 
+// Deprecated: OpenAPI DetachNasFileSystem is deprecated
+//
 // Summary:
 //
-// Deletes an internal mount target created by Cloud Backup.
+// Deletes an internal mount target of an Apsara File Storage NAS file system created by Cloud Backup.
 //
 // Description:
 //
-// - If the request is successful, the mount target is deleted.
+// - A successful response indicates that the internal mount point has been deleted.
 //
-// - After you create a backup plan for an Apsara File Storage NAS file system, HBR automatically creates a mount target for the file system. Call this operation to delete the mount target. In the **Status*	- column of the mount target of the NAS file system, the following information is displayed: **This mount target is created by an Alibaba Cloud internal service and cannot be operated. Service name: HBR**.
+// - After you create a backup plan for an Alibaba Cloud NAS file system, Cloud Backup automatically creates an internal mount point for the file system. You must call this operation to delete the mount point. In the NAS file system, the **Status*	- of this mount point is displayed as **This mount point is created by an internal Alibaba Cloud service and cannot be managed at this time. Service name: Cloud Backup**.
 //
 // @param request - DetachNasFileSystemRequest
 //
@@ -5848,19 +5866,22 @@ func (client *Client) DetachNasFileSystemWithOptions(request *DetachNasFileSyste
 	return _result, _err
 }
 
+// Deprecated: OpenAPI DetachNasFileSystem is deprecated
+//
 // Summary:
 //
-// Deletes an internal mount target created by Cloud Backup.
+// Deletes an internal mount target of an Apsara File Storage NAS file system created by Cloud Backup.
 //
 // Description:
 //
-// - If the request is successful, the mount target is deleted.
+// - A successful response indicates that the internal mount point has been deleted.
 //
-// - After you create a backup plan for an Apsara File Storage NAS file system, HBR automatically creates a mount target for the file system. Call this operation to delete the mount target. In the **Status*	- column of the mount target of the NAS file system, the following information is displayed: **This mount target is created by an Alibaba Cloud internal service and cannot be operated. Service name: HBR**.
+// - After you create a backup plan for an Alibaba Cloud NAS file system, Cloud Backup automatically creates an internal mount point for the file system. You must call this operation to delete the mount point. In the NAS file system, the **Status*	- of this mount point is displayed as **This mount point is created by an internal Alibaba Cloud service and cannot be managed at this time. Service name: Cloud Backup**.
 //
 // @param request - DetachNasFileSystemRequest
 //
 // @return DetachNasFileSystemResponse
+// Deprecated
 func (client *Client) DetachNasFileSystem(request *DetachNasFileSystemRequest) (_result *DetachNasFileSystemResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &DetachNasFileSystemResponse{}
@@ -6120,11 +6141,11 @@ func (client *Client) EnableBackupPlan(request *EnableBackupPlanRequest) (_resul
 
 // Summary:
 //
-// Enables an SAP HANA backup plan.
+// Starts the specified SAP HANA backup plan.
 //
 // Description:
 //
-// To disable the backup plan again, call the DisableHanaBackupPlan operation.
+// To pause a backup plan, call DisableHanaBackupPlan.
 //
 // @param request - EnableHanaBackupPlanRequest
 //
@@ -6180,11 +6201,11 @@ func (client *Client) EnableHanaBackupPlanWithOptions(request *EnableHanaBackupP
 
 // Summary:
 //
-// Enables an SAP HANA backup plan.
+// Starts the specified SAP HANA backup plan.
 //
 // Description:
 //
-// To disable the backup plan again, call the DisableHanaBackupPlan operation.
+// To pause a backup plan, call DisableHanaBackupPlan.
 //
 // @param request - EnableHanaBackupPlanRequest
 //
@@ -6280,7 +6301,7 @@ func (client *Client) ExecuteBackupPlan(request *ExecuteBackupPlanRequest) (_res
 
 // Summary:
 //
-// Execute a policy for one or all bound data sources.
+// Executes a policy for one or all associated data sources.
 //
 // @param request - ExecutePolicyV2Request
 //
@@ -6295,6 +6316,10 @@ func (client *Client) ExecutePolicyV2WithOptions(request *ExecutePolicyV2Request
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.All) {
+		query["All"] = request.All
+	}
+
 	if !dara.IsNil(request.RuleId) {
 		query["RuleId"] = request.RuleId
 	}
@@ -6338,7 +6363,7 @@ func (client *Client) ExecutePolicyV2WithOptions(request *ExecutePolicyV2Request
 
 // Summary:
 //
-// Execute a policy for one or all bound data sources.
+// Executes a policy for one or all associated data sources.
 //
 // @param request - ExecutePolicyV2Request
 //
@@ -6356,7 +6381,7 @@ func (client *Client) ExecutePolicyV2(request *ExecutePolicyV2Request) (_result 
 
 // Summary:
 //
-// Generates a Resource Access Management (RAM) policy.
+// Generates a RAM policy.
 //
 // @param request - GenerateRamPolicyRequest
 //
@@ -6412,7 +6437,7 @@ func (client *Client) GenerateRamPolicyWithOptions(request *GenerateRamPolicyReq
 
 // Summary:
 //
-// Generates a Resource Access Management (RAM) policy.
+// Generates a RAM policy.
 //
 // @param request - GenerateRamPolicyRequest
 //
@@ -6430,7 +6455,7 @@ func (client *Client) GenerateRamPolicy(request *GenerateRamPolicyRequest) (_res
 
 // Summary:
 //
-// Retrieves basic statistics for Backup.
+// Retrieves statistics for Backup Essential Edition.
 //
 // @param request - GetBasicStatisticsRequest
 //
@@ -6474,7 +6499,7 @@ func (client *Client) GetBasicStatisticsWithOptions(request *GetBasicStatisticsR
 
 // Summary:
 //
-// Retrieves basic statistics for Backup.
+// Retrieves statistics for Backup Essential Edition.
 //
 // @param request - GetBasicStatisticsRequest
 //
@@ -6492,7 +6517,7 @@ func (client *Client) GetBasicStatistics(request *GetBasicStatisticsRequest) (_r
 
 // Summary:
 //
-// Obtains download links of files such as job reports.
+// Retrieves the download links for files such as task reports.
 //
 // @param request - GetTempFileDownloadLinkRequest
 //
@@ -6536,7 +6561,7 @@ func (client *Client) GetTempFileDownloadLinkWithOptions(request *GetTempFileDow
 
 // Summary:
 //
-// Obtains download links of files such as job reports.
+// Retrieves the download links for files such as task reports.
 //
 // @param request - GetTempFileDownloadLinkRequest
 //
@@ -6628,15 +6653,15 @@ func (client *Client) GetTrialInfo(request *GetTrialInfoRequest) (_result *GetTr
 
 // Summary:
 //
-// Installs backup clients on one or more ECS instances.
+// Installs the backup client on one or more ECS instances.
 //
 // Description:
 //
-// - This operation creates a background asynchronous task. The task uses Cloud Assistant to install backup clients on ECS instances.
+// - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.
 //
-// - Call the [DescribeTask](https://help.aliyun.com/document_detail/431265.html) operation to get the task result.
+// - You can call [DescribeTask](https://help.aliyun.com/document_detail/431265.html) to obtain the task result.
 //
-// - The task timeout is 15 minutes. After the task is created, wait 60 seconds before making the first query. Then, query the result every 30 seconds.
+// - The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.
 //
 // @param tmpReq - InstallBackupClientsRequest
 //
@@ -6698,15 +6723,15 @@ func (client *Client) InstallBackupClientsWithOptions(tmpReq *InstallBackupClien
 
 // Summary:
 //
-// Installs backup clients on one or more ECS instances.
+// Installs the backup client on one or more ECS instances.
 //
 // Description:
 //
-// - This operation creates a background asynchronous task. The task uses Cloud Assistant to install backup clients on ECS instances.
+// - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.
 //
-// - Call the [DescribeTask](https://help.aliyun.com/document_detail/431265.html) operation to get the task result.
+// - You can call [DescribeTask](https://help.aliyun.com/document_detail/431265.html) to obtain the task result.
 //
-// - The task timeout is 15 minutes. After the task is created, wait 60 seconds before making the first query. Then, query the result every 30 seconds.
+// - The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.
 //
 // @param request - InstallBackupClientsRequest
 //
@@ -6810,7 +6835,7 @@ func (client *Client) ListProtectedResources(request *ListProtectedResourcesRequ
 
 // Summary:
 //
-// Queries a list of backup points.
+// Queries backup points.
 //
 // @param request - ListSnapshotsRequest
 //
@@ -6886,7 +6911,7 @@ func (client *Client) ListSnapshotsWithOptions(request *ListSnapshotsRequest, ru
 
 // Summary:
 //
-// Queries a list of backup points.
+// Queries backup points.
 //
 // @param request - ListSnapshotsRequest
 //
@@ -6953,9 +6978,7 @@ func (client *Client) OpenHbrService() (_result *OpenHbrServiceResponse, _err er
 //
 // Description:
 //
-//	Warning:
-//
-// Deleting a data source can cause data loss or render related data unqueryable. Before you delete the data source, ensure that you have removed all associated backup data and backup plans.
+//	Warning: Deleting a data source may result in data loss or make the data unqueryable. Make sure that all backup data and backup plans associated with the data source are completely cleaned up before you delete the data source.
 //
 // @param request - RemoveDataSourceRequest
 //
@@ -7003,9 +7026,7 @@ func (client *Client) RemoveDataSourceWithOptions(request *RemoveDataSourceReque
 //
 // Description:
 //
-//	Warning:
-//
-// Deleting a data source can cause data loss or render related data unqueryable. Before you delete the data source, ensure that you have removed all associated backup data and backup plans.
+//	Warning: Deleting a data source may result in data loss or make the data unqueryable. Make sure that all backup data and backup plans associated with the data source are completely cleaned up before you delete the data source.
 //
 // @param request - RemoveDataSourceRequest
 //
@@ -7115,11 +7136,11 @@ func (client *Client) SearchHistoricalSnapshots(request *SearchHistoricalSnapsho
 
 // Summary:
 //
-// Starts an SAP HANA database.
+// Starts the database.
 //
 // Description:
 //
-// To stop the database again, call the StopHanaDatabaseAsync operation.
+// To stop the database, call StopHanaDatabaseAsync.
 //
 // @param request - StartHanaDatabaseAsyncRequest
 //
@@ -7171,11 +7192,11 @@ func (client *Client) StartHanaDatabaseAsyncWithOptions(request *StartHanaDataba
 
 // Summary:
 //
-// Starts an SAP HANA database.
+// Starts the database.
 //
 // Description:
 //
-// To stop the database again, call the StopHanaDatabaseAsync operation.
+// To stop the database, call StopHanaDatabaseAsync.
 //
 // @param request - StartHanaDatabaseAsyncRequest
 //
@@ -7197,7 +7218,7 @@ func (client *Client) StartHanaDatabaseAsync(request *StartHanaDatabaseAsyncRequ
 //
 // Description:
 //
-// To start the database again, call the StartHanaDatabaseAsync operation.
+// To start the database, call StartHanaDatabaseAsync.
 //
 // @param request - StopHanaDatabaseAsyncRequest
 //
@@ -7253,7 +7274,7 @@ func (client *Client) StopHanaDatabaseAsyncWithOptions(request *StopHanaDatabase
 //
 // Description:
 //
-// To start the database again, call the StartHanaDatabaseAsync operation.
+// To start the database, call StartHanaDatabaseAsync.
 //
 // @param request - StopHanaDatabaseAsyncRequest
 //
@@ -7271,15 +7292,15 @@ func (client *Client) StopHanaDatabaseAsync(request *StopHanaDatabaseAsyncReques
 
 // Summary:
 //
-// Uninstalls a Cloud Backup client from one or more Elastic Compute Service (ECS) instance.
+// Uninstalls the backup client from one or more ECS instances.
 //
 // Description:
 //
-//	  This operation creates an asynchronous job at the backend and calls Cloud Assistant to uninstall a backup client from an ECS instance.
+// - This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.
 //
-//		- You can call the DescribeTask operation to query the execution result of an asynchronous job.
+// - You can call the DescribeTask operation to obtain the task result.
 //
-//		- The timeout period of an asynchronous job is 15 minutes. We recommend that you call the DescribeTask operation to run the first query 30 seconds after you call the UninstallBackupClients operation to uninstall backup clients. Then, run the next queries at an interval of 30 seconds.
+// - The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.
 //
 // @param tmpReq - UninstallBackupClientsRequest
 //
@@ -7349,15 +7370,15 @@ func (client *Client) UninstallBackupClientsWithOptions(tmpReq *UninstallBackupC
 
 // Summary:
 //
-// Uninstalls a Cloud Backup client from one or more Elastic Compute Service (ECS) instance.
+// Uninstalls the backup client from one or more ECS instances.
 //
 // Description:
 //
-//	  This operation creates an asynchronous job at the backend and calls Cloud Assistant to uninstall a backup client from an ECS instance.
+// - This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.
 //
-//		- You can call the DescribeTask operation to query the execution result of an asynchronous job.
+// - You can call the DescribeTask operation to obtain the task result.
 //
-//		- The timeout period of an asynchronous job is 15 minutes. We recommend that you call the DescribeTask operation to run the first query 30 seconds after you call the UninstallBackupClients operation to uninstall backup clients. Then, run the next queries at an interval of 30 seconds.
+// - The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.
 //
 // @param request - UninstallBackupClientsRequest
 //
@@ -7375,11 +7396,11 @@ func (client *Client) UninstallBackupClients(request *UninstallBackupClientsRequ
 
 // Summary:
 //
-// Uninstalls an HBR client.
+// Uninstalls an HBR backup client.
 //
 // Description:
 //
-// If you call this operation, the specified HBR client is uninstalled. To reinstall the HBR client, call the CreateClients operation.
+// Uninstalls a specified HBR backup client. To reinstall the client, call the CreateClients operation.
 //
 // @param request - UninstallClientRequest
 //
@@ -7431,11 +7452,11 @@ func (client *Client) UninstallClientWithOptions(request *UninstallClientRequest
 
 // Summary:
 //
-// Uninstalls an HBR client.
+// Uninstalls an HBR backup client.
 //
 // Description:
 //
-// If you call this operation, the specified HBR client is uninstalled. To reinstall the HBR client, call the CreateClients operation.
+// Uninstalls a specified HBR backup client. To reinstall the client, call the CreateClients operation.
 //
 // @param request - UninstallClientRequest
 //
@@ -7603,7 +7624,7 @@ func (client *Client) UpdateBackupPlan(request *UpdateBackupPlanRequest) (_resul
 //
 // Description:
 //
-// Applies to updating both legacy and new clients.
+// Applies to both legacy and new clients.
 //
 // @param request - UpdateClientSettingsRequest
 //
@@ -7703,7 +7724,7 @@ func (client *Client) UpdateClientSettingsWithOptions(request *UpdateClientSetti
 //
 // Description:
 //
-// Applies to updating both legacy and new clients.
+// Applies to both legacy and new clients.
 //
 // @param request - UpdateClientSettingsRequest
 //
@@ -7909,13 +7930,13 @@ func (client *Client) UpdateDataSource(request *UpdateDataSourceRequest) (_resul
 //
 // Description:
 //
-//	  A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.
+// - A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
 //
-//		- You can specify only one type of data source in a backup plan.
+// - A backup plan supports only one data source.
 //
-//		- You can specify only one interval as a backup cycle in a backup plan.
+// - A backup plan supports only a single backup cycle policy with a fixed interval.
 //
-//		- Each backup plan allows you to back up data to only one backup vault.
+// - A backup plan can back up data to only one backup vault.
 //
 // @param request - UpdateHanaBackupPlanRequest
 //
@@ -7987,13 +8008,13 @@ func (client *Client) UpdateHanaBackupPlanWithOptions(request *UpdateHanaBackupP
 //
 // Description:
 //
-//	  A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.
+// - A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.
 //
-//		- You can specify only one type of data source in a backup plan.
+// - A backup plan supports only one data source.
 //
-//		- You can specify only one interval as a backup cycle in a backup plan.
+// - A backup plan supports only a single backup cycle policy with a fixed interval.
 //
-//		- Each backup plan allows you to back up data to only one backup vault.
+// - A backup plan can back up data to only one backup vault.
 //
 // @param request - UpdateHanaBackupPlanRequest
 //
@@ -8015,7 +8036,7 @@ func (client *Client) UpdateHanaBackupPlan(request *UpdateHanaBackupPlanRequest)
 //
 // Description:
 //
-// You can call the UpdateHanaRetentionSetting operation to update the backup retention period of a database.
+// To update the retention period for database backups, call UpdateHanaRetentionSetting.
 //
 // @param request - UpdateHanaBackupSettingRequest
 //
@@ -8099,7 +8120,7 @@ func (client *Client) UpdateHanaBackupSettingWithOptions(request *UpdateHanaBack
 //
 // Description:
 //
-// You can call the UpdateHanaRetentionSetting operation to update the backup retention period of a database.
+// To update the retention period for database backups, call UpdateHanaRetentionSetting.
 //
 // @param request - UpdateHanaBackupSettingRequest
 //
@@ -8223,9 +8244,9 @@ func (client *Client) UpdateHanaInstance(request *UpdateHanaInstanceRequest) (_r
 //
 // Description:
 //
-//	  If you want to update the backup parameters of a database, you can call the UpdateHanaBackupSetting operation.
+// - To update the backup parameters of a database, call UpdateHanaBackupSetting.
 //
-//		- Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.
+// - After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Carefully configure the backup retention period based on your business requirements.
 //
 // @param request - UpdateHanaRetentionSettingRequest
 //
@@ -8293,9 +8314,9 @@ func (client *Client) UpdateHanaRetentionSettingWithOptions(request *UpdateHanaR
 //
 // Description:
 //
-//	  If you want to update the backup parameters of a database, you can call the UpdateHanaBackupSetting operation.
+// - To update the backup parameters of a database, call UpdateHanaBackupSetting.
 //
-//		- Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.
+// - After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Carefully configure the backup retention period based on your business requirements.
 //
 // @param request - UpdateHanaRetentionSettingRequest
 //
@@ -8507,7 +8528,7 @@ func (client *Client) UpdatePolicyV2(request *UpdatePolicyV2Request) (_result *U
 
 // Summary:
 //
-// Updates the configuration information about the backup vault.
+// Updates the configurations of a backup vault.
 //
 // @param request - UpdateVaultRequest
 //
@@ -8567,7 +8588,7 @@ func (client *Client) UpdateVaultWithOptions(request *UpdateVaultRequest, runtim
 
 // Summary:
 //
-// Updates the configuration information about the backup vault.
+// Updates the configurations of a backup vault.
 //
 // @param request - UpdateVaultRequest
 //
@@ -8585,15 +8606,15 @@ func (client *Client) UpdateVault(request *UpdateVaultRequest) (_result *UpdateV
 
 // Summary:
 //
-// Upgrades an HBR client on one or more Elastic Compute Service (ECS) instances.
+// Upgrades the backup client for one or more ECS instances.
 //
 // Description:
 //
-//	  This operation creates an asynchronous job at the backend and calls Cloud Assistant to upgrade an HBR client that is installed on an ECS instance.
+// - This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.
 //
-//		- You can call the DescribeTask operation to query the execution result of an asynchronous job.
+// - You can call DescribeTask to obtain the task result.
 //
-//		- The timeout period of an asynchronous job is 15 minutes.
+// - The task timeout period is 15 minutes.
 //
 // @param tmpReq - UpgradeBackupClientsRequest
 //
@@ -8663,15 +8684,15 @@ func (client *Client) UpgradeBackupClientsWithOptions(tmpReq *UpgradeBackupClien
 
 // Summary:
 //
-// Upgrades an HBR client on one or more Elastic Compute Service (ECS) instances.
+// Upgrades the backup client for one or more ECS instances.
 //
 // Description:
 //
-//	  This operation creates an asynchronous job at the backend and calls Cloud Assistant to upgrade an HBR client that is installed on an ECS instance.
+// - This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.
 //
-//		- You can call the DescribeTask operation to query the execution result of an asynchronous job.
+// - You can call DescribeTask to obtain the task result.
 //
-//		- The timeout period of an asynchronous job is 15 minutes.
+// - The task timeout period is 15 minutes.
 //
 // @param request - UpgradeBackupClientsRequest
 //
@@ -8689,11 +8710,11 @@ func (client *Client) UpgradeBackupClients(request *UpgradeBackupClientsRequest)
 
 // Summary:
 //
-// Upgrades the Cloud Backup client.
+// Upgrades an HBR backup client.
 //
 // Description:
 //
-// Upgrades a Cloud Backup client to the latest version. After the upgrade succeeds, the client version cannot be rolled back.
+// This operation upgrades the backup client to the latest version. Once the upgrade succeeds, you cannot roll back the version of the backup client.
 //
 // @param request - UpgradeClientRequest
 //
@@ -8745,11 +8766,11 @@ func (client *Client) UpgradeClientWithOptions(request *UpgradeClientRequest, ru
 
 // Summary:
 //
-// Upgrades the Cloud Backup client.
+// Upgrades an HBR backup client.
 //
 // Description:
 //
-// Upgrades a Cloud Backup client to the latest version. After the upgrade succeeds, the client version cannot be rolled back.
+// This operation upgrades the backup client to the latest version. Once the upgrade succeeds, you cannot roll back the version of the backup client.
 //
 // @param request - UpgradeClientRequest
 //

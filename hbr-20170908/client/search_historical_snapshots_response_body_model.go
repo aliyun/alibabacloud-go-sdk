@@ -28,7 +28,7 @@ type iSearchHistoricalSnapshotsResponseBody interface {
 }
 
 type SearchHistoricalSnapshotsResponseBody struct {
-	// The response code. A value of 200 indicates success.
+	// The return code. 200 indicates success.
 	//
 	// example:
 	//
@@ -40,13 +40,13 @@ type SearchHistoricalSnapshotsResponseBody struct {
 	//
 	// 10
 	Limit *int32 `json:"Limit,omitempty" xml:"Limit,omitempty"`
-	// The returned message. The value "successful" is returned for successful requests. An error message is returned for failed requests.
+	// The return message. successful is returned for successful requests, and an error message is returned for failed requests.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The token required to retrieve the next page of snapshots.
+	// The token that is used to retrieve the next page of snapshots.
 	//
 	// example:
 	//
@@ -59,7 +59,7 @@ type SearchHistoricalSnapshotsResponseBody struct {
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string                                         `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	Snapshots *SearchHistoricalSnapshotsResponseBodySnapshots `json:"Snapshots,omitempty" xml:"Snapshots,omitempty" type:"Struct"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request was successful. Valid values:
 	//
 	// - true: The request was successful.
 	//

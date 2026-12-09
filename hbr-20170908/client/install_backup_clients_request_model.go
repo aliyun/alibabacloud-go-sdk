@@ -20,29 +20,29 @@ type iInstallBackupClientsRequest interface {
 }
 
 type InstallBackupClientsRequest struct {
-	// The name of the RAM role that is created in the source account for cross-account backup.
+	// The name of the RAM role created in the source account for cross-account backup.
 	//
 	// example:
 	//
 	// BackupRole
 	CrossAccountRoleName *string `json:"CrossAccountRoleName,omitempty" xml:"CrossAccountRoleName,omitempty"`
-	// The type of cross-account backup. Valid values:
+	// The cross-account backup type. Valid values:
 	//
-	// - SELF_ACCOUNT: Backs up data within the current account.
+	// - SELF_ACCOUNT: backup within the current account
 	//
-	// - CROSS_ACCOUNT: Backs up data across accounts.
+	// - CROSS_ACCOUNT: cross-account backup
 	//
 	// example:
 	//
 	// CROSS_ACCOUNT
 	CrossAccountType *string `json:"CrossAccountType,omitempty" xml:"CrossAccountType,omitempty"`
-	// The ID of the source account that is used for cross-account backup.
+	// The ID of the source account used for cross-account backup.
 	//
 	// example:
 	//
 	// 16392782xxxxxx
 	CrossAccountUserId *int64 `json:"CrossAccountUserId,omitempty" xml:"CrossAccountUserId,omitempty"`
-	// The IDs of the ECS instances. You can specify a maximum of 20 instance IDs.
+	// The IDs of the ECS instances. Up to 20 instance IDs are supported.
 	//
 	// This parameter is required.
 	//

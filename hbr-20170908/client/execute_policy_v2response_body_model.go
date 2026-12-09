@@ -22,35 +22,35 @@ type iExecutePolicyV2ResponseBody interface {
 }
 
 type ExecutePolicyV2ResponseBody struct {
-  // Return code, 200 indicates success.
+  // The return code. A value of 200 indicates success.
   // 
   // example:
   // 
   // 200
   Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-  // Backup job ID.
+  // The backup job ID.
   // 
   // example:
   // 
   // job-*********************
   JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-  // Description of the return message, usually returns \\"successful\\" on success, and corresponding error messages on failure.
+  // The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
   // 
   // example:
   // 
   // successful
   Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-  // Request ID.
+  // The request ID.
   // 
   // example:
   // 
   // F4EEB401-DD21-588D-AE3B-1E835C7655E1
   RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-  // Indicates whether the request was successful.
+  // Indicates whether the request is successful. Valid values:
   // 
-  // - true: Success
+  // - true: Successful.
   // 
-  // - false: Failure
+  // - false: Failed.
   // 
   // example:
   // 

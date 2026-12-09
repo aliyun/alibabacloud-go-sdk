@@ -24,9 +24,15 @@ type iDescribePoliciesV2Request interface {
 }
 
 type DescribePoliciesV2Request struct {
-	AccountScope *string                              `json:"AccountScope,omitempty" xml:"AccountScope,omitempty"`
-	Accounts     []*DescribePoliciesV2RequestAccounts `json:"Accounts,omitempty" xml:"Accounts,omitempty" type:"Repeated"`
-	// The number of results per query.
+	// The scope of accounts to which the policy applies.
+	//
+	// example:
+	//
+	// SPECIFIED_ACCOUNT
+	AccountScope *string `json:"AccountScope,omitempty" xml:"AccountScope,omitempty"`
+	// The list of account information specified when querying policies.
+	Accounts []*DescribePoliciesV2RequestAccounts `json:"Accounts,omitempty" xml:"Accounts,omitempty" type:"Repeated"`
+	// The maximum number of entries to return for a single request.
 	//
 	// Valid values: 10 to 100. Default value: 10.
 	//
@@ -34,18 +40,23 @@ type DescribePoliciesV2Request struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token required to retrieve the next page of policies.
+	// The token used to retrieve the next page of policies.
 	//
 	// example:
 	//
 	// caeba0bbb2be03f84eb48b699f0a
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The policy ID.
+	// The ID of the policy.
 	//
 	// example:
 	//
 	// po-000************2l6
-	PolicyId  *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
+	PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
+	// The scope used to filter rules when querying policies.
+	//
+	// example:
+	//
+	// BACKUP
 	RuleScope *string `json:"RuleScope,omitempty" xml:"RuleScope,omitempty"`
 }
 
@@ -125,9 +136,24 @@ func (s *DescribePoliciesV2Request) Validate() error {
 }
 
 type DescribePoliciesV2RequestAccounts struct {
+	// The name of the RAM role created in the account whose resources need to be backed up.
+	//
+	// example:
+	//
+	// hbrcrossrole
 	CrossAccountRoleName *string `json:"CrossAccountRoleName,omitempty" xml:"CrossAccountRoleName,omitempty"`
-	CrossAccountType     *string `json:"CrossAccountType,omitempty" xml:"CrossAccountType,omitempty"`
-	CrossAccountUserId   *int64  `json:"CrossAccountUserId,omitempty" xml:"CrossAccountUserId,omitempty"`
+	// The account association type, which is used to distinguish between the current account and cross-account scenarios.
+	//
+	// example:
+	//
+	// CROSS_ACCOUNT_BY_RD
+	CrossAccountType *string `json:"CrossAccountType,omitempty" xml:"CrossAccountType,omitempty"`
+	// The Alibaba Cloud account ID of the account whose resources need to be backed up.
+	//
+	// example:
+	//
+	// 1234567890123456
+	CrossAccountUserId *int64 `json:"CrossAccountUserId,omitempty" xml:"CrossAccountUserId,omitempty"`
 }
 
 func (s DescribePoliciesV2RequestAccounts) String() string {

@@ -22,7 +22,7 @@ type iExecuteBackupPlanRequest interface {
 }
 
 type ExecuteBackupPlanRequest struct {
-  // The edition. Valid values: BASIC and STANDARD. Default value: STANDARD.
+  // The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.
   // 
   // example:
   // 
@@ -42,7 +42,7 @@ type ExecuteBackupPlanRequest struct {
   // 
   // rule-0002*****ux8
   RuleId *string `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-  // The type of the data source. Valid values:
+  // The data source type. Valid values:
   // 
   // - **ECS_FILE**: Backs up ECS files.
   // 

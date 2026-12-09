@@ -28,7 +28,7 @@ type iListProtectedResourcesRequest interface {
 type ListProtectedResourcesRequest struct {
 	// The product capability to which the resource belongs. Valid values:
 	//
-	// - **HBR**: Cloud Backup standard capability.
+	// - **HBR**: Cloud Backup standard capabilities.
 	//
 	// - **BASIC**: ECS File Backup Essential Edition.
 	//
@@ -36,13 +36,13 @@ type ListProtectedResourcesRequest struct {
 	//
 	// BASIC
 	CreatedByProduct *string `json:"CreatedByProduct,omitempty" xml:"CreatedByProduct,omitempty"`
-	// Specifies whether the resource has backup points.
+	// Specifies whether backup points exist.
 	//
 	// example:
 	//
 	// true
 	HasSnapshot *bool `json:"HasSnapshot,omitempty" xml:"HasSnapshot,omitempty"`
-	// The number of results per query.
+	// The maximum number of results to return per query.
 	//
 	// Valid values: 10 to 100. Default value: 10.
 	//
@@ -50,7 +50,7 @@ type ListProtectedResourcesRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next page. If this parameter is empty, no more pages are available.
+	// The pagination token for the next page. If NextToken is empty, no more pages are available.
 	//
 	// example:
 	//
@@ -64,37 +64,39 @@ type ListProtectedResourcesRequest struct {
 	//
 	// - **SourceType=COMMON_NAS**: the on-premises NAS data source ID.
 	//
-	// - **SourceType=File**: the local service client ID.
+	// - **SourceType=File**: the on-premises server client ID.
 	//
 	// - **SourceType=NAS**: the Alibaba Cloud NAS file system ID.
 	//
 	// - **SourceType=OSS**: the OSS bucket.
 	//
+	// - **SourceType=CPFS**: the CPFS file system ID.
+	//
 	// example:
 	//
 	// i-wz95************7zrd
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The number of entries to skip for paging.
-	//
-	// If the number of skipped entries exceeds the total number of conditional entries, an empty list is returned. The number of skipped entries must be a multiple of MaxResults.
+	// The number of entries to skip for a paged query. If the number of skipped entries exceeds the total number of matched entries, an empty list is returned. The number of skipped entries must be a multiple of MaxResults.
 	//
 	// example:
 	//
 	// 10
 	Skip *int32 `json:"Skip,omitempty" xml:"Skip,omitempty"`
-	// The backup feature type. Valid values:
+	// The type of backup feature. Valid values:
 	//
 	// - **ECS_FILE**: ECS file backup.
 	//
-	// - **COMMON_FILE_SYSTEM**: Cloud Parallel File Storage (CPFS) backup.
+	// - **COMMON_FILE_SYSTEM**: CPFS backup with agent.
 	//
-	// - **COMMON_NAS**: on-premises NAS backup.
+	// - **COMMON_NAS**: On-premises NAS backup.
 	//
-	// - **File**: on-premises file backup.
+	// - **File**: On-premises file backup.
 	//
 	// - **NAS**: Alibaba Cloud NAS backup.
 	//
 	// - **OSS**: OSS backup.
+	//
+	// - **CPFS**: CPFS agentless backup.
 	//
 	// example:
 	//

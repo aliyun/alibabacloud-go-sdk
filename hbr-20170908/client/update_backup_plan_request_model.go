@@ -50,61 +50,61 @@ type iUpdateBackupPlanRequest interface {
 }
 
 type UpdateBackupPlanRequest struct {
-	// The configuration for the incremental file synchronization list. (This parameter is required only for file synchronization.)
+	// The configuration of the incremental file synchronization list. This parameter is required only for synchronization.
 	//
 	// example:
 	//
 	// {"dataSourceId": "ds-123456789", "path": "/changelist"}
 	ChangeListPath *string `json:"ChangeListPath,omitempty" xml:"ChangeListPath,omitempty"`
-	// The details of the ECS instance backup. This is a JSON string.
+	// The details of the ECS instance backup. The value is a JSON string.
 	//
-	// - snapshotGroup: Specifies whether to use a snapshot-consistent group. This feature is available only when all disks of the instance are Enhanced Solid-State Drives (ESSDs).
+	// 	- snapshotGroup: Specifies whether to use a consistent snapshot group. This is valid only when all cloud disks of the instance are ESSDs.
 	//
-	// - appConsistent: Specifies whether to enable application consistency. You must also configure the preScriptPath and postScriptPath parameters.
+	// 	- appConsistent: Specifies whether to use application consistency. This parameter must be used together with the preScriptPath and postScriptPath parameters.
 	//
-	// - preScriptPath: The path to the pre-freeze script.
+	// 	- preScriptPath: The path of the pre-freeze script.
 	//
-	// - postScriptPath: The path to the post-thaw script.
+	// 	- postScriptPath: The path of the post-thaw script.
 	//
 	// example:
 	//
-	// {\\"EnableFsFreeze\\":true,\\"appConsistent\\":false,\\"postScriptPath\\":\\"\\",\\"preScriptPath\\":\\"\\",\\"snapshotGroup\\":true,\\"timeoutInSeconds\\":60}
+	// {\"EnableFsFreeze\":true,\"appConsistent\":false,\"postScriptPath\":\"\",\"preScriptPath\":\"\",\"snapshotGroup\":true,\"timeoutInSeconds\":60}
 	Detail map[string]interface{} `json:"Detail,omitempty" xml:"Detail,omitempty"`
-	// The edition. Valid values are BASIC and STANDARD. The default value is STANDARD.
+	// The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.
 	//
 	// example:
 	//
 	// STANDARD
 	Edition *string `json:"Edition,omitempty" xml:"Edition,omitempty"`
-	// This parameter is required only when **SourceType*	- is set to **ECS_FILE**. This parameter specifies the paths to the files to exclude from the backup. All files in the specified paths are not backed up. The value can be up to 255 characters in length.
+	// The paths to be excluded from backup. All files in the specified paths are not backed up. This parameter is required only when **SourceType*	- is set to **ECS_FILE**. The value can be up to 255 characters in length.
 	//
 	// example:
 	//
 	// ["/var", "/proc"]
 	Exclude *string `json:"Exclude,omitempty" xml:"Exclude,omitempty"`
-	// This parameter is required only when **SourceType*	- is set to **ECS_FILE**. This parameter specifies the paths to the files to back up. All files in the specified paths are backed up. The value can be up to 255 characters in length.
+	// The paths to be backed up. All files in the specified paths are backed up. This parameter is required only when **SourceType*	- is set to **ECS_FILE**. The value can be up to 255 characters in length.
 	//
 	// example:
 	//
 	// ["/home/alice/*.pdf", "/home/bob/*.txt"]
 	Include *string `json:"Include,omitempty" xml:"Include,omitempty"`
-	// Specifies whether to permanently retain the latest backup version.
+	// Specifies whether to retain at least one backup version. Valid values:
 	//
-	// - 0: No
+	// - 0: does not retain.
 	//
-	// - 1: Yes
+	// - 1: retains.
 	//
 	// example:
 	//
 	// 1
 	KeepLatestSnapshots *int64 `json:"KeepLatestSnapshots,omitempty" xml:"KeepLatestSnapshots,omitempty"`
-	// This parameter is required only when **SourceType*	- is set to **ECS_FILE**. This parameter specifies whether to use Volume Shadow Copy Service (VSS) to define the backup path.
+	// Specifies whether to use Volume Shadow Copy Service (VSS) to define backup paths for Windows. This parameter is required only when **SourceType*	- is set to **ECS_FILE**.
 	//
-	// - This feature is available only for Windows ECS instances.
+	// - This feature is supported only for Windows ECS instances.
 	//
-	// - If data changes occur in the backup source, set this parameter to `["UseVSS":true]` to ensure data consistency.
+	// - If data in the backup source changes and you need to ensure consistency between the backup data and the source data, set this parameter to `["UseVSS":true]`.
 	//
-	// - If you enable VSS, you cannot back up multiple file directories at the same time.
+	// - If you use VSS, you cannot back up multiple file folders at the same time.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type UpdateBackupPlanRequest struct {
 	Options *string `json:"Options,omitempty" xml:"Options,omitempty"`
 	// The details of the Tablestore instance.
 	OtsDetail *OtsDetail `json:"OtsDetail,omitempty" xml:"OtsDetail,omitempty"`
-	// The backup paths.
+	// The backup path.
 	Path []*string `json:"Path,omitempty" xml:"Path,omitempty" type:"Repeated"`
 	// The ID of the backup plan.
 	//
@@ -128,13 +128,13 @@ type UpdateBackupPlanRequest struct {
 	//
 	// planname
 	PlanName *string `json:"PlanName,omitempty" xml:"PlanName,omitempty"`
-	// This parameter is required only when **SourceType*	- is set to **OSS**. This parameter specifies the prefix of objects to back up. After you specify a prefix, only objects that match the prefix are backed up.
+	// The backup prefix. This parameter is required only when **SourceType*	- is set to **OSS**. After this parameter is specified, only objects whose names match the prefix are backed up.
 	//
 	// example:
 	//
 	// oss-prefix
 	Prefix *string `json:"Prefix,omitempty" xml:"Prefix,omitempty"`
-	// The number of days to retain backups. The minimum value is 1.
+	// The retention period of backups in days. The minimum value is 1.
 	//
 	// example:
 	//
@@ -142,11 +142,11 @@ type UpdateBackupPlanRequest struct {
 	Retention *int64 `json:"Retention,omitempty" xml:"Retention,omitempty"`
 	// The rules of the backup plan.
 	Rule []*UpdateBackupPlanRequestRule `json:"Rule,omitempty" xml:"Rule,omitempty" type:"Repeated"`
-	// The backup policy. Use the `I|{startTime}|{interval}` format. This specifies that a backup job runs at a recurring interval. The `{startTime}` is when the backup starts. The `{interval}` is the time between jobs. HBR does not run overdue backup jobs. If the previous backup job is not finished, the next one does not start. For example, `I|1631685600|P1D` means the backup runs once a day, starting at 14:00:00 on September 15, 2021.
+	// The backup policy. Valid format: `I|{startTime}|{interval}`. This format specifies that a backup job is executed at an interval of `{interval}` starting from `{startTime}`. Backup jobs for past time are not compensated. If the previous backup job is not completed, the next backup job is not triggered. For example, `I|1631685600|P1D` specifies that a backup is performed every day starting from 2021-09-15 14:00:00.
 	//
-	// - **startTime**: The start time of the backup. This is a UNIX timestamp in seconds.
+	// - **startTime**: The start time of the backup. The value is a UNIX timestamp in seconds.
 	//
-	// - **interval**: The time interval. Use the ISO 8601 standard. For example, PT1H specifies an interval of one hour. P1D specifies an interval of one day.
+	// - **interval**: The ISO 8601 time interval. For example, PT1H specifies an interval of one hour. P1D specifies an interval of one day.
 	//
 	// example:
 	//
@@ -154,43 +154,43 @@ type UpdateBackupPlanRequest struct {
 	Schedule *string `json:"Schedule,omitempty" xml:"Schedule,omitempty"`
 	// The type of the data source. Valid values:
 	//
-	// - **ECS_FILE**: Backs up ECS files.
+	// - **ECS_FILE**: ECS files.
 	//
-	// - **OSS**: Backs up Alibaba Cloud OSS.
+	// - **OSS**: Alibaba Cloud OSS.
 	//
-	// - **NAS**: Backs up Alibaba Cloud NAS.
+	// - **NAS**: Alibaba Cloud NAS.
 	//
-	// - **OTS**: Backs up Alibaba Cloud Tablestore.
+	// - **OTS**: Alibaba Cloud Tablestore.
 	//
-	// - **UDM_ECS**: Backs up an entire ECS instance.
+	// - **UDM_ECS**: ECS instances.
 	//
 	// example:
 	//
 	// ECS_FILE
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// This parameter is required only when **SourceType*	- is set to **ECS_FILE**. This parameter specifies traffic shaping for backups. Traffic shaping helps you control backup traffic during peak business hours to avoid affecting your services. The format is `{start}|{end}|{bandwidth}`. You can specify multiple traffic shaping rules. Separate them with vertical bars (|). The time ranges of the rules cannot overlap.
+	// The throttling for backup traffic. This parameter is required only when **SourceType*	- is set to **ECS_FILE**. Throttling helps you control the traffic of backup files during peak hours to prevent impacts on normal business. The format is `{start}|{end}|{bandwidth}`. Multiple throttling configurations are separated by vertical bars (|), and the configured time periods cannot overlap.
 	//
 	// - **start**: The start hour.
 	//
 	// - **end**: The end hour.
 	//
-	// - **bandwidth**: The maximum speed. Unit: KB/s.
+	// - **bandwidth**: The bandwidth limit in KB/s.
 	//
 	// example:
 	//
 	// 0:24:5120
 	SpeedLimit *string `json:"SpeedLimit,omitempty" xml:"SpeedLimit,omitempty"`
-	// Specifies whether to update the backup paths if the Path parameter is empty.
+	// Specifies whether to update the source paths when the source paths are empty. Valid values:
 	//
-	// - true: Updates the backup paths based on the paths specified in this call.
+	// - true: updates the source paths based on the paths defined in this operation.
 	//
-	// - false: Does not update the backup paths. The backup paths that were configured when the backup plan was created are used.
+	// - false: does not update the source paths. The backup continues based on the paths specified when the backup plan was created.
 	//
 	// example:
 	//
 	// false
 	UpdatePaths *bool `json:"UpdatePaths,omitempty" xml:"UpdatePaths,omitempty"`
-	// The ID of the backup repository.
+	// The ID of the backup vault.
 	//
 	// example:
 	//
@@ -396,51 +396,51 @@ func (s *UpdateBackupPlanRequest) Validate() error {
 }
 
 type UpdateBackupPlanRequestRule struct {
-	// The backup type. Set the value to **COMPLETE**. This indicates a full backup.
+	// The backup type. Valid value: **COMPLETE**, which specifies a full backup.
 	//
 	// example:
 	//
 	// COMPLETE
 	BackupType *string `json:"BackupType,omitempty" xml:"BackupType,omitempty"`
-	// The ID of the destination region for the geo-redundant backup.
+	// The ID of the destination region for geo-redundant backups.
 	//
 	// example:
 	//
 	// cn-shanghai
 	DestinationRegionId *string `json:"DestinationRegionId,omitempty" xml:"DestinationRegionId,omitempty"`
-	// The number of days to retain the geo-redundant backup.
+	// The retention period of geo-redundant backups in days.
 	//
 	// example:
 	//
 	// 7
 	DestinationRetention *int64 `json:"DestinationRetention,omitempty" xml:"DestinationRetention,omitempty"`
-	// Specifies whether to disable the policy.
+	// Specifies whether the policy is disabled.
 	//
 	// example:
 	//
 	// false
 	Disabled *bool `json:"Disabled,omitempty" xml:"Disabled,omitempty"`
-	// Specifies whether to enable geo-redundant replication.
+	// Specifies whether to enable cross-region replication.
 	//
 	// example:
 	//
 	// false
 	DoCopy *bool `json:"DoCopy,omitempty" xml:"DoCopy,omitempty"`
-	// The number of days to retain backups. The minimum value is 1.
+	// The retention period of backups in days. The minimum value is 1.
 	//
 	// example:
 	//
 	// 7
 	Retention *int64 `json:"Retention,omitempty" xml:"Retention,omitempty"`
-	// The name of the policy.
+	// The policy name.
 	//
 	// example:
 	//
 	// rule-test-name
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The backup policy. Use the I|{startTime}|{interval} format. This specifies that a backup job runs at a recurring interval. The {startTime} is when the backup starts. The {interval} is the time between jobs. HBR does not run overdue backup jobs. If the previous backup job is not finished, the next one does not start. For example, I|1631685600|P1D means the backup runs once a day, starting at 14:00:00 on September 15, 2021.
+	// The backup policy. Valid format: I|{startTime}|{interval}. This format specifies that a backup job is executed at an interval of {interval} starting from {startTime}. Backup jobs for past time are not executed. If the previous backup job is not completed, the next backup job is not triggered. For example, I|1631685600|P1D specifies that a backup is performed every day starting from 2021-09-15 14:00:00.
 	//
-	// startTime: The start time of the backup. This is a UNIX timestamp in seconds. interval: The time interval. Use the ISO 8601 standard. For example, PT1H specifies an interval of one hour. P1D specifies an interval of one day.
+	// startTime: The start time of the backup. The value is a UNIX timestamp in seconds. interval: The ISO 8601 time interval. For example, PT1H specifies an interval of one hour. P1D specifies an interval of one day.
 	//
 	// example:
 	//

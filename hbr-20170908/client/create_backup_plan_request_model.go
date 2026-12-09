@@ -140,7 +140,7 @@ type CreateBackupPlanRequest struct {
 	//
 	// example:
 	//
-	// {\\"prefix\\":\\"/\\"}
+	// {\"prefix\":\"/\"}
 	DestDataSourceDetail map[string]interface{} `json:"DestDataSourceDetail,omitempty" xml:"DestDataSourceDetail,omitempty"`
 	// The ID of the destination data source. This parameter is required only for data synchronization.
 	//
@@ -166,7 +166,7 @@ type CreateBackupPlanRequest struct {
 	//
 	// example:
 	//
-	// {\\"EnableFsFreeze\\":true,\\"appConsistent\\":false,\\"postScriptPath\\":\\"\\",\\"preScriptPath\\":\\"\\",\\"snapshotGroup\\":true,\\"timeoutInSeconds\\":60}
+	// {\"EnableFsFreeze\":true,\"appConsistent\":false,\"postScriptPath\":\"\",\"preScriptPath\":\"\",\"snapshotGroup\":true,\"timeoutInSeconds\":60}
 	Detail map[string]interface{} `json:"Detail,omitempty" xml:"Detail,omitempty"`
 	// Specifies whether the plan is disabled by default.
 	//

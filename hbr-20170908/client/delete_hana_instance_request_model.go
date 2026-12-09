@@ -20,7 +20,7 @@ type iDeleteHanaInstanceRequest interface {
 }
 
 type DeleteHanaInstanceRequest struct {
-	// The ID of the SAP HANA instance.
+	// The SAP HANA instance ID.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type DeleteHanaInstanceRequest struct {
 	//
 	// rg-acfmwutpyat2kwy
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The security identifier (SID) of the SAP HANA database. You must specify a valid SID. The SID must be three characters in length and start with a letter. For more information, see [How to find sid user and instance number of HANA db?](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?)
+	// The SID of the SAP HANA database. The SID must match the HANA instance, start with a letter, and be exactly 3 characters in length. For more information, see [How to find SID](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?).
 	//
 	// This parameter is required.
 	//

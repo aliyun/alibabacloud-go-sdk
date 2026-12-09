@@ -28,7 +28,7 @@ type DescribeContainerResourceRequest struct {
 	//
 	// cc-0005**********hhjw
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The page number for paged queries. Pages start from 1. Default value: 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
@@ -42,15 +42,15 @@ type DescribeContainerResourceRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The resource ID.
 	//
-	// - **ResourceType=PV**: The persistent volume ID.
+	// - If **ResourceType*	- is set to **PV**, the value indicates the persistent volume ID.
 	//
 	// example:
 	//
 	// a9ab843d-****-****-8e46-1d67a82128a7
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The resource type. Valid value:
+	// The resource type. Valid values:
 	//
-	// - **PV**: persistent volume (PV).
+	// - **PV**: persistent volume.
 	//
 	// example:
 	//

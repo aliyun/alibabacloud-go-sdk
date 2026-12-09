@@ -22,13 +22,13 @@ type iDescribeRestoreJobs2Request interface {
 }
 
 type DescribeRestoreJobs2Request struct {
-	// The edition. Valid values: `BASIC` and `STANDARD`. Default value: `STANDARD`.
+	// The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.
 	//
 	// example:
 	//
 	// STANDARD
 	Edition *string `json:"Edition,omitempty" xml:"Edition,omitempty"`
-	// The filter conditions.
+	// The key-value pairs in the query filter.
 	Filters []*DescribeRestoreJobs2RequestFilters `json:"Filters,omitempty" xml:"Filters,omitempty" type:"Repeated"`
 	// The page number. Pages start from 1. Default value: 1.
 	//
@@ -36,25 +36,27 @@ type DescribeRestoreJobs2Request struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: 1 to 99. Default value: 10.
+	// The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The data source type. Valid values:
+	// The type of the restore job. Valid values:
 	//
-	// - **ECS_FILE**: Restores ECS files.
+	//   - **ECS_FILE**: Restores data to ECS files.
 	//
-	// - **OSS**: Restores OSS objects.
+	//   - **OSS**: Restores data to Alibaba Cloud OSS.
 	//
-	// - **NAS**: Restores NAS files.
+	//   - **NAS**: Restores data to Alibaba Cloud NAS.
 	//
-	// - **COMMON_FILE_SYSTEM**: Restores data to a CPFS file system.
+	//   - **COMMON_FILE_SYSTEM**: Restores data to Cloud Paralleled File System (CPFS) with an agent.
 	//
-	// - **OTS_TABLE**: Restores an OTS table.
+	//   - **OTS_TABLE**: Restores data to Alibaba Cloud Tablestore.
 	//
-	// - **UDM_ECS_ROLLBACK**: Restores an entire ECS instance.
+	//   - **UDM_ECS_ROLLBACK**: Restores data to an Alibaba Cloud ECS instance.
+	//
+	//   - **CPFS**: Restores data to CPFS agentless.
 	//
 	// example:
 	//
@@ -129,55 +131,55 @@ func (s *DescribeRestoreJobs2Request) Validate() error {
 }
 
 type DescribeRestoreJobs2RequestFilters struct {
-	// The filter key. Valid values:
+	// The key in the query filter. Valid values:
 	//
-	// - **RegionId**: region ID
+	//   - **RegionId**: The region ID.
 	//
-	// - **PlanId**: backup plan ID
+	//   - **PlanId**: Instance ID of the backup plan.
 	//
-	// - **JobId**: backup job ID
+	//   - **JobId**: Instance ID of the backup job.
 	//
-	// - **VaultId**: vault ID
+	//   - **VaultId**: Instance ID of the backup vault.
 	//
-	// - **InstanceId**: ECS instance ID
+	//   - **InstanceId**: Instance ID of the ECS instance.
 	//
-	// - **Bucket**: OSS bucket name
+	//   - **Bucket**: The name of the OSS bucket.
 	//
-	// - **FileSystemId**: file system ID
+	//   - **FileSystemId**: Instance ID of the file system.
 	//
-	// - **Status**: job status
+	//   - **Status**: The status of the job.
 	//
-	// - **CompleteTime**: completion time
+	//   - **CompleteTime**: The end time of the job.
 	//
 	// example:
 	//
 	// VaultId
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The matching method. The default value is IN. Valid values:
+	// The matching operator. Default value: IN. This parameter specifies the matching operator for the key and value in the filter. Valid values:
 	//
-	// - **EQUAL**: Equal to
+	//   - **EQUAL**: Equal to.
 	//
-	// - **NOT_EQUAL**: Not equal to
+	//   - **NOT_EQUAL**: Not equal to.
 	//
-	// - **GREATER_THAN**: Greater than
+	//   - **GREATER_THAN**: Greater than.
 	//
-	// - **GREATER_THAN_OR_EQUAL**: Greater than or equal to
+	//   - **GREATER_THAN_OR_EQUAL**: Greater than or equal to.
 	//
-	// - **LESS_THAN**: Less than
+	//   - **LESS_THAN**: Less than.
 	//
-	// - **LESS_THAN_OR_EQUAL**: Less than or equal to
+	//   - **LESS_THAN_OR_EQUAL**: Less than or equal to.
 	//
-	// - **BETWEEN**: The value is within a specified range. The `Values` parameter must be a JSON array in the `[min, max]` format.
+	//   - **BETWEEN**: Between. The value is a JSON array in the format of `[lower_bound,upper_bound]`.
 	//
-	// - **IN**: The value is in a specified set. The `Values` parameter must be an array.
+	//   - **IN**: In. The value is an array.
 	//
-	// > The IN operator is not supported when `Key` is **CompleteTime**.
+	// > When you use **CompleteTime*	- as the key, the IN operator is not supported.
 	//
 	// example:
 	//
 	// IN
 	Operator *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
-	// An array of values for the specified filter key.
+	// The values to match in the query filter.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 

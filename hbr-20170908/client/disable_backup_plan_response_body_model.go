@@ -26,7 +26,7 @@ type DisableBackupPlanResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. \\`successful\\` is returned if the request is successful. An error message is returned if the request fails.
+	// The returned message. \`successful\` is returned if the request is successful. An error message is returned if the request fails.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iDescribeHanaRetentionSettingRequest interface {
 }
 
 type DescribeHanaRetentionSettingRequest struct {
-	// The ID of the SAP HANA instance.
+	// The SAP HANA instance ID.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type DescribeHanaRetentionSettingRequest struct {
 	//
 	// cl-0002ys1i******wwtf
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// example:
 	//

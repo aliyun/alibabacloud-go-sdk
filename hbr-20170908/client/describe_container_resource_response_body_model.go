@@ -34,7 +34,7 @@ type DescribeContainerResourceResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response message. Returns "successful" on success or an error message on failure.
+	// The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type DescribeContainerResourceResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page in a paged query.
+	// The number of entries per page in the paging Settings for a paged query.
 	//
 	// example:
 	//
@@ -60,17 +60,17 @@ type DescribeContainerResourceResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The list of resources.
 	Resources []*DescribeContainerResourceResponseBodyResources `json:"Resources,omitempty" xml:"Resources,omitempty" type:"Repeated"`
-	// Indicates whether the request succeeded.
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: succeeded
+	// - true: The request is successful.
 	//
-	// - false: failed
+	// - false: The request failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -190,7 +190,7 @@ type DescribeContainerResourceResponseBodyResources struct {
 	//
 	// a9ab843d-****-****-8e46-1d67a82128a7
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// Resource details.
+	// The resource details.
 	//
 	// example:
 	//

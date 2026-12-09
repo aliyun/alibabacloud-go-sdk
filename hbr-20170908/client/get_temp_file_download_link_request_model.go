@@ -14,7 +14,7 @@ type iGetTempFileDownloadLinkRequest interface {
 }
 
 type GetTempFileDownloadLinkRequest struct {
-	// The key that is used to download a file.
+	// The key of the file to download.
 	//
 	// This parameter is required.
 	//

@@ -34,7 +34,7 @@ type ExecuteBackupPlanResponseBody struct {
   // 
   // job-*********************
   JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-  // The returned message. If the request is successful, \\`successful\\` is returned. If the request fails, an error message is returned.
+  // The returned message. successful is returned for successful requests, and the corresponding error message is returned for failed requests.
   // 
   // example:
   // 
@@ -46,7 +46,7 @@ type ExecuteBackupPlanResponseBody struct {
   // 
   // 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
   RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-  // Indicates whether the request was successful.
+  // Indicates whether the request is successful. Valid values:
   // 
   // - true: successful
   // 

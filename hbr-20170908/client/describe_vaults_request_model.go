@@ -40,7 +40,7 @@ type DescribeVaultsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+	// The number of entries per page. Valid values: 1 to 99. Default value: 10.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type DescribeVaultsRequest struct {
 	//
 	// true
 	Replication *bool `json:"Replication,omitempty" xml:"Replication,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
@@ -60,25 +60,25 @@ type DescribeVaultsRequest struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The status of the backup vault. Valid values:
 	//
-	// - **UNKNOWN**: unknown
+	// - **UNKNOWN**: Unknown.
 	//
-	// - **INITIALIZING**: initializing
+	// - **INITIALIZING**: Initializing.
 	//
-	// - **CREATED**: created
+	// - **CREATED**: Created.
 	//
-	// - **ERROR**: error
+	// - **ERROR**: Error.
 	//
 	// example:
 	//
 	// CREATED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tag information. A maximum of 20 tags are supported.
+	// The tags. You can specify up to 20 tags.
 	//
 	// example:
 	//
 	// 6a745bceffb042959b3b5206d6f12ad1
 	Tag []*DescribeVaultsRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The backup vault ID.
+	// The ID of the backup vault.
 	//
 	// example:
 	//
@@ -90,19 +90,23 @@ type DescribeVaultsRequest struct {
 	//
 	// vaultname
 	VaultName *string `json:"VaultName,omitempty" xml:"VaultName,omitempty"`
-	// The ID of the account to which the backup vault belongs.
+	// The ID of the Alibaba Cloud account to which the backup vault belongs.
 	//
 	// example:
 	//
 	// 144******732
 	VaultOwnerId *int64 `json:"VaultOwnerId,omitempty" xml:"VaultOwnerId,omitempty"`
-	// The region ID of the backup vault.
+	// The ID of the region where the backup vault resides.
 	//
 	// example:
 	//
 	// cn-shanghai
 	VaultRegionId *string `json:"VaultRegionId,omitempty" xml:"VaultRegionId,omitempty"`
-	// The type of the backup vault. Valid values.
+	// The type of the backup vault. Valid values:
+	//
+	// - **STANDARD**: standard vault, which can be used for ECS File Backup Standard Edition, OSS backup, and NAS backup.
+	//
+	// - **OTS_BACKUP**: Tablestore vault, which can only be used for Tablestore backup. Tablestore requires this type of vault.
 	//
 	// example:
 	//
@@ -231,13 +235,13 @@ func (s *DescribeVaultsRequest) Validate() error {
 }
 
 type DescribeVaultsRequestTag struct {
-	// The key of the tag.
+	// The tag key.
 	//
 	// example:
 	//
 	// key1
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of the tag.
+	// The tag value.
 	//
 	// example:
 	//

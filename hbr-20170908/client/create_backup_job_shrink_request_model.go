@@ -48,81 +48,83 @@ type iCreateBackupJobShrinkRequest interface {
 }
 
 type CreateBackupJobShrinkRequest struct {
-	// The backup type. This parameter is required only if you set the SourceType parameter to UDM_ECS.
+	// The backup type. This parameter is required when SourceType is set to UDM_ECS. Valid values:
 	//
-	// 	- **COMPLETE**: full backup
+	// 	- **COMPLETE**: full backup.
 	//
 	// example:
 	//
-	// INCREMENTAL
+	// COMPLETE
 	BackupType *string `json:"BackupType,omitempty" xml:"BackupType,omitempty"`
-	// You do not need to specify this parameter.
+	// Not required.
 	//
 	// example:
 	//
-	// cl-00068btz******oku
+	// ""
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// You do not need to specify this parameter.
+	// Not required.
 	//
 	// example:
 	//
-	// cc-000xxxxxxxxxxxxxxi00
+	// ""
 	ContainerClusterId *string `json:"ContainerClusterId,omitempty" xml:"ContainerClusterId,omitempty"`
-	// You do not need to specify this parameter.
+	// Not required.
 	//
 	// example:
 	//
-	// [{\\"resourceType\\":\\"PV\\",\\"backupMethod\\":\\"FILE\\",\\"resourceId\\":\\"674dac6d-74cd-47e9-a675-09e2f10d2c45\\",\\"resourceInfo\\":\\"{\\\\\\"pv_name\\\\\\":\\\\\\"nas-650dac6d-74cd-47e9-a675-09e2f10d2c45\\\\\\",\\\\\\"pv_size\\\\\\":\\\\\\"8Gi\\\\\\",\\\\\\"storage_class\\\\\\":\\\\\\"alibabacloud-cnfs-nas\\\\\\",\\\\\\"pvc_name\\\\\\":\\\\\\"data-postgresql-default-0\\\\\\",\\\\\\"namespace\\\\\\":\\\\\\"database\\\\\\"}\\",\\"host\\":\\"cn-huhehaote.192.168.13.133\\",\\"hostPrefix\\":\\"6f5e758e-8d35-4584-b9ce-8333adfc7547/volumes/kubernetes.io~csi/nas-670dac6d-74cd-47e9-a675-09e2f10d2c45/mount\\",\\"pvPath\\":\\"/\\"}]
+	// ""
 	ContainerResources *string `json:"ContainerResources,omitempty" xml:"ContainerResources,omitempty"`
-	// The name of the RAM role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.
+	// The name of the RAM role created in the original account for the cross-account backup managed by the current account.
 	//
 	// example:
 	//
 	// BackupRole
 	CrossAccountRoleName *string `json:"CrossAccountRoleName,omitempty" xml:"CrossAccountRoleName,omitempty"`
-	// Specifies whether data is backed up within the same Alibaba Cloud account or across Alibaba Cloud accounts. Valid values:
+	// The cross-account backup type. Valid values:
 	//
-	// 	- SELF_ACCOUNT: Data is backed up within the same Alibaba Cloud account.
+	// - SELF_ACCOUNT: backup within the current account.
 	//
-	// 	- CROSS_ACCOUNT: Data is backed up across Alibaba Cloud accounts.
+	// - CROSS_ACCOUNT: cross-account backup.
 	//
 	// example:
 	//
 	// SELF_ACCOUNT
 	CrossAccountType *string `json:"CrossAccountType,omitempty" xml:"CrossAccountType,omitempty"`
-	// The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.
+	// The ID of the original account for the cross-account backup managed by the current account.
 	//
 	// example:
 	//
 	// 158975xxxxxx4625
 	CrossAccountUserId *int64 `json:"CrossAccountUserId,omitempty" xml:"CrossAccountUserId,omitempty"`
-	// This parameter is required only if you set the **SourceType*	- parameter to **UDM_ECS**. The value is a JSON string. Valid values:
+	// The details of the backup job. This parameter is required when **SourceType*	- is set to **UDM_ECS**.
 	//
-	// 	- doCopy: specifies whether to enable remote replication.
+	// The value is a JSON character string.
 	//
-	// 	- destinationRegionId: the destination region for remote replication.
+	// 	- doCopy: Specifies whether to enable cross-region replication.
 	//
-	// 	- destinationRetention: the retention period of the backup point for remote replication.
+	// 	- destinationRegionId: The destination region for cross-region replication.
 	//
-	// 	- diskIdList: the IDs of the disks that are to be backed up. If this parameter is left empty, all disks are backed up.
+	// 	- destinationRetention: The retention period of copy backup points for cross-region replication.
 	//
-	// 	- snapshotGroup: specifies whether to use a snapshot-consistent group. This parameter is valid only if all disks of the ECS instance are Enterprise SSDs (ESSDs).
+	// 	- diskIdList: The IDs of the cloud disks to be backed up. If this parameter is left empty, all cloud disks are backed up.
 	//
-	// 	- appConsistent: specifies whether to use the application-consistent backup feature. This parameter must be used with the preScriptPath and postScriptPath parameters.
+	// 	- snapshotGroup: Specifies whether to use a consistent snapshot group. This takes effect only when all cloud disks of the instance are ESSDs.
 	//
-	// 	- preScriptPath: the path to the pre-freeze scripts.
+	// 	- appConsistent: Specifies whether to enable application consistency. This parameter must be used together with the preScriptPath and postScriptPath parameters.
 	//
-	// 	- postScriptPath: the path to the post-thaw scripts.
+	// 	- preScriptPath: The path of the pre-freeze script.
 	//
-	// 	- enableWriters: This parameter is required only if you set the **AppConsistent*	- parameter to **true**. This parameter specifies whether to create application-consistent snapshots.
+	// 	- postScriptPath: The path of the post-thaw script.
 	//
-	//     	- true: creates application-consistent snapshots.
+	// 	- enableWriters: This parameter is required only when **AppConsistent*	- is set to **true**. Specifies whether to configure the Settings for application-consistent snapshots. Default value: true.
 	//
-	//     	- false: creates file system-consistent snapshots.
+	//   	- true: creates an application-consistent snapshot.
 	//
-	// 	- enableFsFreeze: This parameter is required only if you set the **AppConsistent*	- parameter to **true**. This parameter specifies whether to enable Linux fsfreeze to put file systems into the read-only state before application-consistent snapshots are created. Default value: true.
+	//   	- false: creates a file system-consistent snapshot.
 	//
-	// 	- timeoutSeconds: This parameter is required only if you set the **AppConsistent*	- parameter to **true**. This parameter specifies the I/O freeze timeout period. Default value: 30. Unit: seconds.
+	// 	- enableFsFreeze: This parameter is required only when **AppConsistent*	- is set to **true**. Specifies whether to use the FsFreeze mechanism of Linux to ensure read consistency of the file system before an application-consistent snapshot is created. Default value: true.
+	//
+	// 	- timeoutSeconds: This parameter is required only when **AppConsistent*	- is set to **true**. The I/O freeze timeout period. Default value: 30. Unit: seconds.
 	//
 	// example:
 	//
@@ -152,25 +154,25 @@ type CreateBackupJobShrinkRequest struct {
 	//
 	// }
 	DetailShrink *string `json:"Detail,omitempty" xml:"Detail,omitempty"`
-	// This parameter does not take effect if you set the **SourceType*	- parameter to **UDM_ECS**. This parameter specifies the paths to the files that are excluded from the backup job. The value can be up to 255 characters in length.
+	// The paths to be excluded from the backup. All files in the specified paths are not backed up. This parameter does not take effect when **SourceType*	- is set to **UDM_ECS**. The value can be up to 255 characters in length.
 	//
 	// example:
 	//
 	// ["/var", "/proc"]
 	Exclude *string `json:"Exclude,omitempty" xml:"Exclude,omitempty"`
-	// This parameter does not take effect if you set the **SourceType*	- parameter to **UDM_ECS**. This parameter specifies the paths to the files that are backed up. The value can be up to 255 characters in length.
+	// The paths to be backed up. All files in the specified paths are backed up. This parameter does not take effect when **SourceType*	- is set to **UDM_ECS**. The value can be up to 255 characters in length.
 	//
 	// example:
 	//
 	// ["/home/alice/*.pdf", "/home/bob/*.txt"]
 	Include *string `json:"Include,omitempty" xml:"Include,omitempty"`
-	// false or left empty
+	// Set this parameter to false or leave it empty.
 	//
 	// example:
 	//
 	// false
 	InitiatedByAck *bool `json:"InitiatedByAck,omitempty" xml:"InitiatedByAck,omitempty"`
-	// This parameter is required only if you set the **SourceType*	- parameter to **UDM_ECS**. This parameter specifies the ID of the ECS instance.
+	// The ECS instance ID. This parameter is required when **SourceType*	- is set to **UDM_ECS**.
 	//
 	// example:
 	//
@@ -182,13 +184,13 @@ type CreateBackupJobShrinkRequest struct {
 	//
 	// k8s-backup-infra-20220131150046-hbr
 	JobName *string `json:"JobName,omitempty" xml:"JobName,omitempty"`
-	// You do not need to specify this parameter.
+	// Not required.
 	//
 	// example:
 	//
-	// {"UseVSS":false}
+	// {}
 	Options *string `json:"Options,omitempty" xml:"Options,omitempty"`
-	// The retention period of the backup data. Unit: days.
+	// The retention period of the backup. Unit: days. Valid values: 1 to 364635, which is approximately 999 years. A value of -1 indicates that the backup never expires. If you set this parameter to 0 or other invalid values, the request is rejected and a BadRequest error is returned.
 	//
 	// example:
 	//
@@ -196,27 +198,29 @@ type CreateBackupJobShrinkRequest struct {
 	Retention *int64 `json:"Retention,omitempty" xml:"Retention,omitempty"`
 	// The type of the data source. Valid values:
 	//
-	// 	- **UDM_ECS**: Elastic Compute Service (ECS) instance
+	//   - **UDM_ECS**: full backup of an ECS instance.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// CONTAINER
+	// UDM_ECS
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// This parameter does not take effect if you set the **SourceType*	- parameter to **UDM_ECS**. This parameter specifies the throttling rules. Format: `{start}|{end}|{bandwidth}`. Separate multiple throttling rules with vertical bars (|). A specified time range cannot overlap with another time range.
+	// The throttling for backup traffic. This parameter does not take effect when **SourceType*	- is set to **UDM_ECS**. The format is `{start}|{end}|{bandwidth}`. Separate multiple throttling configurations with vertical bars (|). The time periods of different configurations cannot overlap.
 	//
-	// 	- **start**: the start hour.
+	// - **start**: The start hour.
 	//
-	// 	- **end**: the end hour.
+	// - **end**: The end hour.
 	//
-	// 	- **bandwidth**: the bandwidth. Unit: KB/s.
+	// - **bandwidth**: The bandwidth limit. Unit: KB/s.
 	//
 	// example:
 	//
-	// 0:24:NaN
+	// 0|24|1024
 	SpeedLimit *string `json:"SpeedLimit,omitempty" xml:"SpeedLimit,omitempty"`
-	// The ID of the backup vault. This parameter is not required if you set the SourceType parameter to UDM_ECS.
+	// The ID of the backup vault.
+	//
+	// This parameter is not required when SourceType is set to UDM_ECS.
 	//
 	// example:
 	//

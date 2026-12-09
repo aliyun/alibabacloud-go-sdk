@@ -16,7 +16,7 @@ type iDescribeVaultReplicationRegionsRequest interface {
 }
 
 type DescribeVaultReplicationRegionsRequest struct {
-	// This parameter is deprecated.
+	// **[Deprecated]**
 	//
 	// example:
 	//
@@ -24,7 +24,7 @@ type DescribeVaultReplicationRegionsRequest struct {
 	Token *string `json:"Token,omitempty" xml:"Token,omitempty"`
 	// Deprecated
 	//
-	// This parameter is deprecated.
+	// **[Deprecated]**
 	//
 	// example:
 	//

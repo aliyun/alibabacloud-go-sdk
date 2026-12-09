@@ -18,7 +18,7 @@ type iStartHanaDatabaseAsyncRequest interface {
 }
 
 type StartHanaDatabaseAsyncRequest struct {
-	// The ID of the SAP HANA instance.
+	// The SAP HANA instance ID.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type StartHanaDatabaseAsyncRequest struct {
 	//
 	// cl-000a9ipe******sme
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// This parameter is required.
 	//

@@ -22,7 +22,7 @@ type iDetachNasFileSystemRequest interface {
 }
 
 type DetachNasFileSystemRequest struct {
-	// The time when the file system was created. The value must be a UNIX timestamp. Unit: seconds.
+	// The time when the file system was created. The value is a UNIX timestamp in seconds.
 	//
 	// This parameter is required.
 	//
@@ -30,23 +30,23 @@ type DetachNasFileSystemRequest struct {
 	//
 	// 1607436917
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The name of the RAM role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up and restore data across Alibaba Cloud accounts.
+	// The name of the RAM role created in the source account for cross-account backup managed by the current account.
 	//
 	// example:
 	//
 	// BackupRole
 	CrossAccountRoleName *string `json:"CrossAccountRoleName,omitempty" xml:"CrossAccountRoleName,omitempty"`
-	// Specifies whether data is backed up and restored within the same Alibaba Cloud account or across Alibaba Cloud accounts. Valid values:
+	// The cross-account backup type. Valid values:
 	//
-	// - SELF_ACCOUNT: Data is backed up and restored within the same Alibaba Cloud account.
+	// - SELF_ACCOUNT: current account backup.
 	//
-	// - CROSS_ACCOUNT: Data is backed up and restored across Alibaba Cloud accounts.
+	// - CROSS_ACCOUNT: cross-account backup.
 	//
 	// example:
 	//
 	// SELF_ACCOUNT
 	CrossAccountType *string `json:"CrossAccountType,omitempty" xml:"CrossAccountType,omitempty"`
-	// The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up and restore data across Alibaba Cloud accounts.
+	// The ID of the source account for cross-account backup managed by the current account.
 	//
 	// example:
 	//

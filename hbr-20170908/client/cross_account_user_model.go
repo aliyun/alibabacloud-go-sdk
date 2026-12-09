@@ -18,9 +18,24 @@ type iCrossAccountUser interface {
 }
 
 type CrossAccountUser struct {
+	// The name of the RAM role created in the resource account to be backed up.
+	//
+	// example:
+	//
+	// hbrcrossrole
 	CrossAccountRoleName *string `json:"CrossAccountRoleName,omitempty" xml:"CrossAccountRoleName,omitempty"`
-	CrossAccountType     *string `json:"CrossAccountType,omitempty" xml:"CrossAccountType,omitempty"`
-	CrossAccountUserId   *int64  `json:"CrossAccountUserId,omitempty" xml:"CrossAccountUserId,omitempty"`
+	// The account association type used to distinguish between the current account and the cross-account.
+	//
+	// example:
+	//
+	// CROSS_ACCOUNT_BY_RD
+	CrossAccountType *string `json:"CrossAccountType,omitempty" xml:"CrossAccountType,omitempty"`
+	// The Alibaba Cloud account ID of the resource account to be backed up.
+	//
+	// example:
+	//
+	// 1234567890123456
+	CrossAccountUserId *int64 `json:"CrossAccountUserId,omitempty" xml:"CrossAccountUserId,omitempty"`
 }
 
 func (s CrossAccountUser) String() string {

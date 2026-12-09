@@ -18,13 +18,13 @@ type iCreateVaultReplicationRequest interface {
 }
 
 type CreateVaultReplicationRequest struct {
-	// The ID of the source region. If you do not specify this parameter, the region where the API is called is used.
+	// The region ID of the replication source. If you do not specify this parameter, the default value is the region where the API operation is called.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	ReplicationSourceRegionId *string `json:"ReplicationSourceRegionId,omitempty" xml:"ReplicationSourceRegionId,omitempty"`
-	// The ID of the source backup vault.
+	// The ID of the replication source vault.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type CreateVaultReplicationRequest struct {
 	//
 	// v-*********************
 	ReplicationSourceVaultId *string `json:"ReplicationSourceVaultId,omitempty" xml:"ReplicationSourceVaultId,omitempty"`
-	// The ID of the destination backup vault.
+	// The ID of the replication target vault.
 	//
 	// This parameter is required.
 	//

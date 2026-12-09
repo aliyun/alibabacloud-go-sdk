@@ -16,7 +16,7 @@ type iCreatePolicyBindingsShrinkRequest interface {
 }
 
 type CreatePolicyBindingsShrinkRequest struct {
-	// The list of policy bindings.
+	// The policy binding list.
 	PolicyBindingListShrink *string `json:"PolicyBindingList,omitempty" xml:"PolicyBindingList,omitempty"`
 	// The policy ID.
 	//

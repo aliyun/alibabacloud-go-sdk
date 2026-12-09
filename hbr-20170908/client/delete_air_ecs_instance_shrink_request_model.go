@@ -22,7 +22,7 @@ type DeleteAirEcsInstanceShrinkRequest struct {
 	//
 	// i-uf6ir9y******hvisj
 	EcsInstanceId *string `json:"EcsInstanceId,omitempty" xml:"EcsInstanceId,omitempty"`
-	// The list of data sources for which the client needs to be uninstalled.
+	// The list of data sources from which to uninstall the client.
 	UninstallClientSourceTypesShrink *string `json:"UninstallClientSourceTypes,omitempty" xml:"UninstallClientSourceTypes,omitempty"`
 }
 

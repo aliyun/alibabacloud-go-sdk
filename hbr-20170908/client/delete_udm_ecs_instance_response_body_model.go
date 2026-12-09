@@ -20,13 +20,13 @@ type iDeleteUdmEcsInstanceResponseBody interface {
 }
 
 type DeleteUdmEcsInstanceResponseBody struct {
-	// The response code. The status code 200 indicates that the request was successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+	// The response message. successful is returned if the request is successful, and an error message is returned if an error occurs.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type DeleteUdmEcsInstanceResponseBody struct {
 	//
 	// 0497C0D3-82B5-56B2-8D64-D62E61B90E95
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- true
+	// - true: Successful.
 	//
-	// 	- false
+	// - false: Failed.
 	//
 	// example:
 	//

@@ -24,13 +24,13 @@ type iDescribeHanaInstancesRequest interface {
 }
 
 type DescribeHanaInstancesRequest struct {
-	// The ID of the SAP HANA instance.
+	// The instance ID of the SAP HANA instance.
 	//
 	// example:
 	//
 	// cl-0001zfc******50pr3
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The page number. Pages start from page 1. Default value: 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type DescribeHanaInstancesRequest struct {
 	//
 	// rg-aekz24ikcjyqjkq
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The tags of the SAP HANA instance.
+	// The instance tag labels of the SAP HANA instance.
 	Tag []*DescribeHanaInstancesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// The ID of the backup vault.
 	//

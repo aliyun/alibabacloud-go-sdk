@@ -40,13 +40,13 @@ type iUpdateClientSettingsRequest interface {
 }
 
 type UpdateClientSettingsRequest struct {
-	// Specifies whether to trigger an alert for partially completed jobs. This parameter takes effect only for local File Backup and ECS File Backup Essential Edition.
+	// Specifies whether to send alerts for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.
 	//
 	// example:
 	//
 	// false
 	AlertOnPartialComplete *bool `json:"AlertOnPartialComplete,omitempty" xml:"AlertOnPartialComplete,omitempty"`
-	// The backup client ID.
+	// The ID of the backup client.
 	//
 	// This parameter is required.
 	//
@@ -54,11 +54,11 @@ type UpdateClientSettingsRequest struct {
 	//
 	// c-*********************
 	ClientId *string `json:"ClientId,omitempty" xml:"ClientId,omitempty"`
-	// The data plane access point type. Valid values:
+	// The type of the data plane access point. Valid values:
 	//
 	// 	- **PUBLIC**: public network
 	//
-	// 	- **VPC**: VPC network
+	// 	- **VPC**: VPC
 	//
 	// 	- **CLASSIC**: classic network
 	//
@@ -66,13 +66,13 @@ type UpdateClientSettingsRequest struct {
 	//
 	// VPC
 	DataNetworkType *string `json:"DataNetworkType,omitempty" xml:"DataNetworkType,omitempty"`
-	// The data plane proxy setting. Valid values:
+	// The data plane proxy settings. Valid values:
 	//
-	// 	- **DISABLE**: does not use a proxy.
+	// 	- **DISABLE**: Disables the proxy.
 	//
-	// 	- **USE_CONTROL_PROXY*	- (default): uses the same configuration as the control plane.
+	// 	- **USE_CONTROL_PROXY*	- (default): Uses the same configuration as the control plane.
 	//
-	// 	- **CUSTOM**: uses a custom configuration (HTTP protocol).
+	// 	- **CUSTOM**: Uses a custom configuration (HTTP protocol).
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type UpdateClientSettingsRequest struct {
 	//
 	// 1
 	MaxCpuCore *int32 `json:"MaxCpuCore,omitempty" xml:"MaxCpuCore,omitempty"`
-	// The maximum memory that the client can use, in bytes. Only version 2.13.0 and later are supported.
+	// The maximum memory that the client can use, in bytes. This parameter is supported only in version 2.13.0 and later.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type UpdateClientSettingsRequest struct {
 	//
 	// 1
 	MaxWorker *int32 `json:"MaxWorker,omitempty" xml:"MaxWorker,omitempty"`
-	// The IP address of the custom data plane proxy server host.
+	// The IP address of the custom data plane proxy server.
 	//
 	// example:
 	//
@@ -106,9 +106,9 @@ type UpdateClientSettingsRequest struct {
 	//
 	// example:
 	//
-	// ******
+	// Abc******xyz
 	ProxyPassword *string `json:"ProxyPassword,omitempty" xml:"ProxyPassword,omitempty"`
-	// The port of the custom data plane proxy server host.
+	// The port of the custom data plane proxy server.
 	//
 	// example:
 	//
@@ -120,13 +120,13 @@ type UpdateClientSettingsRequest struct {
 	//
 	// user
 	ProxyUser *string `json:"ProxyUser,omitempty" xml:"ProxyUser,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-*********************
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// Specifies whether to use HTTPS to transmit data plane data.
+	// Specifies whether to use HTTPS to transmit data plane data. Valid values:
 	//
 	// - true: Uses HTTPS for transmission.
 	//
@@ -136,7 +136,7 @@ type UpdateClientSettingsRequest struct {
 	//
 	// false
 	UseHttps *bool `json:"UseHttps,omitempty" xml:"UseHttps,omitempty"`
-	// The backup vault ID. This parameter is required for legacy clients.
+	// The ID of the backup vault. This parameter is required for legacy clients.
 	//
 	// example:
 	//

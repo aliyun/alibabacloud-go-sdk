@@ -16,7 +16,7 @@ type iCreatePolicyBindingsRequest interface {
 }
 
 type CreatePolicyBindingsRequest struct {
-	// The list of policy bindings.
+	// The policy binding list.
 	PolicyBindingList []*CreatePolicyBindingsRequestPolicyBindingList `json:"PolicyBindingList,omitempty" xml:"PolicyBindingList,omitempty" type:"Repeated"`
 	// The policy ID.
 	//
@@ -68,7 +68,7 @@ func (s *CreatePolicyBindingsRequest) Validate() error {
 type CreatePolicyBindingsRequestPolicyBindingList struct {
 	// The advanced options.
 	AdvancedOptions *CreatePolicyBindingsRequestPolicyBindingListAdvancedOptions `json:"AdvancedOptions,omitempty" xml:"AdvancedOptions,omitempty" type:"Struct"`
-	// The RAM role name created in the source account for cross-account backup.
+	// The name of the RAM role created in the source account for cross-account backup.
 	//
 	// example:
 	//
@@ -76,41 +76,43 @@ type CreatePolicyBindingsRequestPolicyBindingList struct {
 	CrossAccountRoleName *string `json:"CrossAccountRoleName,omitempty" xml:"CrossAccountRoleName,omitempty"`
 	// The cross-account backup type. Default value: SELF_ACCOUNT. Valid values:
 	//
-	// - **SELF_ACCOUNT**: Backup within the same account.
+	// - **SELF_ACCOUNT**: current account backup.
 	//
-	// - **CROSS_ACCOUNT**: Cross-account backup.
+	// - **CROSS_ACCOUNT**: cross-account backup.
 	//
 	// example:
 	//
 	// SELF_ACCOUNT
 	CrossAccountType *string `json:"CrossAccountType,omitempty" xml:"CrossAccountType,omitempty"`
-	// The Alibaba Cloud UID of the source account for cross-account backup.
+	// The Alibaba Cloud UID of the source account used for cross-account backup.
 	//
 	// example:
 	//
 	// 144**********732
 	CrossAccountUserId *int64 `json:"CrossAccountUserId,omitempty" xml:"CrossAccountUserId,omitempty"`
-	// The data source ID. The value has different meanings depending on the **SourceType*	- field:
+	// The data source ID. The meaning varies based on the **SourceType*	- field:
 	//
-	// - **UDM_ECS**: The ECS instance ID.
+	// - **UDM_ECS**: the ECS instance ID.
 	//
-	// - **OSS**: The OSS bucket name.
+	// - **OSS**: the OSS bucket name.
 	//
-	// - **NAS**: The Alibaba Cloud NAS file system ID.
+	// - **NAS**: the NAS file system ID.
 	//
-	// - **COMMON_NAS**: The on-premises NAS instance ID.
+	// - **COMMON_NAS**: the on-premises NAS instance ID.
 	//
-	// - **ECS_FILE**: The ECS instance ID.
+	// - **ECS_FILE**: the ECS instance ID.
 	//
-	// - **File**: The Cloud Backup client ID.
+	// - **File**: the Cloud Backup client ID.
 	//
-	// - **COMMON_FILE_SYSTEM**: The CPFS backup data source ID.
+	// - **COMMON_FILE_SYSTEM**: the data source ID of Cloud Paralleled File System (CPFS) with agent-based backup.
+	//
+	// - **CPFS**: the file system ID of CPFS with agentless backup.
 	//
 	// example:
 	//
 	// i-bp1************dl8
 	DataSourceId *string `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
-	// Specifies whether the policy is suspended for this data source.
+	// Specifies whether the policy is suspended for the data source. Valid values:
 	//
 	// - true: Suspended.
 	//
@@ -120,17 +122,17 @@ type CreatePolicyBindingsRequestPolicyBindingList struct {
 	//
 	// true
 	Disabled *string `json:"Disabled,omitempty" xml:"Disabled,omitempty"`
-	// This parameter can be configured when **SourceType*	- is set to **ECS_FILE**, **File**, **NAS**, **COMMON_NAS**, or **COMMON_FILE_SYSTEM**. Specifies the file types to exclude from the backup. All files of these types are not backed up. The value can be up to 255 characters in length.
+	// The file types to exclude from backup. This parameter can be configured when **SourceType*	- is set to **ECS_FILE**, **File**, **NAS**, **COMMON_NAS**, **COMMON_FILE_SYSTEM**, or **CPFS**. No files of the specified types are backed up. The value can be up to 255 characters in length.
 	//
 	// example:
 	//
-	// [\\"*.doc\\",\\"*.xltm\\"]
+	// [\"*.doc\",\"*.xltm\"]
 	Exclude *string `json:"Exclude,omitempty" xml:"Exclude,omitempty"`
-	// This parameter can be configured when **SourceType*	- is set to **ECS_FILE**, **File**, **NAS**, **COMMON_NAS**, or **COMMON_FILE_SYSTEM**. Specifies the file types to include in the backup. All files of these types are backed up. The value can be up to 255 characters in length.
+	// The file types to back up. This parameter can be configured when **SourceType*	- is set to **ECS_FILE**, **File**, **NAS**, **COMMON_NAS**, **COMMON_FILE_SYSTEM**, or **CPFS**. All files of the specified types are backed up. The value can be up to 255 characters in length.
 	//
 	// example:
 	//
-	// [\\"*.doc\\",\\"*.xltm\\"]
+	// [\"*.doc\",\"*.xltm\"]
 	Include *string `json:"Include,omitempty" xml:"Include,omitempty"`
 	// The description of the policy binding.
 	//
@@ -138,53 +140,59 @@ type CreatePolicyBindingsRequestPolicyBindingList struct {
 	//
 	// This is a description of the policy binding
 	PolicyBindingDescription *string `json:"PolicyBindingDescription,omitempty" xml:"PolicyBindingDescription,omitempty"`
-	// The value has different meanings depending on the SourceType value:
+	// The source path or object. The meaning varies based on the **SourceType*	- value:
 	//
-	// - **OSS**: The prefix to back up. If not specified, the entire bucket root directory is backed up. Only a single prefix is supported. To back up /backup, specify /backup.
+	// - **OSS**: the prefix to back up. If not specified, the root directory of the entire bucket is backed up. Only a single prefix is supported. To back up objects starting with the data prefix, enter data instead of /data.
 	//
-	// - **ECS_FILE**: The file directories to back up. If not specified, all directories are backed up. Multiple directories are supported. To back up files under /a and /b, specify ["/a", "/b"].
+	// - **ECS_FILE**: the file directories to back up. If not specified, all directories are backed up. Multiple directories can be specified at the same time. To back up files in the /a and /b paths, enter ["/a", "/b"].
 	//
-	// - **File**: The file directories to back up. If not specified, all directories are backed up. Multiple directories are supported. To back up files under /a and /b, specify ["/a", "/b"].
+	// - **File**: the file directories to back up. If not specified, all directories are backed up. Multiple directories can be specified at the same time. To back up files in the /a and /b directories, enter ["/a", "/b"].
 	//
-	// - **COMMON_FILE_SYSTEM**: Required. The source paths to back up. Multiple paths are supported. To back up /a and /b, specify ["/a", "/b"]. To back up the root path, specify ["/"].
+	// - **COMMON_FILE_SYSTEM**: required. The backup paths. Multiple paths can be specified at the same time. To back up the /a and /b paths, enter ["/a", "/b"]. To back up the root path, enter ["/"].
 	//
-	// - **COMMON_NAS**: Required. The source path to back up. Only a single path is supported. To back up /a, specify ["/a"]. To back up the root path, specify ["/"].
+	// - **COMMON_NAS**: required. The backup path. Only a single path is supported. To back up the /a path, enter ["/a"]. To back up the root path, enter ["/"].
 	//
-	// - **OTS**: The list of data tables to back up. If not specified, all data tables are backed up. Multiple data tables are supported. To back up tables a and b, specify ["a", "b"].
+	// - **NAS**: required. The backup path. Only a single path is supported. To back up the /a path, enter /a. To back up the root path, enter /.
+	//
+	// - **OTS**: the list of data tables to back up. If not specified, all data tables are backed up. Multiple data tables can be specified at the same time. To back up data table a and data table b, enter ["a", "b"].
+	//
+	// - **CPFS**: required. The backup paths. Multiple paths can be specified at the same time. To back up the /a and /b paths, enter ["/a", "/b"]. To back up the root path, enter ["/"].
 	//
 	// example:
 	//
-	// backup/
+	// /src
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
 	// The data source type. Valid values:
 	//
-	// - **UDM_ECS**: ECS full server backup.
+	// - **UDM_ECS**: ECS instance backup.
 	//
 	// - **OSS**: OSS backup.
 	//
-	// - **NAS**: Alibaba Cloud NAS backup.
+	// - **NAS**: NAS backup.
 	//
-	// - **COMMON_NAS**: On-premises NAS backup.
+	// - **COMMON_NAS**: on-premises NAS backup.
 	//
-	// - **ECS_FILE**: ECS File Backup Essential Edition.
+	// - **ECS_FILE**: ECS File Backup Standard Edition.
 	//
-	// - **File**: On-premises file backup.
+	// - **File**: on-premises file backup.
 	//
-	// - **COMMON_FILE_SYSTEM**: CPFS backup.
+	// - **COMMON_FILE_SYSTEM**: CPFS agent-based backup.
 	//
 	// - **OTS**: Tablestore backup.
+	//
+	// - **CPFS**: CPFS agentless backup.
 	//
 	// example:
 	//
 	// UDM_ECS
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// This parameter is required only when **SourceType*	- is set to **ECS_FILE*	- or **File**. Specifies the backup traffic control. The format is `{start}{end}{bandwidth}`. Multiple traffic control configurations are separated by delimiters, and the time ranges must not overlap.
+	// The backup traffic throttling. This parameter is required only when **SourceType*	- is set to **ECS_FILE*	- or **File**. The format is `{start}{end}{bandwidth}`. Multiple throttling configurations are separated, and the configured time periods must not overlap.
 	//
-	// - **start**: The start hour.
+	// - **start**: the start hour.
 	//
-	// - **end**: The end hour.
+	// - **end**: the end hour.
 	//
-	// - **bandwidth**: The rate limit, in KB/s.
+	// - **bandwidth**: the bandwidth limit, in KB/s.
 	//
 	// example:
 	//
@@ -326,7 +334,7 @@ type CreatePolicyBindingsRequestPolicyBindingListAdvancedOptions struct {
 	FileDetail *CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsFileDetail `json:"FileDetail,omitempty" xml:"FileDetail,omitempty" type:"Struct"`
 	// The advanced options for OSS backup.
 	OssDetail *CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsOssDetail `json:"OssDetail,omitempty" xml:"OssDetail,omitempty" type:"Struct"`
-	// The advanced options for ECS full server backup.
+	// The advanced options for ECS instance backup.
 	UdmDetail *CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsUdmDetail `json:"UdmDetail,omitempty" xml:"UdmDetail,omitempty" type:"Struct"`
 }
 
@@ -421,9 +429,9 @@ type CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsCommonFileSystem
 	FetchSliceSize *int64 `json:"FetchSliceSize,omitempty" xml:"FetchSliceSize,omitempty"`
 	// Specifies whether to switch to a full backup when an incremental backup fails. Valid values:
 	//
-	// - **true**: Switch to a full backup on failure.
+	// - **true**: switches to a full backup upon failure.
 	//
-	// - **false**: Do not switch to a full backup on failure.
+	// - **false**: does not switch to a full backup upon failure.
 	//
 	// example:
 	//
@@ -462,7 +470,7 @@ func (s *CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsCommonFileSy
 }
 
 type CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsCommonNasDetail struct {
-	// The backup client group ID. On-premises NAS backup selects a client from the backup client group to perform the backup.
+	// The ID of the backup client group. For on-premises NAS backup, a client is selected from the backup client group to perform the backup.
 	//
 	// example:
 	//
@@ -476,9 +484,9 @@ type CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsCommonNasDetail 
 	FetchSliceSize *int64 `json:"FetchSliceSize,omitempty" xml:"FetchSliceSize,omitempty"`
 	// Specifies whether to switch to a full backup when an incremental backup fails. Valid values:
 	//
-	// - **true**: Switch to a full backup on failure.
+	// - **true**: switches to a full backup upon failure.
 	//
-	// - **false**: Do not switch to a full backup on failure.
+	// - **false**: does not switch to a full backup upon failure.
 	//
 	// example:
 	//
@@ -526,21 +534,21 @@ func (s *CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsCommonNasDet
 }
 
 type CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsFileDetail struct {
-	// Specifies whether to use an advanced policy. Valid values:
+	// Specifies whether to use the advanced policy. Valid values:
 	//
-	// - **true**: Use.
+	// - **true**: used.
 	//
-	// - **false**: Do not use.
+	// - **false**: not used.
 	//
 	// example:
 	//
 	// true
 	AdvPolicy *bool `json:"AdvPolicy,omitempty" xml:"AdvPolicy,omitempty"`
-	// Specifies whether to enable the Volume Shadow Copy Service (VSS) feature (Windows). Valid values:
+	// Specifies whether to enable the Volume Shadow Copy Service (VSS) feature for Windows. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: enabled.
 	//
-	// - **false**: Disabled.
+	// - **false**: disabled.
 	//
 	// example:
 	//
@@ -579,29 +587,29 @@ func (s *CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsFileDetail) 
 }
 
 type CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsOssDetail struct {
-	// Specifies whether to exclude archive objects from job statistics and failed file lists.
+	// Specifies whether to ignore archived objects in task statistics and failed file lists.
 	//
 	// example:
 	//
 	// true
 	IgnoreArchiveObject *bool `json:"IgnoreArchiveObject,omitempty" xml:"IgnoreArchiveObject,omitempty"`
-	// Specifies whether to delete inventory files after backup. This parameter takes effect only when OSS inventory is used. Valid values:
+	// Specifies whether to delete the inventory files after backup. This parameter takes effect only when an OSS inventory is used. Valid values:
 	//
-	// - **NO_CLEANUP**: Do not delete.
+	// - **NO_CLEANUP**: does not delete the files.
 	//
-	// - **DELETE_CURRENT**: Delete the current file.
+	// - **DELETE_CURRENT**: deletes the current file.
 	//
-	// - **DELETE_CURRENT_AND_PREVIOUS**: Delete all files.
+	// - **DELETE_CURRENT_AND_PREVIOUS**: deletes all files.
 	//
 	// example:
 	//
 	// NO_CLEANUP
 	InventoryCleanupPolicy *string `json:"InventoryCleanupPolicy,omitempty" xml:"InventoryCleanupPolicy,omitempty"`
-	// The OSS inventory name. When this value is not empty, the OSS inventory is used for performance optimization.
+	// The name of the OSS inventory. If this value is not empty, the OSS inventory is used for performance tuning.
 	//
-	// - Using an inventory is recommended for backing up more than 100 million OSS objects to improve incremental performance. Storage fees generated by inventory files are charged separately by OSS.
+	// - Use an inventory to improve incremental backup performance when backing up more than 100 million OSS objects. Storage fees generated by the inventory files are charged separately by OSS.
 	//
-	// - OSS inventory files take time to generate. Backup jobs may fail before the inventory files are generated. Wait for the next backup cycle.
+	// - Generating OSS inventory files takes time. Backups may fail before the generation is complete. Wait for the next backup cycle.
 	//
 	// example:
 	//
@@ -649,25 +657,25 @@ func (s *CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsOssDetail) V
 }
 
 type CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsUdmDetail struct {
-	// Specifies whether to create an application-consistent snapshot. Application-consistent snapshots are supported only when all cloud disk types are ESSD.
+	// Specifies whether to enable application consistency. Application-consistent snapshots can be created only when all cloud disks are ESSDs.
 	//
 	// example:
 	//
 	// false
 	AppConsistent *bool `json:"AppConsistent,omitempty" xml:"AppConsistent,omitempty"`
-	// The list of cloud disk IDs that need to be protected. Leave this value empty to protect all cloud disks.
+	// The list of cloud disk IDs to be protected. This value is empty when all cloud disks are protected.
 	DiskIdList []*string `json:"DiskIdList,omitempty" xml:"DiskIdList,omitempty" type:"Repeated"`
-	// This parameter is required only when **AppConsistent*	- is set to **true**. Specifies whether to use the Linux FsFreeze mechanism to ensure the file system is in read consistency before creating an application-consistent snapshot. Default value: true.
+	// Specifies whether to use the Linux FsFreeze mechanism to ensure read consistency of the file system before creating an application-consistent snapshot. This parameter is required only when **AppConsistent*	- is set to **true**. Default value: true.
 	//
 	// example:
 	//
 	// true
 	EnableFsFreeze *bool `json:"EnableFsFreeze,omitempty" xml:"EnableFsFreeze,omitempty"`
-	// This parameter is required only when **AppConsistent*	- is set to **true**. Specifies whether to create an application-consistent snapshot:
+	// Specifies whether to enable application-consistent snapshots. This parameter is required only when **AppConsistent*	- is set to **true**. Valid values:
 	//
-	// - true: Creates an application-consistent snapshot.
+	// - true: creates application-consistent snapshots.
 	//
-	// - false: Creates a file system-consistent snapshot.
+	// - false: creates file system-consistent snapshots.
 	//
 	// Default value: true.
 	//
@@ -677,31 +685,31 @@ type CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsUdmDetail struct
 	EnableWriters *bool `json:"EnableWriters,omitempty" xml:"EnableWriters,omitempty"`
 	// The list of cloud disk IDs that do not need to be protected. This parameter is ignored when DiskIdList is not empty.
 	ExcludeDiskIdList []*string `json:"ExcludeDiskIdList,omitempty" xml:"ExcludeDiskIdList,omitempty" type:"Repeated"`
-	// This parameter is required only when **AppConsistent*	- is set to **true**. The path of the post-thaw script to run after creating an application-consistent snapshot.
+	// The path of the post-thaw script to be executed after creating an application-consistent snapshot. This parameter is required only when **AppConsistent*	- is set to **true**.
 	//
 	// example:
 	//
 	// /tmp/postscript.sh
 	PostScriptPath *string `json:"PostScriptPath,omitempty" xml:"PostScriptPath,omitempty"`
-	// This parameter is required only when **AppConsistent*	- is set to **true**. The path of the pre-freeze script to run before creating an application-consistent snapshot.
+	// The path of the pre-freeze script to be executed before creating an application-consistent snapshot. This parameter is required only when **AppConsistent*	- is set to **true**.
 	//
 	// example:
 	//
 	// /tmp/prescript.sh
 	PreScriptPath *string `json:"PreScriptPath,omitempty" xml:"PreScriptPath,omitempty"`
-	// This parameter is required only when **AppConsistent*	- is set to **true**. The RAM role name required for creating application-consistent snapshots.
+	// The name of the RAM role configured for creating application-consistent snapshots. This parameter is required only when **AppConsistent*	- is set to **true**.
 	//
 	// example:
 	//
 	// AliyunECSInstanceForHbrRole
 	RamRoleName *string `json:"RamRoleName,omitempty" xml:"RamRoleName,omitempty"`
-	// Specifies whether to create a snapshot-consistent group. Snapshot-consistent groups are supported only when all cloud disk types are ESSD.
+	// Specifies whether to create a snapshot-consistent group. A snapshot-consistent group can be created only when all cloud disks are ESSDs.
 	//
 	// example:
 	//
 	// true
 	SnapshotGroup *bool `json:"SnapshotGroup,omitempty" xml:"SnapshotGroup,omitempty"`
-	// This parameter is required only when **AppConsistent*	- is set to **true**. The I/O freeze timeout period, in seconds. Default value: 30.
+	// The I/O freeze timeout period, in seconds. This parameter is required only when **AppConsistent*	- is set to **true**. Default value: 30.
 	//
 	// example:
 	//

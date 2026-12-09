@@ -24,25 +24,25 @@ type CreatePolicyV2ShrinkRequest struct {
 	//
 	// example:
 	//
-	// Backup once every day at 10:00 AM, with cross-region backup to Shanghai.
+	// Back up once every day at 10:00 AM, and perform cross-region backup to Shanghai.
 	PolicyDescription *string `json:"PolicyDescription,omitempty" xml:"PolicyDescription,omitempty"`
 	// The policy name.
 	//
 	// example:
 	//
-	// Daily local backup + geo-redundancy
+	// Daily local backup + cross-region backup
 	PolicyName *string `json:"PolicyName,omitempty" xml:"PolicyName,omitempty"`
 	// The policy type. Valid values:
 	//
-	// - **STANDARD**: general backup policy. Supports backing up data sources other than ECS instances.
+	// - **STANDARD**: general backup policy that supports backing up data sources other than ECS instances.
 	//
-	// - **UDM_ECS_ONLY**: ECS instance backup policy. Supports backing up only ECS instances.
+	// - **UDM_ECS_ONLY**: ECS instance backup policy that supports backing up only ECS instances.
 	//
 	// If you do not specify the policy type, Cloud Backup automatically sets the policy type based on whether a backup vault is specified in the policy rules:
 	//
-	// - A backup vault is specified in the policy rules: **STANDARD**
+	// - If a backup vault is specified in the policy rules: **STANDARD**.
 	//
-	// - No backup vault is specified in the policy rules: **UDM_ECS_ONLY**
+	// - If no backup vault is specified in the policy rules: **UDM_ECS_ONLY**.
 	//
 	// example:
 	//

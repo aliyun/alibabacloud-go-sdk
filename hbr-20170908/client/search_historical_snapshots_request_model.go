@@ -32,21 +32,19 @@ type SearchHistoricalSnapshotsRequest struct {
 	//
 	// BASIC
 	Edition *string `json:"Edition,omitempty" xml:"Edition,omitempty"`
-	// The maximum number of results to return for this query.
-	//
-	// If you only want to obtain the row count without actual data, set `limit=0` to return no rows.
+	// The maximum number of entries to return for this query. If you only want to obtain the total number of entries without retrieving specific data, set Limit to 0. In this case, no entries are returned.
 	//
 	// example:
 	//
 	// 10
 	Limit *int32 `json:"Limit,omitempty" xml:"Limit,omitempty"`
-	// The token required to retrieve the next page of snapshots.
+	// The token that is used to retrieve the next page of snapshots.
 	//
 	// example:
 	//
 	// caeba0bbb2be03f84eb48b699f0a****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The sort order. Default value: ASC.
+	// The sort order. Default value: ASC. Valid values:
 	//
 	// - ASC: ascending order.
 	//
@@ -56,7 +54,7 @@ type SearchHistoricalSnapshotsRequest struct {
 	//
 	// ASC
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The query conditions. Example of Query:
+	// The query conditions. The following code provides an example of the Query parameter:
 	//
 	// ```
 	//
@@ -110,15 +108,15 @@ type SearchHistoricalSnapshotsRequest struct {
 	//
 	//     - VaultId: required. The vault ID.
 	//
-	//     - InstanceId: required only when SourceType=ECS_FILE. The ECS instance ID.
+	//     - InstanceId: required only when SourceType is set to ECS_FILE. The ECS instance ID.
 	//
-	//     - Bucket: required only when SourceType=OSS. The OSS bucket name.
+	//     - Bucket: required only when SourceType is set to OSS. The OSS bucket name.
 	//
-	//     - FileSystemId: required only when SourceType=NAS. The NAS file system ID.
+	//     - FileSystemId: required only when SourceType is set to NAS. The NAS file system ID.
 	//
-	//     - CreateTime: required only when SourceType=NAS. The creation time of the NAS file system.
+	//     - CreateTime: required only when SourceType is set to NAS. The time when the NAS file system was created.
 	//
-	//     - CompleteTime: the time when the snapshot is completed.
+	//     - CompleteTime: the time when the snapshot was completed.
 	//
 	//     - PlanId: the backup plan ID.
 	//
@@ -134,11 +132,11 @@ type SearchHistoricalSnapshotsRequest struct {
 	//
 	//     - LESS_THAN_OR_EQUAL: less than or equal to.
 	//
-	//     - BETWEEN: range. The value is a JSON array `[lower bound, upper bound]`.
+	//     - BETWEEN: range. The value is a JSON array in the format of `[lower bound, upper bound]`.
 	//
-	//     - IN: in the set. The value is an array.
+	//     - IN: in a set. The value is an array.
 	//
-	//     - NOT_IN: not in the set. The value is an array.
+	//     - NOT_IN: not in a set. The value is an array.
 	//
 	// example:
 	//
@@ -150,13 +148,13 @@ type SearchHistoricalSnapshotsRequest struct {
 	//
 	// CreatedTime
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The type of the data source. Valid values:
+	// The data source type. Valid values:
 	//
-	// 	- **ECS_FILE**: backup snapshots of ECS files.
+	// 	- **ECS_FILE**: ECS file backup snapshots.
 	//
-	// 	- **OSS**: backup snapshots of Alibaba Cloud OSS.
+	// 	- **OSS**: Alibaba Cloud OSS backup snapshots.
 	//
-	// 	- **NAS**: backup snapshots of Alibaba Cloud NAS.
+	// 	- **NAS**: Alibaba Cloud NAS backup snapshots.
 	//
 	// example:
 	//

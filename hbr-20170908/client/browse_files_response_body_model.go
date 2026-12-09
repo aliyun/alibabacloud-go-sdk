@@ -32,60 +32,62 @@ type iBrowseFilesResponseBody interface {
 }
 
 type BrowseFilesResponseBody struct {
-	// The HTTP status code. A value of 200 indicates that the request was successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The maximum number of entries returned per page.
+	// The maximum number of data records returned for the current query.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The response message. The value `successful` is returned if the request was successful. An error message is returned if the request failed.
+	// The message returned. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The pagination token for the next page of results. An empty value indicates that no more pages are available.
+	// The token used to retrieve the next page. If NextToken is empty, no next page exists.
 	//
 	// example:
 	//
 	// eyJ***Q==
 	NextToken *string                       `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	Nodes     *BrowseFilesResponseBodyNodes `json:"Nodes,omitempty" xml:"Nodes,omitempty" type:"Struct"`
-	// The page number. Pages start from 1. Default value: 1.
+	// The page number. The value starts from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: 1 to 99. Default value: 10.
+	// The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 843F7A45-8B***35-ECECBE5E5F78
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
-	// - true: The request was successful.
+	// Valid values:
 	//
-	// - false: The request failed.
+	// - true: Successful.
+	//
+	// - false: Failed.
 	//
 	// example:
 	//
 	// True
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of entries returned.
+	// The total number of records.
 	//
 	// example:
 	//

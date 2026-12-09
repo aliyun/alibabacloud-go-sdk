@@ -30,13 +30,13 @@ type iDescribeHanaRestoresRequest interface {
 }
 
 type DescribeHanaRestoresRequest struct {
-	// The backup ID.
+	// The ID of the backup.
 	//
 	// example:
 	//
 	// 1632754800158
 	BackupId *int64 `json:"BackupId,omitempty" xml:"BackupId,omitempty"`
-	// The ID of the SAP HANA instance.
+	// The instance ID of the SAP HANA instance.
 	//
 	// This parameter is required.
 	//
@@ -44,19 +44,19 @@ type DescribeHanaRestoresRequest struct {
 	//
 	// cl-000b******soejg
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// example:
 	//
 	// SYSTEMDB
 	DatabaseName *string `json:"DatabaseName,omitempty" xml:"DatabaseName,omitempty"`
-	// The page number. Pages start from page 1. Default value: 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: 1 to 99. Default value: 10.\\`
+	// The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
 	//
 	// example:
 	//
@@ -76,17 +76,17 @@ type DescribeHanaRestoresRequest struct {
 	RestoreId *string `json:"RestoreId,omitempty" xml:"RestoreId,omitempty"`
 	// The status of the restore job. Valid values:
 	//
-	// 	- **RUNNING**: The job is running.
+	//   - **RUNNING**: The restore job is running.
 	//
-	// 	- **COMPLETE**: The job is completed.
+	//   - **COMPLETE**: The restore job is successful.
 	//
-	// 	- **PARTIAL_COMPLETE**: The job is partially completed.
+	//   - **PARTIAL_COMPLETE**: The restore job is partially successful.
 	//
-	// 	- **FAILED**: The job failed.
+	//   - **FAILED**: The restore job failed.
 	//
-	// 	- **CANCELED**: The job is canceled.
+	//   - **CANCELED**: The restore job is canceled.
 	//
-	// 	- **EXPIRED**: The job timed out.
+	//   - **EXPIRED**: The restore job has expired.
 	//
 	// example:
 	//

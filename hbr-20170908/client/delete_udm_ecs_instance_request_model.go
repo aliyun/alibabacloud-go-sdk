@@ -14,7 +14,7 @@ type iDeleteUdmEcsInstanceRequest interface {
 }
 
 type DeleteUdmEcsInstanceRequest struct {
-	// The ID of the ECS instance.
+	// The ECS instance ID.
 	//
 	// This parameter is required.
 	//

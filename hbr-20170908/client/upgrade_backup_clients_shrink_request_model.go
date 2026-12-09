@@ -22,35 +22,35 @@ type iUpgradeBackupClientsShrinkRequest interface {
 }
 
 type UpgradeBackupClientsShrinkRequest struct {
-	// The IDs of Cloud Backup clients. The total number of Cloud Backup client IDs and ECS instance IDs cannot exceed 100.
+	// The IDs of the backup clients. The sum of the number of backup client IDs and ECS instance IDs cannot exceed 100.
 	//
 	// example:
 	//
 	// ["i-0xi5wj******3j3bh2gj5"]
 	ClientIdsShrink *string `json:"ClientIds,omitempty" xml:"ClientIds,omitempty"`
-	// The name of the RAM role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.
+	// The name of the role created in the RAM of the source account for cross-account backup.
 	//
 	// example:
 	//
 	// hbrcrossrole
 	CrossAccountRoleName *string `json:"CrossAccountRoleName,omitempty" xml:"CrossAccountRoleName,omitempty"`
-	// Specifies whether data is backed up within the same Alibaba Cloud account or across Alibaba Cloud accounts. Valid values:
+	// The cross-account backup type. Valid values:
 	//
-	// 	- SELF_ACCOUNT: Data is backed up within the same Alibaba Cloud account.
+	// - SELF_ACCOUNT: backup within the current account
 	//
-	// 	- CROSS_ACCOUNT: Data is backed up across Alibaba Cloud accounts.
+	// - CROSS_ACCOUNT: cross-account backup
 	//
 	// example:
 	//
 	// CROSS_ACCOUNT
 	CrossAccountType *string `json:"CrossAccountType,omitempty" xml:"CrossAccountType,omitempty"`
-	// The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.
+	// The ID of the source account used for the cross-account backup feature.
 	//
 	// example:
 	//
 	// 1283948272xxxxx
 	CrossAccountUserId *int64 `json:"CrossAccountUserId,omitempty" xml:"CrossAccountUserId,omitempty"`
-	// The IDs of Elastic Compute Service (ECS) instances. The total number of ECS instance IDs and Cloud Backup client IDs cannot exceed 100.
+	// The IDs of the ECS instances. The sum of the number of ECS instance IDs and backup client IDs cannot exceed 100.
 	//
 	// example:
 	//

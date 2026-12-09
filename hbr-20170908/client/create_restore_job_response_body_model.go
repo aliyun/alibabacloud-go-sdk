@@ -22,13 +22,13 @@ type iCreateRestoreJobResponseBody interface {
 }
 
 type CreateRestoreJobResponseBody struct {
-	// The response code. The value 200 indicates success.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response message. The value "successful" is returned for a success. An error message is returned for a failure.
+	// The return message. "successful" is returned if the request is successful. An error message is returned if the request fails.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type CreateRestoreJobResponseBody struct {
 	//
 	// r-*********************
 	RestoreId *string `json:"RestoreId,omitempty" xml:"RestoreId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful. Valid values:
 	//
-	//   - true: The request was successful.
+	//   - true: The request is successful.
 	//
-	//   - false: The request failed.
+	//   - false: The request fails.
 	//
 	// example:
 	//

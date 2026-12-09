@@ -34,7 +34,7 @@ type DescribeVaultsResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. The value "successful" is returned for a successful request. An error message is returned for a failed request.
+	// The response message. "successful" is returned if the request is successful, and the corresponding error message is returned if an error occurs.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type DescribeVaultsResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+	// The number of entries per page. Valid values: 1 to 99. Default value: 10.
 	//
 	// example:
 	//
@@ -58,22 +58,23 @@ type DescribeVaultsResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful. Valid values:
+	//
+	// - true: Successful.
+	//
+	// - false: Failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of backup vaults returned.
+	// The total number of backup vaults.
 	//
 	// example:
 	//
 	// 8
-	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// example:
-	//
-	// {\\"Vault\\": []}
-	Vaults *DescribeVaultsResponseBodyVaults `json:"Vaults,omitempty" xml:"Vaults,omitempty" type:"Struct"`
+	TotalCount *int32                            `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
+	Vaults     *DescribeVaultsResponseBodyVaults `json:"Vaults,omitempty" xml:"Vaults,omitempty" type:"Struct"`
 }
 
 func (s DescribeVaultsResponseBody) String() string {
@@ -718,18 +719,22 @@ type DescribeVaultsResponseBodyVaultsVaultBackupPlanStatistics struct {
 	Archive          *int32 `json:"Archive,omitempty" xml:"Archive,omitempty"`
 	CommonFileSystem *int32 `json:"CommonFileSystem,omitempty" xml:"CommonFileSystem,omitempty"`
 	CommonNas        *int32 `json:"CommonNas,omitempty" xml:"CommonNas,omitempty"`
-	Csg              *int32 `json:"Csg,omitempty" xml:"Csg,omitempty"`
-	EcsFile          *int32 `json:"EcsFile,omitempty" xml:"EcsFile,omitempty"`
-	EcsHana          *int32 `json:"EcsHana,omitempty" xml:"EcsHana,omitempty"`
-	Isilon           *int32 `json:"Isilon,omitempty" xml:"Isilon,omitempty"`
-	LocalFile        *int32 `json:"LocalFile,omitempty" xml:"LocalFile,omitempty"`
-	LocalVm          *int32 `json:"LocalVm,omitempty" xml:"LocalVm,omitempty"`
-	MySql            *int32 `json:"MySql,omitempty" xml:"MySql,omitempty"`
-	Nas              *int32 `json:"Nas,omitempty" xml:"Nas,omitempty"`
-	Oracle           *int32 `json:"Oracle,omitempty" xml:"Oracle,omitempty"`
-	Oss              *int32 `json:"Oss,omitempty" xml:"Oss,omitempty"`
-	Ots              *int32 `json:"Ots,omitempty" xml:"Ots,omitempty"`
-	SqlServer        *int32 `json:"SqlServer,omitempty" xml:"SqlServer,omitempty"`
+	// example:
+	//
+	// 3
+	Cpfs      *int32 `json:"Cpfs,omitempty" xml:"Cpfs,omitempty"`
+	Csg       *int32 `json:"Csg,omitempty" xml:"Csg,omitempty"`
+	EcsFile   *int32 `json:"EcsFile,omitempty" xml:"EcsFile,omitempty"`
+	EcsHana   *int32 `json:"EcsHana,omitempty" xml:"EcsHana,omitempty"`
+	Isilon    *int32 `json:"Isilon,omitempty" xml:"Isilon,omitempty"`
+	LocalFile *int32 `json:"LocalFile,omitempty" xml:"LocalFile,omitempty"`
+	LocalVm   *int32 `json:"LocalVm,omitempty" xml:"LocalVm,omitempty"`
+	MySql     *int32 `json:"MySql,omitempty" xml:"MySql,omitempty"`
+	Nas       *int32 `json:"Nas,omitempty" xml:"Nas,omitempty"`
+	Oracle    *int32 `json:"Oracle,omitempty" xml:"Oracle,omitempty"`
+	Oss       *int32 `json:"Oss,omitempty" xml:"Oss,omitempty"`
+	Ots       *int32 `json:"Ots,omitempty" xml:"Ots,omitempty"`
+	SqlServer *int32 `json:"SqlServer,omitempty" xml:"SqlServer,omitempty"`
 }
 
 func (s DescribeVaultsResponseBodyVaultsVaultBackupPlanStatistics) String() string {
@@ -750,6 +755,10 @@ func (s *DescribeVaultsResponseBodyVaultsVaultBackupPlanStatistics) GetCommonFil
 
 func (s *DescribeVaultsResponseBodyVaultsVaultBackupPlanStatistics) GetCommonNas() *int32 {
 	return s.CommonNas
+}
+
+func (s *DescribeVaultsResponseBodyVaultsVaultBackupPlanStatistics) GetCpfs() *int32 {
+	return s.Cpfs
 }
 
 func (s *DescribeVaultsResponseBodyVaultsVaultBackupPlanStatistics) GetCsg() *int32 {
@@ -812,6 +821,11 @@ func (s *DescribeVaultsResponseBodyVaultsVaultBackupPlanStatistics) SetCommonFil
 
 func (s *DescribeVaultsResponseBodyVaultsVaultBackupPlanStatistics) SetCommonNas(v int32) *DescribeVaultsResponseBodyVaultsVaultBackupPlanStatistics {
 	s.CommonNas = &v
+	return s
+}
+
+func (s *DescribeVaultsResponseBodyVaultsVaultBackupPlanStatistics) SetCpfs(v int32) *DescribeVaultsResponseBodyVaultsVaultBackupPlanStatistics {
+	s.Cpfs = &v
 	return s
 }
 

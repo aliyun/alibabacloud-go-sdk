@@ -18,7 +18,7 @@ type iCancelRestoreJobRequest interface {
 }
 
 type CancelRestoreJobRequest struct {
-	// The edition. Valid values: BASIC and STANDARD. The default value is STANDARD.
+	// The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type CancelRestoreJobRequest struct {
 	//
 	// r-*********************
 	RestoreId *string `json:"RestoreId,omitempty" xml:"RestoreId,omitempty"`
-	// The ID of the backup repository.
+	// The ID of the backup vault.
 	//
 	// example:
 	//

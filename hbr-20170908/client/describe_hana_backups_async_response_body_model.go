@@ -22,13 +22,13 @@ type iDescribeHanaBackupsAsyncResponseBody interface {
 }
 
 type DescribeHanaBackupsAsyncResponseBody struct {
-	// The response code. The status code 200 indicates that the request was successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+	// The return message. The value successful is returned for successful requests, and a specific error message is returned for failed requests.
 	//
 	// example:
 	//
@@ -40,17 +40,17 @@ type DescribeHanaBackupsAsyncResponseBody struct {
 	//
 	// 31F97233-8563-563D-8880-914B00EEA928
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- true
+	// - true: The request is successful.
 	//
-	// 	- false
+	// - false: The request fails.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The ID of the asynchronous job. You can call the DescribeTask operation to query the execution result of an asynchronous job.
+	// The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.
 	//
 	// example:
 	//

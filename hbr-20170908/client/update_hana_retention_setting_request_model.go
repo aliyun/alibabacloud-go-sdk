@@ -24,7 +24,7 @@ type iUpdateHanaRetentionSettingRequest interface {
 }
 
 type UpdateHanaRetentionSettingRequest struct {
-	// The ID of the SAP HANA instance.
+	// The SAP HANA instance ID.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type UpdateHanaRetentionSettingRequest struct {
 	//
 	// cl-00024vyjj******srrq
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// This parameter is required.
 	//
@@ -40,11 +40,11 @@ type UpdateHanaRetentionSettingRequest struct {
 	//
 	// SYSTEMDB
 	DatabaseName *string `json:"DatabaseName,omitempty" xml:"DatabaseName,omitempty"`
-	// Specifies whether to permanently retain the backup. Valid values:
+	// Specifies whether backups are permanently retained.
 	//
-	// 	- true: The backup is permanently retained.
+	// - true: Backups are permanently retained.
 	//
-	// 	- false: The backup is retained for the specified number of days.
+	// - false: Backups are not permanently retained and are retained for the number of days specified by RetentionDays.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type UpdateHanaRetentionSettingRequest struct {
 	//
 	// false
 	Disabled *bool `json:"Disabled,omitempty" xml:"Disabled,omitempty"`
-	// The retention period of the backup data. Unit: days. If you set the Disabled parameter to false, the backup is retained for the number of days specified by this parameter.
+	// The number of days for which backups are retained. If Disabled is set to false, backups are retained for the number of days specified by this parameter.
 	//
 	// This parameter is required.
 	//
@@ -60,11 +60,11 @@ type UpdateHanaRetentionSettingRequest struct {
 	//
 	// 90
 	RetentionDays *int64 `json:"RetentionDays,omitempty" xml:"RetentionDays,omitempty"`
-	// The policy to update the retention period. Format: `I|{startTime}|{interval}`. The retention period is updated at an interval of {interval} starting from {startTime}.
+	// The policy for updating the retention period. Valid format: `I|{startTime}|{interval}`. This indicates that the retention period is updated at an interval of {interval} starting from {startTime}.
 	//
-	// 	- startTime: the time at which the system starts to run a backup job. The time follows the UNIX time format. Unit: seconds.
+	// - startTime: the start time of the backup, which is a UNIX timestamp in seconds.
 	//
-	// 	- interval: the interval at which the system runs a backup job. The interval follows the ISO 8601 standard. For example, PT1H indicates an interval of 1 hour, and P1D indicates an interval of one day.
+	// - interval: the ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.
 	//
 	// This parameter is required.
 	//

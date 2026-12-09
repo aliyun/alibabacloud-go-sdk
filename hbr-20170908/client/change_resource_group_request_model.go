@@ -18,7 +18,7 @@ type iChangeResourceGroupRequest interface {
 }
 
 type ChangeResourceGroupRequest struct {
-	// The ID of the new resource group. You can view the available resource groups in the Resource Management console.
+	// The ID of the new resource group. You can view available resource groups in the Resource Group console.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type ChangeResourceGroupRequest struct {
 	//
 	// rg-bp67acfmxazb4p****
 	NewResourceGroupId *string `json:"NewResourceGroupId,omitempty" xml:"NewResourceGroupId,omitempty"`
-	// The ID of the resource. The value of this parameter varies with the resource type. For example, if the ResourceType parameter is set to vault, the ResourceId parameter specifies the ID of the backup vault.
+	// The ID of the resource. For example, if ResourceType is set to vault, ResourceId refers to the ID of the backup vault.
 	//
 	// This parameter is required.
 	//
@@ -36,11 +36,11 @@ type ChangeResourceGroupRequest struct {
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
 	// The resource type. Valid values:
 	//
-	// 	- **vault**: backup vault
+	// - **vault**: backup vault
 	//
-	// 	- **client**: backup client
+	// - **client**: backup client
 	//
-	// 	- **hanainstance**: SAP HANA instance
+	// - **hanainstance**: SAP HANA instance
 	//
 	// This parameter is required.
 	//

@@ -26,7 +26,7 @@ type UpdatePolicyV2ResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. The value "successful" is returned for a successful request. An error message is returned for a failed request.
+	// The return message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type UpdatePolicyV2ResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: successful.
 	//
-	// - false: The request failed.
+	// - false: failed.
 	//
 	// example:
 	//

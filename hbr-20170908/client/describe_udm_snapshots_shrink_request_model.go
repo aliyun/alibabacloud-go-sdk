@@ -55,10 +55,6 @@ type DescribeUdmSnapshotsShrinkRequest struct {
 	// job-*********************
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
 	// The list of snapshot IDs.
-	//
-	// example:
-	//
-	// [\\"s-000e3vhhu62xsm6v92r0\\"]
 	SnapshotIdsShrink *string `json:"SnapshotIds,omitempty" xml:"SnapshotIds,omitempty"`
 	// The type of the data source. Valid values:
 	//

@@ -9,6 +9,8 @@ type iExecutePolicyV2Request interface {
   dara.Model
   String() string
   GoString() string
+  SetAll(v bool) *ExecutePolicyV2Request
+  GetAll() *bool 
   SetDataSourceId(v string) *ExecutePolicyV2Request
   GetDataSourceId() *string 
   SetPolicyId(v string) *ExecutePolicyV2Request
@@ -20,13 +22,19 @@ type iExecutePolicyV2Request interface {
 }
 
 type ExecutePolicyV2Request struct {
-  // Data source ID.
+  // Specifies whether to execute the backup for all data sources associated with the policy. This parameter is valid only when DataSourceId is empty.
+  // 
+  // example:
+  // 
+  // false
+  All *bool `json:"All,omitempty" xml:"All,omitempty"`
+  // The data source ID.
   // 
   // example:
   // 
   // i-bp1************dtv
   DataSourceId *string `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
-  // Policy ID.
+  // The policy ID.
   // 
   // This parameter is required.
   // 
@@ -34,7 +42,7 @@ type ExecutePolicyV2Request struct {
   // 
   // po-000************hky
   PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
-  // Rule ID, limited to executing rules of **RuleType*	- **BACKUP**.
+  // The rule ID. Only rules with a **RuleType*	- of **BACKUP*	- can be executed.
   // 
   // This parameter is required.
   // 
@@ -42,9 +50,11 @@ type ExecutePolicyV2Request struct {
   // 
   // rule-0002*****ux8
   RuleId *string `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-  // Data source type, with the value range as follows:
+  // The data source type. Valid values:
   // 
-  // - **UDM_ECS**: Represents ECS full machine backup.
+  // - **UDM_ECS**: ECS full backup.
+  // 
+  // - **CPFS**: CPFS agentless backup.
   // 
   // example:
   // 
@@ -58,6 +68,10 @@ func (s ExecutePolicyV2Request) String() string {
 
 func (s ExecutePolicyV2Request) GoString() string {
   return s.String()
+}
+
+func (s *ExecutePolicyV2Request) GetAll() *bool  {
+  return s.All
 }
 
 func (s *ExecutePolicyV2Request) GetDataSourceId() *string  {
@@ -74,6 +88,11 @@ func (s *ExecutePolicyV2Request) GetRuleId() *string  {
 
 func (s *ExecutePolicyV2Request) GetSourceType() *string  {
   return s.SourceType
+}
+
+func (s *ExecutePolicyV2Request) SetAll(v bool) *ExecutePolicyV2Request {
+  s.All = &v
+  return s
 }
 
 func (s *ExecutePolicyV2Request) SetDataSourceId(v string) *ExecutePolicyV2Request {

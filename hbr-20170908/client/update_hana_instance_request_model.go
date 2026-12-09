@@ -34,13 +34,13 @@ type iUpdateHanaInstanceRequest interface {
 }
 
 type UpdateHanaInstanceRequest struct {
-	// The alert settings. Valid value: INHERITED, which indicates that the Cloud Backup client sends alert notifications by using the same method configured for the backup vault.
+	// The alert settings. Set the value to INHERITED to use the same alert method as the backup vault.
 	//
 	// example:
 	//
 	// INHERITED
 	AlertSetting *string `json:"AlertSetting,omitempty" xml:"AlertSetting,omitempty"`
-	// The ID of the SAP HANA instance.
+	// The SAP HANA instance ID.
 	//
 	// example:
 	//
@@ -52,13 +52,13 @@ type UpdateHanaInstanceRequest struct {
 	//
 	// SAP-HANA-DEV
 	HanaName *string `json:"HanaName,omitempty" xml:"HanaName,omitempty"`
-	// The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
+	// The private or internal IP address of the primary node of the SAP HANA instance.
 	//
 	// example:
 	//
 	// 47.100.XX.XX
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The instance number of the SAP HANA system.
+	// The instance number specified when SAP HANA is installed.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type UpdateHanaInstanceRequest struct {
 	//
 	// 00
 	InstanceNumber *int32 `json:"InstanceNumber,omitempty" xml:"InstanceNumber,omitempty"`
-	// The password that is used to connect with the SAP HANA database.
+	// The password used to connect to the SAP HANA instance.
 	//
 	// example:
 	//
@@ -78,11 +78,11 @@ type UpdateHanaInstanceRequest struct {
 	//
 	// rg-aekzvx7d3c4kpny
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// Specifies whether to connect with the SAP HANA database over Secure Sockets Layer (SSL). Valid values:
+	// Specifies whether to enable SSL connections. Valid values:
 	//
-	// 	- true: The SAP HANA database is connected over SSL.
+	// - true: Enables SSL connections and uses SSL to connect to the database.
 	//
-	// 	- false: The SAP HANA database is not connected over SSL.
+	// - false: Disables SSL connections and uses a standard connection to the database.
 	//
 	// This parameter is required.
 	//
@@ -96,11 +96,11 @@ type UpdateHanaInstanceRequest struct {
 	//
 	// admin
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
-	// Specifies whether to verify the SSL certificate of the SAP HANA database. Valid values:
+	// Specifies whether to verify the SSL certificate of the database server. Valid values:
 	//
-	// 	- true: The SSL certificate of the SAP HANA database is verified.
+	// - true: Verifies the certificate.
 	//
-	// 	- false: The SSL certificate of the SAP HANA database is not verified.
+	// - false: Does not verify the certificate.
 	//
 	// This parameter is required.
 	//

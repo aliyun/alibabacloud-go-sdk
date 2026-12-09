@@ -20,13 +20,13 @@ type iRemoveDataSourceResponseBody interface {
 }
 
 type RemoveDataSourceResponseBody struct {
-	// The HTTP status code. A value of 200 indicates that the request was successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The message returned. If the request was successful, `successful` is returned. Otherwise, an error message is returned.
+	// The return message. successful is returned for a successful request, and the corresponding error message is returned when an error occurs.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type RemoveDataSourceResponseBody struct {
 	//
 	// ED2BDBAC-***-***-***-495C96A63964
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true
+	// - true: Successful.
 	//
-	// - false
+	// - false: Failed.
 	//
 	// example:
 	//

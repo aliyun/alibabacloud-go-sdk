@@ -18,7 +18,7 @@ type iDeletePolicyBindingRequest interface {
 }
 
 type DeletePolicyBindingRequest struct {
-	// The list of data source IDs to dissociate from the policy.
+	// The IDs of the data sources to dissociate from the policy.
 	DataSourceIds []*string `json:"DataSourceIds,omitempty" xml:"DataSourceIds,omitempty" type:"Repeated"`
 	// The policy ID.
 	//
@@ -38,13 +38,15 @@ type DeletePolicyBindingRequest struct {
 	//
 	// - **COMMON_NAS**: On-premises NAS backup.
 	//
-	// - **ECS_FILE**: ECS File Backup Essential Edition.
+	// - **ECS_FILE**: ECS File Backup Standard Edition.
 	//
 	// - **File**: On-premises file backup.
 	//
-	// - **COMMON_FILE_SYSTEM**: CPFS backup.
+	// - **COMMON_FILE_SYSTEM**: CPFS agent-based backup.
 	//
 	// - **OTS**: Tablestore backup.
+	//
+	// - **CPFS**: CPFS agentless backup.
 	//
 	// example:
 	//

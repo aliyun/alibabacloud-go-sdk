@@ -36,11 +36,11 @@ type CreateHanaBackupPlanRequest struct {
 	BackupPrefix *string `json:"BackupPrefix,omitempty" xml:"BackupPrefix,omitempty"`
 	// The backup type. Valid values:
 	//
-	// 	- COMPLETE: full backup
+	// 	- COMPLETE: full backup.
 	//
-	// 	- INCREMENTAL: incremental backup
+	// 	- INCREMENTAL: incremental backup.
 	//
-	// 	- DIFFERENTIAL: differential backup
+	// 	- DIFFERENTIAL: differential backup.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type CreateHanaBackupPlanRequest struct {
 	//
 	// COMPLETE
 	BackupType *string `json:"BackupType,omitempty" xml:"BackupType,omitempty"`
-	// The ID of the SAP HANA instance.
+	// The SAP HANA instance ID.
 	//
 	// This parameter is required.
 	//
@@ -78,11 +78,11 @@ type CreateHanaBackupPlanRequest struct {
 	//
 	// rg-acfmvnf22m7itha
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The backup policy. Format: `I|{startTime}|{interval}`. The system runs the first backup job at a point in time that is specified in the {startTime} parameter and the subsequent backup jobs at an interval that is specified in the {interval} parameter. The system does not run a backup job before the specified point in time. Each backup job, except the first one, starts only after the previous backup job is completed. For example, `I|1631685600|P1D` specifies that the system runs the first backup job at 14:00:00 on September 15, 2021 and the subsequent backup jobs once a day.
+	// The backup policy. Valid format: `I|{startTime}|{interval}`. This format specifies that a backup job is executed at an interval of {interval} starting from {startTime}. Missed backup jobs are not compensated. If the previous backup job is not completed, the next backup job is not triggered. For example, `I|1631685600|P1D` specifies that a backup is performed every day starting from 14:00:00 on September 15, 2021.
 	//
-	// 	- startTime: the time at which the system starts to run a backup job. The time must follow the UNIX time format. Unit: seconds.
+	// 	- startTime: The start time of the backup. The value is a UNIX timestamp in seconds.
 	//
-	// 	- interval: the interval at which the system runs a backup job. The interval must follow the ISO 8601 standard. For example, PT1H specifies an interval of one hour. P1D specifies an interval of one day.
+	// 	- interval: The time interval in ISO 8601 format. For example, PT1H specifies an interval of one hour, and P1D specifies an interval of one day.
 	//
 	// This parameter is required.
 	//

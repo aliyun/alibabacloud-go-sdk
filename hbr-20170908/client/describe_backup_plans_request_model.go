@@ -30,19 +30,31 @@ type DescribeBackupPlansRequest struct {
 	Edition *string `json:"Edition,omitempty" xml:"Edition,omitempty"`
 	// The query filters.
 	Filters []*DescribeBackupPlansRequestFilters `json:"Filters,omitempty" xml:"Filters,omitempty" type:"Repeated"`
-	// The page number. Pages start from 1. Default value: 1.
+	// The number of the page to return. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+	// The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The type of the data source. Valid values:
+	// The data source type. Valid values:
+	//
+	// - **ECS_FILE**: ECS files.
+	//
+	// - **OSS**: Alibaba Cloud OSS.
+	//
+	// - **NAS**: Alibaba Cloud NAS.
+	//
+	// - **OTS**: Alibaba Cloud Tablestore.
+	//
+	// - **UDM_ECS**: Alibaba Cloud ECS instances.
+	//
+	// - **SYNC**: Data synchronization.
 	//
 	// example:
 	//
@@ -118,6 +130,20 @@ func (s *DescribeBackupPlansRequest) Validate() error {
 
 type DescribeBackupPlansRequestFilters struct {
 	// The key of the query filter. Valid values:
+	//
+	// - **regionId**: The region ID.
+	//
+	// - **planId**: The plan ID.
+	//
+	// - **sourceType**: The backup source type.
+	//
+	// - **vaultId**: The vault ID.
+	//
+	// - **instanceName**: The instance name.
+	//
+	// - **instanceId**: The instance ID.
+	//
+	// - **planName**: The plan name.
 	//
 	// example:
 	//

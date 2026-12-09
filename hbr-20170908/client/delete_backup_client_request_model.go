@@ -14,7 +14,7 @@ type iDeleteBackupClientRequest interface {
 }
 
 type DeleteBackupClientRequest struct {
-	// The ID of the Cloud Backup client.
+	// The client ID.
 	//
 	// This parameter is required.
 	//

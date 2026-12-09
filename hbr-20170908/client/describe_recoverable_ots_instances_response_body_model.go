@@ -22,19 +22,19 @@ type iDescribeRecoverableOtsInstancesResponseBody interface {
 }
 
 type DescribeRecoverableOtsInstancesResponseBody struct {
-	// The response code. The status code 200 indicates that the request was successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+	// The return message. A value of successful indicates success, and an error message is returned when an error occurs.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The list of Tablestore instances that can be restored and the tables in the instances.
+	// The list of recoverable Tablestore instances and tables.
 	OtsInstances []*DescribeRecoverableOtsInstancesResponseBodyOtsInstances `json:"OtsInstances,omitempty" xml:"OtsInstances,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -42,11 +42,11 @@ type DescribeRecoverableOtsInstancesResponseBody struct {
 	//
 	// 14DC089E-5DD3-5028-AEDB-93D78E11DB2A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- true
+	// - true: The request is successful.
 	//
-	// 	- false
+	// - false: The request fails.
 	//
 	// example:
 	//
@@ -121,13 +121,13 @@ func (s *DescribeRecoverableOtsInstancesResponseBody) Validate() error {
 }
 
 type DescribeRecoverableOtsInstancesResponseBodyOtsInstances struct {
-	// The name of the Tablestore instance that can be restored.
+	// The name of the recoverable Tablestore instance.
 	//
 	// example:
 	//
 	// instancename
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The names of the tables in the Tablestore instance.
+	// The list of recoverable Tablestore tables.
 	TableNames []*string `json:"TableNames,omitempty" xml:"TableNames,omitempty" type:"Repeated"`
 }
 

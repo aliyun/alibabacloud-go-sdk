@@ -20,13 +20,13 @@ type iDeleteCrossAccountResponseBody interface {
 }
 
 type DeleteCrossAccountResponseBody struct {
-	// The return code. A value of 200 indicates that the request is successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The message returned. If the request is successful, \\`successful\\` is returned. If the request fails, an error message is returned.
+	// The response message. successful is returned for successful requests, and an error message is returned for failed requests.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type DeleteCrossAccountResponseBody struct {
 	//
 	// 921E9989-735C-5254-A29F-6B8A5DDC1ED1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request is successful.
+	// - true: Successful.
 	//
-	// - false: The request fails.
+	// - false: Failed.
 	//
 	// example:
 	//

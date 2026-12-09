@@ -20,23 +20,23 @@ type iGenerateRamPolicyRequest interface {
 }
 
 type GenerateRamPolicyRequest struct {
-	// The type of policy that you want to generate. Valid values:
+	// The type of access policy Settings. Valid values:
 	//
-	// 	- BACKUP: the permission to back up data to a backup vault
+	// - BACKUP: The permissions to back up data to a backup vault.
 	//
-	// 	- RESTORE: the permission to restore data from a backup vault
+	// - RESTORE: The permissions to recover data from a backup vault.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// system
+	// BACKUP
 	ActionType *string `json:"ActionType,omitempty" xml:"ActionType,omitempty"`
-	// Specifies whether to generate the policy based on an existing instance-specific rule. Valid values:
+	// Specifies whether the policy is based on existing instance rules. Valid values:
 	//
-	// 	- true
+	// - true: Yes.
 	//
-	// 	- false
+	// - false: No.
 	//
 	// example:
 	//

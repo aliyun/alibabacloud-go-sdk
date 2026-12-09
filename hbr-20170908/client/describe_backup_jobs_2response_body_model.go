@@ -29,25 +29,25 @@ type iDescribeBackupJobs2ResponseBody interface {
 
 type DescribeBackupJobs2ResponseBody struct {
 	BackupJobs *DescribeBackupJobs2ResponseBodyBackupJobs `json:"BackupJobs,omitempty" xml:"BackupJobs,omitempty" type:"Struct"`
-	// The return code. A value of 200 indicates that the request was successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The message that is returned. If the request was successful, successful is returned. If the request failed, an error message is returned.
+	// The return message. "successful" is returned for successful requests, and an error message is returned for failed requests.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The page number. Pages start from page 1. The default value is 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: 1 to 99. The default value is 10.
+	// The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
 	//
 	// example:
 	//
@@ -59,17 +59,17 @@ type DescribeBackupJobs2ResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request was successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: successful
 	//
-	// - false: The request failed.
+	// - false: failed
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of backup jobs that meet the specified criteria.
+	// The total number of backup jobs that meet the specified conditions.
 	//
 	// example:
 	//

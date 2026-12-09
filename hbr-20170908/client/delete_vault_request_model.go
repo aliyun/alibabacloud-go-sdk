@@ -24,7 +24,7 @@ type DeleteVaultRequest struct {
 	//
 	// rg-acfmoiyerpacj4q
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The token.
+	// The token content.
 	//
 	// example:
 	//

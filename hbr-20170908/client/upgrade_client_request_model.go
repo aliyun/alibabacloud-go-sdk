@@ -18,7 +18,7 @@ type iUpgradeClientRequest interface {
 }
 
 type UpgradeClientRequest struct {
-	// The ID of the Cloud Backup client.
+	// The ID of the backup client.
 	//
 	// example:
 	//

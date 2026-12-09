@@ -22,13 +22,13 @@ type iUninstallClientResponseBody interface {
 }
 
 type UninstallClientResponseBody struct {
-	// The HTTP status code. The status code 200 indicates that the call is successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+	// The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
 	//
 	// example:
 	//
@@ -40,17 +40,17 @@ type UninstallClientResponseBody struct {
 	//
 	// 048A2164-3732-5DF5-88B5-F97FA56DAEB1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- true: The call is successful.
+	// - true: The request is successful.
 	//
-	// 	- false: The call fails.
+	// - false: The request failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The ID of the asynchronous job. You can call the DescribeTask operation to query the execution result of an asynchronous job.
+	// The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.
 	//
 	// example:
 	//

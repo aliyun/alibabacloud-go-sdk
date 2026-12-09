@@ -34,19 +34,19 @@ type ListSnapshotsResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The maximum number of results returned.
+	// The maximum number of returned results.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The return message. The value "successful" is returned for successful requests. An error message is returned for failed requests.
+	// The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The token for the next page. An empty NextToken indicates that no more pages are available.
+	// The token for the next page. If NextToken is empty, no more pages exist.
 	//
 	// example:
 	//
@@ -60,11 +60,11 @@ type ListSnapshotsResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The list of backup points.
 	Snapshots []*ListSnapshotsResponseBodySnapshots `json:"Snapshots,omitempty" xml:"Snapshots,omitempty" type:"Repeated"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: The request is successful.
 	//
-	// - false: The request failed.
+	// - false: The request fails.
 	//
 	// example:
 	//
@@ -178,25 +178,25 @@ type ListSnapshotsResponseBodySnapshots struct {
 	//
 	// 600
 	ActualBytes *int64 `json:"ActualBytes,omitempty" xml:"ActualBytes,omitempty"`
-	// The actual number of nodes.
+	// The actual number of items.
 	//
 	// example:
 	//
 	// 6
 	ActualItems *int64 `json:"ActualItems,omitempty" xml:"ActualItems,omitempty"`
-	// The time when the backup was archived.
+	// The time when the data is archived.
 	//
 	// example:
 	//
 	// 1640334062
 	ArchiveTime *int64 `json:"ArchiveTime,omitempty" xml:"ArchiveTime,omitempty"`
-	// The backup type. The value is **COMPLETE**, which indicates a full backup.
+	// The backup type. A value of **COMPLETE*	- indicates a full backup.
 	//
 	// example:
 	//
 	// COMPLETE
 	BackupType *string `json:"BackupType,omitempty" xml:"BackupType,omitempty"`
-	// The amount of data that has been backed up, in bytes.
+	// The amount of data backed up, in bytes.
 	//
 	// example:
 	//
@@ -208,13 +208,13 @@ type ListSnapshotsResponseBodySnapshots struct {
 	//
 	// 1000
 	BytesTotal *int64 `json:"BytesTotal,omitempty" xml:"BytesTotal,omitempty"`
-	// When **SourceType*	- is set to **ECS_FILE*	- or **File**, this parameter indicates the backup client ID. In other cases, it indicates the ID of the backup data source.
+	// The ID of the backup client when the value of **SourceType*	- is **ECS_FILE*	- or **File**. In other cases, this parameter indicates the ID of the backup data source.
 	//
 	// example:
 	//
 	// c-*********************
 	ClientId *string `json:"ClientId,omitempty" xml:"ClientId,omitempty"`
-	// The backup completion time. A UNIX timestamp, in seconds.
+	// The backup completion time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -242,9 +242,9 @@ type ListSnapshotsResponseBodySnapshots struct {
 	//
 	// example:
 	//
-	// [\\"/test/example_cn-hangzhou_7.txt\\", \\"/test/example_cn-hangzhou_1.txt\\", \\"/test/example_cn-hangzhou_3.txt\\", \\"/test/example_cn-hangzhou_9.txt\\", \\"/test/example_cn-hangzhou_6.txt\\"]
+	// [\"/test/example_cn-hangzhou_7.txt\", \"/test/example_cn-hangzhou_1.txt\", \"/test/example_cn-hangzhou_3.txt\", \"/test/example_cn-hangzhou_9.txt\", \"/test/example_cn-hangzhou_6.txt\"]
 	Exclude *string `json:"Exclude,omitempty" xml:"Exclude,omitempty"`
-	// The backup expiration time.
+	// The expiration time of the backup.
 	//
 	// example:
 	//
@@ -254,7 +254,7 @@ type ListSnapshotsResponseBodySnapshots struct {
 	//
 	// example:
 	//
-	// [\\"/test/example_cn-huhehaote_3.txt\\", \\"/test/example_cn-huhehaote_9.txt\\", \\"/test/example_cn-huhehaote_5.txt\\", \\"/test/example_cn-huhehaote_1.txt\\", \\"/test/example_cn-huhehaote_7.txt\\"]
+	// [\"/test/example_cn-huhehaote_3.txt\", \"/test/example_cn-huhehaote_9.txt\", \"/test/example_cn-huhehaote_5.txt\", \"/test/example_cn-huhehaote_1.txt\", \"/test/example_cn-huhehaote_7.txt\"]
 	Include *string `json:"Include,omitempty" xml:"Include,omitempty"`
 	// The instance ID of the backup data source.
 	//
@@ -262,57 +262,57 @@ type ListSnapshotsResponseBodySnapshots struct {
 	//
 	// i-*********************
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The Tablestore instance name.
+	// The name of the Tablestore instance.
 	//
 	// example:
 	//
 	// instancename
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The number of nodes that have been backed up.
+	// The number of items backed up.
 	//
 	// example:
 	//
 	// 8
 	ItemsDone *int64 `json:"ItemsDone,omitempty" xml:"ItemsDone,omitempty"`
-	// The total number of nodes to back up.
+	// The total number of items to back up.
 	//
 	// example:
 	//
 	// 10
 	ItemsTotal *int64 `json:"ItemsTotal,omitempty" xml:"ItemsTotal,omitempty"`
-	// The backup job ID.
+	// The ID of the backup job.
 	//
 	// example:
 	//
 	// job-00030j3chkt******2
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The source path.
+	// The backup path.
 	//
 	// example:
 	//
 	// /home
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The list of source paths.
+	// The list of backup paths.
 	Paths []*string `json:"Paths,omitempty" xml:"Paths,omitempty" type:"Repeated"`
-	// The backup plan ID.
+	// The ID of the backup plan.
 	//
 	// example:
 	//
 	// po-123***7890
 	PlanId *string `json:"PlanId,omitempty" xml:"PlanId,omitempty"`
-	// The protected source data size, in bytes. When SourceType is set to ECS_FILE, this indicates the protected cloud disk capacity.
+	// The size of the protected source data, in bytes. When SourceType is set to ECS_FILE, this parameter indicates the capacity of the protected cloud disk.
 	//
 	// example:
 	//
 	// 42949672960
 	ProtectedDataSize *int64 `json:"ProtectedDataSize,omitempty" xml:"ProtectedDataSize,omitempty"`
-	// The end time of the Tablestore backup job execution. A UNIX timestamp, in milliseconds.
+	// The end time of the Tablestore backup job. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1642521709966
 	RangeEnd *int64 `json:"RangeEnd,omitempty" xml:"RangeEnd,omitempty"`
-	// The start time of the Tablestore backup job execution. A UNIX timestamp, in milliseconds.
+	// The start time of the Tablestore backup job. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -330,7 +330,7 @@ type ListSnapshotsResponseBodySnapshots struct {
 	//
 	// f2ac5fd243**********************bc4451777be019
 	SnapshotHash *string `json:"SnapshotHash,omitempty" xml:"SnapshotHash,omitempty"`
-	// The backup point ID.
+	// The ID of the backup point.
 	//
 	// example:
 	//
@@ -338,27 +338,29 @@ type ListSnapshotsResponseBodySnapshots struct {
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
 	// The data source type. Valid values:
 	//
-	// - **ECS_FILE**: ECS file backup
+	// - **ECS_FILE**: ECS file backup.
 	//
-	// - **File**: On-premises file backup
+	// - **File**: On-premises file backup.
 	//
-	// - **OSS**: OSS backup
+	// - **OSS**: OSS backup.
 	//
-	// - **NAS**: Alibaba Cloud NAS backup
+	// - **NAS**: Alibaba Cloud NAS backup.
 	//
-	// - **COMMON_NAS**: On-premises NAS backup
+	// - **COMMON_NAS**: On-premises NAS backup.
 	//
-	// - **CONTAINER**: Container backup
+	// - **CONTAINER**: Container backup.
 	//
-	// - **OTS_TABLE**: Tablestore backup
+	// - **OTS_TABLE**: Tablestore backup.
 	//
-	// - **COMMON_FILE_SYSTEM**: CPFS backup
+	// - **COMMON_FILE_SYSTEM**: Agent-based CPFS backup.
+	//
+	// - **CPFS**: Agentless CPFS backup.
 	//
 	// example:
 	//
 	// ECS_FILE
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The backup point status.
+	// The status of the backup point.
 	//
 	// example:
 	//

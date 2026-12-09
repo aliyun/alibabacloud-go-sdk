@@ -22,35 +22,35 @@ type iGetTempFileDownloadLinkResponseBody interface {
 }
 
 type GetTempFileDownloadLinkResponseBody struct {
-	// The HTTP status code. The status code 200 indicates that the request is successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The message that is returned. If the request is successful, a value of successful is returned. If the request fails, an error message is returned.
+	// The response message. "successful" is returned if the request is successful, and the corresponding error message is returned if an error occurs.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- true: The request is successful.
+	// - true: Successful.
 	//
-	// 	- false: The request fails.
+	// - false: Failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The download URL of the file.
+	// The download URL.
 	//
 	// example:
 	//

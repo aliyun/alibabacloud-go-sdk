@@ -22,7 +22,7 @@ type iCreateBackupJobResponseBody interface {
 }
 
 type CreateBackupJobResponseBody struct {
-	// The HTTP status code. The status code 200 indicates that the request was successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type CreateBackupJobResponseBody struct {
 	//
 	// job-000csy09q50a2jdcbwbo
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+	// The returned message. A value of successful is returned for a successful request, and a specific error message is returned for a failed request.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type CreateBackupJobResponseBody struct {
 	//
 	// 25F49E7B-7E39-542E-83AD-62E6E7F73786
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- true
+	// - true: The request is successful.
 	//
-	// 	- false
+	// - false: The request failed.
 	//
 	// example:
 	//

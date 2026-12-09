@@ -24,37 +24,37 @@ type iUpgradeBackupClientsResponseBody interface {
 }
 
 type UpgradeBackupClientsResponseBody struct {
-	// The HTTP status code. The status code 200 indicates that the call is successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The status of the ECS instance. If the status of an ECS instance cannot meet the requirements to install an HBR client and the value of the InstanceIds parameter is greater than 1, an error message is returned based on the value of this parameter.
+	// Instance status of the ECS instances. If instance status of an ECS instance does not meet the requirements for installing the client and the request contains more than one InstanceId, this field returns the error message.
 	InstanceStatuses []*UpgradeBackupClientsResponseBodyInstanceStatuses `json:"InstanceStatuses,omitempty" xml:"InstanceStatuses,omitempty" type:"Repeated"`
-	// The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+	// The return message. successful is returned for success, and the corresponding error message is returned if an error occurs.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- true: The call is successful.
+	// - true: The request is successful.
 	//
-	// 	- false: The call fails.
+	// - false: The request fails.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The ID of the asynchronous job. You can call the DescribeTask operation to query the execution result of an asynchronous job.
+	// The ID of the asynchronous task. You can call DescribeTask to obtain the task result.
 	//
 	// example:
 	//
@@ -138,31 +138,31 @@ func (s *UpgradeBackupClientsResponseBody) Validate() error {
 }
 
 type UpgradeBackupClientsResponseBodyInstanceStatuses struct {
-	// The error code that is returned. Valid values:
+	// The returned error code. Valid values:
 	//
-	// 	- If the value is empty, the call is successful.
+	// - Empty: Indicates success.
 	//
-	// 	- **InstanceNotExists**: The ECS instance does not exist.
+	// - **InstanceNotExists**: Indicates that the ECS instance does not exist.
 	//
-	// 	- **InstanceNotRunning**: The ECS instance is not running.
+	// - **InstanceNotRunning**: Indicates that the ECS instance is not in the Running state.
 	//
-	// 	- **CloudAssistNotRunningOnInstance**: Cloud Assistant is unavailable.
+	// - **CloudAssistNotRunningOnInstance**: Indicates that Cloud Assistant is unavailable.
 	//
 	// example:
 	//
 	// InstanceNotExists
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The ID of the ECS instance.
+	// The ECS instance ID.
 	//
 	// example:
 	//
 	// i-0xi5w***v3j3bh2gj5
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Indicates whether an HBR client can be installed on the ECS instance. Valid values:
+	// Indicates whether the backup client can be installed on the ECS instance. Valid values:
 	//
-	// 	- true: An HBR client can be installed on the ECS instance.
+	// - true: The backup client can be installed.
 	//
-	// 	- false: An HBR client cannot be installed on the ECS instance.
+	// - false: The backup client cannot be installed.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type UpdatePolicyBindingResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. The value "successful" is returned for successful requests. An error message is returned for failed requests.
+	// The return message. "successful" is returned for successful requests, and specific error messages are returned for failed requests.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type UpdatePolicyBindingResponseBody struct {
 	//
 	// B6F24C46-54B9-519B-9AB8-A8988D705E67
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: The request is successful.
 	//
-	// - false: Failed.
+	// - false: The request fails.
 	//
 	// example:
 	//

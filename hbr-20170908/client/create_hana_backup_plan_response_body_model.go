@@ -22,13 +22,13 @@ type iCreateHanaBackupPlanResponseBody interface {
 }
 
 type CreateHanaBackupPlanResponseBody struct {
-	// The HTTP status code. The status code 200 indicates that the request was successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+	// The return message. A value of successful is returned for a successful request, and an error message is returned for a failed request.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type CreateHanaBackupPlanResponseBody struct {
 	//
 	// 33AA3AAE-89E1-5D3A-A51D-0C0A80850F68
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- true
+	// - true: Successful.
 	//
-	// 	- false
+	// - false: Failed.
 	//
 	// example:
 	//

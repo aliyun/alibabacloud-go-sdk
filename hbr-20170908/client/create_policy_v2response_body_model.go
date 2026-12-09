@@ -22,13 +22,13 @@ type iCreatePolicyV2ResponseBody interface {
 }
 
 type CreatePolicyV2ResponseBody struct {
-	// The response code. 200 indicates success.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. The value "successful" is returned for a successful request. An error message is returned for a failed request.
+	// The return message. Generally, "successful" is returned for a successful request, and an error message is returned for a failed request.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type CreatePolicyV2ResponseBody struct {
 	//
 	// EEC65C22-2152-5E31-8AD6-D6CBF1BFF49F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true
+	// - true: successful.
 	//
-	// - false
+	// - false: failed.
 	//
 	// example:
 	//

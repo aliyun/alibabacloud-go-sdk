@@ -28,7 +28,7 @@ type DeleteAirEcsInstanceResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. The value "successful" is returned for a successful request. An error message is returned for a failed request.
+	// The return message. successful is returned for a successful request, and an error message is returned for a failed request.
 	//
 	// example:
 	//
@@ -40,17 +40,17 @@ type DeleteAirEcsInstanceResponseBody struct {
 	//
 	// 33AA3AAE-89E1-5D3A-A51D-0C0A80850F68
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: The request is successful.
 	//
-	// - false: The request failed.
+	// - false: The request fails.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The asynchronous task ID. You can call DescribeTask to obtain the task result.
+	// The ID of the asynchronous task. You can call the DescribeTask operation to query the task result.
 	//
 	// example:
 	//

@@ -20,13 +20,13 @@ type iUpdateHanaBackupSettingResponseBody interface {
 }
 
 type UpdateHanaBackupSettingResponseBody struct {
-	// The HTTP status code. The status code 200 indicates that the call is successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+	// The return message. A value of "successful" indicates a successful call, and a specific error message is returned if an error occurs.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type UpdateHanaBackupSettingResponseBody struct {
 	//
 	// 4892D474-9A4A-5298-BCD3-E46112A1EFD0
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. Valid values:
+	// Indicates whether the request is successful.
 	//
-	// 	- true: The call is successful.
+	// - true: successful
 	//
-	// 	- false: The call fails.
+	// - false: failed
 	//
 	// example:
 	//

@@ -20,13 +20,13 @@ type iDeleteClientResponseBody interface {
 }
 
 type DeleteClientResponseBody struct {
-	// The return code. A value of 200 indicates that the request was successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. If the request is successful, \\`successful\\` is returned. If the request fails, an error message is returned.
+	// The returned message. successful is returned if the request is successful, and an error message is returned if the request fails.
 	//
 	// example:
 	//
@@ -38,9 +38,9 @@ type DeleteClientResponseBody struct {
 	//
 	// C51A9094-64B7-5DC0-B9FE-5FC1AC7E081D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: The request is successful.
 	//
 	// - false: The request failed.
 	//

@@ -24,36 +24,36 @@ type iCreateClientsResponseBody interface {
 }
 
 type CreateClientsResponseBody struct {
-	// The HTTP status code. The status code 200 indicates that the call is successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code             *string                                    `json:"Code,omitempty" xml:"Code,omitempty"`
 	InstanceStatuses *CreateClientsResponseBodyInstanceStatuses `json:"InstanceStatuses,omitempty" xml:"InstanceStatuses,omitempty" type:"Struct"`
-	// The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+	// The returned message. A value of successful indicates success, and an error message is returned if an error occurs.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 4A8A9AE4-F798-5E6D-853E-10F9F5A1BD4E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- true: The call is successful.
+	// - true: The request is successful.
 	//
-	// 	- false: The call fails.
+	// - false: The request fails.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The ID of the asynchronous job. You can call the DescribeTask operation to query the execution result of an asynchronous job.
+	// The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.
 	//
 	// example:
 	//

@@ -28,13 +28,13 @@ type iDescribePoliciesV2ResponseBody interface {
 }
 
 type DescribePoliciesV2ResponseBody struct {
-	// The response code. 200 indicates success.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The number of results per query.
+	// The maximum number of entries to return for a single request.
 	//
 	// Valid values: 10 to 100. Default value: 10.
 	//
@@ -42,13 +42,13 @@ type DescribePoliciesV2ResponseBody struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The returned message. The value "successful" is returned for a successful request. An error message is returned for a failed request.
+	// The return message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The token required to retrieve the next page of policies.
+	// The token used to retrieve the next page of policies.
 	//
 	// example:
 	//
@@ -56,23 +56,23 @@ type DescribePoliciesV2ResponseBody struct {
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The list of policies.
 	Policies []*DescribePoliciesV2ResponseBodyPolicies `json:"Policies,omitempty" xml:"Policies,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: successful
 	//
-	// - false: Failed.
+	// - false: failed
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ type DescribePoliciesV2ResponseBodyPolicies struct {
 	//
 	// ACTIVE
 	BusinessStatus *string `json:"BusinessStatus,omitempty" xml:"BusinessStatus,omitempty"`
-	// The creation time. UNIX timestamp, in seconds.
+	// The creation time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -192,29 +192,29 @@ type DescribePoliciesV2ResponseBodyPolicies struct {
 	//
 	// 5
 	PolicyBindingCount *int64 `json:"PolicyBindingCount,omitempty" xml:"PolicyBindingCount,omitempty"`
-	// The policy description.
+	// The description of the policy.
 	//
 	// example:
 	//
-	// Back up every day at 10:00 AM and replicate to Shanghai
+	// Back up data at 10:00 AM every day and replicate it to Shanghai
 	PolicyDescription *string `json:"PolicyDescription,omitempty" xml:"PolicyDescription,omitempty"`
-	// The policy ID.
+	// The ID of the policy.
 	//
 	// example:
 	//
 	// po-000************bkz
 	PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
-	// The policy name.
+	// The Policy Name.
 	//
 	// example:
 	//
-	// Daily backup + geo-redundancy backup
+	// Daily backup + geo-redundancy
 	PolicyName *string `json:"PolicyName,omitempty" xml:"PolicyName,omitempty"`
 	// The policy type. Valid values:
 	//
-	// - **STANDARD**: general backup policy. Supports backing up data sources other than ECS instance backup.
+	// - **STANDARD**: general backup policy, which supports backing up data sources other than ECS instances
 	//
-	// - **UDM_ECS_ONLY**: ECS instance backup policy. Supports backing up only ECS instances.
+	// - **UDM_ECS_ONLY**: ECS instance backup policy, which supports backing up only ECS instances
 	//
 	// example:
 	//
@@ -222,7 +222,7 @@ type DescribePoliciesV2ResponseBodyPolicies struct {
 	PolicyType *string `json:"PolicyType,omitempty" xml:"PolicyType,omitempty"`
 	// The list of policy rules.
 	Rules []*DescribePoliciesV2ResponseBodyPoliciesRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
-	// The update time. UNIX timestamp, in seconds.
+	// The update time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -333,21 +333,21 @@ func (s *DescribePoliciesV2ResponseBodyPolicies) Validate() error {
 }
 
 type DescribePoliciesV2ResponseBodyPoliciesRules struct {
-	// This parameter is required only when **RuleType*	- is set to **TRANSITION**. The number of days after which the backup is converted to archive storage. Unit: days.
+	// The period after which backups are archived. This parameter is required only when **RuleType*	- is set to **TRANSITION**. Unit: days.
 	//
 	// example:
 	//
 	// 30
 	ArchiveDays *int64 `json:"ArchiveDays,omitempty" xml:"ArchiveDays,omitempty"`
-	// This parameter is required only when **RuleType*	- is set to **BACKUP**. The backup type. The value is **COMPLETE**, which indicates a full backup.
+	// The backup type. This parameter is required only when **RuleType*	- is set to **BACKUP**. Set the value to **COMPLETE**, which indicates full backup.
 	//
 	// example:
 	//
 	// COMPLETE
 	BackupType *string `json:"BackupType,omitempty" xml:"BackupType,omitempty"`
-	// This parameter is required only when **RuleType*	- is set to **TAG**. The data source filter rules.
+	// The data source filtering rules. This parameter is required only when **RuleType*	- is set to **TAG**.
 	DataSourceFilters []*DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFilters `json:"DataSourceFilters,omitempty" xml:"DataSourceFilters,omitempty" type:"Repeated"`
-	// This parameter is valid only when **PolicyType*	- is set to **UDM_ECS_ONLY**. Specifies whether to enable backup locking.
+	// Specifies whether to enable backup locking. This field is valid only when **PolicyType*	- is set to **UDM_ECS_ONLY**.
 	//
 	// example:
 	//
@@ -355,63 +355,63 @@ type DescribePoliciesV2ResponseBodyPoliciesRules struct {
 	Immutable *bool `json:"Immutable,omitempty" xml:"Immutable,omitempty"`
 	// Specifies whether to retain at least one backup version. Valid values:
 	//
-	// - **0**: Do not retain.
+	// - **0**: no
 	//
-	// - **1**: Retain.
+	// - **1**: yes
 	//
 	// example:
 	//
 	// 1
 	KeepLatestSnapshots *int64 `json:"KeepLatestSnapshots,omitempty" xml:"KeepLatestSnapshots,omitempty"`
-	// This parameter is required only when **RuleType*	- is set to **REPLICATION**. The destination region ID for replication.
+	// The ID of the destination region for replication. This parameter is required only when **RuleType*	- is set to **REPLICATION**.
 	//
 	// example:
 	//
 	// cn-shanghai
 	ReplicationRegionId *string `json:"ReplicationRegionId,omitempty" xml:"ReplicationRegionId,omitempty"`
-	// This parameter is required only when **RuleType*	- is set to **TRANSITION*	- or **REPLICATION**.
+	// The retention period. This parameter is required only when **RuleType*	- is set to **TRANSITION*	- or **REPLICATION**.
 	//
-	// - **RuleType*	- is set to **TRANSITION**: the retention period of the backup. Minimum value: 1. Unit: days.
+	// - If **RuleType*	- is set to **TRANSITION**, this parameter specifies the backup retention period. The minimum value is 1, in days.
 	//
-	// - **RuleType*	- is set to **REPLICATION**: the retention period of the geo-redundancy backup. Minimum value: 1. Unit: days.
+	// - If **RuleType*	- is set to **REPLICATION**, this parameter specifies the geo-redundancy retention period. The minimum value is 1, in days.
 	//
 	// example:
 	//
 	// 7
 	Retention *int64 `json:"Retention,omitempty" xml:"Retention,omitempty"`
-	// This parameter is required only when **RuleType*	- is set to **TRANSITION**. The list of special retention rules.
+	// The list of special retention rules. This parameter is required only when **RuleType*	- is set to **TRANSITION**.
 	RetentionRules []*DescribePoliciesV2ResponseBodyPoliciesRulesRetentionRules `json:"RetentionRules,omitempty" xml:"RetentionRules,omitempty" type:"Repeated"`
-	// The rule ID.
+	// The ID of the rule.
 	//
 	// example:
 	//
 	// rule-000************f1e
 	RuleId *string `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-	// The rule type. Each policy must have at least one **BACKUP*	- rule and exactly one **TRANSITION*	- rule. Valid values:
+	// The type of the rule. Each policy must have at least one **BACKUP*	- rule and exactly one **TRANSITION*	- rule. Valid values:
 	//
-	// - **BACKUP**: backup rule.
+	// - **BACKUP**: backup rule
 	//
-	// - **TRANSITION**: lifecycle rule.
+	// - **TRANSITION**: lifecycle rule
 	//
-	// - **REPLICATION**: replication rule.
+	// - **REPLICATION**: replication rule
 	//
 	// example:
 	//
 	// BACKUP
 	RuleType *string `json:"RuleType,omitempty" xml:"RuleType,omitempty"`
-	// This parameter is required only when **RuleType*	- is set to **BACKUP**. The backup schedule. Optional format: `I|{startTime}|{interval}`. This indicates that a backup job is executed at every {interval} starting from {startTime}. Backup jobs for past time periods are not compensated. If the previous backup job is not completed, the next backup job is not triggered. For example, `I|1631685600|P1D` indicates that a backup is performed once a day starting from 2021-09-15 14:00:00.
+	// The backup schedule. This parameter is required only when **RuleType*	- is set to **BACKUP**. Format: `I|{startTime}|{interval}`. This indicates that a backup job is executed at an interval of {interval} starting from {startTime}. Missed backup jobs are not compensated. If the previous backup job is not completed, the next backup job is not triggered. For example, `I|1631685600|P1D` indicates that a backup is performed every day starting from 14:00:00 on September 15, 2021.
 	//
-	// 	- startTime: the start time of the backup. UNIX timestamp, in seconds.
+	// 	- startTime: the start time of the backup. The value is a UNIX timestamp in seconds.
 	//
-	// 	- interval: the ISO 8601 time interval. For example, PT1H indicates an interval of one hour. P1D indicates an interval of one day.
+	// 	- interval: the ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.
 	//
 	// example:
 	//
 	// I|1648647166|P1D
 	Schedule *string `json:"Schedule,omitempty" xml:"Schedule,omitempty"`
-	// This parameter is required only when **RuleType*	- is set to **TAG**. The resource tag filter rules.
+	// The resource tag filtering rules. This parameter is required only when **RuleType*	- is set to **TAG**.
 	TagFilters []*DescribePoliciesV2ResponseBodyPoliciesRulesTagFilters `json:"TagFilters,omitempty" xml:"TagFilters,omitempty" type:"Repeated"`
-	// This parameter is required only when RuleType is set to BACKUP. The backup vault ID.
+	// The ID of the backup vault. This parameter is required only when RuleType is set to BACKUP.
 	//
 	// example:
 	//
@@ -576,23 +576,31 @@ func (s *DescribePoliciesV2ResponseBodyPoliciesRules) Validate() error {
 }
 
 type DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFilters struct {
-	AccountScope *string                                                                 `json:"AccountScope,omitempty" xml:"AccountScope,omitempty"`
-	Accounts     []*DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFiltersAccounts `json:"Accounts,omitempty" xml:"Accounts,omitempty" type:"Repeated"`
+	// The scope of accounts to which the policy applies.
+	//
+	// example:
+	//
+	// SPECIFIED_ACCOUNT
+	AccountScope *string `json:"AccountScope,omitempty" xml:"AccountScope,omitempty"`
+	// The list of account information in the data source filtering conditions.
+	Accounts []*DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFiltersAccounts `json:"Accounts,omitempty" xml:"Accounts,omitempty" type:"Repeated"`
 	// Deprecated
 	//
-	// Deprecated.
+	// **[Deprecated]**
 	DataSourceIds []*string `json:"DataSourceIds,omitempty" xml:"DataSourceIds,omitempty" type:"Repeated"`
 	// The data source type. Valid values:
 	//
-	// - **UDM_ECS**: ECS instance backup.
+	// - **UDM_ECS**: ECS instance backup
 	//
-	// - **OSS**: OSS backup.
+	// - **OSS**: OSS backup
 	//
-	// - **NAS**: Alibaba Cloud NAS backup.
+	// - **NAS**: NAS backup
 	//
-	// - **ECS_FILE**: ECS File Backup Essential Edition.
+	// - **ECS_FILE**: ECS File Backup Standard Edition
 	//
-	// - **OTS**: Tablestore backup.
+	// - **OTS**: Tablestore backup
+	//
+	// - **CPFS**: agentless CPFS backup
 	//
 	// example:
 	//
@@ -658,9 +666,24 @@ func (s *DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFilters) Validate(
 }
 
 type DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFiltersAccounts struct {
+	// The name of the RAM role created in the account whose resources need to be backed up.
+	//
+	// example:
+	//
+	// hbrcrossrole
 	CrossAccountRoleName *string `json:"CrossAccountRoleName,omitempty" xml:"CrossAccountRoleName,omitempty"`
-	CrossAccountType     *string `json:"CrossAccountType,omitempty" xml:"CrossAccountType,omitempty"`
-	CrossAccountUserId   *int64  `json:"CrossAccountUserId,omitempty" xml:"CrossAccountUserId,omitempty"`
+	// The account association type, which is used to distinguish between the current account and cross-account scenarios.
+	//
+	// example:
+	//
+	// CROSS_ACCOUNT_BY_RD
+	CrossAccountType *string `json:"CrossAccountType,omitempty" xml:"CrossAccountType,omitempty"`
+	// The Alibaba Cloud account ID of the account whose resources need to be backed up.
+	//
+	// example:
+	//
+	// 1234567890123456
+	CrossAccountUserId *int64 `json:"CrossAccountUserId,omitempty" xml:"CrossAccountUserId,omitempty"`
 }
 
 func (s DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFiltersAccounts) String() string {
@@ -705,23 +728,23 @@ func (s *DescribePoliciesV2ResponseBodyPoliciesRulesDataSourceFiltersAccounts) V
 type DescribePoliciesV2ResponseBodyPoliciesRulesRetentionRules struct {
 	// The type of the special retention rule. Valid values:
 	//
-	// - **WEEKLY**: weekly backup.
+	// - **WEEKLY**: weekly backup
 	//
-	// - **MONTHLY**: monthly backup.
+	// - **MONTHLY**: monthly backup
 	//
-	// - **YEARLY**: yearly backup.
+	// - **YEARLY**: yearly backup
 	//
 	// example:
 	//
 	// YEARLY
 	AdvancedRetentionType *string `json:"AdvancedRetentionType,omitempty" xml:"AdvancedRetentionType,omitempty"`
-	// The special retention period of the backup. Minimum value: 1. Unit: days.
+	// The special retention period for the backup. The minimum value is 1, in days.
 	//
 	// example:
 	//
 	// 730
 	Retention *int64 `json:"Retention,omitempty" xml:"Retention,omitempty"`
-	// The backup to which the rule applies. Currently, only the first backup is supported. The value is 1.
+	// The sequence number of the backup to which the rule applies. Currently, only the first backup is supported. Set the value to 1.
 	//
 	// example:
 	//
@@ -777,9 +800,9 @@ type DescribePoliciesV2ResponseBodyPoliciesRulesTagFilters struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The tag matching rule. Valid values:
 	//
-	// - **EQUAL**: matches both the tag key and the tag value.
+	// - **EQUAL**: matches both the tag key and the tag value
 	//
-	// - **NOT**: matches the tag key but not the tag value.
+	// - **NOT**: matches the tag key but not the tag value
 	//
 	// example:
 	//

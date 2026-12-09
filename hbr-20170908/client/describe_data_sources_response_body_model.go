@@ -28,49 +28,49 @@ type iDescribeDataSourcesResponseBody interface {
 }
 
 type DescribeDataSourcesResponseBody struct {
-	// The HTTP status code. A value of 200 indicates success.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The data sources.
+	// The list of data sources.
 	DataSources []*DescribeDataSourcesResponseBodyDataSources `json:"DataSources,omitempty" xml:"DataSources,omitempty" type:"Repeated"`
-	// The response message. The value is "successful" if the request was successful, or an error message if the request failed.
+	// The message returned. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The page number. Pages start from page 1. Default value: 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page size. Valid values: 1 to 99. Default value: 10.
+	// The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 36A5CD24-****-****-****-5F30C3F1753F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: The request is successful.
 	//
-	// - false: The request failed.
+	// - false: The request fails.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of returned data sources.
+	// The total number of data sources.
 	//
 	// example:
 	//
@@ -172,7 +172,7 @@ func (s *DescribeDataSourcesResponseBody) Validate() error {
 }
 
 type DescribeDataSourcesResponseBodyDataSources struct {
-	// The client group ID used to access the data source.
+	// The ID of the client group used to access the data source.
 	//
 	// example:
 	//
@@ -204,31 +204,31 @@ type DescribeDataSourcesResponseBodyDataSources struct {
 	//
 	// }
 	ConnectionInfo *string `json:"ConnectionInfo,omitempty" xml:"ConnectionInfo,omitempty"`
-	// The time when the data source was created. UNIX timestamp in seconds.
+	// The creation time.
 	//
 	// example:
 	//
 	// 1770257653
 	CreatedTime *int64 `json:"CreatedTime,omitempty" xml:"CreatedTime,omitempty"`
-	// The data source ID.
+	// The ID of the data source.
 	//
 	// example:
 	//
 	// ds-000******2nqeo
 	DataSourceId *string `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
-	// The data source name.
+	// The name of the data source.
 	//
 	// example:
 	//
 	// COMMON_NAS
 	DataSourceName *string `json:"DataSourceName,omitempty" xml:"DataSourceName,omitempty"`
-	// The data source type.
+	// The type of the data source.
 	//
 	// example:
 	//
 	// COMMON_NAS
 	DataSourceType *string `json:"DataSourceType,omitempty" xml:"DataSourceType,omitempty"`
-	// The paths excluded from analysis. Archiving feature only.
+	// The filter that specifies the files to exclude. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
 	//
 	// example:
 	//
@@ -238,7 +238,7 @@ type DescribeDataSourcesResponseBodyDataSources struct {
 	//
 	// ]
 	Exclude *string `json:"Exclude,omitempty" xml:"Exclude,omitempty"`
-	// The paths included in the analysis. Archiving feature only.
+	// The filter that specifies the files to include. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
 	//
 	// example:
 	//
@@ -250,7 +250,7 @@ type DescribeDataSourcesResponseBodyDataSources struct {
 	//
 	// ]
 	Include *string `json:"Include,omitempty" xml:"Include,omitempty"`
-	// Whether the index is available. Archiving feature only.
+	// Indicates whether the index is available. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
 	//
 	// example:
 	//
@@ -260,53 +260,53 @@ type DescribeDataSourcesResponseBodyDataSources struct {
 	//
 	// - OFF: No index is created.
 	//
-	// - META: A metadata index is created.
+	// - META: Metadata index.
 	//
-	// - ALL: A full-text index is created. This value is deprecated.
+	// - ALL: Full-text index. **[Deprecated]**
 	//
 	// example:
 	//
 	// META
 	IndexLevel *string `json:"IndexLevel,omitempty" xml:"IndexLevel,omitempty"`
-	// The time when the index was last updated. UNIX timestamp in seconds. Archiving feature only.
+	// The index update time. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
 	//
 	// example:
 	//
 	// 1745454604
 	IndexUpdateTime *bool `json:"IndexUpdateTime,omitempty" xml:"IndexUpdateTime,omitempty"`
-	// Whether an index is being built. Archiving feature only.
+	// Indicates whether an index is being created. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
 	//
 	// example:
 	//
 	// false
 	Indexing *bool `json:"Indexing,omitempty" xml:"Indexing,omitempty"`
-	// The analysis options. Archiving feature only.
+	// The data source analysis options. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
 	//
 	// example:
 	//
 	// {}
 	Options *string `json:"Options,omitempty" xml:"Options,omitempty"`
-	// The analysis paths. Archiving feature only.
+	// The list of paths for data source analysis. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
 	Paths []*string `json:"Paths,omitempty" xml:"Paths,omitempty" type:"Repeated"`
-	// The analysis plan ID. Archiving feature only.
+	// The ID of the analysis plan. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
 	//
 	// example:
 	//
 	// plan-123***7890
 	PlanId *string `json:"PlanId,omitempty" xml:"PlanId,omitempty"`
-	// The analysis schedule. Archiving feature only. Format: `I|{startTime}|{interval}`. `{startTime}` is the start time as a UNIX timestamp in seconds. `{interval}` is the execution interval in ISO 8601 format. Example: PT1H for one hour, P1D for one day.
+	// The execution cycle. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios. Format: I{startTime}{interval}. This indicates that a task is executed every {interval} starting from {startTime}. startTime: the start time, which is a UNIX timestamp in seconds. interval: an ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.
 	//
 	// example:
 	//
 	// I|1729493847|P1D
 	Schedule *string `json:"Schedule,omitempty" xml:"Schedule,omitempty"`
-	// The rate limit configuration. Archiving feature only.
+	// The throttling limit. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.
 	//
 	// example:
 	//
 	// 6:21:10240
 	SpeedLimit *string `json:"SpeedLimit,omitempty" xml:"SpeedLimit,omitempty"`
-	// The time when the data source was last updated. UNIX timestamp in seconds.
+	// The update time.
 	//
 	// example:
 	//

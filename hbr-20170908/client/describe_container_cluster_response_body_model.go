@@ -28,49 +28,49 @@ type iDescribeContainerClusterResponseBody interface {
 }
 
 type DescribeContainerClusterResponseBody struct {
-	// The information of clusters.
+	// The list of clusters.
 	Clusters []*DescribeContainerClusterResponseBodyClusters `json:"Clusters,omitempty" xml:"Clusters,omitempty" type:"Repeated"`
-	// The HTTP status code. The status code 200 indicates that the call is successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+	// The return message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The page number of the returned page. Pages start from page 1. Default value: 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned on each page. Valid values: 1 to 99. Default value: 10.
+	// The number of entries per page. Valid values: 1 to 99. Default value: 10.
 	//
 	// example:
 	//
 	// 100
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// CC94B755-C3C2-5B9D-BD77-E0FE819A4DB2
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The call is successful.
+	// - true: The request is successful.
 	//
-	// - false: The call fails.
+	// - false: The request fails.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of returned entries.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -172,25 +172,25 @@ func (s *DescribeContainerClusterResponseBody) Validate() error {
 }
 
 type DescribeContainerClusterResponseBodyClusters struct {
-	// The status of the client. Valid values:
+	// The client status. Valid values:
 	//
-	// - **MISS**: The client is disconnected.
+	// - **MISS**: Disconnected.
 	//
-	// - **UNKNOWN**: The client is in an unknown state.
+	// - **UNKNOWN**: Unknown.
 	//
-	// - **READY**: The client is ready.
+	// - **READY**: Ready.
 	//
 	// example:
 	//
 	// READY
 	AgentStatus *string `json:"AgentStatus,omitempty" xml:"AgentStatus,omitempty"`
-	// The ID of the cluster.
+	// The cluster ID.
 	//
 	// example:
 	//
 	// cl-0006gwppd0jtttpmb0ri
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The type of the cluster. Valid value: ACK, which indicates ACK clusters.
+	// The cluster type. Only ACK is supported, which indicates a container cluster in Container Service for Kubernetes.
 	//
 	// example:
 	//
@@ -202,7 +202,7 @@ type DescribeContainerClusterResponseBodyClusters struct {
 	//
 	// description ack pv backup
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The identifier of the cluster.
+	// The cluster identifier.
 	//
 	// example:
 	//
@@ -214,17 +214,17 @@ type DescribeContainerClusterResponseBodyClusters struct {
 	//
 	// ack_pv_backup_location
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The network type of the cluster. Valid values:
+	// The network type. Valid values:
 	//
-	// - **CLASSIC**: the classic network
+	// 	- **CLASSIC**: Classic network.
 	//
-	// - **VPC**: virtual private cloud (VPC)
+	// 	- **VPC**: VPC.
 	//
 	// example:
 	//
 	// VPC
 	NetworkType *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
-	// The token that is used to register the Hybrid Backup Recovery (HBR) client in the cluster.
+	// The cluster token, which is used to register the Hybrid Backup Recovery (HBR) client in the cluster.
 	//
 	// example:
 	//

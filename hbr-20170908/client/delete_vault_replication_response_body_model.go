@@ -20,13 +20,13 @@ type iDeleteVaultReplicationResponseBody interface {
 }
 
 type DeleteVaultReplicationResponseBody struct {
-	// The return code. A value of 200 indicates that the request is successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The message returned. If the request is successful, `successful` is returned. If the request fails, an error message is returned.
+	// The returned message. Generally, successful is returned for a successful request, and the corresponding error message is returned for a failed request.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type DeleteVaultReplicationResponseBody struct {
 	//
 	// C438054F-9088-5D1B-AED0-0EA86D9C65F4
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request is successful.
+	// - true: Successful.
 	//
-	// - false: The request fails.
+	// - false: Failed.
 	//
 	// example:
 	//

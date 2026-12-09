@@ -24,7 +24,7 @@ type UpdatePolicyV2ShrinkRequest struct {
 	//
 	// example:
 	//
-	// Back up once every day at 10:00 AM, with cross-region backup to Shanghai.
+	// Perform a backup once every day at 10:00 AM, and configure a cross-region backup to Shanghai.
 	PolicyDescription *string `json:"PolicyDescription,omitempty" xml:"PolicyDescription,omitempty"`
 	// The policy ID.
 	//
@@ -36,7 +36,7 @@ type UpdatePolicyV2ShrinkRequest struct {
 	//
 	// example:
 	//
-	// Daily backup + geo-redundancy
+	// Daily backup + cross-region backup
 	PolicyName *string `json:"PolicyName,omitempty" xml:"PolicyName,omitempty"`
 	// The list of policy rules.
 	RulesShrink *string `json:"Rules,omitempty" xml:"Rules,omitempty"`

@@ -26,17 +26,17 @@ type iDescribeFeatureTrialInfoResponseBody interface {
 }
 
 type DescribeFeatureTrialInfoResponseBody struct {
-	// The return code. The value 200 indicates success.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Indicates whether the feature is activated. The value false is returned if the feature is not activated. In this case, InTrialPeriod is false and TrialExpireTime is 0.
+	// Indicates whether the feature is activated. Returns false if the feature is not activated. In this case, InTrialPeriod is false and TrialExpireTime is 0.
 	FeatureEnabled *bool `json:"FeatureEnabled,omitempty" xml:"FeatureEnabled,omitempty"`
-	// Indicates whether the feature is within the free trial period. The value false is returned if the feature is not activated or the free trial has expired.
+	// Indicates whether the feature is in the free trial period. Returns false if the feature is not activated or the free trial has expired.
 	InTrialPeriod *bool `json:"InTrialPeriod,omitempty" xml:"InTrialPeriod,omitempty"`
-	// The returned message. The value "successful" is returned upon success. An error message is returned upon failure.
+	// The return message. Generally, successful is returned for a successful request, and the corresponding error message is returned when an error occurs.
 	//
 	// example:
 	//
@@ -48,13 +48,13 @@ type DescribeFeatureTrialInfoResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: Successful.
 	//
-	// - false: The request failed.
+	// - false: Failed.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The expiration time of the free trial. The value is a UNIX timestamp, in seconds. The value 0 is returned if the feature is not activated.
+	// The expiration time of the free trial. The value is a UNIX timestamp in seconds. Returns 0 if the feature is not activated.
 	//
 	// example:
 	//

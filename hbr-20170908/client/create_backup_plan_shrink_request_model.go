@@ -140,7 +140,7 @@ type CreateBackupPlanShrinkRequest struct {
 	//
 	// example:
 	//
-	// {\\"prefix\\":\\"/\\"}
+	// {\"prefix\":\"/\"}
 	DestDataSourceDetailShrink *string `json:"DestDataSourceDetail,omitempty" xml:"DestDataSourceDetail,omitempty"`
 	// The ID of the destination data source. This parameter is required only for data synchronization.
 	//
@@ -166,7 +166,7 @@ type CreateBackupPlanShrinkRequest struct {
 	//
 	// example:
 	//
-	// {\\"EnableFsFreeze\\":true,\\"appConsistent\\":false,\\"postScriptPath\\":\\"\\",\\"preScriptPath\\":\\"\\",\\"snapshotGroup\\":true,\\"timeoutInSeconds\\":60}
+	// {\"EnableFsFreeze\":true,\"appConsistent\":false,\"postScriptPath\":\"\",\"preScriptPath\":\"\",\"snapshotGroup\":true,\"timeoutInSeconds\":60}
 	DetailShrink *string `json:"Detail,omitempty" xml:"Detail,omitempty"`
 	// Specifies whether the plan is disabled by default.
 	//

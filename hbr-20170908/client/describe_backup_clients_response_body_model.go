@@ -28,19 +28,19 @@ type iDescribeBackupClientsResponseBody interface {
 }
 
 type DescribeBackupClientsResponseBody struct {
-	// The list of backup clients.
+	// The backup clients.
 	//
 	// example:
 	//
-	// {\\"Client\\": []}
+	// {\"Client\": []}
 	Clients []*DescribeBackupClientsResponseBodyClients `json:"Clients,omitempty" xml:"Clients,omitempty" type:"Repeated"`
-	// The response code. 200 indicates success.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. The value "successful" is returned for successful requests. An error message is returned for failed requests.
+	// The return message. If the request is successful, "successful" is returned. If the request fails, an error message is returned.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type DescribeBackupClientsResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+	// The number of entries per page. Valid values: 1 to 99. Default value: 10.
 	//
 	// example:
 	//
@@ -64,17 +64,17 @@ type DescribeBackupClientsResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: The request is successful.
 	//
-	// - false: The request failed.
+	// - false: The request fails.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of backup clients that meet the specified conditions.
+	// The total number of backup clients that meet the query conditions.
 	//
 	// example:
 	//
@@ -176,17 +176,17 @@ func (s *DescribeBackupClientsResponseBody) Validate() error {
 }
 
 type DescribeBackupClientsResponseBodyClients struct {
-	// Indicates whether the client is a hardware monitoring appliance client.
+	// Indicates whether the client is a hardware monitoring all-in-one client. Valid values:
 	//
-	// - true: The client is a hardware monitoring appliance client.
+	// - true: The client is a hardware monitoring all-in-one client.
 	//
-	// - false: The client is not a hardware monitoring appliance client.
+	// - false: The client is not a hardware monitoring all-in-one client.
 	//
 	// example:
 	//
 	// false
 	Appliance *bool `json:"Appliance,omitempty" xml:"Appliance,omitempty"`
-	// This parameter is valid only when **ClientType*	- is set to **ECS_CLIENT**. The system architecture of the backup client. Valid values:
+	// The system architecture of the backup client. This parameter is valid only when **ClientType*	- is set to **ECS_CLIENT**. Valid values:
 	//
 	// 	- **amd64**
 	//
@@ -198,9 +198,9 @@ type DescribeBackupClientsResponseBodyClients struct {
 	ArchType *string `json:"ArchType,omitempty" xml:"ArchType,omitempty"`
 	// The protection status of the backup client. Valid values:
 	//
-	// 	- **UNPROTECTED**: The server is not protected.
+	// 	- **UNPROTECTED**: unprotected
 	//
-	// 	- **PROTECTED**: The server is protected.
+	// 	- **PROTECTED**: protected
 	//
 	// example:
 	//
@@ -212,7 +212,7 @@ type DescribeBackupClientsResponseBodyClients struct {
 	//
 	// c-*********************
 	ClientId *string `json:"ClientId,omitempty" xml:"ClientId,omitempty"`
-	// The type of the backup client. The value **ECS_CLIENT*	- indicates an ECS File Backup client.
+	// The type of the backup client. A value of **ECS_CLIENT*	- indicates an ECS file backup client.
 	//
 	// example:
 	//
@@ -224,13 +224,13 @@ type DescribeBackupClientsResponseBodyClients struct {
 	//
 	// 2.4.5
 	ClientVersion *string `json:"ClientVersion,omitempty" xml:"ClientVersion,omitempty"`
-	// The time when the backup client was created. This value is a UNIX timestamp. Unit: seconds.
+	// The time when the backup client was created. The time is a UNIX timestamp. Unit: seconds.
 	//
 	// example:
 	//
 	// 1554347313
 	CreatedTime *int64 `json:"CreatedTime,omitempty" xml:"CreatedTime,omitempty"`
-	// The hostname of the backup client.
+	// The hostname of the host where the backup client resides.
 	//
 	// example:
 	//
@@ -238,7 +238,7 @@ type DescribeBackupClientsResponseBodyClients struct {
 	Hostname *string `json:"Hostname,omitempty" xml:"Hostname,omitempty"`
 	// The instance ID.
 	//
-	// - If the client type is ECS File Backup client, this parameter indicates the ECS instance ID.
+	// - If the client type is ECS file backup client, this parameter indicates the ECS instance ID.
 	//
 	// - If the client type is local file backup client, this parameter indicates the hardware fingerprint generated based on system information.
 	//
@@ -246,13 +246,13 @@ type DescribeBackupClientsResponseBodyClients struct {
 	//
 	// i-*********************
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// This parameter is valid only when **ClientType*	- is set to **ECS_CLIENT**. The name of the ECS instance.
+	// The name of the ECS instance. This parameter is valid only when **ClientType*	- is set to **ECS_CLIENT**.
 	//
 	// example:
 	//
 	// instancename
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The time of the last heartbeat of the backup client. This value is a UNIX timestamp. Unit: seconds.
+	// The last heartbeat time of the backup client. The time is a UNIX timestamp. Unit: seconds.
 	//
 	// example:
 	//
@@ -264,7 +264,7 @@ type DescribeBackupClientsResponseBodyClients struct {
 	//
 	// 2.4.5
 	MaxClientVersion *string `json:"MaxClientVersion,omitempty" xml:"MaxClientVersion,omitempty"`
-	// This parameter is valid only when **ClientType*	- is set to **ECS_CLIENT**. The operating system type of the client. Valid values:
+	// The operating system type of the client. This parameter is valid only when **ClientType*	- is set to **ECS_CLIENT**. Valid values:
 	//
 	// 	- **windows**
 	//
@@ -274,7 +274,7 @@ type DescribeBackupClientsResponseBodyClients struct {
 	//
 	// linux
 	OsType *string `json:"OsType,omitempty" xml:"OsType,omitempty"`
-	// This parameter is valid only when **ClientType*	- is set to **ECS_CLIENT**. The internal IP address of the ECS instance.
+	// The internal IP address of the ECS instance. This parameter is valid only when **ClientType*	- is set to **ECS_CLIENT**.
 	//
 	// example:
 	//
@@ -284,29 +284,29 @@ type DescribeBackupClientsResponseBodyClients struct {
 	Settings *DescribeBackupClientsResponseBodyClientsSettings `json:"Settings,omitempty" xml:"Settings,omitempty" type:"Struct"`
 	// The status of the backup client. Valid values:
 	//
-	// 	- **REGISTERED**: The client is registered.
+	// 	- **REGISTERED**: registered
 	//
-	// 	- **ACTIVATED**: The client is activated.
+	// 	- **ACTIVATED**: activated
 	//
-	// 	- **DEACTIVATED**: The client activation has expired.
+	// 	- **DEACTIVATED**: deactivated
 	//
-	// 	- **INSTALLING**: The client is being installed.
+	// 	- **INSTALLING**: installing
 	//
-	// 	- **INSTALL_FAILED**: The client installation failed.
+	// 	- **INSTALL_FAILED**: installation failed
 	//
-	// 	- **NOT_INSTALLED**: The client is not installed.
+	// 	- **NOT_INSTALLED**: not installed
 	//
-	// 	- **UPGRADING**: The client is being upgraded.
+	// 	- **UPGRADING**: upgrading
 	//
-	// 	- **UPGRADE_FAILED**: The client upgrade failed.
+	// 	- **UPGRADE_FAILED**: upgrade failed
 	//
-	// 	- **UNINSTALLING**: The client is being uninstalled.
+	// 	- **UNINSTALLING**: uninstalling
 	//
-	// 	- **UNINSTALL_FAILED**: The client uninstallation failed.
+	// 	- **UNINSTALL_FAILED**: uninstallation failed
 	//
-	// 	- **STOPPED**: The client service is stopped.
+	// 	- **STOPPED**: client service stopped
 	//
-	// 	- **UNKNOWN**: The client is disconnected.
+	// 	- **UNKNOWN**: client disconnected
 	//
 	// example:
 	//
@@ -314,13 +314,13 @@ type DescribeBackupClientsResponseBodyClients struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The tag information.
 	Tags []*DescribeBackupClientsResponseBodyClientsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The time when the backup client was last updated. This value is a UNIX timestamp. Unit: seconds.
+	// The time when the backup client was updated. The time is a UNIX timestamp. Unit: seconds.
 	//
 	// example:
 	//
 	// 1554347313
 	UpdatedTime *int64 `json:"UpdatedTime,omitempty" xml:"UpdatedTime,omitempty"`
-	// This parameter is valid only when **ClientType*	- is set to **ECS_CLIENT**. The zone ID.
+	// The region. This parameter is valid only when **ClientType*	- is set to **ECS_CLIENT**.
 	//
 	// example:
 	//
@@ -526,31 +526,31 @@ func (s *DescribeBackupClientsResponseBodyClients) Validate() error {
 }
 
 type DescribeBackupClientsResponseBodyClientsSettings struct {
-	// Specifies whether to send alerts for partially completed jobs. This setting applies only to File Backup and ECS File Backup Essential Edition.
+	// Indicates whether to trigger an alert for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.
 	//
 	// example:
 	//
 	// false
 	AlertOnPartialComplete *bool `json:"AlertOnPartialComplete,omitempty" xml:"AlertOnPartialComplete,omitempty"`
-	// The type of the data plane endpoint. Valid values:
+	// The type of the data plane access point. Valid values:
 	//
-	// - **PUBLIC**: public network.
+	// - **PUBLIC**: public network
 	//
-	// - **VPC**: VPC network.
+	// - **VPC**: VPC
 	//
-	// - **CLASSIC**: classic network.
+	// - **CLASSIC**: classic network
 	//
 	// example:
 	//
 	// VPC
 	DataNetworkType *string `json:"DataNetworkType,omitempty" xml:"DataNetworkType,omitempty"`
-	// The data plane proxy setting. Valid values:
+	// The data plane proxy settings. Valid values:
 	//
-	// - **DISABLE**: No proxy is used.
+	// - **DISABLE**: no proxy
 	//
-	// - **USE_CONTROL_PROXY*	- (default): The same configuration as the control plane is used.
+	// - **USE_CONTROL_PROXY*	- (default): same as the control plane configuration
 	//
-	// - **CUSTOM**: A custom configuration is used (HTTP protocol).
+	// - **CUSTOM**: custom configuration (HTTP protocol)
 	//
 	// example:
 	//
@@ -562,7 +562,7 @@ type DescribeBackupClientsResponseBodyClientsSettings struct {
 	//
 	// 1
 	MaxCpuCore *string `json:"MaxCpuCore,omitempty" xml:"MaxCpuCore,omitempty"`
-	// The maximum memory that the client can use. Unit: bytes. Only versions 2.13.0 and later are supported.
+	// The maximum memory that the client can use. Unit: bytes. This parameter is supported only in version 2.13.0 and later.
 	//
 	// example:
 	//
@@ -598,11 +598,11 @@ type DescribeBackupClientsResponseBodyClientsSettings struct {
 	//
 	// user
 	ProxyUser *string `json:"ProxyUser,omitempty" xml:"ProxyUser,omitempty"`
-	// Indicates whether HTTPS is used to transmit data plane data.
+	// Indicates whether to use HTTPS to transmit data plane data. Valid values:
 	//
-	// - true: HTTPS is used for transmission.
+	// - true: HTTPS is used.
 	//
-	// - false: HTTP is used for transmission.
+	// - false: HTTP is used.
 	//
 	// example:
 	//
@@ -722,7 +722,7 @@ func (s *DescribeBackupClientsResponseBodyClientsSettings) Validate() error {
 }
 
 type DescribeBackupClientsResponseBodyClientsTags struct {
-	// The tag key of the backup vault. Valid values of N: 1 to 20.
+	// The tag key of the vault. Valid values of N: 1 to 20.
 	//
 	// - The tag key cannot start with `aliyun` or `acs:`.
 	//
@@ -734,7 +734,7 @@ type DescribeBackupClientsResponseBodyClientsTags struct {
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the backup vault. Valid values of N: 1 to 20.
+	// The tag value of the vault. Valid values of N: 1 to 20.
 	//
 	// - The tag value cannot start with `aliyun` or `acs:`.
 	//

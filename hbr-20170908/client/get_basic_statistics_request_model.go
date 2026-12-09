@@ -14,9 +14,9 @@ type iGetBasicStatisticsRequest interface {
 }
 
 type GetBasicStatisticsRequest struct {
-	// The data source type. The valid value is:
+	// The backup type. Valid values:
 	//
-	// - **ECS_FILE**: ECS File Backup.
+	// 	- **ECS_FILE**: ECS file backup.
 	//
 	// This parameter is required.
 	//

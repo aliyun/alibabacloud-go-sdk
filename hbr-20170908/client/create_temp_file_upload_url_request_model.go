@@ -14,7 +14,7 @@ type iCreateTempFileUploadUrlRequest interface {
 }
 
 type CreateTempFileUploadUrlRequest struct {
-	// The name of the file to be uploaded.
+	// The name of the file to upload.
 	//
 	// This parameter is required.
 	//

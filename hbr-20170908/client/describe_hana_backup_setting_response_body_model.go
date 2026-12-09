@@ -22,7 +22,7 @@ type iDescribeHanaBackupSettingResponseBody interface {
 }
 
 type DescribeHanaBackupSettingResponseBody struct {
-	// The HTTP status code. The status code 200 indicates that the call is successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type DescribeHanaBackupSettingResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The backup settings.
 	HanaBackupSetting *DescribeHanaBackupSettingResponseBodyHanaBackupSetting `json:"HanaBackupSetting,omitempty" xml:"HanaBackupSetting,omitempty" type:"Struct"`
-	// The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+	// The returned message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type DescribeHanaBackupSettingResponseBody struct {
 	//
 	// 9D0DB5BC-5071-5ADF-BCD1-14EBB0C17C54
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- true: The call is successful.
+	// - true: Successful.
 	//
-	// 	- false: The call fails.
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -117,23 +117,23 @@ func (s *DescribeHanaBackupSettingResponseBody) Validate() error {
 }
 
 type DescribeHanaBackupSettingResponseBodyHanaBackupSetting struct {
-	// The configuration file for catalog backup.
+	// The configuration file for catalog backups.
 	//
 	// example:
 	//
 	// /usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param
 	CatalogBackupParameterFile *string `json:"CatalogBackupParameterFile,omitempty" xml:"CatalogBackupParameterFile,omitempty"`
-	// Indicates whether Backint is used to back up catalogs. Valid values:
+	// Indicates whether Backint is used for catalog backups. Valid values:
 	//
-	// 	- true: Backint is used to back up catalogs.
+	// - true: Backint is used.
 	//
-	// 	- false: Backint is not used to back up catalogs.
+	// - false: Backint is not used.
 	//
 	// example:
 	//
 	// false
 	CatalogBackupUsingBackint *bool `json:"CatalogBackupUsingBackint,omitempty" xml:"CatalogBackupUsingBackint,omitempty"`
-	// The configuration file for data backup.
+	// The configuration file for data backups.
 	//
 	// example:
 	//
@@ -147,31 +147,31 @@ type DescribeHanaBackupSettingResponseBodyHanaBackupSetting struct {
 	DatabaseName *string `json:"DatabaseName,omitempty" xml:"DatabaseName,omitempty"`
 	// Indicates whether automatic log backup is enabled. Valid values:
 	//
-	// 	- **true**: Automatic log backup is enabled.
+	// - **true**: Automatic log backup is enabled.
 	//
-	// 	- **false**: Automatic log backup is disabled.
+	// - **false**: Automatic log backup is not enabled.
 	//
 	// example:
 	//
 	// true
 	EnableAutoLogBackup *bool `json:"EnableAutoLogBackup,omitempty" xml:"EnableAutoLogBackup,omitempty"`
-	// The configuration file for log backup.
+	// The configuration file for log backups.
 	//
 	// example:
 	//
 	// /usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param
 	LogBackupParameterFile *string `json:"LogBackupParameterFile,omitempty" xml:"LogBackupParameterFile,omitempty"`
-	// The interval at which logs are backed up. Unit: seconds.
+	// The log backup time interval, in seconds.
 	//
 	// example:
 	//
 	// 900
 	LogBackupTimeout *int64 `json:"LogBackupTimeout,omitempty" xml:"LogBackupTimeout,omitempty"`
-	// Indicates whether Backint is used to back up logs. Valid values:
+	// Indicates whether log backups are stored in Backint. Valid values:
 	//
-	// 	- true: Backint is used to back up logs.
+	// - true: Log backups are stored in Backint.
 	//
-	// 	- false: Backint is not used to back up logs.
+	// - false: Log backups are not stored in Backint.
 	//
 	// example:
 	//

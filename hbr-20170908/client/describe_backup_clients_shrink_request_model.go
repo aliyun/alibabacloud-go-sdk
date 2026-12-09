@@ -34,7 +34,7 @@ type iDescribeBackupClientsShrinkRequest interface {
 }
 
 type DescribeBackupClientsShrinkRequest struct {
-	// The list of backup client IDs.
+	// The IDs of the backup clients.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type DescribeBackupClientsShrinkRequest struct {
 	ClientIdsShrink *string `json:"ClientIds,omitempty" xml:"ClientIds,omitempty"`
 	// The type of the backup client. Valid values:
 	//
-	// - **ECS_CLIENT**: ECS File Backup client.
+	// - **ECS_CLIENT**: ECS file backup client.
 	//
 	// - **CONTAINER_CLIENT**: container backup client.
 	//
-	// - **LOCAL_CLIENT**: local NAS backup, CPFS backup, archive, or data synchronization client.
+	// - **LOCAL_CLIENT**: local NAS backup, CPFS backup, archiving, or data synchronization client.
 	//
 	// This parameter is required.
 	//
@@ -66,9 +66,9 @@ type DescribeBackupClientsShrinkRequest struct {
 	//
 	// hbrcrossrole
 	CrossAccountRoleName *string `json:"CrossAccountRoleName,omitempty" xml:"CrossAccountRoleName,omitempty"`
-	// The type of cross-account backup. Valid values:
+	// The cross-account backup type. Valid values:
 	//
-	// - SELF_ACCOUNT: backup within the current account.
+	// - SELF_ACCOUNT: same-account backup.
 	//
 	// - CROSS_ACCOUNT: cross-account backup.
 	//
@@ -84,7 +84,7 @@ type DescribeBackupClientsShrinkRequest struct {
 	CrossAccountUserId *int64 `json:"CrossAccountUserId,omitempty" xml:"CrossAccountUserId,omitempty"`
 	// The query filters.
 	Filters []*DescribeBackupClientsShrinkRequestFilters `json:"Filters,omitempty" xml:"Filters,omitempty" type:"Repeated"`
-	// The list of ECS instance IDs.
+	// The ECS instance IDs.
 	//
 	// example:
 	//
@@ -96,13 +96,13 @@ type DescribeBackupClientsShrinkRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
+	// The number of entries per page. Valid values: 1 to 99. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The tag information to return.
+	// The tag information.
 	//
 	// example:
 	//
@@ -240,7 +240,7 @@ func (s *DescribeBackupClientsShrinkRequest) Validate() error {
 }
 
 type DescribeBackupClientsShrinkRequestFilters struct {
-	// The key of the query filter.
+	// The key in the query filter.
 	//
 	// example:
 	//
@@ -281,7 +281,7 @@ func (s *DescribeBackupClientsShrinkRequestFilters) Validate() error {
 }
 
 type DescribeBackupClientsShrinkRequestTag struct {
-	// The tag key of the backup vault. Valid values of N: 1 to 20.
+	// The tag key of the vault. Valid values of N: 1 to 20.
 	//
 	// - The tag key cannot start with `aliyun` or `acs:`.
 	//
@@ -293,7 +293,7 @@ type DescribeBackupClientsShrinkRequestTag struct {
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the backup vault. Valid values of N: 1 to 20.
+	// The tag value of the vault. Valid values of N: 1 to 20.
 	//
 	// - The tag value cannot start with `aliyun` or `acs:`.
 	//

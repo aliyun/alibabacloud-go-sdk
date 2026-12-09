@@ -26,7 +26,7 @@ type DeletePolicyBindingResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. The value "successful" is returned for a successful request. An error message is returned for a failed request.
+	// The return message. If the request is successful, "successful" is returned. If an error occurs, the corresponding error message is returned.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type DeletePolicyBindingResponseBody struct {
 	//
 	// 3E961A5E-C5C6-566D-BFC3-0362A6A52EBA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful. Valid values:
 	//
 	// - true: Successful.
 	//

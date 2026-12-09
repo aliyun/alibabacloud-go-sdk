@@ -22,19 +22,19 @@ type iAddDataSourceResponseBody interface {
 }
 
 type AddDataSourceResponseBody struct {
-	// The HTTP status code.
+	// The error code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The data source ID.
+	// The ID of the data source.
 	//
 	// example:
 	//
 	// ds-000*******xzj
 	DataSourceId *string `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
-	// The response message.
+	// The message returned when the data source is added.
 	//
 	// example:
 	//

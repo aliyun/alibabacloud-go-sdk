@@ -16,7 +16,7 @@ type iDeleteContainerClusterRequest interface {
 }
 
 type DeleteContainerClusterRequest struct {
-	// The cluster ID.
+	// The ID of the cluster.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type DeleteContainerClusterRequest struct {
 	//
 	// cc-0005**********hhjw
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// Specifies whether to forcibly delete active container backup clients.
+	// Specifies whether active container backup clients are forcibly deleted.
 	//
 	// example:
 	//

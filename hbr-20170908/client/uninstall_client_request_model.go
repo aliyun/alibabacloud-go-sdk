@@ -18,7 +18,7 @@ type iUninstallClientRequest interface {
 }
 
 type UninstallClientRequest struct {
-	// The ID of the HBR client.
+	// The ID of the backup client.
 	//
 	// This parameter is required.
 	//

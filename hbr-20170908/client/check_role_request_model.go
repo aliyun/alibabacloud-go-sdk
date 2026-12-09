@@ -20,37 +20,37 @@ type iCheckRoleRequest interface {
 type CheckRoleRequest struct {
 	// The role type. Valid values:
 	//
-	// - EcsRole: access permissions for ECS resources
+	// - EcsRole: ECS resource access permissions.
 	//
-	// - CsgRole: permissions to back up Cloud Storage Gateway resources
+	// - CsgRole: Cloud Storage Gateway backup permissions.
 	//
-	// - NasRole: permissions to back up NAS resources
+	// - NasRole: NAS backup permissions.
 	//
-	// - OssRole: permissions to back up OSS resources
+	// - OssRole: OSS backup permissions.
 	//
-	// - UdmRole: permissions to back up entire ECS instances
+	// - UdmRole: ECS instance backup permissions.
 	//
-	// - VMwareLocalRole: permissions to back up on-premises VMware virtual machines
+	// - VMwareLocalRole: on-premises VMware virtual machine backup permissions.
 	//
-	// - VMwareCloudRole: permissions to back up cloud-based VMware virtual machines
+	// - VMwareCloudRole: cloud VMware virtual machine backup permissions.
 	//
-	// - EcsBackupRole: permissions for ECS backup
+	// - EcsBackupRole: ECS backup permissions.
 	//
-	// - OtsRole: permissions to back up OTS resources
+	// - OtsRole: OTS backup permissions.
 	//
-	// - CrossAccountRole: permissions for cross-account backup
+	// - CrossAccountRole: cross-account backup permissions.
 	//
 	// example:
 	//
 	// OssRole
 	CheckRoleType *string `json:"CheckRoleType,omitempty" xml:"CheckRoleType,omitempty"`
-	// The name of the RAM role created in the source account for cross-account backup managed by the current account.
+	// The name of the role created in the RAM of the source account for cross-account backups managed by the current account.
 	//
 	// example:
 	//
 	// BackupRole
 	CrossAccountRoleName *string `json:"CrossAccountRoleName,omitempty" xml:"CrossAccountRoleName,omitempty"`
-	// The ID of the source account for cross-account backup managed by the current account.
+	// The ID of the source account for cross-account backups managed by the current account.
 	//
 	// example:
 	//

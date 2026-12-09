@@ -26,7 +26,7 @@ type iDeleteSnapshotRequest interface {
 }
 
 type DeleteSnapshotRequest struct {
-	// The client ID. When deleting a backup snapshot of ECS File Backup Essential Edition, you must specify either this parameter or **InstanceId**.
+	// The client ID. When you delete a snapshot of ECS File Backup Standard Edition, you must specify either this parameter or **InstanceId**.
 	//
 	// example:
 	//
@@ -40,13 +40,13 @@ type DeleteSnapshotRequest struct {
 	//
 	// false
 	Force *bool `json:"Force,omitempty" xml:"Force,omitempty"`
-	// The ECS instance ID. When deleting a backup snapshot of ECS File Backup Essential Edition, you must specify either this parameter or **ClientId**.
+	// The ECS instance ID. When you delete a snapshot of ECS File Backup Standard Edition, you must specify either this parameter or **ClientId**.
 	//
 	// example:
 	//
 	// i-*********************
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The backup snapshot ID.
+	// The ID of the backup snapshot.
 	//
 	// This parameter is required.
 	//
@@ -56,25 +56,25 @@ type DeleteSnapshotRequest struct {
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
 	// The backup source type. Valid values:
 	//
-	// 	- **ECS_FILE**: backup snapshot of ECS File Backup Essential Edition.
+	// 	- **ECS_FILE**: backup snapshots of ECS File Backup Standard Edition.
 	//
-	// 	- **OSS**: backup snapshot of Alibaba Cloud OSS.
+	// 	- **OSS**: backup snapshots of Alibaba Cloud OSS.
 	//
-	// 	- **NAS**: backup snapshot of Alibaba Cloud NAS.
+	// 	- **NAS**: backup snapshots of Alibaba Cloud NAS.
 	//
-	// 	- **UDM_ECS**: backup snapshot of an entire ECS instance.
+	// 	- **UDM_ECS**: backup snapshots of entire ECS instances.
 	//
 	// example:
 	//
 	// ECS_FILE
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The token for the deletion.
+	// The deletion token.
 	//
 	// example:
 	//
 	// 02WJDOE7
 	Token *string `json:"Token,omitempty" xml:"Token,omitempty"`
-	// The backup vault ID.
+	// The ID of the backup vault.
 	//
 	// example:
 	//

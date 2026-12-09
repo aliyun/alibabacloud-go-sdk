@@ -46,7 +46,7 @@ type iDescribeHanaBackupsAsyncRequest interface {
 }
 
 type DescribeHanaBackupsAsyncRequest struct {
-	// The ID of the SAP HANA instance.
+	// The SAP HANA instance ID.
 	//
 	// This parameter is required.
 	//
@@ -54,43 +54,43 @@ type DescribeHanaBackupsAsyncRequest struct {
 	//
 	// cl-00098******yuqvu
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// example:
 	//
 	// BPD
 	DatabaseName *string `json:"DatabaseName,omitempty" xml:"DatabaseName,omitempty"`
-	// Specifies whether to include differential backups in the query results. Valid values:
+	// Specifies whether to include differential backups. Valid values:
 	//
-	// 	- true: includes differential backups.
+	// - true: Includes differential backups.
 	//
-	// 	- false: excludes differential backups.
+	// - false: Does not include differential backups.
 	//
 	// example:
 	//
 	// false
 	IncludeDifferential *bool `json:"IncludeDifferential,omitempty" xml:"IncludeDifferential,omitempty"`
-	// Specifies whether to include incremental backups in the query results. Valid values:
+	// Specifies whether to include incremental backups. Valid values:
 	//
-	// 	- true: includes incremental backups.
+	// - true: Includes incremental backups.
 	//
-	// 	- false: excludes incremental backups.
+	// - false: Does not include incremental backups.
 	//
 	// example:
 	//
 	// true
 	IncludeIncremental *bool `json:"IncludeIncremental,omitempty" xml:"IncludeIncremental,omitempty"`
-	// Specifies whether to include log backups in the query results. Valid values:
+	// Specifies whether to include log backups. Valid values:
 	//
-	// 	- true: includes log backups.
+	// - true: Includes log backups.
 	//
-	// 	- false: excludes log backups.
+	// - false: Does not include log backups.
 	//
 	// example:
 	//
 	// true
 	IncludeLog *bool `json:"IncludeLog,omitempty" xml:"IncludeLog,omitempty"`
-	// The log position to which you want to restore the database. This parameter is valid only if you set the Mode parameter to **RECOVERY_TO_LOG_POSITION**.
+	// The log position. This parameter is valid only when the Mode parameter is set to **RECOVERY_TO_LOG_POSITION**.
 	//
 	// example:
 	//
@@ -98,31 +98,31 @@ type DescribeHanaBackupsAsyncRequest struct {
 	LogPosition *int64 `json:"LogPosition,omitempty" xml:"LogPosition,omitempty"`
 	// The recovery mode. Valid values:
 	//
-	// 	- **RECOVERY_TO_MOST_RECENT**: restores the database to the recently available state to which the database has been backed up.
+	// - **RECOVERY_TO_MOST_RECENT**: Most recent time. Restores the database to the most recent available state from backups.
 	//
-	// 	- **RECOVERY_TO_POINT_IN_TIME**: restores the database to a specified point in time.
+	// - **RECOVERY_TO_POINT_IN_TIME**: Point in time. Restores the database to a specific point in time.
 	//
-	// 	- **RECOVERY_TO_SPECIFIC_BACKUP**: restores the database to a specified backup.
+	// - **RECOVERY_TO_SPECIFIC_BACKUP**: Specific backup. Restores the database to a specified database backup.
 	//
-	// 	- **RECOVERY_TO_LOG_POSITION**: restores the database to a specified log position.
+	// - **RECOVERY_TO_LOG_POSITION**: Log position. Restores the database to a specified log position.
 	//
 	// example:
 	//
 	// RECOVERY_TO_SPECIFIC_BACKUP
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The page number. Pages start from page 1. Default value: 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: 1 to 99. Default value: 10.
+	// The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The point in time to which you want to restore the database. This parameter is valid only if you set the Mode parameter to **RECOVERY_TO_POINT_IN_TIME**. Cloud Backup restores the database to a state closest to the specified point in time.
+	// The point in time to which you want to restore the database. This parameter is valid only when the Mode parameter is set to **RECOVERY_TO_POINT_IN_TIME**. The system restores the database to the state closest to this point in time.
 	//
 	// example:
 	//
@@ -134,33 +134,33 @@ type DescribeHanaBackupsAsyncRequest struct {
 	//
 	// rg-acfmz7mced2ldhy
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The name of the source system. This parameter specifies the name of the source database that you want to restore. You must set the parameter in the `<Source database name>@SID` format.
+	// The name of the source system. This parameter specifies the name of the source database to restore. Format: `Source database name@SID`.
 	//
 	// example:
 	//
 	// P01@HP1
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The ID of the source SAP HANA instance.
+	// The source SAP HANA instance ID.
 	//
 	// example:
 	//
 	// cl-0000g3m******5cj
 	SourceClusterId *string `json:"SourceClusterId,omitempty" xml:"SourceClusterId,omitempty"`
-	// Specifies whether to restore the database to a different instance.
+	// Specifies whether to perform cross-instance recovery. Valid values:
 	//
-	// 	- true: restores the database to a different instance.
+	// - true: Performs cross-instance recovery.
 	//
-	// 	- false: restores the database within the same instance.
+	// - false: Does not perform cross-instance recovery.
 	//
 	// example:
 	//
 	// true
 	SystemCopy *bool `json:"SystemCopy,omitempty" xml:"SystemCopy,omitempty"`
-	// Specifies whether Backint is used. Valid values:
+	// Specifies whether to use Backint. Valid values:
 	//
-	// 	- true: Backint is used.
+	// - true: Uses Backint.
 	//
-	// 	- false: Backint is not used.
+	// - false: Does not use Backint.
 	//
 	// example:
 	//
@@ -172,7 +172,7 @@ type DescribeHanaBackupsAsyncRequest struct {
 	//
 	// v-000270c******pi81
 	VaultId *string `json:"VaultId,omitempty" xml:"VaultId,omitempty"`
-	// The ID of the volume that you want to restore. This parameter is valid only if you set the Mode parameter to **RECOVERY_TO_LOG_POSITION**.
+	// The ID of the volume to restore. This parameter is valid only when the Mode parameter is set to **RECOVERY_TO_LOG_POSITION**.
 	//
 	// example:
 	//

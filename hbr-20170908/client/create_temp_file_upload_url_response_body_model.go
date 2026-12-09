@@ -34,71 +34,71 @@ type iCreateTempFileUploadUrlResponseBody interface {
 }
 
 type CreateTempFileUploadUrlResponseBody struct {
-	// The name of the OSS bucket to which the file is uploaded.
+	// The name of the OSS bucket used to upload the file.
 	//
 	// example:
 	//
 	// hbr-temp-bucket
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The HTTP status code. The status code 200 indicates that the call is successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The endpoint that is used to upload the file to OSS.
+	// The OSS endpoint used to upload the file to OSS.
 	//
 	// example:
 	//
 	// oss-cn-shenzhen.aliyuncs.com
 	Endpoint *string `json:"Endpoint,omitempty" xml:"Endpoint,omitempty"`
-	// The expiration time of the signature that is used to upload the file to OSS. This value is a UNIX timestamp. Unit: seconds.
+	// The expiration time of the signature used to upload the file to OSS. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1654326678
 	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The message that is returned. If the call is successful, "successful" is returned. If the call fails, an error message is returned.
+	// The return message. A value of successful is returned for a successful request, and the corresponding error message is returned for a failed request.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The AccessKey ID that is used to upload the file to OSS.
+	// The AccessKey ID used to upload the file to OSS.
 	//
 	// example:
 	//
 	// LTAI****Up
 	OssAccessKeyId *string `json:"OssAccessKeyId,omitempty" xml:"OssAccessKeyId,omitempty"`
-	// The policy that is used to upload the file to OSS.
+	// The policy used to upload the file to OSS.
 	//
 	// example:
 	//
 	// eyJleH****V19
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// F4EEB401-DD21-588D-AE3B-1E835C7655E1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The signature that is used to upload the file to OSS.
+	// The signature used to upload the file to OSS.
 	//
 	// example:
 	//
 	// RmhI****0A=
 	Signature *string `json:"Signature,omitempty" xml:"Signature,omitempty"`
-	// Indicates whether the call is successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- true: The call is successful.
+	// - true: Successful.
 	//
-	// 	- false: The call fails.
+	// - false: Failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The key that is used to upload the file to OSS.
+	// The key used to upload the file to OSS.
 	//
 	// example:
 	//

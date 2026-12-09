@@ -22,7 +22,7 @@ type iDescribeHanaDatabasesRequest interface {
 }
 
 type DescribeHanaDatabasesRequest struct {
-	// The ID of the SAP HANA instance.
+	// The SAP HANA instance ID.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type DescribeHanaDatabasesRequest struct {
 	//
 	// cl-000hpc******uv14x
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The page number. Pages start from page 1. Default value: 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//

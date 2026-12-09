@@ -28,7 +28,7 @@ type GetTrialInfoResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. The value "successful" is returned on success. An error message is returned on failure.
+	// The return message. successful is returned for a successful request, and an error message is returned for a failed request.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type GetTrialInfoResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Specifies whether the request is successful.
 	//
-	// - true: The request was successful.
+	// - true: The request is successful.
 	//
 	// - false: The request failed.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
@@ -113,33 +113,33 @@ func (s *GetTrialInfoResponseBody) Validate() error {
 }
 
 type GetTrialInfoResponseBodyTrialInfo struct {
-	// Indicates whether the service is converted to pay-as-you-go after the free trial expires.
+	// Specifies whether to switch to the pay-as-you-go billing method after the free trial ends.
 	KeepAfterTrialExpiration *bool `json:"KeepAfterTrialExpiration,omitempty" xml:"KeepAfterTrialExpiration,omitempty"`
-	// The remaining number of free trial backup plans that can be created. The value 1 is returned if the free trial has not expired and no free trial backup plan has been created. Otherwise, the value 0 is returned.
+	// The number of free trial backup plans that can be created. A value of 1 is returned if the free trial has not expired and no free trial backup plan has been created. Otherwise, 0 is returned.
 	//
 	// example:
 	//
 	// 1
 	TrialBackupPlanQuota *int64 `json:"TrialBackupPlanQuota,omitempty" xml:"TrialBackupPlanQuota,omitempty"`
-	// The expiration time of the free trial. UNIX timestamp, in seconds.
+	// The expiration time of the free trial. The time is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1584597600
 	TrialExpireTime *int64 `json:"TrialExpireTime,omitempty" xml:"TrialExpireTime,omitempty"`
-	// The start time of the free trial. UNIX timestamp, in seconds.
+	// The start time of the free trial. The time is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1579413159
 	TrialStartTime *int64 `json:"TrialStartTime,omitempty" xml:"TrialStartTime,omitempty"`
-	// The remaining number of free trial backup vaults that can be created. The value 1 is returned if the free trial has not expired and no free trial backup vault has been created. Otherwise, the value 0 is returned.
+	// The number of free trial backup vaults that can be created. A value of 1 is returned if the free trial has not expired and no free trial backup vault has been created. Otherwise, 0 is returned.
 	//
 	// example:
 	//
 	// 1
 	TrialVaultQuota *int64 `json:"TrialVaultQuota,omitempty" xml:"TrialVaultQuota,omitempty"`
-	// The release time of the free trial backup vault. UNIX timestamp, in seconds.
+	// The release time of the free trial backup vault. The time is a UNIX timestamp in seconds.
 	//
 	// example:
 	//

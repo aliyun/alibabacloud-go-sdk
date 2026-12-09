@@ -24,41 +24,41 @@ type iAddContainerClusterResponseBody interface {
 }
 
 type AddContainerClusterResponseBody struct {
-	// The ID of the cluster.
+	// The cluster ID.
 	//
 	// example:
 	//
 	// cc-00049slr9iuvvv6pp134
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The HTTP status code. The status code 200 indicates that the request is successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The message that is returned. If the request is successful, a value of successful is returned. If the request fails, an error message is returned.
+	// The returned message. If the request is successful, successful is returned. If an error occurs, the corresponding error message is returned.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 1FCBC078-FFCB-542A-8555-566477679720
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- true: The request is successful.
+	// - true: Successful.
 	//
-	// 	- false: The request fails.
+	// - false: Failed.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The token that is used to register the Hybrid Backup Recovery (HBR) client in the cluster.
+	// The cluster token, which is used to register the HBR client in the cluster.
 	//
 	// example:
 	//

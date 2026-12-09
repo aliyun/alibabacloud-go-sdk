@@ -40,29 +40,29 @@ type iBrowseFilesRequest interface {
 }
 
 type BrowseFilesRequest struct {
-	// The absolute path of the directory. Specify `/` to browse the root directory of the backup.
+	// The path of the directory. Use / to browse the root directory of the backup.
 	//
 	// example:
 	//
 	// /data/
 	AbsolutePath *string `json:"AbsolutePath,omitempty" xml:"AbsolutePath,omitempty"`
-	// The backup client ID.
+	// The ID of the backup client.
 	//
 	// example:
 	//
 	// c-000***o48
 	ClientId *string `json:"ClientId,omitempty" xml:"ClientId,omitempty"`
-	// The Cloud Backup edition. Valid values:
+	// The edition of Cloud Backup. Valid values:
 	//
 	// - **STANDARD**: Standard Edition. This is the default value.
 	//
-	// - **BASIC**: Basic Edition. Only ECS file backup is supported in Basic Edition.
+	// - **BASIC**: Essential Edition. Only ECS File Backup Essential Edition is supported.
 	//
 	// example:
 	//
 	// STANDARD
 	Edition *string `json:"Edition,omitempty" xml:"Edition,omitempty"`
-	// The maximum number of results to return per request.
+	// The number of results returned per query.
 	//
 	// Valid values: 10 to 100. Default value: 10.
 	//
@@ -70,19 +70,19 @@ type BrowseFilesRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is required to retrieve the next page of results. If this parameter is not specified, the first page of results is returned.
+	// The token used to retrieve the next page of results.
 	//
 	// example:
 	//
 	// eyJ***Q==
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// Deprecated. Use MaxResults and NextToken for pagination instead.
+	// **[Deprecated]*	- Use the MaxResults and NextToken parameters for pagination.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// Deprecated. Use MaxResults and NextToken for pagination instead.
+	// **[Deprecated]*	- Use the MaxResults and NextToken parameters for pagination.
 	//
 	// example:
 	//
@@ -94,14 +94,14 @@ type BrowseFilesRequest struct {
 	//
 	// ef6***46a
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// Deprecated.
+	// **[Deprecated]**
 	//
 	// example:
 	//
 	// r-000***oy9
 	RestoreId     *string `json:"RestoreId,omitempty" xml:"RestoreId,omitempty"`
 	SecurityToken *string `json:"SecurityToken,omitempty" xml:"SecurityToken,omitempty"`
-	// The hash value of the backup snapshot.
+	// The hash value of the backup point.
 	//
 	// example:
 	//
@@ -117,13 +117,13 @@ type BrowseFilesRequest struct {
 	//
 	// STANDARD
 	StorageClass *string `json:"StorageClass,omitempty" xml:"StorageClass,omitempty"`
-	// Deprecated. Do not use.
+	// **[Deprecated]*	- Do not specify this parameter.
 	//
 	// example:
 	//
 	// ***
 	Token *string `json:"Token,omitempty" xml:"Token,omitempty"`
-	// The backup vault ID.
+	// The ID of the backup vault.
 	//
 	// example:
 	//

@@ -70,7 +70,7 @@ type UpdateDataSourceRequest struct {
 	//
 	// - Intelligent Computing CPFS data source:
 	//
-	//   {"vpcMountTarget":"cpfs-010wn\\*\\*\\*wy-vpc-ta\\*\\*\\*8.cn-shanghai.cpfs.aliyuncs.com","sharePath":"/"}
+	//   {"vpcMountTarget":"cpfs-010wn\*\*\*wy-vpc-ta\*\*\*8.cn-shanghai.cpfs.aliyuncs.com","sharePath":"/"}
 	//
 	// - Other large-scale file system data sources:
 	//
@@ -106,9 +106,9 @@ type UpdateDataSourceRequest struct {
 	//
 	//   {
 	//
-	//   "mountUsername": "\\*\\*\\*\\*\\*",
+	//   "mountUsername": "\*\*\*\*\*",
 	//
-	//   "mountPassword": "\\*\\*\\*\\*\\*"
+	//   "mountPassword": "\*\*\*\*\*"
 	//
 	//   }
 	//
@@ -116,9 +116,9 @@ type UpdateDataSourceRequest struct {
 	//
 	//   {
 	//
-	//   "accessKeyId": "\\*\\*\\*\\*\\*",
+	//   "accessKeyId": "\*\*\*\*\*",
 	//
-	//   "accessKeySecret": "\\*\\*\\*\\*\\*"
+	//   "accessKeySecret": "\*\*\*\*\*"
 	//
 	//   }
 	//

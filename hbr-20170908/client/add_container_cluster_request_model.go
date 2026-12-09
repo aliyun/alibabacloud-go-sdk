@@ -22,7 +22,7 @@ type iAddContainerClusterRequest interface {
 }
 
 type AddContainerClusterRequest struct {
-	// The type of the cluster. Only Container Service for Kubernetes (ACK) clusters are supported.
+	// The cluster type. Only ACK is supported, which indicates Container Service for Kubernetes.
 	//
 	// This parameter is required.
 	//
@@ -30,13 +30,13 @@ type AddContainerClusterRequest struct {
 	//
 	// ACK
 	ClusterType *string `json:"ClusterType,omitempty" xml:"ClusterType,omitempty"`
-	// The description of the cluster.
+	// The description.
 	//
 	// example:
 	//
 	// description ack pv backup
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the cluster that you want to register.
+	// The cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -44,17 +44,17 @@ type AddContainerClusterRequest struct {
 	//
 	// cca8f35f0e0d84540b49d994511c2c87a
 	Identifier *string `json:"Identifier,omitempty" xml:"Identifier,omitempty"`
-	// The name of the cluster.
+	// The cluster name.
 	//
 	// example:
 	//
 	// ack_pv_backup_location
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The network type of the cluster. Valid values:
+	// The network type. Valid values:
 	//
-	// 	- **CLASSIC**: the classic network
+	// 	- **CLASSIC**: classic network.
 	//
-	// 	- **VPC**: a virtual private cloud (VPC)
+	// 	- **VPC**: VPC.
 	//
 	// This parameter is required.
 	//

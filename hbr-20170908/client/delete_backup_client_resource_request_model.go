@@ -14,13 +14,13 @@ type iDeleteBackupClientResourceRequest interface {
 }
 
 type DeleteBackupClientResourceRequest struct {
-	// A list of client IDs. The list can contain up to 100 client IDs.
+	// The list of client IDs. You can specify up to 100 client IDs.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// ["c-*********************"]
+	// [\"c-********\"]
 	ClientIds map[string]interface{} `json:"ClientIds,omitempty" xml:"ClientIds,omitempty"`
 }
 

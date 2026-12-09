@@ -24,21 +24,21 @@ type iDescribeBackupJobs2Request interface {
 }
 
 type DescribeBackupJobs2Request struct {
-	// The edition. Valid values: BASIC and STANDARD. The default value is STANDARD.
+	// The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.
 	//
 	// example:
 	//
 	// STANDARD
 	Edition *string `json:"Edition,omitempty" xml:"Edition,omitempty"`
-	// The key-value pairs of the filter.
+	// The key-value pairs in the query filter.
 	Filters []*DescribeBackupJobs2RequestFilters `json:"Filters,omitempty" xml:"Filters,omitempty" type:"Repeated"`
-	// The page number. Pages start from page 1. The default value is 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: 1 to 99. The default value is 10.
+	// The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
 	//
 	// example:
 	//
@@ -48,31 +48,35 @@ type DescribeBackupJobs2Request struct {
 	//
 	// - **ASCEND**: Ascending order.
 	//
-	// - **DESCEND*	- (Default): Descending order.
+	// - **DESCEND**: Descending order. This is the default value.
 	//
 	// example:
 	//
 	// DESCEND
 	SortDirection *string `json:"SortDirection,omitempty" xml:"SortDirection,omitempty"`
-	// The type of the data source. Valid values:
+	// The data source type. Valid values:
 	//
-	// - **ECS_FILE**: Backs up Elastic Compute Service (ECS) files.
+	// - **ECS_FILE**: ECS File Backup.
 	//
-	// - **OSS**: Backs up Alibaba Cloud Object Storage Service (OSS) buckets.
+	// - **OSS**: Alibaba Cloud OSS.
 	//
-	// - **NAS**: Backs up Alibaba Cloud Apsara File Storage NAS (NAS) file systems.
+	// - **NAS**: Alibaba Cloud NAS.
 	//
-	// - **OTS**: Backs up Alibaba Cloud Tablestore instances.
+	// - **OTS**: Alibaba Cloud OTS.
 	//
-	// - **UDM_ECS**: Backs up entire ECS instances.
+	// - **UDM_ECS**: ECS instances.
 	//
-	// - **UDM_ECS_DISK**: A sub-task for disk backup in an ECS instance backup job.
+	// - **UDM_ECS_DISK**: Cloud disk backup sub-nodes for ECS instance backups.
 	//
-	// - **COMMON_NAS**: A generic NAS data source. This includes archive NAS and on-premises NAS data sources. Use the Values parameter of Filters to specify the data source type.
+	// - **COMMON_NAS**: General NAS data sources, including archive NAS data sources and on-premises NAS data sources. You must use the Values parameter of Filters to specify the data source type.
 	//
-	// - **File**: Backs up on-premises files.
+	// - **File**: On-premises File Backup.
 	//
 	// - **SYNC**: Data synchronization.
+	//
+	// - **COMMON_FILE_SYSTEM**: CPFS backup with agents.
+	//
+	// - **CPFS**: Agentless CPFS backup.
 	//
 	// example:
 	//
@@ -156,7 +160,7 @@ func (s *DescribeBackupJobs2Request) Validate() error {
 }
 
 type DescribeBackupJobs2RequestFilters struct {
-	// The key of the filter. Valid values:
+	// The key in the query filter. Valid values:
 	//
 	// - **RegionId**: The region ID.
 	//
@@ -164,11 +168,11 @@ type DescribeBackupJobs2RequestFilters struct {
 	//
 	// - **JobId**: The backup job ID.
 	//
-	// - **VaultId**: The repository ID.
+	// - **VaultId**: The vault ID.
 	//
 	// - **InstanceId**: The ECS instance ID.
 	//
-	// - **Bucket**: The name of the OSS bucket.
+	// - **Bucket**: The OSS bucket name.
 	//
 	// - **FileSystemId**: The file system ID.
 	//
@@ -178,17 +182,17 @@ type DescribeBackupJobs2RequestFilters struct {
 	//
 	// - **CompleteTime**: The end time of the job.
 	//
-	// - **InstanceName**: The name of the Tablestore instance.
+	// - **InstanceName**: The Tablestore instance name.
 	//
-	// - **BackupType**: The backup job. This parameter is required only when SourceType is set to COMMON_NAS.
+	// - **BackupType**: The backup job type. This parameter is required only when SourceType is set to COMMON_NAS.
 	//
-	// - **ParentId**: The ID of the parent job. This parameter is required when you query sub-tasks. For example, if you set SourceType to UDM_ECS_DISK, you must specify the ID of the UDM_ECS job.
+	// - **ParentId**: The ID of the parent job. This parameter is required when you query subtasks. For example, when SourceType is set to UDM_ECS_DISK, you must specify the ID of a UDM_ECS job.
 	//
 	// example:
 	//
 	// VaultId
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The matching operator. The default value is IN. This parameter specifies the operator to use for matching the Key and Value. Valid values:
+	// The matching mode. Default value: IN. This parameter specifies the matching operator for the key and value in the filter. Valid values:
 	//
 	// - **EQUAL**: Equal to.
 	//
@@ -202,17 +206,17 @@ type DescribeBackupJobs2RequestFilters struct {
 	//
 	// - **LESS_THAN_OR_EQUAL**: Less than or equal to.
 	//
-	// - **BETWEEN**: The value is a JSON array in the format of `[start,end]`.
+	// - **BETWEEN**: Between. The value is a JSON array in the `[lower bound, upper bound]` format.
 	//
-	// - **IN**: The value is an array.
+	// - **IN**: In. The value is an array.
 	//
-	// > The IN operator is not supported when you use **CompleteTime*	- as the key for a query.
+	// > When you use **CompleteTime*	- as the key, the IN operator is not supported.
 	//
 	// example:
 	//
 	// IN
 	Operator *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
-	// The value of the filter.
+	// The values of the query filter.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 

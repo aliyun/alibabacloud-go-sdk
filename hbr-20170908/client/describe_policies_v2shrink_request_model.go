@@ -24,9 +24,15 @@ type iDescribePoliciesV2ShrinkRequest interface {
 }
 
 type DescribePoliciesV2ShrinkRequest struct {
-	AccountScope   *string `json:"AccountScope,omitempty" xml:"AccountScope,omitempty"`
+	// The scope of accounts to which the policy applies.
+	//
+	// example:
+	//
+	// SPECIFIED_ACCOUNT
+	AccountScope *string `json:"AccountScope,omitempty" xml:"AccountScope,omitempty"`
+	// The list of account information specified when querying policies.
 	AccountsShrink *string `json:"Accounts,omitempty" xml:"Accounts,omitempty"`
-	// The number of results per query.
+	// The maximum number of entries to return for a single request.
 	//
 	// Valid values: 10 to 100. Default value: 10.
 	//
@@ -34,18 +40,23 @@ type DescribePoliciesV2ShrinkRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token required to retrieve the next page of policies.
+	// The token used to retrieve the next page of policies.
 	//
 	// example:
 	//
 	// caeba0bbb2be03f84eb48b699f0a
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The policy ID.
+	// The ID of the policy.
 	//
 	// example:
 	//
 	// po-000************2l6
-	PolicyId  *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
+	PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
+	// The scope used to filter rules when querying policies.
+	//
+	// example:
+	//
+	// BACKUP
 	RuleScope *string `json:"RuleScope,omitempty" xml:"RuleScope,omitempty"`
 }
 

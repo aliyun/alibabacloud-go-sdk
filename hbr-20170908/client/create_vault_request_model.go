@@ -30,29 +30,29 @@ type iCreateVaultRequest interface {
 }
 
 type CreateVaultRequest struct {
-	// The description of the backup vault. The description can be 0 to 255 characters in length.
+	// The description of the backup vault. The description must be 0 to 255 characters in length.
 	//
 	// example:
 	//
 	// description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The encryption type of the source data. This parameter is valid only if you set VaultType to STANDARD or OTS_BACKUP. Valid values:
+	// The encryption type of the source. This parameter is valid only when VaultType is set to STANDARD or OTS_BACKUP. Valid values:
 	//
-	// - **HBR_PRIVATE**: The backup vault is encrypted using the built-in encryption method of Cloud Backup.
+	// - **HBR_PRIVATE**: fully managed by HBR, using the built-in encryption method of the backup service
 	//
-	// - **KMS**: The backup vault is encrypted using a customer master key (CMK) from Key Management Service (KMS).
+	// - **KMS**: custom secret key encryption by using Alibaba Cloud KMS
 	//
 	// example:
 	//
 	// KMS
 	EncryptType *string `json:"EncryptType,omitempty" xml:"EncryptType,omitempty"`
-	// The ID or alias of the KMS key. This parameter is required only if you set EncryptType to KMS.
+	// The ID or alias of the custom key in Alibaba Cloud KMS. This parameter is required only when EncryptType is set to KMS.
 	//
 	// example:
 	//
 	// alias/yzs-hhht
 	KmsKeyId *string `json:"KmsKeyId,omitempty" xml:"KmsKeyId,omitempty"`
-	// Specifies whether to create a replication vault.
+	// Specifies whether to create a replication target vault.
 	//
 	// example:
 	//
@@ -74,15 +74,15 @@ type CreateVaultRequest struct {
 	//
 	// cn-shanghai
 	VaultRegionId *string `json:"VaultRegionId,omitempty" xml:"VaultRegionId,omitempty"`
-	// The storage class of the backup vault.
+	// The storage class of the backup vault. Valid values:
 	//
-	// - **STANDARD**: Standard.
+	// - **STANDARD**: Standard storage
 	//
-	// - **ARCHIVE**: This value is deprecated.
+	// - **ARCHIVE**: deprecated
 	//
-	// - **COLD_ARCHIVE**: This value is deprecated.
+	// - **COLD_ARCHIVE**: deprecated
 	//
-	// - **IA**: This value is deprecated.
+	// - **IA**: deprecated
 	//
 	// example:
 	//
@@ -90,9 +90,9 @@ type CreateVaultRequest struct {
 	VaultStorageClass *string `json:"VaultStorageClass,omitempty" xml:"VaultStorageClass,omitempty"`
 	// The type of the backup vault. Valid values:
 	//
-	// - **STANDARD**: a standard backup vault.
+	// - **STANDARD**: general vault
 	//
-	// - **OTS_BACKUP**: a Tablestore backup vault.
+	// - **OTS_BACKUP**: OTS backup vault
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type AddCrossAccountResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The message returned. If the call is successful, \\`successful\\` is returned. If the call fails, an error message is returned.
+	// The response message. successful is returned for successful requests, and the corresponding error message is returned for failed requests.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type AddCrossAccountResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: Successful.
 	//
-	// - false: The request failed.
+	// - false: Failed.
 	//
 	// example:
 	//

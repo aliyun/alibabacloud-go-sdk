@@ -22,19 +22,19 @@ type iCreateHanaInstanceResponseBody interface {
 }
 
 type CreateHanaInstanceResponseBody struct {
-	// The ID of the SAP HANA instance.
+	// The SAP HANA instance ID.
 	//
 	// example:
 	//
 	// cl-000dp1sz******6hn
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The response code. The status code 200 indicates that the request was successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. If the request was successful, "successful" is returned. If the request failed, an error message is returned.
+	// The return message. A value of successful indicates success, and an error message is returned if an error occurs.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type CreateHanaInstanceResponseBody struct {
 	//
 	// EB526A5D-1FE2-51C1-B790-1732C1DBA969
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// 	- true
+	// - true: The request is successful.
 	//
-	// 	- false
+	// - false: The request fails.
 	//
 	// example:
 	//

@@ -42,39 +42,41 @@ type iCreateHanaInstanceRequest interface {
 }
 
 type CreateHanaInstanceRequest struct {
-	// The alert settings. Valid value: INHERITED, which indicates that the Cloud Backup client sends alert notifications by using the same method configured for the backup vault.
+	// The alert settings. Valid values:
+	//
+	// - INHERITED: Uses the same alert method as the backup vault.
 	//
 	// example:
 	//
 	// INHERITED
 	AlertSetting *string `json:"AlertSetting,omitempty" xml:"AlertSetting,omitempty"`
-	// The name of the Resource Access Management (RAM) role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.
+	// The name of the RAM role created in the source account for cross-account backup managed by the current account.
 	//
 	// example:
 	//
 	// hbrcrossrole
 	CrossAccountRoleName *string `json:"CrossAccountRoleName,omitempty" xml:"CrossAccountRoleName,omitempty"`
-	// The backup type. Valid values:
+	// The cross-account backup type. Valid values:
 	//
-	// - **SELF_ACCOUNT**: Data is backed up within the same Alibaba Cloud account.
+	// - **SELF_ACCOUNT**: Backs up resources within the current account.
 	//
-	// - **CROSS_ACCOUNT**: Data is backed up across Alibaba Cloud accounts.
+	// - **CROSS_ACCOUNT**: Backs up resources across accounts.
 	//
 	// example:
 	//
 	// CROSS_ACCOUNT
 	CrossAccountType *string `json:"CrossAccountType,omitempty" xml:"CrossAccountType,omitempty"`
-	// The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.
+	// The ID of the source account for cross-account backup managed by the current account.
 	//
 	// example:
 	//
 	// 158975xxxxx4625
 	CrossAccountUserId *int64 `json:"CrossAccountUserId,omitempty" xml:"CrossAccountUserId,omitempty"`
-	// The IDs of the ECS instances that host the SAP HANA instance to be registered. Cloud Backup installs backup clients on the specified ECS instances.
+	// The instance IDs of all nodes of the HANA system to be registered. Cloud Backup installs backup clients on these nodes.
 	//
 	// example:
 	//
-	// [\\"i-uf6ir9y******hvisj\\"]
+	// [\"i-uf6ir9y******hvisj\"]
 	EcsInstanceId *string `json:"EcsInstanceId,omitempty" xml:"EcsInstanceId,omitempty"`
 	// The name of the SAP HANA instance.
 	//
@@ -82,19 +84,19 @@ type CreateHanaInstanceRequest struct {
 	//
 	// HANA-DEV
 	HanaName *string `json:"HanaName,omitempty" xml:"HanaName,omitempty"`
-	// The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
+	// The private or internal IP address of the primary node of the SAP HANA instance.
 	//
 	// example:
 	//
 	// 47.100.XX.XX
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The instance number of the SAP HANA system.
+	// The instance number specified when SAP HANA is installed.
 	//
 	// example:
 	//
 	// 00
 	InstanceNumber *int32 `json:"InstanceNumber,omitempty" xml:"InstanceNumber,omitempty"`
-	// The password that is used to connect with the SAP HANA database.
+	// The password used to connect to the SAP HANA instance.
 	//
 	// example:
 	//
@@ -106,13 +108,13 @@ type CreateHanaInstanceRequest struct {
 	//
 	// rg-acfm4ebtpkzx7zy
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The security identifier (SID) of the SAP HANA database. For more information, see [How to find sid user and instance number of HANA db?](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?spm=a2c4g.11186623.0.0.55c34b4ftZeXNK).
+	// The system ID (SID) of the SAP HANA database. For more information, see [How to find SID](https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?spm=a2c4g.11186623.0.0.55c34b4ftZeXNK).
 	//
 	// example:
 	//
 	// HXE
 	Sid *string `json:"Sid,omitempty" xml:"Sid,omitempty"`
-	// Specifies whether to connect with the SAP HANA database over Secure Sockets Layer (SSL).
+	// Specifies whether to enable SSL connections to securely connect to the database.
 	//
 	// example:
 	//
@@ -124,7 +126,7 @@ type CreateHanaInstanceRequest struct {
 	//
 	// admin
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
-	// Specifies whether to verify the SSL certificate of the SAP HANA database.
+	// Specifies whether to validate the SSL certificate of the database server.
 	//
 	// example:
 	//
