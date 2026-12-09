@@ -76,7 +76,7 @@ type DescribeInstancesShrinkRequest struct {
 	//
 	// 2
 	PageIndex *int32 `json:"PageIndex,omitempty" xml:"PageIndex,omitempty"`
-	// The number of entries to return on each page in the paging Settings for a paged query. Maximum value: 100. Default value: 10.
+	// The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 10.
 	//
 	// example:
 	//

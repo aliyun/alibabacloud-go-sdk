@@ -24,31 +24,31 @@ type iDescribeFlussInstancesRequest interface {
 }
 
 type DescribeFlussInstancesRequest struct {
-	// The ID of the Fluss instance used to filter results.
+	// The Fluss instance ID used to filter results.
 	//
 	// example:
 	//
 	// fluss-cn-xxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The maximum number of instances to return in this request.
+	// The maximum number of instances to return in this query.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The mark used to continue paging in a paged query.
+	// The token used to continue the paging query. This parameter is not currently supported.
 	//
 	// example:
 	//
-	// xxxx
+	// placeholder
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The page number. Pages start from 1.
+	// The page number to query. Pages start from 1.
 	//
 	// example:
 	//
 	// 1
 	PageIndex *int32 `json:"PageIndex,omitempty" xml:"PageIndex,omitempty"`
-	// The maximum number of records to return in this request.
+	// The maximum number of data records to read in this request.
 	//
 	// example:
 	//

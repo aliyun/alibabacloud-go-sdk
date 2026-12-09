@@ -45,7 +45,10 @@ type ModifyInstanceSpecShrinkRequest struct {
 	// example:
 	//
 	// f-cn-wwo36qj4g06
-	InstanceId    *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// example:
+	//
+	// mock-promotion-code
 	PromotionCode *string `json:"PromotionCode,omitempty" xml:"PromotionCode,omitempty"`
 	// The region ID.
 	//
@@ -59,7 +62,10 @@ type ModifyInstanceSpecShrinkRequest struct {
 	//
 	// This parameter is required.
 	ResourceSpecShrink *string `json:"ResourceSpec,omitempty" xml:"ResourceSpec,omitempty"`
-	UsePromotionCode   *bool   `json:"UsePromotionCode,omitempty" xml:"UsePromotionCode,omitempty"`
+	// example:
+	//
+	// true
+	UsePromotionCode *bool `json:"UsePromotionCode,omitempty" xml:"UsePromotionCode,omitempty"`
 }
 
 func (s ModifyInstanceSpecShrinkRequest) String() string {

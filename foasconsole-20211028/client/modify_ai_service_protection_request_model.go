@@ -16,7 +16,7 @@ type iModifyAiServiceProtectionRequest interface {
 }
 
 type ModifyAiServiceProtectionRequest struct {
-	// Specifies whether to enable protection against manual shutdown operations.
+	// Specifies whether to enable manual shutdown protection.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type ModifyAiServiceProtectionRequest struct {
 	//
 	// true
 	DeletionProtection *bool `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
-	// The region ID. It must match the region where the API endpoint is deployed.
+	// The region ID. The value must match the region where the API endpoint is deployed.
 	//
 	// This parameter is required.
 	//

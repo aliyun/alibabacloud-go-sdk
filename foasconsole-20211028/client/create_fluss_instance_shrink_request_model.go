@@ -48,7 +48,7 @@ type CreateFlussInstanceShrinkRequest struct {
 	//
 	// 6
 	Duration *int32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The resource specifications of the Fluss instance, including the specifications and quantity of TabletServers, the cloud disk capacity, and the fixed and elastic compute resources for lake-stream integration synchronization.
+	// The resource specifications of the Fluss instance, including the specifications and number of TabletServers, cloud disk capacity, and the fixed and elastic compute resources for lake-stream integration synchronization.
 	//
 	// This parameter is required.
 	FlussResourceSpecShrink *string `json:"FlussResourceSpec,omitempty" xml:"FlussResourceSpec,omitempty"`
@@ -66,7 +66,7 @@ type CreateFlussInstanceShrinkRequest struct {
 	//
 	// fluss-test
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The unit of the subscription duration. Only `Year` and `Month` are supported.
+	// The unit of the subscription duration. Valid values: `Year` and `Month`.
 	//
 	// This parameter is required.
 	//

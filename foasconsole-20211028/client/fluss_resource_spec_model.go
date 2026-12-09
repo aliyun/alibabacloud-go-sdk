@@ -47,6 +47,10 @@ type FlussResourceSpec struct {
 	// 100
 	TieringPostCu *int64 `json:"TieringPostCu,omitempty" xml:"TieringPostCu,omitempty"`
 	// The baseline resource count of the lake-stream synchronization service, in CUs.
+	//
+	// example:
+	//
+	// 0
 	TieringPreCu *int64 `json:"TieringPreCu,omitempty" xml:"TieringPreCu,omitempty"`
 }
 

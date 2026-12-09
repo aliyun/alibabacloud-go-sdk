@@ -59,6 +59,10 @@ type FlussInstance struct {
 	// RUNNING
 	ClusterStatus *string `json:"ClusterStatus,omitempty" xml:"ClusterStatus,omitempty"`
 	// The console access URL of the Fluss instance.
+	//
+	// example:
+	//
+	// https://fluss.console.aliyun.com
 	ConsoleUrl *string `json:"ConsoleUrl,omitempty" xml:"ConsoleUrl,omitempty"`
 	// The disk size of a single TabletServer node, in GiB.
 	//
@@ -129,6 +133,10 @@ type FlussInstance struct {
 	// 100
 	TieringPostCu *int64 `json:"TieringPostCu,omitempty" xml:"TieringPostCu,omitempty"`
 	// The base compute resource count for the lake-stream synchronization service, in CUs.
+	//
+	// example:
+	//
+	// 0
 	TieringPreCu *int64 `json:"TieringPreCu,omitempty" xml:"TieringPreCu,omitempty"`
 	// The UID of the Alibaba Cloud account to which the instance belongs.
 	//

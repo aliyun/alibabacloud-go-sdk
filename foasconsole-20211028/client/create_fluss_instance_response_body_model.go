@@ -18,7 +18,7 @@ type iCreateFlussInstanceResponseBody interface {
 }
 
 type CreateFlussInstanceResponseBody struct {
-	// The order information returned after the instance is created, including the order ID and the instance ID.
+	// The order information returned after the instance is created, including the order ID and instance ID.
 	OrderInfo *CreateFlussInstanceResponseBodyOrderInfo `json:"OrderInfo,omitempty" xml:"OrderInfo,omitempty" type:"Struct"`
 	// The request ID.
 	//

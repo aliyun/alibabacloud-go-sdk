@@ -26,9 +26,9 @@ type iDescribeFlussInstancesResponseBody interface {
 }
 
 type DescribeFlussInstancesResponseBody struct {
-	// The list of Fluss instances returned in this request.
+	// The list of Fluss instances returned in this query.
 	Instances []*FlussInstance `json:"Instances,omitempty" xml:"Instances,omitempty" type:"Repeated"`
-	// The page number returned in this request.
+	// The page number returned in this query.
 	//
 	// example:
 	//
@@ -46,9 +46,9 @@ type DescribeFlussInstancesResponseBody struct {
 	//
 	// 67F33190-946B-1105-B6A1-E2DF0426DD51
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the query was successful. A value of `true` indicates success. A value of `false` indicates failure.
+	// Indicates whether the query was successful. A value of `true` indicates success, and a value of `false` indicates failure.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of records that meet the query conditions. This parameter is optional and is not returned by default.
+	// The total number of data records that meet the request conditions. This parameter is optional and is not returned by default.
 	//
 	// example:
 	//

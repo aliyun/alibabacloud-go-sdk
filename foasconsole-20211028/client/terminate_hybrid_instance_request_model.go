@@ -24,7 +24,7 @@ type TerminateHybridInstanceRequest struct {
 	//
 	// f-cn-xxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The region ID of the instance.
+	// The ID of the region where the instance resides.
 	//
 	// This parameter is required.
 	//

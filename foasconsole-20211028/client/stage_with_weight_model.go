@@ -25,6 +25,10 @@ type StageWithWeight struct {
 	// 0
 	StepIndex *int32 `json:"StepIndex,omitempty" xml:"StepIndex,omitempty"`
 	// The name of the execution stage.
+	//
+	// example:
+	//
+	// 开通监控服务
 	StepName *string `json:"StepName,omitempty" xml:"StepName,omitempty"`
 	// The weight of the stage in the overall progress.
 	//

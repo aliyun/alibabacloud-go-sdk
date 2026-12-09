@@ -45,7 +45,10 @@ type ModifyInstanceSpecRequest struct {
 	// example:
 	//
 	// f-cn-wwo36qj4g06
-	InstanceId    *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// example:
+	//
+	// mock-promotion-code
 	PromotionCode *string `json:"PromotionCode,omitempty" xml:"PromotionCode,omitempty"`
 	// The region ID.
 	//
@@ -58,8 +61,11 @@ type ModifyInstanceSpecRequest struct {
 	// The resource specifications.
 	//
 	// This parameter is required.
-	ResourceSpec     *ModifyInstanceSpecRequestResourceSpec `json:"ResourceSpec,omitempty" xml:"ResourceSpec,omitempty" type:"Struct"`
-	UsePromotionCode *bool                                  `json:"UsePromotionCode,omitempty" xml:"UsePromotionCode,omitempty"`
+	ResourceSpec *ModifyInstanceSpecRequestResourceSpec `json:"ResourceSpec,omitempty" xml:"ResourceSpec,omitempty" type:"Struct"`
+	// example:
+	//
+	// true
+	UsePromotionCode *bool `json:"UsePromotionCode,omitempty" xml:"UsePromotionCode,omitempty"`
 }
 
 func (s ModifyInstanceSpecRequest) String() string {

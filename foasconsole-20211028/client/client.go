@@ -86,6 +86,141 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
+// Purchases other Lingxiao resources.
+//
+// @param request - BuyLxCommodityRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BuyLxCommodityResponse
+func (client *Client) BuyLxCommodityWithOptions(request *BuyLxCommodityRequest, runtime *dara.RuntimeOptions) (_result *BuyLxCommodityResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	bodyFlat := map[string]interface{}{}
+	if !dara.IsNil(request.BuyLxCommodityRequest) {
+		bodyFlat["BuyLxCommodityRequest"] = request.BuyLxCommodityRequest
+	}
+
+	body = dara.ToMap(body,
+		openapiutil.Query(bodyFlat))
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("BuyLxCommodity"),
+		Version:     dara.String("2021-10-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &BuyLxCommodityResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Purchases other Lingxiao resources.
+//
+// @param request - BuyLxCommodityRequest
+//
+// @return BuyLxCommodityResponse
+func (client *Client) BuyLxCommodity(request *BuyLxCommodityRequest) (_result *BuyLxCommodityResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &BuyLxCommodityResponse{}
+	_body, _err := client.BuyLxCommodityWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Cancels cross-workspace project replication.
+//
+// @param request - CancelCloneNamespaceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CancelCloneNamespaceResponse
+func (client *Client) CancelCloneNamespaceWithOptions(request *CancelCloneNamespaceRequest, runtime *dara.RuntimeOptions) (_result *CancelCloneNamespaceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.Namespace) {
+		query["Namespace"] = request.Namespace
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["Region"] = request.Region
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CancelCloneNamespace"),
+		Version:     dara.String("2021-10-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CancelCloneNamespaceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Cancels cross-workspace project replication.
+//
+// @param request - CancelCloneNamespaceRequest
+//
+// @return CancelCloneNamespaceResponse
+func (client *Client) CancelCloneNamespace(request *CancelCloneNamespaceRequest) (_result *CancelCloneNamespaceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CancelCloneNamespaceResponse{}
+	_body, _err := client.CancelCloneNamespaceWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Modifies the resource group.
 //
 // @param request - ChangeResourceGroupRequest
@@ -156,13 +291,133 @@ func (client *Client) ChangeResourceGroup(request *ChangeResourceGroupRequest) (
 
 // Summary:
 //
+// Copies a project across workspaces.
+//
+// @param tmpReq - CloneNamespaceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CloneNamespaceResponse
+func (client *Client) CloneNamespaceWithOptions(tmpReq *CloneNamespaceRequest, runtime *dara.RuntimeOptions) (_result *CloneNamespaceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CloneNamespaceShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.DeploymentIds) {
+		request.DeploymentIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.DeploymentIds, dara.String("DeploymentIds"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.SelectedCloneTypes) {
+		request.SelectedCloneTypesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.SelectedCloneTypes, dara.String("SelectedCloneTypes"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CloneDeploymentWithState) {
+		query["CloneDeploymentWithState"] = request.CloneDeploymentWithState
+	}
+
+	if !dara.IsNil(request.CloneType) {
+		query["CloneType"] = request.CloneType
+	}
+
+	if !dara.IsNil(request.CloneVersion) {
+		query["CloneVersion"] = request.CloneVersion
+	}
+
+	if !dara.IsNil(request.DeploymentCloneType) {
+		query["DeploymentCloneType"] = request.DeploymentCloneType
+	}
+
+	if !dara.IsNil(request.DeploymentIdsShrink) {
+		query["DeploymentIds"] = request.DeploymentIdsShrink
+	}
+
+	if !dara.IsNil(request.ErrorHandlingMode) {
+		query["ErrorHandlingMode"] = request.ErrorHandlingMode
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["Region"] = request.Region
+	}
+
+	if !dara.IsNil(request.RunningStreamDeploymentCloneMode) {
+		query["RunningStreamDeploymentCloneMode"] = request.RunningStreamDeploymentCloneMode
+	}
+
+	if !dara.IsNil(request.SelectedCloneTypesShrink) {
+		query["SelectedCloneTypes"] = request.SelectedCloneTypesShrink
+	}
+
+	if !dara.IsNil(request.SourceInstanceId) {
+		query["SourceInstanceId"] = request.SourceInstanceId
+	}
+
+	if !dara.IsNil(request.SourceNamespace) {
+		query["SourceNamespace"] = request.SourceNamespace
+	}
+
+	if !dara.IsNil(request.TargetInstanceId) {
+		query["TargetInstanceId"] = request.TargetInstanceId
+	}
+
+	if !dara.IsNil(request.TargetNamespace) {
+		query["TargetNamespace"] = request.TargetNamespace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CloneNamespace"),
+		Version:     dara.String("2021-10-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CloneNamespaceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Copies a project across workspaces.
+//
+// @param request - CloneNamespaceRequest
+//
+// @return CloneNamespaceResponse
+func (client *Client) CloneNamespace(request *CloneNamespaceRequest) (_result *CloneNamespaceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CloneNamespaceResponse{}
+	_body, _err := client.CloneNamespaceWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Disables the Flink AI service.
 //
 // Description:
 //
 // Disables the Flink AI service.
 //
-// > **AI/Agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+// > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
 //
 // @param request - CloseFlinkAiServiceRequest
 //
@@ -212,7 +467,7 @@ func (client *Client) CloseFlinkAiServiceWithOptions(request *CloseFlinkAiServic
 //
 // Disables the Flink AI service.
 //
-// > **AI/Agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+// > **AI/Agent invocation guide**: If you call this OpenAPI operation in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
 //
 // @param request - CloseFlinkAiServiceRequest
 //
@@ -1036,7 +1291,81 @@ func (client *Client) DeleteNamespace(request *DeleteNamespaceRequest) (_result 
 
 // Summary:
 //
-// Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.
+// Queries the details of namespace cloning history for a workspace.
+//
+// @param request - DescribeCloneNamespaceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeCloneNamespaceResponse
+func (client *Client) DescribeCloneNamespaceWithOptions(request *DescribeCloneNamespaceRequest, runtime *dara.RuntimeOptions) (_result *DescribeCloneNamespaceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.PageIndex) {
+		query["PageIndex"] = request.PageIndex
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Region) {
+		query["Region"] = request.Region
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeCloneNamespace"),
+		Version:     dara.String("2021-10-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeCloneNamespaceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of namespace cloning history for a workspace.
+//
+// @param request - DescribeCloneNamespaceRequest
+//
+// @return DescribeCloneNamespaceResponse
+func (client *Client) DescribeCloneNamespace(request *DescribeCloneNamespaceRequest) (_result *DescribeCloneNamespaceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeCloneNamespaceResponse{}
+	_body, _err := client.DescribeCloneNamespaceWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a paginated list of Apache Fluss streaming storage instances in a specified region. Results can be filtered by instance ID.
 //
 // @param request - DescribeFlussInstancesRequest
 //
@@ -1100,7 +1429,7 @@ func (client *Client) DescribeFlussInstancesWithOptions(request *DescribeFlussIn
 
 // Summary:
 //
-// Queries a paginated list of Apache Fluss streaming storage instances in a specified region. The results can be filtered by instance ID.
+// Queries a paginated list of Apache Fluss streaming storage instances in a specified region. Results can be filtered by instance ID.
 //
 // @param request - DescribeFlussInstancesRequest
 //
@@ -1122,9 +1451,9 @@ func (client *Client) DescribeFlussInstances(request *DescribeFlussInstancesRequ
 //
 // Description:
 //
-// > You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - If the billing method is subscription, unsubscribe from the resources on the Unsubscription page in the User Center.
+// > You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - For subscription workspaces, unsubscribe from the resources on the Unsubscription page in the User Center.
 //
-// > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
+// > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
 //
 // @param tmpReq - DescribeInstancesRequest
 //
@@ -1174,9 +1503,9 @@ func (client *Client) DescribeInstancesWithOptions(tmpReq *DescribeInstancesRequ
 //
 // Description:
 //
-// > You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - If the billing method is subscription, unsubscribe from the resources on the Unsubscription page in the User Center.
+// > You cannot release a workspace in the following scenarios: - In pay-as-you-go mode, the workspace is in the Creating, Releasing, or Creation Timed Out state. - For subscription workspaces, unsubscribe from the resources on the Unsubscription page in the User Center.
 //
-// > **AI/Agent invocation guide**: If you call this API operation in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent header of the request. This helps the platform continuously improve support for AI/Agent scenarios.
+// > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, we recommend that you install and use the [officially encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
 //
 // @param request - DescribeInstancesRequest
 //
@@ -1403,7 +1732,7 @@ func (client *Client) DescribeSupportedZones(request *DescribeSupportedZonesRequ
 //
 // Retrieves the status of the Flink AI service.
 //
-// > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+// > **AI and agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
 //
 // @param request - GetFlinkAiServiceRequest
 //
@@ -1453,7 +1782,7 @@ func (client *Client) GetFlinkAiServiceWithOptions(request *GetFlinkAiServiceReq
 //
 // Retrieves the status of the Flink AI service.
 //
-// > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+// > **AI and agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
 //
 // @param request - GetFlinkAiServiceRequest
 //
@@ -1471,13 +1800,13 @@ func (client *Client) GetFlinkAiService(request *GetFlinkAiServiceRequest) (_res
 
 // Summary:
 //
-// Queries the usage of the free quota for Flink AI services.
+// Retrieves the free quota usage for Flink AI.
 //
 // Description:
 //
-// Queries the usage of the free quota for Flink AI services.
+// Retrieves the free quota usage for Flink AI.
 //
-// > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+// > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [officially packaged skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
 //
 // @param request - GetFlinkAiServiceFreeQuotaRequest
 //
@@ -1521,13 +1850,13 @@ func (client *Client) GetFlinkAiServiceFreeQuotaWithOptions(request *GetFlinkAiS
 
 // Summary:
 //
-// Queries the usage of the free quota for Flink AI services.
+// Retrieves the free quota usage for Flink AI.
 //
 // Description:
 //
-// Queries the usage of the free quota for Flink AI services.
+// Retrieves the free quota usage for Flink AI.
 //
-// > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
+// > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [officially packaged skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
 //
 // @param request - GetFlinkAiServiceFreeQuotaRequest
 //
@@ -1635,13 +1964,13 @@ func (client *Client) ListTagResources(request *ListTagResourcesRequest) (_resul
 
 // Summary:
 //
-// Modifies the shutdown protection for Flink AI services.
+// Modifies the shutdown protection for a Flink AI service.
 //
 // Description:
 //
-// Modifies the shutdown protection for Flink AI services.
+// Modifies the shutdown protection for a Flink AI service.
 //
-// > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+// > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
 //
 // @param request - ModifyAiServiceProtectionRequest
 //
@@ -1689,13 +2018,13 @@ func (client *Client) ModifyAiServiceProtectionWithOptions(request *ModifyAiServ
 
 // Summary:
 //
-// Modifies the shutdown protection for Flink AI services.
+// Modifies the shutdown protection for a Flink AI service.
 //
 // Description:
 //
-// Modifies the shutdown protection for Flink AI services.
+// Modifies the shutdown protection for a Flink AI service.
 //
-// > **AI/Agent invocation guide**: If you call this API in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+// > **AI/Agent invocation guidelines**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
 //
 // @param request - ModifyAiServiceProtectionRequest
 //
@@ -1704,6 +2033,86 @@ func (client *Client) ModifyAiServiceProtection(request *ModifyAiServiceProtecti
 	runtime := &dara.RuntimeOptions{}
 	_result = &ModifyAiServiceProtectionResponse{}
 	_body, _err := client.ModifyAiServiceProtectionWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Adds or deletes DNS domain names configured in a specified workspace.
+//
+// @param tmpReq - ModifyDnsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyDnsResponse
+func (client *Client) ModifyDnsWithOptions(tmpReq *ModifyDnsRequest, runtime *dara.RuntimeOptions) (_result *ModifyDnsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ModifyDnsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.HostAliases) {
+		request.HostAliasesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.HostAliases, dara.String("HostAliases"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ClusterId) {
+		body["ClusterId"] = request.ClusterId
+	}
+
+	if !dara.IsNil(request.HostAliasesShrink) {
+		body["HostAliases"] = request.HostAliasesShrink
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		body["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyDns"),
+		Version:     dara.String("2021-10-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyDnsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Adds or deletes DNS domain names configured in a specified workspace.
+//
+// @param request - ModifyDnsRequest
+//
+// @return ModifyDnsResponse
+func (client *Client) ModifyDns(request *ModifyDnsRequest) (_result *ModifyDnsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyDnsResponse{}
+	_body, _err := client.ModifyDnsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1797,7 +2206,7 @@ func (client *Client) ModifyElasticResourceSpec(request *ModifyElasticResourceSp
 
 // Summary:
 //
-// Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.
+// Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID for the specification change.
 //
 // @param tmpReq - ModifyFlussInstanceSpecRequest
 //
@@ -1863,7 +2272,7 @@ func (client *Client) ModifyFlussInstanceSpecWithOptions(tmpReq *ModifyFlussInst
 
 // Summary:
 //
-// Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID.
+// Modifies the resource specifications of a specified Apache Fluss instance and returns the order ID for the specification change.
 //
 // @param request - ModifyFlussInstanceSpecRequest
 //
@@ -1872,6 +2281,150 @@ func (client *Client) ModifyFlussInstanceSpec(request *ModifyFlussInstanceSpecRe
 	runtime := &dara.RuntimeOptions{}
 	_result = &ModifyFlussInstanceSpecResponse{}
 	_body, _err := client.ModifyFlussInstanceSpecWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the metadata of a Flink instance.
+//
+// @param request - ModifyInstanceMetadataRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyInstanceMetadataResponse
+func (client *Client) ModifyInstanceMetadataWithOptions(request *ModifyInstanceMetadataRequest, runtime *dara.RuntimeOptions) (_result *ModifyInstanceMetadataResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		body["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.InstanceName) {
+		body["InstanceName"] = request.InstanceName
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyInstanceMetadata"),
+		Version:     dara.String("2021-10-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyInstanceMetadataResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the metadata of a Flink instance.
+//
+// @param request - ModifyInstanceMetadataRequest
+//
+// @return ModifyInstanceMetadataResponse
+func (client *Client) ModifyInstanceMetadata(request *ModifyInstanceMetadataRequest) (_result *ModifyInstanceMetadataResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyInstanceMetadataResponse{}
+	_body, _err := client.ModifyInstanceMetadataWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the monitoring type.
+//
+// @param request - ModifyInstanceMonitorTypeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyInstanceMonitorTypeResponse
+func (client *Client) ModifyInstanceMonitorTypeWithOptions(request *ModifyInstanceMonitorTypeRequest, runtime *dara.RuntimeOptions) (_result *ModifyInstanceMonitorTypeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		body["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.MonitorType) {
+		body["MonitorType"] = request.MonitorType
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.Uid) {
+		body["Uid"] = request.Uid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyInstanceMonitorType"),
+		Version:     dara.String("2021-10-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyInstanceMonitorTypeResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the monitoring type.
+//
+// @param request - ModifyInstanceMonitorTypeRequest
+//
+// @return ModifyInstanceMonitorTypeResponse
+func (client *Client) ModifyInstanceMonitorType(request *ModifyInstanceMonitorTypeRequest) (_result *ModifyInstanceMonitorTypeResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyInstanceMonitorTypeResponse{}
+	_body, _err := client.ModifyInstanceMonitorTypeWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2392,7 +2945,7 @@ func (client *Client) ModifyPrepayNamespaceSpec(request *ModifyPrepayNamespaceSp
 //
 // Activates the Flink AI service.
 //
-// > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+// > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
 //
 // @param request - OpenFlinkAiServiceRequest
 //
@@ -2442,7 +2995,7 @@ func (client *Client) OpenFlinkAiServiceWithOptions(request *OpenFlinkAiServiceR
 //
 // Activates the Flink AI service.
 //
-// > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+// > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
 //
 // @param request - OpenFlinkAiServiceRequest
 //
@@ -3112,7 +3665,7 @@ func (client *Client) TagResources(request *TagResourcesRequest) (_result *TagRe
 
 // Summary:
 //
-// Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.
+// Disables the pay-as-you-go elastic compute resources for a Realtime Compute for Apache Flink hybrid-billed instance.
 //
 // @param request - TerminateHybridInstanceRequest
 //
@@ -3160,7 +3713,7 @@ func (client *Client) TerminateHybridInstanceWithOptions(request *TerminateHybri
 
 // Summary:
 //
-// Disables the pay-as-you-go elastic compute resources for a hybrid billing instance of Realtime Compute for Apache Flink.
+// Disables the pay-as-you-go elastic compute resources for a Realtime Compute for Apache Flink hybrid-billed instance.
 //
 // @param request - TerminateHybridInstanceRequest
 //

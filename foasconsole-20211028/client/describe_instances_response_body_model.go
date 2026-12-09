@@ -243,7 +243,7 @@ type DescribeInstancesResponseBodyInstances struct {
 	HaVSwitchIds []*string `json:"HaVSwitchIds,omitempty" xml:"HaVSwitchIds,omitempty" type:"Repeated"`
 	// The information about the vSwitch group in the secondary zone for zone-disaster recovery.
 	HaVSwitchInfo []*DescribeInstancesResponseBodyInstancesHaVSwitchInfo `json:"HaVSwitchInfo,omitempty" xml:"HaVSwitchInfo,omitempty" type:"Repeated"`
-	// The secondary zone ID for zone-disaster recovery.
+	// The ID of the secondary zone for zone-disaster recovery.
 	//
 	// example:
 	//
@@ -271,7 +271,7 @@ type DescribeInstancesResponseBodyInstances struct {
 	//
 	// TAIHAO
 	MonitorType *string `json:"MonitorType,omitempty" xml:"MonitorType,omitempty"`
-	// The order status of the Realtime Compute for Apache Flink service. Valid values:
+	// The order status of the Flink compute service. Valid values:
 	//
 	// - NOT_INIT: The order is placed but components are not deployed.
 	//
@@ -285,9 +285,9 @@ type DescribeInstancesResponseBodyInstances struct {
 	//
 	// NORMAL
 	OrderState *string `json:"OrderState,omitempty" xml:"OrderState,omitempty"`
-	// The access configuration for OSS.
+	// The access configuration information for OSS storage.
 	OssInfo *DescribeInstancesResponseBodyInstancesOssInfo `json:"OssInfo,omitempty" xml:"OssInfo,omitempty" type:"Struct"`
-	// The region to which the instance belongs.
+	// The region of the instance.
 	//
 	// example:
 	//
@@ -331,7 +331,7 @@ type DescribeInstancesResponseBodyInstances struct {
 	//
 	// 183899668736****
 	Uid *string `json:"Uid,omitempty" xml:"Uid,omitempty"`
-	// The list of vSwitch IDs.
+	// The vSwitch IDs.
 	VSwitchIds []*string `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty" type:"Repeated"`
 	// The primary vSwitch group information.
 	VSwitchInfo []*DescribeInstancesResponseBodyInstancesVSwitchInfo `json:"VSwitchInfo,omitempty" xml:"VSwitchInfo,omitempty" type:"Repeated"`
@@ -842,7 +842,7 @@ type DescribeInstancesResponseBodyInstancesClusterState struct {
 	//
 	// RUNNING
 	SubStatus *string `json:"SubStatus,omitempty" xml:"SubStatus,omitempty"`
-	// The URLs related to the cluster.
+	// The cluster-related URLs.
 	//
 	// example:
 	//
@@ -850,7 +850,7 @@ type DescribeInstancesResponseBodyInstancesClusterState struct {
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
 	// The user-side load balancing information.
 	UserSlbDto *DescribeInstancesResponseBodyInstancesClusterStateUserSlbDto `json:"UserSlbDto,omitempty" xml:"UserSlbDto,omitempty" type:"Struct"`
-	// The CIDR block of the VPC where the cluster is located.
+	// The CIDR block of the VPC where the cluster is deployed.
 	//
 	// example:
 	//
@@ -1132,7 +1132,7 @@ type DescribeInstancesResponseBodyInstancesClusterStateUserSlbDto struct {
 	//
 	// 192.168.1.10
 	SlbIp *string `json:"SlbIp,omitempty" xml:"SlbIp,omitempty"`
-	// The status of the load balancing instance.
+	// The instance status of the load balancing instance.
 	//
 	// example:
 	//
@@ -1272,7 +1272,7 @@ type DescribeInstancesResponseBodyInstancesClusterUsedResources struct {
 	//
 	// 0
 	ElasticUsedMemory *float32 `json:"ElasticUsedMemory,omitempty" xml:"ElasticUsedMemory,omitempty"`
-	// The number of elastic resources used.
+	// The resource count of elastic resources used.
 	//
 	// example:
 	//
@@ -1290,7 +1290,7 @@ type DescribeInstancesResponseBodyInstancesClusterUsedResources struct {
 	//
 	// 0
 	GuaranteedUsedMemory *float32 `json:"GuaranteedUsedMemory,omitempty" xml:"GuaranteedUsedMemory,omitempty"`
-	// The number of guaranteed resources used.
+	// The resource count of guaranteed resources used.
 	//
 	// example:
 	//
@@ -1308,7 +1308,7 @@ type DescribeInstancesResponseBodyInstancesClusterUsedResources struct {
 	//
 	// 0
 	HaUsedCpu *float32 `json:"HaUsedCpu,omitempty" xml:"HaUsedCpu,omitempty"`
-	// The amount of zone-disaster recovery memory used.
+	// The amount of active available memory used for zone-disaster recovery.
 	//
 	// example:
 	//
@@ -1620,7 +1620,7 @@ type DescribeInstancesResponseBodyInstancesHaVSwitchInfo struct {
 	//
 	// 64
 	AvailableIpAddressCount *int64 `json:"AvailableIpAddressCount,omitempty" xml:"AvailableIpAddressCount,omitempty"`
-	// The description of the VPC.
+	// The VPC description.
 	//
 	// example:
 	//
@@ -1798,13 +1798,13 @@ type DescribeInstancesResponseBodyInstancesOssInfo struct {
 	//
 	// example:
 	//
-	// XXXXXX
+	// ak***
 	AccessId *string `json:"AccessId,omitempty" xml:"AccessId,omitempty"`
 	// The AccessKey secret for OSS.
 	//
 	// example:
 	//
-	// XXXXXXXX
+	// sk***
 	AccessKey *string `json:"AccessKey,omitempty" xml:"AccessKey,omitempty"`
 	// The name of the bound OSS bucket.
 	//
@@ -1929,11 +1929,11 @@ func (s *DescribeInstancesResponseBodyInstancesResourceSpec) Validate() error {
 }
 
 type DescribeInstancesResponseBodyInstancesStorage struct {
-	// Specifies whether fully managed storage is selected. Valid values:
+	// Specifies whether fully managed storage is used. Valid values:
 	//
-	// - true: Fully managed storage is used.
+	// - true: Used.
 	//
-	// - false: Fully managed storage is not used.
+	// - false: Not used.
 	//
 	// example:
 	//
@@ -1955,7 +1955,7 @@ type DescribeInstancesResponseBodyInstancesStorage struct {
 	OrderState *string `json:"OrderState,omitempty" xml:"OrderState,omitempty"`
 	// The OSS storage information.
 	Oss *DescribeInstancesResponseBodyInstancesStorageOss `json:"Oss,omitempty" xml:"Oss,omitempty" type:"Struct"`
-	// Specifies whether fully managed storage can be created.
+	// Specifies whether the creation of fully managed storage is supported.
 	//
 	// example:
 	//
@@ -2137,7 +2137,7 @@ type DescribeInstancesResponseBodyInstancesVSwitchInfo struct {
 	//
 	// vsw-8vb6jk75wfcwnuq****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The name of the vSwitch.
+	// The vSwitch name.
 	//
 	// example:
 	//
