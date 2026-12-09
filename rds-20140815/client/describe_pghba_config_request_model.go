@@ -26,13 +26,13 @@ type iDescribePGHbaConfigRequest interface {
 }
 
 type DescribePGHbaConfigRequest struct {
-	// A reserved parameter. You do not need to configure this parameter.
+	// The reserved parameter. No configuration is required.
 	//
 	// example:
 	//
 	// 1
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The instance ID. You can call DescribeDBInstances to obtain the instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//

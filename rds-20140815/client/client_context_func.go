@@ -6435,7 +6435,7 @@ func (client *Client) DeleteBackupFileWithContext(ctx context.Context, request *
 //
 // ### Related documentation
 //
-//	Notice: Before calling this operation, read the documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.
 //
 // - [Release an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96057.html)
 //
@@ -9401,7 +9401,7 @@ func (client *Client) DescribeBackupDatabaseWithContext(ctx context.Context, req
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -16139,7 +16139,7 @@ func (client *Client) DescribeOssDownloadsWithContext(ctx context.Context, reque
 //
 // Description:
 //
-// ### Applicable engines
+// ### Applicable engine
 //
 // ApsaraDB RDS for PostgreSQL.
 //
@@ -23279,7 +23279,7 @@ func (client *Client) ModifyActiveOperationTasksWithContext(ctx context.Context,
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // - [Automatic backup policy settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/98818.html)
 //
@@ -23358,6 +23358,10 @@ func (client *Client) ModifyBackupPolicyWithContext(ctx context.Context, request
 		query["DBInstanceId"] = request.DBInstanceId
 	}
 
+	if !dara.IsNil(request.DisablePublicAccess) {
+		query["DisablePublicAccess"] = request.DisablePublicAccess
+	}
+
 	if !dara.IsNil(request.EnableAdvancedBackupPolicy) {
 		query["EnableAdvancedBackupPolicy"] = request.EnableAdvancedBackupPolicy
 	}
@@ -23378,12 +23382,20 @@ func (client *Client) ModifyBackupPolicyWithContext(ctx context.Context, request
 		query["EnablePitrProtection"] = request.EnablePitrProtection
 	}
 
+	if !dara.IsNil(request.HighFrequencyBackupRetentionPeriod) {
+		query["HighFrequencyBackupRetentionPeriod"] = request.HighFrequencyBackupRetentionPeriod
+	}
+
 	if !dara.IsNil(request.HighSpaceUsageProtection) {
 		query["HighSpaceUsageProtection"] = request.HighSpaceUsageProtection
 	}
 
 	if !dara.IsNil(request.IncBackupInterval) {
 		query["IncBackupInterval"] = request.IncBackupInterval
+	}
+
+	if !dara.IsNil(request.IncrementBackupRetentionPeriod) {
+		query["IncrementBackupRetentionPeriod"] = request.IncrementBackupRetentionPeriod
 	}
 
 	if !dara.IsNil(request.LocalLogRetentionHours) {
@@ -27677,17 +27689,17 @@ func (client *Client) ModifyMaskingRulesWithContext(ctx context.Context, tmpReq 
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // # ApsaraDB RDS for PostgreSQL
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
-// - [Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain](https://help.aliyun.com/document_detail/349288.html)
+// - [Connect an ApsaraDB RDS for PostgreSQL instance to a self-managed domain](https://help.aliyun.com/document_detail/349288.html)
 //
-// - [PostgreSQL pg_hba.conf introduction](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
+// - [Introduction to PostgreSQL pg_hba.conf](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
 //
 // @param request - ModifyPGHbaConfigRequest
 //

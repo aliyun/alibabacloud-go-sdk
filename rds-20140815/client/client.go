@@ -8685,7 +8685,7 @@ func (client *Client) DeleteBackupFile(request *DeleteBackupFileRequest) (_resul
 //
 // ### Related documentation
 //
-//	Notice: Before calling this operation, read the documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.
 //
 // - [Release an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96057.html)
 //
@@ -8773,7 +8773,7 @@ func (client *Client) DeleteDBInstanceWithOptions(request *DeleteDBInstanceReque
 //
 // ### Related documentation
 //
-//	Notice: Before calling this operation, read the documentation carefully to ensure that you fully understand the prerequisites and the impacts of this operation.
+//	Notice: Before you call this operation, read the documentation carefully to fully understand the prerequisites and the impacts of this operation.
 //
 // - [Release an ApsaraDB RDS for MySQL instance](https://help.aliyun.com/document_detail/96057.html)
 //
@@ -12793,7 +12793,7 @@ func (client *Client) DescribeBackupDatabase(request *DescribeBackupDatabaseRequ
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -12877,7 +12877,7 @@ func (client *Client) DescribeBackupPolicyWithOptions(request *DescribeBackupPol
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
@@ -21854,7 +21854,7 @@ func (client *Client) DescribeOssDownloads(request *DescribeOssDownloadsRequest)
 //
 // Description:
 //
-// ### Applicable engines
+// ### Applicable engine
 //
 // ApsaraDB RDS for PostgreSQL.
 //
@@ -21928,7 +21928,7 @@ func (client *Client) DescribePGHbaConfigWithOptions(request *DescribePGHbaConfi
 //
 // Description:
 //
-// ### Applicable engines
+// ### Applicable engine
 //
 // ApsaraDB RDS for PostgreSQL.
 //
@@ -31423,7 +31423,7 @@ func (client *Client) ModifyActiveOperationTasks(request *ModifyActiveOperationT
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // - [Automatic backup policy settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/98818.html)
 //
@@ -31502,6 +31502,10 @@ func (client *Client) ModifyBackupPolicyWithOptions(request *ModifyBackupPolicyR
 		query["DBInstanceId"] = request.DBInstanceId
 	}
 
+	if !dara.IsNil(request.DisablePublicAccess) {
+		query["DisablePublicAccess"] = request.DisablePublicAccess
+	}
+
 	if !dara.IsNil(request.EnableAdvancedBackupPolicy) {
 		query["EnableAdvancedBackupPolicy"] = request.EnableAdvancedBackupPolicy
 	}
@@ -31522,12 +31526,20 @@ func (client *Client) ModifyBackupPolicyWithOptions(request *ModifyBackupPolicyR
 		query["EnablePitrProtection"] = request.EnablePitrProtection
 	}
 
+	if !dara.IsNil(request.HighFrequencyBackupRetentionPeriod) {
+		query["HighFrequencyBackupRetentionPeriod"] = request.HighFrequencyBackupRetentionPeriod
+	}
+
 	if !dara.IsNil(request.HighSpaceUsageProtection) {
 		query["HighSpaceUsageProtection"] = request.HighSpaceUsageProtection
 	}
 
 	if !dara.IsNil(request.IncBackupInterval) {
 		query["IncBackupInterval"] = request.IncBackupInterval
+	}
+
+	if !dara.IsNil(request.IncrementBackupRetentionPeriod) {
+		query["IncrementBackupRetentionPeriod"] = request.IncrementBackupRetentionPeriod
 	}
 
 	if !dara.IsNil(request.LocalLogRetentionHours) {
@@ -31619,7 +31631,7 @@ func (client *Client) ModifyBackupPolicyWithOptions(request *ModifyBackupPolicyR
 //
 // ### Related feature documentation
 //
-//	Notice: Before you call this operation, read the feature documentation to fully understand the prerequisites and impacts.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // - [Automatic backup policy settings for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/98818.html)
 //
@@ -37315,17 +37327,17 @@ func (client *Client) ModifyMaskingRules(request *ModifyMaskingRulesRequest) (_r
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // # ApsaraDB RDS for PostgreSQL
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
-// - [Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain](https://help.aliyun.com/document_detail/349288.html)
+// - [Connect an ApsaraDB RDS for PostgreSQL instance to a self-managed domain](https://help.aliyun.com/document_detail/349288.html)
 //
-// - [PostgreSQL pg_hba.conf introduction](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
+// - [Introduction to PostgreSQL pg_hba.conf](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
 //
 // @param request - ModifyPGHbaConfigRequest
 //
@@ -37401,17 +37413,17 @@ func (client *Client) ModifyPGHbaConfigWithOptions(request *ModifyPGHbaConfigReq
 //
 // Description:
 //
-// ### Applicable engines
+// ### Supported engines
 //
 // # ApsaraDB RDS for PostgreSQL
 //
-// ### Related feature documentation
+// ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the feature documentation to fully understand the prerequisites and impacts of the operation.
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
-// - [Connect ApsaraDB RDS for PostgreSQL to a self-managed AD domain](https://help.aliyun.com/document_detail/349288.html)
+// - [Connect an ApsaraDB RDS for PostgreSQL instance to a self-managed domain](https://help.aliyun.com/document_detail/349288.html)
 //
-// - [PostgreSQL pg_hba.conf introduction](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
+// - [Introduction to PostgreSQL pg_hba.conf](https://www.postgresql.org/docs/11/auth-pg-hba-conf.html)
 //
 // @param request - ModifyPGHbaConfigRequest
 //

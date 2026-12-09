@@ -24,7 +24,7 @@ type iDeleteDBInstanceRequest interface {
 }
 
 type DeleteDBInstanceRequest struct {
-	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -36,13 +36,13 @@ type DeleteDBInstanceRequest struct {
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The data retention policy for archived backups after the instance is released. Valid values:
 	//
-	// 	- **None**: Not retained.
+	// 	- **None**: Does not retain archived backups.
 	//
-	// 	- **Lastest**: Retain the last one.
+	// 	- **Lastest**: Retains only the last archived backup.
 	//
-	// 	- **All**: Retain all.
+	// 	- **All**: Retains all archived backups.
 	//
-	// >This is supported only for ApsaraDB RDS for MySQL instance with Premium Local SSDs.
+	// >This parameter is supported only for ApsaraDB RDS for MySQL instance with Premium Local SSDs.
 	//
 	// example:
 	//

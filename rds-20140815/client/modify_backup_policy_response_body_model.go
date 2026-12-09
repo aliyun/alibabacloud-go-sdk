@@ -36,15 +36,15 @@ type iModifyBackupPolicyResponseBody interface {
 type ModifyBackupPolicyResponseBody struct {
 	// The backup compression method. Valid values:
 	//
-	// 	- **0**: no compression.
+	// 	- **0**: No compression.
 	//
 	// 	- **1**: zlib compression.
 	//
-	// 	- **2**: parallel zlib compression.
+	// 	- **2**: Parallel zlib compression.
 	//
-	// 	- **4**: QuickLZ compression. Database and table restoration is enabled.
+	// 	- **4**: quicklz compression, with database and table restoration enabled.
 	//
-	// 	- **8**: QuickLZ compression for ApsaraDB RDS for MySQL 8.0. Database and table restoration is not supported.
+	// 	- **8**: quicklz compression for MySQL 8.0, but database and table restoration is not supported.
 	//
 	// example:
 	//
@@ -56,54 +56,54 @@ type ModifyBackupPolicyResponseBody struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceID *string `json:"DBInstanceID,omitempty" xml:"DBInstanceID,omitempty"`
-	// Specifies whether instance log backup is enabled. Valid values:
+	// Specifies whether log backup is enabled. Valid values:
 	//
-	// 	- **1**: enabled.
+	// 	- **1**: Enabled.
 	//
-	// 	- **0**: disabled.
+	// 	- **0**: Disabled.
 	//
 	//
-	// > Instance log backup is enabled by default and cannot be disabled for ApsaraDB RDS for SQL Server instances.
+	// > By default, instance log backup is enabled for ApsaraDB RDS for SQL Server instances and cannot be shutdown.
 	//
 	// example:
 	//
 	// 1
 	EnableBackupLog *string `json:"EnableBackupLog,omitempty" xml:"EnableBackupLog,omitempty"`
-	// Indicates whether incremental backup is enabled.
+	// Specifies whether incremental backup is enabled.
 	EnableIncrementDataBackup *bool `json:"EnableIncrementDataBackup,omitempty" xml:"EnableIncrementDataBackup,omitempty"`
-	// Indicates whether point-in-time recovery (PITR) is enabled for the ApsaraDB RDS for MySQL instance.
+	// Specifies whether point-in-time recovery is enabled for the MySQL instance.
 	EnablePitrProtection *bool `json:"EnablePitrProtection,omitempty" xml:"EnablePitrProtection,omitempty"`
-	// Indicates whether binary log files are unconditionally deleted when the storage usage of the **ApsaraDB RDS for MySQL*	- instance exceeds 80% or the remaining storage space is less than 5 GB.
+	// Specifies whether to unconditionally clear binary logs when the storage usage of a **MySQL*	- instance exceeds 80% or the remaining storage space is less than 5 GB.
 	//
 	// example:
 	//
 	// Disable
 	HighSpaceUsageProtection *string `json:"HighSpaceUsageProtection,omitempty" xml:"HighSpaceUsageProtection,omitempty"`
-	// The high-frequency incremental backup interval. Unit: minutes. Valid values: 60, 120, 240, 360, and 720.
+	// The interval for high-frequency incremental backups, in minutes. Valid values: 60, 120, 240, 360, and 720.
 	//
 	// example:
 	//
 	// 120
 	IncBackupInterval *int32 `json:"IncBackupInterval,omitempty" xml:"IncBackupInterval,omitempty"`
-	// The number of hours for which instance log backups are retained locally on the **ApsaraDB RDS for MySQL*	- instance.
+	// The local retention period of instance log backups for a **MySQL*	- instance, in hours.
 	//
 	// example:
 	//
 	// 18
 	LocalLogRetentionHours *int32 `json:"LocalLogRetentionHours,omitempty" xml:"LocalLogRetentionHours,omitempty"`
-	// The maximum loop space usage of the binary log on the **ApsaraDB RDS for MySQL*	- instance.
+	// The maximum loop space usage of binary logs for a **MySQL*	- instance.
 	//
 	// example:
 	//
 	// 30
 	LocalLogRetentionSpace *string `json:"LocalLogRetentionSpace,omitempty" xml:"LocalLogRetentionSpace,omitempty"`
-	// The number of local binary log files retained on the **ApsaraDB RDS for MySQL*	- instance.
+	// The number of local binary logs retained for a **MySQL*	- instance.
 	//
 	// example:
 	//
 	// 60
 	LogBackupLocalRetentionNumber *int32 `json:"LogBackupLocalRetentionNumber,omitempty" xml:"LogBackupLocalRetentionNumber,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

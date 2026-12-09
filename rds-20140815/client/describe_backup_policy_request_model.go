@@ -30,9 +30,9 @@ type iDescribeBackupPolicyRequest interface {
 type DescribeBackupPolicyRequest struct {
 	// The backup type. Valid values:
 	//
-	// 	- **DataBackupPolicy**: data backup.
+	// 	- **DataBackupPolicy**: data backup
 	//
-	// 	- **LogBackupPolicy**: log backup.
+	// 	- **LogBackupPolicy**: log backup
 	//
 	// example:
 	//
@@ -40,15 +40,15 @@ type DescribeBackupPolicyRequest struct {
 	BackupPolicyMode *string `json:"BackupPolicyMode,omitempty" xml:"BackupPolicyMode,omitempty"`
 	// The backup compression method. Valid values:
 	//
-	// 	- **0**: no compression.
+	// 	- **0**: no compression
 	//
-	// 	- **1**: zlib compression.
+	// 	- **1**: zlib compression
 	//
-	// 	- **2**: parallel zlib compression.
+	// 	- **2**: parallel zlib compression
 	//
-	// 	- **4**: quicklz compression with database and table restoration enabled.
+	// 	- **4**: quicklz compression with database and table restoration enabled
 	//
-	// 	- **8**: quicklz compression without database and table restoration supported.
+	// 	- **8**: quicklz compression without database and table restoration supported
 	//
 	// example:
 	//
@@ -64,13 +64,13 @@ type DescribeBackupPolicyRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The data retention policy for archive backups of deleted **ApsaraDB RDS for MySQL*	- instances. Valid values:
+	// The data retention policy for archived backups of a deleted **MySQL*	- instance. Valid values:
 	//
-	// 	- **None**: do not retain.
+	// 	- **None**: do not retain
 	//
-	// 	- **Lastest**: retain the last one.
+	// 	- **Lastest**: retain the last one
 	//
-	// 	- **All**: retain all.
+	// 	- **All**: retain all
 	//
 	// example:
 	//

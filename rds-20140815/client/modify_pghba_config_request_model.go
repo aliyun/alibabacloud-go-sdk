@@ -28,13 +28,13 @@ type iModifyPGHbaConfigRequest interface {
 }
 
 type ModifyPGHbaConfigRequest struct {
-	// A reserved parameter. You do not need to configure this parameter.
+	// The reserved parameter. No configuration is required.
 	//
 	// example:
 	//
 	// 1
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The instance ID. You can call DescribeDBInstances to query the instance ID.
+	// The instance ID. You can call the DescribeDBInstances operation to query the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -42,19 +42,19 @@ type ModifyPGHbaConfigRequest struct {
 	//
 	// pgm-bp1lymyn1v3i****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The list of AD domain service information entries.
+	// The list of AD domain service information.
 	//
 	// This parameter is required.
 	HbaItem []*ModifyPGHbaConfigRequestHbaItem `json:"HbaItem,omitempty" xml:"HbaItem,omitempty" type:"Repeated"`
-	// The operation type. The following methods are supported for modifying AD domain service information:
+	// The configuration type. You can use one of the following methods to modify the Active Directory (AD) domain service information.
 	//
-	// - **add**: Adds one or more records. The PriorityId value of the new records cannot duplicate that of existing records.
+	// - **add**: Adds one or more records. The PriorityId parameter of the new records cannot be the same as that of existing records.
 	//
-	// - **delete**: Deletes one or more records. Records whose **PriorityId*	- values match those specified are deleted from the current configuration.
+	// - **delete**: Deletes one or more records. The records whose **PriorityId*	- parameter values match the specified values are deleted from the current configuration.
 	//
-	// - **modify**: Modifies one or more records. Records whose **PriorityId*	- values match those specified are modified in the current configuration.
+	// - **modify**: Modifies one or more records. The records whose **PriorityId*	- parameter values match the specified values are modified in the current configuration.
 	//
-	// - **update**: Performs a full update. The current configuration is overwritten with the configuration you specify.
+	// - **update**: Fully updates the configuration. The current configuration is overwritten by the passed configuration.
 	//
 	// This parameter is required.
 	//
@@ -162,7 +162,7 @@ func (s *ModifyPGHbaConfigRequest) Validate() error {
 }
 
 type ModifyPGHbaConfigRequestHbaItem struct {
-	// The IP address or CIDR block from which users are allowed to connect to the database. A value of 0.0.0.0/0 allows users to connect from any IP address.
+	// The IP address or CIDR block from which users are allowed to access the database. A value of 0.0.0.0/0 indicates that users are allowed to access the database from all IP addresses.
 	//
 	// This parameter is required.
 	//
@@ -170,9 +170,9 @@ type ModifyPGHbaConfigRequestHbaItem struct {
 	//
 	// 0.0.0.0/0
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
-	// The name of the database. Specifies the databases that users are allowed to access. A value of all allows users to access all databases.
+	// The name of the database that users are allowed to access. A value of all indicates that users are allowed to access all databases.
 	//
-	// To specify multiple databases, separate them with commas (,).
+	// If you specify multiple databases, separate them with commas (,).
 	//
 	// This parameter is required.
 	//
@@ -180,7 +180,7 @@ type ModifyPGHbaConfigRequestHbaItem struct {
 	//
 	// all
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
-	// The subnet mask. If **Address*	- is an IP address, you can use this parameter to specify the subnet mask for that IP address.
+	// The subnet mask. If **Address*	- is an IP address, you can use this parameter to specify the subnet mask of the IP address.
 	//
 	// example:
 	//
@@ -216,7 +216,7 @@ type ModifyPGHbaConfigRequestHbaItem struct {
 	//
 	// ldap
 	Method *string `json:"Method,omitempty" xml:"Method,omitempty"`
-	// The optional parameters for the authentication method. This parameter is required when LDAP authentication is used. For more information about this parameter, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+	// The optional parameters for the authentication method. In this example, LDAP authentication is used and this parameter must be configured. For more information about the parameters, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
 	//
 	// example:
 	//
@@ -224,7 +224,7 @@ type ModifyPGHbaConfigRequestHbaItem struct {
 	Option *string `json:"Option,omitempty" xml:"Option,omitempty"`
 	// The priority of the record. Valid values: 0 to 10000. A value of 0 indicates the highest priority.
 	//
-	// This parameter identifies each record. When adding a record, the PriorityId value must not duplicate that of any existing record. When modifying or deleting a record, the PriorityId value must match that of an existing record to locate the target record.
+	// This parameter is used to identify each record. When you add a record, the priority cannot be the same as that of an existing record. When you modify or delete a record, the priority must be the same as the PriorityId of the existing record to match the record.
 	//
 	// This parameter is required.
 	//
@@ -234,11 +234,11 @@ type ModifyPGHbaConfigRequestHbaItem struct {
 	PriorityId *int32 `json:"PriorityId,omitempty" xml:"PriorityId,omitempty"`
 	// The connection type. Valid values:
 	//
-	// - **host**: The record matches TCP/IP connections, including both SSL and non-SSL connections.
+	// - **host**: The record authenticates TCP/IP connections, including SSL and non-SSL connections.
 	//
-	// - **hostssl**: The record matches only TCP/IP connections established over SSL.
+	// - **hostssl**: The record authenticates only TCP/IP connections established over SSL.
 	//
-	// - **hostnossl**: The record matches only TCP/IP connections established without SSL.
+	// - **hostnossl**: The record authenticates only TCP/IP connections established without SSL.
 	//
 	// > If you use the hostssl connection type, you must enable SSL encryption. For more information, see [SSL encryption](https://help.aliyun.com/document_detail/229518.html).
 	//
@@ -248,7 +248,7 @@ type ModifyPGHbaConfigRequestHbaItem struct {
 	//
 	// host
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The users that are allowed to access the database. Enter the usernames of the instance. To specify multiple users, separate them with commas (,).
+	// The users who are allowed to access the database. Enter the usernames of the instance. If you specify multiple users, separate them with commas (,).
 	//
 	// This parameter is required.
 	//
