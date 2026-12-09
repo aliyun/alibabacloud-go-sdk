@@ -33,6 +33,8 @@ type iCreateCustomAgentShrinkRequest interface {
 	GetKnowledgeSemanticConfigListShrink() *string
 	SetName(v string) *CreateCustomAgentShrinkRequest
 	GetName() *string
+	SetOntologyConfigListShrink(v string) *CreateCustomAgentShrinkRequest
+	GetOntologyConfigListShrink() *string
 	SetRecommendQuestionListShrink(v string) *CreateCustomAgentShrinkRequest
 	GetRecommendQuestionListShrink() *string
 	SetRelatedSessionId(v string) *CreateCustomAgentShrinkRequest
@@ -54,9 +56,9 @@ type iCreateCustomAgentShrinkRequest interface {
 type CreateCustomAgentShrinkRequest struct {
 	// The type of the custom agent. Valid values:
 	//
-	// - Default: the system-built-in custom agent. Each workspace can have at most one Default agent, which cannot be deleted.
+	// - Default: The system-built-in custom agent. Each space can have at most one Default agent, which cannot be deleted.
 	//
-	// - Common: a common custom agent.
+	// - Common: A regular custom agent.
 	//
 	// example:
 	//
@@ -66,9 +68,9 @@ type CreateCustomAgentShrinkRequest struct {
 	CallbackConfigShrink *string `json:"CallbackConfig,omitempty" xml:"CallbackConfig,omitempty"`
 	// The creation source. Valid values:
 	//
-	// - Default (leave empty): created by using a form.
+	// - Default: Created by using a form. This is the default value if the parameter is left empty.
 	//
-	// - SmartNew: intelligent development.
+	// - SmartNew: Created by using intelligent development.
 	//
 	// example:
 	//
@@ -80,29 +82,29 @@ type CreateCustomAgentShrinkRequest struct {
 	//
 	// cn-hangzhou
 	DMSUnit *string `json:"DMSUnit,omitempty" xml:"DMSUnit,omitempty"`
-	// The specified data scope in **JSON string format**.
+	// The specified data scope in **JSON character string format**.
 	//
-	// - General parameter description:
+	// - Common parameter descriptions:
 	//
 	//   - tableFlag: true indicates that the data scope is specified.
 	//
-	//   - scope: personal is a fixed value.
+	//   - scope: personal, which is a fixed value.
 	//
-	//   - personal: the parameters passed for file and database types.
+	//   - personal: The parameters passed for file and database types.
 	//
 	// **File type**. Pass parameters in the following format:
 	//
-	// - DataSourceType: remote_data_center is a fixed value.
+	// - DataSourceType: remote_data_center, which is a fixed value.
 	//
-	// - FileId: the file ID.
+	// - FileId: The file ID.
 	//
-	// - Database: the database name returned by the ListDataCenterTable operation, which is usually the file name.
+	// - Database: The database name returned by the ListDataCenterTable operation, which is usually the file name.
 	//
-	// - Tables: the table names returned by the ListDataCenterTable operation.
+	// - Tables: The table names returned by the ListDataCenterTable operation.
 	//
-	// - TableIds: the table IDs returned by the ListDataCenterTable operation.
+	// - TableIds: The table IDs returned by the ListDataCenterTable operation.
 	//
-	// - RegionId: the current region.
+	// - RegionId: The current region.
 	//
 	// ```
 	//
@@ -142,25 +144,25 @@ type CreateCustomAgentShrinkRequest struct {
 	//
 	// **Database type**. Pass parameters in the following format:
 	//
-	// - DataSourceType: database is a fixed value.
+	// - DataSourceType: database, which is a fixed value.
 	//
-	// - DmsInstanceId: the DMS instance ID returned by the data center operation.
+	// - DmsInstanceId: The DMS instance ID returned by the data center operation.
 	//
-	// - DmsDatabaseId: the DMS database ID returned by the data center operation.
+	// - DmsDatabaseId: The DMS database ID returned by the data center operation.
 	//
-	// - FileId: the instance name. (Deprecated)
+	// - FileId: The instance name. **[Deprecated]**
 	//
-	// - DbName: the database name returned by the data center operation.
+	// - DbName: The database name returned by the data center operation.
 	//
-	// - Database: the database name returned by the data center operation.
+	// - Database: The database name returned by the data center operation.
 	//
-	// - Tables: the table names returned by the data center operation.
+	// - Tables: The table names returned by the data center operation.
 	//
-	// - TableIds: the table IDs returned by the data center operation.
+	// - TableIds: The table IDs returned by the data center operation.
 	//
-	// - Engine: the engine type (mysql or postgresql).
+	// - Engine: The engine type, such as mysql or postgresql.
 	//
-	// - RegionId: the current region.
+	// - RegionId: The current region.
 	//
 	// ```
 	//
@@ -240,9 +242,9 @@ type CreateCustomAgentShrinkRequest struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The execution configuration.
 	ExecutionConfigShrink *string `json:"ExecutionConfig,omitempty" xml:"ExecutionConfig,omitempty"`
-	// The instruction.
+	// The instructions.
 	//
-	// - Input limit: up to 10,000 characters.
+	// - Input limit: A maximum of 10,000 characters.
 	//
 	// example:
 	//
@@ -250,7 +252,7 @@ type CreateCustomAgentShrinkRequest struct {
 	//
 	// 1. GMV (Gross Merchandise Volume) refers to the total order amount, including both paid and unpaid orders.
 	//
-	// 2. Order volume is the number of valid orders placed per day.
+	// 2. Order volume refers to the number of valid orders placed per day.
 	//
 	// 3. UV (Unique Visitors) refers to the number of deduplicated users who visit the website or app.
 	//
@@ -258,7 +260,7 @@ type CreateCustomAgentShrinkRequest struct {
 	Instruction *string `json:"Instruction,omitempty" xml:"Instruction,omitempty"`
 	// The knowledge.
 	//
-	// - Input limit: up to 10,000 characters.
+	// - Input limit: A maximum of 10,000 characters.
 	//
 	// example:
 	//
@@ -266,7 +268,7 @@ type CreateCustomAgentShrinkRequest struct {
 	//
 	// 1. GMV (Gross Merchandise Volume) refers to the total order amount, including both paid and unpaid orders.
 	//
-	// 2. Order volume is the number of valid orders placed per day.
+	// 2. Order volume refers to the number of valid orders placed per day.
 	//
 	// 3. UV (Unique Visitors) refers to the number of deduplicated users who visit the website or app.
 	//
@@ -282,9 +284,11 @@ type CreateCustomAgentShrinkRequest struct {
 	//
 	// Agent test name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The ontology configuration list.
+	OntologyConfigListShrink *string `json:"OntologyConfigList,omitempty" xml:"OntologyConfigList,omitempty"`
 	// The list of recommended questions.
 	//
-	// - You can configure up to 10 recommended questions.
+	// - You can configure a maximum of 10 recommended questions.
 	RecommendQuestionListShrink *string `json:"RecommendQuestionList,omitempty" xml:"RecommendQuestionList,omitempty"`
 	// The ID of the referenced historical session.
 	//
@@ -298,7 +302,7 @@ type CreateCustomAgentShrinkRequest struct {
 	//
 	// example:
 	//
-	// The text report requires that all numbers be converted to Chinese numerals instead of Arabic numerals
+	// The text report requires that all numbers be written in Chinese characters instead of Arabic numerals
 	TextReportConfig *string `json:"TextReportConfig,omitempty" xml:"TextReportConfig,omitempty"`
 	// The list of user-specified skills.
 	UserSpecifiedSkillListShrink *string `json:"UserSpecifiedSkillList,omitempty" xml:"UserSpecifiedSkillList,omitempty"`
@@ -306,7 +310,7 @@ type CreateCustomAgentShrinkRequest struct {
 	//
 	// example:
 	//
-	// The web report requires that all numbers be converted to Chinese numerals instead of Arabic numerals
+	// The web report requires that all numbers be written in Chinese characters instead of Arabic numerals
 	WebReportConfig *string `json:"WebReportConfig,omitempty" xml:"WebReportConfig,omitempty"`
 	// The web report theme.
 	//
@@ -376,6 +380,10 @@ func (s *CreateCustomAgentShrinkRequest) GetKnowledgeSemanticConfigListShrink() 
 
 func (s *CreateCustomAgentShrinkRequest) GetName() *string {
 	return s.Name
+}
+
+func (s *CreateCustomAgentShrinkRequest) GetOntologyConfigListShrink() *string {
+	return s.OntologyConfigListShrink
 }
 
 func (s *CreateCustomAgentShrinkRequest) GetRecommendQuestionListShrink() *string {
@@ -467,6 +475,11 @@ func (s *CreateCustomAgentShrinkRequest) SetKnowledgeSemanticConfigListShrink(v 
 
 func (s *CreateCustomAgentShrinkRequest) SetName(v string) *CreateCustomAgentShrinkRequest {
 	s.Name = &v
+	return s
+}
+
+func (s *CreateCustomAgentShrinkRequest) SetOntologyConfigListShrink(v string) *CreateCustomAgentShrinkRequest {
+	s.OntologyConfigListShrink = &v
 	return s
 }
 

@@ -1026,6 +1026,10 @@ func (client *Client) CreateCustomAgentWithOptions(tmpReq *CreateCustomAgentRequ
 		request.KnowledgeSemanticConfigListShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.KnowledgeSemanticConfigList, dara.String("KnowledgeSemanticConfigList"), dara.String("json"))
 	}
 
+	if !dara.IsNil(tmpReq.OntologyConfigList) {
+		request.OntologyConfigListShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.OntologyConfigList, dara.String("OntologyConfigList"), dara.String("json"))
+	}
+
 	if !dara.IsNil(tmpReq.RecommendQuestionList) {
 		request.RecommendQuestionListShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.RecommendQuestionList, dara.String("RecommendQuestionList"), dara.String("json"))
 	}
@@ -1085,6 +1089,10 @@ func (client *Client) CreateCustomAgentWithOptions(tmpReq *CreateCustomAgentRequ
 
 	if !dara.IsNil(request.Name) {
 		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.OntologyConfigListShrink) {
+		query["OntologyConfigList"] = request.OntologyConfigListShrink
 	}
 
 	if !dara.IsNil(request.RecommendQuestionListShrink) {
@@ -3038,7 +3046,7 @@ func (client *Client) DeleteWorkspaceCode(request *DeleteWorkspaceCodeRequest) (
 
 // Summary:
 //
-// Queries the details of a custom agent by custom agent ID.
+// Retrieves the details of a custom agent by custom agent ID.
 //
 // @param request - DescribeCustomAgentRequest
 //
@@ -3086,7 +3094,7 @@ func (client *Client) DescribeCustomAgentWithOptions(request *DescribeCustomAgen
 
 // Summary:
 //
-// Queries the details of a custom agent by custom agent ID.
+// Retrieves the details of a custom agent by custom agent ID.
 //
 // @param request - DescribeCustomAgentRequest
 //
@@ -6625,7 +6633,7 @@ func (client *Client) ListAirflows(request *ListAirflowsRequest) (_result *ListA
 
 // Summary:
 //
-// Lists all custom agents in personal and team workspaces.
+// # ListCustomAgent retrieves all custom agents in personal and workspace spaces
 //
 // @param request - ListCustomAgentRequest
 //
@@ -6693,7 +6701,7 @@ func (client *Client) ListCustomAgentWithOptions(request *ListCustomAgentRequest
 
 // Summary:
 //
-// Lists all custom agents in personal and team workspaces.
+// # ListCustomAgent retrieves all custom agents in personal and workspace spaces
 //
 // @param request - ListCustomAgentRequest
 //
@@ -7271,20 +7279,26 @@ func (client *Client) ListDataAgentMemory(request *ListDataAgentMemoryRequest) (
 
 // Summary:
 //
-// Retrieves the list of historical session descriptions for Data Agent.
+// Retrieves a list of historical Data Agent session descriptions.
 //
-// @param request - ListDataAgentSessionRequest
+// @param tmpReq - ListDataAgentSessionRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ListDataAgentSessionResponse
-func (client *Client) ListDataAgentSessionWithOptions(request *ListDataAgentSessionRequest, runtime *dara.RuntimeOptions) (_result *ListDataAgentSessionResponse, _err error) {
+func (client *Client) ListDataAgentSessionWithOptions(tmpReq *ListDataAgentSessionRequest, runtime *dara.RuntimeOptions) (_result *ListDataAgentSessionResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &ListDataAgentSessionShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ExcludeSessionEntries) {
+		request.ExcludeSessionEntriesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ExcludeSessionEntries, dara.String("ExcludeSessionEntries"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.CreateEndTime) {
 		query["CreateEndTime"] = request.CreateEndTime
@@ -7304,6 +7318,10 @@ func (client *Client) ListDataAgentSessionWithOptions(request *ListDataAgentSess
 
 	if !dara.IsNil(request.DMSUnit) {
 		query["DMSUnit"] = request.DMSUnit
+	}
+
+	if !dara.IsNil(request.ExcludeSessionEntriesShrink) {
+		query["ExcludeSessionEntries"] = request.ExcludeSessionEntriesShrink
 	}
 
 	if !dara.IsNil(request.IsSaved) {
@@ -7359,7 +7377,7 @@ func (client *Client) ListDataAgentSessionWithOptions(request *ListDataAgentSess
 
 // Summary:
 //
-// Retrieves the list of historical session descriptions for Data Agent.
+// Retrieves a list of historical Data Agent session descriptions.
 //
 // @param request - ListDataAgentSessionRequest
 //
@@ -8597,7 +8615,7 @@ func (client *Client) ListWorkspaceCode(request *ListWorkspaceCodeRequest) (_res
 
 // Summary:
 //
-// Modifies a custom agent in a personal or team workspace.
+// Modifies a custom agent in a personal space or workspace.
 //
 // @param tmpReq - ModifyCustomAgentRequest
 //
@@ -8627,6 +8645,10 @@ func (client *Client) ModifyCustomAgentWithOptions(tmpReq *ModifyCustomAgentRequ
 
 	if !dara.IsNil(tmpReq.KnowledgeSemanticConfigList) {
 		request.KnowledgeSemanticConfigListShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.KnowledgeSemanticConfigList, dara.String("KnowledgeSemanticConfigList"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.OntologyConfigList) {
+		request.OntologyConfigListShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.OntologyConfigList, dara.String("OntologyConfigList"), dara.String("json"))
 	}
 
 	if !dara.IsNil(tmpReq.RecommendQuestionList) {
@@ -8686,6 +8708,10 @@ func (client *Client) ModifyCustomAgentWithOptions(tmpReq *ModifyCustomAgentRequ
 		query["Name"] = request.Name
 	}
 
+	if !dara.IsNil(request.OntologyConfigListShrink) {
+		query["OntologyConfigList"] = request.OntologyConfigListShrink
+	}
+
 	if !dara.IsNil(request.RecommendQuestionListShrink) {
 		query["RecommendQuestionList"] = request.RecommendQuestionListShrink
 	}
@@ -8743,7 +8769,7 @@ func (client *Client) ModifyCustomAgentWithOptions(tmpReq *ModifyCustomAgentRequ
 
 // Summary:
 //
-// Modifies a custom agent in a personal or team workspace.
+// Modifies a custom agent in a personal space or workspace.
 //
 // @param request - ModifyCustomAgentRequest
 //

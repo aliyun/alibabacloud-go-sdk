@@ -31,6 +31,8 @@ type iModifyCustomAgentRequest interface {
 	GetKnowledgeSemanticConfigList() []*ModifyCustomAgentRequestKnowledgeSemanticConfigList
 	SetName(v string) *ModifyCustomAgentRequest
 	GetName() *string
+	SetOntologyConfigList(v []*ModifyCustomAgentRequestOntologyConfigList) *ModifyCustomAgentRequest
+	GetOntologyConfigList() []*ModifyCustomAgentRequestOntologyConfigList
 	SetRecommendQuestionList(v []*string) *ModifyCustomAgentRequest
 	GetRecommendQuestionList() []*string
 	SetRelatedSessionId(v string) *ModifyCustomAgentRequest
@@ -52,7 +54,7 @@ type iModifyCustomAgentRequest interface {
 type ModifyCustomAgentRequest struct {
 	// The callback feature configuration.
 	CallbackConfig *ModifyCustomAgentRequestCallbackConfig `json:"CallbackConfig,omitempty" xml:"CallbackConfig,omitempty" type:"Struct"`
-	// The ID of the custom agent.
+	// The custom agent ID.
 	//
 	// This parameter is required.
 	//
@@ -68,15 +70,15 @@ type ModifyCustomAgentRequest struct {
 	DMSUnit *string `json:"DMSUnit,omitempty" xml:"DMSUnit,omitempty"`
 	// The specified data scope in **JSON character string format**.
 	//
-	// - General metric descriptions
+	// - General parameter description:
 	//
-	//   - tableFlag: true indicates that the data scope is specified.
+	//   - tableFlag: true indicates a specified data scope.
 	//
 	//   - scope: personal is a fixed value.
 	//
 	//   - personal: parameters for file and database types.
 	//
-	// **File type**: Pass parameters in the following format:
+	// **File type**, pass parameters in the following format:
 	//
 	// - DataSourceType: remote_data_center is a fixed value.
 	//
@@ -126,25 +128,25 @@ type ModifyCustomAgentRequest struct {
 	//
 	// ```
 	//
-	// **Database type**: Pass parameters in the following format:
+	// **Database type**, pass parameters in the following format:
 	//
 	// - DataSourceType: database is a fixed value.
 	//
-	// - DmsInstanceId: the DMS instance ID returned by the data center API.
+	// - DmsInstanceId: the DMS instance ID returned by the data center operation.
 	//
-	// - DmsDatabaseId: the DMS database ID returned by the data center API.
+	// - DmsDatabaseId: the DMS database ID returned by the data center operation.
 	//
-	// - FileId: **[Deprecated]*	- The instance name.
+	// - FileId: the instance name (deprecated).
 	//
-	// - DbName: the database name returned by the data center API.
+	// - DbName: the database name returned by the data center operation.
 	//
-	// - Database: the database name returned by the data center API.
+	// - Database: the database name returned by the data center operation.
 	//
-	// - Tables: the table names returned by the data center API.
+	// - Tables: the table names returned by the data center operation.
 	//
-	// - TableIds: the table IDs returned by the data center API.
+	// - TableIds: the table IDs returned by the data center operation.
 	//
-	// - Engine: the DPI engine type, such as mysql or postgresql.
+	// - Engine: the engine type (mysql, postgresql).
 	//
 	// - RegionId: the current region.
 	//
@@ -236,7 +238,7 @@ type ModifyCustomAgentRequest struct {
 	//
 	// 1. Monitor core metrics (GMV, order volume, UV, conversion rate) on a daily, weekly, and monthly basis to analyze trend changes and year-over-year or month-over-month fluctuations.
 	//
-	// 2. Segment by new and returning customers, channels, and regions to identify growth drivers and shortcomings.
+	// 2. Segment by new and existing customers, channels, and regions to identify growth drivers and weaknesses.
 	//
 	// 3. Conduct funnel analysis based on user behavior paths (browse -> add to cart -> pay) to locate churn points
 	Instruction *string `json:"Instruction,omitempty" xml:"Instruction,omitempty"`
@@ -266,6 +268,8 @@ type ModifyCustomAgentRequest struct {
 	//
 	// Agent test name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The ontology configuration list.
+	OntologyConfigList []*ModifyCustomAgentRequestOntologyConfigList `json:"OntologyConfigList,omitempty" xml:"OntologyConfigList,omitempty" type:"Repeated"`
 	// The list of recommended questions.
 	//
 	// - You can configure up to 10 recommended questions.
@@ -280,11 +284,11 @@ type ModifyCustomAgentRequest struct {
 	ScheduleTaskConfig *ModifyCustomAgentRequestScheduleTaskConfig `json:"ScheduleTaskConfig,omitempty" xml:"ScheduleTaskConfig,omitempty" type:"Struct"`
 	// The text report format.
 	//
-	// - Input limit: up to 10,000 characters.
+	//  - Input limit: up to 10,000 characters.
 	//
 	// example:
 	//
-	// For the text report, do not use Arabic numerals. Convert all numbers to Chinese numerals
+	// The text report requires that all numbers be spelled out as words instead of using Arabic numerals
 	TextReportConfig *string `json:"TextReportConfig,omitempty" xml:"TextReportConfig,omitempty"`
 	// The list of user-specified skills.
 	UserSpecifiedSkillList []*string `json:"UserSpecifiedSkillList,omitempty" xml:"UserSpecifiedSkillList,omitempty" type:"Repeated"`
@@ -294,19 +298,19 @@ type ModifyCustomAgentRequest struct {
 	//
 	// example:
 	//
-	// For the web report, do not use Arabic numerals. Convert all numbers to Chinese numerals
+	// The web report requires that all numbers be spelled out as words instead of using Arabic numerals
 	WebReportConfig *string `json:"WebReportConfig,omitempty" xml:"WebReportConfig,omitempty"`
 	// The web report theme. Valid values:
 	//
-	// - default: Default.
+	// - default: default
 	//
-	// - journal: Journal.
+	// - journal: journal
 	//
-	// - legacy: Legacy.
+	// - legacy: legacy
 	//
-	// - neobrutalism: Neobrutalism.
+	// - neobrutalism: neobrutalism
 	//
-	// - infographic: Infographic.
+	// - infographic: infographic
 	//
 	// example:
 	//
@@ -370,6 +374,10 @@ func (s *ModifyCustomAgentRequest) GetKnowledgeSemanticConfigList() []*ModifyCus
 
 func (s *ModifyCustomAgentRequest) GetName() *string {
 	return s.Name
+}
+
+func (s *ModifyCustomAgentRequest) GetOntologyConfigList() []*ModifyCustomAgentRequestOntologyConfigList {
+	return s.OntologyConfigList
 }
 
 func (s *ModifyCustomAgentRequest) GetRecommendQuestionList() []*string {
@@ -459,6 +467,11 @@ func (s *ModifyCustomAgentRequest) SetName(v string) *ModifyCustomAgentRequest {
 	return s
 }
 
+func (s *ModifyCustomAgentRequest) SetOntologyConfigList(v []*ModifyCustomAgentRequestOntologyConfigList) *ModifyCustomAgentRequest {
+	s.OntologyConfigList = v
+	return s
+}
+
 func (s *ModifyCustomAgentRequest) SetRecommendQuestionList(v []*string) *ModifyCustomAgentRequest {
 	s.RecommendQuestionList = v
 	return s
@@ -528,6 +541,15 @@ func (s *ModifyCustomAgentRequest) Validate() error {
 			}
 		}
 	}
+	if s.OntologyConfigList != nil {
+		for _, item := range s.OntologyConfigList {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.ScheduleTaskConfig != nil {
 		if err := s.ScheduleTaskConfig.Validate(); err != nil {
 			return err
@@ -537,19 +559,19 @@ func (s *ModifyCustomAgentRequest) Validate() error {
 }
 
 type ModifyCustomAgentRequestCallbackConfig struct {
-	// The callback tool calling parameters used to invoke the callback tool.
+	// The parameters to invoke the callback tool.
 	//
 	// example:
 	//
 	// {"ID":"test"}
 	CallbackArgs *string `json:"CallbackArgs,omitempty" xml:"CallbackArgs,omitempty"`
-	// The prompt for generating callback tool calling parameters to invoke the callback tool.
+	// The prompt for generating parameters to invoke the callback tool.
 	//
 	// example:
 	//
 	// send web report to 123456@163.com
 	CallbackPrompt *string `json:"CallbackPrompt,omitempty" xml:"CallbackPrompt,omitempty"`
-	// The timing of callback tool calling to invoke the callback tool.
+	// The timing to invoke the callback tool.
 	//
 	// example:
 	//
@@ -627,9 +649,9 @@ func (s *ModifyCustomAgentRequestCallbackConfig) Validate() error {
 }
 
 type ModifyCustomAgentRequestExecutionConfig struct {
-	// The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is false and SkipPlan is false.*	- Valid values: [0, 1].
+	// The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
 	//
-	// Descriptions of specific values:
+	// The following are descriptions of some tendency values:
 	//
 	// - 0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
 	//
@@ -637,7 +659,7 @@ type ModifyCustomAgentRequestExecutionConfig struct {
 	//
 	// - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
 	//
-	// - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there is critical ambiguity in the goals, scope, business criteria, or acceptance standards.
+	// - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance standards.
 	//
 	// - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
 	//
@@ -645,7 +667,7 @@ type ModifyCustomAgentRequestExecutionConfig struct {
 	//
 	// 1.0
 	ClarificationTendency *float64 `json:"ClarificationTendency,omitempty" xml:"ClarificationTendency,omitempty"`
-	// Specifies whether to disable appending data sources during the session.
+	// Specifies whether to prohibit appending data sources in the session.
 	//
 	// example:
 	//
@@ -746,9 +768,9 @@ func (s *ModifyCustomAgentRequestExecutionConfig) Validate() error {
 type ModifyCustomAgentRequestKnowledgeConfigList struct {
 	// The access type. If you do not specify this parameter, the default value is mcp. Valid values:
 	//
-	// - mcp: Access through MCP. You must specify the McpServerId parameter.
+	// - mcp: Access through MCP. You must pass the McpServerId parameter.
 	//
-	// - dms_kb: Access through DMS knowledge base. You must specify the KbUuid parameter.
+	// - dms_kb: Access through DMS knowledge base. You must pass the KbUuid parameter.
 	//
 	// example:
 	//
@@ -828,9 +850,9 @@ type ModifyCustomAgentRequestKnowledgeSemanticConfigList struct {
 	KnowledgeUuid *string `json:"KnowledgeUuid,omitempty" xml:"KnowledgeUuid,omitempty"`
 	// The knowledge semantic type. Valid values:
 	//
-	// - sql_template: SQL template.
+	// - sql_template: SQL template
 	//
-	// - ossie_model: Ossie semantic view.
+	// - ossie_model: Ossie semantic view
 	//
 	// example:
 	//
@@ -883,6 +905,66 @@ func (s *ModifyCustomAgentRequestKnowledgeSemanticConfigList) SetType(v string) 
 }
 
 func (s *ModifyCustomAgentRequestKnowledgeSemanticConfigList) Validate() error {
+	return dara.Validate(s)
+}
+
+type ModifyCustomAgentRequestOntologyConfigList struct {
+	// The business space ID.
+	//
+	// example:
+	//
+	// sp_43bd****9ef
+	BusinessSpaceId *string `json:"BusinessSpaceId,omitempty" xml:"BusinessSpaceId,omitempty"`
+	// The ontology instance ID.
+	//
+	// example:
+	//
+	// 4z9dcgqhz*******t2bgu
+	InstanceUuid *string `json:"InstanceUuid,omitempty" xml:"InstanceUuid,omitempty"`
+	// The ontology knowledge space ID.
+	//
+	// example:
+	//
+	// sp_d2bbf****986
+	KnowledgeSpaceId *string `json:"KnowledgeSpaceId,omitempty" xml:"KnowledgeSpaceId,omitempty"`
+}
+
+func (s ModifyCustomAgentRequestOntologyConfigList) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ModifyCustomAgentRequestOntologyConfigList) GoString() string {
+	return s.String()
+}
+
+func (s *ModifyCustomAgentRequestOntologyConfigList) GetBusinessSpaceId() *string {
+	return s.BusinessSpaceId
+}
+
+func (s *ModifyCustomAgentRequestOntologyConfigList) GetInstanceUuid() *string {
+	return s.InstanceUuid
+}
+
+func (s *ModifyCustomAgentRequestOntologyConfigList) GetKnowledgeSpaceId() *string {
+	return s.KnowledgeSpaceId
+}
+
+func (s *ModifyCustomAgentRequestOntologyConfigList) SetBusinessSpaceId(v string) *ModifyCustomAgentRequestOntologyConfigList {
+	s.BusinessSpaceId = &v
+	return s
+}
+
+func (s *ModifyCustomAgentRequestOntologyConfigList) SetInstanceUuid(v string) *ModifyCustomAgentRequestOntologyConfigList {
+	s.InstanceUuid = &v
+	return s
+}
+
+func (s *ModifyCustomAgentRequestOntologyConfigList) SetKnowledgeSpaceId(v string) *ModifyCustomAgentRequestOntologyConfigList {
+	s.KnowledgeSpaceId = &v
+	return s
+}
+
+func (s *ModifyCustomAgentRequestOntologyConfigList) Validate() error {
 	return dara.Validate(s)
 }
 

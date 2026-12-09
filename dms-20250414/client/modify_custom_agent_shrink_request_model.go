@@ -31,6 +31,8 @@ type iModifyCustomAgentShrinkRequest interface {
 	GetKnowledgeSemanticConfigListShrink() *string
 	SetName(v string) *ModifyCustomAgentShrinkRequest
 	GetName() *string
+	SetOntologyConfigListShrink(v string) *ModifyCustomAgentShrinkRequest
+	GetOntologyConfigListShrink() *string
 	SetRecommendQuestionListShrink(v string) *ModifyCustomAgentShrinkRequest
 	GetRecommendQuestionListShrink() *string
 	SetRelatedSessionId(v string) *ModifyCustomAgentShrinkRequest
@@ -52,7 +54,7 @@ type iModifyCustomAgentShrinkRequest interface {
 type ModifyCustomAgentShrinkRequest struct {
 	// The callback feature configuration.
 	CallbackConfigShrink *string `json:"CallbackConfig,omitempty" xml:"CallbackConfig,omitempty"`
-	// The ID of the custom agent.
+	// The custom agent ID.
 	//
 	// This parameter is required.
 	//
@@ -68,15 +70,15 @@ type ModifyCustomAgentShrinkRequest struct {
 	DMSUnit *string `json:"DMSUnit,omitempty" xml:"DMSUnit,omitempty"`
 	// The specified data scope in **JSON character string format**.
 	//
-	// - General metric descriptions
+	// - General parameter description:
 	//
-	//   - tableFlag: true indicates that the data scope is specified.
+	//   - tableFlag: true indicates a specified data scope.
 	//
 	//   - scope: personal is a fixed value.
 	//
 	//   - personal: parameters for file and database types.
 	//
-	// **File type**: Pass parameters in the following format:
+	// **File type**, pass parameters in the following format:
 	//
 	// - DataSourceType: remote_data_center is a fixed value.
 	//
@@ -126,25 +128,25 @@ type ModifyCustomAgentShrinkRequest struct {
 	//
 	// ```
 	//
-	// **Database type**: Pass parameters in the following format:
+	// **Database type**, pass parameters in the following format:
 	//
 	// - DataSourceType: database is a fixed value.
 	//
-	// - DmsInstanceId: the DMS instance ID returned by the data center API.
+	// - DmsInstanceId: the DMS instance ID returned by the data center operation.
 	//
-	// - DmsDatabaseId: the DMS database ID returned by the data center API.
+	// - DmsDatabaseId: the DMS database ID returned by the data center operation.
 	//
-	// - FileId: **[Deprecated]*	- The instance name.
+	// - FileId: the instance name (deprecated).
 	//
-	// - DbName: the database name returned by the data center API.
+	// - DbName: the database name returned by the data center operation.
 	//
-	// - Database: the database name returned by the data center API.
+	// - Database: the database name returned by the data center operation.
 	//
-	// - Tables: the table names returned by the data center API.
+	// - Tables: the table names returned by the data center operation.
 	//
-	// - TableIds: the table IDs returned by the data center API.
+	// - TableIds: the table IDs returned by the data center operation.
 	//
-	// - Engine: the DPI engine type, such as mysql or postgresql.
+	// - Engine: the engine type (mysql, postgresql).
 	//
 	// - RegionId: the current region.
 	//
@@ -236,7 +238,7 @@ type ModifyCustomAgentShrinkRequest struct {
 	//
 	// 1. Monitor core metrics (GMV, order volume, UV, conversion rate) on a daily, weekly, and monthly basis to analyze trend changes and year-over-year or month-over-month fluctuations.
 	//
-	// 2. Segment by new and returning customers, channels, and regions to identify growth drivers and shortcomings.
+	// 2. Segment by new and existing customers, channels, and regions to identify growth drivers and weaknesses.
 	//
 	// 3. Conduct funnel analysis based on user behavior paths (browse -> add to cart -> pay) to locate churn points
 	Instruction *string `json:"Instruction,omitempty" xml:"Instruction,omitempty"`
@@ -266,6 +268,8 @@ type ModifyCustomAgentShrinkRequest struct {
 	//
 	// Agent test name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The ontology configuration list.
+	OntologyConfigListShrink *string `json:"OntologyConfigList,omitempty" xml:"OntologyConfigList,omitempty"`
 	// The list of recommended questions.
 	//
 	// - You can configure up to 10 recommended questions.
@@ -280,11 +284,11 @@ type ModifyCustomAgentShrinkRequest struct {
 	ScheduleTaskConfigShrink *string `json:"ScheduleTaskConfig,omitempty" xml:"ScheduleTaskConfig,omitempty"`
 	// The text report format.
 	//
-	// - Input limit: up to 10,000 characters.
+	//  - Input limit: up to 10,000 characters.
 	//
 	// example:
 	//
-	// For the text report, do not use Arabic numerals. Convert all numbers to Chinese numerals
+	// The text report requires that all numbers be spelled out as words instead of using Arabic numerals
 	TextReportConfig *string `json:"TextReportConfig,omitempty" xml:"TextReportConfig,omitempty"`
 	// The list of user-specified skills.
 	UserSpecifiedSkillListShrink *string `json:"UserSpecifiedSkillList,omitempty" xml:"UserSpecifiedSkillList,omitempty"`
@@ -294,19 +298,19 @@ type ModifyCustomAgentShrinkRequest struct {
 	//
 	// example:
 	//
-	// For the web report, do not use Arabic numerals. Convert all numbers to Chinese numerals
+	// The web report requires that all numbers be spelled out as words instead of using Arabic numerals
 	WebReportConfig *string `json:"WebReportConfig,omitempty" xml:"WebReportConfig,omitempty"`
 	// The web report theme. Valid values:
 	//
-	// - default: Default.
+	// - default: default
 	//
-	// - journal: Journal.
+	// - journal: journal
 	//
-	// - legacy: Legacy.
+	// - legacy: legacy
 	//
-	// - neobrutalism: Neobrutalism.
+	// - neobrutalism: neobrutalism
 	//
-	// - infographic: Infographic.
+	// - infographic: infographic
 	//
 	// example:
 	//
@@ -370,6 +374,10 @@ func (s *ModifyCustomAgentShrinkRequest) GetKnowledgeSemanticConfigListShrink() 
 
 func (s *ModifyCustomAgentShrinkRequest) GetName() *string {
 	return s.Name
+}
+
+func (s *ModifyCustomAgentShrinkRequest) GetOntologyConfigListShrink() *string {
+	return s.OntologyConfigListShrink
 }
 
 func (s *ModifyCustomAgentShrinkRequest) GetRecommendQuestionListShrink() *string {
@@ -456,6 +464,11 @@ func (s *ModifyCustomAgentShrinkRequest) SetKnowledgeSemanticConfigListShrink(v 
 
 func (s *ModifyCustomAgentShrinkRequest) SetName(v string) *ModifyCustomAgentShrinkRequest {
 	s.Name = &v
+	return s
+}
+
+func (s *ModifyCustomAgentShrinkRequest) SetOntologyConfigListShrink(v string) *ModifyCustomAgentShrinkRequest {
+	s.OntologyConfigListShrink = &v
 	return s
 }
 

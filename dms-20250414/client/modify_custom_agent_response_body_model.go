@@ -119,15 +119,15 @@ func (s *ModifyCustomAgentResponseBody) Validate() error {
 type ModifyCustomAgentResponseBodyData struct {
 	// The custom agent type. Valid values:
 	//
-	// - Default: The built-in custom agent. Each workspace can have at most one Default agent, which cannot be deleted.
+	// - Default: The system-built-in custom agent. Each workspace can have at most one Default agent, and it cannot be deleted.
 	//
-	// - Common: A regular custom agent.
+	// - Common: A common custom agent.
 	//
 	// example:
 	//
 	// Common
 	AgentType *string `json:"AgentType,omitempty" xml:"AgentType,omitempty"`
-	// The main Alibaba Cloud account ID.
+	// The primary Alibaba Cloud account ID.
 	//
 	// example:
 	//
@@ -147,7 +147,7 @@ type ModifyCustomAgentResponseBodyData struct {
 	//
 	// HaoY*****
 	CreatorUserName *string `json:"CreatorUserName,omitempty" xml:"CreatorUserName,omitempty"`
-	// The ID of the custom agent.
+	// The custom agent ID.
 	//
 	// example:
 	//
@@ -221,7 +221,7 @@ type ModifyCustomAgentResponseBodyData struct {
 	//
 	// 1. Monitor core metrics (GMV, order volume, UV, conversion rate) on a daily, weekly, and monthly basis to analyze trend changes and year-over-year or month-over-month fluctuations.
 	//
-	// 2. Segment by new and returning customers, channels, and regions to identify growth drivers and shortcomings.
+	// 2. Segment by new and existing customers, channels, and regions to identify growth drivers and weaknesses.
 	//
 	// 3. Conduct funnel analysis based on user behavior paths (browse -> add to cart -> pay) to locate churn points
 	Instruction *string `json:"Instruction,omitempty" xml:"Instruction,omitempty"`
@@ -269,7 +269,7 @@ type ModifyCustomAgentResponseBodyData struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The next run time of the scheduled task.
 	//
-	// - Timestamp format.
+	// - UNIX timestamp format.
 	//
 	// example:
 	//
@@ -281,6 +281,8 @@ type ModifyCustomAgentResponseBodyData struct {
 	//
 	// 2025-12-11T14:04:32.000+00:00
 	OfflineTime *string `json:"OfflineTime,omitempty" xml:"OfflineTime,omitempty"`
+	// The ontology configuration list.
+	OntologyConfigList []*ModifyCustomAgentResponseBodyDataOntologyConfigList `json:"OntologyConfigList,omitempty" xml:"OntologyConfigList,omitempty" type:"Repeated"`
 	// The list of recommended questions.
 	//
 	// - You can configure up to 10 recommended questions.
@@ -305,7 +307,7 @@ type ModifyCustomAgentResponseBodyData struct {
 	ReleaseTime *string `json:"ReleaseTime,omitempty" xml:"ReleaseTime,omitempty"`
 	// The scheduled task configuration.
 	ScheduleTaskConfig *ModifyCustomAgentResponseBodyDataScheduleTaskConfig `json:"ScheduleTaskConfig,omitempty" xml:"ScheduleTaskConfig,omitempty" type:"Struct"`
-	// The status of the custom agent.
+	// The custom agent status.
 	//
 	// example:
 	//
@@ -315,7 +317,7 @@ type ModifyCustomAgentResponseBodyData struct {
 	//
 	// example:
 	//
-	// For the text report, do not use Arabic numerals. Convert all numbers to Chinese numerals
+	// The text report requires that all numbers be spelled out as words instead of using Arabic numerals
 	TextReportConfig *string `json:"TextReportConfig,omitempty" xml:"TextReportConfig,omitempty"`
 	// The list of user-specified skills.
 	UserSpecifiedSkillList []*string `json:"UserSpecifiedSkillList,omitempty" xml:"UserSpecifiedSkillList,omitempty" type:"Repeated"`
@@ -323,19 +325,19 @@ type ModifyCustomAgentResponseBodyData struct {
 	//
 	// example:
 	//
-	// For the web report, do not use Arabic numerals. Convert all numbers to Chinese numerals
+	// The web report requires that all numbers be spelled out as words instead of using Arabic numerals
 	WebReportConfig *string `json:"WebReportConfig,omitempty" xml:"WebReportConfig,omitempty"`
 	// The web report theme. Valid values:
 	//
-	// - default: Default.
+	// - default: default
 	//
-	// - journal: Journal.
+	// - journal: journal
 	//
-	// - legacy: Legacy.
+	// - legacy: legacy
 	//
-	// - neobrutalism: Neobrutalism.
+	// - neobrutalism: neobrutalism
 	//
-	// - infographic: Infographic.
+	// - infographic: infographic
 	//
 	// example:
 	//
@@ -447,6 +449,10 @@ func (s *ModifyCustomAgentResponseBodyData) GetNextRuntime() *int64 {
 
 func (s *ModifyCustomAgentResponseBodyData) GetOfflineTime() *string {
 	return s.OfflineTime
+}
+
+func (s *ModifyCustomAgentResponseBodyData) GetOntologyConfigList() []*ModifyCustomAgentResponseBodyDataOntologyConfigList {
+	return s.OntologyConfigList
 }
 
 func (s *ModifyCustomAgentResponseBodyData) GetRecommendQuestionList() []*string {
@@ -608,6 +614,11 @@ func (s *ModifyCustomAgentResponseBodyData) SetOfflineTime(v string) *ModifyCust
 	return s
 }
 
+func (s *ModifyCustomAgentResponseBodyData) SetOntologyConfigList(v []*ModifyCustomAgentResponseBodyDataOntologyConfigList) *ModifyCustomAgentResponseBodyData {
+	s.OntologyConfigList = v
+	return s
+}
+
 func (s *ModifyCustomAgentResponseBodyData) SetRecommendQuestionList(v []*string) *ModifyCustomAgentResponseBodyData {
 	s.RecommendQuestionList = v
 	return s
@@ -692,6 +703,15 @@ func (s *ModifyCustomAgentResponseBodyData) Validate() error {
 			}
 		}
 	}
+	if s.OntologyConfigList != nil {
+		for _, item := range s.OntologyConfigList {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.ScheduleTaskConfig != nil {
 		if err := s.ScheduleTaskConfig.Validate(); err != nil {
 			return err
@@ -707,7 +727,7 @@ type ModifyCustomAgentResponseBodyDataCallbackConfig struct {
 	//
 	// {"ID":"test"}
 	CallbackArgs *string `json:"CallbackArgs,omitempty" xml:"CallbackArgs,omitempty"`
-	// The prompt for generating parameters to invoke callback tool calling.
+	// The prompt for generating callback tool calling parameters to invoke.
 	//
 	// example:
 	//
@@ -791,9 +811,9 @@ func (s *ModifyCustomAgentResponseBodyDataCallbackConfig) Validate() error {
 }
 
 type ModifyCustomAgentResponseBodyDataExecutionConfig struct {
-	// The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is false and SkipPlan is false.*	- Valid values: [0, 1].
+	// The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
 	//
-	// Descriptions of specific values:
+	// The following are descriptions of some tendency values:
 	//
 	// - 0.0: Do not ask questions at all. The agent does not ask the user any questions, skips confirmation after generating the plan, and executes it directly.
 	//
@@ -801,7 +821,7 @@ type ModifyCustomAgentResponseBodyDataExecutionConfig struct {
 	//
 	// - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
 	//
-	// - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there is critical ambiguity in the goals, scope, business criteria, or acceptance standards.
+	// - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance standards.
 	//
 	// - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
 	//
@@ -809,7 +829,7 @@ type ModifyCustomAgentResponseBodyDataExecutionConfig struct {
 	//
 	// 1.0
 	ClarificationTendency *float64 `json:"ClarificationTendency,omitempty" xml:"ClarificationTendency,omitempty"`
-	// Specifies whether to disable appending data sources during the session.
+	// Specifies whether to prohibit appending data sources in the session.
 	//
 	// example:
 	//
@@ -910,9 +930,9 @@ func (s *ModifyCustomAgentResponseBodyDataExecutionConfig) Validate() error {
 type ModifyCustomAgentResponseBodyDataKnowledgeConfigList struct {
 	// The access type. Valid values:
 	//
-	// - mcp: access through MCP
+	// - mcp: Access through MCP.
 	//
-	// - dms_kb: access through the DMS knowledge base
+	// - dms_kb: Access through the DMS knowledge base.
 	//
 	// example:
 	//
@@ -992,9 +1012,9 @@ type ModifyCustomAgentResponseBodyDataKnowledgeSemanticConfigList struct {
 	KnowledgeUuid *string `json:"KnowledgeUuid,omitempty" xml:"KnowledgeUuid,omitempty"`
 	// The knowledge semantic type. Valid values:
 	//
-	// - sql_template: SQL template.
+	// - sql_template: SQL template
 	//
-	// - ossie_model: Ossie semantic view.
+	// - ossie_model: Ossie semantic view
 	//
 	// example:
 	//
@@ -1047,6 +1067,66 @@ func (s *ModifyCustomAgentResponseBodyDataKnowledgeSemanticConfigList) SetType(v
 }
 
 func (s *ModifyCustomAgentResponseBodyDataKnowledgeSemanticConfigList) Validate() error {
+	return dara.Validate(s)
+}
+
+type ModifyCustomAgentResponseBodyDataOntologyConfigList struct {
+	// The ontology business workspace ID.
+	//
+	// example:
+	//
+	// sp_43bd****9ef
+	BusinessSpaceId *string `json:"BusinessSpaceId,omitempty" xml:"BusinessSpaceId,omitempty"`
+	// The ontology instance ID.
+	//
+	// example:
+	//
+	// 4z9dcgqhz*******t2bgu
+	InstanceUuid *string `json:"InstanceUuid,omitempty" xml:"InstanceUuid,omitempty"`
+	// The ontology knowledge space ID.
+	//
+	// example:
+	//
+	// sp_d2bbf****986
+	KnowledgeSpaceId *string `json:"KnowledgeSpaceId,omitempty" xml:"KnowledgeSpaceId,omitempty"`
+}
+
+func (s ModifyCustomAgentResponseBodyDataOntologyConfigList) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ModifyCustomAgentResponseBodyDataOntologyConfigList) GoString() string {
+	return s.String()
+}
+
+func (s *ModifyCustomAgentResponseBodyDataOntologyConfigList) GetBusinessSpaceId() *string {
+	return s.BusinessSpaceId
+}
+
+func (s *ModifyCustomAgentResponseBodyDataOntologyConfigList) GetInstanceUuid() *string {
+	return s.InstanceUuid
+}
+
+func (s *ModifyCustomAgentResponseBodyDataOntologyConfigList) GetKnowledgeSpaceId() *string {
+	return s.KnowledgeSpaceId
+}
+
+func (s *ModifyCustomAgentResponseBodyDataOntologyConfigList) SetBusinessSpaceId(v string) *ModifyCustomAgentResponseBodyDataOntologyConfigList {
+	s.BusinessSpaceId = &v
+	return s
+}
+
+func (s *ModifyCustomAgentResponseBodyDataOntologyConfigList) SetInstanceUuid(v string) *ModifyCustomAgentResponseBodyDataOntologyConfigList {
+	s.InstanceUuid = &v
+	return s
+}
+
+func (s *ModifyCustomAgentResponseBodyDataOntologyConfigList) SetKnowledgeSpaceId(v string) *ModifyCustomAgentResponseBodyDataOntologyConfigList {
+	s.KnowledgeSpaceId = &v
+	return s
+}
+
+func (s *ModifyCustomAgentResponseBodyDataOntologyConfigList) Validate() error {
 	return dara.Validate(s)
 }
 

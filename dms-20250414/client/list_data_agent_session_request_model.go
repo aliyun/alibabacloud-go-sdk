@@ -19,6 +19,8 @@ type iListDataAgentSessionRequest interface {
 	GetCustomAgentId() *string
 	SetDMSUnit(v string) *ListDataAgentSessionRequest
 	GetDMSUnit() *string
+	SetExcludeSessionEntries(v []*string) *ListDataAgentSessionRequest
+	GetExcludeSessionEntries() []*string
 	SetIsSaved(v bool) *ListDataAgentSessionRequest
 	GetIsSaved() *bool
 	SetMode(v string) *ListDataAgentSessionRequest
@@ -36,13 +38,13 @@ type iListDataAgentSessionRequest interface {
 }
 
 type ListDataAgentSessionRequest struct {
-	// The end time of the session creation time range.
+	// The end time for session creation.
 	//
 	// example:
 	//
 	// 1770912000000
 	CreateEndTime *int64 `json:"CreateEndTime,omitempty" xml:"CreateEndTime,omitempty"`
-	// The start time of the session creation time range.
+	// The start time for session creation.
 	//
 	// example:
 	//
@@ -66,17 +68,19 @@ type ListDataAgentSessionRequest struct {
 	//
 	// cn-hangzhou
 	DMSUnit *string `json:"DMSUnit,omitempty" xml:"DMSUnit,omitempty"`
+	// The session types to exclude.
+	//
+	// example:
+	//
+	// ["SDK"]
+	ExcludeSessionEntries []*string `json:"ExcludeSessionEntries,omitempty" xml:"ExcludeSessionEntries,omitempty" type:"Repeated"`
 	// Specifies whether to retrieve only favorited sessions.
 	//
 	// example:
 	//
 	// true
 	IsSaved *bool `json:"IsSaved,omitempty" xml:"IsSaved,omitempty"`
-	// The mode. Valid values:
-	//
-	// - Analysis
-	//
-	// - Coding
+	// The mode. Valid values: Analysis, Coding.
 	//
 	// example:
 	//
@@ -88,7 +92,7 @@ type ListDataAgentSessionRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of records per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -142,6 +146,10 @@ func (s *ListDataAgentSessionRequest) GetDMSUnit() *string {
 	return s.DMSUnit
 }
 
+func (s *ListDataAgentSessionRequest) GetExcludeSessionEntries() []*string {
+	return s.ExcludeSessionEntries
+}
+
 func (s *ListDataAgentSessionRequest) GetIsSaved() *bool {
 	return s.IsSaved
 }
@@ -192,6 +200,11 @@ func (s *ListDataAgentSessionRequest) SetCustomAgentId(v string) *ListDataAgentS
 
 func (s *ListDataAgentSessionRequest) SetDMSUnit(v string) *ListDataAgentSessionRequest {
 	s.DMSUnit = &v
+	return s
+}
+
+func (s *ListDataAgentSessionRequest) SetExcludeSessionEntries(v []*string) *ListDataAgentSessionRequest {
+	s.ExcludeSessionEntries = v
 	return s
 }
 

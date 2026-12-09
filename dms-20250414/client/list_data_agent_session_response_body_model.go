@@ -32,7 +32,7 @@ type iListDataAgentSessionResponseBody interface {
 type ListDataAgentSessionResponseBody struct {
 	// The response struct.
 	Data []*ListDataAgentSessionResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The error code returned when the request fails.
+	// The error code returned when a request exception occurs.
 	//
 	// example:
 	//
@@ -62,17 +62,17 @@ type ListDataAgentSessionResponseBody struct {
 	//
 	// E0D21075-CD3E-4D98-8264-****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: The request was successful.
+	// - **true**: The request is successful.
 	//
-	// - **false**: The request failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -207,7 +207,7 @@ type ListDataAgentSessionResponseBodyData struct {
 	//
 	// 1731645908000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Indicates whether the session is favorited by the current logged-in user in the workspace.
+	// Specifies whether the session is favorited by the current logged-on user in the workspace.
 	//
 	// example:
 	//
@@ -219,13 +219,13 @@ type ListDataAgentSessionResponseBodyData struct {
 	//
 	// f-8*******01m
 	File *string `json:"File,omitempty" xml:"File,omitempty"`
-	// Indicates whether the session is favorited by the current logged-in user.
+	// Specifies whether the session is favorited by the current logged-on user.
 	//
 	// example:
 	//
 	// true
 	Saved *bool `json:"Saved,omitempty" xml:"Saved,omitempty"`
-	// The session configuration item.
+	// The session configurations.
 	SessionConfig *ListDataAgentSessionResponseBodyDataSessionConfig `json:"SessionConfig,omitempty" xml:"SessionConfig,omitempty" type:"Struct"`
 	// The Data Agent session ID.
 	//
@@ -376,9 +376,9 @@ type ListDataAgentSessionResponseBodyDataSessionConfig struct {
 	//
 	// ca-e*******ckd
 	CustomAgentId *string `json:"CustomAgentId,omitempty" xml:"CustomAgentId,omitempty"`
-	// The stage of the custom agent. Valid values:
+	// The usage stage of the custom agent. Valid values:
 	//
-	// - **debug**: Debug stage.
+	// - **debug**: Debugging stage.
 	//
 	// - **prod**: Production stage.
 	//
@@ -386,7 +386,7 @@ type ListDataAgentSessionResponseBodyDataSessionConfig struct {
 	//
 	// prod
 	CustomAgentStage *string `json:"CustomAgentStage,omitempty" xml:"CustomAgentStage,omitempty"`
-	// Specifies whether to enable web search.
+	// Specifies whether web search is enabled.
 	//
 	// example:
 	//
@@ -404,7 +404,7 @@ type ListDataAgentSessionResponseBodyDataSessionConfig struct {
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
 	// The mode. Valid values:
 	//
-	// - **ASK_DATA**: Ask data mode.
+	// - **ASK_DATA**: Data query mode.
 	//
 	// - **ANALYSIS**: Analysis mode.
 	//
@@ -414,9 +414,7 @@ type ListDataAgentSessionResponseBodyDataSessionConfig struct {
 	//
 	// ANALYSIS
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The name of the user OSS bucket.
-	//
-	// Analysis process files and report outputs can be uploaded to the user-specified OSS bucket.
+	// The name of the user\"s OSS bucket. Analysis process files and report outputs can be uploaded to the user-specified OSS bucket.
 	//
 	// example:
 	//

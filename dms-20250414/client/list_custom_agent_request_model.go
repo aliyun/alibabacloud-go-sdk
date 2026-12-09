@@ -26,17 +26,17 @@ type iListCustomAgentRequest interface {
 }
 
 type ListCustomAgentRequest struct {
-	// The custom agent type. Valid values:
+	// The custom agent type.
 	//
-	// - Default: built-in custom agent
+	// - Default: System built-in custom agent.
 	//
-	// - Common: regular custom agent
+	// - Common: Regular custom agent.
 	//
 	// example:
 	//
 	// Common
 	AgentType *string `json:"AgentType,omitempty" xml:"AgentType,omitempty"`
-	// The page number. Pages start from 1.
+	// The page number. Pages start from page 1.
 	//
 	// example:
 	//
@@ -48,19 +48,19 @@ type ListCustomAgentRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Specifies whether to query all published custom agents. Default value: false.
+	// Specifies whether to query all custom agents in the released state. Default value: false.
 	//
 	// example:
 	//
 	// true
 	QueryAllReleased *bool `json:"QueryAllReleased,omitempty" xml:"QueryAllReleased,omitempty"`
-	// The search keyword. Supports fuzzy search for custom agent names and descriptions.
+	// The search keyword. Supports fuzzy search by custom agent name and description.
 	//
 	// example:
 	//
-	// Test Agent
+	// 测试Agent
 	SearchKey *string `json:"SearchKey,omitempty" xml:"SearchKey,omitempty"`
-	// The custom agent status.
+	// The status of the custom agent.
 	//
 	// example:
 	//

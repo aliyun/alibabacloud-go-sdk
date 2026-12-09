@@ -127,7 +127,7 @@ type CreateCustomAgentResponseBodyData struct {
 	//
 	// Common
 	AgentType *string `json:"AgentType,omitempty" xml:"AgentType,omitempty"`
-	// The parent Alibaba Cloud account ID.
+	// The ID of the primary Alibaba Cloud account.
 	//
 	// example:
 	//
@@ -219,13 +219,13 @@ type CreateCustomAgentResponseBodyData struct {
 	//
 	// Analysis framework:
 	//
-	// 1. Monitor core metrics (GMV, order volume, UV, and conversion rate) on a daily, weekly, and monthly basis to analyze trend changes and year-over-year or month-over-month fluctuations.
+	// 1. Monitor core metrics (GMV, order volume, UV, and conversion rate) on a daily, weekly, and monthly basis, and analyze trend changes and year-over-year or month-over-month fluctuations.
 	//
-	// 2. Segment data by new and existing customers, channels, and regions to identify growth sources and shortcomings.
+	// 2. Segment data by new and existing customers, channels, and regions to identify growth drivers and weaknesses.
 	//
 	// 3. Conduct funnel analysis based on the user behavior path (browse -> add to cart -> pay) to locate churn points
 	Instruction *string `json:"Instruction,omitempty" xml:"Instruction,omitempty"`
-	// Indicates whether a scheduled task is configured.
+	// Specifies whether a scheduled task is configured.
 	//
 	// example:
 	//
@@ -239,7 +239,7 @@ type CreateCustomAgentResponseBodyData struct {
 	//
 	// 1. GMV (Gross Merchandise Volume) refers to the total order amount, including both paid and unpaid orders.
 	//
-	// 2. Order volume is the number of valid orders placed per day.
+	// 2. Order volume refers to the number of valid orders placed per day.
 	//
 	// 3. UV (Unique Visitors) refers to the number of deduplicated users who visit the website or app.
 	//
@@ -281,9 +281,11 @@ type CreateCustomAgentResponseBodyData struct {
 	//
 	// 2025-12-11T14:04:32.000+00:00
 	OfflineTime *string `json:"OfflineTime,omitempty" xml:"OfflineTime,omitempty"`
+	// The ontology configuration list.
+	OntologyConfigList []*CreateCustomAgentResponseBodyDataOntologyConfigList `json:"OntologyConfigList,omitempty" xml:"OntologyConfigList,omitempty" type:"Repeated"`
 	// The list of recommended questions.
 	//
-	// - You can configure up to 10 recommended questions.
+	// - You can configure a maximum of 10 recommended questions.
 	RecommendQuestionList []*string `json:"RecommendQuestionList,omitempty" xml:"RecommendQuestionList,omitempty" type:"Repeated"`
 	// The region.
 	//
@@ -315,7 +317,7 @@ type CreateCustomAgentResponseBodyData struct {
 	//
 	// example:
 	//
-	// The text report requires that all numbers be converted to Chinese numerals instead of Arabic numerals
+	// The text report requires that all numbers be written in Chinese characters instead of Arabic numerals
 	TextReportConfig *string `json:"TextReportConfig,omitempty" xml:"TextReportConfig,omitempty"`
 	// The list of user-specified skills.
 	UserSpecifiedSkillList []*string `json:"UserSpecifiedSkillList,omitempty" xml:"UserSpecifiedSkillList,omitempty" type:"Repeated"`
@@ -323,7 +325,7 @@ type CreateCustomAgentResponseBodyData struct {
 	//
 	// example:
 	//
-	// The web report requires that all numbers be converted to Chinese numerals instead of Arabic numerals
+	// The web report requires that all numbers be written in Chinese characters instead of Arabic numerals
 	WebReportConfig *string `json:"WebReportConfig,omitempty" xml:"WebReportConfig,omitempty"`
 	// The web report theme. Valid values:
 	//
@@ -447,6 +449,10 @@ func (s *CreateCustomAgentResponseBodyData) GetNextRuntime() *int64 {
 
 func (s *CreateCustomAgentResponseBodyData) GetOfflineTime() *string {
 	return s.OfflineTime
+}
+
+func (s *CreateCustomAgentResponseBodyData) GetOntologyConfigList() []*CreateCustomAgentResponseBodyDataOntologyConfigList {
+	return s.OntologyConfigList
 }
 
 func (s *CreateCustomAgentResponseBodyData) GetRecommendQuestionList() []*string {
@@ -608,6 +614,11 @@ func (s *CreateCustomAgentResponseBodyData) SetOfflineTime(v string) *CreateCust
 	return s
 }
 
+func (s *CreateCustomAgentResponseBodyData) SetOntologyConfigList(v []*CreateCustomAgentResponseBodyDataOntologyConfigList) *CreateCustomAgentResponseBodyData {
+	s.OntologyConfigList = v
+	return s
+}
+
 func (s *CreateCustomAgentResponseBodyData) SetRecommendQuestionList(v []*string) *CreateCustomAgentResponseBodyData {
 	s.RecommendQuestionList = v
 	return s
@@ -692,6 +703,15 @@ func (s *CreateCustomAgentResponseBodyData) Validate() error {
 			}
 		}
 	}
+	if s.OntologyConfigList != nil {
+		for _, item := range s.OntologyConfigList {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.ScheduleTaskConfig != nil {
 		if err := s.ScheduleTaskConfig.Validate(); err != nil {
 			return err
@@ -701,19 +721,19 @@ func (s *CreateCustomAgentResponseBodyData) Validate() error {
 }
 
 type CreateCustomAgentResponseBodyDataCallbackConfig struct {
-	// The parameters used to invoke the callback tool.
+	// The parameters to invoke the callback tool via tool calling.
 	//
 	// example:
 	//
 	// {"ID":"test"}
 	CallbackArgs *string `json:"CallbackArgs,omitempty" xml:"CallbackArgs,omitempty"`
-	// The prompt used to generate parameters to invoke the callback tool.
+	// The prompt used to generate parameters to invoke the callback tool via tool calling.
 	//
 	// example:
 	//
 	// send web report to 123456@163.com
 	CallbackPrompt *string `json:"CallbackPrompt,omitempty" xml:"CallbackPrompt,omitempty"`
-	// The timing to invoke the callback tool.
+	// The timing to invoke the callback tool via tool calling.
 	//
 	// example:
 	//
@@ -791,7 +811,7 @@ func (s *CreateCustomAgentResponseBodyDataCallbackConfig) Validate() error {
 }
 
 type CreateCustomAgentResponseBodyDataExecutionConfig struct {
-	// The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
+	// The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false.*	- Valid values: [0, 1].
 	//
 	// The following are descriptions of some tendency values:
 	//
@@ -801,7 +821,7 @@ type CreateCustomAgentResponseBodyDataExecutionConfig struct {
 	//
 	// - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
 	//
-	// - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.
+	// - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the objectives, scope, business criteria, or acceptance criteria.
 	//
 	// - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
 	//
@@ -815,7 +835,7 @@ type CreateCustomAgentResponseBodyDataExecutionConfig struct {
 	//
 	// true
 	ForbiddenAppendDataSource *bool `json:"ForbiddenAppendDataSource,omitempty" xml:"ForbiddenAppendDataSource,omitempty"`
-	// Specifies whether to disable user inquiries during the process.
+	// Specifies whether to prohibit user inquiries during the process.
 	//
 	// example:
 	//
@@ -910,9 +930,9 @@ func (s *CreateCustomAgentResponseBodyDataExecutionConfig) Validate() error {
 type CreateCustomAgentResponseBodyDataKnowledgeConfigList struct {
 	// The access type. Valid values:
 	//
-	// - mcp: Accessed through MCP.
+	// - mcp: MCP access.
 	//
-	// - dms_kb: Accessed through the DMS knowledge base.
+	// - dms_kb: DMS knowledge base access.
 	//
 	// example:
 	//
@@ -1050,14 +1070,74 @@ func (s *CreateCustomAgentResponseBodyDataKnowledgeSemanticConfigList) Validate(
 	return dara.Validate(s)
 }
 
+type CreateCustomAgentResponseBodyDataOntologyConfigList struct {
+	// The ontology business space ID.
+	//
+	// example:
+	//
+	// sp_43bd****9ef
+	BusinessSpaceId *string `json:"BusinessSpaceId,omitempty" xml:"BusinessSpaceId,omitempty"`
+	// The ontology instance ID.
+	//
+	// example:
+	//
+	// 4z9dcgqhz*******t2bgu
+	InstanceUuid *string `json:"InstanceUuid,omitempty" xml:"InstanceUuid,omitempty"`
+	// The ontology knowledge space ID.
+	//
+	// example:
+	//
+	// sp_d2bbf****986
+	KnowledgeSpaceId *string `json:"KnowledgeSpaceId,omitempty" xml:"KnowledgeSpaceId,omitempty"`
+}
+
+func (s CreateCustomAgentResponseBodyDataOntologyConfigList) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateCustomAgentResponseBodyDataOntologyConfigList) GoString() string {
+	return s.String()
+}
+
+func (s *CreateCustomAgentResponseBodyDataOntologyConfigList) GetBusinessSpaceId() *string {
+	return s.BusinessSpaceId
+}
+
+func (s *CreateCustomAgentResponseBodyDataOntologyConfigList) GetInstanceUuid() *string {
+	return s.InstanceUuid
+}
+
+func (s *CreateCustomAgentResponseBodyDataOntologyConfigList) GetKnowledgeSpaceId() *string {
+	return s.KnowledgeSpaceId
+}
+
+func (s *CreateCustomAgentResponseBodyDataOntologyConfigList) SetBusinessSpaceId(v string) *CreateCustomAgentResponseBodyDataOntologyConfigList {
+	s.BusinessSpaceId = &v
+	return s
+}
+
+func (s *CreateCustomAgentResponseBodyDataOntologyConfigList) SetInstanceUuid(v string) *CreateCustomAgentResponseBodyDataOntologyConfigList {
+	s.InstanceUuid = &v
+	return s
+}
+
+func (s *CreateCustomAgentResponseBodyDataOntologyConfigList) SetKnowledgeSpaceId(v string) *CreateCustomAgentResponseBodyDataOntologyConfigList {
+	s.KnowledgeSpaceId = &v
+	return s
+}
+
+func (s *CreateCustomAgentResponseBodyDataOntologyConfigList) Validate() error {
+	return dara.Validate(s)
+}
+
 type CreateCustomAgentResponseBodyDataScheduleTaskConfig struct {
-	// The cron expression for periodic scheduling.
+	// The cron expression for time-based scheduling.
 	//
 	// example:
 	//
 	// 0 0 0 ? 	- 1-7
 	CronExpression *string `json:"CronExpression,omitempty" xml:"CronExpression,omitempty"`
-	// The query for the periodic task.
+	// The question for the scheduled task.
 	//
 	// example:
 	//

@@ -33,6 +33,8 @@ type iCreateCustomAgentRequest interface {
 	GetKnowledgeSemanticConfigList() []*CreateCustomAgentRequestKnowledgeSemanticConfigList
 	SetName(v string) *CreateCustomAgentRequest
 	GetName() *string
+	SetOntologyConfigList(v []*CreateCustomAgentRequestOntologyConfigList) *CreateCustomAgentRequest
+	GetOntologyConfigList() []*CreateCustomAgentRequestOntologyConfigList
 	SetRecommendQuestionList(v []*string) *CreateCustomAgentRequest
 	GetRecommendQuestionList() []*string
 	SetRelatedSessionId(v string) *CreateCustomAgentRequest
@@ -54,9 +56,9 @@ type iCreateCustomAgentRequest interface {
 type CreateCustomAgentRequest struct {
 	// The type of the custom agent. Valid values:
 	//
-	// - Default: the system-built-in custom agent. Each workspace can have at most one Default agent, which cannot be deleted.
+	// - Default: The system-built-in custom agent. Each space can have at most one Default agent, which cannot be deleted.
 	//
-	// - Common: a common custom agent.
+	// - Common: A regular custom agent.
 	//
 	// example:
 	//
@@ -66,9 +68,9 @@ type CreateCustomAgentRequest struct {
 	CallbackConfig *CreateCustomAgentRequestCallbackConfig `json:"CallbackConfig,omitempty" xml:"CallbackConfig,omitempty" type:"Struct"`
 	// The creation source. Valid values:
 	//
-	// - Default (leave empty): created by using a form.
+	// - Default: Created by using a form. This is the default value if the parameter is left empty.
 	//
-	// - SmartNew: intelligent development.
+	// - SmartNew: Created by using intelligent development.
 	//
 	// example:
 	//
@@ -80,29 +82,29 @@ type CreateCustomAgentRequest struct {
 	//
 	// cn-hangzhou
 	DMSUnit *string `json:"DMSUnit,omitempty" xml:"DMSUnit,omitempty"`
-	// The specified data scope in **JSON string format**.
+	// The specified data scope in **JSON character string format**.
 	//
-	// - General parameter description:
+	// - Common parameter descriptions:
 	//
 	//   - tableFlag: true indicates that the data scope is specified.
 	//
-	//   - scope: personal is a fixed value.
+	//   - scope: personal, which is a fixed value.
 	//
-	//   - personal: the parameters passed for file and database types.
+	//   - personal: The parameters passed for file and database types.
 	//
 	// **File type**. Pass parameters in the following format:
 	//
-	// - DataSourceType: remote_data_center is a fixed value.
+	// - DataSourceType: remote_data_center, which is a fixed value.
 	//
-	// - FileId: the file ID.
+	// - FileId: The file ID.
 	//
-	// - Database: the database name returned by the ListDataCenterTable operation, which is usually the file name.
+	// - Database: The database name returned by the ListDataCenterTable operation, which is usually the file name.
 	//
-	// - Tables: the table names returned by the ListDataCenterTable operation.
+	// - Tables: The table names returned by the ListDataCenterTable operation.
 	//
-	// - TableIds: the table IDs returned by the ListDataCenterTable operation.
+	// - TableIds: The table IDs returned by the ListDataCenterTable operation.
 	//
-	// - RegionId: the current region.
+	// - RegionId: The current region.
 	//
 	// ```
 	//
@@ -142,25 +144,25 @@ type CreateCustomAgentRequest struct {
 	//
 	// **Database type**. Pass parameters in the following format:
 	//
-	// - DataSourceType: database is a fixed value.
+	// - DataSourceType: database, which is a fixed value.
 	//
-	// - DmsInstanceId: the DMS instance ID returned by the data center operation.
+	// - DmsInstanceId: The DMS instance ID returned by the data center operation.
 	//
-	// - DmsDatabaseId: the DMS database ID returned by the data center operation.
+	// - DmsDatabaseId: The DMS database ID returned by the data center operation.
 	//
-	// - FileId: the instance name. (Deprecated)
+	// - FileId: The instance name. **[Deprecated]**
 	//
-	// - DbName: the database name returned by the data center operation.
+	// - DbName: The database name returned by the data center operation.
 	//
-	// - Database: the database name returned by the data center operation.
+	// - Database: The database name returned by the data center operation.
 	//
-	// - Tables: the table names returned by the data center operation.
+	// - Tables: The table names returned by the data center operation.
 	//
-	// - TableIds: the table IDs returned by the data center operation.
+	// - TableIds: The table IDs returned by the data center operation.
 	//
-	// - Engine: the engine type (mysql or postgresql).
+	// - Engine: The engine type, such as mysql or postgresql.
 	//
-	// - RegionId: the current region.
+	// - RegionId: The current region.
 	//
 	// ```
 	//
@@ -240,9 +242,9 @@ type CreateCustomAgentRequest struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The execution configuration.
 	ExecutionConfig *CreateCustomAgentRequestExecutionConfig `json:"ExecutionConfig,omitempty" xml:"ExecutionConfig,omitempty" type:"Struct"`
-	// The instruction.
+	// The instructions.
 	//
-	// - Input limit: up to 10,000 characters.
+	// - Input limit: A maximum of 10,000 characters.
 	//
 	// example:
 	//
@@ -250,7 +252,7 @@ type CreateCustomAgentRequest struct {
 	//
 	// 1. GMV (Gross Merchandise Volume) refers to the total order amount, including both paid and unpaid orders.
 	//
-	// 2. Order volume is the number of valid orders placed per day.
+	// 2. Order volume refers to the number of valid orders placed per day.
 	//
 	// 3. UV (Unique Visitors) refers to the number of deduplicated users who visit the website or app.
 	//
@@ -258,7 +260,7 @@ type CreateCustomAgentRequest struct {
 	Instruction *string `json:"Instruction,omitempty" xml:"Instruction,omitempty"`
 	// The knowledge.
 	//
-	// - Input limit: up to 10,000 characters.
+	// - Input limit: A maximum of 10,000 characters.
 	//
 	// example:
 	//
@@ -266,7 +268,7 @@ type CreateCustomAgentRequest struct {
 	//
 	// 1. GMV (Gross Merchandise Volume) refers to the total order amount, including both paid and unpaid orders.
 	//
-	// 2. Order volume is the number of valid orders placed per day.
+	// 2. Order volume refers to the number of valid orders placed per day.
 	//
 	// 3. UV (Unique Visitors) refers to the number of deduplicated users who visit the website or app.
 	//
@@ -282,9 +284,11 @@ type CreateCustomAgentRequest struct {
 	//
 	// Agent test name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The ontology configuration list.
+	OntologyConfigList []*CreateCustomAgentRequestOntologyConfigList `json:"OntologyConfigList,omitempty" xml:"OntologyConfigList,omitempty" type:"Repeated"`
 	// The list of recommended questions.
 	//
-	// - You can configure up to 10 recommended questions.
+	// - You can configure a maximum of 10 recommended questions.
 	RecommendQuestionList []*string `json:"RecommendQuestionList,omitempty" xml:"RecommendQuestionList,omitempty" type:"Repeated"`
 	// The ID of the referenced historical session.
 	//
@@ -298,7 +302,7 @@ type CreateCustomAgentRequest struct {
 	//
 	// example:
 	//
-	// The text report requires that all numbers be converted to Chinese numerals instead of Arabic numerals
+	// The text report requires that all numbers be written in Chinese characters instead of Arabic numerals
 	TextReportConfig *string `json:"TextReportConfig,omitempty" xml:"TextReportConfig,omitempty"`
 	// The list of user-specified skills.
 	UserSpecifiedSkillList []*string `json:"UserSpecifiedSkillList,omitempty" xml:"UserSpecifiedSkillList,omitempty" type:"Repeated"`
@@ -306,7 +310,7 @@ type CreateCustomAgentRequest struct {
 	//
 	// example:
 	//
-	// The web report requires that all numbers be converted to Chinese numerals instead of Arabic numerals
+	// The web report requires that all numbers be written in Chinese characters instead of Arabic numerals
 	WebReportConfig *string `json:"WebReportConfig,omitempty" xml:"WebReportConfig,omitempty"`
 	// The web report theme.
 	//
@@ -376,6 +380,10 @@ func (s *CreateCustomAgentRequest) GetKnowledgeSemanticConfigList() []*CreateCus
 
 func (s *CreateCustomAgentRequest) GetName() *string {
 	return s.Name
+}
+
+func (s *CreateCustomAgentRequest) GetOntologyConfigList() []*CreateCustomAgentRequestOntologyConfigList {
+	return s.OntologyConfigList
 }
 
 func (s *CreateCustomAgentRequest) GetRecommendQuestionList() []*string {
@@ -470,6 +478,11 @@ func (s *CreateCustomAgentRequest) SetName(v string) *CreateCustomAgentRequest {
 	return s
 }
 
+func (s *CreateCustomAgentRequest) SetOntologyConfigList(v []*CreateCustomAgentRequestOntologyConfigList) *CreateCustomAgentRequest {
+	s.OntologyConfigList = v
+	return s
+}
+
 func (s *CreateCustomAgentRequest) SetRecommendQuestionList(v []*string) *CreateCustomAgentRequest {
 	s.RecommendQuestionList = v
 	return s
@@ -539,6 +552,15 @@ func (s *CreateCustomAgentRequest) Validate() error {
 			}
 		}
 	}
+	if s.OntologyConfigList != nil {
+		for _, item := range s.OntologyConfigList {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.ScheduleTaskConfig != nil {
 		if err := s.ScheduleTaskConfig.Validate(); err != nil {
 			return err
@@ -548,19 +570,19 @@ func (s *CreateCustomAgentRequest) Validate() error {
 }
 
 type CreateCustomAgentRequestCallbackConfig struct {
-	// The parameters to invoke the callback tool.
+	// The callback tool invocation parameters.
 	//
 	// example:
 	//
 	// {"ID":"test"}
 	CallbackArgs *string `json:"CallbackArgs,omitempty" xml:"CallbackArgs,omitempty"`
-	// The prompt for generating parameters to invoke the callback tool.
+	// The prompt for generating callback tool invocation parameters.
 	//
 	// example:
 	//
 	// send web report to 123456@163.com
 	CallbackPrompt *string `json:"CallbackPrompt,omitempty" xml:"CallbackPrompt,omitempty"`
-	// The timing to invoke the callback tool.
+	// The invocation timing for the callback tool.
 	//
 	// example:
 	//
@@ -638,7 +660,7 @@ func (s *CreateCustomAgentRequestCallbackConfig) Validate() error {
 }
 
 type CreateCustomAgentRequestExecutionConfig struct {
-	// The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false**. Valid values: [0, 1].
+	// The tendency of the agent to ask follow-up questions to clarify requirements. **This parameter takes effect only when SkipAskHuman is set to false and SkipPlan is set to false.*	- Valid values: [0, 1].
 	//
 	// The following are descriptions of some tendency values:
 	//
@@ -648,7 +670,7 @@ type CreateCustomAgentRequestExecutionConfig struct {
 	//
 	// - 0.4: Ask questions when the task is blocked. The agent handles the task autonomously by default and asks questions only when the task cannot proceed or be completed.
 	//
-	// - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the goals, scope, business criteria, or acceptance criteria.
+	// - 0.7: Ask questions when key criteria are uncertain. The agent proactively asks questions when there are critical ambiguities in the objectives, scope, business criteria, or acceptance criteria.
 	//
 	// - 1.0: Fully align throughout the process. The agent proactively clarifies requirements during planning and execution, and continuously confirms when encountering important ambiguities, assumptions, or solution branches.
 	//
@@ -662,7 +684,7 @@ type CreateCustomAgentRequestExecutionConfig struct {
 	//
 	// true
 	ForbiddenAppendDataSource *bool `json:"ForbiddenAppendDataSource,omitempty" xml:"ForbiddenAppendDataSource,omitempty"`
-	// Specifies whether to disable user inquiries during the process.
+	// Specifies whether to prohibit user inquiries during the process.
 	//
 	// example:
 	//
@@ -755,11 +777,11 @@ func (s *CreateCustomAgentRequestExecutionConfig) Validate() error {
 }
 
 type CreateCustomAgentRequestKnowledgeConfigList struct {
-	// The access type. If you do not specify this parameter, the default value is mcp. Valid values:
+	// The access type. If this parameter is not specified, the default value is mcp. Valid values:
 	//
-	// - mcp: access by using MCP. You must pass the McpServerId parameter.
+	// - mcp: Access by using MCP. The McpServerId parameter must be passed.
 	//
-	// - dms_kb: access by using a DMS knowledge base. You must pass the KbUuid parameter.
+	// - dms_kb: Access by using a DMS knowledge base. The KbUuid parameter must be passed.
 	//
 	// example:
 	//
@@ -897,14 +919,74 @@ func (s *CreateCustomAgentRequestKnowledgeSemanticConfigList) Validate() error {
 	return dara.Validate(s)
 }
 
+type CreateCustomAgentRequestOntologyConfigList struct {
+	// The ontology business space ID.
+	//
+	// example:
+	//
+	// sp_43bd****9ef
+	BusinessSpaceId *string `json:"BusinessSpaceId,omitempty" xml:"BusinessSpaceId,omitempty"`
+	// The ontology instance ID.
+	//
+	// example:
+	//
+	// 4z9dcgqhz*******t2bgu
+	InstanceUuid *string `json:"InstanceUuid,omitempty" xml:"InstanceUuid,omitempty"`
+	// The ontology knowledge space ID.
+	//
+	// example:
+	//
+	// sp_d2bbf****986
+	KnowledgeSpaceId *string `json:"KnowledgeSpaceId,omitempty" xml:"KnowledgeSpaceId,omitempty"`
+}
+
+func (s CreateCustomAgentRequestOntologyConfigList) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateCustomAgentRequestOntologyConfigList) GoString() string {
+	return s.String()
+}
+
+func (s *CreateCustomAgentRequestOntologyConfigList) GetBusinessSpaceId() *string {
+	return s.BusinessSpaceId
+}
+
+func (s *CreateCustomAgentRequestOntologyConfigList) GetInstanceUuid() *string {
+	return s.InstanceUuid
+}
+
+func (s *CreateCustomAgentRequestOntologyConfigList) GetKnowledgeSpaceId() *string {
+	return s.KnowledgeSpaceId
+}
+
+func (s *CreateCustomAgentRequestOntologyConfigList) SetBusinessSpaceId(v string) *CreateCustomAgentRequestOntologyConfigList {
+	s.BusinessSpaceId = &v
+	return s
+}
+
+func (s *CreateCustomAgentRequestOntologyConfigList) SetInstanceUuid(v string) *CreateCustomAgentRequestOntologyConfigList {
+	s.InstanceUuid = &v
+	return s
+}
+
+func (s *CreateCustomAgentRequestOntologyConfigList) SetKnowledgeSpaceId(v string) *CreateCustomAgentRequestOntologyConfigList {
+	s.KnowledgeSpaceId = &v
+	return s
+}
+
+func (s *CreateCustomAgentRequestOntologyConfigList) Validate() error {
+	return dara.Validate(s)
+}
+
 type CreateCustomAgentRequestScheduleTaskConfig struct {
-	// The cron expression for periodic scheduling.
+	// The cron expression for time-based scheduling.
 	//
 	// example:
 	//
 	// 0 0 0 ? 	- 1-7
 	CronExpression *string `json:"CronExpression,omitempty" xml:"CronExpression,omitempty"`
-	// The query for the periodic task.
+	// The question for the scheduled task.
 	//
 	// example:
 	//
