@@ -24,7 +24,7 @@ type iListIndicesResponseBody interface {
 }
 
 type ListIndicesResponseBody struct {
-	// The error status code.
+	// The error code.
 	//
 	// example:
 	//
@@ -50,11 +50,11 @@ type ListIndicesResponseBody struct {
 	//
 	// 200
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Specifies whether the operation is successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: successful
 	//
-	// - false: Failed.
+	// - false: failed
 	//
 	// example:
 	//
@@ -136,19 +136,19 @@ func (s *ListIndicesResponseBody) Validate() error {
 type ListIndicesResponseBodyData struct {
 	// The list of knowledge bases.
 	Indices []*ListIndicesResponseBodyDataIndices `json:"Indices,omitempty" xml:"Indices,omitempty" type:"Repeated"`
-	// The page number returned.
+	// The returned page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page returned.
+	// The returned number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of returned entries.
 	//
 	// example:
 	//
@@ -214,17 +214,17 @@ func (s *ListIndicesResponseBodyData) Validate() error {
 }
 
 type ListIndicesResponseBodyDataIndices struct {
-	// The estimated chunk size. Valid value range: [1-2048].
+	// The estimated chunk length. Valid values: 1 to 2048.
 	//
 	// example:
 	//
 	// 5
 	ChunkSize *int32 `json:"ChunkSize,omitempty" xml:"ChunkSize,omitempty"`
-	// The configuration mode used by this knowledge base. Valid values:
+	// The configuration mode used by the knowledge base. Valid values:
 	//
-	// - recommend: recommended configuration.
+	// - recommend: recommended configuration
 	//
-	// - user-defined: custom configuration.
+	// - user-defined: custom configuration
 	//
 	// example:
 	//
@@ -234,41 +234,41 @@ type ListIndicesResponseBodyDataIndices struct {
 	//
 	// example:
 	//
-	// Products in this catalog are mainly for overseas customers
+	// The products in the list are mainly targeted at overseas customers
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The list of file IDs.
+	// The list of document IDs.
 	DocumentIds []*string `json:"DocumentIds,omitempty" xml:"DocumentIds,omitempty" type:"Repeated"`
 	// The name of the embedding model. Valid values:
 	//
 	// <props="china">
 	//
-	// - text-embedding-v4: text-embedding-v4 model.
+	// - text-embedding-v4: text-embedding-v4 model
 	//
-	// - text-embedding-v3: text-embedding-v3 model.
+	// - text-embedding-v3: text-embedding-v3 model
 	//
-	// - text-embedding-v2: text-embedding-v2 model.
+	// - text-embedding-v2: text-embedding-v2 model
 	//
 	//
 	//
 	// <props="intl">
 	//
-	// - text-embedding-v2: text-embedding-v2 model.
+	// - text-embedding-v2: text-embedding-v2 model
 	//
 	// example:
 	//
 	// text-embedding-v2
 	EmbeddingModelName *string `json:"EmbeddingModelName,omitempty" xml:"EmbeddingModelName,omitempty"`
-	// Indicates whether <props="china">[multi-turn conversation rewriting](https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji)<props="intl">[multi-turn conversation rewriting](https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji) is enabled for this knowledge base. Valid values:
+	// Specifies whether <props="china">[multi-turn conversation rewriting](https://help.aliyun.com/model-studio/use-cases/rag-optimization#b7031e2ad6cji)<props="intl">[multi-turn conversation rewriting](https://www.alibabacloud.com/help/model-studio/use-cases/rag-optimization#b7031e2ad6cji) is enabled for the knowledge base. Valid values:
 	//
-	// - true: Enabled.
+	// - true: enabled
 	//
-	// - false: Disabled.
+	// - false: disabled
 	//
 	// example:
 	//
 	// false
 	EnableRewrite *bool `json:"EnableRewrite,omitempty" xml:"EnableRewrite,omitempty"`
-	// The knowledge base ID, which is the `Data.Id` returned by the **CreateIndex*	- operation.
+	// The ID of the knowledge base, which is the `Data.Id` value returned by the **CreateIndex*	- operation.
 	//
 	// example:
 	//
@@ -278,33 +278,33 @@ type ListIndicesResponseBodyDataIndices struct {
 	//
 	// example:
 	//
-	// Product Catalog
+	// XXXX product list
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The chunk overlap size. Valid value range: [0-1024].
+	// The chunk overlap length. Valid values: 0 to 1024.
 	//
 	// example:
 	//
 	// 10
 	OverlapSize *int32 `json:"OverlapSize,omitempty" xml:"OverlapSize,omitempty"`
-	// The compute unit (CU) specification of the commercial knowledge base. This parameter is valid only for Enterprise Edition.
+	// The commercial knowledge base CU specification, which is valid only for the Enterprise Edition.
 	//
 	// example:
 	//
 	// 1
 	PipelineCommercialCu *int32 `json:"PipelineCommercialCu,omitempty" xml:"PipelineCommercialCu,omitempty"`
-	// The commercial knowledge base edition.
+	// The commercial knowledge base type specification.
 	//
 	// example:
 	//
 	// standard
 	PipelineCommercialType *string `json:"PipelineCommercialType,omitempty" xml:"PipelineCommercialType,omitempty"`
-	// The storage usage of the knowledge base. Unit: GB.
+	// The storage usage of the knowledge base, in GB.
 	//
 	// example:
 	//
 	// 0.03
 	PipelineStorageUsage *float64 `json:"PipelineStorageUsage,omitempty" xml:"PipelineStorageUsage,omitempty"`
-	// The similarity threshold. Valid value range: [0.01-1.00].
+	// The similarity threshold. Valid values: 0.01 to 1.00.
 	//
 	// example:
 	//
@@ -314,29 +314,29 @@ type ListIndicesResponseBodyDataIndices struct {
 	//
 	// <props="china">
 	//
-	// - qwen3-rerank-hybrid: qwen3-rerank (hybrid) reranking.
+	// - qwen3-rerank-hybrid: qwen3-rerank (hybrid) ranking
 	//
-	// - qwen3-rerank: qwen3-rerank reranking.
+	// - qwen3-rerank: qwen3-rerank ranking
 	//
-	// - gte-rerank-hybrid: gte-rerank (hybrid) reranking.
+	// - gte-rerank-hybrid: gte-rerank (hybrid) ranking
 	//
-	// - gte-rerank: gte-rerank reranking.
+	// - gte-rerank: gte-rerank ranking
 	//
 	//
 	//
 	// <props="intl">
 	//
-	// - gte-rerank-hybrid: official reranking.
+	// - gte-rerank-hybrid: official ranking
 	//
-	// - gte-rerank: gte-rerank reranking.
+	// - gte-rerank: gte-rerank ranking
 	//
 	// example:
 	//
 	// gte-rerank-hybrid
 	RerankModelName *string `json:"RerankModelName,omitempty" xml:"RerankModelName,omitempty"`
-	// The sentence separator. If multiple separators are used, they are separated by |. Valid values:
+	// The sentence separators. If multiple separators are used, separate them with a vertical bar (|). Valid values:
 	//
-	// - \
+	// -
 	//
 	// : line break
 	//
@@ -378,28 +378,28 @@ type ListIndicesResponseBodyDataIndices struct {
 	SinkRegion *string `json:"SinkRegion,omitempty" xml:"SinkRegion,omitempty"`
 	// The vector storage type of the knowledge base. Valid values:
 	//
-	// - ES: built-in vector database.
+	// - ES: built-in vector database
 	//
-	// - BUILT_IN: built-in vector database.
+	// - BUILT_IN: built-in vector database
 	//
-	// - ADB: AnalyticDB for PostgreSQL database.
+	// - ADB: AnalyticDB for PostgreSQL database
 	//
 	// example:
 	//
 	// BUILT_IN
 	SinkType *string `json:"SinkType,omitempty" xml:"SinkType,omitempty"`
-	// The data type in Alibaba Cloud Model Studio <props="china">[Application Data](https://bailian.console.aliyun.com/?tab=app#/data-center)<props="intl">[Application Data](https://modelstudio.console.alibabacloud.com/?tab=app#/data-center).
+	// The data type of <props="china">[application data](https://bailian.console.aliyun.com/?tab=app#/data-center)<props="intl">[application data](https://modelstudio.console.alibabacloud.com/?tab=app#/data-center) in Alibaba Cloud Model Studio.
 	//
 	//
 	// For document search<props="china">/audio and video search knowledge bases, valid values:
 	//
-	// - DATA_CENTER_CATEGORY: category type.
+	// - DATA_CENTER_CATEGORY: category
 	//
-	// - DATA_CENTER_FILE: file type.
+	// - DATA_CENTER_FILE: file
 	//
 	// For data query/image Q&A knowledge bases, valid values:
 	//
-	// - DATA_CENTER_STRUCTURED_TABLE: data table type.
+	// - DATA_CENTER_STRUCTURED_TABLE: data table
 	//
 	// example:
 	//
@@ -413,7 +413,7 @@ type ListIndicesResponseBodyDataIndices struct {
 	//
 	// UNSTRUCTURED
 	StructureType *string `json:"StructureType,omitempty" xml:"StructureType,omitempty"`
-	// The index configuration for data query or image Q&A knowledge bases.
+	// The index configuration information in a data query or image Q&A knowledge base.
 	StructuredIndexConfig []*ListIndicesResponseBodyDataIndicesStructuredIndexConfig `json:"StructuredIndexConfig,omitempty" xml:"StructuredIndexConfig,omitempty" type:"Repeated"`
 }
 
@@ -628,13 +628,13 @@ func (s *ListIndicesResponseBodyDataIndices) Validate() error {
 }
 
 type ListIndicesResponseBodyDataIndicesStructuredIndexConfig struct {
-	// Specifies whether this field participates in model responses. A value of **true*	- indicates that the retrieval results of this column are used as input for the large language model to generate answers.
+	// Specifies whether the field participates in model responses. A value of **true*	- indicates that the retrieval results of this column are used as input information when the large language model generates responses.
 	//
 	// example:
 	//
 	// true
 	IsRecall *bool `json:"IsRecall,omitempty" xml:"IsRecall,omitempty"`
-	// Specifies whether this field participates in knowledge base retrieval. A value of **true*	- indicates that the knowledge base can search within the data of this column.
+	// Specifies whether the field participates in knowledge base retrieval. A value of **true*	- indicates that the knowledge base is allowed to search in the data of this column.
 	//
 	// example:
 	//

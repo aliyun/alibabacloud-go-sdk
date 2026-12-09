@@ -9,6 +9,8 @@ type iListIndicesRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetIndexId(v string) *ListIndicesRequest
+	GetIndexId() *string
 	SetIndexName(v string) *ListIndicesRequest
 	GetIndexName() *string
 	SetPageNumber(v string) *ListIndicesRequest
@@ -18,21 +20,27 @@ type iListIndicesRequest interface {
 }
 
 type ListIndicesRequest struct {
-	// The name of the knowledge base. You can use this parameter to search for a knowledge base by name. The name must be 1 to 20 characters in length and can contain characters classified as letters in Unicode (including English letters, Chinese characters, and digits). The name can also contain colons (:), underscores (_), periods (.), or hyphens (-).
+	// The ID of the knowledge base, which is the `Data.Id` value returned by the CreateIndex operation.
 	//
-	// Default value: empty, which queries all knowledge bases in the specified workspace.
+	// example:
+	//
+	// otoru9xxxx
+	IndexId *string `json:"IndexId,omitempty" xml:"IndexId,omitempty"`
+	// The name of the knowledge base. You can search for a knowledge base by name. The name must be 1 to 20 characters in length and can contain Unicode letters, including English letters, Chinese characters, and digits. It can also contain colons (:), underscores (_), periods (.), and hyphens (-).
+	//
+	// Default value: empty. An empty value indicates that all knowledge bases in the specified workspace are queried.
 	//
 	// example:
 	//
 	// idx_status_score
 	IndexName *string `json:"IndexName,omitempty" xml:"IndexName,omitempty"`
-	// The page number. Minimum value: 1. Default value: 1.
+	// The page number to query. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *string `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of knowledge bases to display per page in a paging query. No maximum limit.
+	// The number of knowledge bases to return on each page in a paged query. There is no maximum limit for paging.
 	//
 	// Default value: 10.
 	//
@@ -50,6 +58,10 @@ func (s ListIndicesRequest) GoString() string {
 	return s.String()
 }
 
+func (s *ListIndicesRequest) GetIndexId() *string {
+	return s.IndexId
+}
+
 func (s *ListIndicesRequest) GetIndexName() *string {
 	return s.IndexName
 }
@@ -60,6 +72,11 @@ func (s *ListIndicesRequest) GetPageNumber() *string {
 
 func (s *ListIndicesRequest) GetPageSize() *string {
 	return s.PageSize
+}
+
+func (s *ListIndicesRequest) SetIndexId(v string) *ListIndicesRequest {
+	s.IndexId = &v
+	return s
 }
 
 func (s *ListIndicesRequest) SetIndexName(v string) *ListIndicesRequest {

@@ -34,9 +34,37 @@ type ListConnector2InstanceResponseBody struct {
 	//
 	// example:
 	//
-	// None
+	// {
+	//
+	//   "instanceList": [
+	//
+	//     {
+	//
+	//       "instanceId": "inst_7127ac2ea3b3xxxxxxxxadfdd9_13673xxx",
+	//
+	//       "instanceName": "test-instance-1772219375",
+	//
+	//       "description": "123",
+	//
+	//       "toolkitName": "yuque",
+	//
+	//       "toolkitCode": "YUQUE",
+	//
+	//       "toolkitDescription": "123"
+	//
+	//     }
+	//
+	//   ],
+	//
+	//   "hasNext": true,
+	//
+	//   "maxResults": 20,
+	//
+	//   "nextToken": "4a05405025964b51bf6686230332dc30"
+	//
+	// }
 	Data *ListConnector2InstanceResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The message about the request processing result.
+	// The message about the request result.
 	//
 	// example:
 	//
@@ -134,7 +162,7 @@ func (s *ListConnector2InstanceResponseBody) Validate() error {
 }
 
 type ListConnector2InstanceResponseBodyData struct {
-	// Indicates whether there is a next page.
+	// Indicates whether a next page is available.
 	//
 	// example:
 	//
@@ -142,13 +170,13 @@ type ListConnector2InstanceResponseBodyData struct {
 	HasNext *bool `json:"hasNext,omitempty" xml:"hasNext,omitempty"`
 	// The list of instances.
 	InstanceList []*ListConnector2InstanceResponseBodyDataInstanceList `json:"instanceList,omitempty" xml:"instanceList,omitempty" type:"Repeated"`
-	// The maximum number of returned entries.
+	// The maximum number of entries to return.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token. To retrieve the next page, pass this token in the subsequent request.
+	// The token used for token-based pagination. Pass this token in a subsequent request to retrieve the next page.
 	//
 	// example:
 	//
@@ -214,7 +242,7 @@ func (s *ListConnector2InstanceResponseBodyData) Validate() error {
 }
 
 type ListConnector2InstanceResponseBodyDataInstanceList struct {
-	// The description of the connector instance.
+	// The description of the connector connection instance.
 	//
 	// example:
 	//
@@ -226,7 +254,7 @@ type ListConnector2InstanceResponseBodyDataInstanceList struct {
 	//
 	// inst_7127ac2ea3b3xxxxxxxxadfdd9_13673xxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The name of the connector instance.
+	// The name of the connection instance.
 	//
 	// example:
 	//

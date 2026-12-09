@@ -24,13 +24,13 @@ type iListIndexFileDetailsResponseBody interface {
 }
 
 type ListIndexFileDetailsResponseBody struct {
-	// The error status code.
+	// The error code.
 	//
 	// example:
 	//
 	// InvalidParameter
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The business data field of the operation.
+	// The business data field.
 	Data *ListIndexFileDetailsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -44,17 +44,17 @@ type ListIndexFileDetailsResponseBody struct {
 	//
 	// 35A267BF-xxxx-54DB-8394-AA3B0742D833
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status code returned by the operation.
+	// The status code returned.
 	//
 	// example:
 	//
 	// 200
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: The call was successful.
 	//
-	// - false: Failed.
+	// - false: The call failed.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *ListIndexFileDetailsResponseBody) Validate() error {
 }
 
 type ListIndexFileDetailsResponseBodyData struct {
-	// The list of files in the knowledge base, sorted in descending order by file import time (consistent with the console).
+	// The list of files in the knowledge base. The files are sorted in descending order of import time, which is consistent with the console.
 	Documents []*ListIndexFileDetailsResponseBodyDataDocuments `json:"Documents,omitempty" xml:"Documents,omitempty" type:"Repeated"`
 	// The knowledge base ID.
 	//
@@ -142,19 +142,19 @@ type ListIndexFileDetailsResponseBodyData struct {
 	//
 	// 79c0alxxxx
 	IndexId *string `json:"IndexId,omitempty" xml:"IndexId,omitempty"`
-	// The returned page number.
+	// The page number returned.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The returned number of items per page.
+	// The number of entries returned per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of returned results.
+	// The total number of returned entries.
 	//
 	// example:
 	//
@@ -235,31 +235,31 @@ type ListIndexFileDetailsResponseBodyDataDocuments struct {
 	//
 	// DashSplitter
 	ChunkMode *string `json:"ChunkMode,omitempty" xml:"ChunkMode,omitempty"`
-	// The chunk length, which is the number of characters in a text chunk.
+	// The chunk size, which is the number of characters in a text chunk.
 	//
 	// example:
 	//
 	// 600
 	ChunkSize *string `json:"ChunkSize,omitempty" xml:"ChunkSize,omitempty"`
-	// The file import error status code.
+	// The error code for the file import.
 	//
 	// example:
 	//
 	// 110002
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The file format type. Valid values: pdf, docx, doc, txt, md, pptx, ppt, png, jpg, jpeg, bmp, gif, EXCEL.
+	// The file format. Valid values: pdf, docx, doc, txt, md, pptx, ppt, png, jpg, jpeg, bmp, gif, and EXCEL.
 	//
 	// example:
 	//
 	// pdf
 	DocumentType *string `json:"DocumentType,omitempty" xml:"DocumentType,omitempty"`
-	// Indicates whether Excel file headers support concatenation.
+	// Specifies whether header assembly is supported for Excel files.
 	//
 	// example:
 	//
 	// true
 	EnableHeaders *string `json:"EnableHeaders,omitempty" xml:"EnableHeaders,omitempty"`
-	// The time when the file was imported to the knowledge base, in UNIX timestamp format.
+	// The time when the file was imported to the knowledge base. The value is a UNIX timestamp.
 	//
 	// example:
 	//
@@ -293,9 +293,9 @@ type ListIndexFileDetailsResponseBodyDataDocuments struct {
 	//
 	// example:
 	//
-	// TranslationPlatformO&MDocument.
+	// Translation platform O&M document
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The chunk overlap length.
+	// The chunk overlap size.
 	//
 	// example:
 	//
@@ -315,13 +315,13 @@ type ListIndexFileDetailsResponseBodyDataDocuments struct {
 	SourceId *string `json:"SourceId,omitempty" xml:"SourceId,omitempty"`
 	// The file import status. Valid values:
 	//
-	// - INSERT_ERROR: File import failed.
+	// - INSERT_ERROR: The file import failed.
 	//
-	// - RUNNING: File import in progress.
+	// - RUNNING: The file is being imported.
 	//
-	// - DELETED: File deleted.
+	// - DELETED: The file is deleted.
 	//
-	// - FINISH: File import succeeded.
+	// - FINISH: The file is imported.
 	//
 	// example:
 	//

@@ -15,6 +15,8 @@ type iListIndexFileDetailsRequest interface {
 	GetDocumentStatus() *string
 	SetEnableNameLike(v string) *ListIndexFileDetailsRequest
 	GetEnableNameLike() *string
+	SetFileIds(v []*string) *ListIndexFileDetailsRequest
+	GetFileIds() []*string
 	SetIndexId(v string) *ListIndexFileDetailsRequest
 	GetIndexId() *string
 	SetPageNumber(v int32) *ListIndexFileDetailsRequest
@@ -24,37 +26,37 @@ type iListIndexFileDetailsRequest interface {
 }
 
 type ListIndexFileDetailsRequest struct {
-	// Filters the returned file details list by file name. Default value: empty, which means no filtering by file name.
+	// Filters the returned file detail list by file name. Default value: empty. This indicates that the results are not filtered by file name.
 	//
 	// example:
 	//
-	// TranslationPlatformO&MDocument.
+	// Translation platform O&M document
 	DocumentName *string `json:"DocumentName,omitempty" xml:"DocumentName,omitempty"`
 	// Filters the returned file list by file import status. Valid values:
 	//
-	// - INSERT_ERROR: Import to index failed.
+	// - INSERT_ERROR: Index import failed.
 	//
 	// - RUNNING: Index building in progress.
 	//
 	// - DELETED: Deleted.
 	//
-	// - FINISH: Index building succeeded.
+	// - FINISH: Index built successfully.
 	//
 	// - PARSE_FAILED: Parsing failed.
 	//
 	// - DOC_PARSING: Parsing in progress.
 	//
-	// Default value: empty, which means no filtering by file import status.
+	// Default value: empty. This indicates that the results are not filtered by file import status.
 	//
 	// example:
 	//
 	// FINISH
 	DocumentStatus *string `json:"DocumentStatus,omitempty" xml:"DocumentStatus,omitempty"`
-	// Specifies whether to enable fuzzy matching for file names. This parameter is used together with the `DocumentName` parameter. Valid values:
+	// Specifies whether to enable fuzzy match for file names. This parameter is used together with the `DocumentName` parameter. Valid values:
 	//
-	// - true: Performs fuzzy matching on the returned file list based on the file name.
+	// - true: Enables fuzzy match for the returned file list based on file names.
 	//
-	// - false: Performs exact matching on the returned file list based on the file name.
+	// - false: Disables fuzzy match and uses exact match based on file names.
 	//
 	// Default value: false.
 	//
@@ -62,19 +64,21 @@ type ListIndexFileDetailsRequest struct {
 	//
 	// false
 	EnableNameLike *string `json:"EnableNameLike,omitempty" xml:"EnableNameLike,omitempty"`
-	// The knowledge base ID, which is the `Data.Id` returned by the **CreateIndex*	- operation.
+	// The list of file IDs to query. You can specify up to 100 file IDs in a single query.
+	FileIds []*string `json:"FileIds,omitempty" xml:"FileIds,omitempty" type:"Repeated"`
+	// The knowledge base ID, which is the `Data.Id` value returned by the **CreateIndex*	- operation.
 	//
 	// example:
 	//
 	// 79c0alxxxx
 	IndexId *string `json:"IndexId,omitempty" xml:"IndexId,omitempty"`
-	// The page number to query. Minimum value: 1. Default value: 1.
+	// The page number to query. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of files to display per page in a paging query. Maximum value: 10.
+	// Specifies the number of files to return per page for a paged query. Maximum value: 10.
 	//
 	// example:
 	//
@@ -102,6 +106,10 @@ func (s *ListIndexFileDetailsRequest) GetEnableNameLike() *string {
 	return s.EnableNameLike
 }
 
+func (s *ListIndexFileDetailsRequest) GetFileIds() []*string {
+	return s.FileIds
+}
+
 func (s *ListIndexFileDetailsRequest) GetIndexId() *string {
 	return s.IndexId
 }
@@ -126,6 +134,11 @@ func (s *ListIndexFileDetailsRequest) SetDocumentStatus(v string) *ListIndexFile
 
 func (s *ListIndexFileDetailsRequest) SetEnableNameLike(v string) *ListIndexFileDetailsRequest {
 	s.EnableNameLike = &v
+	return s
+}
+
+func (s *ListIndexFileDetailsRequest) SetFileIds(v []*string) *ListIndexFileDetailsRequest {
+	s.FileIds = v
 	return s
 }
 
