@@ -85,7 +85,7 @@ func (s *DeleteJobsRequest) Validate() error {
 }
 
 type DeleteJobsRequestJobSpec struct {
-	// The ID of the job to be deleted.\\
+	// The ID of the job to be deleted.\
 	//
 	// You can call the ListJobs operation to query job IDs.
 	//

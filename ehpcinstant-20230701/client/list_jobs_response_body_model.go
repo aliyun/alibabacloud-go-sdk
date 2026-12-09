@@ -121,7 +121,7 @@ type ListJobsResponseBodyJobList struct {
 	//
 	// example:
 	//
-	// {\\"xxx\\": \\"xxxxx\\"}
+	// {\"xxx\": \"xxxxx\"}
 	AppExtraInfo *string `json:"AppExtraInfo,omitempty" xml:"AppExtraInfo,omitempty"`
 	// The application name.
 	//

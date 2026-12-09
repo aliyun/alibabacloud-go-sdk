@@ -42,7 +42,7 @@ type GetJobTemplateResponseBody struct {
 	//
 	// Demo
 	JobTemplateDescription *string `json:"JobTemplateDescription,omitempty" xml:"JobTemplateDescription,omitempty"`
-	// The job template ID.
+	// The ID of the job template.
 	//
 	// example:
 	//
@@ -397,11 +397,17 @@ type GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork struct {
 	//
 	// false
 	EnableExternalIpAddress *bool `json:"EnableExternalIpAddress,omitempty" xml:"EnableExternalIpAddress,omitempty"`
+	// The network connectivity ID.
+	//
+	// example:
+	//
+	// vc-xxx
+	VpcConnectionId *string `json:"VpcConnectionId,omitempty" xml:"VpcConnectionId,omitempty"`
 	// The vSwitches.
 	//
 	// example:
 	//
-	// vsw-xxxx
+	// ["vsw-xxx"]
 	Vswitch []*string `json:"Vswitch,omitempty" xml:"Vswitch,omitempty" type:"Repeated"`
 }
 
@@ -417,12 +423,21 @@ func (s *GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork) Get
 	return s.EnableExternalIpAddress
 }
 
+func (s *GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork) GetVpcConnectionId() *string {
+	return s.VpcConnectionId
+}
+
 func (s *GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork) GetVswitch() []*string {
 	return s.Vswitch
 }
 
 func (s *GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork) SetEnableExternalIpAddress(v bool) *GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork {
 	s.EnableExternalIpAddress = &v
+	return s
+}
+
+func (s *GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork) SetVpcConnectionId(v string) *GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork {
+	s.VpcConnectionId = &v
 	return s
 }
 
@@ -481,6 +496,8 @@ func (s *GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyTags) Valida
 }
 
 type GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy struct {
+	// The firewall policy.
+	FireWallPolicy *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy `json:"FireWallPolicy,omitempty" xml:"FireWallPolicy,omitempty" type:"Struct"`
 	// The security group.
 	SecurityGroup *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGroup `json:"SecurityGroup,omitempty" xml:"SecurityGroup,omitempty" type:"Struct"`
 }
@@ -493,8 +510,17 @@ func (s GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy) GoString() st
 	return s.String()
 }
 
+func (s *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy) GetFireWallPolicy() *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy {
+	return s.FireWallPolicy
+}
+
 func (s *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy) GetSecurityGroup() *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGroup {
 	return s.SecurityGroup
+}
+
+func (s *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy) SetFireWallPolicy(v *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy) *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy {
+	s.FireWallPolicy = v
+	return s
 }
 
 func (s *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy) SetSecurityGroup(v *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGroup) *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy {
@@ -503,6 +529,11 @@ func (s *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy) SetSecurityG
 }
 
 func (s *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy) Validate() error {
+	if s.FireWallPolicy != nil {
+		if err := s.FireWallPolicy.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.SecurityGroup != nil {
 		if err := s.SecurityGroup.Validate(); err != nil {
 			return err
@@ -511,12 +542,38 @@ func (s *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicy) Validate() e
 	return nil
 }
 
+type GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy struct {
+	// The firewall policy IDs.
+	FirewallPolicyIds []*string `json:"FirewallPolicyIds,omitempty" xml:"FirewallPolicyIds,omitempty" type:"Repeated"`
+}
+
+func (s GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy) GoString() string {
+	return s.String()
+}
+
+func (s *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy) GetFirewallPolicyIds() []*string {
+	return s.FirewallPolicyIds
+}
+
+func (s *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy) SetFirewallPolicyIds(v []*string) *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy {
+	s.FirewallPolicyIds = v
+	return s
+}
+
+func (s *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicyFireWallPolicy) Validate() error {
+	return dara.Validate(s)
+}
+
 type GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGroup struct {
 	// The security group IDs.
 	//
 	// example:
 	//
-	// sg-xxxx
+	// ["sg-xxx"]
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Repeated"`
 }
 
@@ -542,7 +599,7 @@ func (s *GetJobTemplateResponseBodyJobTemplateConfigSecurityPolicySecurityGroup)
 }
 
 type GetJobTemplateResponseBodyJobTemplateConfigTasks struct {
-	// The execution policy of the task.
+	// The execution policy for the task.
 	ExecutorPolicy *GetJobTemplateResponseBodyJobTemplateConfigTasksExecutorPolicy `json:"ExecutorPolicy,omitempty" xml:"ExecutorPolicy,omitempty" type:"Struct"`
 	// The task name.
 	//
@@ -552,7 +609,13 @@ type GetJobTemplateResponseBodyJobTemplateConfigTasks struct {
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
 	// The task specifications.
 	TaskSpec *GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpec `json:"TaskSpec,omitempty" xml:"TaskSpec,omitempty" type:"Struct"`
-	// Indicates whether the job is a long-running job. Valid values: true: The job is a background service job. false: The job is a batch job. Default value: false.
+	// Specifies whether the job is a long-running job. Valid values:
+	//
+	// - true: The job is a background service job.
+	//
+	// - false: The job is a batch job.
+	//
+	// Default value: false.
 	//
 	// example:
 	//
@@ -665,7 +728,7 @@ func (s *GetJobTemplateResponseBodyJobTemplateConfigTasksExecutorPolicy) Validat
 }
 
 type GetJobTemplateResponseBodyJobTemplateConfigTasksExecutorPolicyArraySpec struct {
-	// The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.
+	// The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.
 	//
 	// example:
 	//
@@ -818,9 +881,9 @@ type GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResource struct {
 	//
 	// 2
 	Cores *float32 `json:"Cores,omitempty" xml:"Cores,omitempty"`
-	// The array of cloud disks.
+	// The cloud disk array.
 	Disks []*GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResourceDisks `json:"Disks,omitempty" xml:"Disks,omitempty" type:"Repeated"`
-	// Indicates whether hyper-threading is enabled in the runtime environment.
+	// Specifies whether hyper-threading is enabled in the runtime environment.
 	//
 	// example:
 	//
@@ -836,7 +899,7 @@ type GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResource struct {
 	//
 	// example:
 	//
-	// ecs.c7a.8xlarge
+	// ["ecs.c7.2xlarge"]
 	InstanceTypes []*string `json:"InstanceTypes,omitempty" xml:"InstanceTypes,omitempty" type:"Repeated"`
 	// The memory size of the runtime environment. Unit: GiB.
 	//
@@ -922,13 +985,13 @@ func (s *GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResource) Valid
 }
 
 type GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResourceDisks struct {
-	// The size of the cloud disk. Unit: GiB.
+	// The cloud disk size. Unit: GiB.
 	//
 	// example:
 	//
 	// 40
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The type of the cloud disk.
+	// The cloud disk type.
 	//
 	// example:
 	//
@@ -1017,13 +1080,17 @@ func (s *GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecRetryPolicy) Va
 }
 
 type GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecRetryPolicyExitCodeActions struct {
-	// The next action of the task. Valid values: Retry: retries the task. Exit: exits the task.
+	// The next action for the task. Valid values:
+	//
+	// - Retry: Retries the task.
+	//
+	// - Exit: Exits the task.
 	//
 	// example:
 	//
 	// Retry
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The exit code of the task. It is used together with the Action parameter to form the job retry rule. Valid values: 0 to 255.
+	// The task exit code. This code is used together with Action to form the job retry rule. Valid values: 0 to 255.
 	//
 	// example:
 	//
@@ -1109,23 +1176,23 @@ func (s *GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutor) V
 }
 
 type GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorContainer struct {
-	// The application ID of the container.
+	// The ID of the container application.
 	//
 	// example:
 	//
 	// ci-vm-32k6LXAi3cOG
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The arguments for the container startup commands.
+	// The arguments for the startup commands of the container.
 	//
 	// example:
 	//
-	// 60s
+	// ["60s"]
 	Arg []*string `json:"Arg,omitempty" xml:"Arg,omitempty" type:"Repeated"`
 	// The startup commands of the container.
 	//
 	// example:
 	//
-	// sleep
+	// ["sleep"]
 	Command []*string `json:"Command,omitempty" xml:"Command,omitempty" type:"Repeated"`
 	// The environment variables of the container.
 	EnvironmentVars []*GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorContainerEnvironmentVars `json:"EnvironmentVars,omitempty" xml:"EnvironmentVars,omitempty" type:"Repeated"`
@@ -1141,7 +1208,7 @@ type GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorContain
 	//
 	// registry-vpc.cn-hangzhou.aliyuncs.com/ehpc/hpl:latest
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The mount parameters for the self-managed image registry. The parameters are in key-value pairs and passed in JSON format.
+	// The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.
 	//
 	// example:
 	//
@@ -1270,7 +1337,7 @@ type GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorContain
 	//
 	// PATH
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The value of the environment variable.
+	// The environment variable value.
 	//
 	// example:
 	//
@@ -1309,7 +1376,7 @@ func (s *GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorCon
 }
 
 type GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorVM struct {
-	// The VM application ID.
+	// The ID of the virtual machine application.
 	//
 	// example:
 	//
@@ -1321,19 +1388,19 @@ type GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorVM stru
 	//
 	// m-xxxx
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The logon password for the VM environment.
+	// The logon password for the virtual machine environment.
 	//
 	// example:
 	//
 	// EHPC@1234
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// The prolog script. It must be Base64-encoded.
+	// The prolog script. The script must be Base64-encoded.
 	//
 	// example:
 	//
 	// ZWNobyBoZWxsbyBlY3Mh
 	PrologScript *string `json:"PrologScript,omitempty" xml:"PrologScript,omitempty"`
-	// The job script. It must be Base64-encoded.
+	// The job execution script. The script must be Base64-encoded.
 	//
 	// example:
 	//
@@ -1399,25 +1466,25 @@ func (s *GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorVM)
 }
 
 type GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecVolumeMount struct {
-	// The list of mount options for the data volume. The options are passed in JSON format as key-value pairs.
+	// The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.
 	//
 	// example:
 	//
 	// {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
 	MountOptions *string `json:"MountOptions,omitempty" xml:"MountOptions,omitempty"`
-	// The mount path of the data volume for the task.
+	// The directory where the data volume is mounted to the task.
 	//
 	// example:
 	//
 	// /mnt
 	MountPath *string `json:"MountPath,omitempty" xml:"MountPath,omitempty"`
-	// Indicates whether the data volume is read-only.
+	// Specifies whether the data volume is read-only.
 	//
 	// example:
 	//
 	// false
 	ReadOnly *bool `json:"ReadOnly,omitempty" xml:"ReadOnly,omitempty"`
-	// The type of the data volume.
+	// The supported data volume type.
 	//
 	// example:
 	//

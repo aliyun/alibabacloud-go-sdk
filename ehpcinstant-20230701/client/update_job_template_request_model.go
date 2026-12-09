@@ -20,15 +20,15 @@ type iUpdateJobTemplateRequest interface {
 }
 
 type UpdateJobTemplateRequest struct {
-	// The template configuration.
+	// The configuration of the template.
 	JobTemplateConfig *UpdateJobTemplateRequestJobTemplateConfig `json:"JobTemplateConfig,omitempty" xml:"JobTemplateConfig,omitempty" type:"Struct"`
-	// The template description.
+	// The description of the template.
 	//
 	// example:
 	//
 	// Demo
 	JobTemplateDescription *string `json:"JobTemplateDescription,omitempty" xml:"JobTemplateDescription,omitempty"`
-	// The job template ID.
+	// The ID of the job template.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type UpdateJobTemplateRequest struct {
 	//
 	// jt-xxxx
 	JobTemplateId *string `json:"JobTemplateId,omitempty" xml:"JobTemplateId,omitempty"`
-	// The template name.
+	// The name of the template.
 	//
 	// example:
 	//
@@ -100,19 +100,19 @@ func (s *UpdateJobTemplateRequest) Validate() error {
 type UpdateJobTemplateRequestJobTemplateConfig struct {
 	// The resource deployment policy.
 	DeploymentPolicy *UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicy `json:"DeploymentPolicy,omitempty" xml:"DeploymentPolicy,omitempty" type:"Struct"`
-	// The job description.
+	// The description of the job.
 	//
 	// example:
 	//
 	// Demo
 	JobDescription *string `json:"JobDescription,omitempty" xml:"JobDescription,omitempty"`
-	// The job name.
+	// The name of the job.
 	//
 	// example:
 	//
 	// test-job
 	JobName *string `json:"JobName,omitempty" xml:"JobName,omitempty"`
-	// The job scheduler type.
+	// The type of the job scheduler.
 	//
 	// example:
 	//
@@ -120,7 +120,7 @@ type UpdateJobTemplateRequestJobTemplateConfig struct {
 	JobScheduler *string `json:"JobScheduler,omitempty" xml:"JobScheduler,omitempty"`
 	// The security policy.
 	SecurityPolicy *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy `json:"SecurityPolicy,omitempty" xml:"SecurityPolicy,omitempty" type:"Struct"`
-	// The task list. A maximum of five tasks are supported.
+	// The list of tasks. A maximum of 5 tasks are supported.
 	Tasks []*UpdateJobTemplateRequestJobTemplateConfigTasks `json:"Tasks,omitempty" xml:"Tasks,omitempty" type:"Repeated"`
 }
 
@@ -216,7 +216,7 @@ type UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicy struct {
 	//
 	// Dedicated
 	AllocationSpec *string `json:"AllocationSpec,omitempty" xml:"AllocationSpec,omitempty"`
-	// The computing power level. This parameter is valid only when the resource type is economy. Valid values: General: general-purpose. Performance: performance-enhanced.
+	// The computing power level. This parameter takes effect only when the resource type is economy. Valid values: General: general-purpose. Performance: compute-optimized.
 	//
 	// example:
 	//
@@ -224,19 +224,19 @@ type UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicy struct {
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
 	// The network configuration.
 	Network *UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork `json:"Network,omitempty" xml:"Network,omitempty" type:"Struct"`
-	// The job resource pool.
+	// The resource pool of the job.
 	//
 	// example:
 	//
 	// my-pool
 	Pool *string `json:"Pool,omitempty" xml:"Pool,omitempty"`
-	// The job priority. A larger value indicates a higher scheduling priority for the job.
+	// The priority of the job. A larger value indicates a higher scheduling priority.
 	//
 	// example:
 	//
 	// 1
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The job tags.
+	// The tags of the job.
 	Tags []*UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 
@@ -327,6 +327,12 @@ type UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork struct {
 	//
 	// false
 	EnableExternalIpAddress *bool `json:"EnableExternalIpAddress,omitempty" xml:"EnableExternalIpAddress,omitempty"`
+	// The network connectivity ID.
+	//
+	// example:
+	//
+	// vc-xxx
+	VpcConnectionId *string `json:"VpcConnectionId,omitempty" xml:"VpcConnectionId,omitempty"`
 	// The vSwitches.
 	//
 	// example:
@@ -347,12 +353,21 @@ func (s *UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork) GetEn
 	return s.EnableExternalIpAddress
 }
 
+func (s *UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork) GetVpcConnectionId() *string {
+	return s.VpcConnectionId
+}
+
 func (s *UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork) GetVswitch() []*string {
 	return s.Vswitch
 }
 
 func (s *UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork) SetEnableExternalIpAddress(v bool) *UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork {
 	s.EnableExternalIpAddress = &v
+	return s
+}
+
+func (s *UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork) SetVpcConnectionId(v string) *UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork {
+	s.VpcConnectionId = &v
 	return s
 }
 
@@ -366,7 +381,7 @@ func (s *UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork) Valid
 }
 
 type UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyTags struct {
-	// The job tag key.
+	// The key of the tag.
 	//
 	// This parameter is required.
 	//
@@ -374,7 +389,7 @@ type UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyTags struct {
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The job tag value.
+	// The value of the tag.
 	//
 	// example:
 	//
@@ -413,6 +428,8 @@ func (s *UpdateJobTemplateRequestJobTemplateConfigDeploymentPolicyTags) Validate
 }
 
 type UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy struct {
+	// The firewall policy.
+	FireWallPolicy *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy `json:"FireWallPolicy,omitempty" xml:"FireWallPolicy,omitempty" type:"Struct"`
 	// The security group.
 	SecurityGroup *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup `json:"SecurityGroup,omitempty" xml:"SecurityGroup,omitempty" type:"Struct"`
 }
@@ -425,8 +442,17 @@ func (s UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy) GoString() stri
 	return s.String()
 }
 
+func (s *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy) GetFireWallPolicy() *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy {
+	return s.FireWallPolicy
+}
+
 func (s *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy) GetSecurityGroup() *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup {
 	return s.SecurityGroup
+}
+
+func (s *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy) SetFireWallPolicy(v *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy) *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy {
+	s.FireWallPolicy = v
+	return s
 }
 
 func (s *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy) SetSecurityGroup(v *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup) *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy {
@@ -435,6 +461,11 @@ func (s *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy) SetSecurityGro
 }
 
 func (s *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy) Validate() error {
+	if s.FireWallPolicy != nil {
+		if err := s.FireWallPolicy.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.SecurityGroup != nil {
 		if err := s.SecurityGroup.Validate(); err != nil {
 			return err
@@ -443,8 +474,34 @@ func (s *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicy) Validate() err
 	return nil
 }
 
+type UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy struct {
+	// The firewall policy array.
+	FirewallPolicyIds []*string `json:"FirewallPolicyIds,omitempty" xml:"FirewallPolicyIds,omitempty" type:"Repeated"`
+}
+
+func (s UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy) String() string {
+	return dara.Prettify(s)
+}
+
+func (s UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy) GetFirewallPolicyIds() []*string {
+	return s.FirewallPolicyIds
+}
+
+func (s *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy) SetFirewallPolicyIds(v []*string) *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy {
+	s.FirewallPolicyIds = v
+	return s
+}
+
+func (s *UpdateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy) Validate() error {
+	return dara.Validate(s)
+}
+
 type UpdateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup struct {
-	// The security group IDs.
+	// The IDs of the security groups.
 	//
 	// example:
 	//
@@ -484,7 +541,13 @@ type UpdateJobTemplateRequestJobTemplateConfigTasks struct {
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
 	// The task specification details.
 	TaskSpec *UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpec `json:"TaskSpec,omitempty" xml:"TaskSpec,omitempty" type:"Struct"`
-	// Specifies whether the job is long-running. Valid values: true: Background service job. false: Batch job. Default value: false.
+	// Specifies whether the job is a long-running job. Valid values:
+	//
+	// - true: The job is a background service job.
+	//
+	// - false: The job is a batch job.
+	//
+	// Default value: false.
 	//
 	// example:
 	//
@@ -551,9 +614,9 @@ func (s *UpdateJobTemplateRequestJobTemplateConfigTasks) Validate() error {
 }
 
 type UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicy struct {
-	// The array job details.
+	// The details of the array job.
 	ArraySpec *UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec `json:"ArraySpec,omitempty" xml:"ArraySpec,omitempty" type:"Struct"`
-	// The maximum number of nodes for job execution.
+	// The maximum number of nodes on which the job can run.
 	//
 	// example:
 	//
@@ -597,19 +660,19 @@ func (s *UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicy) Validate(
 }
 
 type UpdateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec struct {
-	// The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.
+	// The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.
 	//
 	// example:
 	//
 	// 9
 	IndexEnd *int32 `json:"IndexEnd,omitempty" xml:"IndexEnd,omitempty"`
-	// The start value of the array job index. Valid values: 0 to 4999.
+	// The start index of the array job. Valid values: 0 to 4999.
 	//
 	// example:
 	//
 	// 0
 	IndexStart *int32 `json:"IndexStart,omitempty" xml:"IndexStart,omitempty"`
-	// The step size of the array job index.
+	// The index step of the array job.
 	//
 	// example:
 	//
@@ -663,7 +726,7 @@ type UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpec struct {
 	RetryPolicy *UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicy `json:"RetryPolicy,omitempty" xml:"RetryPolicy,omitempty" type:"Struct"`
 	// The task execution configuration.
 	TaskExecutor []*UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutor `json:"TaskExecutor,omitempty" xml:"TaskExecutor,omitempty" type:"Repeated"`
-	// The list of data volumes mounted to the task. You can mount up to 10 data volumes.
+	// The list of data volumes mounted to the task. A maximum of 10 data volumes are supported.
 	VolumeMount []*UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecVolumeMount `json:"VolumeMount,omitempty" xml:"VolumeMount,omitempty" type:"Repeated"`
 }
 
@@ -744,7 +807,7 @@ func (s *UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpec) Validate() erro
 }
 
 type UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource struct {
-	// The number of CPUs in the runtime environment.
+	// The number of CPU cores in the runtime environment.
 	//
 	// example:
 	//
@@ -860,7 +923,7 @@ type UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecResourceDisks struct 
 	//
 	// 40
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The type of the cloud disk.
+	// The cloud disk type.
 	//
 	// example:
 	//
@@ -959,7 +1022,7 @@ type UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicyExitCodeAc
 	//
 	// Retry
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The task exit code. This parameter is used together with Action to form the job retry rule. Valid values: 0 to 255.
+	// The exit code of the task. This code is used with Action to define the retry rules for the job. Valid values: 0 to 255.
 	//
 	// example:
 	//
@@ -1051,7 +1114,7 @@ type UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorContainer
 	//
 	// ci-vm-32k6LXAi3cOG
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The arguments for the container startup command.
+	// The arguments for the container startup commands.
 	//
 	// example:
 	//
@@ -1077,7 +1140,7 @@ type UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorContainer
 	//
 	// registry-vpc.cn-hangzhou.aliyuncs.com/ehpc/hpl:latest
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The list of mount parameters for the self-managed image repository. The parameters are in key-value pair format and passed in JSON.
+	// The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.
 	//
 	// example:
 	//
@@ -1263,7 +1326,7 @@ type UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorVM struct
 	//
 	// EHPC@1234
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// The preprocessing script. The script must be Base64-encoded.
+	// The prolog script. The script must be Base64-encoded.
 	//
 	// example:
 	//
@@ -1335,13 +1398,13 @@ func (s *UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorVM) V
 }
 
 type UpdateJobTemplateRequestJobTemplateConfigTasksTaskSpecVolumeMount struct {
-	// The list of mount options for the data volume. The options are passed as key-value pairs in JSON format.
+	// The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.
 	//
 	// example:
 	//
 	// {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
 	MountOptions *string `json:"MountOptions,omitempty" xml:"MountOptions,omitempty"`
-	// The directory where the data volume is mounted for the task.
+	// The directory where the data volume is mounted to the task.
 	//
 	// example:
 	//

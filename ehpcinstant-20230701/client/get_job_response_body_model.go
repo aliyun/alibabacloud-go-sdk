@@ -62,13 +62,13 @@ func (s *GetJobResponseBody) Validate() error {
 }
 
 type GetJobResponseBodyJobInfo struct {
-	// The additional application information.
+	// The additional information about the application.
 	//
 	// example:
 	//
-	// {\\"xxx\\": \\"xxxxx\\"}
+	// {\"xxx\": \"xxxxx\"}
 	AppExtraInfo *string `json:"AppExtraInfo,omitempty" xml:"AppExtraInfo,omitempty"`
-	// The time when the job was submitted. The example uses the YYYY-MM-DD HH:mm:ss format.
+	// The time when the job was submitted. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type GetJobResponseBodyJobInfo struct {
 	DependencyPolicy *GetJobResponseBodyJobInfoDependencyPolicy `json:"DependencyPolicy,omitempty" xml:"DependencyPolicy,omitempty" type:"Struct"`
 	// The resource deployment policy.
 	DeploymentPolicy *GetJobResponseBodyJobInfoDeploymentPolicy `json:"DeploymentPolicy,omitempty" xml:"DeploymentPolicy,omitempty" type:"Struct"`
-	// The time when the job ended. The example uses the YYYY-MM-DD HH:mm:ss format.
+	// The time when the job ended. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -105,7 +105,7 @@ type GetJobResponseBodyJobInfo struct {
 	JobScheduler *string `json:"JobScheduler,omitempty" xml:"JobScheduler,omitempty"`
 	// The security policy.
 	SecurityPolicy *GetJobResponseBodyJobInfoSecurityPolicy `json:"SecurityPolicy,omitempty" xml:"SecurityPolicy,omitempty" type:"Struct"`
-	// The time when the job started. The example uses the YYYY-MM-DD HH:mm:ss format.
+	// The time when the job started. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -117,9 +117,9 @@ type GetJobResponseBodyJobInfo struct {
 	//
 	// - Initing: The job is being initialized.
 	//
-	// - Succeed: The job ran successfully.
+	// - Succeed: The job completed successfully.
 	//
-	// - Failed: The job failed to run.
+	// - Failed: The job failed.
 	//
 	// - Running: The job is running.
 	//
@@ -131,7 +131,7 @@ type GetJobResponseBodyJobInfo struct {
 	//
 	// - Deleted: The job is deleted.
 	//
-	// - Suspended: The job is hibernated.
+	// - Suspended: The job is suspended.
 	//
 	// - Restarting: The job is being restarted.
 	//
@@ -139,7 +139,7 @@ type GetJobResponseBodyJobInfo struct {
 	//
 	// Succeeded
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The task list. Currently, only one task is supported.
+	// The list of tasks. Currently, only one task is supported.
 	Tasks []*GetJobResponseBodyJobInfoTasks `json:"Tasks,omitempty" xml:"Tasks,omitempty" type:"Repeated"`
 }
 
@@ -387,7 +387,7 @@ func (s *GetJobResponseBodyJobInfoDependencyPolicyJobDependency) Validate() erro
 }
 
 type GetJobResponseBodyJobInfoDeploymentPolicy struct {
-	// The resource type. Currently, only Dedicated is supported. You must be added to the whitelist to use this feature.
+	// The resource type. Currently, only Dedicated is supported. To use this value, you must apply to be added to the whitelist.
 	//
 	// example:
 	//
@@ -395,9 +395,9 @@ type GetJobResponseBodyJobInfoDeploymentPolicy struct {
 	AllocationSpec *string `json:"AllocationSpec,omitempty" xml:"AllocationSpec,omitempty"`
 	// The computing power level. Valid values:
 	//
-	// - General: General-purpose.
+	// - General: general-purpose.
 	//
-	// - Performance: Performance-optimized.
+	// - Performance: high-performance.
 	//
 	// Default value: General.
 	//
@@ -504,9 +504,9 @@ func (s *GetJobResponseBodyJobInfoDeploymentPolicy) Validate() error {
 }
 
 type GetJobResponseBodyJobInfoDeploymentPolicyNetwork struct {
-	// Specifies whether the resource is created in the zone corresponding to the specified vSwitch parameter. Valid values:
+	// Specifies whether to create the resource in the zone corresponding to the passed vSwitch parameter. Valid values:
 	//
-	// - true: The resource is created in the zone corresponding to the specified vSwitch parameter.
+	// - true: The resource is created in the zone corresponding to the passed vSwitch parameter.
 	//
 	// - false: The resource is created in any zone with available resources.
 	//
@@ -520,6 +520,12 @@ type GetJobResponseBodyJobInfoDeploymentPolicyNetwork struct {
 	//
 	// false
 	EnableExternalIpAddress *bool `json:"EnableExternalIpAddress,omitempty" xml:"EnableExternalIpAddress,omitempty"`
+	// The VPC connection ID.
+	//
+	// example:
+	//
+	// vc-xxx
+	VpcConnectionId *string `json:"VpcConnectionId,omitempty" xml:"VpcConnectionId,omitempty"`
 	// The vSwitch array.
 	Vswitch []*string `json:"Vswitch,omitempty" xml:"Vswitch,omitempty" type:"Repeated"`
 }
@@ -540,6 +546,10 @@ func (s *GetJobResponseBodyJobInfoDeploymentPolicyNetwork) GetEnableExternalIpAd
 	return s.EnableExternalIpAddress
 }
 
+func (s *GetJobResponseBodyJobInfoDeploymentPolicyNetwork) GetVpcConnectionId() *string {
+	return s.VpcConnectionId
+}
+
 func (s *GetJobResponseBodyJobInfoDeploymentPolicyNetwork) GetVswitch() []*string {
 	return s.Vswitch
 }
@@ -551,6 +561,11 @@ func (s *GetJobResponseBodyJobInfoDeploymentPolicyNetwork) SetEnableENIMapping(v
 
 func (s *GetJobResponseBodyJobInfoDeploymentPolicyNetwork) SetEnableExternalIpAddress(v bool) *GetJobResponseBodyJobInfoDeploymentPolicyNetwork {
 	s.EnableExternalIpAddress = &v
+	return s
+}
+
+func (s *GetJobResponseBodyJobInfoDeploymentPolicyNetwork) SetVpcConnectionId(v string) *GetJobResponseBodyJobInfoDeploymentPolicyNetwork {
+	s.VpcConnectionId = &v
 	return s
 }
 
@@ -609,6 +624,8 @@ func (s *GetJobResponseBodyJobInfoDeploymentPolicyTags) Validate() error {
 }
 
 type GetJobResponseBodyJobInfoSecurityPolicy struct {
+	// The firewall policy.
+	FireWallPolicy *GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy `json:"FireWallPolicy,omitempty" xml:"FireWallPolicy,omitempty" type:"Struct"`
 	// The security group.
 	SecurityGroup *GetJobResponseBodyJobInfoSecurityPolicySecurityGroup `json:"SecurityGroup,omitempty" xml:"SecurityGroup,omitempty" type:"Struct"`
 }
@@ -621,8 +638,17 @@ func (s GetJobResponseBodyJobInfoSecurityPolicy) GoString() string {
 	return s.String()
 }
 
+func (s *GetJobResponseBodyJobInfoSecurityPolicy) GetFireWallPolicy() *GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy {
+	return s.FireWallPolicy
+}
+
 func (s *GetJobResponseBodyJobInfoSecurityPolicy) GetSecurityGroup() *GetJobResponseBodyJobInfoSecurityPolicySecurityGroup {
 	return s.SecurityGroup
+}
+
+func (s *GetJobResponseBodyJobInfoSecurityPolicy) SetFireWallPolicy(v *GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy) *GetJobResponseBodyJobInfoSecurityPolicy {
+	s.FireWallPolicy = v
+	return s
 }
 
 func (s *GetJobResponseBodyJobInfoSecurityPolicy) SetSecurityGroup(v *GetJobResponseBodyJobInfoSecurityPolicySecurityGroup) *GetJobResponseBodyJobInfoSecurityPolicy {
@@ -631,12 +657,43 @@ func (s *GetJobResponseBodyJobInfoSecurityPolicy) SetSecurityGroup(v *GetJobResp
 }
 
 func (s *GetJobResponseBodyJobInfoSecurityPolicy) Validate() error {
+	if s.FireWallPolicy != nil {
+		if err := s.FireWallPolicy.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.SecurityGroup != nil {
 		if err := s.SecurityGroup.Validate(); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+type GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy struct {
+	// The firewall policy array.
+	FirewallPolicyIds []*string `json:"FirewallPolicyIds,omitempty" xml:"FirewallPolicyIds,omitempty" type:"Repeated"`
+}
+
+func (s GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy) GoString() string {
+	return s.String()
+}
+
+func (s *GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy) GetFirewallPolicyIds() []*string {
+	return s.FirewallPolicyIds
+}
+
+func (s *GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy) SetFirewallPolicyIds(v []*string) *GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy {
+	s.FirewallPolicyIds = v
+	return s
+}
+
+func (s *GetJobResponseBodyJobInfoSecurityPolicyFireWallPolicy) Validate() error {
+	return dara.Validate(s)
 }
 
 type GetJobResponseBodyJobInfoSecurityPolicySecurityGroup struct {
@@ -809,7 +866,7 @@ func (s *GetJobResponseBodyJobInfoTasksExecutorPolicy) Validate() error {
 }
 
 type GetJobResponseBodyJobInfoTasksExecutorPolicyArraySpec struct {
-	// The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.
+	// The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.
 	//
 	// example:
 	//
@@ -823,7 +880,7 @@ type GetJobResponseBodyJobInfoTasksExecutorPolicyArraySpec struct {
 	IndexStart *int32 `json:"IndexStart,omitempty" xml:"IndexStart,omitempty"`
 	// The step size of the array job index.
 	//
-	// > If the array job attributes are IndexStart=1, IndexEnd=5, and IndexStep=2, the array job contains three subtasks with indexes 1, 3, and 5.
+	// > For example, if IndexStart is 1, IndexEnd is 5, and IndexStep is 2, the array job contains three subtasks with indexes 1, 3, and 5.
 	//
 	// example:
 	//
@@ -877,19 +934,19 @@ type GetJobResponseBodyJobInfoTasksExecutorStatus struct {
 	//
 	// 0
 	ArrayId *int32 `json:"ArrayId,omitempty" xml:"ArrayId,omitempty"`
-	// The time when the job was created. The example uses the YYYY-MM-DD HH:mm:ss format.
+	// The time when the job was created. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2024-02-04 13:54:10
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the job ended. The example uses the YYYY-MM-DD HH:mm:ss format.
+	// The time when the job ended. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2024-02-04 13:54:10
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The time when the job started. The example uses the YYYY-MM-DD HH:mm:ss format.
+	// The time when the job started. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -1071,25 +1128,25 @@ type GetJobResponseBodyJobInfoTasksTaskSpecResource struct {
 	Cores *float32 `json:"Cores,omitempty" xml:"Cores,omitempty"`
 	// The cloud disk array.
 	Disks []*GetJobResponseBodyJobInfoTasksTaskSpecResourceDisks `json:"Disks,omitempty" xml:"Disks,omitempty" type:"Repeated"`
-	// Specifies whether to enable hyper-threading for the runtime environment. Default value: true.
+	// Specifies whether to enable hyper-threading in the runtime environment. Default value: true.
 	//
 	// example:
 	//
 	// true
 	EnableHT *bool `json:"EnableHT,omitempty" xml:"EnableHT,omitempty"`
-	// The hostname prefix of the runtime environment. The limits are as follows:
+	// The hostname prefix of the runtime environment. The following limits apply:
 	//
-	// - A period (.) and a hyphen (-) cannot be used as the first or last character, and cannot be used consecutively.
+	// - Periods (.) and hyphens (-) cannot be used as the first or last character, and cannot be used consecutively.
 	//
-	// - Windows environment: The length cannot exceed 10 characters. Periods (.) are not supported, and the name cannot contain only digits. Uppercase and lowercase letters, digits, and hyphens (-) are allowed.
+	// - Windows environment: The length cannot exceed 10 characters. Periods (.) are not supported, and the name cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
 	//
-	// - Linux environment: The length cannot exceed 32 characters. Multiple periods (.) are supported. The string between periods is considered a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
+	// - Linux environment: The length cannot exceed 32 characters. Multiple periods (.) are supported. The string between two periods is a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
 	//
 	// example:
 	//
 	// compute
 	HostNamePrefix *string `json:"HostNamePrefix,omitempty" xml:"HostNamePrefix,omitempty"`
-	// The instance types of the runtime environment. A maximum of 5 instance types are supported.
+	// The instance types of the runtime environment. A maximum of five instance types are supported.
 	InstanceTypes []*string `json:"InstanceTypes,omitempty" xml:"InstanceTypes,omitempty" type:"Repeated"`
 	// The total amount of memory resources. Unit: GiB.
 	//
@@ -1175,7 +1232,7 @@ func (s *GetJobResponseBodyJobInfoTasksTaskSpecResource) Validate() error {
 }
 
 type GetJobResponseBodyJobInfoTasksTaskSpecResourceDisks struct {
-	// The cloud disk size.
+	// The size of the cloud disk.
 	//
 	// example:
 	//
@@ -1183,9 +1240,9 @@ type GetJobResponseBodyJobInfoTasksTaskSpecResourceDisks struct {
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
 	// The cloud disk type. Valid values:
 	//
-	// - System: System cloud disk.
+	// - System: system cloud disk.
 	//
-	// - Data: Data cloud disk.
+	// - Data: data cloud disk.
 	//
 	// example:
 	//
@@ -1274,7 +1331,7 @@ func (s *GetJobResponseBodyJobInfoTasksTaskSpecRetryPolicy) Validate() error {
 }
 
 type GetJobResponseBodyJobInfoTasksTaskSpecRetryPolicyExitCodeActions struct {
-	// The next action for the task. Valid values:
+	// The next action of the task. Valid values:
 	//
 	// - Retry: The job starts a new retry when a specific exit code is matched.
 	//
@@ -1323,7 +1380,7 @@ func (s *GetJobResponseBodyJobInfoTasksTaskSpecRetryPolicyExitCodeActions) Valid
 }
 
 type GetJobResponseBodyJobInfoTasksTaskSpecTaskExecutor struct {
-	// The ECS instance used.
+	// The ECS instance.
 	VM *GetJobResponseBodyJobInfoTasksTaskSpecTaskExecutorVM `json:"VM,omitempty" xml:"VM,omitempty" type:"Struct"`
 }
 
@@ -1360,13 +1417,13 @@ type GetJobResponseBodyJobInfoTasksTaskSpecTaskExecutorVM struct {
 	//
 	// m-xxxx
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The pre-processing script. Base64 encoding is required.
+	// The pre-processing script. The script must be Base64-encoded.
 	//
 	// example:
 	//
 	// ZWNobyAiMTIzNCIgPiBgZGF0ZSArJXNg
 	PrologScript *string `json:"PrologScript,omitempty" xml:"PrologScript,omitempty"`
-	// The script used to run the job. Base64 encoding is required.
+	// The job execution script. The script must be Base64-encoded.
 	//
 	// example:
 	//
@@ -1414,23 +1471,23 @@ func (s *GetJobResponseBodyJobInfoTasksTaskSpecTaskExecutorVM) Validate() error 
 }
 
 type GetJobResponseBodyJobInfoTasksTaskSpecVolumeMount struct {
-	// The list of mount parameters for the data volume. The parameters are key-value pairs in JSON format.
+	// The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.
 	//
-	// - Format for mounting a NAS file system: {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
+	// - Sample format for mounting a NAS file system: {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
 	//
-	// > server specifies the mount target address of the NAS file system. path specifies the subdirectory under the NAS path, which must start with / and must already exist. vers specifies the NFS protocol version used to mount the NAS file system. Use v3. options specifies the custom parameters used when mounting the NAS file system, in the format of "xxx,xxx,xxx".
+	// > server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. We recommend that you use v3. options indicates the custom parameters used when mounting the NAS file system, in the format of "xxx,xxx,xxx".
 	//
-	// - Format for mounting an OSS bucket: {"bucket":"xxxxx", "url":"oss-cn-heyuan-internal.aliyuncs.com","path":"/data","akId":"xxxxx","akSecret":"xxxxx"}
+	// - Sample format for mounting an OSS bucket: {"bucket":"xxxxx", "url":"oss-cn-heyuan-internal.aliyuncs.com","path":"/data","akId":"xxxxx","akSecret":"xxxxx"}
 	//
-	// > bucket specifies the name of the OSS bucket. url specifies the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path specifies the directory structure relative to the root directory of the bucket when mounting. The default value is /, and the directory must already exist. akId specifies the AccessKey ID used for direct authorization with an AccessKey pair. akSecret specifies the AccessKey secret used for direct authorization with an AccessKey pair.
+	// > bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when mounting. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.
 	//
 	// example:
 	//
 	// {"bucket":"demo-bucket","otherOpts":"-o allow_other","url":"oss-cn-hangzhou.aliyuncs.com"}
 	MountOptions *string `json:"MountOptions,omitempty" xml:"MountOptions,omitempty"`
-	// The directory where the data volume is mounted to the task.
+	// The directory where the data volume is mounted.
 	//
-	// > The content in the mount directory will be directly overwritten by the content of the volume. Use this parameter with caution.
+	// > The content in the mount directory is directly overwritten by the content of the volume. Use this parameter with caution.
 	//
 	// example:
 	//
@@ -1438,9 +1495,9 @@ type GetJobResponseBodyJobInfoTasksTaskSpecVolumeMount struct {
 	MountPath *string `json:"MountPath,omitempty" xml:"MountPath,omitempty"`
 	// The supported data volume types. Valid values:
 	//
-	// - alicloud/nas: Mount a NAS file system.
+	// - alicloud/nas: mounts a NAS file system.
 	//
-	// - alicloud/oss: Mount an OSS bucket.
+	// - alicloud/oss: mounts an OSS bucket.
 	//
 	// example:
 	//

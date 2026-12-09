@@ -20,15 +20,15 @@ type iUpdateJobTemplateShrinkRequest interface {
 }
 
 type UpdateJobTemplateShrinkRequest struct {
-	// The template configuration.
+	// The configuration of the template.
 	JobTemplateConfigShrink *string `json:"JobTemplateConfig,omitempty" xml:"JobTemplateConfig,omitempty"`
-	// The template description.
+	// The description of the template.
 	//
 	// example:
 	//
 	// Demo
 	JobTemplateDescription *string `json:"JobTemplateDescription,omitempty" xml:"JobTemplateDescription,omitempty"`
-	// The job template ID.
+	// The ID of the job template.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type UpdateJobTemplateShrinkRequest struct {
 	//
 	// jt-xxxx
 	JobTemplateId *string `json:"JobTemplateId,omitempty" xml:"JobTemplateId,omitempty"`
-	// The template name.
+	// The name of the template.
 	//
 	// example:
 	//

@@ -101,7 +101,7 @@ type CreateJobTemplateRequestJobTemplateConfig struct {
 	JobScheduler *string `json:"JobScheduler,omitempty" xml:"JobScheduler,omitempty"`
 	// The security policy.
 	SecurityPolicy *CreateJobTemplateRequestJobTemplateConfigSecurityPolicy `json:"SecurityPolicy,omitempty" xml:"SecurityPolicy,omitempty" type:"Struct"`
-	// The list of tasks. A maximum of 5 tasks are supported.
+	// The task list. Up to 5 tasks are supported.
 	Tasks []*CreateJobTemplateRequestJobTemplateConfigTasks `json:"Tasks,omitempty" xml:"Tasks,omitempty" type:"Repeated"`
 }
 
@@ -197,11 +197,7 @@ type CreateJobTemplateRequestJobTemplateConfigDeploymentPolicy struct {
 	//
 	// Dedicated
 	AllocationSpec *string `json:"AllocationSpec,omitempty" xml:"AllocationSpec,omitempty"`
-	// The computing power level. This parameter is valid only when the resource type is economy. Valid values:
-	//
-	// - General: general-purpose.
-	//
-	// - Performance: performance-enhanced.
+	// The computing power level. This parameter takes effect only when the resource type is economy. Valid values: General (general-purpose) and Performance (compute-optimized).
 	//
 	// example:
 	//
@@ -215,7 +211,7 @@ type CreateJobTemplateRequestJobTemplateConfigDeploymentPolicy struct {
 	//
 	// my-pool
 	Pool *string `json:"Pool,omitempty" xml:"Pool,omitempty"`
-	// The priority of the job. A larger value indicates a higher scheduling priority for the job.
+	// The priority of the job. A larger value indicates a higher scheduling priority.
 	//
 	// example:
 	//
@@ -306,17 +302,23 @@ func (s *CreateJobTemplateRequestJobTemplateConfigDeploymentPolicy) Validate() e
 }
 
 type CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork struct {
-	// Specifies whether to assign a public IP address to the job. Default value: false.
+	// Specifies whether to create a public IP address for the job. Default value: false.
 	//
 	// example:
 	//
 	// false
 	EnableExternalIpAddress *bool `json:"EnableExternalIpAddress,omitempty" xml:"EnableExternalIpAddress,omitempty"`
-	// The vSwitches.
+	// The ID of the VPC connection.
 	//
 	// example:
 	//
-	// vsw-xxxx
+	// vc-xxx
+	VpcConnectionId *string `json:"VpcConnectionId,omitempty" xml:"VpcConnectionId,omitempty"`
+	// The array of vSwitches.
+	//
+	// example:
+	//
+	// ["vsw-xxx"]
 	Vswitch []*string `json:"Vswitch,omitempty" xml:"Vswitch,omitempty" type:"Repeated"`
 }
 
@@ -332,12 +334,21 @@ func (s *CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork) GetEn
 	return s.EnableExternalIpAddress
 }
 
+func (s *CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork) GetVpcConnectionId() *string {
+	return s.VpcConnectionId
+}
+
 func (s *CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork) GetVswitch() []*string {
 	return s.Vswitch
 }
 
 func (s *CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork) SetEnableExternalIpAddress(v bool) *CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork {
 	s.EnableExternalIpAddress = &v
+	return s
+}
+
+func (s *CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork) SetVpcConnectionId(v string) *CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork {
+	s.VpcConnectionId = &v
 	return s
 }
 
@@ -398,6 +409,8 @@ func (s *CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyTags) Validate
 }
 
 type CreateJobTemplateRequestJobTemplateConfigSecurityPolicy struct {
+	// The firewall policy.
+	FireWallPolicy *CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy `json:"FireWallPolicy,omitempty" xml:"FireWallPolicy,omitempty" type:"Struct"`
 	// The security group.
 	SecurityGroup *CreateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup `json:"SecurityGroup,omitempty" xml:"SecurityGroup,omitempty" type:"Struct"`
 }
@@ -410,8 +423,17 @@ func (s CreateJobTemplateRequestJobTemplateConfigSecurityPolicy) GoString() stri
 	return s.String()
 }
 
+func (s *CreateJobTemplateRequestJobTemplateConfigSecurityPolicy) GetFireWallPolicy() *CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy {
+	return s.FireWallPolicy
+}
+
 func (s *CreateJobTemplateRequestJobTemplateConfigSecurityPolicy) GetSecurityGroup() *CreateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup {
 	return s.SecurityGroup
+}
+
+func (s *CreateJobTemplateRequestJobTemplateConfigSecurityPolicy) SetFireWallPolicy(v *CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy) *CreateJobTemplateRequestJobTemplateConfigSecurityPolicy {
+	s.FireWallPolicy = v
+	return s
 }
 
 func (s *CreateJobTemplateRequestJobTemplateConfigSecurityPolicy) SetSecurityGroup(v *CreateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup) *CreateJobTemplateRequestJobTemplateConfigSecurityPolicy {
@@ -420,6 +442,11 @@ func (s *CreateJobTemplateRequestJobTemplateConfigSecurityPolicy) SetSecurityGro
 }
 
 func (s *CreateJobTemplateRequestJobTemplateConfigSecurityPolicy) Validate() error {
+	if s.FireWallPolicy != nil {
+		if err := s.FireWallPolicy.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.SecurityGroup != nil {
 		if err := s.SecurityGroup.Validate(); err != nil {
 			return err
@@ -428,12 +455,38 @@ func (s *CreateJobTemplateRequestJobTemplateConfigSecurityPolicy) Validate() err
 	return nil
 }
 
+type CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy struct {
+	// The array of firewall policy IDs.
+	FirewallPolicyIds []*string `json:"FirewallPolicyIds,omitempty" xml:"FirewallPolicyIds,omitempty" type:"Repeated"`
+}
+
+func (s CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy) GoString() string {
+	return s.String()
+}
+
+func (s *CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy) GetFirewallPolicyIds() []*string {
+	return s.FirewallPolicyIds
+}
+
+func (s *CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy) SetFirewallPolicyIds(v []*string) *CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy {
+	s.FirewallPolicyIds = v
+	return s
+}
+
+func (s *CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy) Validate() error {
+	return dara.Validate(s)
+}
+
 type CreateJobTemplateRequestJobTemplateConfigSecurityPolicySecurityGroup struct {
-	// The security group IDs.
+	// The array of security group IDs.
 	//
 	// example:
 	//
-	// sg-xxxx
+	// ["sg-xxx"]
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Repeated"`
 }
 
@@ -467,15 +520,9 @@ type CreateJobTemplateRequestJobTemplateConfigTasks struct {
 	//
 	// task0
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The specification details of the task.
+	// The task specification details.
 	TaskSpec *CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec `json:"TaskSpec,omitempty" xml:"TaskSpec,omitempty" type:"Struct"`
-	// Specifies whether the job is a long-running job. Valid values:
-	//
-	// - true: The job is a background service job.
-	//
-	// - false: The job is a batch job.
-	//
-	// Default value: false.
+	// Specifies whether the job is a long-running job. Valid values: true: The job is a background service job. false: The job is a batch job. Default value: false.
 	//
 	// example:
 	//
@@ -542,9 +589,9 @@ func (s *CreateJobTemplateRequestJobTemplateConfigTasks) Validate() error {
 }
 
 type CreateJobTemplateRequestJobTemplateConfigTasksExecutorPolicy struct {
-	// The details of the array job.
+	// The array job details.
 	ArraySpec *CreateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec `json:"ArraySpec,omitempty" xml:"ArraySpec,omitempty" type:"Struct"`
-	// The maximum number of nodes on which the job can run.
+	// The maximum number of nodes for job execution.
 	//
 	// example:
 	//
@@ -588,13 +635,13 @@ func (s *CreateJobTemplateRequestJobTemplateConfigTasksExecutorPolicy) Validate(
 }
 
 type CreateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec struct {
-	// The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.
+	// The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.
 	//
 	// example:
 	//
 	// 9
 	IndexEnd *int32 `json:"IndexEnd,omitempty" xml:"IndexEnd,omitempty"`
-	// The start value of the array job index. Valid values: 0 to 4999.
+	// The start index of the array job. Valid values: 0 to 4999.
 	//
 	// example:
 	//
@@ -650,11 +697,11 @@ func (s *CreateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec) 
 type CreateJobTemplateRequestJobTemplateConfigTasksTaskSpec struct {
 	// The resource information of the runtime environment.
 	Resource *CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource `json:"Resource,omitempty" xml:"Resource,omitempty" type:"Struct"`
-	// The retry policy of the task.
+	// The retry policy for the task.
 	RetryPolicy *CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicy `json:"RetryPolicy,omitempty" xml:"RetryPolicy,omitempty" type:"Struct"`
-	// The execution configuration of the task.
+	// The task execution configuration.
 	TaskExecutor []*CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutor `json:"TaskExecutor,omitempty" xml:"TaskExecutor,omitempty" type:"Repeated"`
-	// The list of data volumes mounted to the task. A maximum of 10 data volumes are supported.
+	// The list of data volumes mounted to the task. Up to 10 data volumes are supported.
 	VolumeMount []*CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecVolumeMount `json:"VolumeMount,omitempty" xml:"VolumeMount,omitempty" type:"Repeated"`
 }
 
@@ -741,7 +788,7 @@ type CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource struct {
 	//
 	// 2
 	Cores *float32 `json:"Cores,omitempty" xml:"Cores,omitempty"`
-	// The array of cloud disks.
+	// The cloud disk array.
 	Disks []*CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResourceDisks `json:"Disks,omitempty" xml:"Disks,omitempty" type:"Repeated"`
 	// Specifies whether hyper-threading is enabled in the runtime environment.
 	//
@@ -759,7 +806,7 @@ type CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource struct {
 	//
 	// example:
 	//
-	// ecs.c7a.8xlarge
+	// ["ecs.c7.2xlarge"]
 	InstanceTypes []*string `json:"InstanceTypes,omitempty" xml:"InstanceTypes,omitempty" type:"Repeated"`
 	// The memory size of the runtime environment. Unit: GiB.
 	//
@@ -940,17 +987,13 @@ func (s *CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicy) Vali
 }
 
 type CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicyExitCodeActions struct {
-	// The next action of the task. Valid values:
-	//
-	// - Retry: Retries the task.
-	//
-	// - Exit: Exits the task.
+	// The next action for the task. Valid values: Retry: Retries the task. Exit: Exits the task.
 	//
 	// example:
 	//
 	// Retry
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The exit code of the task. This code is used together with the Action parameter to form the retry rules for the job. Valid values: 0 to 255.
+	// The exit code of the task. This code is used with the Action parameter to define job retry rules. Valid values: 0 to 255.
 	//
 	// example:
 	//
@@ -989,9 +1032,9 @@ func (s *CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicyExitCo
 }
 
 type CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutor struct {
-	// The container environment configuration.
+	// The container environment.
 	Container *CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorContainer `json:"Container,omitempty" xml:"Container,omitempty" type:"Struct"`
-	// The virtual machine environment configuration.
+	// The virtual machine environment.
 	VM *CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorVM `json:"VM,omitempty" xml:"VM,omitempty" type:"Struct"`
 }
 
@@ -1042,17 +1085,17 @@ type CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorContainer
 	//
 	// ci-vm-32k6LXAi3cOG
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The arguments for the container startup commands.
+	// The arguments for the container startup command.
 	//
 	// example:
 	//
-	// 60s
+	// ["60s"]
 	Arg []*string `json:"Arg,omitempty" xml:"Arg,omitempty" type:"Repeated"`
-	// The list of startup commands for the container.
+	// The list of container startup commands.
 	//
 	// example:
 	//
-	// sleep
+	// ["sleep"]
 	Command []*string `json:"Command,omitempty" xml:"Command,omitempty" type:"Repeated"`
 	// The environment variables of the container.
 	EnvironmentVars []*CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecTaskExecutorContainerEnvironmentVars `json:"EnvironmentVars,omitempty" xml:"EnvironmentVars,omitempty" type:"Repeated"`
@@ -1344,7 +1387,7 @@ type CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecVolumeMount struct {
 	//
 	// false
 	ReadOnly *bool `json:"ReadOnly,omitempty" xml:"ReadOnly,omitempty"`
-	// The type of the data volume.
+	// The supported data volume type.
 	//
 	// example:
 	//

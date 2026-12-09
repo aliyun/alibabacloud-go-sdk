@@ -32,13 +32,13 @@ type CreateJobRequest struct {
 	DependencyPolicy *CreateJobRequestDependencyPolicy `json:"DependencyPolicy,omitempty" xml:"DependencyPolicy,omitempty" type:"Struct"`
 	// The resource deployment policy.
 	DeploymentPolicy *CreateJobRequestDeploymentPolicy `json:"DeploymentPolicy,omitempty" xml:"DeploymentPolicy,omitempty" type:"Struct"`
-	// The job description.
+	// The description of the job.
 	//
 	// example:
 	//
 	// Demo
 	JobDescription *string `json:"JobDescription,omitempty" xml:"JobDescription,omitempty"`
-	// The job name. The name must be 2 to 64 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).
+	// The name of the job. The name must be 2 to 64 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).
 	//
 	// This parameter is required.
 	//
@@ -219,7 +219,7 @@ type CreateJobRequestDependencyPolicyJobDependency struct {
 	//
 	// - AfterFailed: Any child job of the dependent job or array job fails (the exit code is not 0).
 	//
-	// - AfterAny: The dependent job finishes running, regardless of success or failure.
+	// - AfterAny: The dependent job finishes running (succeeds or fails).
 	//
 	// - AfterCorresponding: The corresponding child job of the dependent array job runs successfully (the exit code is 0).
 	//
@@ -264,11 +264,11 @@ func (s *CreateJobRequestDependencyPolicyJobDependency) Validate() error {
 type CreateJobRequestDeploymentPolicy struct {
 	// The resource type. Valid values:
 	//
-	// - Standard: standard.
+	// - Standard: Standard.
 	//
-	// - Dedicated: dedicated. You must be added to the whitelist to use this type.
+	// - Dedicated: Dedicated. You must be added to the whitelist to use this type.
 	//
-	// - Economic: economic. You must be added to the whitelist to use this type.
+	// - Economic: Economic. You must be added to the whitelist to use this type.
 	//
 	// example:
 	//
@@ -276,9 +276,9 @@ type CreateJobRequestDeploymentPolicy struct {
 	AllocationSpec *string `json:"AllocationSpec,omitempty" xml:"AllocationSpec,omitempty"`
 	// The computing power level. This parameter is valid only when the resource type is economy. Valid values:
 	//
-	// - General: general-purpose.
+	// - General: General-purpose.
 	//
-	// - Performance: compute-optimized.
+	// - Performance: Performance.
 	//
 	// Default value: General.
 	//
@@ -385,17 +385,17 @@ func (s *CreateJobRequestDeploymentPolicy) Validate() error {
 }
 
 type CreateJobRequestDeploymentPolicyNetwork struct {
-	// Specifies whether resource scheduling is restricted to the specified vSwitch. Default value: false.
+	// Specifies whether resource scheduling is restricted to the specified vSwitches. Default value: false.
 	//
 	// example:
 	//
 	// true
 	EnableENIMapping *bool `json:"EnableENIMapping,omitempty" xml:"EnableENIMapping,omitempty"`
-	// Specifies whether to create a public IP address for the job. Valid values:
+	// Specifies whether to assign a public IP address to the job. Valid values:
 	//
-	// - true: A public IP address is created.
+	// - true: Assigns a public IP address.
 	//
-	// - false: No public IP address is created.
+	// - false: Does not assign a public IP address.
 	//
 	// Default value: false.
 	//
@@ -403,6 +403,12 @@ type CreateJobRequestDeploymentPolicyNetwork struct {
 	//
 	// true
 	EnableExternalIpAddress *bool `json:"EnableExternalIpAddress,omitempty" xml:"EnableExternalIpAddress,omitempty"`
+	// The VPC connection ID.
+	//
+	// example:
+	//
+	// vc-xxx
+	VpcConnectionId *string `json:"VpcConnectionId,omitempty" xml:"VpcConnectionId,omitempty"`
 	// The vSwitch array.
 	Vswitch []*string `json:"Vswitch,omitempty" xml:"Vswitch,omitempty" type:"Repeated"`
 }
@@ -423,6 +429,10 @@ func (s *CreateJobRequestDeploymentPolicyNetwork) GetEnableExternalIpAddress() *
 	return s.EnableExternalIpAddress
 }
 
+func (s *CreateJobRequestDeploymentPolicyNetwork) GetVpcConnectionId() *string {
+	return s.VpcConnectionId
+}
+
 func (s *CreateJobRequestDeploymentPolicyNetwork) GetVswitch() []*string {
 	return s.Vswitch
 }
@@ -437,6 +447,11 @@ func (s *CreateJobRequestDeploymentPolicyNetwork) SetEnableExternalIpAddress(v b
 	return s
 }
 
+func (s *CreateJobRequestDeploymentPolicyNetwork) SetVpcConnectionId(v string) *CreateJobRequestDeploymentPolicyNetwork {
+	s.VpcConnectionId = &v
+	return s
+}
+
 func (s *CreateJobRequestDeploymentPolicyNetwork) SetVswitch(v []*string) *CreateJobRequestDeploymentPolicyNetwork {
 	s.Vswitch = v
 	return s
@@ -447,7 +462,7 @@ func (s *CreateJobRequestDeploymentPolicyNetwork) Validate() error {
 }
 
 type CreateJobRequestDeploymentPolicyTag struct {
-	// The tag key. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+	// The tag key of the job. If you specify this parameter, it cannot be an empty string. It can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
 	//
 	// This parameter is required.
 	//
@@ -455,7 +470,7 @@ type CreateJobRequestDeploymentPolicyTag struct {
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length and cannot contain http:// or https://.
+	// The tag value of the job. If you specify this parameter, it can be an empty string. It can be up to 128 characters in length and cannot contain http:// or https://.
 	//
 	// example:
 	//
@@ -494,6 +509,8 @@ func (s *CreateJobRequestDeploymentPolicyTag) Validate() error {
 }
 
 type CreateJobRequestSecurityPolicy struct {
+	// The firewall policy.
+	FireWallPolicy *CreateJobRequestSecurityPolicyFireWallPolicy `json:"FireWallPolicy,omitempty" xml:"FireWallPolicy,omitempty" type:"Struct"`
 	// The security group.
 	SecurityGroup *CreateJobRequestSecurityPolicySecurityGroup `json:"SecurityGroup,omitempty" xml:"SecurityGroup,omitempty" type:"Struct"`
 }
@@ -506,8 +523,17 @@ func (s CreateJobRequestSecurityPolicy) GoString() string {
 	return s.String()
 }
 
+func (s *CreateJobRequestSecurityPolicy) GetFireWallPolicy() *CreateJobRequestSecurityPolicyFireWallPolicy {
+	return s.FireWallPolicy
+}
+
 func (s *CreateJobRequestSecurityPolicy) GetSecurityGroup() *CreateJobRequestSecurityPolicySecurityGroup {
 	return s.SecurityGroup
+}
+
+func (s *CreateJobRequestSecurityPolicy) SetFireWallPolicy(v *CreateJobRequestSecurityPolicyFireWallPolicy) *CreateJobRequestSecurityPolicy {
+	s.FireWallPolicy = v
+	return s
 }
 
 func (s *CreateJobRequestSecurityPolicy) SetSecurityGroup(v *CreateJobRequestSecurityPolicySecurityGroup) *CreateJobRequestSecurityPolicy {
@@ -516,12 +542,43 @@ func (s *CreateJobRequestSecurityPolicy) SetSecurityGroup(v *CreateJobRequestSec
 }
 
 func (s *CreateJobRequestSecurityPolicy) Validate() error {
+	if s.FireWallPolicy != nil {
+		if err := s.FireWallPolicy.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.SecurityGroup != nil {
 		if err := s.SecurityGroup.Validate(); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+type CreateJobRequestSecurityPolicyFireWallPolicy struct {
+	// The firewall policy array.
+	FirewallPolicyIds []*string `json:"FirewallPolicyIds,omitempty" xml:"FirewallPolicyIds,omitempty" type:"Repeated"`
+}
+
+func (s CreateJobRequestSecurityPolicyFireWallPolicy) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateJobRequestSecurityPolicyFireWallPolicy) GoString() string {
+	return s.String()
+}
+
+func (s *CreateJobRequestSecurityPolicyFireWallPolicy) GetFirewallPolicyIds() []*string {
+	return s.FirewallPolicyIds
+}
+
+func (s *CreateJobRequestSecurityPolicyFireWallPolicy) SetFirewallPolicyIds(v []*string) *CreateJobRequestSecurityPolicyFireWallPolicy {
+	s.FirewallPolicyIds = v
+	return s
+}
+
+func (s *CreateJobRequestSecurityPolicyFireWallPolicy) Validate() error {
+	return dara.Validate(s)
 }
 
 type CreateJobRequestSecurityPolicySecurityGroup struct {
@@ -551,15 +608,15 @@ func (s *CreateJobRequestSecurityPolicySecurityGroup) Validate() error {
 }
 
 type CreateJobRequestTasks struct {
-	// The task execution policy.
+	// The execution policy of the task.
 	ExecutorPolicy *CreateJobRequestTasksExecutorPolicy `json:"ExecutorPolicy,omitempty" xml:"ExecutorPolicy,omitempty" type:"Struct"`
-	// The task name. The name must be 2 to 32 characters in length and can contain Chinese characters, English letters, and digits. It can also contain hyphens (-) and underscores (_).
+	// The name of the task. The name must be 2 to 32 characters in length and can contain letters, Chinese characters, and digits. It can also contain hyphens (-) and underscores (_).
 	//
 	// example:
 	//
 	// task0
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The task specification details.
+	// The details of the task specifications.
 	TaskSpec *CreateJobRequestTasksTaskSpec `json:"TaskSpec,omitempty" xml:"TaskSpec,omitempty" type:"Struct"`
 	// Specifies whether the job runs for a long time. Valid values:
 	//
@@ -634,29 +691,29 @@ func (s *CreateJobRequestTasks) Validate() error {
 }
 
 type CreateJobRequestTasksExecutorPolicy struct {
-	// The array job details. The index values of sub-jobs are passed to the runtime environment through environment variables and can be referenced by user business programs. The environment variables include:
+	// The details of the array job. The index values of sub-jobs are passed to the runtime environment through environment variables and can be referenced by user business programs. The environment variables include:
 	//
-	// - EHPC_JOB_NAME: the job name, which corresponds to the JobName parameter.
+	// - EHPC_JOB_NAME: The name of the job, corresponding to the JobName parameter.
 	//
-	// - EHPC_JOB_ID: the job ID.
+	// - EHPC_JOB_ID: The ID of the job.
 	//
-	// - EHPC_TASK_NAME: the task name, which corresponds to the TaskName parameter.
+	// - EHPC_TASK_NAME: The name of the task, corresponding to the TaskName parameter.
 	//
-	// - EHPC_EXECUTOR_ID: the executor ID.
+	// - EHPC_EXECUTOR_ID: The ID of the execution unit.
 	//
-	// - EHPC_ARRAY_TASK_ID: the index value of the sub-job.
+	// - EHPC_ARRAY_TASK_ID: The index value of the sub-job.
 	//
-	// - EHPC_ARRAY_TASK_COUNT: the total number of sub-jobs.
+	// - EHPC_ARRAY_TASK_COUNT: The total number of sub-jobs.
 	//
-	// - EHPC_ARRAY_TASK_MAX: the maximum index value of the sub-job, which corresponds to the IndexStart parameter.
+	// - EHPC_ARRAY_TASK_MAX: The maximum index value of the sub-job, corresponding to the IndexStart parameter.
 	//
-	// - EHPC_ARRAY_TASK_MIN: the minimum index value of the sub-job, which corresponds to the IndexEnd parameter.
+	// - EHPC_ARRAY_TASK_MIN: The minimum index value of the sub-job, corresponding to the IndexEnd parameter.
 	//
-	// - EHPC_ARRAY_TASK_STEP: the index step of the sub-job, which corresponds to the IndexStep parameter.
+	// - EHPC_ARRAY_TASK_STEP: The index step of the sub-job, corresponding to the IndexStep parameter.
 	ArraySpec *CreateJobRequestTasksExecutorPolicyArraySpec `json:"ArraySpec,omitempty" xml:"ArraySpec,omitempty" type:"Struct"`
 	// The maximum number of nodes for the job execution.
 	//
-	// > The value must follow the formula: `MaxCount = (IndexEnd - IndexStart) / IndexStep + 1`.
+	// > The value must follow the formula: MaxCount = (IndexEnd - IndexStart) / IndexStep + 1.
 	//
 	// example:
 	//
@@ -764,9 +821,9 @@ func (s *CreateJobRequestTasksExecutorPolicyArraySpec) Validate() error {
 type CreateJobRequestTasksTaskSpec struct {
 	// The resource information of the runtime environment.
 	Resource *CreateJobRequestTasksTaskSpecResource `json:"Resource,omitempty" xml:"Resource,omitempty" type:"Struct"`
-	// The task retry policy.
+	// The retry policy of the task.
 	RetryPolicy *CreateJobRequestTasksTaskSpecRetryPolicy `json:"RetryPolicy,omitempty" xml:"RetryPolicy,omitempty" type:"Struct"`
-	// The task execution configuration.
+	// The execution configuration of the task.
 	//
 	// This parameter is required.
 	TaskExecutor []*CreateJobRequestTasksTaskSpecTaskExecutor `json:"TaskExecutor,omitempty" xml:"TaskExecutor,omitempty" type:"Repeated"`
@@ -867,11 +924,11 @@ type CreateJobRequestTasksTaskSpecResource struct {
 	EnableHT *bool `json:"EnableHT,omitempty" xml:"EnableHT,omitempty"`
 	// The hostname prefix of the runtime environment. Limits:
 	//
-	// - The prefix cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-).
+	// - Periods (.) and hyphens (-) cannot be used as the first or last character, and cannot be used consecutively.
 	//
-	// - Windows environment: The prefix can be up to 10 characters in length and cannot contain periods (.). It cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
+	// - Windows environment: The length cannot exceed 10 characters. Periods (.) are not supported, and the prefix cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
 	//
-	// - Linux environment: The prefix can be up to 32 characters in length and can contain multiple periods (.). The string between two periods is a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
+	// - Linux environment: The length cannot exceed 32 characters. Multiple periods (.) are supported. The string is divided into segments by periods, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
 	//
 	// example:
 	//
@@ -969,7 +1026,7 @@ type CreateJobRequestTasksTaskSpecResourceDisks struct {
 	//
 	// 40
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The cloud disk type. Only System is supported, which indicates a system cloud disk.
+	// The type of the cloud disk. Only System is supported, which indicates a system cloud disk.
 	//
 	// example:
 	//
@@ -1070,7 +1127,7 @@ type CreateJobRequestTasksTaskSpecRetryPolicyExitCodeActions struct {
 	//
 	// Retry
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The task exit code, which is used together with Action to form the job retry rule. Valid values: 0 to 255.
+	// The exit code of the task. It is used together with Action to form the job retry rule. Valid values: 0 to 255.
 	//
 	// This parameter is required.
 	//
@@ -1113,7 +1170,7 @@ func (s *CreateJobRequestTasksTaskSpecRetryPolicyExitCodeActions) Validate() err
 type CreateJobRequestTasksTaskSpecTaskExecutor struct {
 	// The container environment.
 	Container *CreateJobRequestTasksTaskSpecTaskExecutorContainer `json:"Container,omitempty" xml:"Container,omitempty" type:"Struct"`
-	// The virtual machine environment.
+	// The virtual machine (VM) environment.
 	VM *CreateJobRequestTasksTaskSpecTaskExecutorVM `json:"VM,omitempty" xml:"VM,omitempty" type:"Struct"`
 }
 
@@ -1166,7 +1223,7 @@ type CreateJobRequestTasksTaskSpecTaskExecutorContainer struct {
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
 	// The arguments for the container startup command. A maximum of 10 arguments are supported.
 	Arg []*string `json:"Arg,omitempty" xml:"Arg,omitempty" type:"Repeated"`
-	// The list of container startup commands. A maximum of 20 commands are supported, and each command can be up to 256 characters in length.
+	// The list of startup commands for the container. A maximum of 20 commands are supported, and each command can be up to 256 characters in length.
 	//
 	// > 1. If a startup command contains spaces (for example, `sleep 60s`), pass the parameter in JSON format as `["sleep", "60s"]`.
 	//
@@ -1188,7 +1245,7 @@ type CreateJobRequestTasksTaskSpecTaskExecutorContainer struct {
 	//
 	// registry-vpc.cn-hangzhou.aliyuncs.com/ehpc/hpl:latest
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The list of mount parameters for the self-managed image registry. The parameters are passed in JSON format as key-value pairs.
+	// The list of mount parameters for the self-managed image registry. The parameters are in key-value pair format and passed in JSON.
 	//
 	// - Sample format: {"ImageRegistryType":"https","ImageRegistryServer":"xxx","ImageRegistryUserName":"xxx","ImageRegistryPassword":"xxx"}
 	//
@@ -1358,15 +1415,15 @@ func (s *CreateJobRequestTasksTaskSpecTaskExecutorContainerEnvironmentVars) Vali
 }
 
 type CreateJobRequestTasksTaskSpecTaskExecutorVM struct {
-	// The ID of the virtual machine application.
+	// The ID of the VM application.
 	//
 	// example:
 	//
 	// ci-vm-9jc58Pm5Leky
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The environment variables of the virtual machine.
+	// The environment variables of the VM.
 	EnvironmentVars []*CreateJobRequestTasksTaskSpecTaskExecutorVMEnvironmentVars `json:"EnvironmentVars,omitempty" xml:"EnvironmentVars,omitempty" type:"Repeated"`
-	// The image ID.
+	// The ID of the image.
 	//
 	// This parameter is required.
 	//
@@ -1374,11 +1431,11 @@ type CreateJobRequestTasksTaskSpecTaskExecutorVM struct {
 	//
 	// m-xxxx
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The logon password for the virtual machine environment. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:
+	// The logon password for the VM environment. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:
 	//
-	// ()`~!@#$%^&*-_+=|{}[]:;\\"<>,.?/
+	// `~!@#$%^&*-_+=|{}[]:;\"<>,.?/
 	//
-	// The password for a Windows environment cannot start with a forward slash (/).
+	// In a Windows environment, the password cannot start with a forward slash (/).
 	//
 	// > If you specify the Password parameter, use HTTPS to send the request to prevent password leaks.
 	//
@@ -1521,23 +1578,23 @@ func (s *CreateJobRequestTasksTaskSpecTaskExecutorVMEnvironmentVars) Validate() 
 }
 
 type CreateJobRequestTasksTaskSpecVolumeMount struct {
-	// The list of mount parameters for the data volume. The parameters are passed in JSON format as key-value pairs.
+	// The list of mount parameters for the data volume. The parameters are in key-value pair format and passed in JSON.
 	//
 	// - Sample format for mounting a NAS file system: {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
 	//
-	// > server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. We recommend that you use v3. options indicates the custom parameters for mounting the NAS file system, in the format of "xxx,xxx,xxx".
+	// > server indicates the mount target address of the NAS file system. path indicates the subdirectory under the NAS path, which must start with a forward slash (/) and already exist. vers indicates the NFS protocol version used to mount the NAS file system. v3 is recommended. options indicates the custom parameters used when mounting the NAS file system, in the format of "xxx,xxx,xxx".
 	//
 	// - Sample format for mounting an OSS bucket: {"bucket":"xxxxx", "url":"oss-cn-heyuan-internal.aliyuncs.com","path":"/data","akId":"xxxxx","akSecret":"xxxxx"}
 	//
-	// > bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when the volume is mounted. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.
+	// > bucket indicates the name of the OSS bucket. url indicates the endpoint of the OSS bucket. You can log on to the OSS console and obtain the endpoint on the Overview page of the bucket. path indicates the directory structure relative to the root directory of the bucket when mounting. The default value is /, and the directory must already exist. akId indicates the AccessKey ID used for direct authorization. akSecret indicates the AccessKey secret used for direct authorization.
 	//
 	// example:
 	//
 	// {"server":"xxxxx-xxxxx.cn-heyuan.nas.aliyuncs.com","vers":"3","path":"/data","options":"nolock,tcp,noresvport"}
 	MountOptions *string `json:"MountOptions,omitempty" xml:"MountOptions,omitempty"`
-	// The directory to which the data volume is mounted.
+	// The directory where the data volume is mounted to the task.
 	//
-	// > The content in the mount directory is directly overwritten by the content of the volume. Proceed with caution.
+	// > The content in the mount directory is directly overwritten by the content of the volume. Use this parameter with caution.
 	//
 	// example:
 	//
@@ -1551,9 +1608,9 @@ type CreateJobRequestTasksTaskSpecVolumeMount struct {
 	ReadOnly *bool `json:"ReadOnly,omitempty" xml:"ReadOnly,omitempty"`
 	// The type of the data volume. Valid values:
 	//
-	// - alicloud/nas: mounts a NAS file system.
+	// - alicloud/nas: Mounts a NAS file system.
 	//
-	// - alicloud/oss: mounts an OSS bucket.
+	// - alicloud/oss: Mounts an OSS bucket.
 	//
 	// example:
 	//

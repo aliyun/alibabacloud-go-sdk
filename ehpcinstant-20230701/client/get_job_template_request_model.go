@@ -14,7 +14,7 @@ type iGetJobTemplateRequest interface {
 }
 
 type GetJobTemplateRequest struct {
-	// The job template ID.
+	// The ID of the job template.
 	//
 	// This parameter is required.
 	//
