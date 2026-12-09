@@ -22,7 +22,7 @@ type AllocateContextDBPublicConnectionResponseBody struct {
 	AccessDeniedDetail *AllocateContextDBPublicConnectionResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
 	// The task details.
 	Data *AllocateContextDBPublicConnectionResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -92,19 +92,19 @@ type AllocateContextDBPublicConnectionResponseBodyAccessDeniedDetail struct {
 	//
 	// Sample RAM user
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// See the preceding description.
+	// Same as above.
 	//
 	// example:
 	//
 	// 111
 	AuthPrincipalOwnerId *string `json:"AuthPrincipalOwnerId,omitempty" xml:"AuthPrincipalOwnerId,omitempty"`
-	// See the preceding description.
+	// Same as above.
 	//
 	// example:
 	//
 	// 222
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The diagnostic information.
+	// The diagnostic message.
 	//
 	// example:
 	//
@@ -218,7 +218,7 @@ type AllocateContextDBPublicConnectionResponseBodyData struct {
 	//
 	// 123456
 	DBInstanceId *int32 `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The instance ID.
+	// The ID of the instance.
 	//
 	// example:
 	//
@@ -242,7 +242,7 @@ type AllocateContextDBPublicConnectionResponseBodyData struct {
 	//
 	// 3300
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The backend task ID.
+	// The ID of the backend task.
 	//
 	// example:
 	//

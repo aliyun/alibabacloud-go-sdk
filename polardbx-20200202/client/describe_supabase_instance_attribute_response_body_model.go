@@ -84,13 +84,13 @@ type DescribeSupabaseInstanceAttributeResponseBodyAccessDeniedDetail struct {
 	//
 	// example:
 	//
-	// xxx
+	// testxxx
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
 	// The display name of the authentication principal.
 	//
 	// example:
 	//
-	// xxx
+	// testxxx
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
 	// The owner ID of the authentication principal.
 	//
@@ -104,13 +104,13 @@ type DescribeSupabaseInstanceAttributeResponseBodyAccessDeniedDetail struct {
 	//
 	// 222
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The encoded diagnostic message.
+	// The diagnostic message.
 	//
 	// example:
 	//
 	// AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The type of missing permissions.
+	// The no permission type.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ func (s *DescribeSupabaseInstanceAttributeResponseBodyAccessDeniedDetail) Valida
 }
 
 type DescribeSupabaseInstanceAttributeResponseBodyData struct {
-	// The connection endpoints.
+	// The endpoints.
 	ConnAddrs []*DescribeSupabaseInstanceAttributeResponseBodyDataConnAddrs `json:"ConnAddrs,omitempty" xml:"ConnAddrs,omitempty" type:"Repeated"`
 	// The creation time.
 	//
@@ -214,7 +214,7 @@ type DescribeSupabaseInstanceAttributeResponseBodyData struct {
 	//
 	// pxc-supabase-001
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The DPI engine version.
+	// The database engine version.
 	//
 	// example:
 	//
@@ -226,7 +226,7 @@ type DescribeSupabaseInstanceAttributeResponseBodyData struct {
 	//
 	// false
 	Expired *bool `json:"Expired,omitempty" xml:"Expired,omitempty"`
-	// The latest minor engine version.
+	// The latest minor version.
 	//
 	// example:
 	//
@@ -238,7 +238,7 @@ type DescribeSupabaseInstanceAttributeResponseBodyData struct {
 	//
 	// Unlock
 	LockMode *string `json:"LockMode,omitempty" xml:"LockMode,omitempty"`
-	// The minor engine version.
+	// The minor version.
 	//
 	// example:
 	//
@@ -306,13 +306,13 @@ type DescribeSupabaseInstanceAttributeResponseBodyData struct {
 	//
 	// vpc-********
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The complete HTTP access URL for WebApps. This parameter is not returned if WebApps is not enabled.
+	// The HTTP access URL of the app.
 	//
 	// example:
 	//
 	// http://example.com:8000/apps/
 	WebAppsHttpUrl *string `json:"WebAppsHttpUrl,omitempty" xml:"WebAppsHttpUrl,omitempty"`
-	// The complete HTTPS access URL for WebApps. This parameter is not returned if WebApps is not enabled.
+	// The HTTPS access URL of the app.
 	//
 	// example:
 	//

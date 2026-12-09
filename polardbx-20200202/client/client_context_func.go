@@ -182,7 +182,7 @@ func (client *Client) AllocateContext0PublicConnectionWithContext(ctx context.Co
 
 // Summary:
 //
-// Enables public network connection for a ContextDB-X service ReplicaSet.
+// Enables a public network connection for a ContextDB-X service ReplicaSet.
 //
 // Description:
 //
@@ -1615,7 +1615,7 @@ func (client *Client) CreateGdnInstanceWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Adds a GDN secondary instance.
+// Adds a secondary instance to a global database network (GDN).
 //
 // Description:
 //
@@ -3125,11 +3125,11 @@ func (client *Client) DeleteAccountWithContext(ctx context.Context, request *Del
 
 // Summary:
 //
-// Deletes a context service.
+// Deletes the context service.
 //
 // Description:
 //
-// Deletes the custom endpoint of a specified database instance and closes the access entry for the domain name.
+// Deletes the custom endpoint of a specified database instance and disables access to the domain name.
 //
 // @param request - DeleteContext0Request
 //
@@ -3177,11 +3177,11 @@ func (client *Client) DeleteContext0WithContext(ctx context.Context, request *De
 
 // Summary:
 //
-// Deletes a ContextDB-X.
+// Deletes ContextDB-X.
 //
 // Description:
 //
-// Deletes the custom endpoint of a specified database instance and disables access through the domain name.
+// Deletes the custom endpoint of a specified database instance and disables access to the domain name.
 //
 // @param request - DeleteContextDBRequest
 //
@@ -3651,9 +3651,9 @@ func (client *Client) DeleteOpenSearchAccountWithContext(ctx context.Context, re
 //
 // - Binary log files are retained for 15 days by default.
 //
-// - The returned log list includes all log records whose log record end time is later than the query start time and whose log record start time is earlier than the query end time.
+// - The returned log list includes all log records whose end time is later than the query start time and whose start time is earlier than the query end time.
 //
-// - If the DownloadLink parameter is not NULL, you can use this URL to download the backup file. The URL is valid for two days after it is generated. Download the file before it expires.
+// - If DownloadLink is not NULL, you can use this URL to download the backup file. The URL is valid for two days after it is generated. Download the file before it expires.
 //
 // @param request - DeleteOpenSearchWhitelistGroupRequest
 //
@@ -6445,11 +6445,11 @@ func (client *Client) DescribeGdnInstancesWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Retrieves the memory engine information.
+// Queries the memory engine information.
 //
 // Description:
 //
-// > 	- The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data transformation, and data shipping. For more information about the SQL audit feature, see [Enable SQL audit and analysis](https://help.aliyun.com/document_detail/184619.html).
+// > 	- The SQL audit and analysis feature of PolarDB-X 2.0 is free of charge. However, Simple Log Service charges fees for storage space, read traffic, number of requests, data processing, and data shipping. For more information about the SQL audit feature, see [Enable SQL audit and analysis](https://help.aliyun.com/document_detail/184619.html).
 //
 // @param request - DescribeMem0InfoRequest
 //
@@ -8021,7 +8021,7 @@ func (client *Client) DescribeShowStorageInfoWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the details of slow SQL statements on the compute nodes and storage nodes of a PolarDB-X instance.
+// Queries the details of slow SQL queries on compute nodes and storage nodes of PolarDB-X.
 //
 // @param request - DescribeSlowLogRecordsRequest
 //
@@ -9209,11 +9209,11 @@ func (client *Client) ExecuteMetaQueryWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the PXFS tenants.
+// Queries the list of PXFS tenants.
 //
 // Description:
 //
-// Queries the PXFS tenants of a specified PolarDB-X instance and returns the quota, throttling, and usage information of the tenants.
+// Queries the list of PXFS tenants under a specified PolarDB-X instance and returns the tenant quota, throttling, and usage information.
 //
 // @param request - ListPxfsTenantsRequest
 //
@@ -9809,7 +9809,7 @@ func (client *Client) ModifyContext0SecurityIpsWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Modifies the whitelist of a ContextDB-X service ReplicaSet.
+// Modifies the whitelist for a ContextDB-X service ReplicaSet.
 //
 // Description:
 //
@@ -11333,7 +11333,7 @@ func (client *Client) QueryColumnarLogWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries full column store audit logs by using streaming.
+// Streams the complete column store audit logs.
 //
 // Description:
 //
@@ -11352,7 +11352,7 @@ func (client *Client) QueryColumnarLogSSEWithSSECtx(ctx context.Context, request
 
 // Summary:
 //
-// Queries full column store audit logs by using streaming.
+// Streams the complete column store audit logs.
 //
 // Description:
 //
@@ -11402,6 +11402,144 @@ func (client *Client) QueryColumnarLogSSEWithContext(ctx context.Context, reques
 		BodyType:    dara.String("json"),
 	}
 	_result = &QueryColumnarLogSSEResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the database and table definitions, sessions, transactions, locks, and running status of a PolarDB-X instance based on the query type, and returns the results for the specified page.
+//
+// Description:
+//
+// Specify the target instance and Key. The API operation executes the corresponding read-only SHOW query based on the Key. To specify a database or table, pass the original name, and the API operation constructs the query. If you call this operation as a RAM user, you must have the `polardbx:QueryShow` permission on the target instance.
+//
+// For Enterprise Edition, the compute node is queried. For Standard Edition, the primary storage node is queried. The available query types, Full support, and returned columns vary with the version and kernel capabilities. If the target instance cannot execute the selected query, the API operation may return `UnsupportedCapability`.
+//
+// Each page turn triggers a new query. Real-time data such as sessions, locks, and transactions may change between two calls. If a single query returns more than 5,000 rows or a single page exceeds 60 KiB, `MetaQueryResultExceeded` is returned. If a single page is too large, reduce PageSize.
+//
+// The following table lists the SQL statements executed by default. `{db}` and `{table}` are taken from DatabaseName and TableName, respectively. Queries that require a database name but do not include it in the SQL statement are executed in the specified database. When Full=true is passed, the API operation uses `SHOW FULL`, and support is determined by the target kernel. `?` represents the bound variable name.
+//
+// | Key | Query content | Name parameters | Corresponding SQL |
+//
+// | --- | --- | --- | --- |
+//
+// | DATABASES | Database list | None | `SHOW DATABASES` |
+//
+// | CREATE_DATABASE | Database definition | Database name | “ SHOW CREATE DATABASE `{db}` “ |
+//
+// | CREATE_TABLE | Table definition | Database name, table name | “ SHOW CREATE TABLE `{db}`.`{table}` “ |
+//
+// | TABLES | List of tables and views in a database | Database name | “ SHOW TABLES FROM `{db}` “ |
+//
+// | BROADCASTS | Broadcast table list | Database name | `SHOW BROADCASTS` |
+//
+// | TABLEGROUP | Table group information | Database name | `SHOW TABLEGROUP` |
+//
+// | TOPOLOGY | Physical topology of a table | Database name, table name | “ SHOW TOPOLOGY FROM `{db}`.`{table}` “ |
+//
+// | TABLE_INFO | Detailed table information | Database name, table name | “ SHOW TABLE INFO `{db}`.`{table}` “ |
+//
+// | STORAGE | Storage node information | None | `SHOW STORAGE` |
+//
+// | DS | Data source information | None | `SHOW DS` |
+//
+// | PROCESSLIST | Sessions and executing statements | None | `SHOW PROCESSLIST` |
+//
+// | PHYSICAL_PROCESSLIST | Sessions on physical storage nodes | None | `SHOW PHYSICAL_PROCESSLIST` |
+//
+// | TRANS | Active transactions | Database name | `SHOW TRANS` |
+//
+// | COLUMNAR_TRANS | Column store transactions | Database name | `SHOW COLUMNAR TRANS` |
+//
+// | LOCAL_DEADLOCKS | Local deadlocks | None | `SHOW LOCAL DEADLOCKS` |
+//
+// | GLOBAL_DEADLOCKS | Global deadlocks | None | `SHOW GLOBAL DEADLOCKS` |
+//
+// | METADATA_LOCK | Metadata locks of a table | Database name, table name | “ SHOW METADATA LOCK `{db}`.`{table}` “ |
+//
+// | VARIABLES | Global variables | Variable name (optional) | `SHOW GLOBAL VARIABLES`. If VariableName is passed, `SHOW GLOBAL VARIABLES WHERE Variable_name = ?` is executed. |
+//
+// | STATS | Instance running statistics | None | `SHOW STATS` |
+//
+// | DDL | DDL job list | Database name | `SHOW DDL` |
+//
+// | DDL_RESULT | DDL job execution results | Database name | `SHOW DDL RESULT` |
+//
+// | DDL_STATUS | DDL job execution status | Database name | `SHOW DDL STATUS` |
+//
+// | CCL_RULES | Concurrency control rules | None | `SHOW CCL_RULES` |
+//
+// | SEQUENCES | Sequence list | Database name | `SHOW SEQUENCES` |
+//
+// @param request - QueryShowRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryShowResponse
+func (client *Client) QueryShowWithContext(ctx context.Context, request *QueryShowRequest, runtime *dara.RuntimeOptions) (_result *QueryShowResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.DatabaseName) {
+		query["DatabaseName"] = request.DatabaseName
+	}
+
+	if !dara.IsNil(request.Full) {
+		query["Full"] = request.Full
+	}
+
+	if !dara.IsNil(request.Key) {
+		query["Key"] = request.Key
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.TableName) {
+		query["TableName"] = request.TableName
+	}
+
+	if !dara.IsNil(request.VariableName) {
+		query["VariableName"] = request.VariableName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("QueryShow"),
+		Version:     dara.String("2020-02-02"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &QueryShowResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -11512,11 +11650,11 @@ func (client *Client) ReleaseColdDataVolumeWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Initiates a shutdown of the public network connection for a specified physical ReplicaSet of the context service.
+// Closes the public network connection of a specified physical ReplicaSet for the context service.
 //
 // Description:
 //
-// This API operation confirms that no active connections exist before a rollback task to ensure operational security.
+// This operation verifies that no active connections exist before a rollback task to ensure operational security.
 //
 // @param request - ReleaseContext0PublicConnectionRequest
 //
@@ -11572,11 +11710,11 @@ func (client *Client) ReleaseContext0PublicConnectionWithContext(ctx context.Con
 
 // Summary:
 //
-// Shuts down the public network connection for a ContextDB-X service ReplicaSet.
+// Closes the public network connection for the ContextDB-X service ReplicaSet.
 //
 // Description:
 //
-// This operation is used to confirm that no active connections exist before a rollback task, ensuring operation safety.
+// This API operation verifies that no active connections exist before a rollback task to ensure operational security.
 //
 // @param request - ReleaseContextDBPublicConnectionRequest
 //

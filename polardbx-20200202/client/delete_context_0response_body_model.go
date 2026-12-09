@@ -212,13 +212,13 @@ type DeleteContext0ResponseBodyData struct {
 	//
 	// pxc-*********
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The name of the dashboard instance for the context service.
+	// The name of the dashboard replica set for the context service.
 	//
 	// example:
 	//
 	// pxt-*********-d
 	DashboardReplicaSetName *string `json:"DashboardReplicaSetName,omitempty" xml:"DashboardReplicaSetName,omitempty"`
-	// The name of the service instance for the context service.
+	// The name of the service replica set for the context service.
 	//
 	// example:
 	//

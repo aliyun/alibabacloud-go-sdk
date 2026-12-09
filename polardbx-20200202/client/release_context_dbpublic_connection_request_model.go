@@ -20,7 +20,7 @@ type iReleaseContextDBPublicConnectionRequest interface {
 }
 
 type ReleaseContextDBPublicConnectionRequest struct {
-	// The public network connection string to release. This parameter is optional. If you do not specify this parameter, the Mem0 public endpoint is subject to automatic release.
+	// The public network connection string to be released. This parameter is optional. If you do not specify this parameter, the Mem0 public network address is automatically released.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type ReleaseContextDBPublicConnectionRequest struct {
 	//
 	// pxc-htri0****r4k9p
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The target node type: service or dashboard.
+	// The target node type. Valid values: service and dashboard.
 	//
 	// example:
 	//

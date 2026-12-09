@@ -48,7 +48,7 @@ type AllocateContextDBPublicConnectionRequest struct {
 	//
 	// 3306
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The region ID.
+	// The region ID of the instance.
 	//
 	// This parameter is required.
 	//

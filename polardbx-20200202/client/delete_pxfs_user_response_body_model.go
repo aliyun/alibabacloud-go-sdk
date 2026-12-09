@@ -18,11 +18,11 @@ type iDeletePxfsUserResponseBody interface {
 }
 
 type DeletePxfsUserResponseBody struct {
-	// The details of the access denial.
+	// The access denial details.
 	AccessDeniedDetail *DeletePxfsUserResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
 	// The response data.
 	Data *DeletePxfsUserResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type DeletePxfsUserResponseBodyAccessDeniedDetail struct {
 	//
 	// 222
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The diagnostic information.
+	// The diagnostic message.
 	//
 	// example:
 	//
@@ -206,13 +206,13 @@ type DeletePxfsUserResponseBodyData struct {
 	//
 	// true
 	Deleted *bool `json:"Deleted,omitempty" xml:"Deleted,omitempty"`
-	// The name of the identity.
+	// The identity name.
 	//
 	// example:
 	//
 	// agent-runtime
 	IdentityName *string `json:"IdentityName,omitempty" xml:"IdentityName,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
 	// example:
 	//

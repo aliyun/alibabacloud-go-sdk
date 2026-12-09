@@ -90,15 +90,15 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// 2
 	CNNodeCount *int32 `json:"CNNodeCount,omitempty" xml:"CNNodeCount,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can specify a unique value for each creation request.
+	// The client token that is used to ensure the idempotence of the request. You can generate a unique value for each request.
 	//
 	// example:
 	//
 	// xxxxxx-xxx
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required when you create a Standard Edition instance.
+	// The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
 	//
-	// Local SSD specifications for Enterprise Edition:
+	// Local disk specifications for Enterprise Edition:
 	//
 	// - **polarx.x4.medium.2e**: 2 cores, 8 GB (general-purpose)
 	//
@@ -125,7 +125,6 @@ type CreateDBInstanceShrinkRequest struct {
 	// - **polarx.st.8xlarge.2e**: 60 cores, 470 GB (dedicated)
 	//
 	// - **polarx.st.12xlarge.2e**: 90 cores, 720 GB (dedicated)
-	//
 	//
 	// Cloud disk specifications for Enterprise Edition:
 	//
@@ -159,9 +158,9 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// polarx.x4.medium.2e
 	CnClass *string `json:"CnClass,omitempty" xml:"CnClass,omitempty"`
-	// The instance type of the node. This parameter is required when you create a Standard Edition instance and is not required when you create an Enterprise Edition instance.
+	// The node specifications. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.
 	//
-	// Local SSD specifications for Standard Edition:
+	// Local disk specifications for Standard Edition:
 	//
 	// - **mysql.n8.small.25**: 1 core, 8 GB (general-purpose)
 	//
@@ -283,11 +282,11 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// polarx.x4.2xlarge.2d
 	DBNodeClass *string `json:"DBNodeClass,omitempty" xml:"DBNodeClass,omitempty"`
-	// The number of nodes in the instance.
+	// The number of nodes in the instance. Valid values:
 	//
-	// 	- Standard Edition: 1
+	// - Standard Edition: 1
 	//
-	// 	- Enterprise Edition: >=2
+	// - Enterprise Edition: >=2
 	//
 	// example:
 	//
@@ -305,9 +304,9 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// ods_api_apidata_mobilegame_pay_api_di
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required when you create a Standard Edition instance.
+	// The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
 	//
-	// Local SSD specifications for Enterprise Edition:
+	// Local disk specifications for Enterprise Edition:
 	//
 	// - **mysql.n2.medium.25**: 2 cores, 4 GB (general-purpose)
 	//
@@ -342,7 +341,6 @@ type CreateDBInstanceShrinkRequest struct {
 	// - **mysql.x8.45xlarge.25**: 180 cores, 1440 GB (dedicated)
 	//
 	// - **mysql.x8.60xlarge.25**: 240 cores, 1920 GB (dedicated)
-	//
 	//
 	// Cloud disk specifications for Enterprise Edition:
 	//
@@ -384,7 +382,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// mysql.n4.medium.25
 	DnClass *string `json:"DnClass,omitempty" xml:"DnClass,omitempty"`
-	// The disk space size of the storage node.
+	// The disk space of the storage node.
 	//
 	// example:
 	//
@@ -398,7 +396,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// 5.7
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
-	// The extra parameters.
+	// The additional parameters.
 	//
 	// example:
 	//
@@ -420,13 +418,13 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// false
 	IsReadDBInstance *bool `json:"IsReadDBInstance,omitempty" xml:"IsReadDBInstance,omitempty"`
-	// The network type of the instance. Only VPC is supported.
+	// The network type. Only VPC is supported.
 	//
 	// example:
 	//
 	// vpc
 	NetworkType *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
-	// The minor engine version. This parameter is generally not required.
+	// The minor version number. This parameter is generally not required.
 	//
 	// example:
 	//
@@ -444,7 +442,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// PREPAY
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The billing cycle. Valid values: Year and Month for subscription, and Hour for pay-as-you-go.
+	// The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.
 	//
 	// example:
 	//
@@ -470,7 +468,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID. This parameter is not supported and can be left empty.
+	// The resource group ID. This parameter can be left empty. Resource groups are not supported.
 	//
 	// example:
 	//
@@ -482,7 +480,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// cn-shenzhen-a
 	SecondaryZone *string `json:"SecondaryZone,omitempty" xml:"SecondaryZone,omitempty"`
-	// The edition of the instance. Valid values:
+	// The instance edition. Valid values:
 	//
 	// - enterprise: Enterprise Edition
 	//
@@ -494,15 +492,15 @@ type CreateDBInstanceShrinkRequest struct {
 	Series *string `json:"Series,omitempty" xml:"Series,omitempty"`
 	// The storage type. Valid values:
 	//
-	// 	- custom_local_ssd: local SSD
+	// - custom_local_ssd: local disk
 	//
-	// 	- cloud_auto: cloud disk
+	// - cloud_auto: cloud disk
 	//
 	// example:
 	//
 	// cloud_auto
 	StorageType *string `json:"StorageType,omitempty" xml:"StorageType,omitempty"`
-	// The tertiary zone. This is the third active zone in a Three-zone deployment.
+	// The third active zone in a Three-zone deployment.
 	//
 	// example:
 	//
@@ -510,9 +508,9 @@ type CreateDBInstanceShrinkRequest struct {
 	TertiaryZone *string `json:"TertiaryZone,omitempty" xml:"TertiaryZone,omitempty"`
 	// The topology type. Valid values:
 	//
-	// - **3azones**: Three-zone deployment
+	// - **3azones**: Three-zone deployment (three active zones).
 	//
-	// - **1azone**: single active zone
+	// - **1azone**: Single-zone deployment (one active zone).
 	//
 	// This parameter is required.
 	//
@@ -520,7 +518,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// 3azones
 	TopologyType *string `json:"TopologyType,omitempty" xml:"TopologyType,omitempty"`
-	// The subscription duration. You can specify a duration in months or years when the billing method is set to subscription.
+	// The subscription duration. This parameter is valid when the billing method is subscription.
 	//
 	// > If Period is set to Year, valid values are 1, 2, and 3.
 	//

@@ -18,9 +18,9 @@ type iDeleteOpenSearchAccountResponseBody interface {
 }
 
 type DeleteOpenSearchAccountResponseBody struct {
-	// The access denial details.
+	// The details of the access denial.
 	AccessDeniedDetail *DeleteOpenSearchAccountResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
-	// The data structure.
+	// The data struct.
 	Data *DeleteOpenSearchAccountResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// Id of the request
 	//
@@ -86,19 +86,19 @@ type DeleteOpenSearchAccountResponseBodyAccessDeniedDetail struct {
 	//
 	// polardbx:DeleteOpenSearchAccount
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The display name of the authentication principal.
+	// The display name of the security principal.
 	//
 	// example:
 	//
 	// Sample RAM user
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The owner ID of the authentication principal.
+	// The owner ID of the security principal.
 	//
 	// example:
 	//
 	// 111
 	AuthPrincipalOwnerId *string `json:"AuthPrincipalOwnerId,omitempty" xml:"AuthPrincipalOwnerId,omitempty"`
-	// The type of the authentication principal.
+	// The type of the security principal.
 	//
 	// example:
 	//

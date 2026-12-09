@@ -34,7 +34,7 @@ type ResetOpenSearchPasswordRequest struct {
 	//
 	// example:
 	//
-	// *****
+	// DemoPass1!
 	AccountPassword *string `json:"AccountPassword,omitempty" xml:"AccountPassword,omitempty"`
 	// The instance ID.
 	//

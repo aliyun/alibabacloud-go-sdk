@@ -18,11 +18,11 @@ type iUpgradePxfsVersionResponseBody interface {
 }
 
 type UpgradePxfsVersionResponseBody struct {
-	// The details of the unauthorized access.
+	// The access denial details.
 	AccessDeniedDetail *UpgradePxfsVersionResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
 	// The response data.
 	Data *UpgradePxfsVersionResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ func (s *UpgradePxfsVersionResponseBody) Validate() error {
 }
 
 type UpgradePxfsVersionResponseBodyAccessDeniedDetail struct {
-	// The authorization action.
+	// The authentication action.
 	//
 	// example:
 	//
@@ -104,19 +104,19 @@ type UpgradePxfsVersionResponseBodyAccessDeniedDetail struct {
 	//
 	// 222
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The diagnostic information.
+	// The diagnostic message.
 	//
 	// example:
 	//
 	// AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The type of the access denial.
+	// The type of the permission denial.
 	//
 	// example:
 	//
 	// ImplicitDeny
 	NoPermissionType *string `json:"NoPermissionType,omitempty" xml:"NoPermissionType,omitempty"`
-	// The type of the policy.
+	// The policy type.
 	//
 	// example:
 	//
@@ -218,7 +218,7 @@ type UpgradePxfsVersionResponseBodyData struct {
 	//
 	// pxfs-xxxxxxxx
 	PxfsInstanceId *string `json:"PxfsInstanceId,omitempty" xml:"PxfsInstanceId,omitempty"`
-	// The ID of the task.
+	// The task ID.
 	//
 	// example:
 	//

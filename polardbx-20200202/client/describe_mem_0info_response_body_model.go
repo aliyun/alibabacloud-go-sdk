@@ -18,14 +18,15 @@ type iDescribeMem0InfoResponseBody interface {
 }
 
 type DescribeMem0InfoResponseBody struct {
+	// The authentication failure details.
 	AccessDeniedDetail *DescribeMem0InfoResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
-	// The returned data.
+	// The response data.
 	Data *DescribeMem0InfoResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
 	// example:
 	//
-	// C457B28E-9CAB-4B77-B5C6-5D71B7870B6E
+	// C457B28E-xxxx-xxxx-xxxx-5D71B7870B6E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 
@@ -79,13 +80,48 @@ func (s *DescribeMem0InfoResponseBody) Validate() error {
 }
 
 type DescribeMem0InfoResponseBodyAccessDeniedDetail struct {
-	AuthAction               *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
+	// The authentication action.
+	//
+	// example:
+	//
+	// drds:DescribeDrdsInstances
+	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
+	// The display name of the authentication principal.
+	//
+	// example:
+	//
+	// demo-user
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	AuthPrincipalOwnerId     *string `json:"AuthPrincipalOwnerId,omitempty" xml:"AuthPrincipalOwnerId,omitempty"`
-	AuthPrincipalType        *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
+	// The ID of the account to which the authentication principal belongs.
+	//
+	// example:
+	//
+	// 1234567890123456
+	AuthPrincipalOwnerId *string `json:"AuthPrincipalOwnerId,omitempty" xml:"AuthPrincipalOwnerId,omitempty"`
+	// The authentication principal type.
+	//
+	// example:
+	//
+	// SubUser
+	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
+	// The encoded diagnostic message.
+	//
+	// example:
+	//
+	// ZXhhbXBsZS1kaWFnbm9zdGljLWluZm8=
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	NoPermissionType         *string `json:"NoPermissionType,omitempty" xml:"NoPermissionType,omitempty"`
-	PolicyType               *string `json:"PolicyType,omitempty" xml:"PolicyType,omitempty"`
+	// The no-permission type: ImplicitDeny or ExplicitDeny.
+	//
+	// example:
+	//
+	// ExplicitDeny
+	NoPermissionType *string `json:"NoPermissionType,omitempty" xml:"NoPermissionType,omitempty"`
+	// The policy type.
+	//
+	// example:
+	//
+	// IdentityBasedPolicy
+	PolicyType *string `json:"PolicyType,omitempty" xml:"PolicyType,omitempty"`
 }
 
 func (s DescribeMem0InfoResponseBodyAccessDeniedDetail) String() string {
@@ -213,7 +249,7 @@ type DescribeMem0InfoResponseBodyDataInstance struct {
 	//
 	// example:
 	//
-	// pxc-spsil01pww4hfz-mem
+	// pxc-spsil01pwwxxxx-mem
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The number of nodes.
 	//
@@ -243,13 +279,13 @@ type DescribeMem0InfoResponseBodyDataInstance struct {
 	//
 	// example:
 	//
-	// vpc-t4n4hf9xey7ea3lp4bwwx
+	// vpc-t4n4hf9xey7ea3lp4xxxx
 	VPCId *string `json:"VPCId,omitempty" xml:"VPCId,omitempty"`
 	// The vSwitch ID.
 	//
 	// example:
 	//
-	// vsw-t4ny14pr37spmjsbv5dc2
+	// vsw-t4ny14pr37spmjsbvxxxx
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
 	// The zone ID.
 	//
@@ -384,7 +420,7 @@ type DescribeMem0InfoResponseBodyDataInstanceConnAddrs struct {
 	//
 	// example:
 	//
-	// pxc-spsil01pww4hfz.polarx.singapore.rds.aliyuncs.com
+	// pxc-spsil01pwwxxxx.polarx.singapore.rds.aliyuncs.com
 	ConnectionString *string `json:"ConnectionString,omitempty" xml:"ConnectionString,omitempty"`
 	// The port.
 	//
@@ -402,19 +438,19 @@ type DescribeMem0InfoResponseBodyDataInstanceConnAddrs struct {
 	//
 	// example:
 	//
-	// vpc-t4n4hf9xey7ea3lp4bwwx
+	// vpc-t4n4hf9xey7ea3lp4xxxx
 	VPCId *string `json:"VPCId,omitempty" xml:"VPCId,omitempty"`
 	// The vSwitch ID.
 	//
 	// example:
 	//
-	// vsw-t4ny14pr37spmjsbv5dc2
+	// vsw-t4ny14pr37spmjsbvxxxx
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The VPC instance ID.
+	// The VPC-connected instance ID.
 	//
 	// example:
 	//
-	// pxc-spsil01pww4hfzjayd-cn-20251013180429
+	// pxc-spsil01pww4hfxxxx-cn-20251013180429
 	VpcInstanceId *string `json:"VpcInstanceId,omitempty" xml:"VpcInstanceId,omitempty"`
 }
 

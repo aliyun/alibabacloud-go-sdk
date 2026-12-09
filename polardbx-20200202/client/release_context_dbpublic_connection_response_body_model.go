@@ -18,7 +18,7 @@ type iReleaseContextDBPublicConnectionResponseBody interface {
 }
 
 type ReleaseContextDBPublicConnectionResponseBody struct {
-	// The details of the access denial.
+	// The detailed reason for the access denial.
 	AccessDeniedDetail *ReleaseContextDBPublicConnectionResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
 	// The operation result.
 	Data *ReleaseContextDBPublicConnectionResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
@@ -84,13 +84,13 @@ type ReleaseContextDBPublicConnectionResponseBodyAccessDeniedDetail struct {
 	//
 	// example:
 	//
-	// xxx
+	// polardbx:ReleaseContextDBPublicConnection
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
 	// The identity used for authentication in the request.
 	//
 	// example:
 	//
-	// xxx
+	// Sample RAM user
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
 	// The type of the authentication principal.
 	//
@@ -110,7 +110,7 @@ type ReleaseContextDBPublicConnectionResponseBodyAccessDeniedDetail struct {
 	//
 	// AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The type of the permission denial.
+	// The type of missing permissions.
 	//
 	// example:
 	//
@@ -210,9 +210,9 @@ type ReleaseContextDBPublicConnectionResponseBodyData struct {
 	//
 	// example:
 	//
-	// pxc-xxxxxxxxxx
+	// 123456
 	DBInstanceId *int32 `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The instance ID.
+	// The instance name.
 	//
 	// example:
 	//
@@ -224,7 +224,7 @@ type ReleaseContextDBPublicConnectionResponseBodyData struct {
 	//
 	// 0
 	NetType *int32 `json:"NetType,omitempty" xml:"NetType,omitempty"`
-	// The query node type. Valid values:
+	// The queried node type. Valid values:
 	//
 	// - service
 	//
@@ -234,13 +234,13 @@ type ReleaseContextDBPublicConnectionResponseBodyData struct {
 	//
 	// service
 	NodeType *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
-	// The database endpoint before the switchover.
+	// The database connection address before the switchover.
 	//
 	// example:
 	//
 	// ***.polarxcontextdb.rds.aliyuncs.com
 	OldConnectionString *string `json:"OldConnectionString,omitempty" xml:"OldConnectionString,omitempty"`
-	// The previous port value.
+	// The previous port number.
 	//
 	// example:
 	//

@@ -86,7 +86,7 @@ type DeleteOpenSearchWhitelistGroupResponseBodyAccessDeniedDetail struct {
 	//
 	// polardbx:DeleteOpenSearchWhitelistGroup
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The display name of the authentication principal.
+	// The name of the authentication principal.
 	//
 	// example:
 	//
@@ -110,7 +110,7 @@ type DeleteOpenSearchWhitelistGroupResponseBodyAccessDeniedDetail struct {
 	//
 	// AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The type of the permission denial.
+	// The type of the access denial.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ func (s *DeleteOpenSearchWhitelistGroupResponseBodyAccessDeniedDetail) Validate(
 }
 
 type DeleteOpenSearchWhitelistGroupResponseBodyData struct {
-	// The returned message. If the request is successful, success is returned. If the request fails, the corresponding error code is returned.
+	// The returned message. success is returned if the request is successful, and the corresponding error code is returned if an error occurs.
 	//
 	// example:
 	//

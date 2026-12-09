@@ -116,7 +116,7 @@ type ModifyContextDBSecurityIpsResponseBodyAccessDeniedDetail struct {
 	//
 	// AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The no permission type.
+	// The no-permission type.
 	//
 	// example:
 	//
@@ -230,7 +230,7 @@ type ModifyContextDBSecurityIpsResponseBodyData struct {
 	//
 	// 2209883
 	TaskId *int32 `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The list of task IDs in the task group.
+	// The list of task IDs under the task group.
 	TaskIds []*int32 `json:"TaskIds,omitempty" xml:"TaskIds,omitempty" type:"Repeated"`
 }
 

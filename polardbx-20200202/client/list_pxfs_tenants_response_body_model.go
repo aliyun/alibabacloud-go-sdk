@@ -247,7 +247,7 @@ type ListPxfsTenantsResponseBodyDataTenants struct {
 	//
 	// 1073741824
 	LogicalBytes *int64 `json:"LogicalBytes,omitempty" xml:"LogicalBytes,omitempty"`
-	// The current number of logical files for the tenant.
+	// The current number of logical files of the tenant.
 	//
 	// example:
 	//

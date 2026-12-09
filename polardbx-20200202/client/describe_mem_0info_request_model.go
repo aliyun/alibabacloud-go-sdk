@@ -16,13 +16,13 @@ type iDescribeMem0InfoRequest interface {
 }
 
 type DescribeMem0InfoRequest struct {
-	// The name of the instance.
+	// The instance name.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// pxc-spsil01pww4hfz
+	// pxc-spsil01pwwxxxx
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
 	// The region ID.
 	//

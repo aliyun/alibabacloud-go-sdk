@@ -18,7 +18,7 @@ type iResetOpenSearchPasswordResponseBody interface {
 }
 
 type ResetOpenSearchPasswordResponseBody struct {
-	// The detailed reasons for access denial.
+	// The details about the access denial.
 	AccessDeniedDetail *ResetOpenSearchPasswordResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
 	// The monitoring data.
 	Data *ResetOpenSearchPasswordResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
@@ -84,13 +84,13 @@ type ResetOpenSearchPasswordResponseBodyAccessDeniedDetail struct {
 	//
 	// example:
 	//
-	// xxx
+	// polardbx:ResetOpenSearchPassword
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The display name of the authentication principal.
+	// The name of the authentication principal.
 	//
 	// example:
 	//
-	// xxx
+	// Sample RAM user
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
 	// The owner ID of the authentication principal.
 	//
@@ -104,13 +104,13 @@ type ResetOpenSearchPasswordResponseBodyAccessDeniedDetail struct {
 	//
 	// 222
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The diagnostic message.
+	// The diagnostic information.
 	//
 	// example:
 	//
 	// AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The type of the missing permission.
+	// The no-permission type.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ func (s *ResetOpenSearchPasswordResponseBodyAccessDeniedDetail) Validate() error
 }
 
 type ResetOpenSearchPasswordResponseBodyData struct {
-	// The additional information returned by the API operation. If the request is successful, success is returned. If the request fails, the corresponding error code is returned.
+	// The additional information returned by the API operation. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.
 	//
 	// example:
 	//

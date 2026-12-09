@@ -34,7 +34,7 @@ type DeleteOpenSearchWhitelistGroupRequest struct {
 	//
 	// group_y6sqhtr6jyu52w4oublg3674du
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The region ID of the instance. > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196841.html) operation to query the regions supported by PolarDB-X, including the region IDs.
+	// The region ID of the instance. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196841.html) operation to query the details of regions supported by PolarDB-X, including region IDs.
 	//
 	// This parameter is required.
 	//

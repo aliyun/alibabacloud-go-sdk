@@ -28,7 +28,7 @@ type DeletePxfsUserRequest struct {
 	//
 	// pxc-xxxxxxxx
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The name of the identity.
+	// The identity name.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type DeletePxfsUserRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the tenant.
+	// The tenant ID.
 	//
 	// This parameter is required.
 	//

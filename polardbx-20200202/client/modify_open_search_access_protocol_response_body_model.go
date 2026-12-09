@@ -20,9 +20,9 @@ type iModifyOpenSearchAccessProtocolResponseBody interface {
 }
 
 type ModifyOpenSearchAccessProtocolResponseBody struct {
-	// The details of the access denied error.
+	// The access denial details.
 	AccessDeniedDetail *ModifyOpenSearchAccessProtocolResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
-	// The response message. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.
+	// The returned message. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ func (s *ModifyOpenSearchAccessProtocolResponseBody) Validate() error {
 }
 
 type ModifyOpenSearchAccessProtocolResponseBodyAccessDeniedDetail struct {
-	// The authentication action.
+	// The authorization action.
 	//
 	// example:
 	//
@@ -122,13 +122,13 @@ type ModifyOpenSearchAccessProtocolResponseBodyAccessDeniedDetail struct {
 	//
 	// 111
 	AuthPrincipalOwnerId *string `json:"AuthPrincipalOwnerId,omitempty" xml:"AuthPrincipalOwnerId,omitempty"`
-	// The type of identity used for authentication in the request. Valid values:
+	// The type of the identity used for authentication in the request. Valid values:
 	//
-	// - SubUser: RAM user
+	// - SubUser: RAM user.
 	//
-	// - AssumedRoleUser: RAM role
+	// - AssumedRoleUser: RAM role.
 	//
-	// - Federated: SSO federated identity
+	// - Federated: SSO federated identity.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type ModifyOpenSearchAccessProtocolResponseBodyAccessDeniedDetail struct {
 	//
 	// AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The permission denial type.
+	// The type of the access denial.
 	//
 	// example:
 	//

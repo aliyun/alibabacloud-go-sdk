@@ -18,7 +18,7 @@ type iReleaseContext0PublicConnectionResponseBody interface {
 }
 
 type ReleaseContext0PublicConnectionResponseBody struct {
-	// The detailed reasons for the access denial.
+	// The details of the access denial.
 	AccessDeniedDetail *ReleaseContext0PublicConnectionResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
 	// The task details.
 	Data *ReleaseContext0PublicConnectionResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
@@ -80,7 +80,7 @@ func (s *ReleaseContext0PublicConnectionResponseBody) Validate() error {
 }
 
 type ReleaseContext0PublicConnectionResponseBodyAccessDeniedDetail struct {
-	// The description as mentioned above.
+	// The authentication action.
 	//
 	// example:
 	//
@@ -92,19 +92,19 @@ type ReleaseContext0PublicConnectionResponseBodyAccessDeniedDetail struct {
 	//
 	// Sample RAM user
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The description as mentioned above.
+	// The authentication action.
 	//
 	// example:
 	//
 	// 111
 	AuthPrincipalOwnerId *string `json:"AuthPrincipalOwnerId,omitempty" xml:"AuthPrincipalOwnerId,omitempty"`
-	// The description as mentioned above.
+	// The authentication action.
 	//
 	// example:
 	//
 	// 222
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The diagnostic information.
+	// The diagnostic message.
 	//
 	// example:
 	//
