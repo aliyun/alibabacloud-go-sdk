@@ -16,7 +16,13 @@ type iEcIdAccountId interface {
 }
 
 type EcIdAccountId struct {
+  // The list of accessed accounts. An empty value indicates that all accounts under the current entity ID are selected.
   AccountIds []*int64 `json:"AccountIds,omitempty" xml:"AccountIds,omitempty" type:"Repeated"`
+  // The enterprise entity ID.
+  // 
+  // example:
+  // 
+  // 1004064243473974
   EcId *string `json:"EcId,omitempty" xml:"EcId,omitempty"`
 }
 

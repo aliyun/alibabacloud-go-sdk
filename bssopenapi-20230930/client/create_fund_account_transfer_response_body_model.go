@@ -16,7 +16,7 @@ type iCreateFundAccountTransferResponseBody interface {
 }
 
 type CreateFundAccountTransferResponseBody struct {
-	// The metadata of the response struct.
+	// The metadata of the response structure.
 	//
 	// example:
 	//

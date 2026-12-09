@@ -18,11 +18,11 @@ type iCreateFundAccountPayRelationShrinkRequest interface {
 }
 
 type CreateFundAccountPayRelationShrinkRequest struct {
-	// List of enterprises and accounts.
+	// The list of enterprises and accounts.
 	//
 	// This parameter is required.
 	EcIdAccountIdsShrink *string `json:"EcIdAccountIds,omitempty" xml:"EcIdAccountIds,omitempty"`
-	// Fund account ID.
+	// The fund account ID.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type CreateFundAccountPayRelationShrinkRequest struct {
 	//
 	// 12332112
 	FundAccountId *string `json:"FundAccountId,omitempty" xml:"FundAccountId,omitempty"`
-	// Primary marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.
+	// The level-1 marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.
 	//
 	// example:
 	//

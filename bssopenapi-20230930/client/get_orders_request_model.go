@@ -34,19 +34,19 @@ type iGetOrdersRequest interface {
 }
 
 type GetOrdersRequest struct {
-	// The end of the time range during which orders were created. By default, orders created within the last hour are queried. Specify the time in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The end of the time range during which the orders were created. By default, orders created within the last hour are queried. Specify the time in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2016-05-23T12:00:00Z
 	CreateTimeEnd *string `json:"CreateTimeEnd,omitempty" xml:"CreateTimeEnd,omitempty"`
-	// The start of the time range during which orders were created. By default, orders created within the last hour are queried. Specify the time in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The start of the time range during which the orders were created. By default, orders created within the last hour are queried. Specify the time in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2016-05-23T13:00:00Z
 	CreateTimeStart *string `json:"CreateTimeStart,omitempty" xml:"CreateTimeStart,omitempty"`
-	// The UID of the member accounts in the enterprise multi-account architecture. Leave this parameter empty if this scenario does not apply.
+	// The UID of the member accounts in an enterprise multi-account architecture. If this scenario does not apply, you do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -54,29 +54,29 @@ type GetOrdersRequest struct {
 	MemberUid *int64 `json:"MemberUid,omitempty" xml:"MemberUid,omitempty"`
 	// The order type. Valid values:
 	//
-	// - New: new purchase
+	// - New: New purchase.
 	//
-	// - Renew: renewal
+	// - Renew: Renewal.
 	//
-	// - Upgrade: upgrade
+	// - Upgrade: Upgrade.
 	//
-	// - TempUpgrade: temporary upgrade
+	// - TempUpgrade: Temporary upgrade.
 	//
-	// - Downgrade: downgrade
+	// - Downgrade: Downgrade.
 	//
-	// - Refund: refund
+	// - Refund: Refund.
 	//
-	// - Convert: billing method change
+	// - Convert: Billing method conversion.
 	//
-	// - ResizeDisk: disk resizing
+	// - ResizeDisk: Disk resizing.
 	//
-	// - CompensatoryRenew: compensatory renewal
+	// - CompensatoryRenew: Compensatory renewal.
 	//
-	// - IncreaseUpgrade: bandwidth upgrade
+	// - IncreaseUpgrade: Bandwidth upgrade.
 	//
-	// - Exchange: exchange
+	// - Exchange: Exchange.
 	//
-	// - ChangeOperatingSystem: operating system replacement
+	// - ChangeOperatingSystem: Operating system replacement.
 	//
 	// example:
 	//
@@ -97,13 +97,13 @@ type GetOrdersRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The payment status. For non-refund orders, valid values:
 	//
-	// - Unpaid: unpaid
+	// - Unpaid: Unpaid.
 	//
-	// - Paid: paid
+	// - Paid: Paid.
 	//
-	// - Cancelled: cancelled
+	// - Cancelled: Cancelled.
 	//
-	// > For refund orders, this parameter can be NULL.
+	// > For refund orders, this parameter can be set to NULL.
 	//
 	// example:
 	//
@@ -123,9 +123,9 @@ type GetOrdersRequest struct {
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
 	// The subscription type. Valid values:
 	//
-	// - Subscription: subscription
+	// - Subscription: Subscription.
 	//
-	// - PayAsYouGo: pay-as-you-go
+	// - PayAsYouGo: Pay-as-you-go.
 	//
 	// example:
 	//

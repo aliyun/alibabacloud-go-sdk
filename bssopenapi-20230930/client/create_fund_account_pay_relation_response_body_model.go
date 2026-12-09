@@ -18,15 +18,15 @@ type iCreateFundAccountPayRelationResponseBody interface {
 }
 
 type CreateFundAccountPayRelationResponseBody struct {
-	// Data list.
+	// The data list.
 	Data []*CreateFundAccountPayRelationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Response metadata.
+	// The metadata of the response structure.
 	//
 	// example:
 	//
 	// {}
 	Metadata interface{} `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
@@ -83,31 +83,31 @@ func (s *CreateFundAccountPayRelationResponseBody) Validate() error {
 }
 
 type CreateFundAccountPayRelationResponseBodyData struct {
-	// AccountId of the user who pays with the account.
+	// The account ID of the user who uses the account for payment.
 	//
 	// example:
 	//
 	// 1501603440974415
 	AccountId *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
-	// Name of the user who pays with the account.
+	// The name of the user who uses the account for payment.
 	//
 	// example:
 	//
 	// test@test.aliyunid.com
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// Account ID.
+	// The fund account ID.
 	//
 	// example:
 	//
 	// 12332112
 	FundAccountId *string `json:"FundAccountId,omitempty" xml:"FundAccountId,omitempty"`
-	// Result code.
+	// The result code.
 	//
 	// example:
 	//
 	// Success
 	ResultCode *string `json:"ResultCode,omitempty" xml:"ResultCode,omitempty"`
-	// Result message.
+	// The result message.
 	//
 	// example:
 	//

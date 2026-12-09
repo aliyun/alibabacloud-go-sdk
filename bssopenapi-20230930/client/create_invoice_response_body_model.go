@@ -20,7 +20,7 @@ type iCreateInvoiceResponseBody interface {
 type CreateInvoiceResponseBody struct {
 	// The data list.
 	Data []*CreateInvoiceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The metadata of the response structure.
+	// The response structure metadata.
 	//
 	// example:
 	//
@@ -101,7 +101,7 @@ type CreateInvoiceResponseBodyData struct {
 	//
 	// 1001
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The invoicing entity.
+	// The invoice issuer.
 	//
 	// example:
 	//
@@ -111,7 +111,7 @@ type CreateInvoiceResponseBodyData struct {
 	//
 	// example:
 	//
-	// Not invoiceable
+	// Cannot be invoiced
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 }
 

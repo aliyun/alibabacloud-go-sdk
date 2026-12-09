@@ -18,11 +18,11 @@ type iCreateFundAccountPayRelationRequest interface {
 }
 
 type CreateFundAccountPayRelationRequest struct {
-	// List of enterprises and accounts.
+	// The list of enterprises and accounts.
 	//
 	// This parameter is required.
 	EcIdAccountIds []*CreateFundAccountPayRelationRequestEcIdAccountIds `json:"EcIdAccountIds,omitempty" xml:"EcIdAccountIds,omitempty" type:"Repeated"`
-	// Fund account ID.
+	// The fund account ID.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type CreateFundAccountPayRelationRequest struct {
 	//
 	// 12332112
 	FundAccountId *string `json:"FundAccountId,omitempty" xml:"FundAccountId,omitempty"`
-	// Primary marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.
+	// The level-1 marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.
 	//
 	// example:
 	//
@@ -87,11 +87,11 @@ func (s *CreateFundAccountPayRelationRequest) Validate() error {
 }
 
 type CreateFundAccountPayRelationRequestEcIdAccountIds struct {
-	// List of Alibaba Cloud accounts for delegated payment.
+	// The list of Alibaba Cloud accounts to be paid on behalf.
 	//
 	// This parameter is required.
 	AccountIds []*int64 `json:"AccountIds,omitempty" xml:"AccountIds,omitempty" type:"Repeated"`
-	// Enterprise entity ID.
+	// The enterprise entity ID.
 	//
 	// example:
 	//

@@ -72,7 +72,7 @@ type GetFundAccountCanTransferAmountResponseBody struct {
 	//
 	// example:
 	//
-	// Yun\\"s account
+	// Yun\"s account
 	FundAccountName *string `json:"FundAccountName,omitempty" xml:"FundAccountName,omitempty"`
 	// The Alibaba Cloud account ID of the fund account owner.
 	//

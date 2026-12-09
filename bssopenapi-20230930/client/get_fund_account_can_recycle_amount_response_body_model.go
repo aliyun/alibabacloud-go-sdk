@@ -161,7 +161,7 @@ type GetFundAccountCanRecycleAmountResponseBodyRecycleToFundAccountList struct {
 	//
 	// example:
 	//
-	// Yun\\"s account
+	// Yun\"s account
 	FundAccountName *string `json:"FundAccountName,omitempty" xml:"FundAccountName,omitempty"`
 	// The ID of the account that owns the reclaimable account.
 	//

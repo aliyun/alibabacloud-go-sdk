@@ -99,7 +99,7 @@ type ListFundAccountResponseBodyData struct {
 	//
 	// example:
 	//
-	// Yun\\"s account
+	// Yun\"s account
 	FundAccountAdminAccountName *string `json:"FundAccountAdminAccountName,omitempty" xml:"FundAccountAdminAccountName,omitempty"`
 	// The fund account ID.
 	//
@@ -111,7 +111,7 @@ type ListFundAccountResponseBodyData struct {
 	//
 	// example:
 	//
-	// Yun\\"s account
+	// Yun\"s account
 	FundAccountName *string `json:"FundAccountName,omitempty" xml:"FundAccountName,omitempty"`
 	// The account ID of the fund account owner.
 	//

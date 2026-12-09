@@ -26,7 +26,7 @@ type iCreateFundAccountTransferRequest interface {
 }
 
 type CreateFundAccountTransferRequest struct {
-	// The transfer amount.
+	// The transfer amount. The value must be greater than 0.
 	//
 	// This parameter is required.
 	//

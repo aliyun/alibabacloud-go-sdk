@@ -115,6 +115,10 @@ type DescribeCouponShrinkRequest struct {
 	// 2684201000001
 	Nbid *string `json:"Nbid,omitempty" xml:"Nbid,omitempty"`
 	// The token used to start the next query. If this parameter is left empty, no more pages exist.
+	//
+	// example:
+	//
+	// 1
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The number of items per page.
 	//
