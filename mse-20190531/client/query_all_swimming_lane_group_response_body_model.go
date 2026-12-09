@@ -28,19 +28,15 @@ type iQueryAllSwimmingLaneGroupResponseBody interface {
 }
 
 type QueryAllSwimmingLaneGroupResponseBody struct {
-	// The code is used only to synchronize with success.
+	// The code, which is used only to synchronize with the success status.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The data returned.
-	//
-	// example:
-	//
-	// [{id:100,name:"test"}]
+	// The data overview.
 	Data []*QueryAllSwimmingLaneGroupResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The dynamic part in the error message.
+	// The placeholder in the dynamic error message.
 	//
 	// example:
 	//
@@ -58,7 +54,7 @@ type QueryAllSwimmingLaneGroupResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The message that is returned for the request.
+	// The returned message.
 	//
 	// - If the request is successful, a success message is returned.
 	//
@@ -66,7 +62,7 @@ type QueryAllSwimmingLaneGroupResponseBody struct {
 	//
 	// example:
 	//
-	// The request is processed successfully.
+	// The request is processed successfully
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -74,11 +70,11 @@ type QueryAllSwimmingLaneGroupResponseBody struct {
 	//
 	// 54973C90-F379-4372-9AA5-053A3F7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - `true`: The request was successful.
+	// - true: The request is successful.
 	//
-	// - `false`: The request failed.
+	// - false: The request fails.
 	//
 	// example:
 	//
@@ -180,83 +176,83 @@ func (s *QueryAllSwimmingLaneGroupResponseBody) Validate() error {
 }
 
 type QueryAllSwimmingLaneGroupResponseBodyData struct {
-	// The application IDs.
+	// The list of application IDs.
 	//
 	// example:
 	//
 	// abcde@abcde,abcde@abcde
 	AppIds *string `json:"AppIds,omitempty" xml:"AppIds,omitempty"`
-	// The routing mode for end-to-end canary release:
+	// The end-to-end canary release mode. Valid values:
 	//
-	// - 0: routing based on request content
+	// - 0: Route by request content.
 	//
-	// - 1: routing based on percentages
+	// - 1: Route by proportion.
 	//
 	// example:
 	//
 	// 0
 	CanaryModel *int32 `json:"CanaryModel,omitempty" xml:"CanaryModel,omitempty"`
-	// The type of the ingress application and the ID of the ingress application.
+	// The type and ID of the entry application.
 	//
 	// example:
 	//
 	// mse:abcde@abcde
 	EntryApp *string `json:"EntryApp,omitempty" xml:"EntryApp,omitempty"`
-	// The ID of the lane group.
+	// The ID of the swimlane group.
 	//
 	// example:
 	//
 	// 123
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The side at which canary release for messaging is enabled.
+	// The side where message canary release is enabled.
 	//
 	// example:
 	//
 	// Client
 	MessageQueueFilterSide *string `json:"MessageQueueFilterSide,omitempty" xml:"MessageQueueFilterSide,omitempty"`
-	// Indicates whether canary release for messaging is enabled.
+	// Specifies whether message canary release is enabled.
 	//
 	// example:
 	//
 	// true
 	MessageQueueGrayEnable *bool `json:"MessageQueueGrayEnable,omitempty" xml:"MessageQueueGrayEnable,omitempty"`
-	// The name of a lane group.
+	// The name of the swimlane group.
 	//
 	// example:
 	//
 	// swimmingGroup
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The MSE namespace to which the lane belongs.
+	// The MSE namespace to which the swimlane belongs.
 	//
 	// example:
 	//
 	// default
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// This parameter is deprecated
+	// **[Deprecated]**
 	//
 	// example:
 	//
 	// ["/a"]
 	Paths *string `json:"Paths,omitempty" xml:"Paths,omitempty"`
-	// Indicates whether to record the request details (metrics of end-to-end canary release).
+	// Specifies whether to record request details for end-to-end canary release observability.
 	//
 	// example:
 	//
 	// false
 	RecordCanaryDetail *bool `json:"RecordCanaryDetail,omitempty" xml:"RecordCanaryDetail,omitempty"`
-	// The region ID.
+	// The region.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The canary version. Valid values: 0 and 2. Recommended value: 2.
+	// The end-to-end canary release version. Valid values: 0 and 2 (recommended).
 	//
 	// example:
 	//
 	// 2
 	SwimVersion *int32 `json:"SwimVersion,omitempty" xml:"SwimVersion,omitempty"`
-	// The ID of the user to which the lane belongs.
+	// The ID of the user to which the swimlane belongs.
 	//
 	// example:
 	//

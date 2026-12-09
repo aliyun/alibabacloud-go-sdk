@@ -42,7 +42,7 @@ type QuerySlbSpecResponseBody struct {
 	//
 	// example:
 	//
-	// The request is processed successfully.
+	// 请求处理成功
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The ID of the request.
 	//
@@ -154,7 +154,7 @@ type QuerySlbSpecResponseBodyData struct {
 	//
 	// example:
 	//
-	// Standard I
+	// 标准型I
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The number of connections per second.
 	//

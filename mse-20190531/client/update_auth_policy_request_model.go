@@ -48,7 +48,7 @@ type UpdateAuthPolicyRequest struct {
 	//
 	// example:
 	//
-	// [{\\"all\\":true,\\"appIds\\":[\\"f6xqzbao96@4adfaf3c92c947a\\"],\\"black\\":false}]
+	// [{\"all\":true,\"appIds\":[\"f6xqzbao96@4adfaf3c92c947a\"],\"black\":false}]
 	AuthRule *string `json:"AuthRule,omitempty" xml:"AuthRule,omitempty"`
 	// Specifies whether to enable the rule.
 	//

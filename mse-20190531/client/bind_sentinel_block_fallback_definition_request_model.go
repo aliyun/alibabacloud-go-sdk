@@ -58,7 +58,7 @@ type BindSentinelBlockFallbackDefinitionRequest struct {
 	//
 	// prod
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// Interface Name: The resource to which the rule applies. It must match the interface name in the console\\"s interface details.
+	// Interface Name: The resource to which the rule applies. It must match the interface name in the console\"s interface details.
 	//
 	// This parameter is required.
 	//

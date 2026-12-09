@@ -172,7 +172,7 @@ type ListNamespacesResponseBodyDataResult struct {
 	//
 	// example:
 	//
-	// 2024-09-02T09:49:48.000+0000
+	// 1725270588000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// Namespace description.
 	//
@@ -208,7 +208,7 @@ type ListNamespacesResponseBodyDataResult struct {
 	//
 	// example:
 	//
-	// 2024-09-02T09:49:48.000+0000
+	// 1725270588000
 	UpdateTime *int64 `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
 	// User ID.
 	//
@@ -337,7 +337,7 @@ type ListNamespacesResponseBodyDataResults struct {
 	//
 	// example:
 	//
-	// 2024-09-02T09:49:48.000+0000
+	// 1725270588000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// Namespace description.
 	//
@@ -367,7 +367,7 @@ type ListNamespacesResponseBodyDataResults struct {
 	//
 	// example:
 	//
-	// 2024-09-02T09:49:48.000+0000
+	// 1725270588000
 	UpdateTime *int64 `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
 	// User ID.
 	//

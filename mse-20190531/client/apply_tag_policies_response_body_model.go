@@ -100,13 +100,13 @@ func (s *ApplyTagPoliciesResponseBody) Validate() error {
 }
 
 type ApplyTagPoliciesResponseBodyData struct {
-	// Indicates whether it is a primary key.
+	// Indicates whether the item is a primary key.
 	//
 	// example:
 	//
 	// true
 	CarryData *bool `json:"CarryData,omitempty" xml:"CarryData,omitempty"`
-	// Indicates whether the feature is enabled. Valid values:
+	// Specifies whether the feature is enabled. Valid values:
 	//
 	// - `true`: Enabled.
 	//
@@ -146,7 +146,7 @@ type ApplyTagPoliciesResponseBodyData struct {
 	//
 	// example:
 	//
-	// {\\"_base\\": {\\"rate\\": 100, \\"remove\\": true}, \\"blue\\": {\\"rate\\": 0}}
+	// {\"_base\": {\"rate\": 100, \"remove\": true}, \"blue\": {\"rate\": 0}}
 	Rules *string `json:"Rules,omitempty" xml:"Rules,omitempty"`
 	// The effective status.
 	//

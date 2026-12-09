@@ -31,6 +31,10 @@ type DeleteWebFlowRulesResponseBody struct {
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
+	//
+	// example:
+	//
+	// [1,2,3]
 	Data []*int64 `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The HTTP status code.
 	//

@@ -46,7 +46,7 @@ type AddGatewayDomainResponseBody struct {
 	//
 	// example:
 	//
-	// Request processed successfully
+	// The request is processed successfully
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//

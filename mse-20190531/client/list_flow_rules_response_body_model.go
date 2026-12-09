@@ -238,7 +238,7 @@ type ListFlowRulesResponseBodyDataResult struct {
 	//
 	// example:
 	//
-	// "{\\"appName\\":\\"spring-cloud-a\\",\\"fallbackBehavior\\":{\\"webFallbackMode\\":0,\\"webRespContentType\\":0,\\"webRespMessage\\":\\"Blocked\\",\\"webRespStatusCode\\":429},\\"id\\":977,\\"name\\":\\"Fallback\\",\\"namespace\\":\\"default\\",\\"resourceClassification\\":1}"
+	// "{\"appName\":\"spring-cloud-a\",\"fallbackBehavior\":{\"webFallbackMode\":0,\"webRespContentType\":0,\"webRespMessage\":\"Blocked\",\"webRespStatusCode\":429},\"id\":977,\"name\":\"Fallback\",\"namespace\":\"default\",\"resourceClassification\":1}"
 	FallbackObject *string `json:"FallbackObject,omitempty" xml:"FallbackObject,omitempty"`
 	// The source application of the request.
 	//
@@ -298,7 +298,7 @@ type ListFlowRulesResponseBodyDataResult struct {
 	//
 	// example:
 	//
-	// {\\"origin\\":\\"default\\"}
+	// {\"origin\":\"default\"}
 	TrafficTags map[string]interface{} `json:"TrafficTags,omitempty" xml:"TrafficTags,omitempty"`
 }
 

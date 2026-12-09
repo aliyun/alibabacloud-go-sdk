@@ -180,7 +180,7 @@ type DeleteGatewayRouteResponseBodyData struct {
 	//
 	// example:
 	//
-	// {\\"PathPredicates\\":{\\"Path\\":\\"/metas\\",\\"Type\\":\\"PRE\\",\\"IgnoreCase\\":false}}
+	// {\"PathPredicates\":{\"Path\":\"/metas\",\"Type\":\"PRE\",\"IgnoreCase\":false}}
 	Predicates *string `json:"Predicates,omitempty" xml:"Predicates,omitempty"`
 	// The route order.
 	//

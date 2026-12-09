@@ -60,7 +60,7 @@ type CreateNacosConfigRequest struct {
 	//
 	// example:
 	//
-	// text
+	// asdf
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The ID of the data.
 	//

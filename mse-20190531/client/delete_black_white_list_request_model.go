@@ -20,7 +20,11 @@ type iDeleteBlackWhiteListRequest interface {
 }
 
 type DeleteBlackWhiteListRequest struct {
-	// The language of the response. Valid values: zh (default): Chinese, en: English.
+	// The language of the response. Valid values:
+	//
+	// - zh: Chinese. This is the default value.
+	//
+	// - en: English.
 	//
 	// example:
 	//
@@ -38,7 +42,7 @@ type DeleteBlackWhiteListRequest struct {
 	//
 	// gw-9cdcf8e4f58144059e73ff4c5ef9****
 	GatewayUniqueId *string `json:"GatewayUniqueId,omitempty" xml:"GatewayUniqueId,omitempty"`
-	// The ID of the blacklists and whitelists entry.
+	// The ID of the blacklists and whitelists.
 	//
 	// example:
 	//

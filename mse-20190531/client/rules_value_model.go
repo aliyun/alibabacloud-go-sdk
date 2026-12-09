@@ -219,13 +219,13 @@ func (s *RulesValueRules) Validate() error {
 }
 
 type RulesValueRulesSpringcloud struct {
-	// The logical operator used between the following items. Valid values: AND and OR.
+	// The logical operator for the items. Valid values: AND and OR.
 	//
 	// example:
 	//
 	// AND
 	Condition *string `json:"condition,omitempty" xml:"condition,omitempty"`
-	// The list of matching conditions for REST requests.
+	// The list of REST request matching conditions.
 	RestItems []*RulesValueRulesSpringcloudRestItems `json:"restItems,omitempty" xml:"restItems,omitempty" type:"Repeated"`
 	// The policy type.
 	//
@@ -372,7 +372,7 @@ type RulesValueRulesSpringcloudRestItems struct {
 	//
 	// 10
 	Datum *string `json:"datum,omitempty" xml:"datum,omitempty"`
-	// The operator. A value of rawvalue indicates direct comparison. A value of mode indicates a modulo operation. A value of list indicates a whitelist.
+	// The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.
 	//
 	// example:
 	//
@@ -398,7 +398,7 @@ type RulesValueRulesSpringcloudRestItems struct {
 	//
 	// 30
 	Remainder *int32 `json:"remainder,omitempty" xml:"remainder,omitempty"`
-	// The proportion rule. For example, 20% indicates that 20% of the traffic is routed to the node corresponding to the tag.
+	// The percentage rule. For example, 20% of the traffic is routed to the node corresponding to this tag.
 	//
 	// example:
 	//
@@ -541,7 +541,7 @@ type RulesValueRulesDubbo struct {
 	//
 	// CONTENT
 	TriggerPolicy *string `json:"triggerPolicy,omitempty" xml:"triggerPolicy,omitempty"`
-	// The service name (interface).
+	// The name of the service (interface).
 	//
 	// example:
 	//
@@ -567,13 +567,13 @@ type RulesValueRulesDubbo struct {
 	MethodName *string `json:"methodName,omitempty" xml:"methodName,omitempty"`
 	// The list of parameter types.
 	ParamTypes []*string `json:"paramTypes,omitempty" xml:"paramTypes,omitempty" type:"Repeated"`
-	// The logical operator used between the following items. Valid values: AND and OR.
+	// The logical operator for the items. Valid values: AND and OR.
 	//
 	// example:
 	//
 	// AND
 	Condition *string `json:"condition,omitempty" xml:"condition,omitempty"`
-	// The list of parameter content.
+	// The list of parameter contents.
 	ArgumentItems []*RulesValueRulesDubboArgumentItems `json:"argumentItems,omitempty" xml:"argumentItems,omitempty" type:"Repeated"`
 }
 
@@ -689,7 +689,7 @@ func (s *RulesValueRulesDubbo) Validate() error {
 }
 
 type RulesValueRulesDubboArgumentItems struct {
-	// The operator. A value of rawvalue indicates direct comparison. A value of mode indicates a modulo operation. A value of list indicates a whitelist.
+	// The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.
 	//
 	// example:
 	//
@@ -721,21 +721,25 @@ type RulesValueRulesDubboArgumentItems struct {
 	//
 	// 30
 	Remainder *int32 `json:"remainder,omitempty" xml:"remainder,omitempty"`
-	// The proportion rule. For example, 20% indicates that 20% of the traffic is routed to the node corresponding to the tag.
+	// The percentage rule. For example, 20% of the traffic is routed to the node corresponding to this tag.
 	//
 	// example:
 	//
 	// 10
 	Rate *int32 `json:"rate,omitempty" xml:"rate,omitempty"`
-	// The position of the parameter, starting from 0.
+	// The index of the parameter, starting from 0.
 	//
 	// example:
 	//
 	// 0
 	Index *int32 `json:"index,omitempty" xml:"index,omitempty"`
 	// The expression. See other field descriptions for details.
+	//
+	// example:
+	//
+	// .name
 	Expr *string `json:"expr,omitempty" xml:"expr,omitempty"`
-	// The value to compare. The value obtained from the expression is compared with this value. If the operator is a list whitelist, separate values with commas (,), such as 1,2,3.
+	// The comparison value. The value obtained from the expression is compared with this value. If the operator is a list whitelist, separate values with commas (,), such as 1,2,3.
 	//
 	// example:
 	//

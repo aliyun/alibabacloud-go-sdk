@@ -52,7 +52,7 @@ type AddMockRuleRequest struct {
 	//
 	// example:
 	//
-	// [{\\"appName\\":\\"provide\\",\\"appId\\":\\"bst8l6o735@f6d8aaf6e56e67d\\"}]
+	// [{\"appName\":\"provide\",\"appId\":\"bst8l6o735@f6d8aaf6e56e67d\"}]
 	ConsumerAppIds *string `json:"ConsumerAppIds,omitempty" xml:"ConsumerAppIds,omitempty"`
 	// The items in the recycle bin.
 	//

@@ -158,6 +158,10 @@ func (s *ExportZookeeperDataResponseBody) Validate() error {
 
 type ExportZookeeperDataResponseBodyData struct {
   // The task content.
+  // 
+  // example:
+  // 
+  // {"oss":"zookeeperData/export/example/backup.tar.gz"}
   ContentMap map[string]interface{} `json:"ContentMap,omitempty" xml:"ContentMap,omitempty"`
   // The time when the task was created. The value is a UNIX timestamp in milliseconds.
   // 

@@ -16,13 +16,17 @@ type iDataToolSpecToolsMetaValue interface {
 }
 
 type DataToolSpecToolsMetaValue struct {
-	// Indicates whether the tool is enabled.
+	// Specifies whether the tool is enabled.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
 	// The protocol conversion template configuration.
+	//
+	// example:
+	//
+	// {"http": {"requestTemplate": {"url": "https://api.example.com/endpoint/{{.args.NewArg1}}", "method": "GET", "headers": [{"key": "Authorization", "value": "Bearer {{.security.token}}"}]}, "responseTemplate": {"body": "{{.}}"}, "argsPosition": {"NewArg1": "path"}}}
 	Templates map[string]interface{} `json:"Templates,omitempty" xml:"Templates,omitempty"`
 }
 

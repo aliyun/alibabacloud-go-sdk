@@ -44,7 +44,7 @@ type ListClusterHealthCheckTaskResponseBody struct {
 	//
 	// code
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic error message used to replace \\*\\*%s\\*\\	- in the **ErrMessage*	- parameter.
+	// The dynamic error message used to replace \*\*%s\*\	- in the **ErrMessage*	- parameter.
 	//
 	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid**, and **DynamicMessage*	- returns **DtsJobId**, it indicates that the **DtsJobId*	- request parameter is invalid.
 	//
@@ -72,7 +72,7 @@ type ListClusterHealthCheckTaskResponseBody struct {
 	//
 	// example:
 	//
-	// The request is processed successfully.
+	// 请求处理成功
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -565,7 +565,7 @@ type ListClusterHealthCheckTaskResponseBodyDataResultRiskList struct {
 	//
 	// example:
 	//
-	// {"desc":"The engine version is outdated and many features are missing. Upgrade to the latest version at the earliest opportunity."}
+	// {\"desc\":\"引擎版本过低，有大量功能缺失，请尽快升级至最新版本！\"}
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The English description of the risk.
 	//
@@ -599,7 +599,7 @@ type ListClusterHealthCheckTaskResponseBodyDataResultRiskList struct {
 	//
 	// example:
 	//
-	// null
+	// false
 	NoticeFeature *bool `json:"NoticeFeature,omitempty" xml:"NoticeFeature,omitempty"`
 	// The ID of the user to which the cluster belongs.
 	//
@@ -629,7 +629,7 @@ type ListClusterHealthCheckTaskResponseBodyDataResultRiskList struct {
 	//
 	// example:
 	//
-	// Engine version too low
+	// 引擎版本过低
 	RiskName *string `json:"RiskName,omitempty" xml:"RiskName,omitempty"`
 	// The English name of the risk.
 	//
@@ -641,13 +641,13 @@ type ListClusterHealthCheckTaskResponseBodyDataResultRiskList struct {
 	//
 	// example:
 	//
-	// Version risk
+	// 版本风险
 	RiskType *string `json:"RiskType,omitempty" xml:"RiskType,omitempty"`
 	// The current situation.
 	//
 	// example:
 	//
-	// {"desc":"The current engine version is too low with many missing features","links":[{"type":"url","value":"https://xxxx"","desc":"Version notes"}]}
+	// {\"desc\":\"当前引擎版本过低，有大量功能缺失\",\"links\":[{\"type\":\"url\",\"value\":\"https://xxxx"\",\"desc\":\"版本说明\"}]}
 	Situation *string `json:"Situation,omitempty" xml:"Situation,omitempty"`
 	// The English description of the current situation.
 	//
@@ -659,7 +659,7 @@ type ListClusterHealthCheckTaskResponseBodyDataResultRiskList struct {
 	//
 	// example:
 	//
-	// {"desc": "Upgrade to the latest version at the earliest opportunity.", "links":[{"type":"upgrade","desc":"Click to upgrade"}]}
+	// {\"desc\":\"请尽快升级至最新版本\",\"links\":[{\"type\":\"upgrade\",\"desc\":\"点击升级\"}]}
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
 	// The English description of the suggestion.
 	//
@@ -677,7 +677,7 @@ type ListClusterHealthCheckTaskResponseBodyDataResultRiskList struct {
 	//
 	// example:
 	//
-	// null
+	// 1
 	Type *int32 `json:"Type,omitempty" xml:"Type,omitempty"`
 	// Redundant field.
 	//

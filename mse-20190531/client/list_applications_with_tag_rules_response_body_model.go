@@ -50,7 +50,7 @@ type ListApplicationsWithTagRulesResponseBody struct {
 	//
 	// - `true`: The request is successful.
 	//
-	// - `false`: The request fails.
+	// - `false`: The request failed.
 	//
 	// example:
 	//
@@ -127,7 +127,7 @@ type ListApplicationsWithTagRulesResponseBodyData struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -328,13 +328,13 @@ type ListApplicationsWithTagRulesResponseBodyDataResultRouteRules struct {
 	//
 	// dubbo
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The proportion.
+	// The percentage.
 	//
 	// example:
 	//
 	// 10
 	Rate *int32 `json:"Rate,omitempty" xml:"Rate,omitempty"`
-	// The applicable routes of the rule.
+	// The applicable routes for the rule.
 	//
 	// example:
 	//
@@ -474,9 +474,9 @@ func (s *ListApplicationsWithTagRulesResponseBodyDataResultRouteRules) Validate(
 }
 
 type ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRules struct {
-	// The Dubbo rule.
+	// The Dubbo rules.
 	Dubbo []*ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesDubbo `json:"dubbo,omitempty" xml:"dubbo,omitempty" type:"Repeated"`
-	// The Spring Cloud rule.
+	// The Spring Cloud rules.
 	Springcloud []*ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesSpringcloud `json:"springcloud,omitempty" xml:"springcloud,omitempty" type:"Repeated"`
 }
 
@@ -535,9 +535,9 @@ type ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesDubbo stru
 	//
 	// ***@***
 	AppId *string `json:"appId,omitempty" xml:"appId,omitempty"`
-	// The list of parameter arguments.
+	// The list of parameter content.
 	ArgumentItems []*ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesDubboArgumentItems `json:"argumentItems,omitempty" xml:"argumentItems,omitempty" type:"Repeated"`
-	// The logical relationship among the following items. Valid values: AND and OR.
+	// The logical operation relationship among the following items. Valid values: AND and OR.
 	//
 	// example:
 	//
@@ -710,6 +710,10 @@ type ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesDubboArgum
 	// 30
 	Divisor *int32 `json:"divisor,omitempty" xml:"divisor,omitempty"`
 	// The expression. For more information, see the descriptions of other fields.
+	//
+	// example:
+	//
+	// .name
 	Expr *string `json:"expr,omitempty" xml:"expr,omitempty"`
 	// The parameter position, starting from 0.
 	//
@@ -719,13 +723,13 @@ type ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesDubboArgum
 	Index *int32 `json:"index,omitempty" xml:"index,omitempty"`
 	// The list of names.
 	NameList []*string `json:"nameList,omitempty" xml:"nameList,omitempty" type:"Repeated"`
-	// The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.
+	// The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates whitelist.
 	//
 	// example:
 	//
 	// rawvalue
 	Operator *string `json:"operator,omitempty" xml:"operator,omitempty"`
-	// The proportion rule, where 20% of traffic is routed to the node corresponding to this tag.
+	// The percentage rule, where 20% of traffic is routed to the node corresponding to the tag.
 	//
 	// example:
 	//
@@ -854,7 +858,7 @@ type ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesSpringclou
 	//
 	// ***@***
 	AppId *string `json:"appId,omitempty" xml:"appId,omitempty"`
-	// The logical relationship among the following items. Valid values: AND and OR.
+	// The logical operation relationship among the following items. Valid values: AND and OR.
 	//
 	// example:
 	//
@@ -1017,13 +1021,13 @@ type ListApplicationsWithTagRulesResponseBodyDataResultRouteRulesRulesSpringclou
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The field required for the list operator.
 	NameList []*string `json:"nameList,omitempty" xml:"nameList,omitempty" type:"Repeated"`
-	// The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates a whitelist.
+	// The operator. A value of rawvalue indicates direct comparison, mode indicates modulo operation, and list indicates whitelist.
 	//
 	// example:
 	//
 	// rawvalue
 	Operator *string `json:"operator,omitempty" xml:"operator,omitempty"`
-	// The proportion rule, where 20% of traffic is routed to the node corresponding to this tag.
+	// The percentage rule, where 20% of traffic is routed to the node corresponding to the tag.
 	//
 	// example:
 	//

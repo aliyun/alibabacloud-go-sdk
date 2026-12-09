@@ -271,7 +271,7 @@ type CloneNacosConfigResponseBodyDataFailData struct {
 	//
 	// example:
 	//
-	// The current import configuration format is invalid.
+	// The format of the imported configuration is invalid.
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
 }
 

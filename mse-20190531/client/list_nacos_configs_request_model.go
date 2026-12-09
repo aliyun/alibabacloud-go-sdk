@@ -34,7 +34,7 @@ type iListNacosConfigsRequest interface {
 }
 
 type ListNacosConfigsRequest struct {
-	// The language of the response. Valid values:
+	// The language of the returned information. Valid values:
 	//
 	// - zh: Chinese
 	//
@@ -92,7 +92,7 @@ type ListNacosConfigsRequest struct {
 	//
 	// 200
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region where the cluster is located. Only regions supported by Microservices Engine (MSE) are valid.
+	// The region where the cluster is deployed. This region must be supported by Microservices Engine (MSE).
 	//
 	// example:
 	//
@@ -102,7 +102,7 @@ type ListNacosConfigsRequest struct {
 	//
 	// example:
 	//
-	// {\\"appGroup\\":\\"sm_zk_asi_na610\\",\\"appName\\":\\"sm-zk\\",\\"appStage\\":\\"PUBLISH\\",\\"appUnit\\":\\"center\\",\\"bucId\\":\\"193554\\",\\"bucName\\":\\"Alibaba Mobile Business Group-UC\\",\\"provider\\":\\"aliyun\\"}
+	// {\"appGroup\":\"sm_zk_asi_na610\",\"appName\":\"sm-zk\",\"appStage\":\"PUBLISH\",\"appUnit\":\"center\",\"bucId\":\"193554\",\"bucName\":\"Alibaba Mobile Business Group-UC\",\"provider\":\"aliyun\"}
 	RequestPars *string `json:"RequestPars,omitempty" xml:"RequestPars,omitempty"`
 	// The tags.
 	//

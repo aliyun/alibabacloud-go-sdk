@@ -24,7 +24,7 @@ type iUpdateGatewayRouteWafStatusResponseBody interface {
 }
 
 type UpdateGatewayRouteWafStatusResponseBody struct {
-	// The status code returned. A value of 200 indicates that the request is successful.
+	// The status code. A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -32,13 +32,13 @@ type UpdateGatewayRouteWafStatusResponseBody struct {
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *UpdateGatewayRouteWafStatusResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The HTTP status code returned.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The message returned.
+	// The response message.
 	//
 	// example:
 	//
@@ -50,11 +50,11 @@ type UpdateGatewayRouteWafStatusResponseBody struct {
 	//
 	// 7466566F-F30F-4A29-965D-3E0AF21D****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// The request result. Valid values:
 	//
-	// 	- `true`: The request was successful.
+	// - `true`: The request is successful.
 	//
-	// 	- `false`: The request failed.
+	// - `false`: The request failed.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *UpdateGatewayRouteWafStatusResponseBody) Validate() error {
 }
 
 type UpdateGatewayRouteWafStatusResponseBodyData struct {
-	// The configuration for cross-origin resource sharing (CORS).
+	// The CORS configuration.
 	Cors *UpdateGatewayRouteWafStatusResponseBodyDataCors `json:"Cors,omitempty" xml:"Cors,omitempty" type:"Struct"`
 	// The default service ID.
 	//
@@ -154,15 +154,15 @@ type UpdateGatewayRouteWafStatusResponseBodyData struct {
 	//
 	// Single
 	DestinationType *string `json:"DestinationType,omitempty" xml:"DestinationType,omitempty"`
-	// The information about service mocking.
+	// The mock information.
 	DirectResponse *UpdateGatewayRouteWafStatusResponseBodyDataDirectResponse `json:"DirectResponse,omitempty" xml:"DirectResponse,omitempty" type:"Struct"`
-	// The domain ID.
+	// The domain name ID.
 	//
 	// example:
 	//
 	// 235
 	DomainId *int64 `json:"DomainId,omitempty" xml:"DomainId,omitempty"`
-	// The list of domain IDs.
+	// The list of domain name IDs.
 	DomainIdList []*int64 `json:"DomainIdList,omitempty" xml:"DomainIdList,omitempty" type:"Repeated"`
 	// The domain name.
 	//
@@ -170,15 +170,15 @@ type UpdateGatewayRouteWafStatusResponseBodyData struct {
 	//
 	// nbhamster.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The domain names.
+	// The list of domain names.
 	DomainNameList []*string `json:"DomainNameList,omitempty" xml:"DomainNameList,omitempty" type:"Repeated"`
-	// Indicates whether WAF is activated.
+	// Specifies whether to enable WAF.
 	//
 	// example:
 	//
-	// 0
+	// false
 	EnableWaf *bool `json:"EnableWaf,omitempty" xml:"EnableWaf,omitempty"`
-	// The ID of the gateway.
+	// The gateway ID.
 	//
 	// example:
 	//
@@ -202,49 +202,49 @@ type UpdateGatewayRouteWafStatusResponseBodyData struct {
 	//
 	// 2022-02-24T06:08:29.230+0000
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The information about the rewrite policy.
+	// The rewrite policy information.
 	HTTPRewrite *UpdateGatewayRouteWafStatusResponseBodyDataHTTPRewrite `json:"HTTPRewrite,omitempty" xml:"HTTPRewrite,omitempty" type:"Struct"`
-	// The header settings.
+	// The header operation information.
 	HeaderOp *UpdateGatewayRouteWafStatusResponseBodyDataHeaderOp `json:"HeaderOp,omitempty" xml:"HeaderOp,omitempty" type:"Struct"`
-	// The ID of the route.
+	// The route ID.
 	//
 	// example:
 	//
 	// 12
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the route.
+	// The message route name.
 	//
 	// example:
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The matching rule.
+	// The matching rules.
 	//
 	// example:
 	//
-	// {\\"PathPredicates\\":{\\"Path\\":\\"/metas\\",\\"Type\\":\\"PRE\\",\\"IgnoreCase\\":false}}
+	// {\"PathPredicates\":{\"Path\":\"/metas\",\"Type\":\"PRE\",\"IgnoreCase\":false}}
 	Predicates *string `json:"Predicates,omitempty" xml:"Predicates,omitempty"`
-	// The configuration of the redirection.
+	// The redirect configuration.
 	Redirect *UpdateGatewayRouteWafStatusResponseBodyDataRedirect `json:"Redirect,omitempty" xml:"Redirect,omitempty" type:"Struct"`
 	// The retry configuration.
 	Retry *UpdateGatewayRouteWafStatusResponseBodyDataRetry `json:"Retry,omitempty" xml:"Retry,omitempty" type:"Struct"`
-	// The sequence number of the route.
+	// The route order.
 	//
 	// example:
 	//
 	// 1
 	RouteOrder *int32 `json:"RouteOrder,omitempty" xml:"RouteOrder,omitempty"`
-	// The information about route matching.
+	// The route predicates.
 	RoutePredicates *UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicates `json:"RoutePredicates,omitempty" xml:"RoutePredicates,omitempty" type:"Struct"`
-	// The information about services.
+	// The services.
 	RouteServices []*UpdateGatewayRouteWafStatusResponseBodyDataRouteServices `json:"RouteServices,omitempty" xml:"RouteServices,omitempty" type:"Repeated"`
-	// The information about services.
+	// The services.
 	//
 	// example:
 	//
-	// [{\\"Percent\\":100,\\"ServiceId\\":126}]
+	// [{\"Percent\":100,\"ServiceId\":126}]
 	Services *string `json:"Services,omitempty" xml:"Services,omitempty"`
-	// The status of the route.
+	// The route status.
 	//
 	// example:
 	//
@@ -559,31 +559,31 @@ func (s *UpdateGatewayRouteWafStatusResponseBodyData) Validate() error {
 }
 
 type UpdateGatewayRouteWafStatusResponseBodyDataCors struct {
-	// The credentials allowed.
+	// Specifies whether to allow credentials.
 	//
 	// example:
 	//
 	// true
 	AllowCredentials *bool `json:"AllowCredentials,omitempty" xml:"AllowCredentials,omitempty"`
-	// The headers allowed.
+	// The allowed headers.
 	//
 	// example:
 	//
-	// *
+	// content-type
 	AllowHeaders *string `json:"AllowHeaders,omitempty" xml:"AllowHeaders,omitempty"`
-	// The methods allowed.
+	// The allowed methods.
 	//
 	// example:
 	//
 	// GET,POST,PUT,DELETE,HEAD,OPTIONS,PATCH
 	AllowMethods *string `json:"AllowMethods,omitempty" xml:"AllowMethods,omitempty"`
-	// The origins allowed.
+	// The allowed origins.
 	//
 	// example:
 	//
-	// *
+	// https://example.com
 	AllowOrigins *string `json:"AllowOrigins,omitempty" xml:"AllowOrigins,omitempty"`
-	// The response headers.
+	// The exposed headers.
 	//
 	// example:
 	//
@@ -601,7 +601,7 @@ type UpdateGatewayRouteWafStatusResponseBodyDataCors struct {
 	//
 	// s
 	TimeUnit *string `json:"TimeUnit,omitempty" xml:"TimeUnit,omitempty"`
-	// The unit number.
+	// The time value.
 	//
 	// example:
 	//
@@ -698,7 +698,7 @@ type UpdateGatewayRouteWafStatusResponseBodyDataDirectResponse struct {
 	//
 	// example:
 	//
-	// [{\\"key\\":\\"h68d13466.sqa.eu95\\",\\"dims\\":\\"groupName=All}]
+	// [{\"key\":\"h68d13466.sqa.eu95\",\"dims\":\"groupName=All}]
 	Body *string `json:"Body,omitempty" xml:"Body,omitempty"`
 	// The return value.
 	//
@@ -745,13 +745,13 @@ type UpdateGatewayRouteWafStatusResponseBodyDataHTTPRewrite struct {
 	//
 	// aliyuncs.com
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The HTTP request path.
+	// The path of the HTTP request.
 	//
 	// example:
 	//
 	// /test/client
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The path type of the HTTP request.
+	// The type of the HTTP request path.
 	//
 	// example:
 	//
@@ -769,7 +769,7 @@ type UpdateGatewayRouteWafStatusResponseBodyDataHTTPRewrite struct {
 	//
 	// off
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The replacement.
+	// The substitution.
 	//
 	// example:
 	//
@@ -844,7 +844,7 @@ func (s *UpdateGatewayRouteWafStatusResponseBodyDataHTTPRewrite) Validate() erro
 }
 
 type UpdateGatewayRouteWafStatusResponseBodyDataHeaderOp struct {
-	// The policy.
+	// The operation policies.
 	HeaderOpItems []*UpdateGatewayRouteWafStatusResponseBodyDataHeaderOpHeaderOpItems `json:"HeaderOpItems,omitempty" xml:"HeaderOpItems,omitempty" type:"Repeated"`
 	// The status.
 	//
@@ -894,7 +894,7 @@ func (s *UpdateGatewayRouteWafStatusResponseBodyDataHeaderOp) Validate() error {
 }
 
 type UpdateGatewayRouteWafStatusResponseBodyDataHeaderOpHeaderOpItems struct {
-	// The request or response.
+	// The direction type.
 	//
 	// example:
 	//
@@ -912,7 +912,7 @@ type UpdateGatewayRouteWafStatusResponseBodyDataHeaderOpHeaderOpItems struct {
 	//
 	// Add
 	OpType *string `json:"OpType,omitempty" xml:"OpType,omitempty"`
-	// The header value.
+	// The configured value.
 	//
 	// example:
 	//
@@ -969,13 +969,13 @@ func (s *UpdateGatewayRouteWafStatusResponseBodyDataHeaderOpHeaderOpItems) Valid
 }
 
 type UpdateGatewayRouteWafStatusResponseBodyDataRedirect struct {
-	// The response code returned.
+	// The response code.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The hostname.
+	// The host.
 	//
 	// example:
 	//
@@ -1029,7 +1029,7 @@ func (s *UpdateGatewayRouteWafStatusResponseBodyDataRedirect) Validate() error {
 }
 
 type UpdateGatewayRouteWafStatusResponseBodyDataRetry struct {
-	// The number of retries allowed for a request.
+	// The maximum number of retries allowed for a given request.
 	//
 	// example:
 	//
@@ -1037,7 +1037,7 @@ type UpdateGatewayRouteWafStatusResponseBodyDataRetry struct {
 	Attempts *int32 `json:"Attempts,omitempty" xml:"Attempts,omitempty"`
 	// The HTTP status code.
 	HttpCodes []*string `json:"HttpCodes,omitempty" xml:"HttpCodes,omitempty" type:"Repeated"`
-	// The retry condition.
+	// The retry conditions.
 	RetryOn []*string `json:"RetryOn,omitempty" xml:"RetryOn,omitempty" type:"Repeated"`
 	// The retry status.
 	//
@@ -1096,11 +1096,11 @@ func (s *UpdateGatewayRouteWafStatusResponseBodyDataRetry) Validate() error {
 }
 
 type UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicates struct {
-	// The information about matching based on request headers.
+	// The request header matching rules.
 	HeaderPredicates []*UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesHeaderPredicates `json:"HeaderPredicates,omitempty" xml:"HeaderPredicates,omitempty" type:"Repeated"`
-	// The information about method matching.
+	// The matching methods.
 	MethodPredicates []*string `json:"MethodPredicates,omitempty" xml:"MethodPredicates,omitempty" type:"Repeated"`
-	// The information about route matching.
+	// The route predicates.
 	PathPredicates *UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesPathPredicates `json:"PathPredicates,omitempty" xml:"PathPredicates,omitempty" type:"Struct"`
 	// The parameter matching rules.
 	QueryPredicates []*UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesQueryPredicates `json:"QueryPredicates,omitempty" xml:"QueryPredicates,omitempty" type:"Repeated"`
@@ -1178,19 +1178,19 @@ func (s *UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicates) Validate() 
 }
 
 type UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesHeaderPredicates struct {
-	// The key of the request header.
+	// The request header key.
 	//
 	// example:
 	//
 	// alibo
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The matching type.
+	// The match type.
 	//
 	// example:
 	//
 	// PRE
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The value of the request header.
+	// The value.
 	//
 	// example:
 	//
@@ -1238,7 +1238,7 @@ func (s *UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesHeaderPredica
 }
 
 type UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesPathPredicates struct {
-	// Indicates whether case sensitivity is ignored.
+	// Specifies whether to ignore case.
 	//
 	// example:
 	//
@@ -1250,7 +1250,7 @@ type UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesPathPredicates st
 	//
 	// /zookeeper/mmgw/unlogined/common.getBu
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The matching type.
+	// The match type.
 	//
 	// example:
 	//
@@ -1298,7 +1298,7 @@ func (s *UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesPathPredicate
 }
 
 type UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesQueryPredicates struct {
-	// The name of the parameter.
+	// The parameter name.
 	//
 	// example:
 	//
@@ -1310,7 +1310,7 @@ type UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesQueryPredicates s
 	//
 	// PRE
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The value of the parameter.
+	// The match value.
 	//
 	// example:
 	//
@@ -1358,13 +1358,13 @@ func (s *UpdateGatewayRouteWafStatusResponseBodyDataRoutePredicatesQueryPredicat
 }
 
 type UpdateGatewayRouteWafStatusResponseBodyDataRouteServices struct {
-	// The name of the group to which the service belongs.
+	// The service group name.
 	//
 	// example:
 	//
 	// DEFAULT_GROUP
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The name of the service.
+	// The service name.
 	//
 	// example:
 	//
@@ -1382,25 +1382,25 @@ type UpdateGatewayRouteWafStatusResponseBodyDataRouteServices struct {
 	//
 	// 80
 	Percent *int32 `json:"Percent,omitempty" xml:"Percent,omitempty"`
-	// The ID of the service.
+	// The service ID.
 	//
 	// example:
 	//
 	// 547
 	ServiceId *int64 `json:"ServiceId,omitempty" xml:"ServiceId,omitempty"`
-	// The name of the service.
+	// The service name.
 	//
 	// example:
 	//
 	// b-service
 	ServiceName *string `json:"ServiceName,omitempty" xml:"ServiceName,omitempty"`
-	// The source type of the service.
+	// The service source.
 	//
 	// example:
 	//
 	// K8s
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The version of the service.
+	// The service version.
 	//
 	// example:
 	//
@@ -1505,7 +1505,7 @@ type UpdateGatewayRouteWafStatusResponseBodyDataTimeout struct {
 	//
 	// s
 	TimeUnit *string `json:"TimeUnit,omitempty" xml:"TimeUnit,omitempty"`
-	// The unit number.
+	// The time value.
 	//
 	// example:
 	//

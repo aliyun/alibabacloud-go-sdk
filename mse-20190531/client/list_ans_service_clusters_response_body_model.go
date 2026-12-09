@@ -158,7 +158,7 @@ type ListAnsServiceClustersResponseBodyData struct {
 	//
 	// example:
 	//
-	// 111
+	// {"env":"test"}
 	Metadata map[string]interface{} `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
 	// The name of the service.
 	//
@@ -478,7 +478,7 @@ type ListAnsServiceClustersResponseBodyDataClusters struct {
 	//
 	// example:
 	//
-	// 111
+	// {"env":"test"}
 	Metadata map[string]interface{} `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
 	// The cluster name.
 	//

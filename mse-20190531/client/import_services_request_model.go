@@ -32,27 +32,29 @@ type iImportServicesRequest interface {
 type ImportServicesRequest struct {
 	// The language of the response. Valid values:
 	//
-	// - zh: Chinese.
+	// - zh: Chinese
 	//
-	// - en: English.
+	// - en: English
+	//
+	// Default value: zh.
 	//
 	// example:
 	//
 	// zh
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
-	// The Function Compute service alias. This parameter is required when the service source is Function Compute.
+	// The alias of the FC service. This parameter is required when the service source is FC.
 	//
 	// example:
 	//
 	// test-alias
 	FcAlias *string `json:"FcAlias,omitempty" xml:"FcAlias,omitempty"`
-	// The Function Compute service name. This parameter is required when the service source is Function Compute.
+	// The Function Compute (FC) service name. This parameter is used when the service source is Function Compute.
 	//
 	// example:
 	//
 	// guide
 	FcServiceName *string `json:"FcServiceName,omitempty" xml:"FcServiceName,omitempty"`
-	// The Function Compute service version. This parameter is required when the service source is Function Compute.
+	// The version of the FC service. This parameter is required when the service source is FC.
 	//
 	// example:
 	//
@@ -64,27 +66,23 @@ type ImportServicesRequest struct {
 	//
 	// gw-77e1153db6e14c0a8b1fae20bcb89ca5
 	GatewayUniqueId *string `json:"GatewayUniqueId,omitempty" xml:"GatewayUniqueId,omitempty"`
-	// The service list.
-	//
-	// example:
-	//
-	// DNS
+	// The list of services.
 	ServiceList []*ImportServicesRequestServiceList `json:"ServiceList,omitempty" xml:"ServiceList,omitempty" type:"Repeated"`
-	// The service source ID. This parameter is used when you add a service from a specified source.
+	// The ID of the service source. This parameter is used when you add services from a specified source.
 	//
 	// example:
 	//
 	// 100
 	SourceId *int64 `json:"SourceId,omitempty" xml:"SourceId,omitempty"`
-	// The service source. Valid values:
+	// The source of the service. Valid values:
 	//
-	// - MSE: Microservices Engine (MSE Nacos).
+	// - MSE: Microservices Engine (MSE Nacos)
 	//
-	// - K8s: Container Service for Kubernetes (ACK).
+	// - K8s: Container Service for Kubernetes (ACK)
 	//
-	// - VIP: Fixed address.
+	// - VIP: Fixed address
 	//
-	// - DNS: DNS domain name.
+	// - DNS: DNS domain name
 	//
 	// example:
 	//
@@ -221,9 +219,9 @@ func (s *ImportServicesRequest) Validate() error {
 }
 
 type ImportServicesRequestServiceList struct {
-	// The list of DNS servers (for DNS domain name services only).
+	// The list of DNS servers. This parameter is only applicable to DNS domain services.
 	DnsServerList []*string `json:"DnsServerList,omitempty" xml:"DnsServerList,omitempty" type:"Repeated"`
-	// The group name.
+	// The group.
 	//
 	// example:
 	//
@@ -231,7 +229,7 @@ type ImportServicesRequestServiceList struct {
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
 	// The list of IP addresses.
 	Ips []*string `json:"Ips,omitempty" xml:"Ips,omitempty" type:"Repeated"`
-	// The service name.
+	// The name of the service.
 	//
 	// example:
 	//
@@ -243,19 +241,19 @@ type ImportServicesRequestServiceList struct {
 	//
 	// public
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The SAE application ID.
+	// The ID of the SAE application.
 	//
 	// example:
 	//
 	// 7171a6ca-d1cd-4928-8642-7d5cfe69****
 	SaeAppId *string `json:"SaeAppId,omitempty" xml:"SaeAppId,omitempty"`
-	// The service port.
+	// The port of the service.
 	//
 	// example:
 	//
 	// 8080
 	ServicePort *int64 `json:"ServicePort,omitempty" xml:"ServicePort,omitempty"`
-	// The service protocol version.
+	// The protocol version of the service.
 	//
 	// example:
 	//

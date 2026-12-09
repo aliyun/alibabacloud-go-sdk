@@ -24,7 +24,7 @@ type iUntagResourcesRequest interface {
 }
 
 type UntagResourcesRequest struct {
-	// The language of the response information:
+	// The language of the response. Valid values:
 	//
 	// - zh: Chinese
 	//
@@ -34,7 +34,7 @@ type UntagResourcesRequest struct {
 	//
 	// zh
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
-	// Specifies whether to delete all tags. This parameter takes effect only when TagKey.N is empty. Valid values:
+	// Specifies whether to delete all tags. This parameter takes effect only when TagKey.N is left empty. Valid values:
 	//
 	// - true
 	//
@@ -60,9 +60,9 @@ type UntagResourcesRequest struct {
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	// The resource type. Valid values:
 	//
-	// - CLUSTER: registration and configuration center.
+	// - CLUSTER: Registration configuration center.
 	//
-	// - GATEWAY: cloud-native gateway.
+	// - GATEWAY: Cloud-native gateway.
 	//
 	// This parameter is required.
 	//

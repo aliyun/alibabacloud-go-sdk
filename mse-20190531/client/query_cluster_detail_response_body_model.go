@@ -326,6 +326,10 @@ type QueryClusterDetailResponseBodyData struct {
 	// rg-aek2dhgysj*****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The tags bound to the instance.
+	//
+	// example:
+	//
+	// {"env":"test"}
 	Tags map[string]interface{} `json:"Tags,omitempty" xml:"Tags,omitempty"`
 	// The vSwitch ID.
 	//

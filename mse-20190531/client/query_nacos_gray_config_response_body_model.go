@@ -62,19 +62,19 @@ func (s *QueryNacosGrayConfigResponseBody) Validate() error {
 }
 
 type QueryNacosGrayConfigResponseBodyData struct {
-	// The application name.
+	// The name of the application.
 	//
 	// example:
 	//
 	// spring-cloud-a
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The configuration content.
+	// The content of the configuration.
 	//
 	// example:
 	//
 	// text
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The DataId of the configuration.
+	// The data ID of the configuration.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type QueryNacosGrayConfigResponseBodyData struct {
 	//
 	// 100
 	GrayRulePriority *string `json:"GrayRulePriority,omitempty" xml:"GrayRulePriority,omitempty"`
-	// The canary release type. Valid values: Beta or Tag.
+	// The type of the canary release. Valid values: Beta, Tag.
 	//
 	// example:
 	//
@@ -110,7 +110,7 @@ type QueryNacosGrayConfigResponseBodyData struct {
 	//
 	// dubbo
 	Group *string `json:"Group,omitempty" xml:"Group,omitempty"`
-	// The last modification time of the configuration.
+	// The time when the configuration was last modified.
 	//
 	// example:
 	//

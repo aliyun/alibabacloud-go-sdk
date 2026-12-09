@@ -796,7 +796,7 @@ func (client *Client) AddGatewayAuthConsumer(request *AddGatewayAuthConsumerRequ
 
 // Summary:
 //
-// Adds an associated domain to a gateway.
+// Adds an associated domain name to a gateway.
 //
 // @param tmpReq - AddGatewayDomainRequest
 //
@@ -890,7 +890,7 @@ func (client *Client) AddGatewayDomainWithOptions(tmpReq *AddGatewayDomainReques
 
 // Summary:
 //
-// Adds an associated domain to a gateway.
+// Adds an associated domain name to a gateway.
 //
 // @param request - AddGatewayDomainRequest
 //
@@ -3817,6 +3817,100 @@ func (client *Client) CreateNacosService(request *CreateNacosServiceRequest) (_r
 
 // Summary:
 //
+// Creates a draft version of a skill.
+//
+// Description:
+//
+// Creates a skill draft in the specified Nacos instance and namespace. You can create the draft based on an existing version. Returns the draft version number.
+//
+// @param request - CreateNacosSkillDraftRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateNacosSkillDraftResponse
+func (client *Client) CreateNacosSkillDraftWithOptions(request *CreateNacosSkillDraftRequest, runtime *dara.RuntimeOptions) (_result *CreateNacosSkillDraftResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BasedOnVersion) {
+		query["BasedOnVersion"] = request.BasedOnVersion
+	}
+
+	if !dara.IsNil(request.CommitMsg) {
+		query["CommitMsg"] = request.CommitMsg
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.NamespaceId) {
+		query["NamespaceId"] = request.NamespaceId
+	}
+
+	if !dara.IsNil(request.SkillCard) {
+		query["SkillCard"] = request.SkillCard
+	}
+
+	if !dara.IsNil(request.SkillName) {
+		query["SkillName"] = request.SkillName
+	}
+
+	if !dara.IsNil(request.TargetVersion) {
+		query["TargetVersion"] = request.TargetVersion
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateNacosSkillDraft"),
+		Version:     dara.String("2019-05-31"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateNacosSkillDraftResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a draft version of a skill.
+//
+// Description:
+//
+// Creates a skill draft in the specified Nacos instance and namespace. You can create the draft based on an existing version. Returns the draft version number.
+//
+// @param request - CreateNacosSkillDraftRequest
+//
+// @return CreateNacosSkillDraftResponse
+func (client *Client) CreateNacosSkillDraft(request *CreateNacosSkillDraftRequest) (_result *CreateNacosSkillDraftResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateNacosSkillDraftResponse{}
+	_body, _err := client.CreateNacosSkillDraftWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a namespace for Microservices Governance.
 //
 // @param tmpReq - CreateNamespaceRequest
@@ -4609,7 +4703,7 @@ func (client *Client) DeleteAuthResource(request *DeleteAuthResourceRequest) (_r
 
 // Summary:
 //
-// Deletes a blacklists and whitelists entry.
+// Deletes blacklists and whitelists.
 //
 // @param request - DeleteBlackWhiteListRequest
 //
@@ -4665,7 +4759,7 @@ func (client *Client) DeleteBlackWhiteListWithOptions(request *DeleteBlackWhiteL
 
 // Summary:
 //
-// Deletes a blacklists and whitelists entry.
+// Deletes blacklists and whitelists.
 //
 // @param request - DeleteBlackWhiteListRequest
 //
@@ -6281,6 +6375,14 @@ func (client *Client) DeleteNacosInstance(request *DeleteNacosInstanceRequest) (
 //
 // Deletes an MCP Server.
 //
+// Description:
+//
+// 删除 Nacos MCP Server。
+//
+// ## 前提条件
+//
+// 所依赖的 Nacos 集群须已初始化完成：通过 QueryClusterDetail 确认 InitStatus=INIT_SUCCESS；若为 INIT_ING 可调用 RetryCluster 加速，并轮询 QueryClusterDetail 直至 INIT_SUCCESS。集群未就绪时本接口返回 500 InternalError。
+//
 // @param request - DeleteNacosMcpServerRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -6336,6 +6438,14 @@ func (client *Client) DeleteNacosMcpServerWithOptions(request *DeleteNacosMcpSer
 // Summary:
 //
 // Deletes an MCP Server.
+//
+// Description:
+//
+// 删除 Nacos MCP Server。
+//
+// ## 前提条件
+//
+// 所依赖的 Nacos 集群须已初始化完成：通过 QueryClusterDetail 确认 InitStatus=INIT_SUCCESS；若为 INIT_ING 可调用 RetryCluster 加速，并轮询 QueryClusterDetail 直至 INIT_SUCCESS。集群未就绪时本接口返回 500 InternalError。
 //
 // @param request - DeleteNacosMcpServerRequest
 //
@@ -6439,6 +6549,84 @@ func (client *Client) DeleteNacosService(request *DeleteNacosServiceRequest) (_r
 
 // Summary:
 //
+// Deletes a skill.
+//
+// Description:
+//
+// Deletes a specified skill in the target Nacos instance and namespace.
+//
+// @param request - DeleteNacosSkillRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteNacosSkillResponse
+func (client *Client) DeleteNacosSkillWithOptions(request *DeleteNacosSkillRequest, runtime *dara.RuntimeOptions) (_result *DeleteNacosSkillResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.NamespaceId) {
+		query["NamespaceId"] = request.NamespaceId
+	}
+
+	if !dara.IsNil(request.SkillName) {
+		query["SkillName"] = request.SkillName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteNacosSkill"),
+		Version:     dara.String("2019-05-31"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteNacosSkillResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a skill.
+//
+// Description:
+//
+// Deletes a specified skill in the target Nacos instance and namespace.
+//
+// @param request - DeleteNacosSkillRequest
+//
+// @return DeleteNacosSkillResponse
+func (client *Client) DeleteNacosSkill(request *DeleteNacosSkillRequest) (_result *DeleteNacosSkillResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteNacosSkillResponse{}
+	_body, _err := client.DeleteNacosSkillWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes an MSE namespace.
 //
 // @param request - DeleteNamespaceRequest
@@ -6511,6 +6699,14 @@ func (client *Client) DeleteNamespace(request *DeleteNamespaceRequest) (_result 
 //
 // Deletes a plug-in configuration.
 //
+// Description:
+//
+// 删除网关插件配置。
+//
+// ## 适用范围
+//
+// 仅适用于 mse_pro / mse_premium 传统网关；Serverless 网关（mse_serverless）不支持插件配置操作，调用会返回 IllegalRequest。
+//
 // @param request - DeletePluginConfigRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -6562,6 +6758,14 @@ func (client *Client) DeletePluginConfigWithOptions(request *DeletePluginConfigR
 // Summary:
 //
 // Deletes a plug-in configuration.
+//
+// Description:
+//
+// 删除网关插件配置。
+//
+// ## 适用范围
+//
+// 仅适用于 mse_pro / mse_premium 传统网关；Serverless 网关（mse_serverless）不支持插件配置操作，调用会返回 IllegalRequest。
 //
 // @param request - DeletePluginConfigRequest
 //
@@ -6869,6 +7073,14 @@ func (client *Client) DeleteSwimmingLaneGroup(request *DeleteSwimmingLaneGroupRe
 //
 // Deletes hot spot parameter protection rules for HTTP requests.
 //
+// Description:
+//
+// 删除热点参数防护规则（HTTP 请求）。
+//
+// ## 前提条件
+//
+// 调用前需先在 MSE 控制台开通 Sentinel 流量防护服务；未开通时接口返回 IllegalRequest（message 含内部术语）。
+//
 // @param request - DeleteWebFlowRulesRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -6925,6 +7137,14 @@ func (client *Client) DeleteWebFlowRulesWithOptions(request *DeleteWebFlowRulesR
 //
 // Deletes hot spot parameter protection rules for HTTP requests.
 //
+// Description:
+//
+// 删除热点参数防护规则（HTTP 请求）。
+//
+// ## 前提条件
+//
+// 调用前需先在 MSE 控制台开通 Sentinel 流量防护服务；未开通时接口返回 IllegalRequest（message 含内部术语）。
+//
 // @param request - DeleteWebFlowRulesRequest
 //
 // @return DeleteWebFlowRulesResponse
@@ -6942,6 +7162,14 @@ func (client *Client) DeleteWebFlowRules(request *DeleteWebFlowRulesRequest) (_r
 // Summary:
 //
 // Deletes a ZooKeeper data node.
+//
+// Description:
+//
+// 释放 ZooKeeper 数据节点。
+//
+// ## 前提条件
+//
+// 调用前须先通过 CreateCluster 创建 ZooKeeper 类型集群（ClusterType=ZooKeeper），并等待集群 InitStatus 变为 INIT_SUCCESS；Nacos-Ans / Eureka 类型集群不支持该操作。
 //
 // @param request - DeleteZnodeRequest
 //
@@ -6999,6 +7227,14 @@ func (client *Client) DeleteZnodeWithOptions(request *DeleteZnodeRequest, runtim
 //
 // Deletes a ZooKeeper data node.
 //
+// Description:
+//
+// 释放 ZooKeeper 数据节点。
+//
+// ## 前提条件
+//
+// 调用前须先通过 CreateCluster 创建 ZooKeeper 类型集群（ClusterType=ZooKeeper），并等待集群 InitStatus 变为 INIT_SUCCESS；Nacos-Ans / Eureka 类型集群不支持该操作。
+//
 // @param request - DeleteZnodeRequest
 //
 // @return DeleteZnodeResponse
@@ -7016,6 +7252,12 @@ func (client *Client) DeleteZnode(request *DeleteZnodeRequest) (_result *DeleteZ
 // Summary:
 //
 // Enables HTTP/2 for negotiation between the server and client. The modification takes effect in one to two minutes.
+//
+// Description:
+//
+// 开启或关闭 HTTP/2。
+//
+// **响应说明**：本接口在 HTTP 传输层固定返回状态码 400，不反映业务结果。请解析响应体判断：`Success=true` 表示请求成功，`Data=true` 表示已开启 HTTP/2（`Data=false` 表示已关闭）。不要依赖 HTTP 状态码。
 //
 // @param request - EnableHttp2Request
 //
@@ -7068,6 +7310,12 @@ func (client *Client) EnableHttp2WithOptions(request *EnableHttp2Request, runtim
 // Summary:
 //
 // Enables HTTP/2 for negotiation between the server and client. The modification takes effect in one to two minutes.
+//
+// Description:
+//
+// 开启或关闭 HTTP/2。
+//
+// **响应说明**：本接口在 HTTP 传输层固定返回状态码 400，不反映业务结果。请解析响应体判断：`Success=true` 表示请求成功，`Data=true` 表示已开启 HTTP/2（`Data=false` 表示已关闭）。不要依赖 HTTP 状态码。
 //
 // @param request - EnableHttp2Request
 //
@@ -7424,6 +7672,92 @@ func (client *Client) FetchLosslessRuleList(request *FetchLosslessRuleListReques
 	runtime := &dara.RuntimeOptions{}
 	_result = &FetchLosslessRuleListResponse{}
 	_body, _err := client.FetchLosslessRuleListWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Forcibly publishes a version.
+//
+// Description:
+//
+// Forcibly publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to control whether to update the latest label.
+//
+// @param request - ForcePublishNacosSkillVersionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ForcePublishNacosSkillVersionResponse
+func (client *Client) ForcePublishNacosSkillVersionWithOptions(request *ForcePublishNacosSkillVersionRequest, runtime *dara.RuntimeOptions) (_result *ForcePublishNacosSkillVersionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.NamespaceId) {
+		query["NamespaceId"] = request.NamespaceId
+	}
+
+	if !dara.IsNil(request.SkillName) {
+		query["SkillName"] = request.SkillName
+	}
+
+	if !dara.IsNil(request.SkillVersion) {
+		query["SkillVersion"] = request.SkillVersion
+	}
+
+	if !dara.IsNil(request.UpdateLatestLabel) {
+		query["UpdateLatestLabel"] = request.UpdateLatestLabel
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ForcePublishNacosSkillVersion"),
+		Version:     dara.String("2019-05-31"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ForcePublishNacosSkillVersionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Forcibly publishes a version.
+//
+// Description:
+//
+// Forcibly publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to control whether to update the latest label.
+//
+// @param request - ForcePublishNacosSkillVersionRequest
+//
+// @return ForcePublishNacosSkillVersionResponse
+func (client *Client) ForcePublishNacosSkillVersion(request *ForcePublishNacosSkillVersionRequest) (_result *ForcePublishNacosSkillVersionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ForcePublishNacosSkillVersionResponse{}
+	_body, _err := client.ForcePublishNacosSkillVersionWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -8170,6 +8504,12 @@ func (client *Client) GetGatewayAuthDetail(request *GetGatewayAuthDetailRequest)
 //
 // Retrieves the parameter settings of a gateway.
 //
+// Description:
+//
+// 获取网关配置。
+//
+// **响应说明**：本接口在业务成功时 HTTP 传输层可能返回 400 而不是 200，请以响应体 `Success` 字段和 `ErrorCode`（成功为 `Success`）判断请求结果，不要仅依赖 HTTP 状态码。
+//
 // @param request - GetGatewayConfigRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -8217,6 +8557,12 @@ func (client *Client) GetGatewayConfigWithOptions(request *GetGatewayConfigReque
 // Summary:
 //
 // Retrieves the parameter settings of a gateway.
+//
+// Description:
+//
+// 获取网关配置。
+//
+// **响应说明**：本接口在业务成功时 HTTP 传输层可能返回 400 而不是 200，请以响应体 `Success` 字段和 `ErrorCode`（成功为 `Success`）判断请求结果，不要仅依赖 HTTP 状态码。
 //
 // @param request - GetGatewayConfigRequest
 //
@@ -9368,6 +9714,84 @@ func (client *Client) GetNacosMcpServer(request *GetNacosMcpServerRequest) (_res
 
 // Summary:
 //
+// Retrieves the details of a skill.
+//
+// Description:
+//
+// Queries skill information in a specified Nacos instance and namespace, including version summaries, tags, and enabled status.
+//
+// @param request - GetNacosSkillDetailRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetNacosSkillDetailResponse
+func (client *Client) GetNacosSkillDetailWithOptions(request *GetNacosSkillDetailRequest, runtime *dara.RuntimeOptions) (_result *GetNacosSkillDetailResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.NamespaceId) {
+		query["NamespaceId"] = request.NamespaceId
+	}
+
+	if !dara.IsNil(request.SkillName) {
+		query["SkillName"] = request.SkillName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetNacosSkillDetail"),
+		Version:     dara.String("2019-05-31"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetNacosSkillDetailResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the details of a skill.
+//
+// Description:
+//
+// Queries skill information in a specified Nacos instance and namespace, including version summaries, tags, and enabled status.
+//
+// @param request - GetNacosSkillDetailRequest
+//
+// @return GetNacosSkillDetailResponse
+func (client *Client) GetNacosSkillDetail(request *GetNacosSkillDetailRequest) (_result *GetNacosSkillDetailResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetNacosSkillDetailResponse{}
+	_body, _err := client.GetNacosSkillDetailWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the Query Governance overview information.
 //
 // Description:
@@ -10224,7 +10648,7 @@ func (client *Client) ImportNacosConfig(request *ImportNacosConfigRequest) (_res
 
 // Summary:
 //
-// Subscribes to the services imported to the gateway.
+// Subscribes to and imports services for a gateway.
 //
 // @param tmpReq - ImportServicesRequest
 //
@@ -10306,7 +10730,7 @@ func (client *Client) ImportServicesWithOptions(tmpReq *ImportServicesRequest, r
 
 // Summary:
 //
-// Subscribes to the services imported to the gateway.
+// Subscribes to and imports services for a gateway.
 //
 // @param request - ImportServicesRequest
 //
@@ -10965,7 +11389,7 @@ func (client *Client) ListAppBySwimmingLaneGroupTags(request *ListAppBySwimmingL
 
 // Summary:
 //
-// Queries the routing rules of an application.
+// Retrieves the routing rules of an application.
 //
 // @param request - ListApplicationsWithTagRulesRequest
 //
@@ -11005,7 +11429,7 @@ func (client *Client) ListApplicationsWithTagRulesWithOptions(request *ListAppli
 
 // Summary:
 //
-// Queries the routing rules of an application.
+// Retrieves the routing rules of an application.
 //
 // @param request - ListApplicationsWithTagRulesRequest
 //
@@ -11767,6 +12191,14 @@ func (client *Client) ListEngineNamespaces(request *ListEngineNamespacesRequest)
 //
 // Queries Eureka instances.
 //
+// Description:
+//
+// 查询 Eureka 实例列表。
+//
+// ## 前提条件
+//
+// 需已存在 Eureka 类型的 MSE 集群；注意 Eureka 引擎已停止新建支持，新集群请使用 Nacos-Ans 或 ZooKeeper。
+//
 // @param request - ListEurekaInstancesRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -11806,6 +12238,14 @@ func (client *Client) ListEurekaInstancesWithOptions(request *ListEurekaInstance
 // Summary:
 //
 // Queries Eureka instances.
+//
+// Description:
+//
+// 查询 Eureka 实例列表。
+//
+// ## 前提条件
+//
+// 需已存在 Eureka 类型的 MSE 集群；注意 Eureka 引擎已停止新建支持，新集群请使用 Nacos-Ans 或 ZooKeeper。
 //
 // @param request - ListEurekaInstancesRequest
 //
@@ -12133,7 +12573,7 @@ func (client *Client) ListGateway(request *ListGatewayRequest) (_result *ListGat
 
 // Summary:
 //
-// Queries the list of gateway authentication rules.
+// Retrieves the list of gateway authentication rules.
 //
 // @param tmpReq - ListGatewayAuthRequest
 //
@@ -12203,7 +12643,7 @@ func (client *Client) ListGatewayAuthWithOptions(tmpReq *ListGatewayAuthRequest,
 
 // Summary:
 //
-// Queries the list of gateway authentication rules.
+// Retrieves the list of gateway authentication rules.
 //
 // @param request - ListGatewayAuthRequest
 //
@@ -13119,6 +13559,14 @@ func (client *Client) ListInstanceCount(request *ListInstanceCountRequest) (_res
 //
 // Query isolation rules.
 //
+// Description:
+//
+// 查询隔离规则列表。
+//
+// ## 前提条件
+//
+// 调用前需先在 MSE 控制台开通流量防护（Sentinel）服务，未开通时 API 返回 IllegalRequest。
+//
 // @param request - ListIsolationRulesRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -13190,6 +13638,14 @@ func (client *Client) ListIsolationRulesWithOptions(request *ListIsolationRulesR
 // Summary:
 //
 // Query isolation rules.
+//
+// Description:
+//
+// 查询隔离规则列表。
+//
+// ## 前提条件
+//
+// 调用前需先在 MSE 控制台开通流量防护（Sentinel）服务，未开通时 API 返回 IllegalRequest。
 //
 // @param request - ListIsolationRulesRequest
 //
@@ -13475,7 +13931,7 @@ func (client *Client) ListMigrationTask(request *ListMigrationTaskRequest) (_res
 //
 // Description:
 //
-// > The current OpenAPI is not the Nacos SDK API. For information about the Nacos SDK API, refer to the [official documentation](https://nacos.io/zh-cn/docs/sdk.html).
+// > The current OpenAPI is not the Nacos-SDK API. For information about the Nacos-SDK API, see the [official documentation](https://nacos.io/zh-cn/docs/sdk.html).
 //
 // @param request - ListNacosConfigsRequest
 //
@@ -13563,7 +14019,7 @@ func (client *Client) ListNacosConfigsWithOptions(request *ListNacosConfigsReque
 //
 // Description:
 //
-// > The current OpenAPI is not the Nacos SDK API. For information about the Nacos SDK API, refer to the [official documentation](https://nacos.io/zh-cn/docs/sdk.html).
+// > The current OpenAPI is not the Nacos-SDK API. For information about the Nacos-SDK API, see the [official documentation](https://nacos.io/zh-cn/docs/sdk.html).
 //
 // @param request - ListNacosConfigsRequest
 //
@@ -13685,6 +14141,14 @@ func (client *Client) ListNacosHistoryConfigs(request *ListNacosHistoryConfigsRe
 //
 // Retrieves a list of MCP servers.
 //
+// Description:
+//
+// 查询 Nacos MCP Server 列表。
+//
+// ## 前提条件
+//
+// 该功能依赖 Nacos 3.x 后端，当前 MSE 托管实例（Nacos 2.x 系列）暂不支持，调用会返回 InternalError。
+//
 // @param request - ListNacosMcpServersRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -13753,6 +14217,14 @@ func (client *Client) ListNacosMcpServersWithOptions(request *ListNacosMcpServer
 //
 // Retrieves a list of MCP servers.
 //
+// Description:
+//
+// 查询 Nacos MCP Server 列表。
+//
+// ## 前提条件
+//
+// 该功能依赖 Nacos 3.x 后端，当前 MSE 托管实例（Nacos 2.x 系列）暂不支持，调用会返回 InternalError。
+//
 // @param request - ListNacosMcpServersRequest
 //
 // @return ListNacosMcpServersResponse
@@ -13760,6 +14232,116 @@ func (client *Client) ListNacosMcpServers(request *ListNacosMcpServersRequest) (
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListNacosMcpServersResponse{}
 	_body, _err := client.ListNacosMcpServersWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists skills.
+//
+// Description:
+//
+// Queries a list of skills in a specified Nacos instance and namespace, with support for filtering by name, owner, and visibility, as well as pagination.
+//
+// @param request - ListNacosSkillsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListNacosSkillsResponse
+func (client *Client) ListNacosSkillsWithOptions(request *ListNacosSkillsRequest, runtime *dara.RuntimeOptions) (_result *ListNacosSkillsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NamespaceId) {
+		query["NamespaceId"] = request.NamespaceId
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.OrderBy) {
+		query["OrderBy"] = request.OrderBy
+	}
+
+	if !dara.IsNil(request.Owner) {
+		query["Owner"] = request.Owner
+	}
+
+	if !dara.IsNil(request.PageNo) {
+		query["PageNo"] = request.PageNo
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Scope) {
+		query["Scope"] = request.Scope
+	}
+
+	if !dara.IsNil(request.Search) {
+		query["Search"] = request.Search
+	}
+
+	if !dara.IsNil(request.SkillName) {
+		query["SkillName"] = request.SkillName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListNacosSkills"),
+		Version:     dara.String("2019-05-31"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListNacosSkillsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists skills.
+//
+// Description:
+//
+// Queries a list of skills in a specified Nacos instance and namespace, with support for filtering by name, owner, and visibility, as well as pagination.
+//
+// @param request - ListNacosSkillsRequest
+//
+// @return ListNacosSkillsResponse
+func (client *Client) ListNacosSkills(request *ListNacosSkillsRequest) (_result *ListNacosSkillsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListNacosSkillsResponse{}
+	_body, _err := client.ListNacosSkillsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14119,6 +14701,14 @@ func (client *Client) ListSecurityGroupRule(request *ListSecurityGroupRuleReques
 //
 // Obtains the custom behavior of traffic protection.
 //
+// Description:
+//
+// 查询流量防护行为列表。
+//
+// ## 前提条件
+//
+// 调用前需已在账户级开通 AHAS Sentinel（流量防护）服务（可通过 AHAS 控制台或 OpenAhasCommercial/OnAhas 等接口开通）；未开通时返回 IllegalRequest，可通过 QueryAhasUserStatus 查询开通状态。
+//
 // @param tmpReq - ListSentinelBlockFallbackDefinitionsRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -14180,6 +14770,14 @@ func (client *Client) ListSentinelBlockFallbackDefinitionsWithOptions(tmpReq *Li
 // Summary:
 //
 // Obtains the custom behavior of traffic protection.
+//
+// Description:
+//
+// 查询流量防护行为列表。
+//
+// ## 前提条件
+//
+// 调用前需已在账户级开通 AHAS Sentinel（流量防护）服务（可通过 AHAS 控制台或 OpenAhasCommercial/OnAhas 等接口开通）；未开通时返回 IllegalRequest，可通过 QueryAhasUserStatus 查询开通状态。
 //
 // @param request - ListSentinelBlockFallbackDefinitionsRequest
 //
@@ -14351,6 +14949,14 @@ func (client *Client) ListTagResources(request *ListTagResourcesRequest) (_resul
 //
 // Queries hot parameter protection rules for HTTP requests.
 //
+// Description:
+//
+// 查询热点参数防护规则（HTTP 请求）。
+//
+// ## 前提条件
+//
+// 调用前须先激活 AHAS Sentinel（流量防护）服务：可在 MSE/AHAS 控制台开通或调用 OnAhas 接口；可通过 QueryAhasUserStatus 验证激活状态；未激活时返回 IllegalRequest。
+//
 // @param request - ListWebFlowRulesRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -14422,6 +15028,14 @@ func (client *Client) ListWebFlowRulesWithOptions(request *ListWebFlowRulesReque
 // Summary:
 //
 // Queries hot parameter protection rules for HTTP requests.
+//
+// Description:
+//
+// 查询热点参数防护规则（HTTP 请求）。
+//
+// ## 前提条件
+//
+// 调用前须先激活 AHAS Sentinel（流量防护）服务：可在 MSE/AHAS 控制台开通或调用 OnAhas 接口；可通过 QueryAhasUserStatus 验证激活状态；未激活时返回 IllegalRequest。
 //
 // @param request - ListWebFlowRulesRequest
 //
@@ -14675,6 +15289,14 @@ func (client *Client) ListZooKeeperSaslUser(request *ListZooKeeperSaslUserReques
 //
 // Modifies the information about a cluster for which Microservice Governance is enabled.
 //
+// Description:
+//
+// 修改接入 MSE 治理中心的 Kubernetes 集群。
+//
+// ## 前提条件
+//
+// 目标集群须已通过 CreateGovernanceKubernetesCluster 注册到 MSE 治理中心，否则调用返回 InvalidParameter。
+//
 // @param tmpReq - ModifyGovernanceKubernetesClusterRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -14738,6 +15360,14 @@ func (client *Client) ModifyGovernanceKubernetesClusterWithOptions(tmpReq *Modif
 // Summary:
 //
 // Modifies the information about a cluster for which Microservice Governance is enabled.
+//
+// Description:
+//
+// 修改接入 MSE 治理中心的 Kubernetes 集群。
+//
+// ## 前提条件
+//
+// 目标集群须已通过 CreateGovernanceKubernetesCluster 注册到 MSE 治理中心，否则调用返回 InvalidParameter。
 //
 // @param request - ModifyGovernanceKubernetesClusterRequest
 //
@@ -14935,6 +15565,178 @@ func (client *Client) OfflineGatewayRoute(request *OfflineGatewayRouteRequest) (
 
 // Summary:
 //
+// Takes a specified version offline.
+//
+// Description:
+//
+// Disables an entire skill or takes a specified version offline in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.
+//
+// @param request - OfflineNacosSkillRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return OfflineNacosSkillResponse
+func (client *Client) OfflineNacosSkillWithOptions(request *OfflineNacosSkillRequest, runtime *dara.RuntimeOptions) (_result *OfflineNacosSkillResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.NamespaceId) {
+		query["NamespaceId"] = request.NamespaceId
+	}
+
+	if !dara.IsNil(request.Scope) {
+		query["Scope"] = request.Scope
+	}
+
+	if !dara.IsNil(request.SkillName) {
+		query["SkillName"] = request.SkillName
+	}
+
+	if !dara.IsNil(request.SkillVersion) {
+		query["SkillVersion"] = request.SkillVersion
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("OfflineNacosSkill"),
+		Version:     dara.String("2019-05-31"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &OfflineNacosSkillResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Takes a specified version offline.
+//
+// Description:
+//
+// Disables an entire skill or takes a specified version offline in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.
+//
+// @param request - OfflineNacosSkillRequest
+//
+// @return OfflineNacosSkillResponse
+func (client *Client) OfflineNacosSkill(request *OfflineNacosSkillRequest) (_result *OfflineNacosSkillResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &OfflineNacosSkillResponse{}
+	_body, _err := client.OfflineNacosSkillWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Publishes a skill.
+//
+// Description:
+//
+// Enables an entire skill or publishes a specified version in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.
+//
+// @param request - OnlineNacosSkillRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return OnlineNacosSkillResponse
+func (client *Client) OnlineNacosSkillWithOptions(request *OnlineNacosSkillRequest, runtime *dara.RuntimeOptions) (_result *OnlineNacosSkillResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.NamespaceId) {
+		query["NamespaceId"] = request.NamespaceId
+	}
+
+	if !dara.IsNil(request.Scope) {
+		query["Scope"] = request.Scope
+	}
+
+	if !dara.IsNil(request.SkillName) {
+		query["SkillName"] = request.SkillName
+	}
+
+	if !dara.IsNil(request.SkillVersion) {
+		query["SkillVersion"] = request.SkillVersion
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("OnlineNacosSkill"),
+		Version:     dara.String("2019-05-31"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &OnlineNacosSkillResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Publishes a skill.
+//
+// Description:
+//
+// Enables an entire skill or publishes a specified version in the target Nacos instance and namespace. If the scope is set to version, SkillVersion must be provided.
+//
+// @param request - OnlineNacosSkillRequest
+//
+// @return OnlineNacosSkillResponse
+func (client *Client) OnlineNacosSkill(request *OnlineNacosSkillRequest) (_result *OnlineNacosSkillResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &OnlineNacosSkillResponse{}
+	_body, _err := client.OnlineNacosSkillWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Subscribes to the notification feature if a risk is detected during a health check.
 //
 // @param request - OrderClusterHealthCheckRiskNoticeRequest
@@ -15082,6 +15884,92 @@ func (client *Client) PreserveHeaderFormat(request *PreserveHeaderFormatRequest)
 	runtime := &dara.RuntimeOptions{}
 	_result = &PreserveHeaderFormatResponse{}
 	_body, _err := client.PreserveHeaderFormatWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Publishes a skill version.
+//
+// Description:
+//
+// Publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to specify whether to update the latest label.
+//
+// @param request - PublishNacosSkillVersionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return PublishNacosSkillVersionResponse
+func (client *Client) PublishNacosSkillVersionWithOptions(request *PublishNacosSkillVersionRequest, runtime *dara.RuntimeOptions) (_result *PublishNacosSkillVersionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.NamespaceId) {
+		query["NamespaceId"] = request.NamespaceId
+	}
+
+	if !dara.IsNil(request.SkillName) {
+		query["SkillName"] = request.SkillName
+	}
+
+	if !dara.IsNil(request.SkillVersion) {
+		query["SkillVersion"] = request.SkillVersion
+	}
+
+	if !dara.IsNil(request.UpdateLatestLabel) {
+		query["UpdateLatestLabel"] = request.UpdateLatestLabel
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("PublishNacosSkillVersion"),
+		Version:     dara.String("2019-05-31"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &PublishNacosSkillVersionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Publishes a skill version.
+//
+// Description:
+//
+// Publishes a specified skill version in the target Nacos instance and namespace. You can use UpdateLatestLabel to specify whether to update the latest label.
+//
+// @param request - PublishNacosSkillVersionRequest
+//
+// @return PublishNacosSkillVersionResponse
+func (client *Client) PublishNacosSkillVersion(request *PublishNacosSkillVersionRequest) (_result *PublishNacosSkillVersionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &PublishNacosSkillVersionResponse{}
+	_body, _err := client.PublishNacosSkillVersionWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15305,7 +16193,7 @@ func (client *Client) QueryAllSwimmingLane(request *QueryAllSwimmingLaneRequest)
 
 // Summary:
 //
-// Queries all lane groups.
+// Queries all swimlane groups.
 //
 // @param request - QueryAllSwimmingLaneGroupRequest
 //
@@ -15353,7 +16241,7 @@ func (client *Client) QueryAllSwimmingLaneGroupWithOptions(request *QueryAllSwim
 
 // Summary:
 //
-// Queries all lane groups.
+// Queries all swimlane groups.
 //
 // @param request - QueryAllSwimmingLaneGroupRequest
 //
@@ -15725,7 +16613,7 @@ func (client *Client) QueryClusterSpecification(request *QueryClusterSpecificati
 
 // Summary:
 //
-// Queries the configuration of a cluster.
+// Queries the cluster configuration information.
 //
 // @param request - QueryConfigRequest
 //
@@ -15789,7 +16677,7 @@ func (client *Client) QueryConfigWithOptions(request *QueryConfigRequest, runtim
 
 // Summary:
 //
-// Queries the configuration of a cluster.
+// Queries the cluster configuration information.
 //
 // @param request - QueryConfigRequest
 //
@@ -16177,7 +17065,15 @@ func (client *Client) QueryMonitor(request *QueryMonitorRequest) (_result *Query
 
 // Summary:
 //
-// Queries the grayscale configuration of a Nacos canary release environment.
+// Queries the Nacos grayscale configuration.
+//
+// Description:
+//
+// 查询 Nacos 灰度配置。
+//
+// ## 前提条件
+//
+// InstanceId 必须指向处于运行中（InitStatus=Running/INIT_SUCCESS）且未过期（VersionLifecycle 非 EXPIRED）的 Nacos 实例，否则查询灰度配置会失败。
 //
 // @param request - QueryNacosGrayConfigRequest
 //
@@ -16249,7 +17145,15 @@ func (client *Client) QueryNacosGrayConfigWithOptions(request *QueryNacosGrayCon
 
 // Summary:
 //
-// Queries the grayscale configuration of a Nacos canary release environment.
+// Queries the Nacos grayscale configuration.
+//
+// Description:
+//
+// 查询 Nacos 灰度配置。
+//
+// ## 前提条件
+//
+// InstanceId 必须指向处于运行中（InitStatus=Running/INIT_SUCCESS）且未过期（VersionLifecycle 非 EXPIRED）的 Nacos 实例，否则查询灰度配置会失败。
 //
 // @param request - QueryNacosGrayConfigRequest
 //
@@ -16543,6 +17447,88 @@ func (client *Client) QueryZnodeDetail(request *QueryZnodeDetailRequest) (_resul
 
 // Summary:
 //
+// Re-edits a version.
+//
+// Description:
+//
+// Restores a specified skill version in the destination Nacos instance and namespace to an editable draft for further modification.
+//
+// @param request - RedraftNacosSkillVersionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RedraftNacosSkillVersionResponse
+func (client *Client) RedraftNacosSkillVersionWithOptions(request *RedraftNacosSkillVersionRequest, runtime *dara.RuntimeOptions) (_result *RedraftNacosSkillVersionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.NamespaceId) {
+		query["NamespaceId"] = request.NamespaceId
+	}
+
+	if !dara.IsNil(request.SkillName) {
+		query["SkillName"] = request.SkillName
+	}
+
+	if !dara.IsNil(request.SkillVersion) {
+		query["SkillVersion"] = request.SkillVersion
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RedraftNacosSkillVersion"),
+		Version:     dara.String("2019-05-31"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RedraftNacosSkillVersionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Re-edits a version.
+//
+// Description:
+//
+// Restores a specified skill version in the destination Nacos instance and namespace to an editable draft for further modification.
+//
+// @param request - RedraftNacosSkillVersionRequest
+//
+// @return RedraftNacosSkillVersionResponse
+func (client *Client) RedraftNacosSkillVersion(request *RedraftNacosSkillVersionRequest) (_result *RedraftNacosSkillVersionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &RedraftNacosSkillVersionResponse{}
+	_body, _err := client.RedraftNacosSkillVersionWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes a single application.
 //
 // @param request - RemoveApplicationRequest
@@ -16769,6 +17755,12 @@ func (client *Client) RemoveZooKeeperSaslUser(request *RemoveZooKeeperSaslUserRe
 //
 // Restarts a registry.
 //
+// Description:
+//
+// 重启注册配置中心集群。
+//
+// **响应说明**：MSE 产品接口（含本接口）在 HTTP 传输层统一返回 400，请以响应体 `Success` 和 `ErrorCode`（成功为 `Success`）判断请求是否成功，不要依赖 HTTP 状态码。
+//
 // @param request - RestartClusterRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -16828,6 +17820,12 @@ func (client *Client) RestartClusterWithOptions(request *RestartClusterRequest, 
 // Summary:
 //
 // Restarts a registry.
+//
+// Description:
+//
+// 重启注册配置中心集群。
+//
+// **响应说明**：MSE 产品接口（含本接口）在 HTTP 传输层统一返回 400，请以响应体 `Success` 和 `ErrorCode`（成功为 `Success`）判断请求是否成功，不要依赖 HTTP 状态码。
 //
 // @param request - RestartClusterRequest
 //
@@ -16980,6 +17978,88 @@ func (client *Client) SelectGatewaySlb(request *SelectGatewaySlbRequest) (_resul
 	runtime := &dara.RuntimeOptions{}
 	_result = &SelectGatewaySlbResponse{}
 	_body, _err := client.SelectGatewaySlbWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Submits a skill draft for review.
+//
+// Description:
+//
+// Submits a draft version of a skill in a specified Nacos instance and namespace for review.
+//
+// @param request - SubmitNacosSkillVersionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SubmitNacosSkillVersionResponse
+func (client *Client) SubmitNacosSkillVersionWithOptions(request *SubmitNacosSkillVersionRequest, runtime *dara.RuntimeOptions) (_result *SubmitNacosSkillVersionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.NamespaceId) {
+		query["NamespaceId"] = request.NamespaceId
+	}
+
+	if !dara.IsNil(request.SkillName) {
+		query["SkillName"] = request.SkillName
+	}
+
+	if !dara.IsNil(request.SkillVersion) {
+		query["SkillVersion"] = request.SkillVersion
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SubmitNacosSkillVersion"),
+		Version:     dara.String("2019-05-31"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SubmitNacosSkillVersionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Submits a skill draft for review.
+//
+// Description:
+//
+// Submits a draft version of a skill in a specified Nacos instance and namespace for review.
+//
+// @param request - SubmitNacosSkillVersionRequest
+//
+// @return SubmitNacosSkillVersionResponse
+func (client *Client) SubmitNacosSkillVersion(request *SubmitNacosSkillVersionRequest) (_result *SubmitNacosSkillVersionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &SubmitNacosSkillVersionResponse{}
+	_body, _err := client.SubmitNacosSkillVersionWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17323,6 +18403,12 @@ func (client *Client) UpdateAuthPolicy(request *UpdateAuthPolicyRequest) (_resul
 //
 // Updates the blacklists and whitelists of a gateway.
 //
+// Description:
+//
+// 更新网关黑白名单。
+//
+// **注意：全量替换语义**。每次调用必须重新提交所有核心字段（ResourceType、Type、Content、Status 等），不支持仅传需变更字段的部分更新；未提交的字段会被覆盖。
+//
 // @param request - UpdateBlackWhiteListRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -17406,6 +18492,12 @@ func (client *Client) UpdateBlackWhiteListWithOptions(request *UpdateBlackWhiteL
 // Summary:
 //
 // Updates the blacklists and whitelists of a gateway.
+//
+// Description:
+//
+// 更新网关黑白名单。
+//
+// **注意：全量替换语义**。每次调用必须重新提交所有核心字段（ResourceType、Type、Content、Status 等），不支持仅传需变更字段的部分更新；未提交的字段会被覆盖。
 //
 // @param request - UpdateBlackWhiteListRequest
 //
@@ -17719,6 +18811,12 @@ func (client *Client) UpdateClusterSpec(request *UpdateClusterSpecRequest) (_res
 //
 // Updates the configurations of an instance.
 //
+// Description:
+//
+// 更新 Nacos 配置。
+//
+// **异步生效说明**：配置变更异步应用，引擎应用变更期间不接受新的配置变更请求（会返回 InvalidParameter/400，提示 Engine 正在变更）。建议调用后轮询 QueryConfig（关注 RestartFlag 等状态字段）确认引擎就绪后再发起下一次变更。
+//
 // @param request - UpdateConfigRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -17873,6 +18971,12 @@ func (client *Client) UpdateConfigWithOptions(request *UpdateConfigRequest, runt
 //
 // Updates the configurations of an instance.
 //
+// Description:
+//
+// 更新 Nacos 配置。
+//
+// **异步生效说明**：配置变更异步应用，引擎应用变更期间不接受新的配置变更请求（会返回 InvalidParameter/400，提示 Engine 正在变更）。建议调用后轮询 QueryConfig（关注 RestartFlag 等状态字段）确认引擎就绪后再发起下一次变更。
+//
 // @param request - UpdateConfigRequest
 //
 // @return UpdateConfigResponse
@@ -17977,6 +19081,14 @@ func (client *Client) UpdateEngineNamespace(request *UpdateEngineNamespaceReques
 //
 // Updates a throttling rule.
 //
+// Description:
+//
+// 更新流控规则。
+//
+// ## 前提条件
+//
+// 需先开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest；可通过 QueryAhasUserStatus 查询开通状态（CreateFlowRule、ListFlowRules、DeleteFlowRules 同样适用）。
+//
 // @param request - UpdateFlowRuleRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -18057,6 +19169,14 @@ func (client *Client) UpdateFlowRuleWithOptions(request *UpdateFlowRuleRequest, 
 //
 // Updates a throttling rule.
 //
+// Description:
+//
+// 更新流控规则。
+//
+// ## 前提条件
+//
+// 需先开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest；可通过 QueryAhasUserStatus 查询开通状态（CreateFlowRule、ListFlowRules、DeleteFlowRules 同样适用）。
+//
 // @param request - UpdateFlowRuleRequest
 //
 // @return UpdateFlowRuleResponse
@@ -18073,7 +19193,7 @@ func (client *Client) UpdateFlowRule(request *UpdateFlowRuleRequest) (_result *U
 
 // Summary:
 //
-// Updates gateway authentication.
+// Updates the gateway authentication.
 //
 // @param tmpReq - UpdateGatewayAuthRequest
 //
@@ -18231,7 +19351,7 @@ func (client *Client) UpdateGatewayAuthWithOptions(tmpReq *UpdateGatewayAuthRequ
 
 // Summary:
 //
-// Updates gateway authentication.
+// Updates the gateway authentication.
 //
 // @param request - UpdateGatewayAuthRequest
 //
@@ -19197,7 +20317,7 @@ func (client *Client) UpdateGatewayName(request *UpdateGatewayNameRequest) (_res
 
 // Summary:
 //
-// Updates the configurations of a gateway.
+// Updates gateway parameters.
 //
 // @param tmpReq - UpdateGatewayOptionRequest
 //
@@ -19259,7 +20379,7 @@ func (client *Client) UpdateGatewayOptionWithOptions(tmpReq *UpdateGatewayOption
 
 // Summary:
 //
-// Updates the configurations of a gateway.
+// Updates gateway parameters.
 //
 // @param request - UpdateGatewayOptionRequest
 //
@@ -20519,6 +21639,14 @@ func (client *Client) UpdateImage(request *UpdateImageRequest) (_result *UpdateI
 //
 // Updates an isolation rule.
 //
+// Description:
+//
+// 更新隔离规则。
+//
+// ## 前提条件
+//
+// 调用前需先在 MSE 控制台开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest(400)。
+//
 // @param request - UpdateIsolationRuleRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -20590,6 +21718,14 @@ func (client *Client) UpdateIsolationRuleWithOptions(request *UpdateIsolationRul
 // Summary:
 //
 // Updates an isolation rule.
+//
+// Description:
+//
+// 更新隔离规则。
+//
+// ## 前提条件
+//
+// 调用前需先在 MSE 控制台开通 AHAS/Sentinel 流量防护服务，未开通时返回 IllegalRequest(400)。
 //
 // @param request - UpdateIsolationRuleRequest
 //
@@ -21453,6 +22589,338 @@ func (client *Client) UpdateNacosService(request *UpdateNacosServiceRequest) (_r
 
 // Summary:
 //
+// Updates the business tags.
+//
+// Description:
+//
+// Updates the business tags of a specified skill in the destination Nacos instance and namespace. The tags are passed as a JSON array string.
+//
+// @param request - UpdateNacosSkillBizTagsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateNacosSkillBizTagsResponse
+func (client *Client) UpdateNacosSkillBizTagsWithOptions(request *UpdateNacosSkillBizTagsRequest, runtime *dara.RuntimeOptions) (_result *UpdateNacosSkillBizTagsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizTags) {
+		query["BizTags"] = request.BizTags
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.NamespaceId) {
+		query["NamespaceId"] = request.NamespaceId
+	}
+
+	if !dara.IsNil(request.SkillName) {
+		query["SkillName"] = request.SkillName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateNacosSkillBizTags"),
+		Version:     dara.String("2019-05-31"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateNacosSkillBizTagsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the business tags.
+//
+// Description:
+//
+// Updates the business tags of a specified skill in the destination Nacos instance and namespace. The tags are passed as a JSON array string.
+//
+// @param request - UpdateNacosSkillBizTagsRequest
+//
+// @return UpdateNacosSkillBizTagsResponse
+func (client *Client) UpdateNacosSkillBizTags(request *UpdateNacosSkillBizTagsRequest) (_result *UpdateNacosSkillBizTagsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &UpdateNacosSkillBizTagsResponse{}
+	_body, _err := client.UpdateNacosSkillBizTagsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates a draft.
+//
+// Description:
+//
+// Updates the draft card information of a specified skill in the target Nacos instance and namespace. You can also specify a commit message.
+//
+// @param request - UpdateNacosSkillDraftRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateNacosSkillDraftResponse
+func (client *Client) UpdateNacosSkillDraftWithOptions(request *UpdateNacosSkillDraftRequest, runtime *dara.RuntimeOptions) (_result *UpdateNacosSkillDraftResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CommitMsg) {
+		query["CommitMsg"] = request.CommitMsg
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.NamespaceId) {
+		query["NamespaceId"] = request.NamespaceId
+	}
+
+	if !dara.IsNil(request.SkillCard) {
+		query["SkillCard"] = request.SkillCard
+	}
+
+	if !dara.IsNil(request.SkillName) {
+		query["SkillName"] = request.SkillName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateNacosSkillDraft"),
+		Version:     dara.String("2019-05-31"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateNacosSkillDraftResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates a draft.
+//
+// Description:
+//
+// Updates the draft card information of a specified skill in the target Nacos instance and namespace. You can also specify a commit message.
+//
+// @param request - UpdateNacosSkillDraftRequest
+//
+// @return UpdateNacosSkillDraftResponse
+func (client *Client) UpdateNacosSkillDraft(request *UpdateNacosSkillDraftRequest) (_result *UpdateNacosSkillDraftResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &UpdateNacosSkillDraftResponse{}
+	_body, _err := client.UpdateNacosSkillDraftWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the version labels.
+//
+// Description:
+//
+// Updates the version label mapping of a specified Skill in the destination Nacos instance and namespace. The mapping is passed as a JSON string.
+//
+// @param request - UpdateNacosSkillLabelsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateNacosSkillLabelsResponse
+func (client *Client) UpdateNacosSkillLabelsWithOptions(request *UpdateNacosSkillLabelsRequest, runtime *dara.RuntimeOptions) (_result *UpdateNacosSkillLabelsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.Labels) {
+		query["Labels"] = request.Labels
+	}
+
+	if !dara.IsNil(request.NamespaceId) {
+		query["NamespaceId"] = request.NamespaceId
+	}
+
+	if !dara.IsNil(request.SkillName) {
+		query["SkillName"] = request.SkillName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateNacosSkillLabels"),
+		Version:     dara.String("2019-05-31"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateNacosSkillLabelsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the version labels.
+//
+// Description:
+//
+// Updates the version label mapping of a specified Skill in the destination Nacos instance and namespace. The mapping is passed as a JSON string.
+//
+// @param request - UpdateNacosSkillLabelsRequest
+//
+// @return UpdateNacosSkillLabelsResponse
+func (client *Client) UpdateNacosSkillLabels(request *UpdateNacosSkillLabelsRequest) (_result *UpdateNacosSkillLabelsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &UpdateNacosSkillLabelsResponse{}
+	_body, _err := client.UpdateNacosSkillLabelsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the visibility.
+//
+// Description:
+//
+// Updates the visibility scope of a specified skill in the destination Nacos instance and namespace.
+//
+// @param request - UpdateNacosSkillScopeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateNacosSkillScopeResponse
+func (client *Client) UpdateNacosSkillScopeWithOptions(request *UpdateNacosSkillScopeRequest, runtime *dara.RuntimeOptions) (_result *UpdateNacosSkillScopeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.NamespaceId) {
+		query["NamespaceId"] = request.NamespaceId
+	}
+
+	if !dara.IsNil(request.Scope) {
+		query["Scope"] = request.Scope
+	}
+
+	if !dara.IsNil(request.SkillName) {
+		query["SkillName"] = request.SkillName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateNacosSkillScope"),
+		Version:     dara.String("2019-05-31"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateNacosSkillScopeResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the visibility.
+//
+// Description:
+//
+// Updates the visibility scope of a specified skill in the destination Nacos instance and namespace.
+//
+// @param request - UpdateNacosSkillScopeRequest
+//
+// @return UpdateNacosSkillScopeResponse
+func (client *Client) UpdateNacosSkillScope(request *UpdateNacosSkillScopeRequest) (_result *UpdateNacosSkillScopeResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &UpdateNacosSkillScopeResponse{}
+	_body, _err := client.UpdateNacosSkillScopeWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Updates the configuration of a plug-in.
 //
 // @param tmpReq - UpdatePluginConfigRequest
@@ -21565,6 +23033,14 @@ func (client *Client) UpdatePluginConfig(request *UpdatePluginConfigRequest) (_r
 //
 // Updates a certificate.
 //
+// Description:
+//
+// 更新域名证书。
+//
+// ## 前提条件
+//
+// 目标域名必须已通过 AddGatewayDomain 以 HTTPS 协议创建并绑定初始证书（Protocol=HTTPS 且配置 CertIdentifier）；DomainId 即该域名 ID。
+//
 // @param request - UpdateSSLCertRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -21621,6 +23097,14 @@ func (client *Client) UpdateSSLCertWithOptions(request *UpdateSSLCertRequest, ru
 //
 // Updates a certificate.
 //
+// Description:
+//
+// 更新域名证书。
+//
+// ## 前提条件
+//
+// 目标域名必须已通过 AddGatewayDomain 以 HTTPS 协议创建并绑定初始证书（Protocol=HTTPS 且配置 CertIdentifier）；DomainId 即该域名 ID。
+//
 // @param request - UpdateSSLCertRequest
 //
 // @return UpdateSSLCertResponse
@@ -21637,7 +23121,7 @@ func (client *Client) UpdateSSLCert(request *UpdateSSLCertRequest) (_result *Upd
 
 // Summary:
 //
-// Modifies service sources of a cloud-native gateway. You can modify only Container Service for Kubernetes (ACK) service sources that contain configurations related to Ingress resource monitoring.
+// Updates the service source of a cloud-native gateway. Currently, this operation supports only ACK container services with Ingress listener configurations.
 //
 // @param tmpReq - UpdateServiceSourceRequest
 //
@@ -21727,7 +23211,7 @@ func (client *Client) UpdateServiceSourceWithOptions(tmpReq *UpdateServiceSource
 
 // Summary:
 //
-// Modifies service sources of a cloud-native gateway. You can modify only Container Service for Kubernetes (ACK) service sources that contain configurations related to Ingress resource monitoring.
+// Updates the service source of a cloud-native gateway. Currently, this operation supports only ACK container services with Ingress listener configurations.
 //
 // @param request - UpdateServiceSourceRequest
 //
@@ -22086,6 +23570,96 @@ func (client *Client) UpgradeCluster(request *UpgradeClusterRequest) (_result *U
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpgradeClusterResponse{}
 	_body, _err := client.UpgradeClusterWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Uploads a skill (ZIP) to Nacos by pulling the file content from OSS.
+//
+// Description:
+//
+// Reads a skill ZIP file from a specified OSS object and uploads it to the destination Nacos instance and namespace, and returns the name of the uploaded skill.
+//
+// @param request - UploadNacosSkillViaOssRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UploadNacosSkillViaOssResponse
+func (client *Client) UploadNacosSkillViaOssWithOptions(request *UploadNacosSkillViaOssRequest, runtime *dara.RuntimeOptions) (_result *UploadNacosSkillViaOssResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CommitMsg) {
+		query["CommitMsg"] = request.CommitMsg
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.NamespaceId) {
+		query["NamespaceId"] = request.NamespaceId
+	}
+
+	if !dara.IsNil(request.OssObjectName) {
+		query["OssObjectName"] = request.OssObjectName
+	}
+
+	if !dara.IsNil(request.Overwrite) {
+		query["Overwrite"] = request.Overwrite
+	}
+
+	if !dara.IsNil(request.TargetVersion) {
+		query["TargetVersion"] = request.TargetVersion
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UploadNacosSkillViaOss"),
+		Version:     dara.String("2019-05-31"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UploadNacosSkillViaOssResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Uploads a skill (ZIP) to Nacos by pulling the file content from OSS.
+//
+// Description:
+//
+// Reads a skill ZIP file from a specified OSS object and uploads it to the destination Nacos instance and namespace, and returns the name of the uploaded skill.
+//
+// @param request - UploadNacosSkillViaOssRequest
+//
+// @return UploadNacosSkillViaOssResponse
+func (client *Client) UploadNacosSkillViaOss(request *UploadNacosSkillViaOssRequest) (_result *UploadNacosSkillViaOssResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &UploadNacosSkillViaOssResponse{}
+	_body, _err := client.UploadNacosSkillViaOssWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}

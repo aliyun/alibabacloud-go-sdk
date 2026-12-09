@@ -294,6 +294,10 @@ type ListClustersResponseBodyData struct {
 	// rg-acfmv7jiavm4uxa
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The tags bound to the instance.
+	//
+	// example:
+	//
+	// {"env":"test"}
 	Tags map[string]interface{} `json:"Tags,omitempty" xml:"Tags,omitempty"`
 	// The version information.
 	//

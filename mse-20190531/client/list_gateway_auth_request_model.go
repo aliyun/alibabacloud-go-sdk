@@ -24,7 +24,7 @@ type iListGatewayAuthRequest interface {
 }
 
 type ListGatewayAuthRequest struct {
-	// The language of the response. Valid values: zh (default): Chinese, en: English.
+	// The language of the returned results. Valid values: zh (default): Chinese. en: English.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ListGatewayAuthRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of items per page.
+	// The number of entries per page.
 	//
 	// example:
 	//

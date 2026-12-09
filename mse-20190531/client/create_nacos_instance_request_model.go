@@ -96,7 +96,7 @@ type CreateNacosInstanceRequest struct {
 	//
 	// example:
 	//
-	// {\\"grayversion\\":\\"1.0\\",\\"preserved.register.source\\":\\"SPRING_CLOUD\\",\\"management.context-path\\":\\"\\"}
+	// {\"grayversion\":\"1.0\",\"preserved.register.source\":\"SPRING_CLOUD\",\"management.context-path\":\"\"}
 	Metadata *string `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
 	// The ID of the namespace.
 	//

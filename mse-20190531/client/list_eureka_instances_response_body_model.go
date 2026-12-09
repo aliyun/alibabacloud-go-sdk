@@ -195,7 +195,7 @@ type ListEurekaInstancesResponseBodyData struct {
 	//
 	// CONTACTINFO
 	App *string `json:"App,omitempty" xml:"App,omitempty"`
-	// The timeout period of the instance.\\
+	// The timeout period of the instance.\
 	//
 	// After the specified timeout period expires, the service is unavailable by default and is deleted.
 	//
@@ -251,7 +251,7 @@ type ListEurekaInstancesResponseBodyData struct {
 	//
 	// 8091
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The maximum interval between two heartbeat checks after a heartbeat check times out.\\
+	// The maximum interval between two heartbeat checks after a heartbeat check times out.\
 	//
 	// Default value: 10.
 	//

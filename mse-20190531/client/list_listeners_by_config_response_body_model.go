@@ -196,6 +196,10 @@ type ListListenersByConfigResponseBodyListeners struct {
 	// 1.1.1.1
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
 	// The labels of the listener.
+	//
+	// example:
+	//
+	// {"env":"test"}
 	Labels map[string]*string `json:"Labels,omitempty" xml:"Labels,omitempty"`
 	// The name of the canary release rule matched by the current listener.
 	//

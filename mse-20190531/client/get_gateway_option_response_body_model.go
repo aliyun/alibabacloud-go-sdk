@@ -44,7 +44,7 @@ type GetGatewayOptionResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"LogConfigDetails\\": {\\"LogEnabled\\": False}, \\"TraceDetails\\": {\\"TraceEnabled\\": False}}
+	// {\"LogConfigDetails\": {\"LogEnabled\": False}, \"TraceDetails\": {\"TraceEnabled\": False}}
 	Data *GatewayOption `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The HTTP status code.
 	//

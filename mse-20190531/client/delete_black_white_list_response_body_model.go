@@ -24,7 +24,7 @@ type iDeleteBlackWhiteListResponseBody interface {
 }
 
 type DeleteBlackWhiteListResponseBody struct {
-	// The response code, which is used only to indicate whether the request is successful, similar to the Success parameter.
+	// The code used only to synchronize with the success status.
 	//
 	// example:
 	//
@@ -50,11 +50,11 @@ type DeleteBlackWhiteListResponseBody struct {
 	//
 	// DC34E4A3-5F1C-4E40-86EA-02EDF967****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - `true`: The request was successful.
+	// - true: The request is successful.
 	//
-	// - `false`: The request failed.
+	// - false: The request fails.
 	//
 	// example:
 	//
@@ -164,31 +164,31 @@ type DeleteBlackWhiteListResponseBodyData struct {
 	//
 	// 2022-08-10 20:22:34
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The ID of the blacklists and whitelists entry.
+	// The ID of the blacklists and whitelists.
 	//
 	// example:
 	//
 	// 120
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Indicates whether the entry is a whitelist.
+	// Indicates whether the list is a whitelist.
 	//
 	// example:
 	//
 	// true
 	IsWhite *bool `json:"IsWhite,omitempty" xml:"IsWhite,omitempty"`
-	// Deprecated.
+	// **[Deprecated]**
 	//
 	// example:
 	//
 	// 1
 	ResourceId *int64 `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The granularity at which the blacklist or whitelist takes effect. Valid values:
+	// The effective granularity. Valid values:
 	//
-	// - GATEWAY: gateway-wide
+	// - GATEWAY: The gateway level.
 	//
-	// - DOMAIN: domain name
+	// - DOMAIN: The domain name level.
 	//
-	// - ROUTE: route
+	// - ROUTE: The route level.
 	//
 	// example:
 	//
@@ -196,15 +196,15 @@ type DeleteBlackWhiteListResponseBodyData struct {
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
 	// The enabling status. Valid values:
 	//
-	// - 0: disabled
+	// - 0: Disabled.
 	//
-	// - 1: enabled
+	// - 1: Enabled.
 	//
 	// example:
 	//
-	// 1
+	// true
 	Status *bool `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Deprecated. A fixed value.
+	// **[Deprecated]*	- The fixed value.
 	//
 	// example:
 	//

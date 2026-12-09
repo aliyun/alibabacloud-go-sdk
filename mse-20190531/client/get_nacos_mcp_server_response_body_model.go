@@ -16,7 +16,7 @@ type iGetNacosMcpServerResponseBody interface {
 }
 
 type GetNacosMcpServerResponseBody struct {
-	// The response data.
+	// The returned data.
 	Data *GetNacosMcpServerResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -74,7 +74,7 @@ type GetNacosMcpServerResponseBodyData struct {
 	//
 	// Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether the gateway is enabled.
+	// Specifies whether the gateway is enabled.
 	//
 	// - true: Enabled.
 	//
@@ -84,7 +84,7 @@ type GetNacosMcpServerResponseBodyData struct {
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The exposed protocol type.
+	// The externally exposed protocol type.
 	//
 	// example:
 	//
@@ -97,6 +97,46 @@ type GetNacosMcpServerResponseBodyData struct {
 	// 5e3c5211-d365-4013-8540-c4106ec2a5dc
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The local MCP server configuration.
+	//
+	// example:
+	//
+	// {
+	//
+	//     "mcpServers":
+	//
+	//     {
+	//
+	//         "amap-mcp-server":
+	//
+	//         {
+	//
+	//             "description": "Amap map service",
+	//
+	//             "command": "npx",
+	//
+	//             "args":
+	//
+	//             [
+	//
+	//                 "-y",
+	//
+	//                 "@amap/amap-maps-mcp-server"
+	//
+	//             ],
+	//
+	//             "env":
+	//
+	//             {
+	//
+	//                 "AMAP_MAPS_API_KEY": "<API_KEY>"
+	//
+	//             }
+	//
+	//         }
+	//
+	//     }
+	//
+	// }
 	LocalServerConfig map[string]interface{} `json:"LocalServerConfig,omitempty" xml:"LocalServerConfig,omitempty"`
 	// The name.
 	//
@@ -545,6 +585,10 @@ func (s *GetNacosMcpServerResponseBodyDataRemoteServerConfigServiceRef) Validate
 
 type GetNacosMcpServerResponseBodyDataToolSpec struct {
 	// The list of security authentication schemes in the MCP tool definition.
+	//
+	// example:
+	//
+	// []
 	SecuritySchemes interface{} `json:"SecuritySchemes,omitempty" xml:"SecuritySchemes,omitempty"`
 	// The storage format type of the MCP tool definition.
 	//
@@ -560,7 +604,11 @@ type GetNacosMcpServerResponseBodyDataToolSpec struct {
 	ToolDecryptStatus *string `json:"ToolDecryptStatus,omitempty" xml:"ToolDecryptStatus,omitempty"`
 	// The list of tools.
 	Tools []*GetNacosMcpServerResponseBodyDataToolSpecTools `json:"Tools,omitempty" xml:"Tools,omitempty" type:"Repeated"`
-	// The tool metadata map.
+	// The metadata map of the tool.
+	//
+	// example:
+	//
+	// {"example-tool": {"Enabled": true, "Templates": {"http": {"requestTemplate": {"url": "https://api.example.com/endpoint/{{.args.NewArg1}}", "method": "GET", "headers": [{"key": "Authorization", "value": "Bearer {{.security.token}}"}]}, "responseTemplate": {"body": "{{.}}"}, "argsPosition": {"NewArg1": "path"}}}}}
 	ToolsMeta map[string]*DataToolSpecToolsMetaValue `json:"ToolsMeta,omitempty" xml:"ToolsMeta,omitempty"`
 }
 
@@ -638,6 +686,10 @@ type GetNacosMcpServerResponseBodyDataToolSpecTools struct {
 	// a weather query tool
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The input schema of the tool.
+	//
+	// example:
+	//
+	// {"type":"object","properties":{"name":{"type":"string","description":"name"}}}
 	InputSchema map[string]interface{} `json:"InputSchema,omitempty" xml:"InputSchema,omitempty"`
 	// The tool name.
 	//

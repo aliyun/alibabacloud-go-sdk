@@ -44,7 +44,7 @@ type GetMseFeatureSwitchResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"nacos_config_encrypt\\": False}
+	// {\"nacos_config_encrypt\": False}
 	Result map[string]interface{} `json:"Result,omitempty" xml:"Result,omitempty"`
 	// Indicates whether the request is successful. Valid values:
 	//

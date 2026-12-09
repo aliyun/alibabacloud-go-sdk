@@ -34,7 +34,7 @@ type QueryNacosGrayConfigRequest struct {
 	//
 	// zh
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
-	// The DataId of the configuration.
+	// The data ID of the configuration.
 	//
 	// This parameter is required.
 	//
@@ -68,13 +68,13 @@ type QueryNacosGrayConfigRequest struct {
 	//
 	// 6bafdde3-4fa7-4d67-b3da-a607ab87f7e4
 	NamespaceId *string `json:"NamespaceId,omitempty" xml:"NamespaceId,omitempty"`
-	// The region where the cluster resides.
+	// The region where the cluster is located.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// This field is deprecated.
+	// **[Deprecated]*	- This field is deprecated.
 	//
 	// example:
 	//

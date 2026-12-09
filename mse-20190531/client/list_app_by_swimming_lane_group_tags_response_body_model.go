@@ -23,6 +23,10 @@ type iListAppBySwimmingLaneGroupTagsResponseBody interface {
 
 type ListAppBySwimmingLaneGroupTagsResponseBody struct {
 	// The data returned in the response.
+	//
+	// example:
+	//
+	// {"gray":[{"AppId":"123456abcde@12345abcde","AppName":"example-app-name","Namespace":"default","RegionId":"cn-hangzhou","UserId":"12345"}]}
 	Data map[string][]*DataValue `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The error code.
 	//

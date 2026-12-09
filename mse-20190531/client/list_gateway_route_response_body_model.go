@@ -308,7 +308,7 @@ type ListGatewayRouteResponseBodyDataResult struct {
 	//
 	// example:
 	//
-	// {\\"PathPredicates\\":{\\"Path\\":\\"/rpc/compute \\",\\"Type\\":\\"PRE\\",\\"IgnoreCase\\":true}}
+	// {\"PathPredicates\":{\"Path\":\"/rpc/compute \",\"Type\":\"PRE\",\"IgnoreCase\":true}}
 	Predicates *string `json:"Predicates,omitempty" xml:"Predicates,omitempty"`
 	// Redirection
 	Redirect *ListGatewayRouteResponseBodyDataResultRedirect `json:"Redirect,omitempty" xml:"Redirect,omitempty" type:"Struct"`

@@ -147,7 +147,7 @@ type UpdateGatewayRouteCORSRequestCorsJSON struct {
 	//
 	// example:
 	//
-	// *
+	// ioecr
 	ExposeHeaders *string `json:"ExposeHeaders,omitempty" xml:"ExposeHeaders,omitempty"`
 	// The status of the policy.
 	//

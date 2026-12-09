@@ -139,7 +139,7 @@ type QueryAllSwimmingLaneResponseBodyData struct {
 	//
 	// example:
 	//
-	// {\\"GatewayUniqueId\\":\\"gw-cf815503e0a8441b8956d8e349fa8fb5\\",\\"Percentage\\":0,\\"RouteIdList\\":[32295,32298,32297,32309,32307,32294,32303,32292,32299,35278],\\"CanaryModel\\":1,\\"Conditions\\":[]}
+	// {\"GatewayUniqueId\":\"gw-cf815503e0a8441b8956d8e349fa8fb5\",\"Percentage\":0,\"RouteIdList\":[32295,32298,32297,32309,32307,32294,32303,32292,32299,35278],\"CanaryModel\":1,\"Conditions\":[]}
 	GatewaySwimmingLaneRouteJson *string `json:"GatewaySwimmingLaneRouteJson,omitempty" xml:"GatewaySwimmingLaneRouteJson,omitempty"`
 	// The ID of the lane group.
 	//
@@ -502,7 +502,7 @@ type QueryAllSwimmingLaneResponseBodyDataEntryRulesRestItems struct {
 	//
 	// example:
 	//
-	// x
+	// gray
 	Datum *string `json:"datum,omitempty" xml:"datum,omitempty"`
 	// The divisor.
 	//

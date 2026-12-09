@@ -30,7 +30,7 @@ type CreateNamespaceShrinkRequest struct {
 	//
 	// example:
 	//
-	// Test namespace 1.
+	// 测试命名空间1。
 	Describe *string `json:"Describe,omitempty" xml:"Describe,omitempty"`
 	// The name of the namespace that you want to create for Microservices Governance.
 	//

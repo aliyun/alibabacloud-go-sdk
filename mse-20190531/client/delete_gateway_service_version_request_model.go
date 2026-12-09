@@ -46,7 +46,7 @@ type DeleteGatewayServiceVersionRequest struct {
 	//
 	// example:
 	//
-	// {\\"name\\":\\"app\\",\\"labels\\":[{\\"key\\":\\"app\\",\\"value\\":\\"demo-server\\"}]}
+	// {\"name\":\"app\",\"labels\":[{\"key\":\"app\",\"value\":\"demo-server\"}]}
 	ServiceVersion *string `json:"ServiceVersion,omitempty" xml:"ServiceVersion,omitempty"`
 }
 

@@ -30,7 +30,7 @@ type CreateNamespaceRequest struct {
 	//
 	// example:
 	//
-	// Test namespace 1.
+	// 测试命名空间1。
 	Describe *string `json:"Describe,omitempty" xml:"Describe,omitempty"`
 	// The name of the namespace that you want to create for Microservices Governance.
 	//
@@ -100,7 +100,7 @@ func (s *CreateNamespaceRequest) Validate() error {
 }
 
 type CreateNamespaceRequestTag struct {
-	// The tag key of the resource. You cannot specify an empty string as a tag key. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http\\:// or https\\://.
+	// The tag key of the resource. You cannot specify an empty string as a tag key. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http\:// or https\://.
 	//
 	// example:
 	//

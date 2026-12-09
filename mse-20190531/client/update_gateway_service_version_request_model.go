@@ -46,7 +46,7 @@ type UpdateGatewayServiceVersionRequest struct {
 	//
 	// example:
 	//
-	// {\\"name\\":\\"v3\\",\\"labels\\":[{\\"key\\":\\"version\\",\\"value\\":\\"v3\\"}]}
+	// {\"name\":\"v3\",\"labels\":[{\"key\":\"version\",\"value\":\"v3\"}]}
 	ServiceVersion *string `json:"ServiceVersion,omitempty" xml:"ServiceVersion,omitempty"`
 }
 

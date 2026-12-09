@@ -50,11 +50,11 @@ type ListGatewayAuthResponseBody struct {
 	//
 	// EC1EED4A-B147-597B-B949-FD3131AB4298
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// The request result. Valid values:
 	//
-	// - true: The request is successful.
+	// - `true`: The request is successful.
 	//
-	// - false: The request fails.
+	// - `false`: The request fails.
 	//
 	// example:
 	//
@@ -214,29 +214,29 @@ func (s *ListGatewayAuthResponseBodyData) Validate() error {
 }
 
 type ListGatewayAuthResponseBodyDataResult struct {
-	// The authorization resource mode. Valid values:
+	// The authorization resource mode:
 	//
-	// - 0: simple mode.
+	// - 0: Simple mode.
 	//
-	// - 1: complex mode.
+	// - 1: Complex mode.
 	//
 	// example:
 	//
 	// 0
 	AuthResourceMode *int32 `json:"AuthResourceMode,omitempty" xml:"AuthResourceMode,omitempty"`
-	// The application ID registered in the service. This parameter is used for OIDC or IDaaS.
+	// The application ID registered for the service. This is used for OIDC or IDaaS.
 	//
 	// example:
 	//
 	// app_mnvxaavggw7hcdcnr6usi6***
 	ClientId *string `json:"ClientId,omitempty" xml:"ClientId,omitempty"`
-	// The application secret registered in the service. This parameter is used for OIDC or IDaaS.
+	// The application secret registered for the service. This is used for OIDC or IDaaS.
 	//
 	// example:
 	//
 	// CS6EYfx3k9yTRR9EtQ2MXWP97P6UAUwFg4teoWJ19Z****
 	ClientSecret *string `json:"ClientSecret,omitempty" xml:"ClientSecret,omitempty"`
-	// The domain name of the cookie. After authentication, the cookie is sent to the specified domain name to maintain the logon status. This parameter is used for OIDC or IDaaS.
+	// The domain name of the cookie. After authentication, the cookie is sent to the specified domain name to maintain the logon state. This is used for OIDC or IDaaS.
 	//
 	// example:
 	//
@@ -274,11 +274,11 @@ type ListGatewayAuthResponseBodyDataResult struct {
 	//
 	// 549
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The authorization blacklists and whitelists mode. Valid values:
+	// The authorization blacklist and whitelist mode:
 	//
-	// - true: whitelist mode. Hosts and paths in the whitelist can be accessed without verification, while all other hosts and paths require verification.
+	// - true: Whitelist mode. Hosts and paths in the list can be accessed without authentication, while all others require authentication.
 	//
-	// - false: blacklist mode. Hosts and paths in the blacklist require verification, while all other hosts and paths can be accessed directly.
+	// - false: Blacklist mode. Hosts and paths in the list require authentication, while all others can be accessed directly.
 	//
 	// example:
 	//
@@ -286,9 +286,9 @@ type ListGatewayAuthResponseBodyDataResult struct {
 	IsWhite *bool `json:"IsWhite,omitempty" xml:"IsWhite,omitempty"`
 	// Used when the authentication type is JWT or OIDC:
 	//
-	// - JWT: the iss (issuer) claim in the JWT, which represents the issuer.
+	// - JWT: Indicates the iss (issuer) claim in JWT, which is the issuer.
 	//
-	// - OIDC: the iss (issuer) claim in the OIDC token, which represents the issuer.
+	// - OIDC: Indicates the iss (issuer) claim in OIDC, which is the issuer.
 	//
 	// example:
 	//
@@ -298,9 +298,9 @@ type ListGatewayAuthResponseBodyDataResult struct {
 	//
 	// example:
 	//
-	// {\\"keys\\":[{\\"kty\\":\\"oct\\",\\"k\\":\\"9V9lpiuAQsME1efQChI0kEQz6fdVlJbDRFFa1lvEB_A\\",\\"alg\\":\\"HS256\\"}]}
+	// {\"keys\":[{\"kty\":\"oct\",\"k\":\"9V9lpiuAQsME1efQChI0kEQz6fdVlJbDRFFa1lvEB_A\",\"alg\":\"HS256\"}]}
 	Jwks *string `json:"Jwks,omitempty" xml:"Jwks,omitempty"`
-	// The URL of the user logon page for the IDaaS instance. This parameter is used for IDaaS.
+	// The URL of the user logon page for the IDaaS instance. This is used for IDaaS.
 	//
 	// example:
 	//
@@ -312,29 +312,29 @@ type ListGatewayAuthResponseBodyDataResult struct {
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The redirect URL after successful authorization. This parameter is used for OIDC or IDaaS and must be consistent with the redirect URL configured in OIDC or IDaaS.
+	// The redirect URL after successful authorization. This is used for OIDC or IDaaS and must be consistent with the redirect URL configured in OIDC or IDaaS.
 	//
 	// example:
 	//
 	// http://test.com/oauth2/callback
 	RedirectUrl *string `json:"RedirectUrl,omitempty" xml:"RedirectUrl,omitempty"`
-	// The OIDC authorization scopes. This parameter is used for OIDC.
+	// The OIDC authorization scopes. This is used for OIDC.
 	//
 	// example:
 	//
 	// ["openid"]
 	ScopesList *string `json:"ScopesList,omitempty" xml:"ScopesList,omitempty"`
-	// The enabling status. Valid values:
+	// The enabling status:
 	//
-	// - false: disabled.
+	// - false: Disabled.
 	//
-	// - true: enabled.
+	// - true: Enabled.
 	//
 	// example:
 	//
 	// true
 	Status *bool `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Used when the authentication type is JWT. The sub (subject) claim in the JWT, which represents the subject.
+	// Used when the authentication type is JWT. Indicates the sub (subject) claim in JWT, which is the subject.
 	//
 	// example:
 	//
@@ -342,7 +342,7 @@ type ListGatewayAuthResponseBodyDataResult struct {
 	Sub *string `json:"Sub,omitempty" xml:"Sub,omitempty"`
 	// The location where the JWT token is stored.
 	//
-	// By default, the token to be verified is prefixed with Bearer and placed in the Authorization header, for example, `Authorization: Bearer token`.
+	// The token parameter information to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, `Authorization: Bearer token`.
 	//
 	// example:
 	//
@@ -350,7 +350,7 @@ type ListGatewayAuthResponseBodyDataResult struct {
 	TokenName *string `json:"TokenName,omitempty" xml:"TokenName,omitempty"`
 	// The prefix of the JWT token.
 	//
-	// By default, the token to be verified is prefixed with Bearer and placed in the Authorization header, for example, `Authorization: Bearer token`.
+	// The token parameter information to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, `Authorization: Bearer token`.
 	//
 	// example:
 	//
@@ -362,11 +362,11 @@ type ListGatewayAuthResponseBodyDataResult struct {
 	//
 	// true
 	TokenPass *bool `json:"TokenPass,omitempty" xml:"TokenPass,omitempty"`
-	// The JWT token position. Valid values:
+	// The JWT token type:
 	//
-	// - HEADER: transmitted through the header.
+	// - HEADER: Transmitted through the header.
 	//
-	// By default, the token to be verified is prefixed with Bearer and placed in the Authorization header, for example, Authorization: Bearer token.
+	// The token parameter information to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, Authorization: Bearer token.
 	//
 	// example:
 	//
@@ -380,7 +380,7 @@ type ListGatewayAuthResponseBodyDataResult struct {
 	//
 	// - IDaaS
 	//
-	// - ExternalAuthZ: self-managed authentication service
+	// - ExternalAuthZ: Custom authentication service.
 	//
 	// example:
 	//
@@ -622,21 +622,21 @@ func (s *ListGatewayAuthResponseBodyDataResult) Validate() error {
 }
 
 type ListGatewayAuthResponseBodyDataResultExternalAuthZ struct {
-	// The names of the allowed request headers.
+	// The names of allowed request headers.
 	AllowRequestHeaders []*string `json:"AllowRequestHeaders,omitempty" xml:"AllowRequestHeaders,omitempty" type:"Repeated"`
-	// The names of the allowed response headers.
+	// The names of allowed response headers.
 	AllowUpstreamHeaders []*string `json:"AllowUpstreamHeaders,omitempty" xml:"AllowUpstreamHeaders,omitempty" type:"Repeated"`
-	// The maximum number of bytes for the request body.
+	// The maximum number of bytes for the body.
 	//
 	// example:
 	//
 	// 1024
 	BodyMaxBytes *int32 `json:"BodyMaxBytes,omitempty" xml:"BodyMaxBytes,omitempty"`
-	// The custom authentication mode. Valid values:
+	// The custom authentication mode:
 	//
-	// - true: strict mode. When the authentication service is unavailable (connection establishment fails or a 5xx status code is returned), the gateway rejects the client request.
+	// - true: Strict mode. When the authentication service is unavailable (connection fails or returns a 5xx error), the gateway rejects the client request.
 	//
-	// - false: loose mode. When the authentication service is unavailable (connection establishment fails or a 5xx status code is returned), the gateway allows the client request.
+	// - false: Loose mode. When the authentication service is unavailable (connection fails or returns a 5xx error), the gateway allows the client request.
 	//
 	// example:
 	//
@@ -650,13 +650,13 @@ type ListGatewayAuthResponseBodyDataResultExternalAuthZ struct {
 	PrefixPath *string `json:"PrefixPath,omitempty" xml:"PrefixPath,omitempty"`
 	// The authentication service information.
 	Service *ListGatewayAuthResponseBodyDataResultExternalAuthZService `json:"Service,omitempty" xml:"Service,omitempty" type:"Struct"`
-	// The ID of the authentication service.
+	// The authentication service ID.
 	//
 	// example:
 	//
 	// 45186
 	ServiceId *int64 `json:"ServiceId,omitempty" xml:"ServiceId,omitempty"`
-	// The timeout period of the authentication service. Unit: seconds.
+	// The timeout period of the authentication service, in seconds.
 	//
 	// example:
 	//
@@ -674,7 +674,7 @@ type ListGatewayAuthResponseBodyDataResultExternalAuthZ struct {
 	//
 	// true
 	WithRematchRoute *bool `json:"WithRematchRoute,omitempty" xml:"WithRematchRoute,omitempty"`
-	// Specifies whether to include the request body.
+	// Specifies whether to allow carrying the body.
 	//
 	// example:
 	//

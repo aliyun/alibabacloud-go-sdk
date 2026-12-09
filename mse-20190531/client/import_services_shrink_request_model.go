@@ -32,27 +32,29 @@ type iImportServicesShrinkRequest interface {
 type ImportServicesShrinkRequest struct {
 	// The language of the response. Valid values:
 	//
-	// - zh: Chinese.
+	// - zh: Chinese
 	//
-	// - en: English.
+	// - en: English
+	//
+	// Default value: zh.
 	//
 	// example:
 	//
 	// zh
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
-	// The Function Compute service alias. This parameter is required when the service source is Function Compute.
+	// The alias of the FC service. This parameter is required when the service source is FC.
 	//
 	// example:
 	//
 	// test-alias
 	FcAlias *string `json:"FcAlias,omitempty" xml:"FcAlias,omitempty"`
-	// The Function Compute service name. This parameter is required when the service source is Function Compute.
+	// The Function Compute (FC) service name. This parameter is used when the service source is Function Compute.
 	//
 	// example:
 	//
 	// guide
 	FcServiceName *string `json:"FcServiceName,omitempty" xml:"FcServiceName,omitempty"`
-	// The Function Compute service version. This parameter is required when the service source is Function Compute.
+	// The version of the FC service. This parameter is required when the service source is FC.
 	//
 	// example:
 	//
@@ -64,27 +66,23 @@ type ImportServicesShrinkRequest struct {
 	//
 	// gw-77e1153db6e14c0a8b1fae20bcb89ca5
 	GatewayUniqueId *string `json:"GatewayUniqueId,omitempty" xml:"GatewayUniqueId,omitempty"`
-	// The service list.
-	//
-	// example:
-	//
-	// DNS
+	// The list of services.
 	ServiceListShrink *string `json:"ServiceList,omitempty" xml:"ServiceList,omitempty"`
-	// The service source ID. This parameter is used when you add a service from a specified source.
+	// The ID of the service source. This parameter is used when you add services from a specified source.
 	//
 	// example:
 	//
 	// 100
 	SourceId *int64 `json:"SourceId,omitempty" xml:"SourceId,omitempty"`
-	// The service source. Valid values:
+	// The source of the service. Valid values:
 	//
-	// - MSE: Microservices Engine (MSE Nacos).
+	// - MSE: Microservices Engine (MSE Nacos)
 	//
-	// - K8s: Container Service for Kubernetes (ACK).
+	// - K8s: Container Service for Kubernetes (ACK)
 	//
-	// - VIP: Fixed address.
+	// - VIP: Fixed address
 	//
-	// - DNS: DNS domain name.
+	// - DNS: DNS domain name
 	//
 	// example:
 	//

@@ -62,19 +62,23 @@ type iUpdateGatewayAuthRequest interface {
 }
 
 type UpdateGatewayAuthRequest struct {
-	// The language of the response. Valid values: zh (default): Chinese. en: English.
+	// The language of the returned result. Valid values:
+	//
+	// - zh: Chinese. This is the default value.
+	//
+	// - en: English.
 	//
 	// example:
 	//
 	// zh
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
-	// The YAML configuration for complex mode.
+	// The YAML configuration for the complex mode.
 	//
 	// example:
 	//
-	// \\"\\"
+	// \"\"
 	AuthResourceConfig *string `json:"AuthResourceConfig,omitempty" xml:"AuthResourceConfig,omitempty"`
-	// The list of authorization rules for authentication. Multiple rule conditions have an OR relationship. Multiple matching items within a rule condition have an AND relationship.
+	// The list of authorization rules for authentication. Multiple rule conditions have an "OR" relationship, and multiple matching items within a rule condition have an "AND" relationship.
 	AuthResourceList []*UpdateGatewayAuthRequestAuthResourceList `json:"AuthResourceList,omitempty" xml:"AuthResourceList,omitempty" type:"Repeated"`
 	// The authorization resource mode. Valid values:
 	//
@@ -86,27 +90,27 @@ type UpdateGatewayAuthRequest struct {
 	//
 	// 1
 	AuthResourceMode *int32 `json:"AuthResourceMode,omitempty" xml:"AuthResourceMode,omitempty"`
-	// The application ID registered with the service. This parameter is used for OIDC/IDaaS.
+	// The application ID registered in the service. This parameter is used for OIDC or IDaaS.
 	//
 	// example:
 	//
 	// app_mnvxaavggw7hcdcnr6usi6***
 	ClientId *string `json:"ClientId,omitempty" xml:"ClientId,omitempty"`
-	// The application secret registered with the OIDC authentication service.
+	// The application secret registered in the OIDC authentication service.
 	//
 	// example:
 	//
 	// CS6EYfx3k9yTRR9EtQ2MXWP97P6UAUwFg4teoWJ19Z****
 	ClientSecret *string `json:"ClientSecret,omitempty" xml:"ClientSecret,omitempty"`
-	// The cookie domain name. After authentication succeeds, the cookie is sent to the specified domain name to maintain the logon state.
+	// The domain name of the cookie. After authentication, the cookie is sent to the specified domain name to maintain the logon state.
 	//
-	// Example: If you set `Cookie-domain=a.example.com`, the cookie is sent to the domain name `a.example.com`. If you set `Cookie-domain=.example.com`, the cookie is sent to all subdomains of `example.com`.
+	// For example, if you set `Cookie-domain=a.example.com`, the cookie is sent to the `a.example.com` domain name. If you set `Cookie-domain=.example.com`, the cookie is sent to all subdomains of `example.com`.
 	//
 	// example:
 	//
 	// test.com
 	CookieDomain *string `json:"CookieDomain,omitempty" xml:"CookieDomain,omitempty"`
-	// The list of resource record IDs to delete.
+	// The list of IDs of the deleted resource records.
 	DeleteResourceIdList []*int64 `json:"DeleteResourceIdList,omitempty" xml:"DeleteResourceIdList,omitempty" type:"Repeated"`
 	// The custom authentication information.
 	ExternalAuthZJSON *UpdateGatewayAuthRequestExternalAuthZJSON `json:"ExternalAuthZJSON,omitempty" xml:"ExternalAuthZJSON,omitempty" type:"Struct"`
@@ -116,27 +120,27 @@ type UpdateGatewayAuthRequest struct {
 	//
 	// gw-9cdcf8e4f58144059e73ff4c5ef9****
 	GatewayUniqueId *string `json:"GatewayUniqueId,omitempty" xml:"GatewayUniqueId,omitempty"`
-	// The authentication rule ID.
+	// The ID of the authentication rule.
 	//
 	// example:
 	//
 	// 719
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The authorization blacklist/whitelist mode. Valid values:
+	// The authorization blacklist and whitelist mode. Valid values:
 	//
-	// - true: whitelist mode. Hosts and paths in the list can be accessed without verification. All others require verification.
+	// - true: whitelist mode. Hosts and paths in the whitelist can be accessed without verification, while all other hosts and paths require verification.
 	//
-	// - false: blacklist mode. Hosts and paths in the list require verification. All others can be accessed directly.
+	// - false: blacklist mode. Hosts and paths in the blacklist require verification, while all other hosts and paths can be accessed directly.
 	//
 	// example:
 	//
 	// true
 	IsWhite *bool `json:"IsWhite,omitempty" xml:"IsWhite,omitempty"`
-	// Used when the authentication type is JWT or OIDC:
+	// The issuer. This parameter is used when the authentication type is JWT or OIDC.
 	//
-	// - JWT: the iss (issuer) in JWT claims, which specifies the token issuer.
+	// - JWT: specifies the `iss` (issuer) claim in the JWT.
 	//
-	// - OIDC: the iss (issuer) in OIDC claims, which specifies the token issuer.
+	// - OIDC: specifies the `iss` (issuer) claim in the OIDC token.
 	//
 	// example:
 	//
@@ -148,7 +152,7 @@ type UpdateGatewayAuthRequest struct {
 	//
 	// {"keys":[{"e":"AQAB","kid":"DHFbpoIUqrY8t2zpA2qXfCmr5VO5ZEr4RzHU_-envvQ","kty":"RSA","n":"xAE7eB6qugXyCAG3yhh7pkDkT65pHymX-P7KfIupjf59vsdo91bSP9C8H07pSAGQO1MV_xFj9VswgsCg4R6otmg5PV2He95lZdHtOcU5DXIg_pbhLdKXbi66GlVeK6ABZOUW3WYtnNHD-91gVuoeJT_DwtGGcp4ignkgXfkiEm4sw-4sfb4qdt5oLbyVpmW6x9cfa7vs2WTfURiCrBoUqgBo_-4WTiULmmHSGZHOjzwa8WtrtOQGsAFjIbno85jp6MnGGGZPYZbDAa_b3y5u-YpW7ypZrvD8BgtKVjgtQgZhLAGezMt0ua3DRrWnKqTZ0BJ_EyxOGuHJrLsn00fnMQ"}]}
 	Jwks *string `json:"Jwks,omitempty" xml:"Jwks,omitempty"`
-	// The user logon page URL of the IDaaS instance. This parameter is used for IDaaS.
+	// The URL of the user logon page for the IDaaS instance. This parameter is used for IDaaS.
 	//
 	// example:
 	//
@@ -160,7 +164,7 @@ type UpdateGatewayAuthRequest struct {
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The redirect URL after successful authorization. This parameter is used for OIDC/IDaaS and must be consistent with the redirect URL configured in OIDC/IDaaS.
+	// The redirect URL after successful authorization. This parameter is used for OIDC or IDaaS and must be consistent with the redirect URL configured in OIDC or IDaaS.
 	//
 	// example:
 	//
@@ -168,7 +172,7 @@ type UpdateGatewayAuthRequest struct {
 	RedirectUrl *string `json:"RedirectUrl,omitempty" xml:"RedirectUrl,omitempty"`
 	// The OIDC authorization scopes. This parameter is used for OIDC.
 	ScopesList []*string `json:"ScopesList,omitempty" xml:"ScopesList,omitempty" type:"Repeated"`
-	// The enabled status. Valid values:
+	// The enabling status. Valid values:
 	//
 	// - false: disabled.
 	//
@@ -178,15 +182,15 @@ type UpdateGatewayAuthRequest struct {
 	//
 	// true
 	Status *bool `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Used when the authentication type is JWT. The sub (subject) in JWT claims, which specifies the principal. Make sure that the value of the sub field in the JWT payload is consistent with the value configured here. If this parameter is not set or is empty, the value defaults to the value of the Issuer parameter.
+	// The subject. This parameter is used when the authentication type is JWT. It specifies the `sub` (subject) claim in the JWT. Make sure that the value of the `sub` field in the JWT payload is consistent with the value configured here. If this parameter is not specified or is empty, the default value is the same as the value of the Issuer parameter.
 	//
 	// example:
 	//
 	// example-app
 	Sub *string `json:"Sub,omitempty" xml:"Sub,omitempty"`
-	// The location where the JWT token is stored.
+	// The name of the JWT token.
 	//
-	// The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: `Authorization: Bearer token`.
+	// The token parameter to be verified. By default, the token is prefixed with `Bearer` and placed in the `Authorization` header, for example, `Authorization: Bearer token`.
 	//
 	// example:
 	//
@@ -194,7 +198,7 @@ type UpdateGatewayAuthRequest struct {
 	TokenName *string `json:"TokenName,omitempty" xml:"TokenName,omitempty"`
 	// The prefix of the JWT token.
 	//
-	// The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: `Authorization: Bearer token`.
+	// The token parameter to be verified. By default, the token is prefixed with `Bearer` and placed in the `Authorization` header, for example, `Authorization: Bearer token`.
 	//
 	// example:
 	//
@@ -206,11 +210,11 @@ type UpdateGatewayAuthRequest struct {
 	//
 	// true
 	TokenPass *bool `json:"TokenPass,omitempty" xml:"TokenPass,omitempty"`
-	// The JWT token type. Valid values:
+	// The JWT token position. Valid values:
 	//
-	// - HEADER: transmitted through a header.
+	// - HEADER: transmitted through the HTTP header.
 	//
-	// The token parameter information to be verified. By default, the token is placed in the Authorization header with the Bearer prefix. Example: Authorization: Bearer token.
+	// The token parameter to be verified. By default, the token is prefixed with `Bearer` and placed in the `Authorization` header, for example, `Authorization: Bearer token`.
 	//
 	// example:
 	//
@@ -224,7 +228,7 @@ type UpdateGatewayAuthRequest struct {
 	//
 	// - IDaaS
 	//
-	// - ExternalAuthZ: a self-managed authentication service.
+	// - ExternalAuthZ: self-managed authentication service
 	//
 	// example:
 	//
@@ -484,7 +488,7 @@ func (s *UpdateGatewayAuthRequest) Validate() error {
 }
 
 type UpdateGatewayAuthRequestAuthResourceList struct {
-	// The request headers of the rule. Currently only used for custom authentication.
+	// The request headers of the rule. This parameter is currently only used for custom authentication.
 	AuthResourceHeaderList []*UpdateGatewayAuthRequestAuthResourceListAuthResourceHeaderList `json:"AuthResourceHeaderList,omitempty" xml:"AuthResourceHeaderList,omitempty" type:"Repeated"`
 	// The ID of the domain name in the rule.
 	//
@@ -492,19 +496,19 @@ type UpdateGatewayAuthRequestAuthResourceList struct {
 	//
 	// 1765
 	DomainId *int64 `json:"DomainId,omitempty" xml:"DomainId,omitempty"`
-	// The resource record ID.
+	// The ID of the resource record.
 	//
 	// example:
 	//
 	// 1
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Specifies whether case sensitivity is enabled for the path. This parameter is used when creating custom authentication. Other authentication types enable case sensitivity by default. Valid values:
+	// Specifies whether the path is case-sensitive. This parameter is used when creating custom authentication. For other authentication types, case sensitivity is enabled by default. Valid values:
 	//
-	// - true: case sensitivity is enabled.
+	// - true: case-sensitive.
 	//
-	// - false: case sensitivity is disabled.
+	// - false: case-insensitive.
 	IgnoreCase *bool `json:"IgnoreCase,omitempty" xml:"IgnoreCase,omitempty"`
-	// The matching type for the request path. Valid values:
+	// The matching type of the request path. Valid values:
 	//
 	// - EQUAL: exact match.
 	//
@@ -600,7 +604,7 @@ func (s *UpdateGatewayAuthRequestAuthResourceList) Validate() error {
 }
 
 type UpdateGatewayAuthRequestAuthResourceListAuthResourceHeaderList struct {
-	// The request header name.
+	// The name of the request header.
 	//
 	// example:
 	//
@@ -616,9 +620,9 @@ type UpdateGatewayAuthRequestAuthResourceListAuthResourceHeaderList struct {
 	//
 	// - NOT_EXIST: does not exist.
 	//
-	// - INCLUDE: contains.
+	// - INCLUDE: includes.
 	//
-	// - EXCLUDE: does not contain.
+	// - EXCLUDE: excludes.
 	//
 	// - PREFIX: prefix.
 	//
@@ -678,11 +682,11 @@ func (s *UpdateGatewayAuthRequestAuthResourceListAuthResourceHeaderList) Validat
 }
 
 type UpdateGatewayAuthRequestExternalAuthZJSON struct {
-	// The allowed request header names.
+	// The names of the allowed request headers.
 	AllowRequestHeaders []*string `json:"AllowRequestHeaders,omitempty" xml:"AllowRequestHeaders,omitempty" type:"Repeated"`
-	// The allowed response header names.
+	// The names of the allowed response headers.
 	AllowUpstreamHeaders []*string `json:"AllowUpstreamHeaders,omitempty" xml:"AllowUpstreamHeaders,omitempty" type:"Repeated"`
-	// The maximum number of bytes for the body.
+	// The maximum number of bytes for the request body.
 	//
 	// example:
 	//
@@ -690,21 +694,21 @@ type UpdateGatewayAuthRequestExternalAuthZJSON struct {
 	BodyMaxBytes *int32 `json:"BodyMaxBytes,omitempty" xml:"BodyMaxBytes,omitempty"`
 	// The custom authentication mode. Valid values:
 	//
-	// - true: strict mode. When the authentication service is unavailable (connection establishment fails or a 5xx response is returned), the gateway rejects client requests.
+	// - true: strict mode. If the authentication service is unavailable (for example, the connection fails or a 5xx error is returned), the gateway rejects the client request.
 	//
-	// - false: loose mode. When the authentication service is unavailable (connection establishment fails or a 5xx response is returned), the gateway allows client requests.
+	// - false: loose mode. If the authentication service is unavailable (for example, the connection fails or a 5xx error is returned), the gateway allows the client request.
 	//
 	// example:
 	//
 	// true
 	IsRestrict *bool `json:"IsRestrict,omitempty" xml:"IsRestrict,omitempty"`
-	// The path of the authentication API provided by the authentication service. The API path must use prefix matching.
+	// The path of the authentication API provided by the authentication service. The API path must be prefix-matched.
 	//
 	// example:
 	//
 	// /auth
 	PrefixPath *string `json:"PrefixPath,omitempty" xml:"PrefixPath,omitempty"`
-	// The authentication service ID.
+	// The ID of the authentication service.
 	//
 	// example:
 	//
@@ -716,19 +720,19 @@ type UpdateGatewayAuthRequestExternalAuthZJSON struct {
 	//
 	// 10
 	Timeout *int32 `json:"Timeout,omitempty" xml:"Timeout,omitempty"`
-	// The header in which the token is located in the request message. Common values include Authorization and Cookie.
+	// The header in the request message that contains the token. Common headers include Authorization and Cookie.
 	//
 	// example:
 	//
 	// Authorization
 	TokenKey *string `json:"TokenKey,omitempty" xml:"TokenKey,omitempty"`
-	// Specifies whether to re-match routes after authentication is complete.
+	// Specifies whether to rematch the route after authentication is completed.
 	//
 	// example:
 	//
 	// true
 	WithRematchRoute *bool `json:"WithRematchRoute,omitempty" xml:"WithRematchRoute,omitempty"`
-	// Specifies whether to allow carrying the body.
+	// Specifies whether to allow the request body.
 	//
 	// example:
 	//

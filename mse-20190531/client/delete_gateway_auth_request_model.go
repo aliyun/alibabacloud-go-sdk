@@ -18,11 +18,7 @@ type iDeleteGatewayAuthRequest interface {
 }
 
 type DeleteGatewayAuthRequest struct {
-	// The language of the response. Valid values:
-	//
-	// - zh: Chinese. This is the default value.
-	//
-	// - en: English.
+	// The language of the response. Valid values: zh (Chinese, default) and en (English).
 	//
 	// example:
 	//

@@ -22,31 +22,33 @@ type iUpdateGatewayOptionShrinkRequest interface {
 type UpdateGatewayOptionShrinkRequest struct {
 	// The language of the response. Valid values:
 	//
-	// 	- zh: Chinese
+	// - zh: Chinese.
 	//
-	// 	- en: English
+	// - en: English.
 	//
 	// example:
 	//
 	// zh
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
-	// The ID of the gateway.
+	// The gateway ID.
 	//
 	// example:
 	//
 	// 421
 	GatewayId *int64 `json:"GatewayId,omitempty" xml:"GatewayId,omitempty"`
-	// The detailed configurations of the gateway.
+	// The details of the gateway options.
 	//
-	// 	- **TraceDetails**: the sampling description of Managed Service for OpenTelemetry. Content: TraceEnabled indicates whether Managed Service for OpenTelemetry is activated. Sample indicates the sampling rate of Managed Service for OpenTelemetry.
+	// - **TraceDetails**: the XTrace sampling description. Content: TraceEnabled specifies whether XTrace is enabled, and Sample specifies the sampling rate of XTrace.
 	//
-	// 	- **LogConfigDetails**: the description of Simple Log Service. Content: LogEnabled indicates whether Simple Log Service is activated. ProjectName indicates the Simple Log Service project to which logs are delivered. LogStoreName indicates the name of the Logstore.
+	// - **LogConfigDetails**: the log delivery service description. Content: LogEnabled specifies whether log delivery to Simple Log Service (SLS) is enabled, ProjectName specifies the destination project for log delivery, and LogStoreName specifies the name of the Logstore.
 	//
-	// 	- **EnableHardwareAcceleration**: indicates whether hardware acceleration is enabled.
+	// - **EnableHardwareAcceleration**: specifies whether to enable hardware acceleration.
 	//
-	// 	- **DisableHttp2Alpn**: indicates whether the HTTP/2 protocol is disabled.
+	// - **DisableHttp2Alpn**: specifies whether to disable the HTTP/2 protocol.
 	//
-	// 	- **EnableWaf**: indicates whether Web Application Firewall (WAF) is enabled.
+	// - **EnableWaf**: specifies whether to enable Web Application Firewall (WAF).
+	//
+	// Note: When this parameter is provided, it must include both the TraceDetails and LogConfigDetails sub-objects. Sub-fields such as TraceDetails.TraceEnable are required. If they are missing, InvalidParameter is returned.
 	GatewayOptionShrink *string `json:"GatewayOption,omitempty" xml:"GatewayOption,omitempty"`
 	// The unique ID of the gateway.
 	//

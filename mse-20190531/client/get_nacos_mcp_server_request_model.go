@@ -22,7 +22,11 @@ type iGetNacosMcpServerRequest interface {
 }
 
 type GetNacosMcpServerRequest struct {
-	// The language of the response. Valid values: zh (default): Chinese. en: English.
+	// The language in which the response is displayed. Valid values:
+	//
+	// - zh: Chinese. This is the default value.
+	//
+	// - en: English.
 	//
 	// example:
 	//

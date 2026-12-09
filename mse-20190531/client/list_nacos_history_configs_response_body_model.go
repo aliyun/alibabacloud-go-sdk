@@ -48,7 +48,7 @@ type ListNacosHistoryConfigsResponseBody struct {
 	//
 	// example:
 	//
-	// The request is processed successfully.
+	// 请求处理成功
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The page number.
 	//
@@ -211,7 +211,7 @@ type ListNacosHistoryConfigsResponseBodyHistoryItems struct {
 	//
 	// example:
 	//
-	// 23fdsf
+	// 123
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The timestamp when the configuration was last modified.
 	//

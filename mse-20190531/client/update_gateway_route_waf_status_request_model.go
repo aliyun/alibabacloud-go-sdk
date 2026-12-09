@@ -22,15 +22,15 @@ type iUpdateGatewayRouteWafStatusRequest interface {
 type UpdateGatewayRouteWafStatusRequest struct {
 	// The language of the response. Valid values:
 	//
-	// 	- zh: Chinese
+	// - zh: Chinese.
 	//
-	// 	- en: English
+	// - en: English.
 	//
 	// example:
 	//
 	// zh
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
-	// Specifies whether to activate Web Application Firewall (WAF).
+	// Specifies whether to enable WAF.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type UpdateGatewayRouteWafStatusRequest struct {
 	//
 	// gw-86575c0bc9f04ecfbacb92b8e392****
 	GatewayUniqueId *string `json:"GatewayUniqueId,omitempty" xml:"GatewayUniqueId,omitempty"`
-	// The ID of the route.
+	// The route entry ID.
 	//
 	// example:
 	//

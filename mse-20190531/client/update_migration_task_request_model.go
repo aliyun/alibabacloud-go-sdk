@@ -74,7 +74,7 @@ type UpdateMigrationTaskRequest struct {
 	//
 	// example:
 	//
-	// Source cluster
+	// 来源集群
 	OriginInstanceName *string `json:"OriginInstanceName,omitempty" xml:"OriginInstanceName,omitempty"`
 	// The list of namespaces. This parameter is optional if applications are migrated from a Nacos instance.
 	//
@@ -86,7 +86,7 @@ type UpdateMigrationTaskRequest struct {
 	//
 	// example:
 	//
-	// This is a description.
+	// 这是一段描述
 	ProjectDesc *string `json:"ProjectDesc,omitempty" xml:"ProjectDesc,omitempty"`
 	// The extended request parameter in the JSON format.
 	//
@@ -104,7 +104,7 @@ type UpdateMigrationTaskRequest struct {
 	//
 	// example:
 	//
-	// Target cluster
+	// 目标集群
 	TargetClusterName *string `json:"TargetClusterName,omitempty" xml:"TargetClusterName,omitempty"`
 	// The URL of the destination instance.
 	//

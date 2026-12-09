@@ -28,7 +28,7 @@ type iListExportZookeeperDataResponseBody interface {
 type ListExportZookeeperDataResponseBody struct {
 	// The details of the data.
 	Data []*ListExportZookeeperDataResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The dynamic part in the error message. This parameter is used to replace the \\*\\*%s\\*\\	- variable in the **ErrMessage*	- parameter.
+	// The dynamic part in the error message. This parameter is used to replace the \*\*%s\*\	- variable in the **ErrMessage*	- parameter.
 	//
 	// > If the return value of the **ErrMessage*	- parameter is **The Value of Input Parameter %s is not valid*	- and the return value of the **DynamicMessage*	- parameter is **DtsJobId**, the specified **DtsJobId*	- parameter is invalid.
 	//

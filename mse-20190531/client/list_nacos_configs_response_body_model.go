@@ -56,7 +56,7 @@ type ListNacosConfigsResponseBody struct {
 	//
 	// example:
 	//
-	// Request processed successfully
+	// The request is processed successfully
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The page number.
 	//
@@ -76,9 +76,9 @@ type ListNacosConfigsResponseBody struct {
 	//
 	// 4081087F-3429-5873-A1E7-D4B5479D0B84
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// The request result. Valid values:
 	//
-	// - `true`: The request is successful.
+	// - `true`: The request succeeds.
 	//
 	// - `false`: The request fails.
 	//
@@ -212,7 +212,7 @@ type ListNacosConfigsResponseBodyConfigurations struct {
 	//
 	// test
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The tags of the configuration. Multiple tags are separated by commas.
+	// The tags of the configuration. Separate multiple tags with commas (,).
 	//
 	// example:
 	//

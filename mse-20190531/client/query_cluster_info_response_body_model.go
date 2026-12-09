@@ -344,6 +344,10 @@ type QueryClusterInfoResponseBodyData struct {
 	// enterprise
 	SecurityGroupType *string `json:"SecurityGroupType,omitempty" xml:"SecurityGroupType,omitempty"`
 	// The tags.
+	//
+	// example:
+	//
+	// {"env":"test"}
 	Tags map[string]interface{} `json:"Tags,omitempty" xml:"Tags,omitempty"`
 	// The vSwitch ID.
 	//

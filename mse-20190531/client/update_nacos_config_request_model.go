@@ -64,7 +64,7 @@ type UpdateNacosConfigRequest struct {
 	//
 	// example:
 	//
-	// test
+	// attribute1=1221111\r\nattribute2=Chinese\r\nattribute3=abc11\r\nattribute4=1.00111
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The ID of the configuration.
 	//

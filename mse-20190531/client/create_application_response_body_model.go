@@ -31,10 +31,6 @@ type CreateApplicationResponseBody struct {
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The data.
-	//
-	// example:
-	//
-	// data
 	Data *CreateApplicationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -160,7 +156,7 @@ type CreateApplicationResponseBodyData struct {
 	//
 	// example:
 	//
-	// {\\"rpcTypes\\":[\\"dubbo\\",\\"springCloud\\"]}
+	// {\"rpcTypes\":[\"dubbo\",\"springCloud\"]}
 	ExtraInfo *string `json:"ExtraInfo,omitempty" xml:"ExtraInfo,omitempty"`
 	// The programming language of the application.
 	//

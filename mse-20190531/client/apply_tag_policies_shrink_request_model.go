@@ -79,6 +79,10 @@ type ApplyTagPoliciesShrinkRequest struct {
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
 	// The routing rules.
+	//
+	// example:
+	//
+	// {"gray":{"Enable":true,"Name":"gray","Rate":10}}
 	RulesShrink *string `json:"Rules,omitempty" xml:"Rules,omitempty"`
 }
 

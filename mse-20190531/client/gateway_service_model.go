@@ -52,7 +52,7 @@ type GatewayService struct {
 	//
 	// example:
 	//
-	// [\\"192.168.0.xxx:80\\"]
+	// [\"192.168.0.xxx:80\"]
 	MetaInfo *string `json:"MetaInfo,omitempty" xml:"MetaInfo,omitempty"`
 	// The name of the service.
 	//

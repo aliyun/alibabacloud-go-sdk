@@ -28,11 +28,11 @@ type iListApplicationsWithTagRulesRequest interface {
 }
 
 type ListApplicationsWithTagRulesRequest struct {
-	// The language of the returned information. Valid values:
+	// The language of the response. Valid values:
 	//
-	// - zh: Chinese
+	// - zh: Chinese.
 	//
-	// - en: English
+	// - en: English.
 	//
 	// example:
 	//

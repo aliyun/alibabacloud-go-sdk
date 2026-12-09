@@ -24,13 +24,13 @@ type iUpdateGatewayAuthResponseBody interface {
 }
 
 type UpdateGatewayAuthResponseBody struct {
-	// The response code. The value is synchronized with the success parameter.
+	// The code. This field is used only to synchronize with the success field.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The authentication rule ID.
+	// The ID of the authentication rule.
 	//
 	// example:
 	//
@@ -54,11 +54,11 @@ type UpdateGatewayAuthResponseBody struct {
 	//
 	// 316F5F64-F73D-42DC-8632-01E308B6****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// The request result. Valid values:
 	//
-	// - `true`: The request was successful.
+	// - `true`: The request is successful.
 	//
-	// - `false`: The request failed.
+	// - `false`: The request fails.
 	//
 	// example:
 	//

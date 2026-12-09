@@ -32,11 +32,11 @@ type iUpdateServiceSourceShrinkRequest interface {
 }
 
 type UpdateServiceSourceShrinkRequest struct {
-	// The language of the response. Valid values:
+	// The language of the returned information. Valid values:
 	//
-	// 	- zh: Chinese.
+	// - zh: Chinese.
 	//
-	// 	- en: English.
+	// - en: English.
 	//
 	// example:
 	//
@@ -48,29 +48,25 @@ type UpdateServiceSourceShrinkRequest struct {
 	//
 	// c9ad2a0717032427e920754e25b49e3b5
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
-	// The ID of the gateway.
+	// The gateway ID.
 	//
 	// example:
 	//
 	// 429
 	GatewayId *int64 `json:"GatewayId,omitempty" xml:"GatewayId,omitempty"`
-	// The unique ID of the gateway.
+	// The unique ID of the gateway. Note: This parameter is actually required.
 	//
 	// example:
 	//
 	// gw-cdd1bb9bfb8341e9805f931a3ba1f4c6
 	GatewayUniqueId *string `json:"GatewayUniqueId,omitempty" xml:"GatewayUniqueId,omitempty"`
-	// The ID of the service source.
+	// The service source ID.
 	//
 	// example:
 	//
 	// 63
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The configurations of Ingress resources.
-	//
-	// example:
-	//
-	// zh
+	// The Ingress configurations.
 	IngressOptionsRequestShrink *string `json:"IngressOptionsRequest,omitempty" xml:"IngressOptionsRequest,omitempty"`
 	// The name.
 	//
@@ -78,23 +74,27 @@ type UpdateServiceSourceShrinkRequest struct {
 	//
 	// istio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// An array of service root paths.
+	// The array of service root paths.
 	PathListShrink *string `json:"PathList,omitempty" xml:"PathList,omitempty"`
-	// The service source. Valid values:
+	// The source. Valid values:
 	//
-	// 	- K8s: ACK cluster.
+	// - K8s: container service.
 	//
-	// 	- MSE: Nacos instance.
+	// - MSE: Nacos.
+	//
+	// Note: This parameter is actually required.
 	//
 	// example:
 	//
 	// K8s
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The type of the service source. Valid values:
+	// The type. Valid values:
 	//
-	// 	- K8s: ACK cluster.
+	// - K8s: container service.
 	//
-	// 	- NACOS: Nacos instance.
+	// - NACOS: Nacos.
+	//
+	// Note: This parameter is not used in the current version. Use the Source parameter to specify the service source type.
 	//
 	// example:
 	//

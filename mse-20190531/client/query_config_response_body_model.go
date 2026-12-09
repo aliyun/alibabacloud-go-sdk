@@ -24,7 +24,7 @@ type iQueryConfigResponseBody interface {
 }
 
 type QueryConfigResponseBody struct {
-	// The result code returned.
+	// The result code.
 	//
 	// example:
 	//
@@ -38,23 +38,23 @@ type QueryConfigResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The message returned.
+	// The message.
 	//
 	// example:
 	//
-	// The request is processed successfully.
+	// Request processed successfully
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 8BD1E58D-0755-42AC-A599-E6B55112EC53
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// The request result. Valid values:
 	//
-	// - `true`: The request was successful.
+	// - true: The request is successful.
 	//
-	// - `false`: The request failed.
+	// - false: The request fails.
 	//
 	// example:
 	//
@@ -134,245 +134,249 @@ func (s *QueryConfigResponseBody) Validate() error {
 }
 
 type QueryConfigResponseBodyData struct {
-	// The switch for ZooKeeper SASL-based forced identity authentication.
+	// The ZooKeeper SASL forced authentication switch.
 	//
 	// example:
 	//
 	// true
 	AuthEnabled *bool `json:"AuthEnabled,omitempty" xml:"AuthEnabled,omitempty"`
-	// A reserved field.
+	// The reserved field.
 	//
 	// example:
 	//
 	// none
 	AutopurgePurgeInterval *string `json:"AutopurgePurgeInterval,omitempty" xml:"AutopurgePurgeInterval,omitempty"`
-	// A reserved field.
+	// The reserved field.
 	//
 	// example:
 	//
 	// none
 	AutopurgeSnapRetainCount *string `json:"AutopurgeSnapRetainCount,omitempty" xml:"AutopurgeSnapRetainCount,omitempty"`
-	// The name of the cluster.
+	// The cluster name.
 	//
 	// example:
 	//
 	// name
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The Nacos configuration. This parameter indicates whether RAM authentication is enabled for the configuration center. Valid values:
+	// The Nacos configuration. Specifies whether RAM authentication is enabled for the configuration center. Valid values:
 	//
-	// - `true`: enabled
+	// - true: Enabled.
 	//
-	// - `false`: disabled
+	// - false: Disabled.
 	//
 	// example:
 	//
 	// true
 	ConfigAuthEnabled *bool `json:"ConfigAuthEnabled,omitempty" xml:"ConfigAuthEnabled,omitempty"`
-	// The Nacos configuration. This parameter indicates whether the configuration center of the current cluster supports RAM authentication. Valid values:
+	// The Nacos configuration. Specifies whether the configuration center of the current cluster supports Resource Access Management (RAM) authentication. Valid values:
 	//
-	// - `true`: supported
+	// - true: Supported.
 	//
-	// - `false`: not supported
+	// - false: Not supported.
 	//
 	// example:
 	//
 	// true
 	ConfigAuthSupported *bool `json:"ConfigAuthSupported,omitempty" xml:"ConfigAuthSupported,omitempty"`
-	// The maximum size of the content of a single configuration. Unit: KB.
+	// The maximum content size for a single configuration, in KB.
 	//
 	// example:
 	//
 	// 100
 	ConfigContentLimit *int64 `json:"ConfigContentLimit,omitempty" xml:"ConfigContentLimit,omitempty"`
-	// The Nacos configuration. This parameter indicates whether configuration encryption is enabled for the cluster. Valid values:
+	// The Nacos configuration. Specifies whether configuration encryption is enabled in the configuration center of the current cluster. Valid values:
 	//
-	// - `true`: enabled
+	// - true: Enabled.
 	//
-	// - `false`: disabled
+	// - false: Disabled.
 	//
 	// example:
 	//
 	// true
 	ConfigSecretEnabled *bool `json:"ConfigSecretEnabled,omitempty" xml:"ConfigSecretEnabled,omitempty"`
-	// The Nacos configuration. This parameter indicates whether the cluster supports configuration encryption. Valid values:
+	// The Nacos configuration. Specifies whether the current cluster supports configuration encryption in the configuration center. Valid values:
 	//
-	// - `true`: supported
+	// - true: Supported.
 	//
-	// - `false`: not supported
+	// - false: Not supported.
 	//
 	// example:
 	//
 	// true
 	ConfigSecretSupported *bool `json:"ConfigSecretSupported,omitempty" xml:"ConfigSecretSupported,omitempty"`
-	// Specifies whether to enable the Nacos open source console.
+	// Specifies whether the Nacos open source console is enabled.
 	//
 	// example:
 	//
 	// true
 	ConsoleUIEnabled *bool `json:"ConsoleUIEnabled,omitempty" xml:"ConsoleUIEnabled,omitempty"`
-	// Specifies whether to enable the four-letter words command.
+	// Specifies whether four-letter-word commands are enabled.
 	//
 	// example:
 	//
 	// true
 	Enable4lw *bool `json:"Enable4lw,omitempty" xml:"Enable4lw,omitempty"`
-	// Specifies whether to enable port 8761 for access to the Eureka protocol. If you disable this port, applications cannot use the Eureka protocol for service registration and discovery.
+	// Specifies whether to open port 8761 for Eureka protocol access. If this port is closed, applications cannot use the Eureka protocol for service registration and discovery.
 	//
 	// example:
 	//
 	// true
 	EurekaSupported *bool `json:"EurekaSupported,omitempty" xml:"EurekaSupported,omitempty"`
-	// The ZooKeeper parameter that specifies whether to enable the TTL configuration.
+	// The ZooKeeper parameter. Specifies whether TTL configuration is enabled.
 	//
 	// example:
 	//
 	// true
 	ExtendedTypesEnable *bool `json:"ExtendedTypesEnable,omitempty" xml:"ExtendedTypesEnable,omitempty"`
-	// The ZooKeeper configuration. This parameter indicates the maximum connection duration of an instance. Unit: seconds.
+	// The ZooKeeper configuration. The maximum connection time for the instance, in seconds.
 	//
 	// example:
 	//
 	// 100
 	InitLimit *string `json:"InitLimit,omitempty" xml:"InitLimit,omitempty"`
-	// The ZooKeeper configuration. This parameter indicates the maximum data size of each node. Unit: bytes.
+	// The ZooKeeper configuration. The maximum amount of data for each node, in bytes.
 	//
 	// example:
 	//
 	// 1
 	JuteMaxbuffer *string `json:"JuteMaxbuffer,omitempty" xml:"JuteMaxbuffer,omitempty"`
-	// A reserved field.
+	// The reserved field.
 	//
 	// example:
 	//
 	// none
 	JvmFlagsCustom *string `json:"JvmFlagsCustom,omitempty" xml:"JvmFlagsCustom,omitempty"`
-	// The Nacos configuration. This parameter indicates whether Mesh Configuration Protocol (MCP) is enabled. Valid values:
+	// The Nacos configuration. Specifies whether MCP is enabled. Valid values:
 	//
-	// - `true`: enabled
+	// - true: Enabled.
 	//
-	// - `false`: disabled
+	// - false: Disabled.
 	//
 	// example:
 	//
 	// true
 	MCPEnabled *bool `json:"MCPEnabled,omitempty" xml:"MCPEnabled,omitempty"`
-	// The Nacos configuration. This parameter indicates whether MCP is supported. Valid values:
+	// The Nacos configuration. Specifies whether MCP is supported. Valid values:
 	//
-	// - `true`: supported
+	// - true: Supported.
 	//
-	// - `false`: not supported
+	// - false: Not supported.
 	//
 	// example:
 	//
 	// true
 	MCPSupported *bool `json:"MCPSupported,omitempty" xml:"MCPSupported,omitempty"`
-	// The ZooKeeper configuration. This parameter indicates the number of connections between a client and a server.<br>
-	//
-	// If this parameter is set to 0, no limit is imposed.<br>
+	// The ZooKeeper configuration. The maximum number of connections between a single client and a single server. If this parameter is set to 0, no limit is imposed.
 	//
 	// example:
 	//
 	// 0
 	MaxClientCnxns *string `json:"MaxClientCnxns,omitempty" xml:"MaxClientCnxns,omitempty"`
-	// The ZooKeeper configuration. This parameter indicates the maximum timeout duration.
+	// The ZooKeeper configuration. The maximum timeout period.
 	//
 	// example:
 	//
 	// -1
 	MaxSessionTimeout *string `json:"MaxSessionTimeout,omitempty" xml:"MaxSessionTimeout,omitempty"`
-	// The ZooKeeper configuration. This parameter indicates the minimum timeout duration.
+	// The ZooKeeper configuration. The minimum timeout period.
 	//
 	// example:
 	//
 	// -1
 	MinSessionTimeout *string `json:"MinSessionTimeout,omitempty" xml:"MinSessionTimeout,omitempty"`
-	// The runtime configuration of Nacos.
+	// The Nacos runtime configuration.
 	NacosRunningEnv *QueryConfigResponseBodyDataNacosRunningEnv `json:"NacosRunningEnv,omitempty" xml:"NacosRunningEnv,omitempty" type:"Struct"`
-	// The Nacos configuration. This parameter indicates whether RAM authentication is enabled for the service registry. Valid values:
+	// The Nacos configuration. Specifies whether RAM authentication is enabled for the registry center. Valid values:
 	//
-	// - `true`: enabled
+	// - true: Enabled.
 	//
-	// - `false`: disabled
+	// - false: Disabled.
 	//
 	// example:
 	//
 	// false
 	NamingAuthEnabled *bool `json:"NamingAuthEnabled,omitempty" xml:"NamingAuthEnabled,omitempty"`
-	// The Nacos configuration. This parameter indicates whether the cluster supports RAM authentication for services. Valid values:
+	// The Nacos configuration. Specifies whether the current cluster supports RAM authentication for services. Valid values:
 	//
-	// - `true`: supported
+	// - true: Supported.
 	//
-	// - `false`: not supported
+	// - false: Not supported.
 	//
 	// example:
 	//
 	// true
 	NamingAuthSupported *bool `json:"NamingAuthSupported,omitempty" xml:"NamingAuthSupported,omitempty"`
-	// The Nacos configuration. This parameter indicates whether the cluster supports service creation. Valid values:
+	// The Nacos configuration. Specifies whether the current cluster supports service creation. Valid values:
 	//
-	// - `true`: supported
+	// - true: Supported.
 	//
-	// - `false`: not supported
+	// - false: Not supported.
 	//
 	// example:
 	//
 	// true
 	NamingCreateServiceSupported *bool `json:"NamingCreateServiceSupported,omitempty" xml:"NamingCreateServiceSupported,omitempty"`
-	// The ZooKeeper configuration. This parameter indicates whether the super permission is enabled. Valid values:
+	// The ZooKeeper configuration. Specifies whether super permissions are enabled. Valid values:
 	//
-	// - `true`: enabled
+	// - true: Enabled.
 	//
-	// - `false`: disabled
+	// - false: Disabled.
 	//
 	// example:
 	//
 	// true
 	OpenSuperAcl *bool `json:"OpenSuperAcl,omitempty" xml:"OpenSuperAcl,omitempty"`
-	// The password. This parameter is returned only when OpenSuperAcl is set to true.
+	// The user password. This value is displayed when OpenSuperAcl is set to true.
 	//
 	// example:
 	//
 	// password
 	PassWord *string `json:"PassWord,omitempty" xml:"PassWord,omitempty"`
+	// Specifies whether the Prometheus service discovery protocol is enabled. Valid values:
+	//
+	// - true: Enabled.
+	//
+	// - false: Disabled.
+	//
 	// example:
 	//
 	// true
 	PrometheusSdProtocolEnabled *string `json:"PrometheusSdProtocolEnabled,omitempty" xml:"PrometheusSdProtocolEnabled,omitempty"`
-	// Indicates whether the cluster is restarted and the new configuration is applied. Valid values:
+	// Specifies whether the current cluster has been restarted and the new configuration is applied. Valid values:
 	//
-	// - `true`: The cluster is restarted.
+	// - true: The restart succeeded.
 	//
-	// - `false`: The cluster fails to be restarted.
+	// - false: The restart failed.
 	//
 	// example:
 	//
 	// true
 	RestartFlag *bool `json:"RestartFlag,omitempty" xml:"RestartFlag,omitempty"`
-	// The ZooKeeper configuration. This parameter indicates the frequency of generating snapshots.
+	// The ZooKeeper configuration. The frequency of generating snapshots.
 	//
 	// example:
 	//
 	// 100000
 	SnapshotCount *string `json:"SnapshotCount,omitempty" xml:"SnapshotCount,omitempty"`
-	// The ZooKeeper configuration. This parameter indicates the connection timeout duration of an instance. Unit: seconds.
+	// The ZooKeeper configuration. The connection timeout period for the instance, in seconds.
 	//
 	// example:
 	//
 	// 10
 	SyncLimit *string `json:"SyncLimit,omitempty" xml:"SyncLimit,omitempty"`
-	// MSE Nacos instances of version 2.1.2.1 or later support Transport Layer Security (TLS) encryption. The version of the Nacos client must be 2.2.1 or later. After you enable TLS, the performance may decrease by about 10%. You must evaluate the system capacity. For more information about the operations, see Nacos TLS transport encryption.
+	// MSE Nacos supports TLS encryption in transit starting from version 2.1.2.1. You must upgrade nacos-client to version 2.2.1 or later. After TLS is enabled, performance decreases by about 10%. Evaluate the system capacity properly. For operation guidelines, refer to Nacos TLS encryption in transit.
 	//
 	// example:
 	//
 	// true
 	TLSEnabled *bool `json:"TLSEnabled,omitempty" xml:"TLSEnabled,omitempty"`
-	// The ZooKeeper configuration. This parameter indicates a unit of time in the engine. The default value is 2000. Unit: milliseconds.
+	// The ZooKeeper configuration. A time unit in the engine. The default value is 2000 milliseconds.
 	//
 	// example:
 	//
 	// 2000
 	TickTime *string `json:"TickTime,omitempty" xml:"TickTime,omitempty"`
-	// The username. This parameter is returned only when OpenSuperAcl is set to true.
+	// The username. This value is displayed when OpenSuperAcl is set to true.
 	//
 	// example:
 	//
@@ -704,14 +708,26 @@ func (s *QueryConfigResponseBodyData) Validate() error {
 }
 
 type QueryConfigResponseBodyDataNacosRunningEnv struct {
-	// The switch for push-empty protection.
+	// Specifies whether empty push protection is enabled.
 	//
 	// example:
 	//
 	// true
-	EmptyProtect *bool                                                  `json:"emptyProtect,omitempty" xml:"emptyProtect,omitempty"`
-	FenceEnabled *bool                                                  `json:"fenceEnabled,omitempty" xml:"fenceEnabled,omitempty"`
-	FencePolicy  *QueryConfigResponseBodyDataNacosRunningEnvFencePolicy `json:"fencePolicy,omitempty" xml:"fencePolicy,omitempty" type:"Struct"`
+	EmptyProtect *bool `json:"emptyProtect,omitempty" xml:"emptyProtect,omitempty"`
+	// Specifies whether Nacos security protection is enabled. Valid values:
+	//
+	// - true: Enabled.
+	//
+	// - false: Disabled.
+	FenceEnabled *bool `json:"fenceEnabled,omitempty" xml:"fenceEnabled,omitempty"`
+	// The Nacos security protection policy.
+	FencePolicy *QueryConfigResponseBodyDataNacosRunningEnvFencePolicy `json:"fencePolicy,omitempty" xml:"fencePolicy,omitempty" type:"Struct"`
+	// Specifies whether Nacos canary authentication is enabled. Valid values:
+	//
+	// - true: Enabled.
+	//
+	// - false: Disabled.
+	//
 	// example:
 	//
 	// false
@@ -772,8 +788,12 @@ func (s *QueryConfigResponseBodyDataNacosRunningEnv) Validate() error {
 }
 
 type QueryConfigResponseBodyDataNacosRunningEnvFencePolicy struct {
-	EnabledModules  []*string          `json:"enabledModules,omitempty" xml:"enabledModules,omitempty" type:"Repeated"`
+	// The list of modules for which security protection is enabled.
+	EnabledModules []*string `json:"enabledModules,omitempty" xml:"enabledModules,omitempty" type:"Repeated"`
+	// The interception policy mapping for security protection.
 	InterceptPolicy map[string]*string `json:"interceptPolicy,omitempty" xml:"interceptPolicy,omitempty"`
+	// The service name for security protection.
+	//
 	// example:
 	//
 	// query_security_check

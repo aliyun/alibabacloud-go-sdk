@@ -86,9 +86,7 @@ type CreateSentinelBlockFallbackDefinitionRequest struct {
 	//
 	// example:
 	//
-	// 1 Web
-	//
-	// 2 Rpc
+	// 1
 	ResourceClassification *int32 `json:"ResourceClassification,omitempty" xml:"ResourceClassification,omitempty"`
 	// The scenario, uniformly fill in default.
 	//

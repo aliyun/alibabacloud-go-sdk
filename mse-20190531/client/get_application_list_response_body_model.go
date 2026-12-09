@@ -26,7 +26,7 @@ type GetApplicationListResponseBody struct {
 	//
 	// example:
 	//
-	// The request is processed successfully.
+	// 请求处理成功
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//

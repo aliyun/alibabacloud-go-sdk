@@ -38,7 +38,7 @@ type QuerySwimmingLaneByIdResponseBody struct {
 	//
 	// example:
 	//
-	// The request is processed successfully.
+	// 请求处理成功
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -437,7 +437,7 @@ type QuerySwimmingLaneByIdResponseBodyDataEntryRulesRestItems struct {
 	//
 	// example:
 	//
-	// x
+	// gray
 	Datum *string `json:"datum,omitempty" xml:"datum,omitempty"`
 	// The divisor.
 	//

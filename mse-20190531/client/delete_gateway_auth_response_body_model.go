@@ -24,7 +24,7 @@ type iDeleteGatewayAuthResponseBody interface {
 }
 
 type DeleteGatewayAuthResponseBody struct {
-	// The code returned in synchronization with the Success parameter. When Success is true, the value is 200.
+	// The status code that is synchronized with the Success parameter. If Success is true, the value of Code is 200.
 	//
 	// example:
 	//
@@ -52,9 +52,9 @@ type DeleteGatewayAuthResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request is successful.
+	// - `true`: The request is successful.
 	//
-	// - false: The request fails.
+	// - `false`: The request fails.
 	//
 	// example:
 	//
@@ -134,17 +134,17 @@ func (s *DeleteGatewayAuthResponseBody) Validate() error {
 }
 
 type DeleteGatewayAuthResponseBodyData struct {
-	// The application ID registered for the service. This parameter is used for OIDC or IDaaS.
+	// The application ID registered in the service. This parameter is used for OIDC or IDaaS.
 	//
 	// example:
 	//
 	// example-app
 	ClientId *string `json:"ClientId,omitempty" xml:"ClientId,omitempty"`
-	// The application secret registered for the service. This parameter is used for OIDC or IDaaS.
+	// The application secret registered in the service. This parameter is used for OIDC or IDaaS.
 	//
 	// example:
 	//
-	// xxxxx
+	// example****secret
 	ClientSecret *string `json:"ClientSecret,omitempty" xml:"ClientSecret,omitempty"`
 	// The domain name of the cookie. After authentication, the cookie is sent to the specified domain name to maintain the logon status. This parameter is used for OIDC or IDaaS.
 	//
@@ -152,7 +152,7 @@ type DeleteGatewayAuthResponseBodyData struct {
 	//
 	// test.com
 	CookieDomain *string `json:"CookieDomain,omitempty" xml:"CookieDomain,omitempty"`
-	// The gateway ID.
+	// The ID of the gateway.
 	//
 	// example:
 	//
@@ -182,21 +182,21 @@ type DeleteGatewayAuthResponseBodyData struct {
 	//
 	// 120
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The authorization blacklist and whitelist mode. Valid values:
+	// The authorization blacklists and whitelists pattern. Valid values:
 	//
-	// - true: whitelist mode. Hosts and paths in the whitelist can be accessed without verification, while all other hosts and paths require verification.
+	// - true: whitelist pattern. Hosts and paths in the list can be accessed without verification, while all other hosts and paths require verification.
 	//
-	// - false: blacklist mode. Hosts and paths in the blacklist require verification, while all other hosts and paths can be accessed directly.
+	// - false: blacklist pattern. Hosts and paths in the list require verification, while all other hosts and paths can be accessed directly.
 	//
 	// example:
 	//
 	// true
 	IsWhite *bool `json:"IsWhite,omitempty" xml:"IsWhite,omitempty"`
-	// The issuer used when the authentication type is JWT or OIDC:
+	// This parameter is used when the authentication type is JWT or OIDC:
 	//
-	// - JWT: the iss (issuer) claim of the JWT, which represents the issuer.
+	// - JWT: the iss (issuer) claim of the JWT, which indicates the issuer.
 	//
-	// - OIDC: the iss (issuer) claim of the OIDC, which represents the issuer.
+	// - OIDC: the iss (issuer) claim of the OIDC token, which indicates the issuer.
 	//
 	// example:
 	//
@@ -232,7 +232,7 @@ type DeleteGatewayAuthResponseBodyData struct {
 	//
 	// https://daxxxxcn.aliyunidaas.com/
 	LoginUrl *string `json:"LoginUrl,omitempty" xml:"LoginUrl,omitempty"`
-	// The authentication name.
+	// The name of the authentication.
 	//
 	// example:
 	//
@@ -248,15 +248,15 @@ type DeleteGatewayAuthResponseBodyData struct {
 	ScopesList []*string `json:"ScopesList,omitempty" xml:"ScopesList,omitempty" type:"Repeated"`
 	// The enabling status. Valid values:
 	//
-	// - true: enabled.
-	//
 	// - false: disabled.
+	//
+	// - true: enabled.
 	//
 	// example:
 	//
 	// true
 	Status *bool `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The name of the token parameter to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header. Example: `Authorization: Bearer token`.
+	// The name of the token parameter to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, `Authorization: Bearer token`.
 	//
 	// example:
 	//
@@ -276,9 +276,9 @@ type DeleteGatewayAuthResponseBodyData struct {
 	TokenPass *bool `json:"TokenPass,omitempty" xml:"TokenPass,omitempty"`
 	// The position of the JWT token. Valid values:
 	//
-	// - HEADER: transmitted through the header.
+	// - HEADER: The token is transmitted in the header.
 	//
-	// The token parameter to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header. Example: `Authorization: Bearer token`.
+	// The token parameter to be verified. By default, the token is prefixed with Bearer and placed in the Authorization header, for example, Authorization: Bearer token.
 	//
 	// example:
 	//
@@ -292,7 +292,7 @@ type DeleteGatewayAuthResponseBodyData struct {
 	//
 	// - IDaaS
 	//
-	// - ExternalAuthZ: custom authentication service.
+	// - ExternalAuthZ: a self-managed authentication service.
 	//
 	// example:
 	//
