@@ -16,7 +16,7 @@ type iCreateDataIngestionResponseBody interface {
 }
 
 type CreateDataIngestionResponseBody struct {
-	// The data ingestion ID.
+	// The ID of the data ingestion.
 	//
 	// example:
 	//

@@ -26,39 +26,39 @@ type iListAlertAggregationsResponseBody interface {
 }
 
 type ListAlertAggregationsResponseBody struct {
-	// The list of alert groups returned based on the specified aggregation method, sorted in descending order of the number of alerts.
+	// The list of alert groups returned based on the specified aggregation method. The alert groups are sorted in descending order of the number of alerts.
 	AlertAggregations []*ListAlertAggregationsResponseBodyAlertAggregations `json:"AlertAggregations,omitempty" xml:"AlertAggregations,omitempty" type:"Repeated"`
-	// The maximum number of entries returned for this request.
+	// The maximum number of entries returned in this request.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query.
+	// The pagination token for the next query.
 	//
 	// example:
 	//
 	// AAAAAUqcj6VO4E3ECWIrFczs****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The page number.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries to return on each page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 9AAA9ED9-78F4-5021-86DC-D51C7511****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -151,11 +151,13 @@ func (s *ListAlertAggregationsResponseBody) Validate() error {
 }
 
 type ListAlertAggregationsResponseBodyAlertAggregations struct {
-	// The list of account display values involved in the aggregation group, which corresponds one-to-one with the order of AccountIds. If the username is valid and different from the account ID, the format is "Username/Account ID". Otherwise, only the account ID is returned.
+	// The list of display values for the accounts involved in the aggregation group. The order corresponds to the AccountIds list one by one. If the username is valid and different from the account ID, the format is \"username/account ID\". Otherwise, only the account ID is returned.
 	AccountDisplayValues []*string `json:"AccountDisplayValues,omitempty" xml:"AccountDisplayValues,omitempty" type:"Repeated"`
-	// The list of IDs of member accounts for which the report is generated. Note: This parameter is required only when you generate a multi-account report and want to generate the report for a specified range of accounts.
+	// The list of IDs of the member accounts for which the report is generated.
+	//
+	// Note: You only need to specify this parameter when you generate a multi-account report and want to generate the report for a specific range of accounts.
 	AccountIds []*string `json:"AccountIds,omitempty" xml:"AccountIds,omitempty" type:"Repeated"`
-	// The unique identifier of the aggregation group. It is concatenated by AggregationType, PrimaryValue, and SecondaryValue with colons (:). If no secondary aggregation value exists, the last segment is empty.
+	// The unique identifier of the aggregation group. It is concatenated by AggregationType, PrimaryValue, and SecondaryValue with colons (:). If there is no secondary aggregation value, the last segment is empty.
 	//
 	// example:
 	//
@@ -175,21 +177,21 @@ type ListAlertAggregationsResponseBodyAlertAggregations struct {
 	AlertCount *int64 `json:"AlertCount,omitempty" xml:"AlertCount,omitempty"`
 	// The collection of MITRE ATT&CK attack techniques associated with the alerts in the aggregation group. Each element is a JSON array string.
 	AttackStages []*string `json:"AttackStages,omitempty" xml:"AttackStages,omitempty" type:"Repeated"`
-	// The distribution of the number of alerts in the aggregation group, counted by defense action. Name is the value of the action field, and Value is the corresponding number of alerts.
+	// The distribution of alerts by defense action in the aggregation group. Name is the value of the action field, and Value is the corresponding number of alerts.
 	DefenseActionCounts []*ListAlertAggregationsResponseBodyAlertAggregationsDefenseActionCounts `json:"DefenseActionCounts,omitempty" xml:"DefenseActionCounts,omitempty" type:"Repeated"`
-	// The time of the first access. The value is a UNIX timestamp accurate to seconds.
+	// The first access time. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1785290308
 	FirstTime *int64 `json:"FirstTime,omitempty" xml:"FirstTime,omitempty"`
-	// The time when the attack event last occurred.
+	// The time when the attack event last occurred. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1785293908000
 	LatestTime *int64 `json:"LatestTime,omitempty" xml:"LatestTime,omitempty"`
-	// The display text of the primary aggregation value. For account aggregation, "Username/Account ID" is returned. If no valid username exists, only the account ID is returned. For event summaries, the event name is returned based on Lang. If the name is missing, the event UUID is returned.
+	// The display text of the primary aggregation value. For account aggregation, it returns \"username/account ID\". If there is no valid username, it returns only the account ID. For event summaries, it returns the event name based on the Lang parameter. If the name is missing, it returns the event UUID.
 	//
 	// example:
 	//
@@ -211,7 +213,7 @@ type ListAlertAggregationsResponseBodyAlertAggregations struct {
 	//
 	// > Example: [\\\"MRM\\\"]
 	SourceCodes []*string `json:"SourceCodes,omitempty" xml:"SourceCodes,omitempty" type:"Repeated"`
-	// The distribution of the number of alerts in the aggregation group, counted by alert status. Name is the alert status value, and Value is the corresponding number of alerts.
+	// The distribution of alerts by alert status in the aggregation group. Name is the alert status value, and Value is the corresponding number of alerts.
 	StatusCounts []*ListAlertAggregationsResponseBodyAlertAggregationsStatusCounts `json:"StatusCounts,omitempty" xml:"StatusCounts,omitempty" type:"Repeated"`
 }
 

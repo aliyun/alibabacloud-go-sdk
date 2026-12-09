@@ -95,6 +95,10 @@ type UpdateDetectionRuleRequest struct {
 	// Discovery
 	AlertAttCk *string `json:"AlertAttCk,omitempty" xml:"AlertAttCk,omitempty"`
 	// The MITRE ATT&CK technique mapping.
+	//
+	// example:
+	//
+	// $dynamic_attck
 	AlertAttCkMapping *string `json:"AlertAttCkMapping,omitempty" xml:"AlertAttCkMapping,omitempty"`
 	// The description of the alert. You can use $$ to reference query output fields.
 	//
@@ -148,7 +152,7 @@ type UpdateDetectionRuleRequest struct {
 	//
 	// 10
 	AlertThresholdCount *int32 `json:"AlertThresholdCount,omitempty" xml:"AlertThresholdCount,omitempty"`
-	// The list of alert threshold fields, separated by commas.
+	// The list of alert threshold fields, separated by commas (,).
 	//
 	// example:
 	//
@@ -278,13 +282,13 @@ type UpdateDetectionRuleRequest struct {
 	//
 	// - none: No events are generated.
 	//
-	// - graph_compute: graph computing (supported by predefined rules)
+	// - graph_compute: graph computing (supported by preset rules)
 	//
 	// - expert: expert rule
 	//
 	// - passthrough: alerting pass-through (one-to-one)
 	//
-	// - window: similar aggregation (window)
+	// - window: homogeneous aggregation (window)
 	//
 	// example:
 	//
@@ -312,7 +316,7 @@ type UpdateDetectionRuleRequest struct {
 	//
 	// API_RISK_ACTIVITY
 	LogSchemaId *string `json:"LogSchemaId,omitempty" xml:"LogSchemaId,omitempty"`
-	// The custom parameters for the playbook.
+	// The custom parameters of the playbook.
 	//
 	// example:
 	//
@@ -332,7 +336,7 @@ type UpdateDetectionRuleRequest struct {
 	//
 	// 31568394-7a86-487c-b8ec-b3f42b59****
 	PlaybookUuid *string `json:"PlaybookUuid,omitempty" xml:"PlaybookUuid,omitempty"`
-	// The region where the data management center of Threat Analysis is deployed. Select the region based on the region where your assets are deployed. Valid values:
+	// The region where the data management center of Threat Analysis is deployed. You must select the region of the management center based on the region where your assets are deployed. Valid values:
 	//
 	// - cn-hangzhou: Assets are deployed in the Chinese mainland.
 	//
@@ -342,13 +346,13 @@ type UpdateDetectionRuleRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the user whose perspective the administrator switches to.
+	// The ID of the user whose view the administrator switches to.
 	//
 	// example:
 	//
 	// 113091674488****
 	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
-	// The start time of the scheduling. The value is a 13-digit timestamp.
+	// The start time of the schedule. The value is a 13-digit timestamp.
 	//
 	// example:
 	//

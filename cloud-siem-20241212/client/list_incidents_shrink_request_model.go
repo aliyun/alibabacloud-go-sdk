@@ -15,6 +15,8 @@ type iListIncidentsShrinkRequest interface {
 	GetDetectionRuleIds() []*string
 	SetEndTime(v int64) *ListIncidentsShrinkRequest
 	GetEndTime() *int64
+	SetFlow(v string) *ListIncidentsShrinkRequest
+	GetFlow() *string
 	SetIncidentName(v string) *ListIncidentsShrinkRequest
 	GetIncidentName() *string
 	SetIncidentStatus(v int32) *ListIncidentsShrinkRequest
@@ -51,6 +53,8 @@ type iListIncidentsShrinkRequest interface {
 	GetRoleFor() *int64
 	SetRoleType(v int32) *ListIncidentsShrinkRequest
 	GetRoleType() *int32
+	SetSnapshotId(v string) *ListIncidentsShrinkRequest
+	GetSnapshotId() *string
 	SetStartTime(v int64) *ListIncidentsShrinkRequest
 	GetStartTime() *int64
 	SetThreatLevel(v []*string) *ListIncidentsShrinkRequest
@@ -72,6 +76,12 @@ type ListIncidentsShrinkRequest struct {
 	//
 	// 1749090526055
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The drill-down filter for the operations panorama. The value format is flow:domain:<id> or flow:source:<id>.
+	//
+	// example:
+	//
+	// flow:domain:network
+	Flow *string `json:"Flow,omitempty" xml:"Flow,omitempty"`
 	// The name of the incident.
 	//
 	// example:
@@ -84,7 +94,7 @@ type ListIncidentsShrinkRequest struct {
 	//
 	// - 1: Processing.
 	//
-	// - 5: Processing failed.
+	// - 5: Failed.
 	//
 	// - 10: Handled.
 	//
@@ -104,27 +114,27 @@ type ListIncidentsShrinkRequest struct {
 	//
 	// [{\"data_source\":[\"sas\"]}]
 	IncidentTags *string `json:"IncidentTags,omitempty" xml:"IncidentTags,omitempty"`
-	// The UUIDs of the incidents. Separate multiple UUIDs with commas (,).
+	// The list of incident UUIDs. Separate multiple UUIDs with commas.
 	IncidentUuidsShrink *string `json:"IncidentUuids,omitempty" xml:"IncidentUuids,omitempty"`
-	// The language of the response message. Valid values:
+	// The language of the returned message. Valid values:
 	//
 	// - **zh*	- (default): Chinese.
 	//
 	// - **en**: English.
 	//
-	// Note: This parameter is required for actual API calls. If it is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly specify the language code.
+	// Note: This parameter is required in actual calls. If it is not provided, the service returns a 400 error "The specified Lang can not be empty.". Explicitly pass the language code.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return in this request.
+	// The maximum number of entries to return in this call.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.
+	// The token used to retrieve the next page of results. If this is the first call or no subsequent calls are required, leave this parameter empty. If a subsequent call is required, set this parameter to the value of NextToken returned in the previous API call.
 	//
 	// example:
 	//
@@ -140,9 +150,9 @@ type ListIncidentsShrinkRequest struct {
 	//
 	// desc
 	OrderDirection *string `json:"OrderDirection,omitempty" xml:"OrderDirection,omitempty"`
-	// The field used to sort the list. Valid values:
+	// The name of the field used to sort the list. Valid values:
 	//
-	// - GmtModified: The time when the incident was updated (default).
+	// - GmtModified: The time when the incident was updated. This is the default value.
 	//
 	// - ThreatScore: The threat score.
 	//
@@ -160,7 +170,7 @@ type ListIncidentsShrinkRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page.
+	// The number of entries per page.
 	//
 	// This parameter is required.
 	//
@@ -168,11 +178,11 @@ type ListIncidentsShrinkRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region of the data management center for Threat Analysis. Select the region based on the location of your assets. Valid values:
+	// The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
 	//
-	// - cn-hangzhou: Assets are located in the Chinese mainland.
+	// - cn-hangzhou: The assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: Assets are located outside the Chinese mainland.
+	// - ap-southeast-1: The assets are located outside the Chinese mainland.
 	//
 	// example:
 	//
@@ -206,6 +216,12 @@ type ListIncidentsShrinkRequest struct {
 	//
 	// 1
 	RoleType *int32 `json:"RoleType,omitempty" xml:"RoleType,omitempty"`
+	// The snapshot ID returned by the operations panorama. It is used together with Flow for incident drill-down.
+	//
+	// example:
+	//
+	// 58b2932a-bc16-49e1-b567-bc069a6dfc48
+	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
 	// The timestamp of the start time, accurate to milliseconds.
 	//
 	// example:
@@ -248,6 +264,10 @@ func (s *ListIncidentsShrinkRequest) GetDetectionRuleIds() []*string {
 
 func (s *ListIncidentsShrinkRequest) GetEndTime() *int64 {
 	return s.EndTime
+}
+
+func (s *ListIncidentsShrinkRequest) GetFlow() *string {
+	return s.Flow
 }
 
 func (s *ListIncidentsShrinkRequest) GetIncidentName() *string {
@@ -322,6 +342,10 @@ func (s *ListIncidentsShrinkRequest) GetRoleType() *int32 {
 	return s.RoleType
 }
 
+func (s *ListIncidentsShrinkRequest) GetSnapshotId() *string {
+	return s.SnapshotId
+}
+
 func (s *ListIncidentsShrinkRequest) GetStartTime() *int64 {
 	return s.StartTime
 }
@@ -342,6 +366,11 @@ func (s *ListIncidentsShrinkRequest) SetDetectionRuleIds(v []*string) *ListIncid
 
 func (s *ListIncidentsShrinkRequest) SetEndTime(v int64) *ListIncidentsShrinkRequest {
 	s.EndTime = &v
+	return s
+}
+
+func (s *ListIncidentsShrinkRequest) SetFlow(v string) *ListIncidentsShrinkRequest {
+	s.Flow = &v
 	return s
 }
 
@@ -432,6 +461,11 @@ func (s *ListIncidentsShrinkRequest) SetRoleFor(v int64) *ListIncidentsShrinkReq
 
 func (s *ListIncidentsShrinkRequest) SetRoleType(v int32) *ListIncidentsShrinkRequest {
 	s.RoleType = &v
+	return s
+}
+
+func (s *ListIncidentsShrinkRequest) SetSnapshotId(v string) *ListIncidentsShrinkRequest {
+	s.SnapshotId = &v
 	return s
 }
 

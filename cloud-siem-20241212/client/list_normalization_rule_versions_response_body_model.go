@@ -22,13 +22,13 @@ type iListNormalizationRuleVersionsResponseBody interface {
 }
 
 type ListNormalizationRuleVersionsResponseBody struct {
-	// The maximum number of entries returned for this request.
+	// The maximum number of entries returned for the current request.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. Valid values: Leave this parameter empty for the first query and when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
+	// The pagination token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListNormalizationRuleVersionsResponseBody struct {
 	//
 	// 6276D891-*****-55B2-87B9-74D413F7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of records. The current operation response does not return this field.
+	// The total number of records. This field is not returned in the response of the current API operation.
 	//
 	// example:
 	//
@@ -139,7 +139,7 @@ type ListNormalizationRuleVersionsResponseBodyNormalizationRuleVersions struct {
 	//
 	// example:
 	//
-	// V1
+	// 1
 	NormalizationRuleVersion *int32 `json:"NormalizationRuleVersion,omitempty" xml:"NormalizationRuleVersion,omitempty"`
 	// The update time. The value is a UNIX timestamp in milliseconds.
 	//

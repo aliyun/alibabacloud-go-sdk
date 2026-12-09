@@ -28,7 +28,7 @@ type ListProductsResponseBody struct {
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query. Valid values: If this is the first query or no subsequent query exists, you do not need to specify this parameter. If a subsequent query exists, set this parameter to the NextToken value returned in the previous API call.
+	// The token used to query the next page of results. You do not need to specify this parameter for the first query or when no subsequent queries are required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type ListProductsResponseBody struct {
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The list of products.
 	Products []*ListProductsResponseBodyProducts `json:"Products,omitempty" xml:"Products,omitempty" type:"Repeated"`
-	// The request message ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *ListProductsResponseBody) Validate() error {
 }
 
 type ListProductsResponseBodyProducts struct {
-	// The number of abnormal data ingestion entries.
+	// The number of abnormal data ingestion records.
 	//
 	// example:
 	//
@@ -129,7 +129,7 @@ type ListProductsResponseBodyProducts struct {
 	//
 	// 1733269771123
 	ActiveTime *int64 `json:"ActiveTime,omitempty" xml:"ActiveTime,omitempty"`
-	// Indicates whether data ingestion can be added.
+	// Indicates whether data collection can be added.
 	//
 	// example:
 	//
@@ -143,21 +143,21 @@ type ListProductsResponseBodyProducts struct {
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// The data ingestion status. Valid values:
 	//
-	// - enabled: enabled.
+	// - enabled: Enabled.
 	//
-	// - disabled: disabled.
+	// - disabled: Disabled.
 	//
 	// example:
 	//
-	// enabled
+	// true
 	DataIngestionStatus *bool `json:"DataIngestionStatus,omitempty" xml:"DataIngestionStatus,omitempty"`
-	// The number of enabled data ingestion entries.
+	// The number of enabled data ingestion records.
 	//
 	// example:
 	//
 	// 1
 	EnabledDataIngestionCount *int32 `json:"EnabledDataIngestionCount,omitempty" xml:"EnabledDataIngestionCount,omitempty"`
-	// The product alias.
+	// The alias of the product.
 	//
 	// example:
 	//
@@ -169,7 +169,7 @@ type ListProductsResponseBodyProducts struct {
 	//
 	// alibaba_cloud_sas
 	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
-	// This parameter is deprecated. You can ignore this parameter.
+	// **[Deprecated]*	- This parameter is deprecated and can be ignored.
 	//
 	// example:
 	//
@@ -185,7 +185,7 @@ type ListProductsResponseBodyProducts struct {
 	//
 	// preset
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The total number of data ingestion entries.
+	// The total number of data ingestion records.
 	//
 	// example:
 	//
@@ -203,7 +203,7 @@ type ListProductsResponseBodyProducts struct {
 	//
 	// vd-qlsw5eocx94w9
 	VendorId *string `json:"VendorId,omitempty" xml:"VendorId,omitempty"`
-	// The vendor name.
+	// The name of the vendor.
 	//
 	// example:
 	//

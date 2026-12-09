@@ -38,13 +38,21 @@ type iListAlertAggregationsRequest interface {
 }
 
 type ListAlertAggregationsRequest struct {
-	// The aggregation method.
+	// The alerting aggregation method. This parameter is required. Valid values:
+	//
+	// - `alert_name`: Aggregates alerting by alert name.
+	//
+	// - `vendor_product`: Aggregates alerting by cloud provider and product.
+	//
+	// - `account`: Aggregates alerting by account.
+	//
+	// - `incident`: Aggregates alerting by event summaries.
 	//
 	// example:
 	//
-	// avg
+	// vendor_product
 	AggregationType *string `json:"AggregationType,omitempty" xml:"AggregationType,omitempty"`
-	// The time when the alert ended.
+	// The time when the alert ended. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -56,6 +64,8 @@ type ListAlertAggregationsRequest struct {
 	//
 	// - **en**: English.
 	//
+	// Note: This parameter is actually required. If it is not provided, the API returns a 400 error with the message \"The specified Lang can not be empty.\".
+	//
 	// example:
 	//
 	// zh
@@ -66,13 +76,13 @@ type ListAlertAggregationsRequest struct {
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
+	// The pagination token for the next query. If this is the first query or no subsequent query is required, leave this parameter empty. If a subsequent query is required, set this parameter to the value of NextToken returned by the previous API call.
 	//
 	// example:
 	//
 	// AAAAAUqcj6VO4E3ECWIrFczs****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The page number.
+	// The current page number.
 	//
 	// This parameter is required.
 	//
@@ -80,7 +90,7 @@ type ListAlertAggregationsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries to return on each page.
 	//
 	// This parameter is required.
 	//
@@ -96,13 +106,13 @@ type ListAlertAggregationsRequest struct {
 	//
 	// - `{"Type":"status","Value":"running"}`: Running queries.
 	//
-	// - `{"Type":"cost","Min":"30","Max":"50"}`: Custom execution duration queries. You can specify the minimum and maximum execution duration. **Min*	- specifies the minimum execution duration. **Max*	- specifies the maximum execution duration. Unit: milliseconds.
+	// - `{"Type":"cost","Min":"30","Max":"50"}`: Custom execution duration queries. You can specify the minimum and maximum execution duration for queries. **Min*	- specifies the minimum execution duration. **Max*	- specifies the maximum execution duration. Unit: milliseconds.
 	//
-	//     - If only **Min*	- is specified, the system queries the queries whose execution duration is greater than the specified value.
+	//     - If only **Min*	- is specified, the query returns queries whose execution duration is greater than this value.
 	//
-	//     - If only **Max*	- is specified, the system queries the queries whose execution duration is less than the specified value.
+	//     - If only **Max*	- is specified, the query returns queries whose execution duration is less than this value.
 	//
-	//     - If both **Min*	- and **Max*	- are specified, the system queries the queries whose execution duration is greater than or equal to the value of **Min*	- and less than or equal to the value of **Max**.
+	//     - If both **Min*	- and **Max*	- are specified, the query returns queries whose execution duration is greater than or equal to the value of **Min*	- and less than or equal to the value of **Max**.
 	//
 	// example:
 	//
@@ -114,17 +124,17 @@ type ListAlertAggregationsRequest struct {
 	//
 	// qv-a1b2c3d4e5f6g7****
 	QueryViewId *string `json:"QueryViewId,omitempty" xml:"QueryViewId,omitempty"`
-	// The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+	// The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets reside. Valid values:
 	//
-	// - cn-hangzhou: The assets are located in the Chinese mainland.
+	// - cn-hangzhou: The assets reside in the Chinese mainland.
 	//
-	// - ap-southeast-1: The assets are located outside the Chinese mainland.
+	// - ap-southeast-1: The assets reside outside China.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the member whose view the administrator assumes.
+	// The ID of the user whose perspective the administrator switches to.
 	//
 	// example:
 	//
@@ -140,7 +150,7 @@ type ListAlertAggregationsRequest struct {
 	//
 	// 1
 	RoleType *int32 `json:"RoleType,omitempty" xml:"RoleType,omitempty"`
-	// The time when the alert first occurred.
+	// The time when the alert first occurred. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

@@ -100,7 +100,7 @@ type CreateDetectionRuleRequest struct {
 	//
 	// demo_attck_mapping
 	AlertAttCkMapping *string `json:"AlertAttCkMapping,omitempty" xml:"AlertAttCkMapping,omitempty"`
-	// The description of the alert. You can use $$ to reference query output fields.
+	// The alert description. You can use $$ to reference query output fields.
 	//
 	// example:
 	//
@@ -108,15 +108,15 @@ type CreateDetectionRuleRequest struct {
 	AlertDescription *string `json:"AlertDescription,omitempty" xml:"AlertDescription,omitempty"`
 	// The threat level of the alert. Valid values:
 	//
-	// - 5: critical.
+	// - 5: critical
 	//
-	// - 4: high.
+	// - 4: high
 	//
-	// - 3: medium.
+	// - 3: medium
 	//
-	// - 2: low.
+	// - 2: low
 	//
-	// - 1: informational.
+	// - 1: informational
 	//
 	// example:
 	//
@@ -128,7 +128,7 @@ type CreateDetectionRuleRequest struct {
 	//
 	// high
 	AlertLevelMapping *string `json:"AlertLevelMapping,omitempty" xml:"AlertLevelMapping,omitempty"`
-	// The name of the alert. You can use $$ to reference query output fields.
+	// The alert name. You can use $$ to reference query output fields.
 	//
 	// example:
 	//
@@ -136,13 +136,13 @@ type CreateDetectionRuleRequest struct {
 	AlertName *string `json:"AlertName,omitempty" xml:"AlertName,omitempty"`
 	// The ID of the alert template for the detection rule. Valid values:
 	//
-	// - ALERT_ACTIVITY: other alerts.
+	// - ALERT_ACTIVITY: other alerts
 	//
-	// - EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts.
+	// - EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts
 	//
-	// - FIREWALL_ALERT_ACTIVITY: firewall alerts.
+	// - FIREWALL_ALERT_ACTIVITY: firewall alerts
 	//
-	// - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts.
+	// - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts
 	//
 	// example:
 	//
@@ -160,25 +160,25 @@ type CreateDetectionRuleRequest struct {
 	//
 	// 10
 	AlertThresholdCount *int32 `json:"AlertThresholdCount,omitempty" xml:"AlertThresholdCount,omitempty"`
-	// The list of fields for the alert threshold. Separate multiple fields with commas (,).
+	// The list of alert threshold fields, separated by commas.
 	//
 	// example:
 	//
 	// alert_type,ip
 	AlertThresholdGroup *string `json:"AlertThresholdGroup,omitempty" xml:"AlertThresholdGroup,omitempty"`
-	// The period length of the alert threshold.
+	// The length of the alert threshold period.
 	//
 	// example:
 	//
 	// 5m
 	AlertThresholdPeriod *string `json:"AlertThresholdPeriod,omitempty" xml:"AlertThresholdPeriod,omitempty"`
-	// The alert type.
+	// The alerting type.
 	//
 	// example:
 	//
 	// WebShell
 	AlertType *string `json:"AlertType,omitempty" xml:"AlertType,omitempty"`
-	// The alert type mapping.
+	// The alerting type mapping.
 	//
 	// example:
 	//
@@ -218,9 +218,9 @@ type CreateDetectionRuleRequest struct {
 	DetectionExpressionContent *string `json:"DetectionExpressionContent,omitempty" xml:"DetectionExpressionContent,omitempty"`
 	// The expression type of the detection rule. Valid values:
 	//
-	// - sql: SQL.
+	// - sql: SQL
 	//
-	// - playbook: playbook.
+	// - playbook: playbook
 	//
 	// example:
 	//
@@ -258,17 +258,21 @@ type CreateDetectionRuleRequest struct {
 	DetectionRuleTemplateVersion *string `json:"DetectionRuleTemplateVersion,omitempty" xml:"DetectionRuleTemplateVersion,omitempty"`
 	// The type of the detection rule. Valid values:
 	//
-	// - preset: preset detection rule.
+	// - preset: preset detection rule
 	//
-	// - custom: custom detection rule.
+	// - custom: custom detection rule
 	//
-	// - custom_template: rule template.
+	// - custom_template: rule template
 	//
 	// example:
 	//
 	// custom
 	DetectionRuleType *string `json:"DetectionRuleType,omitempty" xml:"DetectionRuleType,omitempty"`
 	// The list of detection rule conditions.
+	//
+	// example:
+	//
+	// [{"name":"imported-rule","sql":"	- | select 1","schedule_begin_time":1735689600000,"alert_threshold_period":"15m","alert_threshold_group":["src_ip","dst_ip"]}]
 	DetectionRules *string `json:"DetectionRules,omitempty" xml:"DetectionRules,omitempty"`
 	// The entity mapping configuration.
 	//
@@ -276,7 +280,7 @@ type CreateDetectionRuleRequest struct {
 	//
 	// [{\"NormalizationSchemaId\":\"host\",\"NormalizationFieldMappings\":[{\"NormalizationFieldName\":\"uuid\",\"MappingFieldName\":\"host\",\"NormalizationFieldType\":\"varchar\"}]}]
 	EntityMappings *string `json:"EntityMappings,omitempty" xml:"EntityMappings,omitempty"`
-	// The event aggregation period configuration.
+	// The configuration of the event aggregation period.
 	//
 	// example:
 	//
@@ -284,15 +288,15 @@ type CreateDetectionRuleRequest struct {
 	IncidentAggregationExpression *string `json:"IncidentAggregationExpression,omitempty" xml:"IncidentAggregationExpression,omitempty"`
 	// The event aggregation type. Valid values:
 	//
-	// - none: no event is generated.
+	// - none: No events are generated.
 	//
-	// - graph_compute: graph computing, supported by predefined rules.
+	// - graph_compute: graph computing, supported by predefined rules
 	//
-	// - expert: expert rules.
+	// - expert: expert rules
 	//
-	// - passthrough: alert pass-through (one-to-one).
+	// - passthrough: alerting pass-through, one-to-one mapping
 	//
-	// - window: homogeneous aggregation (window).
+	// - window: homogeneous aggregation within a window
 	//
 	// example:
 	//
@@ -322,7 +326,7 @@ type CreateDetectionRuleRequest struct {
 	//
 	// API_RISK_ACTIVITY
 	LogSchemaId *string `json:"LogSchemaId,omitempty" xml:"LogSchemaId,omitempty"`
-	// The custom parameters of the playbook.
+	// The custom parameters for the playbook.
 	//
 	// example:
 	//
@@ -342,7 +346,7 @@ type CreateDetectionRuleRequest struct {
 	//
 	// system_aliyun_clb_process_book
 	PlaybookUuid *string `json:"PlaybookUuid,omitempty" xml:"PlaybookUuid,omitempty"`
-	// The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+	// The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
 	//
 	// - cn-hangzhou: The assets are located in the Chinese mainland.
 	//
@@ -384,9 +388,9 @@ type CreateDetectionRuleRequest struct {
 	ScheduleMaxTimeout *int32 `json:"ScheduleMaxTimeout,omitempty" xml:"ScheduleMaxTimeout,omitempty"`
 	// The scheduling type. Valid values:
 	//
-	// - fixed_rate: fixed interval.
+	// - fixed_rate: fixed interval
 	//
-	// - cron: cron expression.
+	// - cron: cron expression
 	//
 	// example:
 	//

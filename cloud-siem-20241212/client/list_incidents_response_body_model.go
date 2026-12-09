@@ -28,13 +28,13 @@ type iListIncidentsResponseBody interface {
 type ListIncidentsResponseBody struct {
 	// The list of incidents.
 	Incidents []*ListIncidentsResponseBodyIncidents `json:"Incidents,omitempty" xml:"Incidents,omitempty" type:"Repeated"`
-	// The maximum number of entries to return in this request.
+	// The maximum number of entries to return in this call.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.
+	// The token used to retrieve the next page of results. If this is the first call or no subsequent calls are required, leave this parameter empty. If a subsequent call is required, set this parameter to the value of NextToken returned in the previous API call.
 	//
 	// example:
 	//
@@ -46,13 +46,13 @@ type ListIncidentsResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -193,7 +193,7 @@ type ListIncidentsResponseBodyIncidents struct {
 	//
 	// example:
 	//
-	// Sample incident: At 2026-01-01 00:00:00, an abnormal logon occurred on the sample host 192.0.2.10. The account is example-user
+	// Sample incident: On 2026-01-01 00:00:00, an abnormal logon occurred on the sample host 192.0.2.10 with the account example-user
 	IncidentDescription *string `json:"IncidentDescription,omitempty" xml:"IncidentDescription,omitempty"`
 	// The name of the incident.
 	//
@@ -213,7 +213,7 @@ type ListIncidentsResponseBodyIncidents struct {
 	//
 	// - 1: Processing.
 	//
-	// - 5: Processing failed.
+	// - 5: Failed.
 	//
 	// - 10: Handled.
 	//

@@ -46,7 +46,7 @@ type CreateNormalizationSchemaRequest struct {
 	//
 	// - **en**: English.
 	//
-	// Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error "The specified Lang can not be empty.". Explicitly pass the language code.
+	// Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message "The specified Lang can not be empty." Explicitly pass the language code.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type CreateNormalizationSchemaRequest struct {
 	//
 	// ProcessQuery
 	NormalizationSchemaDescription *string `json:"NormalizationSchemaDescription,omitempty" xml:"NormalizationSchemaDescription,omitempty"`
-	// The ID of the normalization schema. When you create a custom schema, the ID must start with custom- and can contain only lowercase letters, digits, and hyphens. Example: custom-my-log-schema.
+	// The ID of the normalization schema. When you create a custom schema, the ID must start with `custom-` and can contain only lowercase letters, digits, and hyphens (-). Example: custom-my-log-schema.
 	//
 	// This parameter is required.
 	//
@@ -116,7 +116,7 @@ type CreateNormalizationSchemaRequest struct {
 	//
 	// - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
 	//
-	// - ap-southeast-1: Assets are located in regions outside China.
+	// - ap-southeast-1: Assets are located outside China.
 	//
 	// example:
 	//
@@ -128,13 +128,13 @@ type CreateNormalizationSchemaRequest struct {
 	//
 	// 113091674488****
 	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
-	// The Logstore of Simple Log Service.
+	// The name of the destination Logstore used by the custom normalization schema. The name must start with `custom-`, be up to 64 characters in length, and can contain lowercase letters, digits, underscores (_), and hyphens (-).
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// xxx-activity
+	// custom-logstore-2
 	TargetLogStore *string `json:"TargetLogStore,omitempty" xml:"TargetLogStore,omitempty"`
 	// The ID of the vendor.
 	//
@@ -304,19 +304,19 @@ type CreateNormalizationSchemaRequestNormalizationFields struct {
 	//
 	// 173326*******
 	NormalizationFieldExample *string `json:"NormalizationFieldExample,omitempty" xml:"NormalizationFieldExample,omitempty"`
-	// The source of the key for the JSON normalization field.
+	// The source of the key for a JSON-type normalization field.
 	//
 	// example:
 	//
 	// preset
 	NormalizationFieldFrom *string `json:"NormalizationFieldFrom,omitempty" xml:"NormalizationFieldFrom,omitempty"`
-	// Specifies whether to create indexes for all keys of the JSON normalization field.
+	// Specifies whether indexes are created for all keys of a JSON-type normalization field.
 	//
 	// example:
 	//
 	// true
 	NormalizationFieldJsonIndexAll *bool `json:"NormalizationFieldJsonIndexAll,omitempty" xml:"NormalizationFieldJsonIndexAll,omitempty"`
-	// The list of keys for the JSON normalization field.
+	// The list of keys for a JSON-type normalization field.
 	NormalizationFieldJsonKeys []*CreateNormalizationSchemaRequestNormalizationFieldsNormalizationFieldJsonKeys `json:"NormalizationFieldJsonKeys,omitempty" xml:"NormalizationFieldJsonKeys,omitempty" type:"Repeated"`
 	// The name of the normalization field.
 	//
@@ -481,25 +481,25 @@ func (s *CreateNormalizationSchemaRequestNormalizationFields) Validate() error {
 }
 
 type CreateNormalizationSchemaRequestNormalizationFieldsNormalizationFieldJsonKeys struct {
-	// The description of the key for the JSON normalization field.
+	// The description of the key for a JSON-type normalization field.
 	//
 	// example:
 	//
 	// The alert severity levels are represented by the values 1, 2, 3, and 4.
 	NormalizationFieldDescription *string `json:"NormalizationFieldDescription,omitempty" xml:"NormalizationFieldDescription,omitempty"`
-	// The example of the key for the JSON normalization field.
+	// The example of the key for a JSON-type normalization field.
 	//
 	// example:
 	//
 	// 1, 2, 3, 4
 	NormalizationFieldExample *string `json:"NormalizationFieldExample,omitempty" xml:"NormalizationFieldExample,omitempty"`
-	// The source of the key for the JSON normalization field.
+	// The source of the key for a JSON-type normalization field.
 	//
 	// example:
 	//
 	// preset
 	NormalizationFieldFrom *string `json:"NormalizationFieldFrom,omitempty" xml:"NormalizationFieldFrom,omitempty"`
-	// The name of the key for the JSON normalization field.
+	// The name of the key for a JSON-type normalization field.
 	//
 	// This parameter is required.
 	//
@@ -507,19 +507,19 @@ type CreateNormalizationSchemaRequestNormalizationFieldsNormalizationFieldJsonKe
 	//
 	// alert_level
 	NormalizationFieldName *string `json:"NormalizationFieldName,omitempty" xml:"NormalizationFieldName,omitempty"`
-	// Specifies whether the key for the JSON normalization field is required.
+	// Specifies whether the key for a JSON-type normalization field is required.
 	//
 	// example:
 	//
 	// true
 	NormalizationFieldRequired *bool `json:"NormalizationFieldRequired,omitempty" xml:"NormalizationFieldRequired,omitempty"`
-	// Specifies whether the key for the JSON normalization field is tokenized.
+	// Specifies whether the key for a JSON-type normalization field is tokenized.
 	//
 	// example:
 	//
 	// true
 	NormalizationFieldTokenize *bool `json:"NormalizationFieldTokenize,omitempty" xml:"NormalizationFieldTokenize,omitempty"`
-	// The type of the key for the JSON normalization field. Valid values: text, long, double, and json.
+	// The type of the key for a JSON-type normalization field. Valid values: text, long, double, and json.
 	//
 	// This parameter is required.
 	//

@@ -28,13 +28,13 @@ type iListDetectionRulesResponseBody interface {
 type ListDetectionRulesResponseBody struct {
 	// The list of detection rules.
 	DetectionRules []*ListDetectionRulesResponseBodyDetectionRules `json:"DetectionRules,omitempty" xml:"DetectionRules,omitempty" type:"Repeated"`
-	// The maximum number of results to return in this request.
+	// The maximum number of entries to return in the current request.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query.
+	// The token used to start the next query.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListDetectionRulesResponseBody struct {
 	//
 	// 2
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries to return on each page.
 	//
 	// example:
 	//
@@ -158,6 +158,10 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	// Discovery
 	AlertAttCk *string `json:"AlertAttCk,omitempty" xml:"AlertAttCk,omitempty"`
 	// The MITRE ATT&CK technique mapping.
+	//
+	// example:
+	//
+	// $dynamic_attck
 	AlertAttCkMapping *string `json:"AlertAttCkMapping,omitempty" xml:"AlertAttCkMapping,omitempty"`
 	// The alert description. You can use $$ to reference query output fields.
 	//
@@ -195,13 +199,13 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	AlertName *string `json:"AlertName,omitempty" xml:"AlertName,omitempty"`
 	// The ID of the alert template for the detection rule. Valid values:
 	//
-	// - ALERT_ACTIVITY: other alerts
+	// - ALERT_ACTIVITY: Other alerts.
 	//
-	// - EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts
+	// - EDR_ALERT_ACTIVITY: Endpoint detection and response alerts.
 	//
-	// - FIREWALL_ALERT_ACTIVITY: firewall alerts
+	// - FIREWALL_ALERT_ACTIVITY: Firewall alerts.
 	//
-	// - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts
+	// - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts.
 	//
 	// example:
 	//
@@ -307,11 +311,11 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	DetectionRuleName *string `json:"DetectionRuleName,omitempty" xml:"DetectionRuleName,omitempty"`
 	// The status of the detection rule. Valid values:
 	//
-	// - enabled: enabled
+	// - enabled: Enabled.
 	//
-	// - disabled: disabled
+	// - disabled: Disabled.
 	//
-	// - testing: testing
+	// - testing: Testing.
 	//
 	// example:
 	//
@@ -337,11 +341,11 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	DetectionRuleTemplateVersion *string `json:"DetectionRuleTemplateVersion,omitempty" xml:"DetectionRuleTemplateVersion,omitempty"`
 	// The type of the detection rule. Valid values:
 	//
-	// - preset: preset detection rule
+	// - preset: Preset detection rule.
 	//
-	// - custom: custom detection rule
+	// - custom: Custom detection rule.
 	//
-	// - custom_template: rule template
+	// - custom_template: Rule template.
 	//
 	// example:
 	//
@@ -349,23 +353,23 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	DetectionRuleType *string `json:"DetectionRuleType,omitempty" xml:"DetectionRuleType,omitempty"`
 	// The entity mapping configuration.
 	EntityMappings []*ListDetectionRulesResponseBodyDetectionRulesEntityMappings `json:"EntityMappings,omitempty" xml:"EntityMappings,omitempty" type:"Repeated"`
-	// The incident aggregation period configuration.
+	// The event aggregation period configuration.
 	//
 	// example:
 	//
 	// 5m
 	IncidentAggregationExpression *string `json:"IncidentAggregationExpression,omitempty" xml:"IncidentAggregationExpression,omitempty"`
-	// The incident aggregation type. Valid values:
+	// The event aggregation type. Valid values:
 	//
-	// - none: no event generated
+	// - none: No events are generated.
 	//
-	// - graph_compute: graph computing (supported by preset rules)
+	// - graph_compute: Graph computing (supported by predefined rules).
 	//
-	// - expert: expert rule
+	// - expert: Expert rule.
 	//
-	// - passthrough: alerting pass-through (one-to-one)
+	// - passthrough: Alerting pass-through (one-to-one).
 	//
-	// - window: homogeneous aggregation (window)
+	// - window: Same-type aggregation (window).
 	//
 	// example:
 	//
@@ -405,13 +409,13 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	//
 	// dde983ed-eb56-45ea-ac2e-3b12b2a9****
 	PlaybookUuid *string `json:"PlaybookUuid,omitempty" xml:"PlaybookUuid,omitempty"`
-	// The start time of the schedule. The value is a 13-digit UNIX timestamp.
+	// The start time of the scheduling. The value is a 13-digit UNIX timestamp.
 	//
 	// example:
 	//
 	// 1733269771123
 	ScheduleBeginTime *int64 `json:"ScheduleBeginTime,omitempty" xml:"ScheduleBeginTime,omitempty"`
-	// The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
+	// The Cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
 	//
 	// example:
 	//
@@ -431,9 +435,9 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	ScheduleMaxTimeout *int32 `json:"ScheduleMaxTimeout,omitempty" xml:"ScheduleMaxTimeout,omitempty"`
 	// The scheduling type. Valid values:
 	//
-	// - fixed_rate: fixed interval
+	// - fixed_rate: Fixed interval.
 	//
-	// - cron: cron expression
+	// - cron: Cron expression.
 	//
 	// example:
 	//

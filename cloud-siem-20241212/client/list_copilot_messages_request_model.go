@@ -26,7 +26,7 @@ type iListCopilotMessagesRequest interface {
 }
 
 type ListCopilotMessagesRequest struct {
-	// Used together with the SortingField parameter. A value of **true*	- specifies ascending order, and a value of **false*	- specifies descending order.
+	// Used in conjunction with the SortingField parameter. A value of **true*	- indicates ascending order, and a value of **false*	- indicates descending order.
 	//
 	// example:
 	//
@@ -50,19 +50,19 @@ type ListCopilotMessagesRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of results to return per page when you use the NextToken parameter for pagination. Valid values: 1 to 100. Default value: 50.
+	// The maximum number of results returned per page when you use the NextToken parameter for pagination. Valid values: 1 to 100. Default value: 50.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that specifies the starting position of the current read operation. If this parameter is left empty, the read operation starts from the beginning.
+	// The token that specifies the starting position for the current query. If this parameter is left empty, the query starts from the beginning.
 	//
 	// example:
 	//
 	// AAAAAUqcj6VO4E3ECWIrFczs****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:
+	// The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
 	//
 	// - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
 	//
@@ -72,7 +72,7 @@ type ListCopilotMessagesRequest struct {
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The trace ID, which is used to precisely query call information.
+	// The trace ID used to accurately query call information.
 	//
 	// example:
 	//
