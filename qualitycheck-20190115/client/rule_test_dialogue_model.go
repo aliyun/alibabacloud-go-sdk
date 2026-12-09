@@ -38,7 +38,7 @@ type RuleTestDialogue struct {
 	//
 	// example:
 	//
-	// xx
+	// 123abc456
 	UserGroup *string `json:"UserGroup,omitempty" xml:"UserGroup,omitempty"`
 }
 

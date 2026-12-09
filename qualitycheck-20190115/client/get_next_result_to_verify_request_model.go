@@ -16,13 +16,13 @@ type iGetNextResultToVerifyRequest interface {
 }
 
 type GetNextResultToVerifyRequest struct {
-	// Workspace ID.
+	// The workspace ID.
 	//
 	// example:
 	//
 	// 123456
 	BaseMeAgentId *int64 `json:"BaseMeAgentId,omitempty" xml:"BaseMeAgentId,omitempty"`
-	// Complete JSON string information. See the details below.
+	// The complete JSON string information. For more information, see the following details.
 	//
 	// This parameter is required.
 	//

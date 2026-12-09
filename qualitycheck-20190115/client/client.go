@@ -905,7 +905,7 @@ func (client *Client) CreateCheckTypeToScheme(request *CreateCheckTypeToSchemeRe
 
 // Summary:
 //
-// 创建HTTP回调事件配置
+// Creates an HTTP callback event configuration.
 //
 // @param request - CreateHttpEventConfigRequest
 //
@@ -953,7 +953,7 @@ func (client *Client) CreateHttpEventConfigWithOptions(request *CreateHttpEventC
 
 // Summary:
 //
-// 创建HTTP回调事件配置
+// Creates an HTTP callback event configuration.
 //
 // @param request - CreateHttpEventConfigRequest
 //
@@ -3300,7 +3300,7 @@ func (client *Client) GetCustomizationConfigList(request *GetCustomizationConfig
 
 // Summary:
 //
-// 获取HTTP回调事件配置
+// Retrieves the HTTP callback event configuration.
 //
 // @param request - GetHttpEventConfigRequest
 //
@@ -3348,7 +3348,7 @@ func (client *Client) GetHttpEventConfigWithOptions(request *GetHttpEventConfigR
 
 // Summary:
 //
-// 获取HTTP回调事件配置
+// Retrieves the HTTP callback event configuration.
 //
 // @param request - GetHttpEventConfigRequest
 //
@@ -3562,9 +3562,11 @@ func (client *Client) GetMiningTaskResult(request *GetMiningTaskResultRequest) (
 	return _result, _err
 }
 
+// Deprecated: OpenAPI GetNextResultToVerify is deprecated
+//
 // Summary:
 //
-// Retrieve the next file details for manual verification.
+// Retrieves the details of the next file for manual verification.
 //
 // @param request - GetNextResultToVerifyRequest
 //
@@ -3610,13 +3612,16 @@ func (client *Client) GetNextResultToVerifyWithOptions(request *GetNextResultToV
 	return _result, _err
 }
 
+// Deprecated: OpenAPI GetNextResultToVerify is deprecated
+//
 // Summary:
 //
-// Retrieve the next file details for manual verification.
+// Retrieves the details of the next file for manual verification.
 //
 // @param request - GetNextResultToVerifyRequest
 //
 // @return GetNextResultToVerifyResponse
+// Deprecated
 func (client *Client) GetNextResultToVerify(request *GetNextResultToVerifyRequest) (_result *GetNextResultToVerifyResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetNextResultToVerifyResponse{}
@@ -6579,7 +6584,7 @@ func (client *Client) SyncQualityCheck(request *SyncQualityCheckRequest) (_resul
 
 // Summary:
 //
-// 测试HTTP回调事件配置
+// Tests the HTTP callback event configuration.
 //
 // @param request - TestHttpEventConfigRequest
 //
@@ -6627,7 +6632,7 @@ func (client *Client) TestHttpEventConfigWithOptions(request *TestHttpEventConfi
 
 // Summary:
 //
-// 测试HTTP回调事件配置
+// Tests the HTTP callback event configuration.
 //
 // @param request - TestHttpEventConfigRequest
 //
@@ -6914,7 +6919,7 @@ func (client *Client) UpdateCheckTypeToScheme(request *UpdateCheckTypeToSchemeRe
 
 // Summary:
 //
-// 修改HTTP回调事件配置
+// Updates the HTTP callback event configuration.
 //
 // @param request - UpdateHttpEventConfigRequest
 //
@@ -6962,7 +6967,7 @@ func (client *Client) UpdateHttpEventConfigWithOptions(request *UpdateHttpEventC
 
 // Summary:
 //
-// 修改HTTP回调事件配置
+// Updates the HTTP callback event configuration.
 //
 // @param request - UpdateHttpEventConfigRequest
 //

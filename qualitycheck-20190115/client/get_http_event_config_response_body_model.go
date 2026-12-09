@@ -22,19 +22,28 @@ type iGetHttpEventConfigResponseBody interface {
 }
 
 type GetHttpEventConfigResponseBody struct {
+	// The result code. A value of 200 indicates success, and other values indicate failure. You can use this code to determine the cause of the failure.
+	//
 	// example:
 	//
 	// 200
-	Code *string                             `json:"Code,omitempty" xml:"Code,omitempty"`
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The HTTP callback event configuration.
 	Data *GetHttpEventConfigResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error details returned when the request fails, or "successful" when the request succeeds.
+	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// Id of the request
+	//
 	// example:
 	//
 	// 9987D326-83D9-4A42-B9A5-0B27F9B40539
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request is successful. A value of true indicates success, and a value of false or null indicates failure.
+	//
 	// example:
 	//
 	// true
@@ -104,18 +113,26 @@ func (s *GetHttpEventConfigResponseBody) Validate() error {
 }
 
 type GetHttpEventConfigResponseBodyData struct {
+	// The callback URL.
+	//
 	// example:
 	//
 	// http://123213.com
 	CallbackUrl *string `json:"CallbackUrl,omitempty" xml:"CallbackUrl,omitempty"`
+	// The collection of event subscription switches. Each field in the collection is a Boolean value. A value of true indicates that the corresponding event is subscribed to, and a value of false indicates that the event is not subscribed to.
+	//
 	// example:
 	//
 	// "eventConfig": { "taskCompleteEvent":true}
 	EventConfig *GetHttpEventConfigResponseBodyDataEventConfig `json:"EventConfig,omitempty" xml:"EventConfig,omitempty" type:"Struct"`
+	// The callback request method.
+	//
 	// example:
 	//
 	// GET
 	HttpMethod *string `json:"HttpMethod,omitempty" xml:"HttpMethod,omitempty"`
+	// Specifies whether HTTP callback push is enabled.
+	//
 	// example:
 	//
 	// true
@@ -176,18 +193,26 @@ func (s *GetHttpEventConfigResponseBodyData) Validate() error {
 }
 
 type GetHttpEventConfigResponseBodyDataEventConfig struct {
+	// The appeal event.
+	//
 	// example:
 	//
 	// true
 	ComplaintHandledEvent *bool `json:"ComplaintHandledEvent,omitempty" xml:"ComplaintHandledEvent,omitempty"`
+	// The file review event.
+	//
 	// example:
 	//
 	// true
 	FileReviewedEvent *bool `json:"FileReviewedEvent,omitempty" xml:"FileReviewedEvent,omitempty"`
+	// The real-time quality inspection completion event.
+	//
 	// example:
 	//
 	// true
 	SyncTaskCompleteEvent *bool `json:"SyncTaskCompleteEvent,omitempty" xml:"SyncTaskCompleteEvent,omitempty"`
+	// The offline quality inspection completion event.
+	//
 	// example:
 	//
 	// true

@@ -1446,6 +1446,8 @@ func (s *GetResultToReviewResponseBodyDataManualScoreInfoList) Validate() error 
 type GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo struct {
 	ComplainHistories *GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfoComplainHistories `json:"ComplainHistories,omitempty" xml:"ComplainHistories,omitempty" type:"Struct"`
 	Complainable      *bool                                                                                 `json:"Complainable,omitempty" xml:"Complainable,omitempty"`
+	Rid               *int64                                                                                `json:"Rid,omitempty" xml:"Rid,omitempty"`
+	RuleName          *string                                                                               `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
 	ScoreId           *int64                                                                                `json:"ScoreId,omitempty" xml:"ScoreId,omitempty"`
 	ScoreNum          *int32                                                                                `json:"ScoreNum,omitempty" xml:"ScoreNum,omitempty"`
 	ScoreSubId        *int64                                                                                `json:"ScoreSubId,omitempty" xml:"ScoreSubId,omitempty"`
@@ -1466,6 +1468,14 @@ func (s *GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo) Ge
 
 func (s *GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo) GetComplainable() *bool {
 	return s.Complainable
+}
+
+func (s *GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo) GetRid() *int64 {
+	return s.Rid
+}
+
+func (s *GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo) GetRuleName() *string {
+	return s.RuleName
 }
 
 func (s *GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo) GetScoreId() *int64 {
@@ -1491,6 +1501,16 @@ func (s *GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo) Se
 
 func (s *GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo) SetComplainable(v bool) *GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo {
 	s.Complainable = &v
+	return s
+}
+
+func (s *GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo) SetRid(v int64) *GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo {
+	s.Rid = &v
+	return s
+}
+
+func (s *GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo) SetRuleName(v string) *GetResultToReviewResponseBodyDataManualScoreInfoListManualScoreInfo {
+	s.RuleName = &v
 	return s
 }
 

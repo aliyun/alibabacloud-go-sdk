@@ -74,7 +74,7 @@ type ConditionBasicInfo struct {
 	//
 	// example:
 	//
-	// xxxx
+	// 1234abc56
 	UserGroup *string `json:"UserGroup,omitempty" xml:"UserGroup,omitempty"`
 }
 

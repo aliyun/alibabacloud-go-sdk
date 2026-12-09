@@ -612,7 +612,7 @@ func (client *Client) CreateCheckTypeToSchemeWithContext(ctx context.Context, re
 
 // Summary:
 //
-// 创建HTTP回调事件配置
+// Creates an HTTP callback event configuration.
 //
 // @param request - CreateHttpEventConfigRequest
 //
@@ -2357,7 +2357,7 @@ func (client *Client) GetCustomizationConfigListWithContext(ctx context.Context,
 
 // Summary:
 //
-// 获取HTTP回调事件配置
+// Retrieves the HTTP callback event configuration.
 //
 // @param request - GetHttpEventConfigRequest
 //
@@ -2547,9 +2547,11 @@ func (client *Client) GetMiningTaskResultWithContext(ctx context.Context, reques
 	return _result, _err
 }
 
+// Deprecated: OpenAPI GetNextResultToVerify is deprecated
+//
 // Summary:
 //
-// Retrieve the next file details for manual verification.
+// Retrieves the details of the next file for manual verification.
 //
 // @param request - GetNextResultToVerifyRequest
 //
@@ -4762,7 +4764,7 @@ func (client *Client) SyncQualityCheckWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// 测试HTTP回调事件配置
+// Tests the HTTP callback event configuration.
 //
 // @param request - TestHttpEventConfigRequest
 //
@@ -5004,7 +5006,7 @@ func (client *Client) UpdateCheckTypeToSchemeWithContext(ctx context.Context, re
 
 // Summary:
 //
-// 修改HTTP回调事件配置
+// Updates the HTTP callback event configuration.
 //
 // @param request - UpdateHttpEventConfigRequest
 //

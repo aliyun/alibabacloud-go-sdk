@@ -16,10 +16,14 @@ type iCreateHttpEventConfigRequest interface {
 }
 
 type CreateHttpEventConfigRequest struct {
+	// The workspace ID.
+	//
 	// example:
 	//
 	// 123456
 	BaseMeAgentId *int64 `json:"BaseMeAgentId,omitempty" xml:"BaseMeAgentId,omitempty"`
+	// The request parameters as a complete JSON string.
+	//
 	// example:
 	//
 	// {

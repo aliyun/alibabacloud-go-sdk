@@ -16,13 +16,17 @@ type iGetHttpEventConfigRequest interface {
 }
 
 type GetHttpEventConfigRequest struct {
+	// The workspace ID.
+	//
 	// example:
 	//
 	// 123456
 	BaseMeAgentId *int64 `json:"BaseMeAgentId,omitempty" xml:"BaseMeAgentId,omitempty"`
+	// The complete JSON string of the request parameters.
+	//
 	// example:
 	//
-	// {"id":"配置ID"}
+	// {"id":"Configuration ID"}
 	JsonStr *string `json:"JsonStr,omitempty" xml:"JsonStr,omitempty"`
 }
 
