@@ -30,7 +30,11 @@ type AddProtectionEntitiesIntoGroupRequest struct {
 	//
 	// 9080
 	AgentPort *int32 `json:"AgentPort,omitempty" xml:"AgentPort,omitempty"`
-	// Specifies whether to enable deletion protection.
+	// Specifies whether to enable deletion protection. Valid values:
+	//
+	// - true: Enabled.
+	//
+	// - false: Disabled.
 	DeletionProtection *bool `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
 	// The ID of the protection group.
 	//
@@ -46,7 +50,7 @@ type AddProtectionEntitiesIntoGroupRequest struct {
 	//
 	// i-0000000000001
 	InstanceIds *string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty"`
-	// The ID of the storage set. Specify this parameter to use a storage set for the drill cloud disks.
+	// The ID of the storage set. Specify the storage set to be used by drill cloud disks.
 	//
 	// example:
 	//

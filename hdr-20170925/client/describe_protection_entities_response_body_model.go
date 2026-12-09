@@ -28,7 +28,7 @@ type iDescribeProtectionEntitiesResponseBody interface {
 }
 
 type DescribeProtectionEntitiesResponseBody struct {
-	// The error code or status code corresponding to the event. For ALARM events, this is an HDR business error code. For other event types, this field may be empty.
+	// The error code or status code corresponding to the event. For ALARM events, this is the HDR business error code. For other event types, this field may be empty.
 	//
 	// example:
 	//
@@ -40,13 +40,13 @@ type DescribeProtectionEntitiesResponseBody struct {
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The current page number for the paged query. Default value: 1.
+	// The current page number for paging in the paged query. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for the paged query. Default value: 10.
+	// The paging Settings for the number of entries per page in the paged query. Default value: 10.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type DescribeProtectionEntitiesResponseBody struct {
 	//
 	// 01A20C92-85F8-8883-9741-74FFCEA51C9B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.
+	// Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message fields.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 	// The total number of records that meet the query conditions.
 	//
@@ -201,9 +201,9 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity st
 	//
 	// 900
 	ActualRpo *int32 `json:"ActualRpo,omitempty" xml:"ActualRpo,omitempty"`
-	// The list of operations that can be executed on the protection instance. This list is determined by the protection instance status and the drill status. The values are enum names of ProtectionInstanceAction. Common values include enableReplication (start replication), disableReplication (stop replication), testFailover (drill switch), testCleanup (drill cleanup), forcedFailover (forced switch), commitFailover (commit switch), failback (failback), commitFailback (commit failback), changeRecoveryPoint (change recovery point), reversedEnableReplication (start reverse replication), restart (restart), and unregister (unregister). An empty array is returned if no operations can be executed.
+	// The list of operations that can be executed on the protection instance. This list is determined by the protection instance status and the drill status. The values are the enumeration names of ProtectionInstanceAction. Common values include enableReplication (start replication), disableReplication (stop replication), testFailover (drill switch), testCleanup (drill cleanup), forcedFailover (forced fault switch), commitFailover (commit fault switch), failback (fault switchback), commitFailback (commit fault switchback), changeRecoveryPoint (change recovery point), reversedEnableReplication (start reverse replication), restart (restart), and unregister (unregister). An empty array is returned if no operations can be executed.
 	AllowActions []*string `json:"AllowActions,omitempty" xml:"AllowActions,omitempty" type:"Repeated"`
-	// The extended information for continuous replication disaster recovery (hdr_cdp). This field is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).
+	// The extended information for continuous replication disaster recovery (hdr_cdp). This field is empty for cloud disk asynchronous replication (hdr_ebs).
 	CdrExtendDTO *DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityCdrExtendDTO `json:"CdrExtendDTO,omitempty" xml:"CdrExtendDTO,omitempty" type:"Struct"`
 	// Indicates whether release protection is enabled for the production instance. Valid values:
 	//
@@ -287,7 +287,7 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity st
 	//
 	// pi-0007l1j3pd3vpljjlpv3
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The error code. This field is returned when the protection instance is in an abnormal state and is used to locate replication task faults.
+	// The error code. This field is returned when the protection instance is in an abnormal state and is used to locate faults in the replication task.
 	//
 	// example:
 	//
@@ -301,7 +301,7 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity st
 	//
 	// 900
 	ExpectRpo *int32 `json:"ExpectRpo,omitempty" xml:"ExpectRpo,omitempty"`
-	// The recovery policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).
+	// The recovery policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication (hdr_ebs).
 	FailoverStrategy *DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityFailoverStrategy `json:"FailoverStrategy,omitempty" xml:"FailoverStrategy,omitempty" type:"Struct"`
 	// The size of replicated data, in bytes.
 	//
@@ -315,7 +315,7 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity st
 	//
 	// 90
 	FullSyncProgress *int32 `json:"FullSyncProgress,omitempty" xml:"FullSyncProgress,omitempty"`
-	// The start time of full replication, in seconds. The value is a UNIX timestamp in UTC. This field is returned only when the instance is in the full replication state.
+	// The start time of full replication. The value is a UNIX timestamp in seconds (UTC). This field is returned only when the instance is in the full replication state.
 	//
 	// example:
 	//
@@ -327,7 +327,7 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity st
 	//
 	// 10244444
 	FullSyncTotalSize *int64 `json:"FullSyncTotalSize,omitempty" xml:"FullSyncTotalSize,omitempty"`
-	// The protection group ID used for filtering.
+	// The protection group ID used to filter the results.
 	//
 	// example:
 	//
@@ -351,7 +351,7 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity st
 	//
 	// iZ0007l1j3pd3vpljjZ
 	ProductInstanceName *string `json:"ProductInstanceName,omitempty" xml:"ProductInstanceName,omitempty"`
-	// The protection instance ID used for filtering. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.
+	// The protection instance ID used to filter the results. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.
 	//
 	// example:
 	//
@@ -389,7 +389,7 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity st
 	//
 	// iZ0007l1j3pd3vpljjZ
 	ReplicationInstanceName *string `json:"ReplicationInstanceName,omitempty" xml:"ReplicationInstanceName,omitempty"`
-	// The replication policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).
+	// The replication policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication (hdr_ebs).
 	ReplicationStrategy *DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityReplicationStrategy `json:"ReplicationStrategy,omitempty" xml:"ReplicationStrategy,omitempty" type:"Struct"`
 	// The ID of the site pair.
 	//
@@ -409,7 +409,7 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity st
 	//
 	// iZ0007l1j3pd3vpljjZ
 	SourceInstanceName *string `json:"SourceInstanceName,omitempty" xml:"SourceInstanceName,omitempty"`
-	// The time when protection was enabled, in seconds. The value is a UNIX timestamp in UTC.
+	// The time when protection was enabled. The value is a UNIX timestamp in seconds (UTC).
 	//
 	// example:
 	//
@@ -419,7 +419,7 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity st
 	//
 	// - preparing: Preparing.
 	//
-	// - agentInstalling: Agent installation in progress.
+	// - agentInstalling: Installing the agent.
 	//
 	// - agentInstalled: Agent installed.
 	//
@@ -437,9 +437,9 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity st
 	//
 	// - enableReplicatingError: Failed to start replication.
 	//
-	// - initialFullSync: Full replication in progress.
+	// - initialFullSync: Performing full replication.
 	//
-	// - replicating: Incremental replication in progress.
+	// - replicating: Performing incremental replication.
 	//
 	// - replicatingError: Replication fault.
 	//
@@ -447,11 +447,11 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity st
 	//
 	// - disableReplicatingError: Failed to stop replication.
 	//
-	// - failovering: Switch in progress.
+	// - failovering: Fault switch in progress.
 	//
-	// - failovered: Switch completed.
+	// - failovered: Fault switch completed.
 	//
-	// - failoverError: Switch failed.
+	// - failoverError: Fault switch failed.
 	//
 	// - committing: Committing.
 	//
@@ -459,11 +459,11 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity st
 	//
 	// - commitError: Commit failed.
 	//
-	// - failbackCommitting: Failback commit in progress.
+	// - failbackCommitting: Committing fault switchback.
 	//
-	// - failbackCommitError: Failback commit failed.
+	// - failbackCommitError: Fault switchback commit failed.
 	//
-	// - reversedRegistering: Reverse registration in progress.
+	// - reversedRegistering: Performing reverse registration.
 	//
 	// - reversedRegistered: Reverse registration completed.
 	//
@@ -475,9 +475,9 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity st
 	//
 	// - reversedEnableReplicatingError: Failed to start reverse replication.
 	//
-	// - reversedInitialFullSync: Reverse full replication in progress.
+	// - reversedInitialFullSync: Performing reverse full replication.
 	//
-	// - reversedReplicating: Reverse incremental replication in progress.
+	// - reversedReplicating: Performing reverse incremental replication.
 	//
 	// - reversedReplicatingError: Reverse replication fault.
 	//
@@ -485,11 +485,11 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity st
 	//
 	// - reversedDisableReplicatingError: Failed to stop reverse replication.
 	//
-	// - failbacking: Failback in progress.
+	// - failbacking: Performing fault switchback.
 	//
-	// - failbacked: Failback completed.
+	// - failbacked: Fault switchback completed.
 	//
-	// - failbackError: Failback failed.
+	// - failbackError: Fault switchback failed.
 	//
 	// - unregistering: Unregistering.
 	//
@@ -503,7 +503,7 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntity st
 	//
 	// replicating
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The recovery instance ID at the disaster recovery site. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).
+	// The recovery instance ID at the disaster recovery site. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication (hdr_ebs).
 	//
 	// example:
 	//
@@ -974,7 +974,7 @@ func (s *DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntit
 }
 
 type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityCdrExtendDTO struct {
-	// The protection instance ID used for filtering. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.
+	// The protection instance ID used to filter the results. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.
 	//
 	// example:
 	//
@@ -1022,13 +1022,13 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityCdr
 	//
 	// rp-0007l1j3pd3vpljjlpv3
 	RecoveryPointId *string `json:"RecoveryPointId,omitempty" xml:"RecoveryPointId,omitempty"`
-	// The time of the recovery point, in seconds. The value is a UNIX timestamp in UTC.
+	// The time of the recovery point. The value is a UNIX timestamp in seconds (UTC).
 	//
 	// example:
 	//
 	// 1680016800
 	RecoveryPointTime *int64 `json:"RecoveryPointTime,omitempty" xml:"RecoveryPointTime,omitempty"`
-	// The content of the script executed after recovery. This field is empty if the script type is NONE.
+	// The content of the script to execute after recovery. This field is empty if the script type is NONE.
 	//
 	// example:
 	//
@@ -1036,7 +1036,7 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityCdr
 	//
 	// echo hello
 	RecoveryPostScriptContent *string `json:"RecoveryPostScriptContent,omitempty" xml:"RecoveryPostScriptContent,omitempty"`
-	// The type of script executed after the ECS instance at the disaster recovery site is recovered. Valid values:
+	// The type of script to execute after the ECS instance at the disaster recovery site is recovered. Valid values:
 	//
 	// - NONE: No script is executed.
 	//
@@ -1062,7 +1062,7 @@ type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityCdr
 	//
 	// 2
 	RecoveryStorageSetPartitionNumber *int32 `json:"RecoveryStorageSetPartitionNumber,omitempty" xml:"RecoveryStorageSetPartitionNumber,omitempty"`
-	// Specifies whether to reuse the original production ECS instance for replication. Valid values:
+	// Specifies whether to reuse the original ECS instance at the production site for replication. Valid values:
 	//
 	// - true: Reuses the original instance.
 	//
@@ -1209,7 +1209,7 @@ func (s *DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntit
 }
 
 type DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityEvents struct {
-	// The error code or status code corresponding to the event. For ALARM events, this is an HDR business error code. For other event types, this field may be empty.
+	// The error code or status code corresponding to the event. For ALARM events, this is the HDR business error code. For other event types, this field may be empty.
 	//
 	// example:
 	//

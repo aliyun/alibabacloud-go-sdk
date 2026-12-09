@@ -50,7 +50,7 @@ type ReversedRegisterServerRequest struct {
 	//
 	// example:
 	//
-	// -
+	// bios
 	BootMode *string `json:"BootMode,omitempty" xml:"BootMode,omitempty"`
 	// The number of CPU cores.
 	//
@@ -62,7 +62,7 @@ type ReversedRegisterServerRequest struct {
 	//
 	// example:
 	//
-	// -
+	// [{"id":"/dev/vda","boot":true,"size":21474836480}]
 	Disks *string `json:"Disks,omitempty" xml:"Disks,omitempty"`
 	// The ID of the gateway.
 	//
@@ -107,17 +107,17 @@ type ReversedRegisterServerRequest struct {
 	//
 	// sr-000ikcyl8ucxtxl5f7pi
 	ServerId *string `json:"ServerId,omitempty" xml:"ServerId,omitempty"`
-	// -
+	// The UID of the Alibaba Cloud account to which the protected instance belongs.
 	//
 	// example:
 	//
-	// -
+	// 1234567890123456
 	UserUid *int64 `json:"UserUid,omitempty" xml:"UserUid,omitempty"`
 	// The data volume information.
 	//
 	// example:
 	//
-	// -
+	// [{"capacity":21473787904,"fsType":"ext4","label":"","used":-1}]
 	Volumes *string `json:"Volumes,omitempty" xml:"Volumes,omitempty"`
 }
 

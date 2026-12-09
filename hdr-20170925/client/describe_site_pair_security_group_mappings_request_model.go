@@ -9,6 +9,8 @@ type iDescribeSitePairSecurityGroupMappingsRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetSecurityGroupMappingId(v string) *DescribeSitePairSecurityGroupMappingsRequest
+	GetSecurityGroupMappingId() *string
 	SetSitePairId(v string) *DescribeSitePairSecurityGroupMappingsRequest
 	GetSitePairId() *string
 	SetSiteScopeType(v string) *DescribeSitePairSecurityGroupMappingsRequest
@@ -16,7 +18,13 @@ type iDescribeSitePairSecurityGroupMappingsRequest interface {
 }
 
 type DescribeSitePairSecurityGroupMappingsRequest struct {
-	// The site pair ID.
+	// The ID of the security group mapping.
+	//
+	// example:
+	//
+	// nm-000000000001
+	SecurityGroupMappingId *string `json:"SecurityGroupMappingId,omitempty" xml:"SecurityGroupMappingId,omitempty"`
+	// The ID of the site pair.
 	//
 	// This parameter is required.
 	//
@@ -24,15 +32,7 @@ type DescribeSitePairSecurityGroupMappingsRequest struct {
 	//
 	// s-0007l1j3pd3vpljjlpv3
 	SitePairId *string `json:"SitePairId,omitempty" xml:"SitePairId,omitempty"`
-	// The resource mapping type. Valid values:
-	//
-	// - DR: production to disaster recovery
-	//
-	// - DRILL: production to drill
-	//
-	// - PRODUCT: non-cloud to Alibaba Cloud
-	//
-	// Default value: DR.
+	// The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.
 	//
 	// example:
 	//
@@ -48,12 +48,21 @@ func (s DescribeSitePairSecurityGroupMappingsRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeSitePairSecurityGroupMappingsRequest) GetSecurityGroupMappingId() *string {
+	return s.SecurityGroupMappingId
+}
+
 func (s *DescribeSitePairSecurityGroupMappingsRequest) GetSitePairId() *string {
 	return s.SitePairId
 }
 
 func (s *DescribeSitePairSecurityGroupMappingsRequest) GetSiteScopeType() *string {
 	return s.SiteScopeType
+}
+
+func (s *DescribeSitePairSecurityGroupMappingsRequest) SetSecurityGroupMappingId(v string) *DescribeSitePairSecurityGroupMappingsRequest {
+	s.SecurityGroupMappingId = &v
+	return s
 }
 
 func (s *DescribeSitePairSecurityGroupMappingsRequest) SetSitePairId(v string) *DescribeSitePairSecurityGroupMappingsRequest {

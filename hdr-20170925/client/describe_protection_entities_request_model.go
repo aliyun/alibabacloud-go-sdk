@@ -62,7 +62,7 @@ type DescribeProtectionEntitiesRequest struct {
 	//
 	// pi-0000000000001
 	ProtectionInstanceId *string `json:"ProtectionInstanceId,omitempty" xml:"ProtectionInstanceId,omitempty"`
-	// The instance status of the protected instance. Refer to the output.
+	// The instance status of the protected instances. Refer to the output.
 	//
 	// example:
 	//

@@ -32,11 +32,11 @@ type iDescribeProtectionGroupsRequest interface {
 }
 
 type DescribeProtectionGroupsRequest struct {
-	// Filters by the replication direction of the protection group. Separate multiple values with commas. A JSON array string is also supported. Valid values:
+	// Filters protection groups by replication direction. You can specify multiple values separated by commas or use a JSON array string. Valid values:
 	//
-	// - FORWARD: forward replication (from production to disaster recovery)
+	// - FORWARD: Forward replication from production to disaster recovery.
 	//
-	// - REVERSED: reverse replication (from disaster recovery to production)
+	// - REVERSED: Reverse replication from disaster recovery to production.
 	//
 	// example:
 	//
@@ -54,13 +54,13 @@ type DescribeProtectionGroupsRequest struct {
 	//
 	// PG-hkg-example
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The page number of the current page in a paged query. Default value: 1.
+	// The page number of the current page in a paging query. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page in a paged query. Default value: 10.
+	// The Settings of the number of entries per page in a paging query. Default value: 10.
 	//
 	// example:
 	//
@@ -72,11 +72,11 @@ type DescribeProtectionGroupsRequest struct {
 	//
 	// uniq
 	RemoteCloudId *string `json:"RemoteCloudId,omitempty" xml:"RemoteCloudId,omitempty"`
-	// Filters by replication technology type. Separate multiple values with commas. A JSON array string is also supported. Valid values:
+	// Filters protection groups by replication technology type. You can specify multiple values separated by commas or use a JSON array string. Valid values:
 	//
-	// - hdr_ebs: cloud disk asynchronous replication disaster recovery
+	// - hdr_ebs: Cloud disk asynchronous replication.
 	//
-	// - hdr_cdp: continuous replication disaster recovery
+	// - hdr_cdp: Continuous replication.
 	//
 	// example:
 	//
@@ -88,21 +88,21 @@ type DescribeProtectionGroupsRequest struct {
 	//
 	// s-0007l1j3pd3vpljjlpv3
 	SitePairId *string `json:"SitePairId,omitempty" xml:"SitePairId,omitempty"`
-	// Filters by disaster recovery type. Separate multiple values with commas. A JSON array string is also supported. Valid values:
+	// Filters protection groups by disaster recovery type. You can specify multiple values separated by commas or use a JSON array string. Valid values:
 	//
-	// - zone2zone: cross-zone disaster recovery
+	// - zone2zone: Cross-zone disaster recovery.
 	//
-	// - cloud2cloud: cross-region disaster recovery
+	// - cloud2cloud: Cross-region disaster recovery.
 	//
-	// - cross2cloud: cross-cloud disaster recovery
+	// - cross2cloud: Cross-cloud disaster recovery.
 	//
-	// - onpremise2cloud: on-premises to Alibaba Cloud
+	// - onpremise2cloud: On-premises to Alibaba Cloud.
 	//
 	// example:
 	//
 	// zone2zone,cloud2cloud
 	SitePairTypes *string `json:"SitePairTypes,omitempty" xml:"SitePairTypes,omitempty"`
-	// Filters by the status of the protection group. Separate multiple values with commas. A JSON array string is also supported. For more information about valid values, see the description of the Status field for protection groups.
+	// Filters protection groups by status. You can specify multiple values separated by commas or use a JSON array string. For more information about valid values, see the description of the Status field for protection groups.
 	//
 	// example:
 	//

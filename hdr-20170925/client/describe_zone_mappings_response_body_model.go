@@ -22,19 +22,19 @@ type iDescribeZoneMappingsResponseBody interface {
 }
 
 type DescribeZoneMappingsResponseBody struct {
-	// The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.
+	// The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The return message. The value is successful if the call is successful, or the error description if the call fails.
+	// The return message. The value is successful for a successful call, or the error description for a failed call.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.
+	// The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.
 	//
 	// example:
 	//
@@ -144,7 +144,13 @@ func (s *DescribeZoneMappingsResponseBodyZoneMappings) Validate() error {
 }
 
 type DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping struct {
-	// The infrastructure ID of the production site. Used for non-cloud disaster recovery.
+	// The creation time in ISO 8601 format.
+	//
+	// example:
+	//
+	// 2026-10-15T03:37:11Z
+	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The ID of the infrastructure at the production site. Used for non-cloud disaster recovery.
 	//
 	// example:
 	//
@@ -168,7 +174,7 @@ type DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping struct {
 	//
 	// China North 3 Zone A
 	PrimaryZoneName *string `json:"PrimaryZoneName,omitempty" xml:"PrimaryZoneName,omitempty"`
-	// The infrastructure ID of the disaster recovery site. Used for non-cloud disaster recovery.
+	// The ID of the infrastructure at the disaster recovery site. Used for non-cloud disaster recovery.
 	//
 	// example:
 	//
@@ -192,7 +198,7 @@ type DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping struct {
 	//
 	// Hong Kong Zone B
 	SecondaryZoneName *string `json:"SecondaryZoneName,omitempty" xml:"SecondaryZoneName,omitempty"`
-	// The site pair ID.
+	// The ID of the site pair.
 	//
 	// example:
 	//
@@ -200,7 +206,7 @@ type DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping struct {
 	SitePairId *string `json:"SitePairId,omitempty" xml:"SitePairId,omitempty"`
 	// An unused reserved field. The value is always false.
 	WillCreate *bool `json:"WillCreate,omitempty" xml:"WillCreate,omitempty"`
-	// The zone mapping ID.
+	// The ID of the zone mapping.
 	//
 	// example:
 	//
@@ -214,6 +220,10 @@ func (s DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping) String() string
 
 func (s DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping) GoString() string {
 	return s.String()
+}
+
+func (s *DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping) GetCreateTime() *string {
+	return s.CreateTime
 }
 
 func (s *DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping) GetPrimaryInfrastructureId() *string {
@@ -258,6 +268,11 @@ func (s *DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping) GetWillCreate(
 
 func (s *DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping) GetZoneMappingId() *string {
 	return s.ZoneMappingId
+}
+
+func (s *DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping) SetCreateTime(v string) *DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping {
+	s.CreateTime = &v
+	return s
 }
 
 func (s *DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping) SetPrimaryInfrastructureId(v string) *DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping {

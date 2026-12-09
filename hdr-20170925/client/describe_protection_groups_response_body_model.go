@@ -40,13 +40,13 @@ type DescribeProtectionGroupsResponseBody struct {
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The page number of the current page in a paged query. Default value: 1.
+	// The page number of the current page in a paging query. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page in a paged query. Default value: 10.
+	// The Settings of the number of entries per page in a paging query. Default value: 10.
 	//
 	// example:
 	//
@@ -60,9 +60,9 @@ type DescribeProtectionGroupsResponseBody struct {
 	//
 	// 01A20C92-85F8-8883-9741-74FFCEA51C9B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.
+	// Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message parameters.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of entries that meet the query conditions.
+	// The total number of records that meet the query conditions.
 	//
 	// example:
 	//
@@ -195,13 +195,19 @@ func (s *DescribeProtectionGroupsResponseBodyProtectionGroups) Validate() error 
 }
 
 type DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup struct {
-	// The list of operations that can be performed on the site pair. CreateProtectionGroup is returned only when the site pair has secondary zone mappings, vSwitch mappings, and security group mappings. Otherwise, an empty array is returned.
+	// The list of active operations that can be executed on the site pair. CreateProtectionGroup is returned only when the site pair has secondary zone mappings, vSwitch mappings, and security group mappings. Otherwise, an empty array is returned.
 	AllowActions []*string `json:"AllowActions,omitempty" xml:"AllowActions,omitempty" type:"Repeated"`
+	// The creation time in ISO 8601 format.
+	//
+	// example:
+	//
+	// 2026-10-15T03:37:11Z
+	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// The current replication direction. Valid values:
 	//
-	// - FORWARD: forward replication
+	// - FORWARD: Forward replication.
 	//
-	// - REVERSED: reverse replication
+	// - REVERSED: Reverse replication.
 	//
 	// example:
 	//
@@ -225,7 +231,7 @@ type DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup struct 
 	//
 	// dpg-000r5l3n9xnf953359fn
 	DrillGroupId *string `json:"DrillGroupId,omitempty" xml:"DrillGroupId,omitempty"`
-	// The error code returned when the protection group is abnormal. The error code is an i18n error code key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.
+	// The error code returned when an exception occurs in the protection group. The error code is an i18n key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.
 	//
 	// example:
 	//
@@ -239,13 +245,13 @@ type DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup struct 
 	ErrorParams *string `json:"ErrorParams,omitempty" xml:"ErrorParams,omitempty"`
 	// The list of events for the protection group. The events are stored as JSON strings in the database and deserialized upon output.
 	Events []*DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroupEvents `json:"Events,omitempty" xml:"Events,omitempty" type:"Repeated"`
-	// The progress of full replication. The value is an integer percentage ranging from 0 to 100. This parameter is returned only when the protection group is in the full replication state.
+	// The progress of full replication as an integer percentage. Valid values: 0 to 100. This parameter is returned only when the protection group is in the full replication state.
 	//
 	// example:
 	//
 	// 90
 	FullSyncProgress *int32 `json:"FullSyncProgress,omitempty" xml:"FullSyncProgress,omitempty"`
-	// The estimated remaining time for full replication, in seconds. The maximum value is 86400. This parameter is returned only when the protection group is in the full replication state.
+	// The estimated remaining time for full replication in seconds. Maximum value: 86400. This parameter is returned only when the protection group is in the full replication state.
 	//
 	// example:
 	//
@@ -263,7 +269,7 @@ type DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup struct 
 	//
 	// pg-0006k0i2oc2uokiikou2
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The actual recovery time objective (RTO) of the last failover or failback, in seconds.
+	// The actual recovery time objective (RTO) of the most recent failover or failback in seconds.
 	//
 	// example:
 	//
@@ -305,19 +311,29 @@ type DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup struct 
 	//
 	// ssCluster1
 	ProductStorageSetName *string `json:"ProductStorageSetName,omitempty" xml:"ProductStorageSetName,omitempty"`
-	// The actual RPO of the protection group, in seconds. The minimum value is 5.
+	// The actual current RPO of the protection group in seconds. Minimum value: 5.
 	//
 	// example:
 	//
 	// 300
 	RealRpo *int64 `json:"RealRpo,omitempty" xml:"RealRpo,omitempty"`
-	// The maximum replication bandwidth, in Mbit/s. Valid values: 80 to 640. The value must be a multiple of 8. Default value: 640.
+	// The maximum replication bandwidth in Mbit/s. Valid values: 80 to 640. The value must be a multiple of 8. Default value: 640.
 	//
 	// example:
 	//
 	// 640
 	ReplicaBandwidth *int64 `json:"ReplicaBandwidth,omitempty" xml:"ReplicaBandwidth,omitempty"`
-	// The expected recovery point objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value in the production environment: 900.
+	// Specifies whether replication is enabled. This parameter is derived from the status of the protection group. Valid values:
+	//
+	// - false: Replication is not enabled. The protection group is in the initial, addingEntities, addingEntitiesError, removingEntities, or removingEntitiesError state. You can call EnableReplicationForGroup to start replication.
+	//
+	// - true: Replication is enabled. The protection group is in other states, indicating that the replication relationship is established. This includes states such as starting replication, performing full replication, performing incremental replication, replication error, stopping replication, and states related to failover and reverse replication.
+	//
+	// example:
+	//
+	// true
+	ReplicationEnabled *bool `json:"ReplicationEnabled,omitempty" xml:"ReplicationEnabled,omitempty"`
+	// The expected recovery point objective (RPO) of the protection group in seconds. Valid values: 120 to 604800. Default value in the production environment: 900.
 	//
 	// example:
 	//
@@ -337,67 +353,67 @@ type DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup struct 
 	SitePairId *string `json:"SitePairId,omitempty" xml:"SitePairId,omitempty"`
 	// The status of the protection group. Valid values:
 	//
-	// - initial: initializing
+	// - initial: Initializing.
 	//
-	// - addingEntities: adding instances
+	// - addingEntities: Adding instances.
 	//
-	// - addingEntitiesError: failed to add instances
+	// - addingEntitiesError: Failed to add instances.
 	//
-	// - removingEntities: removing instances
+	// - removingEntities: Removing instances.
 	//
-	// - removingEntitiesError: failed to remove instances
+	// - removingEntitiesError: Failed to remove instances.
 	//
-	// - enableReplicating: enabling replication
+	// - enableReplicating: Starting replication.
 	//
-	// - enableReplicatingError: failed to enable replication
+	// - enableReplicatingError: Failed to start replication.
 	//
-	// - disableReplicating: disabling replication
+	// - disableReplicating: Stopping replication.
 	//
-	// - disableReplicatingError: failed to disable replication
+	// - disableReplicatingError: Failed to stop replication.
 	//
-	// - fullReplicating: performing full replication
+	// - fullReplicating: Performing full replication.
 	//
-	// - replicating: performing incremental replication
+	// - replicating: Performing incremental replication.
 	//
-	// - replicatingError: replication error
+	// - replicatingError: Replication error.
 	//
-	// - failovering: performing failover
+	// - failovering: Performing failover.
 	//
-	// - failoverError: failover error
+	// - failoverError: Failover error.
 	//
-	// - failovered: failover completed
+	// - failovered: Failover completed.
 	//
-	// - committing: committing failover
+	// - committing: Confirming failover.
 	//
-	// - commitError: failover commit error
+	// - commitError: Failover confirmation error.
 	//
-	// - committed: failover committed
+	// - committed: Failover confirmation completed.
 	//
-	// - reversedRegistering: performing reverse registration (continuous replication only)
+	// - reversedRegistering: Performing reverse registration (continuous replication only).
 	//
-	// - reversedRegistered: reverse registration completed (continuous replication only)
+	// - reversedRegistered: Reverse registration completed (continuous replication only).
 	//
-	// - reversedRegisterError: reverse registration error (continuous replication only)
+	// - reversedRegisterError: Reverse registration error (continuous replication only).
 	//
-	// - reversedFullReplicating: performing reverse full replication
+	// - reversedFullReplicating: Performing reverse full replication.
 	//
-	// - reversedReplicatingError: reverse replication error
+	// - reversedReplicatingError: Reverse replication error.
 	//
-	// - reversedReplicating: performing reverse incremental replication
+	// - reversedReplicating: Performing reverse incremental replication.
 	//
-	// - reversedEnableReplicating: enabling reverse replication
+	// - reversedEnableReplicating: Starting reverse replication.
 	//
-	// - reversedEnableReplicatingError: failed to enable reverse replication
+	// - reversedEnableReplicatingError: Failed to start reverse replication.
 	//
-	// - reversedDisableReplicating: disabling reverse replication
+	// - reversedDisableReplicating: Stopping reverse replication.
 	//
-	// - reversedDisableReplicatingError: failed to disable reverse replication
+	// - reversedDisableReplicatingError: Failed to stop reverse replication.
 	//
-	// - failbacking: performing failback
+	// - failbacking: Performing failback.
 	//
-	// - failbacked: failback completed
+	// - failbacked: Failback completed.
 	//
-	// - failbackError: failback failed
+	// - failbackError: Failback failed.
 	//
 	// example:
 	//
@@ -427,6 +443,10 @@ func (s DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup) GoS
 
 func (s *DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup) GetAllowActions() []*string {
 	return s.AllowActions
+}
+
+func (s *DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup) GetCreateTime() *string {
+	return s.CreateTime
 }
 
 func (s *DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup) GetDirection() *string {
@@ -509,6 +529,10 @@ func (s *DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup) Ge
 	return s.ReplicaBandwidth
 }
 
+func (s *DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup) GetReplicationEnabled() *bool {
+	return s.ReplicationEnabled
+}
+
 func (s *DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup) GetRpo() *int64 {
 	return s.Rpo
 }
@@ -535,6 +559,11 @@ func (s *DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup) Ge
 
 func (s *DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup) SetAllowActions(v []*string) *DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup {
 	s.AllowActions = v
+	return s
+}
+
+func (s *DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup) SetCreateTime(v string) *DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup {
+	s.CreateTime = &v
 	return s
 }
 
@@ -638,6 +667,11 @@ func (s *DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup) Se
 	return s
 }
 
+func (s *DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup) SetReplicationEnabled(v bool) *DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup {
+	s.ReplicationEnabled = &v
+	return s
+}
+
 func (s *DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup) SetRpo(v int64) *DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup {
 	s.Rpo = &v
 	return s
@@ -696,17 +730,17 @@ type DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroupEvents s
 	EventType *string `json:"EventType,omitempty" xml:"EventType,omitempty"`
 	// The level of the event. Valid values:
 	//
-	// - CRITICAL: critical
+	// - CRITICAL: Critical.
 	//
-	// - WARNING: warning
+	// - WARNING: Warning.
 	//
-	// - INFO: info
+	// - INFO: Info.
 	//
 	// example:
 	//
 	// CRITICAL
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
-	// The detailed parameters of the event in JSON string format.
+	// The event detail parameters in JSON string format.
 	//
 	// example:
 	//

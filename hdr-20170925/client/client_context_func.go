@@ -872,6 +872,10 @@ func (client *Client) DeleteProtectionGroupWithContext(ctx context.Context, requ
 		body["GroupId"] = request.GroupId
 	}
 
+	if !dara.IsNil(request.SitePairId) {
+		body["SitePairId"] = request.SitePairId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Body: openapiutil.ParseToMap(body),
 	}
@@ -1181,7 +1185,7 @@ func (client *Client) DescribeAvailableInstanceTypesWithContext(ctx context.Cont
 
 // Summary:
 //
-// Queries the list of disaster recovery site pairs.
+// Queries the disaster recovery site pairs.
 //
 // @param request - DescribeDrSitePairsRequest
 //
@@ -1297,7 +1301,7 @@ func (client *Client) DescribeInfrastructuresWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries network mappings.
+// Queries the network mappings.
 //
 // @param request - DescribeNetworkMappingsRequest
 //
@@ -1312,6 +1316,10 @@ func (client *Client) DescribeNetworkMappingsWithContext(ctx context.Context, re
 		}
 	}
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.NetworkMappingId) {
+		body["NetworkMappingId"] = request.NetworkMappingId
+	}
+
 	if !dara.IsNil(request.SitePairId) {
 		body["SitePairId"] = request.SitePairId
 	}
@@ -1419,7 +1427,7 @@ func (client *Client) DescribeProtectionEntitiesWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries protection groups.
+// Queries a list of protection groups.
 //
 // @param request - DescribeProtectionGroupsRequest
 //
@@ -1843,7 +1851,7 @@ func (client *Client) DescribeSitePairWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the list of security group mappings for a site pair.
+// Queries the security group mappings of a site pair.
 //
 // @param request - DescribeSitePairSecurityGroupMappingsRequest
 //
@@ -1858,6 +1866,10 @@ func (client *Client) DescribeSitePairSecurityGroupMappingsWithContext(ctx conte
 		}
 	}
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.SecurityGroupMappingId) {
+		body["SecurityGroupMappingId"] = request.SecurityGroupMappingId
+	}
+
 	if !dara.IsNil(request.SitePairId) {
 		body["SitePairId"] = request.SitePairId
 	}
@@ -2139,7 +2151,7 @@ func (client *Client) DescribeTasksWithContext(ctx context.Context, request *Des
 
 // Summary:
 //
-// Queries the zone mapping list.
+// Queries the list of zone mappings.
 //
 // @param request - DescribeZoneMappingsRequest
 //
@@ -2156,6 +2168,14 @@ func (client *Client) DescribeZoneMappingsWithContext(ctx context.Context, reque
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.SitePairId) {
 		body["SitePairId"] = request.SitePairId
+	}
+
+	if !dara.IsNil(request.SiteScopeType) {
+		body["SiteScopeType"] = request.SiteScopeType
+	}
+
+	if !dara.IsNil(request.ZoneMappingId) {
+		body["ZoneMappingId"] = request.ZoneMappingId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -2759,7 +2779,7 @@ func (client *Client) ReversedEnableReplicationWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Reverses the registration of a protected instance.
+// Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.
 //
 // @param request - ReversedRegisterServerRequest
 //

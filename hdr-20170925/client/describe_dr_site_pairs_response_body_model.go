@@ -28,25 +28,25 @@ type iDescribeDrSitePairsResponseBody interface {
 }
 
 type DescribeDrSitePairsResponseBody struct {
-	// The return code. The value is 200 if the call is successful, or a numeric string representing the error code if the call fails.
+	// The return code. A value of 200 indicates success. A value of a numeric string indicates the corresponding error code for a failure.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The return message. The value is successful if the call is successful, or the error description if the call fails.
+	// The return message. A value of successful indicates success. A failure returns an error description.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The page number of the current page in a paged query. Default value: 1.
+	// The current page number for a paging query. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page in a paged query. Default value: 10.
+	// The number of entries per page for a paging query. Default value: 10.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type DescribeDrSitePairsResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The list of site pairs.
 	SitePairs *DescribeDrSitePairsResponseBodySitePairs `json:"SitePairs,omitempty" xml:"SitePairs,omitempty" type:"Struct"`
-	// Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message fields.
+	// Indicates whether the call is successful. If the value is false, the gateway maps the error to an API error based on the Code and Message parameters.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 	// The total number of records that meet the query conditions.
 	//
@@ -195,9 +195,15 @@ func (s *DescribeDrSitePairsResponseBodySitePairs) Validate() error {
 }
 
 type DescribeDrSitePairsResponseBodySitePairsSitePair struct {
-	// The list of operations that can be executed on the site pair. CreateProtectionGroup is returned only when the site pair is active and has zone mapping (including the secondary zone), vSwitch mapping, and security group mapping configured. Otherwise, an empty array is returned.
+	// The list of operations that can be performed on the site pair. CreateProtectionGroup is returned only when the site pair has zone mapping, vSwitch mapping, and security group mapping. Otherwise, an empty array is returned.
 	AllowActions []*string `json:"AllowActions,omitempty" xml:"AllowActions,omitempty" type:"Repeated"`
-	// The creation timestamp. Unit: seconds. The value is a 10-digit UNIX timestamp in UTC.
+	// The creation time in ISO 8601 format.
+	//
+	// example:
+	//
+	// 2026-10-15T03:37:11Z
+	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The creation timestamp in seconds. The value is a 10-digit UNIX timestamp in UTC.
 	//
 	// example:
 	//
@@ -215,13 +221,13 @@ type DescribeDrSitePairsResponseBodySitePairsSitePair struct {
 	//
 	// uniq
 	PrimaryCloudId *string `json:"PrimaryCloudId,omitempty" xml:"PrimaryCloudId,omitempty"`
-	// The region ID of the production site.
+	// The region of the production site.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	PrimaryRegionId *string `json:"PrimaryRegionId,omitempty" xml:"PrimaryRegionId,omitempty"`
-	// The brief statistics information of the production site. The current site pair list query API returns a null object.
+	// The brief statistics of the production site. The current site pair list query operation returns a null object.
 	PrimarySiteInfo *DescribeDrSitePairsResponseBodySitePairsSitePairPrimarySiteInfo `json:"PrimarySiteInfo,omitempty" xml:"PrimarySiteInfo,omitempty" type:"Struct"`
 	// The name of the production site.
 	//
@@ -243,9 +249,9 @@ type DescribeDrSitePairsResponseBodySitePairsSitePair struct {
 	PrimaryVpcId *string `json:"PrimaryVpcId,omitempty" xml:"PrimaryVpcId,omitempty"`
 	// The replication technology type. Valid values:
 	//
-	// - hdr_ebs: asynchronous cloud disk replication disaster recovery
+	// - hdr_ebs: Asynchronous cloud disk replication disaster recovery.
 	//
-	// - hdr_cdp: continuous replication disaster recovery
+	// - hdr_cdp: Continuous replication disaster recovery.
 	//
 	// example:
 	//
@@ -263,13 +269,13 @@ type DescribeDrSitePairsResponseBodySitePairsSitePair struct {
 	//
 	// uniq
 	SecondaryCloudId *string `json:"SecondaryCloudId,omitempty" xml:"SecondaryCloudId,omitempty"`
-	// The region ID of the disaster recovery site.
+	// The region of the disaster recovery site.
 	//
 	// example:
 	//
 	// cn-shanghai
 	SecondaryRegionId *string `json:"SecondaryRegionId,omitempty" xml:"SecondaryRegionId,omitempty"`
-	// The brief statistics information of the disaster recovery site. The current site pair list query API returns a null object.
+	// The brief statistics of the disaster recovery site. The current site pair list query operation returns a null object.
 	SecondarySiteInfo *DescribeDrSitePairsResponseBodySitePairsSitePairSecondarySiteInfo `json:"SecondarySiteInfo,omitempty" xml:"SecondarySiteInfo,omitempty" type:"Struct"`
 	// The name of the disaster recovery site.
 	//
@@ -289,7 +295,7 @@ type DescribeDrSitePairsResponseBodySitePairsSitePair struct {
 	//
 	// vpc-j6c9tjfhp3nd9bjxh73
 	SecondaryVpcId *string `json:"SecondaryVpcId,omitempty" xml:"SecondaryVpcId,omitempty"`
-	// **[Deprecated]*	- The number of protected instances in the site pair.
+	// **[Deprecated]*	- The number of protected instances under the site pair.
 	//
 	// example:
 	//
@@ -303,29 +309,29 @@ type DescribeDrSitePairsResponseBodySitePairsSitePair struct {
 	SitePairId *string `json:"SitePairId,omitempty" xml:"SitePairId,omitempty"`
 	// The disaster recovery type. Valid values:
 	//
-	// - zone2zone: cross-zone disaster recovery
+	// - zone2zone: Cross-zone disaster recovery.
 	//
-	// - cloud2cloud: cross-region disaster recovery
+	// - cloud2cloud: Cross-region disaster recovery.
 	//
-	// - cross2cloud: cross-cloud disaster recovery
+	// - cross2cloud: Cross-cloud disaster recovery.
 	//
-	// - onpremise2cloud: on-premises to Alibaba Cloud
+	// - onpremise2cloud: On-premises to Alibaba Cloud.
 	//
 	// example:
 	//
 	// zone2zone
 	SitePairType *string `json:"SitePairType,omitempty" xml:"SitePairType,omitempty"`
-	// The brief statistics information of the site pair.
+	// The brief statistics of the site pair.
 	Statistics *DescribeDrSitePairsResponseBodySitePairsSitePairStatistics `json:"Statistics,omitempty" xml:"Statistics,omitempty" type:"Struct"`
 	// The upgrade status of the site pair. Valid values:
 	//
-	// - NonUpgradeable: not upgradeable
+	// - NonUpgradeable: Not upgradeable.
 	//
-	// - Upgradeable: upgradeable
+	// - Upgradeable: Upgradeable.
 	//
-	// - UpgradeError: upgrade error
+	// - UpgradeError: Upgrade error.
 	//
-	// - WaitForRestart: waiting for restart
+	// - WaitForRestart: Waiting for restart.
 	//
 	// example:
 	//
@@ -349,6 +355,10 @@ func (s DescribeDrSitePairsResponseBodySitePairsSitePair) GoString() string {
 
 func (s *DescribeDrSitePairsResponseBodySitePairsSitePair) GetAllowActions() []*string {
 	return s.AllowActions
+}
+
+func (s *DescribeDrSitePairsResponseBodySitePairsSitePair) GetCreateTime() *string {
+	return s.CreateTime
 }
 
 func (s *DescribeDrSitePairsResponseBodySitePairsSitePair) GetCreatedTime() *int64 {
@@ -441,6 +451,11 @@ func (s *DescribeDrSitePairsResponseBodySitePairsSitePair) GetVersion() *string 
 
 func (s *DescribeDrSitePairsResponseBodySitePairsSitePair) SetAllowActions(v []*string) *DescribeDrSitePairsResponseBodySitePairsSitePair {
 	s.AllowActions = v
+	return s
+}
+
+func (s *DescribeDrSitePairsResponseBodySitePairsSitePair) SetCreateTime(v string) *DescribeDrSitePairsResponseBodySitePairsSitePair {
+	s.CreateTime = &v
 	return s
 }
 
@@ -574,19 +589,19 @@ func (s *DescribeDrSitePairsResponseBodySitePairsSitePair) Validate() error {
 }
 
 type DescribeDrSitePairsResponseBodySitePairsSitePairPrimarySiteInfo struct {
-	// The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.
+	// The total disk capacity of protected instances in bytes. The current site pair list query operation does not return this statistical field.
 	//
 	// example:
 	//
 	// 42949672960
 	DiskSizeOfProtectedServers *int64 `json:"DiskSizeOfProtectedServers,omitempty" xml:"DiskSizeOfProtectedServers,omitempty"`
-	// The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.
+	// The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.
 	//
 	// example:
 	//
 	// 42949672960
 	DiskSizeOfShadowServers *int64 `json:"DiskSizeOfShadowServers,omitempty" xml:"DiskSizeOfShadowServers,omitempty"`
-	// The number of protected instances in the site pair.
+	// The number of protected instances under the site pair.
 	//
 	// example:
 	//
@@ -604,7 +619,7 @@ type DescribeDrSitePairsResponseBodySitePairsSitePairPrimarySiteInfo struct {
 	//
 	// 0
 	NumberOfShadowServers *int32 `json:"NumberOfShadowServers,omitempty" xml:"NumberOfShadowServers,omitempty"`
-	// The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.
+	// The number of unprotected instances under the site pair. Only ECS instances added to the site pair are counted.
 	//
 	// example:
 	//
@@ -709,19 +724,19 @@ func (s *DescribeDrSitePairsResponseBodySitePairsSitePairPrimarySiteInfo) Valida
 }
 
 type DescribeDrSitePairsResponseBodySitePairsSitePairSecondarySiteInfo struct {
-	// The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.
+	// The total disk capacity of protected instances in bytes. The current site pair list query operation does not return this statistical field.
 	//
 	// example:
 	//
 	// 42949672960
 	DiskSizeOfProtectedServers *int64 `json:"DiskSizeOfProtectedServers,omitempty" xml:"DiskSizeOfProtectedServers,omitempty"`
-	// The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.
+	// The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.
 	//
 	// example:
 	//
 	// 42949672960
 	DiskSizeOfShadowServers *int64 `json:"DiskSizeOfShadowServers,omitempty" xml:"DiskSizeOfShadowServers,omitempty"`
-	// The number of protected instances in the site pair.
+	// The number of protected instances under the site pair.
 	//
 	// example:
 	//
@@ -739,7 +754,7 @@ type DescribeDrSitePairsResponseBodySitePairsSitePairSecondarySiteInfo struct {
 	//
 	// 0
 	NumberOfShadowServers *int32 `json:"NumberOfShadowServers,omitempty" xml:"NumberOfShadowServers,omitempty"`
-	// The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.
+	// The number of unprotected instances under the site pair. Only ECS instances added to the site pair are counted.
 	//
 	// example:
 	//
@@ -844,43 +859,43 @@ func (s *DescribeDrSitePairsResponseBodySitePairsSitePairSecondarySiteInfo) Vali
 }
 
 type DescribeDrSitePairsResponseBodySitePairsSitePairStatistics struct {
-	// The number of disks of protected instances in the site pair. The current site pair list query API does not return this statistical field.
+	// The number of disks of protected instances under the site pair. The current site pair list query operation does not return this statistical field.
 	//
 	// example:
 	//
 	// 1
 	DiskCountOfProtectedServers *int32 `json:"DiskCountOfProtectedServers,omitempty" xml:"DiskCountOfProtectedServers,omitempty"`
-	// The number of disks of unprotected instances in the site pair. The current site pair list query API does not return this statistical field.
+	// The number of disks of unprotected instances under the site pair. The current site pair list query operation does not return this statistical field.
 	//
 	// example:
 	//
 	// 1
 	DiskCountOfUnprotectedServers *int32 `json:"DiskCountOfUnprotectedServers,omitempty" xml:"DiskCountOfUnprotectedServers,omitempty"`
-	// The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.
+	// The total disk capacity of protected instances in bytes. The current site pair list query operation does not return this statistical field.
 	//
 	// example:
 	//
 	// 42949672960
 	DiskSizeOfProtectedServers *int64 `json:"DiskSizeOfProtectedServers,omitempty" xml:"DiskSizeOfProtectedServers,omitempty"`
-	// The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.
+	// The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.
 	//
 	// example:
 	//
 	// 42949672960
 	DiskSizeOfShadowServers *int64 `json:"DiskSizeOfShadowServers,omitempty" xml:"DiskSizeOfShadowServers,omitempty"`
-	// The total disk capacity of unprotected instances in the site pair. Unit: bytes. The current site pair list query API does not return this statistical field.
+	// The total disk capacity of unprotected instances under the site pair in bytes. The current site pair list query operation does not return this statistical field.
 	//
 	// example:
 	//
 	// 42949672960
 	DiskSizeOfUnprotectedServers *int64 `json:"DiskSizeOfUnprotectedServers,omitempty" xml:"DiskSizeOfUnprotectedServers,omitempty"`
-	// The number of protected instances in the site pair.
+	// The number of protected instances under the site pair.
 	//
 	// example:
 	//
 	// 1
 	NumberOfProtectedServers *int32 `json:"NumberOfProtectedServers,omitempty" xml:"NumberOfProtectedServers,omitempty"`
-	// The number of protection groups in the site pair. A single site pair supports up to 512 protection groups. The current site pair list query API does not return this statistical field.
+	// The number of protection groups under the site pair. A single site pair supports up to 512 protection groups. The current site pair list query operation does not return this statistical field.
 	//
 	// example:
 	//
@@ -898,7 +913,7 @@ type DescribeDrSitePairsResponseBodySitePairsSitePairStatistics struct {
 	//
 	// 0
 	NumberOfShadowServers *int32 `json:"NumberOfShadowServers,omitempty" xml:"NumberOfShadowServers,omitempty"`
-	// The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.
+	// The number of unprotected instances under the site pair. Only ECS instances added to the site pair are counted.
 	//
 	// example:
 	//

@@ -1145,6 +1145,10 @@ func (client *Client) DeleteProtectionGroupWithOptions(request *DeleteProtection
 		body["GroupId"] = request.GroupId
 	}
 
+	if !dara.IsNil(request.SitePairId) {
+		body["SitePairId"] = request.SitePairId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Body: openapiutil.ParseToMap(body),
 	}
@@ -1562,7 +1566,7 @@ func (client *Client) DescribeAvailableInstanceTypes(request *DescribeAvailableI
 
 // Summary:
 //
-// Queries the list of disaster recovery site pairs.
+// Queries the disaster recovery site pairs.
 //
 // @param request - DescribeDrSitePairsRequest
 //
@@ -1622,7 +1626,7 @@ func (client *Client) DescribeDrSitePairsWithOptions(request *DescribeDrSitePair
 
 // Summary:
 //
-// Queries the list of disaster recovery site pairs.
+// Queries the disaster recovery site pairs.
 //
 // @param request - DescribeDrSitePairsRequest
 //
@@ -1714,7 +1718,7 @@ func (client *Client) DescribeInfrastructures(request *DescribeInfrastructuresRe
 
 // Summary:
 //
-// Queries network mappings.
+// Queries the network mappings.
 //
 // @param request - DescribeNetworkMappingsRequest
 //
@@ -1729,6 +1733,10 @@ func (client *Client) DescribeNetworkMappingsWithOptions(request *DescribeNetwor
 		}
 	}
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.NetworkMappingId) {
+		body["NetworkMappingId"] = request.NetworkMappingId
+	}
+
 	if !dara.IsNil(request.SitePairId) {
 		body["SitePairId"] = request.SitePairId
 	}
@@ -1766,7 +1774,7 @@ func (client *Client) DescribeNetworkMappingsWithOptions(request *DescribeNetwor
 
 // Summary:
 //
-// Queries network mappings.
+// Queries the network mappings.
 //
 // @param request - DescribeNetworkMappingsRequest
 //
@@ -1875,7 +1883,7 @@ func (client *Client) DescribeProtectionEntities(request *DescribeProtectionEnti
 
 // Summary:
 //
-// Queries protection groups.
+// Queries a list of protection groups.
 //
 // @param request - DescribeProtectionGroupsRequest
 //
@@ -1955,7 +1963,7 @@ func (client *Client) DescribeProtectionGroupsWithOptions(request *DescribeProte
 
 // Summary:
 //
-// Queries protection groups.
+// Queries a list of protection groups.
 //
 // @param request - DescribeProtectionGroupsRequest
 //
@@ -2443,7 +2451,7 @@ func (client *Client) DescribeSitePair(request *DescribeSitePairRequest) (_resul
 
 // Summary:
 //
-// Queries the list of security group mappings for a site pair.
+// Queries the security group mappings of a site pair.
 //
 // @param request - DescribeSitePairSecurityGroupMappingsRequest
 //
@@ -2458,6 +2466,10 @@ func (client *Client) DescribeSitePairSecurityGroupMappingsWithOptions(request *
 		}
 	}
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.SecurityGroupMappingId) {
+		body["SecurityGroupMappingId"] = request.SecurityGroupMappingId
+	}
+
 	if !dara.IsNil(request.SitePairId) {
 		body["SitePairId"] = request.SitePairId
 	}
@@ -2491,7 +2503,7 @@ func (client *Client) DescribeSitePairSecurityGroupMappingsWithOptions(request *
 
 // Summary:
 //
-// Queries the list of security group mappings for a site pair.
+// Queries the security group mappings of a site pair.
 //
 // @param request - DescribeSitePairSecurityGroupMappingsRequest
 //
@@ -2847,7 +2859,7 @@ func (client *Client) DescribeTasks(request *DescribeTasksRequest) (_result *Des
 
 // Summary:
 //
-// Queries the zone mapping list.
+// Queries the list of zone mappings.
 //
 // @param request - DescribeZoneMappingsRequest
 //
@@ -2864,6 +2876,14 @@ func (client *Client) DescribeZoneMappingsWithOptions(request *DescribeZoneMappi
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.SitePairId) {
 		body["SitePairId"] = request.SitePairId
+	}
+
+	if !dara.IsNil(request.SiteScopeType) {
+		body["SiteScopeType"] = request.SiteScopeType
+	}
+
+	if !dara.IsNil(request.ZoneMappingId) {
+		body["ZoneMappingId"] = request.ZoneMappingId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -2891,7 +2911,7 @@ func (client *Client) DescribeZoneMappingsWithOptions(request *DescribeZoneMappi
 
 // Summary:
 //
-// Queries the zone mapping list.
+// Queries the list of zone mappings.
 //
 // @param request - DescribeZoneMappingsRequest
 //
@@ -3629,7 +3649,7 @@ func (client *Client) ReversedEnableReplication(request *ReversedEnableReplicati
 
 // Summary:
 //
-// Reverses the registration of a protected instance.
+// Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.
 //
 // @param request - ReversedRegisterServerRequest
 //
@@ -3725,7 +3745,7 @@ func (client *Client) ReversedRegisterServerWithOptions(request *ReversedRegiste
 
 // Summary:
 //
-// Reverses the registration of a protected instance.
+// Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.
 //
 // @param request - ReversedRegisterServerRequest
 //

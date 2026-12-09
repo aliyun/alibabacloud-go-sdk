@@ -42,7 +42,7 @@ type DescribeSitePairSecurityGroupMappingsResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The security group mappings.
 	SecurityGroupMappings *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappings `json:"SecurityGroupMappings,omitempty" xml:"SecurityGroupMappings,omitempty" type:"Struct"`
-	// Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.
+	// Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -144,8 +144,14 @@ func (s *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappings)
 }
 
 type DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping struct {
-	// Specifies whether to automatically synchronize security group rules. If the value is true, changes to the rules at the primary site are automatically synchronized to the secondary site. Only the direction from the primary site to the secondary site is supported.
+	// Specifies whether to automatically synchronize security group rules. If the value is true, changes to the rules at the primary site are automatically synchronized to the secondary site. Only the synchronization direction from the primary site to the secondary site is supported.
 	AutoSyncRule *bool `json:"AutoSyncRule,omitempty" xml:"AutoSyncRule,omitempty"`
+	// The creation time in ISO 8601 format.
+	//
+	// example:
+	//
+	// 2026-10-15T03:37:11Z
+	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// The error code returned when the mapping is inconsistent. The value is an i18n error code key. This field is not returned by the current query operation.
 	//
 	// example:
@@ -158,73 +164,73 @@ type DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecur
 	//
 	// {"primarySecurityGroupName":"sg-A"}
 	ErrorParams *string `json:"ErrorParams,omitempty" xml:"ErrorParams,omitempty"`
-	// The infrastructure ID of the primary site. Used for non-cloud disaster recovery.
+	// The ID of the primary site infrastructure. Used for non-cloud disaster recovery.
 	//
 	// example:
 	//
 	// is-000ycsaug4umgcaacgmu
 	PrimaryInfrastructureId *string `json:"PrimaryInfrastructureId,omitempty" xml:"PrimaryInfrastructureId,omitempty"`
-	// The security group details of the primary site.
+	// The details of the primary site security group.
 	//
 	// example:
 	//
 	// {\"name\":\"abc\"}
 	PrimarySecurityGroupDetail *string `json:"PrimarySecurityGroupDetail,omitempty" xml:"PrimarySecurityGroupDetail,omitempty"`
-	// The security group ID of the primary site.
+	// The ID of the primary site security group.
 	//
 	// example:
 	//
 	// sg-bp11lb79hvf513bp9z
 	PrimarySecurityGroupId *string `json:"PrimarySecurityGroupId,omitempty" xml:"PrimarySecurityGroupId,omitempty"`
-	// The security group name of the primary site.
+	// The name of the primary site security group.
 	//
 	// example:
 	//
 	// sg-A
 	PrimarySecurityGroupName *string `json:"PrimarySecurityGroupName,omitempty" xml:"PrimarySecurityGroupName,omitempty"`
-	// The infrastructure ID of the secondary site. Used for non-cloud disaster recovery.
+	// The ID of the secondary site infrastructure. Used for non-cloud disaster recovery.
 	//
 	// example:
 	//
 	// is-0005jzh1nb1tnjhhjnt1
 	SecondaryInfrastructureId *string `json:"SecondaryInfrastructureId,omitempty" xml:"SecondaryInfrastructureId,omitempty"`
-	// The security group details of the secondary site.
+	// The details of the secondary site security group.
 	//
 	// example:
 	//
 	// {\"name\":\"abc\"}
 	SecondarySecurityGroupDetail *string `json:"SecondarySecurityGroupDetail,omitempty" xml:"SecondarySecurityGroupDetail,omitempty"`
-	// The security group ID of the secondary site.
+	// The ID of the secondary site security group.
 	//
 	// example:
 	//
 	// sg-j6ccwmiks6qgcem0ka
 	SecondarySecurityGroupId *string `json:"SecondarySecurityGroupId,omitempty" xml:"SecondarySecurityGroupId,omitempty"`
-	// The security group name of the secondary site.
+	// The name of the secondary site security group.
 	//
 	// example:
 	//
 	// sg-B
 	SecondarySecurityGroupName *string `json:"SecondarySecurityGroupName,omitempty" xml:"SecondarySecurityGroupName,omitempty"`
-	// The security group mapping ID.
+	// The ID of the security group mapping.
 	//
 	// example:
 	//
 	// nm-000s6m4oayoga6446ago
 	SecurityGroupMappingId *string `json:"SecurityGroupMappingId,omitempty" xml:"SecurityGroupMappingId,omitempty"`
-	// The site pair ID.
+	// The ID of the site pair.
 	//
 	// example:
 	//
 	// s-0007l1j3pd3vpljjlpv3
 	SitePairId *string `json:"SitePairId,omitempty" xml:"SitePairId,omitempty"`
-	// The mapping consistency status. Valid values:
+	// The resource mapping type. Valid values: DR: production to disaster recovery, and DRILL: production to drill.
 	//
-	// - compliant: consistent
+	// example:
 	//
-	// - notcompliant: inconsistent
-	//
-	// - creating: creating
+	// DR
+	SiteScopeType *string `json:"SiteScopeType,omitempty" xml:"SiteScopeType,omitempty"`
+	// The consistency status of the mapping. Valid values: compliant: consistent, notcompliant: inconsistent, and creating: creating.
 	//
 	// example:
 	//
@@ -242,6 +248,10 @@ func (s DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSe
 
 func (s *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping) GetAutoSyncRule() *bool {
 	return s.AutoSyncRule
+}
+
+func (s *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping) GetCreateTime() *string {
+	return s.CreateTime
 }
 
 func (s *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping) GetErrorCode() *string {
@@ -292,12 +302,21 @@ func (s *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsS
 	return s.SitePairId
 }
 
+func (s *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping) GetSiteScopeType() *string {
+	return s.SiteScopeType
+}
+
 func (s *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping) GetStatus() *string {
 	return s.Status
 }
 
 func (s *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping) SetAutoSyncRule(v bool) *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping {
 	s.AutoSyncRule = &v
+	return s
+}
+
+func (s *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping) SetCreateTime(v string) *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping {
+	s.CreateTime = &v
 	return s
 }
 
@@ -358,6 +377,11 @@ func (s *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsS
 
 func (s *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping) SetSitePairId(v string) *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping {
 	s.SitePairId = &v
+	return s
+}
+
+func (s *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping) SetSiteScopeType(v string) *DescribeSitePairSecurityGroupMappingsResponseBodySecurityGroupMappingsSecurityGroupMapping {
+	s.SiteScopeType = &v
 	return s
 }
 

@@ -22,33 +22,33 @@ type iDescribeDrSitePairsRequest interface {
 }
 
 type DescribeDrSitePairsRequest struct {
-	// The page number of the current page in a paged query. Default value: 1.
+	// The current page number for a paging query. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page in a paged query. Default value: 10.
+	// The number of entries per page for a paging query. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The list of site pair IDs. Separate multiple IDs with commas (,). JSON array strings enclosed in square brackets are also supported.
+	// The list of site pair IDs. Separate multiple IDs with commas. JSON array strings starting with a bracket are also supported.
 	//
 	// example:
 	//
 	// s-0007l1j3pd3vpljjlpv3,s-000es8qawka2wsqqsw2a
 	SitePairIds *string `json:"SitePairIds,omitempty" xml:"SitePairIds,omitempty"`
-	// Filters site pairs by disaster recovery type. Separate multiple values with commas (,). JSON array strings are also supported. Valid values:
+	// Filters site pairs by disaster recovery type. Separate multiple values with commas. JSON array strings are also supported. Valid values:
 	//
-	// - zone2zone: cross-zone disaster recovery
+	// - zone2zone: Cross-zone disaster recovery.
 	//
-	// - cloud2cloud: cross-region disaster recovery
+	// - cloud2cloud: Cross-region disaster recovery.
 	//
-	// - cross2cloud: cross-cloud disaster recovery
+	// - cross2cloud: Cross-cloud disaster recovery.
 	//
-	// - onpremise2cloud: on-premises to Alibaba Cloud
+	// - onpremise2cloud: On-premises to Alibaba Cloud.
 	//
 	// example:
 	//
@@ -56,9 +56,9 @@ type DescribeDrSitePairsRequest struct {
 	SitePairType *string `json:"SitePairType,omitempty" xml:"SitePairType,omitempty"`
 	// Specifies whether to return statistics information. Valid values:
 	//
-	// - true: returns statistics information such as the number of protection groups
+	// - true: Returns statistics information such as the number of protection groups.
 	//
-	// - false: does not return statistics information
+	// - false: Does not return statistics information.
 	Statistics *bool `json:"Statistics,omitempty" xml:"Statistics,omitempty"`
 }
 

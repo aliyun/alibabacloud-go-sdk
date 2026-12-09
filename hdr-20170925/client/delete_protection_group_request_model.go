@@ -11,6 +11,8 @@ type iDeleteProtectionGroupRequest interface {
 	GoString() string
 	SetGroupId(v string) *DeleteProtectionGroupRequest
 	GetGroupId() *string
+	SetSitePairId(v string) *DeleteProtectionGroupRequest
+	GetSitePairId() *string
 }
 
 type DeleteProtectionGroupRequest struct {
@@ -22,6 +24,12 @@ type DeleteProtectionGroupRequest struct {
 	//
 	// pg-0006k0i2oc2uokiikou2
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
+	// The ID of the site pair.
+	//
+	// example:
+	//
+	// s-0000000000001
+	SitePairId *string `json:"SitePairId,omitempty" xml:"SitePairId,omitempty"`
 }
 
 func (s DeleteProtectionGroupRequest) String() string {
@@ -36,8 +44,17 @@ func (s *DeleteProtectionGroupRequest) GetGroupId() *string {
 	return s.GroupId
 }
 
+func (s *DeleteProtectionGroupRequest) GetSitePairId() *string {
+	return s.SitePairId
+}
+
 func (s *DeleteProtectionGroupRequest) SetGroupId(v string) *DeleteProtectionGroupRequest {
 	s.GroupId = &v
+	return s
+}
+
+func (s *DeleteProtectionGroupRequest) SetSitePairId(v string) *DeleteProtectionGroupRequest {
+	s.SitePairId = &v
 	return s
 }
 

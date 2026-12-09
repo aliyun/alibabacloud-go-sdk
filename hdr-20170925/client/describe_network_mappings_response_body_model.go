@@ -22,13 +22,13 @@ type iDescribeNetworkMappingsResponseBody interface {
 }
 
 type DescribeNetworkMappingsResponseBody struct {
-	// The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.
+	// The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The return message. The value is successful for a successful call, or the error description for a failed call.
+	// The return message. The value is successful if the call is successful, or the error description if the call fails.
 	//
 	// example:
 	//
@@ -144,13 +144,19 @@ func (s *DescribeNetworkMappingsResponseBodyNetworkMappings) Validate() error {
 }
 
 type DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping struct {
-	// The error code for inconsistent mappings, in the form of an i18n error code key. This field is not returned by the current query operation.
+	// The creation time in ISO 8601 format.
+	//
+	// example:
+	//
+	// 2026-10-15T03:37:11Z
+	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The error code returned when the mapping is inconsistent, in the format of an i18n error code key. This field is not returned by the current query operation.
 	//
 	// example:
 	//
 	// hdr.networkMapping.primaryNetworkNotExist
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The parameters associated with the error code, in JSON string format, used to populate placeholders in the error message. This field is not returned by the current query operation.
+	// The parameters attached to the error code, in JSON string format, used to fill placeholders in the error message. This field is not returned by the current query operation.
 	//
 	// example:
 	//
@@ -216,6 +222,16 @@ type DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping struct {
 	//
 	// s-0007l1j3pd3vpljjlpv3
 	SitePairId *string `json:"SitePairId,omitempty" xml:"SitePairId,omitempty"`
+	// The resource mapping type. Valid values:
+	//
+	// - DR: Production to disaster recovery.
+	//
+	// - DRILL: Production to drill.
+	//
+	// example:
+	//
+	// DR
+	SiteScopeType *string `json:"SiteScopeType,omitempty" xml:"SiteScopeType,omitempty"`
 	// The mapping consistency status. Valid values:
 	//
 	// - compliant: Consistent.
@@ -228,6 +244,12 @@ type DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping struct {
 	//
 	// compliant
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The associated zone mapping ID.
+	//
+	// example:
+	//
+	// zm-000000000001
+	ZoneMappingId *string `json:"ZoneMappingId,omitempty" xml:"ZoneMappingId,omitempty"`
 }
 
 func (s DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping) String() string {
@@ -236,6 +258,10 @@ func (s DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping) String
 
 func (s DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping) GoString() string {
 	return s.String()
+}
+
+func (s *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping) GetCreateTime() *string {
+	return s.CreateTime
 }
 
 func (s *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping) GetErrorCode() *string {
@@ -286,8 +312,21 @@ func (s *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping) GetSi
 	return s.SitePairId
 }
 
+func (s *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping) GetSiteScopeType() *string {
+	return s.SiteScopeType
+}
+
 func (s *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping) GetStatus() *string {
 	return s.Status
+}
+
+func (s *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping) GetZoneMappingId() *string {
+	return s.ZoneMappingId
+}
+
+func (s *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping) SetCreateTime(v string) *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping {
+	s.CreateTime = &v
+	return s
 }
 
 func (s *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping) SetErrorCode(v string) *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping {
@@ -350,8 +389,18 @@ func (s *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping) SetSi
 	return s
 }
 
+func (s *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping) SetSiteScopeType(v string) *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping {
+	s.SiteScopeType = &v
+	return s
+}
+
 func (s *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping) SetStatus(v string) *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping {
 	s.Status = &v
+	return s
+}
+
+func (s *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping) SetZoneMappingId(v string) *DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping {
+	s.ZoneMappingId = &v
 	return s
 }
 

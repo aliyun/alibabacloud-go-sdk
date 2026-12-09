@@ -9,6 +9,8 @@ type iDescribeNetworkMappingsRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetNetworkMappingId(v string) *DescribeNetworkMappingsRequest
+	GetNetworkMappingId() *string
 	SetSitePairId(v string) *DescribeNetworkMappingsRequest
 	GetSitePairId() *string
 	SetSiteScopeType(v string) *DescribeNetworkMappingsRequest
@@ -18,6 +20,12 @@ type iDescribeNetworkMappingsRequest interface {
 }
 
 type DescribeNetworkMappingsRequest struct {
+	// The vSwitch mapping ID.
+	//
+	// example:
+	//
+	// nm-000000000001
+	NetworkMappingId *string `json:"NetworkMappingId,omitempty" xml:"NetworkMappingId,omitempty"`
 	// The site pair ID.
 	//
 	// This parameter is required.
@@ -56,6 +64,10 @@ func (s DescribeNetworkMappingsRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeNetworkMappingsRequest) GetNetworkMappingId() *string {
+	return s.NetworkMappingId
+}
+
 func (s *DescribeNetworkMappingsRequest) GetSitePairId() *string {
 	return s.SitePairId
 }
@@ -66,6 +78,11 @@ func (s *DescribeNetworkMappingsRequest) GetSiteScopeType() *string {
 
 func (s *DescribeNetworkMappingsRequest) GetZoneMappingId() *string {
 	return s.ZoneMappingId
+}
+
+func (s *DescribeNetworkMappingsRequest) SetNetworkMappingId(v string) *DescribeNetworkMappingsRequest {
+	s.NetworkMappingId = &v
+	return s
 }
 
 func (s *DescribeNetworkMappingsRequest) SetSitePairId(v string) *DescribeNetworkMappingsRequest {
