@@ -37,6 +37,8 @@ type iUpdatePrivateAccessApplicationRequest interface {
 	GetName() *string
 	SetPortRanges(v []*UpdatePrivateAccessApplicationRequestPortRanges) *UpdatePrivateAccessApplicationRequest
 	GetPortRanges() []*UpdatePrivateAccessApplicationRequestPortRanges
+	SetPortalDisplay(v *UpdatePrivateAccessApplicationRequestPortalDisplay) *UpdatePrivateAccessApplicationRequest
+	GetPortalDisplay() *UpdatePrivateAccessApplicationRequestPortalDisplay
 	SetProtocol(v string) *UpdatePrivateAccessApplicationRequest
 	GetProtocol() *string
 	SetStatus(v string) *UpdatePrivateAccessApplicationRequest
@@ -52,9 +54,9 @@ type UpdatePrivateAccessApplicationRequest struct {
 	AddressGroups []*AddressGroup `json:"AddressGroups,omitempty" xml:"AddressGroups,omitempty" type:"Repeated"`
 	// The addresses of the private access application. You can specify up to 1,000 addresses.
 	Addresses []*string `json:"Addresses,omitempty" xml:"Addresses,omitempty" type:"Repeated"`
-	// The ID of the private access application. You can obtain the value from the following operations:
+	// The ID of the private access application. Valid values:
 	//
-	// - [ListPrivateAccessApplications](~~ListPrivateAccessApplications~~): Lists private access applications.
+	// - [ListPrivateAccessApplications](~~ListPrivateAccessApplications~~): Queries private access applications.
 	//
 	// - [CreatePrivateAccessApplication](~~CreatePrivateAccessApplication~~): Creates a private access application.
 	//
@@ -66,9 +68,9 @@ type UpdatePrivateAccessApplicationRequest struct {
 	ApplicationId *string `json:"ApplicationId,omitempty" xml:"ApplicationId,omitempty"`
 	// The configuration mode. Valid values:
 	//
-	// 	- Empty string: Default mode.
+	// 	- Empty string: the default mode.
 	//
-	// 	- Precise: Precise mode.
+	// 	- Precise: the precise mode.
 	//
 	// example:
 	//
@@ -83,13 +85,13 @@ type UpdatePrivateAccessApplicationRequest struct {
 	//
 	// This is a private access application
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The health check configuration. This parameter takes effect only when HealthCheckMode is set to Continuous. You cannot specify this parameter when HealthCheckMode is set to OnAccess.
+	// The health check configuration. This parameter is valid only when HealthCheckMode is set to Continuous. You cannot specify this parameter when HealthCheckMode is set to OnAccess.
 	HealthCheckConfig *HealthCheckConfig `json:"HealthCheckConfig,omitempty" xml:"HealthCheckConfig,omitempty"`
 	// The health check mode. Valid values:
 	//
-	// 	- OnAccess: Checks health upon access without active probing.
+	// 	- OnAccess: checks upon access without active probing.
 	//
-	// 	- Continuous: Performs continuous health checks and periodically probes based on the configuration in HealthCheckConfig.
+	// 	- Continuous: checks continuously and probes periodically based on the configurations in HealthCheckConfig.
 	//
 	// If this parameter is not specified, the default value is OnAccess. When the application addresses include wildcard domain names or CIDR blocks, or when the number of application addresses exceeds 10, only OnAccess is supported.
 	//
@@ -97,15 +99,15 @@ type UpdatePrivateAccessApplicationRequest struct {
 	//
 	// OnAccess
 	HealthCheckMode *string `json:"HealthCheckMode,omitempty" xml:"HealthCheckMode,omitempty"`
-	// The Layer 7 application configuration in browser access mode.
+	// The browser access mode parameter: the Layer 7 application configuration.
 	L7Config *PAL7Config `json:"L7Config,omitempty" xml:"L7Config,omitempty"`
-	// The prefix of the mapped proxy domain name in browser access mode. The prefix must be 3 to 20 characters in length, and can contain lowercase letters, digits, and hyphens (-).
+	// The browser access mode parameter: the prefix of the mapped proxy domain name. The prefix must be 3 to 20 characters in length, and can contain lowercase letters, digits, and hyphens (-).
 	//
 	// example:
 	//
 	// app1-xxx
 	L7ProxyDomainAutomaticPrefix *string `json:"L7ProxyDomainAutomaticPrefix,omitempty" xml:"L7ProxyDomainAutomaticPrefix,omitempty"`
-	// The custom proxy domain name in browser access mode.
+	// The browser access mode parameter: the custom proxy domain name.
 	//
 	// example:
 	//
@@ -113,7 +115,7 @@ type UpdatePrivateAccessApplicationRequest struct {
 	L7ProxyDomainCustom *string `json:"L7ProxyDomainCustom,omitempty" xml:"L7ProxyDomainCustom,omitempty"`
 	// Deprecated
 	//
-	// The private proxy domain name in browser access mode.
+	// The browser access mode parameter: the private proxy domain name.
 	//
 	// example:
 	//
@@ -121,9 +123,9 @@ type UpdatePrivateAccessApplicationRequest struct {
 	L7ProxyDomainPrivate *string `json:"L7ProxyDomainPrivate,omitempty" xml:"L7ProxyDomainPrivate,omitempty"`
 	// The modification type of the private access application. Valid values:
 	//
-	// - **Cover*	- (default): Overwrites the original addresses, port ranges, and tag IDs with the values of the **Addresses**, **PortRanges**, and **TagIds*	- parameters.
+	// - **Cover*	- (default): overwrites the original addresses, port ranges, and tag IDs with the values of the **Addresses**, **PortRanges**, and **TagIds*	- parameters.
 	//
-	// - **Append**: Appends the values of the **Addresses**, **PortRanges**, and **TagIds*	- parameters to the original addresses, port ranges, and tag IDs.
+	// - **Append**: appends the values of the **Addresses**, **PortRanges**, and **TagIds*	- parameters to the original addresses, port ranges, and tag IDs.
 	//
 	// example:
 	//
@@ -137,9 +139,11 @@ type UpdatePrivateAccessApplicationRequest struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The port ranges of the private access application. You can specify up to 65,535 port ranges. Multiple port ranges cannot be duplicate or overlap.
 	PortRanges []*UpdatePrivateAccessApplicationRequestPortRanges `json:"PortRanges,omitempty" xml:"PortRanges,omitempty" type:"Repeated"`
+	// The display tags of the application portal by client type. If Web is selected, the application must be configured with only one address and one port.
+	PortalDisplay *UpdatePrivateAccessApplicationRequestPortalDisplay `json:"PortalDisplay,omitempty" xml:"PortalDisplay,omitempty" type:"Struct"`
 	// The protocol of the private access application. Valid values:
 	//
-	// - **All**: All protocols.
+	// - **All**: all protocols.
 	//
 	// - **TCP**
 	//
@@ -151,9 +155,9 @@ type UpdatePrivateAccessApplicationRequest struct {
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
 	// The status of the private access application. Valid values:
 	//
-	// - **Enabled**: Enabled.
+	// - **Enabled**: enabled.
 	//
-	// - **Disabled**: Disabled.
+	// - **Disabled**: disabled.
 	//
 	// example:
 	//
@@ -230,6 +234,10 @@ func (s *UpdatePrivateAccessApplicationRequest) GetName() *string {
 
 func (s *UpdatePrivateAccessApplicationRequest) GetPortRanges() []*UpdatePrivateAccessApplicationRequestPortRanges {
 	return s.PortRanges
+}
+
+func (s *UpdatePrivateAccessApplicationRequest) GetPortalDisplay() *UpdatePrivateAccessApplicationRequestPortalDisplay {
+	return s.PortalDisplay
 }
 
 func (s *UpdatePrivateAccessApplicationRequest) GetProtocol() *string {
@@ -318,6 +326,11 @@ func (s *UpdatePrivateAccessApplicationRequest) SetPortRanges(v []*UpdatePrivate
 	return s
 }
 
+func (s *UpdatePrivateAccessApplicationRequest) SetPortalDisplay(v *UpdatePrivateAccessApplicationRequestPortalDisplay) *UpdatePrivateAccessApplicationRequest {
+	s.PortalDisplay = v
+	return s
+}
+
 func (s *UpdatePrivateAccessApplicationRequest) SetProtocol(v string) *UpdatePrivateAccessApplicationRequest {
 	s.Protocol = &v
 	return s
@@ -365,6 +378,11 @@ func (s *UpdatePrivateAccessApplicationRequest) Validate() error {
 					return err
 				}
 			}
+		}
+	}
+	if s.PortalDisplay != nil {
+		if err := s.PortalDisplay.Validate(); err != nil {
+			return err
 		}
 	}
 	if s.UnauthorizedAccessConfig != nil {
@@ -417,5 +435,53 @@ func (s *UpdatePrivateAccessApplicationRequestPortRanges) SetEnd(v int32) *Updat
 }
 
 func (s *UpdatePrivateAccessApplicationRequestPortRanges) Validate() error {
+	return dara.Validate(s)
+}
+
+type UpdatePrivateAccessApplicationRequestPortalDisplay struct {
+	// Specifies whether to display the application on the desktop client portal.
+	Client *bool `json:"Client,omitempty" xml:"Client,omitempty"`
+	// Specifies whether to display the application on the mobile client portal.
+	Mobile *bool `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
+	// Specifies whether to display the application on the web portal.
+	Web *bool `json:"Web,omitempty" xml:"Web,omitempty"`
+}
+
+func (s UpdatePrivateAccessApplicationRequestPortalDisplay) String() string {
+	return dara.Prettify(s)
+}
+
+func (s UpdatePrivateAccessApplicationRequestPortalDisplay) GoString() string {
+	return s.String()
+}
+
+func (s *UpdatePrivateAccessApplicationRequestPortalDisplay) GetClient() *bool {
+	return s.Client
+}
+
+func (s *UpdatePrivateAccessApplicationRequestPortalDisplay) GetMobile() *bool {
+	return s.Mobile
+}
+
+func (s *UpdatePrivateAccessApplicationRequestPortalDisplay) GetWeb() *bool {
+	return s.Web
+}
+
+func (s *UpdatePrivateAccessApplicationRequestPortalDisplay) SetClient(v bool) *UpdatePrivateAccessApplicationRequestPortalDisplay {
+	s.Client = &v
+	return s
+}
+
+func (s *UpdatePrivateAccessApplicationRequestPortalDisplay) SetMobile(v bool) *UpdatePrivateAccessApplicationRequestPortalDisplay {
+	s.Mobile = &v
+	return s
+}
+
+func (s *UpdatePrivateAccessApplicationRequestPortalDisplay) SetWeb(v bool) *UpdatePrivateAccessApplicationRequestPortalDisplay {
+	s.Web = &v
+	return s
+}
+
+func (s *UpdatePrivateAccessApplicationRequestPortalDisplay) Validate() error {
 	return dara.Validate(s)
 }

@@ -86,7 +86,7 @@ type GetDeviceGroupResponseBodyDeviceGroup struct {
 	DynamicRule *Rule `json:"DynamicRule,omitempty" xml:"DynamicRule,omitempty"`
 	// The type of the device group. Valid values:
 	//
-	// - **static**: A static device group. Members are terminal devices that are manually added.
+	// - **static**: A static device group. Its members are terminal devices that are manually added.
 	//
 	// - **dynamic**: A dynamic device group.
 	//
@@ -104,7 +104,7 @@ type GetDeviceGroupResponseBodyDeviceGroup struct {
 	//
 	// true
 	IsDefault *string `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
-	// The IDs of the devices associated with the device group.
+	// The IDs of the terminal devices associated with the device group.
 	MatchDevTags []*string `json:"MatchDevTags,omitempty" xml:"MatchDevTags,omitempty" type:"Repeated"`
 	// The name of the device group.
 	//

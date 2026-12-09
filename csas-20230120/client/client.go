@@ -70,7 +70,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction commit. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove the records.
+// Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction is committed. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove records.
 //
 // @param request - AddDeviceBelongIdentifiersRequest
 //
@@ -117,7 +117,7 @@ func (client *Client) AddDeviceBelongIdentifiersWithOptions(request *AddDeviceBe
 
 // Summary:
 //
-// Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction commit. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove the records.
+// Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction is committed. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove records.
 //
 // @param request - AddDeviceBelongIdentifiersRequest
 //
@@ -1932,7 +1932,7 @@ func (client *Client) CreatePADiagnosisTask(request *CreatePADiagnosisTaskReques
 
 // Summary:
 //
-// Creates a private access application within the current Alibaba Cloud account.
+// Creates a private access application under the current Alibaba Cloud account.
 //
 // Description:
 //
@@ -1958,6 +1958,10 @@ func (client *Client) CreatePrivateAccessApplicationWithOptions(tmpReq *CreatePr
 
 	if !dara.IsNil(tmpReq.L7Config) {
 		request.L7ConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.L7Config, dara.String("L7Config"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.PortalDisplay) {
+		request.PortalDisplayShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.PortalDisplay, dara.String("PortalDisplay"), dara.String("json"))
 	}
 
 	if !dara.IsNil(tmpReq.UnauthorizedAccessConfig) {
@@ -2014,6 +2018,10 @@ func (client *Client) CreatePrivateAccessApplicationWithOptions(tmpReq *CreatePr
 		bodyFlat["PortRanges"] = request.PortRanges
 	}
 
+	if !dara.IsNil(request.PortalDisplayShrink) {
+		body["PortalDisplay"] = request.PortalDisplayShrink
+	}
+
 	if !dara.IsNil(request.Protocol) {
 		body["Protocol"] = request.Protocol
 	}
@@ -2057,7 +2065,7 @@ func (client *Client) CreatePrivateAccessApplicationWithOptions(tmpReq *CreatePr
 
 // Summary:
 //
-// Creates a private access application within the current Alibaba Cloud account.
+// Creates a private access application under the current Alibaba Cloud account.
 //
 // Description:
 //
@@ -7214,7 +7222,7 @@ func (client *Client) GetPADiagnosisTask(request *GetPADiagnosisTaskRequest) (_r
 
 // Summary:
 //
-// Queries the details of a private access application within the current Alibaba Cloud account.
+// Queries the details of a private access application under the current Alibaba Cloud account.
 //
 // @param request - GetPrivateAccessApplicationRequest
 //
@@ -7254,7 +7262,7 @@ func (client *Client) GetPrivateAccessApplicationWithOptions(request *GetPrivate
 
 // Summary:
 //
-// Queries the details of a private access application within the current Alibaba Cloud account.
+// Queries the details of a private access application under the current Alibaba Cloud account.
 //
 // @param request - GetPrivateAccessApplicationRequest
 //
@@ -8820,7 +8828,7 @@ func (client *Client) ListConnectors(request *ListConnectorsRequest) (_result *L
 
 // Summary:
 //
-// Performs a paging query on the device ownership identifiers of the current tenant. You can filter the results by identifier type, record ID, or the intersection of both. The IDs returned by the batch add operation can be used to query newly added records. The returned record IDs can be used for batch removal.
+// Performs a paged query of the device ownership identities of the current tenant. The paging mechanism supports filtering by identity type, record ID, or the intersection of both. The IDs returned by the batch add operation are active and can be used to query newly added records. The returned record IDs are active and can be used for batch removal.
 //
 // @param request - ListDeviceBelongIdentifiersRequest
 //
@@ -8891,7 +8899,7 @@ func (client *Client) ListDeviceBelongIdentifiersWithOptions(request *ListDevice
 
 // Summary:
 //
-// Performs a paging query on the device ownership identifiers of the current tenant. You can filter the results by identifier type, record ID, or the intersection of both. The IDs returned by the batch add operation can be used to query newly added records. The returned record IDs can be used for batch removal.
+// Performs a paged query of the device ownership identities of the current tenant. The paging mechanism supports filtering by identity type, record ID, or the intersection of both. The IDs returned by the batch add operation are active and can be used to query newly added records. The returned record IDs are active and can be used for batch removal.
 //
 // @param request - ListDeviceBelongIdentifiersRequest
 //
@@ -10578,7 +10586,7 @@ func (client *Client) ListPrivateAccessApplicationL7Switches(request *ListPrivat
 
 // Summary:
 //
-// Queries the information about all private access applications under the current Alibaba Cloud account.
+// Queries the details of all private access applications within the current Alibaba Cloud account.
 //
 // @param request - ListPrivateAccessApplicationsRequest
 //
@@ -10662,7 +10670,7 @@ func (client *Client) ListPrivateAccessApplicationsWithOptions(request *ListPriv
 
 // Summary:
 //
-// Queries the information about all private access applications under the current Alibaba Cloud account.
+// Queries the details of all private access applications within the current Alibaba Cloud account.
 //
 // @param request - ListPrivateAccessApplicationsRequest
 //
@@ -14284,7 +14292,7 @@ func (client *Client) UpdateConnectorClient(request *UpdateConnectorClientReques
 
 // Summary:
 //
-// Updates a device label.
+// Updates a device tag.
 //
 // @param tmpReq - UpdateDeviceGroupRequest
 //
@@ -14350,7 +14358,7 @@ func (client *Client) UpdateDeviceGroupWithOptions(tmpReq *UpdateDeviceGroupRequ
 
 // Summary:
 //
-// Updates a device label.
+// Updates a device tag.
 //
 // @param request - UpdateDeviceGroupRequest
 //
@@ -14857,6 +14865,10 @@ func (client *Client) UpdatePrivateAccessApplicationWithOptions(tmpReq *UpdatePr
 		request.L7ConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.L7Config, dara.String("L7Config"), dara.String("json"))
 	}
 
+	if !dara.IsNil(tmpReq.PortalDisplay) {
+		request.PortalDisplayShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.PortalDisplay, dara.String("PortalDisplay"), dara.String("json"))
+	}
+
 	if !dara.IsNil(tmpReq.UnauthorizedAccessConfig) {
 		request.UnauthorizedAccessConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.UnauthorizedAccessConfig, dara.String("UnauthorizedAccessConfig"), dara.String("json"))
 	}
@@ -14917,6 +14929,10 @@ func (client *Client) UpdatePrivateAccessApplicationWithOptions(tmpReq *UpdatePr
 
 	if !dara.IsNil(request.PortRanges) {
 		bodyFlat["PortRanges"] = request.PortRanges
+	}
+
+	if !dara.IsNil(request.PortalDisplayShrink) {
+		body["PortalDisplay"] = request.PortalDisplayShrink
 	}
 
 	if !dara.IsNil(request.Protocol) {

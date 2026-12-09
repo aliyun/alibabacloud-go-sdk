@@ -33,6 +33,8 @@ type iCreatePrivateAccessApplicationRequest interface {
 	GetName() *string
 	SetPortRanges(v []*CreatePrivateAccessApplicationRequestPortRanges) *CreatePrivateAccessApplicationRequest
 	GetPortRanges() []*CreatePrivateAccessApplicationRequestPortRanges
+	SetPortalDisplay(v *CreatePrivateAccessApplicationRequestPortalDisplay) *CreatePrivateAccessApplicationRequest
+	GetPortalDisplay() *CreatePrivateAccessApplicationRequestPortalDisplay
 	SetProtocol(v string) *CreatePrivateAccessApplicationRequest
 	GetProtocol() *string
 	SetStatus(v string) *CreatePrivateAccessApplicationRequest
@@ -44,11 +46,11 @@ type iCreatePrivateAccessApplicationRequest interface {
 }
 
 type CreatePrivateAccessApplicationRequest struct {
-	// The application address groups. This parameter is required when ConfigMode is set to Precise, and cannot be specified when ConfigMode is an empty string.
+	// The application address groups. This parameter is required when ConfigMode is set to Precise. This parameter cannot be specified when ConfigMode is set to an empty string.
 	AddressGroups []*AddressGroup `json:"AddressGroups,omitempty" xml:"AddressGroups,omitempty" type:"Repeated"`
 	// The collection of private access application addresses. You can enter up to 1,000 private access application addresses.
 	Addresses []*string `json:"Addresses,omitempty" xml:"Addresses,omitempty" type:"Repeated"`
-	// The browser access status of the private access application. After you enable this feature, you can access private access applications in clientless mode. Default value: **Disabled**. Valid values:
+	// The browser access status of the private access application. After you enable this feature, you can access the private access application without a client. Default value: **Disabled**. Valid values:
 	//
 	// - **Enabled**: enabled.
 	//
@@ -60,9 +62,9 @@ type CreatePrivateAccessApplicationRequest struct {
 	BrowserAccessStatus *string `json:"BrowserAccessStatus,omitempty" xml:"BrowserAccessStatus,omitempty"`
 	// The configuration mode. Valid values:
 	//
-	// 	- Empty string: default mode.
+	// 	- Empty string: the default mode.
 	//
-	// 	- Precise: precise mode.
+	// 	- Precise: the precise mode.
 	//
 	// example:
 	//
@@ -74,15 +76,15 @@ type CreatePrivateAccessApplicationRequest struct {
 	//
 	// This is a private access application
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The health check configuration. This parameter is required when HealthCheckMode is set to Continuous, and cannot be specified when HealthCheckMode is set to OnAccess.
+	// The health check configuration. This parameter is required when HealthCheckMode is set to Continuous. This parameter cannot be specified when HealthCheckMode is set to OnAccess.
 	HealthCheckConfig *HealthCheckConfig `json:"HealthCheckConfig,omitempty" xml:"HealthCheckConfig,omitempty"`
 	// The health check mode. Valid values:
 	//
-	// 	- OnAccess: checks upon access without proactive probing.
+	// 	- OnAccess: Checks upon access without proactive probing.
 	//
-	// 	- Continuous: performs continuous checks and proactive probing based on the configurations in HealthCheckConfig.
+	// 	- Continuous: Performs continuous checks and periodically probes based on the configurations in HealthCheckConfig.
 	//
-	// If this parameter is not specified, the default value is OnAccess. When the application addresses include wildcard domain names or CIDR blocks, or when the number of application addresses exceeds 10, only OnAccess is supported.
+	// If this parameter is left empty, the default value is OnAccess. If the application addresses include wildcard domain names or CIDR blocks, or if the number of application addresses exceeds 10, only OnAccess is supported.
 	//
 	// example:
 	//
@@ -112,6 +114,8 @@ type CreatePrivateAccessApplicationRequest struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The collection of port ranges for the private access application. You can enter up to 65,535 port ranges. Multiple port ranges cannot be duplicate or overlap.
 	PortRanges []*CreatePrivateAccessApplicationRequestPortRanges `json:"PortRanges,omitempty" xml:"PortRanges,omitempty" type:"Repeated"`
+	// The display tags for the application portal by client type. If Web is selected, the application must be configured with only one address and one port.
+	PortalDisplay *CreatePrivateAccessApplicationRequestPortalDisplay `json:"PortalDisplay,omitempty" xml:"PortalDisplay,omitempty" type:"Struct"`
 	// The protocol of the private access application. Valid values:
 	//
 	// - **All**: all protocols.
@@ -200,6 +204,10 @@ func (s *CreatePrivateAccessApplicationRequest) GetPortRanges() []*CreatePrivate
 	return s.PortRanges
 }
 
+func (s *CreatePrivateAccessApplicationRequest) GetPortalDisplay() *CreatePrivateAccessApplicationRequestPortalDisplay {
+	return s.PortalDisplay
+}
+
 func (s *CreatePrivateAccessApplicationRequest) GetProtocol() *string {
 	return s.Protocol
 }
@@ -276,6 +284,11 @@ func (s *CreatePrivateAccessApplicationRequest) SetPortRanges(v []*CreatePrivate
 	return s
 }
 
+func (s *CreatePrivateAccessApplicationRequest) SetPortalDisplay(v *CreatePrivateAccessApplicationRequestPortalDisplay) *CreatePrivateAccessApplicationRequest {
+	s.PortalDisplay = v
+	return s
+}
+
 func (s *CreatePrivateAccessApplicationRequest) SetProtocol(v string) *CreatePrivateAccessApplicationRequest {
 	s.Protocol = &v
 	return s
@@ -323,6 +336,11 @@ func (s *CreatePrivateAccessApplicationRequest) Validate() error {
 					return err
 				}
 			}
+		}
+	}
+	if s.PortalDisplay != nil {
+		if err := s.PortalDisplay.Validate(); err != nil {
+			return err
 		}
 	}
 	if s.UnauthorizedAccessConfig != nil {
@@ -379,5 +397,53 @@ func (s *CreatePrivateAccessApplicationRequestPortRanges) SetEnd(v int32) *Creat
 }
 
 func (s *CreatePrivateAccessApplicationRequestPortRanges) Validate() error {
+	return dara.Validate(s)
+}
+
+type CreatePrivateAccessApplicationRequestPortalDisplay struct {
+	// Specifies whether to display the application on the desktop client portal.
+	Client *bool `json:"Client,omitempty" xml:"Client,omitempty"`
+	// Specifies whether to display the application on the mobile client portal.
+	Mobile *bool `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
+	// Specifies whether to display the application on the web portal.
+	Web *bool `json:"Web,omitempty" xml:"Web,omitempty"`
+}
+
+func (s CreatePrivateAccessApplicationRequestPortalDisplay) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreatePrivateAccessApplicationRequestPortalDisplay) GoString() string {
+	return s.String()
+}
+
+func (s *CreatePrivateAccessApplicationRequestPortalDisplay) GetClient() *bool {
+	return s.Client
+}
+
+func (s *CreatePrivateAccessApplicationRequestPortalDisplay) GetMobile() *bool {
+	return s.Mobile
+}
+
+func (s *CreatePrivateAccessApplicationRequestPortalDisplay) GetWeb() *bool {
+	return s.Web
+}
+
+func (s *CreatePrivateAccessApplicationRequestPortalDisplay) SetClient(v bool) *CreatePrivateAccessApplicationRequestPortalDisplay {
+	s.Client = &v
+	return s
+}
+
+func (s *CreatePrivateAccessApplicationRequestPortalDisplay) SetMobile(v bool) *CreatePrivateAccessApplicationRequestPortalDisplay {
+	s.Mobile = &v
+	return s
+}
+
+func (s *CreatePrivateAccessApplicationRequestPortalDisplay) SetWeb(v bool) *CreatePrivateAccessApplicationRequestPortalDisplay {
+	s.Web = &v
+	return s
+}
+
+func (s *CreatePrivateAccessApplicationRequestPortalDisplay) Validate() error {
 	return dara.Validate(s)
 }

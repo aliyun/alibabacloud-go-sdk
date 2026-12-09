@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction commit. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove the records.
+// Adds MAC addresses, system serial numbers, and BIOS serial numbers to the device ownership list of the current tenant in batches. Returns the record IDs in the input order of the added items after the transaction is committed. Existing identities and duplicates within the batch are skipped. Returns an empty list if no records are added in the batch. The added IDs can be used to query or remove records.
 //
 // @param request - AddDeviceBelongIdentifiersRequest
 //
@@ -1415,7 +1415,7 @@ func (client *Client) CreatePADiagnosisTaskWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// Creates a private access application within the current Alibaba Cloud account.
+// Creates a private access application under the current Alibaba Cloud account.
 //
 // Description:
 //
@@ -1441,6 +1441,10 @@ func (client *Client) CreatePrivateAccessApplicationWithContext(ctx context.Cont
 
 	if !dara.IsNil(tmpReq.L7Config) {
 		request.L7ConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.L7Config, dara.String("L7Config"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.PortalDisplay) {
+		request.PortalDisplayShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.PortalDisplay, dara.String("PortalDisplay"), dara.String("json"))
 	}
 
 	if !dara.IsNil(tmpReq.UnauthorizedAccessConfig) {
@@ -1495,6 +1499,10 @@ func (client *Client) CreatePrivateAccessApplicationWithContext(ctx context.Cont
 
 	if !dara.IsNil(request.PortRanges) {
 		bodyFlat["PortRanges"] = request.PortRanges
+	}
+
+	if !dara.IsNil(request.PortalDisplayShrink) {
+		body["PortalDisplay"] = request.PortalDisplayShrink
 	}
 
 	if !dara.IsNil(request.Protocol) {
@@ -5340,7 +5348,7 @@ func (client *Client) GetPADiagnosisTaskWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the details of a private access application within the current Alibaba Cloud account.
+// Queries the details of a private access application under the current Alibaba Cloud account.
 //
 // @param request - GetPrivateAccessApplicationRequest
 //
@@ -6456,7 +6464,7 @@ func (client *Client) ListConnectorsWithContext(ctx context.Context, request *Li
 
 // Summary:
 //
-// Performs a paging query on the device ownership identifiers of the current tenant. You can filter the results by identifier type, record ID, or the intersection of both. The IDs returned by the batch add operation can be used to query newly added records. The returned record IDs can be used for batch removal.
+// Performs a paged query of the device ownership identities of the current tenant. The paging mechanism supports filtering by identity type, record ID, or the intersection of both. The IDs returned by the batch add operation are active and can be used to query newly added records. The returned record IDs are active and can be used for batch removal.
 //
 // @param request - ListDeviceBelongIdentifiersRequest
 //
@@ -7691,7 +7699,7 @@ func (client *Client) ListPrivateAccessApplicationL7SwitchesWithContext(ctx cont
 
 // Summary:
 //
-// Queries the information about all private access applications under the current Alibaba Cloud account.
+// Queries the details of all private access applications within the current Alibaba Cloud account.
 //
 // @param request - ListPrivateAccessApplicationsRequest
 //
@@ -10430,7 +10438,7 @@ func (client *Client) UpdateConnectorClientWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Updates a device label.
+// Updates a device tag.
 //
 // @param tmpReq - UpdateDeviceGroupRequest
 //
@@ -10869,6 +10877,10 @@ func (client *Client) UpdatePrivateAccessApplicationWithContext(ctx context.Cont
 		request.L7ConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.L7Config, dara.String("L7Config"), dara.String("json"))
 	}
 
+	if !dara.IsNil(tmpReq.PortalDisplay) {
+		request.PortalDisplayShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.PortalDisplay, dara.String("PortalDisplay"), dara.String("json"))
+	}
+
 	if !dara.IsNil(tmpReq.UnauthorizedAccessConfig) {
 		request.UnauthorizedAccessConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.UnauthorizedAccessConfig, dara.String("UnauthorizedAccessConfig"), dara.String("json"))
 	}
@@ -10929,6 +10941,10 @@ func (client *Client) UpdatePrivateAccessApplicationWithContext(ctx context.Cont
 
 	if !dara.IsNil(request.PortRanges) {
 		bodyFlat["PortRanges"] = request.PortRanges
+	}
+
+	if !dara.IsNil(request.PortalDisplayShrink) {
+		body["PortalDisplay"] = request.PortalDisplayShrink
 	}
 
 	if !dara.IsNil(request.Protocol) {

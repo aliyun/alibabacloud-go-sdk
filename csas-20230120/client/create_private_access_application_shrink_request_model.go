@@ -33,6 +33,8 @@ type iCreatePrivateAccessApplicationShrinkRequest interface {
 	GetName() *string
 	SetPortRanges(v []*CreatePrivateAccessApplicationShrinkRequestPortRanges) *CreatePrivateAccessApplicationShrinkRequest
 	GetPortRanges() []*CreatePrivateAccessApplicationShrinkRequestPortRanges
+	SetPortalDisplayShrink(v string) *CreatePrivateAccessApplicationShrinkRequest
+	GetPortalDisplayShrink() *string
 	SetProtocol(v string) *CreatePrivateAccessApplicationShrinkRequest
 	GetProtocol() *string
 	SetStatus(v string) *CreatePrivateAccessApplicationShrinkRequest
@@ -44,11 +46,11 @@ type iCreatePrivateAccessApplicationShrinkRequest interface {
 }
 
 type CreatePrivateAccessApplicationShrinkRequest struct {
-	// The application address groups. This parameter is required when ConfigMode is set to Precise, and cannot be specified when ConfigMode is an empty string.
+	// The application address groups. This parameter is required when ConfigMode is set to Precise. This parameter cannot be specified when ConfigMode is set to an empty string.
 	AddressGroups []*AddressGroup `json:"AddressGroups,omitempty" xml:"AddressGroups,omitempty" type:"Repeated"`
 	// The collection of private access application addresses. You can enter up to 1,000 private access application addresses.
 	Addresses []*string `json:"Addresses,omitempty" xml:"Addresses,omitempty" type:"Repeated"`
-	// The browser access status of the private access application. After you enable this feature, you can access private access applications in clientless mode. Default value: **Disabled**. Valid values:
+	// The browser access status of the private access application. After you enable this feature, you can access the private access application without a client. Default value: **Disabled**. Valid values:
 	//
 	// - **Enabled**: enabled.
 	//
@@ -60,9 +62,9 @@ type CreatePrivateAccessApplicationShrinkRequest struct {
 	BrowserAccessStatus *string `json:"BrowserAccessStatus,omitempty" xml:"BrowserAccessStatus,omitempty"`
 	// The configuration mode. Valid values:
 	//
-	// 	- Empty string: default mode.
+	// 	- Empty string: the default mode.
 	//
-	// 	- Precise: precise mode.
+	// 	- Precise: the precise mode.
 	//
 	// example:
 	//
@@ -74,15 +76,15 @@ type CreatePrivateAccessApplicationShrinkRequest struct {
 	//
 	// This is a private access application
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The health check configuration. This parameter is required when HealthCheckMode is set to Continuous, and cannot be specified when HealthCheckMode is set to OnAccess.
+	// The health check configuration. This parameter is required when HealthCheckMode is set to Continuous. This parameter cannot be specified when HealthCheckMode is set to OnAccess.
 	HealthCheckConfigShrink *string `json:"HealthCheckConfig,omitempty" xml:"HealthCheckConfig,omitempty"`
 	// The health check mode. Valid values:
 	//
-	// 	- OnAccess: checks upon access without proactive probing.
+	// 	- OnAccess: Checks upon access without proactive probing.
 	//
-	// 	- Continuous: performs continuous checks and proactive probing based on the configurations in HealthCheckConfig.
+	// 	- Continuous: Performs continuous checks and periodically probes based on the configurations in HealthCheckConfig.
 	//
-	// If this parameter is not specified, the default value is OnAccess. When the application addresses include wildcard domain names or CIDR blocks, or when the number of application addresses exceeds 10, only OnAccess is supported.
+	// If this parameter is left empty, the default value is OnAccess. If the application addresses include wildcard domain names or CIDR blocks, or if the number of application addresses exceeds 10, only OnAccess is supported.
 	//
 	// example:
 	//
@@ -112,6 +114,8 @@ type CreatePrivateAccessApplicationShrinkRequest struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The collection of port ranges for the private access application. You can enter up to 65,535 port ranges. Multiple port ranges cannot be duplicate or overlap.
 	PortRanges []*CreatePrivateAccessApplicationShrinkRequestPortRanges `json:"PortRanges,omitempty" xml:"PortRanges,omitempty" type:"Repeated"`
+	// The display tags for the application portal by client type. If Web is selected, the application must be configured with only one address and one port.
+	PortalDisplayShrink *string `json:"PortalDisplay,omitempty" xml:"PortalDisplay,omitempty"`
 	// The protocol of the private access application. Valid values:
 	//
 	// - **All**: all protocols.
@@ -200,6 +204,10 @@ func (s *CreatePrivateAccessApplicationShrinkRequest) GetPortRanges() []*CreateP
 	return s.PortRanges
 }
 
+func (s *CreatePrivateAccessApplicationShrinkRequest) GetPortalDisplayShrink() *string {
+	return s.PortalDisplayShrink
+}
+
 func (s *CreatePrivateAccessApplicationShrinkRequest) GetProtocol() *string {
 	return s.Protocol
 }
@@ -273,6 +281,11 @@ func (s *CreatePrivateAccessApplicationShrinkRequest) SetName(v string) *CreateP
 
 func (s *CreatePrivateAccessApplicationShrinkRequest) SetPortRanges(v []*CreatePrivateAccessApplicationShrinkRequestPortRanges) *CreatePrivateAccessApplicationShrinkRequest {
 	s.PortRanges = v
+	return s
+}
+
+func (s *CreatePrivateAccessApplicationShrinkRequest) SetPortalDisplayShrink(v string) *CreatePrivateAccessApplicationShrinkRequest {
+	s.PortalDisplayShrink = &v
 	return s
 }
 

@@ -16,9 +16,9 @@ type iAddDeviceBelongIdentifiersResponseBody interface {
 }
 
 type AddDeviceBelongIdentifiersResponseBody struct {
-	// The IDs of the records actually added in the batch, returned in the input order of the added items. Skipped duplicates are not included in the array. An empty list is returned if no records are added in the batch.
+	// The IDs of the records actually added in the current batch, returned in the input order of the added items. Skipped duplicates are not included in the array. An empty list is returned if no records are added in the current batch.
 	IdentifierIds []*string `json:"IdentifierIds,omitempty" xml:"IdentifierIds,omitempty" type:"Repeated"`
-	// The request ID. You can use this ID to locate the API call.
+	// The request ID, which can be used to trace the call.
 	//
 	// example:
 	//

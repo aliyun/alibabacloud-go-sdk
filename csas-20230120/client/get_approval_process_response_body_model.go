@@ -1459,7 +1459,7 @@ type GetApprovalProcessResponseBodyProcessProcessNodes struct {
 	//
 	// example:
 	//
-	// 张三
+	// Zhang San
 	Username *string `json:"Username,omitempty" xml:"Username,omitempty"`
 }
 

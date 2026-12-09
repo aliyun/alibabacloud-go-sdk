@@ -30,13 +30,13 @@ type ListDeviceBelongIdentifiersResponseBody struct {
 	//
 	// 0
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A reserved pagination cursor. No valid value is returned in the current version.
+	// A reserved pagination token. No valid value is returned in the current version.
 	//
 	// example:
 	//
 	// d9fbd0d1ac24be90
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The request ID. You can use this ID to locate the call.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type ListDeviceBelongIdentifiersResponseBodyIdentifiers struct {
 	//
 	// 2026-11-24T10:30:00+08:00
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The ID of the identifier record, returned as a decimal string. You can use the ID to query or remove the record.
+	// The ID of the identifier record, returned as a decimal string. You can use this ID to query or remove the record.
 	//
 	// example:
 	//
@@ -135,7 +135,7 @@ type ListDeviceBelongIdentifiersResponseBodyIdentifiers struct {
 	//
 	// MAC
 	IdentifierType *string `json:"IdentifierType,omitempty" xml:"IdentifierType,omitempty"`
-	// The identifier value in the record. MAC addresses are in the lowercase colon-separated format. System serial numbers and BIOS serial numbers are returned as recorded.
+	// The identifier value in the record. MAC addresses use the lowercase colon-separated format. System serial numbers and BIOS serial numbers return the recorded values.
 	//
 	// example:
 	//

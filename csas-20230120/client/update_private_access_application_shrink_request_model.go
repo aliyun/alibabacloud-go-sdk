@@ -37,6 +37,8 @@ type iUpdatePrivateAccessApplicationShrinkRequest interface {
 	GetName() *string
 	SetPortRanges(v []*UpdatePrivateAccessApplicationShrinkRequestPortRanges) *UpdatePrivateAccessApplicationShrinkRequest
 	GetPortRanges() []*UpdatePrivateAccessApplicationShrinkRequestPortRanges
+	SetPortalDisplayShrink(v string) *UpdatePrivateAccessApplicationShrinkRequest
+	GetPortalDisplayShrink() *string
 	SetProtocol(v string) *UpdatePrivateAccessApplicationShrinkRequest
 	GetProtocol() *string
 	SetStatus(v string) *UpdatePrivateAccessApplicationShrinkRequest
@@ -52,9 +54,9 @@ type UpdatePrivateAccessApplicationShrinkRequest struct {
 	AddressGroups []*AddressGroup `json:"AddressGroups,omitempty" xml:"AddressGroups,omitempty" type:"Repeated"`
 	// The addresses of the private access application. You can specify up to 1,000 addresses.
 	Addresses []*string `json:"Addresses,omitempty" xml:"Addresses,omitempty" type:"Repeated"`
-	// The ID of the private access application. You can obtain the value from the following operations:
+	// The ID of the private access application. Valid values:
 	//
-	// - [ListPrivateAccessApplications](~~ListPrivateAccessApplications~~): Lists private access applications.
+	// - [ListPrivateAccessApplications](~~ListPrivateAccessApplications~~): Queries private access applications.
 	//
 	// - [CreatePrivateAccessApplication](~~CreatePrivateAccessApplication~~): Creates a private access application.
 	//
@@ -66,9 +68,9 @@ type UpdatePrivateAccessApplicationShrinkRequest struct {
 	ApplicationId *string `json:"ApplicationId,omitempty" xml:"ApplicationId,omitempty"`
 	// The configuration mode. Valid values:
 	//
-	// 	- Empty string: Default mode.
+	// 	- Empty string: the default mode.
 	//
-	// 	- Precise: Precise mode.
+	// 	- Precise: the precise mode.
 	//
 	// example:
 	//
@@ -83,13 +85,13 @@ type UpdatePrivateAccessApplicationShrinkRequest struct {
 	//
 	// This is a private access application
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The health check configuration. This parameter takes effect only when HealthCheckMode is set to Continuous. You cannot specify this parameter when HealthCheckMode is set to OnAccess.
+	// The health check configuration. This parameter is valid only when HealthCheckMode is set to Continuous. You cannot specify this parameter when HealthCheckMode is set to OnAccess.
 	HealthCheckConfigShrink *string `json:"HealthCheckConfig,omitempty" xml:"HealthCheckConfig,omitempty"`
 	// The health check mode. Valid values:
 	//
-	// 	- OnAccess: Checks health upon access without active probing.
+	// 	- OnAccess: checks upon access without active probing.
 	//
-	// 	- Continuous: Performs continuous health checks and periodically probes based on the configuration in HealthCheckConfig.
+	// 	- Continuous: checks continuously and probes periodically based on the configurations in HealthCheckConfig.
 	//
 	// If this parameter is not specified, the default value is OnAccess. When the application addresses include wildcard domain names or CIDR blocks, or when the number of application addresses exceeds 10, only OnAccess is supported.
 	//
@@ -97,15 +99,15 @@ type UpdatePrivateAccessApplicationShrinkRequest struct {
 	//
 	// OnAccess
 	HealthCheckMode *string `json:"HealthCheckMode,omitempty" xml:"HealthCheckMode,omitempty"`
-	// The Layer 7 application configuration in browser access mode.
+	// The browser access mode parameter: the Layer 7 application configuration.
 	L7ConfigShrink *string `json:"L7Config,omitempty" xml:"L7Config,omitempty"`
-	// The prefix of the mapped proxy domain name in browser access mode. The prefix must be 3 to 20 characters in length, and can contain lowercase letters, digits, and hyphens (-).
+	// The browser access mode parameter: the prefix of the mapped proxy domain name. The prefix must be 3 to 20 characters in length, and can contain lowercase letters, digits, and hyphens (-).
 	//
 	// example:
 	//
 	// app1-xxx
 	L7ProxyDomainAutomaticPrefix *string `json:"L7ProxyDomainAutomaticPrefix,omitempty" xml:"L7ProxyDomainAutomaticPrefix,omitempty"`
-	// The custom proxy domain name in browser access mode.
+	// The browser access mode parameter: the custom proxy domain name.
 	//
 	// example:
 	//
@@ -113,7 +115,7 @@ type UpdatePrivateAccessApplicationShrinkRequest struct {
 	L7ProxyDomainCustom *string `json:"L7ProxyDomainCustom,omitempty" xml:"L7ProxyDomainCustom,omitempty"`
 	// Deprecated
 	//
-	// The private proxy domain name in browser access mode.
+	// The browser access mode parameter: the private proxy domain name.
 	//
 	// example:
 	//
@@ -121,9 +123,9 @@ type UpdatePrivateAccessApplicationShrinkRequest struct {
 	L7ProxyDomainPrivate *string `json:"L7ProxyDomainPrivate,omitempty" xml:"L7ProxyDomainPrivate,omitempty"`
 	// The modification type of the private access application. Valid values:
 	//
-	// - **Cover*	- (default): Overwrites the original addresses, port ranges, and tag IDs with the values of the **Addresses**, **PortRanges**, and **TagIds*	- parameters.
+	// - **Cover*	- (default): overwrites the original addresses, port ranges, and tag IDs with the values of the **Addresses**, **PortRanges**, and **TagIds*	- parameters.
 	//
-	// - **Append**: Appends the values of the **Addresses**, **PortRanges**, and **TagIds*	- parameters to the original addresses, port ranges, and tag IDs.
+	// - **Append**: appends the values of the **Addresses**, **PortRanges**, and **TagIds*	- parameters to the original addresses, port ranges, and tag IDs.
 	//
 	// example:
 	//
@@ -137,9 +139,11 @@ type UpdatePrivateAccessApplicationShrinkRequest struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The port ranges of the private access application. You can specify up to 65,535 port ranges. Multiple port ranges cannot be duplicate or overlap.
 	PortRanges []*UpdatePrivateAccessApplicationShrinkRequestPortRanges `json:"PortRanges,omitempty" xml:"PortRanges,omitempty" type:"Repeated"`
+	// The display tags of the application portal by client type. If Web is selected, the application must be configured with only one address and one port.
+	PortalDisplayShrink *string `json:"PortalDisplay,omitempty" xml:"PortalDisplay,omitempty"`
 	// The protocol of the private access application. Valid values:
 	//
-	// - **All**: All protocols.
+	// - **All**: all protocols.
 	//
 	// - **TCP**
 	//
@@ -151,9 +155,9 @@ type UpdatePrivateAccessApplicationShrinkRequest struct {
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
 	// The status of the private access application. Valid values:
 	//
-	// - **Enabled**: Enabled.
+	// - **Enabled**: enabled.
 	//
-	// - **Disabled**: Disabled.
+	// - **Disabled**: disabled.
 	//
 	// example:
 	//
@@ -230,6 +234,10 @@ func (s *UpdatePrivateAccessApplicationShrinkRequest) GetName() *string {
 
 func (s *UpdatePrivateAccessApplicationShrinkRequest) GetPortRanges() []*UpdatePrivateAccessApplicationShrinkRequestPortRanges {
 	return s.PortRanges
+}
+
+func (s *UpdatePrivateAccessApplicationShrinkRequest) GetPortalDisplayShrink() *string {
+	return s.PortalDisplayShrink
 }
 
 func (s *UpdatePrivateAccessApplicationShrinkRequest) GetProtocol() *string {
@@ -315,6 +323,11 @@ func (s *UpdatePrivateAccessApplicationShrinkRequest) SetName(v string) *UpdateP
 
 func (s *UpdatePrivateAccessApplicationShrinkRequest) SetPortRanges(v []*UpdatePrivateAccessApplicationShrinkRequestPortRanges) *UpdatePrivateAccessApplicationShrinkRequest {
 	s.PortRanges = v
+	return s
+}
+
+func (s *UpdatePrivateAccessApplicationShrinkRequest) SetPortalDisplayShrink(v string) *UpdatePrivateAccessApplicationShrinkRequest {
+	s.PortalDisplayShrink = &v
 	return s
 }
 

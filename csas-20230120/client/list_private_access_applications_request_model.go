@@ -36,9 +36,9 @@ type iListPrivateAccessApplicationsRequest interface {
 type ListPrivateAccessApplicationsRequest struct {
 	// The access mode. Valid values:
 	//
-	// - **app**: Application access. Filters applications that support application access.
+	// - **app**: application access. Filters applications that support application access.
 	//
-	// - **browser**: Browser access. Filters applications that support browser access.
+	// - **browser**: browser access. Filters applications that support browser access.
 	//
 	// example:
 	//
@@ -50,15 +50,15 @@ type ListPrivateAccessApplicationsRequest struct {
 	//
 	// 192.168.0.0/16
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
-	// The IDs of the private access applications. You can enter up to 100 private access application IDs.
+	// The IDs of the private access applications. You can specify up to 100 application IDs.
 	ApplicationIds []*string `json:"ApplicationIds,omitempty" xml:"ApplicationIds,omitempty" type:"Repeated"`
-	// The ID of the connector. You can obtain the value from the following operation: [ListConnectors](~~ListConnectors~~): List connectors.
+	// The ID of the connector. You can obtain the value from the [ListConnectors](~~ListConnectors~~) operation, which queries connectors.
 	//
 	// example:
 	//
 	// connector-94db94e06b98****
 	ConnectorId *string `json:"ConnectorId,omitempty" xml:"ConnectorId,omitempty"`
-	// The page number of the current page in a paged query. Valid values: 1 to 10000.
+	// The page number for a paging query. Valid values: 1 to 10000.
 	//
 	// This parameter is required.
 	//
@@ -66,13 +66,13 @@ type ListPrivateAccessApplicationsRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Filters by health check status. Valid values:
+	// Filters applications by health check status. Valid values:
 	//
-	// 	- normal: The success rate of the last check is greater than or equal to 95%.
+	// 	- normal: The success rate of the most recent check is greater than or equal to 95%.
 	//
-	// 	- partialError: The success rate of the last check is greater than 0 and less than 95%.
+	// 	- partialError: The success rate of the most recent check is greater than 0 and less than 95%.
 	//
-	// 	- error: The success rate of the last check is 0.
+	// 	- error: The success rate of the most recent check is 0.
 	//
 	// 	- uncompleted: No check results are available.
 	//
@@ -86,7 +86,7 @@ type ListPrivateAccessApplicationsRequest struct {
 	//
 	// private_access_application_name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The number of entries per page in a paged query. Valid values: 1 to 1000.
+	// The Settings for the number of entries per page in a paging query. Valid values: 1 to 1000.
 	//
 	// This parameter is required.
 	//
@@ -96,9 +96,9 @@ type ListPrivateAccessApplicationsRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The ID of the private access policy. You can obtain the value from the following operations:
 	//
-	// - [ListPrivateAccessPolices](~~ListPrivateAccessPolices~~): List private access policies.
+	// - [ListPrivateAccessPolices](~~ListPrivateAccessPolices~~): Queries private access policies.
 	//
-	// - [CreatePrivateAccessPolicy](~~CreatePrivateAccessPolicy~~): Create a private access policy.
+	// - [CreatePrivateAccessPolicy](~~CreatePrivateAccessPolicy~~): Creates a private access policy.
 	//
 	// example:
 	//
@@ -106,9 +106,9 @@ type ListPrivateAccessApplicationsRequest struct {
 	PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
 	// The status of the private access application. Valid values:
 	//
-	// - **Enabled**: Enabled.
+	// - **Enabled**: enabled
 	//
-	// - **Disabled**: Disabled.
+	// - **Disabled**: disabled
 	//
 	// example:
 	//
@@ -116,9 +116,9 @@ type ListPrivateAccessApplicationsRequest struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The ID of the private access tag. You can obtain the value from the following operations:
 	//
-	// - [ListPrivateAccessTags](~~ListPrivateAccessTags~~): List private access tags.
+	// - [ListPrivateAccessTags](~~ListPrivateAccessTags~~): Queries private access tags.
 	//
-	// - [CreatePrivateAccessTag](~~CreatePrivateAccessTag~~): Create a private access tag.
+	// - [CreatePrivateAccessTag](~~CreatePrivateAccessTag~~): Creates a private access tag.
 	//
 	// example:
 	//

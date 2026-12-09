@@ -74,9 +74,9 @@ type GetPrivateAccessApplicationResponseBodyApplication struct {
 	ApplicationId *string `json:"ApplicationId,omitempty" xml:"ApplicationId,omitempty"`
 	// Specifies whether the application is automatically created. Valid values:
 	//
-	// 	- 0: Manual creation.
+	// 	- 0: Manually created.
 	//
-	// 	- 1: Automatic creation.
+	// 	- 1: Automatically created.
 	//
 	// example:
 	//
@@ -94,9 +94,9 @@ type GetPrivateAccessApplicationResponseBodyApplication struct {
 	BrowserAccessStatus *string `json:"BrowserAccessStatus,omitempty" xml:"BrowserAccessStatus,omitempty"`
 	// The configuration mode. Valid values:
 	//
-	// 	- Empty string: Default mode.
+	// 	- Empty string: default mode.
 	//
-	// 	- Precise: Precise mode.
+	// 	- Precise: precise mode.
 	//
 	// example:
 	//
@@ -120,7 +120,7 @@ type GetPrivateAccessApplicationResponseBodyApplication struct {
 	HealthCheckConfig *HealthCheckConfig `json:"HealthCheckConfig,omitempty" xml:"HealthCheckConfig,omitempty"`
 	// The health check mode. Valid values:
 	//
-	// 	- OnAccess: On-access check.
+	// 	- OnAccess: Check on access.
 	//
 	// 	- Continuous: Continuous check.
 	//
@@ -150,8 +150,10 @@ type GetPrivateAccessApplicationResponseBodyApplication struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The IDs of the private access policies.
 	PolicyIds []*string `json:"PolicyIds,omitempty" xml:"PolicyIds,omitempty" type:"Repeated"`
-	// The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.
+	// The port ranges of the private access application. Multiple port ranges cannot overlap or be duplicated.
 	PortRanges []*GetPrivateAccessApplicationResponseBodyApplicationPortRanges `json:"PortRanges,omitempty" xml:"PortRanges,omitempty" type:"Repeated"`
+	// The application portal display flag.
+	PortalDisplay *GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay `json:"PortalDisplay,omitempty" xml:"PortalDisplay,omitempty" type:"Struct"`
 	// The protocol of the private access application. Valid values:
 	//
 	// - **All**: All protocols.
@@ -176,7 +178,7 @@ type GetPrivateAccessApplicationResponseBodyApplication struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The IDs of the private access tags.
 	TagIds []*string `json:"TagIds,omitempty" xml:"TagIds,omitempty" type:"Repeated"`
-	// The configuration for unauthorized application access requests.
+	// The unauthorized application access request configuration.
 	UnauthorizedAccessConfig *PAApplicationUnauthorizedAccessConfig `json:"UnauthorizedAccessConfig,omitempty" xml:"UnauthorizedAccessConfig,omitempty"`
 }
 
@@ -254,6 +256,10 @@ func (s *GetPrivateAccessApplicationResponseBodyApplication) GetPolicyIds() []*s
 
 func (s *GetPrivateAccessApplicationResponseBodyApplication) GetPortRanges() []*GetPrivateAccessApplicationResponseBodyApplicationPortRanges {
 	return s.PortRanges
+}
+
+func (s *GetPrivateAccessApplicationResponseBodyApplication) GetPortalDisplay() *GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay {
+	return s.PortalDisplay
 }
 
 func (s *GetPrivateAccessApplicationResponseBodyApplication) GetProtocol() *string {
@@ -357,6 +363,11 @@ func (s *GetPrivateAccessApplicationResponseBodyApplication) SetPortRanges(v []*
 	return s
 }
 
+func (s *GetPrivateAccessApplicationResponseBodyApplication) SetPortalDisplay(v *GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay) *GetPrivateAccessApplicationResponseBodyApplication {
+	s.PortalDisplay = v
+	return s
+}
+
 func (s *GetPrivateAccessApplicationResponseBodyApplication) SetProtocol(v string) *GetPrivateAccessApplicationResponseBodyApplication {
 	s.Protocol = &v
 	return s
@@ -404,6 +415,11 @@ func (s *GetPrivateAccessApplicationResponseBodyApplication) Validate() error {
 					return err
 				}
 			}
+		}
+	}
+	if s.PortalDisplay != nil {
+		if err := s.PortalDisplay.Validate(); err != nil {
+			return err
 		}
 	}
 	if s.UnauthorizedAccessConfig != nil {
@@ -456,5 +472,53 @@ func (s *GetPrivateAccessApplicationResponseBodyApplicationPortRanges) SetEnd(v 
 }
 
 func (s *GetPrivateAccessApplicationResponseBodyApplicationPortRanges) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay struct {
+	// Specifies whether to display the application on the desktop client portal.
+	Client *bool `json:"Client,omitempty" xml:"Client,omitempty"`
+	// Specifies whether to display the application on the mobile client portal.
+	Mobile *bool `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
+	// Specifies whether to display the application on the web portal.
+	Web *bool `json:"Web,omitempty" xml:"Web,omitempty"`
+}
+
+func (s GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay) GoString() string {
+	return s.String()
+}
+
+func (s *GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay) GetClient() *bool {
+	return s.Client
+}
+
+func (s *GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay) GetMobile() *bool {
+	return s.Mobile
+}
+
+func (s *GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay) GetWeb() *bool {
+	return s.Web
+}
+
+func (s *GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay) SetClient(v bool) *GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay {
+	s.Client = &v
+	return s
+}
+
+func (s *GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay) SetMobile(v bool) *GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay {
+	s.Mobile = &v
+	return s
+}
+
+func (s *GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay) SetWeb(v bool) *GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay {
+	s.Web = &v
+	return s
+}
+
+func (s *GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay) Validate() error {
 	return dara.Validate(s)
 }

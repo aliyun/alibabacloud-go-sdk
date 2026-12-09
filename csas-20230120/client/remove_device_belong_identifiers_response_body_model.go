@@ -14,7 +14,7 @@ type iRemoveDeviceBelongIdentifiersResponseBody interface {
 }
 
 type RemoveDeviceBelongIdentifiersResponseBody struct {
-	// The request ID, which can be used to locate the call.
+	// The request ID. You can use this ID to locate the call.
 	//
 	// example:
 	//
