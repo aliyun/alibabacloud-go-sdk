@@ -22,7 +22,7 @@ type iListWorkspaceQueuesResponseBody interface {
 }
 
 type ListWorkspaceQueuesResponseBody struct {
-	// The maximum number of records to return per request.
+	// The maximum number of records returned per request.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type ListWorkspaceQueuesResponseBody struct {
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
 	// The list of queues.
 	Queues []*ListWorkspaceQueuesResponseBodyQueues `json:"queues,omitempty" xml:"queues,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -125,7 +125,7 @@ type ListWorkspaceQueuesResponseBodyQueues struct {
 	//
 	// 1684115879955
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The UID of the creator.
+	// The UID of the user who created the queue.
 	//
 	// example:
 	//
@@ -139,6 +139,8 @@ type ListWorkspaceQueuesResponseBodyQueues struct {
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The list of environment types for the queue.
 	Environments []*string `json:"environments,omitempty" xml:"environments,omitempty" type:"Repeated"`
+	// Specifies whether the queue is exclusive. The value is true if the user has declared exclusivity and minResource.cpu is greater than or equal to 1. Otherwise, the value is false. Existing queues created before version 1.23.1 do not have exclusivity declarations and always return false. The actual reserved capacity is subject to minResource.cpu.
+	Exclusive *bool `json:"exclusive,omitempty" xml:"exclusive,omitempty"`
 	// The number of GPU machines.
 	//
 	// example:
@@ -181,37 +183,37 @@ type ListWorkspaceQueuesResponseBodyQueues struct {
 	//
 	// true
 	Preheat *bool `json:"preheat,omitempty" xml:"preheat,omitempty"`
-	// The queue label.
+	// The labels of the queue.
 	//
 	// example:
 	//
 	// dev_queue
 	Properties *string `json:"properties,omitempty" xml:"properties,omitempty"`
-	// The queue category, such as CPU or GPU.
+	// The category of the queue, such as CPU or GPU.
 	//
 	// example:
 	//
 	// CPU
 	QueueCategory *string `json:"queueCategory,omitempty" xml:"queueCategory,omitempty"`
-	// The queue name.
+	// The name of the queue.
 	//
 	// example:
 	//
 	// dev_queue
 	QueueName *string `json:"queueName,omitempty" xml:"queueName,omitempty"`
-	// The queue architecture.
+	// The architecture of the queue.
 	//
 	// example:
 	//
 	// {"arch": "x86"}
 	QueueScope *string `json:"queueScope,omitempty" xml:"queueScope,omitempty"`
-	// The queue status.
+	// The status of the queue.
 	//
 	// example:
 	//
 	// RUNNING
 	QueueStatus *string `json:"queueStatus,omitempty" xml:"queueStatus,omitempty"`
-	// The queue type. Valid values:
+	// The type of the queue. Valid values:
 	//
 	// - instance: single task type
 	//
@@ -267,6 +269,10 @@ func (s *ListWorkspaceQueuesResponseBodyQueues) GetDescription() *string {
 
 func (s *ListWorkspaceQueuesResponseBodyQueues) GetEnvironments() []*string {
 	return s.Environments
+}
+
+func (s *ListWorkspaceQueuesResponseBodyQueues) GetExclusive() *bool {
+	return s.Exclusive
 }
 
 func (s *ListWorkspaceQueuesResponseBodyQueues) GetGpuMachineNum() *int32 {
@@ -355,6 +361,11 @@ func (s *ListWorkspaceQueuesResponseBodyQueues) SetDescription(v string) *ListWo
 
 func (s *ListWorkspaceQueuesResponseBodyQueues) SetEnvironments(v []*string) *ListWorkspaceQueuesResponseBodyQueues {
 	s.Environments = v
+	return s
+}
+
+func (s *ListWorkspaceQueuesResponseBodyQueues) SetExclusive(v bool) *ListWorkspaceQueuesResponseBodyQueues {
+	s.Exclusive = &v
 	return s
 }
 
@@ -458,7 +469,7 @@ type ListWorkspaceQueuesResponseBodyQueuesAllowActions struct {
 	//
 	// acs:emr::workspaceId:action/create_queue
 	ActionArn *string `json:"actionArn,omitempty" xml:"actionArn,omitempty"`
-	// The permission name.
+	// The name of the permission.
 	//
 	// example:
 	//
@@ -474,13 +485,13 @@ type ListWorkspaceQueuesResponseBodyQueuesAllowActions struct {
 	//
 	// example:
 	//
-	// Directory traversal and file browsing
+	// File directory traversal and file browsing
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the permission.
 	//
 	// example:
 	//
-	// Directory traversal and file browsing
+	// File directory traversal and file browsing
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 }
 

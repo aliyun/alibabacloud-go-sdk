@@ -1268,6 +1268,10 @@ func (client *Client) CreateWorkspaceWithContext(ctx context.Context, request *C
 //
 // Creates a workspace queue.
 //
+// Description:
+//
+// Creates a queue in a specified workspace. You can use resourceSpec.exclusive and resourceSpec.minCu to declare exclusivity and reserved capacity for a CPU sub-queue.
+//
 // @param request - CreateWorkspaceQueueRequest
 //
 // @param headers - map
@@ -1647,6 +1651,10 @@ func (client *Client) DeleteWorkspaceQueueWithContext(ctx context.Context, works
 // Summary:
 //
 // Modifies a workspace queue.
+//
+// Description:
+//
+// Modifies the queue of a specified workspace. Submit only the fields that need to be changed. Unsubmitted exclusive-related fields retain their original values.
 //
 // @param request - EditWorkspaceQueueRequest
 //
@@ -3999,7 +4007,11 @@ func (client *Client) ListTemplateWithContext(ctx context.Context, workspaceBizI
 
 // Summary:
 //
-// Queries the queues in a workspace.
+// Queries the list of queues in a workspace.
+//
+// Description:
+//
+// Queries the list of queues in a specified workspace and returns the exclusive flag and resource specifications of the queues.
 //
 // @param request - ListWorkspaceQueuesRequest
 //

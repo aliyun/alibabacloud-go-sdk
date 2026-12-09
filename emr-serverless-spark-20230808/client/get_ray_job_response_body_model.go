@@ -120,7 +120,7 @@ type GetRayJobResponseBody struct {
 	//
 	// Alice
 	CreatorName *string `json:"creatorName,omitempty" xml:"creatorName,omitempty"`
-	// The consumed compute unit (CU) resources. This value is returned 10 minutes after the cluster is released.
+	// The consumed CU resources. This value is returned 10 minutes after the cluster is released.
 	//
 	// example:
 	//
@@ -133,10 +133,6 @@ type GetRayJobResponseBody struct {
 	// https://emr-ray-gateway-cn-hangzhou.aliyuncs.com/workspace/w-xxxxxxxx/raycluster/ray-xxxxxx/dashboard?token=xxxxxx
 	DashboardUrl *string `json:"dashboardUrl,omitempty" xml:"dashboardUrl,omitempty"`
 	// The additional dashboard UI URLs. This field is currently empty.
-	//
-	// example:
-	//
-	// -
 	DashboardUrlExtra []*string `json:"dashboardUrlExtra,omitempty" xml:"dashboardUrlExtra,omitempty" type:"Repeated"`
 	// The Ray DPI engine version.
 	//
@@ -144,43 +140,43 @@ type GetRayJobResponseBody struct {
 	//
 	// err-1.2.0 (Ray 2.55.1, Python 3.12)
 	DisplayReleaseVersion *string `json:"displayReleaseVersion,omitempty" xml:"displayReleaseVersion,omitempty"`
-	// The task duration in seconds.
+	// The duration of the job, in seconds.
 	//
 	// example:
 	//
 	// 2459764
 	Duration *int64 `json:"duration,omitempty" xml:"duration,omitempty"`
-	// The task end time. It is a UNIX timestamp in milliseconds.
+	// The end time of the job. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1762949372000
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The startup command.
+	// The entrypoint command.
 	//
 	// example:
 	//
 	// python main.py
 	Entrypoint *string `json:"entrypoint,omitempty" xml:"entrypoint,omitempty"`
-	// The memory size requested by the entrypoint task.
+	// The memory size requested by the entrypoint job.
 	//
 	// example:
 	//
 	// 4Gi
 	EntrypointMemory *string `json:"entrypointMemory,omitempty" xml:"entrypointMemory,omitempty"`
-	// The number of CPUs requested by the entrypoint task.
+	// The number of CPUs requested by the entrypoint job.
 	//
 	// example:
 	//
 	// 1
 	EntrypointNumCpus *string `json:"entrypointNumCpus,omitempty" xml:"entrypointNumCpus,omitempty"`
-	// The number of GPUs requested by the entrypoint task.
+	// The number of GPUs requested by the entrypoint job.
 	//
 	// example:
 	//
 	// 0
 	EntrypointNumGpus *string `json:"entrypointNumGpus,omitempty" xml:"entrypointNumGpus,omitempty"`
-	// The JSON string of custom resource requests for the entrypoint task.
+	// The JSON string of custom resource requests for the entrypoint job.
 	//
 	// example:
 	//
@@ -214,7 +210,7 @@ type GetRayJobResponseBody struct {
 	//
 	// Job finished successfully.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The JSON string of the task metadata.
+	// The JSON string of the job metadata.
 	//
 	// example:
 	//
@@ -226,7 +222,7 @@ type GetRayJobResponseBody struct {
 	//
 	// myRayCluster
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The name of the network connectivity.
+	// The network connectivity name.
 	//
 	// example:
 	//
@@ -244,35 +240,35 @@ type GetRayJobResponseBody struct {
 	//
 	// {"pip":["requests==2.26.0","pendulum==2.1.2"],"env_vars":{"KEY":"VALUE"}}
 	RuntimeEnvJson *string `json:"runtimeEnvJson,omitempty" xml:"runtimeEnvJson,omitempty"`
-	// Specifies whether to automatically destroy the temporary cluster after the task is completed. Default value: true.
+	// Specifies whether to automatically destroy the temporary cluster after the job is completed. Default value: true.
 	//
 	// example:
 	//
 	// true
 	ShutdownAfterJobFinishes *bool `json:"shutdownAfterJobFinishes,omitempty" xml:"shutdownAfterJobFinishes,omitempty"`
-	// The start time. It is a UNIX timestamp in milliseconds.
+	// The start time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1750327083303
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The task status. Valid values:
+	// The job status. Valid values:
 	//
-	// - Submitted: The task is submitted.
+	// - Submitted: The job is submitted.
 	//
 	// - Pending: The cluster is being created.
 	//
-	// - Running: The task is running.
+	// - Running: The job is running.
 	//
-	// - Succeeded: The task succeeded.
+	// - Succeeded: The job succeeded.
 	//
-	// - Failed: The task failed.
+	// - Failed: The job failed.
 	//
-	// - Cancelling: The task is being cancelled.
+	// - Cancelling: The job is being cancelled.
 	//
-	// - Cancelled: The task is cancelled.
+	// - Cancelled: The job is cancelled.
 	//
-	// - Timeout: The task is cancelled due to a timeout.
+	// - Timeout: The job is cancelled due to a timeout.
 	//
 	// example:
 	//
@@ -284,13 +280,13 @@ type GetRayJobResponseBody struct {
 	//
 	// rj-xxxxxxxxxx
 	SubmissionId *string `json:"submissionId,omitempty" xml:"submissionId,omitempty"`
-	// The job submission method.
+	// The method used to submit the job.
 	//
 	// example:
 	//
 	// HTTPMode
 	SubmissionMode *string `json:"submissionMode,omitempty" xml:"submissionMode,omitempty"`
-	// The task submission time. It is a UNIX timestamp in milliseconds.
+	// The time when the job was submitted. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -304,7 +300,7 @@ type GetRayJobResponseBody struct {
 	//
 	// TSK-682e0112f6f24d9f9305b92174846985
 	TaskBizId *string `json:"taskBizId,omitempty" xml:"taskBizId,omitempty"`
-	// The waiting time in seconds before the cluster is destroyed. This parameter takes effect only when shutdownAfterJobFinishes is set to true.
+	// The number of seconds to wait before destroying the cluster. This parameter takes effect only when shutdownAfterJobFinishes is set to true.
 	//
 	// example:
 	//
@@ -314,7 +310,7 @@ type GetRayJobResponseBody struct {
 	VolumeIds []*string `json:"volumeIds,omitempty" xml:"volumeIds,omitempty" type:"Repeated"`
 	// The information about worker nodes in the Ray cluster.
 	WorkerSpecs []*GetRayJobResponseBodyWorkerSpecs `json:"workerSpecs,omitempty" xml:"workerSpecs,omitempty" type:"Repeated"`
-	// The URL of the working directory for the task code.
+	// The URL of the working directory for the job code.
 	//
 	// example:
 	//
@@ -780,7 +776,7 @@ type GetRayJobResponseBodyHeadSpec struct {
 	//
 	// 60
 	IdleTimeoutSeconds *int32 `json:"idleTimeoutSeconds,omitempty" xml:"idleTimeoutSeconds,omitempty"`
-	// The memory size in GiB.
+	// The memory size, in GiB.
 	//
 	// example:
 	//
@@ -915,7 +911,7 @@ type GetRayJobResponseBodyWorkerSpecs struct {
 	//
 	// 10
 	MaxReplica *int32 `json:"maxReplica,omitempty" xml:"maxReplica,omitempty"`
-	// The memory size in GiB.
+	// The memory size, in GiB.
 	//
 	// example:
 	//

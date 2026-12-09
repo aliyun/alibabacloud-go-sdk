@@ -26,7 +26,7 @@ type iStartProcessInstanceResponseBody interface {
 }
 
 type StartProcessInstanceResponseBody struct {
-	// The backend return code for the API request.
+	// The backend return code of the API request.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type StartProcessInstanceResponseBody struct {
 	//
 	// null
 	Data interface{} `json:"data,omitempty" xml:"data,omitempty"`
-	// Specifies whether the manual workflow run failed.
+	// Indicates whether the workflow failed to run manually.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type StartProcessInstanceResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The detailed description corresponding to the return code.
+	// The detailed description corresponding to the request code.
 	//
 	// example:
 	//

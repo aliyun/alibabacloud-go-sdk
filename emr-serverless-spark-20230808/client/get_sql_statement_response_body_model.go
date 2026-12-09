@@ -62,15 +62,15 @@ func (s *GetSqlStatementResponseBody) Validate() error {
 }
 
 type GetSqlStatementResponseBodyData struct {
-	// The list of SQL query execution durations.
+	// The list of execution durations for the SQL query.
 	ExecutionTime []*int64 `json:"executionTime,omitempty" xml:"executionTime,omitempty" type:"Repeated"`
-	// The SQL query error code.
+	// The error code of the SQL query.
 	//
 	// example:
 	//
 	// ERROR-102
 	SqlErrorCode *string `json:"sqlErrorCode,omitempty" xml:"sqlErrorCode,omitempty"`
-	// The SQL query error message.
+	// The error message of the SQL query.
 	//
 	// example:
 	//
@@ -78,13 +78,13 @@ type GetSqlStatementResponseBodyData struct {
 	SqlErrorMessage *string `json:"sqlErrorMessage,omitempty" xml:"sqlErrorMessage,omitempty"`
 	// The list of SQL query results.
 	SqlOutputs []*GetSqlStatementResponseBodyDataSqlOutputs `json:"sqlOutputs,omitempty" xml:"sqlOutputs,omitempty" type:"Repeated"`
-	// The query status.
+	// The query state.
 	//
 	// example:
 	//
 	// running
 	State *string `json:"state,omitempty" xml:"state,omitempty"`
-	// The query ID.
+	// The interactive query ID.
 	//
 	// example:
 	//
@@ -168,14 +168,19 @@ func (s *GetSqlStatementResponseBodyData) Validate() error {
 }
 
 type GetSqlStatementResponseBodyDataSqlOutputs struct {
-	// The query data, formatted as a string serialized in JSON.
+	// The query data, formatted as a JSON-serialized string.
 	//
 	// example:
 	//
 	// [{\"values\":[\"test_db\",\"test_table\",false]}
-	Rows         *string `json:"rows,omitempty" xml:"rows,omitempty"`
+	Rows *string `json:"rows,omitempty" xml:"rows,omitempty"`
+	// The full path of the file that contains the query result data. You can call the ListSqlStatementContents operation to read the query results from this file.
+	//
+	// example:
+	//
+	// oss://oss-****.cn-hangzhou.oss-dls.aliyuncs.com/w-86a9a4da*****a1/spark/logs/jr-b737b****6164d/driver/st-afde7******bb3f
 	RowsFilePath *string `json:"rowsFilePath,omitempty" xml:"rowsFilePath,omitempty"`
-	// The detailed schema information, formatted as a string serialized in JSON.
+	// The detailed schema information, formatted as a JSON-serialized string.
 	//
 	// example:
 	//

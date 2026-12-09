@@ -58,7 +58,7 @@ type iCacheCluster interface {
 }
 
 type CacheCluster struct {
-	// The associated workspaces.
+	// The bound workspaces.
 	BindedWorkspaces []*string `json:"bindedWorkspaces,omitempty" xml:"bindedWorkspaces,omitempty" type:"Repeated"`
 	// The cache cluster ID.
 	//
@@ -72,7 +72,7 @@ type CacheCluster struct {
 	//
 	// test-cache-cluster
 	CacheClusterName *string `json:"cacheClusterName,omitempty" xml:"cacheClusterName,omitempty"`
-	// The list of cache sets associated with the cache cluster.
+	// The list of cachesets associated with the cache cluster.
 	Cachesets []*CacheClusterCachesets `json:"cachesets,omitempty" xml:"cachesets,omitempty" type:"Repeated"`
 	// The cache cluster ID.
 	//
@@ -80,6 +80,8 @@ type CacheCluster struct {
 	//
 	// spc-xxxxxxx
 	ClusterId *string `json:"clusterId,omitempty" xml:"clusterId,omitempty"`
+	// The cacheset configuration, represented as a JSON string.
+	//
 	// example:
 	//
 	// [{"name":"cache1","path":"/path1"}]
@@ -111,7 +113,7 @@ type CacheCluster struct {
 	//
 	// 1717138731701
 	GmtModified *int64 `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The modifier UID.
+	// The updater UID.
 	//
 	// example:
 	//
@@ -153,7 +155,7 @@ type CacheCluster struct {
 	Tables []*CacheClusterTables `json:"tables,omitempty" xml:"tables,omitempty" type:"Repeated"`
 	// The list of tags for the cache cluster.
 	Tags []*CacheClusterTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
-	// The resource specifications used by the cache cluster.
+	// The used resource specifications of the cache cluster.
 	UsedResourceSpec *CacheClusterUsedResourceSpec `json:"usedResourceSpec,omitempty" xml:"usedResourceSpec,omitempty" type:"Struct"`
 	// The cache cluster version.
 	//
@@ -429,13 +431,13 @@ func (s *CacheCluster) Validate() error {
 }
 
 type CacheClusterCachesets struct {
-	// The name of the cache set.
+	// The cacheset name.
 	//
 	// example:
 	//
 	// cache1
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The path of the cache set.
+	// The cacheset path.
 	//
 	// example:
 	//
@@ -711,8 +713,16 @@ func (s *CacheClusterTags) Validate() error {
 
 type CacheClusterUsedResourceSpec struct {
 	// The used bandwidth.
+	//
+	// example:
+	//
+	// 0
 	BandWidth *int64 `json:"bandWidth,omitempty" xml:"bandWidth,omitempty"`
 	// The used storage capacity.
+	//
+	// example:
+	//
+	// 0
 	Storage *int64 `json:"storage,omitempty" xml:"storage,omitempty"`
 }
 

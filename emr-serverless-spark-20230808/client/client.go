@@ -1648,6 +1648,10 @@ func (client *Client) CreateWorkspace(request *CreateWorkspaceRequest) (_result 
 //
 // Creates a workspace queue.
 //
+// Description:
+//
+// Creates a queue in a specified workspace. You can use resourceSpec.exclusive and resourceSpec.minCu to declare exclusivity and reserved capacity for a CPU sub-queue.
+//
 // @param request - CreateWorkspaceQueueRequest
 //
 // @param headers - map
@@ -1732,6 +1736,10 @@ func (client *Client) CreateWorkspaceQueueWithOptions(request *CreateWorkspaceQu
 // Summary:
 //
 // Creates a workspace queue.
+//
+// Description:
+//
+// Creates a queue in a specified workspace. You can use resourceSpec.exclusive and resourceSpec.minCu to declare exclusivity and reserved capacity for a CPU sub-queue.
 //
 // @param request - CreateWorkspaceQueueRequest
 //
@@ -2176,6 +2184,10 @@ func (client *Client) DeleteWorkspaceQueue(workspaceId *string, workspaceQueueNa
 //
 // Modifies a workspace queue.
 //
+// Description:
+//
+// Modifies the queue of a specified workspace. Submit only the fields that need to be changed. Unsubmitted exclusive-related fields retain their original values.
+//
 // @param request - EditWorkspaceQueueRequest
 //
 // @param headers - map
@@ -2252,6 +2264,10 @@ func (client *Client) EditWorkspaceQueueWithOptions(request *EditWorkspaceQueueR
 // Summary:
 //
 // Modifies a workspace queue.
+//
+// Description:
+//
+// Modifies the queue of a specified workspace. Submit only the fields that need to be changed. Unsubmitted exclusive-related fields retain their original values.
 //
 // @param request - EditWorkspaceQueueRequest
 //
@@ -5340,7 +5356,11 @@ func (client *Client) ListTemplate(workspaceBizId *string, request *ListTemplate
 
 // Summary:
 //
-// Queries the queues in a workspace.
+// Queries the list of queues in a workspace.
+//
+// Description:
+//
+// Queries the list of queues in a specified workspace and returns the exclusive flag and resource specifications of the queues.
 //
 // @param request - ListWorkspaceQueuesRequest
 //
@@ -5391,7 +5411,11 @@ func (client *Client) ListWorkspaceQueuesWithOptions(workspaceId *string, reques
 
 // Summary:
 //
-// Queries the queues in a workspace.
+// Queries the list of queues in a workspace.
+//
+// Description:
+//
+// Queries the list of queues in a specified workspace and returns the exclusive flag and resource specifications of the queues.
 //
 // @param request - ListWorkspaceQueuesRequest
 //

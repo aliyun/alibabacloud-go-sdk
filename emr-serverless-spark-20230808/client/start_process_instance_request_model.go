@@ -38,16 +38,36 @@ type iStartProcessInstanceRequest interface {
 }
 
 type StartProcessInstanceRequest struct {
-	Action   *string `json:"action,omitempty" xml:"action,omitempty"`
+	// The trigger method of the workflow.
+	//
+	// example:
+	//
+	// BACKFILL
+	Action *string `json:"action,omitempty" xml:"action,omitempty"`
+	// The remarks.
+	//
+	// example:
+	//
+	// back fill test
 	Comments *string `json:"comments,omitempty" xml:"comments,omitempty"`
-	Email    *string `json:"email,omitempty" xml:"email,omitempty"`
+	// The email address for receiving alert notifications.
+	//
+	// example:
+	//
+	// ops@example.com
+	Email *string `json:"email,omitempty" xml:"email,omitempty"`
 	// The expected concurrency.
 	//
 	// example:
 	//
 	// 2
-	ExpectedParallelismNumber *int32  `json:"expectedParallelismNumber,omitempty" xml:"expectedParallelismNumber,omitempty"`
-	Interval                  *string `json:"interval,omitempty" xml:"interval,omitempty"`
+	ExpectedParallelismNumber *int32 `json:"expectedParallelismNumber,omitempty" xml:"expectedParallelismNumber,omitempty"`
+	// The business time range for data backfill.
+	//
+	// example:
+	//
+	// 2026-12-01 00:00:00,2026-12-03 23:59:59
+	Interval *string `json:"interval,omitempty" xml:"interval,omitempty"`
 	// Specifies whether the workflow runs in the production environment.
 	//
 	// example:
@@ -76,7 +96,7 @@ type StartProcessInstanceRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The execution policy.
+	// The execution strategy.
 	//
 	// example:
 	//
