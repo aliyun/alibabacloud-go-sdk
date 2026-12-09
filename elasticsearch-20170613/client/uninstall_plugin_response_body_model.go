@@ -16,13 +16,13 @@ type iUninstallPluginResponseBody interface {
 }
 
 type UninstallPluginResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// F99407AB-2FA9-489E-A259-40CF6DCC****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The names of the Elasticsearch plug-ins uninstalled by this request.
+	// The names of the Elasticsearch plugins uninstalled in the current request.
 	Result []*string `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
 }
 

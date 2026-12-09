@@ -485,7 +485,7 @@ type ListLogstashResponseBodyResultNodeSpec struct {
 	//
 	// cloud_ssd
 	DiskType *string `json:"diskType,omitempty" xml:"diskType,omitempty"`
-	// The instance type.
+	// The node specifications.
 	//
 	// example:
 	//

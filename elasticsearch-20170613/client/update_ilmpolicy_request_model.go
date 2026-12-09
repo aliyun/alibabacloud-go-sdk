@@ -23,6 +23,10 @@ type UpdateILMPolicyRequest struct {
 	// 5A2CFF0E-5718-45B5-9D4D-70B3FF****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The name and phase configurations of the index lifecycle policy to be updated.
+	//
+	// example:
+	//
+	// {"name":"my-policy","phases":{"delete":{"minAge":"30d","actions":{"delete":{}}}}}
 	Body *string `json:"body,omitempty" xml:"body,omitempty"`
 }
 

@@ -22,7 +22,7 @@ type UpdateReadWritePolicyRequest struct {
 	//
 	// 5A2CFF0E-5718-45B5-9D4D-70B3FF****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The write high-availability configuration to be updated, represented as a JSON string.
+	// The write high availability configuration to be updated, represented as a JSON string.
 	//
 	// example:
 	//

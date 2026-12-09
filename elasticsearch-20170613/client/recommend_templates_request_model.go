@@ -14,7 +14,7 @@ type iRecommendTemplatesRequest interface {
 }
 
 type RecommendTemplatesRequest struct {
-	// The scenario-specific templatetype used by the cluster. Valid values:
+	// The scenario-specific template type used by the cluster. Valid values:
 	//
 	// - general: general-purpose scenario
 	//

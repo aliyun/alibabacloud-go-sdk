@@ -16,13 +16,13 @@ type iUpdateCollectorResponseBody interface {
 }
 
 type UpdateCollectorResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 5FFD9ED4-C2EC-4E89-B22B-1ACB6FE1D***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned result.
+	// The result.
 	Result *UpdateCollectorResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 }
 
@@ -68,7 +68,7 @@ type UpdateCollectorResponseBodyResult struct {
 	Configs []*UpdateCollectorResponseBodyResultConfigs `json:"configs,omitempty" xml:"configs,omitempty" type:"Repeated"`
 	// Specifies whether to verify and create the collector. Valid values:
 	//
-	// - true: Only verifies the configuration and does not create the collector.
+	// - true: Verifies the configuration without creating the collector.
 	//
 	// - false: Verifies the configuration and creates the collector.
 	//
@@ -76,7 +76,7 @@ type UpdateCollectorResponseBodyResult struct {
 	//
 	// false
 	DryRun *bool `json:"dryRun,omitempty" xml:"dryRun,omitempty"`
-	// The extended parameter information.
+	// The extended configuration information.
 	ExtendConfigs []*UpdateCollectorResponseBodyResultExtendConfigs `json:"extendConfigs,omitempty" xml:"extendConfigs,omitempty" type:"Repeated"`
 	// The time when the collector was created.
 	//
@@ -96,13 +96,13 @@ type UpdateCollectorResponseBodyResult struct {
 	//
 	// ct-test
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The ID of the account.
+	// The account ID.
 	//
 	// example:
 	//
 	// 16852099488*****
 	OwnerId *string `json:"ownerId,omitempty" xml:"ownerId,omitempty"`
-	// The instance ID of the collector.
+	// The collector instance ID.
 	//
 	// example:
 	//
@@ -122,15 +122,15 @@ type UpdateCollectorResponseBodyResult struct {
 	ResVersion *string `json:"resVersion,omitempty" xml:"resVersion,omitempty"`
 	// The status of the collector. Valid values:
 	//
-	// - activing: taking effect
+	// - activing: Taking effect.
 	//
-	// - active: effective
+	// - active: Effective.
 	//
 	// example:
 	//
 	// active
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The ID of the virtual private cloud (VPC) where the collector resides.
+	// The ID of the VPC where the collector is deployed.
 	//
 	// example:
 	//
@@ -337,17 +337,13 @@ type UpdateCollectorResponseBodyResultExtendConfigs struct {
 	//
 	// - collectorDeployMachine: the machine on which the collector is deployed.
 	//
-	// - collectorElasticsearchForKibana: the information about the Elasticsearch instance that supports Kibana Dashboard.
+	// - collectorElasticsearchForKibana: the information about the Elasticsearch instance that supports the Kibana dashboard.
 	//
 	// example:
 	//
 	// collectorDeployMachine
 	ConfigType *string `json:"configType,omitempty" xml:"configType,omitempty"`
-	// Specifies whether to enable monitoring. This parameter is displayed when **configType*	- is set to **collectorTargetInstance*	- and **instanceType*	- is set to **elasticsearch**. Valid values:
-	//
-	// - true: Enables monitoring.
-	//
-	// - false: Disables monitoring.
+	// Specifies whether to enable monitoring. This parameter is displayed when **configType*	- is set to **collectorTargetInstance*	- and **instanceType*	- is set to **elasticsearch**. Valid values: true (enables monitoring) and false (disables monitoring).
 	//
 	// example:
 	//
@@ -359,7 +355,7 @@ type UpdateCollectorResponseBodyResultExtendConfigs struct {
 	//
 	// default_ct-cn-5i2l75bz4776****
 	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The internal-facing access address of Kibana over the private network after Kibana Dashboard is enabled. This parameter is displayed when **configType*	- is set to **collectorElasticsearchForKibana**.
+	// The internal-facing access address of Kibana over the private network after the Kibana dashboard is enabled. This parameter is displayed when **configType*	- is set to **collectorElasticsearchForKibana**.
 	//
 	// example:
 	//
@@ -379,13 +375,13 @@ type UpdateCollectorResponseBodyResultExtendConfigs struct {
 	//
 	// elasticsearch
 	InstanceType *string `json:"instanceType,omitempty" xml:"instanceType,omitempty"`
-	// The public network access address of Kibana after Kibana Dashboard is enabled. This parameter is displayed when **configType*	- is set to **collectorElasticsearchForKibana**.
+	// The public network access address of Kibana after the Kibana dashboard is enabled. This parameter is displayed when **configType*	- is set to **collectorElasticsearchForKibana**.
 	//
 	// example:
 	//
 	// https://es-cn-nif1z89fz003i****.kibana.elasticsearch.aliyuncs.com:5601
 	KibanaHost *string `json:"kibanaHost,omitempty" xml:"kibanaHost,omitempty"`
-	// Specific to the collectorDeployMachine type:
+	// Applicable only to the collectorDeployMachine type:
 	//
 	// The information about the ECS instances or ACK cluster on which the collector is deployed.
 	Machines []*UpdateCollectorResponseBodyResultExtendConfigsMachines `json:"machines,omitempty" xml:"machines,omitempty" type:"Repeated"`

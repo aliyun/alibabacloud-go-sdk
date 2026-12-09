@@ -66,11 +66,11 @@ type UpdateCollectorNameResponseBodyResult struct {
 	CollectorPaths []*string `json:"collectorPaths,omitempty" xml:"collectorPaths,omitempty" type:"Repeated"`
 	// The configuration file information of the collector.
 	Configs []*UpdateCollectorNameResponseBodyResultConfigs `json:"configs,omitempty" xml:"configs,omitempty" type:"Repeated"`
-	// Specifies whether to verify and update the collector. Valid values:
+	// Specifies whether to perform a dry run. Valid values:
 	//
-	// - true: only verifies the request without updating the collector.
+	// - true: Performs only a check and does not update the collector.
 	//
-	// - false: verifies and updates the collector.
+	// - false: Performs a check and updates the collector.
 	//
 	// example:
 	//
@@ -78,13 +78,13 @@ type UpdateCollectorNameResponseBodyResult struct {
 	DryRun *bool `json:"dryRun,omitempty" xml:"dryRun,omitempty"`
 	// The extended configurations of the collector.
 	ExtendConfigs []*UpdateCollectorNameResponseBodyResultExtendConfigs `json:"extendConfigs,omitempty" xml:"extendConfigs,omitempty" type:"Repeated"`
-	// The time when the collector was created. The time is in the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.
+	// The time when the collector was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.
 	//
 	// example:
 	//
 	// 2020-06-20T07:26:47.000+0000
 	GmtCreatedTime *string `json:"gmtCreatedTime,omitempty" xml:"gmtCreatedTime,omitempty"`
-	// The time when the collector was updated. The time is in the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.
+	// The time when the collector was updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type UpdateCollectorNameResponseBodyResult struct {
 	//
 	// fileBeat
 	ResType *string `json:"resType,omitempty" xml:"resType,omitempty"`
-	// The version of the collector. The supported versions vary based on the type of the machine where the collector is deployed. Valid values:
+	// The version of the collector. The supported versions vary based on the type of the machine where the collector is deployed:
 	//
 	// - ECS: 6.8.5_with_community
 	//
@@ -124,7 +124,7 @@ type UpdateCollectorNameResponseBodyResult struct {
 	//
 	// 6.8.5_with_community
 	ResVersion *string `json:"resVersion,omitempty" xml:"resVersion,omitempty"`
-	// The status of the collector. Valid values: activing (activating) and active (activated).
+	// The status of the collector. Valid values: activing (taking effect) and active (effective).
 	//
 	// example:
 	//
@@ -290,7 +290,7 @@ type UpdateCollectorNameResponseBodyResultConfigs struct {
 	//
 	// example:
 	//
-	// - key: log\\n title: Log file content\\n description: >\\n Contains log file lines.\\n ....
+	// - key: log\n title: Log file content\n description: >\n Contains log file lines.\n ....
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
 	// The name of the file.
 	//
@@ -343,11 +343,11 @@ type UpdateCollectorNameResponseBodyResultExtendConfigs struct {
 	//
 	// collectorDeployMachine
 	ConfigType *string `json:"configType,omitempty" xml:"configType,omitempty"`
-	// Specifies whether to enable monitoring. This parameter is displayed when **configType*	- is set to **collectorTargetInstance*	- and **instanceType*	- is set to **elasticsearch**. Valid values:
+	// Specifies whether to enable Monitoring. This parameter is displayed when **configType*	- is set to **collectorTargetInstance*	- and **instanceType*	- is set to **elasticsearch**. Valid values:
 	//
-	// - true: enables monitoring.
+	// - true: Enables Monitoring.
 	//
-	// - false: disables monitoring.
+	// - false: Disables Monitoring.
 	//
 	// example:
 	//
@@ -359,7 +359,7 @@ type UpdateCollectorNameResponseBodyResultExtendConfigs struct {
 	//
 	// default_ct-cn-5i2l75bz4776****
 	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The internal-facing access address of Kibana on the private network after Kibana Dashboard is enabled. This parameter is displayed when **configType*	- is set to **collectorElasticsearchForKibana**.
+	// The address for internal-facing access to Kibana over the private network after Kibana Dashboard is enabled. This parameter is displayed when **configType*	- is set to **collectorElasticsearchForKibana**.
 	//
 	// example:
 	//
@@ -379,7 +379,7 @@ type UpdateCollectorNameResponseBodyResultExtendConfigs struct {
 	//
 	// elasticsearch
 	InstanceType *string `json:"instanceType,omitempty" xml:"instanceType,omitempty"`
-	// The public network access address of Kibana after Kibana Dashboard is enabled. This parameter is displayed when **configType*	- is set to **collectorElasticsearchForKibana**.
+	// The address for public network access to Kibana after Kibana Dashboard is enabled. This parameter is displayed when **configType*	- is set to **collectorElasticsearchForKibana**.
 	//
 	// example:
 	//
@@ -409,7 +409,7 @@ type UpdateCollectorNameResponseBodyResultExtendConfigs struct {
 	//
 	// - ECSInstanceId: ECS instance
 	//
-	// - ACKCluster: Container Service for Kubernetes (ACK) cluster
+	// - ACKCluster: ACK cluster
 	//
 	// example:
 	//
@@ -571,7 +571,7 @@ func (s *UpdateCollectorNameResponseBodyResultExtendConfigs) Validate() error {
 }
 
 type UpdateCollectorNameResponseBodyResultExtendConfigsMachines struct {
-	// The status of each collector on the ECS instance. Valid values: **heartOk*	- (heartbeat normal), **heartLost*	- (heartbeat abnormal), **uninstalled*	- (not installed), and **failed*	- (installation failed).
+	// The status of each collector on the ECS instance. Valid values: **heartOk*	- (normal heartbeat), **heartLost*	- (abnormal heartbeat), **uninstalled*	- (not installed), and **failed*	- (installation failed).
 	//
 	// example:
 	//

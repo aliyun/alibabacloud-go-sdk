@@ -129,7 +129,7 @@ type GetElastictaskResponseBodyResultElasticExpansionTask struct {
 	ReplicaCount *int32 `json:"replicaCount,omitempty" xml:"replicaCount,omitempty"`
 	// The list of target index names for the elastic scaling task. Wildcards are supported.
 	TargetIndices []*string `json:"targetIndices,omitempty" xml:"targetIndices,omitempty" type:"Repeated"`
-	// The Cause. Currently, only **crontab*	- is supported, which indicates scheduled triggering.
+	// The trigger type. Currently, only **crontab*	- is supported, which indicates scheduled triggering.
 	//
 	// example:
 	//
@@ -215,7 +215,7 @@ type GetElastictaskResponseBodyResultElasticShrinkTask struct {
 	ReplicaCount *int32 `json:"replicaCount,omitempty" xml:"replicaCount,omitempty"`
 	// The list of target index names for the elastic scaling task. Wildcards are supported.
 	TargetIndices []*string `json:"targetIndices,omitempty" xml:"targetIndices,omitempty" type:"Repeated"`
-	// The Cause. Currently, only crontab is supported, which indicates scheduled triggering.
+	// The trigger type. Currently, only crontab is supported, which indicates scheduled triggering.
 	//
 	// example:
 	//

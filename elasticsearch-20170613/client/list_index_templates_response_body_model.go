@@ -176,19 +176,19 @@ type ListIndexTemplatesResponseBodyResultTemplate struct {
 	//
 	// example:
 	//
-	// {\\"index.number_of_shards\\":\\"1\\"}
+	// {\"index.number_of_shards\":\"1\"}
 	Aliases *string `json:"aliases,omitempty" xml:"aliases,omitempty"`
 	// The mappings configuration.
 	//
 	// example:
 	//
-	// {\\"properties\\":{\\"created_at\\":{\\"format\\":\\"EEE MMM dd HH:mm:ss Z yyyy\\",\\"type\\":\\"date\\"},\\"host_name\\":{\\"type\\":\\"keyword\\"}}}
+	// {\"properties\":{\"created_at\":{\"format\":\"EEE MMM dd HH:mm:ss Z yyyy\",\"type\":\"date\"},\"host_name\":{\"type\":\"keyword\"}}}
 	Mappings *string `json:"mappings,omitempty" xml:"mappings,omitempty"`
 	// The settings configuration.
 	//
 	// example:
 	//
-	// {\\"mydata\\":{}}
+	// {\"mydata\":{}}
 	Settings *string `json:"settings,omitempty" xml:"settings,omitempty"`
 }
 

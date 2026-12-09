@@ -54,7 +54,7 @@ type ListInstanceHistoryEventsRequest struct {
 	//
 	// 1645596516000
 	EventCreateStartTime *string `json:"eventCreateStartTime,omitempty" xml:"eventCreateStartTime,omitempty"`
-	// The lifecycle status object of the event.
+	// The lifecycle status of the event.
 	EventCycleStatus []*string `json:"eventCycleStatus,omitempty" xml:"eventCycleStatus,omitempty" type:"Repeated"`
 	// The end time for querying events by execution time. The value is a timestamp in milliseconds.
 	//
@@ -258,27 +258,27 @@ func (s *ListInstanceHistoryEventsRequest) Validate() error {
 }
 
 type ListInstanceHistoryEventsRequestBody struct {
-	// Specifies whether to sort the results in descending order. Valid values:
+	// Specifies whether to sort in descending order. Valid values:
 	//
-	// - true: Sorts the results in descending order. This is the default value.
+	// - true (default): yes
 	//
-	// - false: Sorts the results in ascending order.
+	// - false: no
 	//
 	// example:
 	//
 	// true
 	Desc *bool `json:"desc,omitempty" xml:"desc,omitempty"`
-	// The field by which to sort the returned results. Valid values:
+	// The sort field for the returned results. Valid values:
 	//
-	// - event_time: the creation time of the event
+	// - eventCreateTime: the event creation time
 	//
-	// - event_execute_start_time: the execution time of the event
+	// - eventExecuteTime: the event execution time
 	//
-	// - event_execute_finish_time: the completion time of the event
+	// - eventFinishTime: the event completion time
 	//
 	// example:
 	//
-	// event_time
+	// eventCreateTime
 	SortField *string `json:"sortField,omitempty" xml:"sortField,omitempty"`
 }
 

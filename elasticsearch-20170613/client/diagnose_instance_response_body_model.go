@@ -74,7 +74,7 @@ type DiagnoseInstanceResponseBodyResult struct {
 	//
 	// RULE
 	DiagnosisMode *string `json:"diagnosisMode,omitempty" xml:"diagnosisMode,omitempty"`
-	// The instance ID of the diagnosed instance.
+	// The instance ID.
 	//
 	// example:
 	//
@@ -179,6 +179,10 @@ type DiagnoseInstanceResponseBodyResultItems struct {
 	// Everything is normal
 	Desc *string `json:"desc,omitempty" xml:"desc,omitempty"`
 	// The diagnostic details. This parameter is empty if details are not required.
+	//
+	// example:
+	//
+	// {"cluster_name":"es-cn-n6w1o1x0w001c****","status":"green"}
 	Detail map[string]interface{} `json:"detail,omitempty" xml:"detail,omitempty"`
 	// The code of the diagnostic item.
 	//

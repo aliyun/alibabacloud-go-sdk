@@ -22,7 +22,7 @@ type ListUserPluginResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"totalCount\\": 1, \\"X-Total-Count\\": 1}
+	// {"totalCount":1,"X-Total-Count":1}
 	Headers map[string]interface{} `json:"Headers,omitempty" xml:"Headers,omitempty"`
 	// The request ID.
 	//
@@ -83,27 +83,27 @@ func (s *ListUserPluginResponseBody) Validate() error {
 }
 
 type ListUserPluginResponseBodyResult struct {
-	// The list of plug-ins with the same name.
+	// The list of plugins with the same name.
 	BingoPlugins []*ListUserPluginResponseBodyResultBingoPlugins `json:"bingoPlugins,omitempty" xml:"bingoPlugins,omitempty" type:"Repeated"`
-	// The plug-in name.
+	// The plugin name.
 	//
 	// example:
 	//
 	// ct-test
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The plug-in source.
+	// The source of the plugin.
 	//
 	// example:
 	//
 	// USER
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The plug-in status.
+	// The state of the plugin.
 	//
 	// example:
 	//
 	// UNINSTALLED
 	State *string `json:"state,omitempty" xml:"state,omitempty"`
-	// The plug-in version.
+	// The plugin version.
 	//
 	// example:
 	//
@@ -178,41 +178,41 @@ func (s *ListUserPluginResponseBodyResult) Validate() error {
 }
 
 type ListUserPluginResponseBodyResultBingoPlugins struct {
-	// The plug-in description.
+	// The plugin description.
 	//
 	// example:
 	//
 	// The plugin***
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The Elasticsearch version of the plug-in.
+	// The Elasticsearch version of the plugin.
 	//
 	// example:
 	//
 	// 8.17.0
 	ElasticsearchVersion *string `json:"elasticsearchVersion,omitempty" xml:"elasticsearchVersion,omitempty"`
-	// The unique identifier of the plug-in.
+	// The unique identifier of the plugin.
 	//
 	// example:
 	//
 	// CAEQaRiBgIDI2tie6hkiIGIwM2I3MjZmNjk3YzR***
 	FileVersion *string `json:"fileVersion,omitempty" xml:"fileVersion,omitempty"`
-	// The plug-in name.
+	// The plugin name.
 	//
 	// example:
 	//
 	// dynamic-name
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The plug-in source. Valid values:
+	// The source of the plugin. Valid values:
 	//
-	// - USER: custom plug-in.
+	// - USER: custom plugin
 	//
-	// - SYSTEM: system preset plug-in.
+	// - SYSTEM: system preset plugin
 	//
 	// example:
 	//
 	// USER
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The plug-in status. Valid values:
+	// The state of the plugin. Valid values:
 	//
 	// - INSTALLED
 	//
@@ -234,7 +234,7 @@ type ListUserPluginResponseBodyResultBingoPlugins struct {
 	//
 	// UNINSTALLED
 	State *string `json:"state,omitempty" xml:"state,omitempty"`
-	// The plug-in version.
+	// The plugin version.
 	//
 	// example:
 	//

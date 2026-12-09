@@ -24,9 +24,9 @@ type UpdatePipelineManagementConfigResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The return result. Valid values:
 	//
-	// - true: The update succeeded.
+	// - true: Update succeeded.
 	//
-	// - false: The update failed.
+	// - false: Update failed.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iCreateCollectorResponseBody interface {
 }
 
 type CreateCollectorResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

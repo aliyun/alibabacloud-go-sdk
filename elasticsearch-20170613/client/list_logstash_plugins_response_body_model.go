@@ -90,7 +90,7 @@ type ListLogstashPluginsResponseBodyResult struct {
 	//
 	// https://xxx.html
 	SpecificationUrl *string `json:"specificationUrl,omitempty" xml:"specificationUrl,omitempty"`
-	// Creation status of the plugin. Valid values:
+	// The plugin status. Valid values:
 	//
 	// - INSTALLED: Installed.
 	//

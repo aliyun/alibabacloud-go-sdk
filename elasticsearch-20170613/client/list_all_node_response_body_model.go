@@ -22,7 +22,7 @@ type ListAllNodeResponseBody struct {
 	//
 	// 0D71B597-F3FF-5B56-88D7-74F9D3F7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned results.
+	// The returned result.
 	Result []*ListAllNodeResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
 }
 
@@ -68,7 +68,7 @@ func (s *ListAllNodeResponseBody) Validate() error {
 type ListAllNodeResponseBodyResult struct {
 	// The CPU usage.
 	//
-	// > When **extended*	- is set to **true*	- and the monitoring information of the node is being synchronized, the parameter value returns null. In this case, wait 10 seconds and resend the request to obtain the value.
+	// > If **extended*	- is set to **true*	- and the monitoring information of the node is being synchronized, this parameter returns null. In this case, wait for 10 seconds and resend the request to obtain the value.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type ListAllNodeResponseBodyResult struct {
 	//
 	// 10.15.XX.XX
 	Host *string `json:"host,omitempty" xml:"host,omitempty"`
-	// The one-minute load average.
+	// The 1-minute load.
 	//
 	// example:
 	//
@@ -126,7 +126,13 @@ type ListAllNodeResponseBodyResult struct {
 	//
 	// 9200
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
-	// The zone where the node resides.
+	// The node spread state. Valid values: spread (the node is spread), notSpread (the node is not spread), and notInvolved (spreading is not supported). This parameter is not returned when no data is available. The absence of this parameter does not indicate that spreading is not supported.
+	//
+	// example:
+	//
+	// spread
+	SpreadState *string `json:"spreadState,omitempty" xml:"spreadState,omitempty"`
+	// The zone where the node is located.
 	//
 	// example:
 	//
@@ -174,6 +180,10 @@ func (s *ListAllNodeResponseBodyResult) GetPort() *int32 {
 	return s.Port
 }
 
+func (s *ListAllNodeResponseBodyResult) GetSpreadState() *string {
+	return s.SpreadState
+}
+
 func (s *ListAllNodeResponseBodyResult) GetZoneId() *string {
 	return s.ZoneId
 }
@@ -215,6 +225,11 @@ func (s *ListAllNodeResponseBodyResult) SetNodeType(v string) *ListAllNodeRespon
 
 func (s *ListAllNodeResponseBodyResult) SetPort(v int32) *ListAllNodeResponseBodyResult {
 	s.Port = &v
+	return s
+}
+
+func (s *ListAllNodeResponseBodyResult) SetSpreadState(v string) *ListAllNodeResponseBodyResult {
+	s.SpreadState = &v
 	return s
 }
 

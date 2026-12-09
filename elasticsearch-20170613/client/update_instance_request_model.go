@@ -44,9 +44,9 @@ type UpdateInstanceRequest struct {
 	ClientNodeConfiguration *ClientNodeConfiguration `json:"clientNodeConfiguration,omitempty" xml:"clientNodeConfiguration,omitempty"`
 	// The elastic node configuration.
 	ElasticDataNodeConfiguration *ElasticDataNodeConfiguration `json:"elasticDataNodeConfiguration,omitempty" xml:"elasticDataNodeConfiguration,omitempty"`
-	// The index node configuration. This parameter is supported only by AI engine instances.
+	// The index node configuration. This configuration is supported only by AI engine instances.
 	IndexNodeConfiguration *IndexNodeConfiguration `json:"indexNodeConfiguration,omitempty" xml:"indexNodeConfiguration,omitempty"`
-	// The edition type. Valid values:
+	// The edition. Valid values:
 	//
 	// - x-pack: Commercial Edition.
 	//
@@ -74,13 +74,13 @@ type UpdateInstanceRequest struct {
 	NodeAmount *int32 `json:"nodeAmount,omitempty" xml:"nodeAmount,omitempty"`
 	// The data node configuration.
 	NodeSpec *NodeSpec `json:"nodeSpec,omitempty" xml:"nodeSpec,omitempty"`
-	// The search node configuration. This parameter is supported only by AI engine instances.
+	// The search node configuration. This configuration is supported only by AI engine instances.
 	SearchNodeConfiguration *SearchNodeConfiguration `json:"searchNodeConfiguration,omitempty" xml:"searchNodeConfiguration,omitempty"`
 	// The update type. Valid values:
 	//
-	// - normal: In-place update.
+	// - normal: in-place update.
 	//
-	// - blue_green: Blue-green update.
+	// - blue_green: blue-green update.
 	//
 	// example:
 	//
@@ -88,17 +88,17 @@ type UpdateInstanceRequest struct {
 	UpdateType *string `json:"updateType,omitempty" xml:"updateType,omitempty"`
 	// The warm data node configuration.
 	WarmNodeConfiguration *WarmNodeConfiguration `json:"warmNodeConfiguration,omitempty" xml:"warmNodeConfiguration,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can be up to 64 ASCII characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
 	// 5A2CFF0E-5718-45B5-9D4D-70B3FF****
 	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
-	// Specifies whether to force a restart. Valid values:
+	// Specifies whether to forcibly restart the cluster. Valid values:
 	//
-	// - true: Yes.
+	// - true: yes.
 	//
-	// - false: No. This is the default value.
+	// - false: no. Default value.
 	//
 	// example:
 	//
@@ -106,9 +106,9 @@ type UpdateInstanceRequest struct {
 	Force *bool `json:"force,omitempty" xml:"force,omitempty"`
 	// The configuration change type. Valid values:
 	//
-	// - upgrade: Upgrades the configuration. This is the default value.
+	// - upgrade: upgrades the configuration. Default value.
 	//
-	// - downgrade: Downgrades the configuration.
+	// - downgrade: downgrades the configuration.
 	//
 	// example:
 	//

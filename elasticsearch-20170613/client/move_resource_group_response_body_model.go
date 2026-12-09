@@ -22,7 +22,7 @@ type MoveResourceGroupResponseBody struct {
 	//
 	// 5FFD9ED4-C2EC-4E89-B22B-1ACB6FE1D***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The result.
+	// The returned result.
 	Result *MoveResourceGroupResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 }
 
@@ -62,7 +62,7 @@ func (s *MoveResourceGroupResponseBody) Validate() error {
 }
 
 type MoveResourceGroupResponseBodyResult struct {
-	// The time when the instance was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format, where Z indicates UTC.
+	// The time when the instance was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format. The trailing Z indicates UTC.
 	//
 	// example:
 	//
@@ -118,13 +118,13 @@ type MoveResourceGroupResponseBodyResult struct {
 	//
 	// 2
 	NodeAmount *int32 `json:"nodeAmount,omitempty" xml:"nodeAmount,omitempty"`
-	// The data node configurations.
+	// The configurations of data nodes.
 	NodeSpec *MoveResourceGroupResponseBodyResultNodeSpec `json:"nodeSpec,omitempty" xml:"nodeSpec,omitempty" type:"Struct"`
 	// The billing method of the instance. Valid values:
 	//
-	// - prepaid: Subscription.
+	// - prepaid: subscription.
 	//
-	// - postpaid: Pay-as-you-go.
+	// - postpaid: pay-as-you-go.
 	//
 	// example:
 	//
@@ -158,7 +158,7 @@ type MoveResourceGroupResponseBodyResult struct {
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The synonym dictionary configurations.
 	SynonymsDicts []*MoveResourceGroupResponseBodyResultSynonymsDicts `json:"synonymsDicts,omitempty" xml:"synonymsDicts,omitempty" type:"Repeated"`
-	// The time when the instance was last updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format, where Z indicates UTC.
+	// The time when the instance was last updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format. The trailing Z indicates UTC.
 	//
 	// example:
 	//
@@ -412,11 +412,11 @@ type MoveResourceGroupResponseBodyResultDictList struct {
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
 	// The dictionary type. Valid values:
 	//
-	// - STOP: Stopword dictionary.
+	// - STOP: stopword dictionary.
 	//
-	// - MAIN: Main dictionary.
+	// - MAIN: main dictionary.
 	//
-	// - SYNONYMS: Synonym dictionary.
+	// - SYNONYMS: synonym dictionary.
 	//
 	// - ALI_WS: Alibaba Cloud dictionary.
 	//
@@ -784,11 +784,11 @@ type MoveResourceGroupResponseBodyResultSynonymsDicts struct {
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
 	// The dictionary type. Valid values:
 	//
-	// - STOP: Stopword dictionary.
+	// - STOP: stopword dictionary.
 	//
-	// - MAIN: Main dictionary.
+	// - MAIN: main dictionary.
 	//
-	// - SYNONYMS: Synonym dictionary.
+	// - SYNONYMS: synonym dictionary.
 	//
 	// - ALI_WS: Alibaba Cloud dictionary.
 	//

@@ -70,7 +70,7 @@ type UpdateSnapshotSettingResponseBodyResult struct {
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
 	// The list of indexes to back up.
 	Indices []*string `json:"indices,omitempty" xml:"indices,omitempty" type:"Repeated"`
-	// The automatic backup start time.
+	// The start time for automatic backups.
 	//
 	// example:
 	//

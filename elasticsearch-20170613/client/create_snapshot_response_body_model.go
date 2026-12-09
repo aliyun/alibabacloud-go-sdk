@@ -22,7 +22,7 @@ type CreateSnapshotResponseBody struct {
 	//
 	// 5FFD9ED4-C2EC-4E89-B22B-1ACB6FE1D***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned result. Valid values:
+	// Indicates whether the manual snapshot backup succeeded. Valid values:
 	//
 	// - true: The manual snapshot backup succeeded.
 	//

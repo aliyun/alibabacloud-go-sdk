@@ -344,7 +344,7 @@ func (s *ListComponentIndicesResponseBodyResultContentTemplateSettingsIndex) Val
 }
 
 type ListComponentIndicesResponseBodyResultContentTemplateSettingsIndexLifecycle struct {
-	// The Policy Name of the lifecycle epoch.
+	// The name of the lifecycle policy.
 	//
 	// example:
 	//

@@ -124,13 +124,13 @@ type ListSearchLogResponseBodyResult struct {
 	//
 	// example:
 	//
-	// {"level": "info", "host": "``192.168.**.**``", "time": "2019-03-18T08:16:12.741Z","content": "[o.e.c.r.a.AllocationService] [MnNASM_] Cluster health status changed from [YELLOW] to [GREEN] (reason: [shards started [[my_index][3]] ...])."}
+	// {"level": "info", "host": "`192.168.**.**`", "time": "2019-03-18T08:16:12.741Z","content": "[o.e.c.r.a.AllocationService] [MnNASM_] Cluster health status changed from [YELLOW] to [GREEN] (reason: [shards started [[my_index][3]] ...])."}
 	ContentCollection map[string]interface{} `json:"contentCollection,omitempty" xml:"contentCollection,omitempty"`
 	// The IP address of the node that generated the log.
 	//
 	// example:
 	//
-	// ``192.168.**.**``
+	// `192.168.**.**`
 	Host *string `json:"host,omitempty" xml:"host,omitempty"`
 	// The instance ID.
 	//

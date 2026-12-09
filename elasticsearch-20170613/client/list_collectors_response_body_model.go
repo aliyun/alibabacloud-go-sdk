@@ -342,7 +342,7 @@ type ListCollectorsResponseBodyResultConfigs struct {
 	//
 	// example:
 	//
-	// - key: log\\n title: Log file content\\n description: >\\n Contains log file lines.\\n ....
+	// - key: log\n title: Log file content\n description: >\n Contains log file lines.\n ....
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
 	// The file name.
 	//

@@ -154,13 +154,13 @@ type ListDiagnoseReportResponseBodyResult struct {
 	//
 	// SUCCESS
 	State *string `json:"state,omitempty" xml:"state,omitempty"`
-	// The trigger method for health diagnostics. Valid values:
+	// The trigger method for the health diagnosis. Valid values:
 	//
-	// - SYSTEM: automatically triggered by the system
+	// - SYSTEM: Automatically triggered by the system.
 	//
-	// - INNER: internally triggered
+	// - INNER: Internally triggered.
 	//
-	// - USER: manually triggered by the user
+	// - USER: Manually triggered by the user.
 	//
 	// example:
 	//
@@ -367,11 +367,11 @@ type ListDiagnoseReportResponseBodyResultDiagnoseItemsDetail struct {
 	Suggest *string `json:"suggest,omitempty" xml:"suggest,omitempty"`
 	// The type of the diagnostic result. Valid values:
 	//
-	// - TEXT: text description
+	// - TEXT: Text description.
 	//
-	// - CONSOLE_API: triggered by the console
+	// - CONSOLE_API: Triggered by the console.
 	//
-	// - ES_API: triggered by the API
+	// - ES_API: Triggered by the API.
 	//
 	// example:
 	//
@@ -444,6 +444,10 @@ type ListDiagnoseReportResponseBodyResultItems struct {
 	// Everything is normal
 	Desc *string `json:"desc,omitempty" xml:"desc,omitempty"`
 	// The diagnostic details. This field is empty if details are not requested.
+	//
+	// example:
+	//
+	// {"result":"Everything is normal","name":"Cluster health","suggest":"","type":"TEXT","desc":"Check the cluster health status.","score":100,"state":"GREEN"}
 	Detail map[string]interface{} `json:"detail,omitempty" xml:"detail,omitempty"`
 	// The code of the diagnostic item.
 	//

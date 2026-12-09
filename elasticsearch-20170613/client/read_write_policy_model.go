@@ -26,8 +26,6 @@ type ReadWritePolicy struct {
 	//
 	// 	Notice:  autoGeneratePk cannot be modified independently. The autoGeneratePk setting takes effect only when writeHa is changed from false to true.
 	//
-	// .
-	//
 	// example:
 	//
 	// true

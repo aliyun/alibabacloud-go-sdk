@@ -22,7 +22,7 @@ type iGetEmonMonitorDataResponseBody interface {
 }
 
 type GetEmonMonitorDataResponseBody struct {
-	// The status code of the request.
+	// The request status code.
 	//
 	// example:
 	//
@@ -133,7 +133,7 @@ type GetEmonMonitorDataResponseBodyResult struct {
 	//
 	// 1.0
 	Integrity *float32 `json:"integrity,omitempty" xml:"integrity,omitempty"`
-	// The timestamp when the request reaches the server. This parameter is used for troubleshooting.
+	// The timestamp when the request reaches the server. This is used for troubleshooting.
 	//
 	// example:
 	//
@@ -145,7 +145,7 @@ type GetEmonMonitorDataResponseBodyResult struct {
 	//
 	// elasticbuild.elasticsearch.source.total_doc_count
 	Metric *string `json:"metric,omitempty" xml:"metric,omitempty"`
-	// If the queries contain wildcards, the result includes multiple matched time series data records. The summary is the aggregation of the value sets of these time series at each time point based on the aggregator type provided in the query. Currently, only the avg aggregation method is supported.
+	// If the queries contain wildcards, the result includes multiple matched time series data records. The summary is the aggregation of the value sets of these time series at each time point based on the aggregator type provided in the query. Currently, only avg is supported for the aggregation method.
 	//
 	// example:
 	//

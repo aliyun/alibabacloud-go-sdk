@@ -16,15 +16,15 @@ type iRestartCollectorResponseBody interface {
 }
 
 type RestartCollectorResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 84B4038A-AF38-4BF4-9FAD-EA92A4FFF00A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned result. Valid values:
+	// The return result. Valid values:
 	//
-	// - true: The restart was successful.
+	// - true: The restart succeeded.
 	//
 	// - false: The restart failed.
 	//

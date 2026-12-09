@@ -16,7 +16,7 @@ type iInstallUserPluginsRequest interface {
 }
 
 type InstallUserPluginsRequest struct {
-	// The list of custom plugins.
+	// The list of custom plugins to install.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type InstallUserPluginsRequest struct {
 	//
 	// ]
 	Body *string `json:"body,omitempty" xml:"body,omitempty"`
-	// Specifies whether to forcibly install custom user plugins. Default value: false. Instances with the legacy architecture do not support forced installation.
+	// Specifies whether to forcibly install the user-defined custom plugin. Default value: false. Instances with the legacy architecture do not support forced installation.
 	Force *bool `json:"force,omitempty" xml:"force,omitempty"`
 }
 

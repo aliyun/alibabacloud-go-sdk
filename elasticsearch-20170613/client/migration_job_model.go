@@ -35,26 +35,50 @@ type iMigrationJob interface {
 
 type MigrationJob struct {
 	// currentState
+	//
+	// example:
+	//
+	// FINAL
 	CurrentState *string `json:"currentState,omitempty" xml:"currentState,omitempty"`
 	// disableSourceClusterAuth
 	DisableSourceClusterAuth *bool `json:"disableSourceClusterAuth,omitempty" xml:"disableSourceClusterAuth,omitempty"`
 	// disableTargetClusterAuth
 	DisableTargetClusterAuth *bool `json:"disableTargetClusterAuth,omitempty" xml:"disableTargetClusterAuth,omitempty"`
 	// endTime
+	//
+	// example:
+	//
+	// 1767229200000
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
 	// migrationJobId
+	//
+	// example:
+	//
+	// mj-cn-1234567890abc****
 	MigrationJobId *string `json:"migrationJobId,omitempty" xml:"migrationJobId,omitempty"`
 	// phase
+	//
+	// example:
+	//
+	// FINISH
 	Phase *string `json:"phase,omitempty" xml:"phase,omitempty"`
 	// sourceCluster
 	SourceCluster *MigrationJobSourceCluster `json:"sourceCluster,omitempty" xml:"sourceCluster,omitempty" type:"Struct"`
 	// startTime
+	//
+	// example:
+	//
+	// 1767225600000
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
 	// statusResult
 	StatusResult []*MigrationJobStatusResult `json:"statusResult,omitempty" xml:"statusResult,omitempty" type:"Repeated"`
 	// targetCluster
 	TargetCluster *MigrationJobTargetCluster `json:"targetCluster,omitempty" xml:"targetCluster,omitempty" type:"Struct"`
 	// updateTime
+	//
+	// example:
+	//
+	// 1767229200000
 	UpdateTime *int64 `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
 }
 
@@ -190,8 +214,16 @@ func (s *MigrationJob) Validate() error {
 
 type MigrationJobSourceCluster struct {
 	// instanceId
+	//
+	// example:
+	//
+	// es-cn-1234567890abc****
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
 	// type
+	//
+	// example:
+	//
+	// CloudInstance
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
 }
 
@@ -227,6 +259,10 @@ func (s *MigrationJobSourceCluster) Validate() error {
 
 type MigrationJobStatusResult struct {
 	// code
+	//
+	// example:
+	//
+	// SOURCE_XPACK_CHECK
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// success
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
@@ -264,8 +300,16 @@ func (s *MigrationJobStatusResult) Validate() error {
 
 type MigrationJobTargetCluster struct {
 	// type
+	//
+	// example:
+	//
+	// es-cn-2345678901bcd****
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
 	// type
+	//
+	// example:
+	//
+	// CloudInstance
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
 }
 

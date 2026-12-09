@@ -22,7 +22,7 @@ type ListVpcEndpointsResponseBody struct {
 	//
 	// F99407AB-2FA9-489E-A259-40CF6DCC47D9
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The endpoint information.
+	// The endpoint details.
 	Result []*ListVpcEndpointsResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
 }
 
@@ -80,13 +80,13 @@ type ListVpcEndpointsResponseBodyResult struct {
 	//
 	// - Deleting: Deleting.
 	//
-	// - ServiceDeleted: The service corresponding to the endpoint is deleted.
+	// - ServiceDeleted: The endpoint service associated with the endpoint is deleted.
 	//
 	// example:
 	//
 	// Disconnected
 	ConnectionStatus *string `json:"connectionStatus,omitempty" xml:"connectionStatus,omitempty"`
-	// The time when the endpoint was created. The time is in UTC and follows the ISO 8601 standard.
+	// The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard.
 	//
 	// example:
 	//
@@ -122,13 +122,13 @@ type ListVpcEndpointsResponseBodyResult struct {
 	EndpointName *string `json:"endpointName,omitempty" xml:"endpointName,omitempty"`
 	// The status of the endpoint. Valid values:
 	//
-	// - Creating: The endpoint is being created.
+	// - Creating: Creating.
 	//
-	// - Active: The endpoint is available.
+	// - Active: Active.
 	//
-	// - Pending: The endpoint is being modified.
+	// - Pending: Modifying.
 	//
-	// - Deleting: The endpoint is being deleted.
+	// - Deleting: Deleting.
 	//
 	// example:
 	//

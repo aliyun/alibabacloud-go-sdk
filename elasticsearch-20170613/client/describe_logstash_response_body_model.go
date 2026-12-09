@@ -62,7 +62,7 @@ func (s *DescribeLogstashResponseBody) Validate() error {
 }
 
 type DescribeLogstashResponseBodyResult struct {
-	// The extended configurations of the Logstash instance.
+	// The list of extended configurations for the Logstash instance.
 	ExtendConfigs []map[string]interface{} `json:"ExtendConfigs,omitempty" xml:"ExtendConfigs,omitempty" type:"Repeated"`
 	// The ID of the resource group to which the instance belongs.
 	//
@@ -118,9 +118,9 @@ type DescribeLogstashResponseBodyResult struct {
 	NodeSpec *DescribeLogstashResponseBodyResultNodeSpec `json:"nodeSpec,omitempty" xml:"nodeSpec,omitempty" type:"Struct"`
 	// The billing method of the instance. Valid values:
 	//
-	// - prepaid: Subscription.
+	// - prepaid: subscription
 	//
-	// - postpaid: Pay-as-you-go.
+	// - postpaid: pay-as-you-go
 	//
 	// example:
 	//
@@ -128,13 +128,13 @@ type DescribeLogstashResponseBodyResult struct {
 	PaymentType *string `json:"paymentType,omitempty" xml:"paymentType,omitempty"`
 	// The status of the instance. Valid values:
 	//
-	// - active: Normal.
+	// - active: The instance is running normally.
 	//
-	// - activating: Activating.
+	// - activating: The instance is being activated.
 	//
-	// - inactive: Frozen.
+	// - inactive: The instance is frozen.
 	//
-	// - invalid: Invalid.
+	// - invalid: The instance is invalid.
 	//
 	// example:
 	//
@@ -419,9 +419,9 @@ func (s *DescribeLogstashResponseBodyResultTags) Validate() error {
 type DescribeLogstashResponseBodyResultZoneInfos struct {
 	// The status of the zone. Valid values:
 	//
-	// - ISOLATION: Offline.
+	// - ISOLATION: The zone is offline.
 	//
-	// - NORMAL: Normal.
+	// - NORMAL: The zone is running normally.
 	//
 	// example:
 	//
@@ -470,7 +470,7 @@ type DescribeLogstashResponseBodyResultEndpointList struct {
 	//
 	// example:
 	//
-	// ``172.16.**.**``
+	// `172.16.**.**`
 	Host *string `json:"host,omitempty" xml:"host,omitempty"`
 	// The port number.
 	//
@@ -526,7 +526,7 @@ func (s *DescribeLogstashResponseBodyResultEndpointList) Validate() error {
 }
 
 type DescribeLogstashResponseBodyResultNetworkConfig struct {
-	// The network type. Only VPC is supported.
+	// The network type. Currently, only VPC is supported.
 	//
 	// example:
 	//
@@ -607,11 +607,11 @@ type DescribeLogstashResponseBodyResultNodeSpec struct {
 	//
 	// 20
 	Disk *int32 `json:"disk,omitempty" xml:"disk,omitempty"`
-	// Specifies whether cloud disk encryption is used. Valid values:
+	// Specifies whether cloud disk encryption is enabled. Valid values:
 	//
-	// - true: Yes.
+	// - true: Enabled.
 	//
-	// - false: No.
+	// - false: Disabled.
 	//
 	// example:
 	//

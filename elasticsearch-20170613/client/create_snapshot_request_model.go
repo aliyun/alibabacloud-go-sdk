@@ -24,7 +24,11 @@ type CreateSnapshotRequest struct {
 	//
 	// 5A2CFF0E-5718-45B5-9D4D-70B3FF****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// No request body is required. This operation creates a snapshot by using the instance ID in the path.
+	// This operation creates a snapshot based on the instance ID in the path and does not require a request body.
+	//
+	// example:
+	//
+	// None
 	Body *string `json:"body,omitempty" xml:"body,omitempty"`
 }
 

@@ -22,7 +22,7 @@ type iInvokeEsRequestRequest interface {
 }
 
 type InvokeEsRequestRequest struct {
-	// The request body passed through to ES. Set this parameter based on the requirements of the target ES API. This parameter is not required for calls such as GET that do not have a request body.
+	// The request body passed through to Elasticsearch. Specify this parameter based on the requirements of the destination Elasticsearch API operation. This parameter is not required for API operations that do not have a request body, such as GET.
 	//
 	// example:
 	//
@@ -34,13 +34,13 @@ type InvokeEsRequestRequest struct {
 	//
 	// cred-7k2mq9xr4vbn
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
-	// The HTTP method used to access ES. Default value: GET.
+	// The HTTP method used to access Elasticsearch. Default value: GET.
 	//
 	// example:
 	//
 	// GET
 	Method *string `json:"method,omitempty" xml:"method,omitempty"`
-	// The ES path to access. This parameter is required. The leading / can be omitted.
+	// The Elasticsearch path to access. This parameter is required. The leading slash (/) can be omitted.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type InvokeEsRequestRequest struct {
 	//
 	// _cat/indices?format=json
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// Specifies whether to use the Alibaba Cloud ES system credential. Default value: false.
+	// Specifies whether to use the Alibaba Cloud Elasticsearch system credential. Default value: false.
 	//
 	// example:
 	//

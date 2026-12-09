@@ -22,7 +22,7 @@ type iListStatsEventRecordsRequest interface {
 }
 
 type ListStatsEventRecordsRequest struct {
-	// The end time of the statistical window. The value is a UNIX timestamp in seconds. This parameter must be specified together with startTime and must be later than the start time.
+	// The end time of the statistical window. The value is a UNIX timestamp in seconds. This parameter must be used together with startTime and must be later than the start time.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListStatsEventRecordsRequest struct {
 	//
 	// Info
 	Level *string `json:"level,omitempty" xml:"level,omitempty"`
-	// The start time of the statistical window. The value is a UNIX timestamp in seconds. This parameter must be specified together with endTime.
+	// The start time of the statistical window. The value is a UNIX timestamp in seconds. This parameter must be used together with endTime.
 	//
 	// example:
 	//

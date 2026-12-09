@@ -16,13 +16,13 @@ type iListAckNamespacesRequest interface {
 }
 
 type ListAckNamespacesRequest struct {
-	// The page number. (Deprecated)
+	// **[Deprecated]*	- The page number.
 	//
 	// example:
 	//
 	// 1
 	Page *int32 `json:"page,omitempty" xml:"page,omitempty"`
-	// The number of records per page. (Deprecated)
+	// **[Deprecated]*	- The number of entries per page.
 	//
 	// example:
 	//

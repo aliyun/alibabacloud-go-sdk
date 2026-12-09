@@ -1029,7 +1029,7 @@ func (s *Elasticsearch) Validate() error {
 }
 
 type ElasticsearchAdvancedSetting struct {
-  // GC垃圾回收器名称。支持CMS和G1。
+  // The name of the garbage collector (GC). Valid values: CMS and G1.
   // 
   // example:
   // 

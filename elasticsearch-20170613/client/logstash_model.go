@@ -51,6 +51,10 @@ type iLogstash interface {
 
 type Logstash struct {
 	// The instance configuration.
+	//
+	// example:
+	//
+	// {"slowlog.threshold.warn":"2s","slowlog.threshold.info":"1s","slowlog.threshold.debug":"500ms","slowlog.threshold.trace":"100ms"}
 	Config map[string]*string `json:"config,omitempty" xml:"config,omitempty"`
 	// The time when the instance was created.
 	//
@@ -58,7 +62,7 @@ type Logstash struct {
 	//
 	// 2018-07-13T03:58:07.253Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// Specifies whether to enable data nodes. This parameter must be set to true.
+	// Specifies whether the data node is enabled. This parameter must be set to true.
 	//
 	// example:
 	//

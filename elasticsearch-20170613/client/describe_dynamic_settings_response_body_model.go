@@ -22,7 +22,11 @@ type DescribeDynamicSettingsResponseBody struct {
 	//
 	// 5FFD9ED4-C2EC-4E89-B22B-1ACB6FE1****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Id of the request
+	// The dynamic configurations of the instance, including the persistent and transient configuration items.
+	//
+	// example:
+	//
+	// {"persistent":{"action.auto_create_index":"true"},"transient":{}}
 	Result *string `json:"Result,omitempty" xml:"Result,omitempty"`
 }
 

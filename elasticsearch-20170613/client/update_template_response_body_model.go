@@ -22,11 +22,11 @@ type UpdateTemplateResponseBody struct {
 	//
 	// 5FFD9ED4-C2EC-4E89-B22B-1ACB6FE1****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the scenario-specific template configuration is updated:
+	// Indicates whether the scenario-specific template configuration is updated. Valid values:
 	//
-	// - true: The update succeeded.
+	// - true: The configuration is updated.
 	//
-	// - false: The update failed.
+	// - false: The configuration fails to be updated.
 	//
 	// example:
 	//

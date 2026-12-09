@@ -66,11 +66,11 @@ func (s *UpgradeEngineVersionResponseBody) Validate() error {
 }
 
 type UpgradeEngineVersionResponseBodyResult struct {
-	// Specifies whether the check is passed. Valid values:
+	// Indicates whether the check is passed. Valid values:
 	//
-	// - success: Passed.
+	// - success: passed.
 	//
-	// - failed: Failed.
+	// - failed: not passed.
 	//
 	// example:
 	//
@@ -80,13 +80,13 @@ type UpgradeEngineVersionResponseBodyResult struct {
 	ValidateResult []*UpgradeEngineVersionResponseBodyResultValidateResult `json:"validateResult,omitempty" xml:"validateResult,omitempty" type:"Repeated"`
 	// The check type. Valid values:
 	//
-	// - checkClusterHealth: Cluster health status.
+	// - checkClusterHealth: cluster health status.
 	//
-	// - checkConfigCompatible: Configuration compatibility status.
+	// - checkConfigCompatible: configuration compatibility status.
 	//
-	// - checkClusterResource: Resource space status.
+	// - checkClusterResource: resource space status.
 	//
-	// - checkClusterSnapshot: Snapshot existence.
+	// - checkClusterSnapshot: snapshot existence.
 	//
 	// example:
 	//
@@ -157,15 +157,15 @@ type UpgradeEngineVersionResponseBodyResultValidateResult struct {
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
 	// The error type. Valid values:
 	//
-	// - clusterStatus: Cluster health status.
+	// - clusterStatus: cluster health status.
 	//
-	// - clusterConfigYml: Cluster YML file.
+	// - clusterConfigYml: cluster YML file.
 	//
-	// - clusterConfigPlugins: Cluster configuration file.
+	// - clusterConfigPlugins: cluster configuration file.
 	//
-	// - clusterResource: Cluster resources.
+	// - clusterResource: cluster resources.
 	//
-	// - clusterSnapshot: Cluster snapshot.
+	// - clusterSnapshot: cluster snapshot.
 	//
 	// example:
 	//

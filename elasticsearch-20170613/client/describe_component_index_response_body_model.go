@@ -62,7 +62,7 @@ func (s *DescribeComponentIndexResponseBody) Validate() error {
 }
 
 type DescribeComponentIndexResponseBodyResult struct {
-	// The metadata, which is used to store remarks and other information.
+	// The metadata, which is used to store information such as remarks.
 	//
 	// example:
 	//

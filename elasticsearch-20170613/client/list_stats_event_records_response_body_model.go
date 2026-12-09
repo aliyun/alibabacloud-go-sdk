@@ -22,7 +22,7 @@ type ListStatsEventRecordsResponseBody struct {
 	//
 	// F99407AB-2FA9-489E-A259-40CF6DCC****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned result.
+	// The returned results.
 	Result *ListStatsEventRecordsResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 }
 
@@ -62,7 +62,7 @@ func (s *ListStatsEventRecordsResponseBody) Validate() error {
 }
 
 type ListStatsEventRecordsResponseBodyResult struct {
-	// The returned result.
+	// The returned results.
 	Result []*ListStatsEventRecordsResponseBodyResultResult `json:"result,omitempty" xml:"result,omitempty" type:"Repeated"`
 	// The total number of entries.
 	//

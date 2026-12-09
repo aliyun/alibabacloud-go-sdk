@@ -22,7 +22,7 @@ type ListKibanaPvlNetworkResponseBody struct {
 	//
 	// 5FFD9ED4-C2EC-4E89-B22B-1ACB6FE1D***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The array of result objects.
+	// The array of returned result objects.
 	Result []*ListKibanaPvlNetworkResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
 }
 
@@ -86,15 +86,15 @@ type ListKibanaPvlNetworkResponseBodyResult struct {
 	EndpointName *string `json:"endpointName,omitempty" xml:"endpointName,omitempty"`
 	// The endpoint status. Valid values:
 	//
-	// - Disconnected: Not connected.
+	// - Disconnected: not connected
 	//
-	// - Connected: Connected.
+	// - Connected: connected
 	//
 	// example:
 	//
 	// Connected
 	EndpointStatus *string `json:"endpointStatus,omitempty" xml:"endpointStatus,omitempty"`
-	// Indicates whether the security group is a managed security group.
+	// Specifies whether the security group is a managed security group.
 	ManagedSecurityGroup *bool `json:"managedSecurityGroup,omitempty" xml:"managedSecurityGroup,omitempty"`
 	// The ID of the Kibana private network connection.
 	//
@@ -102,7 +102,7 @@ type ListKibanaPvlNetworkResponseBodyResult struct {
 	//
 	// es-cn-27a3mul6l***-kibana-internal
 	PvlId *string `json:"pvlId,omitempty" xml:"pvlId,omitempty"`
-	// The security groups.
+	// The list of security groups.
 	SecurityGroups []*string `json:"securityGroups,omitempty" xml:"securityGroups,omitempty" type:"Repeated"`
 	// The vSwitch and zone information.
 	VSwitchIdsZone []*ListKibanaPvlNetworkResponseBodyResultVSwitchIdsZone `json:"vSwitchIdsZone,omitempty" xml:"vSwitchIdsZone,omitempty" type:"Repeated"`

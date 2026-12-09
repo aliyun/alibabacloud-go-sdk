@@ -24,37 +24,37 @@ type iListEventRecordsRequest interface {
 }
 
 type ListEventRecordsRequest struct {
-	// The start time for the event query. Specify a UNIX timestamp in milliseconds.
+	// The start time of the event query. The time is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1746516590000
 	BeginTime *string `json:"beginTime,omitempty" xml:"beginTime,omitempty"`
-	// The end time for the event query. Specify a UNIX timestamp in milliseconds.
+	// The end time of the event query. The time is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1746775790000
 	EndTime *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The page number in the paging Settings.
+	// The settings for the page number for paging in a paged query.
 	//
 	// example:
 	//
 	// 1
 	Page *int32 `json:"page,omitempty" xml:"page,omitempty"`
-	// The number of entries per page in the paging Settings.
+	// The settings for the number of entries per page for paging in a paged query.
 	//
 	// example:
 	//
 	// 10
 	Size *int32 `json:"size,omitempty" xml:"size,omitempty"`
-	// The content of the object to filter. If this parameter is empty, event records for all instances are returned. Note: Specify the corresponding value based on the filter type.
+	// The content of the filter object. If this parameter is left empty, event records of all instances are returned. Note: Specify the corresponding value based on the filter type.
 	//
 	// example:
 	//
-	// **
+	// es-cn-1234567890abc****
 	TermContent *string `json:"termContent,omitempty" xml:"termContent,omitempty"`
-	// The object type to filter. If this parameter is empty, event records of all types are returned.
+	// The object type for filtering. If this parameter is left empty, event records of all types are returned.
 	//
 	// example:
 	//

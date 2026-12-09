@@ -44,7 +44,7 @@ type CreateIndexTemplateRequest struct {
 	//
 	// false
 	DataStream *bool `json:"dataStream,omitempty" xml:"dataStream,omitempty"`
-	// The life epoch Policy Name.
+	// The name of the lifecycle policy.
 	//
 	// example:
 	//
@@ -157,19 +157,19 @@ type CreateIndexTemplateRequestTemplate struct {
 	//
 	// example:
 	//
-	// {\\"mydata\\":{}}
+	// {\"mydata\":{}}
 	Aliases *string `json:"aliases,omitempty" xml:"aliases,omitempty"`
 	// The mappings.
 	//
 	// example:
 	//
-	// {\\"properties\\":{\\"created_at\\":{\\"format\\":\\"EEE MMM dd HH:mm:ss Z yyyy\\",\\"type\\":\\"date\\"},\\"host_name\\":{\\"type\\":\\"keyword\\"}}}
+	// {\"properties\":{\"created_at\":{\"format\":\"EEE MMM dd HH:mm:ss Z yyyy\",\"type\":\"date\"},\"host_name\":{\"type\":\"keyword\"}}}
 	Mappings *string `json:"mappings,omitempty" xml:"mappings,omitempty"`
 	// The settings.
 	//
 	// example:
 	//
-	// {\\"index.number_of_shards\\":\\"1\\"}
+	// {\"index.number_of_shards\":\"1\"}
 	Settings *string `json:"settings,omitempty" xml:"settings,omitempty"`
 }
 

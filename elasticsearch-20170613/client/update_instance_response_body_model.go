@@ -20,13 +20,13 @@ type iUpdateInstanceResponseBody interface {
 }
 
 type UpdateInstanceResponseBody struct {
-	// The error code. This parameter is returned only when an exception occurs.
+	// The error code. Returned only when an error occurs.
 	//
 	// example:
 	//
 	// InstanceNotFound
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The error message. This parameter is returned only when an exception occurs.
+	// The error message. Returned only when an error occurs.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ func (s *UpdateInstanceResponseBody) Validate() error {
 }
 
 type UpdateInstanceResponseBodyResult struct {
-	// The time when the instance was created. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard.
+	// The time when the instance was created. The time is in UTC and formatted in accordance with the ISO 8601 standard.
 	//
 	// example:
 	//
@@ -108,19 +108,19 @@ type UpdateInstanceResponseBodyResult struct {
 	//
 	// test
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The internal-facing access domain name of the instance on the private network.
+	// The domain name for internal-facing access to the instance over a private network.
 	//
 	// example:
 	//
 	// es-cn-abc.elasticsearch.aliyuncs.com
 	Domain *string `json:"domain,omitempty" xml:"domain,omitempty"`
-	// The instance version.
+	// The version of the instance.
 	//
 	// example:
 	//
 	// 5.5.3_with_X-Pack
 	EsVersion *string `json:"esVersion,omitempty" xml:"esVersion,omitempty"`
-	// The index node configuration. This parameter is supported only by AI engine instances.
+	// The index node configuration. This configuration is supported only by AI engine instances.
 	IndexNodeConfiguration *UpdateInstanceResponseBodyResultIndexNodeConfiguration `json:"indexNodeConfiguration,omitempty" xml:"indexNodeConfiguration,omitempty" type:"Struct"`
 	// The instance ID.
 	//
@@ -130,7 +130,7 @@ type UpdateInstanceResponseBodyResult struct {
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
 	// The Kibana node configuration.
 	KibanaConfiguration *UpdateInstanceResponseBodyResultKibanaConfiguration `json:"kibanaConfiguration,omitempty" xml:"kibanaConfiguration,omitempty" type:"Struct"`
-	// The master node configuration.
+	// The dedicated master node configuration.
 	MasterConfiguration *UpdateInstanceResponseBodyResultMasterConfiguration `json:"masterConfiguration,omitempty" xml:"masterConfiguration,omitempty" type:"Struct"`
 	// The number of data nodes.
 	//
@@ -150,17 +150,17 @@ type UpdateInstanceResponseBodyResult struct {
 	//
 	// postpaid
 	PaymentType *string `json:"paymentType,omitempty" xml:"paymentType,omitempty"`
-	// The search node configuration. This parameter is supported only by AI engine instances.
+	// The search node configuration. This configuration is supported only by AI engine instances.
 	SearchNodeConfiguration *UpdateInstanceResponseBodyResultSearchNodeConfiguration `json:"searchNodeConfiguration,omitempty" xml:"searchNodeConfiguration,omitempty" type:"Struct"`
-	// The status of the instance. Valid values:
+	// The instance status. Valid values:
 	//
-	// - active: Normal.
+	// - active: normal.
 	//
-	// - activating: Activating.
+	// - activating: activating.
 	//
-	// - inactive: Inactive.
+	// - inactive: frozen.
 	//
-	// - invalid: Invalid.
+	// - invalid: invalid.
 	//
 	// example:
 	//
@@ -335,13 +335,13 @@ type UpdateInstanceResponseBodyResultIndexNodeConfiguration struct {
 	//
 	// 500
 	Disk *int32 `json:"disk,omitempty" xml:"disk,omitempty"`
-	// The disk type, such as cloud_essd.
+	// The cloud disk type, such as cloud_essd.
 	//
 	// example:
 	//
 	// cloud_essd
 	DiskType *string `json:"diskType,omitempty" xml:"diskType,omitempty"`
-	// The disk performance level (PL), such as PL0.
+	// The cloud disk performance level (PL), such as PL0.
 	//
 	// example:
 	//
@@ -419,7 +419,7 @@ type UpdateInstanceResponseBodyResultKibanaConfiguration struct {
 	//
 	// 1
 	Amount *int32 `json:"amount,omitempty" xml:"amount,omitempty"`
-	// The storage space size of the node.
+	// The storage capacity of the node.
 	//
 	// example:
 	//
@@ -494,7 +494,7 @@ type UpdateInstanceResponseBodyResultMasterConfiguration struct {
 	//
 	// 3
 	Amount *int32 `json:"amount,omitempty" xml:"amount,omitempty"`
-	// The storage space size of the node. Unit: GB.
+	// The storage capacity of the node. Unit: GB.
 	//
 	// example:
 	//
@@ -563,7 +563,7 @@ func (s *UpdateInstanceResponseBodyResultMasterConfiguration) Validate() error {
 }
 
 type UpdateInstanceResponseBodyResultNodeSpec struct {
-	// The storage space size of the node. Unit: GB.
+	// The storage capacity of the node. Unit: GB.
 	//
 	// example:
 	//
@@ -639,13 +639,13 @@ type UpdateInstanceResponseBodyResultSearchNodeConfiguration struct {
 	//
 	// 500
 	Disk *int32 `json:"disk,omitempty" xml:"disk,omitempty"`
-	// The disk type, such as cloud_essd.
+	// The cloud disk type, such as cloud_essd.
 	//
 	// example:
 	//
 	// cloud_essd
 	DiskType *string `json:"diskType,omitempty" xml:"diskType,omitempty"`
-	// The disk performance level (PL), such as PL0.
+	// The cloud disk performance level (PL), such as PL0.
 	//
 	// example:
 	//

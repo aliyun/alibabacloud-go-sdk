@@ -22,11 +22,11 @@ type InvokeEsRequestResponseBody struct {
 	//
 	// 8E5A2C41-D96B-4308-AF72-5C0B14E6****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The response content returned as-is from ES. The structure is determined by the ES API being called.
+	// The response content returned as-is by Elasticsearch. The structure is determined by the called Elasticsearch API operation.
 	//
 	// example:
 	//
-	// {"esResult":{"took":5,"timed_out":false,"hits":{"total":{"value":1,"relation":"eq"},"max_score":1.0,"hits":[{"_index":"my-index","_id":"1","_score":1.0,"_source":{"title":"Wireless Bluetooth Headphones"}}]}}}
+	// {"esResult":{"took":5,"timed_out":false,"hits":{"total":{"value":1,"relation":"eq"},"max_score":1.0,"hits":[{"_index":"my-index","_id":"1","_score":1.0,"_source":{"title":"Wireless Bluetooth headphones"}}]}}}
 	Result interface{} `json:"Result,omitempty" xml:"Result,omitempty"`
 }
 

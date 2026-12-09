@@ -22,11 +22,11 @@ type UpdateKibanaPvlNetworkResponseBody struct {
 	//
 	// F99407AB-2FA9-489E-A259-40CF6DCC****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned result. Valid values:
+	// The execution result. Valid values:
 	//
-	// - true: The operation is successful.
+	// - true: The execution was successful.
 	//
-	// - false: The operation fails.
+	// - false: The execution failed.
 	//
 	// example:
 	//

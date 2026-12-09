@@ -141,7 +141,7 @@ type ListDataStreamsResponseBodyResult struct {
 	//
 	// Green
 	Health *string `json:"health,omitempty" xml:"health,omitempty"`
-	// The life epoch Policy Name.
+	// The name of the lifecycle policy.
 	//
 	// example:
 	//

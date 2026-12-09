@@ -22,7 +22,7 @@ type iInitModelRequest interface {
 }
 
 type InitModelRequest struct {
-	// The API key for the AI Search Open Platform.
+	// The API key for the AI search open platform.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type InitModelRequest struct {
 	//
 	// os-xfdddf*
 	ApiKey *string `json:"api_key,omitempty" xml:"api_key,omitempty"`
-	// The service registration address for the AI Search Open Platform.
+	// The service registration address of the AI search open platform.
 	//
 	// This parameter is required.
 	//
@@ -145,7 +145,7 @@ type InitModelRequestModels struct {
 	//
 	// text_embedding
 	ModelType *string `json:"modelType,omitempty" xml:"modelType,omitempty"`
-	// The service ID for the Search Open Platform.
+	// The service ID of the search open platform.
 	//
 	// example:
 	//

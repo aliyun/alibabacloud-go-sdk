@@ -84,25 +84,25 @@ func (s *ListInstanceIndicesResponseBody) Validate() error {
 }
 
 type ListInstanceIndicesResponseBodyHeaders struct {
-	// The total number of indices in cloud-managed storage.
+	// The total number of indexes in cloud-managed storage.
 	//
 	// example:
 	//
 	// 15
 	XManagedCount *int32 `json:"X-Managed-Count,omitempty" xml:"X-Managed-Count,omitempty"`
-	// The total size of indices in cloud-managed storage. Unit: bytes.
+	// The total size of indexes in cloud-managed storage. Unit: bytes.
 	//
 	// example:
 	//
 	// 18093942932
 	XManagedStorageSize *int64 `json:"X-Managed-StorageSize,omitempty" xml:"X-Managed-StorageSize,omitempty"`
-	// The total number of OpenStore cold-phase indices.
+	// The total number of OpenStore cold-phase indexes.
 	//
 	// example:
 	//
 	// 5
 	XOSSCount *int32 `json:"X-OSS-Count,omitempty" xml:"X-OSS-Count,omitempty"`
-	// The total size of OpenStore cold-phase indices for the instance. Unit: bytes.
+	// The total size of OpenStore cold-phase indexes for the instance. Unit: bytes.
 	//
 	// example:
 	//
@@ -159,25 +159,25 @@ func (s *ListInstanceIndicesResponseBodyHeaders) Validate() error {
 }
 
 type ListInstanceIndicesResponseBodyResult struct {
-	// The creation time of the index, in ISO 8601 format and UTC time.
+	// The time when the index list was queried. The time is in UTC and follows the ISO 8601 standard.
 	//
 	// example:
 	//
 	// 2021-01-11T05:49:41.114Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The health status of the index. Valid values:
+	// The running status of the index. Valid values:
 	//
-	// - green: healthy.
+	// - green: Healthy.
 	//
-	// - yellow: warning.
+	// - yellow: Warning.
 	//
-	// - red: unhealthy.
+	// - red: Abnormal.
 	//
 	// example:
 	//
 	// green
 	Health *string `json:"health,omitempty" xml:"health,omitempty"`
-	// The full lifecycle status of the index.
+	// The full lifecycle state of the current index.
 	//
 	// example:
 	//
@@ -189,19 +189,19 @@ type ListInstanceIndicesResponseBodyResult struct {
 	//
 	// false
 	IsManaged *string `json:"isManaged,omitempty" xml:"isManaged,omitempty"`
-	// The management status of the index. Valid values:
+	// The managed status of the index. Valid values:
 	//
-	// - following: managed.
+	// - following: The index is managed.
 	//
-	// - closing: unmanaging.
+	// - closing: The index is being unmanaged.
 	//
-	// - closed: unmanaged.
+	// - closed: The index is not managed.
 	//
 	// example:
 	//
 	// closing
 	ManagedStatus *string `json:"managedStatus,omitempty" xml:"managedStatus,omitempty"`
-	// The index name.
+	// The name of the index.
 	//
 	// example:
 	//
@@ -209,21 +209,21 @@ type ListInstanceIndicesResponseBodyResult struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The current storage lifecycle phase. Valid values:
 	//
-	// - warm: the warm phase.
+	// - warm: The warm phase.
 	//
-	// - cold: the cold phase.
+	// - cold: The cold phase.
 	//
-	// - hot: the hot phase.
+	// - hot: The hot phase.
 	//
-	// - delete: the delete phase.
+	// - delete: The delete phase.
 	//
-	// An empty value indicates that the index is not managed by a lifecycle policy.
+	// > If this parameter is empty, the current index is not managed by a lifecycle policy.
 	//
 	// example:
 	//
 	// warm
 	Phase *string `json:"phase,omitempty" xml:"phase,omitempty"`
-	// The total storage space occupied by the index. Unit: bytes.
+	// The total storage space occupied by the current index. Unit: bytes.
 	//
 	// example:
 	//

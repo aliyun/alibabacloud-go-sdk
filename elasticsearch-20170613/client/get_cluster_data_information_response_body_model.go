@@ -116,13 +116,13 @@ type GetClusterDataInformationResponseBodyResultMetaInfo struct {
 	//
 	// example:
 	//
-	// {\\"_doc\\":{\\"properties\\":{\\"user\\":{\\"properties\\":{\\"last\\":{\\"type\\":\\"text\\",...}}}}}}
+	// {\"_doc\":{\"properties\":{\"user\":{\"properties\":{\"last\":{\"type\":\"text\",...}}}}}}
 	Mapping *string `json:"mapping,omitempty" xml:"mapping,omitempty"`
 	// The settings configuration of the cluster.
 	//
 	// example:
 	//
-	// {\\n  \\"index\\": {\\n    \\"replication\\": {\\n}.....}}
+	// {\n  \"index\": {\n    \"replication\": {\n}.....}}
 	Settings *string `json:"settings,omitempty" xml:"settings,omitempty"`
 	// The type of the specified index.
 	TypeName []*string `json:"typeName,omitempty" xml:"typeName,omitempty" type:"Repeated"`

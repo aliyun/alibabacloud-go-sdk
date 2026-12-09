@@ -14,7 +14,7 @@ type iUpdateSnapshotSettingRequest interface {
 }
 
 type UpdateSnapshotSettingRequest struct {
-	// The data backup configuration, including the automatic backup start time and the scheduled backup switch.
+	// The data backup configuration, including the start time for automatic backups and the scheduled backup toggle.
 	//
 	// example:
 	//

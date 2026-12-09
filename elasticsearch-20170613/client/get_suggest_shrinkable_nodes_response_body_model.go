@@ -70,7 +70,7 @@ type GetSuggestShrinkableNodesResponseBodyResult struct {
 	//
 	// example:
 	//
-	// ``192.168.**.**``
+	// `192.168.**.**`
 	Host *string `json:"host,omitempty" xml:"host,omitempty"`
 	// The access port number of the node.
 	//

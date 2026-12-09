@@ -22,9 +22,9 @@ type UntagResourcesResponseBody struct {
 	//
 	// F99407AB-2FA9-489E-A259-40CF6D******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned result:
+	// The returned result. Valid values:
 	//
-	// - true: The deletion was successful.
+	// - true: The deletion succeeded.
 	//
 	// - false: The deletion failed.
 	//

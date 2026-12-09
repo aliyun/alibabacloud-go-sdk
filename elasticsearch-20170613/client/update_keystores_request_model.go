@@ -21,6 +21,10 @@ type UpdateKeystoresRequest struct {
 	// Removes the keystore configuration.
 	Remove []*string `json:"remove,omitempty" xml:"remove,omitempty" type:"Repeated"`
 	// Adds or updates the keystore.
+	//
+	// example:
+	//
+	// {"xpack.security.authc.realms.ldap.ldap2.secure_bind_password":"ab3!51****!23D5ab"}
 	Update map[string]*string `json:"update,omitempty" xml:"update,omitempty"`
 	// Specifies whether to force the update. Valid values:
 	//

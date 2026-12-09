@@ -84,7 +84,7 @@ func (s *ListInstanceResponseBody) Validate() error {
 }
 
 type ListInstanceResponseBodyHeaders struct {
-	// The total number of instances.
+	// The total number of instance records.
 	//
 	// example:
 	//
@@ -128,13 +128,13 @@ type ListInstanceResponseBodyResult struct {
 	//
 	// - exclusive: Basic management and control.
 	//
-	// - public: Cloud-native management and control.
+	// - public: Cloud-native new management and control.
 	//
 	// example:
 	//
 	// public
 	ArchType *string `json:"archType,omitempty" xml:"archType,omitempty"`
-	// The client node configuration.
+	// The configuration of the client node.
 	ClientNodeConfiguration *ListInstanceResponseBodyResultClientNodeConfiguration `json:"clientNodeConfiguration,omitempty" xml:"clientNodeConfiguration,omitempty" type:"Struct"`
 	// The time when the instance was created.
 	//
@@ -164,7 +164,7 @@ type ListInstanceResponseBodyResult struct {
 	//
 	// es-cn-nif1q8auz0005****.elasticsearch.aliyuncs.com
 	Domain *string `json:"domain,omitempty" xml:"domain,omitempty"`
-	// The elastic data node configuration.
+	// The configuration of elastic data nodes.
 	ElasticDataNodeConfiguration *ListInstanceResponseBodyResultElasticDataNodeConfiguration `json:"elasticDataNodeConfiguration,omitempty" xml:"elasticDataNodeConfiguration,omitempty" type:"Struct"`
 	// The time when the instance expires.
 	//
@@ -180,7 +180,7 @@ type ListInstanceResponseBodyResult struct {
 	EsVersion *string `json:"esVersion,omitempty" xml:"esVersion,omitempty"`
 	// The extension parameter settings of the cluster.
 	ExtendConfigs []map[string]interface{} `json:"extendConfigs,omitempty" xml:"extendConfigs,omitempty" type:"Repeated"`
-	// The index node information. This is supported only by AI engine instances.
+	// The index node configuration. This is supported only by AI engine instances.
 	IndexNodeConfiguration *IndexNodeConfiguration `json:"indexNodeConfiguration,omitempty" xml:"indexNodeConfiguration,omitempty"`
 	// The instance ID.
 	//
@@ -194,13 +194,13 @@ type ListInstanceResponseBodyResult struct {
 	//
 	// true
 	IsNewDeployment *string `json:"isNewDeployment,omitempty" xml:"isNewDeployment,omitempty"`
-	// The Kibana node configuration.
+	// The configuration of the Kibana node.
 	KibanaConfiguration *ListInstanceResponseBodyResultKibanaConfiguration `json:"kibanaConfiguration,omitempty" xml:"kibanaConfiguration,omitempty" type:"Struct"`
-	// The public network access whitelist for the Kibana node of the cluster.
+	// The public network access whitelist for Kibana nodes in the cluster.
 	KibanaIPWhitelist []*string `json:"kibanaIPWhitelist,omitempty" xml:"kibanaIPWhitelist,omitempty" type:"Repeated"`
-	// The private network access whitelist for the Kibana node of the cluster.
+	// The private network access whitelist for Kibana nodes in the cluster.
 	KibanaPrivateIPWhitelist []*string `json:"kibanaPrivateIPWhitelist,omitempty" xml:"kibanaPrivateIPWhitelist,omitempty" type:"Repeated"`
-	// The master node configuration.
+	// The configuration of the master node.
 	MasterConfiguration *ListInstanceResponseBodyResultMasterConfiguration `json:"masterConfiguration,omitempty" xml:"masterConfiguration,omitempty" type:"Struct"`
 	// The network configurations.
 	NetworkConfig *ListInstanceResponseBodyResultNetworkConfig `json:"networkConfig,omitempty" xml:"networkConfig,omitempty" type:"Struct"`
@@ -210,7 +210,7 @@ type ListInstanceResponseBodyResult struct {
 	//
 	// 2
 	NodeAmount *int32 `json:"nodeAmount,omitempty" xml:"nodeAmount,omitempty"`
-	// The data node configurations.
+	// The configuration of data nodes.
 	NodeSpec *ListInstanceResponseBodyResultNodeSpec `json:"nodeSpec,omitempty" xml:"nodeSpec,omitempty" type:"Struct"`
 	// The billing method of the instance. Valid values:
 	//
@@ -230,7 +230,7 @@ type ListInstanceResponseBodyResult struct {
 	//
 	// 9200
 	Port *string `json:"port,omitempty" xml:"port,omitempty"`
-	// The status of the pay-as-you-go service attached to a subscription instance. Valid values:
+	// The status of the pay-as-you-go service added to a subscription instance. Valid values:
 	//
 	// - **active**: Normal.
 	//
@@ -250,9 +250,9 @@ type ListInstanceResponseBodyResult struct {
 	//
 	// HTTP
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// The public access whitelist for the Elasticsearch cluster.
+	// The public network access whitelist for the Elasticsearch cluster.
 	PublicIpWhitelist []*string `json:"publicIpWhitelist,omitempty" xml:"publicIpWhitelist,omitempty" type:"Repeated"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
@@ -282,7 +282,7 @@ type ListInstanceResponseBodyResult struct {
 	//
 	// active
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The instance tags.
+	// The instance labels.
 	Tags []*ListInstanceResponseBodyResultTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
 	// The time when the instance was last updated.
 	//
@@ -290,12 +290,13 @@ type ListInstanceResponseBodyResult struct {
 	//
 	// 2018-07-18T10:10:04.484Z
 	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// The VPC ID.
+	// The ID of the virtual private cloud (VPC).
 	//
 	// example:
 	//
 	// vpc-bp1uag5jj38c****
-	VpcInstanceId *string `json:"vpcInstanceId,omitempty" xml:"vpcInstanceId,omitempty"`
+	VpcInstanceId         *string                `json:"vpcInstanceId,omitempty" xml:"vpcInstanceId,omitempty"`
+	WarmNodeConfiguration *WarmNodeConfiguration `json:"warmNodeConfiguration,omitempty" xml:"warmNodeConfiguration,omitempty"`
 	// The number of zones.
 	//
 	// example:
@@ -448,6 +449,10 @@ func (s *ListInstanceResponseBodyResult) GetUpdatedAt() *string {
 
 func (s *ListInstanceResponseBodyResult) GetVpcInstanceId() *string {
 	return s.VpcInstanceId
+}
+
+func (s *ListInstanceResponseBodyResult) GetWarmNodeConfiguration() *WarmNodeConfiguration {
+	return s.WarmNodeConfiguration
 }
 
 func (s *ListInstanceResponseBodyResult) GetZoneCount() *int32 {
@@ -628,6 +633,11 @@ func (s *ListInstanceResponseBodyResult) SetVpcInstanceId(v string) *ListInstanc
 	return s
 }
 
+func (s *ListInstanceResponseBodyResult) SetWarmNodeConfiguration(v *WarmNodeConfiguration) *ListInstanceResponseBodyResult {
+	s.WarmNodeConfiguration = v
+	return s
+}
+
 func (s *ListInstanceResponseBodyResult) SetZoneCount(v int32) *ListInstanceResponseBodyResult {
 	s.ZoneCount = &v
 	return s
@@ -688,6 +698,11 @@ func (s *ListInstanceResponseBodyResult) Validate() error {
 			}
 		}
 	}
+	if s.WarmNodeConfiguration != nil {
+		if err := s.WarmNodeConfiguration.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.ZoneInfos != nil {
 		for _, item := range s.ZoneInfos {
 			if item != nil {
@@ -719,7 +734,7 @@ type ListInstanceResponseBodyResultClientNodeConfiguration struct {
 	//
 	// cloud_efficiency
 	DiskType *string `json:"diskType,omitempty" xml:"diskType,omitempty"`
-	// The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+	// The node specifications. You can view the specification information in [Product specifications](https://help.aliyun.com/document_detail/271718.html).
 	//
 	// example:
 	//
@@ -825,7 +840,7 @@ type ListInstanceResponseBodyResultElasticDataNodeConfiguration struct {
 	//
 	// cloud_ssd
 	DiskType *string `json:"diskType,omitempty" xml:"diskType,omitempty"`
-	// The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+	// The node specifications. You can view the specification information in [Product specifications](https://help.aliyun.com/document_detail/271718.html).
 	//
 	// example:
 	//
@@ -924,7 +939,7 @@ type ListInstanceResponseBodyResultKibanaConfiguration struct {
 	//
 	// cloud_ssd
 	DiskType *string `json:"diskType,omitempty" xml:"diskType,omitempty"`
-	// The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+	// The node specifications. You can view the specification information in [Product specifications](https://help.aliyun.com/document_detail/271718.html).
 	//
 	// example:
 	//
@@ -1014,7 +1029,7 @@ type ListInstanceResponseBodyResultMasterConfiguration struct {
 	//
 	// cloud_ssd
 	DiskType *string `json:"diskType,omitempty" xml:"diskType,omitempty"`
-	// The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+	// The node specifications. You can view the specification information in [Product specifications](https://help.aliyun.com/document_detail/271718.html).
 	//
 	// example:
 	//
@@ -1086,31 +1101,31 @@ func (s *ListInstanceResponseBodyResultMasterConfiguration) Validate() error {
 }
 
 type ListInstanceResponseBodyResultNetworkConfig struct {
-	// The network type. Only virtual private clouds (VPCs) are supported.
+	// The network type. Only VPC is supported.
 	//
 	// example:
 	//
 	// vpc
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The VPC ID.
+	// The ID of the virtual private cloud (VPC).
 	//
 	// example:
 	//
 	// vpc-abc
 	VpcId *string `json:"vpcId,omitempty" xml:"vpcId,omitempty"`
-	// The zone where the instance resides.
+	// The zone where the instance is deployed.
 	//
 	// example:
 	//
 	// cn-hangzhou-e
 	VsArea *string `json:"vsArea,omitempty" xml:"vsArea,omitempty"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//
 	// vsw-def
 	VswitchId *string `json:"vswitchId,omitempty" xml:"vswitchId,omitempty"`
-	// The public and private network whitelist group settings for the cluster.
+	// The whitelist group settings for the public and internal networks of the cluster.
 	WhiteIpGroupList []*ListInstanceResponseBodyResultNetworkConfigWhiteIpGroupList `json:"whiteIpGroupList,omitempty" xml:"whiteIpGroupList,omitempty" type:"Repeated"`
 }
 
@@ -1189,15 +1204,7 @@ type ListInstanceResponseBodyResultNetworkConfigWhiteIpGroupList struct {
 	GroupName *string `json:"groupName,omitempty" xml:"groupName,omitempty"`
 	// The network whitelist.
 	Ips []*string `json:"ips,omitempty" xml:"ips,omitempty" type:"Repeated"`
-	// The network type. Valid values:
-	//
-	// - PRIVATE_ES: Elasticsearch private network.
-	//
-	// - PUBLIC_KIBANA: Kibana public network.
-	//
-	// - PUBLIC_ES: Elasticsearch public network.
-	//
-	// - PRIVATE_KIBANA: Kibana private network.
+	// The network type. PRIVATE_ES: Elasticsearch internal network. PUBLIC_KIBANA: Kibana Internet. PUBLIC_ES: Elasticsearch Internet. PRIVATE_KIBANA: Kibana internal network.
 	//
 	// example:
 	//
@@ -1261,11 +1268,11 @@ type ListInstanceResponseBodyResultNodeSpec struct {
 	//
 	// false
 	DiskEncryption *bool `json:"diskEncryption,omitempty" xml:"diskEncryption,omitempty"`
-	// The storage preference. Default value: high_availability. Valid values:
+	// The storage preference settings. Default value: high_availability. Valid values:
 	//
 	// - high_availability: High availability.
 	//
-	// - high_cost_performance: High cost-effectiveness.
+	// - high_cost_performance: High cost performance.
 	//
 	// example:
 	//
@@ -1281,13 +1288,13 @@ type ListInstanceResponseBodyResultNodeSpec struct {
 	//
 	// cloud_ssd
 	DiskType *string `json:"diskType,omitempty" xml:"diskType,omitempty"`
-	// The performance level (PL) of the ESSD cloud disk. This parameter is required when diskType is set to cloud_essd, and does not apply to a standard SSD. Valid values: PL1, PL2, and PL3.
+	// The performance level (PL) of the ESSD. This parameter is required when diskType is set to cloud_essd. Valid values: PL1, PL2, and PL3.
 	//
 	// example:
 	//
 	// PL1
 	PerformanceLevel *string `json:"performanceLevel,omitempty" xml:"performanceLevel,omitempty"`
-	// The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+	// The node specifications. You can view the specification information in [Product specifications](https://help.aliyun.com/document_detail/271718.html).
 	//
 	// example:
 	//
@@ -1422,11 +1429,7 @@ func (s *ListInstanceResponseBodyResultTags) Validate() error {
 }
 
 type ListInstanceResponseBodyResultZoneInfos struct {
-	// The status of the zone. Valid values:
-	//
-	// - NORMAL: Normal.
-	//
-	// - ISOLATION: Isolated.
+	// The zone status. Valid values: NORMAL: Normal. ISOLATION: Isolated.
 	//
 	// example:
 	//

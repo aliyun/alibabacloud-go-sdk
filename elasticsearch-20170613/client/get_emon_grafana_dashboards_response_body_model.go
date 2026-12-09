@@ -40,9 +40,9 @@ type GetEmonGrafanaDashboardsResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the list of Grafana dashboards is successfully retrieved. Valid values:
 	//
-	// - true: The retrieval succeeded.
+	// - true: Succeeded.
 	//
-	// - false: The retrieval failed.
+	// - false: Failed.
 	//
 	// example:
 	//

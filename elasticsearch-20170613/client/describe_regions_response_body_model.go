@@ -66,7 +66,7 @@ func (s *DescribeRegionsResponseBody) Validate() error {
 }
 
 type DescribeRegionsResponseBodyResult struct {
-	// The endpoint of the region exposed in the console.
+	// The endpoint exposed in the console for the region.
 	//
 	// example:
 	//

@@ -48,7 +48,7 @@ type CreateLogstashRequest struct {
 	//
 	// 2
 	NodeAmount *int32 `json:"nodeAmount,omitempty" xml:"nodeAmount,omitempty"`
-	// The configuration of data nodes.
+	// The configuration of the data node.
 	//
 	// This parameter is required.
 	NodeSpec *CreateLogstashRequestNodeSpec `json:"nodeSpec,omitempty" xml:"nodeSpec,omitempty" type:"Struct"`
@@ -199,7 +199,7 @@ func (s *CreateLogstashRequest) Validate() error {
 }
 
 type CreateLogstashRequestNetworkConfig struct {
-	// The network type. Only virtual private clouds (VPCs) are supported.
+	// The network type. Only virtual private cloud (VPC) is supported.
 	//
 	// example:
 	//
@@ -213,7 +213,7 @@ type CreateLogstashRequestNetworkConfig struct {
 	//
 	// vpc-bp16k1dvzxtmagcva****
 	VpcId *string `json:"vpcId,omitempty" xml:"vpcId,omitempty"`
-	// The zone where the instance resides.
+	// The zone where the instance is deployed.
 	//
 	// This parameter is required.
 	//
@@ -280,13 +280,13 @@ func (s *CreateLogstashRequestNetworkConfig) Validate() error {
 }
 
 type CreateLogstashRequestNodeSpec struct {
-	// The disk size of each node. Unit: GB.
+	// The disk size of the node. Unit: GB.
 	//
 	// example:
 	//
 	// 50
 	Disk *int64 `json:"disk,omitempty" xml:"disk,omitempty"`
-	// The disk type of each node. Valid values:
+	// The disk type of the node. Valid values:
 	//
 	// - cloud_ssd
 	//
@@ -296,7 +296,7 @@ type CreateLogstashRequestNodeSpec struct {
 	//
 	// cloud_ssd
 	DiskType *string `json:"diskType,omitempty" xml:"diskType,omitempty"`
-	// The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
+	// The specifications of the node. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
 	//
 	// This parameter is required.
 	//
@@ -346,13 +346,13 @@ func (s *CreateLogstashRequestNodeSpec) Validate() error {
 }
 
 type CreateLogstashRequestPaymentInfo struct {
-	// The auto-renewal epoch. Unit: months. This parameter is required when **isAutoRenew*	- is set to **true**. The valid values are the same as those on the buy page.
+	// The auto-renewal duration. Unit: months. This parameter is required when **isAutoRenew*	- is set to **true**. The valid values are the same as those on the buy page.
 	//
 	// example:
 	//
 	// 3
 	AutoRenewDuration *int64 `json:"autoRenewDuration,omitempty" xml:"autoRenewDuration,omitempty"`
-	// The subscription duration. You can subscribe to the instance on a monthly or yearly basis. Valid values: 1 to 9 for months, and 1 to 3 for years.
+	// The subscription duration. You can specify the duration in months or years. Valid values: 1 to 9 months and 1 to 3 years.
 	//
 	// example:
 	//
@@ -360,9 +360,9 @@ type CreateLogstashRequestPaymentInfo struct {
 	Duration *int64 `json:"duration,omitempty" xml:"duration,omitempty"`
 	// Specifies whether to enable auto-renewal. Valid values:
 	//
-	// - true: yes
+	// - true: Yes.
 	//
-	// - false: no
+	// - false: No.
 	//
 	// example:
 	//
@@ -370,9 +370,9 @@ type CreateLogstashRequestPaymentInfo struct {
 	IsAutoRenew *bool `json:"isAutoRenew,omitempty" xml:"isAutoRenew,omitempty"`
 	// The unit of the subscription duration. Valid values:
 	//
-	// - Year: year
+	// - Year
 	//
-	// - Month: month
+	// - Month
 	//
 	// example:
 	//

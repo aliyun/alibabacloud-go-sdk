@@ -66,7 +66,7 @@ type DescribeIndexTemplateResponseBodyResult struct {
 	//
 	// - true: Enabled.
 	//
-	// - false: Not enabled.
+	// - false: Disabled.
 	//
 	// Default value: false.
 	//
@@ -74,7 +74,7 @@ type DescribeIndexTemplateResponseBodyResult struct {
 	//
 	// true
 	DataStream *bool `json:"dataStream,omitempty" xml:"dataStream,omitempty"`
-	// The life epoch Policy Name.
+	// The epoch policy name.
 	//
 	// example:
 	//
@@ -174,19 +174,19 @@ type DescribeIndexTemplateResponseBodyResultTemplate struct {
 	//
 	// example:
 	//
-	// {\\"mydata\\":{}}
+	// {\"mydata\":{}}
 	Aliases *string `json:"aliases,omitempty" xml:"aliases,omitempty"`
 	// The mappings.
 	//
 	// example:
 	//
-	// {\\"properties\\":{\\"created_at\\":{\\"format\\":\\"EEE MMM dd HH:mm:ss Z yyyy\\",\\"type\\":\\"date\\"},\\"host_name\\":{\\"type\\":\\"keyword\\"}}}
+	// {\"properties\":{\"created_at\":{\"format\":\"EEE MMM dd HH:mm:ss Z yyyy\",\"type\":\"date\"},\"host_name\":{\"type\":\"keyword\"}}}
 	Mappings *string `json:"mappings,omitempty" xml:"mappings,omitempty"`
 	// The settings.
 	//
 	// example:
 	//
-	// {\\"index.refresh_interval\\":\\"1s\\"}
+	// {\"index.refresh_interval\":\"1s\"}
 	Settings *string `json:"settings,omitempty" xml:"settings,omitempty"`
 }
 

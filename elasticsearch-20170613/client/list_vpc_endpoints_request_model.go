@@ -16,15 +16,13 @@ type iListVpcEndpointsRequest interface {
 }
 
 type ListVpcEndpointsRequest struct {
-	// The page number.
-	//
-	// Starting value: 1. Default value: 1.
+	// The page number. Starting value: 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	Page *int32 `json:"page,omitempty" xml:"page,omitempty"`
-	// The number of entries to return on each page. Default value: 20.
+	// The number of entries to return per page. Default value: 20.
 	//
 	// example:
 	//

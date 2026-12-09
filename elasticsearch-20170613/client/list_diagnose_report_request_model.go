@@ -32,11 +32,11 @@ type ListDiagnoseReportRequest struct {
 	//
 	// true
 	Detail *bool `json:"detail,omitempty" xml:"detail,omitempty"`
-	// The end timestamp for the query. Unit: milliseconds.
+	// The end timestamp of the query. Unit: milliseconds.
 	//
-	// - Minimum value: 1000000000000
+	// - Minimum value: 1000000000000.
 	//
-	// - Maximum value: 2000000000000
+	// - Maximum value: 2000000000000.
 	//
 	// This parameter is required.
 	//
@@ -44,17 +44,17 @@ type ListDiagnoseReportRequest struct {
 	//
 	// 1595174399999
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The language of the reports to retrieve. Default value: the browser language. Valid values:
+	// The language of the retrieved reports. Default value: the browser language. Valid values:
 	//
-	// - en: English
+	// - en: English.
 	//
-	// - zh: Simplified Chinese
+	// - zh: Simplified Chinese.
 	//
-	// - zt: Traditional Chinese
+	// - zt: Traditional Chinese.
 	//
-	// - es: Spanish
+	// - es: Spanish.
 	//
-	// - fr: French
+	// - fr: French.
 	//
 	// example:
 	//
@@ -72,11 +72,11 @@ type ListDiagnoseReportRequest struct {
 	//
 	// 20
 	Size *int32 `json:"size,omitempty" xml:"size,omitempty"`
-	// The start timestamp for the query. Unit: milliseconds.
+	// The start timestamp of the query. Unit: milliseconds.
 	//
-	// - Minimum value: 1000000000000
+	// - Minimum value: 1000000000000.
 	//
-	// - Maximum value: 2000000000000
+	// - Maximum value: 2000000000000.
 	//
 	// This parameter is required.
 	//
@@ -84,13 +84,13 @@ type ListDiagnoseReportRequest struct {
 	//
 	// 1594569600000
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The trigger method for health diagnostics. Valid values:
+	// The trigger method for the health diagnosis. Valid values:
 	//
-	// - SYSTEM (default): automatically triggered by the system
+	// - SYSTEM (default): Automatically triggered by the system.
 	//
-	// - INNER: internally triggered
+	// - INNER: Internally triggered.
 	//
-	// - USER: manually triggered by the user
+	// - USER: Manually triggered by the user.
 	//
 	// example:
 	//

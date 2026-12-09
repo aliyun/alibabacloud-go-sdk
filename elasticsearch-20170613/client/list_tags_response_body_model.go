@@ -66,13 +66,13 @@ func (s *ListTagsResponseBody) Validate() error {
 }
 
 type ListTagsResponseBodyResult struct {
-	// The label key.
+	// The tag key.
 	//
 	// example:
 	//
 	// env
 	TagKey *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
-	// The label value.
+	// The tag value.
 	//
 	// example:
 	//

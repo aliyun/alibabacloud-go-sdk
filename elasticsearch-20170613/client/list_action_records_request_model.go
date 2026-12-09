@@ -28,13 +28,17 @@ type iListActionRecordsRequest interface {
 }
 
 type ListActionRecordsRequest struct {
-	// Filters records by the name of the change operation. Separate multiple names with commas.
+	// Filters records by the names of change operations. Separate multiple names with commas.
 	//
 	// example:
 	//
 	// RestartInstance
 	ActionNames *string `json:"actionNames,omitempty" xml:"actionNames,omitempty"`
-	// The upper bound of the query range for the change start time. The value is a UNIX timestamp in milliseconds. If you do not specify this parameter, the current time is used.
+	// The upper bound of the change start time for the query. The value is a UNIX timestamp in milliseconds. If you do not specify this parameter, the current time is used.
+	//
+	// example:
+	//
+	// 1767312000000
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
 	// The display type of change records. Default value: ACTION_RECORD.
 	//
@@ -42,7 +46,7 @@ type ListActionRecordsRequest struct {
 	//
 	// ACTION_RECORD
 	Filter *string `json:"filter,omitempty" xml:"filter,omitempty"`
-	// The page number of the returned results.
+	// The page number.
 	//
 	// example:
 	//
@@ -60,7 +64,11 @@ type ListActionRecordsRequest struct {
 	//
 	// 10
 	Size *int32 `json:"size,omitempty" xml:"size,omitempty"`
-	// The lower bound of the query range for the change start time. The value is a UNIX timestamp in milliseconds.
+	// The lower bound of the change start time for the query. The value is a UNIX timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1767225600000
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
 	// Filters records by the ID of the user that triggered the change.
 	//

@@ -22,7 +22,7 @@ type UpdateComponentIndexRequest struct {
 	//
 	// { "description": "set number of shards to one" }
 	Meta map[string]interface{} `json:"_meta,omitempty" xml:"_meta,omitempty"`
-	// The composite template information.
+	// The composable template information.
 	Template *UpdateComponentIndexRequestTemplate `json:"template,omitempty" xml:"template,omitempty" type:"Struct"`
 }
 

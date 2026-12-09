@@ -178,13 +178,13 @@ type DescribeDeprecatedTemplateResponseBodyResultTemplate struct {
 	//
 	// example:
 	//
-	// "{\\"properties\\":{\\"created_at\\":{\\"format\\":\\"EEE MMM dd HH:mm:ss Z yyyy\\",\\"type\\":\\"date\\"},\\"host_name\\":{\\"type\\":\\"keyword\\"}}}"
+	// "{\"properties\":{\"created_at\":{\"format\":\"EEE MMM dd HH:mm:ss Z yyyy\",\"type\":\"date\"},\"host_name\":{\"type\":\"keyword\"}}}"
 	Mappings *string `json:"mappings,omitempty" xml:"mappings,omitempty"`
 	// The settings configuration of the index template.
 	//
 	// example:
 	//
-	// "{\\"index.number_of_shards\\":\\"1\\"}"
+	// "{\"index.number_of_shards\":\"1\"}"
 	Settings *string `json:"settings,omitempty" xml:"settings,omitempty"`
 }
 

@@ -18,17 +18,17 @@ type iPluginAnalysisRequest interface {
 type PluginAnalysisRequest struct {
 	// The request body parameters.
 	//
-	// ```
+	// ```json
 	//
 	// [
 	//
 	//   {
 	//
-	//     "name": "plugin_name.zip", // plugin name
+	//     "name": "plugin_name.zip",// plugin name
 	//
 	//     "ossObject": {
 	//
-	//       "bucketName": "bucketName", // OSS bucket name
+	//       "bucketName": "bucketName",// OSS bucket name
 	//
 	//       "key": "my_plugin_dir/plugin_name.zip" // OSS file name
 	//
@@ -58,9 +58,9 @@ type PluginAnalysisRequest struct {
 	Body *string `json:"body,omitempty" xml:"body,omitempty"`
 	// Specifies whether to perform a pre-upgrade check. Valid values:
 	//
-	// - true: performs only the check.
+	// - true: Perform the check only.
 	//
-	// - false: uploads the plugin directly.
+	// - false: Upload the plugin directly.
 	//
 	// example:
 	//

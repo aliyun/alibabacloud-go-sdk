@@ -18,7 +18,7 @@ type iUpdateInstanceChargeTypeRequest interface {
 }
 
 type UpdateInstanceChargeTypeRequest struct {
-	// The billing information of the instance after the conversion.
+	// The billing information of the instance after the conversion. This parameter is required only when the target billing method is subscription.
 	PaymentInfo *UpdateInstanceChargeTypeRequestPaymentInfo `json:"paymentInfo,omitempty" xml:"paymentInfo,omitempty" type:"Struct"`
 	// The billing method. Valid values:
 	//

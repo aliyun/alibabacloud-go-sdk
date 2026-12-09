@@ -62,7 +62,7 @@ type CreateInstanceRequest struct {
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The configuration of the elastic node.
 	ElasticDataNodeConfiguration *ElasticDataNodeConfiguration `json:"elasticDataNodeConfiguration,omitempty" xml:"elasticDataNodeConfiguration,omitempty"`
-	// The access password of the instance. The password must be 8 to 32 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include !@#$%^&*()_+-=.
+	// The access password of the instance. The password must be 8 to 32 characters in length and contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include !@#$%^&*()_+-=.
 	//
 	// This parameter is required.
 	//
@@ -88,7 +88,7 @@ type CreateInstanceRequest struct {
 	//
 	// - 5.5.3_with_X-Pack
 	//
-	// > The preceding versions may not include all versions supported by Elasticsearch instances. To view the actual supported versions, call the [GetRegionConfiguration](https://help.aliyun.com/document_detail/254099.html) operation.
+	// > The preceding versions may not include all versions supported by Elasticsearch instances. To view the actually supported versions, call the [GetRegionConfiguration](https://help.aliyun.com/document_detail/254099.html) operation.
 	//
 	// This parameter is required.
 	//
@@ -96,13 +96,13 @@ type CreateInstanceRequest struct {
 	//
 	// 5.5.3_with_X-Pack
 	EsVersion *string `json:"esVersion,omitempty" xml:"esVersion,omitempty"`
-	// Only instances that use the AI engine support the configuration of index nodes.
+	// The configuration of the index node. This parameter is supported only for instances that use the AI engine.
 	IndexNodeConfiguration *IndexNodeConfiguration `json:"indexNodeConfiguration,omitempty" xml:"indexNodeConfiguration,omitempty"`
 	// The edition type. Valid values:
 	//
-	// - x-pack: Creates a Commercial Edition instance or an Advanced Edition instance with Indexing Service and OpenStore disabled.
+	// - x-pack: creates a Commercial Edition instance or an Advanced Edition instance with Indexing Service and OpenStore disabled.
 	//
-	// - IS: Creates an Advanced Edition instance with Indexing Service or OpenStore enabled.
+	// - IS: creates an Advanced Edition instance with Indexing Service or OpenStore enabled.
 	//
 	// example:
 	//
@@ -110,15 +110,15 @@ type CreateInstanceRequest struct {
 	InstanceCategory *string `json:"instanceCategory,omitempty" xml:"instanceCategory,omitempty"`
 	// The configuration of the Kibana node.
 	//
-	// > You are strongly advised to enable the Kibana node.
+	// > We strongly recommend that you enable the Kibana node.
 	KibanaConfiguration *KibanaNodeConfiguration `json:"kibanaConfiguration,omitempty" xml:"kibanaConfiguration,omitempty"`
 	// The configuration of the dedicated master node.
 	//
-	// > In the Beijing, Shanghai, Hangzhou, and Shenzhen regions, when you call the createInstance operation to create an instance with a new-generation cloud disk-based dedicated master node, you must specify the instance family with the `.new` suffix, such as elasticsearch.sn1ne.large.new.
+	// > In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, when you call the createInstance operation to create an instance with a next-generation cloud disk-based dedicated master node, you must specify the instance family with the `.new` suffix, such as elasticsearch.sn1ne.large.new.
 	MasterConfiguration *MasterNodeConfiguration `json:"masterConfiguration,omitempty" xml:"masterConfiguration,omitempty"`
 	// The network configuration.
 	//
-	// > You cannot specify an IP address whitelist when you create an instance.
+	// > You cannot specify an IP address whitelist when creating an instance.
 	//
 	// This parameter is required.
 	NetworkConfig *NetworkConfig `json:"networkConfig,omitempty" xml:"networkConfig,omitempty"`
@@ -132,7 +132,7 @@ type CreateInstanceRequest struct {
 	NodeAmount *int32 `json:"nodeAmount,omitempty" xml:"nodeAmount,omitempty"`
 	// The configuration of the data node.
 	//
-	// > In the Beijing, Shanghai, Hangzhou, and Shenzhen regions, when you call the createInstance operation to create an instance with a new-generation cloud disk-based data node, you must specify the instance family with the `.new` suffix, such as elasticsearch.sn1ne.large.new.
+	// > In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, when you call the createInstance operation to create an instance with a next-generation cloud disk-based data node, you must specify the instance family with the `.new` suffix, such as elasticsearch.sn1ne.large.new.
 	NodeSpec *NodeSpec `json:"nodeSpec,omitempty" xml:"nodeSpec,omitempty"`
 	// The billing details of the subscription instance. This parameter is required when you create a subscription instance.
 	PaymentInfo *PaymentInfo `json:"paymentInfo,omitempty" xml:"paymentInfo,omitempty"`
@@ -152,9 +152,9 @@ type CreateInstanceRequest struct {
 	//
 	// rg-aekzu7tsu4n****
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// Only instances that use the AI engine support the configuration of query nodes.
+	// The configuration of the search node. This parameter is supported only for instances that use the AI engine.
 	SearchNodeConfiguration *SearchNodeConfiguration `json:"searchNodeConfiguration,omitempty" xml:"searchNodeConfiguration,omitempty"`
-	// The instance tag labels.
+	// The instance label group.
 	Tags []*CreateInstanceRequestTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
 	// The configuration of the warm data node.
 	WarmNodeConfiguration *WarmNodeConfiguration `json:"warmNodeConfiguration,omitempty" xml:"warmNodeConfiguration,omitempty"`
@@ -164,7 +164,7 @@ type CreateInstanceRequest struct {
 	//
 	// 2
 	ZoneCount *int32 `json:"zoneCount,omitempty" xml:"zoneCount,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// Ensures the idempotence of the request. The value is generated by the client and must be unique across different requests. The value can be up to 64 ASCII characters in length.
 	//
 	// example:
 	//
@@ -424,13 +424,13 @@ func (s *CreateInstanceRequest) Validate() error {
 }
 
 type CreateInstanceRequestTags struct {
-	// The key of the instance tag.
+	// The key of the tag.
 	//
 	// example:
 	//
 	// KeyTest
 	TagKey *string `json:"tagKey,omitempty" xml:"tagKey,omitempty"`
-	// The value of the instance tag.
+	// The value of the tag.
 	//
 	// example:
 	//

@@ -15,6 +15,8 @@ type iWarmNodeConfiguration interface {
 	GetDisk() *int64
 	SetDiskEncryption(v bool) *WarmNodeConfiguration
 	GetDiskEncryption() *bool
+	SetDiskPreference(v string) *WarmNodeConfiguration
+	GetDiskPreference() *string
 	SetDiskType(v string) *WarmNodeConfiguration
 	GetDiskType() *string
 	SetPerformanceLevel(v string) *WarmNodeConfiguration
@@ -30,7 +32,7 @@ type WarmNodeConfiguration struct {
 	//
 	// 3
 	Amount *int64 `json:"amount,omitempty" xml:"amount,omitempty"`
-	// The storage space size of cold data nodes, in GB.
+	// The storage space of cold data nodes. Unit: GB.
 	//
 	// example:
 	//
@@ -38,21 +40,31 @@ type WarmNodeConfiguration struct {
 	Disk *int64 `json:"disk,omitempty" xml:"disk,omitempty"`
 	// Specifies whether to enable cloud disk encryption for cold data nodes. Valid values:
 	//
-	// - true: enabled.
+	// - true: Enables cloud disk encryption.
 	//
-	// - false: not enabled.
+	// - false: Does not enable cloud disk encryption.
 	//
 	// example:
 	//
 	// false
 	DiskEncryption *bool `json:"diskEncryption,omitempty" xml:"diskEncryption,omitempty"`
-	// The storage type of cold data nodes. Only cloud_efficiency (ultra cloud disk) is supported.
+	// The storage preference settings. Valid values:
+	//
+	// - high_availability: high availability (recommended)
+	//
+	// - high_cost_performance: high cost performance
+	//
+	// example:
+	//
+	// high_availability
+	DiskPreference *string `json:"diskPreference,omitempty" xml:"diskPreference,omitempty"`
+	// The storage type of cold data nodes. Only cloud_efficiency (ultra disk) is supported.
 	//
 	// example:
 	//
 	// cloud_efficiency
 	DiskType *string `json:"diskType,omitempty" xml:"diskType,omitempty"`
-	// The performance level (PL) of the ESSD cloud disk. This parameter is required when the disk type of cold data nodes is a standard SSD. Valid values: PL1, PL2, and PL3.
+	// The performance level (PL) of the ESSD. Required when the disk type of cold data nodes is ESSD. Valid values: PL1, PL2, and PL3.
 	//
 	// example:
 	//
@@ -88,6 +100,10 @@ func (s *WarmNodeConfiguration) GetDiskEncryption() *bool {
 	return s.DiskEncryption
 }
 
+func (s *WarmNodeConfiguration) GetDiskPreference() *string {
+	return s.DiskPreference
+}
+
 func (s *WarmNodeConfiguration) GetDiskType() *string {
 	return s.DiskType
 }
@@ -112,6 +128,11 @@ func (s *WarmNodeConfiguration) SetDisk(v int64) *WarmNodeConfiguration {
 
 func (s *WarmNodeConfiguration) SetDiskEncryption(v bool) *WarmNodeConfiguration {
 	s.DiskEncryption = &v
+	return s
+}
+
+func (s *WarmNodeConfiguration) SetDiskPreference(v string) *WarmNodeConfiguration {
+	s.DiskPreference = &v
 	return s
 }
 

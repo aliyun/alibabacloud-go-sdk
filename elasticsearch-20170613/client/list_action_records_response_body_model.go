@@ -73,11 +73,20 @@ type ListActionRecordsResponseBodyResult struct {
 	// RestartInstance
 	ActionName *string `json:"actionName,omitempty" xml:"actionName,omitempty"`
 	// The parameters used for the change.
-	ActionParams           map[string]interface{} `json:"actionParams,omitempty" xml:"actionParams,omitempty"`
-	ActionResultAccessList []*string              `json:"actionResultAccessList,omitempty" xml:"actionResultAccessList,omitempty" type:"Repeated"`
+	//
+	// example:
+	//
+	// {"force":"true"}
+	ActionParams map[string]interface{} `json:"actionParams,omitempty" xml:"actionParams,omitempty"`
+	// The list of internal processing paths used to obtain the final status of the change.
+	ActionResultAccessList []*string `json:"actionResultAccessList,omitempty" xml:"actionResultAccessList,omitempty" type:"Repeated"`
 	// The end time of the change. The value is a UNIX timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1767225660000
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The ID of the Elasticsearch instance that was changed.
+	// The ID of the Elasticsearch instance where the change occurred.
 	//
 	// example:
 	//
@@ -108,8 +117,13 @@ type ListActionRecordsResponseBodyResult struct {
 	// 100%
 	Process *string `json:"process,omitempty" xml:"process,omitempty"`
 	// The field differences before and after the change.
+	//
+	// example:
+	//
+	// {"nodeAmount":{"old":"2","now":"3"}}
 	RecordDiff map[string]interface{} `json:"recordDiff,omitempty" xml:"recordDiff,omitempty"`
-	RecordIds  []*string              `json:"recordIds,omitempty" xml:"recordIds,omitempty" type:"Repeated"`
+	// The list of associated asynchronous task or change order IDs for internal processing pipelines.
+	RecordIds []*string `json:"recordIds,omitempty" xml:"recordIds,omitempty" type:"Repeated"`
 	// The ID of the request that triggered the change.
 	//
 	// example:
@@ -117,8 +131,12 @@ type ListActionRecordsResponseBodyResult struct {
 	// request-123
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 	// The start time of the change. The value is a UNIX timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1767225600000
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The current state of the change.
+	// The current status of the change.
 	//
 	// example:
 	//
@@ -131,7 +149,12 @@ type ListActionRecordsResponseBodyResult struct {
 	// example:
 	//
 	// user-123
-	UserId   *string `json:"userId,omitempty" xml:"userId,omitempty"`
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+	// The additional user information for internal calls, represented as a JSON string.
+	//
+	// example:
+	//
+	// {"innerapi":true}
 	UserInfo *string `json:"userInfo,omitempty" xml:"userInfo,omitempty"`
 	// The type of the account that triggered the change.
 	//
@@ -332,8 +355,16 @@ type ListActionRecordsResponseBodyResultStatusInfo struct {
 	// 3
 	CompleteNodeCount *int32 `json:"completeNodeCount,omitempty" xml:"completeNodeCount,omitempty"`
 	// The end time of the phase. The value is a UNIX timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1767225660000
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The exception information for the phase.
+	// The exception information that occurred in the phase.
+	//
+	// example:
+	//
+	// Task execution timed out.
 	Exception *string `json:"exception,omitempty" xml:"exception,omitempty"`
 	// The time elapsed for the phase, in milliseconds.
 	//
@@ -354,8 +385,12 @@ type ListActionRecordsResponseBodyResultStatusInfo struct {
 	// 100%
 	Process *string `json:"process,omitempty" xml:"process,omitempty"`
 	// The start time of the phase. The value is a UNIX timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1767225600000
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The current state of the phase.
+	// The current change status of the phase.
 	//
 	// example:
 	//
@@ -490,8 +525,16 @@ type ListActionRecordsResponseBodyResultStatusInfoSubStatusInfo struct {
 	// 3
 	CompleteNodeCount *int32 `json:"completeNodeCount,omitempty" xml:"completeNodeCount,omitempty"`
 	// The end time of the sub-phase. The value is a UNIX timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1767225650000
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The exception information for the sub-phase.
+	// The exception information that occurred in the sub-phase.
+	//
+	// example:
+	//
+	// Task execution timed out.
 	Exception *string `json:"exception,omitempty" xml:"exception,omitempty"`
 	// The time elapsed for the sub-phase, in milliseconds.
 	//
@@ -512,8 +555,12 @@ type ListActionRecordsResponseBodyResultStatusInfoSubStatusInfo struct {
 	// 100%
 	Process *string `json:"process,omitempty" xml:"process,omitempty"`
 	// The start time of the sub-phase. The value is a UNIX timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1767225610000
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The current state of the sub-phase.
+	// The current change status of the sub-phase.
 	//
 	// example:
 	//

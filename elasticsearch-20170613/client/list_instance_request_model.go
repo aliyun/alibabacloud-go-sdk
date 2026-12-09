@@ -36,7 +36,7 @@ type iListInstanceRequest interface {
 }
 
 type ListInstanceRequest struct {
-	// The instance name. Fuzzy search is supported. For example, if you search for **abc**, instances such as **abc**, **abcde**, **xyabc**, and **xabcy*	- may be returned.
+	// The instance name. Fuzzy match is supported. For example, if you search for **abc**, instances named **abc**, **abcde**, **xyabc**, and **xabcy*	- may be returned.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type ListInstanceRequest struct {
 	//
 	// es-cn-v641a0ta3000g****
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The page number of the instance list. Minimum value: **1**. Default value: **1**.
+	// The page number. Starting value: **1**. Default value: **1**.
 	//
 	// example:
 	//
@@ -88,19 +88,19 @@ type ListInstanceRequest struct {
 	//
 	// rg-aekzvowej3i****
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **10**.
+	// The number of entries per page. Maximum value: **100**. Default value: **10**.
 	//
 	// example:
 	//
 	// 10
 	Size *int32 `json:"size,omitempty" xml:"size,omitempty"`
-	// The instance status used for filtering. Valid values: active, activating, inactive, invalid, and unknown.
+	// The instance status. Valid values: active, activating, inactive, invalid, and unknown.
 	//
 	// example:
 	//
 	// active
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The instance tags.
+	// The instance labels.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type ListInstanceRequest struct {
 	//
 	// vpc-bp16k1dvzxtmagcva****
 	VpcId *string `json:"vpcId,omitempty" xml:"vpcId,omitempty"`
-	// The ID of the zone to which the instance belongs.
+	// The ID of the zone where the instance resides.
 	//
 	// example:
 	//

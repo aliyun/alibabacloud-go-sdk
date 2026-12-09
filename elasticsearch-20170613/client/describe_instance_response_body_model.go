@@ -74,7 +74,7 @@ type DescribeInstanceResponseBodyResult struct {
 	AdvancedDedicateMaster *bool `json:"advancedDedicateMaster,omitempty" xml:"advancedDedicateMaster,omitempty"`
 	// The advanced settings.
 	AdvancedSetting *DescribeInstanceResponseBodyResultAdvancedSetting `json:"advancedSetting,omitempty" xml:"advancedSetting,omitempty" type:"Struct"`
-	// The AliWS dictionary configurations.
+	// The Alibaba Cloud tokenizer dictionary configurations.
 	AliwsDicts []*DescribeInstanceResponseBodyResultAliwsDicts `json:"aliwsDicts,omitempty" xml:"aliwsDicts,omitempty" type:"Repeated"`
 	// The deployment mode and architecture type. Valid values:
 	//
@@ -152,9 +152,9 @@ type DescribeInstanceResponseBodyResult struct {
 	//
 	// 1715826092044
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The private domain names for each zone of an HP_ALILB multi-zone instance.
+	// The private domain names for each zone in a multi-zone HP_ALILB instance.
 	Endpoints []*DescribeInstanceResponseBodyResultEndpoints `json:"endpoints,omitempty" xml:"endpoints,omitempty" type:"Repeated"`
-	// The YML file configuration of the instance.
+	// The YML file configuration information of the instance.
 	//
 	// example:
 	//
@@ -192,13 +192,13 @@ type DescribeInstanceResponseBodyResult struct {
 	//
 	// true
 	HaveKibana *bool `json:"haveKibana,omitempty" xml:"haveKibana,omitempty"`
-	// The IK dictionary hot update configurations.
+	// The IK dictionary hot update configuration.
 	IkHotDicts []*DescribeInstanceResponseBodyResultIkHotDicts `json:"ikHotDicts,omitempty" xml:"ikHotDicts,omitempty" type:"Repeated"`
-	// The index node information. This parameter is supported only by AI engine instances.
+	// The index node information. This parameter is only supported by AI engine instances.
 	IndexNodeConfiguration *IndexNodeConfiguration `json:"indexNodeConfiguration,omitempty" xml:"indexNodeConfiguration,omitempty"`
 	// Indicates whether the initialization is complete.
 	Inited *bool `json:"inited,omitempty" xml:"inited,omitempty"`
-	// The edition type of the instance. Valid values:
+	// The instance edition. Valid values:
 	//
 	// - x-pack: Commercial Edition.
 	//
@@ -230,23 +230,23 @@ type DescribeInstanceResponseBodyResult struct {
 	//
 	// es-cn-3h4k3axh33th9****.kibana.elasticsearch.aliyuncs.com
 	KibanaDomain *string `json:"kibanaDomain,omitempty" xml:"kibanaDomain,omitempty"`
-	// The public network access whitelist for Kibana.
+	// The Kibana public endpoint access whitelist.
 	KibanaIPWhitelist []*string `json:"kibanaIPWhitelist,omitempty" xml:"kibanaIPWhitelist,omitempty" type:"Repeated"`
-	// The access port for Kibana.
+	// The access port of Kibana.
 	//
 	// example:
 	//
 	// 5601
 	KibanaPort *int32 `json:"kibanaPort,omitempty" xml:"kibanaPort,omitempty"`
-	// The private endpoint for Kibana.
+	// The private endpoint of Kibana.
 	//
 	// example:
 	//
 	// es-cn-x0r3*********.elasticsearch.aliyuncs.com
 	KibanaPrivateDomain *string `json:"kibanaPrivateDomain,omitempty" xml:"kibanaPrivateDomain,omitempty"`
-	// The private network access whitelist for Kibana.
+	// The Kibana private endpoint access whitelist.
 	KibanaPrivateIPWhitelist []*string `json:"kibanaPrivateIPWhitelist,omitempty" xml:"kibanaPrivateIPWhitelist,omitempty" type:"Repeated"`
-	// The private network port for Kibana.
+	// The private port of Kibana.
 	//
 	// example:
 	//
@@ -254,7 +254,7 @@ type DescribeInstanceResponseBodyResult struct {
 	KibanaPrivatePort *string `json:"kibanaPrivatePort,omitempty" xml:"kibanaPrivatePort,omitempty"`
 	// The master node configuration.
 	MasterConfiguration *DescribeInstanceResponseBodyResultMasterConfiguration `json:"masterConfiguration,omitempty" xml:"masterConfiguration,omitempty" type:"Struct"`
-	// The network configuration.
+	// The network configurations.
 	NetworkConfig *DescribeInstanceResponseBodyResultNetworkConfig `json:"networkConfig,omitempty" xml:"networkConfig,omitempty" type:"Struct"`
 	// The number of data nodes in the instance.
 	//
@@ -262,8 +262,10 @@ type DescribeInstanceResponseBodyResult struct {
 	//
 	// 2
 	NodeAmount *int32 `json:"nodeAmount,omitempty" xml:"nodeAmount,omitempty"`
-	// The configuration of the data nodes.
+	// The data node configurations.
 	NodeSpec *DescribeInstanceResponseBodyResultNodeSpec `json:"nodeSpec,omitempty" xml:"nodeSpec,omitempty" type:"Struct"`
+	// The node spread status information.
+	NodeSpread []*DescribeInstanceResponseBodyResultNodeSpread `json:"nodeSpread,omitempty" xml:"nodeSpread,omitempty" type:"Repeated"`
 	// The billing method of the instance. Valid values:
 	//
 	// - prepaid: Subscription.
@@ -292,7 +294,7 @@ type DescribeInstanceResponseBodyResult struct {
 	//
 	// active
 	PostpaidServiceStatus *string `json:"postpaidServiceStatus,omitempty" xml:"postpaidServiceStatus,omitempty"`
-	// The private network IP address whitelist of the instance.
+	// The private endpoint access whitelist of the instance.
 	PrivateNetworkIpWhiteList []*string `json:"privateNetworkIpWhiteList,omitempty" xml:"privateNetworkIpWhiteList,omitempty" type:"Repeated"`
 	// The access protocol. Valid values: HTTP and HTTPS.
 	//
@@ -306,7 +308,7 @@ type DescribeInstanceResponseBodyResult struct {
 	//
 	// es-cn-3h4k3axh33th9****.elasticsearch.aliyuncs.com
 	PublicDomain *string `json:"publicDomain,omitempty" xml:"publicDomain,omitempty"`
-	// The public network IP address whitelist of the instance.
+	// The public endpoint access whitelist of the instance.
 	PublicIpWhitelist []*string `json:"publicIpWhitelist,omitempty" xml:"publicIpWhitelist,omitempty" type:"Repeated"`
 	// The public network access port of the instance.
 	//
@@ -320,9 +322,9 @@ type DescribeInstanceResponseBodyResult struct {
 	//
 	// rg-aekzvowej3i****
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The search node configuration. This feature is only supported by instances with the AI engine.
+	// The search node information. This parameter is only supported by AI engine instances.
 	SearchNodeConfiguration *SearchNodeConfiguration `json:"searchNodeConfiguration,omitempty" xml:"searchNodeConfiguration,omitempty"`
-	// Specifies whether the VPC is a service VPC.
+	// Indicates whether the VPC is a service VPC.
 	//
 	// example:
 	//
@@ -336,15 +338,15 @@ type DescribeInstanceResponseBodyResult struct {
 	//
 	// - inactive: Frozen.
 	//
-	// - invalid: Invalid. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing in the response.
+	// - invalid: Invalid. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.
 	//
-	// - unknown: Unknown. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing in the response.
+	// - unknown: Unknown. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.
 	//
 	// example:
 	//
 	// active
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The synonym dictionary configuration.
+	// The synonym dictionary configurations.
 	SynonymsDicts []*DescribeInstanceResponseBodyResultSynonymsDicts `json:"synonymsDicts,omitempty" xml:"synonymsDicts,omitempty" type:"Repeated"`
 	// The instance labels.
 	Tags []*DescribeInstanceResponseBodyResultTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
@@ -360,7 +362,7 @@ type DescribeInstanceResponseBodyResult struct {
 	//
 	// vpc-bp1uag5jj38c****
 	VpcInstanceId *string `json:"vpcInstanceId,omitempty" xml:"vpcInstanceId,omitempty"`
-	// Specifies whether warm data nodes are enabled. Valid values:
+	// Indicates whether warm data nodes are enabled. Valid values:
 	//
 	// - true: Enabled.
 	//
@@ -370,7 +372,7 @@ type DescribeInstanceResponseBodyResult struct {
 	//
 	// true
 	WarmNode *bool `json:"warmNode,omitempty" xml:"warmNode,omitempty"`
-	// The configuration of the warm data nodes.
+	// The warm data node configuration.
 	WarmNodeConfiguration *DescribeInstanceResponseBodyResultWarmNodeConfiguration `json:"warmNodeConfiguration,omitempty" xml:"warmNodeConfiguration,omitempty" type:"Struct"`
 	// The number of zones for the instance.
 	//
@@ -548,6 +550,10 @@ func (s *DescribeInstanceResponseBodyResult) GetNodeAmount() *int32 {
 
 func (s *DescribeInstanceResponseBodyResult) GetNodeSpec() *DescribeInstanceResponseBodyResultNodeSpec {
 	return s.NodeSpec
+}
+
+func (s *DescribeInstanceResponseBodyResult) GetNodeSpread() []*DescribeInstanceResponseBodyResultNodeSpread {
+	return s.NodeSpread
 }
 
 func (s *DescribeInstanceResponseBodyResult) GetPaymentType() *string {
@@ -830,6 +836,11 @@ func (s *DescribeInstanceResponseBodyResult) SetNodeSpec(v *DescribeInstanceResp
 	return s
 }
 
+func (s *DescribeInstanceResponseBodyResult) SetNodeSpread(v []*DescribeInstanceResponseBodyResultNodeSpread) *DescribeInstanceResponseBodyResult {
+	s.NodeSpread = v
+	return s
+}
+
 func (s *DescribeInstanceResponseBodyResult) SetPaymentType(v string) *DescribeInstanceResponseBodyResult {
 	s.PaymentType = &v
 	return s
@@ -1007,6 +1018,15 @@ func (s *DescribeInstanceResponseBodyResult) Validate() error {
 			return err
 		}
 	}
+	if s.NodeSpread != nil {
+		for _, item := range s.NodeSpread {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.SearchNodeConfiguration != nil {
 		if err := s.SearchNodeConfiguration.Validate(); err != nil {
 			return err
@@ -1092,7 +1112,7 @@ type DescribeInstanceResponseBodyResultAliwsDicts struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The source type of the dictionary file. Valid values:
 	//
-	// - OSS: Object Storage Service (OSS). Make sure that the OSS bucket is publicly readable.
+	// - OSS: OSS. Make sure the OSS bucket is publicly readable.
 	//
 	// - ORIGIN: Open-source Elasticsearch.
 	//
@@ -1104,13 +1124,13 @@ type DescribeInstanceResponseBodyResultAliwsDicts struct {
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
 	// The type of the dictionary file. Valid values:
 	//
-	// - STOP: Stopword dictionary.
+	// - STOP: Stopwords.
 	//
 	// - MAIN: Main dictionary.
 	//
 	// - SYNONYMS: Synonym dictionary.
 	//
-	// - ALI_WS: AliWS dictionary.
+	// - ALI_WS: Alibaba Cloud dictionary.
 	//
 	// example:
 	//
@@ -1179,13 +1199,13 @@ type DescribeInstanceResponseBodyResultClientNodeConfiguration struct {
 	//
 	// 40
 	Disk *int32 `json:"disk,omitempty" xml:"disk,omitempty"`
-	// The storage type of the node. Only ultra disks (cloud_efficiency) are supported.
+	// The node storage type. Only cloud_efficiency (ultra disk) is supported.
 	//
 	// example:
 	//
 	// cloud_efficiency
 	DiskType *string `json:"diskType,omitempty" xml:"diskType,omitempty"`
-	// The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+	// The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
 	//
 	// example:
 	//
@@ -1271,7 +1291,7 @@ type DescribeInstanceResponseBodyResultDictList struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The source type of the dictionary file. Valid values:
 	//
-	// - OSS: Object Storage Service (OSS). Make sure that the OSS bucket is publicly readable.
+	// - OSS: OSS. Make sure the OSS bucket is publicly readable.
 	//
 	// - ORIGIN: Open-source Elasticsearch.
 	//
@@ -1283,13 +1303,13 @@ type DescribeInstanceResponseBodyResultDictList struct {
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
 	// The type of the dictionary file. Valid values:
 	//
-	// - STOP: Stopword dictionary.
+	// - STOP: Stopwords.
 	//
 	// - MAIN: Main dictionary.
 	//
 	// - SYNONYMS: Synonym dictionary.
 	//
-	// - ALI_WS: AliWS dictionary.
+	// - ALI_WS: Alibaba Cloud dictionary.
 	//
 	// example:
 	//
@@ -1358,7 +1378,7 @@ type DescribeInstanceResponseBodyResultElasticDataNodeConfiguration struct {
 	//
 	// 20
 	Disk *int32 `json:"disk,omitempty" xml:"disk,omitempty"`
-	// Indicates whether cloud disk encryption is enabled for the node. Valid values:
+	// Specifies whether to enable cloud disk encryption for the node. Valid values:
 	//
 	// - true: Enabled.
 	//
@@ -1368,19 +1388,19 @@ type DescribeInstanceResponseBodyResultElasticDataNodeConfiguration struct {
 	//
 	// true
 	DiskEncryption *bool `json:"diskEncryption,omitempty" xml:"diskEncryption,omitempty"`
-	// The storage type of the node. Valid values:
+	// The node storage type. Valid values:
 	//
-	// - cloud_ssd: Standard SSD.
+	// - cloud_ssd: standard SSD.
 	//
 	// - cloud_essd: ESSD.
 	//
-	// - cloud_efficiency: Ultra disk.
+	// - cloud_efficiency: ultra disk.
 	//
 	// example:
 	//
 	// cloud_ssd
 	DiskType *string `json:"diskType,omitempty" xml:"diskType,omitempty"`
-	// The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+	// The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
 	//
 	// example:
 	//
@@ -1467,7 +1487,7 @@ type DescribeInstanceResponseBodyResultEndpoints struct {
 	//
 	// es-cn-xx-cn-hangzhou-h.elasticsearch.aliyuncs.com
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// vswitchId
+	// The vSwitch ID.
 	//
 	// example:
 	//
@@ -1527,7 +1547,7 @@ type DescribeInstanceResponseBodyResultIkHotDicts struct {
 	//
 	// 6
 	FileSize *int32 `json:"fileSize,omitempty" xml:"fileSize,omitempty"`
-	// The name of the dictionary file.
+	// The dictionary file name.
 	//
 	// example:
 	//
@@ -1535,9 +1555,9 @@ type DescribeInstanceResponseBodyResultIkHotDicts struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The source type of the dictionary file. Valid values:
 	//
-	// - OSS: OSS.
+	// - OSS: Object Storage Service (OSS).
 	//
-	// - ORIGIN: Previously uploaded dictionary.
+	// - ORIGIN: Previously uploaded dictionaries.
 	//
 	// example:
 	//
@@ -1547,7 +1567,7 @@ type DescribeInstanceResponseBodyResultIkHotDicts struct {
 	//
 	// - MAIN: IK main dictionary.
 	//
-	// - STOP: IK stopword dictionary.
+	// - STOP: IK stop word dictionary.
 	//
 	// example:
 	//
@@ -1610,13 +1630,13 @@ type DescribeInstanceResponseBodyResultKibanaConfiguration struct {
 	//
 	// 1
 	Amount *int32 `json:"amount,omitempty" xml:"amount,omitempty"`
-	// The storage space of a single node. Unit: GB.
+	// The storage space per node. Unit: GB.
 	//
 	// example:
 	//
 	// 20
 	Disk *int32 `json:"disk,omitempty" xml:"disk,omitempty"`
-	// The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+	// The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
 	//
 	// example:
 	//
@@ -1691,13 +1711,13 @@ type DescribeInstanceResponseBodyResultMasterConfiguration struct {
 	//
 	// 40
 	Disk *int32 `json:"disk,omitempty" xml:"disk,omitempty"`
-	// The storage type of the dedicated master node. Only cloud_ssd (standard SSD) is supported.
+	// The node storage type. Only cloud_ssd (standard SSD) is supported.
 	//
 	// example:
 	//
 	// cloud_ssd
 	DiskType *string `json:"diskType,omitempty" xml:"diskType,omitempty"`
-	// The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+	// The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
 	//
 	// example:
 	//
@@ -1769,7 +1789,7 @@ func (s *DescribeInstanceResponseBodyResultMasterConfiguration) Validate() error
 }
 
 type DescribeInstanceResponseBodyResultNetworkConfig struct {
-	// The network type. Only VPC (Virtual Private Cloud) is supported.
+	// The network type. Only VPC is supported.
 	//
 	// example:
 	//
@@ -1793,7 +1813,7 @@ type DescribeInstanceResponseBodyResultNetworkConfig struct {
 	//
 	// vsw-abc
 	VswitchId *string `json:"vswitchId,omitempty" xml:"vswitchId,omitempty"`
-	// The list of whitelist groups.
+	// The whitelist groups.
 	WhiteIpGroupList []*DescribeInstanceResponseBodyResultNetworkConfigWhiteIpGroupList `json:"whiteIpGroupList,omitempty" xml:"whiteIpGroupList,omitempty" type:"Repeated"`
 }
 
@@ -1874,13 +1894,13 @@ type DescribeInstanceResponseBodyResultNetworkConfigWhiteIpGroupList struct {
 	Ips []*string `json:"ips,omitempty" xml:"ips,omitempty" type:"Repeated"`
 	// The whitelist type. Valid values:
 	//
-	// - PRIVATE_ES: Private network of Elasticsearch.
+	// - PRIVATE_ES: Elasticsearch private network.
 	//
-	// - PUBLIC_ES: Public network of Elasticsearch.
+	// - PUBLIC_ES: Elasticsearch public network.
 	//
-	// - PRIVATE_KIBANA: Private network of Kibana.
+	// - PRIVATE_KIBANA: Kibana private network.
 	//
-	// - PUBLIC_KIBANA: Public network of Kibana.
+	// - PUBLIC_KIBANA: Kibana public network.
 	//
 	// example:
 	//
@@ -1934,7 +1954,7 @@ type DescribeInstanceResponseBodyResultNodeSpec struct {
 	//
 	// 0
 	Disk *int32 `json:"disk,omitempty" xml:"disk,omitempty"`
-	// Specifies whether cloud disk encryption is enabled. Valid values:
+	// Indicates whether cloud disk encryption is enabled. Valid values:
 	//
 	// - true: Enabled.
 	//
@@ -1944,11 +1964,11 @@ type DescribeInstanceResponseBodyResultNodeSpec struct {
 	//
 	// true
 	DiskEncryption *bool `json:"diskEncryption,omitempty" xml:"diskEncryption,omitempty"`
-	// The storage preference. Default value: high_availability. Valid values:
+	// The storage preference. Default value: high_availability
 	//
-	// - high_availability: High availability.
+	// high_availability (High availability)
 	//
-	// - high_cost_performance: High cost-effectiveness.
+	// high_cost_performance (High cost-performance)
 	//
 	// example:
 	//
@@ -1970,7 +1990,7 @@ type DescribeInstanceResponseBodyResultNodeSpec struct {
 	//
 	// PL1
 	PerformanceLevel *string `json:"performanceLevel,omitempty" xml:"performanceLevel,omitempty"`
-	// The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+	// The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
 	//
 	// example:
 	//
@@ -2059,6 +2079,89 @@ func (s *DescribeInstanceResponseBodyResultNodeSpec) Validate() error {
 	return dara.Validate(s)
 }
 
+type DescribeInstanceResponseBodyResultNodeSpread struct {
+	// The number of nodes for the role.
+	//
+	// example:
+	//
+	// 3
+	NodeCount *int32 `json:"nodeCount,omitempty" xml:"nodeCount,omitempty"`
+	// The node role. The value is in lowercase, such as master, worker, worker_warm, or coordinating. This is different from the uppercase nodeType values returned by ListAllNode.
+	//
+	// example:
+	//
+	// worker
+	Role *string `json:"role,omitempty" xml:"role,omitempty"`
+	// The number of spread nodes for the role. The value can be 0.
+	//
+	// example:
+	//
+	// 3
+	SpreadCount *int32 `json:"spreadCount,omitempty" xml:"spreadCount,omitempty"`
+	// The spread status. Valid values:
+	//
+	// - spread: Spread.
+	//
+	// - notSpread: Not fully spread (including not configured for spread).
+	//
+	// - notInvolved: Spread not supported.
+	//
+	// This parameter is not returned when the status is unknown.
+	//
+	// example:
+	//
+	// spread
+	State *string `json:"state,omitempty" xml:"state,omitempty"`
+}
+
+func (s DescribeInstanceResponseBodyResultNodeSpread) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeInstanceResponseBodyResultNodeSpread) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeInstanceResponseBodyResultNodeSpread) GetNodeCount() *int32 {
+	return s.NodeCount
+}
+
+func (s *DescribeInstanceResponseBodyResultNodeSpread) GetRole() *string {
+	return s.Role
+}
+
+func (s *DescribeInstanceResponseBodyResultNodeSpread) GetSpreadCount() *int32 {
+	return s.SpreadCount
+}
+
+func (s *DescribeInstanceResponseBodyResultNodeSpread) GetState() *string {
+	return s.State
+}
+
+func (s *DescribeInstanceResponseBodyResultNodeSpread) SetNodeCount(v int32) *DescribeInstanceResponseBodyResultNodeSpread {
+	s.NodeCount = &v
+	return s
+}
+
+func (s *DescribeInstanceResponseBodyResultNodeSpread) SetRole(v string) *DescribeInstanceResponseBodyResultNodeSpread {
+	s.Role = &v
+	return s
+}
+
+func (s *DescribeInstanceResponseBodyResultNodeSpread) SetSpreadCount(v int32) *DescribeInstanceResponseBodyResultNodeSpread {
+	s.SpreadCount = &v
+	return s
+}
+
+func (s *DescribeInstanceResponseBodyResultNodeSpread) SetState(v string) *DescribeInstanceResponseBodyResultNodeSpread {
+	s.State = &v
+	return s
+}
+
+func (s *DescribeInstanceResponseBodyResultNodeSpread) Validate() error {
+	return dara.Validate(s)
+}
+
 type DescribeInstanceResponseBodyResultSynonymsDicts struct {
 	// The size of the dictionary file. Unit: bytes.
 	//
@@ -2080,7 +2183,7 @@ type DescribeInstanceResponseBodyResultSynonymsDicts struct {
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
 	// The dictionary type. Valid values:
 	//
-	// - STOP: Stopword dictionary.
+	// - STOP: Stopwords.
 	//
 	// - MAIN: Main dictionary.
 	//
@@ -2200,7 +2303,7 @@ type DescribeInstanceResponseBodyResultWarmNodeConfiguration struct {
 	//
 	// 500
 	Disk *int32 `json:"disk,omitempty" xml:"disk,omitempty"`
-	// Specifies whether cloud disk encryption is enabled. Valid values:
+	// Specifies whether to enable cloud disk encryption. Valid values:
 	//
 	// - true: Enabled.
 	//
@@ -2210,13 +2313,29 @@ type DescribeInstanceResponseBodyResultWarmNodeConfiguration struct {
 	//
 	// true
 	DiskEncryption *bool `json:"diskEncryption,omitempty" xml:"diskEncryption,omitempty"`
-	// The storage type of the node. Only cloud_efficiency (ultra disk) is supported.
+	// The storage preference. Default value: high_availability
+	//
+	// high_availability (High availability)
+	//
+	// high_cost_performance (High cost-performance)
+	//
+	// example:
+	//
+	// high_availability
+	DiskPreference *string `json:"diskPreference,omitempty" xml:"diskPreference,omitempty"`
+	// The node storage type. Only cloud_efficiency (ultra disk) is supported.
 	//
 	// example:
 	//
 	// cloud_efficiency
 	DiskType *string `json:"diskType,omitempty" xml:"diskType,omitempty"`
-	// The node specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/271718.html).
+	// The performance level (PL) of the ESSD.
+	//
+	// example:
+	//
+	// PL0
+	PerformanceLevel *string `json:"performanceLevel,omitempty" xml:"performanceLevel,omitempty"`
+	// The node specifications. For more information, see [Product specifications](https://help.aliyun.com/document_detail/271718.html).
 	//
 	// example:
 	//
@@ -2250,8 +2369,16 @@ func (s *DescribeInstanceResponseBodyResultWarmNodeConfiguration) GetDiskEncrypt
 	return s.DiskEncryption
 }
 
+func (s *DescribeInstanceResponseBodyResultWarmNodeConfiguration) GetDiskPreference() *string {
+	return s.DiskPreference
+}
+
 func (s *DescribeInstanceResponseBodyResultWarmNodeConfiguration) GetDiskType() *string {
 	return s.DiskType
+}
+
+func (s *DescribeInstanceResponseBodyResultWarmNodeConfiguration) GetPerformanceLevel() *string {
+	return s.PerformanceLevel
 }
 
 func (s *DescribeInstanceResponseBodyResultWarmNodeConfiguration) GetSpec() *string {
@@ -2277,8 +2404,18 @@ func (s *DescribeInstanceResponseBodyResultWarmNodeConfiguration) SetDiskEncrypt
 	return s
 }
 
+func (s *DescribeInstanceResponseBodyResultWarmNodeConfiguration) SetDiskPreference(v string) *DescribeInstanceResponseBodyResultWarmNodeConfiguration {
+	s.DiskPreference = &v
+	return s
+}
+
 func (s *DescribeInstanceResponseBodyResultWarmNodeConfiguration) SetDiskType(v string) *DescribeInstanceResponseBodyResultWarmNodeConfiguration {
 	s.DiskType = &v
+	return s
+}
+
+func (s *DescribeInstanceResponseBodyResultWarmNodeConfiguration) SetPerformanceLevel(v string) *DescribeInstanceResponseBodyResultWarmNodeConfiguration {
+	s.PerformanceLevel = &v
 	return s
 }
 

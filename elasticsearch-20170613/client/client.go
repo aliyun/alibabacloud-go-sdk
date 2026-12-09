@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("elasticsearch")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
@@ -1155,7 +1163,7 @@ func (client *Client) CreateIndexTemplate(InstanceId *string, request *CreateInd
 //
 // - Make sure that you fully understand the billing methods and pricing of Logstash. <props="china"><ph>For more information, see [Billing](https://help.aliyun.com/document_detail/260882.html).</ph>
 //
-// - You must complete real-name verification before creating an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
+// - You must pass real-name verification before you create an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
 //
 // @param request - CreateLogstashRequest
 //
@@ -1244,7 +1252,7 @@ func (client *Client) CreateLogstashWithOptions(request *CreateLogstashRequest, 
 //
 // - Make sure that you fully understand the billing methods and pricing of Logstash. <props="china"><ph>For more information, see [Billing](https://help.aliyun.com/document_detail/260882.html).</ph>
 //
-// - You must complete real-name verification before creating an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
+// - You must pass real-name verification before you create an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
 //
 // @param request - CreateLogstashRequest
 //
@@ -1622,7 +1630,7 @@ func (client *Client) DeleteCollector(ResId *string, request *DeleteCollectorReq
 
 // Summary:
 //
-// Deletes a composite index template for Elasticsearch.
+// Deletes a composable index template for Elasticsearch.
 //
 // Description:
 //
@@ -1659,7 +1667,7 @@ func (client *Client) DeleteComponentIndexWithOptions(InstanceId *string, name *
 
 // Summary:
 //
-// Deletes a composite index template for Elasticsearch.
+// Deletes a composable index template for Elasticsearch.
 //
 // Description:
 //
@@ -2302,7 +2310,7 @@ func (client *Client) DeletePipelines(InstanceId *string, request *DeletePipelin
 
 // Summary:
 //
-// Deletes a cross-cluster OSS reference repository from an instance.
+// Deletes a cross-cluster OSS reference repository for an instance.
 //
 // @param request - DeleteSnapshotRepoRequest
 //
@@ -2353,7 +2361,7 @@ func (client *Client) DeleteSnapshotRepoWithOptions(InstanceId *string, request 
 
 // Summary:
 //
-// Deletes a cross-cluster OSS reference repository from an instance.
+// Deletes a cross-cluster OSS reference repository for an instance.
 //
 // @param request - DeleteSnapshotRepoRequest
 //
@@ -2438,11 +2446,11 @@ func (client *Client) DeleteVpcEndpoint(InstanceId *string, EndpointId *string, 
 
 // Summary:
 //
-// Calls the DescribeAckOperator operation to query the Elasticsearch Operator information installed on a specified Container Service for Kubernetes (ACK) cluster.
+// Queries the information about the Elasticsearch Operator installed on a specified Container Service for Kubernetes (ACK) cluster.
 //
 // Description:
 //
-// > Before installing a collector on an ACK cluster, call this operation to check the installation status of the Elasticsearch Operator on the target cluster.
+// > Before installing a collector on an ACK cluster, you can call this operation to check the installation status of the Elasticsearch Operator on the target cluster.
 //
 // @param headers - map
 //
@@ -2475,11 +2483,11 @@ func (client *Client) DescribeAckOperatorWithOptions(ClusterId *string, headers 
 
 // Summary:
 //
-// Calls the DescribeAckOperator operation to query the Elasticsearch Operator information installed on a specified Container Service for Kubernetes (ACK) cluster.
+// Queries the information about the Elasticsearch Operator installed on a specified Container Service for Kubernetes (ACK) cluster.
 //
 // Description:
 //
-// > Before installing a collector on an ACK cluster, call this operation to check the installation status of the Elasticsearch Operator on the target cluster.
+// > Before installing a collector on an ACK cluster, you can call this operation to check the installation status of the Elasticsearch Operator on the target cluster.
 //
 // @return DescribeAckOperatorResponse
 func (client *Client) DescribeAckOperator(ClusterId *string) (_result *DescribeAckOperatorResponse, _err error) {
@@ -2546,11 +2554,11 @@ func (client *Client) DescribeCollector(ResId *string) (_result *DescribeCollect
 
 // Summary:
 //
-// Queries the details of a composable index template in Elasticsearch.
+// Queries the details of an Elasticsearch composable template.
 //
 // Description:
 //
-// For more information, see [Use OpenStore to store massive amounts of data](https://help.aliyun.com/document_detail/317694.html).
+// For more information, see [Store massive amounts of data by using OpenStore](https://help.aliyun.com/document_detail/317694.html).
 //
 // @param headers - map
 //
@@ -2583,11 +2591,11 @@ func (client *Client) DescribeComponentIndexWithOptions(InstanceId *string, name
 
 // Summary:
 //
-// Queries the details of a composable index template in Elasticsearch.
+// Queries the details of an Elasticsearch composable template.
 //
 // Description:
 //
-// For more information, see [Use OpenStore to store massive amounts of data](https://help.aliyun.com/document_detail/317694.html).
+// For more information, see [Store massive amounts of data by using OpenStore](https://help.aliyun.com/document_detail/317694.html).
 //
 // @return DescribeComponentIndexResponse
 func (client *Client) DescribeComponentIndex(InstanceId *string, name *string) (_result *DescribeComponentIndexResponse, _err error) {
@@ -2852,7 +2860,7 @@ func (client *Client) DescribeDiagnosisSettings(InstanceId *string, request *Des
 
 // Summary:
 //
-// Retrieves the dynamic metrics of a cluster.
+// Retrieves dynamic cluster metrics.
 //
 // @param headers - map
 //
@@ -2885,7 +2893,7 @@ func (client *Client) DescribeDynamicSettingsWithOptions(InstanceId *string, hea
 
 // Summary:
 //
-// Retrieves the dynamic metrics of a cluster.
+// Retrieves dynamic cluster metrics.
 //
 // @return DescribeDynamicSettingsResponse
 func (client *Client) DescribeDynamicSettings(InstanceId *string) (_result *DescribeDynamicSettingsResponse, _err error) {
@@ -3680,13 +3688,11 @@ func (client *Client) DisableKibanaPvlNetwork(InstanceId *string) (_result *Disa
 
 // Summary:
 //
-// Invokes EnableKibanaPvlNetwork to enable private network access to Kibana.
+// Invokes EnableKibanaPvlNetwork to enable private network access for Kibana.
 //
 // Description:
 //
-// 1. This API is supported only for cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.
-//
-// 2. The Kibana node specifications must be greater than 1 vCPU and 2 GB.
+// 1. This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method. 2. The Kibana specifications must be greater than 1 vCPU and 2 GiB.
 //
 // @param request - EnableKibanaPvlNetworkRequest
 //
@@ -3755,13 +3761,11 @@ func (client *Client) EnableKibanaPvlNetworkWithOptions(InstanceId *string, requ
 
 // Summary:
 //
-// Invokes EnableKibanaPvlNetwork to enable private network access to Kibana.
+// Invokes EnableKibanaPvlNetwork to enable private network access for Kibana.
 //
 // Description:
 //
-// 1. This API is supported only for cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.
-//
-// 2. The Kibana node specifications must be greater than 1 vCPU and 2 GB.
+// 1. This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method. 2. The Kibana specifications must be greater than 1 vCPU and 2 GiB.
 //
 // @param request - EnableKibanaPvlNetworkRequest
 //
@@ -4103,7 +4107,7 @@ func (client *Client) GetEmonAlarmRecordStatisticsDistribute(request *GetEmonAla
 
 // Summary:
 //
-// Retrieves the list of Grafana alerts.
+// Retrieves a list of Grafana alerts.
 //
 // @param request - GetEmonGrafanaAlertsRequest
 //
@@ -4150,7 +4154,7 @@ func (client *Client) GetEmonGrafanaAlertsWithOptions(ProjectId *string, request
 
 // Summary:
 //
-// Retrieves the list of Grafana alerts.
+// Retrieves a list of Grafana alerts.
 //
 // @param request - GetEmonGrafanaAlertsRequest
 //
@@ -4591,7 +4595,7 @@ func (client *Client) GetSuggestShrinkableNodes(InstanceId *string, request *Get
 
 // Summary:
 //
-// Retrieves the nodes that are available for data migration based on the specified node type and count.
+// Retrieves the nodes available for data migration based on the specified node type and count.
 //
 // @param request - GetTransferableNodesRequest
 //
@@ -4642,7 +4646,7 @@ func (client *Client) GetTransferableNodesWithOptions(InstanceId *string, reques
 
 // Summary:
 //
-// Retrieves the nodes that are available for data migration based on the specified node type and count.
+// Retrieves the nodes available for data migration based on the specified node type and count.
 //
 // @param request - GetTransferableNodesRequest
 //
@@ -4661,7 +4665,7 @@ func (client *Client) GetTransferableNodes(InstanceId *string, request *GetTrans
 
 // Summary:
 //
-// Continues the canary release by restarting the remaining nodes of an Elasticsearch instance after the canary release is complete.
+// Resumes the restart of the remaining nodes of an Elasticsearch instance after a canary restart is completed.
 //
 // @param request - GrayPublishRequest
 //
@@ -4708,7 +4712,7 @@ func (client *Client) GrayPublishWithOptions(InstanceId *string, request *GrayPu
 
 // Summary:
 //
-// Continues the canary release by restarting the remaining nodes of an Elasticsearch instance after the canary release is complete.
+// Resumes the restart of the remaining nodes of an Elasticsearch instance after a canary restart is completed.
 //
 // @param request - GrayPublishRequest
 //
@@ -4888,7 +4892,7 @@ func (client *Client) InitializeOperationRole(request *InitializeOperationRoleRe
 //
 // Description:
 //
-// > Before installing a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the destination cluster.
+// > Before you install a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the target cluster.
 //
 // @param request - InstallAckOperatorRequest
 //
@@ -4940,7 +4944,7 @@ func (client *Client) InstallAckOperatorWithOptions(ClusterId *string, request *
 //
 // Description:
 //
-// > Before installing a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the destination cluster.
+// > Before you install a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the target cluster.
 //
 // @param request - InstallAckOperatorRequest
 //
@@ -5172,19 +5176,19 @@ func (client *Client) InstallSystemPlugin(InstanceId *string, request *InstallSy
 
 // Summary:
 //
-// Installs custom user plugins that have been uploaded to the Elasticsearch console.
+// Installs user-defined custom plugins that have been uploaded to the Elasticsearch console.
 //
 // Description:
 //
-// > For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. Instances with the V3 architecture are not affected. If you urgently need to use this feature, submit a ticket.
+// > For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. V3 architecture instances are not affected. If you urgently need to use this feature, submit a ticket to contact us.
 //
-// To install custom plugins, follow these steps:
+// To install a custom plugin, follow these steps:
 //
 // - Step 1: Call the PluginAnalysis operation to upload the plugin stored in OSS to the custom plugin repository. The plugin is then in the pending installation state.
 //
 // - Step 2: Call the ListUserPlugin operation to view the information about the plugins pending installation.
 //
-// - Step 3: Call the InstallUserPlugins operation to install the custom plugins. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.
+// - Step 3: Call the InstallUserPlugins operation to install the custom plugin. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.
 //
 // @param request - InstallUserPluginsRequest
 //
@@ -5232,19 +5236,19 @@ func (client *Client) InstallUserPluginsWithOptions(InstanceId *string, request 
 
 // Summary:
 //
-// Installs custom user plugins that have been uploaded to the Elasticsearch console.
+// Installs user-defined custom plugins that have been uploaded to the Elasticsearch console.
 //
 // Description:
 //
-// > For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. Instances with the V3 architecture are not affected. If you urgently need to use this feature, submit a ticket.
+// > For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. V3 architecture instances are not affected. If you urgently need to use this feature, submit a ticket to contact us.
 //
-// To install custom plugins, follow these steps:
+// To install a custom plugin, follow these steps:
 //
 // - Step 1: Call the PluginAnalysis operation to upload the plugin stored in OSS to the custom plugin repository. The plugin is then in the pending installation state.
 //
 // - Step 2: Call the ListUserPlugin operation to view the information about the plugins pending installation.
 //
-// - Step 3: Call the InstallUserPlugins operation to install the custom plugins. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.
+// - Step 3: Call the InstallUserPlugins operation to install the custom plugin. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.
 //
 // @param request - InstallUserPluginsRequest
 //
@@ -5478,11 +5482,11 @@ func (client *Client) InvokeEsAgent(request *InvokeEsAgentRequest) (_result *Inv
 
 // Summary:
 //
-// Uses a registered managed credential to proxy access to the native ES API. The accessible scope is determined by the permissions of the credential on the ES side. When calling this operation through a RAM user with a managed credential, the caller must have both the permission for this operation and the elasticsearch:UseCredential permission for the credential being used.
+// Proxies access to native Elasticsearch APIs by using registered managed credentials. The accessible scope is determined by the permissions of the credential in Elasticsearch. Additionally, when a RAM user calls this API operation by using a managed credential, the caller must have the permissions on this API operation and the elasticsearch:UseCredential permission on the credential.
 //
 // Description:
 //
-// Refer to the following example for RAM user authorization. Replace the region, account, and other information as needed.
+// For RAM user authorization, refer to the following example and replace the region and account information as needed.
 //
 // ```
 //
@@ -5576,11 +5580,11 @@ func (client *Client) InvokeEsRequestWithOptions(instanceId *string, request *In
 
 // Summary:
 //
-// Uses a registered managed credential to proxy access to the native ES API. The accessible scope is determined by the permissions of the credential on the ES side. When calling this operation through a RAM user with a managed credential, the caller must have both the permission for this operation and the elasticsearch:UseCredential permission for the credential being used.
+// Proxies access to native Elasticsearch APIs by using registered managed credentials. The accessible scope is determined by the permissions of the credential in Elasticsearch. Additionally, when a RAM user calls this API operation by using a managed credential, the caller must have the permissions on this API operation and the elasticsearch:UseCredential permission on the credential.
 //
 // Description:
 //
-// Refer to the following example for RAM user authorization. Replace the region, account, and other information as needed.
+// For RAM user authorization, refer to the following example and replace the region and account information as needed.
 //
 // ```
 //
@@ -5707,11 +5711,11 @@ func (client *Client) ListAckClusters(request *ListAckClustersRequest) (_result 
 
 // Summary:
 //
-// Queries all namespaces of a specified Container Service for Kubernetes (ACK) cluster.
+// Queries all namespaces in a specified Container Service for Kubernetes (ACK) cluster.
 //
 // Description:
 //
-// This operation is not recommended and will be taken offline soon.
+// This operation is deprecated and will be retired soon.
 //
 // @param request - ListAckNamespacesRequest
 //
@@ -5762,11 +5766,11 @@ func (client *Client) ListAckNamespacesWithOptions(ClusterId *string, request *L
 
 // Summary:
 //
-// Queries all namespaces of a specified Container Service for Kubernetes (ACK) cluster.
+// Queries all namespaces in a specified Container Service for Kubernetes (ACK) cluster.
 //
 // Description:
 //
-// This operation is not recommended and will be taken offline soon.
+// This operation is deprecated and will be retired soon.
 //
 // @param request - ListAckNamespacesRequest
 //
@@ -6621,7 +6625,7 @@ func (client *Client) ListDiagnoseIndices(InstanceId *string, request *ListDiagn
 
 // Summary:
 //
-// Retrieves historical reports of intelligent O&M.
+// Retrieves the historical reports of intelligent O&M.
 //
 // @param request - ListDiagnoseReportRequest
 //
@@ -6692,7 +6696,7 @@ func (client *Client) ListDiagnoseReportWithOptions(InstanceId *string, request 
 
 // Summary:
 //
-// Retrieves historical reports of intelligent O&M.
+// Retrieves the historical reports of intelligent O&M.
 //
 // @param request - ListDiagnoseReportRequest
 //
@@ -7385,7 +7389,7 @@ func (client *Client) ListIndexTemplates(InstanceId *string, request *ListIndexT
 
 // Summary:
 //
-// Queries a list of Elasticsearch instances.
+// Retrieves a list of Elasticsearch instances.
 //
 // @param request - ListInstanceRequest
 //
@@ -7476,7 +7480,7 @@ func (client *Client) ListInstanceWithOptions(request *ListInstanceRequest, head
 
 // Summary:
 //
-// Queries a list of Elasticsearch instances.
+// Retrieves a list of Elasticsearch instances.
 //
 // @param request - ListInstanceRequest
 //
@@ -7495,7 +7499,7 @@ func (client *Client) ListInstance(request *ListInstanceRequest) (_result *ListI
 
 // Summary:
 //
-// Queries the list of hardware O&M events triggered for an Elasticsearch cluster.
+// Queries the hardware O&M events triggered by an Elasticsearch cluster.
 //
 // @param tmpReq - ListInstanceHistoryEventsRequest
 //
@@ -7605,7 +7609,7 @@ func (client *Client) ListInstanceHistoryEventsWithOptions(tmpReq *ListInstanceH
 
 // Summary:
 //
-// Queries the list of hardware O&M events triggered for an Elasticsearch cluster.
+// Queries the hardware O&M events triggered by an Elasticsearch cluster.
 //
 // @param request - ListInstanceHistoryEventsRequest
 //
@@ -7624,11 +7628,13 @@ func (client *Client) ListInstanceHistoryEvents(request *ListInstanceHistoryEven
 
 // Summary:
 //
-// Queries the list of indices in a cluster.
+// Retrieves the list of indexes in a cluster.
 //
 // Description:
 //
-// The ListInstanceIndices operation applies only to Elasticsearch instances with the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see [cat indices API](https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html).
+// The ListInstanceIndices operation applies only to Elasticsearch instances that have the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see [cat indices API
+//
+// ](https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html).
 //
 // @param request - ListInstanceIndicesRequest
 //
@@ -7695,11 +7701,13 @@ func (client *Client) ListInstanceIndicesWithOptions(InstanceId *string, request
 
 // Summary:
 //
-// Queries the list of indices in a cluster.
+// Retrieves the list of indexes in a cluster.
 //
 // Description:
 //
-// The ListInstanceIndices operation applies only to Elasticsearch instances with the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see [cat indices API](https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html).
+// The ListInstanceIndices operation applies only to Elasticsearch instances that have the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see [cat indices API
+//
+// ](https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html).
 //
 // @param request - ListInstanceIndicesRequest
 //
@@ -7788,7 +7796,7 @@ func (client *Client) ListKibanaPlugins(InstanceId *string, request *ListKibanaP
 
 // Summary:
 //
-// Invokes ListKibanaPvlNetwork to query the details of Kibana private network access.
+// Queries the details of Kibana private network access.
 //
 // Description:
 //
@@ -7825,7 +7833,7 @@ func (client *Client) ListKibanaPvlNetworkWithOptions(InstanceId *string, header
 
 // Summary:
 //
-// Invokes ListKibanaPvlNetwork to query the details of Kibana private network access.
+// Queries the details of Kibana private network access.
 //
 // Description:
 //
@@ -8260,7 +8268,7 @@ func (client *Client) ListPipeline(InstanceId *string, request *ListPipelineRequ
 //
 // Description:
 //
-// > Pipeline management is divided into configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the console of some regions.
+// > Pipeline management includes configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the consoles of some regions.
 //
 // @param request - ListPipelineIdsRequest
 //
@@ -8306,7 +8314,7 @@ func (client *Client) ListPipelineIdsWithOptions(InstanceId *string, request *Li
 //
 // Description:
 //
-// > Pipeline management is divided into configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the console of some regions.
+// > Pipeline management includes configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the consoles of some regions.
 //
 // @param request - ListPipelineIdsRequest
 //
@@ -8613,7 +8621,7 @@ func (client *Client) ListSnapshotReposByInstanceId(InstanceId *string) (_result
 
 // Summary:
 //
-// Aggregates event records.
+// Retrieves event statistics.
 //
 // @param request - ListStatsEventRecordsRequest
 //
@@ -8676,7 +8684,7 @@ func (client *Client) ListStatsEventRecordsWithOptions(request *ListStatsEventRe
 
 // Summary:
 //
-// Aggregates event records.
+// Retrieves event statistics.
 //
 // @param request - ListStatsEventRecordsRequest
 //
@@ -8781,7 +8789,7 @@ func (client *Client) ListTagResources(request *ListTagResourcesRequest) (_resul
 
 // Summary:
 //
-// Queries all labels created by the user in the current region.
+// Queries all tags created by the user in the current region.
 //
 // @param request - ListTagsRequest
 //
@@ -8832,7 +8840,7 @@ func (client *Client) ListTagsWithOptions(request *ListTagsRequest, headers map[
 
 // Summary:
 //
-// Queries all labels created by the user in the current region.
+// Queries all tags created by the user in the current region.
 //
 // @param request - ListTagsRequest
 //
@@ -8851,7 +8859,7 @@ func (client *Client) ListTags(request *ListTagsRequest) (_result *ListTagsRespo
 
 // Summary:
 //
-// Queries the list of user-defined plug-ins.
+// Lists user-defined plugins.
 //
 // @param request - ListUserPluginRequest
 //
@@ -8906,7 +8914,7 @@ func (client *Client) ListUserPluginWithOptions(instanceId *string, request *Lis
 
 // Summary:
 //
-// Queries the list of user-defined plug-ins.
+// Lists user-defined plugins.
 //
 // @param request - ListUserPluginRequest
 //
@@ -8925,7 +8933,7 @@ func (client *Client) ListUserPlugin(instanceId *string, request *ListUserPlugin
 
 // Summary:
 //
-// Queries the status of endpoints in the VPC of the service account.
+// Queries the status of VPC endpoints in the VPC of the service account.
 //
 // @param request - ListVpcEndpointsRequest
 //
@@ -8976,7 +8984,7 @@ func (client *Client) ListVpcEndpointsWithOptions(InstanceId *string, request *L
 
 // Summary:
 //
-// Queries the status of endpoints in the VPC of the service account.
+// Queries the status of VPC endpoints in the VPC of the service account.
 //
 // @param request - ListVpcEndpointsRequest
 //
@@ -9086,7 +9094,7 @@ func (client *Client) MigrateToOtherZone(InstanceId *string, request *MigrateToO
 
 // Summary:
 //
-// Updates an ECS instance on which a collector is installed.
+// Updates an ECS instance where a collector is installed.
 //
 // @param request - ModifyDeployMachineRequest
 //
@@ -9134,7 +9142,7 @@ func (client *Client) ModifyDeployMachineWithOptions(ResId *string, request *Mod
 
 // Summary:
 //
-// Updates an ECS instance on which a collector is installed.
+// Updates an ECS instance where a collector is installed.
 //
 // @param request - ModifyDeployMachineRequest
 //
@@ -9214,17 +9222,17 @@ func (client *Client) ModifyElastictask(InstanceId *string, request *ModifyElast
 
 // Summary:
 //
-// Modifies and enables the maintenance window for an instance.
+// Modifies the maintenance window of an instance and enables the maintenance window feature.
 //
 // Description:
 //
-// Before calling this operation, note the following information:
+// Before you call this operation, take note of the following items:
 //
-// - Before formal maintenance begins, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages promptly.
+// - Before the maintenance, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages and emails.
 //
-// - On the day of instance maintenance, to ensure stability throughout the maintenance process, the instance enters an active state before the maintenance window. When the instance is in this state, access to the cluster and query operations (such as performance monitoring) are not affected, but cluster change operations (such as cluster upgrades and restarts) are temporarily unavailable.
+// - On the day of maintenance, to ensure the stability of the maintenance process, the instance enters the effective state before the maintenance window starts. When the instance is in this state, access to the cluster and query operations such as performance monitoring are not affected. However, cluster modification operations such as cluster upgrades and restarts are temporarily unavailable.
 //
-// - During the maintenance window, transient disconnections may occur on the instance. Ensure that your application has a reconnection mechanism.
+// - During the maintenance window, transient disconnections may occur. Make sure that your applications support a reconnection mechanism.
 //
 // @param request - ModifyInstanceMaintainTimeRequest
 //
@@ -9272,17 +9280,17 @@ func (client *Client) ModifyInstanceMaintainTimeWithOptions(InstanceId *string, 
 
 // Summary:
 //
-// Modifies and enables the maintenance window for an instance.
+// Modifies the maintenance window of an instance and enables the maintenance window feature.
 //
 // Description:
 //
-// Before calling this operation, note the following information:
+// Before you call this operation, take note of the following items:
 //
-// - Before formal maintenance begins, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages promptly.
+// - Before the maintenance, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages and emails.
 //
-// - On the day of instance maintenance, to ensure stability throughout the maintenance process, the instance enters an active state before the maintenance window. When the instance is in this state, access to the cluster and query operations (such as performance monitoring) are not affected, but cluster change operations (such as cluster upgrades and restarts) are temporarily unavailable.
+// - On the day of maintenance, to ensure the stability of the maintenance process, the instance enters the effective state before the maintenance window starts. When the instance is in this state, access to the cluster and query operations such as performance monitoring are not affected. However, cluster modification operations such as cluster upgrades and restarts are temporarily unavailable.
 //
-// - During the maintenance window, transient disconnections may occur on the instance. Ensure that your application has a reconnection mechanism.
+// - During the maintenance window, transient disconnections may occur. Make sure that your applications support a reconnection mechanism.
 //
 // @param request - ModifyInstanceMaintainTimeRequest
 //
@@ -9301,7 +9309,7 @@ func (client *Client) ModifyInstanceMaintainTime(InstanceId *string, request *Mo
 
 // Summary:
 //
-// Modifies the scheduled execution time for a restart event in the Event Center. The system restarts the specified node of the associated instance at the scheduled time.
+// Modifies the scheduled execution time for O&M events in the Event Center. For restart events, the system restarts the specified nodes of the related instances at the scheduled time.
 //
 // @param request - ModifyScheduleExecuteTimeRequest
 //
@@ -9352,7 +9360,7 @@ func (client *Client) ModifyScheduleExecuteTimeWithOptions(instanceId *string, r
 
 // Summary:
 //
-// Modifies the scheduled execution time for a restart event in the Event Center. The system restarts the specified node of the associated instance at the scheduled time.
+// Modifies the scheduled execution time for O&M events in the Event Center. For restart events, the system restarts the specified nodes of the related instances at the scheduled time.
 //
 // @param request - ModifyScheduleExecuteTimeRequest
 //
@@ -9909,7 +9917,7 @@ func (client *Client) RecommendTemplates(InstanceId *string, request *RecommendT
 
 // Summary:
 //
-// Retries the installation of a collector that failed to install during creation.
+// Retries the installation of collectors that failed to install during creation.
 //
 // @param request - ReinstallCollectorRequest
 //
@@ -9957,7 +9965,7 @@ func (client *Client) ReinstallCollectorWithOptions(ResId *string, request *Rein
 
 // Summary:
 //
-// Retries the installation of a collector that failed to install during creation.
+// Retries the installation of collectors that failed to install during creation.
 //
 // @param request - ReinstallCollectorRequest
 //
@@ -9976,7 +9984,7 @@ func (client *Client) ReinstallCollector(ResId *string, request *ReinstallCollec
 
 // Summary:
 //
-// Removes an uploaded but uninstalled plugin from the plugin repository.
+// Removes uploaded but uninstalled plugins from the plugin repository.
 //
 // @param request - RemovePluginRequest
 //
@@ -10018,7 +10026,7 @@ func (client *Client) RemovePluginWithOptions(instanceId *string, request *Remov
 
 // Summary:
 //
-// Removes an uploaded but uninstalled plugin from the plugin repository.
+// Removes uploaded but uninstalled plugins from the plugin repository.
 //
 // @param request - RemovePluginRequest
 //
@@ -10171,7 +10179,7 @@ func (client *Client) RenewLogstash(InstanceId *string, request *RenewLogstashRe
 
 // Summary:
 //
-// Restarts a collector to perform data collection.
+// Restarts the collector to perform data collection.
 //
 // @param request - RestartCollectorRequest
 //
@@ -10218,7 +10226,7 @@ func (client *Client) RestartCollectorWithOptions(ResId *string, request *Restar
 
 // Summary:
 //
-// Restarts a collector to perform data collection.
+// Restarts the collector to perform data collection.
 //
 // @param request - RestartCollectorRequest
 //
@@ -10540,7 +10548,7 @@ func (client *Client) ResumeLogstashTask(InstanceId *string, request *ResumeLogs
 
 // Summary:
 //
-// Creates a new index for a data stream or index alias.
+// Creates a new index for a data stream or an index alias.
 //
 // @param request - RolloverDataStreamRequest
 //
@@ -10587,7 +10595,7 @@ func (client *Client) RolloverDataStreamWithOptions(InstanceId *string, DataStre
 
 // Summary:
 //
-// Creates a new index for a data stream or index alias.
+// Creates a new index for a data stream or an index alias.
 //
 // @param request - RolloverDataStreamRequest
 //
@@ -10764,7 +10772,7 @@ func (client *Client) ShrinkNode(InstanceId *string, request *ShrinkNodeRequest)
 
 // Summary:
 //
-// Starts the collector to collect data.
+// Starts a collector to collect data.
 //
 // @param request - StartCollectorRequest
 //
@@ -10811,7 +10819,7 @@ func (client *Client) StartCollectorWithOptions(ResId *string, request *StartCol
 
 // Summary:
 //
-// Starts the collector to collect data.
+// Starts a collector to collect data.
 //
 // @param request - StartCollectorRequest
 //
@@ -11478,7 +11486,7 @@ func (client *Client) UninstallLogstashPlugin(InstanceId *string, request *Unins
 
 // Summary:
 //
-// Uninstalls system plug-ins from an Elasticsearch instance.
+// Uninstalls a system plugin from an Elasticsearch instance.
 //
 // @param request - UninstallPluginRequest
 //
@@ -11530,7 +11538,7 @@ func (client *Client) UninstallPluginWithOptions(InstanceId *string, request *Un
 
 // Summary:
 //
-// Uninstalls system plug-ins from an Elasticsearch instance.
+// Uninstalls a system plugin from an Elasticsearch instance.
 //
 // @param request - UninstallPluginRequest
 //
@@ -11549,17 +11557,17 @@ func (client *Client) UninstallPlugin(InstanceId *string, request *UninstallPlug
 
 // Summary:
 //
-// Deletes the tag relationships of specified resources for a given instance.
+// Deletes the user resource tag associations for a specified instance.
 //
 // Description:
 //
-// When calling this operation, note the following:
+// When you call this operation, note the following items:
 //
-// - Only user tags can be deleted.
+// - You can delete only user-defined tags.
 //
-//	> User tags are tags that users manually add to instances. System tags are tags that Alibaba Cloud services add to user instances. System tags are classified into visible tags and invisible tags.
+//	> User-defined tags are tags that are manually added to instances by users. System tags are tags that are added to user instances by cloud services (Alibaba Cloud services). System tags are divided into visible tags and invisible tags.
 //
-// - If a tag is not associated with any resource after the tag relationship is deleted, the tag is also deleted.
+// - If a tag is not associated with any resources, the tag is also deleted when the resource tag associations are deleted.
 //
 // @param request - UntagResourcesRequest
 //
@@ -11622,17 +11630,17 @@ func (client *Client) UntagResourcesWithOptions(request *UntagResourcesRequest, 
 
 // Summary:
 //
-// Deletes the tag relationships of specified resources for a given instance.
+// Deletes the user resource tag associations for a specified instance.
 //
 // Description:
 //
-// When calling this operation, note the following:
+// When you call this operation, note the following items:
 //
-// - Only user tags can be deleted.
+// - You can delete only user-defined tags.
 //
-//	> User tags are tags that users manually add to instances. System tags are tags that Alibaba Cloud services add to user instances. System tags are classified into visible tags and invisible tags.
+//	> User-defined tags are tags that are manually added to instances by users. System tags are tags that are added to user instances by cloud services (Alibaba Cloud services). System tags are divided into visible tags and invisible tags.
 //
-// - If a tag is not associated with any resource after the tag relationship is deleted, the tag is also deleted.
+// - If a tag is not associated with any resources, the tag is also deleted when the resource tag associations are deleted.
 //
 // @param request - UntagResourcesRequest
 //
@@ -12098,7 +12106,7 @@ func (client *Client) UpdateCollectorName(ResId *string, request *UpdateCollecto
 
 // Summary:
 //
-// Updates a composite template for Elasticsearch.
+// Updates a composable template for Elasticsearch.
 //
 // Description:
 //
@@ -12153,7 +12161,7 @@ func (client *Client) UpdateComponentIndexWithOptions(InstanceId *string, name *
 
 // Summary:
 //
-// Updates a composite template for Elasticsearch.
+// Updates a composable template for Elasticsearch.
 //
 // Description:
 //
@@ -12906,25 +12914,25 @@ func (client *Client) UpdateIndexTemplate(InstanceId *string, IndexTemplate *str
 
 // Summary:
 //
-// Upgrades an Elasticsearch cluster by increasing the number of nodes and modifying roles, specifications, and disk configurations.
+// Upgrades the configuration of an Elasticsearch cluster by increasing the number of nodes, roles, specifications, and disk configurations.
 //
 // Description:
 //
 // When you call this operation, take note of the following items:
 //
-// - You cannot change the configuration when the instance status is activating, invalid, or freeze (inactive).
+// - You cannot change the configuration when the instance status is activating, invalid, or frozen (inactive).
 //
-// - If the cluster load is excessively high, indexes do not have replicas, and a large number of write or query operations are performed during the procedure of an upgrade or when you decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism in the client access logic before you change the cluster configuration to minimize the impact on your business.
+// - If the cluster load is high, indexes have no replicas, and a large number of write or query operations are performed during the procedure to upgrade or decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism on the client side before you change the cluster configuration to minimize the impact on your business.
 //
-// - You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm nodes, client nodes, Kibana nodes, and elastic nodes.
+// - You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm data nodes, client nodes, Kibana nodes, and elastic nodes.
 //
-// - To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch no longer supports the purchase of 1-core 2 GB specifications, 2-core 2 GB specifications for dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available for sale, you must complete the following operations first:
+// - To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch has stopped selling 1-core 2 GB instances, 2-core 2 GB dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available, you must perform the following operations:
 //
-//   - For 1-core 2 GB and 2-core 2 GB specifications, upgrade to the stable specifications available on the buy page in advance. For the specifications available on the buy page, see <props="china"><ph>[Parameters on the buy page (Commercial Edition)](https://help.aliyun.com/document_detail/97672.html) or [Parameters on the buy page (Advanced Edition)](https://help.aliyun.com/document_detail/143091.html)</ph><props="intl">[Parameters on the buy page](https://help.aliyun.com/document_detail/163243.html).
+//   - For 1-core 2 GB and 2-core 2 GB specifications, upgrade them to stable specifications available on the buy page. For more information about the available specifications, see <props="china"><ph>[Parameters on the buy page (Commercial Edition)](https://help.aliyun.com/document_detail/97672.html) or [Parameters on the buy page (Advanced Edition)](https://help.aliyun.com/document_detail/143091.html)</ph><props="intl">[Parameters on the buy page](https://help.aliyun.com/document_detail/163243.html).
 //
-//   - For version 7.4, purchase a version 7.10 instance and then migrate data. <props="china"><ph>For more information about data migration, see [Migration solution selection guide](https://help.aliyun.com/document_detail/96650.html).</ph>
+//   - For version 7.4, purchase a version 7.10 instance and then migrate data. <props="china"><ph>For more information about data migration, see [Select a migration solution](https://help.aliyun.com/document_detail/96650.html).</ph>
 //
-// For more precautions, see [Upgrade a cluster](https://help.aliyun.com/document_detail/96650.html) and [Downgrade a cluster](https://help.aliyun.com/document_detail/198887.html).
+// For more information, see [Upgrade a cluster](https://help.aliyun.com/document_detail/96650.html) and [Downgrade a cluster](https://help.aliyun.com/document_detail/198887.html).
 //
 // @param request - UpdateInstanceRequest
 //
@@ -13025,25 +13033,25 @@ func (client *Client) UpdateInstanceWithOptions(InstanceId *string, request *Upd
 
 // Summary:
 //
-// Upgrades an Elasticsearch cluster by increasing the number of nodes and modifying roles, specifications, and disk configurations.
+// Upgrades the configuration of an Elasticsearch cluster by increasing the number of nodes, roles, specifications, and disk configurations.
 //
 // Description:
 //
 // When you call this operation, take note of the following items:
 //
-// - You cannot change the configuration when the instance status is activating, invalid, or freeze (inactive).
+// - You cannot change the configuration when the instance status is activating, invalid, or frozen (inactive).
 //
-// - If the cluster load is excessively high, indexes do not have replicas, and a large number of write or query operations are performed during the procedure of an upgrade or when you decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism in the client access logic before you change the cluster configuration to minimize the impact on your business.
+// - If the cluster load is high, indexes have no replicas, and a large number of write or query operations are performed during the procedure to upgrade or decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism on the client side before you change the cluster configuration to minimize the impact on your business.
 //
-// - You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm nodes, client nodes, Kibana nodes, and elastic nodes.
+// - You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm data nodes, client nodes, Kibana nodes, and elastic nodes.
 //
-// - To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch no longer supports the purchase of 1-core 2 GB specifications, 2-core 2 GB specifications for dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available for sale, you must complete the following operations first:
+// - To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch has stopped selling 1-core 2 GB instances, 2-core 2 GB dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available, you must perform the following operations:
 //
-//   - For 1-core 2 GB and 2-core 2 GB specifications, upgrade to the stable specifications available on the buy page in advance. For the specifications available on the buy page, see <props="china"><ph>[Parameters on the buy page (Commercial Edition)](https://help.aliyun.com/document_detail/97672.html) or [Parameters on the buy page (Advanced Edition)](https://help.aliyun.com/document_detail/143091.html)</ph><props="intl">[Parameters on the buy page](https://help.aliyun.com/document_detail/163243.html).
+//   - For 1-core 2 GB and 2-core 2 GB specifications, upgrade them to stable specifications available on the buy page. For more information about the available specifications, see <props="china"><ph>[Parameters on the buy page (Commercial Edition)](https://help.aliyun.com/document_detail/97672.html) or [Parameters on the buy page (Advanced Edition)](https://help.aliyun.com/document_detail/143091.html)</ph><props="intl">[Parameters on the buy page](https://help.aliyun.com/document_detail/163243.html).
 //
-//   - For version 7.4, purchase a version 7.10 instance and then migrate data. <props="china"><ph>For more information about data migration, see [Migration solution selection guide](https://help.aliyun.com/document_detail/96650.html).</ph>
+//   - For version 7.4, purchase a version 7.10 instance and then migrate data. <props="china"><ph>For more information about data migration, see [Select a migration solution](https://help.aliyun.com/document_detail/96650.html).</ph>
 //
-// For more precautions, see [Upgrade a cluster](https://help.aliyun.com/document_detail/96650.html) and [Downgrade a cluster](https://help.aliyun.com/document_detail/198887.html).
+// For more information, see [Upgrade a cluster](https://help.aliyun.com/document_detail/96650.html) and [Downgrade a cluster](https://help.aliyun.com/document_detail/198887.html).
 //
 // @param request - UpdateInstanceRequest
 //
@@ -13062,7 +13070,7 @@ func (client *Client) UpdateInstance(InstanceId *string, request *UpdateInstance
 
 // Summary:
 //
-// Changes the billing method of an Elasticsearch instance by converting a pay-as-you-go instance to a subscription instance.
+// Changes the billing method of an Elasticsearch instance. You can transform a pay-as-you-go instance to a subscription instance, or an upfront instance to pay-as-you-go.
 //
 // @param request - UpdateInstanceChargeTypeRequest
 //
@@ -13119,7 +13127,7 @@ func (client *Client) UpdateInstanceChargeTypeWithOptions(InstanceId *string, re
 
 // Summary:
 //
-// Changes the billing method of an Elasticsearch instance by converting a pay-as-you-go instance to a subscription instance.
+// Changes the billing method of an Elasticsearch instance. You can transform a pay-as-you-go instance to a subscription instance, or an upfront instance to pay-as-you-go.
 //
 // @param request - UpdateInstanceChargeTypeRequest
 //
@@ -13306,13 +13314,13 @@ func (client *Client) UpdateKeystores(InstanceId *string, request *UpdateKeystor
 
 // Summary:
 //
-// Updates Kibana private network access.
+// Invokes UpdateKibanaPvlNetwork to update the private network access information for Kibana.
 //
 // Description:
 //
-// 1. This API supports only cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork operation.
+// 1. This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.
 //
-// 2. The Kibana node specifications must be 1 vCPU and 2 GiB of memory or higher.
+// 2. The Kibana node specifications must be greater than 1 vCPU and 2 GiB of memory.
 //
 // @param request - UpdateKibanaPvlNetworkRequest
 //
@@ -13373,13 +13381,13 @@ func (client *Client) UpdateKibanaPvlNetworkWithOptions(InstanceId *string, requ
 
 // Summary:
 //
-// Updates Kibana private network access.
+// Invokes UpdateKibanaPvlNetwork to update the private network access information for Kibana.
 //
 // Description:
 //
-// 1. This API supports only cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork operation.
+// 1. This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.
 //
-// 2. The Kibana node specifications must be 1 vCPU and 2 GiB of memory or higher.
+// 2. The Kibana node specifications must be greater than 1 vCPU and 2 GiB of memory.
 //
 // @param request - UpdateKibanaPvlNetworkRequest
 //
@@ -13886,9 +13894,9 @@ func (client *Client) UpdateLogstashDescription(InstanceId *string, request *Upd
 //
 // Description:
 //
-// When you invoke this operation, note the following:
+// When you call this operation, note the following:
 //
-// You cannot update the information when the instance status is activating, invalid, or freeze (inactive).
+// You cannot update information when the instance is in the activating, invalid, or inactive state.
 //
 // @param request - UpdateLogstashSettingsRequest
 //
@@ -13940,9 +13948,9 @@ func (client *Client) UpdateLogstashSettingsWithOptions(InstanceId *string, requ
 //
 // Description:
 //
-// When you invoke this operation, note the following:
+// When you call this operation, note the following:
 //
-// You cannot update the information when the instance status is activating, invalid, or freeze (inactive).
+// You cannot update information when the instance is in the activating, invalid, or inactive state.
 //
 // @param request - UpdateLogstashSettingsRequest
 //
@@ -14409,7 +14417,7 @@ func (client *Client) UpdatePublicWhiteIps(InstanceId *string, request *UpdatePu
 
 // Summary:
 //
-// Enables or disables the write high-availability feature for a cluster. This feature is currently supported only for instances in the China (Beijing) region.
+// Enables or disables the write high availability feature for a cluster. Currently, only instances in the China (Beijing) region are supported.
 //
 // @param request - UpdateReadWritePolicyRequest
 //
@@ -14457,7 +14465,7 @@ func (client *Client) UpdateReadWritePolicyWithOptions(InstanceId *string, reque
 
 // Summary:
 //
-// Enables or disables the write high-availability feature for a cluster. This feature is currently supported only for instances in the China (Beijing) region.
+// Enables or disables the write high availability feature for a cluster. Currently, only instances in the China (Beijing) region are supported.
 //
 // @param request - UpdateReadWritePolicyRequest
 //
@@ -14879,11 +14887,11 @@ func (client *Client) UpdateXpackMonitorConfig(InstanceId *string, request *Upda
 
 // Summary:
 //
-// Upgrades the version of an Elasticsearch instance, supporting version upgrades and kernel version upgrades.
+// Upgrades the version of an Elasticsearch instance, supporting both version upgrades and kernel version upgrades.
 //
 // Description:
 //
-// > The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see [Upgrade versions](https://help.aliyun.com/document_detail/148786.html).
+// > The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see [Upgrade the version](https://help.aliyun.com/document_detail/148786.html).
 //
 // @param request - UpgradeEngineVersionRequest
 //
@@ -14915,6 +14923,10 @@ func (client *Client) UpgradeEngineVersionWithOptions(InstanceId *string, reques
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.Plugins) {
 		body["plugins"] = request.Plugins
+	}
+
+	if !dara.IsNil(request.SkipSnapshotCheck) {
+		body["skipSnapshotCheck"] = request.SkipSnapshotCheck
 	}
 
 	if !dara.IsNil(request.Type) {
@@ -14952,11 +14964,11 @@ func (client *Client) UpgradeEngineVersionWithOptions(InstanceId *string, reques
 
 // Summary:
 //
-// Upgrades the version of an Elasticsearch instance, supporting version upgrades and kernel version upgrades.
+// Upgrades the version of an Elasticsearch instance, supporting both version upgrades and kernel version upgrades.
 //
 // Description:
 //
-// > The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see [Upgrade versions](https://help.aliyun.com/document_detail/148786.html).
+// > The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see [Upgrade the version](https://help.aliyun.com/document_detail/148786.html).
 //
 // @param request - UpgradeEngineVersionRequest
 //
@@ -15326,11 +15338,11 @@ func (client *Client) ValidateTransferableNodes(InstanceId *string, request *Val
 //
 // ### Precautions
 //
-// - Make sure that you fully understand the billing methods and pricing of Elasticsearch before you call this operation. For more information, see [Billing rules of Alibaba Cloud Elasticsearch](https://help.aliyun.com/document_detail/260947.html).
+// - Before calling this operation, ensure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see [Billing rules of Alibaba Cloud Elasticsearch](https://help.aliyun.com/document_detail/260947.html).
 //
-// - You must pass real-name verification before you create an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
+// - To create an instance, you must pass real-name verification. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
 //
-// - You do not need to specify a zone when you create an instance. By default, the instance is deployed in the same zone as the selected VPC.
+// - You do not need to specify a zone when creating an instance. By default, the instance is deployed in the same zone as the selected VPC.
 //
 // @param request - CreateInstanceRequest
 //
@@ -15461,11 +15473,11 @@ func (client *Client) CreateInstanceWithOptions(request *CreateInstanceRequest, 
 //
 // ### Precautions
 //
-// - Make sure that you fully understand the billing methods and pricing of Elasticsearch before you call this operation. For more information, see [Billing rules of Alibaba Cloud Elasticsearch](https://help.aliyun.com/document_detail/260947.html).
+// - Before calling this operation, ensure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see [Billing rules of Alibaba Cloud Elasticsearch](https://help.aliyun.com/document_detail/260947.html).
 //
-// - You must pass real-name verification before you create an instance. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
+// - To create an instance, you must pass real-name verification. <props="china"><ph>For more information, see [Real-name verification](https://help.aliyun.com/document_detail/37175.html).</ph>
 //
-// - You do not need to specify a zone when you create an instance. By default, the instance is deployed in the same zone as the selected VPC.
+// - You do not need to specify a zone when creating an instance. By default, the instance is deployed in the same zone as the selected VPC.
 //
 // @param request - CreateInstanceRequest
 //

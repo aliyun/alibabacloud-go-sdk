@@ -22,9 +22,9 @@ type KibanaNodeConfiguration struct {
 	//
 	// example:
 	//
-	// 2
+	// 1
 	Amount *int64 `json:"amount,omitempty" xml:"amount,omitempty"`
-	// The storage space of the Kibana node. Unit: GB.
+	// The storage capacity of the Kibana node. Unit: GB.
 	//
 	// example:
 	//

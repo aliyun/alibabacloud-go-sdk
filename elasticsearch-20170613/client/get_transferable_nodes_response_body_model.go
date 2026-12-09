@@ -22,7 +22,7 @@ type GetTransferableNodesResponseBody struct {
 	//
 	// F99407AB-2FA9-489E-A259-40CF6DCC****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned results.
+	// The returned result.
 	Result []*GetTransferableNodesResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
 }
 
@@ -70,7 +70,7 @@ type GetTransferableNodesResponseBodyResult struct {
 	//
 	// example:
 	//
-	// ``192.168.**.**``
+	// `192.168.**.**`
 	Host *string `json:"host,omitempty" xml:"host,omitempty"`
 	// The access port of the node.
 	//

@@ -70,7 +70,7 @@ type DescribeDiagnoseReportResponseBodyResult struct {
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
 	// The list of diagnostic items in the report.
 	DiagnoseItems []*DescribeDiagnoseReportResponseBodyResultDiagnoseItems `json:"diagnoseItems,omitempty" xml:"diagnoseItems,omitempty" type:"Repeated"`
-	// The diagnosis mode. Valid values: RULE and AGENT.
+	// The diagnostic mode. Valid values: RULE and AGENT.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type DescribeDiagnoseReportResponseBodyResult struct {
 	//
 	// YELLOW
 	Health *string `json:"health,omitempty" xml:"health,omitempty"`
-	// The instance ID.
+	// The instance ID of the diagnosed instance.
 	//
 	// example:
 	//
@@ -96,13 +96,13 @@ type DescribeDiagnoseReportResponseBodyResult struct {
 	//
 	// trigger__2020-08-17T17:09:02
 	ReportId *string `json:"reportId,omitempty" xml:"reportId,omitempty"`
-	// The diagnosis status. Valid values: SUCCESS, FAILED, and RUNNING.
+	// The diagnostic status. Valid values: SUCCESS, FAILED, and RUNNING.
 	//
 	// example:
 	//
 	// SUCCESS
 	State *string `json:"state,omitempty" xml:"state,omitempty"`
-	// The trigger method of the health diagnosis. Valid values: SYSTEM (automatically triggered by the system), INNER (internally triggered), and USER (manually triggered by the user).
+	// The trigger method for health diagnostics. Valid values: SYSTEM (automatically triggered by the system), INNER (internally triggered), and USER (manually triggered by the user).
 	//
 	// example:
 	//
@@ -380,6 +380,10 @@ type DescribeDiagnoseReportResponseBodyResultItems struct {
 	// Everything is normal
 	Desc *string `json:"desc,omitempty" xml:"desc,omitempty"`
 	// The diagnostic details. This parameter is empty if details are not required.
+	//
+	// example:
+	//
+	// {"result":"Everything is normal","name":"Cluster health","suggest":"","type":"TEXT","desc":"Check the cluster health status.","score":100,"state":"GREEN"}
 	Detail map[string]interface{} `json:"detail,omitempty" xml:"detail,omitempty"`
 	// The code of the diagnostic item.
 	//
@@ -403,7 +407,7 @@ type DescribeDiagnoseReportResponseBodyResultItems struct {
 	//
 	// example:
 	//
-	// Pay attention to GC
+	// Monitor GC
 	Suggest *string `json:"suggest,omitempty" xml:"suggest,omitempty"`
 }
 

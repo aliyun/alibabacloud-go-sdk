@@ -70,7 +70,7 @@ type ListDefaultCollectorConfigurationsResponseBodyResult struct {
 	//
 	// example:
 	//
-	// - key: log\\n  title: Log file content\\n  description: >\\n    Contains log file lines.\\n  fields:\\n ......
+	// - key: log\n  title: Log file content\n  description: >\n    Contains log file lines.\n  fields:\n ......
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
 	// The name of the configuration file.
 	//

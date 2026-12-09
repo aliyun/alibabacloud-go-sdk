@@ -22,13 +22,13 @@ type iUntagResourcesRequest interface {
 }
 
 type UntagResourcesRequest struct {
-	// Specifies whether to delete all tags. Default value: **false**. This parameter is valid only when **TagKeys*	- is empty.
+	// Specifies whether to delete all tags. Default value: **false**. This parameter takes effect only when **TagKeys*	- is empty.
 	//
 	// example:
 	//
 	// false
 	All *bool `json:"All,omitempty" xml:"All,omitempty"`
-	// The list of resources from which you want to delete tags.
+	// The list of resources to delete.
 	//
 	// example:
 	//
@@ -40,13 +40,18 @@ type UntagResourcesRequest struct {
 	//
 	// INSTANCE
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The list of tag keys to delete. A maximum of 20 items can be specified.
+	// The list of tags to delete. You can specify up to 20 tags.
 	//
 	// example:
 	//
 	// ["tagKey1","tagKey2"]
 	TagKeys *string `json:"TagKeys,omitempty" xml:"TagKeys,omitempty"`
-	Body    *string `json:"body,omitempty" xml:"body,omitempty"`
+	// This operation uses the ResourceIds, ResourceType, TagKeys, and All query parameters to delete tags. You do not need to specify the body parameter.
+	//
+	// example:
+	//
+	// test-body-1202a
+	Body *string `json:"body,omitempty" xml:"body,omitempty"`
 }
 
 func (s UntagResourcesRequest) String() string {

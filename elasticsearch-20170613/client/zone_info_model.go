@@ -18,7 +18,7 @@ type iZoneInfo interface {
 type ZoneInfo struct {
 	// The zone status. Valid values:
 	//
-	// - ISOLATION: offline
+	// - ISOLATION: Offline.
 	//
 	// - NORMAL: Normal.
 	//

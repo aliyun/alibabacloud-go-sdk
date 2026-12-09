@@ -294,7 +294,7 @@ type ListDataTasksResponseBodyResultSourceCluster struct {
 	//
 	// example:
 	//
-	// {\\"_doc\\":{\\"properties\\":{\\"user\\":{\\"properties\\":{\\"last\\":{\\"type\\":\\"text\\",...}}}}}}
+	// {\"_doc\":{\"properties\":{\"user\":{\"properties\":{\"last\":{\"type\":\"text\",...}}}}}}
 	Mapping *string `json:"mapping,omitempty" xml:"mapping,omitempty"`
 	// The routing field of the index. The primary key field is used by default.
 	//
@@ -306,7 +306,7 @@ type ListDataTasksResponseBodyResultSourceCluster struct {
 	//
 	// example:
 	//
-	// {\\n  \\"index\\": {\\n    \\"replication\\": {\\n}.....}}
+	// {\n  \"index\": {\n    \"replication\": {\n}.....}}
 	Settings *string `json:"settings,omitempty" xml:"settings,omitempty"`
 	// The index type.
 	//

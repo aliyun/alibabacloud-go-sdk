@@ -70,7 +70,7 @@ type DescribeTemplatesResponseBodyResult struct {
 	//
 	// example:
 	//
-	// {\\n\\t\\"persistent\\":{\\n\\t\\t\\"search\\":{\\n\\t\\t\\t\\"max_buckets\\":\\"10000\\"\\n\\t\\t}\\n\\t}\\n}
+	// {\n\t\"persistent\":{\n\t\t\"search\":{\n\t\t\t\"max_buckets\":\"10000\"\n\t\t}\n\t}\n}
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
 	// The template name. Valid values:
 	//

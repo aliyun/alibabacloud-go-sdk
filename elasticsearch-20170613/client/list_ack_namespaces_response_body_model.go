@@ -16,7 +16,7 @@ type iListAckNamespacesResponseBody interface {
 }
 
 type ListAckNamespacesResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type ListAckNamespacesResponseBodyResult struct {
 	//
 	// logging
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
-	// The namespace status.
+	// The status of the namespace.
 	//
 	// example:
 	//

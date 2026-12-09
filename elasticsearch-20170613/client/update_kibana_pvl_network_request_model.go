@@ -32,9 +32,9 @@ type UpdateKibanaPvlNetworkRequest struct {
 	//
 	// example:
 	//
-	// xxxx
+	// 12345678-1234-4321-8765-123456789abc
 	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
-	// The ID of the Kibana private network connection.
+	// The Kibana private link ID.
 	//
 	// example:
 	//

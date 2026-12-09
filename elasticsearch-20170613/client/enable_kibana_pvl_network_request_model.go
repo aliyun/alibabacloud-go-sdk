@@ -30,13 +30,13 @@ type EnableKibanaPvlNetworkRequest struct {
   // 
   // es-cn-27a3mul6l000xxx-kibana-endpoint
   EndpointName *string `json:"endpointName,omitempty" xml:"endpointName,omitempty"`
-  // Specifies whether to use a managed security group. If you use a managed security group, you do not need to specify the securityGroups parameter, and the system automatically creates a managed security group for you.
+  // Specifies whether to use a managed security group. If you use a managed security group, you do not need to configure the securityGroups parameter, and the system automatically creates a managed security group for you.
   ManagedSecurityGroup *bool `json:"managedSecurityGroup,omitempty" xml:"managedSecurityGroup,omitempty"`
   // The security groups.
   SecurityGroups []*string `json:"securityGroups,omitempty" xml:"securityGroups,omitempty" type:"Repeated"`
   // The vSwitch and zone information.
   VSwitchIdsZone []*EnableKibanaPvlNetworkRequestVSwitchIdsZone `json:"vSwitchIdsZone,omitempty" xml:"vSwitchIdsZone,omitempty" type:"Repeated"`
-  // The VPC instance ID.
+  // The VPC-connected instance ID.
   // 
   // example:
   // 
@@ -46,7 +46,7 @@ type EnableKibanaPvlNetworkRequest struct {
   // 
   // example:
   // 
-  // xxxxx
+  // 12345678-1234-4321-8765-123456789abc
   ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
 }
 
@@ -126,13 +126,13 @@ func (s *EnableKibanaPvlNetworkRequest) Validate() error {
 }
 
 type EnableKibanaPvlNetworkRequestVSwitchIdsZone struct {
-  // The vSwitch ID.
+  // The ID of the vSwitch.
   // 
   // example:
   // 
   // vsw-bp194pz9iezj6h1n5****
   VswitchId *string `json:"vswitchId,omitempty" xml:"vswitchId,omitempty"`
-  // The zone ID.
+  // The ID of the zone.
   // 
   // example:
   // 

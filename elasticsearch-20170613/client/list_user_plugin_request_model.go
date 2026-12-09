@@ -18,19 +18,19 @@ type iListUserPluginRequest interface {
 }
 
 type ListUserPluginRequest struct {
-	// The plug-in name.
+	// The plugin name.
 	//
 	// example:
 	//
 	// my-plugin
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The page number of the plug-in list.
+	// The page number of the plugin list.
 	//
 	// example:
 	//
 	// 1
 	Page *string `json:"page,omitempty" xml:"page,omitempty"`
-	// The number of records per page.
+	// The number of entries per page.
 	//
 	// example:
 	//

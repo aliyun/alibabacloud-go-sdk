@@ -62,7 +62,7 @@ func (s *DescribeAckOperatorResponseBody) Validate() error {
 }
 
 type DescribeAckOperatorResponseBodyResult struct {
-	// The Operator installation status. Valid values:
+	// The installation status of the Operator. Valid values:
 	//
 	// - deployed: Installed.
 	//
@@ -76,7 +76,7 @@ type DescribeAckOperatorResponseBodyResult struct {
 	//
 	// deployed
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The Operator version.
+	// The version of the Operator.
 	//
 	// example:
 	//

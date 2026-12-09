@@ -87,9 +87,9 @@ type UpdateLogstashRequestNodeSpec struct {
 	Disk *int32 `json:"disk,omitempty" xml:"disk,omitempty"`
 	// The disk type. Valid values:
 	//
-	// - cloud_efficiency: ultra cloud disk
+	// - cloud_efficiency: ultra disk
 	//
-	// - cloud_ssd: SSD cloud disk
+	// - cloud_ssd: standard SSD
 	//
 	// example:
 	//

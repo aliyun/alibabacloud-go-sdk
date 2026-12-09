@@ -20,13 +20,13 @@ type iListInstanceHistoryEventsResponseBody interface {
 type ListInstanceHistoryEventsResponseBody struct {
 	// The response headers.
 	Headers *ListInstanceHistoryEventsResponseBodyHeaders `json:"Headers,omitempty" xml:"Headers,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// D1A6830A-F59B-4E05-BFAC-9496C21DBBA7
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned results.
+	// The returned result.
 	Result []*ListInstanceHistoryEventsResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
 }
 
@@ -150,7 +150,7 @@ type ListInstanceHistoryEventsResponseBodyResult struct {
 	//
 	// i-2ze8s9cjdf2cv969****
 	EcsId *string `json:"ecsId,omitempty" xml:"ecsId,omitempty"`
-	// The creation time of the event. The time is displayed in UTC and follows the ISO 8601 standard.
+	// The event creation time in ISO 8601 format and UTC.
 	//
 	// example:
 	//
@@ -168,13 +168,13 @@ type ListInstanceHistoryEventsResponseBodyResult struct {
 	//
 	// EXECUTED
 	EventCycleStatus *string `json:"eventCycleStatus,omitempty" xml:"eventCycleStatus,omitempty"`
-	// The execution time of the event. The time is displayed in UTC and follows the ISO 8601 standard.
+	// The event execution time in ISO 8601 format and UTC.
 	//
 	// example:
 	//
 	// 2017-12-07T00:00:00Z
 	EventExecuteTime *string `json:"eventExecuteTime,omitempty" xml:"eventExecuteTime,omitempty"`
-	// The completion time of the event. The time is displayed in UTC and follows the ISO 8601 standard.
+	// The event completion time in ISO 8601 format and UTC.
 	//
 	// example:
 	//
@@ -194,17 +194,17 @@ type ListInstanceHistoryEventsResponseBodyResult struct {
 	EventLevel *string `json:"eventLevel,omitempty" xml:"eventLevel,omitempty"`
 	// The event type. Valid values:
 	//
-	// - ECS:AUTO_RESTART: The ECS node is automatically restarted.
+	// - ECS:AUTO_RESTART: automatic restart of an ECS node
 	//
-	// - Instance:InstanceFailure.Reboot:Executed: The restart of the ECS instance is complete due to an instance error.
+	// - Instance:InstanceFailure.Reboot:Executed: ECS instance restart completed (instance error)
 	//
-	// - Instance:InstanceFailure.Reboot:Executing: The restart of the ECS instance starts due to an instance error.
+	// - Instance:InstanceFailure.Reboot:Executing: ECS instance restart started (instance error)
 	//
-	// - Instance:SystemFailure.Reboot:Executed: The restart of the ECS instance is complete due to a system error.
+	// - Instance:SystemFailure.Reboot:Executed: ECS instance restart completed (system error)
 	//
-	// - Instance:SystemFailure.Reboot:Executing: The restart of the ECS instance starts due to a system error.
+	// - Instance:SystemFailure.Reboot:Executing: ECS instance restart started (system error)
 	//
-	// - Instance:SystemFailure.Reboot:Failed: The restart of the ECS instance fails due to a system error.
+	// - Instance:SystemFailure.Reboot:Failed: ECS instance restart failed (system error)
 	//
 	// example:
 	//

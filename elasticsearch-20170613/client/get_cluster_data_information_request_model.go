@@ -14,7 +14,7 @@ type iGetClusterDataInformationRequest interface {
 }
 
 type GetClusterDataInformationRequest struct {
-	// The cluster type, access endpoint, and index to be queried.
+	// The cluster type, access address, and index information to be queried.
 	//
 	// example:
 	//
