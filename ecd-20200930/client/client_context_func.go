@@ -16108,6 +16108,54 @@ func (client *Client) GetOfficeSiteSsoStatusWithContext(ctx context.Context, req
 
 // Summary:
 //
+// Obtains the on-device network redirection credential.
+//
+// @param request - GetP2PTokenRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetP2PTokenResponse
+func (client *Client) GetP2PTokenWithContext(ctx context.Context, request *GetP2PTokenRequest, runtime *dara.RuntimeOptions) (_result *GetP2PTokenResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DesktopId) {
+		query["DesktopId"] = request.DesktopId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetP2PToken"),
+		Version:     dara.String("2020-09-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetP2PTokenResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the enabling status of peripheral drivers based on the driver ownership type.
 //
 // @param request - GetPeripheralDriverSwitchStatusRequest

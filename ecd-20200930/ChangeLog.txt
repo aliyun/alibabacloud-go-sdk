@@ -1,3 +1,7 @@
+2026-12-09 Version: v6.4.0
+- Support API GetP2PToken.
+
+
 2026-12-09 Version: v6.3.7
 - Generated golang 2020-09-30 for ecd.
 
