@@ -38,7 +38,7 @@ type DescribeAuditLogsResponseBody struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The IP addresses of the clients in the SQL log records.
 	Items []*DescribeAuditLogsResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The number of entries per page in the paged query.
+	// The number of entries per page for paging in a paged query.
 	//
 	// example:
 	//
@@ -146,7 +146,7 @@ type DescribeAuditLogsResponseBodyItems struct {
 	//
 	// 53815
 	ClientPort *string `json:"ClientPort,omitempty" xml:"ClientPort,omitempty"`
-	// The client type.
+	// The type of the client.
 	//
 	// example:
 	//
@@ -176,7 +176,11 @@ type DescribeAuditLogsResponseBodyItems struct {
 	//
 	// 10
 	EffectRow *int64 `json:"EffectRow,omitempty" xml:"EffectRow,omitempty"`
-	// The execution status. Valid values: 0: Failed. 1: Successful.
+	// The execution status. Valid values:
+	//
+	// - 0: Failed.
+	//
+	// - 1: Succeeded.
 	//
 	// example:
 	//
@@ -200,7 +204,7 @@ type DescribeAuditLogsResponseBodyItems struct {
 	//
 	// True
 	InWhiteList *bool `json:"InWhiteList,omitempty" xml:"InWhiteList,omitempty"`
-	// The instance audit status.
+	// The audit status of the instance.
 	//
 	// example:
 	//
@@ -212,7 +216,7 @@ type DescribeAuditLogsResponseBodyItems struct {
 	//
 	// instance dscription
 	InstanceDescription *string `json:"InstanceDescription,omitempty" xml:"InstanceDescription,omitempty"`
-	// The instance alias.
+	// The alias of the instance.
 	//
 	// example:
 	//
@@ -220,9 +224,9 @@ type DescribeAuditLogsResponseBodyItems struct {
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
 	// The network type. Valid values:
 	//
-	// **default**: Non-Alibaba Cloud services. This is the default value.
+	// - **default**: Non-Alibaba Cloud services. This is the default value.
 	//
-	// **aliyun**: Alibaba Cloud services.
+	// - **aliyun**: Alibaba Cloud services.
 	//
 	// example:
 	//
@@ -240,7 +244,7 @@ type DescribeAuditLogsResponseBodyItems struct {
 	//
 	// 1751870592000
 	LogTime *int64 `json:"LogTime,omitempty" xml:"LogTime,omitempty"`
-	// The raw log content.
+	// The content of the raw log.
 	//
 	// example:
 	//
@@ -258,19 +262,19 @@ type DescribeAuditLogsResponseBodyItems struct {
 	//
 	// N.A
 	OssObjectKey *string `json:"OssObjectKey,omitempty" xml:"OssObjectKey,omitempty"`
-	// The MaxCompute package name.
+	// The name of the MaxCompute package.
 	//
 	// example:
 	//
 	// test01
 	PackageName *string `json:"PackageName,omitempty" xml:"PackageName,omitempty"`
-	// The name of the product to which the data asset belongs. Valid values include RDS, PolarDB, and PolarDB-X 2.0.
+	// The name of the service to which the data asset belongs, such as RDS, PolarDB, or PolarDB-X 2.0.
 	//
 	// example:
 	//
 	// RDS
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
-	// The ID of the product to which the data object belongs. Valid values:
+	// The ID of the service to which the data object belongs. Valid values:
 	//
 	// - 3: ADB-MYSQL
 	//
@@ -296,7 +300,7 @@ type DescribeAuditLogsResponseBodyItems struct {
 	//
 	// 10
 	RuleCategory *string `json:"RuleCategory,omitempty" xml:"RuleCategory,omitempty"`
-	// The audit rule ID.
+	// The ID of the audit rule.
 	//
 	// example:
 	//
@@ -344,7 +348,7 @@ type DescribeAuditLogsResponseBodyItems struct {
 	//
 	// 1
 	WarnLevel *string `json:"WarnLevel,omitempty" xml:"WarnLevel,omitempty"`
-	// The risk level name. Valid values:
+	// The name of the risk level. Valid values:
 	//
 	// - Low risk.
 	//

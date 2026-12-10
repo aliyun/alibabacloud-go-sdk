@@ -44,13 +44,13 @@ type GetPfsSqlSampleRequest struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The node ID.
 	//
-	// > For an ApsaraDB RDS for MySQL Cluster Edition instance or a PolarDB for MySQL cluster, you must specify the node ID.
+	// > For an ApsaraDB RDS for MySQL Cluster Edition instance or a PolarDB for MySQL cluster, the node ID is required.
 	//
 	// example:
 	//
 	// r-x****-db-0
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// The SQL ID.
+	// The SQL statement ID.
 	//
 	// example:
 	//

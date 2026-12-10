@@ -22,7 +22,7 @@ type iGetDasSQLLogHotDataResponseBody interface {
 }
 
 type GetDasSQLLogHotDataResponseBody struct {
-	// The returned status code.
+	// The returned HTTP status code.
 	//
 	// example:
 	//
@@ -32,13 +32,13 @@ type GetDasSQLLogHotDataResponseBody struct {
 	Data *GetDasSQLLogHotDataResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The returned message.
 	//
-	// > If the request is successful, **Successful*	- is returned. If the request fails, an error message, such as an error code, is returned.
+	// > If the request is successful, **Successful*	- is returned. If the request fails, an error message such as an error code is returned.
 	//
 	// example:
 	//
 	// Successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -226,7 +226,7 @@ type GetDasSQLLogHotDataResponseBodyDataList struct {
 	//
 	// testDB
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
-	// The execution time in UTC. Format: `yyyy-MM-ddTHH:mm:ssZ`.
+	// The execution time. The time is in the UTC format: `yyyy-MM-ddTHH:mm:ssZ`.
 	//
 	// example:
 	//
@@ -244,13 +244,13 @@ type GetDasSQLLogHotDataResponseBodyDataList struct {
 	//
 	// 47.100.XX.XX
 	HostAddress *string `json:"HostAddress,omitempty" xml:"HostAddress,omitempty"`
-	// The execution duration, in microseconds.
+	// The execution duration. Unit: microseconds.
 	//
 	// example:
 	//
 	// 10000
 	Latancy *int64 `json:"Latancy,omitempty" xml:"Latancy,omitempty"`
-	// The lock wait time, in microseconds.
+	// The lock wait time. Unit: microseconds.
 	//
 	// example:
 	//
@@ -268,7 +268,7 @@ type GetDasSQLLogHotDataResponseBodyDataList struct {
 	//
 	// pi-bp120roy76f3qbd84
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// The execution time in UTC. Format: `yyyy-MM-ddTHH:mm:ss.SSSZ`.
+	// The execution time. The time is in the UTC format: `yyyy-MM-ddTHH:mm:ss.SSSZ`.
 	//
 	// example:
 	//

@@ -76,7 +76,7 @@ type DescribeAuditLogsRequest struct {
 	//
 	// 11.26.118.7
 	ClientIp *string `json:"ClientIp,omitempty" xml:"ClientIp,omitempty"`
-	// The client type.
+	// The type of the client.
 	//
 	// example:
 	//
@@ -128,7 +128,7 @@ type DescribeAuditLogsRequest struct {
 	//
 	// aliyun
 	IpType *string `json:"IpType,omitempty" xml:"IpType,omitempty"`
-	// The language type of the request and response messages. Default value: zh_cn. Valid values:
+	// The language of the request and response. Default value: zh_cn. Valid values:
 	//
 	// - zh_cn: Chinese.
 	//
@@ -144,9 +144,21 @@ type DescribeAuditLogsRequest struct {
 	//
 	// false
 	LoadWhiteList *bool `json:"LoadWhiteList,omitempty" xml:"LoadWhiteList,omitempty"`
+	// The search conditions.
+	//
 	// example:
 	//
-	// {"test":"test"}
+	// [
+	//
+	//     {
+	//
+	//         "queryKey": "ruleName",
+	//
+	//         "isContain": true
+	//
+	//     }
+	//
+	// ]
 	LogQueryOpJson *string `json:"LogQueryOpJson,omitempty" xml:"LogQueryOpJson,omitempty"`
 	// The data source.
 	//
@@ -172,13 +184,13 @@ type DescribeAuditLogsRequest struct {
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The name of the product to which the data asset belongs. Valid values include **RDS**, **PolarDB**, and **PolarDB-X 2.0**.
+	// The name of the service to which the data asset belongs, such as **RDS**, **PolarDB**, or **PolarDB-X 2.0**.
 	//
 	// example:
 	//
 	// RDS
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
-	// The ID of the product to which the data object belongs. Valid values:
+	// The ID of the service to which the data object belongs. Valid values:
 	//
 	// - 3: ADB-MYSQL
 	//
@@ -198,7 +210,7 @@ type DescribeAuditLogsRequest struct {
 	//
 	// 5
 	ProductId *int64 `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
-	// Specifies whether to perform an aggregate query.
+	// Specifies whether it is an aggregate query for aggregation.
 	//
 	// example:
 	//

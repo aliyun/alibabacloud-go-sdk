@@ -19,6 +19,8 @@ type iGetDasSQLLogHotDataRequest interface {
 	GetEnd() *int64
 	SetFail(v string) *GetDasSQLLogHotDataRequest
 	GetFail() *string
+	SetFilters(v []*GetDasSQLLogHotDataRequestFilters) *GetDasSQLLogHotDataRequest
+	GetFilters() []*GetDasSQLLogHotDataRequestFilters
 	SetHostAddress(v string) *GetDasSQLLogHotDataRequest
 	GetHostAddress() *string
 	SetInstanceId(v string) *GetDasSQLLogHotDataRequest
@@ -78,7 +80,7 @@ type GetDasSQLLogHotDataRequest struct {
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
 	// The node ID.
 	//
-	// > For PolarDB for MySQL instances, you must specify the node ID.
+	// > For a PolarDB for MySQL instance, you must specify the node ID.
 	//
 	// example:
 	//
@@ -92,7 +94,7 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// testDB
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
-	// The end time of the query. The time is a UNIX timestamp in milliseconds.
+	// The end time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.
 	//
 	// > The end time must be later than the start time, and the interval between the start time and the end time cannot exceed 1 day.
 	//
@@ -102,12 +104,14 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// 1684820697000
 	End *int64 `json:"End,omitempty" xml:"End,omitempty"`
-	// The error code returned for the SQL execution. You can call the [GetAsyncErrorRequestStatByCode](https://help.aliyun.com/document_detail/409804.html) operation to obtain the error code.
+	// The error code of the SQL execution. You can call the [GetAsyncErrorRequestStatByCode](https://help.aliyun.com/document_detail/409804.html) operation to obtain the error code.
 	//
 	// example:
 	//
 	// 1064
 	Fail *string `json:"Fail,omitempty" xml:"Fail,omitempty"`
+	// The list of filter conditions that use the same criteria as DescribeSqlLogRecords. The keys are not case-sensitive. If this parameter and flat filter parameters are specified at the same time, the flat filter parameters take precedence.
+	Filters []*GetDasSQLLogHotDataRequestFilters `json:"Filters,omitempty" xml:"Filters,omitempty" type:"Repeated"`
 	// The IP address of the client.
 	//
 	// > You can specify multiple client IP addresses for a combined query. Separate multiple IP addresses with spaces. Example: `IP1 IP2 IP3`.
@@ -134,13 +138,13 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// or
 	LogicalOperator *string `json:"LogicalOperator,omitempty" xml:"LogicalOperator,omitempty"`
-	// The maximum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.
+	// The maximum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.
 	//
 	// example:
 	//
 	// 100
 	MaxLatancy *int64 `json:"MaxLatancy,omitempty" xml:"MaxLatancy,omitempty"`
-	// The maximum number of records per page for the paging query. Valid values: 5 to 100.
+	// The maximum number of records per page for the paged query. Valid values: 5 to 100.
 	//
 	// example:
 	//
@@ -164,7 +168,7 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// 0
 	MaxSpillCnt *int64 `json:"MaxSpillCnt,omitempty" xml:"MaxSpillCnt,omitempty"`
-	// The minimum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.
+	// The minimum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.
 	//
 	// example:
 	//
@@ -188,7 +192,7 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// 0
 	MinSpillCnt *int64 `json:"MinSpillCnt,omitempty" xml:"MinSpillCnt,omitempty"`
-	// The page number for the paging query. Pages start from 1. Default value: 1.
+	// The page number for the paged query. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
@@ -196,7 +200,7 @@ type GetDasSQLLogHotDataRequest struct {
 	PageNumbers *int64 `json:"PageNumbers,omitempty" xml:"PageNumbers,omitempty"`
 	// The keyword.
 	//
-	// > Fuzzy queries are supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.
+	// > Fuzzy match is supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.
 	//
 	// example:
 	//
@@ -246,7 +250,7 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// select
 	SqlType *string `json:"SqlType,omitempty" xml:"SqlType,omitempty"`
-	// The start time of the query. The time is a UNIX timestamp in milliseconds.
+	// The start time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.
 	//
 	// > You can only query data generated after DAS Enterprise Edition is enabled. The start time cannot be earlier than 7 days before the current time.
 	//
@@ -256,7 +260,7 @@ type GetDasSQLLogHotDataRequest struct {
 	//
 	// 1684734297000
 	Start *int64 `json:"Start,omitempty" xml:"Start,omitempty"`
-	// The execution result. Enter **0*	- to query SQL statements that were successfully executed. You can also enter a specific error code to query the corresponding SQL statements.
+	// The execution result. Enter **0*	- to query successfully executed SQL statements. You can also enter a specific error code to query the corresponding SQL statements.
 	//
 	// example:
 	//
@@ -310,6 +314,10 @@ func (s *GetDasSQLLogHotDataRequest) GetEnd() *int64 {
 
 func (s *GetDasSQLLogHotDataRequest) GetFail() *string {
 	return s.Fail
+}
+
+func (s *GetDasSQLLogHotDataRequest) GetFilters() []*GetDasSQLLogHotDataRequestFilters {
+	return s.Filters
 }
 
 func (s *GetDasSQLLogHotDataRequest) GetHostAddress() *string {
@@ -429,6 +437,11 @@ func (s *GetDasSQLLogHotDataRequest) SetFail(v string) *GetDasSQLLogHotDataReque
 	return s
 }
 
+func (s *GetDasSQLLogHotDataRequest) SetFilters(v []*GetDasSQLLogHotDataRequestFilters) *GetDasSQLLogHotDataRequest {
+	s.Filters = v
+	return s
+}
+
 func (s *GetDasSQLLogHotDataRequest) SetHostAddress(v string) *GetDasSQLLogHotDataRequest {
 	s.HostAddress = &v
 	return s
@@ -545,5 +558,59 @@ func (s *GetDasSQLLogHotDataRequest) SetTransactionId(v string) *GetDasSQLLogHot
 }
 
 func (s *GetDasSQLLogHotDataRequest) Validate() error {
+	if s.Filters != nil {
+		for _, item := range s.Filters {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type GetDasSQLLogHotDataRequestFilters struct {
+	// The key of the filter condition. The key is not case-sensitive. Examples: sqlType and state.
+	//
+	// example:
+	//
+	// sqlType
+	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The value of the filter condition. The value must match the corresponding key.
+	//
+	// example:
+	//
+	// select
+	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+}
+
+func (s GetDasSQLLogHotDataRequestFilters) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetDasSQLLogHotDataRequestFilters) GoString() string {
+	return s.String()
+}
+
+func (s *GetDasSQLLogHotDataRequestFilters) GetKey() *string {
+	return s.Key
+}
+
+func (s *GetDasSQLLogHotDataRequestFilters) GetValue() *string {
+	return s.Value
+}
+
+func (s *GetDasSQLLogHotDataRequestFilters) SetKey(v string) *GetDasSQLLogHotDataRequestFilters {
+	s.Key = &v
+	return s
+}
+
+func (s *GetDasSQLLogHotDataRequestFilters) SetValue(v string) *GetDasSQLLogHotDataRequestFilters {
+	s.Value = &v
+	return s
+}
+
+func (s *GetDasSQLLogHotDataRequestFilters) Validate() error {
 	return dara.Validate(s)
 }

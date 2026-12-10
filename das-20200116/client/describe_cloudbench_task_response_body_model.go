@@ -22,17 +22,17 @@ type iDescribeCloudbenchTaskResponseBody interface {
 }
 
 type DescribeCloudbenchTaskResponseBody struct {
-	// The returned status code.
+	// The status code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The detailed information, including the total number of entries and error codes.
+	// The list of detailed information, including the total number of entries and error codes.
 	Data *DescribeCloudbenchTaskResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message.
+	// The message returned for the request.
 	//
-	// >If the request is successful, **Successful*	- is returned. If the request fails, an error message is returned, such as an error code.
+	// > If the request is successful, **Successful*	- is returned. If the request fails, an error message such as an error code is returned.
 	//
 	// example:
 	//
@@ -44,11 +44,11 @@ type DescribeCloudbenchTaskResponseBody struct {
 	//
 	// B6D17591-B48B-4D31-9CD6-9B9796B2****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// - **true**: The request is successful.
+	// - **true**: The request was successful.
 	//
-	// - **false**: The request fails.
+	// - **false**: The request failed.
 	//
 	// example:
 	//
@@ -119,13 +119,13 @@ func (s *DescribeCloudbenchTaskResponseBody) Validate() error {
 }
 
 type DescribeCloudbenchTaskResponseBodyData struct {
-	// The archiving task ID.
+	// The ID of the archiving task.
 	//
 	// example:
 	//
 	// \"202105211430070112231480820340758****
 	ArchiveJobId *string `json:"ArchiveJobId,omitempty" xml:"ArchiveJobId,omitempty"`
-	// The name of the archived OSS table.
+	// The name of the archived Object Storage Service (OSS) table.
 	//
 	// example:
 	//
@@ -133,21 +133,21 @@ type DescribeCloudbenchTaskResponseBodyData struct {
 	ArchiveOssTableName *string `json:"ArchiveOssTableName,omitempty" xml:"ArchiveOssTableName,omitempty"`
 	// The SQL archiving state. Valid values:
 	//
-	// - **0**: not started.
+	// - **0**: Not started.
 	//
-	// - **1**: completed.
+	// - **1**: Completed.
 	//
-	// - **2**: error.
+	// - **2**: Error.
 	//
-	// - **3**: running.
+	// - **3**: Running.
 	//
-	// - **4**: no download required.
+	// - **4**: No download required.
 	//
 	// example:
 	//
 	// 1
 	ArchiveState *int32 `json:"ArchiveState,omitempty" xml:"ArchiveState,omitempty"`
-	// The backup set ID. You can call the [DescribeBackups](https://help.aliyun.com/document_detail/26273.html) operation to obtain the backup set ID.
+	// The ID of the backup set. You can obtain the ID by calling the [DescribeBackups](https://help.aliyun.com/document_detail/26273.html) operation.
 	//
 	// example:
 	//
@@ -155,9 +155,9 @@ type DescribeCloudbenchTaskResponseBodyData struct {
 	BackupId *string `json:"BackupId,omitempty" xml:"BackupId,omitempty"`
 	// The backup type. Valid values:
 	//
-	// - **TIMESTAMP**: by backup time.
+	// - **TIMESTAMP**: By backup time.
 	//
-	// - **BACKUPID**: by backup set ID.
+	// - **BACKUPID**: By backup set ID.
 	//
 	// example:
 	//
@@ -165,53 +165,53 @@ type DescribeCloudbenchTaskResponseBodyData struct {
 	BackupType *string `json:"BackupType,omitempty" xml:"BackupType,omitempty"`
 	// The substep of the stress testing task. Valid values:
 	//
-	// - **NEW**: task initialization.
+	// - **NEW**: Task initialization.
 	//
-	// - **WAIT_BUY_ECS**: purchasing an ECS instance.
+	// - **WAIT_BUY_ECS**: Purchase an ECS instance.
 	//
-	// - **WAIT_START_ECS**: starting the ECS instance.
+	// - **WAIT_START_ECS**: Start the ECS instance.
 	//
-	// - **WAIT_INSTALL_JDK**: installing JDK.
+	// - **WAIT_INSTALL_JDK**: Install JDK.
 	//
-	// - **WAIT_INSTALL_DBGATEWAY**: installing DBGateway.
+	// - **WAIT_INSTALL_DBGATEWAY**: Install DBGateway.
 	//
-	// - **ADD_SECURITY_IPS_STEP**: configuring the security group whitelist.
+	// - **ADD_SECURITY_IPS_STEP**: Configure the security group whitelist.
 	//
-	// - **ARCHIVE**: archiving full SQL.
+	// - **ARCHIVE**: Archive full SQL statements.
 	//
-	// - **DOWNLOAD**: downloading the full SQL file.
+	// - **DOWNLOAD**: Download the full SQL file.
 	//
-	// - **PROCEED**: preprocessing the full SQL file.
+	// - **PROCEED**: Preprocess the full SQL file.
 	//
-	// - **PRE_LOAD**: preloading the full SQL file.
+	// - **PRE_LOAD**: Preload the full SQL file.
 	//
-	// - **VALIDATE**: functional verification.
+	// - **VALIDATE**: Feature verification.
 	//
-	// - **PRESSURE**: performance stress testing.
+	// - **PRESSURE**: Performance stress testing.
 	//
 	// example:
 	//
 	// PROCEED
 	BenchStep *string `json:"BenchStep,omitempty" xml:"BenchStep,omitempty"`
-	// The status of the stress testing substep. Valid values:
+	// The state of the stress testing substep. Valid values:
 	//
-	// - **NEW**: task initialization.
+	// - **NEW**: Task initialization.
 	//
-	// - **RUNNING**: running.
+	// - **RUNNING**: Running.
 	//
-	// - **FAILED**: failed.
+	// - **FAILED**: Failed.
 	//
-	// - **FINISHED**: completed.
+	// - **FINISHED**: Completed.
 	//
-	// - **Terminated**: terminated.
+	// - **Terminated**: Terminated.
 	//
-	// - **Deleted**: deleted.
+	// - **Deleted**: Deleted.
 	//
 	// example:
 	//
 	// FINISHED
 	BenchStepStatus *string `json:"BenchStepStatus,omitempty" xml:"BenchStepStatus,omitempty"`
-	// The database gateway ID of the stress testing machine.
+	// The ID of the database gateway for the stress testing machine.
 	//
 	// example:
 	//
@@ -219,9 +219,9 @@ type DescribeCloudbenchTaskResponseBodyData struct {
 	ClientGatewayId *string `json:"ClientGatewayId,omitempty" xml:"ClientGatewayId,omitempty"`
 	// The type of the stress testing machine. Valid values:
 	//
-	// - **ECS**: You need to prepare the [Database Gateway](https://help.aliyun.com/document_detail/64905.html) on your own.
+	// - **ECS**: You must prepare your own [database gateway](https://help.aliyun.com/document_detail/64905.html).
 	//
-	// - **DAS_ECS**: an ECS instance automatically purchased and deployed by DAS.
+	// - **DAS_ECS**: The ECS instance automatically purchased and deployed by DAS.
 	//
 	// example:
 	//
@@ -239,7 +239,7 @@ type DescribeCloudbenchTaskResponseBodyData struct {
 	//
 	// hdm_d887b5ccf99fa0dc9a1e5aaac368****
 	DstInstanceUuid *string `json:"DstInstanceUuid,omitempty" xml:"DstInstanceUuid,omitempty"`
-	// The reserved parameter.
+	// A reserved parameter.
 	//
 	// example:
 	//
@@ -251,17 +251,17 @@ type DescribeCloudbenchTaskResponseBodyData struct {
 	//
 	// 3306
 	DstPort *int32 `json:"DstPort,omitempty" xml:"DstPort,omitempty"`
-	// The type of the target instance. Valid values:
+	// The type of the destination instance. Valid values:
 	//
-	// - **Instance*	- (default): instance ID.
+	// - **Instance*	- (default): Target instance ID.
 	//
-	// - **ConnectionString**: endpoint of the instance.
+	// - **ConnectionString**: The endpoint of target instance.
 	//
 	// example:
 	//
 	// Instance
 	DstType *string `json:"DstType,omitempty" xml:"DstType,omitempty"`
-	// The DTS task specification.
+	// The specifications of the DTS task.
 	//
 	// example:
 	//
@@ -279,73 +279,49 @@ type DescribeCloudbenchTaskResponseBodyData struct {
 	//
 	// Migration between RDS instances
 	DtsJobName *string `json:"DtsJobName,omitempty" xml:"DtsJobName,omitempty"`
-	// The DTS task state. Valid values:
+	// The state of the DTS task. Valid values:
 	//
-	// - **NOT_STARTED**: not started.
+	// - **0**: No DTS migration task.
 	//
-	// - **PRE_CHECKING**: precheck in progress.
+	// - **1**: In progress.
 	//
-	// - **PRE_CHECK_FAILED**: precheck failed.
-	//
-	// - **CHECKING**: checking.
-	//
-	// - **MIGRATING**: migrating.
-	//
-	// - **CATCHED**: caught up.
-	//
-	// - **SUSPENDING**: suspending.
-	//
-	// - **MIGRATION_FAILED**: migration failed.
-	//
-	// - **FINISHED**: completed.
-	//
-	// - **INITIALIZING**: synchronization initializing.
-	//
-	// - **INITIALIZE_FAILED**: synchronization initialization failed.
-	//
-	// - **SYNCHRONIZING**: synchronizing.
-	//
-	// - **MODIFYING**: modifying synchronization objects.
-	//
-	// - **SWITCHING**: switching.
-	//
-	// - **FAILED**: failed.
+	// - **2**: Completed.
 	//
 	// example:
 	//
-	// CHECKING
+	// 1
 	DtsJobState *int32 `json:"DtsJobState,omitempty" xml:"DtsJobState,omitempty"`
-	// The DTS task state. Valid values:
+	// The state of the DTS task. Valid values:
 	//
-	// - **NOT_STARTED**: not started.
+	// - **NOT_STARTED**: Not started.
 	//
-	// - **PRE_CHECKING**: precheck in progress.
+	// - **PRE_CHECKING**: Prechecking.
 	//
-	// - **PRE_CHECK_FAILED**: precheck failed.
+	// - **PRE_CHECK_FAILED**: Precheck failed.
 	//
-	// - **CHECKING**: checking.
+	// - **CHECKING**: Checking.
 	//
-	// - **MIGRATING**: migrating.
+	// - **MIGRATING**: Migrating.
 	//
-	// - **CATCHED**: caught up.
+	// - **CATCHED**: Caught up.
 	//
-	// - **SUSPENDING**: suspending.
+	// - **SUSPENDING**: Suspending.
 	//
-	// - **MIGRATION_FAILED**: migration failed.
+	// - **MIGRATION_FAILED**: Migration failed.
 	//
-	// - **FINISHED**: completed.
+	// - **FINISHED**: Completed.
 	//
-	// - **INITIALIZING**: synchronization initializing.
+	// - **INITIALIZING**: Initializing synchronization.
 	//
-	// - **INITIALIZE_FAILED**: synchronization initialization failed.
+	// - **INITIALIZE_FAILED**: Synchronization initialization failed.
 	//
-	// - **SYNCHRONIZING**: synchronizing.
+	// - **SYNCHRONIZING**: Synchronizing.
 	//
-	// - **MODIFYING**: modifying synchronization objects.
+	// - **MODIFYING**: Modifying synchronization objects.
 	//
-	// - **SWITCHING**: switching.
+	// - **SWITCHING**: Switching.
 	//
-	// - **FAILED**: failed.
+	// - **FAILED**: Failed.
 	//
 	// example:
 	//
@@ -357,17 +333,17 @@ type DescribeCloudbenchTaskResponseBodyData struct {
 	//
 	// i-bp1ecr5go2go1****
 	EcsInstanceId *string `json:"EcsInstanceId,omitempty" xml:"EcsInstanceId,omitempty"`
-	// The state after the stress testing task ends. Valid values:
+	// The state of the stress testing task after it ends. Valid values:
 	//
-	// - **WAIT_TARGET**: preparing the target instance for stress testing.
+	// - **WAIT_TARGET**: Prepare the target instance for stress testing.
 	//
-	// - **WAIT_DBGATEWAY**: preparing the stress testing deployment.
+	// - **WAIT_DBGATEWAY**: Prepare the stress testing deployment.
 	//
-	// - **WAIT_SQL**: preparing full SQL.
+	// - **WAIT_SQL**: Prepare full SQL statements.
 	//
-	// - **WAIT_LOGIC**: preparing to start traffic replay.
+	// - **WAIT_LOGIC**: Prepare to start traffic replay.
 	//
-	// >After the stress testing task executes the state specified by EndState, the task directly reaches the completed state.
+	// > After the stress testing task reaches the state specified in EndState, the task directly reaches the completed state.
 	//
 	// example:
 	//
@@ -391,7 +367,7 @@ type DescribeCloudbenchTaskResponseBodyData struct {
 	//
 	// Null
 	External *string `json:"External,omitempty" xml:"External,omitempty"`
-	// The stress testing rate multiplier. The replay rate must be a positive integer. Valid values: **0*	- to **30**. Default value: **1**.
+	// The stress testing multiplier. The replay multiplier must be a positive integer. Valid values: **0*	- to **30**. Default value: **1**.
 	//
 	// example:
 	//
@@ -403,23 +379,23 @@ type DescribeCloudbenchTaskResponseBodyData struct {
 	//
 	// 864000
 	RequestDuration *int64 `json:"RequestDuration,omitempty" xml:"RequestDuration,omitempty"`
-	// The generated stress testing duration. Unit: milliseconds.
+	// The time taken to generate the stress test, in milliseconds.
 	//
 	// example:
 	//
 	// 86400000
 	SmartPressureTime *int32 `json:"SmartPressureTime,omitempty" xml:"SmartPressureTime,omitempty"`
-	// The task source. Valid values:
+	// The source of the task. Valid values:
 	//
-	// - **DAS**.
+	// - **DAS**
 	//
-	// - **OPEN_API**.
+	// - **OPEN_API**
 	//
 	// example:
 	//
 	// DAS
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The reuse information of the full SQL.
+	// The reuse information of full SQL statements.
 	//
 	// example:
 	//
@@ -437,7 +413,7 @@ type DescribeCloudbenchTaskResponseBodyData struct {
 	//
 	// a364e414-e68b-4e5c-9166-65b3a153****
 	SrcInstanceUuid *string `json:"SrcInstanceUuid,omitempty" xml:"SrcInstanceUuid,omitempty"`
-	// The reserved parameter.
+	// A reserved parameter.
 	//
 	// example:
 	//
@@ -445,33 +421,33 @@ type DescribeCloudbenchTaskResponseBodyData struct {
 	SrcPublicIp *string `json:"SrcPublicIp,omitempty" xml:"SrcPublicIp,omitempty"`
 	// The current state of the stress testing task. Valid values:
 	//
-	// - **WAIT_TARGET**: preparing the target instance for stress testing.
+	// - **WAIT_TARGET**: Prepare the target instance for stress testing.
 	//
-	// - **WAIT_DBGATEWAY**: preparing the stress testing deployment.
+	// - **WAIT_DBGATEWAY**: Prepare the stress testing deployment.
 	//
-	// - **WAIT_SQL**: preparing full SQL.
+	// - **WAIT_SQL**: Prepare full SQL statements.
 	//
-	// - **WAIT_LOGIC**: preparing to start traffic replay.
+	// - **WAIT_LOGIC**: Prepare to start traffic replay.
 	//
 	// example:
 	//
 	// WAIT_TARGET
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The running status of the stress testing task. Valid values:
+	// The running state of the stress testing task. Valid values:
 	//
-	// - **SUCCESS**: successful.
+	// - **SUCCESS**: Successful.
 	//
-	// - **IGNORED**: ignored.
+	// - **IGNORED**: Ignored.
 	//
-	// - **RUNNING**: running.
+	// - **RUNNING**: Running.
 	//
-	// - **EXCEPTION**: abnormal.
+	// - **EXCEPTION**: Exception.
 	//
 	// example:
 	//
 	// RUNNING
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The table names involved in the stress testing task.
+	// The names of the tables involved in the stress test.
 	//
 	// example:
 	//
@@ -485,15 +461,15 @@ type DescribeCloudbenchTaskResponseBodyData struct {
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 	// The type of the stress testing task. Valid values:
 	//
-	// - **pressure test*	- (default): intelligent stress testing. The traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.
+	// - **pressure test*	- (default): Intelligent stress testing. Traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.
 	//
-	// - **smart pressure test**: generated stress testing. By analyzing and learning the traffic captured from the target instance within a short period of time, traffic that is consistent with the business model and traffic distribution of the original traffic is generated for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.
+	// - **smart pressure test**: Generated stress testing. Traffic captured from the target instance within a short period is analyzed and learned to generate traffic that has basically the same business model and traffic distribution as the original traffic for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.
 	//
 	// example:
 	//
 	// pressure test
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// The Kafka consumption topic.
+	// The consumption topic of Kafka.
 	//
 	// example:
 	//
@@ -515,7 +491,7 @@ type DescribeCloudbenchTaskResponseBodyData struct {
 	//
 	// V3.0
 	Version *string `json:"Version,omitempty" xml:"Version,omitempty"`
-	// The temporary directory generated by the stress testing task.
+	// The temporary directory generated for stress testing.
 	//
 	// example:
 	//

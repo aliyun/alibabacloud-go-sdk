@@ -28,9 +28,9 @@ type DescribeAutoScalingHistoryResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The elastic scaling history records.
+	// The elastic scaling history.
 	Data *DescribeAutoScalingHistoryResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message.
+	// The message returned by the request.
 	//
 	// > If the request is successful, **Successful*	- is returned. If the request fails, an error message such as an error code is returned.
 	//
@@ -119,7 +119,7 @@ func (s *DescribeAutoScalingHistoryResponseBody) Validate() error {
 }
 
 type DescribeAutoScalingHistoryResponseBodyData struct {
-	// The Redis bandwidth elastic scaling history records. This parameter is not supported.
+	// The Redis bandwidth elastic scaling history. This feature is not supported.
 	Bandwidth []map[string]interface{} `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty" type:"Repeated"`
 	// The instance ID.
 	//
@@ -127,13 +127,13 @@ type DescribeAutoScalingHistoryResponseBodyData struct {
 	//
 	// rm-2ze1jdv45i7l6****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The Redis resource scaling history records. This parameter is not supported.
+	// The Redis resource scaling history. This feature is not supported.
 	Resource []map[string]interface{} `json:"Resource,omitempty" xml:"Resource,omitempty" type:"Repeated"`
-	// The Redis automatic shard scaling history records. This parameter is not supported.
+	// The Redis automatic shard scaling history. This feature is not supported.
 	Shard []map[string]interface{} `json:"Shard,omitempty" xml:"Shard,omitempty" type:"Repeated"`
-	// The automatic performance extension history records.
+	// The history of automatic scaling for performance optimization.
 	SpecHistory []*DescribeAutoScalingHistoryResponseBodyDataSpecHistory `json:"SpecHistory,omitempty" xml:"SpecHistory,omitempty" type:"Repeated"`
-	// The storage expansion history records. This parameter is not supported.
+	// The storage expansion history. This feature is not supported.
 	Storage []map[string]interface{} `json:"Storage,omitempty" xml:"Storage,omitempty" type:"Repeated"`
 }
 
@@ -215,13 +215,13 @@ func (s *DescribeAutoScalingHistoryResponseBodyData) Validate() error {
 type DescribeAutoScalingHistoryResponseBodyDataSpecHistory struct {
 	// The error code returned by the internal scaling task. Valid values:
 	//
-	// - **Insufficient_Balance**: The account balance is insufficient or there are unpaid orders.
+	// - **Insufficient_Balance**: The account balance is insufficient or unpaid orders exist.
 	//
-	// - **REACH_SPEC_UPPERBOUND**: The upper limit of the instance specification has been reached.
+	// - **REACH_SPEC_UPPERBOUND**: The upper limit of the instance specifications is reached.
 	//
-	// - **Control_Error_Timeout_Msg**: The control task timed out.
+	// - **Control_Error_Timeout_Msg**: The management and control task timed out.
 	//
-	// - **Invoke_Rds_Api_Error_Msg**: Failed to call the RDS API.
+	// - **Invoke_Rds_Api_Error_Msg**: Failed to call the ApsaraDB RDS API.
 	//
 	// example:
 	//
@@ -233,7 +233,7 @@ type DescribeAutoScalingHistoryResponseBodyDataSpecHistory struct {
 	//
 	// 4
 	OriginCore *int32 `json:"OriginCore,omitempty" xml:"OriginCore,omitempty"`
-	// The original instance type.
+	// The original instance type code.
 	//
 	// example:
 	//
@@ -245,11 +245,11 @@ type DescribeAutoScalingHistoryResponseBodyDataSpecHistory struct {
 	//
 	// 8
 	OriginMemory *float64 `json:"OriginMemory,omitempty" xml:"OriginMemory,omitempty"`
-	// The type of the automatic performance extension task. Valid values:
+	// The task type for automatic scaling for performance optimization. Valid values:
 	//
-	// - **SCALE_UP**: Automatic specification extension.
+	// - **SCALE_UP**: Automatic scale-up.
 	//
-	// - **SCALE_DOWN**: Automatic specification scale-down.
+	// - **SCALE_DOWN**: Automatic scale-down.
 	//
 	// example:
 	//
@@ -261,7 +261,7 @@ type DescribeAutoScalingHistoryResponseBodyDataSpecHistory struct {
 	//
 	// 8
 	TargetCore *int32 `json:"TargetCore,omitempty" xml:"TargetCore,omitempty"`
-	// The target instance type.
+	// The target instance type code.
 	//
 	// example:
 	//
@@ -273,17 +273,17 @@ type DescribeAutoScalingHistoryResponseBodyDataSpecHistory struct {
 	//
 	// 16
 	TargetMemory *float64 `json:"TargetMemory,omitempty" xml:"TargetMemory,omitempty"`
-	// The task execution status. Valid values:
+	// The execution status of the task. Valid values:
 	//
-	// - **true**: The task was executed successfully.
+	// - **true**: The execution was successful.
 	//
-	// - **false**: The task failed.
+	// - **false**: The execution failed.
 	//
 	// example:
 	//
 	// true
 	TaskExcuteStatus *bool `json:"TaskExcuteStatus,omitempty" xml:"TaskExcuteStatus,omitempty"`
-	// The task execution time. The value is a UNIX timestamp. Unit: milliseconds.
+	// The task execution time. The time is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

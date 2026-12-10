@@ -32,15 +32,15 @@ type iDescribeSlowLogRecordsRequest interface {
 type DescribeSlowLogRecordsRequest struct {
 	// Specifies whether to sort the results in ascending order. Default value: **true**.
 	//
-	// - **true**: Sort in ascending order.
+	// - **true**: Yes.
 	//
-	// - **false**: Sort in descending order.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	Asc *bool `json:"Asc,omitempty" xml:"Asc,omitempty"`
-	// The end time.
+	// The end time of the query. The time is a UNIX timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -66,53 +66,53 @@ type DescribeSlowLogRecordsRequest struct {
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
 	// - **Common to all engines*	-
 	//
-	//   - QueryTimeSeconds: query duration (seconds).
+	//   - QueryTimeSeconds: the query duration in seconds.
 	//
-	//   - Timestamp: timestamp.
+	//   - Timestamp: the timestamp.
 	//
-	// - **SQL-based engines (MySQL / PolarDB for MySQL / PostgreSQL / PolarDB for PostgreSQL / PolarDB for Oracle / PolarDB-X DN)**
+	// - **SQL-based engines (MySQL, PolarDB for MySQL, PostgreSQL, PolarDB for PostgreSQL, PolarDB for Oracle, and PolarDB-X DN)**
 	//
-	//   - LockTimeSeconds: lock time (seconds).
+	//   - LockTimeSeconds: the lock duration in seconds.
 	//
-	//   - RowsExamined: rows examined.
+	//   - RowsExamined: the number of examined rows.
 	//
-	//   - RowsSent: rows returned.
+	//   - RowsSent: the number of returned rows.
 	//
 	// - **MongoDB**
 	//
-	//   - KeysExamined: number of indexes scanned.
+	//   - KeysExamined: the number of scanned index entries.
 	//
-	//   - DocExamined: number of documents scanned.
+	//   - DocExamined: the number of scanned documents.
 	//
-	//   - ReturnNum: rows returned.
+	//   - ReturnNum: the number of returned rows.
 	//
 	// - **SQL Server**
 	//
-	//   - CPUTimeSeconds: CPU time.
+	//   - CPUTimeSeconds: the CPU time.
 	//
-	//   - IOWrites: number of I/O writes.
+	//   - IOWrites: the number of I/O writes.
 	//
-	//   - LastRowsCountAffected: last rows affected.
+	//   - LastRowsCountAffected: the number of rows affected by the last operation.
 	//
-	//   - LogicalIOReads: logical I/O reads.
+	//   - LogicalIOReads: the number of logical I/O reads.
 	//
-	//   - PhysicalIOReads: physical I/O reads.
+	//   - PhysicalIOReads: the number of physical I/O reads.
 	//
-	//   - RowsCountAffected: rows affected.
+	//   - RowsCountAffected: the number of affected rows.
 	//
 	// - **PolarDB-X CN**
 	//
-	//   - RowsSent: rows returned or updated.
+	//   - RowsSent: the number of returned or updated rows.
 	//
-	//   - Frows: rows fetched.
+	//   - Frows: the number of fetched rows.
 	//
-	//   - Scnt: number of physical SQL statements.
+	//   - Scnt: the number of physical SQL statements.
 	//
 	// example:
 	//
 	// QueryTimeSeconds
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The page number. Pages start from page 1.
+	// The page number. Pages start from 1.
 	//
 	// example:
 	//
@@ -124,7 +124,7 @@ type DescribeSlowLogRecordsRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The start time.
+	// The start time of the query. The time is a UNIX timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -239,7 +239,7 @@ func (s *DescribeSlowLogRecordsRequest) Validate() error {
 type DescribeSlowLogRecordsRequestFilters struct {
 	// The filter parameter.
 	//
-	// > For more information, refer to the supplementary description.
+	// > For more information, see the supplementary notes.
 	//
 	// example:
 	//

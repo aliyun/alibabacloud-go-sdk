@@ -22,7 +22,7 @@ type iDescribeSlowLogRecordsResponseBody interface {
 }
 
 type DescribeSlowLogRecordsResponseBody struct {
-	// The status code returned.
+	// The status code.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type DescribeSlowLogRecordsResponseBody struct {
 	Data *DescribeSlowLogRecordsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The message returned for the request.
 	//
-	// >  This parameter returns **Successful*	- when the request succeeds. If the request fails, an exception message is returned, such as an error code.
+	// > If the request is successful, **Successful*	- is returned. If the request fails, an error message such as an error code is returned.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type DescribeSlowLogRecordsResponseBody struct {
 	//
 	// A1C79EE2-D04D-571B-8C60-961FAF8E****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request was successful. Valid values:
 	//
 	// - **true**: The request was successful.
 	//
@@ -131,7 +131,7 @@ type DescribeSlowLogRecordsResponseBodyData struct {
 	//
 	// rm-bp157g54vy772****
 	DbInstanceName *string `json:"DbInstanceName,omitempty" xml:"DbInstanceName,omitempty"`
-	// The end time.
+	// The end time of the query results. The time is in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -145,7 +145,7 @@ type DescribeSlowLogRecordsResponseBodyData struct {
 	ItemsNumbers *int64 `json:"ItemsNumbers,omitempty" xml:"ItemsNumbers,omitempty"`
 	// The returned data.
 	Logs []*DescribeSlowLogRecordsResponseBodyDataLogs `json:"Logs,omitempty" xml:"Logs,omitempty" type:"Repeated"`
-	// The maximum number of records per page for the paged query. Valid values: 5 to 100.
+	// The maximum number of records per page for paging. Valid values: 5 to 100.
 	//
 	// example:
 	//
@@ -157,13 +157,13 @@ type DescribeSlowLogRecordsResponseBodyData struct {
 	//
 	// node123
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// The page number for the paged query. The value starts from 1. Default value: 1.
+	// The page number for paging. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumbers *int32 `json:"PageNumbers,omitempty" xml:"PageNumbers,omitempty"`
-	// The start time.
+	// The start time of the query results. The time is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -295,9 +295,9 @@ type DescribeSlowLogRecordsResponseBodyDataLogs struct {
 	//
 	// user1
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// The application name.
+	// The name of the application.
 	//
-	// > Only ApsaraDB RDS for SQL Server instances are supported.
+	// > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
 	//
 	// example:
 	//
@@ -305,21 +305,21 @@ type DescribeSlowLogRecordsResponseBodyDataLogs struct {
 	ApplicationName *string `json:"ApplicationName,omitempty" xml:"ApplicationName,omitempty"`
 	// The CPU query time.
 	//
-	// > Only ApsaraDB RDS for SQL Server instances are supported.
+	// > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
 	//
 	// example:
 	//
 	// 50
 	CPUTime *float64 `json:"CPUTime,omitempty" xml:"CPUTime,omitempty"`
-	// The CPU query time, in seconds.
+	// The CPU query time in seconds.
 	//
-	// > Only ApsaraDB RDS for SQL Server instances are supported.
+	// > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
 	//
 	// example:
 	//
 	// 100
 	CPUTimeSeconds *float64 `json:"CPUTimeSeconds,omitempty" xml:"CPUTimeSeconds,omitempty"`
-	// The client IP address connected to the Redis proxy.
+	// The IP address of the client that connects to the Redis proxy.
 	//
 	// example:
 	//
@@ -333,13 +333,13 @@ type DescribeSlowLogRecordsResponseBodyDataLogs struct {
 	Cmd *string `json:"Cmd,omitempty" xml:"Cmd,omitempty"`
 	// The slow query statement.
 	//
-	// > Only ApsaraDB Tair (Redis® OSS-Compatible) database instances are supported.
+	// > This parameter is supported only by Tair (Redis OSS-compatible) instances.
 	//
 	// example:
 	//
 	// GET async_c4d163675f44fe83f6214cf9ba5exxxx
 	Command *string `json:"Command,omitempty" xml:"Command,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// example:
 	//
@@ -357,33 +357,37 @@ type DescribeSlowLogRecordsResponseBodyDataLogs struct {
 	//
 	// rm-2zebg30mk056g****
 	DbInstanceName *string `json:"DbInstanceName,omitempty" xml:"DbInstanceName,omitempty"`
-	// The number of documents scanned during the MongoDB operation.
+	// The number of documents scanned when the MongoDB operation is executed.
 	//
 	// example:
 	//
 	// 100
 	DocsExamined *string `json:"DocsExamined,omitempty" xml:"DocsExamined,omitempty"`
-	// The extension field that contains additional information about the SQL execution.
+	// The extended field, which contains additional information about the SQL execution.
 	//
-	// > Only PolarDB for MySQL instances are supported.
+	// > This parameter is supported only by PolarDB for MySQL instances.
+	//
+	// example:
+	//
+	// {"use_imci": 0, "imci_flag": 2, "pq_workers": 0, "estimated_cost": 0, "estimated_cost_imci": -1}
 	ExtText *string `json:"ExtText,omitempty" xml:"ExtText,omitempty"`
-	// Indicates whether the SQL execution was successful. 0 indicates success. A non-zero value indicates failure.
+	// Indicates whether the SQL statement was executed successfully. A value of 0 indicates success, and a non-zero value indicates a failed execution.
 	//
-	// > Only ApsaraDB for Lindorm instances are supported.
+	// > This parameter is supported only by ApsaraDB for Lindorm instances.
 	//
 	// example:
 	//
 	// 1
 	Fail *string `json:"Fail,omitempty" xml:"Fail,omitempty"`
-	// The number of rows fetched by the compute node (CN) of the PolarDB-X 2.0 database.
+	// The number of pulled rows on the compute node (CN) of a PolarDB-X 2.0 instance.
 	//
-	// > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+	// > This parameter is supported only by PolarDB-X 2.0 instances.
 	//
 	// example:
 	//
 	// 10
 	Frows *int64 `json:"Frows,omitempty" xml:"Frows,omitempty"`
-	// The source address.
+	// The source.
 	//
 	// example:
 	//
@@ -391,19 +395,19 @@ type DescribeSlowLogRecordsResponseBodyDataLogs struct {
 	HostAddress *string `json:"HostAddress,omitempty" xml:"HostAddress,omitempty"`
 	// The number of I/O writes.
 	//
-	// > Only ApsaraDB RDS for SQL Server instances are supported.
+	// > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
 	//
 	// example:
 	//
 	// 1
 	IOWrites *int64 `json:"IOWrites,omitempty" xml:"IOWrites,omitempty"`
-	// The instance name.
+	// The name of the instance.
 	//
 	// example:
 	//
 	// test
 	InsName *string `json:"InsName,omitempty" xml:"InsName,omitempty"`
-	// The number of index rows scanned in MongoDB.
+	// The number of index entries scanned in MongoDB.
 	//
 	// example:
 	//
@@ -411,7 +415,7 @@ type DescribeSlowLogRecordsResponseBodyDataLogs struct {
 	KeysExamined *string `json:"KeysExamined,omitempty" xml:"KeysExamined,omitempty"`
 	// The number of rows affected by the last statement.
 	//
-	// > Only ApsaraDB RDS for SQL Server instances are supported.
+	// > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
 	//
 	// example:
 	//
@@ -423,7 +427,7 @@ type DescribeSlowLogRecordsResponseBodyDataLogs struct {
 	//
 	// 100
 	LockTime *float64 `json:"LockTime,omitempty" xml:"LockTime,omitempty"`
-	// The lock wait time, in seconds.
+	// The lock wait time in seconds.
 	//
 	// example:
 	//
@@ -431,7 +435,7 @@ type DescribeSlowLogRecordsResponseBodyDataLogs struct {
 	LockTimeSeconds *float64 `json:"LockTimeSeconds,omitempty" xml:"LockTimeSeconds,omitempty"`
 	// The number of logical reads.
 	//
-	// > Only ApsaraDB RDS for SQL Server instances are supported.
+	// > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
 	//
 	// example:
 	//
@@ -439,7 +443,7 @@ type DescribeSlowLogRecordsResponseBodyDataLogs struct {
 	LogicalIOReads *int64 `json:"LogicalIOReads,omitempty" xml:"LogicalIOReads,omitempty"`
 	// The namespace.
 	//
-	// > Only ApsaraDB for MongoDB instances are supported.
+	// > This parameter is supported only by ApsaraDB for MongoDB instances.
 	//
 	// example:
 	//
@@ -453,25 +457,29 @@ type DescribeSlowLogRecordsResponseBodyDataLogs struct {
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
 	// The operation type.
 	//
-	// > Only ApsaraDB for MongoDB instances are supported.
+	// > This parameter is supported only by ApsaraDB for MongoDB instances.
 	//
 	// example:
 	//
 	// getMore
 	OpType *string `json:"OpType,omitempty" xml:"OpType,omitempty"`
-	// The execution time at the Redis proxy.
+	// The execution time at the Redis proxy layer.
 	//
 	// example:
 	//
 	// 2026-09-18 10:54:55.311
 	OriginTime *string `json:"OriginTime,omitempty" xml:"OriginTime,omitempty"`
-	// The parameter values attached to the SQL statement in parameter query scenarios. Multiple parameters are separated by commas (,).
+	// The parameter values passed to the SQL statement in parameterized query scenarios. Multiple parameters are separated by commas.
 	//
-	// > Only ApsaraDB for Lindorm database instances are supported.
+	// > This parameter is supported only by ApsaraDB for Lindorm instances.
+	//
+	// example:
+	//
+	// [ 0x61, 2 , 1000 , 2000 ]
 	Params *string `json:"Params,omitempty" xml:"Params,omitempty"`
 	// The number of physical reads.
 	//
-	// > Only ApsaraDB RDS for SQL Server instances are supported.
+	// > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
 	//
 	// example:
 	//
@@ -485,13 +493,13 @@ type DescribeSlowLogRecordsResponseBodyDataLogs struct {
 	Psql *string `json:"Psql,omitempty" xml:"Psql,omitempty"`
 	// The query ID.
 	//
-	// > Only ApsaraDB for MongoDB instances are supported.
+	// > This parameter is supported only by ApsaraDB for MongoDB instances.
 	//
 	// example:
 	//
 	// d236d0c4ae8485f6ffe5fdbe5e1bdxxx
 	QueryId *string `json:"QueryId,omitempty" xml:"QueryId,omitempty"`
-	// The time when the query started. Format: yyyy-MM-dd hh:mm:ss (UTC).
+	// The start time of the query. The time is in the yyyy-MM-dd hh:mm:ss format (UTC).
 	//
 	// example:
 	//
@@ -503,35 +511,35 @@ type DescribeSlowLogRecordsResponseBodyDataLogs struct {
 	//
 	// 121
 	QueryTime *int64 `json:"QueryTime,omitempty" xml:"QueryTime,omitempty"`
-	// The query duration, in seconds.
+	// The query duration in seconds.
 	//
 	// example:
 	//
 	// 100
 	QueryTimeSeconds *float64 `json:"QueryTimeSeconds,omitempty" xml:"QueryTimeSeconds,omitempty"`
-	// The error message when the slow query execution fails.
+	// The information returned when a slow query execution error occurs.
 	//
-	// > Only ApsaraDB for Lindorm instances are supported.
+	// > This parameter is supported only by ApsaraDB for Lindorm instances.
 	//
 	// example:
 	//
-	// create-by-mse-can-not-delete
+	// Query execution was interrupted
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
 	// The unique identifier of the slow query log record.
 	//
-	// > Only ApsaraDB for Lindorm instances are supported.
+	// > This parameter is supported only by ApsaraDB for Lindorm instances.
 	//
 	// example:
 	//
-	// hotspot-request-001
+	// d0d033a2-5111-4b8f-bb77-8ba11f0124bd
 	ReqId *string `json:"ReqId,omitempty" xml:"ReqId,omitempty"`
-	// The request packet size at the Redis proxy layer, in bytes.
+	// The size of the request packet at the Redis proxy layer in bytes.
 	//
 	// example:
 	//
 	// 58
 	RequestSize *int64 `json:"RequestSize,omitempty" xml:"RequestSize,omitempty"`
-	// The response packet size at the Redis proxy layer, in bytes.
+	// The size of the response packet at the Redis proxy layer in bytes.
 	//
 	// example:
 	//
@@ -543,43 +551,43 @@ type DescribeSlowLogRecordsResponseBodyDataLogs struct {
 	//
 	// test
 	ReturnItemNumbers *string `json:"ReturnItemNumbers,omitempty" xml:"ReturnItemNumbers,omitempty"`
-	// The number of rows returned.
+	// The number of returned rows.
 	//
-	// > Only ApsaraDB for MongoDB instances are supported.
+	// > This parameter is supported only by ApsaraDB for MongoDB instances.
 	//
 	// example:
 	//
 	// 20
 	ReturnNum *string `json:"ReturnNum,omitempty" xml:"ReturnNum,omitempty"`
-	// The total number of rows updated or returned by the compute nodes of the PolarDB-X 2.0 database instance.
+	// The total number of updated or returned rows on the compute node of a PolarDB-X 2.0 database instance.
 	//
-	// > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+	// > This parameter is supported only by PolarDB-X 2.0 instances.
 	//
 	// example:
 	//
 	// 20
 	Rows *int64 `json:"Rows,omitempty" xml:"Rows,omitempty"`
-	// The number of rows affected.
+	// The number of affected rows.
 	//
-	// > Only ApsaraDB RDS for SQL Server instances are supported.
+	// > This parameter is supported only by ApsaraDB RDS for SQL Server instances.
 	//
 	// example:
 	//
 	// 10
 	RowsCountAffected *int64 `json:"RowsCountAffected,omitempty" xml:"RowsCountAffected,omitempty"`
-	// The number of rows scanned.
+	// The number of scanned rows.
 	//
 	// example:
 	//
 	// 100
 	RowsExamined *int64 `json:"RowsExamined,omitempty" xml:"RowsExamined,omitempty"`
-	// The number of rows returned.
+	// The number of returned rows.
 	//
 	// example:
 	//
 	// 10
 	RowsSent *int64 `json:"RowsSent,omitempty" xml:"RowsSent,omitempty"`
-	// The total response time at the Redis proxy layer, in microseconds.
+	// The total response time at the Redis proxy layer in microseconds.
 	//
 	// example:
 	//
@@ -597,9 +605,9 @@ type DescribeSlowLogRecordsResponseBodyDataLogs struct {
 	//
 	// HTTPS
 	Scheme *string `json:"Scheme,omitempty" xml:"Scheme,omitempty"`
-	// The number of data node (DN) requests from the compute node (CN) of the PolarDB-X 2.0 database.
+	// The number of requests to the data node (DN) from the compute node (CN) of a PolarDB-X 2.0 instance.
 	//
-	// > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+	// > This parameter is supported only by PolarDB-X 2.0 instances.
 	//
 	// example:
 	//
@@ -625,21 +633,21 @@ type DescribeSlowLogRecordsResponseBodyDataLogs struct {
 	//
 	// SELECT
 	SqlType *string `json:"SqlType,omitempty" xml:"SqlType,omitempty"`
-	// The sub-instance ID.
+	// The child instance ID.
 	//
 	// example:
 	//
 	// r-8vb219d10038****
 	SubInstanceId *string `json:"SubInstanceId,omitempty" xml:"SubInstanceId,omitempty"`
-	// The table name.
+	// The name of the table.
 	//
 	// example:
 	//
 	// tableNameExample
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The template ID of the PolarDB-X 2.0 database.
+	// The template ID of a PolarDB-X 2.0 instance.
 	//
-	// > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+	// > This parameter is supported only by PolarDB-X 2.0 instances.
 	//
 	// example:
 	//
@@ -651,15 +659,15 @@ type DescribeSlowLogRecordsResponseBodyDataLogs struct {
 	//
 	// 57472578
 	ThreadId *string `json:"ThreadId,omitempty" xml:"ThreadId,omitempty"`
-	// The timestamp.
+	// The log time. The time is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1747118812
 	Timestamp *int64 `json:"Timestamp,omitempty" xml:"Timestamp,omitempty"`
-	// The trace ID of PolarDB-X 2.0, which is the execute ID of the SQL statement on the database data node.
+	// The trace ID of a PolarDB-X 2.0 instance, which is the execution ID of the SQL statement on the data node.
 	//
-	// > Only ApsaraDB PolarDB-X 2.0 database instances are supported.
+	// > This parameter is supported only by PolarDB-X 2.0 instances.
 	//
 	// example:
 	//
@@ -1189,13 +1197,13 @@ func (s *DescribeSlowLogRecordsResponseBodyDataLogs) Validate() error {
 }
 
 type DescribeSlowLogRecordsResponseBodyDataLogsSqlTag struct {
-	// The remarks.
+	// The comment.
 	//
 	// example:
 	//
 	// test
 	Comments *string `json:"Comments,omitempty" xml:"Comments,omitempty"`
-	// sqlid。
+	// The SQL ID.
 	//
 	// example:
 	//

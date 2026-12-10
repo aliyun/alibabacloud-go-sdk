@@ -22,7 +22,7 @@ type iGetPfsSqlSampleResponseBody interface {
 }
 
 type GetPfsSqlSampleResponseBody struct {
-	// The returned status code.
+	// The status code returned.
 	//
 	// example:
 	//
@@ -141,7 +141,7 @@ type GetPfsSqlSampleResponseBodyData struct {
 	//
 	// testDB
 	Db *string `json:"Db,omitempty" xml:"Db,omitempty"`
-	// The end event ID. This parameter is NULL by default when the event starts and is updated to the current event ID of the thread when the event ends.
+	// The end event ID. This parameter defaults to NULL at the start of an event and is updated to the current event ID of the thread at the end of the event.
 	//
 	// example:
 	//
@@ -187,7 +187,7 @@ type GetPfsSqlSampleResponseBodyData struct {
 	//
 	// example:
 	//
-	// xxxxx
+	// 58275984
 	LogicId *string `json:"LogicId,omitempty" xml:"LogicId,omitempty"`
 	// Indicates whether the server could not find a good index to use for the statement. Valid values:
 	//
@@ -237,7 +237,7 @@ type GetPfsSqlSampleResponseBodyData struct {
 	RowsSent *int32 `json:"RowsSent,omitempty" xml:"RowsSent,omitempty"`
 	// The number of joins that perform table scans without using indexes.
 	//
-	// 	Notice: This parameter counts the joins that do not use indexes during a join query. If the value is not 0, check the table indexes.
+	// 	Notice: This parameter counts the number of joins that do not use indexes. If the value is not 0, carefully check the table indexes.
 	//
 	// example:
 	//
@@ -257,7 +257,7 @@ type GetPfsSqlSampleResponseBodyData struct {
 	SelectRange *int32 `json:"SelectRange,omitempty" xml:"SelectRange,omitempty"`
 	// The number of joins without keys that check for key usage after each row.
 	//
-	// 	Notice: This parameter counts the joins that do not use indexes during a join query. If the value is not 0, check the table indexes.
+	// 	Notice: This parameter counts the number of joins that do not use indexes. If the value is not 0, carefully check the table indexes.
 	//
 	// example:
 	//
@@ -275,7 +275,7 @@ type GetPfsSqlSampleResponseBodyData struct {
 	//
 	// 0
 	SortMergePasses *int32 `json:"SortMergePasses,omitempty" xml:"SortMergePasses,omitempty"`
-	// The number of sorts that use a range.
+	// The number of sorts performed using a range.
 	//
 	// example:
 	//
@@ -299,7 +299,7 @@ type GetPfsSqlSampleResponseBodyData struct {
 	//
 	// select 	- from xxxx where ****
 	Sql *string `json:"Sql,omitempty" xml:"Sql,omitempty"`
-	// The SQL ID.
+	// The SQL statement ID.
 	//
 	// example:
 	//

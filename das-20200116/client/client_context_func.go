@@ -1323,15 +1323,15 @@ func (client *Client) DeleteStopGatewayWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the list of data audit alert logs to facilitate alert search and processing.
+// Queries a list of data audit alert logs to facilitate alert search and alert processing.
 //
 // Description:
 //
-// To use this operation, you must meet the following prerequisites:
+// To use this operation, the following prerequisites must be met:
 //
-// - When using the Alibaba Cloud or DAS SDK, use the latest version.
+// - If you use the Alibaba Cloud or DAS SDK, use the latest version.
 //
-// - When using the SDK to call DAS, specify the region as cn-shanghai.
+// - When you use the SDK to call DAS, you must set the region to cn-shanghai.
 //
 // @param request - DescribeAuditLogsRequest
 //
@@ -1527,15 +1527,15 @@ func (client *Client) DescribeAutoScalingConfigWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the elastic scaling history of an instance.
+// Invokes the DescribeAutoScalingHistory operation to query the elastic scaling history of an instance.
 //
 // Description:
 //
-// - Currently, only the automatic performance scaling history of ApsaraDB RDS for MySQL instances in the high-availability series with cloud disks is supported.
+// - Currently, only the history of automatic scaling for performance optimization for ApsaraDB RDS for MySQL instances of the high availability series with cloud disks is supported.
 //
-// - When using the Alibaba Cloud or DAS SDK, use the latest version.
+// - Use the latest version of the Alibaba Cloud or DAS SDK.
 //
-// - When you invoke DAS by using the SDK, set the region to cn-shanghai.
+// - When you use an SDK to invoke DAS, set the region to cn-shanghai.
 //
 // @param request - DescribeAutoScalingHistoryRequest
 //
@@ -1709,7 +1709,7 @@ func (client *Client) DescribeCacheAnalysisJobsWithContext(ctx context.Context, 
 //
 // Description:
 //
-// Database Autonomy Service (DAS) provides intelligent stress testing features to help you verify whether your instance specifications need to be scaled up to effectively handle service traffic peaks. For more information, see [Intelligent stress testing](https://help.aliyun.com/document_detail/155068.html).
+// Database Autonomy Service (DAS) provides the intelligent stress testing features to help you authenticate is scaling necessary for your instance specifications to effectively handle service traffic spikes. For more information, see [Intelligent stress testing](https://help.aliyun.com/document_detail/155068.html).
 //
 // @param request - DescribeCloudBenchTasksRequest
 //
@@ -1773,11 +1773,11 @@ func (client *Client) DescribeCloudBenchTasksWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries a stress testing task.
+// Queries stress testing tasks.
 //
 // Description:
 //
-// Database Autonomy Service (DAS) provides stress testing features to help you verify whether your instance specifications need to be scaled up to effectively handle service traffic peaks. For more information, see [Intelligent stress testing](https://help.aliyun.com/document_detail/155068.html).
+// Database Autonomy Service (DAS) provides intelligent stress testing features to help you authenticate if it is necessary to scale up your instance specifications to effectively handle service traffic spikes. For more information, see [Intelligent stress testing](https://help.aliyun.com/document_detail/155068.html).
 //
 // @param request - DescribeCloudbenchTaskRequest
 //
@@ -2521,21 +2521,21 @@ func (client *Client) DescribeSlowLogHistogramAsyncWithContext(ctx context.Conte
 
 // Summary:
 //
-// Queries slow query log records of a database instance. You can filter and sort the results by multiple conditions.
+// Queries the slow query log records of a database instance and supports filtering and sorting by multiple conditions.
 //
 // Description:
 //
-// - InstanceId is the instance ID. This parameter is required.
+// - `InstanceId` is the instance ID and is a required parameter.
 //
-// - StartTime and EndTime specify the time range for the query. These parameters are required.
+// - `StartTime` and `EndTime` specify the time range for the query and are required parameters.
 //
-// - Settings PageNumber and PageSize to retrieve results by paging.
+// - You can specify the Settings for `PageNumber` and `PageSize` to obtain results through paging.
 //
-// - Use the OrderBy parameter to sort the results. For more information about the sortable fields, refer to the References.
+// - You can use the `OrderBy` parameter to sort the results. For sortable fields, see References.
 //
-// - Use the Filters parameter to further refine query conditions, such as filtering by host address or SQL ID.
+// - You can use the `Filters` parameter to further refine the query conditions, such as filtering by host address or SQL ID.
 //
-// <notice>Certain database types, such as PostgreSQL and PolarDB for PostgreSQL, do not support specific sorting methods. Select appropriate parameters based on your database type.</notice>
+// <notice>Some database engines, such as PostgreSQL and PolarDB for PostgreSQL, do not support specific sorting methods. Select appropriate parameters as needed.</notice>
 //
 // @param request - DescribeSlowLogRecordsRequest
 //
@@ -2613,21 +2613,21 @@ func (client *Client) DescribeSlowLogRecordsWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves slow query log statistics information.
+// Queries slow query log statistics information.
 //
 // Description:
 //
 // *Before you invoke this operation, make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/156195.html) of Database Autonomy Service (DAS).**
 //
-// You must meet the following prerequisites before you invoke this operation:
+// Before you invoke this operation, ensure that the following prerequisites are met:
 //
-// - The requested instance has Alibaba Cloud Managed Services enabled.
+// - Intelligent Alibaba Cloud Managed Services are enabled for the instance.
 //
-// - Use the latest version of the Alibaba Cloud SDK or DAS SDK.
+// - If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.
 //
-// - When you use the SDK to invoke DAS, you must set the region to cn-shanghai.
+// - When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
 //
-// This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.
+// This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.
 //
 // @param request - DescribeSlowLogStatisticRequest
 //
@@ -3335,13 +3335,13 @@ func (client *Client) DescribeTopHotKeysWithContext(ctx context.Context, request
 
 // Summary:
 //
-// 查询明细数据列表
+// Invokes the DescribeTopKeys operation to perform a paging query for the hotkey or big call details of a Lindorm instance within a specified time range.
 //
 // Description:
 //
-// 本接口仅适用于 Lindorm 实例。
+// This operation is applicable only to Lindorm instances.
 //
-//   - 使用阿里云或 DAS 的 SDK 时，建议使用最新版本。
+//   - Use the latest version of the Alibaba Cloud or DAS SDK.
 //
 // @param request - DescribeTopKeysRequest
 //
@@ -4710,13 +4710,13 @@ func (client *Client) GetDasProServiceUsageWithContext(ctx context.Context, requ
 //
 // - Use the latest version of the Alibaba Cloud SDK or DAS SDK.
 //
-// - Specify cn-shanghai as the region when you use the SDK to call DAS.
+// - When you use the SDK to call DAS, you must set the region to cn-shanghai.
 //
-// - This operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.
+// - The operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.
 //
 // - Log indexing is enabled for the instance.
 //
-// > The start time of the query cannot be earlier than 7 days ago. The interval between the start time and the end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.
+// > The query start time cannot be earlier than 7 days ago. The interval between the query start time and the query end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.
 //
 // @param request - GetDasSQLLogHotDataRequest
 //
@@ -4730,6 +4730,11 @@ func (client *Client) GetDasSQLLogHotDataWithContext(ctx context.Context, reques
 			return _result, _err
 		}
 	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Filters) {
+		query["Filters"] = request.Filters
+	}
+
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.AccountName) {
 		body["AccountName"] = request.AccountName
@@ -4844,7 +4849,8 @@ func (client *Client) GetDasSQLLogHotDataWithContext(ctx context.Context, reques
 	}
 
 	req := &openapiutil.OpenApiRequest{
-		Body: openapiutil.ParseToMap(body),
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetDasSQLLogHotData"),
@@ -4944,11 +4950,11 @@ func (client *Client) GetDeadLockDetailWithContext(ctx context.Context, request 
 //
 // Description:
 //
-// - This operation is applicable only to ApsaraDB RDS for SQL Server instances.
+// This operation is applicable only to ApsaraDB RDS for SQL Server instances.
 //
-// - If you use an Alibaba Cloud SDK or Database Autonomy Service (DAS) SDK to call this operation, we recommend that you use the latest version of the SDK.
+//   - Use the latest version of the Alibaba Cloud or DAS SDK.
 //
-// - If you use an SDK to call the API operations of DAS, you must set the region ID to cn-shanghai.
+//   - When you use the SDK to call DAS, set the region to cn-shanghai.
 //
 // @param request - GetDeadLockDetailListRequest
 //
@@ -6300,19 +6306,19 @@ func (client *Client) GetPfsMetricTrendsWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Retrieves the SQL sample data for the Performance Insight (New Version) feature.
+// Queries the SQL sample data for the Performance Insight (New Version) feature.
 //
 // Description:
 //
 // Before you call this operation, ensure that the following prerequisites are met:
 //
-// - If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.
+// - When using the Alibaba Cloud SDK or the DAS SDK, use the latest version.
 //
-// - When you use the SDK to call DAS, set the region to cn-shanghai.
+// - When using an SDK to call DAS, set the region to cn-shanghai.
 //
-// - The destination database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.
+// - The target database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.
 //
-// - The Performance Insight (New Version) feature is enabled for the destination database instance. For more information, see [Performance Insight (New Version)](https://help.aliyun.com/document_detail/469117.html).
+// - The Performance Insight (New Version) feature is enabled for the target database instance. For more information, see [Performance Insight (New Version)](https://help.aliyun.com/document_detail/469117.html).
 //
 // @param request - GetPfsSqlSampleRequest
 //
