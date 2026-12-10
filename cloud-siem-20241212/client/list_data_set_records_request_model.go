@@ -11,6 +11,8 @@ type iListDataSetRecordsRequest interface {
 	GoString() string
 	SetDataSetId(v string) *ListDataSetRecordsRequest
 	GetDataSetId() *string
+	SetDataSetRecordId(v string) *ListDataSetRecordsRequest
+	GetDataSetRecordId() *string
 	SetFilter(v string) *ListDataSetRecordsRequest
 	GetFilter() *string
 	SetLang(v string) *ListDataSetRecordsRequest
@@ -42,7 +44,13 @@ type ListDataSetRecordsRequest struct {
 	//
 	// dataset-nhcrmjpx1zsorlaq****
 	DataSetId *string `json:"DataSetId,omitempty" xml:"DataSetId,omitempty"`
-	// The JSON string for field fuzzy match. Example:
+	// The ID of the dataset record.
+	//
+	// example:
+	//
+	// tf-t0-3-record
+	DataSetRecordId *string `json:"DataSetRecordId,omitempty" xml:"DataSetRecordId,omitempty"`
+	// The fuzzy match filter for fields. The value is a JSON string. Example:
 	//
 	// {"field1":"value1","field2":"value2"}
 	//
@@ -74,19 +82,19 @@ type ListDataSetRecordsRequest struct {
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The sort direction. Valid values:
 	//
-	// - "desc" (default): Descending order.
+	// - desc (default)
 	//
-	// - "asc": Ascending order.
+	// - asc
 	//
 	// example:
 	//
 	// desc
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The field by which to sort. Valid values:
+	// The field by which to sort the results. Valid values:
 	//
-	// - "updatetime" (default): Update time.
+	// - updatetime (default)
 	//
-	// - "createtime": Creation time.
+	// - createtime
 	//
 	// example:
 	//
@@ -94,25 +102,21 @@ type ListDataSetRecordsRequest struct {
 	OrderField *string `json:"OrderField,omitempty" xml:"OrderField,omitempty"`
 	// The current page number.
 	//
-	// This parameter is required.
-	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries to return on each page.
 	//
-	// This parameter is required.
-	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+	// The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
 	//
 	// - cn-hangzhou: Assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: Assets are located outside the Chinese mainland.
+	// - ap-southeast-1: Assets are located outside China.
 	//
 	// example:
 	//
@@ -136,6 +140,10 @@ func (s ListDataSetRecordsRequest) GoString() string {
 
 func (s *ListDataSetRecordsRequest) GetDataSetId() *string {
 	return s.DataSetId
+}
+
+func (s *ListDataSetRecordsRequest) GetDataSetRecordId() *string {
+	return s.DataSetRecordId
 }
 
 func (s *ListDataSetRecordsRequest) GetFilter() *string {
@@ -180,6 +188,11 @@ func (s *ListDataSetRecordsRequest) GetRoleFor() *int64 {
 
 func (s *ListDataSetRecordsRequest) SetDataSetId(v string) *ListDataSetRecordsRequest {
 	s.DataSetId = &v
+	return s
+}
+
+func (s *ListDataSetRecordsRequest) SetDataSetRecordId(v string) *ListDataSetRecordsRequest {
+	s.DataSetRecordId = &v
 	return s
 }
 

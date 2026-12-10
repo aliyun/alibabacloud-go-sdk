@@ -16,7 +16,7 @@ type iCreateDataSetResponseBody interface {
 }
 
 type CreateDataSetResponseBody struct {
-	// The dataset creation result.
+	// The result of the dataset creation.
 	DataSetRecordStatistic *CreateDataSetResponseBodyDataSetRecordStatistic `json:"DataSetRecordStatistic,omitempty" xml:"DataSetRecordStatistic,omitempty" type:"Struct"`
 	// The ID of the request.
 	//

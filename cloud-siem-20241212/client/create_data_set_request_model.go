@@ -13,6 +13,8 @@ type iCreateDataSetRequest interface {
 	GetDataSetDescription() *string
 	SetDataSetFieldKeyName(v string) *CreateDataSetRequest
 	GetDataSetFieldKeyName() *string
+	SetDataSetFieldNames(v string) *CreateDataSetRequest
+	GetDataSetFieldNames() *string
 	SetDataSetFileName(v string) *CreateDataSetRequest
 	GetDataSetFileName() *string
 	SetDataSetName(v string) *CreateDataSetRequest
@@ -46,9 +48,13 @@ type CreateDataSetRequest struct {
 	//
 	// ip
 	DataSetFieldKeyName *string `json:"DataSetFieldKeyName,omitempty" xml:"DataSetFieldKeyName,omitempty"`
-	// The name of the uploaded dataset file.
+	// The JSON string array used to create an empty dataset. The array can contain up to 10 unique fields and must include DataSetFieldKeyName. This parameter is required if no file is uploaded.
 	//
-	// This parameter is required.
+	// example:
+	//
+	// ["key","value"]
+	DataSetFieldNames *string `json:"DataSetFieldNames,omitempty" xml:"DataSetFieldNames,omitempty"`
+	// The name of the uploaded dataset file.
 	//
 	// example:
 	//
@@ -90,13 +96,13 @@ type CreateDataSetRequest struct {
 	//
 	// - **en**: English.
 	//
-	// Note: This parameter is actually required. If you omit this parameter, the API returns a 400 error with the message "The specified Lang can not be empty."
+	// Note: This parameter is actually required. If it is omitted, the API returns a 400 error: "The specified Lang can not be empty."
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+	// The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
 	//
 	// - cn-hangzhou: Assets are located in the Chinese mainland.
 	//
@@ -128,6 +134,10 @@ func (s *CreateDataSetRequest) GetDataSetDescription() *string {
 
 func (s *CreateDataSetRequest) GetDataSetFieldKeyName() *string {
 	return s.DataSetFieldKeyName
+}
+
+func (s *CreateDataSetRequest) GetDataSetFieldNames() *string {
+	return s.DataSetFieldNames
 }
 
 func (s *CreateDataSetRequest) GetDataSetFileName() *string {
@@ -169,6 +179,11 @@ func (s *CreateDataSetRequest) SetDataSetDescription(v string) *CreateDataSetReq
 
 func (s *CreateDataSetRequest) SetDataSetFieldKeyName(v string) *CreateDataSetRequest {
 	s.DataSetFieldKeyName = &v
+	return s
+}
+
+func (s *CreateDataSetRequest) SetDataSetFieldNames(v string) *CreateDataSetRequest {
+	s.DataSetFieldNames = &v
 	return s
 }
 
@@ -226,7 +241,7 @@ func (s *CreateDataSetRequest) Validate() error {
 }
 
 type CreateDataSetRequestIpWhitelistRecognizers struct {
-	// The automatic recognition status. Valid values:
+	// The status of automatic recognition. Valid values:
 	//
 	// - enabled: Enabled.
 	//
@@ -238,33 +253,33 @@ type CreateDataSetRequestIpWhitelistRecognizers struct {
 	AutoRecognizeStatus *string `json:"AutoRecognizeStatus,omitempty" xml:"AutoRecognizeStatus,omitempty"`
 	// The type of IP address recognized by the recognizer. Valid values:
 	//
-	// - sas_vulnerability_scanner_ip: IP addresses of the Security Center vulnerability web scanner.
+	// - sas_vulnerability_scanner_ip: the IP addresses of the Security Center vulnerability web scanner.
 	//
-	// - waf_back_source_ip: Back-to-origin IP addresses of Web Application Firewall (WAF).
+	// - waf_back_source_ip: the back-to-origin IP addresses of Web Application Firewall (WAF).
 	//
-	// - ddos_back_source_ip: Back-to-origin IP addresses of Anti-DDoS.
+	// - ddos_back_source_ip: the back-to-origin IP addresses of Anti-DDoS.
 	//
-	// - esa_back_source_ip: Back-to-origin node IP addresses of Edge Security Acceleration (ESA).
+	// - esa_back_source_ip: the back-to-origin IP addresses of Edge Secure Acceleration (ESA) nodes.
 	//
-	// - ecs_public_ip: Public IP addresses of cloud server instances, specifically public IP addresses of Elastic Compute Service (ECS) instances.
+	// - ecs_public_ip: the public IP addresses of Elastic Compute Service (ECS) instances.
 	//
-	// - slb_public_ip: Public IP addresses of Server Load Balancer (SLB) instances.
+	// - slb_public_ip: the public IP addresses of load balancing SLB instances.
 	//
-	// - vpc_eip: Elastic IP addresses (EIPs).
+	// - vpc_eip: the elastic IP addresses (EIPs).
 	//
-	// - cdn_back_source_ip: Back-to-origin IP addresses of Content Delivery Network (CDN).
+	// - cdn_back_source_ip: the back-to-origin IP addresses of Alibaba Cloud Content Delivery Network (CDN).
 	//
-	// - ga_back_source_ip: Back-to-origin IP addresses of Global Accelerator (GA).
+	// - ga_back_source_ip: the back-to-origin IP addresses of Global Accelerator (GA).
 	//
 	// example:
 	//
 	// waf_back_source_ip
 	IpWhitelistRecognizerType *string `json:"IpWhitelistRecognizerType,omitempty" xml:"IpWhitelistRecognizerType,omitempty"`
-	// The recognition scope. Valid values:
+	// The scope of recognition. Valid values:
 	//
-	// - current_account: Current account only.
+	// - current_account: Only the current account.
 	//
-	// - rd_accounts: Multiple accounts.
+	// - rd_accounts: Accounts in the resource directory.
 	//
 	// example:
 	//

@@ -730,6 +730,10 @@ func (client *Client) CreateDataSetWithOptions(request *CreateDataSetRequest, ru
 		body["DataSetFieldKeyName"] = request.DataSetFieldKeyName
 	}
 
+	if !dara.IsNil(request.DataSetFieldNames) {
+		body["DataSetFieldNames"] = request.DataSetFieldNames
+	}
+
 	if !dara.IsNil(request.DataSetFileName) {
 		body["DataSetFileName"] = request.DataSetFileName
 	}
@@ -799,6 +803,88 @@ func (client *Client) CreateDataSet(request *CreateDataSetRequest) (_result *Cre
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateDataSetResponse{}
 	_body, _err := client.CreateDataSetWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a record in a specified dataset.
+//
+// Description:
+//
+// Creates a record in a specified dataset.
+//
+// @param request - CreateDataSetRecordRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateDataSetRecordResponse
+func (client *Client) CreateDataSetRecordWithOptions(request *CreateDataSetRecordRequest, runtime *dara.RuntimeOptions) (_result *CreateDataSetRecordResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		body["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.DataSetId) {
+		body["DataSetId"] = request.DataSetId
+	}
+
+	if !dara.IsNil(request.DataSetRecordValues) {
+		body["DataSetRecordValues"] = request.DataSetRecordValues
+	}
+
+	if !dara.IsNil(request.Lang) {
+		body["Lang"] = request.Lang
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateDataSetRecord"),
+		Version:     dara.String("2024-12-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateDataSetRecordResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a record in a specified dataset.
+//
+// Description:
+//
+// Creates a record in a specified dataset.
+//
+// @param request - CreateDataSetRecordRequest
+//
+// @return CreateDataSetRecordResponse
+func (client *Client) CreateDataSetRecord(request *CreateDataSetRecordRequest) (_result *CreateDataSetRecordResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateDataSetRecordResponse{}
+	_body, _err := client.CreateDataSetRecordWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5597,6 +5683,10 @@ func (client *Client) ListDataSetRecordsWithOptions(request *ListDataSetRecordsR
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.DataSetId) {
 		body["DataSetId"] = request.DataSetId
+	}
+
+	if !dara.IsNil(request.DataSetRecordId) {
+		body["DataSetRecordId"] = request.DataSetRecordId
 	}
 
 	if !dara.IsNil(request.Filter) {
