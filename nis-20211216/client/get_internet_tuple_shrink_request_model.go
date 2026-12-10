@@ -56,9 +56,9 @@ type iGetInternetTupleShrinkRequest interface {
 }
 
 type GetInternetTupleShrinkRequest struct {
-	// The IDs of member accounts.
+	// The list of IDs of the member accounts.
 	AccountIds []*int64 `json:"AccountIds,omitempty" xml:"AccountIds,omitempty" type:"Repeated"`
-	// The beginning of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The start time of the query. The value is a UNIX timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -66,35 +66,35 @@ type GetInternetTupleShrinkRequest struct {
 	//
 	// 1684373600099
 	BeginTime *int64 `json:"BeginTime,omitempty" xml:"BeginTime,omitempty"`
-	// The local IP address.
+	// The IP address on the Alibaba Cloud side.
 	//
 	// example:
 	//
 	// 112.74.XX.XX
 	CloudIp *string `json:"CloudIp,omitempty" xml:"CloudIp,omitempty"`
-	// The local IP addresses for filtering.
+	// The list of cloud IP addresses for batch filtering.
 	CloudIpListShrink *string `json:"CloudIpList,omitempty" xml:"CloudIpList,omitempty"`
-	// The local Internet service provider (ISP).
+	// The ISP on the Alibaba Cloud side.
 	//
-	// >  In most cases, the value is Alibaba or Alibaba Cloud.
+	// > Typically, the value is Alibaba or Alibaba Cloud.
 	//
 	// example:
 	//
-	// 阿里巴巴
+	// Alibaba
 	CloudIsp *string `json:"CloudIsp,omitempty" xml:"CloudIsp,omitempty"`
-	// The local port.
+	// The port on the Alibaba Cloud side.
 	//
-	// >  This parameter is required only if you set GroupBy to CloudPort.
+	// > This parameter is required only when **TupleType*	- is set to **5**.
 	//
 	// example:
 	//
 	// 443
 	CloudPort *string `json:"CloudPort,omitempty" xml:"CloudPort,omitempty"`
-	// The direction of the Internet traffic that you want to query. Valid values:
+	// The traffic direction to query. Valid values:
 	//
-	// 	- **in**: inbound
+	// - **in**: inbound traffic to Alibaba Cloud.
 	//
-	// 	- **out**: outbound
+	// - **out**: outbound traffic from Alibaba Cloud.
 	//
 	// This parameter is required.
 	//
@@ -102,7 +102,7 @@ type GetInternetTupleShrinkRequest struct {
 	//
 	// in
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
-	// The end of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The end time of the query. The value is a UNIX timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -110,79 +110,69 @@ type GetInternetTupleShrinkRequest struct {
 	//
 	// 1684373700099
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The ID of the Alibaba Cloud instance.
+	// The instance ID on the Alibaba Cloud side.
 	//
 	// example:
 	//
 	// eip-sample*
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The instance IDs for filtering.
+	// The list of instance IDs for batch filtering.
 	InstanceListShrink *string `json:"InstanceList,omitempty" xml:"InstanceList,omitempty"`
-	// The metric for data ranking. Default value: **ByteCount**. This value indicates that Internet traffic data is ranked by traffic volume.
-	//
-	// Valid values:
-	//
-	// 	- Rtt
-	//
-	// 	- ByteCount
-	//
-	// 	- PacketCount
-	//
-	// 	- RetransmitRate
+	// The metric by which to sort the data. Default value: **ByteCount**, which indicates sorting by traffic volume.
 	//
 	// example:
 	//
 	// ByteCount
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The remote city.
+	// The city of the peer.
 	//
-	// >  This parameter is required only if you set **TupleType*	- to **2*	- or **5**.
+	// > This parameter is required only when **TupleType*	- is set to **2*	- or **5**.
 	//
 	// example:
 	//
-	// 杭州市
+	// Hangzhou
 	OtherCity *string `json:"OtherCity,omitempty" xml:"OtherCity,omitempty"`
-	// The remote country.
+	// The country of the peer.
 	//
-	// >  This parameter is required only if you set **TupleType*	- to **2*	- or **5**.
+	// > This parameter is required only when **TupleType*	- is set to **2*	- or **5**.
 	//
 	// example:
 	//
-	// 中国
+	// China
 	OtherCountry *string `json:"OtherCountry,omitempty" xml:"OtherCountry,omitempty"`
-	// The remote IP address.
+	// The IP address of the peer.
 	//
-	// > This parameter is required only when you set **TupleType** to **2** or **5**.
+	//  > This parameter is required only when **TupleType*	- is set to **2*	- or **5**.
 	//
 	// example:
 	//
 	// 122.112.XX.XX
 	OtherIp *string `json:"OtherIp,omitempty" xml:"OtherIp,omitempty"`
-	// The remote ISP.
+	// The ISP of the peer.
 	//
-	// > This parameter is required if you want to view the information about the remote ISP.
+	// > Specify this parameter when you want to view ISP information.
 	//
 	// example:
 	//
-	// 移动
+	// China Mobile
 	OtherIsp *string `json:"OtherIsp,omitempty" xml:"OtherIsp,omitempty"`
-	// The remote port.
+	// The port of the peer.
 	//
-	// > This parameter is required only when you set **TupleType*	- to **5**.
+	//  > This parameter is required only when **TupleType*	- is set to **5**.
 	//
 	// example:
 	//
 	// 40002
 	OtherPort *string `json:"OtherPort,omitempty" xml:"OtherPort,omitempty"`
-	// The protocol number.
+	// The protocol number. All protocols are supported.
 	//
-	// > All protocols are supported. This parameter is required only when you set **TupleType** to **5**.
+	// > This parameter is required only when **TupleType*	- is set to **5**.
 	//
 	// example:
 	//
 	// 6
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The ID of the region for which you want to query the Internet traffic.
+	// The region ID of the public network traffic to query.
 	//
 	// This parameter is required.
 	//
@@ -190,29 +180,29 @@ type GetInternetTupleShrinkRequest struct {
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The order in which instances are ranked by Internet traffic. Valid values:
+	// The sort order of the traffic data. Valid values:
 	//
-	// 	- **desc**: the descending order
+	// - **desc**: descending order.
 	//
-	// 	- **asc**: the ascending order
+	// - **asc**: ascending order.
 	//
 	// example:
 	//
 	// desc
 	Sort *string `json:"Sort,omitempty" xml:"Sort,omitempty"`
-	// Specifies top-N traffic data to display. Default value: **10**. This value specifies to display top-10 traffic data by default. Max value: **100**.
+	// The number of top-ranked entries to display. Default value: **10**, which indicates that the top 10 entries are displayed. Maximum value: **100**.
 	//
 	// example:
 	//
 	// 10
 	TopN *int32 `json:"TopN,omitempty" xml:"TopN,omitempty"`
-	// The type of the tuple. Valid values:
+	// The tuple type to query. Valid values:
 	//
-	// 	- **1**: 1-tuple
+	// - **1**: 1-tuple.
 	//
-	// 	- **2**: 2-tuple
+	// - **2**: 2-tuple.
 	//
-	// 	- **5**: 5-tuple
+	// - **5**: 5-tuple.
 	//
 	// This parameter is required.
 	//
@@ -220,9 +210,9 @@ type GetInternetTupleShrinkRequest struct {
 	//
 	// 1
 	TupleType *int32 `json:"TupleType,omitempty" xml:"TupleType,omitempty"`
-	// Specifies whether to enable the multi-account management feature. Default value: **false**. This value specifies that the multi-account management feature is disabled.
+	// Specifies whether to use the multi-account management feature. Default value: **false**, which indicates that the feature is not used.
 	//
-	// >  By default, the multi-account management feature is not available. If you want to use this feature, contact your account manager to apply for permissions.
+	// > The multi-account management feature is disabled by default. To use this feature, contact your account manager to apply for permissions.
 	//
 	// example:
 	//

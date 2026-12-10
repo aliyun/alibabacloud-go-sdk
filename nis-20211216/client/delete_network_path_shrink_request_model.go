@@ -16,11 +16,11 @@ type iDeleteNetworkPathShrinkRequest interface {
 }
 
 type DeleteNetworkPathShrinkRequest struct {
-	// The IDs of network paths.
+	// The collection of network analysis paths.
 	//
 	// This parameter is required.
 	NetworkPathIdsShrink *string `json:"NetworkPathIds,omitempty" xml:"NetworkPathIds,omitempty"`
-	// The region ID of the network path that you want to delete.
+	// The region ID of the network analysis path to delete.
 	//
 	// example:
 	//

@@ -26,11 +26,11 @@ type iDescribeNisInspectionReportSummaryResponseBody interface {
 }
 
 type DescribeNisInspectionReportSummaryResponseBody struct {
-	// The end time.
+	// The end time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
-	// 2024-06-03 09:36:00
+	// 2024-06-03T09:36:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// The ID of the inspection report.
 	//
@@ -50,21 +50,21 @@ type DescribeNisInspectionReportSummaryResponseBody struct {
 	//
 	// 4838F3F2-30E1-5D82-B25A-B9FE33BC3E25
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The start time.
+	// The start time. The time is in the yyyy-MM-ddTHH:mm:ssZ format.
 	//
 	// example:
 	//
-	// 2024-06-03 09:35:00
+	// 2024-06-03T09:35:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The status of the task. Valid values:
+	// The running status of the task. Valid values:
 	//
-	// - Creating
+	// Creating: The task is being created.
 	//
-	// - Active
+	// Active: The task is enabled.
 	//
-	// - Running
+	// Running: The task is running.
 	//
-	// - Inactive
+	// Inactive: The task is disabled.
 	//
 	// example:
 	//
@@ -161,7 +161,7 @@ type DescribeNisInspectionReportSummaryResponseBodySummary struct {
 	//
 	// 11
 	CheckItemCount *int32 `json:"CheckItemCount,omitempty" xml:"CheckItemCount,omitempty"`
-	// The number of inspected resources.
+	// The inspected resource count.
 	//
 	// example:
 	//
@@ -246,7 +246,7 @@ type DescribeNisInspectionReportSummaryResponseBodySummaryPassRateSummary struct
 	//
 	// 0.98
 	PassRate *float64 `json:"PassRate,omitempty" xml:"PassRate,omitempty"`
-	// The scope of the pass rate.
+	// The pass rate scope.
 	//
 	// example:
 	//
@@ -285,7 +285,7 @@ func (s *DescribeNisInspectionReportSummaryResponseBodySummaryPassRateSummary) V
 }
 
 type DescribeNisInspectionReportSummaryResponseBodySummaryRiskSummary struct {
-	// The number of resources associated with the risk.
+	// The resource count associated with the risk.
 	//
 	// example:
 	//

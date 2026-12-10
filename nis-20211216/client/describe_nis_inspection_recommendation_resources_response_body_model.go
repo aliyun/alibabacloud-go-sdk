@@ -30,13 +30,13 @@ type DescribeNisInspectionRecommendationResourcesResponseBody struct {
 	//
 	// nir-ffd1af****196d0
 	InspectionReportId *string `json:"InspectionReportId,omitempty" xml:"InspectionReportId,omitempty"`
-	// The maximum number of entries returned on each page. Maximum value: 100. Default value: 20.
+	// The maximum number of entries per page for a paged query. Maximum value: 100. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token to start the next query.
+	// The token used to start the next query.
 	//
 	// example:
 	//
@@ -134,13 +134,13 @@ func (s *DescribeNisInspectionRecommendationResourcesResponseBody) Validate() er
 }
 
 type DescribeNisInspectionRecommendationResourcesResponseBodyResourceList struct {
-	// The details of the abnormal item.
+	// The details of the exception information.
 	//
 	// example:
 	//
 	// {ResourceId: "ngw-p0wn04hi4****q2us6q7q"}
 	AnalysisData *string `json:"AnalysisData,omitempty" xml:"AnalysisData,omitempty"`
-	// The ID of the abnormal instance.
+	// The instance ID.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type DescribeNisInspectionRecommendationResourcesResponseBodyResourceList struct
 	//
 	// example:
 	//
-	// Public NAT gateway
+	// Internet NAT gateway
 	ResourceName *string `json:"ResourceName,omitempty" xml:"ResourceName,omitempty"`
 }
 

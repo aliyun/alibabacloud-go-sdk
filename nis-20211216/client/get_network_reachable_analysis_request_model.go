@@ -16,7 +16,7 @@ type iGetNetworkReachableAnalysisRequest interface {
 }
 
 type GetNetworkReachableAnalysisRequest struct {
-	// The ID of the task for analyzing network reachability. You can call the **CreateNetworkRearchableAnalysis*	- operation to obtain the ID of the task for analyzing network reachability.
+	// The ID of the network reachability analysis task. You can obtain the network reachability analysis ID by calling the **CreateNetworkRearchableAnalysis*	- operation.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetNetworkReachableAnalysisRequest struct {
 	//
 	// nra-90eef36a9e6e4662****
 	NetworkReachableAnalysisId *string `json:"NetworkReachableAnalysisId,omitempty" xml:"NetworkReachableAnalysisId,omitempty"`
-	// The ID of the region for which you want to obtain the result of network reachability analysis.
+	// The region ID of the network reachability analysis task.
 	//
 	// example:
 	//

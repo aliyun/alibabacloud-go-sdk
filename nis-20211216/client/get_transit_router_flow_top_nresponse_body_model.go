@@ -22,7 +22,7 @@ type GetTransitRouterFlowTopNResponseBody struct {
 	//
 	// D5E98683-355B-5867-8D3D-A24755F6895B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ranking result of inter-region traffic data.
+	// The ranking list of cross-region traffic details.
 	TransitRouterFlowTopN []*GetTransitRouterFlowTopNResponseBodyTransitRouterFlowTopN `json:"TransitRouterFlowTopN,omitempty" xml:"TransitRouterFlowTopN,omitempty" type:"Repeated"`
 }
 
@@ -78,7 +78,7 @@ type GetTransitRouterFlowTopNResponseBodyTransitRouterFlowTopN struct {
 	//
 	// cenbwp-ia8kw1zjv4hyal****
 	BandwithPackageId *string `json:"BandwithPackageId,omitempty" xml:"BandwithPackageId,omitempty"`
-	// The total volume of traffic in the specified time range.
+	// The total traffic volume within the specified time period.
 	//
 	// example:
 	//
@@ -90,31 +90,31 @@ type GetTransitRouterFlowTopNResponseBodyTransitRouterFlowTopN struct {
 	//
 	// cen-ia8kw1zjv4hyal****
 	CenId *string `json:"CenId,omitempty" xml:"CenId,omitempty"`
-	// The end of the time range that you queried. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The end time.
 	//
 	// example:
 	//
 	// 2023-01-31T06:40:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The remote IP address.
+	// The peer IP address.
 	//
 	// example:
 	//
 	// 47.216.XX.XX
 	OtherIp *string `json:"OtherIp,omitempty" xml:"OtherIp,omitempty"`
-	// The remote port.
+	// The peer port number.
 	//
 	// example:
 	//
 	// 53470
 	OtherPort *string `json:"OtherPort,omitempty" xml:"OtherPort,omitempty"`
-	// The remote region where the **remote IP address*	- resides.
+	// The destination region, which is the region where **OtherIp*	- is located.
 	//
 	// example:
 	//
 	// ap-southeast-1
 	OtherRegion *string `json:"OtherRegion,omitempty" xml:"OtherRegion,omitempty"`
-	// The total number of packets in the specified time range.
+	// The total number of packets within the specified time period.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type GetTransitRouterFlowTopNResponseBodyTransitRouterFlowTopN struct {
 	//
 	// 6
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The beginning of the time range that you queried. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The start time.
 	//
 	// example:
 	//
@@ -138,13 +138,13 @@ type GetTransitRouterFlowTopNResponseBodyTransitRouterFlowTopN struct {
 	//
 	// 1.8.XX.XX
 	ThisIp *string `json:"ThisIp,omitempty" xml:"ThisIp,omitempty"`
-	// The local port.
+	// The local port number.
 	//
 	// example:
 	//
 	// 80
 	ThisPort *string `json:"ThisPort,omitempty" xml:"ThisPort,omitempty"`
-	// The local region where the **local IP address*	- resides.
+	// The local region, which is the region where **ThisIp*	- is located.
 	//
 	// example:
 	//

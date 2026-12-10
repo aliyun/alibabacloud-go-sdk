@@ -18,19 +18,19 @@ type iGetNatTopNResponseBody interface {
 }
 
 type GetNatTopNResponseBody struct {
-	// Indicates whether Network Intelligence Service (NIS) is activated. The NatGatewayTopN parameter returns an empty array when NIS is not activated.
+	// Indicates whether the Network Intelligence Service (NIS) feature is enabled. If the feature is not enabled, NatGatewayTopN returns empty.
 	//
-	// 	- **true**: activated
+	// - **true**: Enabled.
 	//
-	// 	- **false**: not activated
+	// - **false**: Not enabled.
 	//
 	// example:
 	//
 	// true
 	IsTopNOpen *bool `json:"IsTopNOpen,omitempty" xml:"IsTopNOpen,omitempty"`
-	// An array of statistics about real-time SNAT performance ranking.
+	// The array of real-time SNAT forwarding data rankings for the NAT gateway.
 	NatGatewayTopN []*GetNatTopNResponseBodyNatGatewayTopN `json:"NatGatewayTopN,omitempty" xml:"NatGatewayTopN,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -87,25 +87,25 @@ func (s *GetNatTopNResponseBody) Validate() error {
 }
 
 type GetNatTopNResponseBodyNatGatewayTopN struct {
-	// The number of concurrent connections. Unit: connections.
+	// The number of Concurrent Connections.
 	//
 	// example:
 	//
 	// 8
 	ActiveSessionCount *float32 `json:"ActiveSessionCount,omitempty" xml:"ActiveSessionCount,omitempty"`
-	// The inbound data transfer. Unit: bit/s.
+	// The inbound traffic. Unit: bit/s.
 	//
 	// example:
 	//
 	// 100
 	InBps *float32 `json:"InBps,omitempty" xml:"InBps,omitempty"`
-	// This field is reserved and not in use.
+	// A reserved field. Not currently in use.
 	//
 	// example:
 	//
 	// 10
 	InFlowPerMinute *float32 `json:"InFlowPerMinute,omitempty" xml:"InFlowPerMinute,omitempty"`
-	// The inbound packet forwarding rate. Unit: packets per second.
+	// The inbound packet rate. Unit: packets per second.
 	//
 	// example:
 	//
@@ -117,25 +117,25 @@ type GetNatTopNResponseBodyNatGatewayTopN struct {
 	//
 	// 192.168.156.101
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// The new connection creation rate. Unit: connections per second.
+	// The number of New Connections. Unit: connections per second.
 	//
 	// example:
 	//
 	// 2
 	NewSessionPerSecond *float32 `json:"NewSessionPerSecond,omitempty" xml:"NewSessionPerSecond,omitempty"`
-	// The outbound data transfer. Unit: bit/s.
+	// The outbound traffic. Unit: bit/s.
 	//
 	// example:
 	//
 	// 200
 	OutBps *float32 `json:"OutBps,omitempty" xml:"OutBps,omitempty"`
-	// This field is reserved and not in use.
+	// A reserved field. Not currently in use.
 	//
 	// example:
 	//
 	// 10
 	OutFlowPerMinute *float32 `json:"OutFlowPerMinute,omitempty" xml:"OutFlowPerMinute,omitempty"`
-	// The outbound packet forwarding rate. Unit: packets per second.
+	// The outbound packet rate. Unit: packets per second.
 	//
 	// example:
 	//

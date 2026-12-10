@@ -16,11 +16,11 @@ type iDeleteNetworkReachableAnalysisResponseBody interface {
 }
 
 type DeleteNetworkReachableAnalysisResponseBody struct {
-	// Result of operation.
+	// The deletion result. A value of true indicates that the deletion was successful.
 	//
-	// - **true**: Delete Success.
+	// example:
 	//
-	// - **false**: Delete Fail.
+	// true
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The request ID.
 	//

@@ -22,7 +22,7 @@ type GetVbrFlowTopNResponseBody struct {
 	//
 	// A7F0D6EC-E19E-58AC-AC9F-08036763960F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ranking result of hybrid cloud traffic data.
+	// The list of hybrid cloud traffic detail rankings.
 	VirtualBorderRouterFlowlogTopN []*GetVbrFlowTopNResponseBodyVirtualBorderRouterFlowlogTopN `json:"VirtualBorderRouterFlowlogTopN,omitempty" xml:"VirtualBorderRouterFlowlogTopN,omitempty" type:"Repeated"`
 }
 
@@ -72,49 +72,49 @@ type GetVbrFlowTopNResponseBodyVirtualBorderRouterFlowlogTopN struct {
 	//
 	// 156237031628****
 	AccountId *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
-	// The CEN connection ID.
+	// The ID of the CEN connection.
 	//
 	// example:
 	//
 	// tr-attach-u6v1j3jre0fe9h****
 	AttachmentId *string `json:"AttachmentId,omitempty" xml:"AttachmentId,omitempty"`
-	// The total volume of traffic in the specified time range.
+	// The total traffic volume within the specified time period.
 	//
 	// example:
 	//
 	// 108
 	Bytes *float64 `json:"Bytes,omitempty" xml:"Bytes,omitempty"`
-	// The local IP address.
+	// The cloud IP address.
 	//
 	// example:
 	//
 	// 120.24.X.X
 	CloudIp *string `json:"CloudIp,omitempty" xml:"CloudIp,omitempty"`
-	// The local port.
+	// The cloud port.
 	//
 	// example:
 	//
 	// 80
 	CloudPort *string `json:"CloudPort,omitempty" xml:"CloudPort,omitempty"`
-	// The local region where the local IP address resides.
+	// The cloud region corresponding to the cloud IP address.
 	//
 	// example:
 	//
 	// cn-shanghai
 	CloudRegion *string `json:"CloudRegion,omitempty" xml:"CloudRegion,omitempty"`
-	// The remote IP address.
+	// The data center IP address.
 	//
 	// example:
 	//
 	// 222.85.X.X
 	OtherIp *string `json:"OtherIp,omitempty" xml:"OtherIp,omitempty"`
-	// The remote port.
+	// The data center port.
 	//
 	// example:
 	//
 	// 10965
 	OtherPort *string `json:"OtherPort,omitempty" xml:"OtherPort,omitempty"`
-	// The total number of packets in the specified time range.
+	// The total number of packets sent within the specified time period.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type GetVbrFlowTopNResponseBodyVirtualBorderRouterFlowlogTopN struct {
 	//
 	// 6
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The ID of the VBR that is associated with the Express Connect circuit.
+	// The ID of the Virtual Border Router (VBR).
 	//
 	// example:
 	//

@@ -62,7 +62,7 @@ func (s *GetNisNetworkMetricsResponseBody) Validate() error {
 }
 
 type GetNisNetworkMetricsResponseBodyData struct {
-	// The collection of metric trends data.
+	// The metric trends collection.
 	Metrics []*GetNisNetworkMetricsResponseBodyDataMetrics `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Repeated"`
 	// The unit.
 	//

@@ -34,7 +34,7 @@ type iCreateAndAnalyzeNetworkPathResponseBody interface {
 }
 
 type CreateAndAnalyzeNetworkPathResponseBody struct {
-	// The ID of the task for analyzing network reachability that you initiated.
+	// The ID of the initiated network reachability analysis task.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type CreateAndAnalyzeNetworkPathResponseBody struct {
 	//
 	// 0
 	SourcePort *string `json:"SourcePort,omitempty" xml:"SourcePort,omitempty"`
-	// The type of the source resource.
+	// The source resource type.
 	//
 	// example:
 	//
@@ -94,7 +94,7 @@ type CreateAndAnalyzeNetworkPathResponseBody struct {
 	//
 	// 80
 	TargetPort *string `json:"TargetPort,omitempty" xml:"TargetPort,omitempty"`
-	// The type of the destination resource.
+	// The destination resource type.
 	//
 	// example:
 	//

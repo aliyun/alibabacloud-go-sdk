@@ -19,6 +19,8 @@ type iCreateNetworkPathRequest interface {
 	GetRegionId() *string
 	SetResourceGroupId(v string) *CreateNetworkPathRequest
 	GetResourceGroupId() *string
+	SetSourceAliUid(v int64) *CreateNetworkPathRequest
+	GetSourceAliUid() *int64
 	SetSourceId(v string) *CreateNetworkPathRequest
 	GetSourceId() *string
 	SetSourceIpAddress(v string) *CreateNetworkPathRequest
@@ -29,6 +31,8 @@ type iCreateNetworkPathRequest interface {
 	GetSourceType() *string
 	SetTag(v []*CreateNetworkPathRequestTag) *CreateNetworkPathRequest
 	GetTag() []*CreateNetworkPathRequestTag
+	SetTargetAliUid(v int64) *CreateNetworkPathRequest
+	GetTargetAliUid() *int64
 	SetTargetId(v string) *CreateNetworkPathRequest
 	GetTargetId() *string
 	SetTargetIpAddress(v string) *CreateNetworkPathRequest
@@ -37,6 +41,8 @@ type iCreateNetworkPathRequest interface {
 	GetTargetPort() *int32
 	SetTargetType(v string) *CreateNetworkPathRequest
 	GetTargetType() *string
+	SetUseMultiAccount(v bool) *CreateNetworkPathRequest
+	GetUseMultiAccount() *bool
 }
 
 type CreateNetworkPathRequest struct {
@@ -44,9 +50,9 @@ type CreateNetworkPathRequest struct {
 	//
 	// example:
 	//
-	// Analysis ECS to ECS path
+	// Analyze ECS-to-ECS path
 	NetworkPathDescription *string `json:"NetworkPathDescription,omitempty" xml:"NetworkPathDescription,omitempty"`
-	// The name of the network path.
+	// The name of the path.
 	//
 	// This parameter is required.
 	//
@@ -56,28 +62,36 @@ type CreateNetworkPathRequest struct {
 	NetworkPathName *string `json:"NetworkPathName,omitempty" xml:"NetworkPathName,omitempty"`
 	// The protocol type. Valid values:
 	//
-	// - **tcp**: Transmission Control Protocol (TCP)
+	// - **tcp**: Transmission Control Protocol (TCP).
 	//
-	// - **udp**: User Datagram Protocol (UDP)
+	// - **udp**: User Datagram Protocol (UDP).
 	//
-	// - **icmp**: Internet Control Message Protocol (ICMP)
+	// - **icmp**: Internet Control Message Protocol (ICMP).
+	//
+	// > You must specify the Protocol parameter when you call this operation.
 	//
 	// example:
 	//
 	// tcp
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The region ID of the network path that you want to create.
+	// The ID of the region where the network analysis path is created.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID.
+	// The resource group to which the path belongs.
 	//
 	// example:
 	//
 	// rg-acfm27qsxjj****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// The UID of the Alibaba Cloud account to which the source resource belongs. This parameter takes effect only when the multi-account mode is enabled. If you do not specify this parameter, the UID of the caller\"s Alibaba Cloud account is used.
+	//
+	// example:
+	//
+	// 1234567890123456
+	SourceAliUid *int64 `json:"SourceAliUid,omitempty" xml:"SourceAliUid,omitempty"`
 	// The ID of the source resource.
 	//
 	// This parameter is required.
@@ -90,7 +104,7 @@ type CreateNetworkPathRequest struct {
 	//
 	// example:
 	//
-	// 172.17.XX.XX
+	// 172.17.0.10
 	SourceIpAddress *string `json:"SourceIpAddress,omitempty" xml:"SourceIpAddress,omitempty"`
 	// The source port.
 	//
@@ -100,15 +114,15 @@ type CreateNetworkPathRequest struct {
 	SourcePort *int32 `json:"SourcePort,omitempty" xml:"SourcePort,omitempty"`
 	// The type of the source resource. Valid values:
 	//
-	// - **ecs**: the Elastic Compute Service (ECS) instance
+	// - **ecs**: Elastic Compute Service (ECS) instance.
 	//
-	// - **internetIp**: the public IP address
+	// - **internetIp**: public IP address.
 	//
-	// - **vsw**: the vSwitch
+	// - **vsw**: vSwitch.
 	//
-	// - **vpn**: the VPN gateway
+	// - **vpn**: VPN gateway.
 	//
-	// - **vbr**: the virtual border router (VBR)
+	// - **vbr**: Virtual Border Router (VBR).
 	//
 	// This parameter is required.
 	//
@@ -116,9 +130,21 @@ type CreateNetworkPathRequest struct {
 	//
 	// ecs
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The tags to add to the resource.
+	// The list of tags.
+	//
+	// example:
+	//
+	// [{"Key":"role","Value":"ops"}]
 	Tag []*CreateNetworkPathRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
+	// The UID of the Alibaba Cloud account to which the destination resource belongs. This parameter takes effect only when the multi-account mode is enabled. If you do not specify this parameter, the UID of the caller\"s Alibaba Cloud account is used.
+	//
+	// example:
+	//
+	// 1234567890123457
+	TargetAliUid *int64 `json:"TargetAliUid,omitempty" xml:"TargetAliUid,omitempty"`
 	// The ID of the destination resource.
+	//
+	// > You must specify the TargetId parameter when you call this operation.
 	//
 	// example:
 	//
@@ -128,7 +154,7 @@ type CreateNetworkPathRequest struct {
 	//
 	// example:
 	//
-	// 192.168.XX.XX
+	// 192.168.0.20
 	TargetIpAddress *string `json:"TargetIpAddress,omitempty" xml:"TargetIpAddress,omitempty"`
 	// The destination port.
 	//
@@ -138,22 +164,30 @@ type CreateNetworkPathRequest struct {
 	TargetPort *int32 `json:"TargetPort,omitempty" xml:"TargetPort,omitempty"`
 	// The type of the destination resource. Valid values:
 	//
-	// - **ecs**: the ECS instance
+	// - **ecs**: Elastic Compute Service (ECS) instance.
 	//
-	// - **internetIp**: the public IP address
+	// - **internetIp**: public IP address.
 	//
-	// - **vsw**: the vSwitch
+	// - **vsw**: vSwitch.
 	//
-	// - **vpn**: the VPN gateway
+	// - **vpn**: VPN gateway.
 	//
-	// - **vbr**: the VBR
+	// - **vbr**: Virtual Border Router (VBR).
 	//
-	// - **clb**: the Classic Load Balancer (CLB) instance
+	// - **clb**: Classic Load Balancer (CLB) instance.
+	//
+	// > You must specify the TargetType parameter when you call this operation.
 	//
 	// example:
 	//
 	// ecs
 	TargetType *string `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
+	// Specifies whether to use the multi-account mode. If you set this parameter to true, the management account of the resource directory or the delegated administrator of Network Intelligence Service (NIS) can specify the source and destination accounts within its management scope. Default value: false.
+	//
+	// example:
+	//
+	// true
+	UseMultiAccount *bool `json:"UseMultiAccount,omitempty" xml:"UseMultiAccount,omitempty"`
 }
 
 func (s CreateNetworkPathRequest) String() string {
@@ -184,6 +218,10 @@ func (s *CreateNetworkPathRequest) GetResourceGroupId() *string {
 	return s.ResourceGroupId
 }
 
+func (s *CreateNetworkPathRequest) GetSourceAliUid() *int64 {
+	return s.SourceAliUid
+}
+
 func (s *CreateNetworkPathRequest) GetSourceId() *string {
 	return s.SourceId
 }
@@ -204,6 +242,10 @@ func (s *CreateNetworkPathRequest) GetTag() []*CreateNetworkPathRequestTag {
 	return s.Tag
 }
 
+func (s *CreateNetworkPathRequest) GetTargetAliUid() *int64 {
+	return s.TargetAliUid
+}
+
 func (s *CreateNetworkPathRequest) GetTargetId() *string {
 	return s.TargetId
 }
@@ -218,6 +260,10 @@ func (s *CreateNetworkPathRequest) GetTargetPort() *int32 {
 
 func (s *CreateNetworkPathRequest) GetTargetType() *string {
 	return s.TargetType
+}
+
+func (s *CreateNetworkPathRequest) GetUseMultiAccount() *bool {
+	return s.UseMultiAccount
 }
 
 func (s *CreateNetworkPathRequest) SetNetworkPathDescription(v string) *CreateNetworkPathRequest {
@@ -242,6 +288,11 @@ func (s *CreateNetworkPathRequest) SetRegionId(v string) *CreateNetworkPathReque
 
 func (s *CreateNetworkPathRequest) SetResourceGroupId(v string) *CreateNetworkPathRequest {
 	s.ResourceGroupId = &v
+	return s
+}
+
+func (s *CreateNetworkPathRequest) SetSourceAliUid(v int64) *CreateNetworkPathRequest {
+	s.SourceAliUid = &v
 	return s
 }
 
@@ -270,6 +321,11 @@ func (s *CreateNetworkPathRequest) SetTag(v []*CreateNetworkPathRequestTag) *Cre
 	return s
 }
 
+func (s *CreateNetworkPathRequest) SetTargetAliUid(v int64) *CreateNetworkPathRequest {
+	s.TargetAliUid = &v
+	return s
+}
+
 func (s *CreateNetworkPathRequest) SetTargetId(v string) *CreateNetworkPathRequest {
 	s.TargetId = &v
 	return s
@@ -290,6 +346,11 @@ func (s *CreateNetworkPathRequest) SetTargetType(v string) *CreateNetworkPathReq
 	return s
 }
 
+func (s *CreateNetworkPathRequest) SetUseMultiAccount(v bool) *CreateNetworkPathRequest {
+	s.UseMultiAccount = &v
+	return s
+}
+
 func (s *CreateNetworkPathRequest) Validate() error {
 	if s.Tag != nil {
 		for _, item := range s.Tag {
@@ -304,17 +365,17 @@ func (s *CreateNetworkPathRequest) Validate() error {
 }
 
 type CreateNetworkPathRequestTag struct {
-	// The key of tag N to add to the resource. The tag key can be up to 128 characters in length and cannot contain `http://` or `https://`. The tag key cannot start with `acs:` or `aliyun`.
+	// The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
-	// You can add up to 20 tags in each call.
+	// You can add up to 20 tags in a single call.
 	//
 	// example:
 	//
 	// role
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of tag N to add to the resource. You can specify up to 20 tag values. The tag value can be an empty string.
+	// The tag value. You can specify up to 20 tag values. The value can be an empty string.
 	//
-	// The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`. The tag value cannot start with `aliyun` or `acs:`.
+	// The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

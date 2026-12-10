@@ -16,7 +16,7 @@ type iCreateNetworkReachableAnalysisResponseBody interface {
 }
 
 type CreateNetworkReachableAnalysisResponseBody struct {
-	// The ID of the task for analyzing network reachability.
+	// The ID of the network reachability analysis task.
 	//
 	// example:
 	//

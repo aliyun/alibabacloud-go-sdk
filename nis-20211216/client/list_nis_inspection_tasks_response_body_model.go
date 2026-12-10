@@ -22,7 +22,7 @@ type iListNisInspectionTasksResponseBody interface {
 }
 
 type ListNisInspectionTasksResponseBody struct {
-	// The list of network inspection tasks.
+	// The list of inspection tasks.
 	InspectionTaskList []*ListNisInspectionTasksResponseBodyInspectionTaskList `json:"InspectionTaskList,omitempty" xml:"InspectionTaskList,omitempty" type:"Repeated"`
 	// The number of entries per page. Valid values: 1 to 100. Default value: 20.
 	//
@@ -30,7 +30,7 @@ type ListNisInspectionTasksResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token to retrieve the next page of results. If the value of this parameter is not empty, it indicates that there are more results to retrieve. If this parameter is empty, all results have been returned.
+	// Indicates whether a token for the next query is available. If NextToken is empty, no subsequent query is available. If NextToken returns a value, the value indicates the token used to start the next query.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListNisInspectionTasksResponseBody struct {
 	//
 	// A7F0D6EC-E19E-58AC-AC9F-08036763960F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of returned entries.
 	//
 	// example:
 	//
@@ -117,25 +117,25 @@ func (s *ListNisInspectionTasksResponseBody) Validate() error {
 }
 
 type ListNisInspectionTasksResponseBodyInspectionTaskList struct {
-	// The time when the task was created.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2024-06-18 00:14:46
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The name of the network inspection task.
+	// The name of the inspection task.
 	//
 	// example:
 	//
 	// NIS inspection
 	InspectionName *string `json:"InspectionName,omitempty" xml:"InspectionName,omitempty"`
-	// The type of inspection solution that the network inspection task uses. Valid values: basic and customized.
+	// The category of the inspection plan used by the inspection task. Valid values: basic and customized.
 	//
 	// example:
 	//
 	// basic
 	InspectionProject *string `json:"InspectionProject,omitempty" xml:"InspectionProject,omitempty"`
-	// The ID of the network inspection task.
+	// The ID of the inspection task.
 	//
 	// example:
 	//
@@ -149,13 +149,13 @@ type ListNisInspectionTasksResponseBodyInspectionTaskList struct {
 	LastUpdateReportId *string `json:"LastUpdateReportId,omitempty" xml:"LastUpdateReportId,omitempty"`
 	// The running status of the task. Valid values:
 	//
-	// Creating: The task is being created.
+	// - Creating: The task is being created.
 	//
-	// - Active
+	// - Active: The task is enabled.
 	//
-	// - Running
+	// - Running: The task is running.
 	//
-	// - Inactive
+	// - Inactive: The task is disabled.
 	//
 	// example:
 	//

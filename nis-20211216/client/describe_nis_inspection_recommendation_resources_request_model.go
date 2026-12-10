@@ -30,25 +30,25 @@ type DescribeNisInspectionRecommendationResourcesRequest struct {
 	//
 	// nir-ffd1af****196d0
 	InspectionReportId *string `json:"InspectionReportId,omitempty" xml:"InspectionReportId,omitempty"`
-	// The language to use.
+	// The language.
 	//
 	// example:
 	//
 	// zh-CN
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The maximum number of entries to return on each page. Maximum value: 100. Default value: 20.
+	// The maximum number of entries per page for a paged query. Maximum value: 100. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used to query the next page of results. Set this parameter to the NextToken value returned from the last API call.
+	// The query token. The value is the NextToken parameter value returned by the previous API call.
 	//
 	// example:
 	//
 	// hKrS+MVXkuOgztXnvdml16/uO3mvCyHxSjzdhx9VRUC+8umDTIV2Wg9TTOUrR7ve
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The recommendation code for the abnormal item.
+	// The exception recommendation code.
 	//
 	// This parameter is required.
 	//

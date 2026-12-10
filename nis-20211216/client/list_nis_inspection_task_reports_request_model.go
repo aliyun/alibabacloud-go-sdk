@@ -26,13 +26,13 @@ type ListNisInspectionTaskReportsRequest struct {
 	//
 	// ni-8svmpe0yso2bhzr7fh79
 	InspectionTaskId *string `json:"InspectionTaskId,omitempty" xml:"InspectionTaskId,omitempty"`
-	// The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.
+	// The number of entries per page. Valid values: 1 to 100. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used to retrieve the next page of results. You do not need to specify this parameter for the first query.
+	// The pagination token returned from the previous request. Do not specify this parameter for the first request.
 	//
 	// example:
 	//

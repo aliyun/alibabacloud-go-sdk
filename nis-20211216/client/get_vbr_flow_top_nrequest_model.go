@@ -48,15 +48,15 @@ type iGetVbrFlowTopNRequest interface {
 }
 
 type GetVbrFlowTopNRequest struct {
-	// The IDs of member accounts.
+	// The IDs of the member accounts.
 	AccountIds []*int64 `json:"AccountIds,omitempty" xml:"AccountIds,omitempty" type:"Repeated"`
-	// The CEN connection ID.
+	// The ID of the CEN connection.
 	//
 	// example:
 	//
 	// tr-attach-dnv870gmqzmb5u****
 	AttachmentId *string `json:"AttachmentId,omitempty" xml:"AttachmentId,omitempty"`
-	// The beginning of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. The maximum time range that you can query is 24 hours.
+	// The start time of the query. The value is a UNIX timestamp in milliseconds. You can query data within a maximum time span of 24 hours.
 	//
 	// This parameter is required.
 	//
@@ -70,25 +70,25 @@ type GetVbrFlowTopNRequest struct {
 	//
 	// cen-ia8kw1zjv4hyal****
 	CenId *string `json:"CenId,omitempty" xml:"CenId,omitempty"`
-	// The local IP address.
+	// The cloud IP address.
 	//
 	// example:
 	//
 	// 112.74.XX.XX
 	CloudIp *string `json:"CloudIp,omitempty" xml:"CloudIp,omitempty"`
-	// The local port.
+	// The cloud port number.
 	//
-	// >  This parameter is required only if you set **GroupBy*	- to **CloudPort**.
+	// > You only need to configure this parameter when **GroupBy*	- is set to **CloudPort**.
 	//
 	// example:
 	//
 	// 443
 	CloudPort *string `json:"CloudPort,omitempty" xml:"CloudPort,omitempty"`
-	// The direction of the hybrid cloud traffic in the local regions or for the local IP addresses. Valid values:
+	// The traffic direction for the current region or IP address. Valid values:
 	//
-	// 	- **in**: traffic from a data center to Alibaba Cloud
+	// - **in**: Traffic from the data center to Alibaba Cloud.
 	//
-	// 	- **out**: traffic from Alibaba Cloud to a data center
+	// - **out**: Traffic from Alibaba Cloud to the data center.
 	//
 	// This parameter is required.
 	//
@@ -96,7 +96,7 @@ type GetVbrFlowTopNRequest struct {
 	//
 	// in
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
-	// The end of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. The maximum time range that you can query is 24 hours.
+	// The end time of the query. The value is a UNIX timestamp in milliseconds. You can query data within a maximum time span of 24 hours.
 	//
 	// This parameter is required.
 	//
@@ -104,19 +104,19 @@ type GetVbrFlowTopNRequest struct {
 	//
 	// 1638239093000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The dimension for ranking hybrid cloud traffic data. The value of this parameter is case-sensitive. Valid values:
+	// The dimension for ranking hybrid cloud traffic. This parameter is case-sensitive. Valid values:
 	//
-	// 	- **1Tuple**: queries the rankings of hybrid cloud traffic data for the Cloud Enterprise Network (CEN) instances, CEN connections, virtual border routers (VBRs), and IP addresses.
+	// - **1Tuple**: Queries the ranking by Cloud Enterprise Network (CEN), connection, Virtual Border Router (VBR), and IP address dimensions in hybrid cloud traffic.
 	//
-	// 	- **2Tuple**: queries the rankings of hybrid cloud traffic data for the local and remote IP addresses.
+	// - **2Tuple**: Queries the ranking by the source and destination IP address dimensions in hybrid cloud traffic.
 	//
-	// 	- **5Tuple**: queries the rankings of hybrid cloud traffic data for the local and remote IP addresses, local and remote ports, and protocols.
+	// - **5Tuple**: Queries the ranking by the source and destination IP addresses, source and destination ports, and protocol dimensions in hybrid cloud traffic.
 	//
-	// 	- **CloudPort**: queries the rankings of hybrid cloud traffic data for the local ports.
+	// - **CloudPort**: Queries the ranking by the cloud port dimension in hybrid cloud traffic.
 	//
-	// 	- **OtherPort**: queries the rankings of hybrid cloud traffic data for the remote ports.
+	// - **OtherPort**: Queries the ranking by the data center port dimension in hybrid cloud traffic.
 	//
-	// 	- **Protocol**: queries the rankings of hybrid cloud traffic data for the protocols.
+	// - **Protocol**: Queries the ranking by the protocol dimension in hybrid cloud traffic.
 	//
 	// This parameter is required.
 	//
@@ -124,35 +124,35 @@ type GetVbrFlowTopNRequest struct {
 	//
 	// 1Tuple
 	GroupBy *string `json:"GroupBy,omitempty" xml:"GroupBy,omitempty"`
-	// The metric for ranking hybrid cloud traffic data. Default value: Bytes. This value specifies that hybrid cloud traffic data is ranked by traffic volumes.
+	// The metric used to sort the data. Default value: **Bytes**, which indicates that the data is sorted by traffic volume.
 	//
 	// example:
 	//
 	// Bytes
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The remote IP address.
+	// The data center IP address.
 	//
 	// example:
 	//
 	// 122.112.XX.XX
 	OtherIp *string `json:"OtherIp,omitempty" xml:"OtherIp,omitempty"`
-	// The remote port.
+	// The data center port number.
 	//
-	// >  This parameter is required only if you set **GroupBy*	- to **OtherPort**.
+	// > You only need to configure this parameter when **GroupBy*	- is set to **OtherPort**.
 	//
 	// example:
 	//
 	// 40002
 	OtherPort *string `json:"OtherPort,omitempty" xml:"OtherPort,omitempty"`
-	// The protocol number.
+	// The protocol number. Common protocol numbers include: 1 (ICMP), 4 (IP), 6 (TCP), 17 (UDP), and 41 (IPv6).
 	//
-	// >  All protocols are supported. This parameter is required only if you set **GroupBy*	- to **5Tuple*	- or **Protocol**.
+	// > All protocols are supported. You only need to configure this parameter when **GroupBy*	- is set to **5Tuple*	- or **Protocol**.
 	//
 	// example:
 	//
 	// 6
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The local region.
+	// The cloud region.
 	//
 	// This parameter is required.
 	//
@@ -160,31 +160,31 @@ type GetVbrFlowTopNRequest struct {
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The order for ranking hybrid cloud traffic data. Valid values:
+	// The sort order. Valid values:
 	//
-	// 	- **desc**: descending order
+	// - **desc**: Descending order.
 	//
-	// 	- **asc**: ascending order
+	// - **asc**: Ascending order.
 	//
 	// example:
 	//
 	// desc
 	Sort *string `json:"Sort,omitempty" xml:"Sort,omitempty"`
-	// Specifies top-N traffic data to display. Default value: **10**. This value specifies that top-10 traffic data is displayed by default. Maximum value: **100**.
+	// The number of top-ranked entries to display. Default value: **10**, which indicates that the top 10 entries are displayed. Maximum value: **100**.
 	//
 	// example:
 	//
 	// 10
 	TopN *int32 `json:"TopN,omitempty" xml:"TopN,omitempty"`
-	// Specifies whether to enable the multi-account management feature. Default value: **false**. This value specifies that the multi-account management feature is disabled.
+	// Specifies whether to use the multi-account management feature. Default value: **false**, which indicates that the feature is not used.
 	//
-	// >  By default, the multi-account management feature is not available. If you want to use this feature, contact your account manager to apply for permissions.
+	// > The multi-account management feature is disabled by default. To use this feature, contact your account manager to apply for permissions.
 	//
 	// example:
 	//
 	// false
 	UseMultiAccount *bool `json:"UseMultiAccount,omitempty" xml:"UseMultiAccount,omitempty"`
-	// The ID of the VBR that is associated with the Express Connect circuit.
+	// The VBR instance ID.
 	//
 	// example:
 	//

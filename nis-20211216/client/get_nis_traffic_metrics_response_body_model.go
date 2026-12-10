@@ -24,7 +24,7 @@ type iGetNisTrafficMetricsResponseBody interface {
 }
 
 type GetNisTrafficMetricsResponseBody struct {
-	// The maximum number of entries returned per page or per query. In VPC scenarios, this represents the paging size. In TR and Internet Shared Bandwidth scenarios, this represents the SQL query limit.
+	// The maximum number of results returned per paging or per query. In VPC scenarios, this indicates the paging size. In transit router and Internet Shared Bandwidth scenarios, this indicates the SQL query limit.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type GetNisTrafficMetricsResponseBody struct {
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The list of time series metric data points. Each element represents an aggregated time point and its corresponding metric value.
 	MetricStatics []*GetNisTrafficMetricsResponseBodyMetricStatics `json:"MetricStatics,omitempty" xml:"MetricStatics,omitempty" type:"Repeated"`
-	// The paging token for the next page. Paging is supported only in VPC scenarios. An empty value indicates that no more pages exist. This field is typically not returned in TR and Internet Shared Bandwidth scenarios.
+	// The token for the next paging query. Paging is supported only in VPC scenarios. An empty value indicates that there is no next paging. This field is usually not returned in transit router and Internet Shared Bandwidth scenarios.
 	//
 	// example:
 	//
@@ -50,19 +50,19 @@ type GetNisTrafficMetricsResponseBody struct {
 	//
 	// 1440
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// **Unit and MetricName mapping**
+	// **Mapping between Unit and MetricName**
 	//
 	// - Bandwidth
 	//
 	//   - Unit: Bits/Second
 	//
-	//   - Description: bits per second.
+	//   - Description: Bits per second.
 	//
 	// - PacketsRate
 	//
 	//   - Unit: Packets/Second
 	//
-	//   - Description: packets per second.
+	//   - Description: Packets per second.
 	//
 	// - RoundTripTime
 	//
@@ -74,25 +74,25 @@ type GetNisTrafficMetricsResponseBody struct {
 	//
 	//   - Unit: Percent
 	//
-	//   - Description: bandwidth utilization.
+	//   - Description: Bandwidth utilization.
 	//
 	// - PacketsLostNoRouteRate
 	//
 	//   - Unit: PacketsLostNoRouteRate
 	//
-	//   - Description: rate of packets dropped due to no route.
+	//   - Description: Rate of packets dropped due to no route.
 	//
 	// - PacketsLostBlackholeRate
 	//
 	//   - Unit: PacketsLostBlackholeRate
 	//
-	//   - Description: rate of packets dropped due to blackhole routing.
+	//   - Description: Rate of packets dropped due to blackhole routing.
 	//
 	// - PacketsLostTTLExpiredRate
 	//
 	//   - Unit: PacketsLostTTLExpiredRate
 	//
-	//   - Description: rate of packets dropped due to TTL expiration.
+	//   - Description: Rate of packets dropped due to TTL expiration.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ func (s *GetNisTrafficMetricsResponseBody) Validate() error {
 }
 
 type GetNisTrafficMetricsResponseBodyMetricStatics struct {
-	// The timestamp of the data point, in milliseconds.
+	// The millisecond timestamp of the data.
 	//
 	// example:
 	//

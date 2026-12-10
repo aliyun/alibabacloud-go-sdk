@@ -16,13 +16,13 @@ type iListNisInspectionResourceTypeResponseBody interface {
 }
 
 type ListNisInspectionResourceTypeResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// D5E98683-355B-5867-8D3D-A24755F6895B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The resource types for inspection.
+	// The inspection resource types.
 	ResourceTypeList []*ListNisInspectionResourceTypeResponseBodyResourceTypeList `json:"ResourceTypeList,omitempty" xml:"ResourceTypeList,omitempty" type:"Repeated"`
 }
 

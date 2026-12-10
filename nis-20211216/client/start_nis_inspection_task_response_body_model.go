@@ -16,7 +16,7 @@ type iStartNisInspectionTaskResponseBody interface {
 }
 
 type StartNisInspectionTaskResponseBody struct {
-	// The inspection report ID.
+	// The ID of the inspection report.
 	//
 	// example:
 	//

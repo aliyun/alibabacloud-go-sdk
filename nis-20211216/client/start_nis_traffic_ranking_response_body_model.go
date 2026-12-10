@@ -16,7 +16,7 @@ type iStartNisTrafficRankingResponseBody interface {
 }
 
 type StartNisTrafficRankingResponseBody struct {
-	// The result ID of this traffic ranking analysis. Call the DescribeNisTrafficRanking operation to obtain the final analysis result.
+	// The result ID of the current traffic sorting analysis. You must call the DescribeNisTrafficRanking operation to obtain the final analysis result.
 	//
 	// example:
 	//

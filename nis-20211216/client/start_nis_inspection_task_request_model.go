@@ -14,7 +14,7 @@ type iStartNisInspectionTaskRequest interface {
 }
 
 type StartNisInspectionTaskRequest struct {
-	// The inspection task ID.
+	// The ID of the inspection task.
 	//
 	// This parameter is required.
 	//

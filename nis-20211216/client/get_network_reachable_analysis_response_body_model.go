@@ -30,25 +30,25 @@ type iGetNetworkReachableAnalysisResponseBody interface {
 }
 
 type GetNetworkReachableAnalysisResponseBody struct {
-	// The unique ID (UID) of the Alibaba Cloud account.
+	// The user UID.
 	//
 	// example:
 	//
 	// 123147627844****
 	AliUid *int64 `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The time when the network path was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The creation time in ISO 8601 format (UTC).
 	//
 	// example:
 	//
 	// 2023-03-16T07:11:27Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The network path ID.
+	// The path ID of the created network instance.
 	//
 	// example:
 	//
 	// np-2a1332214fa346b6****
 	NetworkPathId *string `json:"NetworkPathId,omitempty" xml:"NetworkPathId,omitempty"`
-	// The parameters of the network path.
+	// The detailed parameters of the network path.
 	//
 	// example:
 	//
@@ -64,13 +64,13 @@ type GetNetworkReachableAnalysisResponseBody struct {
 	//
 	// }
 	NetworkPathParameter *string `json:"NetworkPathParameter,omitempty" xml:"NetworkPathParameter,omitempty"`
-	// The ID of the task for analyzing network reachability.
+	// The ID of the network reachability analysis task.
 	//
 	// example:
 	//
 	// nra-8607514e71c1484****
 	NetworkReachableAnalysisId *string `json:"NetworkReachableAnalysisId,omitempty" xml:"NetworkReachableAnalysisId,omitempty"`
-	// The result of network reachability analysis, which includes the network topology, error codes of network unreachability, and rules of network unreachability.
+	// The network reachability analysis result, including the network path topology, network unreachable error codes, and network unreachable rules.
 	//
 	// example:
 	//
@@ -626,15 +626,15 @@ type GetNetworkReachableAnalysisResponseBody struct {
 	//
 	// }
 	NetworkReachableAnalysisResult *string `json:"NetworkReachableAnalysisResult,omitempty" xml:"NetworkReachableAnalysisResult,omitempty"`
-	// The state of the task for analyzing network reachability. Valid values:
+	// The status of the network reachability analysis task. Valid values:
 	//
-	// - **init**: The task is in progress.
+	// - **init**: initializing.
 	//
-	// - **finish**: The task is complete.
+	// - **finish**: complete.
 	//
-	// - **error**: An analysis error occurred.
+	// - **error**: analysis error.
 	//
-	// - **timeout**: The task timed out.
+	// - **timeout**: timed out.
 	//
 	// example:
 	//
@@ -642,9 +642,9 @@ type GetNetworkReachableAnalysisResponseBody struct {
 	NetworkReachableAnalysisStatus *string `json:"NetworkReachableAnalysisStatus,omitempty" xml:"NetworkReachableAnalysisStatus,omitempty"`
 	// Indicates whether the network path is reachable. Valid values:
 	//
-	// - **true**: The network path is reachable.
+	// - **true**: reachable.
 	//
-	// - **false**: The network path is unreachable.
+	// - **false**: not reachable.
 	//
 	// example:
 	//

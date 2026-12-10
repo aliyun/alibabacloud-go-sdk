@@ -32,23 +32,23 @@ type iGetNisNetworkMetricsShrinkRequest interface {
 }
 
 type GetNisNetworkMetricsShrinkRequest struct {
-	// Explicitly passes member account IDs.
+	// Explicitly passes the member account IDs.
 	AccountIds []*string `json:"AccountIds,omitempty" xml:"AccountIds,omitempty" type:"Repeated"`
-	// The start time, in **ms**, in **UNIX*	- timestamp format. If not specified, the most recent 1 hour is queried by default. The earliest start time can be 7 days ago.
+	// The start time in **ms**, in the **UNIX*	- timestamp format. If not specified, the last 1 hour is queried by default. The earliest start time can be 7 days ago.
 	//
 	// example:
 	//
 	// 1638239092000
 	BeginTime *int64 `json:"BeginTime,omitempty" xml:"BeginTime,omitempty"`
-	// The collection of metric query parameters for specific business scenarios. For metric description of each scenario, see [GetNisNetworkMetrics](https://help.aliyun.com/document_detail/2833348.html).
+	// The metric query parameter set for specific services. For metric descriptions in each scenario, see [GetNisNetworkMetrics](https://help.aliyun.com/document_detail/2833348.html).
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// bps
+	// [{"name":"ResourceId","value":"vbr-uf6axy35jnyxbzenr6ai0"},{"name":"Direction","value":"out"}]
 	DimensionsShrink *string `json:"Dimensions,omitempty" xml:"Dimensions,omitempty"`
-	// The end time, in **ms**, in **UNIX*	- timestamp format. If not specified, the most recent 1 hour is queried by default. If only BeginTime is specified, the 1 hour after BeginTime is queried. The maximum time span between the end time and start time is 24 hours.
+	// The end time in **ms**, in the **UNIX*	- timestamp format. If not specified, the last 1 hour is queried by default. If only BeginTime is specified, the 1 hour after BeginTime is queried. The end time can be at most 24 hours after the start time.
 	//
 	// example:
 	//
@@ -60,21 +60,21 @@ type GetNisNetworkMetricsShrinkRequest struct {
 	//
 	// -   pps: packets per second.
 	//
-	// -   rtt: round-trip time when establishing a TCP connection.
+	// -   rtt: the round-trip time (RTT) when a TCP connection is established.
 	//
-	// -   RetransmitRate: retransmission rate.
+	// -   RetransmitRate: the retransmission rate.
 	//
-	// -   RatelimitDropPps: rate of packets dropped due to throttling.
+	// -   RatelimitDropPps: the rate of packets dropped due to throttling.
 	//
-	// -   ActiveSessionCount: concurrent session count.
+	// -   ActiveSessionCount: the number of concurrent sessions.
 	//
-	// -   NewSessionPerSecond: new sessions per second.
+	// -   NewSessionPerSecond: the number of new sessions per second.
 	//
-	// -   BandwidthUtilization: bandwidth utilization.
+	// -   BandwidthUtilization: the bandwidth utilization.
 	//
-	// -   passRate: inspection pass rate.
+	// -   passRate: the inspection pass rate.
 	//
-	// > If no RTT data is available within the selected time range, the connection is a persistent connection and no initial connection was established during that period.
+	// > If no RTT data is available within the selected time range, it is because the connection is a persistent connection and the initial connection establishment was not triggered during this period.
 	//
 	// This parameter is required.
 	//
@@ -90,27 +90,27 @@ type GetNisNetworkMetricsShrinkRequest struct {
 	//
 	// cn-shenzhen
 	RegionNo *string `json:"RegionNo,omitempty" xml:"RegionNo,omitempty"`
-	// Analyzes traffic by the Alibaba Cloud network resource type used for traffic forwarding. Valid values:
+	// The type of Alibaba Cloud network resource used for traffic forwarding. Valid values:
 	//
 	// - AccessInternetIpV4: all Alibaba Cloud public IPv4 addresses.
 	//
-	// - AccessInternetIpV4Limited: all region-throttled Alibaba Cloud public IPv4 addresses.
+	// - AccessInternetIpV4Limited: all Alibaba Cloud public IPv4 addresses subject to region-based throttling.
 	//
-	// - ElasticIP: Elastic IP Address (EIP) (IPv4).
+	// - ElasticIP: Elastic IP addresses (EIPs) (IPv4).
 	//
-	// - PublicIpEcs: static public IP address bound to an ECS instance (IPv4).
+	// - PublicIpEcs: static public IP addresses assigned to ECS instances (IPv4).
 	//
-	// - PublicIpClb: static public IP address bound to a CLB instance (IPv4).
+	// - PublicIpClb: static public IP addresses assigned to CLB instances (IPv4).
 	//
-	// - NAT: public network traffic through SNAT.
+	// - NAT: Internet access traffic through SNAT.
 	//
-	// - TR: traffic through Cloud Enterprise Network (CEN) transit routers.
+	// - TR: traffic flowing through Cloud Enterprise Network (CEN) transit routers.
 	//
-	// - TRAttachment: traffic through CEN connection instances, including intra-region and inter-region connections. Intra-region connections have inbound and outbound directions. Inter-region connections have only the outbound direction.
+	// - TRAttachment: traffic flowing through CEN network instances, including intra-region and inter-region connections. Intra-region connections have both inbound and outbound directions, while inter-region connections have only the outbound direction.
 	//
-	// - VBR: traffic through virtual border routers.
+	// - VBR: traffic flowing through virtual border routers (VBRs).
 	//
-	// - GA: traffic through Global Accelerator.
+	// - GA: traffic flowing through Global Accelerator (GA).
 	//
 	// - IntranetProbing: internal network quality probing data.
 	//
@@ -120,20 +120,25 @@ type GetNisNetworkMetricsShrinkRequest struct {
 	//
 	// example:
 	//
-	// AccessInternetIPV4
+	// IntranetProbing
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The sort order. Default value: TimestampAscending. Valid values:
+	// The sorting method. Default value: TimestampAscending. Valid values:
 	//
-	// - TimestampAscending: sorts by time in ascending order.
+	// - TimestampAscending: sorts in ascending order of time.
 	//
-	// - TimestampDescending: sorts by time in descending order.
+	// - TimestampDescending: sorts in descending order of time.
 	//
 	// example:
 	//
 	// TimestampAscending
-	ScanBy      *string `json:"ScanBy,omitempty" xml:"ScanBy,omitempty"`
-	StepMinutes *int32  `json:"StepMinutes,omitempty" xml:"StepMinutes,omitempty"`
-	// Specifies whether to use multi-account access mode. This is a reserved parameter and is not currently supported.
+	ScanBy *string `json:"ScanBy,omitempty" xml:"ScanBy,omitempty"`
+	// The data aggregation granularity in minutes. If not specified, it is automatically selected based on the query time span: 5 minutes for a query time span of less than 1 hour, 1 hour for a query time span of 1 hour to 5 days, and 1 day for a query time span of more than 5 days.
+	//
+	// example:
+	//
+	// 5
+	StepMinutes *int32 `json:"StepMinutes,omitempty" xml:"StepMinutes,omitempty"`
+	// Specifies whether to use the multi-account access mode. This parameter is reserved and not supported.
 	//
 	// example:
 	//

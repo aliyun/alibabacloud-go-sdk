@@ -34,17 +34,19 @@ type iCreateAndAnalyzeNetworkPathRequest interface {
 type CreateAndAnalyzeNetworkPathRequest struct {
 	// The protocol type. Valid values:
 	//
-	// - **tcp**: Transmission Control Protocol (TCP)
+	// - **tcp**: Transmission Control Protocol (TCP).
 	//
-	// - **udp**: User Datagram Protocol (UDP)
+	// - **udp**: User Datagram Protocol (UDP).
 	//
-	// - **icmp**: Internet Control Message Protocol (ICMP)
+	// - **icmp**: Internet Control Message Protocol (ICMP).
+	//
+	// > The Protocol parameter is required when you call this operation.
 	//
 	// example:
 	//
 	// tcp
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The ID of the region for which you want to initiate a task for analyzing network reachability.
+	// The ID of the region where you want to initiate the network reachability analysis task.
 	//
 	// example:
 	//
@@ -70,17 +72,17 @@ type CreateAndAnalyzeNetworkPathRequest struct {
 	//
 	// 0
 	SourcePort *int32 `json:"SourcePort,omitempty" xml:"SourcePort,omitempty"`
-	// The type of the source resource. Valid values:
+	// The source resource type. Valid values:
 	//
-	// - **ecs**: the Elastic Compute Service (ECS) instance
+	// - **ecs**: Elastic Compute Service (ECS) instance.
 	//
-	// - **internetIp**: the public IP address
+	// - **internetIp**: public IP address.
 	//
-	// - **vsw**: the vSwitch
+	// - **vsw**: vSwitch.
 	//
-	// - **vpn**: the VPN gateway
+	// - **vpn**: VPN gateway.
 	//
-	// - **vbr**: the virtual border router (VBR)
+	// - **vbr**: virtual border router (VBR).
 	//
 	// This parameter is required.
 	//
@@ -89,6 +91,8 @@ type CreateAndAnalyzeNetworkPathRequest struct {
 	// ecs
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
 	// The ID of the destination resource.
+	//
+	// > The TargetId parameter is required when you call this operation.
 	//
 	// example:
 	//
@@ -106,19 +110,21 @@ type CreateAndAnalyzeNetworkPathRequest struct {
 	//
 	// 80
 	TargetPort *int32 `json:"TargetPort,omitempty" xml:"TargetPort,omitempty"`
-	// The type of the destination resource. Valid values:
+	// The destination resource type. Valid values:
 	//
-	// - **ecs**: the ECS instance
+	// - **ecs**: Elastic Compute Service (ECS) instance.
 	//
-	// - **internetIp**: the public IP address
+	// - **internetIp**: public IP address.
 	//
-	// - **vsw**: the vSwitch
+	// - **vsw**: vSwitch.
 	//
-	// - **vpn**: the VPN gateway
+	// - **vpn**: VPN gateway.
 	//
-	// - **vbr**: the VBR
+	// - **vbr**: virtual border router (VBR).
 	//
-	// - **clb**: the Classic Load Balancer (CLB) instance
+	// - **clb**: Classic Load Balancer (CLB).
+	//
+	// > The TargetType parameter is required when you call this operation.
 	//
 	// example:
 	//

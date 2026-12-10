@@ -16,7 +16,7 @@ type iGetInternetTupleResponseBody interface {
 }
 
 type GetInternetTupleResponseBody struct {
-	// The ranking result of Internet traffic data.
+	// The ranked list of Internet traffic details.
 	Data []*GetInternetTupleResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -66,181 +66,181 @@ func (s *GetInternetTupleResponseBody) Validate() error {
 }
 
 type GetInternetTupleResponseBodyData struct {
-	// The access point of Alibaba Cloud.
+	// The access point where traffic enters Alibaba Cloud.
 	//
-	// >  This parameter is valid only if you set **InstanceId*	- to the instance ID of an Anycast elastic IP address (EIP).
+	// > This parameter is valid only when **InstanceId*	- is an Anycast elastic IP address.
 	//
 	// example:
 	//
 	// cn-hongkong-pop
 	AccessRegion *string `json:"AccessRegion,omitempty" xml:"AccessRegion,omitempty"`
-	// The beginning of the time range that you queried. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The data timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1684373600099
 	BeginTime *string `json:"BeginTime,omitempty" xml:"BeginTime,omitempty"`
-	// The traffic volume. Unit: bytes.
+	// The traffic volume in bytes.
 	//
 	// example:
 	//
 	// 88
 	ByteCount *float64 `json:"ByteCount,omitempty" xml:"ByteCount,omitempty"`
-	// The local city.
+	// The city on the Alibaba Cloud side.
 	//
 	// example:
 	//
-	// 南京市
+	// Hangzhou
 	CloudCity *string `json:"CloudCity,omitempty" xml:"CloudCity,omitempty"`
-	// The local country or region.
+	// The country or region on the Alibaba Cloud side.
 	//
 	// example:
 	//
-	// 中国
+	// China
 	CloudCountry *string `json:"CloudCountry,omitempty" xml:"CloudCountry,omitempty"`
-	// The local IP address.
+	// The IP address on the Alibaba Cloud side.
 	//
 	// example:
 	//
 	// 112.74.XX.XX
 	CloudIp *string `json:"CloudIp,omitempty" xml:"CloudIp,omitempty"`
-	// The local ISP.
+	// The Internet service provider (ISP) on the Alibaba Cloud side.
 	//
 	// example:
 	//
-	// 移动
+	// China Mobile
 	CloudIsp *string `json:"CloudIsp,omitempty" xml:"CloudIsp,omitempty"`
-	// The local port.
+	// The port on the Alibaba Cloud side.
 	//
 	// example:
 	//
 	// 443
 	CloudPort *string `json:"CloudPort,omitempty" xml:"CloudPort,omitempty"`
-	// The service code of the instance to which the local IP address belongs.
+	// The product code of the instance associated with the Alibaba Cloud IP address.
 	//
 	// example:
 	//
 	// EIP
 	CloudProduct *string `json:"CloudProduct,omitempty" xml:"CloudProduct,omitempty"`
-	// The local province.
+	// The province on the Alibaba Cloud side.
 	//
 	// example:
 	//
-	// 江苏省
+	// Zhejiang
 	CloudProvince *string `json:"CloudProvince,omitempty" xml:"CloudProvince,omitempty"`
-	// The direction of Internet traffic. Valid values:
+	// The traffic direction. Valid values:
 	//
-	// 	- **in**: inbound
+	// - **in**: Inbound traffic to Alibaba Cloud.
 	//
-	// 	- **out**: outbound
+	// - **out**: Outbound traffic from Alibaba Cloud.
 	//
 	// example:
 	//
 	// in
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
-	// The inbound traffic volume. Unit: bytes.
+	// The inbound traffic volume to Alibaba Cloud. Unit: bytes.
 	//
 	// example:
 	//
 	// 88
 	InByteCount *float64 `json:"InByteCount,omitempty" xml:"InByteCount,omitempty"`
-	// The number of inbound disordered packets.
+	// The number of inbound out-of-order packets to Alibaba Cloud.
 	//
 	// example:
 	//
 	// 2
 	InOutOrderCount *float64 `json:"InOutOrderCount,omitempty" xml:"InOutOrderCount,omitempty"`
-	// The number of inbound packets.
+	// The number of inbound traffic packets to Alibaba Cloud.
 	//
 	// example:
 	//
 	// 33
 	InPacketCount *float64 `json:"InPacketCount,omitempty" xml:"InPacketCount,omitempty"`
-	// The number of inbound repeated packets.
+	// The number of inbound retransmitted packets to Alibaba Cloud.
 	//
 	// example:
 	//
 	// 0
 	InRetranCount *float64 `json:"InRetranCount,omitempty" xml:"InRetranCount,omitempty"`
-	// The ID of the instance to which the local IP address belongs.
+	// The instance ID associated with the Alibaba Cloud IP address.
 	//
 	// example:
 	//
 	// eip-sample*
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The remote city. In most cases, this parameter is empty if you set **OtherCountry*	- to a country except China.
+	// The peer city. This value is mostly empty when **OtherCountry*	- is outside China.
 	//
 	// example:
 	//
-	// 奥斯汀
+	// Austin
 	OtherCity *string `json:"OtherCity,omitempty" xml:"OtherCity,omitempty"`
-	// The remote country or region.
+	// The peer country or region.
 	//
 	// example:
 	//
-	// 美国
+	// United States
 	OtherCountry *string `json:"OtherCountry,omitempty" xml:"OtherCountry,omitempty"`
-	// The remote IP address.
+	// The peer IP address.
 	//
 	// example:
 	//
 	// 122.112.XX.XX
 	OtherIp *string `json:"OtherIp,omitempty" xml:"OtherIp,omitempty"`
-	// The remote ISP.
+	// The peer ISP.
 	//
 	// example:
 	//
 	// amazon.com
 	OtherIsp *string `json:"OtherIsp,omitempty" xml:"OtherIsp,omitempty"`
-	// The remote port.
+	// The peer port.
 	//
 	// example:
 	//
 	// 40002
 	OtherPort *string `json:"OtherPort,omitempty" xml:"OtherPort,omitempty"`
-	// The service code of the instance to which the remote IP address belongs. If the IP address is not on the cloud, this parameter is empty.
+	// The product associated with the peer IP address. This value is empty if the IP address is not on Alibaba Cloud.
 	//
 	// example:
 	//
 	// ECS
 	OtherProduct *string `json:"OtherProduct,omitempty" xml:"OtherProduct,omitempty"`
-	// The remote province. In most cases, this parameter is empty if you set **OtherCountry*	- to a country except China.
+	// The peer province. This value is mostly empty when **OtherCountry*	- is outside China.
 	//
 	// example:
 	//
-	// 得克萨斯州
+	// Texas
 	OtherProvince *string `json:"OtherProvince,omitempty" xml:"OtherProvince,omitempty"`
-	// The outbound traffic volume. Unit: bytes.
+	// The outbound traffic volume from Alibaba Cloud. Unit: bytes.
 	//
 	// example:
 	//
 	// 66
 	OutByteCount *float64 `json:"OutByteCount,omitempty" xml:"OutByteCount,omitempty"`
-	// The number of disordered packets.
+	// The number of out-of-order packets.
 	//
 	// example:
 	//
 	// 1
 	OutOrderCount *float64 `json:"OutOrderCount,omitempty" xml:"OutOrderCount,omitempty"`
-	// The number of outbound disordered packets.
+	// The number of outbound out-of-order packets from Alibaba Cloud.
 	//
 	// example:
 	//
 	// 1
 	OutOutOrderCount *float64 `json:"OutOutOrderCount,omitempty" xml:"OutOutOrderCount,omitempty"`
-	// The number of outbound packets.
+	// The number of outbound traffic packets from Alibaba Cloud.
 	//
 	// example:
 	//
 	// 22
 	OutPacketCount *float64 `json:"OutPacketCount,omitempty" xml:"OutPacketCount,omitempty"`
-	// The number of outbound repeated packets.
+	// The number of outbound retransmitted packets from Alibaba Cloud.
 	//
 	// example:
 	//
 	// 1
 	OutRetranCount *float64 `json:"OutRetranCount,omitempty" xml:"OutRetranCount,omitempty"`
-	// The number of packets.
+	// The number of traffic packets.
 	//
 	// example:
 	//
@@ -258,7 +258,7 @@ type GetInternetTupleResponseBodyData struct {
 	//
 	// 0.1
 	RetransmitRate *float64 `json:"RetransmitRate,omitempty" xml:"RetransmitRate,omitempty"`
-	// The round-trip time (RTT). Unit: milliseconds.
+	// The round-trip time (RTT). Unit: us.
 	//
 	// example:
 	//

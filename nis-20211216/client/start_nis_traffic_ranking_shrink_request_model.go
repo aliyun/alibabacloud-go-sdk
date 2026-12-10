@@ -54,27 +54,27 @@ type StartNisTrafficRankingShrinkRequest struct {
 	BeginTime *int64 `json:"BeginTime,omitempty" xml:"BeginTime,omitempty"`
 	// The network traffic direction based on Alibaba Cloud resources.
 	//
-	// In: Traffic flowing into the target resource.
+	// In: inbound traffic to the destination resource.
 	//
-	// Out: Traffic flowing out of the target resource.
+	// Out: outbound traffic from the destination resource.
 	//
-	// - VPC flow log scenario (`TraffficScenario = VpcFlowLogAll` / `VpcFlowLogInternet`):
+	// - VPC flow log scenario (TrafficScenario = VpcFlowLogAll or VpcFlowLogInternet):
 	//
-	//   - In: Traffic flowing into the ENI.
+	//   - In: inbound traffic to the ENI.
 	//
-	//   - Out: Traffic flowing out of the ENI.
+	//   - Out: outbound traffic from the ENI.
 	//
-	// - TR flow log scenario (`TraffficScenario = TRFlowlog`):
+	// - TR flow log scenario (TrafficScenario = TRFlowLog):
 	//
-	//   - In: Traffic flowing into the TR.
+	//   - In: inbound traffic to the transit router.
 	//
-	//   - Out: Traffic flowing out of the TR.
+	//   - Out: outbound traffic from the transit router.
 	//
-	// - Internet Shared Bandwidth metric analysis scenario (`TraffficScenario = CbwpMetric`):
+	// - Internet Shared Bandwidth metric analysis scenario (TrafficScenario = CbwpMetric):
 	//
-	//   - In: Traffic flowing into the EIP.
+	//   - In: inbound traffic to the EIP.
 	//
-	//   - Out: Traffic flowing out of the EIP.
+	//   - Out: outbound traffic from the EIP.
 	//
 	// This parameter is required.
 	//
@@ -90,59 +90,59 @@ type StartNisTrafficRankingShrinkRequest struct {
 	//
 	// 1684373700099
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// Specifies additional filter conditions for focused network traffic analysis.
+	// The filter conditions used to perform focused network traffic analysis.
 	FilterShrink *string `json:"Filter,omitempty" xml:"Filter,omitempty"`
-	// Specifies multiple traffic dimensions for aggregation and sorting.
+	// The dimensions based on which traffic is aggregated and sorted.
 	GroupByShrink *string `json:"GroupBy,omitempty" xml:"GroupBy,omitempty"`
-	// The language. Valid values: zh-CN, en-US.
+	// The language. Valid values: zh-CN and en-US.
 	//
 	// example:
 	//
 	// zh-CN
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The page size. Valid values: 1 to 100. Default value: 20.
+	// The number of entries per page. Valid values: 1 to 100. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query. Leave this parameter empty for the first query or when no more results are available. If a next query exists, set this value to the NextToken value returned by the previous API call.
+	// The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
 	//
 	// example:
 	//
 	// 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// Based on the `TrafficScenario` field, the following metrics are supported for ranking traffic:
+	// You can rank traffic by the following metrics based on the TrafficScenario parameter:
 	//
-	// - `TrafficScenario = VpcFlowLogAll` / `VpcFlowLogInternet` (VPC flow log scenario):
+	// - TrafficScenario = VpcFlowLogAll or VpcFlowLogInternet (VPC flow log scenario):
 	//
-	//   - `Bytes`: Bandwidth
+	//   - Bytes: bandwidth.
 	//
-	//   - `Packets`: Packets
+	//   - Packets: number of packets.
 	//
-	//   - `RoundTripTime`: TCP RTT
+	//   - RoundTripTime: TCP RTT.
 	//
-	// - `TrafficScenario = TRFlowlog` (TR flow log scenario):
+	// - TrafficScenario = TRFlowLog (TR flow log scenario):
 	//
-	//   - `Bytes`: Bandwidth
+	//   - Bytes: bandwidth.
 	//
-	//   - `Packets`: Packets
+	//   - Packets: number of packets.
 	//
-	//   - `PacketsLostNoRoute`: Packet loss due to no routing
+	//   - PacketsLostNoRoute: packet loss due to missing routing.
 	//
-	//   - `PacketsLostBlackhole`: Packet loss due to blackhole routing
+	//   - PacketsLostBlackhole: packet loss due to blackhole routing.
 	//
-	//   - `PacketsLostTTLExpired`: Packet loss due to TTL timeout
+	//   - PacketsLostTTLExpired: packet loss due to TTL timeout.
 	//
-	//   - `BytesIncrease`: Bandwidth increase
+	//   - BytesIncrease: bandwidth increase.
 	//
-	//   - `BytesIncreaseRatio`: Bandwidth increase ratio
+	//   - BytesIncreaseRatio: bandwidth increase ratio.
 	//
-	// - `TrafficScenario = CbwpMetric` (Internet Shared Bandwidth metric analysis scenario):
+	// - TrafficScenario = CbwpMetric (Internet Shared Bandwidth metric analysis scenario):
 	//
-	//   - `Bytes`: Bandwidth
+	//   - Bytes: bandwidth.
 	//
-	//   - `Packets`: Packets
+	//   - Packets: number of packets.
 	//
 	// This parameter is required.
 	//
@@ -150,7 +150,7 @@ type StartNisTrafficRankingShrinkRequest struct {
 	//
 	// Bytes
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The region where the resource resides.
+	// The region where the resource is deployed.
 	//
 	// This parameter is required.
 	//
@@ -158,11 +158,11 @@ type StartNisTrafficRankingShrinkRequest struct {
 	//
 	// cn-shanghai
 	RegionNo *string `json:"RegionNo,omitempty" xml:"RegionNo,omitempty"`
-	// The sorting method for network traffic analysis. Valid values:
+	// The sorting order for network traffic analysis. Valid values:
 	//
-	// - ASC: Sorts in ascending order.
+	// - ASC: Ascending order.
 	//
-	// - DESC: Sorts in descending order.
+	// - DESC: Descending order.
 	//
 	// example:
 	//
@@ -170,45 +170,41 @@ type StartNisTrafficRankingShrinkRequest struct {
 	Sort *string `json:"Sort,omitempty" xml:"Sort,omitempty"`
 	// The storage bucket precision property.
 	//
-	// The storage bucket precision specifies the storage aggregation epoch to query. Two precision levels are supported: high precision (such as 1 minute) and long epoch (such as 1 day). The specific precision is determined by the network traffic analysis sampling interval configured for high-precision traffic statistics or long-epoch traffic statistics when creating or editing the network traffic analysis instance.
+	// The storage bucket precision is used to query the specified storage aggregation epoch. It supports high precision (such as 1 minute) or long epoch (such as 1 day). The specific precision is determined by the network traffic analysis sampling interval of high-precision traffic statistics or long-epoch traffic statistics when creating or editing a network traffic analysis analyzer.
 	//
-	// - The storage precision supported by the corresponding tuple of the network traffic analysis instance:
+	// - The storage precisions supported by the tuples corresponding to the network traffic analysis analyzer are:
 	//
-	//   - `1`: In minutes (1 minute)
+	//   - `1`: Minutes (1 minute).
 	//
-	//   - `10`: In minutes (10 minutes)
+	//   - `10`: Minutes (10 minutes).
 	//
-	//   - `60`: In minutes (60 minutes, or 1 hour)
+	//   - `60`: Minutes (60 minutes, or 1 hour).
 	//
-	//   - `1440`: In minutes (1440 minutes, or 1 day)
+	//   - `1440`: Minutes (1440 minutes, or 1 day).
 	//
-	// - The storage bucket precision can be used for two typical purposes:
+	// - The storage bucket precision is active for two typical purposes:
 	//
-	//   - High-precision traffic statistics: Aggregation at 1-minute, 10-minute, or 60-minute intervals.
+	//   - High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation.
 	//
-	//   - Long-epoch traffic statistics: Aggregation at 1440-minute (1-day) intervals.
+	//   - Long-epoch traffic statistics: such as 1440-minute (1-day) aggregation.
 	//
-	// - Pass a value for this field during the query to specify the storage aggregation epoch. For example:
+	// - When querying, pass a value to this field to specify the storage aggregation epoch to query. Examples:
 	//
-	//   - Pass `10`: Queries short-epoch data aggregated at 10-minute granularity.
+	//   - Pass `10`: Query short-epoch data with a 10-minute aggregation granularity.
 	//
-	//   - Pass `1440`: Queries long-epoch data aggregated at 1-day granularity.
-	//
-	// Note: The active storage precision values depend on the configuration of the network traffic analysis instance.
+	//   - Pass `1440`: Query long-epoch data with a 1-day aggregation granularity.
 	//
 	// example:
 	//
 	// 10
 	StorageInterval *int32 `json:"StorageInterval,omitempty" xml:"StorageInterval,omitempty"`
-	// The number of entries for the network traffic analysis sorting query.
-	//
-	// You can specify a custom number. If this field is not specified, all traffic data that meets the specified conditions is sorted and analyzed within the performance capacity of the network traffic analysis feature.
+	// The number of entries to return for the traffic sorting query. You can specify a custom number. If this parameter is not specified, all traffic data that meets the specified conditions is sorted and analyzed within the performance support range of network traffic analysis data.
 	//
 	// example:
 	//
 	// 10
 	TopN *int32 `json:"TopN,omitempty" xml:"TopN,omitempty"`
-	// The ID of the network traffic analysis instance.
+	// The ID of the network traffic analysis analyzer.
 	//
 	// This parameter is required.
 	//
@@ -216,13 +212,13 @@ type StartNisTrafficRankingShrinkRequest struct {
 	//
 	// nta-262****ca07f
 	TrafficAnalyzerId *string `json:"TrafficAnalyzerId,omitempty" xml:"TrafficAnalyzerId,omitempty"`
-	// Supported analysis scenarios:
+	// The supported analysis scenarios:
 	//
 	// - All VPC flow log analysis
 	//
-	// - Public VPC flow log analysis
+	// - Public network VPC flow log analysis
 	//
-	// - All TR flow log analysis
+	// - All transit router (TR) flow log analysis
 	//
 	// - Internet Shared Bandwidth metric analysis
 	//
@@ -232,13 +228,13 @@ type StartNisTrafficRankingShrinkRequest struct {
 	//
 	// VpcFlowLogAll
 	TrafficScenario *string `json:"TrafficScenario,omitempty" xml:"TrafficScenario,omitempty"`
-	// The storage aggregation dimension of the network traffic analysis instance.
+	// The traffic storage aggregation dimension.
 	//
-	// Based on the TraffficScenario:
+	// Based on the TrafficScenario parameter:
 	//
-	// - VpcFlowLogAll/VpcFlowLog: Required. Specifies the storage aggregation view to query, which corresponds to the storage aggregation property configured in the network traffic analysis instance.
+	// - VpcFlowLogAll or VpcFlowLog: required. This parameter is used to specify a specific storage aggregation view, which corresponds to the storage aggregation property configured in the network traffic analysis analyzer.
 	//
-	// - TRFlowLog/CbwpMetric: Optional. Automatically adapts based on the storage aggregation property of the network traffic analysis instance.
+	// - TRFlowLog or CbwpMetric: optional. The dimension is automatically adapted based on the storage aggregation property of the network traffic analysis analyzer.
 	//
 	// example:
 	//

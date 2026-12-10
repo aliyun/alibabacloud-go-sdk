@@ -24,7 +24,7 @@ type iDescribeNisInspectionReportCheckItemsResponseBody interface {
 }
 
 type DescribeNisInspectionReportCheckItemsResponseBody struct {
-	// The list of check items.
+	// The list of check items in the inspection report.
 	CheckItemList []*DescribeNisInspectionReportCheckItemsResponseBodyCheckItemList `json:"CheckItemList,omitempty" xml:"CheckItemList,omitempty" type:"Repeated"`
 	// The ID of the inspection report.
 	//
@@ -32,13 +32,13 @@ type DescribeNisInspectionReportCheckItemsResponseBody struct {
 	//
 	// nir-ffd1af****196d0
 	InspectionReportId *string `json:"InspectionReportId,omitempty" xml:"InspectionReportId,omitempty"`
-	// The number of entries per page. Valid values: 1 to 100. Default value: 20.
+	// The page size. Valid values: 1 to 100. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token. It can be used in the next request to retrieve a new page of results. If NextToken is empty, no next page exists.
+	// The token for the next query. If NextToken is empty, no subsequent queries are available. If NextToken is returned, the value is the token used to start the next query.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type DescribeNisInspectionReportCheckItemsResponseBody struct {
 	//
 	// D5E98683-355B-5867-8D3D-A24755F6895B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of returned entries.
 	//
 	// example:
 	//
@@ -150,21 +150,23 @@ type DescribeNisInspectionReportCheckItemsResponseBodyCheckItemList struct {
 	//
 	// example:
 	//
-	// NAT high-availability deployment check
+	// NAT gateway high-availability deployment check
 	CheckItemName *string `json:"CheckItemName,omitempty" xml:"CheckItemName,omitempty"`
-	// The list of check results that indicates the number of risks at each risk level.
+	// The list of check results grouped by risk level.
 	CheckResultList []*DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListCheckResultList `json:"CheckResultList,omitempty" xml:"CheckResultList,omitempty" type:"Repeated"`
 	// The description of the check item.
 	//
 	// example:
 	//
-	// 无
+	// None
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The description code of the check item.
+	//
 	// example:
 	//
 	// item_ep_high_availability_check_description
 	DescriptionCode *string `json:"DescriptionCode,omitempty" xml:"DescriptionCode,omitempty"`
-	// The list of results for abnormal check items.
+	// The list of recommendations for abnormal items.
 	RecommendationList []*DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListRecommendationList `json:"RecommendationList,omitempty" xml:"RecommendationList,omitempty" type:"Repeated"`
 	// The resource type associated with the check item.
 	//
@@ -277,7 +279,7 @@ func (s *DescribeNisInspectionReportCheckItemsResponseBodyCheckItemList) Validat
 }
 
 type DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListCheckResultList struct {
-	// The number of risks at the specified risk level in the inspection report.
+	// The number of risks at the corresponding level in the inspection report.
 	//
 	// example:
 	//
@@ -285,13 +287,13 @@ type DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListCheckResultLi
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
 	// The risk level. Valid values:
 	//
-	// - **HighRisk**
+	// - **HighRisk**: High risk.
 	//
-	// - **MediumRisk**
+	// - **MediumRisk**: Medium risk.
 	//
-	// - **LowRisk**
+	// - **LowRisk**: Low risk.
 	//
-	// - **NoRisk**
+	// - **NoRisk**: No risk.
 	//
 	// example:
 	//
@@ -334,22 +336,27 @@ type DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListRecommendatio
 	//
 	// example:
 	//
-	// Multiple cross-zone resources share a single NAT gateway.
+	// Multiple cross-zone resources share a single NAT gateway
 	Abnormality *string `json:"Abnormality,omitempty" xml:"Abnormality,omitempty"`
-	// The metadata of the resource that corresponds to the abnormal item.
+	// The metadata of the resources corresponding to the abnormal item.
 	//
 	// example:
 	//
-	// {"Columns":[{"ColumnType":"id","ColumnTitle":"Resource ID","ColumnValue":"ResourceId"},{"ColumnType":"az","ColumnTitle":"NAT Deployment Zone","ColumnValue":"NatAZ"},{"ColumnType":"array.az","ColumnTitle":"Resource Deployment Zone","ColumnValue":"ForwardsAZs"},{"ColumnType":"region","ColumnTitle":"Region","ColumnValue":"RegionNo"}]}
+	// {"Columns":[{"ColumnType":"id","ColumnTitle":"Resource ID","ColumnValue":"ResourceId"},{"ColumnType":"az","ColumnTitle":"NAT deployment zone","ColumnValue":"NatAZ"},{"ColumnType":"array.az","ColumnTitle":"Resource deployment zone","ColumnValue":"ForwardsAZs"},{"ColumnType":"region","ColumnTitle":"Region","ColumnValue":"RegionNo"}]}
 	Metadata *string `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
 	// The cause of the abnormality.
 	//
 	// example:
 	//
-	// Multiple cross-zone resources share a single NAT gateway.
-	Reason     *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
+	// Multiple cross-zone resources share a single NAT gateway
+	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
+	// The code of the cause.
+	//
+	// example:
+	//
+	// vbr_bgp_status_fail_reason
 	ReasonCode *string `json:"ReasonCode,omitempty" xml:"ReasonCode,omitempty"`
-	// The inspection item is abnormal.
+	// The code of the recommendation.
 	//
 	// example:
 	//
@@ -357,13 +364,13 @@ type DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListRecommendatio
 	RecommendationCode *string `json:"RecommendationCode,omitempty" xml:"RecommendationCode,omitempty"`
 	// The risk level. Valid values:
 	//
-	// - **HighRisk**
+	// - **HighRisk**: High risk.
 	//
-	// - **MediumRisk**
+	// - **MediumRisk**: Medium risk.
 	//
-	// - **LowRisk**
+	// - **LowRisk**: Low risk.
 	//
-	// - **NoRisk**
+	// - **NoRisk**: No risk.
 	//
 	// example:
 	//
@@ -373,8 +380,13 @@ type DescribeNisInspectionReportCheckItemsResponseBodyCheckItemListRecommendatio
 	//
 	// example:
 	//
-	// Deploy NAT gateways in all zones where resources reside.
-	Suggestion     *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
+	// Deploy a NAT gateway in each zone where your resources reside and configure your SNAT and DNAT rules to ensure that resources use the NAT gateway in the same zone. This ensures that resources in other zones can maintain network communication even if a zone fails
+	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
+	// The code of the suggestion.
+	//
+	// example:
+	//
+	// vbr_bgp_status_fail_suggestion
 	SuggestionCode *string `json:"SuggestionCode,omitempty" xml:"SuggestionCode,omitempty"`
 }
 

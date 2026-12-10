@@ -16,7 +16,7 @@ type iDeleteNisInspectionReportResponseBody interface {
 }
 
 type DeleteNisInspectionReportResponseBody struct {
-	// The result of the deletion.
+	// The deletion result.
 	//
 	// example:
 	//

@@ -20,9 +20,13 @@ type iSendNapalStreamMessageRequest interface {
 type SendNapalStreamMessageRequest struct {
 	// The request configuration object.
 	Configuration *SendNapalStreamMessageRequestConfiguration `json:"Configuration,omitempty" xml:"Configuration,omitempty" type:"Struct"`
-	// The message object that contains user input and session context information.
+	// The message body object that contains user input and conversation context information.
 	Message *SendNapalStreamMessageRequestMessage `json:"Message,omitempty" xml:"Message,omitempty" type:"Struct"`
 	// The additional request information.
+	//
+	// example:
+	//
+	// {"tenantId":"t-10001"}
 	Metadata map[string]*string `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
 }
 
@@ -78,7 +82,7 @@ func (s *SendNapalStreamMessageRequest) Validate() error {
 type SendNapalStreamMessageRequestConfiguration struct {
 	// The accepted output modes. Default value: ["text/event-stream"], which indicates that SSE streaming responses are accepted.
 	AcceptedOutputModes []*string `json:"AcceptedOutputModes,omitempty" xml:"AcceptedOutputModes,omitempty" type:"Repeated"`
-	// The history message length. Controls the number of historical messages carried in multi-turn conversations. Default value: 20.
+	// The history message length. Controls the number of historical messages carried during multi-turn conversations. Default value: 20.
 	//
 	// example:
 	//
@@ -136,7 +140,7 @@ func (s *SendNapalStreamMessageRequestConfiguration) Validate() error {
 }
 
 type SendNapalStreamMessageRequestMessage struct {
-	// The session context ID. Do not specify this parameter for the first conversation. The server creates a new session. For multi-turn conversations, pass the contextId from the previous response to maintain context continuity.
+	// The conversation context ID. Do not specify this parameter for the first conversation. The server creates a new conversation. For multi-turn conversations, specify the contextId from the previous response to maintain context continuity.
 	//
 	// example:
 	//
@@ -150,7 +154,7 @@ type SendNapalStreamMessageRequestMessage struct {
 	//
 	// m_msijl2sv_pcfge8r7l
 	MessageId *string `json:"MessageId,omitempty" xml:"MessageId,omitempty"`
-	// The extended metadata, used to pass additional context information.
+	// The extended metadata used to pass additional context information.
 	//
 	// example:
 	//
@@ -158,7 +162,7 @@ type SendNapalStreamMessageRequestMessage struct {
 	Metadata map[string]interface{} `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
 	// The list of message content parts. Multiple parts are supported.
 	Parts []*SendNapalStreamMessageRequestMessageParts `json:"Parts,omitempty" xml:"Parts,omitempty" type:"Repeated"`
-	// The list of referenced historical task IDs, used for context association.
+	// The list of referenced historical task IDs used for context association.
 	ReferenceTaskIds []*string `json:"ReferenceTaskIds,omitempty" xml:"ReferenceTaskIds,omitempty" type:"Repeated"`
 	// The message role.
 	//
@@ -166,7 +170,7 @@ type SendNapalStreamMessageRequestMessage struct {
 	//
 	// user
 	Role *string `json:"Role,omitempty" xml:"Role,omitempty"`
-	// The task ID. Pass the ID of the previous task in follow-up conversation scenarios.
+	// The task ID. Specify the ID of the previous task for follow-up conversations.
 	//
 	// example:
 	//
@@ -268,7 +272,7 @@ func (s *SendNapalStreamMessageRequestMessage) Validate() error {
 }
 
 type SendNapalStreamMessageRequestMessageParts struct {
-	// The structured data, used to pass JSON-formatted structured content.
+	// The structured data used to pass JSON-formatted structured content.
 	//
 	// example:
 	//
@@ -286,7 +290,7 @@ type SendNapalStreamMessageRequestMessageParts struct {
 	//
 	// application/json
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// The raw content, used to pass non-text data.
+	// The raw content used to pass non-text data.
 	//
 	// example:
 	//
@@ -298,7 +302,7 @@ type SendNapalStreamMessageRequestMessageParts struct {
 	//
 	// Diagnose this instance ngw-xxx
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
-	// The file URL, used to pass file-type content.
+	// The file URL used to pass file-type content.
 	//
 	// example:
 	//

@@ -54,27 +54,27 @@ type StartNisTrafficRankingRequest struct {
 	BeginTime *int64 `json:"BeginTime,omitempty" xml:"BeginTime,omitempty"`
 	// The network traffic direction based on Alibaba Cloud resources.
 	//
-	// In: Traffic flowing into the target resource.
+	// In: inbound traffic to the destination resource.
 	//
-	// Out: Traffic flowing out of the target resource.
+	// Out: outbound traffic from the destination resource.
 	//
-	// - VPC flow log scenario (`TraffficScenario = VpcFlowLogAll` / `VpcFlowLogInternet`):
+	// - VPC flow log scenario (TrafficScenario = VpcFlowLogAll or VpcFlowLogInternet):
 	//
-	//   - In: Traffic flowing into the ENI.
+	//   - In: inbound traffic to the ENI.
 	//
-	//   - Out: Traffic flowing out of the ENI.
+	//   - Out: outbound traffic from the ENI.
 	//
-	// - TR flow log scenario (`TraffficScenario = TRFlowlog`):
+	// - TR flow log scenario (TrafficScenario = TRFlowLog):
 	//
-	//   - In: Traffic flowing into the TR.
+	//   - In: inbound traffic to the transit router.
 	//
-	//   - Out: Traffic flowing out of the TR.
+	//   - Out: outbound traffic from the transit router.
 	//
-	// - Internet Shared Bandwidth metric analysis scenario (`TraffficScenario = CbwpMetric`):
+	// - Internet Shared Bandwidth metric analysis scenario (TrafficScenario = CbwpMetric):
 	//
-	//   - In: Traffic flowing into the EIP.
+	//   - In: inbound traffic to the EIP.
 	//
-	//   - Out: Traffic flowing out of the EIP.
+	//   - Out: outbound traffic from the EIP.
 	//
 	// This parameter is required.
 	//
@@ -90,59 +90,59 @@ type StartNisTrafficRankingRequest struct {
 	//
 	// 1684373700099
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// Specifies additional filter conditions for focused network traffic analysis.
+	// The filter conditions used to perform focused network traffic analysis.
 	Filter []*StartNisTrafficRankingRequestFilter `json:"Filter,omitempty" xml:"Filter,omitempty" type:"Repeated"`
-	// Specifies multiple traffic dimensions for aggregation and sorting.
+	// The dimensions based on which traffic is aggregated and sorted.
 	GroupBy []*string `json:"GroupBy,omitempty" xml:"GroupBy,omitempty" type:"Repeated"`
-	// The language. Valid values: zh-CN, en-US.
+	// The language. Valid values: zh-CN and en-US.
 	//
 	// example:
 	//
 	// zh-CN
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The page size. Valid values: 1 to 100. Default value: 20.
+	// The number of entries per page. Valid values: 1 to 100. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query. Leave this parameter empty for the first query or when no more results are available. If a next query exists, set this value to the NextToken value returned by the previous API call.
+	// The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
 	//
 	// example:
 	//
 	// 2A07PfBPlzmmNi/75Qca9SK73UfY48/+WBiREjfVfXqMQxtV8XckOg5lk7F2bhC+
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// Based on the `TrafficScenario` field, the following metrics are supported for ranking traffic:
+	// You can rank traffic by the following metrics based on the TrafficScenario parameter:
 	//
-	// - `TrafficScenario = VpcFlowLogAll` / `VpcFlowLogInternet` (VPC flow log scenario):
+	// - TrafficScenario = VpcFlowLogAll or VpcFlowLogInternet (VPC flow log scenario):
 	//
-	//   - `Bytes`: Bandwidth
+	//   - Bytes: bandwidth.
 	//
-	//   - `Packets`: Packets
+	//   - Packets: number of packets.
 	//
-	//   - `RoundTripTime`: TCP RTT
+	//   - RoundTripTime: TCP RTT.
 	//
-	// - `TrafficScenario = TRFlowlog` (TR flow log scenario):
+	// - TrafficScenario = TRFlowLog (TR flow log scenario):
 	//
-	//   - `Bytes`: Bandwidth
+	//   - Bytes: bandwidth.
 	//
-	//   - `Packets`: Packets
+	//   - Packets: number of packets.
 	//
-	//   - `PacketsLostNoRoute`: Packet loss due to no routing
+	//   - PacketsLostNoRoute: packet loss due to missing routing.
 	//
-	//   - `PacketsLostBlackhole`: Packet loss due to blackhole routing
+	//   - PacketsLostBlackhole: packet loss due to blackhole routing.
 	//
-	//   - `PacketsLostTTLExpired`: Packet loss due to TTL timeout
+	//   - PacketsLostTTLExpired: packet loss due to TTL timeout.
 	//
-	//   - `BytesIncrease`: Bandwidth increase
+	//   - BytesIncrease: bandwidth increase.
 	//
-	//   - `BytesIncreaseRatio`: Bandwidth increase ratio
+	//   - BytesIncreaseRatio: bandwidth increase ratio.
 	//
-	// - `TrafficScenario = CbwpMetric` (Internet Shared Bandwidth metric analysis scenario):
+	// - TrafficScenario = CbwpMetric (Internet Shared Bandwidth metric analysis scenario):
 	//
-	//   - `Bytes`: Bandwidth
+	//   - Bytes: bandwidth.
 	//
-	//   - `Packets`: Packets
+	//   - Packets: number of packets.
 	//
 	// This parameter is required.
 	//
@@ -150,7 +150,7 @@ type StartNisTrafficRankingRequest struct {
 	//
 	// Bytes
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The region where the resource resides.
+	// The region where the resource is deployed.
 	//
 	// This parameter is required.
 	//
@@ -158,11 +158,11 @@ type StartNisTrafficRankingRequest struct {
 	//
 	// cn-shanghai
 	RegionNo *string `json:"RegionNo,omitempty" xml:"RegionNo,omitempty"`
-	// The sorting method for network traffic analysis. Valid values:
+	// The sorting order for network traffic analysis. Valid values:
 	//
-	// - ASC: Sorts in ascending order.
+	// - ASC: Ascending order.
 	//
-	// - DESC: Sorts in descending order.
+	// - DESC: Descending order.
 	//
 	// example:
 	//
@@ -170,45 +170,41 @@ type StartNisTrafficRankingRequest struct {
 	Sort *string `json:"Sort,omitempty" xml:"Sort,omitempty"`
 	// The storage bucket precision property.
 	//
-	// The storage bucket precision specifies the storage aggregation epoch to query. Two precision levels are supported: high precision (such as 1 minute) and long epoch (such as 1 day). The specific precision is determined by the network traffic analysis sampling interval configured for high-precision traffic statistics or long-epoch traffic statistics when creating or editing the network traffic analysis instance.
+	// The storage bucket precision is used to query the specified storage aggregation epoch. It supports high precision (such as 1 minute) or long epoch (such as 1 day). The specific precision is determined by the network traffic analysis sampling interval of high-precision traffic statistics or long-epoch traffic statistics when creating or editing a network traffic analysis analyzer.
 	//
-	// - The storage precision supported by the corresponding tuple of the network traffic analysis instance:
+	// - The storage precisions supported by the tuples corresponding to the network traffic analysis analyzer are:
 	//
-	//   - `1`: In minutes (1 minute)
+	//   - `1`: Minutes (1 minute).
 	//
-	//   - `10`: In minutes (10 minutes)
+	//   - `10`: Minutes (10 minutes).
 	//
-	//   - `60`: In minutes (60 minutes, or 1 hour)
+	//   - `60`: Minutes (60 minutes, or 1 hour).
 	//
-	//   - `1440`: In minutes (1440 minutes, or 1 day)
+	//   - `1440`: Minutes (1440 minutes, or 1 day).
 	//
-	// - The storage bucket precision can be used for two typical purposes:
+	// - The storage bucket precision is active for two typical purposes:
 	//
-	//   - High-precision traffic statistics: Aggregation at 1-minute, 10-minute, or 60-minute intervals.
+	//   - High-precision traffic statistics: such as 1-minute, 10-minute, or 60-minute aggregation.
 	//
-	//   - Long-epoch traffic statistics: Aggregation at 1440-minute (1-day) intervals.
+	//   - Long-epoch traffic statistics: such as 1440-minute (1-day) aggregation.
 	//
-	// - Pass a value for this field during the query to specify the storage aggregation epoch. For example:
+	// - When querying, pass a value to this field to specify the storage aggregation epoch to query. Examples:
 	//
-	//   - Pass `10`: Queries short-epoch data aggregated at 10-minute granularity.
+	//   - Pass `10`: Query short-epoch data with a 10-minute aggregation granularity.
 	//
-	//   - Pass `1440`: Queries long-epoch data aggregated at 1-day granularity.
-	//
-	// Note: The active storage precision values depend on the configuration of the network traffic analysis instance.
+	//   - Pass `1440`: Query long-epoch data with a 1-day aggregation granularity.
 	//
 	// example:
 	//
 	// 10
 	StorageInterval *int32 `json:"StorageInterval,omitempty" xml:"StorageInterval,omitempty"`
-	// The number of entries for the network traffic analysis sorting query.
-	//
-	// You can specify a custom number. If this field is not specified, all traffic data that meets the specified conditions is sorted and analyzed within the performance capacity of the network traffic analysis feature.
+	// The number of entries to return for the traffic sorting query. You can specify a custom number. If this parameter is not specified, all traffic data that meets the specified conditions is sorted and analyzed within the performance support range of network traffic analysis data.
 	//
 	// example:
 	//
 	// 10
 	TopN *int32 `json:"TopN,omitempty" xml:"TopN,omitempty"`
-	// The ID of the network traffic analysis instance.
+	// The ID of the network traffic analysis analyzer.
 	//
 	// This parameter is required.
 	//
@@ -216,13 +212,13 @@ type StartNisTrafficRankingRequest struct {
 	//
 	// nta-262****ca07f
 	TrafficAnalyzerId *string `json:"TrafficAnalyzerId,omitempty" xml:"TrafficAnalyzerId,omitempty"`
-	// Supported analysis scenarios:
+	// The supported analysis scenarios:
 	//
 	// - All VPC flow log analysis
 	//
-	// - Public VPC flow log analysis
+	// - Public network VPC flow log analysis
 	//
-	// - All TR flow log analysis
+	// - All transit router (TR) flow log analysis
 	//
 	// - Internet Shared Bandwidth metric analysis
 	//
@@ -232,13 +228,13 @@ type StartNisTrafficRankingRequest struct {
 	//
 	// VpcFlowLogAll
 	TrafficScenario *string `json:"TrafficScenario,omitempty" xml:"TrafficScenario,omitempty"`
-	// The storage aggregation dimension of the network traffic analysis instance.
+	// The traffic storage aggregation dimension.
 	//
-	// Based on the TraffficScenario:
+	// Based on the TrafficScenario parameter:
 	//
-	// - VpcFlowLogAll/VpcFlowLog: Required. Specifies the storage aggregation view to query, which corresponds to the storage aggregation property configured in the network traffic analysis instance.
+	// - VpcFlowLogAll or VpcFlowLog: required. This parameter is used to specify a specific storage aggregation view, which corresponds to the storage aggregation property configured in the network traffic analysis analyzer.
 	//
-	// - TRFlowLog/CbwpMetric: Optional. Automatically adapts based on the storage aggregation property of the network traffic analysis instance.
+	// - TRFlowLog or CbwpMetric: optional. The dimension is automatically adapted based on the storage aggregation property of the network traffic analysis analyzer.
 	//
 	// example:
 	//
@@ -412,181 +408,181 @@ func (s *StartNisTrafficRankingRequest) Validate() error {
 }
 
 type StartNisTrafficRankingRequestFilter struct {
-	// Based on the `TupleDimension` and `TrafficScenario` fields, the following filter condition label keys are supported:
+	// The supported filter condition label keys based on the TupleDimension and TrafficScenario fields:
 	//
 	// - `TrafficScenario = VpcFlowLogAll` / `VpcFlowLogInternet` (VPC flow log scenario):
 	//
 	//   - When `TupleDimension` is 1-tuple, the following keys are supported:
 	//
-	//     - `FlowAction`: The action type to execute on traffic after it matches a rule or policy (required, corresponding value does not support multiple selections)
+	//     - `FlowAction`: The action type executed on the traffic after it matches the corresponding rule or policy. This parameter is required and does not support multiple values.
 	//
-	//     - `VpcId`: VPC ID (corresponding value supports multiple selections)
+	//     - `VpcId`: The VPC ID. Supports multiple values.
 	//
-	//     - `VSwitchId`: vSwitch ID (corresponding value supports multiple selections)
+	//     - `VSwitchId`: The vSwitch ID. Supports multiple values.
 	//
-	//     - `NetworkInterfaceId`: Network interface controller (NIC) ID (corresponding value supports multiple selections)
+	//     - `NetworkInterfaceId`: The elastic network interfaces (ENIs) and network interface controller (NIC) ID. Supports multiple values.
 	//
-	//     - `EcsId`: ECS server ID (corresponding value supports multiple selections)
+	//     - `EcsId`: The cloud server ECS ID. Supports multiple values.
 	//
-	//     - `CloudIp`: Cloud IP address (corresponding value supports multiple selections)
+	//     - `CloudIp`: The cloud IP address. Supports multiple values.
 	//
 	//   - When `TupleDimension` is 2-tuple, the following keys are supported:
 	//
-	//     - `FlowAction`: The action type to execute on traffic after it matches a rule or policy (required, corresponding value does not support multiple selections)
+	//     - `FlowAction`: The action type executed on the traffic after it matches the corresponding rule or policy. This parameter is required and does not support multiple values.
 	//
-	//     - `VpcId`: VPC ID (corresponding value supports multiple selections)
+	//     - `VpcId`: The VPC ID. Supports multiple values.
 	//
-	//     - `VSwitchId`: vSwitch ID (corresponding value supports multiple selections)
+	//     - `VSwitchId`: The vSwitch ID. Supports multiple values.
 	//
-	//     - `NetworkInterfaceId`: Network interface controller (NIC) ID (corresponding value supports multiple selections)
+	//     - `NetworkInterfaceId`: The elastic network interfaces (ENIs) and network interface controller (NIC) ID. Supports multiple values.
 	//
-	//     - `EcsId`: ECS server ID (corresponding value supports multiple selections)
+	//     - `EcsId`: The cloud server ECS ID. Supports multiple values.
 	//
-	//     - `SourceIp`: Source IP address (corresponding value supports multiple selections)
+	//     - `SourceIp`: The source IP address. Supports multiple values.
 	//
-	//     - `DestinationIp`: Destination IP address (corresponding value supports multiple selections)
+	//     - `DestinationIp`: The destination IP address. Supports multiple values.
 	//
-	//     - `TrafficPath`: Traffic path (corresponding value supports multiple selections)
+	//     - `TrafficPath`: The traffic path. Supports multiple values.
 	//
 	//   - When `TupleDimension` is 5-tuple, the following keys are supported:
 	//
-	//     - `FlowAction`: The action type to execute on traffic after it matches a rule or policy (required, corresponding value does not support multiple selections)
+	//     - `FlowAction`: The action type executed on the traffic after it matches the corresponding rule or policy. This parameter is required and does not support multiple values.
 	//
-	//     - `VpcId`: VPC ID (corresponding value supports multiple selections)
+	//     - `VpcId`: The VPC ID. Supports multiple values.
 	//
-	//     - `VSwitchId`: vSwitch ID (corresponding value supports multiple selections)
+	//     - `VSwitchId`: The vSwitch ID. Supports multiple values.
 	//
-	//     - `NetworkInterfaceId`: Network interface controller (NIC) ID (corresponding value supports multiple selections)
+	//     - `NetworkInterfaceId`: The elastic network interfaces (ENIs) and network interface controller (NIC) ID. Supports multiple values.
 	//
-	//     - `EcsId`: ECS server ID (corresponding value supports multiple selections)
+	//     - `EcsId`: The cloud server ECS ID. Supports multiple values.
 	//
-	//     - `SourceIp`: Source IP address
+	//     - `SourceIp`: The source IP address.
 	//
-	//     - `DestinationIp`: Destination IP address
+	//     - `DestinationIp`: The destination IP address.
 	//
-	//     - `TrafficPath`: Traffic path (corresponding value supports multiple selections)
+	//     - `TrafficPath`: The traffic path. Supports multiple values.
 	//
-	//     - `SourcePort`: Source port (corresponding value supports multiple selections)
+	//     - `SourcePort`: The source port. Supports multiple values.
 	//
-	//     - `DestinationPort`: Destination port (corresponding value supports multiple selections)
+	//     - `DestinationPort`: The destination port. Supports multiple values.
 	//
-	//     - `Protocol`: Network protocol (corresponding value supports multiple selections)
+	//     - `Protocol`: The network protocol. Supports multiple values.
 	//
-	//   - For VPC public network scenarios (`TrafficScenario = VpcFlowLogInternet`), the following additional keys are supported for filtering by Internet location:
+	//   - In the VPC public network scenario (`TrafficScenario = VpcFlowLogInternet`), when filtering by the Internet location, the following keys are additionally supported:
 	//
-	//     - `ClientCountry`: Filter network traffic analysis scope by country (corresponding value supports multiple selections)
+	//     - `ClientCountry`: Filters network traffic analysis scope by country. Supports multiple values.
 	//
-	//     - `ClientCity`: Filter network traffic analysis scope by city (corresponding value supports multiple selections)
+	//     - `ClientCity`: Filters network traffic analysis scope by city. Supports multiple values.
 	//
-	//     - `ClientAsn`: Filter network traffic analysis scope by ASN (corresponding value supports multiple selections)
+	//     - `ClientAsn`: Filters network traffic analysis scope by ASN. Supports multiple values.
 	//
-	//     - `ClientIsp`: Filter network traffic analysis scope by client ISP (corresponding value supports multiple selections)
+	//     - `ClientIsp`: Filters network traffic analysis scope by client ISP. Supports multiple values.
 	//
-	//   - For all VPC scenarios, filtering by traffic metrics is supported:
+	//   - In VPC scenarios, filtering by traffic metrics is supported for all:
 	//
-	//     - `MinBytes`: Specifies the minimum traffic volume for sorting, in bytes (corresponding value does not support multiple selections)
+	//     - `MinBytes`: The minimum traffic volume for sorting, in bytes. Does not support multiple values.
 	//
-	//     - `MaxBytes`: Specifies the maximum traffic volume for sorting, in bytes (corresponding value does not support multiple selections)
+	//     - `MaxBytes`: The maximum traffic volume for sorting, in bytes. Does not support multiple values.
 	//
-	//     - `MinRoundTripTime`: Specifies the minimum RTT for sorting, in ms (corresponding value does not support multiple selections)
+	//     - `MinRoundTripTime`: The minimum RTT for sorting, in milliseconds. Does not support multiple values.
 	//
-	//     - `MaxRoundTripTime`: Specifies the maximum RTT for sorting, in ms (corresponding value does not support multiple selections)
+	//     - `MaxRoundTripTime`: The maximum RTT for sorting, in milliseconds. Does not support multiple values.
 	//
-	//     - `MinPackages`: Specifies the minimum number of packets for sorting (corresponding value does not support multiple selections)
+	//     - `MinPackages`: The minimum number of packets for sorting. Does not support multiple values.
 	//
-	//     - `MaxPackages`: Specifies the maximum number of packets for sorting (corresponding value does not support multiple selections)
+	//     - `MaxPackages`: The maximum number of packets for sorting. Does not support multiple values.
 	//
 	// ---
 	//
 	// - `TrafficScenario = TRFlowlog` (TR flow log scenario):
 	//
-	//   - When querying 2-tuple or adaptive 2-tuple, the following keys are supported:
+	//   - When querying 2-tuple or adaptively using 2-tuple, the following keys are supported:
 	//
-	//     - `TransitRouterAttachmentId`: Network instance connection ID (required, corresponding value does not support multiple selections)
+	//     - `TransitRouterAttachmentId`: The forward routing router attachment ID. This parameter is required and does not support multiple values.
 	//
-	//     - `TransitRouterPairAttachmentId`: Peer TR connection ID (corresponding value supports multiple selections)
+	//     - `TransitRouterPairAttachmentId`: The peer forward routing router attachment ID. Supports multiple values.
 	//
-	//     - `TransitRouterId`: Forward router instance ID (corresponding value supports multiple selections)
+	//     - `TransitRouterId`: The forward routing router instance ID. Supports multiple values.
 	//
-	//     - `SourceIp`: Source IP address (corresponding value does not support multiple selections when Operator = like. Corresponding value supports multiple selections when Operator != like)
+	//     - `SourceIp`: The source IP address. Does not support multiple values when Operator is set to like, and supports multiple values when Operator is not set to like.
 	//
-	//     - `DestinationIp`: Destination IP address (corresponding value does not support multiple selections when Operator = like. Corresponding value supports multiple selections when Operator != like)
+	//     - `DestinationIp`: The destination IP address. Does not support multiple values when Operator is set to like, and supports multiple values when Operator is not set to like.
 	//
-	//     - `Dscp`: Differentiated Services Code Point (corresponding value supports multiple selections)
+	//     - `Dscp`: The differentiated services code point (DSCP). Supports multiple values.
 	//
-	//   - When querying 5-tuple or adaptive 5-tuple, the following additional keys are supported on top of 2-tuple:
+	//   - When querying 5-tuple or adaptively using 5-tuple, the following keys are additionally supported based on 2-tuple:
 	//
-	//     - `Protocol`: Network protocol (corresponding value supports multiple selections)
+	//     - `Protocol`: The network protocol. Supports multiple values.
 	//
-	//     - `SourcePort`: Source port (corresponding value supports multiple selections)
+	//     - `SourcePort`: The source port. Supports multiple values.
 	//
-	//     - `DestinationPort`: Destination port (corresponding value supports multiple selections)
+	//     - `DestinationPort`: The destination port. Supports multiple values.
 	//
-	//   - In `non-TR cross-region scenarios`, the following additional keys are supported:
+	//   - In `non-cross-region TR scenarios`, the following keys are additionally supported:
 	//
-	//     - `TransitRouterSourceResourceId`: Source network instance ID (corresponding value supports multiple selections)
+	//     - `TransitRouterSourceResourceId`: The source network instance ID. Supports multiple values.
 	//
-	//     - `TransitRouterDestinationResourceId`: Destination network instance ID (corresponding value supports multiple selections)
+	//     - `TransitRouterDestinationResourceId`: The destination network instance ID. Supports multiple values.
 	//
-	//   - In `VPC connection traffic scenarios`, the following additional keys are supported:
+	//   - In `VPC connection traffic scenarios`, the following keys are additionally supported:
 	//
-	//     - `TransitRouterSourceNetworkInterface`: Source TR ENI (corresponding value supports multiple selections)
+	//     - `TransitRouterSourceNetworkInterface`: The source forward routing router elastic network interfaces (ENIs) and network interface controller (NIC). Supports multiple values.
 	//
-	//     - `TransitRouterDestinationNetworkInterface`: Destination TR ENI (corresponding value supports multiple selections)
+	//     - `TransitRouterDestinationNetworkInterface`: The destination forward routing router elastic network interfaces (ENIs) and network interface controller (NIC). Supports multiple values.
 	//
-	//   - For all TR scenarios, filtering by traffic metrics is supported:
+	//   - In TR scenarios, filtering by traffic metrics is supported for all:
 	//
-	//     - `MinBytes`: Specifies the minimum traffic volume for sorting, in bytes (corresponding value does not support multiple selections)
+	//     - `MinBytes`: The minimum traffic volume for sorting, in bytes. Does not support multiple values.
 	//
-	//     - `MaxBytes`: Specifies the maximum traffic volume for sorting, in bytes (corresponding value does not support multiple selections)
+	//     - `MaxBytes`: The maximum traffic volume for sorting, in bytes. Does not support multiple values.
 	//
-	//     - `MinPackages`: Specifies the minimum number of packets for sorting (corresponding value does not support multiple selections)
+	//     - `MinPackages`: The minimum number of packets for sorting. Does not support multiple values.
 	//
-	//     - `MaxPackages`: Specifies the maximum number of packets for sorting (corresponding value does not support multiple selections)
+	//     - `MaxPackages`: The maximum number of packets for sorting. Does not support multiple values.
 	//
-	//     - `MinPacketsLostNoRoute`: Minimum packet loss due to no routing (corresponding value does not support multiple selections)
+	//     - `MinPacketsLostNoRoute`: The minimum number of packets dropped due to no route. Does not support multiple values.
 	//
-	//     - `MinPacketsLostBlackhole`: Minimum packet loss due to blackhole routing (corresponding value does not support multiple selections)
+	//     - `MinPacketsLostBlackhole`: The minimum number of packets dropped due to blackhole routing. Does not support multiple values.
 	//
-	//     - `MinPacketsLostTTLExpired`: Minimum packet loss due to TTL timeout (corresponding value does not support multiple selections)
+	//     - `MinPacketsLostTTLExpired`: The minimum number of packets dropped due to TTL timeout. Does not support multiple values.
 	//
-	//     - `MaxPacketsLostNoRoute`: Maximum packet loss due to no routing (corresponding value does not support multiple selections)
+	//     - `MaxPacketsLostNoRoute`: The maximum number of packets dropped due to no route. Does not support multiple values.
 	//
-	//     - `MaxPacketsLostBlackhole`: Maximum packet loss due to blackhole routing (corresponding value does not support multiple selections)
+	//     - `MaxPacketsLostBlackhole`: The maximum number of packets dropped due to blackhole routing. Does not support multiple values.
 	//
-	//     - `MaxPacketsLostTTLExpired`: Maximum packet loss due to TTL timeout (corresponding value does not support multiple selections)
+	//     - `MaxPacketsLostTTLExpired`: The maximum number of packets dropped due to TTL timeout. Does not support multiple values.
 	//
 	// ---
 	//
 	// - `TrafficScenario = CbwpMetric` (Internet Shared Bandwidth metric analysis scenario):
 	//
-	//   - Filtering by conditions supports:
+	//   - Filter by conditions, the following keys are supported:
 	//
-	//     - `PublicIpAddress`: Public IP address of the bound EIP (corresponding value does not support multiple selections when Operator = like. Corresponding value supports multiple selections when Operator != like)
+	//     - `PublicIpAddress`: The public IP address of the associated EIP. Does not support multiple values when Operator is set to like, and supports multiple values when Operator is not set to like.
 	//
-	//     - `BindingResourceType`: Resource type of the instance bound to the EIP (corresponding value supports multiple selections)
+	//     - `BindingResourceType`: The resource type of the instance associated with the EIP. Supports multiple values.
 	//
-	//     - `BindingResourceId`: Resource ID of the instance bound to the EIP (corresponding value supports multiple selections)
+	//     - `BindingResourceId`: The resource ID of the instance associated with the EIP. Supports multiple values.
 	//
-	//     - `CbwpId`: Internet Shared Bandwidth ID (required, corresponding value does not support multiple selections)
+	//     - `CbwpId`: The Internet Shared Bandwidth plan ID. This parameter is required and does not support multiple values.
 	//
-	//     - `InstanceId`: EIP ID bound to the Internet Shared Bandwidth instance (corresponding value supports multiple selections)
+	//     - `InstanceId`: The EIP ID associated with the Internet Shared Bandwidth plan. Supports multiple values.
 	//
-	//   - For all CBWP scenarios, filtering by traffic metrics is supported:
+	//   - In CBWP scenarios, filtering by traffic metrics is supported for all:
 	//
-	//     - `MinBytes`: Specifies the minimum traffic volume for sorting, in bytes (corresponding value does not support multiple selections)
+	//     - `MinBytes`: The minimum traffic volume for sorting, in bytes. Does not support multiple values.
 	//
-	//     - `MaxBytes`: Specifies the maximum traffic volume for sorting, in bytes (corresponding value does not support multiple selections)
+	//     - `MaxBytes`: The maximum traffic volume for sorting, in bytes. Does not support multiple values.
 	//
-	//     - `MinPackages`: Specifies the minimum number of packets for sorting (corresponding value does not support multiple selections)
+	//     - `MinPackages`: The minimum number of packets for sorting. Does not support multiple values.
 	//
-	//     - `MaxPackages`: Specifies the maximum number of packets for sorting (corresponding value does not support multiple selections)
+	//     - `MaxPackages`: The maximum number of packets for sorting. Does not support multiple values.
 	//
 	// example:
 	//
 	// FlowAction
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// For specified key types, some support using operators to perform string matching on the passed value. Valid values (default value: `in`):
+	// The operator used for character string matching on the specified value based on the key type. Some keys support operators for each branch. Valid values (default value: `in`):
 	//
 	// - `in`: Equal to.
 	//
@@ -594,11 +590,11 @@ type StartNisTrafficRankingRequestFilter struct {
 	//
 	// - `like`: Contains.
 	//
-	// Based on the `TupleDimension` and `TrafficScenario` fields, `like` is supported as follows:
+	// Based on the TupleDimension and TrafficScenario fields, the support for `like` is as follows:
 	//
 	// - `TrafficScenario = VpcFlowLogAll` / `VpcFlowLogInternet` (VPC flow log scenario):
 	//
-	//   - The `like` operator is supported when the key is one of the following:
+	//   - When the key is one of the following fields, `like` is supported:
 	//
 	//     - `CloudIp`
 	//
@@ -608,7 +604,7 @@ type StartNisTrafficRankingRequestFilter struct {
 	//
 	// - `TrafficScenario = TRFlowlog` (TR flow log scenario):
 	//
-	//   - The `like` operator is supported when the key is one of the following:
+	//   - When the key is one of the following fields, `like` is supported:
 	//
 	//     - `SourceIp`
 	//
@@ -616,11 +612,11 @@ type StartNisTrafficRankingRequestFilter struct {
 	//
 	// - `TrafficScenario = CbwpMetric` (Internet Shared Bandwidth metric analysis scenario):
 	//
-	//   - The `like` operator is supported when the key is one of the following:
+	//   - When the key is one of the following fields, `like` is supported:
 	//
 	//     - `PublicIpAddress`
 	//
-	// For all other fields, only the `in` and `not in` operators are supported.
+	// Except for the preceding fields, other fields only support the `in` and `not in` operators.
 	//
 	// example:
 	//

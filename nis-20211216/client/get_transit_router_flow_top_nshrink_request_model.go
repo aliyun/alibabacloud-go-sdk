@@ -56,7 +56,7 @@ type GetTransitRouterFlowTopNShrinkRequest struct {
 	//
 	// cenbwp-ia8kw1zjv4hyal****
 	BandwithPackageId *string `json:"BandwithPackageId,omitempty" xml:"BandwithPackageId,omitempty"`
-	// The beginning of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. The maximum time range that you can query is 24 hours.
+	// The start time of the query. The value is a UNIX timestamp in milliseconds. The maximum time span for a single query is 24 hours.
 	//
 	// This parameter is required.
 	//
@@ -70,11 +70,11 @@ type GetTransitRouterFlowTopNShrinkRequest struct {
 	//
 	// cen-ia8kw1zjv4hyal****
 	CenId *string `json:"CenId,omitempty" xml:"CenId,omitempty"`
-	// The direction of the inter-region traffic in the local regions or for the local IP addresses. Valid values:
+	// The traffic direction relative to the current region or IP address. Valid values:
 	//
-	// 	- **in**: inbound traffic
+	// - **in**: inbound traffic.
 	//
-	// 	- **out**: outbound traffic
+	// - **out**: outbound traffic.
 	//
 	// This parameter is required.
 	//
@@ -82,7 +82,7 @@ type GetTransitRouterFlowTopNShrinkRequest struct {
 	//
 	// in
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
-	// The end of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. The maximum time range that you can query is 24 hours.
+	// The end time of the query. The value is a UNIX timestamp in milliseconds. The maximum time span for a single query is 24 hours.
 	//
 	// This parameter is required.
 	//
@@ -90,21 +90,21 @@ type GetTransitRouterFlowTopNShrinkRequest struct {
 	//
 	// 1638239093000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The dimension for ranking inter-region traffic data. The value of this parameter is case-sensitive. Valid values:
+	// The dimension by which to rank cross-region traffic. The value is case-sensitive. Valid values:
 	//
-	// 	- **1Tuple**: queries the rankings of inter-region traffic data for the local regions, Cloud Enterprise Network (CEN) instances, and IP addresses.
+	// - **1Tuple**: ranks cross-region traffic by current region, Cloud Enterprise Network (CEN), and IP address.
 	//
-	// 	- **2Tuple**: queries the rankings of inter-region traffic data for the local and remote regions, and the local and remote IP addresses.
+	// - **2Tuple**: ranks cross-region traffic by source and destination regions, and source and destination IP addresses.
 	//
-	// 	- **5Tuple**: queries the rankings of inter-region traffic data for the local and remote IP addresses, local and remote ports, and protocols.
+	// - **5Tuple**: ranks cross-region traffic by source and destination IP addresses, source and destination ports, and protocol.
 	//
-	// 	- **Cen**: queries the rankings of inter-region traffic data for CEN instances.
+	// - **Cen**: ranks cross-region traffic by CEN instance.
 	//
-	// 	- **RegionPair**: queries the rankings of inter-region traffic data for the local and remote regions.
+	// - **RegionPair**: ranks cross-region traffic by source and destination regions.
 	//
-	// 	- **Port**: queries the rankings of inter-region traffic data for the local and remote ports.
+	// - **Port**: ranks cross-region traffic by port.
 	//
-	// 	- **Protocol**: queries the rankings of inter-region traffic data for the protocols.
+	// - **Protocol**: ranks cross-region traffic by protocol.
 	//
 	// This parameter is required.
 	//
@@ -112,43 +112,41 @@ type GetTransitRouterFlowTopNShrinkRequest struct {
 	//
 	// 1Tuple
 	GroupBy *string `json:"GroupBy,omitempty" xml:"GroupBy,omitempty"`
-	// The metric for ranking inter-region traffic data. Default value: Bytes. This value specifies that inter-region traffic data is ranked by traffic volume.
+	// The metric by which to sort data. Default value: Bytes, which indicates sorting by traffic volume.
 	//
 	// example:
 	//
 	// Bytes
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The remote IP address.
+	// The peer IP address.
 	//
 	// example:
 	//
 	// 122.112.XX.XX
 	OtherIp *string `json:"OtherIp,omitempty" xml:"OtherIp,omitempty"`
-	// The remote port.
+	// The peer port.
 	//
 	// example:
 	//
 	// 10869
 	OtherPort *string `json:"OtherPort,omitempty" xml:"OtherPort,omitempty"`
-	// The remote region.
+	// The peer region.
 	//
 	// example:
 	//
 	// ap-southeast-1
 	OtherRegion *string `json:"OtherRegion,omitempty" xml:"OtherRegion,omitempty"`
-	// The protocol number.
-	//
-	// >  All protocols are supported. This parameter is required only if you set **GroupBy*	- to **5Tuple*	- or **Protocol**.
+	// The protocol number. All protocols are supported. You only need to configure this parameter when **GroupBy*	- is set to **5Tuple*	- or **Protocol**.
 	//
 	// example:
 	//
 	// 6
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The order for ranking inter-region traffic data. Valid values:
+	// The sorting order for traffic data. Valid values:
 	//
-	// 	- **desc**: descending order
+	// - **desc**: descending order.
 	//
-	// 	- **asc**: ascending order
+	// - **asc**: ascending order.
 	//
 	// example:
 	//
@@ -166,21 +164,21 @@ type GetTransitRouterFlowTopNShrinkRequest struct {
 	//
 	// 80
 	ThisPort *string `json:"ThisPort,omitempty" xml:"ThisPort,omitempty"`
-	// The local region where the **local IP address*	- resides.
+	// The current region, which is the region where **ThisIp*	- is located.
 	//
 	// example:
 	//
 	// cn-shanghai
 	ThisRegion *string `json:"ThisRegion,omitempty" xml:"ThisRegion,omitempty"`
-	// Specifies the maximum number of data entries to display. Default value: **10**. Maximum value: 100.
+	// The maximum number of entries to return. Default value: **10**. Maximum value: **100**.
 	//
 	// example:
 	//
 	// 20
 	TopN *int32 `json:"TopN,omitempty" xml:"TopN,omitempty"`
-	// Specifies whether to enable the multi-account management feature. Default value: **false**. This value specifies that the multi-account management feature is disabled.
+	// Specifies whether to use the multi-account management feature. Default value: **false**, which indicates that the feature is not used.
 	//
-	// >  By default, the multi-account management feature is not available. If you want to use this feature, contact your account manager to apply for permissions.
+	// > The multi-account management feature is disabled by default. To use this feature, contact your account manager to apply for permissions.
 	//
 	// example:
 	//

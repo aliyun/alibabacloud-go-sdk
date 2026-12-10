@@ -22,7 +22,7 @@ type iSendNapalStreamMessageResponseBody interface {
 }
 
 type SendNapalStreamMessageResponseBody struct {
-	// This field is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. When this field is returned, no task is created, and the stream closes after sending one Message. This API does not currently return this type. This field is reserved for protocol compatibility only.
+	// This field is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. When this field is returned, no task is created, and the stream closes after sending one Message. This field is currently not returned by this operation and is reserved for protocol compatibility.
 	Message *SendNapalStreamMessageResponseBodyMessage `json:"Message,omitempty" xml:"Message,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -116,7 +116,7 @@ func (s *SendNapalStreamMessageResponseBody) Validate() error {
 }
 
 type SendNapalStreamMessageResponseBodyMessage struct {
-	// The session context ID.
+	// The conversation context ID.
 	//
 	// example:
 	//
@@ -146,7 +146,7 @@ type SendNapalStreamMessageResponseBodyMessage struct {
 	//
 	// agent
 	Role *string `json:"Role,omitempty" xml:"Role,omitempty"`
-	// Reserved field. A directly returned Message does not create a task, so this field is empty. This API does not currently return a top-level Message.
+	// Reserved field. A directly returned Message does not create a task, so this field is empty. This operation currently does not return a top-level Message.
 	//
 	// example:
 	//
@@ -355,7 +355,7 @@ func (s *SendNapalStreamMessageResponseBodyMessageParts) Validate() error {
 type SendNapalStreamMessageResponseBodyTask struct {
 	// The list of task artifacts.
 	Artifacts []*SendNapalStreamMessageResponseBodyTaskArtifacts `json:"Artifacts,omitempty" xml:"Artifacts,omitempty" type:"Repeated"`
-	// The session context ID. Used to maintain context continuity in multi-turn conversations.
+	// The conversation context ID. This ID is used to maintain context continuity across multi-turn conversations.
 	//
 	// example:
 	//
@@ -369,7 +369,7 @@ type SendNapalStreamMessageResponseBodyTask struct {
 	//
 	// task-38cZ**MAVKu
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The extended metadata, used to pass additional context information.
+	// The extended metadata used to pass additional context information.
 	//
 	// example:
 	//
@@ -479,7 +479,7 @@ type SendNapalStreamMessageResponseBodyTaskArtifacts struct {
 	//
 	// example:
 	//
-	// Instance health inspection results
+	// Instance health inspection result
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// Reserved field. This parameter is not returned by the current operation.
 	Extensions []*string `json:"Extensions,omitempty" xml:"Extensions,omitempty" type:"Repeated"`
@@ -603,7 +603,7 @@ type SendNapalStreamMessageResponseBodyTaskArtifactsParts struct {
 	//
 	// example:
 	//
-	// Diagnostic results
+	// Diagnostic result
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 	// Reserved field. This parameter is not returned by the current operation.
 	//
@@ -680,7 +680,7 @@ func (s *SendNapalStreamMessageResponseBodyTaskArtifactsParts) Validate() error 
 }
 
 type SendNapalStreamMessageResponseBodyTaskHistory struct {
-	// The session context ID.
+	// The conversation context ID.
 	//
 	// example:
 	//
@@ -917,15 +917,15 @@ func (s *SendNapalStreamMessageResponseBodyTaskHistoryParts) Validate() error {
 }
 
 type SendNapalStreamMessageResponseBodyTaskStatus struct {
-	// The message object defined by the A2A protocol. It contains the sender role, one or more content parts, and optional session and task context. When returned as a top-level field, it indicates a direct reply from the agent and is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. The stream closes immediately after this message is returned. When returned as Status.Message, it represents a descriptive message associated with the task status. This API does not currently return a top-level Message. This field is reserved for protocol compatibility only.
+	// The message object defined by the A2A protocol. It contains the sender role, one or more content parts, and optional session and task context. When returned as a top-level field, it indicates a direct reply from the agent and is mutually exclusive with Task, TaskStatusUpdate, and TaskArtifactUpdate. The stream closes immediately after this field is returned. When returned as Status.Message, it represents a descriptive message associated with the task status. This operation currently does not return a top-level Message. This field is reserved for protocol compatibility only.
 	Message *SendNapalStreamMessageResponseBodyTaskStatusMessage `json:"Message,omitempty" xml:"Message,omitempty" type:"Struct"`
-	// The task state. Valid values:
+	// The task status. Valid values:
 	//
-	// - TASK_STATE_SUBMITTED: The task has been submitted.
+	// - TASK_STATE_SUBMITTED: The task is submitted.
 	//
 	// - TASK_STATE_WORKING: The task is being executed.
 	//
-	// - TASK_STATE_COMPLETED: The task has been completed.
+	// - TASK_STATE_COMPLETED: The task is completed.
 	//
 	// - TASK_STATE_FAILED: The task has failed.
 	//
@@ -1156,7 +1156,7 @@ func (s *SendNapalStreamMessageResponseBodyTaskStatusMessageParts) Validate() er
 }
 
 type SendNapalStreamMessageResponseBodyTaskArtifactUpdate struct {
-	// Indicates whether the content is appended. A value of `true` indicates that the current Text is appended to the end of the existing report content. A value of `false` indicates that the existing content is overwritten.
+	// Specifies whether the content is appended. A value of `true` indicates that the Text in this update is appended to the end of the existing report content. A value of `false` indicates that the existing content is overwritten.
 	//
 	// example:
 	//
@@ -1164,7 +1164,7 @@ type SendNapalStreamMessageResponseBodyTaskArtifactUpdate struct {
 	Append *bool `json:"Append,omitempty" xml:"Append,omitempty"`
 	// The artifact object.
 	Artifact *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifact `json:"Artifact,omitempty" xml:"Artifact,omitempty" type:"Struct"`
-	// The session context ID.
+	// The conversation context ID.
 	//
 	// example:
 	//
@@ -1371,6 +1371,8 @@ type SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts struct {
 	//
 	// application/octet-stream
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
+	// Metadata
+	Metadata *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata `json:"Metadata,omitempty" xml:"Metadata,omitempty" type:"Struct"`
 	// Reserved field. This parameter is not returned by the current operation.
 	//
 	// example:
@@ -1411,6 +1413,10 @@ func (s *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts) GetM
 	return s.MediaType
 }
 
+func (s *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts) GetMetadata() *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata {
+	return s.Metadata
+}
+
 func (s *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts) GetRaw() *string {
 	return s.Raw
 }
@@ -1438,6 +1444,11 @@ func (s *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts) SetM
 	return s
 }
 
+func (s *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts) SetMetadata(v *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata) *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts {
+	s.Metadata = v
+	return s
+}
+
 func (s *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts) SetRaw(v string) *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts {
 	s.Raw = &v
 	return s
@@ -1454,17 +1465,48 @@ func (s *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts) SetU
 }
 
 func (s *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactParts) Validate() error {
+	if s.Metadata != nil {
+		if err := s.Metadata.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata struct {
+	// Indicates whether the content is a thinking process.
+	Thought *bool `json:"Thought,omitempty" xml:"Thought,omitempty"`
+}
+
+func (s SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata) String() string {
+	return dara.Prettify(s)
+}
+
+func (s SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata) GoString() string {
+	return s.String()
+}
+
+func (s *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata) GetThought() *bool {
+	return s.Thought
+}
+
+func (s *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata) SetThought(v bool) *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata {
+	s.Thought = &v
+	return s
+}
+
+func (s *SendNapalStreamMessageResponseBodyTaskArtifactUpdateArtifactPartsMetadata) Validate() error {
 	return dara.Validate(s)
 }
 
 type SendNapalStreamMessageResponseBodyTaskStatusUpdate struct {
-	// The session context ID.
+	// The conversation context ID.
 	//
 	// example:
 	//
 	// context-07b0**bcc2
 	ContextId *string `json:"ContextId,omitempty" xml:"ContextId,omitempty"`
-	// Indicates whether this is a final event. A value of true indicates that the task has ended (completed or failed) and no more events will be pushed after this.
+	// Indicates whether this is a desired state event. A value of true indicates that the task has ended (completed or failed) and no more events will be pushed.
 	//
 	// example:
 	//
@@ -1581,7 +1623,7 @@ func (s *SendNapalStreamMessageResponseBodyTaskStatusUpdateMetadata) Validate() 
 }
 
 type SendNapalStreamMessageResponseBodyTaskStatusUpdateMetadataStep struct {
-	// The execution duration of the step. Unit: milliseconds.
+	// The execution duration of the step. Unit: milliseconds (ms).
 	//
 	// example:
 	//
@@ -1623,7 +1665,7 @@ type SendNapalStreamMessageResponseBodyTaskStatusUpdateMetadataStep struct {
 	//
 	// 1
 	RetryCount *int64 `json:"RetryCount,omitempty" xml:"RetryCount,omitempty"`
-	// The content displayed on the frontend.
+	// The frontend display content.
 	//
 	// example:
 	//
@@ -1718,15 +1760,7 @@ func (s *SendNapalStreamMessageResponseBodyTaskStatusUpdateMetadataStep) Validat
 type SendNapalStreamMessageResponseBodyTaskStatusUpdateStatus struct {
 	// The message body object.
 	Message *SendNapalStreamMessageResponseBodyTaskStatusUpdateStatusMessage `json:"Message,omitempty" xml:"Message,omitempty" type:"Struct"`
-	// The task status. Valid values:
-	//
-	// - TASK_STATE_WORKING: The task is running.
-	//
-	// - TASK_STATE_COMPLETED: The task is completed.
-	//
-	// - TASK_STATE_FAILED: The task has failed.
-	//
-	// - TASK_STATE_CANCELED: The task is canceled.
+	// The task status. Valid values: TASK_STATE_WORKING (running), TASK_STATE_COMPLETED (completed), TASK_STATE_FAILED (failed), TASK_STATE_CANCELED (canceled).
 	//
 	// example:
 	//

@@ -16,11 +16,11 @@ type iDeleteNetworkPathResponseBody interface {
 }
 
 type DeleteNetworkPathResponseBody struct {
-	// Result of operation.
+	// The deletion result. A value of true indicates that the deletion was successful. A value of false indicates that the deletion failed.
 	//
-	// - **true**: Delete Success.
+	// example:
 	//
-	// - **false**: Delete Fail.
+	// true
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The request ID.
 	//

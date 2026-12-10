@@ -16,13 +16,13 @@ type iDeleteNisInspectionTaskResponseBody interface {
 }
 
 type DeleteNisInspectionTaskResponseBody struct {
-	// The result of the deletion.
+	// The deletion result.
 	//
 	// example:
 	//
 	// True
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

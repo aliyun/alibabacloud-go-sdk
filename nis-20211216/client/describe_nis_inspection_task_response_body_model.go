@@ -34,15 +34,15 @@ type iDescribeNisInspectionTaskResponseBody interface {
 }
 
 type DescribeNisInspectionTaskResponseBody struct {
-	// The configuration of the inspected resources.
+	// The resource configurations for the inspection.
 	CheckResourceList []*DescribeNisInspectionTaskResponseBodyCheckResourceList `json:"CheckResourceList,omitempty" xml:"CheckResourceList,omitempty" type:"Repeated"`
-	// The time when the task was created.
+	// The creation time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
 	//
 	// example:
 	//
-	// 2024-07-01 10:00:57
+	// 2025-04-15T03:20:03Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The inspection interval. The unit is **day**.
+	// The execution interval of the inspection. Unit: **days**.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type DescribeNisInspectionTaskResponseBody struct {
 	//
 	// Default
 	InspectionName *string `json:"InspectionName,omitempty" xml:"InspectionName,omitempty"`
-	// The type of inspection plan for the task. Valid values: basic and customized.
+	// The category of the inspection plan used by the inspection task. Valid values: basic and customized.
 	//
 	// example:
 	//
@@ -66,11 +66,11 @@ type DescribeNisInspectionTaskResponseBody struct {
 	//
 	// ni-8svmpe0yso2bhzr7fh79
 	InspectionTaskId *string `json:"InspectionTaskId,omitempty" xml:"InspectionTaskId,omitempty"`
-	// The time when the inspection task was triggered.
+	// The time when the inspection task is triggered. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
 	//
 	// example:
 	//
-	// 2024-07-01 15:15:57
+	// 2025-04-15T03:20:04Z
 	InspectionTriggerTime *string `json:"InspectionTriggerTime,omitempty" xml:"InspectionTriggerTime,omitempty"`
 	// The ID of the latest report.
 	//
@@ -78,27 +78,27 @@ type DescribeNisInspectionTaskResponseBody struct {
 	//
 	// nir-7c3dd178738a429abe6d
 	LastUpdateReportId *string `json:"LastUpdateReportId,omitempty" xml:"LastUpdateReportId,omitempty"`
-	// The time when the task was last updated.
+	// The time of the last update. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
 	//
 	// example:
 	//
-	// 2024-07-01 10:00:59
+	// 2026-08-18T04:06:42Z
 	LastUpdateTime *string `json:"LastUpdateTime,omitempty" xml:"LastUpdateTime,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// A7F0D6EC-E19E-58AC-AC9F-08036763960F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The running status of the task.
+	// The running status of the task. Valid values:
 	//
-	// Creating
+	// - Creating: The task is being created.
 	//
-	// Active
+	// - Active: The task is enabled.
 	//
-	// Running
+	// - Running: The task is running.
 	//
-	// Inactive
+	// - Inactive: The task is disabled.
 	//
 	// example:
 	//
@@ -227,13 +227,13 @@ func (s *DescribeNisInspectionTaskResponseBody) Validate() error {
 }
 
 type DescribeNisInspectionTaskResponseBodyCheckResourceList struct {
-	// The inspection rule.
+	// The inspection rules.
 	//
 	// example:
 	//
 	// CheckAll
 	CheckScope *string `json:"CheckScope,omitempty" xml:"CheckScope,omitempty"`
-	// The resource type.
+	// The type of the resource.
 	//
 	// example:
 	//

@@ -20,9 +20,13 @@ type iSendNapalStreamMessageShrinkRequest interface {
 type SendNapalStreamMessageShrinkRequest struct {
 	// The request configuration object.
 	ConfigurationShrink *string `json:"Configuration,omitempty" xml:"Configuration,omitempty"`
-	// The message object that contains user input and session context information.
+	// The message body object that contains user input and conversation context information.
 	MessageShrink *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The additional request information.
+	//
+	// example:
+	//
+	// {"tenantId":"t-10001"}
 	MetadataShrink *string `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
 }
 

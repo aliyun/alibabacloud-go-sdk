@@ -28,13 +28,13 @@ type iDescribeNisInspectionReportStatusResponseBody interface {
 }
 
 type DescribeNisInspectionReportStatusResponseBody struct {
-	// The end time.
+	// The end time in the yyyy-MM-ddTHH:mm:ssZ format, which follows the ISO 8601 standard in UTC.
 	//
 	// example:
 	//
-	// 2024-07-18 15:13:07
+	// 2026-08-18T04:06:43Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The type of inspection plan used for the task.
+	// The category of the inspection plan used by the inspection task.
 	//
 	// example:
 	//
@@ -58,17 +58,17 @@ type DescribeNisInspectionReportStatusResponseBody struct {
 	//
 	// Default
 	InspectionTaskName *string `json:"InspectionTaskName,omitempty" xml:"InspectionTaskName,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// A7F0D6EC-E19E-58AC-AC9F-08036763960F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The start time.
+	// The start time in the yyyy-MM-ddTHH:mm:ssZ format, which follows the ISO 8601 standard in UTC.
 	//
 	// example:
 	//
-	// 2024-07-18 15:12:28
+	// 2026-08-18T04:00:12Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The status of the inspection report.
 	//

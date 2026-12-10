@@ -78,13 +78,13 @@ type GetNisNetworkRankingResponseBodyData struct {
 	//
 	// 129103
 	Asn *string `json:"Asn,omitempty" xml:"Asn,omitempty"`
-	// The transit router attachment ID.
+	// The ID of the transit router attachment.
 	//
 	// example:
 	//
 	// tr-sample*
 	AttachmentId *string `json:"AttachmentId,omitempty" xml:"AttachmentId,omitempty"`
-	// The bandwidth package instance ID.
+	// The bandwidth plan instance ID.
 	//
 	// example:
 	//
@@ -100,13 +100,13 @@ type GetNisNetworkRankingResponseBodyData struct {
 	//
 	// example:
 	//
-	// Chengdu.
+	// Chengdu
 	City *string `json:"City,omitempty" xml:"City,omitempty"`
 	// The country where the client is located.
 	//
 	// example:
 	//
-	// China.
+	// China
 	Country *string `json:"Country,omitempty" xml:"Country,omitempty"`
 	// The destination IP address.
 	//
@@ -118,7 +118,7 @@ type GetNisNetworkRankingResponseBodyData struct {
 	//
 	// example:
 	//
-	// Alibaba Cloud.
+	// Alibaba Cloud
 	DestinationIsp *string `json:"DestinationIsp,omitempty" xml:"DestinationIsp,omitempty"`
 	// The destination port.
 	//
@@ -137,8 +137,18 @@ type GetNisNetworkRankingResponseBodyData struct {
 	// example:
 	//
 	// cn-hangzhou-b
-	DestinationZone    *string `json:"DestinationZone,omitempty" xml:"DestinationZone,omitempty"`
-	GlobalCountryCode  *string `json:"GlobalCountryCode,omitempty" xml:"GlobalCountryCode,omitempty"`
+	DestinationZone *string `json:"DestinationZone,omitempty" xml:"DestinationZone,omitempty"`
+	// The global country code.
+	//
+	// example:
+	//
+	// CHN
+	GlobalCountryCode *string `json:"GlobalCountryCode,omitempty" xml:"GlobalCountryCode,omitempty"`
+	// The global province code.
+	//
+	// example:
+	//
+	// 330000
 	GlobalProvinceCode *string `json:"GlobalProvinceCode,omitempty" xml:"GlobalProvinceCode,omitempty"`
 	// The IP address.
 	//
@@ -146,19 +156,19 @@ type GetNisNetworkRankingResponseBodyData struct {
 	//
 	// 120.238.XX.XX
 	IP *string `json:"IP,omitempty" xml:"IP,omitempty"`
-	// The inbound bandwidth. Unit: bit/s.
+	// The inbound bandwidth, in bit/s.
 	//
 	// example:
 	//
 	// 10
 	InBps *float64 `json:"InBps,omitempty" xml:"InBps,omitempty"`
-	// The inbound packet rate. Unit: packets per second.
+	// The inbound packet rate, in packets per second.
 	//
 	// example:
 	//
 	// 3
 	InPps *float64 `json:"InPps,omitempty" xml:"InPps,omitempty"`
-	// The cloud resource instance ID corresponding to each scenario. For example, in the cross-region network traffic analysis scenario, this represents the CEN ID. In the public network scenario, this represents the EIP ID, ECS instance ID, or CLB ID.
+	// The corresponding cloud resource instance ID in each scenario. For example, it represents the CEN instance ID in the cross-domain network traffic analysis scenario, and the EIP instance ID, ECS instance ID, or CLB instance ID in the public network scenario.
 	//
 	// example:
 	//
@@ -168,8 +178,13 @@ type GetNisNetworkRankingResponseBodyData struct {
 	//
 	// example:
 	//
-	// China Mobile.
-	Isp      *string `json:"Isp,omitempty" xml:"Isp,omitempty"`
+	// China Mobile
+	Isp *string `json:"Isp,omitempty" xml:"Isp,omitempty"`
+	// The line type.
+	//
+	// example:
+	//
+	// BGP
 	LineType *string `json:"LineType,omitempty" xml:"LineType,omitempty"`
 	// The number of new connections per second.
 	//
@@ -177,19 +192,19 @@ type GetNisNetworkRankingResponseBodyData struct {
 	//
 	// 18
 	NewSessionPerSecond *float64 `json:"NewSessionPerSecond,omitempty" xml:"NewSessionPerSecond,omitempty"`
-	// The outbound bandwidth. Unit: bit/s.
+	// The outbound bandwidth, in bit/s.
 	//
 	// example:
 	//
 	// 88
 	OutBps *float64 `json:"OutBps,omitempty" xml:"OutBps,omitempty"`
-	// The outbound packet rate. Unit: packets per second.
+	// The outbound packet rate, in packets per second.
 	//
 	// example:
 	//
 	// 8
 	OutPps *float64 `json:"OutPps,omitempty" xml:"OutPps,omitempty"`
-	// The number of traffic packets.
+	// The number of packets.
 	//
 	// example:
 	//
@@ -205,9 +220,9 @@ type GetNisNetworkRankingResponseBodyData struct {
 	//
 	// example:
 	//
-	// Sichuan.
+	// Sichuan Province
 	Province *string `json:"Province,omitempty" xml:"Province,omitempty"`
-	// The latency. Unit: ms.
+	// The latency, in **ms**.
 	//
 	// example:
 	//
@@ -231,18 +246,23 @@ type GetNisNetworkRankingResponseBodyData struct {
 	//
 	// 42.120.XX.XX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The source Internet Service Provider (ISP).
+	// The source ISP.
 	//
 	// example:
 	//
-	// China Mobile.
+	// China Mobile
 	SourceIsp *string `json:"SourceIsp,omitempty" xml:"SourceIsp,omitempty"`
 	// The source port.
 	//
 	// example:
 	//
 	// 443
-	SourcePort   *string `json:"SourcePort,omitempty" xml:"SourcePort,omitempty"`
+	SourcePort *string `json:"SourcePort,omitempty" xml:"SourcePort,omitempty"`
+	// The source region.
+	//
+	// example:
+	//
+	// cn-hangzhou
 	SourceRegion *string `json:"SourceRegion,omitempty" xml:"SourceRegion,omitempty"`
 	// The source zone for probing.
 	//
@@ -250,7 +270,7 @@ type GetNisNetworkRankingResponseBodyData struct {
 	//
 	// cn-hangzhou-a
 	SourceZone *string `json:"SourceZone,omitempty" xml:"SourceZone,omitempty"`
-	// The instance ID of the virtual border router (VBR).
+	// The virtual border routing device (VBR) instance ID.
 	//
 	// example:
 	//

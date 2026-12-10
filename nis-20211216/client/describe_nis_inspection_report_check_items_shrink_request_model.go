@@ -40,19 +40,19 @@ type DescribeNisInspectionReportCheckItemsShrinkRequest struct {
 	//
 	// nir-ffd1af****196d0
 	InspectionReportId *string `json:"InspectionReportId,omitempty" xml:"InspectionReportId,omitempty"`
-	// The language of the content. Valid values: zh-CN and en-US.
+	// The language. Valid values: zh-CN and en-US.
 	//
 	// example:
 	//
 	// zh-CN
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The maximum number of entries to return on each page. Maximum value: 100. Default value: 20.
+	// The maximum number of entries per page for a paged query. Maximum value: 100. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. Set this parameter to the NextToken value returned from the previous call.
+	// The query token. The value is the NextToken parameter value returned by the previous API call.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type DescribeNisInspectionReportCheckItemsShrinkRequest struct {
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The resource type.
 	ResourceTypeShrink *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// A collection of risk levels.
+	// The risk levels.
 	RiskLevelShrink *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
 }
 

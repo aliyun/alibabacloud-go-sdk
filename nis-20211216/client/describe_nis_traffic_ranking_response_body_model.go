@@ -52,13 +52,13 @@ type DescribeNisTrafficRankingResponseBody struct {
 	//
 	// 4DAC4BE1-BEEA-5D84-BE06-E1B796F3B941
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The task running status.
+	// The status of the task.
 	//
 	// example:
 	//
 	// Complete
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The total number of entries returned.
+	// The total number of returned entries.
 	//
 	// example:
 	//
@@ -151,31 +151,31 @@ func (s *DescribeNisTrafficRankingResponseBody) Validate() error {
 }
 
 type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
-	// The instance resource to which the EIP is bound.
+	// The instance resource attached to the EIP.
 	//
-	//    - This field is returned only when Internet Shared Bandwidth metric analysis is queried.
+	//    - This field is returned only when you query Internet Shared Bandwidth metric analysis.
 	//
 	// example:
 	//
 	// ngw-ufwerthgvc*****
 	BindingResourceId *string `json:"BindingResourceId,omitempty" xml:"BindingResourceId,omitempty"`
-	// The type of the instance resource to which the EIP is attached.
+	// The type of the instance resource attached to the EIP.
 	//
-	//    - This field is returned only when Internet Shared Bandwidth metric analysis is queried.
+	//    - This field is returned only when you query Internet Shared Bandwidth metric analysis.
 	//
 	//    - Valid values:
 	//
-	//       - EIP_ECS: Elastic Compute Service (ECS) instance type.
+	//       - EIP_ECS: ECS instance
 	//
-	//       - EIP_ENI: Server Load Balancer (SLB) instance type.
+	//       - EIP_ENI: Server Load Balancer (SLB) instance
 	//
-	//       - EIP_NAT: NAT gateway instance type.
+	//       - EIP_NAT: NAT gateway
 	//
-	//       - EIP_SLB: elastic network interface (ENI) instance type.
+	//       - EIP_SLB: elastic network interface controller (NIC) instance
 	//
-	//       - HAVIP_ECS: high availability (HA) virtual IP address type.
+	//       - HAVIP_ECS: high-availability (active) virtual IP
 	//
-	//       - TARGET_IP: IP address type.
+	//       - TARGET_IP: IP address
 	//
 	// example:
 	//
@@ -183,23 +183,23 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	BindingResourceType *string `json:"BindingResourceType,omitempty" xml:"BindingResourceType,omitempty"`
 	// The bandwidth.
 	//
-	//    - This field is returned for VPC, TR, or Internet Shared Bandwidth analysis.
+	//    - This field is returned for VPC, TR, and Internet Shared Bandwidth analysis.
 	//
 	// example:
 	//
 	// 100
 	Bytes *float64 `json:"Bytes,omitempty" xml:"Bytes,omitempty"`
-	// The bandwidth increase.
+	// The bandwidth increment.
 	//
-	//    - This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is BytesIncrease or BytesIncreaseRatio.
+	//    - This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is set to BytesIncrease or BytesIncreaseRatio.
 	//
 	// example:
 	//
 	// 12345
 	BytesIncrease *float64 `json:"BytesIncrease,omitempty" xml:"BytesIncrease,omitempty"`
-	// The bandwidth increase ratio.
+	// The bandwidth growth rate.
 	//
-	//    - This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is BytesIncrease or BytesIncreaseRatio.
+	//    - This field is returned only when TrafficScenario is set to TRFlowlog and the Order by field is set to BytesIncrease or BytesIncreaseRatio.
 	//
 	// example:
 	//
@@ -207,57 +207,61 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	BytesIncreaseRatio *float64 `json:"BytesIncreaseRatio,omitempty" xml:"BytesIncreaseRatio,omitempty"`
 	// The traffic proportion.
 	//
-	//    - This field is returned only when TR or VPC flow log analysis is performed.
+	//    - This field is returned only for TR and VPC flow log analysis.
 	//
 	// example:
 	//
 	// 0.2
 	BytesRate *float64 `json:"BytesRate,omitempty" xml:"BytesRate,omitempty"`
-	// The CEN instance ID.
-	CenId *string `json:"CenId,omitempty" xml:"CenId,omitempty"`
-	// The autonomous system number.
+	// The Cloud Enterprise Network (CEN) instance ID.
 	//
-	//   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+	// example:
+	//
+	// cen-ia8kw1zjv4hyal****
+	CenId *string `json:"CenId,omitempty" xml:"CenId,omitempty"`
+	// The autonomous system number (ASN).
+	//
+	//   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
 	//
 	// example:
 	//
 	// 45102
 	ClientAsn *string `json:"ClientAsn,omitempty" xml:"ClientAsn,omitempty"`
-	// The city where the client is located.
+	// The city of the client.
 	//
-	//   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+	//   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
 	//
 	// example:
 	//
-	// Kowloon.
+	// Kowloon
 	ClientCity *string `json:"ClientCity,omitempty" xml:"ClientCity,omitempty"`
-	// The country where the client is located.
+	// The country or region of the client.
 	//
-	//   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+	//   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
 	//
 	// example:
 	//
-	// China.
+	// China
 	ClientCountry *string `json:"ClientCountry,omitempty" xml:"ClientCountry,omitempty"`
-	// The network service provider.
+	// The Internet service provider (ISP).
 	//
-	//   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+	//   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
 	//
 	// example:
 	//
-	// Alibaba Cloud.
+	// Alibaba Cloud
 	ClientIsp *string `json:"ClientIsp,omitempty" xml:"ClientIsp,omitempty"`
-	// The province where the client is located.
+	// The province of the client.
 	//
-	//   - This field is returned only when VPC flow log analysis is performed for the VPC Internet scenario.
+	//   - This field is returned only in the VPC public network scenario of VPC flow log analysis.
 	//
 	// example:
 	//
-	// Hong Kong Special Administrative Region.
+	// Hong Kong SAR
 	ClientProvince *string `json:"ClientProvince,omitempty" xml:"ClientProvince,omitempty"`
 	// The destination IP address.
 	//
-	//    - This field is returned only when 2-tuple analysis is performed for TR or VPC flow log analysis.
+	//    - This field is returned only when 2-tuple statistics are collected for TR and VPC flow log analysis.
 	//
 	// example:
 	//
@@ -265,7 +269,7 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	DestinationIp *string `json:"DestinationIp,omitempty" xml:"DestinationIp,omitempty"`
 	// The destination port.
 	//
-	//    - This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.
+	//    - This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.
 	//
 	// example:
 	//
@@ -273,7 +277,7 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	DestinationPort *string `json:"DestinationPort,omitempty" xml:"DestinationPort,omitempty"`
 	// The destination region ID.
 	//
-	//    - This field is returned only when TR flow log analysis is performed.
+	//    - This field is returned only for TR flow log analysis.
 	//
 	// example:
 	//
@@ -281,23 +285,23 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	DestinationRegionNo *string `json:"DestinationRegionNo,omitempty" xml:"DestinationRegionNo,omitempty"`
 	// The traffic direction based on the Alibaba Cloud network resource instance. Valid values:
 	//
-	// - **in**: inbound traffic.
+	// - **in**: Inbound traffic.
 	//
-	// - **out**: outbound traffic.
+	// - **out**: Outbound traffic.
 	//
 	// example:
 	//
 	// in
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
-	// The Differentiated Services Code Point (DSCP) value.
+	// The differentiated services code point (DSCP).
 	//
-	//    - This field is returned only when TR flow log analysis is performed.
+	//    - This field is returned only for TR flow log analysis.
 	//
 	// example:
 	//
 	// 0
 	Dscp *string `json:"Dscp,omitempty" xml:"Dscp,omitempty"`
-	// The ECS instance ID of the management node.
+	// The management node ECS instance ID.
 	//
 	//    - This field is returned only when VPC flow log analysis is performed.
 	//
@@ -305,15 +309,15 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	//
 	// i-uf6i1zi6yhq7h***
 	EcsId *string `json:"EcsId,omitempty" xml:"EcsId,omitempty"`
-	// The EIP ID associated with the Internet Shared Bandwidth instance.
+	// The EIP ID attached to the Internet Shared Bandwidth.
 	//
-	//    - This field is returned only when Internet Shared Bandwidth metric analysis is queried.
+	//    - This field is returned only when you query Internet Shared Bandwidth metric analysis.
 	//
 	// example:
 	//
 	// eip-fb6wzjl9hm****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The elastic network interface (ENI) ID.
+	// The elastic network interface controller (NIC) ID.
 	//
 	//    - This field is returned only when VPC flow log analysis is performed.
 	//
@@ -323,17 +327,27 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	NetworkInterfaceId *string `json:"NetworkInterfaceId,omitempty" xml:"NetworkInterfaceId,omitempty"`
 	// The number of packets.
 	//
-	//    - This field is returned for VPC, TR, or CBWP flow log analysis.
+	//    - This field is returned for VPC, TR, and Common Bandwidth Package (CBWP) flow log analysis.
 	//
 	// example:
 	//
 	// 100
-	Packets              *float64 `json:"Packets,omitempty" xml:"Packets,omitempty"`
-	PacketsIncrease      *float64 `json:"PacketsIncrease,omitempty" xml:"PacketsIncrease,omitempty"`
-	PacketsIncreaseRatio *float64 `json:"PacketsIncreaseRatio,omitempty" xml:"PacketsIncreaseRatio,omitempty"`
-	// The number of packets dropped due to blackhole routing.
+	Packets *float64 `json:"Packets,omitempty" xml:"Packets,omitempty"`
+	// The packet count increment.
 	//
-	//    - This field is returned only when TR flow log analysis is performed.
+	// example:
+	//
+	// 0
+	PacketsIncrease *float64 `json:"PacketsIncrease,omitempty" xml:"PacketsIncrease,omitempty"`
+	// The packet count growth rate.
+	//
+	// example:
+	//
+	// 0
+	PacketsIncreaseRatio *float64 `json:"PacketsIncreaseRatio,omitempty" xml:"PacketsIncreaseRatio,omitempty"`
+	// The packet loss count due to blackhole routing.
+	//
+	//    - This field is returned only for TR flow log analysis.
 	//
 	// example:
 	//
@@ -341,7 +355,7 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	PacketsLostBlackhole *float64 `json:"PacketsLostBlackhole,omitempty" xml:"PacketsLostBlackhole,omitempty"`
 	// The number of packets dropped due to no route.
 	//
-	//    - This field is returned only when TR flow log analysis is performed.
+	//    - This field is returned only for TR flow log analysis.
 	//
 	// example:
 	//
@@ -349,7 +363,7 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	PacketsLostNoRoute *float64 `json:"PacketsLostNoRoute,omitempty" xml:"PacketsLostNoRoute,omitempty"`
 	// The number of packets dropped due to TTL expiration.
 	//
-	//    - This field is returned only when TR flow log analysis is performed.
+	//    - This field is returned only for TR flow log analysis.
 	//
 	// example:
 	//
@@ -357,21 +371,21 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	PacketsLostTTLExpired *float64 `json:"PacketsLostTTLExpired,omitempty" xml:"PacketsLostTTLExpired,omitempty"`
 	// The network protocol.
 	//
-	//    - This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.
+	//    - This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.
 	//
 	// example:
 	//
 	// TCP
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The public IP address of the associated EIP.
+	// The public IP address of the attached EIP.
 	//
-	//    - This field is returned only when Internet Shared Bandwidth metric analysis is queried.
+	//    - This field is returned only when you query Internet Shared Bandwidth metric analysis.
 	//
 	// example:
 	//
 	// 118.31.***.86
 	PublicIpAddress *string `json:"PublicIpAddress,omitempty" xml:"PublicIpAddress,omitempty"`
-	// The region where the flow log resides.
+	// The region of the flow log.
 	//
 	//   - This field is returned only when VPC flow log analysis is performed.
 	//
@@ -379,18 +393,23 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The TCP RTT.
+	// The TCP round-trip time (RTT).
 	//
-	//    - This field is returned only when VPC flow log analysis is performed.
+	//    - This field is returned only for VPC flow log analysis.
 	//
 	// example:
 	//
 	// 2
-	RoundTripTime         *float64 `json:"RoundTripTime,omitempty" xml:"RoundTripTime,omitempty"`
+	RoundTripTime *float64 `json:"RoundTripTime,omitempty" xml:"RoundTripTime,omitempty"`
+	// The round-trip time (RTT) increment.
+	//
+	// example:
+	//
+	// 0
 	RoundTripTimeIncrease *float64 `json:"RoundTripTimeIncrease,omitempty" xml:"RoundTripTimeIncrease,omitempty"`
 	// The source IP address.
 	//
-	//    - This field is returned only when 2-tuple analysis is performed for TR or VPC flow log analysis.
+	//    - This field is returned only when 2-tuple statistics are collected for transit router (TR) and VPC flow log analysis.
 	//
 	// example:
 	//
@@ -398,7 +417,7 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 	// The source port.
 	//
-	//    - This field is returned only when 5-tuple analysis is performed for TR or VPC flow log analysis.
+	//    - This field is returned only when 5-tuple statistics are collected for TR and VPC flow log analysis.
 	//
 	// example:
 	//
@@ -406,7 +425,7 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	SourcePort *string `json:"SourcePort,omitempty" xml:"SourcePort,omitempty"`
 	// The source region ID.
 	//
-	//    - This field is returned only when TR flow log analysis is performed.
+	//    - This field is returned only for TR flow log analysis.
 	//
 	// example:
 	//
@@ -414,7 +433,7 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	SourceRegionNo *string `json:"SourceRegionNo,omitempty" xml:"SourceRegionNo,omitempty"`
 	// The traffic path.
 	//
-	//    - This field is returned only when 2-tuple or 5-tuple analysis is performed for VPC flow log analysis.
+	//    - This field is returned only when 2-tuple and 5-tuple statistics are collected for VPC flow log analysis.
 	//
 	// example:
 	//
@@ -422,7 +441,7 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	TrafficPath *string `json:"TrafficPath,omitempty" xml:"TrafficPath,omitempty"`
 	// The network instance connection ID.
 	//
-	//    - This field is returned only when TR flow log analysis is performed.
+	//    - This field is returned only for TR flow log analysis.
 	//
 	// example:
 	//
@@ -430,23 +449,23 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	TransitRouterAttachmentId *string `json:"TransitRouterAttachmentId,omitempty" xml:"TransitRouterAttachmentId,omitempty"`
 	// The account ID of the destination cloud resource instance connected to the transit router.
 	//
-	//    - This field is returned only when TR flow log analysis is performed.
+	//    - This field is returned only for TR flow log analysis.
 	//
 	// example:
 	//
 	// 1906814138****
 	TransitRouterDestinationAccountId *string `json:"TransitRouterDestinationAccountId,omitempty" xml:"TransitRouterDestinationAccountId,omitempty"`
-	// The zone of the destination resource connected to the transit router.
+	// The zone ID of the destination resource connected to the transit router.
 	//
-	//    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+	//    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
 	//
 	// example:
 	//
 	// cn-hangzhou-j
 	TransitRouterDestinationAvailableZone *string `json:"TransitRouterDestinationAvailableZone,omitempty" xml:"TransitRouterDestinationAvailableZone,omitempty"`
-	// The ENI ID of the destination resource connected to the transit router.
+	// The elastic network interface controller (NIC) ID of the destination resource connected to the transit router used for forward routing.
 	//
-	//    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+	//    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
 	//
 	// example:
 	//
@@ -454,7 +473,7 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	TransitRouterDestinationNetworkInterface *string `json:"TransitRouterDestinationNetworkInterface,omitempty" xml:"TransitRouterDestinationNetworkInterface,omitempty"`
 	// The ID of the destination cloud resource instance connected to the transit router.
 	//
-	//    - This field is returned only when TR flow log analysis is performed.
+	//    - This field is returned only for TR flow log analysis.
 	//
 	// example:
 	//
@@ -462,23 +481,23 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	TransitRouterDestinationResourceId *string `json:"TransitRouterDestinationResourceId,omitempty" xml:"TransitRouterDestinationResourceId,omitempty"`
 	// The vSwitch ID of the destination resource connected to the transit router.
 	//
-	//    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+	//    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
 	//
 	// example:
 	//
 	// vsw-2zeekevlhxpqxu****
 	TransitRouterDestinationVSwitchId *string `json:"TransitRouterDestinationVSwitchId,omitempty" xml:"TransitRouterDestinationVSwitchId,omitempty"`
-	// The transit router instance ID.
+	// The ID of the transit router instance used for forward routing.
 	//
-	//    - This field is returned only when TR flow log analysis is performed.
+	//    - This field is returned only for TR flow log analysis.
 	//
 	// example:
 	//
 	// tr-2zefvwy2fz3444***
 	TransitRouterId *string `json:"TransitRouterId,omitempty" xml:"TransitRouterId,omitempty"`
-	// The transit router peering connection instance ID.
+	// The ID of the transit router peering connection.
 	//
-	//    - This field is returned only when TR flow log analysis is performed.
+	//    - This field is returned only for TR flow log analysis.
 	//
 	// example:
 	//
@@ -486,23 +505,23 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	TransitRouterPairAttachmentId *string `json:"TransitRouterPairAttachmentId,omitempty" xml:"TransitRouterPairAttachmentId,omitempty"`
 	// The account ID of the source cloud resource instance connected to the transit router.
 	//
-	//    - This field is returned only when TR flow log analysis is performed.
+	//    - This field is returned only for TR flow log analysis.
 	//
 	// example:
 	//
 	// 1906814138***
 	TransitRouterSourceAccountId *string `json:"TransitRouterSourceAccountId,omitempty" xml:"TransitRouterSourceAccountId,omitempty"`
-	// The zone of the source resource connected to the transit router.
+	// The zone ID of the source resource connected to the transit router.
 	//
-	//    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+	//    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
 	//
 	// example:
 	//
 	// cn-hangzhou-j
 	TransitRouterSourceAvailableZone *string `json:"TransitRouterSourceAvailableZone,omitempty" xml:"TransitRouterSourceAvailableZone,omitempty"`
-	// The ENI ID of the source resource connected to the transit router.
+	// The elastic network interface controller (NIC) ID of the source resource connected to the transit router used for forward routing.
 	//
-	//    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+	//    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
 	//
 	// example:
 	//
@@ -510,7 +529,7 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	TransitRouterSourceNetworkInterface *string `json:"TransitRouterSourceNetworkInterface,omitempty" xml:"TransitRouterSourceNetworkInterface,omitempty"`
 	// The ID of the source cloud resource instance connected to the transit router.
 	//
-	//    - This field is returned only when TR flow log analysis is performed.
+	//    - This field is returned only for TR flow log analysis.
 	//
 	// example:
 	//
@@ -518,7 +537,7 @@ type DescribeNisTrafficRankingResponseBodyFlowRankingList struct {
 	TransitRouterSourceResourceId *string `json:"TransitRouterSourceResourceId,omitempty" xml:"TransitRouterSourceResourceId,omitempty"`
 	// The vSwitch ID of the source resource connected to the transit router.
 	//
-	//    - This field is returned only for the VPC connection traffic scenario under TR flow log analysis.
+	//    - This field is returned only in the VPC connection traffic scenario of TR flow log analysis.
 	//
 	// example:
 	//
