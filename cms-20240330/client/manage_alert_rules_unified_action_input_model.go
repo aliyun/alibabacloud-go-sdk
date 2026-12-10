@@ -88,13 +88,13 @@ type ManageAlertRulesUnifiedActionInput struct {
 	//
 	// {"enabled":false}
 	ArmsIntegrationConfig *ArmsIntegrationConfig `json:"armsIntegrationConfig,omitempty" xml:"armsIntegrationConfig,omitempty"`
-	// The business source (optional). Examples include managed_service_for_prometheus, umodel, application_insights, cloud_monitoring, and sls. Pass as needed for CREATE, UPDATE, and PATCH.
+	// The business source. This parameter is optional. Valid values include managed_service_for_prometheus, umodel, application_insights, cloud_monitoring, and sls. Specify this parameter as needed for CREATE, UPDATE, and PATCH operations.
 	//
 	// example:
 	//
-	// Sample value
+	// Example value
 	BizSource *string `json:"bizSource,omitempty" xml:"bizSource,omitempty"`
-	// The condition aggregation configuration.
+	// The aggregated condition configuration.
 	//
 	// example:
 	//
@@ -104,9 +104,9 @@ type ManageAlertRulesUnifiedActionInput struct {
 	//
 	// example:
 	//
-	// Instance {{instance}} CPU usage exceeds {{threshold}}%
+	// The CPU usage of instance {{instance}} exceeds {{threshold}}%
 	ContentTemplate *string `json:"contentTemplate,omitempty" xml:"contentTemplate,omitempty"`
-	// The data source aggregation configuration.
+	// The aggregated data source configuration.
 	//
 	// example:
 	//
@@ -118,19 +118,19 @@ type ManageAlertRulesUnifiedActionInput struct {
 	//
 	// test
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The alert drill time, in Unix milliseconds. Required by the backend when drillMode is ONE_SHOT. It cannot be later than the current time or earlier than 90 days ago.
+	// The alert drill time, specified as a UNIX timestamp in milliseconds. This parameter is required by the backend when drillMode is set to ONE_SHOT. The time cannot be later than the current time and cannot be more than 90 days before the current time.
 	//
 	// example:
 	//
 	// 1783728000000
 	DrillEvalTime *int64 `json:"drillEvalTime,omitempty" xml:"drillEvalTime,omitempty"`
-	// The alert drill mode. Required by the backend when action is DRILL_ALERT. ONE_SHOT specifies a single time point to simulate a complete lifecycle (three events: OCCURRED, PERSISTENT, and RECOVERED). TIME_TRAVEL specifies a time period to simulate round by round according to the rule scheduling interval (OCCURRED, PERSISTENT, ..., RECOVERED).
+	// The alert drill mode. This parameter is required by the backend when action is set to DRILL_ALERT. Valid values: ONE_SHOT: specifies a single point in time to simulate a complete lifecycle, generating three events: OCCURRED, PERSISTENT, and RECOVERED. TIME_TRAVEL: specifies a time range to simulate the lifecycle in multiple rounds based on the rule scheduling interval, generating events from OCCURRED to PERSISTENT and finally RECOVERED.
 	//
 	// example:
 	//
 	// ONE_SHOT
 	DrillMode *string `json:"drillMode,omitempty" xml:"drillMode,omitempty"`
-	// The alert drill time range, in Unix milliseconds. Required by the backend when drillMode is TIME_TRAVEL. The endTime must be later than the startTime and cannot be later than the current time. The span between endTime and startTime cannot exceed 1 hour (the backend returns 400 if exceeded). Simulates round by round according to the rule scheduling interval, with a maximum of 500 rounds (the backend returns 400 if exceeded).
+	// The time range for the alert drill, specified as UNIX timestamps in milliseconds. This parameter is required by the backend when drillMode is set to TIME_TRAVEL. The endTime must be later than the startTime and cannot be later than the current time. The duration between endTime and startTime cannot exceed 1 hour. Otherwise, the backend returns a 400 error. The drill is simulated in multiple rounds based on the rule scheduling interval, with a maximum of 500 rounds. If the number of rounds exceeds 500, the backend returns a 400 error.
 	//
 	// example:
 	//
@@ -148,13 +148,13 @@ type ManageAlertRulesUnifiedActionInput struct {
 	//
 	// {"env":"production"}
 	Labels map[string]*string `json:"labels,omitempty" xml:"labels,omitempty"`
-	// The notification aggregation configuration.
+	// The aggregated notification configuration.
 	//
 	// example:
 	//
 	// {"type":"DIRECT_NOTIFY","channels":[{"type":"GROUP","identifiers":["<contact-group-id>"]}]}
 	NotifyConfig *NotifyConfigUnified `json:"notifyConfig,omitempty" xml:"notifyConfig,omitempty"`
-	// The observable resource configuration.
+	// The observability resource configuration.
 	//
 	// example:
 	//
@@ -162,7 +162,7 @@ type ManageAlertRulesUnifiedActionInput struct {
 	ObserveResourceConfig *ObserveResourceConfig `json:"observeResourceConfig,omitempty" xml:"observeResourceConfig,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- The monitored object instance ID. Use observeResourceConfig.resources for new integrations. Retained only for compatibility with legacy SDKs.
+	// **[Deprecated]*	- The ID of the monitored object instance. For new integrations, use observeResourceConfig.resources instead. This parameter is retained only for compatibility with legacy SDKs.
 	//
 	// example:
 	//
@@ -170,49 +170,49 @@ type ManageAlertRulesUnifiedActionInput struct {
 	ObserveResourceInstanceId *string `json:"observeResourceInstanceId,omitempty" xml:"observeResourceInstanceId,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- The monitored object resource type. Use observeResourceConfig.entityType for new integrations. Retained only for compatibility with legacy SDKs.
+	// **[Deprecated]*	- The resource type of the monitored object. For new integrations, use observeResourceConfig.entityType instead. This parameter is retained only for compatibility with legacy SDKs.
 	//
 	// example:
 	//
 	// default
 	ObserveResourceType *string `json:"observeResourceType,omitempty" xml:"observeResourceType,omitempty"`
-	// The query aggregation configuration.
+	// The aggregated query configuration.
 	//
 	// example:
 	//
 	// {"type":"PROMETHEUS_SINGLE_QUERY","expr":"up > 0"}
 	QueryConfig *QueryConfigUnified `json:"queryConfig,omitempty" xml:"queryConfig,omitempty"`
-	// The root cause analysis (RCA) configuration (optional). Pass as needed for CREATE, UPDATE, and PATCH.
+	// The root cause analysis (RCA) configuration. This parameter is optional. Specify this parameter as needed for CREATE, UPDATE, and PATCH operations.
 	//
 	// example:
 	//
 	// {"enabled":false}
 	RcaConfig *AlertRuleRcaConfig `json:"rcaConfig,omitempty" xml:"rcaConfig,omitempty"`
-	// The region ID. Aligned with V1 AlertRule.regionId. The gateway callerRegionId is used if not provided.
+	// The region ID. This parameter aligns with V1 AlertRule.regionId. If this parameter is not provided, the callerRegionId of the gateway is used.
 	//
 	// example:
 	//
 	// example-id-001
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The scheduling aggregation configuration.
+	// The aggregated schedule configuration.
 	//
 	// example:
 	//
 	// {"type":"FIXED","intervalSecs":60}
 	ScheduleConfig *ScheduleConfigUnified `json:"scheduleConfig,omitempty" xml:"scheduleConfig,omitempty"`
-	// The rule UUID. Required for UPDATE and PATCH.
+	// The UUID of the rule. This parameter is required for UPDATE and PATCH operations.
 	//
 	// example:
 	//
 	// xxx-xxx-xxx
 	Uuid *string `json:"uuid,omitempty" xml:"uuid,omitempty"`
-	// The list of rule UUIDs to be deleted (BATCH_DELETE).
+	// The list of UUIDs of the rules to be deleted. This parameter is used for the BATCH_DELETE operation.
 	//
 	// example:
 	//
 	// ["cms_v2_81d01768-fee9-459f-af49-ab2704f1db2b"]
 	UuidList []*string `json:"uuidList,omitempty" xml:"uuidList,omitempty" type:"Repeated"`
-	// The workspace (for CREATE, UPDATE, and other actions).
+	// The workspace. This parameter is used for operations such as CREATE and UPDATE.
 	//
 	// example:
 	//
@@ -508,13 +508,13 @@ func (s *ManageAlertRulesUnifiedActionInput) Validate() error {
 }
 
 type ManageAlertRulesUnifiedActionInputDrillTimeRange struct {
-	// The drill end time, in Unix milliseconds. Must be later than the start time, and the span from the start time cannot exceed 1 hour.
+	// The end time of the drill, specified as a UNIX timestamp in milliseconds. The end time must be later than the start time, and the duration between the start time and the end time cannot exceed 1 hour.
 	//
 	// example:
 	//
 	// 1783731600000
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The drill start time, in Unix milliseconds.
+	// The start time of the drill, specified as a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
