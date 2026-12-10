@@ -137,11 +137,11 @@ type ModifyScalingConfigurationRequest struct {
 	ImageOptions       *ModifyScalingConfigurationRequestImageOptions       `json:"ImageOptions,omitempty" xml:"ImageOptions,omitempty" type:"Struct"`
 	PrivatePoolOptions *ModifyScalingConfigurationRequestPrivatePoolOptions `json:"PrivatePoolOptions,omitempty" xml:"PrivatePoolOptions,omitempty" type:"Struct"`
 	SystemDisk         *ModifyScalingConfigurationRequestSystemDisk         `json:"SystemDisk,omitempty" xml:"SystemDisk,omitempty" type:"Struct"`
-	// Specifies whether the instance on a dedicated host is associated with the dedicated host. Valid values:
+	// Specifies whether to associate the instance on a dedicated host with the dedicated host. Valid values:
 	//
-	// - default: The instance is not associated with the dedicated host. When an instance that has the economical mode enabled is restarted, the instance may be placed on another dedicated host in the automatic deployment resource pool if the original dedicated host has insufficient resources.
+	// - default: The instance is not associated with the dedicated host. If an instance in economical mode is stopped and then started, and the available resources of the original dedicated host are insufficient, the instance is automatically deployed to another dedicated host in the resource pool.
 	//
-	// - host: The instance is associated with the dedicated host. When an instance that has the economical mode enabled is restarted, the instance remains on the original dedicated host. If the original dedicated host has insufficient resources, the instance fails to restart.
+	// - host: The instance is associated with the dedicated host. If an instance in economical mode is stopped and then started, the instance is still deployed on the original dedicated host. If the available resources of the original dedicated host are insufficient, the instance fails to be restarted.
 	//
 	// example:
 	//
@@ -149,33 +149,33 @@ type ModifyScalingConfigurationRequest struct {
 	Affinity *string `json:"Affinity,omitempty" xml:"Affinity,omitempty"`
 	// The number of vCPUs. Unit: cores.
 	//
-	// You can specify both CPU and Memory to define the range of instance types. For example, CPU=2 and Memory=16 defines all instance types with 2 vCPUs and 16 GiB of memory. Auto Scaling determines the set of active instance types based on factors such as I/O optimization and zones, and then creates instances of the lowest-priced instance type based on sorting by price.
+	// You can specify both Cpu and Memory to define a range of instance types. For example, if you set Cpu to 2 and Memory to 16, all instance types with 2 vCPUs and 16 GiB of memory are defined. Auto Scaling determines the active instance type collection based on factors such as I/O optimized and zones, and creates instances of the type that has the lowest price based on price sorting.
 	//
-	// > This configuration takes effect only when the cost optimization mode is enabled and no instance type is specified in the scaling configuration.
+	// > This configuration takes effect only when the cost optimization pattern is active and no instance types are specified in the settings of the scaling configuration.
 	//
 	// example:
 	//
 	// 2
 	Cpu *int32 `json:"Cpu,omitempty" xml:"Cpu,omitempty"`
-	// Modifies the running mode of a burstable instance. Valid values:
+	// The running mode of the burstable instance. Valid values:
 	//
-	// - Standard: standard mode. For more information, see the performance constrained mode section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
+	// - Standard: standard mode. For more information about instance performance, see the Standard mode section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
 	//
-	// - Unlimited: unlimited mode. For more information, see the unlimited mode section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
+	// - Unlimited: unlimited mode. For more information about instance performance, see the Unlimited mode section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
 	//
 	// example:
 	//
 	// Standard
 	CreditSpecification *string `json:"CreditSpecification,omitempty" xml:"CreditSpecification,omitempty"`
-	// The custom priorities for ECS instance type + vSwitch combinations.
+	// The custom priority of the ECS instance type and vSwitch combination.
 	//
-	// 	Notice: This parameter takes effect only when the scaling policy of the scaling group is set to priority-based policy.
+	// 	Notice: This parameter takes effect only when the scaling policy of the scaling group is set to the priority-based policy.</notice>
 	//
-	// When an instance cannot be created based on the instance type and vSwitch combination with a higher priority, Auto Scaling automatically selects the next-priority instance type and vSwitch combination to create the instance.
+	// If an instance cannot be created based on the instance type and vSwitch combination with a higher priority, Auto Scaling automatically selects the combination with the next highest priority to create the instance.
 	//
-	// > If you specify custom priorities for only some instance type + vSwitch combinations, the unspecified combinations have lower priorities than the specified ones. The unspecified combinations are still prioritized based on the vSwitch order of the scaling group and the instance type order of the scaling configuration.
+	// > If you specify custom priorities for only some instance type and vSwitch combinations, the unspecified combinations have lower priorities than the specified ones. The priorities of the unspecified combinations are determined sequentially based on the vSwitch order in the scaling group and the instance type order in the scaling configuration.
 	//
-	// > - For example, if the vSwitch order of the scaling group is vsw1 and vsw2, the instance type order of the scaling configuration is type1 and type2, and the custom priority order is ["vsw2+type2", "vsw1+type2"], the final priority is: "vsw2+type2" > "vsw1+type2" > "vsw1+type1" > "vsw2+type1".
+	// > - Example: If the vSwitch order in the scaling group is vsw1 and vsw2, the instance type order in the scaling configuration is type1 and type2, and the custom priority order is ["vsw2+type2", "vsw1+type2"], the final priority order is: "vsw2+type2" > "vsw1+type2" > "vsw1+type1" > "vsw2+type1".
 	CustomPriorities []*ModifyScalingConfigurationRequestCustomPriorities `json:"CustomPriorities,omitempty" xml:"CustomPriorities,omitempty" type:"Repeated"`
 	// The collection of data cloud disk information.
 	DataDisks []*ModifyScalingConfigurationRequestDataDisks `json:"DataDisks,omitempty" xml:"DataDisks,omitempty" type:"Repeated"`
@@ -185,21 +185,21 @@ type ModifyScalingConfigurationRequest struct {
 	//
 	// dc-zm04u8r3lohsq****
 	DedicatedHostClusterId *string `json:"DedicatedHostClusterId,omitempty" xml:"DedicatedHostClusterId,omitempty"`
-	// Specifies whether to create the ECS instance on a dedicated host. Because dedicated hosts do not support the creation of spot instances, if you specify the DedicatedHostId parameter, the SpotStrategy and SpotPriceLimit settings in the request are automatically ignored.
+	// Specifies whether to create the ECS instance on a dedicated host. Because dedicated hosts do not support spot instances, if you specify the DedicatedHostId parameter, the SpotStrategy and SpotPriceLimit settings in the request are automatically ignored.
 	//
-	// You can call the DescribeDedicatedHosts operation to query the list of dedicated host IDs.
+	// You can invoke the DescribeDedicatedHosts API operation to query the list of dedicated host IDs.
 	//
 	// example:
 	//
 	// dh-bp67acfmxazb4p****
 	DedicatedHostId *string `json:"DedicatedHostId,omitempty" xml:"DedicatedHostId,omitempty"`
-	// The release protection property of the instance. Specifies whether the instance can be directly released from the ECS console or by calling the DeleteInstance operation, to prevent accidental deletion. Valid values:
+	// The release protection property of the instance. This property specifies whether the instance can be directly released by using the ECS console or the DeleteInstance API operation, which prevents accidental deletion of the instance. Valid values:
 	//
-	// - true: Enables release protection. The instance cannot be directly released from the ECS console or by calling the DeleteInstance operation.
+	// - true: enables release protection for the instance. The instance cannot be directly released by using the ECS console or the DeleteInstance API operation.
 	//
-	// - false: Disables release protection. The instance can be directly released from the ECS console or by calling the DeleteInstance operation.
+	// - false: indicates the shutdown of release protection for the instance. The instance can be directly released by using the ECS console or the DeleteInstance API operation.
 	//
-	// > This property applies only to pay-as-you-go instances. It prevents instances created by Auto Scaling scale-out activities from being accidentally deleted, but does not affect normal scale-in activities. Instances with release protection enabled can still be released by scale-in activities.
+	// > This property applies only to pay-as-you-go instances to prevent instances created by Auto Scaling during scale-out from being accidentally deleted. It does not affect normal scale-in activities. Instances with release protection enabled can still be released during scale-in activities.
 	//
 	// example:
 	//
@@ -211,17 +211,17 @@ type ModifyScalingConfigurationRequest struct {
 	//
 	// ds-bp13v7bjnj9gis****
 	DeploymentSetId *string `json:"DeploymentSetId,omitempty" xml:"DeploymentSetId,omitempty"`
-	// The hostname of the Elastic Compute Service (ECS) server. A period (.) or a hyphen (-) cannot be used as the first or last character, or used consecutively. In addition, the naming conventions for different types of instances are as follows:
+	// The hostname of the Elastic Compute Service (ECS) instance. The hostname cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-). The naming requirements vary based on the instance type:
 	//
-	// - Windows instances: The hostname must be 2 to 15 characters in length and can contain letters, digits, and hyphens (-). It cannot contain periods (.) or consist entirely of digits.
+	// - Windows instances: The hostname must be 2 to 15 characters in length, and can contain letters, digits, and hyphens (-). It cannot contain periods (.) or contain only digits.
 	//
-	// - Other instances (such as Linux): The hostname must be 2 to 64 characters in length and can contain multiple periods (.). Each segment between two periods (.) can contain letters, digits, and hyphens (-).
+	// - Other instances such as Linux instances: The hostname must be 2 to 64 characters in length, and can contain multiple periods (.). The string between two periods is considered a segment, and each segment can contain letters, digits, and hyphens (-).
 	//
 	// example:
 	//
 	// hos****
 	HostName *string `json:"HostName,omitempty" xml:"HostName,omitempty"`
-	// The ID of the HPC cluster to which the ECS instance belongs.
+	// The ID of the High Performance Computing (HPC) cluster to which the ECS instance belongs.
 	//
 	// example:
 	//
@@ -229,49 +229,50 @@ type ModifyScalingConfigurationRequest struct {
 	HpcClusterId *string `json:"HpcClusterId,omitempty" xml:"HpcClusterId,omitempty"`
 	// Specifies whether to enable the access channel for instance metadata. Valid values:
 	//
-	// - enabled: enabled.
+	// - enabled: enables the access channel.
 	//
-	// - disabled: disabled.
+	// - disabled: disables the access channel.
 	//
 	// Default value: enabled.
 	//
-	// > For information about instance metadata, see [Overview of instance metadata](https://help.aliyun.com/document_detail/108460.html).
+	// > For more information about instance metadata, see [Overview of instance metadata](https://help.aliyun.com/document_detail/108460.html).
 	//
 	// example:
 	//
 	// enabled
 	HttpEndpoint *string `json:"HttpEndpoint,omitempty" xml:"HttpEndpoint,omitempty"`
-	// Specifies whether to forcefully use the security-hardened mode (IMDSv2) to access instance metadata. Valid values:
+	// Specifies whether to forcibly use the hardened mode (IMDSv2) to access instance metadata. Valid values:
 	//
-	// - optional: does not forcefully use the security-hardened mode.
+	// - optional: does not forcibly use the hardened mode.
 	//
-	// - required: forcefully uses the security-hardened mode. After you set this value, instance metadata cannot be accessed in normal mode.
+	// - required: forcibly uses the hardened mode. After you set this value, you cannot access instance metadata in normal mode.
 	//
 	// Default value: optional.
 	//
-	// > For more information about the modes for accessing instance metadata, see [Instance metadata access modes](https://help.aliyun.com/document_detail/108460.html).
+	// > For more information about the modes for accessing instance metadata, see [Access modes for instance metadata](https://help.aliyun.com/document_detail/108460.html).
 	//
 	// example:
 	//
 	// optional
 	HttpTokens *string `json:"HttpTokens,omitempty" xml:"HttpTokens,omitempty"`
-	// The name of the image family. You can set this parameter to obtain the latest available image from the specified image family for instance creation. If you have specified the `ImageId` parameter, you cannot specify this parameter.
+	// The name of the image family. You can set this parameter to obtain the latest available image in the image family to create instances. If `ImageId` is specified, you cannot specify this parameter.
 	//
 	// example:
 	//
 	// hangzhou-daily-update
 	ImageFamily *string `json:"ImageFamily,omitempty" xml:"ImageFamily,omitempty"`
-	// The ID of the image file used for automatic creation of instances.
+	// The ID of the image file, which is the image resource used during automatic creation of an instance.
 	//
-	// > If the image previously used in the scaling configuration includes a system cloud disk and data cloud disks, the data cloud disk information is purged after you change the image.
+	// > If the image previously used by the scaling configuration includes a system cloud disk and data cloud disks, the original data cloud disk information is purged after you modify this image.
 	//
 	// example:
 	//
 	// centos6u5_64_20G_aliaegis_2014****.vhd
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The name of the image. Image names must be unique within a region. If you specify ImageId, ImageName is ignored.
+	// The name of the image file. The image name must be unique within the same region. If ImageId is specified, ImageName is ignored.
 	//
-	// You cannot use ImageName to specify images from Alibaba Cloud Marketplace.
+	//
+	// You cannot use ImageName to specify an Alibaba Cloud Marketplace image.
 	//
 	// example:
 	//
@@ -283,27 +284,27 @@ type ModifyScalingConfigurationRequest struct {
 	//
 	// Test instance.
 	InstanceDescription *string `json:"InstanceDescription,omitempty" xml:"InstanceDescription,omitempty"`
-	// The name of the ECS instance that is automatically created by using the scaling configuration.
+	// The name of the ECS instance upon automatic creation by using this scaling configuration.
 	//
 	// example:
 	//
 	// inst****
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The collection of intelligent configuration information used to filter instance types that meet the requirements.
+	// The collection of intelligent configuration information used to filter instance types that meet your requirements.
 	InstancePatternInfos []*ModifyScalingConfigurationRequestInstancePatternInfos `json:"InstancePatternInfos,omitempty" xml:"InstancePatternInfos,omitempty" type:"Repeated"`
-	// After the fallback mode is enabled, when issues such as insufficient inventory are encountered, similar instance types of the same size are supplemented based on the currently selected instance types, or vSwitches in alternative zones are created and added to the scaling group.
+	// After you enable the fallback mode, if issues such as insufficient stock occur, the system supplements the currently selected instance type with similar instance types of the same size, or creates vSwitches in fallback zones and adds them to the scaling group.
 	InstanceTypeCandidateOptions *ModifyScalingConfigurationRequestInstanceTypeCandidateOptions `json:"InstanceTypeCandidateOptions,omitempty" xml:"InstanceTypeCandidateOptions,omitempty" type:"Struct"`
-	// The information about specified instance types.
+	// The information about the specified instance types.
 	InstanceTypeOverrides []*ModifyScalingConfigurationRequestInstanceTypeOverrides `json:"InstanceTypeOverrides,omitempty" xml:"InstanceTypeOverrides,omitempty" type:"Repeated"`
-	// The instance types for multiple instance type support. If InstanceTypes is specified, InstanceType is ignored.
+	// The list of instance types. If you specify InstanceTypes, InstanceType is ignored.
 	//
-	// When instances cannot be created by using the instance type with a higher priority, Auto Scaling automatically selects the instance type with the next priority to create instances.
+	// If an instance cannot be created by using an instance type with a higher priority, Auto Scaling automatically selects the next instance type to create the instance.
 	InstanceTypes []*string `json:"InstanceTypes,omitempty" xml:"InstanceTypes,omitempty" type:"Repeated"`
-	// The billing method for network usage. Valid values:
+	// The network billing method. Valid values:
 	//
-	// - PayByBandwidth: pay-by-bandwidth. In this case, the value of InternetMaxBandwidthOut specifies the fixed bandwidth value.
+	// - PayByBandwidth: You are charged based on the bandwidth. In this case, InternetMaxBandwidthOut specifies the fixed bandwidth value.
 	//
-	// - PayByTraffic: pay-by-traffic. In this case, the value of InternetMaxBandwidthOut specifies only the maximum bandwidth, and billing is based on the actual network traffic.
+	// - PayByTraffic: You are charged based on the traffic. In this case, InternetMaxBandwidthOut specifies only the maximum bandwidth, and you are charged based on the actual network traffic.
 	//
 	// example:
 	//
@@ -311,9 +312,9 @@ type ModifyScalingConfigurationRequest struct {
 	InternetChargeType *string `json:"InternetChargeType,omitempty" xml:"InternetChargeType,omitempty"`
 	// The maximum inbound public bandwidth. Unit: Mbit/s. Valid values:
 	//
-	// - If the purchased maximum outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.
+	// - When the purchased outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.
 	//
-	// - If the purchased maximum outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of `InternetMaxBandwidthOut`. Default value: the value of `InternetMaxBandwidthOut`.
+	// - When the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of `InternetMaxBandwidthOut`. Default value: the value of `InternetMaxBandwidthOut`.
 	//
 	// example:
 	//
@@ -327,9 +328,9 @@ type ModifyScalingConfigurationRequest struct {
 	//
 	// 10
 	InternetMaxBandwidthOut *int32 `json:"InternetMaxBandwidthOut,omitempty" xml:"InternetMaxBandwidthOut,omitempty"`
-	// Specifies whether the instance is an I/O optimized instance. Valid values:
+	// Specifies whether the instance is an I/O optimization instance. Valid values:
 	//
-	// - none: The instance is not an I/O optimized instance.
+	// - none: The instance is not an I/O optimization instance.
 	//
 	// - optimized: The instance is an I/O optimization instance.
 	//
@@ -337,25 +338,25 @@ type ModifyScalingConfigurationRequest struct {
 	//
 	// none
 	IoOptimized *string `json:"IoOptimized,omitempty" xml:"IoOptimized,omitempty"`
-	// The number of randomly generated IPv6 addresses allocated to the elastic network interfaces (ENIs).
+	// The number of IPv6 addresses that are randomly generated for the elastic network interface controller (NIC).
 	//
 	// example:
 	//
 	// 1
 	Ipv6AddressCount *int32 `json:"Ipv6AddressCount,omitempty" xml:"Ipv6AddressCount,omitempty"`
-	// The name of the key pair used to log on to the ECS instance.
+	// The name of the key pair that is used to log on to the ECS instance.
 	//
 	//
 	//
 	// - For Windows instances, this parameter is ignored and is empty by default.
 	//
-	// - For Linux instances, password-based logon is disabled during initialization.
+	// - For Linux instances, password-based logon is disabled by default.
 	//
 	// example:
 	//
 	// KeyPair_Name
 	KeyPairName *string `json:"KeyPairName,omitempty" xml:"KeyPairName,omitempty"`
-	// The weight of SLB backend server. Valid values: 1 to 100.
+	// The weight of the SLB backend server. Valid values: 1 to 100.
 	//
 	// example:
 	//
@@ -363,21 +364,21 @@ type ModifyScalingConfigurationRequest struct {
 	LoadBalancerWeight *int32 `json:"LoadBalancerWeight,omitempty" xml:"LoadBalancerWeight,omitempty"`
 	// The memory size. Unit: GiB.
 	//
-	// You can specify both CPU and Memory to define the range of instance types. For example, CPU=2 and Memory=16 defines all instance types with 2 vCPUs and 16 GiB of memory. Auto Scaling determines the set of active instance types based on factors such as I/O optimization and zones, and then creates instances of the lowest-priced instance type based on sorting by price.
+	// You can specify both Cpu and Memory to define a range of instance types. For example, if you set Cpu to 2 and Memory to 16, all instance types with 2 vCPUs and 16 GiB of memory are defined. Auto Scaling determines the active instance type collection based on factors such as I/O optimized and zones, and creates instances of the type that has the lowest price based on price sorting.
 	//
-	// > This configuration takes effect only when the cost optimization mode is enabled and no instance type is specified in the scaling configuration.
+	// > This configuration takes effect only when the cost optimization pattern is active and no instance types are specified in the settings of the scaling configuration.
 	//
 	// example:
 	//
 	// 16
 	Memory *int32 `json:"Memory,omitempty" xml:"Memory,omitempty"`
-	// The list of elastic network interfaces (ENIs).
+	// The list of elastic network interface controllers (NICs).
 	NetworkInterfaces []*ModifyScalingConfigurationRequestNetworkInterfaces `json:"NetworkInterfaces,omitempty" xml:"NetworkInterfaces,omitempty" type:"Repeated"`
-	// Specifies whether to override existing data. Valid values:
+	// Specifies whether to overwrite the existing configuration. Valid values:
 	//
-	// - true: overrides existing data.
+	// - true: Overwrites the existing configuration.
 	//
-	// - false: does not override existing data.
+	// - false: Does not overwrite the existing configuration.
 	//
 	// example:
 	//
@@ -385,25 +386,25 @@ type ModifyScalingConfigurationRequest struct {
 	Override     *bool   `json:"Override,omitempty" xml:"Override,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The password of the ECS instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The following special characters are supported:
+	// The password of the ECS instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The special characters can be:
 	//
-	// `()~!@#$%^&*-_+=\|{}[]:;\"<>,.?/
+	// `()~!@#$%^&*-_+=\|{}[]:;\"<>,.?/`
 	//
-	// For Windows instances, the password cannot start with a forward slash (/).
+	// The password of a Windows instance cannot start with a forward slash (/).
 	//
-	// > If you specify the Password parameter, we recommend that you send the request over HTTPS to prevent password leaks.
+	// > If you specify the Password parameter, use HTTPS to send the request to prevent password leaks.
 	//
 	// example:
 	//
 	// 123abc****
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// Specifies whether to use the password preset in the image. To use this parameter, ensure that a password is configured for the image.
+	// Specifies whether to use the preset password of the image. When you use this parameter, make sure that a password is preset in the image.
 	//
 	// example:
 	//
 	// false
 	PasswordInherit *bool `json:"PasswordInherit,omitempty" xml:"PasswordInherit,omitempty"`
-	// The name of the RAM role associated with the ECS instance. This name is provided and maintained by RAM. You can call the ListRoles operation to query available RAM roles. For more information about how to create a RAM role, see the CreateRole operation.
+	// The name of the Resource Access Management (RAM) role for the ECS instance. RAM roles are provided and maintained by RAM. You can call the ListRoles operation to query available RAM roles. For more information about how to create a RAM role, see the CreateRole operation.
 	//
 	// example:
 	//
@@ -416,13 +417,13 @@ type ModifyScalingConfigurationRequest struct {
 	// abcd1234abcd****
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
-	// The resource pool policy used when creating instances. After you specify this parameter, note the following items:
+	// The resource pool policy used when creating the instance. Take note of the following items when you configure this parameter:
 	//
-	// - This parameter takes effect only when pay-as-you-go instances are created.
+	// - This parameter takes effect only when you create pay-as-you-go instances.
 	//
-	// - This parameter cannot be specified together with PrivatePoolOptions.MatchCriteria or PrivatePoolOptions.Id.
+	// - You cannot configure this parameter together with PrivatePoolOptions.MatchCriteria or PrivatePoolOptions.Id.
 	ResourcePoolOptions *ModifyScalingConfigurationRequestResourcePoolOptions `json:"ResourcePoolOptions,omitempty" xml:"ResourcePoolOptions,omitempty" type:"Struct"`
-	// The ID of the scaling configuration that you want to modify.
+	// The ID of the scaling configuration to be modified.
 	//
 	// This parameter is required.
 	//
@@ -430,25 +431,27 @@ type ModifyScalingConfigurationRequest struct {
 	//
 	// asc-bp16har3jpj6fjbx****
 	ScalingConfigurationId *string `json:"ScalingConfigurationId,omitempty" xml:"ScalingConfigurationId,omitempty"`
-	// The name of the scaling configuration. The name must be 2 to 64 characters in length and can contain letters, digits, underscores (_), hyphens (-), and periods (.). It must start with a letter, digit, or Chinese character.
+	// The name of the scaling configuration. The name must be 2 to 64 characters in length, and can contain letters, digits, underscores (_), hyphens (-), and periods (.). It must start with a letter or a digit.
 	//
-	// The name of the scaling configuration must be unique within a scaling group in the same region. If you do not specify this parameter, the ID of the scaling configuration is used by default.
+	// The name must be unique within a scaling group in the same region. If you do not specify this parameter, the ID of the scaling configuration is used by default.
 	//
 	// example:
 	//
 	// test-modify
 	ScalingConfigurationName *string `json:"ScalingConfigurationName,omitempty" xml:"ScalingConfigurationName,omitempty"`
-	// The scheduler options.
+	// The scheduling options.
 	//
 	// example:
 	//
 	// {"managedPrivateSpaceId":"testManagedPrivateSpaceId****"}
 	SchedulerOptions map[string]interface{} `json:"SchedulerOptions,omitempty" xml:"SchedulerOptions,omitempty"`
-	// Specifies whether a vSwitch must be selected from the VSwitchIds list for the secondary elastic network interfaces (ENIs) when the VSwitchIds parameter is set for the secondary network interface controller (NIC).
+	// Specifies whether a vSwitch available for secondary elastic network interfaces (ENIs) must be selected from the list when the VSwitchIds parameter is specified for secondary ENIs.
 	//
-	// - Strict: strict mode. If no vSwitch in VSwitchIds meets the conditional requirements, instance creation fails.
+	// Valid values:
 	//
-	// - Tolerant: tolerant mode. If no vSwitch in VSwitchIds meets the conditional requirements, no secondary network interface controller (NIC) is configured, but the instance is still created as active.
+	// - Strict: Strict mode. If no vSwitch in VSwitchIds meets the requirements, instance creation fails.
+	//
+	// - Tolerant: Fault-tolerant mode. If no vSwitch in VSwitchIds meets the requirements, no secondary ENIs are configured, and the instance is still created.
 	//
 	// Default value: Strict.
 	//
@@ -468,11 +471,11 @@ type ModifyScalingConfigurationRequest struct {
 	SecurityOptions *ModifyScalingConfigurationRequestSecurityOptions `json:"SecurityOptions,omitempty" xml:"SecurityOptions,omitempty" type:"Struct"`
 	// The protection period of the spot instance. Unit: hours. Valid values:
 	//
-	// - 1: After a spot instance is created, Alibaba Cloud ensures that the instance is not automatically released within 1 hour. After 1 hour, the system compares the bid price with the market price and checks resource availability to determine whether to retain automatic release the instance.
+	// - 1: Alibaba Cloud guarantees that the instance runs for 1 hour after it is created and is not subject to automatic release. After 1 hour, the system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.
 	//
-	// - 0: After a spot instance is created, Alibaba Cloud does not ensure that the instance runs for 1 hour. The system compares the bid price with the market price and checks resource availability to determine whether to retain automatic release the instance.
+	// - 0: Alibaba Cloud does not guarantee that the instance runs for 1 hour after it is created. The system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.
 	//
-	// > Alibaba Cloud sends an ECS system event notification 5 minutes before the instance is released. Spot instances are billed by second. We recommend that you select an appropriate protection period based on the expected task execution duration.
+	// > Alibaba Cloud sends you a notification by using ECS system events 5 minutes before the instance is revoked. Spot instances use billing by the second. We recommend that you select an appropriate protection period based on the execution duration of your tasks.
 	//
 	// Default value: 1.
 	//
@@ -480,59 +483,59 @@ type ModifyScalingConfigurationRequest struct {
 	//
 	// 1
 	SpotDuration *int32 `json:"SpotDuration,omitempty" xml:"SpotDuration,omitempty"`
-	// The interruption mode of the spot instance. Currently, only Terminate (default) is supported, which directly releases the instance.
+	// The interruption pattern of the spot instance. Currently, only Terminate (default) is supported, which directly releases the instance.
 	//
 	// example:
 	//
 	// Terminate
 	SpotInterruptionBehavior *string `json:"SpotInterruptionBehavior,omitempty" xml:"SpotInterruptionBehavior,omitempty"`
-	// The information about spot instance types.
+	// The information about the spot instance types.
 	SpotPriceLimits []*ModifyScalingConfigurationRequestSpotPriceLimits `json:"SpotPriceLimits,omitempty" xml:"SpotPriceLimits,omitempty" type:"Repeated"`
-	// The preemption policy for pay-as-you-go instances. Valid values:
+	// The preemption policy for the pay-as-you-go instance. Valid values:
 	//
 	//
 	//
-	// - NoSpot: a regular pay-as-you-go instance.
+	// - NoSpot: The instance is a regular pay-as-you-go instance.
 	//
-	// - SpotWithPriceLimit: a spot instance with a user-defined maximum hourly price.
+	// - SpotWithPriceLimit: The instance is a spot instance with a maximum price limit.
 	//
-	// - SpotAsPriceGo: a spot instance for which the market price at the time of purchase is automatically used as the bid price.
+	// - SpotAsPriceGo: The system automatically places bids based on the current market price.
 	//
 	// example:
 	//
 	// NoSpot
 	SpotStrategy *string `json:"SpotStrategy,omitempty" xml:"SpotStrategy,omitempty"`
-	// The storage set ID.
+	// The ID of the storage set.
 	//
 	// example:
 	//
 	// ss-bp67acfmxazb4p****
 	StorageSetId *string `json:"StorageSetId,omitempty" xml:"StorageSetId,omitempty"`
-	// The maximum number of partitions in the storage set. The value must be an integer that is greater than or equal to 2.
+	// The maximum number of partitions in the storage set. The value must be an integer greater than or equal to 2.
 	//
 	// example:
 	//
 	// 2
 	StorageSetPartitionNumber *int32 `json:"StorageSetPartitionNumber,omitempty" xml:"StorageSetPartitionNumber,omitempty"`
-	// The multi-disk types for the system cloud disk. When a disk type with a higher priority is unavailable, Auto Scaling automatically attempts the next-priority disk type to create the system cloud disk. Valid values:
+	// The disk types for the system cloud disk. If a disk type with a higher priority is unavailable, Auto Scaling automatically attempts to use the disk type with the next highest priority to create the system cloud disk. Valid values:
 	//
 	// - cloud: basic cloud disk.
 	//
 	// - cloud_efficiency: ultra cloud disk.
 	//
-	// - cloud_ssd: standard SSD.
+	// - cloud_ssd: standard SSD cloud disk.
 	//
-	// - cloud_essd: Enterprise SSD (ESSD).
+	// - cloud_essd: ESSD cloud disk.
 	//
-	// > If you specify this parameter, you cannot specify `SystemDisk.Category` at the same time.
+	// > You cannot specify both this parameter and `SystemDisk.Category`.
 	SystemDiskCategories []*string `json:"SystemDiskCategories,omitempty" xml:"SystemDiskCategories,omitempty" type:"Repeated"`
-	// The tags of the ECS instance. Tags are specified as key-value pairs. You can specify up to 20 tags. The following limits apply to Key and Value:
+	// The tags of the ECS instance. Tags are passed in as key-value pairs. You can add up to 20 tags. The requirements for keys and values are as follows:
 	//
 	//
 	//
-	// - Key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`. Key cannot be an empty string.
+	// - A key can be up to 64 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`. A key cannot be an empty string.
 	//
-	// - Value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`. Value can be an empty string.
+	// - A value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`. A value can be an empty string.
 	//
 	// example:
 	//
@@ -540,15 +543,15 @@ type ModifyScalingConfigurationRequest struct {
 	Tags *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
 	// Specifies whether to create the instance on a dedicated host. Valid values:
 	//
-	// - default: creates an instance that is not on a dedicated host.
+	// - default: The instance is created on a shared host.
 	//
-	// - host: creates an instance on a dedicated host. If you do not specify DedicatedHostId, Alibaba Cloud automatically selects a dedicated host for the instance.
+	// - host: The instance is created on a dedicated host. If you do not specify DedicatedHostId, Alibaba Cloud automatically selects a dedicated host for the instance.
 	//
 	// example:
 	//
 	// default
 	Tenancy *string `json:"Tenancy,omitempty" xml:"Tenancy,omitempty"`
-	// The user data of the ECS instance. The data must be encoded in Base64. The maximum size of the raw data before encoding is 32 KB.
+	// The user data of the ECS instance. The user data must be encoded in Base64. The maximum size of the raw data before encoding is 32 KB.
 	//
 	// example:
 	//
@@ -1208,11 +1211,11 @@ func (s *ModifyScalingConfigurationRequest) Validate() error {
 }
 
 type ModifyScalingConfigurationRequestImageOptions struct {
-	// Specifies whether the ECS instance uses the ecs-user account to log on. For more information, see [Manage the logon name of an ECS instance](https://help.aliyun.com/document_detail/388447.html). Valid values:
+	// Specifies whether to log on to the ECS instance as the ecs-user user. For more information, see [Manage the logon username of an ECS instance](https://help.aliyun.com/document_detail/388447.html). Valid values:
 	//
-	// - true: The ecs-user account is used.
+	// true: yes.
 	//
-	// - false: The ecs-user account is not used.
+	// false: no.
 	//
 	// example:
 	//
@@ -1242,19 +1245,19 @@ func (s *ModifyScalingConfigurationRequestImageOptions) Validate() error {
 }
 
 type ModifyScalingConfigurationRequestPrivatePoolOptions struct {
-	// The private pool ID, which is the ID of the elasticity assurance or capacity reservation.
+	// The ID of the private pool, which is the ID of the Elasticity Assurance or Capacity Reservation.
 	//
 	// example:
 	//
 	// eap-bp67acfmxazb4****
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The private pool option for instance startup. A private pool is generated after an elasticity assurance or capacity reservation takes effect. You can select a private pool when you start an instance. Valid values:
+	// The private pool matching criteria for instance startup. After Elasticity Assurance or Capacity Reservation takes effect, a private pool is generated for you to select when you start an instance. Valid values:
 	//
-	// - Open: open mode. The system automatically matches an open private pool. If no matching private pool is available, the public pool is used to start the instance. You do not need to specify PrivatePoolOptions.Id in this mode.
+	// - Open: open mode. The system automatically matches an open private pool. If no matching private pool is available, the system uses resources from the public pool to start the instance. In this mode, you do not need to specify the PrivatePoolOptions.Id parameter.
 	//
-	// - Target: specified mode. A specified private pool is used to start the instance. If the specified private pool is unavailable, the instance fails to start. In this mode, you must specify the private pool ID, which means PrivatePoolOptions.Id is required.
+	// - Target: specified mode. The system uses the specified private pool to start the instance. If the specified private pool is unavailable, the instance fails to be started. In this mode, you must specify the private pool ID, which means the PrivatePoolOptions.Id parameter is required.
 	//
-	// - None: no private pool is used. The instance does not use any private pool capacity for startup.
+	// - None: no private pool. The system does not use a private pool to start the instance.
 	//
 	// example:
 	//
@@ -1293,7 +1296,7 @@ func (s *ModifyScalingConfigurationRequestPrivatePoolOptions) Validate() error {
 }
 
 type ModifyScalingConfigurationRequestSystemDisk struct {
-	// The ID of the automatic snapshot policy applied to the system cloud disk.
+	// The ID of the automatic snapshot policy that is applied to the system cloud disk.
 	//
 	// example:
 	//
@@ -1301,15 +1304,13 @@ type ModifyScalingConfigurationRequestSystemDisk struct {
 	AutoSnapshotPolicyId *string `json:"AutoSnapshotPolicyId,omitempty" xml:"AutoSnapshotPolicyId,omitempty"`
 	// Specifies whether to enable the burst feature for the system cloud disk. Valid values:
 	//
-	// - true: enables the burst feature.
+	// - true: enables the feature.
 	//
-	// - false: does not enable the burst feature.
+	// - false: disables the feature.
 	//
 	// > This parameter is supported only when `SystemDisk.Category` is set to `cloud_auto`.
 	//
-	// <props="china">For more information, see [ESSD AutoPL disks](
-	//
-	// [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html)
+	// <props="china">For more information, see [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html).
 	//
 	// example:
 	//
@@ -1317,17 +1318,17 @@ type ModifyScalingConfigurationRequestSystemDisk struct {
 	BurstingEnabled *bool `json:"BurstingEnabled,omitempty" xml:"BurstingEnabled,omitempty"`
 	// The category of the system cloud disk. Valid values:
 	//
-	// - cloud: basic cloud disk.
+	// - cloud: basic cloud disk
 	//
-	// - cloud_efficiency: ultra cloud disk.
+	// - cloud_efficiency: ultra disk
 	//
-	// - cloud_ssd: standard SSD.
+	// - cloud_ssd: standard SSD
 	//
-	// - cloud_essd: Enterprise SSD (ESSD).
+	// - cloud_essd: ESSD
 	//
-	// - ephemeral_ssd: local SSD.
+	// - ephemeral_ssd: local SSD
 	//
-	// This parameter cannot be specified together with `SystemDiskCategories`. If neither this parameter nor `SystemDiskCategories` is specified, a default value is used. If the instance type belongs to Generation I instance families and the instance is not an I/O optimization instance, the default value is cloud. Otherwise, the default value is cloud_efficiency.
+	// You cannot specify this parameter and SystemDiskCategories at the same time. If neither this parameter nor SystemDiskCategories is specified, this parameter has a default value. If InstanceType is set to a Generation I instance type and the instance is a non-I/O optimization instance, the default value is cloud. Otherwise, the default value is cloud_efficiency.
 	//
 	// example:
 	//
@@ -1339,13 +1340,13 @@ type ModifyScalingConfigurationRequestSystemDisk struct {
 	//
 	// Test system disk.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the system cloud disk. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or Chinese character and cannot start with http:// or https://. Default value: empty.
+	// The name of the system cloud disk. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with http:// or https://. Default value: empty.
 	//
 	// example:
 	//
 	// cloud_ssdSystem
 	DiskName *string `json:"DiskName,omitempty" xml:"DiskName,omitempty"`
-	// The encryption algorithm for the system cloud disk. Valid values:
+	// The encryption algorithm used for the system cloud disk. Valid values:
 	//
 	// - AES-256.
 	//
@@ -1375,7 +1376,7 @@ type ModifyScalingConfigurationRequestSystemDisk struct {
 	//
 	// 0e478b7a-4262-4802-b8cb-00d3fb40****
 	KMSKeyId *string `json:"KMSKeyId,omitempty" xml:"KMSKeyId,omitempty"`
-	// The performance level (PL) of the system cloud disk when the disk is an ESSD. Valid values:
+	// When the system cloud disk is an ESSD (standard SSD), configure the settings for the performance level of the cloud disk. Valid values:
 	//
 	// - PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.
 	//
@@ -1385,7 +1386,7 @@ type ModifyScalingConfigurationRequestSystemDisk struct {
 	//
 	// - PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.
 	//
-	// > For more information about how to select an ESSD performance level, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
+	// > For more information about how to select the performance level of an ESSD, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
 	//
 	// example:
 	//
@@ -1393,7 +1394,7 @@ type ModifyScalingConfigurationRequestSystemDisk struct {
 	PerformanceLevel *string `json:"PerformanceLevel,omitempty" xml:"PerformanceLevel,omitempty"`
 	// The provisioned IOPS (Input/Output Operations Per Second) performance metrics for the system cloud disk.
 	//
-	// > IOPS (Input/Output Operations Per Second) refers to the number of I/O operations that can be processed per second, representing the read/write (output/input) capability of block storage. Unit: operations per second.
+	// > IOPS refers to the number of I/O operations that can be processed per second. It indicates the read and write processing capability of block storage. Unit: operations per second.
 	//
 	// example:
 	//
@@ -1403,7 +1404,7 @@ type ModifyScalingConfigurationRequestSystemDisk struct {
 	//
 	// - Basic cloud disk: 20 to 500.
 	//
-	// - ESSD:
+	// - ESSD (standard SSD):
 	//
 	//   - PL0: 1 to 2048.
 	//
@@ -1586,7 +1587,7 @@ func (s *ModifyScalingConfigurationRequestCustomPriorities) Validate() error {
 }
 
 type ModifyScalingConfigurationRequestDataDisks struct {
-	// The ID of the automatic snapshot policy applied to the data cloud disk.
+	// The ID of the automatic snapshot policy that is applied to the data cloud disk.
 	//
 	// example:
 	//
@@ -1594,23 +1595,23 @@ type ModifyScalingConfigurationRequestDataDisks struct {
 	AutoSnapshotPolicyId *string `json:"AutoSnapshotPolicyId,omitempty" xml:"AutoSnapshotPolicyId,omitempty"`
 	// Specifies whether to enable the burst feature for the data cloud disk. Valid values:
 	//
-	// - true: enables the burst feature.
+	// - true: Enables the burst feature.
 	//
-	// - false: does not enable the burst feature.
+	// - false: Disables the burst feature.
 	//
-	// > This parameter is supported only when `SystemDisk.Category` is set to `cloud_auto`.
+	// > You can set this parameter only when `SystemDisk.Category` is set to `cloud_auto`.
 	//
-	// <props="china">For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
+	// <props="china">For more information, see [ESSD AutoPLs](https://help.aliyun.com/document_detail/368372.html).
 	//
 	// example:
 	//
 	// false
 	BurstingEnabled *bool `json:"BurstingEnabled,omitempty" xml:"BurstingEnabled,omitempty"`
-	// The multiple disk types of the data cloud disk. Valid values:
+	// The disk type of the data cloud disk. Valid values:
 	//
 	// - cloud: basic cloud disk. The DeleteWithInstance property of a basic cloud disk created along with the instance is set to true.
 	//
-	// - cloud_efficiency: ultra cloud disk.
+	// - cloud_efficiency: ultra disk.
 	//
 	// - cloud_ssd: standard SSD.
 	//
@@ -1622,13 +1623,13 @@ type ModifyScalingConfigurationRequestDataDisks struct {
 	//
 	// - cloud_regional_disk_auto: regional ESSD.
 	//
-	// > You cannot specify this parameter together with `DataDisk.Category`.
+	// > If you specify this parameter, you cannot specify `DataDisk.Category` at the same time.
 	Categories []*string `json:"Categories,omitempty" xml:"Categories,omitempty" type:"Repeated"`
 	// The category of the data cloud disk. Valid values:
 	//
 	// - cloud: basic cloud disk. The DeleteWithInstance attribute of a basic cloud disk created along with the instance is set to true.
 	//
-	// - cloud_efficiency: ultra cloud disk.
+	// - cloud_efficiency: ultra disk.
 	//
 	// - cloud_ssd: standard SSD.
 	//
@@ -1640,7 +1641,7 @@ type ModifyScalingConfigurationRequestDataDisks struct {
 	//
 	// - cloud_regional_disk_auto: regional ESSD.
 	//
-	// This parameter cannot be specified together with `DataDisk.Categories`. If neither this parameter nor `DataDisk.Categories` is specified, the default value is used:
+	// You cannot specify this parameter and `DataDisk.Categories` at the same time. If neither this parameter nor `DataDisk.Categories` is specified, the default value is used:
 	//
 	// - For I/O optimized instances, the default value is cloud_efficiency.
 	//
@@ -1650,13 +1651,13 @@ type ModifyScalingConfigurationRequestDataDisks struct {
 	//
 	// cloud_ssd
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// Specifies whether the data cloud disk is released when the instance is released. Valid values:
+	// Specifies whether to release the data cloud disk when the instance is released. Valid values:
 	//
 	// - true: The data cloud disk is released when the instance is released.
 	//
 	// - false: The data cloud disk is retained when the instance is released.
 	//
-	// This parameter can be set only for independent cloud disks (DataDisk.Category is set to cloud, cloud_efficiency, cloud_ssd, cloud_essd, or cloud_auto). Otherwise, an error is returned.
+	// You can set this parameter only for independent cloud disks (when DataDisk.Category is set to cloud, cloud_efficiency, cloud_ssd, cloud_essd, or cloud_auto). Otherwise, an error is reported.
 	//
 	// example:
 	//
@@ -1668,13 +1669,13 @@ type ModifyScalingConfigurationRequestDataDisks struct {
 	//
 	// Test data disk.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The mount point of the data cloud disk. If you do not specify this parameter, the system uses the default behavior to allocate a mount point during automatic creation of the ECS instance. The mount points range from /dev/xvdb to /dev/xvdz.
+	// The mount point of the data cloud disk. If you do not specify this parameter, the default is that the system will allocate a mount point during the automatic creation of the ECS instance. The mount point starts from /dev/xvdb and ends at /dev/xvdz.
 	//
 	// example:
 	//
 	// /dev/xvdd
 	Device *string `json:"Device,omitempty" xml:"Device,omitempty"`
-	// The name of the data cloud disk. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or Chinese character and cannot start with `http://` or `https://`.
+	// The name of the system cloud disk. It must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
 	//
 	// example:
 	//
@@ -1682,21 +1683,21 @@ type ModifyScalingConfigurationRequestDataDisks struct {
 	DiskName *string `json:"DiskName,omitempty" xml:"DiskName,omitempty"`
 	// Specifies whether to encrypt the data cloud disk. Valid values:
 	//
-	// - true: encrypts the data cloud disk.
+	// - true: Encrypts the data cloud disk.
 	//
-	// - false: does not encrypt the data cloud disk.
+	// - false: Does not encrypt the data cloud disk.
 	//
 	// example:
 	//
 	// false
 	Encrypted *string `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
-	// The ID of the KMS key for the data cloud disk.
+	// The ID of the Key Management Service (KMS) key that is used to encrypt the data cloud disk.
 	//
 	// example:
 	//
 	// 0e478b7a-4262-4802-b8cb-00d3fb40****
 	KMSKeyId *string `json:"KMSKeyId,omitempty" xml:"KMSKeyId,omitempty"`
-	// The performance level of the data cloud disk when the disk is an ESSD. Valid values:
+	// When the data cloud disk is an ESSD (standard SSD), configure the settings for the performance level of the cloud disk. Valid values:
 	//
 	// - PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.
 	//
@@ -1706,7 +1707,7 @@ type ModifyScalingConfigurationRequestDataDisks struct {
 	//
 	// - PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.
 	//
-	// > For more information about how to select an ESSD performance level, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
+	// > For more information about how to select the performance level of an ESSD, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
 	//
 	// example:
 	//
@@ -1714,7 +1715,7 @@ type ModifyScalingConfigurationRequestDataDisks struct {
 	PerformanceLevel *string `json:"PerformanceLevel,omitempty" xml:"PerformanceLevel,omitempty"`
 	// The provisioned IOPS (Input/Output Operations Per Second) performance metrics of the data cloud disk.
 	//
-	// > IOPS (Input/Output Operations Per Second) measures the number of read and write operations that a block storage device can process per second.
+	// > IOPS refers to the number of I/O operations that can be processed per second. It indicates the read and write capability of the block storage. Unit: IOPS.
 	//
 	// example:
 	//
@@ -1732,15 +1733,15 @@ type ModifyScalingConfigurationRequestDataDisks struct {
 	//
 	// - ephemeral_ssd: 5 to 800.
 	//
-	// After you specify this parameter, the disk size must be greater than or equal to the size of the snapshot specified by SnapshotId.
+	// If you specify this parameter, the disk size must be greater than or equal to the snapshot size specified by SnapshotId.
 	//
 	// example:
 	//
 	// 100
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The ID of the snapshot used to create the data cloud disk. After this parameter is specified, DataDisk.Size is ignored, and the size of the created disk is the size of the specified snapshot.
+	// The ID of the snapshot that is used to create the data cloud disk. If you specify this parameter, DataDisk.Size is ignored, and the actual size of the created disk is the same as the size of the specified snapshot.
 	//
-	// If the snapshot was created on or before July 15, 2013, the request is rejected and the error message InvalidSnapshot.TooOld is returned.
+	// If the snapshot was created on or before July 15, 2013, the call is rejected and the InvalidSnapshot.TooOld error code is returned.
 	//
 	// example:
 	//
@@ -1887,19 +1888,19 @@ func (s *ModifyScalingConfigurationRequestDataDisks) Validate() error {
 }
 
 type ModifyScalingConfigurationRequestInstancePatternInfos struct {
-	// The architecture types of the instance type. Valid values:
+	// The architecture type of the instance family. Valid values:
 	//
 	// - X86: x86 computing.
 	//
 	// - Heterogeneous: heterogeneous computing, such as GPU or FPGA.
 	//
-	// - BareMental: ECS Bare Metal Instance.
+	// - BareMental: ECS Bare Metal server.
 	//
 	// - Arm: Arm computing.
 	//
-	// Default value: all architecture types are included.
+	// Default value: all architecture types.
 	Architectures []*string `json:"Architectures,omitempty" xml:"Architectures,omitempty" type:"Repeated"`
-	// Specifies whether to include burstable instance types. Valid values:
+	// Specifies whether the instance type is a burstable instance type. Valid values:
 	//
 	// - Exclude: excludes burstable instance types.
 	//
@@ -1913,21 +1914,21 @@ type ModifyScalingConfigurationRequestInstancePatternInfos struct {
 	//
 	// Include
 	BurstablePerformance *string `json:"BurstablePerformance,omitempty" xml:"BurstablePerformance,omitempty"`
-	// The number of vCPU cores of the instance type in intelligent configuration mode, used to filter instance types that meet the requirements. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
+	// The number of vCPU cores for the instance type in intelligent configuration mode, used to filter instance types that meet your requirements. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
 	//
 	// Note the following information:
 	//
-	// - The InstancePatternInfo parameter applies only to scaling groups whose network type is VPC.
+	// - The InstancePatternInfo parameter is applicable only when the network type of the scaling group is VPC.
 	//
-	// - You must specify both InstancePatternInfo.Cores and InstancePatternInfo.Memory.
+	// - You must configure both InstancePatternInfo.Cores and InstancePatternInfo.Memory for the InstancePatternInfo parameter.
 	//
-	// - If you have specified instance types by using the InstanceType or InstanceTypes parameter, Auto Scaling preferentially uses the specified instance types for scale-out. When the specified instance types are out of stock, Auto Scaling selects the lowest-priced instance type from those that match the InstancePatternInfo parameter values.
+	// - If you have already specified instance types by using the InstanceType or InstanceTypes parameter, Auto Scaling preferentially uses the specified instance types for scale-out. If the specified instance types are out of stock, Auto Scaling preferentially uses the instance type with the lowest price among those that match the InstancePatternInfo parameter values for scale-out.
 	//
 	// example:
 	//
 	// 2
 	Cores *int32 `json:"Cores,omitempty" xml:"Cores,omitempty"`
-	// The CPU architectures of the instance. Valid values:
+	// The CPU architecture of the instance. Valid values:
 	//
 	// > N indicates that you can specify multiple CPU architectures. Valid values of N: 1 to 2.
 	//
@@ -1935,13 +1936,13 @@ type ModifyScalingConfigurationRequestInstancePatternInfos struct {
 	//
 	// - ARM.
 	CpuArchitectures []*string `json:"CpuArchitectures,omitempty" xml:"CpuArchitectures,omitempty" type:"Repeated"`
-	// The instance types to exclude. You can use wildcard characters (*) to exclude a single instance type or an entire instance family. Examples:
+	// The instance types to be excluded. You can use a wildcard (*) to exclude a single instance type or an entire instance family. Examples:
 	//
 	// - ecs.c6.large: excludes the ecs.c6.large instance type.
 	//
-	// - ecs.c6.*: excludes the entire c6 instance family.
+	// - ecs.c6.*: excludes all instance types in the c6 instance family.
 	ExcludedInstanceTypes []*string `json:"ExcludedInstanceTypes,omitempty" xml:"ExcludedInstanceTypes,omitempty" type:"Repeated"`
-	// The GPU types.
+	// The GPU type.
 	GpuSpecs []*string `json:"GpuSpecs,omitempty" xml:"GpuSpecs,omitempty" type:"Repeated"`
 	// The categorization of the instance type. Valid values:
 	//
@@ -1967,29 +1968,29 @@ type ModifyScalingConfigurationRequestInstancePatternInfos struct {
 	//
 	// - Heterogeneous Service: heterogeneous service.
 	//
-	// - Compute-optimized with FPGA: FPGA compute-optimized.
+	// - Compute-optimized with FPGA: FPGA-accelerated compute-optimized.
 	//
-	// - Compute-optimized with NPU: NPU compute-optimized.
+	// - Compute-optimized with NPU: NPU-accelerated compute-optimized.
 	//
-	// - ECS Bare Metal: ECS Bare Metal Instance.
+	// - ECS Bare Metal: ECS Bare Metal server.
 	//
 	// - High Performance Compute: high-performance computing (HPC).
 	InstanceCategories []*string `json:"InstanceCategories,omitempty" xml:"InstanceCategories,omitempty" type:"Repeated"`
-	// The level of the instance family, used to filter instance types that meet the requirements. This parameter takes effect when `CostOptimization` is enabled. Valid values:
+	// The level of the instance family used to filter instance types that meet your requirements. This parameter takes effect only when `CostOptimization` is enabled. Valid values:
 	//
-	// - EntryLevel: entry level, which refers to shared instance types. These instance types are more cost-effective but cannot guarantee stable computing performance. They are suitable for scenarios with low CPU utilization. For more information, see [Shared instance families](https://help.aliyun.com/document_detail/108489.html).
+	// - EntryLevel: entry-level, which refers to shared instance types. These instance types are more cost-effective but cannot guarantee stable computing performance. They are suitable for business scenarios with low CPU utilization. For more information, see [Shared instance families](https://help.aliyun.com/document_detail/108489.html).
 	//
-	// - EnterpriseLevel: enterprise level. These instance types provide stable performance and dedicated resources. They are suitable for scenarios that require high stability. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
+	// - EnterpriseLevel: enterprise-level. These instance types provide stable performance and dedicated resources, and are suitable for business scenarios that require high stability. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
 	//
-	// - CreditEntryLevel: credit entry level, which refers to burstable instances. These instance types use CPU credits to ensure computing performance. They are suitable for scenarios with low average CPU utilization and occasional bursts. For more information, see [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
+	// - CreditEntryLevel: credit entry-level, which refers to burstable instances. These instance types ensure computing performance by using CPU credits and are suitable for business scenarios with low CPU utilization but occasional CPU spikes. For more information, see [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
 	//
 	// example:
 	//
 	// EnterpriseLevel
 	InstanceFamilyLevel *string `json:"InstanceFamilyLevel,omitempty" xml:"InstanceFamilyLevel,omitempty"`
-	// The instance families to query. N indicates that you can specify multiple instance families. Valid values of N: 1 to 10.
+	// The instance families to be queried. N indicates that you can specify multiple instance families. Valid values of N: 1 to 10.
 	InstanceTypeFamilies []*string `json:"InstanceTypeFamilies,omitempty" xml:"InstanceTypeFamilies,omitempty" type:"Repeated"`
-	// The maximum hourly price for pay-as-you-go or spot instances in intelligent configuration mode, used to filter instance types that meet the requirements.
+	// The maximum acceptable hourly price for pay-as-you-go or spot instances in intelligent configuration mode, used to filter instance types that meet your requirements.
 	//
 	// > This parameter is required when SpotStrategy is set to SpotWithPriceLimit. In other cases, this parameter is optional.
 	//
@@ -1997,15 +1998,15 @@ type ModifyScalingConfigurationRequestInstancePatternInfos struct {
 	//
 	// 2
 	MaxPrice *float32 `json:"MaxPrice,omitempty" xml:"MaxPrice,omitempty"`
-	// The maximum number of vCPU cores of the instance type.
+	// The maximum number of vCPU cores for the instance type.
 	//
-	// > MaximumCpuCoreCount cannot exceed 4 times the value of MinimumCpuCoreCount.
+	// > The value of MaximumCpuCoreCount cannot exceed four times the value of MinimumCpuCoreCount.
 	//
 	// example:
 	//
 	// 4
 	MaximumCpuCoreCount *int32 `json:"MaximumCpuCoreCount,omitempty" xml:"MaximumCpuCoreCount,omitempty"`
-	// The maximum number of GPUs of the instance. Valid values: positive integers.
+	// The maximum number of GPUs for the instance. Valid values: positive integers.
 	//
 	// example:
 	//
@@ -2017,51 +2018,49 @@ type ModifyScalingConfigurationRequestInstancePatternInfos struct {
 	//
 	// 4
 	MaximumMemorySize *float32 `json:"MaximumMemorySize,omitempty" xml:"MaximumMemorySize,omitempty"`
-	// The memory size of the instance type in intelligent configuration mode. Unit: GiB. This parameter is used to filter instance types that meet the requirements.
+	// The memory size of the instance type in GiB in intelligent configuration mode, used to filter instance types that meet your requirements.
 	//
 	// example:
 	//
 	// 4
 	Memory *float32 `json:"Memory,omitempty" xml:"Memory,omitempty"`
-	// The minimum baseline vCPU computing performance (sum of all vCPUs) for burstable instances (t5 and t6).
+	// The minimum baseline vCPU computing performance (the sum of all vCPUs) for burstable instances of the t5 and t6 instance families.
 	//
 	// example:
 	//
 	// 12
 	MinimumBaselineCredit *int32 `json:"MinimumBaselineCredit,omitempty" xml:"MinimumBaselineCredit,omitempty"`
-	// The minimum number of vCPU cores of the instance.
+	// The minimum number of vCPU cores for the instance.
 	//
 	// example:
 	//
 	// 2
 	MinimumCpuCoreCount *int32 `json:"MinimumCpuCoreCount,omitempty" xml:"MinimumCpuCoreCount,omitempty"`
-	// The minimum upper limit of IPv6 addresses on a single elastic network interfaces (ENIs) of the instance.
+	// The minimum value for the maximum number of IPv6 addresses per elastic network interface controller (NIC) supported by the instance.
 	//
 	// example:
 	//
 	// 1
 	MinimumEniIpv6AddressQuantity *int32 `json:"MinimumEniIpv6AddressQuantity,omitempty" xml:"MinimumEniIpv6AddressQuantity,omitempty"`
-	// The minimum number of IPv4 addresses per ENI supported by the instance.
-	//
-	// [_single.
+	// The minimum value for the maximum number of IPv4 addresses per elastic network interface controller (NIC) supported by the instance.
 	//
 	// example:
 	//
 	// 2
 	MinimumEniPrivateIpAddressQuantity *int32 `json:"MinimumEniPrivateIpAddressQuantity,omitempty" xml:"MinimumEniPrivateIpAddressQuantity,omitempty"`
-	// The minimum number of elastic network interfaces (ENIs) supported by the instance.
+	// The minimum value for the maximum number of elastic network interfaces (ENIs) that can be attached to the instance.
 	//
 	// example:
 	//
 	// 2
 	MinimumEniQuantity *int32 `json:"MinimumEniQuantity,omitempty" xml:"MinimumEniQuantity,omitempty"`
-	// The minimum number of GPUs of the instance. Valid values: positive integers.
+	// The minimum number of GPUs for the instance. Valid values: positive integers.
 	//
 	// example:
 	//
 	// 2
 	MinimumGpuAmount *int32 `json:"MinimumGpuAmount,omitempty" xml:"MinimumGpuAmount,omitempty"`
-	// The minimum initial vCPU credits for burstable instances (t5 and t6).
+	// The minimum initial vCPU credit value for burstable instances of the t5 and t6 instance families.
 	//
 	// example:
 	//
@@ -2073,7 +2072,7 @@ type ModifyScalingConfigurationRequestInstancePatternInfos struct {
 	//
 	// 4
 	MinimumMemorySize *float32 `json:"MinimumMemorySize,omitempty" xml:"MinimumMemorySize,omitempty"`
-	// The processor models of the instance. N indicates that you can specify multiple processor models. Valid values of N: 1 to 10.
+	// The physical processor model of the instance. N indicates that you can specify multiple processor models. Valid values of N: 1 to 10.
 	PhysicalProcessorModels []*string `json:"PhysicalProcessorModels,omitempty" xml:"PhysicalProcessorModels,omitempty" type:"Repeated"`
 }
 
@@ -2297,21 +2296,21 @@ func (s *ModifyScalingConfigurationRequestInstancePatternInfos) Validate() error
 }
 
 type ModifyScalingConfigurationRequestInstanceTypeCandidateOptions struct {
-	// The CIDR blocks for optional vSwitches when supplementing vSwitches in other zones.
+	// The CIDR blocks of the optional vSwitches to specify when supplementing vSwitches in other zones is allowed.
 	AllowCidrBlocks []*string `json:"AllowCidrBlocks,omitempty" xml:"AllowCidrBlocks,omitempty" type:"Repeated"`
 	// Specifies whether to allow supplementing vSwitches in other zones.
 	//
-	// > The instance type remains unchanged. Only alternative zones are selected. When all selected zones of the scaling group cannot be used for scale-out due to issues such as insufficient inventory, new zone vSwitches are automatically added to the scaling group based on this configuration.
+	// > The instance type remains unchanged, and only new zones are used as fallbacks. If the scaling group cannot scale out in any of the selected zones due to issues such as insufficient stock, the system automatically adds vSwitches in new zones to the scaling group based on this configuration.
 	//
-	// > For example, if the scaling group is configured with the cn-hangzhou-h and cn-hangzhou-g zones, and neither zone can be used for scale-out, Auto Scaling may create a vSwitch in cn-hangzhou-k based on real-time inventory and add it to the scaling group.
+	// > For example, if the scaling group is configured with the cn-hangzhou-h and cn-hangzhou-g zones, and scale-out fails in both zones, Auto Scaling may create a vSwitch in the cn-hangzhou-k zone and add it to the scaling group based on real-time stock availability.
 	//
 	// example:
 	//
 	// true
 	AllowCrossAz *bool `json:"AllowCrossAz,omitempty" xml:"AllowCrossAz,omitempty"`
-	// Specifies whether to allow supplementing instance types from other generations.
+	// Specifies whether to allow supplementing instance types of other generations.
 	//
-	// - For example, if the current instance type is ecs.c7.large, enabling this option allows fallback to instance types such as ecs.c6.large and ecs.c8.large.
+	// - For example, if the current instance type is ecs.c7.large, instance types such as ecs.c6.large and ecs.c8.large can be used as fallbacks after this feature is enabled.
 	//
 	// example:
 	//
@@ -2323,7 +2322,7 @@ type ModifyScalingConfigurationRequestInstanceTypeCandidateOptions struct {
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The maximum price for fallback instance types.
+	// The maximum price for the fallback instance types.
 	//
 	// example:
 	//
@@ -2389,35 +2388,37 @@ func (s *ModifyScalingConfigurationRequestInstanceTypeCandidateOptions) Validate
 }
 
 type ModifyScalingConfigurationRequestInstanceTypeOverrides struct {
-	// To specify the capacity of an instance type in the scaling configuration, specify both this parameter and InstanceTypeOverride.WeightedCapacity.
+	// The instance type. If you want to specify the capacity of the instance type in the scaling configuration, specify this parameter and InstanceTypeOverride.WeightedCapacity at the same time.
 	//
-	// This parameter specifies the instance type. You can specify multiple instance types and use the InstanceTypeOverride.WeightedCapacity parameter to extend multi-instance-type support with custom weights.
+	// You can specify multiple instance types and use this parameter together with InstanceTypeOverride.WeightedCapacity to support custom weights for multiple instance types.
 	//
-	// > You cannot specify this parameter together with instanceTypes.
+	// > If you specify this parameter, you cannot specify instanceTypes at the same time.
 	//
-	// Valid values of InstanceType: ECS instance types that are available for purchase.
+	// Valid values of InstanceType: available ECS instance types.
 	//
 	// example:
 	//
 	// ecs.c5.xlarge
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// To scale the scaling group based on instance type capacity, specify this parameter after specifying LaunchTemplateOverride.InstanceType.
+	// The weight of the instance type. If you want the scaling group to scale based on the capacity of the instance type, specify this parameter after you specify LaunchTemplateOverride.InstanceType.
 	//
-	// This parameter specifies the weight of the instance type, which represents the capacity of a single instance of this type in the scaling group. A larger weight means fewer instances of this type are required to meet the expected capacity.
+	// This parameter specifies the weight of the instance type, which indicates the capacity that a single instance of the instance type provides in the scaling group.
 	//
-	// Because instance types differ in vCPUs, memory, and other performance metrics, you can assign different weights to different instance types based on your requirements.
+	// A greater weight indicates that fewer instances of the instance type are required to meet the expected capacity.
+	//
+	// Because instance types have different performance metrics such as the number of vCPUs and memory size, you can configure different weights for different instance types based on your business requirements.
 	//
 	// Example:
 	//
 	// - Current capacity: 0.
 	//
-	// - Expected number of instances: 6.
+	// - Expected capacity: 6.
 	//
-	// - Capacity of ecs.c5.xlarge: 4.
+	// - Capacity of the ecs.c5.xlarge instance type: 4.
 	//
-	// To meet the expected capacity, the scaling group scales out 2 ecs.c5.xlarge instances.
+	// To meet the expected capacity, Auto Scaling scales out two ecs.c5.xlarge instances for you.
 	//
-	// > During scale-out, the capacity of the scaling group cannot exceed the sum of the maximum capacity (MaxSize) and the maximum weight of the instance types.
+	// > When a scale-out activity is performed, the capacity of the scaling group cannot exceed the sum of the maximum capacity (MaxSize) and the maximum weight of the instance type.
 	//
 	// Valid values of WeightedCapacity: 1 to 500.
 	//
@@ -2458,7 +2459,7 @@ func (s *ModifyScalingConfigurationRequestInstanceTypeOverrides) Validate() erro
 }
 
 type ModifyScalingConfigurationRequestNetworkInterfaces struct {
-	// The type of the elastic network interfaces (ENIs). When you use this parameter, you must use NetworkInterfaces to set the primary network interface controller (NIC). You cannot set SecurityGroupId or SecurityGroupIds at the same time. Valid values:
+	// The type of the elastic network interface controller (NIC). When you use this parameter, you must use the NetworkInterfaces Settings for the primary network interface controller (NIC), and you cannot configure the SecurityGroupId or SecurityGroupIds Settings. Valid values:
 	//
 	// - Primary: primary network interface controller (NIC).
 	//
@@ -2470,11 +2471,11 @@ type ModifyScalingConfigurationRequestNetworkInterfaces struct {
 	//
 	// Primary
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The number of randomly generated IPv6 addresses for the primary ENI. Note the following items:
+	// The number of randomly generated IPv6 addresses for the primary ENI. Take note of the following items:
 	//
-	// This parameter takes effect only when NetworkInterface.InstanceType is set to Primary. If NetworkInterface.InstanceType is set to Secondary or left empty, you cannot specify this parameter.
+	// This parameter takes effect only when NetworkInterface.InstanceType is set to Primary. If NetworkInterface.InstanceType is set to Secondary or left empty, you cannot configure this parameter.
 	//
-	// After you specify this parameter, you cannot specify Ipv6AddressCount.
+	// After you configure this parameter, you cannot configure Ipv6AddressCount.
 	//
 	// example:
 	//
@@ -2482,13 +2483,13 @@ type ModifyScalingConfigurationRequestNetworkInterfaces struct {
 	Ipv6AddressCount *int32 `json:"Ipv6AddressCount,omitempty" xml:"Ipv6AddressCount,omitempty"`
 	// The communication mode of the network interface controller (NIC). Valid values:
 	//
-	// - Standard: uses the TCP communication mode.
+	// - Standard: uses the TCP communication pattern.
 	//
-	// - HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.
+	// - HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication pattern.
 	//
 	// Default value: Standard.
 	//
-	// > The number of elastic network interfaces (ENIs) in RDMA mode cannot exceed the limit of the instance family. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
+	// > The number of elastic network interfaces (ENIs) in RDMA pattern cannot exceed the limit of the instance family. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
 	//
 	// example:
 	//
@@ -2498,23 +2499,23 @@ type ModifyScalingConfigurationRequestNetworkInterfaces struct {
 	//
 	// - The value cannot exceed the limit on the number of IP addresses for the instance type. For more information, see [Instance families](https://www.alibabacloud.com/help/en/ecs/user-guide/overview-of-instance-families).
 	//
-	// - NetworkInterface.N.SecondaryPrivateIpAddressCount specifies the number of secondary private IPv4 addresses to assign to the ENI (excluding the primary private IP address of the ENI). The system randomly assigns IP addresses from the available CIDR block of the vSwitch (NetworkInterface.N.VSwitchId) to which the ENI belongs.
+	// - NetworkInterface.N.SecondaryPrivateIpAddressCount specifies the number of secondary private IPv4 addresses to assign to the ENI, excluding the primary private IP address of the ENI. The system randomly assigns these addresses from the available CIDR block of the vSwitch (NetworkInterface.N.VSwitchId) to which the ENI belongs.
 	//
 	// example:
 	//
 	// 6
 	SecondaryPrivateIpAddressCount *int32 `json:"SecondaryPrivateIpAddressCount,omitempty" xml:"SecondaryPrivateIpAddressCount,omitempty"`
-	// The IDs of one or more security groups to which the elastic network interfaces (ENIs) belongs.
+	// The IDs of one or more security groups to which the network interface controller (NIC) belongs.
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Repeated"`
-	// The IDs of the vSwitches to which the elastic network interfaces (ENIs) belongs. N specifies that you can set multiple vSwitches. Valid values of N: 1 to 10.
+	// The IDs of the vSwitches to which the elastic network interfaces (ENIs) belong. N indicates that you can set multiple vSwitches. Valid values of N: 1 to 10.
 	//
-	// Note the following items:
+	// Take note of the following items:
 	//
-	// - If InstanceType is set to Primary, you cannot set this parameter. The default value is the vSwitch of the instance.
+	// - If InstanceType is set to Primary, you cannot configure the Settings for this parameter. The default value is the vSwitch to which the instance belongs.
 	//
 	// - If InstanceType is set to Secondary or left empty, this parameter is optional.
 	//
-	// - The system selects a vSwitch that is in the same zone as the primary network interface controller (NIC) and has the most available IP addresses.
+	// - The system selects a vSwitch that is in the same zone as the primary network interface controller (NIC) and has the most active IP addresses.
 	VSwitchIds []*string `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty" type:"Repeated"`
 }
 
@@ -2585,27 +2586,27 @@ func (s *ModifyScalingConfigurationRequestNetworkInterfaces) Validate() error {
 }
 
 type ModifyScalingConfigurationRequestResourcePoolOptions struct {
-	// The private pool IDs, which are the elasticity assurance IDs or capacity reservation IDs. Only Target-type private pool IDs can be specified for this parameter. This parameter cannot be specified together with the PrivatePoolTags parameter.
+	// The ID of the private pool, which is the ID of the elasticity assurance or capacity reservation service. You can only specify the ID of a private pool in Target mode, and you cannot specify this parameter together with PrivatePoolTags.
 	PrivatePoolIds []*string `json:"PrivatePoolIds,omitempty" xml:"PrivatePoolIds,omitempty" type:"Repeated"`
-	// Filters available Target private pools by tags. Valid values of N: 1 to 20.
+	// Filters available Target private pools by tag. Valid values of N: 1 to 20.
 	//
 	// Note:
 	//
-	// - When this parameter is specified, the system filters only the Target private pools associated with the account that match the tags and satisfy the scaling group constraints (such as zone and instance type).
+	// - When you configure this parameter, the system filters private pools that match the tags and meet the scaling group constraints (such as zone and instance type) only from the Target private pools associated with your account.
 	//
-	// - Tag matching rule: A private pool must match all specified tags.
+	// - Tag matching rule: The private pool must match all specified tags.
 	//
-	// - This parameter cannot be specified together with the PrivatePoolIds parameter.
+	// - You cannot specify this parameter together with PrivatePoolIds.
 	PrivatePoolTags []*ModifyScalingConfigurationRequestResourcePoolOptionsPrivatePoolTags `json:"PrivatePoolTags,omitempty" xml:"PrivatePoolTags,omitempty" type:"Repeated"`
-	// Resource pools include private pools generated after elasticity assurance or capacity reservation takes effect, and public pools, which are available for instance startup. Valid values:
+	// Resource pools include private pools generated after the elasticity assurance or capacity reservation service takes effect, as well as public pools, which are available for selection during instance startup. Valid values:
 	//
-	// - PrivatePoolFirst: private pool first. When this strategy is selected, if ResourcePoolOptions.PrivatePoolIds is specified or PrivatePoolTags conditions are met, the corresponding private pools are used first. If no private pool is specified or the specified private pool has insufficient capacity, open-type private pools are automatically matched. If no eligible private pool is available, the public pool is used to create instances.
+	// - PrivatePoolFirst: private pool first. When you select this policy, if ResourcePoolOptions.PrivatePoolIds is specified or the PrivatePoolTags condition is met, the corresponding private pool is preferentially used. If no private pool is specified or the specified private pool has insufficient capacity, the system automatically matches an open private pool. If no eligible private pool is available, the public pool is used to create the instance.
 	//
-	// - PrivatePoolOnly: private pool only. When this strategy is selected, you must specify ResourcePoolOptions.PrivatePoolIds. If the specified private pool has insufficient capacity, the instance fails to start.
+	// - PrivatePoolOnly: private pool only. When you select this policy, you must specify ResourcePoolOptions.PrivatePoolIds. If the specified private pool has insufficient capacity, the instance fails to start.
 	//
-	// - PublicPoolFirst: public pool first. The public pool is used first to create instances. When public pool resources are insufficient, private pool resources are used as a supplement. Open-type private pools are automatically matched first. If no eligible private pool is available, the Target-type private pools specified by ResourcePoolOptions.PrivatePoolIds or matching PrivatePoolTags conditions are used. (This strategy is in invitational preview and is not available for use.)
+	// - PublicPoolFirst: public pool first. The public pool is preferentially used to create the instance. When public pool resources are insufficient, private pool resources are used as a supplement. The system preferentially and automatically matches an open private pool. If no eligible private pool is available, the specified ResourcePoolOptions.PrivatePoolIds or a Target private pool that meets the PrivatePoolTags condition is used. (This policy is in invitational preview and is not supported yet.)
 	//
-	// - None: does not use a resource pool strategy.
+	// - None: does not use a resource pool policy.
 	//
 	// Default value: None.
 	//
@@ -2719,6 +2720,32 @@ type ModifyScalingConfigurationRequestSecurityOptions struct {
 	//
 	// TDX
 	ConfidentialComputingMode *string `json:"ConfidentialComputingMode,omitempty" xml:"ConfidentialComputingMode,omitempty"`
+	// The trusted system pattern. Valid value: vTPM.
+	//
+	// Currently, the trusted system pattern supports the following instance families:
+	//
+	// - g7, c7, and r7.
+	//
+	// - security-enhanced instance family (g7t, c7t, and r7t).
+	//
+	//
+	//
+	// When you create an ECS instance of the preceding instance families, you must configure the Settings for this parameter. Details:
+	//
+	// - If you use the Alibaba Cloud trusted system, set this parameter to vTPM. This allows the instance to complete trusted verification through the Alibaba Cloud trusted system upon startup.
+	//
+	// - If you do not use the Alibaba Cloud trusted system, you can leave this parameter unconfigured. However, note that if the ECS instance you create uses the Enclave confidential computing pattern (SecurityOptions.ConfidentialComputingMode=Enclave), the trusted system is also enabled for the instance.
+	//
+	// > Note: If you specify an instance as a trusted instance when you create it, you can only use images that support the trusted system when you replace the system cloud disk.
+	//
+	//
+	//
+	// For more information about the trusted system, see [Overview of the trusted feature for security-enhanced instances](https://www.alibabacloud.com/help/en/ecs/user-guide/overview-of-trusted-computing-capabilities).
+	//
+	// example:
+	//
+	// vTPM
+	TrustedSystemMode *string `json:"TrustedSystemMode,omitempty" xml:"TrustedSystemMode,omitempty"`
 }
 
 func (s ModifyScalingConfigurationRequestSecurityOptions) String() string {
@@ -2733,8 +2760,17 @@ func (s *ModifyScalingConfigurationRequestSecurityOptions) GetConfidentialComput
 	return s.ConfidentialComputingMode
 }
 
+func (s *ModifyScalingConfigurationRequestSecurityOptions) GetTrustedSystemMode() *string {
+	return s.TrustedSystemMode
+}
+
 func (s *ModifyScalingConfigurationRequestSecurityOptions) SetConfidentialComputingMode(v string) *ModifyScalingConfigurationRequestSecurityOptions {
 	s.ConfidentialComputingMode = &v
+	return s
+}
+
+func (s *ModifyScalingConfigurationRequestSecurityOptions) SetTrustedSystemMode(v string) *ModifyScalingConfigurationRequestSecurityOptions {
+	s.TrustedSystemMode = &v
 	return s
 }
 
@@ -2749,7 +2785,7 @@ type ModifyScalingConfigurationRequestSpotPriceLimits struct {
 	//
 	// ecs.g6.large
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The bid price for the spot instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.
+	// The maximum hourly price for the spot instance. This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit.
 	//
 	// example:
 	//

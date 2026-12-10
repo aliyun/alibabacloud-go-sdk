@@ -18,7 +18,7 @@ type iDeleteWarmPoolRequest interface {
 }
 
 type DeleteWarmPoolRequest struct {
-	// Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
+	// Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see Ensure idempotence.
 	//
 	// example:
 	//

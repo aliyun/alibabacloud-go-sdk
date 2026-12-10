@@ -38,7 +38,7 @@ type iRemoveInstancesShrinkRequest interface {
 }
 
 type RemoveInstancesShrinkRequest struct {
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25965.html).
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25965.html).
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type RemoveInstancesShrinkRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// Specifies whether to modify the expected number of instances. Valid values:
 	//
-	// - true: After the ECS instances are removed from the scaling group, the expected number of instances is decreased by the number of removed instances.
+	// - true: After the ECS instances are removed from the scaling group, the expected number of instances is decreased accordingly.
 	//
 	// - false: After the ECS instances are removed from the scaling group, the expected number of instances remains unchanged.
 	//
@@ -72,7 +72,7 @@ type RemoveInstancesShrinkRequest struct {
 	//
 	// This parameter is required.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
-	// The context information of the lifecycle hook.
+	// The context information of the lifecycle hooks.
 	LifecycleHookContextShrink *string `json:"LifecycleHookContext,omitempty" xml:"LifecycleHookContext,omitempty"`
 	OwnerAccount               *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId                    *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
@@ -84,7 +84,7 @@ type RemoveInstancesShrinkRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// Specifies the action for the removed ECS instances. Valid values:
 	//
-	// - recycle: The ECS instances are stopped in economical mode.
+	// - recycle: The ECS instances trigger the economical mode.
 	//
 	//     > This value takes effect only when `ScalingPolicy` is set to `recycle`.
 	//
@@ -92,7 +92,7 @@ type RemoveInstancesShrinkRequest struct {
 	//
 	// The ScalingPolicy parameter of CreateScalingGroup specifies the reclaim mode of the scaling group, but the specific action when an instance is removed is determined by the RemovePolicy parameter of RemoveInstances. Examples:
 	//
-	// - If ScalingPolicy is set to recycle and RemovePolicy is set to recycle, the ECS instances are stopped in economical mode.
+	// - If ScalingPolicy is set to recycle and RemovePolicy is set to recycle, the ECS instances trigger the economical mode.
 	//
 	// - If ScalingPolicy is set to recycle and RemovePolicy is set to release, the ECS instances are released.
 	//

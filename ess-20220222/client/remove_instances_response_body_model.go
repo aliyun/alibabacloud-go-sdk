@@ -18,7 +18,7 @@ type iRemoveInstancesResponseBody interface {
 }
 
 type RemoveInstancesResponseBody struct {
-	// The list of ignored invalid instance information in the request.
+	// The list of information about the ignored invalid instances in the request.
 	IgnoredInstances []*RemoveInstancesResponseBodyIgnoredInstances `json:"IgnoredInstances,omitempty" xml:"IgnoredInstances,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -83,7 +83,7 @@ func (s *RemoveInstancesResponseBody) Validate() error {
 }
 
 type RemoveInstancesResponseBodyIgnoredInstances struct {
-	// The code of the reason why the instance is ignored.
+	// The code for the reason why the instance was ignored.
 	//
 	// example:
 	//
@@ -95,7 +95,7 @@ type RemoveInstancesResponseBodyIgnoredInstances struct {
 	//
 	// i-28wt4****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The description of the reason why the instance is ignored.
+	// The description of the reason why the instance was ignored.
 	//
 	// example:
 	//

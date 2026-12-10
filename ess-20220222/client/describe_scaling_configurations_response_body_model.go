@@ -119,9 +119,9 @@ func (s *DescribeScalingConfigurationsResponseBody) Validate() error {
 type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	// Specifies whether the instance on a dedicated host is associated with the dedicated host. Valid values:
 	//
-	// - default: The instance is not associated with the dedicated host. If the economical mode is enabled and the original dedicated host has insufficient resources when the instance is restarted, the instance is automatically deployed to another dedicated host in the automatic deployment resource pool.
+	// - default: The instance is not associated with the dedicated host. If the instance is in the economical mode and is restarted after being stopped, the instance is automatically deployed on another dedicated host in the automatic deployment resource pool if the original dedicated host has insufficient resources.
 	//
-	// - host: The instance is associated with the dedicated host. If the economical mode is enabled and the original dedicated host has insufficient resources when the instance is restarted, the instance fails to be restarted.
+	// - host: The instance is associated with the dedicated host. If the instance is in the economical mode and is restarted after being stopped, the instance is still deployed on the original dedicated host. If the original dedicated host has insufficient resources, the instance fails to be restarted.
 	//
 	// example:
 	//
@@ -129,7 +129,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	Affinity *string `json:"Affinity,omitempty" xml:"Affinity,omitempty"`
 	// The number of vCPUs.
 	//
-	// You can specify both the Cpu and Memory parameters to define the instance type range. For example, if you set Cpu to 2 and Memory to 16, all instance types that have 2 vCPUs and 16 GiB of memory are matched. Auto Scaling determines the available instance types based on factors such as I/O optimization and zones, and creates instances of the type that has the lowest price.
+	// You can specify both the CPU and Memory parameters to define the instance type range. For example, CPU=2 and Memory=16 defines all instance types that have 2 vCPUs and 16 GiB of memory. Auto Scaling determines the available instance types based on factors such as I/O optimization and zones, and creates the instance with the lowest price based on price sorting.
 	//
 	// > This configuration takes effect only when the scaling mode is set to cost optimization and no instance types are specified in the scaling configuration.
 	//
@@ -147,9 +147,9 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
 	// The performance mode of the burstable instance. Valid values:
 	//
-	// - Standard: standard mode. For more information, see the "Standard mode" section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
+	// - Standard: Standard mode. For more information about instance performance, see the "Standard mode" section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
 	//
-	// - Unlimited: unlimited mode. For more information, see the "Unlimited mode" section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
+	// - Unlimited: Unlimited mode. For more information about instance performance, see the "Unlimited mode" section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
 	//
 	// example:
 	//
@@ -157,13 +157,13 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	CreditSpecification *string `json:"CreditSpecification,omitempty" xml:"CreditSpecification,omitempty"`
 	// The custom priority of ECS instance type and vSwitch combination.
 	//
-	// 	Notice: This parameter takes effect only when the scaling policy of the scaling group is set to priority-based policy.</notice>
+	// 	Notice: This parameter takes effect only when the scaling policy of the scaling group is set to the priority-based policy.
 	//
-	// If an instance cannot be created by using ECS instance type and vSwitch combination that has the highest priority, Auto Scaling automatically uses the combination that has the next highest priority to create ECS instance.
+	// If an instance cannot be created based on ECS instance type and vSwitch combination with a higher priority, Auto Scaling automatically selects the combination with the next priority to create ECS instance.
 	//
-	// > If you specify custom priorities for only some instance type and vSwitch combinations, the unspecified combinations have lower priorities than the specified ones. The priorities of the unspecified combinations are determined based on the vSwitch sequence in the scaling group and ECS instance type sequence in the scaling configuration.
+	// > If you specify custom priorities for only some instance type and vSwitch combinations, the unspecified combinations have lower priorities than the specified ones. The unspecified combinations are still sorted by the vSwitch order in the scaling group and ECS instance type order in the scaling configuration.
 	//
-	// > - For example, if the vSwitch sequence in the scaling group is vsw1 and vsw2, ECS instance type sequence in the scaling configuration is type1 and type2, and the custom priority sequence is ["vsw2+type2", "vsw1+type2"], the final priority sequence is: "vsw2+type2" > "vsw1+type2" > "vsw1+type1" > "vsw2+type1".
+	// > - For example, if the vSwitch order in the scaling group is vsw1 and vsw2, ECS instance type order in the scaling configuration is type1 and type2, and the custom priority order is ["vsw2+type2", "vsw1+type2"], the final priority order is: "vsw2+type2" > "vsw1+type2" > "vsw1+type1" > "vsw2+type1".
 	CustomPriorities []*DescribeScalingConfigurationsResponseBodyScalingConfigurationsCustomPriorities `json:"CustomPriorities,omitempty" xml:"CustomPriorities,omitempty" type:"Repeated"`
 	// The data cloud disks.
 	DataDisks []*DescribeScalingConfigurationsResponseBodyScalingConfigurationsDataDisks `json:"DataDisks,omitempty" xml:"DataDisks,omitempty" type:"Repeated"`
@@ -173,9 +173,9 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	//
 	// dc-zm04u8r3lohsq****
 	DedicatedHostClusterId *string `json:"DedicatedHostClusterId,omitempty" xml:"DedicatedHostClusterId,omitempty"`
-	// The ID of the dedicated host on which to create the ECS instance. Dedicated hosts do not support spot instances. If you specify the DedicatedHostId parameter, the SpotStrategy and SpotPriceLimit parameters are ignored.
+	// The ID of the dedicated host on which to create the ECS instance. Dedicated hosts do not support spot instances. If you specify the DedicatedHostId parameter, the SpotStrategy and SpotPriceLimit settings in the request are automatically ignored.
 	//
-	// You can call the DescribeDedicatedHosts operation to query the list of dedicated host IDs.
+	// You can invoke the DescribeDedicatedHosts operation to query the list of dedicated host IDs.
 	//
 	// example:
 	//
@@ -185,7 +185,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	//
 	// - true: Release protection is enabled. The instance cannot be directly released by using the ECS console or the DeleteInstance API operation.
 	//
-	// - false: Release protection is shutdown. The instance can be directly released by using the ECS console or the DeleteInstance API operation.
+	// - false: shutdown release protection. The instance can be directly released by using the ECS console or the DeleteInstance API operation.
 	//
 	// > This property applies only to pay-as-you-go instances. It prevents instances created by Auto Scaling during scale-out from being accidentally deleted, but does not affect normal scale-in activities. Instances with release protection enabled can still be released during scale-in activities.
 	//
@@ -243,7 +243,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	//
 	// centos6u5_64_20G_aliaegis_2014****.vhd
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The name of the image.
+	// The name of the image file.
 	//
 	// example:
 	//
@@ -261,13 +261,13 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	ImageOptionsLoginAsNonRoot *bool `json:"ImageOptionsLoginAsNonRoot,omitempty" xml:"ImageOptionsLoginAsNonRoot,omitempty"`
 	// The source of the image. Valid values:
 	//
-	// - system: public images provided by Alibaba Cloud.
+	// - system: public images provided by Alibaba Cloud
 	//
-	// - self: custom images created by you.
+	// - self: custom images created by you
 	//
-	// - others: shared images or community images provided by other Alibaba Cloud users.
+	// - others: shared images or community images provided by other Alibaba Cloud users
 	//
-	// - marketplace: images provided by Alibaba Cloud Marketplace.
+	// - marketplace: images provided by Alibaba Cloud Marketplace
 	//
 	// example:
 	//
@@ -291,7 +291,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	//
 	// instance****
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The collection of intelligent configuration information used to filter instance types that meet your requirements.
+	// The intelligent configuration information used to filter instance types that meet your requirements.
 	InstancePatternInfos []*DescribeScalingConfigurationsResponseBodyScalingConfigurationsInstancePatternInfos `json:"InstancePatternInfos,omitempty" xml:"InstancePatternInfos,omitempty" type:"Repeated"`
 	// The instance type of the ECS instance.
 	//
@@ -299,15 +299,15 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	//
 	// ecs.g6.large
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// After the fallback mode is configured, if issues such as insufficient inventory occur, the system supplements the selected instance types with similar instance types of the same size, or creates vSwitches in fallback zones and adds them to the scaling group.
+	// After the fallback mode is enabled, if issues such as insufficient inventory occur, the system supplements the currently selected instance types with similar instance types of the same size, or creates vSwitches in fallback zones and adds them to the scaling group.
 	InstanceTypeCandidateOptions *DescribeScalingConfigurationsResponseBodyScalingConfigurationsInstanceTypeCandidateOptions `json:"InstanceTypeCandidateOptions,omitempty" xml:"InstanceTypeCandidateOptions,omitempty" type:"Struct"`
 	// The collection of instance types for ECS instances.
 	InstanceTypes []*string `json:"InstanceTypes,omitempty" xml:"InstanceTypes,omitempty" type:"Repeated"`
 	// The network billing method. Valid values:
 	//
-	// - PayByBandwidth: pay-by-bandwidth. In this case, the InternetMaxBandwidthOut parameter specifies the fixed bandwidth value.
+	// - PayByBandwidth: Pay-by-bandwidth. In this case, the InternetMaxBandwidthOut parameter specifies the fixed bandwidth value.
 	//
-	// - PayByTraffic: pay-by-traffic. In this case, the InternetMaxBandwidthOut parameter specifies the bandwidth cap, and you are billed based on the actual network traffic.
+	// - PayByTraffic: Pay-by-traffic. In this case, the InternetMaxBandwidthOut parameter specifies only the bandwidth upper limit, and you are billed based on the actual network traffic.
 	//
 	// example:
 	//
@@ -327,15 +327,15 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	InternetMaxBandwidthOut *int32 `json:"InternetMaxBandwidthOut,omitempty" xml:"InternetMaxBandwidthOut,omitempty"`
 	// Specifies whether the instance is an I/O optimized instance. Valid values:
 	//
-	// - none: non-I/O optimization.
+	// - none: The instance does not support I/O optimization.
 	//
-	// - optimized: I/O optimization.
+	// - optimized: The instance supports I/O optimization.
 	//
 	// example:
 	//
 	// none
 	IoOptimized *string `json:"IoOptimized,omitempty" xml:"IoOptimized,omitempty"`
-	// The number of IPv6 addresses that are randomly generated for the elastic network interface controller (NIC).
+	// The number of IPv6 addresses that are randomly generated for the network interface controller (NIC).
 	//
 	// example:
 	//
@@ -347,7 +347,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	//
 	// keypair****
 	KeyPairName *string `json:"KeyPairName,omitempty" xml:"KeyPairName,omitempty"`
-	// The lifecycle status of the scaling configuration in the scaling group. Valid values:
+	// The lifecycle state of the scaling configuration in the scaling group. Valid values:
 	//
 	// - Active: The scaling configuration is active. The scaling group uses active scaling configurations for the automatic creation of ECS instances.
 	//
@@ -357,7 +357,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	//
 	// Active
 	LifecycleState *string `json:"LifecycleState,omitempty" xml:"LifecycleState,omitempty"`
-	// The weight of the ECS instance when it is used as an SLB backend server. Valid values: 1 to 100.
+	// The weight of the ECS instance when it is used as a backend server. Valid values: 1 to 100.
 	//
 	// example:
 	//
@@ -365,7 +365,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	LoadBalancerWeight *int32 `json:"LoadBalancerWeight,omitempty" xml:"LoadBalancerWeight,omitempty"`
 	// The memory size. Unit: GiB.
 	//
-	// You can specify both the Cpu and Memory parameters to define the instance type range. For example, if you set Cpu to 2 and Memory to 16, all instance types that have 2 vCPUs and 16 GiB of memory are matched. Auto Scaling determines the available instance types based on factors such as I/O optimization and zones, and creates instances of the type that has the lowest price.
+	// You can specify both the CPU and Memory parameters to define the instance type range. For example, CPU=2 and Memory=16 defines all instance types that have 2 vCPUs and 16 GiB of memory. Auto Scaling determines the available instance types based on factors such as I/O optimization and zones, and creates the instance with the lowest price based on price sorting.
 	//
 	// > This configuration takes effect only when the scaling mode is set to cost optimization and no instance types are specified in the scaling configuration.
 	//
@@ -373,7 +373,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	//
 	// 16
 	Memory *int32 `json:"Memory,omitempty" xml:"Memory,omitempty"`
-	// The list of elastic network interfaces (ENIs). Each ENI is a network interface controller (NIC).
+	// The list of elastic network interface controllers (NICs).
 	NetworkInterfaces []*DescribeScalingConfigurationsResponseBodyScalingConfigurationsNetworkInterfaces `json:"NetworkInterfaces,omitempty" xml:"NetworkInterfaces,omitempty" type:"Repeated"`
 	// Specifies whether to use the password preset in the image.
 	//
@@ -397,13 +397,13 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	//
 	// eap-bp67acfmxazb4****
 	PrivatePoolOptions_id *string `json:"PrivatePoolOptions.Id,omitempty" xml:"PrivatePoolOptions.Id,omitempty"`
-	// The private pool type for starting the instance. After an elasticity assurance or capacity reservation takes effect, a private pool is generated. You can select a private pool type when you start an instance. Valid values:
+	// The type of private pool capacity to use when the instance starts. After an elasticity assurance or capacity reservation takes effect, it generates private pool capacity for you to use when you start instances. Valid values:
 	//
-	// - Open: open mode. The system automatically matches a private pool of the Open type. If no matching private pool is available, the system uses resources from the public pool to start the instance.
+	// - Open: The open mode. The system automatically matches the private pool capacity of the Open type. If no matching private pool capacity is available, the system uses resources from the public pool to start the instance.
 	//
-	// - Target: targeted mode. The system uses the specified private pool to start the instance. If the specified private pool is unavailable, the instance fails to be started.
+	// - Target: The target mode. The system uses the specified private pool capacity to start the instance. If the specified private pool capacity is unavailable, the instance fails to start.
 	//
-	// - None: no private pool. The system does not use private pools to start the instance.
+	// - None: The none mode. The system does not use private pool capacity to start the instance.
 	//
 	// example:
 	//
@@ -445,7 +445,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	ScalingGroupId *string `json:"ScalingGroupId,omitempty" xml:"ScalingGroupId,omitempty"`
 	// > This parameter is in invitational preview and is not available for public use.
 	SchedulerOptions *DescribeScalingConfigurationsResponseBodyScalingConfigurationsSchedulerOptions `json:"SchedulerOptions,omitempty" xml:"SchedulerOptions,omitempty" type:"Struct"`
-	// Specifies whether a vSwitch available for secondary elastic network interfaces (ENIs) must be selected from the list when the VSwitchIds parameter is specified.
+	// Specifies whether a vSwitch for secondary elastic network interfaces (ENIs) must be selected from the list when the VSwitchIds parameter is specified.
 	//
 	// example:
 	//
@@ -453,9 +453,9 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	SecondaryEniVSwitchConstraint *string `json:"SecondaryEniVSwitchConstraint,omitempty" xml:"SecondaryEniVSwitchConstraint,omitempty"`
 	// Specifies whether to enable security hardening. Valid values:
 	//
-	// - Active: enables security hardening. This value is applicable only to public images.
+	// - Active: Security hardening is enabled. This value is applicable only to public images.
 	//
-	// - Deactive: disables security hardening. This value is applicable to all image types.
+	// - Deactive: Security hardening is disabled. This value is applicable to all image types.
 	//
 	// example:
 	//
@@ -477,7 +477,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	//
 	// 1
 	SpotDuration *int32 `json:"SpotDuration,omitempty" xml:"SpotDuration,omitempty"`
-	// The interruption pattern of the spot instance.
+	// The break mode pattern of the spot instance.
 	//
 	// example:
 	//
@@ -487,11 +487,11 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	SpotPriceLimits []*DescribeScalingConfigurationsResponseBodyScalingConfigurationsSpotPriceLimits `json:"SpotPriceLimits,omitempty" xml:"SpotPriceLimits,omitempty" type:"Repeated"`
 	// The preemption policy for the pay-as-you-go instance. Valid values:
 	//
-	// - NoSpot: regular pay-as-you-go instances.
+	// - NoSpot: Spot instance is a regular pay-as-you-go instance.
 	//
-	// - SpotWithPriceLimit: spot instances that have a maximum hourly price.
+	// - SpotWithPriceLimit: Spot instance is a preemptible instance with a maximum hourly price.
 	//
-	// - SpotAsPriceGo: spot instances for which the system automatically bids based on the current market price.
+	// - SpotAsPriceGo: Spot instance is a preemptible instance whose price follows the actual market price.
 	//
 	// example:
 	//
@@ -521,23 +521,15 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	//
 	// - false: disabled.
 	//
+	//
+	//
 	// > This parameter is supported only when SystemDisk.Category is set to cloud_auto.
 	//
 	// example:
 	//
 	// false
 	SystemDiskBurstingEnabled *bool `json:"SystemDiskBurstingEnabled,omitempty" xml:"SystemDiskBurstingEnabled,omitempty"`
-	// The disk types for the system cloud disk. The first disk type has the highest priority, and the priorities of the other disk types decrease in sequence. If the disk type with a higher priority is unavailable, Auto Scaling automatically attempts to create the system cloud disk by using the disk type with the next highest priority. Valid values:
-	//
-	// - cloud: basic cloud disk.
-	//
-	// - cloud_efficiency: ultra cloud disk.
-	//
-	// - cloud_ssd: standard SSD cloud disk.
-	//
-	// - cloud_essd: ESSD cloud disk.
-	SystemDiskCategories []*string `json:"SystemDiskCategories,omitempty" xml:"SystemDiskCategories,omitempty" type:"Repeated"`
-	// The category of the system cloud disk. Valid values:
+	// The disk types for the system cloud disk. The first disk type has the highest priority, and the priorities of the other disk types decrease in sequence. If a disk type with a higher priority is unavailable, Auto Scaling automatically attempts to create the system cloud disk by using the disk type with the next highest priority. Valid values:
 	//
 	// - cloud: basic cloud disk.
 	//
@@ -545,11 +537,21 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	//
 	// - cloud_ssd: standard SSD.
 	//
-	// - ephemeral_ssd: local SSD.
-	//
 	// - cloud_essd: ESSD.
+	SystemDiskCategories []*string `json:"SystemDiskCategories,omitempty" xml:"SystemDiskCategories,omitempty" type:"Repeated"`
+	// The category of the system cloud disk. Valid values:
 	//
-	// - cloud_auto: ESSD AutoPL disk.
+	// - cloud: basic cloud disk
+	//
+	// - cloud_efficiency: ultra disk
+	//
+	// - cloud_ssd: standard SSD
+	//
+	// - ephemeral_ssd: local SSD
+	//
+	// - cloud_essd: ESSD
+	//
+	// - cloud_auto: ESSD AutoPL disk
 	//
 	// example:
 	//
@@ -593,7 +595,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	//
 	// cloud_ssd_Test
 	SystemDiskName *string `json:"SystemDiskName,omitempty" xml:"SystemDiskName,omitempty"`
-	// The performance level of the system cloud disk when it is an ESSD (standard SSD).
+	// The performance level of the system cloud disk when it is an ESSD, not a standard SSD.
 	//
 	// example:
 	//
@@ -617,9 +619,9 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	Tags []*DescribeScalingConfigurationsResponseBodyScalingConfigurationsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// Specifies whether to create the instance on a dedicated host. Valid values:
 	//
-	// - default: creates the instance on a non-dedicated host.
+	// - default: The instance is created on a non-dedicated host.
 	//
-	// - host: creates the instance on a dedicated host. If you do not specify the DedicatedHostId parameter, Alibaba Cloud automatically selects a dedicated host for the instance.
+	// - host: The instance is created on a dedicated host. If you do not specify the DedicatedHostId parameter, Alibaba Cloud automatically selects a dedicated host for the instance.
 	//
 	// Default value: default.
 	//
@@ -633,7 +635,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurations struct {
 	//
 	// echo hello ecs!
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
-	// The weight of the specified instance type, which indicates the capacity that a single instance of the specified instance type provides in the scaling group. A greater weight indicates that fewer instances of the instance type are required to meet the expected capacity.
+	// The weight of the specified instance type, which indicates the capacity that a single instance of the instance type represents in the scaling group. A higher weight indicates that fewer instances of this instance type are required to meet the expected capacity.
 	WeightedCapacities []*int32 `json:"WeightedCapacities,omitempty" xml:"WeightedCapacities,omitempty" type:"Repeated"`
 	// The zone ID of the instance. You can call the DescribeZones operation to query the zone list.
 	//
@@ -1506,11 +1508,11 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsDataDisks str
 	AutoSnapshotPolicyId *string `json:"AutoSnapshotPolicyId,omitempty" xml:"AutoSnapshotPolicyId,omitempty"`
 	// Specifies whether to enable the performance burst feature for the data cloud disk. Valid values:
 	//
-	// - true: enables the feature.
+	// - true: The feature is enabled.
 	//
-	// - false: disables the feature.
+	// - false: The feature is disabled.
 	//
-	// > This parameter is displayed only when the DataDisk.Category parameter is set to cloud_auto.
+	// > This parameter is displayed only when the `DataDisk.Category` parameter is set to `cloud_auto`.
 	//
 	// <props="china">For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
 	//
@@ -1518,37 +1520,37 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsDataDisks str
 	//
 	// false
 	BurstingEnabled *bool `json:"BurstingEnabled,omitempty" xml:"BurstingEnabled,omitempty"`
-	// The disk types of the data cloud disks. The first disk type has the highest priority, and the priorities of other disk types decrease in sequence. If a disk type with a higher priority is unavailable, Auto Scaling automatically attempts to create the data cloud disk by using the disk type with the next highest priority. Valid values:
+	// The multiple disk types of the data cloud disk. The first disk type has the highest priority, and the priorities of other disk types decrease in sequence. If a disk cannot be created by using a disk type with a higher priority, Auto Scaling automatically attempts to create the disk by using the disk type with the next priority. Valid values:
 	//
-	// - cloud: basic cloud disk. The DeleteWithInstance property of a basic cloud disk created along with an instance is set to true.
+	// - cloud: Basic cloud disk. The DeleteWithInstance property of a basic cloud disk created along with the instance is set to true.
 	//
-	// - cloud_efficiency: ultra disk.
+	// - cloud_efficiency: Ultra disk.
 	//
 	// - cloud_ssd: standard SSD.
 	//
 	// - cloud_essd: ESSD.
 	//
-	// - ephemeral_ssd: local SSD.
+	// - ephemeral_ssd: Local SSD.
 	//
 	// - cloud_auto: ESSD AutoPL disk.
 	//
-	// - cloud_regional_disk_auto: regional ESSD.
+	// - cloud_regional_disk_auto: Regional ESSD.
 	Categories []*string `json:"Categories,omitempty" xml:"Categories,omitempty" type:"Repeated"`
 	// The category of the data cloud disk. Valid values:
 	//
-	// - cloud: basic cloud disk. The DeleteWithInstance attribute of a basic cloud disk created along with an instance is set to true.
+	// - cloud: Basic cloud disk. The DeleteWithInstance attribute of a basic cloud disk created along with the instance is set to true.
 	//
-	// - cloud_efficiency: ultra disk.
+	// - cloud_efficiency: Ultra disk.
 	//
-	// - cloud_ssd: standard SSD.
+	// - cloud_ssd: Standard SSD.
 	//
-	// - ephemeral_ssd: local SSD.
+	// - ephemeral_ssd: Local SSD.
 	//
 	// - cloud_essd: ESSD.
 	//
 	// - cloud_auto: ESSD AutoPL disk.
 	//
-	// - cloud_regional_disk_auto: regional ESSD.
+	// - cloud_regional_disk_auto: Regional ESSD.
 	//
 	// example:
 	//
@@ -1556,9 +1558,9 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsDataDisks str
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
 	// Specifies whether to release the data cloud disk when the instance is released. Valid values:
 	//
-	// - true: releases the data cloud disk when the instance is released.
+	// - true: The disk is released when the instance is released.
 	//
-	// - false: retains the data cloud disk when the instance is released.
+	// - false: The disk is retained when the instance is released.
 	//
 	// example:
 	//
@@ -1584,9 +1586,9 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsDataDisks str
 	DiskName *string `json:"DiskName,omitempty" xml:"DiskName,omitempty"`
 	// Specifies whether to encrypt the data cloud disk. Valid values:
 	//
-	// - true: encrypts the data cloud disk.
+	// - true: The disk is encrypted.
 	//
-	// - false: does not encrypt the data cloud disk.
+	// - false: The disk is not encrypted.
 	//
 	// Default value: false.
 	//
@@ -1600,7 +1602,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsDataDisks str
 	//
 	// 0e478b7a-4262-4802-b8cb-00d3fb40****
 	KMSKeyId *string `json:"KMSKeyId,omitempty" xml:"KMSKeyId,omitempty"`
-	// The performance level of the data cloud disk when it is an ESSD (standard SSD).
+	// The performance level of the data cloud disk when it is an ESSD, not a standard SSD.
 	//
 	// example:
 	//
@@ -1608,7 +1610,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsDataDisks str
 	PerformanceLevel *string `json:"PerformanceLevel,omitempty" xml:"PerformanceLevel,omitempty"`
 	// The provisioned IOPS (Input/Output Operations Per Second) performance metrics of the data cloud disk.
 	//
-	// > IOPS measures the number of I/O operations per second and indicates the read and write capabilities of the block storage. Unit: operations per second.
+	// > IOPS refers to the number of I/O operations that can be processed per second, which indicates the read and write capability of the block storage. Unit: operations per second.
 	//
 	// example:
 	//
@@ -1616,15 +1618,15 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsDataDisks str
 	ProvisionedIops *int64 `json:"ProvisionedIops,omitempty" xml:"ProvisionedIops,omitempty"`
 	// The size of the data cloud disk. Unit: GiB. Valid values:
 	//
-	// - cloud: 5 to 2000.
+	// - cloud: 5 to 2000
 	//
-	// - cloud_efficiency: 20 to 32768.
+	// - cloud_efficiency: 20 to 32768
 	//
-	// - cloud_ssd: 20 to 32768.
+	// - cloud_ssd: 20 to 32768
 	//
-	// - cloud_essd: 20 to 32768.
+	// - cloud_essd: 20 to 32768
 	//
-	// - ephemeral_ssd: 5 to 800.
+	// - ephemeral_ssd: 5 to 800
 	//
 	// example:
 	//
@@ -1783,7 +1785,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsInstancePatte
 	//
 	// - Heterogeneous: heterogeneous computing, such as GPU or FPGA.
 	//
-	// - BareMental: ECS Bare Metal server.
+	// - BareMental: ECS bare metal server.
 	//
 	// - Arm: Arm computing.
 	Architectures []*string `json:"Architectures,omitempty" xml:"Architectures,omitempty" type:"Repeated"`
@@ -1799,7 +1801,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsInstancePatte
 	//
 	// Include
 	BurstablePerformance *string `json:"BurstablePerformance,omitempty" xml:"BurstablePerformance,omitempty"`
-	// The number of vCPU cores of the instance type.
+	// The number of vCPUs of the instance type.
 	//
 	// example:
 	//
@@ -1823,7 +1825,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsInstancePatte
 	GpuSpecs []*string `json:"GpuSpecs,omitempty" xml:"GpuSpecs,omitempty" type:"Repeated"`
 	// The instance categorization. Valid values:
 	//
-	// > N indicates that you can specify multiple instance categories in the Settings. Valid values of N: 1 to 10.
+	// > N indicates the Settings for multiple instance categories. Valid values of N: 1 to 10.
 	//
 	// - General-purpose: general-purpose.
 	//
@@ -1851,17 +1853,17 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsInstancePatte
 	//
 	// - Compute-optimized with NPU: NPU-accelerated compute-optimized.
 	//
-	// - ECS Bare Metal: ECS Bare Metal server.
+	// - ECS Bare Metal: ECS bare metal server.
 	//
 	// - High Performance Compute: high-performance computing (HPC).
 	InstanceCategories []*string `json:"InstanceCategories,omitempty" xml:"InstanceCategories,omitempty" type:"Repeated"`
 	// The level of the instance family. Valid values:
 	//
-	// - EntryLevel: entry-level instance families, which are shared instance families. These instance families are more cost-effective but do not guarantee consistent computing performance. They are suitable for workloads with low CPU utilization. For more information, see [Shared instance families](https://help.aliyun.com/document_detail/108489.html).
+	// - EntryLevel: entry-level, which refers to shared instance types. These instance types are more cost-effective but do not guarantee stable computing performance. They are suitable for business scenarios with low CPU utilization. For more information, see [Shared instance families](https://help.aliyun.com/document_detail/108489.html).
 	//
-	// - EnterpriseLevel: enterprise-level instance families. These instance families provide stable performance and dedicated resources, and are suitable for workloads that require high stability. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
+	// - EnterpriseLevel: enterprise-level. These instance types provide stable performance and dedicated resources, and are suitable for business scenarios that require high stability. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
 	//
-	// - CreditEntryLevel: credit entry-level instance families, which are burstable instances. These instance families use CPU credits to maintain computing performance and are suitable for workloads with low CPU utilization but occasional CPU bursts. For more information, see [Burstable instances](https://help.aliyun.com/document_detail/59977.html).
+	// - CreditEntryLevel: credit entry-level, which refers to burstable instances. These instance types use CPU credits to ensure computing performance and are suitable for business scenarios with low CPU utilization but occasional CPU bursts. For more information, see [Burstable instances](https://help.aliyun.com/document_detail/59977.html).
 	//
 	// example:
 	//
@@ -1875,7 +1877,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsInstancePatte
 	//
 	// 2
 	MaxPrice *float32 `json:"MaxPrice,omitempty" xml:"MaxPrice,omitempty"`
-	// The maximum number of vCPU cores of the instance type.
+	// The maximum number of vCPUs of the instance type.
 	//
 	// > The value of MaximumCpuCoreCount cannot exceed four times the value of MinimumCpuCoreCount.
 	//
@@ -1907,25 +1909,25 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsInstancePatte
 	//
 	// 12
 	MinimumBaselineCredit *int32 `json:"MinimumBaselineCredit,omitempty" xml:"MinimumBaselineCredit,omitempty"`
-	// The minimum number of vCPU cores of the instance type.
+	// The minimum number of vCPUs of the instance type.
 	//
 	// example:
 	//
 	// 2
 	MinimumCpuCoreCount *int32 `json:"MinimumCpuCoreCount,omitempty" xml:"MinimumCpuCoreCount,omitempty"`
-	// The minimum value for the maximum number of IPv6 addresses supported by a single elastic network interfaces (ENIs) on the instance. Each ENI is a network interface controller (NIC).
+	// The minimum upper limit of IPv6 addresses for a single elastic network interface controller (NIC) of the instance.
 	//
 	// example:
 	//
 	// 1
 	MinimumEniIpv6AddressQuantity *int32 `json:"MinimumEniIpv6AddressQuantity,omitempty" xml:"MinimumEniIpv6AddressQuantity,omitempty"`
-	// The minimum value for the maximum number of IPv4 addresses supported by a single elastic network interfaces (ENIs) on the instance. Each ENI is a network interface controller (NIC).
+	// The minimum upper limit of IPv4 addresses for a single elastic network interface controller (NIC) of the instance.
 	//
 	// example:
 	//
 	// 2
 	MinimumEniPrivateIpAddressQuantity *int32 `json:"MinimumEniPrivateIpAddressQuantity,omitempty" xml:"MinimumEniPrivateIpAddressQuantity,omitempty"`
-	// The minimum value for the maximum number of elastic network interfaces (ENIs) that can be attached to the instance.
+	// The minimum upper limit of elastic network interface controllers (NICs) that the instance supports mounting.
 	//
 	// example:
 	//
@@ -2173,21 +2175,21 @@ func (s *DescribeScalingConfigurationsResponseBodyScalingConfigurationsInstanceP
 }
 
 type DescribeScalingConfigurationsResponseBodyScalingConfigurationsInstanceTypeCandidateOptions struct {
-	// The CIDR blocks of the vSwitches that can be selected when adding vSwitches from other zones is allowed.
+	// The CIDR blocks of candidate vSwitches when vSwitches from other zones are allowed.
 	AllowCidrBlocks []*string `json:"AllowCidrBlocks,omitempty" xml:"AllowCidrBlocks,omitempty" type:"Repeated"`
-	// Specifies whether to allow adding vSwitches from other zones.
+	// Specifies whether vSwitches from other zones can be added.
 	//
-	// > The instance types remain unchanged, and only new zones are selected as alternatives. When the scaling group fails to scale out in all selected zones due to inventory shortages or other issues, this configuration automatically adds vSwitches from new zones to the scaling group.
+	// > The instance type remains unchanged, and only vSwitches in new zones are added as candidates. If the scaling group cannot scale out in any of the selected zones due to inventory shortages or other issues, vSwitches in new zones are automatically added to the scaling group based on this configuration.
 	//
-	// > For example, if the scaling group is configured with the cn-hangzhou-h and cn-hangzhou-g zones and fails to scale out in both zones, Auto Scaling may create a vSwitch in the cn-hangzhou-k zone and add it to the scaling group based on real-time inventory.
+	// > For example, if the scaling group is configured with the cn-hangzhou-h and cn-hangzhou-g zones and cannot scale out in either zone, Auto Scaling may create a vSwitch in the cn-hangzhou-k zone and add it to the scaling group based on real-time inventory.
 	//
 	// example:
 	//
 	// true
 	AllowCrossAz *bool `json:"AllowCrossAz,omitempty" xml:"AllowCrossAz,omitempty"`
-	// Specifies whether to allow supplementing instance types from other generations.
+	// Specifies whether instance types from other generations can be added as candidates.
 	//
-	// - For example, if the current instance type is ecs.c7.large, enabling this option allows fallback to instance types such as ecs.c6.large and ecs.c8.large.
+	// - For example, if the current instance type is ecs.c7.large, instance types such as ecs.c6.large and ecs.c8.large can be used as candidates when this feature is enabled.
 	//
 	// example:
 	//
@@ -2199,7 +2201,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsInstanceTypeC
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The maximum price for fallback instance types.
+	// The maximum price for candidate instance types.
 	//
 	// example:
 	//
@@ -2265,11 +2267,11 @@ func (s *DescribeScalingConfigurationsResponseBodyScalingConfigurationsInstanceT
 }
 
 type DescribeScalingConfigurationsResponseBodyScalingConfigurationsNetworkInterfaces struct {
-	// The type of the elastic network interfaces (ENIs). Valid values:
+	// The type of elastic network interface controller (NIC). Valid values:
 	//
 	// - Primary: primary network interface controller (NIC).
 	//
-	// - Secondary: secondary elastic network interfaces (ENIs).
+	// - Secondary: secondary elastic network interface controller (NIC).
 	//
 	// example:
 	//
@@ -2281,7 +2283,7 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsNetworkInterf
 	//
 	// 1
 	Ipv6AddressCount *int32 `json:"Ipv6AddressCount,omitempty" xml:"Ipv6AddressCount,omitempty"`
-	// The communication pattern of the elastic network interfaces (ENIs), which act as a network interface controller (NIC). Valid values:
+	// The communication pattern of the elastic network interface controller (NIC). Valid values:
 	//
 	// - Standard: uses the TCP communication pattern.
 	//
@@ -2295,15 +2297,15 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsNetworkInterf
 	//
 	// - The value cannot exceed the limit on the number of IP addresses for the instance type. For more information, see [Instance families](https://www.alibabacloud.com/help/en/ecs/user-guide/overview-of-instance-families).
 	//
-	// - NetworkInterface.N.SecondaryPrivateIpAddressCount is used to specify the number of secondary private IPv4 addresses (excluding the primary private IP address of the ENI) to be assigned to the ENI. The system randomly assigns the addresses from the available CIDR block of the vSwitch (NetworkInterface.N.VSwitchId) to which the ENI belongs.
+	// - NetworkInterface.N.SecondaryPrivateIpAddressCount is used to specify the number of secondary private IPv4 addresses (excluding the primary private IP address of the ENI) to be assigned to the ENI. The system randomly assigns these addresses from the available CIDR block of the vSwitch (NetworkInterface.N.VSwitchId) to which the ENI belongs.
 	//
 	// example:
 	//
 	// 2
 	SecondaryPrivateIpAddressCount *int32 `json:"SecondaryPrivateIpAddressCount,omitempty" xml:"SecondaryPrivateIpAddressCount,omitempty"`
-	// The IDs of one or more security groups to which the elastic network interfaces (ENIs) belong. Each ENI is a network interface controller (NIC).
+	// The IDs of one or more security groups to which the elastic network interface controller (NIC) belongs.
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Repeated"`
-	// The ID of the vSwitch to which the elastic network interfaces (ENIs) belong. Each ENI is a network interface controller (NIC).
+	// The ID of the vSwitch to which the elastic network interface controller (NIC) belongs.
 	VSwitchIds []*string `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty" type:"Repeated"`
 }
 
@@ -2378,13 +2380,13 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsResourcePoolO
 	PrivatePoolIds []*string `json:"PrivatePoolIds,omitempty" xml:"PrivatePoolIds,omitempty" type:"Repeated"`
 	// Filters available Target private pools by tag.
 	PrivatePoolTags []*DescribeScalingConfigurationsResponseBodyScalingConfigurationsResourcePoolOptionsPrivatePoolTags `json:"PrivatePoolTags,omitempty" xml:"PrivatePoolTags,omitempty" type:"Repeated"`
-	// Resource pools include private pools generated after the elasticity assurance or capacity reservation service takes effect, as well as public pools, which are available for selection when an instance starts. Valid values:
+	// Resource pools include private pools generated after the elasticity assurance or capacity reservation service takes effect, as well as public pools, which are available for selection when an instance is started. Valid values:
 	//
 	// - PrivatePoolFirst: private pool first. When this policy is selected, if ResourcePoolOptions.PrivatePoolIds is specified or the PrivatePoolTags condition is met, the corresponding private pool is used first. If no private pool is specified or the specified private pool has insufficient capacity, the system automatically matches an open private pool. If no eligible private pool is available, the public pool is used to create the instance.
 	//
 	// - PrivatePoolOnly: private pool only. When this policy is selected, ResourcePoolOptions.PrivatePoolIds must be specified. If the specified private pool has insufficient capacity, the instance fails to start.
 	//
-	// - PublicPoolFirst: public pool first. The public pool is used first to create the instance. When public pool resources are insufficient, private pool resources are used as a supplement. The system preferentially matches an open private pool. If no eligible private pool is available, the system uses the Target private pool specified by ResourcePoolOptions.PrivatePoolIds or the one that meets the PrivatePoolTags condition.
+	// - PublicPoolFirst: public pool first. The public pool is used first to create the instance. When the public pool has insufficient resources, private pool resources are used as a supplement. The system preferentially and automatically matches an open private pool. If no eligible private pool is available, the system uses the Target private pool specified by ResourcePoolOptions.PrivatePoolIds or the one that meets the PrivatePoolTags condition.
 	//
 	// - None: no resource pool policy is used.
 	//
@@ -2528,6 +2530,12 @@ type DescribeScalingConfigurationsResponseBodyScalingConfigurationsSecurityOptio
 	//
 	// TDX
 	ConfidentialComputingMode *string `json:"ConfidentialComputingMode,omitempty" xml:"ConfidentialComputingMode,omitempty"`
+	// The trusted system mode.
+	//
+	// example:
+	//
+	// vTPM
+	TrustedSystemMode *string `json:"TrustedSystemMode,omitempty" xml:"TrustedSystemMode,omitempty"`
 }
 
 func (s DescribeScalingConfigurationsResponseBodyScalingConfigurationsSecurityOptions) String() string {
@@ -2542,8 +2550,17 @@ func (s *DescribeScalingConfigurationsResponseBodyScalingConfigurationsSecurityO
 	return s.ConfidentialComputingMode
 }
 
+func (s *DescribeScalingConfigurationsResponseBodyScalingConfigurationsSecurityOptions) GetTrustedSystemMode() *string {
+	return s.TrustedSystemMode
+}
+
 func (s *DescribeScalingConfigurationsResponseBodyScalingConfigurationsSecurityOptions) SetConfidentialComputingMode(v string) *DescribeScalingConfigurationsResponseBodyScalingConfigurationsSecurityOptions {
 	s.ConfidentialComputingMode = &v
+	return s
+}
+
+func (s *DescribeScalingConfigurationsResponseBodyScalingConfigurationsSecurityOptions) SetTrustedSystemMode(v string) *DescribeScalingConfigurationsResponseBodyScalingConfigurationsSecurityOptions {
+	s.TrustedSystemMode = &v
 	return s
 }
 
@@ -2597,17 +2614,17 @@ func (s *DescribeScalingConfigurationsResponseBodyScalingConfigurationsSpotPrice
 }
 
 type DescribeScalingConfigurationsResponseBodyScalingConfigurationsTags struct {
-	// The key of tag N of the instance. Valid values of N: 1 to 20.
+	// The tag key of the instance. Valid values of N: 1 to 20.
 	//
-	// If you specify this parameter, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+	// If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// binary
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of tag N of the instance. Valid values of N: 1 to 20.
+	// The tag value of the instance. Valid values of N: 1 to 20.
 	//
-	// If you specify this parameter, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with acs:, and cannot contain http:// or https://.
+	// If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

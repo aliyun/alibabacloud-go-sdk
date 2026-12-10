@@ -34,7 +34,7 @@ type iDescribeScalingConfigurationsRequest interface {
 type DescribeScalingConfigurationsRequest struct {
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number of the scaling configuration list. The starting value is 1.
+	// The page number of the scaling configuration list. Pages start from 1.
 	//
 	// Default value: 1.
 	//
@@ -42,7 +42,7 @@ type DescribeScalingConfigurationsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page set in the paging Settings for a paged query. Maximum value: 50.
+	// The paging Settings for the number of entries per page in a paged query. Maximum value: 50.
 	//
 	// Default value: 10.
 	//
@@ -60,13 +60,13 @@ type DescribeScalingConfigurationsRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The ID of the scaling configuration to be queried.
+	// The IDs of the scaling configurations that you want to query.
 	//
-	// The query results include both active and inactive scaling configurations. The response parameter LifecycleState identifies the state.
+	// The query results include both active and inactive scaling configurations, which are identified by the `LifecycleState` response parameter.
 	ScalingConfigurationIds []*string `json:"ScalingConfigurationIds,omitempty" xml:"ScalingConfigurationIds,omitempty" type:"Repeated"`
-	// The name of the scaling configuration to be queried.
+	// The names of the scaling configurations that you want to query.
 	//
-	// The query results ignore invalid scaling configuration names and do not return an error.
+	// Invalid scaling configuration names are ignored in the query results, and no error is returned.
 	ScalingConfigurationNames []*string `json:"ScalingConfigurationNames,omitempty" xml:"ScalingConfigurationNames,omitempty" type:"Repeated"`
 	// The ID of the scaling group. You can query all scaling configurations in the scaling group.
 	//
