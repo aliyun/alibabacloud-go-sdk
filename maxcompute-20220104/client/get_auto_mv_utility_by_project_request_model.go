@@ -16,7 +16,7 @@ type iGetAutoMvUtilityByProjectRequest interface {
 }
 
 type GetAutoMvUtilityByProjectRequest struct {
-	// The start date of the statistical period in the yyyyMMdd format, inclusive.
+	// The start date of the statistical period in the yyyyMMdd format. This date is inclusive.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetAutoMvUtilityByProjectRequest struct {
 	//
 	// 20260101
 	From *string `json:"from,omitempty" xml:"from,omitempty"`
-	// The end date of the statistical period in the yyyyMMdd format, inclusive. This date must not be earlier than the start date.
+	// The end date of the statistical period in the yyyyMMdd format. This date is inclusive and must not be earlier than from.
 	//
 	// This parameter is required.
 	//

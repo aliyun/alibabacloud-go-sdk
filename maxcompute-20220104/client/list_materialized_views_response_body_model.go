@@ -199,6 +199,8 @@ type ListMaterializedViewsResponseBodyDataMaterializedViewList struct {
 	//
 	// 1795132800000
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	EnableAutoRefresh *bool `json:"enableAutoRefresh,omitempty" xml:"enableAutoRefresh,omitempty"`
 	// The recommendation ID corresponding to the materialized view.
@@ -207,18 +209,24 @@ type ListMaterializedViewsResponseBodyDataMaterializedViewList struct {
 	//
 	// a7b1d9e0f43c25a8
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// 0
 	LastRefreshBeginTime *int64 `json:"lastRefreshBeginTime,omitempty" xml:"lastRefreshBeginTime,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// 0
 	LastRefreshEndTime *int64 `json:"lastRefreshEndTime,omitempty" xml:"lastRefreshEndTime,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
@@ -243,33 +251,41 @@ type ListMaterializedViewsResponseBodyDataMaterializedViewList struct {
 	//
 	// example_project
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// null
 	Query *string `json:"query,omitempty" xml:"query,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// null
 	RefreshCron *string `json:"refreshCron,omitempty" xml:"refreshCron,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	RefreshHistory []*ListMaterializedViewsResponseBodyDataMaterializedViewListRefreshHistory `json:"refreshHistory,omitempty" xml:"refreshHistory,omitempty" type:"Repeated"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// 0
 	RefreshIntervalMinutes *int64 `json:"refreshIntervalMinutes,omitempty" xml:"refreshIntervalMinutes,omitempty"`
-	// The cumulative saved computing volume, calculated by multiplying the scan volume by the complexity.
+	// The cumulative saved computing volume, which is calculated by multiplying the scanned data volume by the complexity.
 	//
 	// example:
 	//
 	// 5368709120
 	SavedCalculation *int64 `json:"savedCalculation,omitempty" xml:"savedCalculation,omitempty"`
-	// The saved computing volume on the previous statistical day, calculated by multiplying the scan volume by the complexity.
+	// The saved computing volume on the previous statistical day, which is calculated by multiplying the scanned data volume by the complexity.
 	//
 	// example:
 	//
@@ -287,13 +303,13 @@ type ListMaterializedViewsResponseBodyDataMaterializedViewList struct {
 	//
 	// 2.8
 	SavedCuLastDay *float64 `json:"savedCuLastDay,omitempty" xml:"savedCuLastDay,omitempty"`
-	// The cumulative saved job computing duration. Unit: seconds.
+	// The cumulative saved computing duration of jobs. Unit: seconds.
 	//
 	// example:
 	//
 	// 4800
 	SavedTime *int64 `json:"savedTime,omitempty" xml:"savedTime,omitempty"`
-	// The saved job computing duration on the previous statistical day. Unit: seconds.
+	// The saved computing duration of jobs on the previous statistical day. Unit: seconds.
 	//
 	// example:
 	//
@@ -305,19 +321,21 @@ type ListMaterializedViewsResponseBodyDataMaterializedViewList struct {
 	//
 	// default
 	Schema *string `json:"schema,omitempty" xml:"schema,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// 0
 	Size *int64 `json:"size,omitempty" xml:"size,omitempty"`
-	// The creation status. Valid values: CREATED (the view is created), CREATING (the view is being created), NOT_CREATE (the view is not created), and UNKNOWN (the status is unknown).
+	// The creation status. Valid values: CREATED (created), CREATING (being created), NOT_CREATE (not created), and UNKNOWN (unknown).
 	//
 	// example:
 	//
 	// CREATED
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The cumulative number of times the materialized view is used by jobs.
+	// The cumulative number of times the materialized view has been used by jobs.
 	//
 	// example:
 	//
@@ -569,24 +587,32 @@ func (s *ListMaterializedViewsResponseBodyDataMaterializedViewList) Validate() e
 }
 
 type ListMaterializedViewsResponseBodyDataMaterializedViewListRefreshHistory struct {
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// 0
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// null
 	InstId *string `json:"instId,omitempty" xml:"instId,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// 0
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:

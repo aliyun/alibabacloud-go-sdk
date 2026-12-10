@@ -22,7 +22,7 @@ type iListAutoClusterSuggestionResponseBody interface {
 }
 
 type ListAutoClusterSuggestionResponseBody struct {
-	// The result of listing automatic clustering suggestions for the tenant.
+	// The automatic clustering suggestions for the tenant.
 	Data *ListAutoClusterSuggestionResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code returned when the request fails.
 	//
@@ -42,7 +42,7 @@ type ListAutoClusterSuggestionResponseBody struct {
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
+	// The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
 	//
 	// example:
 	//
@@ -193,13 +193,15 @@ func (s *ListAutoClusterSuggestionResponseBodyData) Validate() error {
 }
 
 type ListAutoClusterSuggestionResponseBodyDataAutoClusterList struct {
-	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
+	// Deprecated
+	//
+	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
 	//
 	// example:
 	//
 	// 24
 	BenefitJobCount *int32 `json:"benefitJobCount,omitempty" xml:"benefitJobCount,omitempty"`
-	// The number of buckets in the cluster.
+	// The number of buckets for the cluster.
 	//
 	// example:
 	//
@@ -207,7 +209,7 @@ type ListAutoClusterSuggestionResponseBodyDataAutoClusterList struct {
 	BucketNum *int64 `json:"bucketNum,omitempty" xml:"bucketNum,omitempty"`
 	// The list of cluster key column names.
 	ClusterKey []*string `json:"clusterKey,omitempty" xml:"clusterKey,omitempty" type:"Repeated"`
-	// The recommended cluster type. A value of hash indicates hash clustering.
+	// The recommended clustering type. A value of hash indicates hash clustering.
 	//
 	// example:
 	//
@@ -225,19 +227,23 @@ type ListAutoClusterSuggestionResponseBodyDataAutoClusterList struct {
 	//
 	// analytics_prod
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
+	// Deprecated
+	//
+	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
 	//
 	// example:
 	//
 	// 8.5
 	SavedCu *float64 `json:"savedCu,omitempty" xml:"savedCu,omitempty"`
-	// The estimated net volume of saved shuffle data, in GB. This value is calculated by subtracting the increase on the write side from the savings on the read side.
+	// The estimated net shuffle data volume saved, in GB. This value is calculated by subtracting the increased data volume on the write side from the saved data volume on the read side.
 	//
 	// example:
 	//
 	// 9.75
 	SavedShuffle *float64 `json:"savedShuffle,omitempty" xml:"savedShuffle,omitempty"`
-	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
+	// Deprecated
+	//
+	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
 	//
 	// example:
 	//
@@ -249,13 +255,13 @@ type ListAutoClusterSuggestionResponseBodyDataAutoClusterList struct {
 	//
 	// sales
 	Schema *string `json:"schema,omitempty" xml:"schema,omitempty"`
-	// The recommendation score. The base score is 5. Points are deducted based on related jobs and observation data. A higher score indicates a higher priority for review.
+	// The recommendation score. The baseline score is 5, and points are deducted based on related jobs and observation data. A higher score indicates that the suggestion should be reviewed with higher priority.
 	//
 	// example:
 	//
 	// 4
 	Score *int32 `json:"score,omitempty" xml:"score,omitempty"`
-	// The list of sort column names in the cluster.
+	// The list of sort key column names within the cluster.
 	SortKey []*string `json:"sortKey,omitempty" xml:"sortKey,omitempty" type:"Repeated"`
 	// The name of the MaxCompute table.
 	//

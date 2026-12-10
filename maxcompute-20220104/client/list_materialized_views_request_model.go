@@ -50,7 +50,7 @@ type ListMaterializedViewsRequest struct {
 	//
 	// mv_sales
 	MvFilter *string `json:"mvFilter,omitempty" xml:"mvFilter,omitempty"`
-	// The sort order. Valid values: asc for ascending order and desc for descending order. Default value: desc.
+	// The sort order. Valid values: asc (ascending order) and desc (descending order). Default value: desc.
 	//
 	// example:
 	//
@@ -74,13 +74,13 @@ type ListMaterializedViewsRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The sort field. Valid values: createTime, usedCount, savedCu, savedCalculation, savedTime, and the LastDay fields corresponding to the last four fields. Default value: createTime.
+	// The field used for sorting. Valid values: createTime, usedCount, savedCu, savedCalculation, savedTime, and the LastDay fields corresponding to the last four fields. Default value: createTime.
 	//
 	// example:
 	//
 	// createTime
 	SortField *string `json:"sortField,omitempty" xml:"sortField,omitempty"`
-	// The filter condition for the view creation status. For example, CREATED indicates that the view is created, and CREATING indicates that the view is being created.
+	// The creation status used to filter materialized views. For example, CREATED indicates that the view is created, and CREATING indicates that the view is being created.
 	//
 	// example:
 	//

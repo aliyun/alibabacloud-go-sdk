@@ -32,19 +32,19 @@ type iMessageInfoShrinkRequest interface {
 }
 
 type MessageInfoShrinkRequest struct {
-	// The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current API operation.
+	// The legacy authentication parameter. The current operation does not require an AccessKey ID in this field.
 	//
 	// example:
 	//
 	// accessId
 	AccessId *string `json:"accessId,omitempty" xml:"accessId,omitempty"`
-	// The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current API operation.
+	// The legacy authentication parameter. The current operation does not require an AccessKey Secret in this field.
 	//
 	// example:
 	//
 	// accessKey
 	AccessKey *string `json:"accessKey,omitempty" xml:"accessKey,omitempty"`
-	// The legacy authentication parameter. This parameter is optional because the current API operation uses the request identity to access the job instance.
+	// The legacy authentication parameter. This parameter is optional because the current operation uses the request identity to access the job instance.
 	//
 	// example:
 	//
@@ -80,13 +80,13 @@ type MessageInfoShrinkRequest struct {
 	//
 	// []
 	SubkeysShrink *string `json:"subkeys,omitempty" xml:"subkeys,omitempty"`
-	// The legacy authentication parameter. You do not need to provide a token in this field for the current API operation.
+	// The legacy authentication parameter. The current operation does not require a token in this field.
 	//
 	// example:
 	//
 	// token
 	Token *string `json:"token,omitempty" xml:"token,omitempty"`
-	// The legacy account identifier. This parameter is optional because the current API operation uses the request identity.
+	// The legacy account identifier. This parameter is optional because the current operation uses the request identity.
 	//
 	// example:
 	//

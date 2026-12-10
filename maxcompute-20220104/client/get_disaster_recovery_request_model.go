@@ -14,7 +14,7 @@ type iGetDisasterRecoveryRequest interface {
 }
 
 type GetDisasterRecoveryRequest struct {
-	// Leave this parameter empty. The server determines the tenant based on the identity of the current caller. Specifying this parameter does not change the query scope.
+	// You do not need to specify this parameter. The server determines the tenant based on the current caller identity. Passing this parameter does not change the query scope.
 	//
 	// example:
 	//

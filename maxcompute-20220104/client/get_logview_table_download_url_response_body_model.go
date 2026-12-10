@@ -40,7 +40,7 @@ type GetLogviewTableDownloadUrlResponseBody struct {
 	//
 	// Access denied.
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The HTTP status code in the response body. This parameter is empty if the query is successful.
+	// The status code in the response body. This parameter is empty if the query is successful.
 	//
 	// example:
 	//

@@ -22,13 +22,13 @@ type iGetSQLJobDiagnosisRequest interface {
 }
 
 type GetSQLJobDiagnosisRequest struct {
-	// The SQL job instance ID.
+	// The ID of the SQL job instance.
 	//
 	// example:
 	//
 	// 20250101000000000g0000000001
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The real-time diagnostic task ID. If omitted, you must specify both projectName and instanceId.
+	// The real-time diagnostic task ID. If omitted, both projectName and instanceId must be provided.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type GetSQLJobDiagnosisRequest struct {
 	//
 	// demo_project
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// The region ID. If omitted, the region where the current request is initiated is used.
+	// The region ID. If omitted, the region where the current request is made is used.
 	//
 	// example:
 	//

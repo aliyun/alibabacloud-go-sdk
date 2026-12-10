@@ -113,6 +113,8 @@ func (s *QueryParentTunnelMetricResponseBody) Validate() error {
 }
 
 type QueryParentTunnelMetricResponseBodyData struct {
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This field is not populated by this operation.
 	//
 	// example:
@@ -193,7 +195,7 @@ func (s *QueryParentTunnelMetricResponseBodyData) Validate() error {
 }
 
 type QueryParentTunnelMetricResponseBodyDataMetrics struct {
-	// The dimension label of the time series. The actual key name varies based on the grouping method.
+	// The dimension label of the time series. The actual key name varies depending on the grouping method.
 	//
 	// example:
 	//

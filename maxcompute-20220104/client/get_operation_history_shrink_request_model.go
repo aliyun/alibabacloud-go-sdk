@@ -62,13 +62,13 @@ type GetOperationHistoryShrinkRequest struct {
 	//
 	// https://service.cn-hangzhou.maxcompute.aliyun.com/api
 	H *string `json:"h,omitempty" xml:"h,omitempty"`
-	// The instance ID is obtained from the path parameter instance. You can omit this query parameter.
+	// The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.
 	//
 	// example:
 	//
 	// 20261204000000000example
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The project name is obtained from the path parameter project. You can omit this query parameter.
+	// The project name, which is obtained from the project path parameter. You can omit this query parameter.
 	//
 	// example:
 	//

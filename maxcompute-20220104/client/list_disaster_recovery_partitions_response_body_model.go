@@ -22,7 +22,7 @@ type iListDisasterRecoveryPartitionsResponseBody interface {
 }
 
 type ListDisasterRecoveryPartitionsResponseBody struct {
-	// The zone-disaster recovery partition query results for the project and table.
+	// The query results of zone-disaster recovery partitions for the project and table.
 	Data *ListDisasterRecoveryPartitionsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code. This parameter is empty if the query is successful.
 	//
@@ -197,7 +197,7 @@ func (s *ListDisasterRecoveryPartitionsResponseBodyData) Validate() error {
 }
 
 type ListDisasterRecoveryPartitionsResponseBodyDataDisasterRecoveriesPartitions struct {
-	// The key is the zone ID, and the value is the disaster recovery readiness status of the partition. The same partition returns the same value across all configured zones. An empty object is returned if no zones are configured.
+	// The key is the zone ID and the value is the disaster recovery readiness status of the partition. The same value is returned for the same partition across all configured zones. An empty object is returned if no zone is configured.
 	//
 	// example:
 	//
@@ -209,13 +209,13 @@ type ListDisasterRecoveryPartitionsResponseBodyDataDisasterRecoveriesPartitions 
 	//
 	// 1048576
 	DataSize *int64 `json:"dataSize,omitempty" xml:"dataSize,omitempty"`
-	// Not returned by the current API operation.
+	// This parameter is not returned by the current API operation.
 	//
 	// example:
 	//
 	// 1
 	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// The last modified time of the partition, represented as a UNIX timestamp in milliseconds. A value of 0 is returned if the modification time is missing.
+	// The last modified time of the partition, represented as a UNIX timestamp in milliseconds. 0 is returned if the modification time is unavailable.
 	//
 	// example:
 	//
@@ -233,7 +233,7 @@ type ListDisasterRecoveryPartitionsResponseBodyDataDisasterRecoveriesPartitions 
 	//
 	// demo_project
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// Not returned by the current API operation.
+	// This parameter is not returned by the current API operation.
 	//
 	// example:
 	//

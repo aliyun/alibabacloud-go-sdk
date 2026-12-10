@@ -22,27 +22,27 @@ type iListProjectDrProgressResponseBody interface {
 }
 
 type ListProjectDrProgressResponseBody struct {
-	// The paging query results for the zone-disaster recovery transform progress of projects.
+	// The paging query results of the zone-disaster recovery transition progress for projects.
 	Data *ListProjectDrProgressResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The error code. This field is empty if the query succeeds.
+	// The error code. This parameter is empty if the query is successful.
 	//
 	// example:
 	//
 	// NO_PERMISSION
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. This field is empty if the query succeeds.
+	// The error message. This parameter is empty if the query is successful.
 	//
 	// example:
 	//
 	// Access denied.
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The HTTP status code in the response body. This field is empty if the query succeeds.
+	// The HTTP status code in the response body. This parameter is empty if the query is successful.
 	//
 	// example:
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique identifier of the request. You can use this ID for troubleshooting.
+	// The unique identifier of the request. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
@@ -113,7 +113,7 @@ func (s *ListProjectDrProgressResponseBody) Validate() error {
 }
 
 type ListProjectDrProgressResponseBodyData struct {
-	// The list of project progress entries on the current page. If an empty list is returned, the pagination fields are omitted from the response.
+	// The list of project progress entries on the current page. If an empty list is returned, the pagination fields are omitted in the response.
 	DisasterRecoveriesProgress []*ListProjectDrProgressResponseBodyDataDisasterRecoveriesProgress `json:"disasterRecoveriesProgress,omitempty" xml:"disasterRecoveriesProgress,omitempty" type:"Repeated"`
 	// The current page number.
 	//
@@ -121,7 +121,7 @@ type ListProjectDrProgressResponseBodyData struct {
 	//
 	// 1
 	PageNumber *int64 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The actual page size.
+	// The actual number of entries returned per page.
 	//
 	// example:
 	//
@@ -193,13 +193,25 @@ func (s *ListProjectDrProgressResponseBodyData) Validate() error {
 }
 
 type ListProjectDrProgressResponseBodyDataDisasterRecoveriesProgress struct {
-	// The storage disaster recovery status of the project. A value of preparing indicates that the feature is being enabled. A value of inuse indicates that the feature is enabled. A value of shrinking indicates that the feature is being disabled. A value of normal indicates that the storage is restored to normal. A value of failed indicates that the switchover failed. If progress data is missing for a project in the list, the system returns preparing for the project and sets the progress to 0.0.
+	// The storage disaster recovery status of the project. Valid values:
+	//
+	// - preparing: enabling
+	//
+	// - inuse: enabled
+	//
+	// - shrinking: disabling
+	//
+	// - normal: restored to normal storage
+	//
+	// - failed: transition failed
+	//
+	// If progress data is missing for a project in the list, the system returns preparing for the project and 0.0 for the progress.
 	//
 	// example:
 	//
 	// preparing
 	DrStatus *string `json:"drStatus,omitempty" xml:"drStatus,omitempty"`
-	// The completion percentage of the current enable or disable operation. Valid values: 0.0 to 1.0. For example, a value of 0.75 indicates that the current operation is 75% complete. The system returns 1.0 if the switchover succeeds, and 0.0 if the switchover fails. The system also returns 1.0 if no objects are included in the statistics during the switchover. You must determine the actual status by checking this value together with drStatus.
+	// The completion ratio of the current enabling or disabling operation. Valid values: 0.0 to 1.0. For example, 0.75 indicates that the current operation is 75% complete. The system returns 1.0 if the transition is successful, and 0.0 if the transition fails. The system also returns 1.0 if no objects are involved in the statistics during the transition. You must check the status together with drStatus.
 	//
 	// example:
 	//

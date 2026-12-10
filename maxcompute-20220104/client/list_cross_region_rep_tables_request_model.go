@@ -44,13 +44,13 @@ type ListCrossRegionRepTablesRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The name of the schema to which the table belongs. The match is performed based on the full name. If this parameter is omitted or an empty string is passed, tables are not filtered by schema.
+	// The name of the schema to which the table belongs. The name is matched exactly. If this parameter is omitted or an empty string is passed, the results are not filtered by schema.
 	//
 	// example:
 	//
 	// default
 	SchemaName *string `json:"schemaName,omitempty" xml:"schemaName,omitempty"`
-	// The name of the table. The match is performed based on the full name. If this parameter is omitted or an empty string is passed, tables are not filtered by table name.
+	// The name of the table. The name is matched exactly. If this parameter is omitted or an empty string is passed, the results are not filtered by table name.
 	//
 	// example:
 	//

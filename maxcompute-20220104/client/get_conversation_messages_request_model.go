@@ -24,7 +24,7 @@ type GetConversationMessagesRequest struct {
 	//
 	// 50
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token. Leave this parameter empty for the first query. For subsequent queries, pass the nextToken value returned in the previous response. An empty nextToken value in the response indicates that no more data is available.
+	// The pagination token. Leave this parameter empty for the first query. For subsequent queries, pass the nextToken value returned from the previous query. An empty nextToken value in the response indicates that no more data is available.
 	//
 	// example:
 	//

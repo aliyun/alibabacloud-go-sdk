@@ -22,7 +22,7 @@ type iListCrossRegionRepTablesResponseBody interface {
 }
 
 type ListCrossRegionRepTablesResponseBody struct {
-	// The query result, which includes the table replication details on the current page. If matching replication tasks are found, pagination information is also returned.
+	// The query results, which include the table replication details on the current page. If matching replication tasks are found, pagination information is also returned.
 	Data *ListCrossRegionRepTablesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code returned when the request fails. For example, if the page number is less than 1, ILLEGAL_ARGUMENT is returned.
 	//
@@ -127,7 +127,7 @@ type ListCrossRegionRepTablesResponseBodyData struct {
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The total number of internal tables that match the query conditions. Only tables that have a cluster storage path are counted.
+	// The total number of internal tables that match the query conditions. Only tables with existing cluster storage paths are counted.
 	//
 	// example:
 	//
@@ -193,7 +193,7 @@ func (s *ListCrossRegionRepTablesResponseBodyData) Validate() error {
 }
 
 type ListCrossRegionRepTablesResponseBodyDataCrossRegionRepTables struct {
-	// The data version time in the backup region. For partitioned tables with partition statistics, the backup version time of the same partition mentioned above is used. The format is yyyy-MM-dd HH:mm:ss, and the time zone is UTC+8.
+	// The data version time in the backup region. For partitioned tables with partition statistics, the backup version time of the same partitions mentioned above is used. The format is yyyy-MM-dd HH:mm:ss, and the time zone is UTC+8.
 	//
 	// example:
 	//
@@ -211,7 +211,7 @@ type ListCrossRegionRepTablesResponseBodyDataCrossRegionRepTables struct {
 	//
 	// 30000
 	Delay *int64 `json:"delay,omitempty" xml:"delay,omitempty"`
-	// Indicates whether the primary and secondary data versions are consistent. For non-partitioned tables, the primary and secondary versions of the table are compared. For partitioned tables, true is returned only when partition statistics are obtained and all partitions involved in the statistics are consistent.
+	// Indicates whether the primary and secondary data versions are consistent. For non-partitioned tables, the primary and secondary versions of the table are compared. For partitioned tables, true is returned if partition statistics are obtained and all partitions involved in the statistics are consistent.
 	IsConsistent *bool `json:"isConsistent,omitempty" xml:"isConsistent,omitempty"`
 	// Indicates whether the table is a partitioned table. Valid values:
 	//
@@ -243,7 +243,7 @@ type ListCrossRegionRepTablesResponseBodyDataCrossRegionRepTables struct {
 	//
 	// default
 	SchemaName *string `json:"schemaName,omitempty" xml:"schemaName,omitempty"`
-	// The table ID. This field is not returned in the current API implementation.
+	// The table ID. The current API implementation does not return this field.
 	//
 	// example:
 	//

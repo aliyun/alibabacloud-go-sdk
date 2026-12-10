@@ -22,25 +22,25 @@ type iGetSubStatusHistoryResponseBody interface {
 }
 
 type GetSubStatusHistoryResponseBody struct {
-	// The list of sub-status history records of the instance.
+	// The list of sub-status history records for the instance.
 	//
 	// example:
 	//
 	// [{"code":1010,"description":"Waiting"}]
 	Data interface{} `json:"data,omitempty" xml:"data,omitempty"`
-	// The error code. This parameter is empty if the request succeeds.
+	// The error code. This field is empty if the request is successful.
 	//
 	// example:
 	//
 	// NO_PERMISSION
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. This parameter is empty if the request succeeds.
+	// The error message. This field is empty if the request is successful.
 	//
 	// example:
 	//
 	// Access denied.
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The HTTP status code in the response body. This parameter is empty if the query succeeds.
+	// The status code in the response body. This field is empty if the query is successful.
 	//
 	// example:
 	//

@@ -22,13 +22,19 @@ type iListAutoClusterSuggestionRequest interface {
 }
 
 type ListAutoClusterSuggestionRequest struct {
-	// The date of the analysis batch in the yyyyMMdd format. If this parameter is not specified, the latest batch of the corresponding dataset is used.
+	// The date of the analysis batch, in the yyyyMMdd format. If this parameter is not specified, the latest batch of the corresponding dataset is used.
 	//
 	// example:
 	//
 	// 20251123
 	Date *string `json:"date,omitempty" xml:"date,omitempty"`
-	// The sort order. A value of true indicates ascending order, and a value of false indicates descending order. Default value: false.
+	// The sort order. Valid values:
+	//
+	// - true: Ascending order.
+	//
+	// - false: Descending order.
+	//
+	// Default value: false.
 	Order *bool `json:"order,omitempty" xml:"order,omitempty"`
 	// The page number. Pages start from 1. Default value: 1.
 	//

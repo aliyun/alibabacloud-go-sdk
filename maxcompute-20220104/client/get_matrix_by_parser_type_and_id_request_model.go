@@ -32,13 +32,13 @@ type iGetMatrixByParserTypeAndIdRequest interface {
 }
 
 type GetMatrixByParserTypeAndIdRequest struct {
-	// The legacy authentication parameter. You do not need to specify an AccessKey ID in this field for the current operation.
+	// The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current operation.
 	//
 	// example:
 	//
 	// accessId
 	AccessId *string `json:"accessId,omitempty" xml:"accessId,omitempty"`
-	// The legacy authentication parameter. You do not need to specify an AccessKey secret in this field for the current operation.
+	// The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.
 	//
 	// example:
 	//
@@ -62,13 +62,13 @@ type GetMatrixByParserTypeAndIdRequest struct {
 	//
 	// https://service.cn-hangzhou.maxcompute.aliyun.com/api
 	H *string `json:"h,omitempty" xml:"h,omitempty"`
-	// The instance ID. This query parameter is optional because the value is obtained from the instance path parameter.
+	// The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.
 	//
 	// example:
 	//
 	// 20261204000000000example
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The project name. This query parameter is optional because the value is obtained from the project path parameter.
+	// The project name, which is obtained from the project path parameter. You can omit this query parameter.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type GetMatrixByParserTypeAndIdRequest struct {
 	//
 	// []
 	Subkeys []*string `json:"subkeys,omitempty" xml:"subkeys,omitempty" type:"Repeated"`
-	// The legacy authentication parameter. You do not need to specify a token in this field for the current operation.
+	// The legacy authentication parameter. You do not need to provide a token in this field for the current operation.
 	//
 	// example:
 	//

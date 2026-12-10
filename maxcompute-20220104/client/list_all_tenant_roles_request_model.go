@@ -16,13 +16,13 @@ type iListAllTenantRolesRequest interface {
 }
 
 type ListAllTenantRolesRequest struct {
-	// The region ID. If you do not specify this parameter, the region of the current request is used.
+	// The region ID. If this parameter is not specified, the region of the current request is used.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The MaxCompute tenant ID. If you do not specify this parameter, the tenant to which the current caller belongs is used.
+	// The MaxCompute tenant ID. If this parameter is not specified, the tenant to which the current caller belongs is used.
 	//
 	// example:
 	//

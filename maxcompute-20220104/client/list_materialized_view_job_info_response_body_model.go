@@ -22,7 +22,7 @@ type iListMaterializedViewJobInfoResponseBody interface {
 }
 
 type ListMaterializedViewJobInfoResponseBody struct {
-	// The details of materialized view jobs and pagination information.
+	// The details and pagination information of materialized view jobs.
 	Data *ListMaterializedViewJobInfoResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code returned when the request fails.
 	//
@@ -127,7 +127,7 @@ type ListMaterializedViewJobInfoResponseBodyData struct {
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The total number of records that meet the conditions.
+	// The total number of records that meet the specified conditions.
 	//
 	// example:
 	//
@@ -211,19 +211,19 @@ type ListMaterializedViewJobInfoResponseBodyDataMaterializedViewJobInfoList stru
 	//
 	// 420
 	CostTime *int64 `json:"costTime,omitempty" xml:"costTime,omitempty"`
-	// The node ID in the external scheduling system. This field is omitted if no scheduling node is associated.
+	// The node ID in the external scheduling system. This field can be omitted if no scheduling node is associated.
 	//
 	// example:
 	//
 	// 12345678
 	ExtNodeId *string `json:"extNodeId,omitempty" xml:"extNodeId,omitempty"`
-	// The project ID in the external scheduling system. This field is omitted if no scheduling project is associated.
+	// The project ID in the external scheduling system. This field can be omitted if no scheduling project is associated.
 	//
 	// example:
 	//
 	// 12345
 	ExtProjectId *string `json:"extProjectId,omitempty" xml:"extProjectId,omitempty"`
-	// The task ID in the external scheduling system. This field is omitted if no scheduling task is associated.
+	// The task ID in the external scheduling system. This field can be omitted if no scheduling task is associated.
 	//
 	// example:
 	//
@@ -277,6 +277,8 @@ type ListMaterializedViewJobInfoResponseBodyDataMaterializedViewJobInfoList stru
 	//
 	// 120
 	SavedTime *int64 `json:"savedTime,omitempty" xml:"savedTime,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:

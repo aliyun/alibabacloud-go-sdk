@@ -32,13 +32,13 @@ type iGetTaskTypeShrinkRequest interface {
 }
 
 type GetTaskTypeShrinkRequest struct {
-	// The legacy authentication parameter. An AccessKey ID is not required in this field for the current operation.
+	// The legacy authentication parameter. You do not need to provide an AccessKey ID in this field for the current operation.
 	//
 	// example:
 	//
 	// accessId
 	AccessId *string `json:"accessId,omitempty" xml:"accessId,omitempty"`
-	// The legacy authentication parameter. An AccessKey Secret is not required in this field for the current operation.
+	// The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type GetTaskTypeShrinkRequest struct {
 	//
 	// BEARER_TOKEN
 	AuthType *string `json:"authType,omitempty" xml:"authType,omitempty"`
-	// The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, it is processed as an empty object.
+	// The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, an empty object is used.
 	//
 	// example:
 	//
@@ -62,13 +62,13 @@ type GetTaskTypeShrinkRequest struct {
 	//
 	// https://service.cn-hangzhou.maxcompute.aliyun.com/api
 	H *string `json:"h,omitempty" xml:"h,omitempty"`
-	// The instance ID is obtained from the instance path parameter. This query parameter can be omitted.
+	// The instance ID is obtained from the instance path parameter. You can omit this query parameter.
 	//
 	// example:
 	//
 	// 20261204000000000example
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The project name is obtained from the project path parameter. This query parameter can be omitted.
+	// The project name is obtained from the project path parameter. You can omit this query parameter.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type GetTaskTypeShrinkRequest struct {
 	//
 	// []
 	SubkeysShrink *string `json:"subkeys,omitempty" xml:"subkeys,omitempty"`
-	// The legacy authentication parameter. A token is not required in this field for the current operation.
+	// The legacy authentication parameter. You do not need to provide a token in this field for the current operation.
 	//
 	// example:
 	//

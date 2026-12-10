@@ -22,7 +22,7 @@ type iGetMaterializedViewsUtilityByProjectResponseBody interface {
 }
 
 type GetMaterializedViewsUtilityByProjectResponseBody struct {
-	// The summary of actual usage benefits of materialized views.
+	// The summary of the actual usage benefits of materialized views.
 	Data *GetMaterializedViewsUtilityByProjectResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code returned when the request fails.
 	//
@@ -42,7 +42,7 @@ type GetMaterializedViewsUtilityByProjectResponseBody struct {
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+	// The unique identifier of the API request. You can provide this identifier to troubleshoot API call issues.
 	//
 	// example:
 	//
@@ -113,7 +113,7 @@ func (s *GetMaterializedViewsUtilityByProjectResponseBody) Validate() error {
 }
 
 type GetMaterializedViewsUtilityByProjectResponseBodyData struct {
-	// The date for benefit statistics, in the yyyyMMdd format.
+	// The date when the benefits are calculated, in the yyyyMMdd format.
 	//
 	// example:
 	//
@@ -125,13 +125,13 @@ type GetMaterializedViewsUtilityByProjectResponseBodyData struct {
 	//
 	// example_project
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// The saved computing amount. For the unit, see savedCalculationUnit.
+	// The saved computing volume. For the unit, see savedCalculationUnit.
 	//
 	// example:
 	//
 	// 5
 	SavedCalculation *float64 `json:"savedCalculation,omitempty" xml:"savedCalculation,omitempty"`
-	// The estimated computing cost based on the saved computing amount. For the currency, see savedCalculationPriceUnit.
+	// The estimated computing cost based on the saved computing volume. For the currency, see savedCalculationPriceUnit.
 	//
 	// example:
 	//
@@ -143,7 +143,7 @@ type GetMaterializedViewsUtilityByProjectResponseBodyData struct {
 	//
 	// RMB
 	SavedCalculationPriceUnit *string `json:"savedCalculationPriceUnit,omitempty" xml:"savedCalculationPriceUnit,omitempty"`
-	// The unit of the saved computing amount.
+	// The unit of the saved computing volume.
 	//
 	// example:
 	//
@@ -155,12 +155,16 @@ type GetMaterializedViewsUtilityByProjectResponseBodyData struct {
 	//
 	// 14.5
 	SavedCu *float64 `json:"savedCu,omitempty" xml:"savedCu,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// 0
 	SavedPrice *float64 `json:"savedPrice,omitempty" xml:"savedPrice,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:

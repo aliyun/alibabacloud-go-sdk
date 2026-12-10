@@ -14,13 +14,7 @@ type iGetMaterializedViewsUtilityByProjectRequest interface {
 }
 
 type GetMaterializedViewsUtilityByProjectRequest struct {
-	// Specifies whether to calculate cumulative statistics. Valid values:
-	//
-	// - true: The cumulative value since creation.
-	//
-	// - false: The value for a single day.
-	//
-	// Default value: true.
+	// Specifies whether to accumulate statistics. A value of true indicates that the statistics are accumulated since creation. A value of false indicates that the statistics are calculated for a single day. Default value: true.
 	SinceCreated *bool `json:"sinceCreated,omitempty" xml:"sinceCreated,omitempty"`
 }
 

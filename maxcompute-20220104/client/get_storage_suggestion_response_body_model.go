@@ -42,7 +42,7 @@ type GetStorageSuggestionResponseBody struct {
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
+	// The unique identifier of the API request. Provide this identifier when troubleshooting API calls.
 	//
 	// example:
 	//
@@ -113,19 +113,19 @@ func (s *GetStorageSuggestionResponseBody) Validate() error {
 }
 
 type GetStorageSuggestionResponseBodyData struct {
-	// The date corresponding to the statistical data, in the format of yyyyMMdd.
+	// The date corresponding to the statistical data, in the yyyyMMdd format.
 	//
 	// example:
 	//
 	// 20260101
 	Date *string `json:"date,omitempty" xml:"date,omitempty"`
-	// The actual page number of the query. Pages start from 1.
+	// The actual page number of the current query. Pages start from 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The page size used for the query.
+	// The page size used for the current query.
 	//
 	// example:
 	//
@@ -208,25 +208,31 @@ func (s *GetStorageSuggestionResponseBodyData) Validate() error {
 }
 
 type GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList struct {
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// 0
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// 0
 	LastAccessTime *int64 `json:"lastAccessTime,omitempty" xml:"lastAccessTime,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// null
 	Partition *string `json:"partition,omitempty" xml:"partition,omitempty"`
-	// The current storage cost. For the currency, see priceUnit.
+	// The current storage cost. The currency is specified by priceUnit.
 	//
 	// example:
 	//
@@ -244,48 +250,60 @@ type GetStorageSuggestionResponseBodyDataStorageSuggestionInfoList struct {
 	//
 	// example_project
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// The estimated storage cost saved after applying the suggestions. For the currency, see priceUnit.
+	// The estimated storage cost saved after the suggestion is applied. The currency is specified by priceUnit.
 	//
 	// example:
 	//
 	// 35
 	SavedPrice *float64 `json:"savedPrice,omitempty" xml:"savedPrice,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// null
 	Schema *string `json:"schema,omitempty" xml:"schema,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// 0
 	Size *float64 `json:"size,omitempty" xml:"size,omitempty"`
-	// The estimated storage cost after applying the suggested plan. For the currency, see priceUnit.
+	// The estimated storage cost after the suggested plan is applied. The currency is specified by priceUnit.
 	//
 	// example:
 	//
 	// 65
 	SuggestedPrice *float64 `json:"suggestedPrice,omitempty" xml:"suggestedPrice,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// null
 	SuggestedType *string `json:"suggestedType,omitempty" xml:"suggestedType,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// null
 	Table *string `json:"table,omitempty" xml:"table,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
 	//
 	// null
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:

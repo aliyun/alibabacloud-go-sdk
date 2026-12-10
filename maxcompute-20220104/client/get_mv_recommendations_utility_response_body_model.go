@@ -22,7 +22,7 @@ type iGetMvRecommendationsUtilityResponseBody interface {
 }
 
 type GetMvRecommendationsUtilityResponseBody struct {
-	// The statistics on jobs and compute volume for materialized view recommendations.
+	// The job and compute volume statistics for materialized view recommendations.
 	Data *GetMvRecommendationsUtilityResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code returned when the request fails.
 	//
@@ -42,7 +42,7 @@ type GetMvRecommendationsUtilityResponseBody struct {
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+	// The unique identifier of the API request. Provide this identifier when troubleshooting issues.
 	//
 	// example:
 	//
@@ -113,13 +113,13 @@ func (s *GetMvRecommendationsUtilityResponseBody) Validate() error {
 }
 
 type GetMvRecommendationsUtilityResponseBodyData struct {
-	// The proportion of the compute volume of jobs that may benefit. Valid values: 0 to 1.
+	// The proportion of the compute volume of potentially benefiting jobs. Valid values: 0 to 1.
 	//
 	// example:
 	//
 	// 0.25
 	CalculationRate *float64 `json:"calculationRate,omitempty" xml:"calculationRate,omitempty"`
-	// The proportion of CU hours consumed by jobs that may benefit. Valid values: 0 to 1.
+	// The proportion of CU hours consumed by potentially benefiting jobs. Valid values: 0 to 1.
 	//
 	// example:
 	//
@@ -131,7 +131,7 @@ type GetMvRecommendationsUtilityResponseBodyData struct {
 	//
 	// 5
 	CseTotalCalculation *float64 `json:"cseTotalCalculation,omitempty" xml:"cseTotalCalculation,omitempty"`
-	// The conversion unit for the estimated compute volume required to create all recommended views.
+	// The unit of the estimated compute volume for creating all recommended views.
 	//
 	// example:
 	//
@@ -143,19 +143,19 @@ type GetMvRecommendationsUtilityResponseBodyData struct {
 	//
 	// 20261120
 	Ds *string `json:"ds,omitempty" xml:"ds,omitempty"`
-	// The compute volume of jobs that may benefit. For the unit, see effectedCalculationUnit.
+	// The compute volume of potentially benefiting jobs. For the unit, see effectedCalculationUnit.
 	//
 	// example:
 	//
 	// 50
 	EffectedCalculation *float64 `json:"effectedCalculation,omitempty" xml:"effectedCalculation,omitempty"`
-	// The conversion unit for the compute volume of jobs that may benefit.
+	// The unit of the compute volume for potentially benefiting jobs.
 	//
 	// example:
 	//
 	// GB
 	EffectedCalculationUnit *string `json:"effectedCalculationUnit,omitempty" xml:"effectedCalculationUnit,omitempty"`
-	// The compute resource usage consumed by jobs that may benefit, in CU hours.
+	// The compute resource usage consumed by potentially benefiting jobs, in CU hours.
 	//
 	// example:
 	//
@@ -167,7 +167,9 @@ type GetMvRecommendationsUtilityResponseBodyData struct {
 	//
 	// 25
 	EffectedInstanceCount *int64 `json:"effectedInstanceCount,omitempty" xml:"effectedInstanceCount,omitempty"`
-	// **[Deprecated]*	- Do not rely on this field. This field is not populated for tenant-level aggregation.
+	// Deprecated
+	//
+	// **[Deprecated]*	- Do not rely on this field. This field is not populated for tenant-level summaries.
 	//
 	// example:
 	//
@@ -179,7 +181,7 @@ type GetMvRecommendationsUtilityResponseBodyData struct {
 	//
 	// 200
 	TotalCalculation *float64 `json:"totalCalculation,omitempty" xml:"totalCalculation,omitempty"`
-	// The conversion unit for the total compute volume.
+	// The unit of the total compute volume.
 	//
 	// example:
 	//

@@ -199,14 +199,20 @@ type ListAutoClusterInfoResponseBodyDataAutoClusterList struct {
 	//
 	// 12
 	BenefitJobCount *int32 `json:"benefitJobCount,omitempty" xml:"benefitJobCount,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
 	//
 	// example:
 	//
 	// 64
 	BucketNum *int64 `json:"bucketNum,omitempty" xml:"bucketNum,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on this field.
 	ClusterKey []*string `json:"clusterKey,omitempty" xml:"clusterKey,omitempty" type:"Repeated"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
 	//
 	// example:
@@ -225,7 +231,7 @@ type ListAutoClusterInfoResponseBodyDataAutoClusterList struct {
 	//
 	// analytics_prod
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// The compute units saved by automatic clustering, in CU hours.
+	// The compute resources saved by automatic clustering, in CU hours.
 	//
 	// example:
 	//
@@ -249,12 +255,16 @@ type ListAutoClusterInfoResponseBodyDataAutoClusterList struct {
 	//
 	// sales
 	Schema *string `json:"schema,omitempty" xml:"schema,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
 	//
 	// example:
 	//
 	// 4
 	Score *int32 `json:"score,omitempty" xml:"score,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on this field.
 	SortKey []*string `json:"sortKey,omitempty" xml:"sortKey,omitempty" type:"Repeated"`
 	// The name of the MaxCompute table.

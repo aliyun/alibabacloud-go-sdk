@@ -18,7 +18,7 @@ type iListMaterializedViewJobInfoRequest interface {
 }
 
 type ListMaterializedViewJobInfoRequest struct {
-	// The start date for job statistics, inclusive. If omitted, the query starts from 5 days before the current date. The format is yyyyMMdd.
+	// The start date for job statistics, including the current day. If this parameter is omitted, the query starts from 5 days before the current date. The format is yyyyMMdd.
 	//
 	// example:
 	//

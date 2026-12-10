@@ -42,7 +42,7 @@ type GetAutoMvUtilityByProjectResponseBody struct {
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+	// The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
 	//
 	// example:
 	//
@@ -119,6 +119,8 @@ type GetAutoMvUtilityByProjectResponseBodyData struct {
 	//
 	// 12
 	Count *int64 `json:"count,omitempty" xml:"count,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This field is not populated for range summaries.
 	//
 	// example:
@@ -161,7 +163,7 @@ type GetAutoMvUtilityByProjectResponseBodyData struct {
 	//
 	// 4800
 	SavedTime *float64 `json:"savedTime,omitempty" xml:"savedTime,omitempty"`
-	// The average storage usage during the statistical period. The unit is specified by usedStorageUnit.
+	// The average storage occupied during the statistical period. The unit is specified by usedStorageUnit.
 	//
 	// example:
 	//

@@ -34,19 +34,19 @@ type ListDisasterRecoveryTablesRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The region ID. If you do not specify this parameter, the region of the current request is used by default.
+	// The region ID. If not specified, the region of the current request is used by default.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The schema name for exact filtering. If this parameter is omitted or left empty, tables are not filtered by schema.
+	// The exact schema name used for filtering. If this parameter is omitted or left empty, tables are not filtered by schema.
 	//
 	// example:
 	//
 	// default
 	SchemaName *string `json:"schemaName,omitempty" xml:"schemaName,omitempty"`
-	// The table name for exact filtering. If this parameter is omitted or left empty, tables are not filtered by table name.
+	// The exact table name used for filtering. If this parameter is omitted or left empty, tables are not filtered by table name.
 	//
 	// example:
 	//

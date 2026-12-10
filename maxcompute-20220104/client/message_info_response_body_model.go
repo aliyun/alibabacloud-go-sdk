@@ -22,25 +22,25 @@ type iMessageInfoResponseBody interface {
 }
 
 type MessageInfoResponseBody struct {
-	// The job rerun prompt, including the prompt content and help links. If no prompt is available, an empty prompt object is returned.
+	// The job rerun prompt, including the prompt content and help links. An empty prompt object is returned when no prompt is available.
 	//
 	// example:
 	//
 	// {}
 	Data interface{} `json:"data,omitempty" xml:"data,omitempty"`
-	// The error code. This field is empty if the request is successful.
+	// The error code. This field is empty when the request is successful.
 	//
 	// example:
 	//
 	// NO_PERMISSION
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. This field is empty if the request is successful.
+	// The error message. This field is empty when the request is successful.
 	//
 	// example:
 	//
 	// Access denied.
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The status code in the response body. This field is empty if the query is successful.
+	// The status code in the response body. This field is empty when the query is successful.
 	//
 	// example:
 	//

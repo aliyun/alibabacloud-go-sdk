@@ -26,7 +26,7 @@ type iGetStorageSuggestionRequest interface {
 }
 
 type GetStorageSuggestionRequest struct {
-	// Specifies whether to sort the results in ascending order based on the specified field. Default value: false, which indicates descending order.
+	// Specifies whether to sort in ascending order by the specified field. Default value: false, which indicates descending order.
 	AscOrder *bool `json:"ascOrder,omitempty" xml:"ascOrder,omitempty"`
 	// The sort field. Valid values: price, suggestedPrice, and savedPrice. Default value: savedPrice.
 	//

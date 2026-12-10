@@ -44,13 +44,13 @@ type SaveLogviewRequest struct {
 	//
 	// accessKey
 	AccessKey *string `json:"accessKey,omitempty" xml:"accessKey,omitempty"`
-	// The legacy authentication parameter. You can omit this parameter because the current operation uses the request identity to access the job instance.
+	// The legacy authentication parameter. This parameter can be omitted because the current operation uses the request identity to access the job instance.
 	//
 	// example:
 	//
 	// BEARER_TOKEN
 	AuthType *string `json:"authType,omitempty" xml:"authType,omitempty"`
-	// The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, an empty object is used.
+	// The extended query parameters. Specify a JSON object where both keys and values are strings. If omitted, it is processed as an empty object.
 	//
 	// example:
 	//
@@ -62,13 +62,13 @@ type SaveLogviewRequest struct {
 	//
 	// https://service.cn-hangzhou.maxcompute.aliyun.com/api
 	H *string `json:"h,omitempty" xml:"h,omitempty"`
-	// The instance ID. You can omit this query parameter because the value is obtained from the instance path parameter.
+	// The instance ID obtained from the path parameter instance. This query parameter can be omitted.
 	//
 	// example:
 	//
 	// 20261204000000000example
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The project name. You can omit this query parameter because the value is obtained from the project path parameter.
+	// The project name obtained from the path parameter project. This query parameter can be omitted.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type SaveLogviewRequest struct {
 	//
 	// token
 	Token *string `json:"token,omitempty" xml:"token,omitempty"`
-	// The legacy account identifier. You can omit this parameter because the current operation uses the request identity.
+	// The legacy account identifier. This parameter can be omitted because the current operation uses the request identity.
 	//
 	// example:
 	//

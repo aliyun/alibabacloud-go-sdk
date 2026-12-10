@@ -22,7 +22,7 @@ type iTriggerSQLJobDiagnosisResponseBody interface {
 }
 
 type TriggerSQLJobDiagnosisResponseBody struct {
-	// The information about the real-time diagnostic task.
+	// The real-time diagnostic task information.
 	Data *TriggerSQLJobDiagnosisResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code. This parameter is empty if the request is successful.
 	//
@@ -36,13 +36,13 @@ type TriggerSQLJobDiagnosisResponseBody struct {
 	//
 	// Access denied.
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The status code in the response body. This parameter is empty if the request is successful.
+	// The status code in the response body. This parameter is empty if the query is successful.
 	//
 	// example:
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique ID of the request, which can be used for troubleshooting.
+	// The unique identifier of the request, which can be used for troubleshooting.
 	//
 	// example:
 	//

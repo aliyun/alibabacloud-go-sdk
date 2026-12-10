@@ -42,7 +42,7 @@ type GetMaterializedViewsUtilityResponseBody struct {
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+	// The unique identifier of the API request. Provide this identifier when you troubleshoot API call issues.
 	//
 	// example:
 	//
@@ -113,79 +113,73 @@ func (s *GetMaterializedViewsUtilityResponseBody) Validate() error {
 }
 
 type GetMaterializedViewsUtilityResponseBodyData struct {
-	// The date of benefit statistics, in the yyyyMMdd format.
+	// The benefit statistics date in the yyyyMMdd format.
 	//
 	// example:
 	//
 	// 20261124
 	Ds *string `json:"ds,omitempty" xml:"ds,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- A single project name is not populated during summarization.
 	//
 	// example:
 	//
 	// null
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// The saved computing volume. For the unit, see savedCalculationUnit.
+	// The saved computing volume. The unit is specified by savedCalculationUnit.
 	//
 	// example:
 	//
 	// 5
 	SavedCalculation *float64 `json:"savedCalculation,omitempty" xml:"savedCalculation,omitempty"`
-	// The estimated computing costs based on the saved computing volume. For the currency, see savedCalculationPriceUnit.
+	// The estimated computing costs based on the saved computing volume. The currency is specified by savedCalculationPriceUnit.
 	//
 	// example:
 	//
 	// 1.5
 	SavedCalculationPrice *float64 `json:"savedCalculationPrice,omitempty" xml:"savedCalculationPrice,omitempty"`
-	// The currency of the estimated saved computing costs. Valid values:
-	//
-	// - RMB: Chinese yuan.
-	//
-	// - DOLLAR: US dollar.
+	// The currency of the estimated computing cost savings. Valid values: RMB (Chinese yuan) and DOLLAR (US dollar).
 	//
 	// example:
 	//
 	// RMB
 	SavedCalculationPriceUnit *string `json:"savedCalculationPriceUnit,omitempty" xml:"savedCalculationPriceUnit,omitempty"`
-	// The unit of the computing volume. Valid values: B, KB, MB, GB, TB, and PB.
+	// The computing volume unit. Valid values: B, KB, MB, GB, TB, and PB.
 	//
 	// example:
 	//
 	// GB
 	SavedCalculationUnit *string `json:"savedCalculationUnit,omitempty" xml:"savedCalculationUnit,omitempty"`
-	// The saved usage of compute resources, in CU hours.
+	// The saved compute resource usage in CU hours.
 	//
 	// example:
 	//
 	// 14.5
 	SavedCu *float64 `json:"savedCu,omitempty" xml:"savedCu,omitempty"`
-	// **[Deprecated]*	- The backend does not populate this field. For the estimated saved computing costs, see savedCalculationPrice.
+	// Deprecated
+	//
+	// **[Deprecated]*	- The backend does not populate this field. For the estimated computing cost savings, see savedCalculationPrice.
 	//
 	// example:
 	//
 	// 0
 	SavedPrice *float64 `json:"savedPrice,omitempty" xml:"savedPrice,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- The backend does not populate this field. For the currency, see savedCalculationPriceUnit.
 	//
 	// example:
 	//
 	// null
 	SavedPriceUnit *string `json:"savedPriceUnit,omitempty" xml:"savedPriceUnit,omitempty"`
-	// The saved computing duration of jobs. For the unit, see savedTimeUnit.
+	// The saved computing duration for jobs. The unit is specified by savedTimeUnit.
 	//
 	// example:
 	//
 	// 35
 	SavedTime *float64 `json:"savedTime,omitempty" xml:"savedTime,omitempty"`
-	// The duration unit. Valid values:
-	//
-	// - s: seconds.
-	//
-	// - m: minutes.
-	//
-	// - h: hours.
-	//
-	// - d: days.
+	// The duration unit. Valid values: s (seconds), m (minutes), h (hours), and d (days).
 	//
 	// example:
 	//

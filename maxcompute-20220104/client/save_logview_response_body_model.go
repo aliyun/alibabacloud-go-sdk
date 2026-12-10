@@ -22,7 +22,7 @@ type iSaveLogviewResponseBody interface {
 }
 
 type SaveLogviewResponseBody struct {
-	// The file stream in the HTTP response. Read this stream upon a successful download.
+	// The file stream read from the HTTP response upon a successful download.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type SaveLogviewResponseBody struct {
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique identifier of the request. You can use this ID to troubleshoot issues.
+	// The unique identifier of the request, which can be used for troubleshooting.
 	//
 	// example:
 	//

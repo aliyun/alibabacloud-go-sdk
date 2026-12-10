@@ -2368,7 +2368,7 @@ func (client *Client) GetAclAuthInfoWithContext(ctx context.Context, projectName
 
 // Summary:
 //
-// Queries the estimated benefits of automatic clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated amount of Shuffle data that can be saved, grouped by analysis batch.
+// Queries the estimated benefits of auto-clustering for the current tenant in the current region, summarizing the number of benefiting jobs and the estimated volume of saved shuffle data by analysis batch.
 //
 // @param request - GetAutoClusterEstimatedUtilityRequest
 //
@@ -2572,7 +2572,7 @@ func (client *Client) GetAutoClusterSuggestionWithContext(ctx context.Context, p
 
 // Summary:
 //
-// Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. You can query the benefits for the last day or the cumulative benefits since clustering was applied.
+// Summarizes the actual benefits of clustering for the current tenant in the current region, including the number of benefited jobs, saved compute unit (CU) hours, and shuffle data volume. Retrieves the benefits for the last day or the cumulative benefits since clustering was applied.
 //
 // @param request - GetAutoClusterUtilityRequest
 //
@@ -3054,7 +3054,7 @@ func (client *Client) GetComputeQuotaScheduleWithContext(ctx context.Context, ni
 
 // Summary:
 //
-// Performs a paged query of the message history of a specified session, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
+// Queries the message history of a specified session by using paging, including reply content, execution process blocks, timelines, workflow plans, and execution results, and optionally refreshes the status of analysis runs.
 //
 // @param request - GetConversationMessagesRequest
 //
@@ -3219,7 +3219,7 @@ func (client *Client) GetDiagnosisCountWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the creation time of the disaster recovery. If the project has no disaster recovery registration records, the data field is empty.
+// Queries the zone-disaster recovery details of a specified MaxCompute project, including the storage disaster recovery status of the project, the storage and compute disaster recovery status of each zone, and the disaster recovery creation time. If the project has no disaster recovery registration records, the data field is empty.
 //
 // @param request - GetDisasterRecoveryRequest
 //
@@ -4254,7 +4254,7 @@ func (client *Client) GetLogviewDownloadUrlWithContext(ctx context.Context, proj
 
 // Summary:
 //
-// Retrieves the download URL for the LogView table.
+// Retrieves the download link for the LogView table.
 //
 // @param request - GetLogviewTableDownloadUrlRequest
 //
@@ -4352,7 +4352,7 @@ func (client *Client) GetMaterializedViewWithContext(ctx context.Context, projec
 
 // Summary:
 //
-// Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, as well as the estimated saved computing costs.
+// Summarizes the usage count, saved computing duration, and resource usage of materialized views for the current tenant in a specified region, along with the estimated computing cost savings.
 //
 // @param request - GetMaterializedViewsUtilityRequest
 //
@@ -5057,7 +5057,7 @@ func (client *Client) GetMvRecommendationWithContext(ctx context.Context, id *st
 
 // Summary:
 //
-// Queries the latest daily recommendation statistics for the current tenant, including the proportion of jobs that may benefit and their compute resource usage, as well as the estimated compute volume for creating recommended materialized views.
+// Queries the latest daily recommendation statistics for the current tenant, including the proportion of potentially benefiting jobs and their compute resource usage, and the estimated compute volume for creating recommended materialized views.
 //
 // @param request - GetMvRecommendationsUtilityRequest
 //
@@ -6019,7 +6019,7 @@ func (client *Client) GetRunningJobsWithContext(ctx context.Context, tmpReq *Get
 
 // Summary:
 //
-// Queries the diagnostic results of a SQL job. You can query the results by using a real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
+// Queries the diagnostic results of a SQL job. You can query by using the real-time diagnostic task ID, or by specifying both the project name and the job instance ID.
 //
 // @param request - GetSQLJobDiagnosisRequest
 //
@@ -6294,7 +6294,7 @@ func (client *Client) GetStorageSizeSummaryWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Performs a paging query on tiered storage suggestions for the current tenant by project, and compares the current costs of each project with the estimated costs after implementing the suggestions.
+// Uses paging to perform a paged query on tiered storage suggestions for the current tenant by project, and compares the current billing of each project with the estimated billing after implementing the suggestions.
 //
 // @param request - GetStorageSuggestionRequest
 //
@@ -7433,7 +7433,7 @@ func (client *Client) KillJobsWithContext(ctx context.Context, request *KillJobs
 
 // Summary:
 //
-// Lists the names and types of roles in a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.
+// Lists the names and types of roles under a specified MaxCompute tenant. You can query role policies by calling GetTenantRolePolicy.
 //
 // @param request - ListAllTenantRolesRequest
 //
@@ -7484,7 +7484,7 @@ func (client *Client) ListAllTenantRolesWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.
+// Performs a paging query to retrieve the list of analysis artifacts for the current account. Supports filtering by session and artifact type.
 //
 // @param request - ListArtifactsRequest
 //
@@ -7521,6 +7521,10 @@ func (client *Client) ListArtifactsWithContext(ctx context.Context, request *Lis
 		query["nextToken"] = request.NextToken
 	}
 
+	if !dara.IsNil(request.ReportPath) {
+		query["reportPath"] = request.ReportPath
+	}
+
 	if !dara.IsNil(request.Search) {
 		query["search"] = request.Search
 	}
@@ -7555,7 +7559,7 @@ func (client *Client) ListArtifactsWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// Performs a paging query on tables with automatic clustering benefit records for the current tenant in the current region to view the number of benefited jobs, saved compute units, and shuffle data volume for each table.
+// Queries tables with automatic clustering benefit records for the current tenant in the current region by using paging to view the number of benefited jobs, saved compute resources, and shuffle data volume for each table.
 //
 // @param request - ListAutoClusterInfoRequest
 //
@@ -7756,7 +7760,7 @@ func (client *Client) ListAutoClusterJobInfoWithContext(ctx context.Context, pro
 
 // Summary:
 //
-// Queries the clustering suggestions for tables of the current tenant in the current region by using paging, including the recommended cluster keys, bucket count, recommendation score, and estimated saved shuffle data volume.
+// Performs a paged query to retrieve the clustering suggestions for tables of the current tenant in the current region. The paging results include the recommended cluster keys, bucketing count, recommendation score, and estimated shuffle data volume to be saved.
 //
 // @param request - ListAutoClusterSuggestionRequest
 //
@@ -8083,7 +8087,7 @@ func (client *Client) ListAutoMvByProjectWithContext(ctx context.Context, projec
 
 // Summary:
 //
-// Lists the automatic materialized view settings and storage quotas for projects of the current tenant.
+// Lists the automatic materialized view settings and storage quotas for projects of the current tenant by page.
 //
 // @param request - ListAutoMvProjectsRequest
 //
@@ -8445,7 +8449,7 @@ func (client *Client) ListConversationsWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Performs a paged query on the replication status of internal tables for a specified project in the backup region, including the primary and secondary data version times, version time difference, and consistency. Results can be filtered by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
+// Queries the internal table replication status of a specified project in the backup region by using a paged query. The results include the primary and secondary data version times, version time difference, and consistency. You can filter the results by exact schema name and table name. If no matching replication nodes are found, an empty table list is returned and paging information is omitted.
 //
 // @param request - ListCrossRegionRepTablesRequest
 //
@@ -8583,7 +8587,7 @@ func (client *Client) ListCrossRegionReplicationsWithContext(ctx context.Context
 
 // Summary:
 //
-// Performs a paged query of zone-disaster recovery projects in a specified region with paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
+// Performs a paged query on zone-disaster recovery projects in a specified region by using paging. Supports fuzzy filtering by project name and returns the storage disaster recovery status, active zone status, and disaster recovery registration time of each project.
 //
 // @param request - ListDisasterRecoveriesRequest
 //
@@ -8642,7 +8646,7 @@ func (client *Client) ListDisasterRecoveriesWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the zone-disaster recovery zones configured for a specified MaxCompute project to view the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
+// Queries the zones configured for zone-disaster recovery in a specified MaxCompute project, and retrieves the storage readiness and compute disaster recovery status of each zone. Compute quota information is also returned for the zones where the source and disaster recovery clusters reside.
 //
 // @param request - ListDisasterRecoveryAzRequest
 //
@@ -8689,7 +8693,7 @@ func (client *Client) ListDisasterRecoveryAzWithContext(ctx context.Context, pro
 
 // Summary:
 //
-// Performs a paging query on the zone-disaster recovery status of partitions under a specified MaxCompute project and table. Supports exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
+// Performs a paged query on the zone-disaster recovery status of partitions in a specified MaxCompute project and table. Supports paging and exact filtering by schema name and partition name. The response includes the partition name, logical data volume, disaster recovery readiness status, and last modified time.
 //
 // @param request - ListDisasterRecoveryPartitionsRequest
 //
@@ -8752,7 +8756,7 @@ func (client *Client) ListDisasterRecoveryPartitionsWithContext(ctx context.Cont
 
 // Summary:
 //
-// Performs a paged query for the zone-disaster recovery status of tables in a specified MaxCompute project. Supports paging and exact filtering by schema name and table name. The response includes whether a table is partitioned, the logical data volume, the disaster recovery overwrite percentage, and the last modification time.
+// Queries the zone-disaster recovery status of tables in a specified MaxCompute project using paging, and supports exact filtering by schema name and table name. The returned information includes whether a table is partitioned, the logical data size, the disaster recovery coverage ratio, and the last modified time.
 //
 // @param request - ListDisasterRecoveryTablesRequest
 //
@@ -9429,7 +9433,7 @@ func (client *Client) ListLivyServerWithContext(ctx context.Context, request *Li
 
 // Summary:
 //
-// Queries the jobs that use a specified materialized view via paging, along with the compute resources consumed and saved by using the view.
+// Performs a paging query on the jobs that use a specified materialized view, and the compute resources consumed and saved by using the view.
 //
 // @param request - ListMaterializedViewJobInfoRequest
 //
@@ -9484,7 +9488,7 @@ func (client *Client) ListMaterializedViewJobInfoWithContext(ctx context.Context
 
 // Summary:
 //
-// Performs a paged query on materialized views, creation statuses, and benefit statistics in a specified project. Paging is supported. You can filter the results by name prefix, owner, or status.
+// Performs a paged query to retrieve materialized views, creation statuses, and benefit statistics in a specified project. You can filter the results by name prefix, owner, or status during paging.
 //
 // @param request - ListMaterializedViewsRequest
 //
@@ -10804,7 +10808,7 @@ func (client *Client) ListPeriodicTasksWithContext(ctx context.Context, project 
 
 // Summary:
 //
-// Lists the disaster recovery switchover progress of disaster recovery projects.
+// Lists the disaster recovery transition progress of disaster recovery projects.
 //
 // @param request - ListProjectDrProgressRequest
 //
@@ -12457,7 +12461,7 @@ func (client *Client) LivyProxyWithContext(ctx context.Context, livyServerName *
 
 // Summary:
 //
-// Queries job rerun prompts. If a job falls back from MaxCompute SQL 2.0 to 1.0, this operation returns prompt messages and help links.
+// Queries job rerun prompts. Returns prompt messages and help links when a job falls back from MaxCompute SQL 2.0 to 1.0.
 //
 // @param tmpReq - MessageInfoRequest
 //
@@ -12887,7 +12891,7 @@ func (client *Client) QueryDataAnalysisGraphWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region and returns a time-sampled metric series. The request body must contain at least an empty object.
+// Queries the level-1 Tunnel slot usage or limit for the current tenant in the requested region, and returns a time-sampled metric series. The request body must contain at least an empty object.
 //
 // @param request - QueryParentTunnelMetricRequest
 //
@@ -13848,7 +13852,7 @@ func (client *Client) RetryMmsTaskWithContext(ctx context.Context, sourceId *str
 
 // Summary:
 //
-// Downloads the offline LogView file of a specified job instance. Returns the binary file as an attachment upon success. Save the response body as a file.
+// Downloads the offline LogView file of a specified job instance. Returns a binary file as an attachment upon success. Save the response body as a file.
 //
 // @param tmpReq - SaveLogviewRequest
 //

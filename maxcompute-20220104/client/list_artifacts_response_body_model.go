@@ -24,7 +24,7 @@ type iListArtifactsResponseBody interface {
 type ListArtifactsResponseBody struct {
 	// The artifact list and pagination information.
 	Data *ListArtifactsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help you identify the cause of the error.
+	// The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help identify the cause of the error.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListArtifactsResponseBody struct {
 	//
 	// 400
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The request ID. This ID uniquely identifies the request and can be used for troubleshooting and log correlation.
+	// The request ID, which uniquely identifies the request. You can use this ID for troubleshooting and log correlation.
 	//
 	// example:
 	//
@@ -115,7 +115,7 @@ func (s *ListArtifactsResponseBody) Validate() error {
 type ListArtifactsResponseBodyData struct {
 	// The list of artifacts.
 	Artifacts []*ListArtifactsResponseBodyDataArtifacts `json:"artifacts,omitempty" xml:"artifacts,omitempty" type:"Repeated"`
-	// The maximum number of entries returned in the current request.
+	// The maximum number of entries to return for the current request.
 	//
 	// example:
 	//
@@ -127,6 +127,14 @@ type ListArtifactsResponseBodyData struct {
 	//
 	// eyJvZmZzZXQiOjUwfQ==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	// The UTF-8 body of the corresponding HTML or Markdown file returned when reportPath is specified. The maximum size of a single file is 1 MiB.
+	//
+	// example:
+	//
+	// # SQL AI Tuning Optimization Daily Report\n\nCheck SQL jobs that consume a large amount of resources
+	ReportContent *string `json:"reportContent,omitempty" xml:"reportContent,omitempty"`
+	// Indicates whether the shared read permissions of the main account system task are used.
+	SharedSystemTask *bool `json:"sharedSystemTask,omitempty" xml:"sharedSystemTask,omitempty"`
 }
 
 func (s ListArtifactsResponseBodyData) String() string {
@@ -149,6 +157,14 @@ func (s *ListArtifactsResponseBodyData) GetNextToken() *string {
 	return s.NextToken
 }
 
+func (s *ListArtifactsResponseBodyData) GetReportContent() *string {
+	return s.ReportContent
+}
+
+func (s *ListArtifactsResponseBodyData) GetSharedSystemTask() *bool {
+	return s.SharedSystemTask
+}
+
 func (s *ListArtifactsResponseBodyData) SetArtifacts(v []*ListArtifactsResponseBodyDataArtifacts) *ListArtifactsResponseBodyData {
 	s.Artifacts = v
 	return s
@@ -161,6 +177,16 @@ func (s *ListArtifactsResponseBodyData) SetMaxResults(v int32) *ListArtifactsRes
 
 func (s *ListArtifactsResponseBodyData) SetNextToken(v string) *ListArtifactsResponseBodyData {
 	s.NextToken = &v
+	return s
+}
+
+func (s *ListArtifactsResponseBodyData) SetReportContent(v string) *ListArtifactsResponseBodyData {
+	s.ReportContent = &v
+	return s
+}
+
+func (s *ListArtifactsResponseBodyData) SetSharedSystemTask(v bool) *ListArtifactsResponseBodyData {
+	s.SharedSystemTask = &v
 	return s
 }
 
@@ -178,7 +204,7 @@ func (s *ListArtifactsResponseBodyData) Validate() error {
 }
 
 type ListArtifactsResponseBodyDataArtifacts struct {
-	// The artifact ID. This ID uniquely identifies an analysis artifact.
+	// The artifact ID, which uniquely identifies an analysis artifact.
 	//
 	// example:
 	//
@@ -200,7 +226,7 @@ type ListArtifactsResponseBodyDataArtifacts struct {
 	//
 	// example:
 	//
-	// Sales trend analysis for the last 30 days
+	// Sales Trend Analysis for the Last 30 Days
 	ConversationTitle *string `json:"conversationTitle,omitempty" xml:"conversationTitle,omitempty"`
 	// The time when the artifact was created. The time is displayed in UTC and follows the RFC 3339 format, such as 2026-08-27T08:53:38.000Z.
 	//
@@ -224,7 +250,7 @@ type ListArtifactsResponseBodyDataArtifacts struct {
 	//
 	// example:
 	//
-	// Sales trend analysis report for the last 30 days
+	// Sales Trend Analysis Report for the Last 30 Days
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
 	// The artifact type. Valid values: dataset, table, chart, dashboard, report, sql, python, maxframe, and udf.
 	//

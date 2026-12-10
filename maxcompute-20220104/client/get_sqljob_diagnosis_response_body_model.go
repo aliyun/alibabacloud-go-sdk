@@ -215,7 +215,7 @@ type GetSQLJobDiagnosisResponseBodyDataSceneResults struct {
 	//
 	// Syntax parsing exception
 	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
-	// The tag of the job diagnostic scenario.
+	// The identifier of the job diagnostic scenario.
 	//
 	// example:
 	//

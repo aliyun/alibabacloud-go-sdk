@@ -16,7 +16,7 @@ type iGetDiagnosisCountRequest interface {
 }
 
 type GetDiagnosisCountRequest struct {
-	// The start time of the query, specified as a UNIX timestamp in seconds. The value must be greater than 0 and earlier than the value of to.
+	// The start time of the query. Specify a UNIX timestamp in seconds. The value must be greater than 0 and earlier than the value of to.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetDiagnosisCountRequest struct {
 	//
 	// 1735689600
 	From *int64 `json:"from,omitempty" xml:"from,omitempty"`
-	// The end time of the query, specified as a UNIX timestamp in seconds. The value must be greater than the value of from, and the difference between the two values must not exceed 604,800 seconds.
+	// The end time of the query. Specify a UNIX timestamp in seconds. The value must be greater than the value of from, and the difference between the two values cannot exceed 604,800 seconds.
 	//
 	// This parameter is required.
 	//

@@ -24,21 +24,21 @@ type iQueryParentTunnelMetricRequest interface {
 }
 
 type QueryParentTunnelMetricRequest struct {
-	// The list of grouping dimensions. Supported values are quota and project. The project dimension is only applicable to the slot usage of the default Tunnel.
+	// The list of grouping dimensions. Valid values: quota and project. The project dimension applies only to the slot usage of the default Tunnel.
 	GroupList []*string `json:"groupList,omitempty" xml:"groupList,omitempty" type:"Repeated"`
-	// The sampling interval in seconds. Valid values: 60, 300, and 900. If this parameter is explicitly specified, the maximum query span is 3 days. If this parameter is omitted, the interval is automatically selected based on the duration.
+	// The sampling interval in seconds. Valid values: 60, 300, and 900. When explicitly specified, the maximum query span is 3 days. If omitted, the interval is automatically selected based on the duration.
 	//
 	// example:
 	//
 	// 60
 	Interval *int64 `json:"interval,omitempty" xml:"interval,omitempty"`
-	// The level-1 Tunnel quota selection. Set this parameter to default to query the default Tunnel. If this parameter is omitted, the summary of exclusive Tunnels is queried.
+	// The level-1 Tunnel quota selection. Pass default to query the default Tunnel. If omitted, the summary of exclusive Tunnels is queried.
 	//
 	// example:
 	//
 	// default
 	ParentQuotaNickname *string `json:"parentQuotaNickname,omitempty" xml:"parentQuotaNickname,omitempty"`
-	// The end time of the query, represented as a UNIX timestamp in seconds. The value must be greater than startTime.
+	// The end time of the query, represented as a UNIX timestamp in seconds. It must be later than startTime.
 	//
 	// This parameter is required.
 	//
@@ -54,13 +54,7 @@ type QueryParentTunnelMetricRequest struct {
 	//
 	// 1767225600
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The aggregation method within the sampling window. Valid values:
-	//
-	// - max: the maximum value.
-	//
-	// - avg: the average value.
-	//
-	// Default value: max.
+	// The aggregation method within the sampling window. max indicates the maximum value, and avg indicates the average value. Default value: max.
 	//
 	// example:
 	//

@@ -24,19 +24,19 @@ type iGetConversationMessagesResponseBody interface {
 type GetConversationMessagesResponseBody struct {
 	// The conversation message history and pagination information.
 	Data *GetConversationMessagesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The error code. This field is not returned when the call is successful. When the call fails, a specific error code is returned to help identify the cause of the error.
+	// The error code. This field is not returned if the call is successful. If the call fails, a specific error code is returned to help identify the cause of the error.
 	//
 	// example:
 	//
 	// InvalidParameter
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. This field is not returned when the call is successful. When the call fails, a human-readable error description is returned.
+	// The error message. This field is not returned if the call is successful. If the call fails, a human-readable error description is returned.
 	//
 	// example:
 	//
 	// The specified parameter is invalid.
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The business status code. This field is not returned when the call is successful. When the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.
+	// The business status code. This field is not returned if the call is successful. If the call fails, the corresponding HTTP error code is returned, such as 400, 403, 404, or 500.
 	//
 	// example:
 	//
@@ -113,7 +113,9 @@ func (s *GetConversationMessagesResponseBody) Validate() error {
 }
 
 type GetConversationMessagesResponseBodyData struct {
-	// The maximum number of entries to return for the current request.
+	// The public failure information of the execution when reading a shared system scheduled task conversation.
+	ExecutionError *GetConversationMessagesResponseBodyDataExecutionError `json:"executionError,omitempty" xml:"executionError,omitempty" type:"Struct"`
+	// The maximum number of entries to return for this request.
 	//
 	// example:
 	//
@@ -127,7 +129,7 @@ type GetConversationMessagesResponseBodyData struct {
 	//
 	// eyJvZmZzZXQiOjUwfQ==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The refresh results of the analysis runs for the current read operation. This field is returned only when the refreshRuns request parameter is set to true. It indicates the freshness of the refresh for the current read operation and does not represent the execution results of the analysis jobs themselves.
+	// The refresh results of the analysis runs for this read operation. This field is returned only when the refreshRuns request parameter is set to true. It indicates the freshness of the refresh for this read operation and does not represent the execution results of the analysis jobs themselves.
 	RunRefresh *GetConversationMessagesResponseBodyDataRunRefresh `json:"runRefresh,omitempty" xml:"runRefresh,omitempty" type:"Struct"`
 	// The current status of the conversation. Valid values:
 	//
@@ -141,7 +143,7 @@ type GetConversationMessagesResponseBodyData struct {
 	//
 	// - failed: Failed.
 	//
-	// - cancelled: Canceled.
+	// - cancelled: Cancelled.
 	//
 	// example:
 	//
@@ -155,6 +157,10 @@ func (s GetConversationMessagesResponseBodyData) String() string {
 
 func (s GetConversationMessagesResponseBodyData) GoString() string {
 	return s.String()
+}
+
+func (s *GetConversationMessagesResponseBodyData) GetExecutionError() *GetConversationMessagesResponseBodyDataExecutionError {
+	return s.ExecutionError
 }
 
 func (s *GetConversationMessagesResponseBodyData) GetMaxResults() *int32 {
@@ -175,6 +181,11 @@ func (s *GetConversationMessagesResponseBodyData) GetRunRefresh() *GetConversati
 
 func (s *GetConversationMessagesResponseBodyData) GetStatus() *string {
 	return s.Status
+}
+
+func (s *GetConversationMessagesResponseBodyData) SetExecutionError(v *GetConversationMessagesResponseBodyDataExecutionError) *GetConversationMessagesResponseBodyData {
+	s.ExecutionError = v
+	return s
 }
 
 func (s *GetConversationMessagesResponseBodyData) SetMaxResults(v int32) *GetConversationMessagesResponseBodyData {
@@ -203,6 +214,11 @@ func (s *GetConversationMessagesResponseBodyData) SetStatus(v string) *GetConver
 }
 
 func (s *GetConversationMessagesResponseBodyData) Validate() error {
+	if s.ExecutionError != nil {
+		if err := s.ExecutionError.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Messages != nil {
 		for _, item := range s.Messages {
 			if item != nil {
@@ -220,6 +236,77 @@ func (s *GetConversationMessagesResponseBodyData) Validate() error {
 	return nil
 }
 
+type GetConversationMessagesResponseBodyDataExecutionError struct {
+	// The public error code of the system task execution, which can be used to distinguish timeouts from other execution failures.
+	//
+	// example:
+	//
+	// AGENT_EXECUTION_FAILED
+	Code *string `json:"code,omitempty" xml:"code,omitempty"`
+	// The cause of the failure that can be displayed to the user.
+	//
+	// example:
+	//
+	// This analysis could not be completed. Please try again later.
+	Message *string `json:"message,omitempty" xml:"message,omitempty"`
+	// The original request ID of the system task execution, which can be used to locate the failure.
+	//
+	// example:
+	//
+	// ma-exec-01jf8t2k6z1r3h5n7q9xb2cd4e
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// Specifies whether the failed system task can be retried.
+	Retryable *bool `json:"retryable,omitempty" xml:"retryable,omitempty"`
+}
+
+func (s GetConversationMessagesResponseBodyDataExecutionError) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetConversationMessagesResponseBodyDataExecutionError) GoString() string {
+	return s.String()
+}
+
+func (s *GetConversationMessagesResponseBodyDataExecutionError) GetCode() *string {
+	return s.Code
+}
+
+func (s *GetConversationMessagesResponseBodyDataExecutionError) GetMessage() *string {
+	return s.Message
+}
+
+func (s *GetConversationMessagesResponseBodyDataExecutionError) GetRequestId() *string {
+	return s.RequestId
+}
+
+func (s *GetConversationMessagesResponseBodyDataExecutionError) GetRetryable() *bool {
+	return s.Retryable
+}
+
+func (s *GetConversationMessagesResponseBodyDataExecutionError) SetCode(v string) *GetConversationMessagesResponseBodyDataExecutionError {
+	s.Code = &v
+	return s
+}
+
+func (s *GetConversationMessagesResponseBodyDataExecutionError) SetMessage(v string) *GetConversationMessagesResponseBodyDataExecutionError {
+	s.Message = &v
+	return s
+}
+
+func (s *GetConversationMessagesResponseBodyDataExecutionError) SetRequestId(v string) *GetConversationMessagesResponseBodyDataExecutionError {
+	s.RequestId = &v
+	return s
+}
+
+func (s *GetConversationMessagesResponseBodyDataExecutionError) SetRetryable(v bool) *GetConversationMessagesResponseBodyDataExecutionError {
+	s.Retryable = &v
+	return s
+}
+
+func (s *GetConversationMessagesResponseBodyDataExecutionError) Validate() error {
+	return dara.Validate(s)
+}
+
 type GetConversationMessagesResponseBodyDataMessages struct {
 	// The presentation snapshot of the final reply, which includes segmented content and reference information used to render the final answer.
 	//
@@ -227,9 +314,9 @@ type GetConversationMessagesResponseBodyDataMessages struct {
 	//
 	// {"version":1,"answerId":"answer:9f8e7d6c5b4a39281706f5e4d3c2b1a0","revision":1,"status":"completed","segments":[{"id":"answer:9f8e7d6c5b4a39281706f5e4d3c2b1a0:0","type":"markdown","text":"The analysis of sales trends over the past 30 days is as follows.\n\n"},{"id":"answer:9f8e7d6c5b4a39281706f5e4d3c2b1a0:1","type":"artifact_ref","state":"resolved","title":"Sales Trend Analysis Report for the Past 30 Days","artifactId":"01J5ZKQ8M7N2P4R6T8V0W2X4Y6","blockId":"report_0123456789abcdef0123456789abcdef","sha256":"a1b2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0123456789abcdef0"}]}
 	AnswerPresentation map[string]interface{} `json:"answerPresentation,omitempty" xml:"answerPresentation,omitempty"`
-	// The list of structured content blocks for the message, which carry the reasoning process, execution progress, pending confirmation operations, and analysis artifacts.
+	// The list of structured content blocks of the message, which carry the reasoning process, execution progress, pending confirmation operations, and analysis artifacts.
 	Blocks []*GetConversationMessagesResponseBodyDataMessagesBlocks `json:"blocks,omitempty" xml:"blocks,omitempty" type:"Repeated"`
-	// The task command and display status selected by the server for the current turn, which is used to restore the task entry point during history playback.
+	// The task command and display status selected by the server for this turn, which is used to restore the task entry point during history playback.
 	CommandSelection *GetConversationMessagesResponseBodyDataMessagesCommandSelection `json:"commandSelection,omitempty" xml:"commandSelection,omitempty" type:"Struct"`
 	// The text content of the message.
 	//
@@ -265,7 +352,7 @@ type GetConversationMessagesResponseBodyDataMessages struct {
 	//
 	// assistant
 	Role *string `json:"role,omitempty" xml:"role,omitempty"`
-	// The message status. Valid values:
+	// The status of the message. Valid values:
 	//
 	// - running: Generating.
 	//
@@ -273,7 +360,7 @@ type GetConversationMessagesResponseBodyDataMessages struct {
 	//
 	// - failed: Failed.
 	//
-	// - cancelled: Canceled.
+	// - cancelled: Cancelled.
 	//
 	// - partial: Partially completed.
 	//
@@ -281,15 +368,15 @@ type GetConversationMessagesResponseBodyDataMessages struct {
 	//
 	// completed
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The list of message timeline entries, which record text segments and content block references in chronological order to restore the complete display of the message.
+	// The list of message timeline entries, which record text snippets and content block references in chronological order to restore the complete display of the message.
 	Timeline []map[string]interface{} `json:"timeline,omitempty" xml:"timeline,omitempty" type:"Repeated"`
-	// The ID of the turn to which the message belongs. Messages generated from the same request share the same turn ID.
+	// The ID of the turn to which the message belongs. Messages generated by the same request share the same turn.
 	//
 	// example:
 	//
 	// 9f8e7d6c5b4a39281706f5e4d3c2b1a0
 	TurnId *string `json:"turnId,omitempty" xml:"turnId,omitempty"`
-	// The workflow stage results associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.
+	// The workflow stage results associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, text deduplication returns the collected configurations and the parameters that still need to be supplemented during the planning stage.
 	//
 	// example:
 	//
@@ -471,13 +558,13 @@ type GetConversationMessagesResponseBodyDataMessagesBlocks struct {
 	//
 	// assistant
 	Role *string `json:"role,omitempty" xml:"role,omitempty"`
-	// The source information of the content block, which may include the SQL statement used to generate the block, the associated tables, and the project name.
+	// The source information of the content block, which may include the SQL statement used to generate the block, associated tables, and project name.
 	//
 	// example:
 	//
 	// {"projectName":"odps_project","sql":"SELECT ds, SUM(amount) AS total FROM sales WHERE ds >= \"20260801\" GROUP BY ds ORDER BY ds;","executionId":"20260827085338123abcdefg","tables":["odps_project.sales"],"generatedAt":1756284818}
 	Source map[string]interface{} `json:"source,omitempty" xml:"source,omitempty"`
-	// The content block status. Valid values:
+	// The status of the content block. Valid values:
 	//
 	// - ready: Ready.
 	//
@@ -487,7 +574,7 @@ type GetConversationMessagesResponseBodyDataMessagesBlocks struct {
 	//
 	// - error: Error.
 	//
-	// - cancelled: Canceled.
+	// - cancelled: Cancelled.
 	//
 	// - required: Pending confirmation.
 	//
@@ -509,7 +596,7 @@ type GetConversationMessagesResponseBodyDataMessagesBlocks struct {
 	//
 	// Execute SQL query
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The content block type. Valid values:
+	// The type of the content block. Valid values:
 	//
 	// - table: Table.
 	//
@@ -628,7 +715,7 @@ func (s *GetConversationMessagesResponseBodyDataMessagesBlocks) Validate() error
 }
 
 type GetConversationMessagesResponseBodyDataMessagesCommandSelection struct {
-	// The analysis mode for the current turn. Valid values:
+	// The analysis mode for this turn. Valid values:
 	//
 	// - standard: Standard mode.
 	//
@@ -674,13 +761,13 @@ type GetConversationMessagesResponseBodyDataMessagesCommandSelection struct {
 	//
 	// 9f8e7d6c5b4a39281706f5e4d3c2b1a0
 	TurnId *string `json:"turnId,omitempty" xml:"turnId,omitempty"`
-	// The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the version of the saved plan.
+	// The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be supplemented, and the planVersion field identifies the saved plan version.
 	//
 	// example:
 	//
 	// {"workflowId":"text-dedup","stage":"plan","plan":{"project":"demo_project","schema":"default","mode":"training"},"missing":["table","id","text"],"planVersion":"pv-example"}
 	WorkflowDraft map[string]interface{} `json:"workflowDraft,omitempty" xml:"workflowDraft,omitempty"`
-	// The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the execution with the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.
+	// The workflow execution information for the current conversation turn. The executionId field identifies this execution, the planVersion field associates the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.
 	//
 	// example:
 	//
@@ -788,7 +875,7 @@ func (s *GetConversationMessagesResponseBodyDataMessagesCommandSelection) Valida
 }
 
 type GetConversationMessagesResponseBodyDataRunRefresh struct {
-	// The list of IDs for the runs that were successfully refreshed. A maximum of five IDs are returned.
+	// The list of IDs of the runs that were successfully refreshed. A maximum of five IDs are returned.
 	RefreshedRunIds []*string `json:"refreshedRunIds,omitempty" xml:"refreshedRunIds,omitempty" type:"Repeated"`
 	// The refresh status. Valid values:
 	//
@@ -804,7 +891,7 @@ type GetConversationMessagesResponseBodyDataRunRefresh struct {
 	//
 	// refreshed
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The list of IDs for the runs whose latest status could not be confirmed. A maximum of five IDs are returned.
+	// The list of IDs of the runs whose latest status could not be confirmed. A maximum of five IDs are returned.
 	UnconfirmedRunIds []*string `json:"unconfirmedRunIds,omitempty" xml:"unconfirmedRunIds,omitempty" type:"Repeated"`
 }
 

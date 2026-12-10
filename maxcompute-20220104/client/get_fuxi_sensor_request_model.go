@@ -38,19 +38,19 @@ type GetFuxiSensorRequest struct {
 	//
 	// accessId
 	AccessId *string `json:"accessId,omitempty" xml:"accessId,omitempty"`
-	// The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.
+	// The legacy authentication parameter. You do not need to provide an AccessKey secret in this field for the current operation.
 	//
 	// example:
 	//
 	// accessKey
 	AccessKey *string `json:"accessKey,omitempty" xml:"accessKey,omitempty"`
-	// The legacy authentication parameter. This parameter is optional because the current operation uses the request identity to access the job instance.
+	// The legacy authentication parameter. This parameter can be omitted because the current operation uses the request identity to access the job instance.
 	//
 	// example:
 	//
 	// BEARER_TOKEN
 	AuthType *string `json:"authType,omitempty" xml:"authType,omitempty"`
-	// The query parameters. This parameter must include the log ID logId, the start time from, and the end time to. Time values use integer strings, and from must not be greater than to.
+	// The query parameters. The value must include the log ID logId, the start time from, and the end time to. Time values are integer strings, and from must not be greater than to.
 	//
 	// example:
 	//
@@ -62,19 +62,19 @@ type GetFuxiSensorRequest struct {
 	//
 	// https://service.cn-hangzhou.maxcompute.aliyun.com/api
 	H *string `json:"h,omitempty" xml:"h,omitempty"`
-	// The instance ID is obtained from the path parameter instance. You can omit this query parameter.
+	// The instance ID is obtained from the path parameter instance. This query parameter can be omitted.
 	//
 	// example:
 	//
 	// 20261204000000000example
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The project name is obtained from the path parameter project. You can omit this query parameter.
+	// The project name is obtained from the path parameter project. This query parameter can be omitted.
 	//
 	// example:
 	//
 	// example_project
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.
+	// The list of subkeys used by the selected LogView data items. If omitted, the value is an empty list.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type GetFuxiSensorRequest struct {
 	//
 	// token
 	Token *string `json:"token,omitempty" xml:"token,omitempty"`
-	// The legacy account identifier. You can omit this parameter because the current operation uses the request identity.
+	// The legacy account identifier. This parameter can be omitted because the current operation uses the request identity.
 	//
 	// example:
 	//

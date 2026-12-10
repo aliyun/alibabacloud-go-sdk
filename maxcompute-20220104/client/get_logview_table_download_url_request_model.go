@@ -16,7 +16,7 @@ type iGetLogviewTableDownloadUrlRequest interface {
 }
 
 type GetLogviewTableDownloadUrlRequest struct {
-	// The JSON string of extended parameters. Both keys and values are strings. You can use the version key to specify the LogView table data version.
+	// The JSON string of extended parameters. Both keys and values are strings. You can use the version key to specify the version of the LogView table data.
 	//
 	// example:
 	//

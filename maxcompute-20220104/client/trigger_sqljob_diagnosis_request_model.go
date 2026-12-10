@@ -42,7 +42,7 @@ type TriggerSQLJobDiagnosisRequest struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The tenant ID. If omitted, the tenant of the current request is used.
+	// The tenant ID. If omitted, the tenant to which the current request belongs is used.
 	//
 	// example:
 	//

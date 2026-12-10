@@ -22,7 +22,7 @@ type iListAutoMvProjectsResponseBody interface {
 }
 
 type ListAutoMvProjectsResponseBody struct {
-	// The list of project configurations and cursor pagination information.
+	// The list of project configurations and the cursor pagination information.
 	Data *ListAutoMvProjectsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code returned when the request fails.
 	//
@@ -42,7 +42,7 @@ type ListAutoMvProjectsResponseBody struct {
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
+	// The unique identifier of the API request. Provide this identifier when you troubleshoot call issues.
 	//
 	// example:
 	//
@@ -113,7 +113,7 @@ func (s *ListAutoMvProjectsResponseBody) Validate() error {
 }
 
 type ListAutoMvProjectsResponseBodyData struct {
-	// The list of automatic materialized view configurations for projects.
+	// The list of automatic materialized view configurations for the projects.
 	DataList []*ListAutoMvProjectsResponseBodyDataDataList `json:"dataList,omitempty" xml:"dataList,omitempty" type:"Repeated"`
 	// The pagination cursor for the next page.
 	//
@@ -180,7 +180,7 @@ func (s *ListAutoMvProjectsResponseBodyData) Validate() error {
 type ListAutoMvProjectsResponseBodyDataDataList struct {
 	// Indicates whether automatic materialized views are enabled.
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The MaxCompute project name.
+	// The name of the MaxCompute project.
 	//
 	// example:
 	//
@@ -192,7 +192,9 @@ type ListAutoMvProjectsResponseBodyDataDataList struct {
 	//
 	// 100
 	StorageSize *int64 `json:"storageSize,omitempty" xml:"storageSize,omitempty"`
-	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
+	// Deprecated
+	//
+	// **[Deprecated]*	- Do not rely on this field. This operation does not populate this field.
 	SystemGrayscale *bool `json:"systemGrayscale,omitempty" xml:"systemGrayscale,omitempty"`
 }
 

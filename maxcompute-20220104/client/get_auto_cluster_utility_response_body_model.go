@@ -22,7 +22,7 @@ type iGetAutoClusterUtilityResponseBody interface {
 }
 
 type GetAutoClusterUtilityResponseBody struct {
-	// The result of querying the actual benefits of automatic clustering for the tenant.
+	// The results of querying the actual benefits of automatic clustering for the tenant.
 	Data *GetAutoClusterUtilityResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code returned when the request fails.
 	//
@@ -119,19 +119,23 @@ type GetAutoClusterUtilityResponseBodyData struct {
 	//
 	// 12
 	BenefitJobCount *int64 `json:"benefitJobCount,omitempty" xml:"benefitJobCount,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
 	//
 	// example:
 	//
 	// 48.5
 	CuUsage *float64 `json:"cuUsage,omitempty" xml:"cuUsage,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
 	//
 	// example:
 	//
 	// 20261014
 	Date *string `json:"date,omitempty" xml:"date,omitempty"`
-	// The amount of computing resources saved by automatic clustering, in CU hours.
+	// The amount of computing resources saved by automatic clustering, in compute unit (CU) hours.
 	//
 	// example:
 	//
@@ -143,6 +147,8 @@ type GetAutoClusterUtilityResponseBodyData struct {
 	//
 	// 9.75
 	SavedShuffle *float64 `json:"savedShuffle,omitempty" xml:"savedShuffle,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on this field. The example is provided only to illustrate the data type.
 	//
 	// example:

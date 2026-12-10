@@ -24,7 +24,7 @@ type GetAutoMvUtilityRequest struct {
 	//
 	// 20260101
 	From *string `json:"from,omitempty" xml:"from,omitempty"`
-	// The end date of the statistical period in yyyyMMdd format. This date is inclusive and must not be earlier than from.
+	// The end date of the statistical period in yyyyMMdd format. This date is inclusive and must not be earlier than the value of from.
 	//
 	// This parameter is required.
 	//

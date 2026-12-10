@@ -175,6 +175,8 @@ type GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList struct {
 	//
 	// RMB
 	PriceUnit *string `json:"priceUnit,omitempty" xml:"priceUnit,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
@@ -211,7 +213,7 @@ type GetStorageSuggestionSummaryResponseBodyDataStorageCostInfoList struct {
 	//
 	// GB
 	SuggestedUnit *string `json:"suggestedUnit,omitempty" xml:"suggestedUnit,omitempty"`
-	// The summary dimension. standardStorage, lowFreqStorage, and longTermStorage represent standard storage, low-frequency storage, and long-term storage, respectively. totalStorage represents the total.
+	// The summary dimension. standardStorage, lowFreqStorage, and longTermStorage indicate standard, low-frequency, and long-term storage, respectively. totalStorage indicates the total.
 	//
 	// example:
 	//

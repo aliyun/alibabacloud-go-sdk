@@ -28,25 +28,25 @@ type GetDiagnosisCountResponseBody struct {
 	//
 	// 12
 	Data *int64 `json:"data,omitempty" xml:"data,omitempty"`
-	// The error code. This field is empty if the request is successful.
+	// The error code. This parameter is empty if the request is successful.
 	//
 	// example:
 	//
 	// NO_PERMISSION
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. This field is empty if the request is successful.
+	// The error message. This parameter is empty if the request is successful.
 	//
 	// example:
 	//
 	// Access denied.
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The HTTP status code in the response body. This field is empty if the query is successful.
+	// The HTTP status code in the response body. This parameter is empty if the query is successful.
 	//
 	// example:
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique identifier of the request. You can use this ID for troubleshooting.
+	// The unique identifier of the request. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//

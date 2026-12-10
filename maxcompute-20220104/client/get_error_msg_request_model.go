@@ -38,7 +38,7 @@ type GetErrorMsgRequest struct {
 	//
 	// accessId
 	AccessId *string `json:"accessId,omitempty" xml:"accessId,omitempty"`
-	// The legacy authentication parameter. You do not need to provide an AccessKey secret in this field for the current operation.
+	// The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type GetErrorMsgRequest struct {
 	//
 	// BEARER_TOKEN
 	AuthType *string `json:"authType,omitempty" xml:"authType,omitempty"`
-	// The job parsing parameters. You can set the type parameter to sqlrt or maxframe_create_session. By default, the SQL job parser is used.
+	// The job parsing parameters. You can set the type to sqlrt or maxframe_create_session. By default, the SQL job parser is used.
 	//
 	// example:
 	//
@@ -62,19 +62,19 @@ type GetErrorMsgRequest struct {
 	//
 	// https://service.cn-hangzhou.maxcompute.aliyun.com/api
 	H *string `json:"h,omitempty" xml:"h,omitempty"`
-	// The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.
+	// The instance ID obtained from the path parameter instance. You can omit this query parameter.
 	//
 	// example:
 	//
 	// 20261204000000000example
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The project name, which is obtained from the project path parameter. You can omit this query parameter.
+	// The project name obtained from the path parameter project. You can omit this query parameter.
 	//
 	// example:
 	//
 	// example_project
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.
+	// The list of subkeys used by the selected LogView data items. If omitted, the value is an empty list.
 	//
 	// example:
 	//

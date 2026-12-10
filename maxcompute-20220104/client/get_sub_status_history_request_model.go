@@ -38,19 +38,19 @@ type GetSubStatusHistoryRequest struct {
 	//
 	// accessId
 	AccessId *string `json:"accessId,omitempty" xml:"accessId,omitempty"`
-	// The legacy authentication parameter. You do not need to provide an AccessKey secret in this field for the current operation.
+	// The legacy authentication parameter. You do not need to provide an AccessKey Secret in this field for the current operation.
 	//
 	// example:
 	//
 	// accessKey
 	AccessKey *string `json:"accessKey,omitempty" xml:"accessKey,omitempty"`
-	// The legacy authentication parameter. You can omit this parameter because the current operation uses the request identity to access the job instance.
+	// The legacy authentication parameter. This parameter is optional because the current operation uses the request identity to access the job instance.
 	//
 	// example:
 	//
 	// BEARER_TOKEN
 	AuthType *string `json:"authType,omitempty" xml:"authType,omitempty"`
-	// The extended query parameters. Use a JSON object in which both keys and values are strings. If you omit this parameter, an empty object is used.
+	// The extended query parameters. Use a JSON object where both keys and values are strings. If omitted, an empty object is used.
 	//
 	// example:
 	//
@@ -62,19 +62,19 @@ type GetSubStatusHistoryRequest struct {
 	//
 	// https://service.cn-hangzhou.maxcompute.aliyun.com/api
 	H *string `json:"h,omitempty" xml:"h,omitempty"`
-	// The instance ID, which is obtained from the instance path parameter. You can omit this query parameter.
+	// The instance ID. This query parameter is optional because the value is obtained from the instance path parameter.
 	//
 	// example:
 	//
 	// 20261204000000000example
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The project name, which is obtained from the project path parameter. You can omit this query parameter.
+	// The project name. This query parameter is optional because the value is obtained from the project path parameter.
 	//
 	// example:
 	//
 	// example_project
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// The list of subkeys used by the selected LogView data items. If you omit this parameter, an empty list is used.
+	// The list of subkeys used by the selected LogView data items. If omitted, an empty list is used.
 	//
 	// example:
 	//

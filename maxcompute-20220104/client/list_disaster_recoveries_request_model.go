@@ -26,13 +26,13 @@ type ListDisasterRecoveriesRequest struct {
 	//
 	// 1
 	PageNumber *int64 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The maximum number of projects to return per page. Default value: 10. The value must be greater than 0. If the value exceeds 50, 50 is used.
+	// The maximum number of projects to return per page. Default value: 10. The value must be greater than 0. If the value exceeds 50, it is processed as 50.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The project name used for fuzzy filtering. If omitted, all matching projects are queried.
+	// The project name for fuzzy filtering. If omitted, all matching projects are queried.
 	//
 	// example:
 	//

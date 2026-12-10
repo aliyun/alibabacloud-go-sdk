@@ -22,27 +22,27 @@ type iGetDisasterRecoveryResponseBody interface {
 }
 
 type GetDisasterRecoveryResponseBody struct {
-	// The disaster recovery details of the specified project. This field is empty if no disaster recovery registration records exist.
+	// The disaster recovery details of the specified project. This parameter is empty if no disaster recovery registration record exists.
 	Data *GetDisasterRecoveryResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The error code. This field is empty if the query is successful.
+	// The error code. This parameter is empty if the query is successful.
 	//
 	// example:
 	//
 	// NO_PERMISSION
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. This field is empty if the query is successful.
+	// The error message. This parameter is empty if the query is successful.
 	//
 	// example:
 	//
 	// Access denied.
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The HTTP status code in the response body. This field is empty if the query is successful.
+	// The HTTP status code in the response body. This parameter is empty if the query is successful.
 	//
 	// example:
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique identifier of the request. You can use this ID to troubleshoot issues.
+	// The unique identifier of the request, which can be used for troubleshooting.
 	//
 	// example:
 	//
@@ -119,7 +119,7 @@ type GetDisasterRecoveryResponseBodyData struct {
 	//
 	// {"cn-hangzhou-h":{"storageAzStatus":"inuse","computeAzStatus":"inuse"}}
 	AzStatusDetail map[string]*DataAzStatusDetailValue `json:"azStatusDetail,omitempty" xml:"azStatusDetail,omitempty"`
-	// The creation time of the disaster recovery. This field is not returned by the current operation.
+	// The time when disaster recovery was created. This field is not returned by the current API operation.
 	//
 	// example:
 	//
@@ -131,7 +131,7 @@ type GetDisasterRecoveryResponseBodyData struct {
 	//
 	// 1048576
 	DataSize *int64 `json:"dataSize,omitempty" xml:"dataSize,omitempty"`
-	// The creation time of the disaster recovery registration for the project. The value is a UNIX timestamp in milliseconds.
+	// The creation time of the disaster recovery registration for the project, represented as a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -139,31 +139,31 @@ type GetDisasterRecoveryResponseBodyData struct {
 	DrCreateTime *int64 `json:"drCreateTime,omitempty" xml:"drCreateTime,omitempty"`
 	// The storage disaster recovery status of the project. Valid values:
 	//
-	// - preparing: Enabling.
+	// - preparing: Disaster recovery is being enabled.
 	//
-	// - inuse: Enabled.
+	// - inuse: Disaster recovery is enabled.
 	//
-	// - shrinking: Disabling.
+	// - shrinking: Disaster recovery is being disabled.
 	//
-	// - normal: Restored to normal storage.
+	// - normal: Storage is restored to normal.
 	//
-	// - failed: The status transition failed.
+	// - failed: Status transition failed.
 	//
 	// example:
 	//
 	// inuse
 	DrStatus *string `json:"drStatus,omitempty" xml:"drStatus,omitempty"`
-	// This field is not returned by the current operation.
+	// This field is not returned by the current API operation.
 	//
 	// example:
 	//
 	// 1
 	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// Specifies whether disaster recovery is enabled for compute resources.
+	// Indicates whether disaster recovery is enabled for compute.
 	IsComputeDr *bool `json:"isComputeDr,omitempty" xml:"isComputeDr,omitempty"`
-	// Specifies whether disaster recovery is enabled for resources.
+	// Indicates whether disaster recovery is enabled for resources.
 	IsResourceDr *bool `json:"isResourceDr,omitempty" xml:"isResourceDr,omitempty"`
-	// The time when the default compute quota of the project was last switched to another zone. The value is a UNIX timestamp in milliseconds. This field is empty if no switchover time is available.
+	// The time when the default compute quota of the project last switched zones, represented as a UNIX timestamp in milliseconds. This field is empty if no switch time is available.
 	//
 	// example:
 	//
@@ -175,19 +175,19 @@ type GetDisasterRecoveryResponseBodyData struct {
 	//
 	// demo_project
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// The quota name. This field is not returned by the current operation.
+	// The quota name. This field is not returned by the current API operation.
 	//
 	// example:
 	//
 	// quota-demo
 	QuotaNickname *string `json:"quotaNickname,omitempty" xml:"quotaNickname,omitempty"`
-	// The region. This field is not returned by the current operation.
+	// The region. This field is not returned by the current API operation.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The running status. This field is not returned by the current operation.
+	// The running status. This field is not returned by the current API operation.
 	//
 	// example:
 	//

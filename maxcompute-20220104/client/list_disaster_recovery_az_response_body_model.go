@@ -22,21 +22,21 @@ type iListDisasterRecoveryAzResponseBody interface {
 }
 
 type ListDisasterRecoveryAzResponseBody struct {
-	// The query result of the zone-disaster recovery zones for the project.
+	// The query results for the zone-disaster recovery zones of the project.
 	Data *ListDisasterRecoveryAzResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The error code. This parameter is empty if the query is successful.
+	// The error code. Empty if the query is successful.
 	//
 	// example:
 	//
 	// NO_PERMISSION
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. This parameter is empty if the query is successful.
+	// The error message. Empty if the query is successful.
 	//
 	// example:
 	//
 	// Access denied.
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The HTTP status code in the response body. This parameter is empty if the query is successful.
+	// The HTTP status code in the response body. Empty if the query is successful.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ func (s *ListDisasterRecoveryAzResponseBodyData) Validate() error {
 }
 
 type ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZones struct {
-	// The ID of the zone corresponding to this entry.
+	// The zone ID corresponding to this entry.
 	//
 	// example:
 	//
@@ -160,13 +160,13 @@ type ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZones stru
 	//
 	// 1048576
 	DataSize *int64 `json:"dataSize,omitempty" xml:"dataSize,omitempty"`
-	// This field is not returned by the current API operation.
+	// Not returned by the current API operation.
 	//
 	// example:
 	//
 	// 1
 	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// The name of the project.
+	// The project name.
 	//
 	// example:
 	//
@@ -190,7 +190,7 @@ type ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZones stru
 	//
 	// demo_quota
 	QuotaNickname *string `json:"quotaNickname,omitempty" xml:"quotaNickname,omitempty"`
-	// The region. This field is not returned by the current API operation.
+	// The region. Not returned by the current API operation.
 	//
 	// example:
 	//
@@ -344,7 +344,7 @@ func (s *ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZones)
 }
 
 type ListDisasterRecoveryAzResponseBodyDataDisasterRecoveriesAvailableZonesStatus struct {
-	// The compute disaster recovery status. A value of inuse is returned for the zone where the source cluster resides, and a value of reserved is returned for the zone where the disaster recovery cluster resides. This value is not set for other zones.
+	// The compute disaster recovery status. inuse is returned for the zone where the source cluster resides, reserved is returned for the zone where the disaster recovery cluster resides, and this value is not set for other zones.
 	//
 	// example:
 	//

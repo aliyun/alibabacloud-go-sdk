@@ -22,7 +22,7 @@ type iGetAutoClusterEstimatedUtilityResponseBody interface {
 }
 
 type GetAutoClusterEstimatedUtilityResponseBody struct {
-	// The result of the query for the estimated benefits of automatic clustering for the tenant.
+	// The result of the query on the estimated benefits of auto-clustering for the tenant.
 	Data *GetAutoClusterEstimatedUtilityResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error code returned when the request fails.
 	//
@@ -42,7 +42,7 @@ type GetAutoClusterEstimatedUtilityResponseBody struct {
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique identifier of the API request. Provide this identifier when troubleshooting issues.
+	// The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
 	//
 	// example:
 	//
@@ -119,30 +119,36 @@ type GetAutoClusterEstimatedUtilityResponseBodyData struct {
 	//
 	// 12
 	BenefitJobCount *int64 `json:"benefitJobCount,omitempty" xml:"benefitJobCount,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
 	//
 	// example:
 	//
 	// 48.5
 	CuUsage *float64 `json:"cuUsage,omitempty" xml:"cuUsage,omitempty"`
-	// The actual date of the analysis batch used to summarize the estimated benefits, in the yyyyMMdd format.
+	// The actual date of the analysis batch used to aggregate the estimated benefits, in the yyyyMMdd format.
 	//
 	// example:
 	//
 	// 20251123
 	Date *string `json:"date,omitempty" xml:"date,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
 	//
 	// example:
 	//
 	// 8.5
 	SavedCu *float64 `json:"savedCu,omitempty" xml:"savedCu,omitempty"`
-	// The total estimated amount of Shuffle data that can be saved by the eligible job instances, in GB.
+	// The total estimated volume of shuffle data that can be saved by the eligible job instances, in GB.
 	//
 	// example:
 	//
 	// 9.75
 	SavedShuffle *float64 `json:"savedShuffle,omitempty" xml:"savedShuffle,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- This field is deprecated and is no longer returned. Do not rely on it. The example is provided only to illustrate the data type.
 	//
 	// example:

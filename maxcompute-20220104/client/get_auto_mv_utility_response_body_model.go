@@ -42,7 +42,7 @@ type GetAutoMvUtilityResponseBody struct {
 	//
 	// 200
 	HttpCode *int32 `json:"httpCode,omitempty" xml:"httpCode,omitempty"`
-	// The unique identifier of the API request. Provide this identifier when troubleshooting call issues.
+	// The unique identifier of the API request. Provide this identifier when troubleshooting API call issues.
 	//
 	// example:
 	//
@@ -119,19 +119,21 @@ type GetAutoMvUtilityResponseBodyData struct {
 	//
 	// 12
 	Count *int64 `json:"count,omitempty" xml:"count,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This field is not populated for range summaries.
 	//
 	// example:
 	//
 	// null
 	Date *string `json:"date,omitempty" xml:"date,omitempty"`
-	// The amount of compute data saved. For the unit, see savedCalculationUnit.
+	// The volume of compute data saved. The unit is specified by savedCalculationUnit.
 	//
 	// example:
 	//
 	// 180
 	SavedCalculation *float64 `json:"savedCalculation,omitempty" xml:"savedCalculation,omitempty"`
-	// The compute costs saved. For the currency, see savedCalculationPriceUnit.
+	// The compute costs saved. The currency is specified by savedCalculationPriceUnit.
 	//
 	// example:
 	//
@@ -143,7 +145,7 @@ type GetAutoMvUtilityResponseBodyData struct {
 	//
 	// RMB
 	SavedCalculationPriceUnit *string `json:"savedCalculationPriceUnit,omitempty" xml:"savedCalculationPriceUnit,omitempty"`
-	// The unit of the saved compute data.
+	// The unit of the saved compute data volume.
 	//
 	// example:
 	//
@@ -161,7 +163,7 @@ type GetAutoMvUtilityResponseBodyData struct {
 	//
 	// 4800
 	SavedTime *float64 `json:"savedTime,omitempty" xml:"savedTime,omitempty"`
-	// The average storage usage during the statistical period. For the unit, see usedStorageUnit.
+	// The average storage usage during the statistical period. The unit is specified by usedStorageUnit.
 	//
 	// example:
 	//

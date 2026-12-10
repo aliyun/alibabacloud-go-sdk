@@ -18,7 +18,7 @@ type iListAllTenantRolesResponseBody interface {
 type ListAllTenantRolesResponseBody struct {
 	// The list of tenant roles.
 	Data *ListAllTenantRolesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The unique identifier of the API request. Provide this identifier when you troubleshoot API call issues.
+	// The unique ID of the API request. You can provide this ID to troubleshoot API call issues.
 	//
 	// example:
 	//
@@ -97,14 +97,18 @@ func (s *ListAllTenantRolesResponseBodyData) Validate() error {
 }
 
 type ListAllTenantRolesResponseBodyDataRoles struct {
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	Acl *ListAllTenantRolesResponseBodyDataRolesAcl `json:"acl,omitempty" xml:"acl,omitempty" type:"Struct"`
-	// The name of the tenant role. You can query role names by calling ListAllTenantRoles.
+	// The name of the tenant role. You can query the name by calling ListAllTenantRoles.
 	//
 	// example:
 	//
 	// example_reader
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. Query policies by calling GetTenantRolePolicy.
 	//
 	// example:
@@ -173,16 +177,28 @@ func (s *ListAllTenantRolesResponseBodyDataRoles) Validate() error {
 }
 
 type ListAllTenantRolesResponseBodyDataRolesAcl struct {
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	Function []*ListAllTenantRolesResponseBodyDataRolesAclFunction `json:"function,omitempty" xml:"function,omitempty" type:"Repeated"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	Instance []*ListAllTenantRolesResponseBodyDataRolesAclInstance `json:"instance,omitempty" xml:"instance,omitempty" type:"Repeated"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	Package []*ListAllTenantRolesResponseBodyDataRolesAclPackage `json:"package,omitempty" xml:"package,omitempty" type:"Repeated"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	Project []*ListAllTenantRolesResponseBodyDataRolesAclProject `json:"project,omitempty" xml:"project,omitempty" type:"Repeated"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	Resource []*ListAllTenantRolesResponseBodyDataRolesAclResource `json:"resource,omitempty" xml:"resource,omitempty" type:"Repeated"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	Table []*ListAllTenantRolesResponseBodyDataRolesAclTable `json:"table,omitempty" xml:"table,omitempty" type:"Repeated"`
 }
@@ -308,8 +324,12 @@ func (s *ListAllTenantRolesResponseBodyDataRolesAcl) Validate() error {
 }
 
 type ListAllTenantRolesResponseBodyDataRolesAclFunction struct {
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	Actions []*string `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
@@ -349,8 +369,12 @@ func (s *ListAllTenantRolesResponseBodyDataRolesAclFunction) Validate() error {
 }
 
 type ListAllTenantRolesResponseBodyDataRolesAclInstance struct {
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	Actions []*string `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
@@ -390,8 +414,12 @@ func (s *ListAllTenantRolesResponseBodyDataRolesAclInstance) Validate() error {
 }
 
 type ListAllTenantRolesResponseBodyDataRolesAclPackage struct {
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	Actions []*string `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
@@ -431,8 +459,12 @@ func (s *ListAllTenantRolesResponseBodyDataRolesAclPackage) Validate() error {
 }
 
 type ListAllTenantRolesResponseBodyDataRolesAclProject struct {
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	Actions []*string `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
@@ -472,8 +504,12 @@ func (s *ListAllTenantRolesResponseBodyDataRolesAclProject) Validate() error {
 }
 
 type ListAllTenantRolesResponseBodyDataRolesAclResource struct {
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	Actions []*string `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
@@ -513,8 +549,12 @@ func (s *ListAllTenantRolesResponseBodyDataRolesAclResource) Validate() error {
 }
 
 type ListAllTenantRolesResponseBodyDataRolesAclTable struct {
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	Actions []*string `json:"actions,omitempty" xml:"actions,omitempty" type:"Repeated"`
+	// Deprecated
+	//
 	// **[Deprecated]*	- Do not rely on this field. This API operation does not populate this field.
 	//
 	// example:
