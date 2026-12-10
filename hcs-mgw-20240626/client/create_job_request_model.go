@@ -14,7 +14,7 @@ type iCreateJobRequest interface {
 }
 
 type CreateJobRequest struct {
-	// The details for creating the migration task.
+	// The details of the migration job to be created.
 	//
 	// This parameter is required.
 	ImportJob *CreateJobInfo `json:"ImportJob,omitempty" xml:"ImportJob,omitempty"`

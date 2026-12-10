@@ -18,17 +18,25 @@ type iGetAgentStatusResp interface {
 }
 
 type GetAgentStatusResp struct {
+	// The internal IP address of the user agent.
+	//
 	// example:
 	//
 	// 192.168.0.2
 	AgentIP *string `json:"AgentIP,omitempty" xml:"AgentIP,omitempty"`
+	// The user agent version.
+	//
 	// example:
 	//
 	// 1.5.0
 	AgentVersion *string `json:"AgentVersion,omitempty" xml:"AgentVersion,omitempty"`
-	// The agent state.\\
+	// The agent status. Valid values:
 	//
-	// Valid values: OK, Disconnected, and NoResponse.
+	// - OK: Normal.
+	//
+	// - Disconnected: The agent is disconnected.
+	//
+	// - NoResponse: The agent does not respond.
 	//
 	// example:
 	//

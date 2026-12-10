@@ -16,9 +16,9 @@ type iListAddressRequest interface {
 }
 
 type ListAddressRequest struct {
-	// Specifies the number of migration addresses to be returned.<br>
+	// Specifies the number of migration addresses to return.
 	//
-	// Valid values: 0 - 1000 (excluding 0).<br>
+	// Valid values: greater than 0 and less than or equal to 1000.
 	//
 	// Default value: 1000.
 	//
@@ -26,9 +26,9 @@ type ListAddressRequest struct {
 	//
 	// 100
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// The marker after which the migration addresses are listed.<br>
+	// Specifies the marker after which migration addresses are listed.
 	//
-	// By default, this parameter is left empty.
+	// Default value: none.
 	//
 	// example:
 	//

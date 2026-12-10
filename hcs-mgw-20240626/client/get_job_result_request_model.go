@@ -14,7 +14,7 @@ type iGetJobResultRequest interface {
 }
 
 type GetJobResultRequest struct {
-	// The execution ID of the task.
+	// The task execution ID.
 	//
 	// This parameter is required.
 	//

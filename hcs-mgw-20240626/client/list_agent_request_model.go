@@ -16,9 +16,9 @@ type iListAgentRequest interface {
 }
 
 type ListAgentRequest struct {
-	// Specifies the number of agents to be returned.\\
+	// Specifies the number of agents to return.
 	//
-	// Valid values: 0 - 1000.\\
+	// Valid values: greater than 0 and less than or equal to 1000.
 	//
 	// Default value: 1000.
 	//
@@ -26,9 +26,9 @@ type ListAgentRequest struct {
 	//
 	// 100
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// The marker after which the agents are listed.\\
+	// Specifies the marker after which to list agents.
 	//
-	// By default, this parameter is left empty.
+	// Default value: None.
 	//
 	// example:
 	//

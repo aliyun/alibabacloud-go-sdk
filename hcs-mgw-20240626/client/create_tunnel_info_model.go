@@ -16,7 +16,7 @@ type iCreateTunnelInfo interface {
 }
 
 type CreateTunnelInfo struct {
-	// The tags in the key:value format.\\
+	// The tags in the key:value format.\
 	//
 	// The value can contain letters, digits, hyphens (-), underscores (_), and commas (,). The value can be up to 1,024 characters in length.
 	//

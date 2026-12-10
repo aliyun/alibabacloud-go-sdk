@@ -14,7 +14,7 @@ type iGetJobResponseBody interface {
 }
 
 type GetJobResponseBody struct {
-	// The task details.
+	// The details of the migration job.
 	ImportJob *GetJobResp `json:"ImportJob,omitempty" xml:"ImportJob,omitempty"`
 }
 

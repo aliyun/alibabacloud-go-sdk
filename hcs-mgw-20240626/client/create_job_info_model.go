@@ -19,6 +19,8 @@ type iCreateJobInfo interface {
 	GetCreateReport() *bool
 	SetDestAddress(v string) *CreateJobInfo
 	GetDestAddress() *string
+	SetEnableIncrement(v bool) *CreateJobInfo
+	GetEnableIncrement() *bool
 	SetEnableMultiVersioning(v bool) *CreateJobInfo
 	GetEnableMultiVersioning() *bool
 	SetFilterRule(v *FilterRule) *CreateJobInfo
@@ -56,7 +58,7 @@ type CreateJobInfo struct {
 	AppendableToNormal *bool `json:"AppendableToNormal,omitempty" xml:"AppendableToNormal,omitempty"`
 	// The audit method.
 	Audit *Audit `json:"Audit,omitempty" xml:"Audit,omitempty"`
-	// Specifies whether to transform the target of a symbolic link. When migrating data from OSS to a local server, from a local server to OSS, or between two local servers, set this parameter to \\`true\\` to ensure that symbolic links can be accessed after migration.
+	// Specifies whether to convert the symbolic link target. When the source and destination data addresses are OSS to local, local to OSS, or local to local, you can specify this parameter to convert the symbolic link target so that the migrated symbolic links can be accessed normally.
 	//
 	// example:
 	//
@@ -68,7 +70,7 @@ type CreateJobInfo struct {
 	//
 	// true
 	CreateReport *bool `json:"CreateReport,omitempty" xml:"CreateReport,omitempty"`
-	// The name of the destination data address.
+	// The destination data address name.
 	//
 	// This parameter is required.
 	//
@@ -76,7 +78,9 @@ type CreateJobInfo struct {
 	//
 	// test_dest_address
 	DestAddress *string `json:"DestAddress,omitempty" xml:"DestAddress,omitempty"`
-	// Specifies whether to migrate multiple object versions. Multi-version migration is not supported.
+	// Specifies whether the task is an incremental synchronization task. Set this parameter to true for synchronization tasks. If this is an incremental task, the source data address must have QueueConfig configured. Default value: false.
+	EnableIncrement *bool `json:"EnableIncrement,omitempty" xml:"EnableIncrement,omitempty"`
+	// Specifies whether to migrate multiple versions. Multi-version migration is not supported.
 	//
 	// example:
 	//
@@ -84,11 +88,9 @@ type CreateJobInfo struct {
 	EnableMultiVersioning *bool `json:"EnableMultiVersioning,omitempty" xml:"EnableMultiVersioning,omitempty"`
 	// The filter rule.
 	FilterRule *FilterRule `json:"FilterRule,omitempty" xml:"FilterRule,omitempty"`
-	// The task throttling settings.
+	// The task throttling.
 	ImportQos *ImportQos `json:"ImportQos,omitempty" xml:"ImportQos,omitempty"`
-	// The task name.<br>
-	//
-	// The name must be 3 to 63 characters in length and can contain lowercase letters, digits, hyphens (-), and underscores (_). The name is case-sensitive and must be UTF-8 encoded. It cannot start with a hyphen (-) or an underscore (_). This parameter cannot be empty.<br>
+	// The task name. Valid values: lowercase letters, digits, and special characters such as hyphens (-) and underscores (_). The name must be 3 to 63 characters in length, case-sensitive, and UTF-8 encoded. It cannot start with a hyphen (-) or an underscore (_), and cannot be empty.
 	//
 	// This parameter is required.
 	//
@@ -96,9 +98,11 @@ type CreateJobInfo struct {
 	//
 	// test_name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The file overwrite mode.<br>
+	// The file overwrite mode. Valid values:
 	//
-	// Valid values: \\`never\\` and \\`always\\`. \\`never\\`: Does not overwrite existing files. \\`always\\`: Overwrites existing files.<br>
+	// - never: Do not overwrite.
+	//
+	// - always: Overwrite.
 	//
 	// This parameter is required.
 	//
@@ -106,7 +110,7 @@ type CreateJobInfo struct {
 	//
 	// always
 	OverwriteMode *string `json:"OverwriteMode,omitempty" xml:"OverwriteMode,omitempty"`
-	// The parent task ID. Specify this ID when you create a subtask to retry failed file transfers.
+	// The parent task ID. You can specify the parent task ID when you create a subtask to retry failed files.
 	//
 	// example:
 	//
@@ -114,7 +118,7 @@ type CreateJobInfo struct {
 	ParentVersion *string `json:"ParentVersion,omitempty" xml:"ParentVersion,omitempty"`
 	// The scheduling rule.
 	ScheduleRule *ScheduleRule `json:"ScheduleRule,omitempty" xml:"ScheduleRule,omitempty"`
-	// The name of the source data address.
+	// The source data address name.
 	//
 	// This parameter is required.
 	//
@@ -122,31 +126,31 @@ type CreateJobInfo struct {
 	//
 	// test_src_address
 	SrcAddress *string `json:"SrcAddress,omitempty" xml:"SrcAddress,omitempty"`
-	// The tags, in key-value format.<br>
-	//
-	// Allowed characters include uppercase and lowercase letters, digits, hyphens (-), and underscores (_). The maximum length is 1024 characters.<br>
+	// The tags in key-value format. Allowed characters: uppercase and lowercase letters, digits, and special characters such as hyphens (-), underscores (_), and commas (,). Maximum length: 1,024 characters.
 	//
 	// example:
 	//
 	// K1:V1,K2:V2
 	Tags *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// Specifies the StorageClass for destination files. The destination address can only be OSS. Valid values: Standard, IA, Archive, ColdArchive, DeepColdArchive.
+	// The storage class of the destination file. The destination address must be OSS. Valid values: Standard, IA, Archive, ColdArchive, and DeepColdArchive.
 	//
 	// example:
 	//
 	// Standard
 	TargetStorageClass *string `json:"TargetStorageClass,omitempty" xml:"TargetStorageClass,omitempty"`
-	// The file transfer mode.<br>
+	// The file transfer mode. Valid values:
 	//
-	// Valid values: \\`all\\` (full transfer) and \\`lastmodified\\` (incremental transfer).<br>
+	// - all: Full transfer.
 	//
-	// \\`OverwriteMode\\` and \\`TransferMode\\` are used together:<br><br>
+	// - lastmodified: Incremental transfer.
 	//
-	// - \\`always\\` and \\`all\\`: Forces a full overwrite.
+	// You can combine OverwriteMode and TransferMode as follows:
 	//
-	// - \\`always\\` and \\`lastmodified\\`: Overwrites files based on their last modified time.
+	// - always and all: Force overwrite.
 	//
-	// - \\`never\\` and an empty value for \\`TransferMode\\`: Does not overwrite files with the same name.
+	// - always and lastmodified: Overwrite based on the last modified time of the file.
+	//
+	// - never and empty value: Do not overwrite files with the same name.
 	//
 	// This parameter is required.
 	//
@@ -154,13 +158,13 @@ type CreateJobInfo struct {
 	//
 	// all
 	TransferMode *string `json:"TransferMode,omitempty" xml:"TransferMode,omitempty"`
-	// Specifies whether to preserve the lastModifyTime. Default value: true.
+	// Specifies whether to retain the last modified time. Default value: true.
 	//
 	// example:
 	//
 	// true
 	WithLastModifyTime *bool `json:"WithLastModifyTime,omitempty" xml:"WithLastModifyTime,omitempty"`
-	// Specifies whether to migrate the StorageClass property. This is allowed only for OSS-to-OSS migration.
+	// Specifies whether to migrate the storage class property. This is only allowed for OSS-to-OSS migration.
 	//
 	// example:
 	//
@@ -194,6 +198,10 @@ func (s *CreateJobInfo) GetCreateReport() *bool {
 
 func (s *CreateJobInfo) GetDestAddress() *string {
 	return s.DestAddress
+}
+
+func (s *CreateJobInfo) GetEnableIncrement() *bool {
+	return s.EnableIncrement
 }
 
 func (s *CreateJobInfo) GetEnableMultiVersioning() *bool {
@@ -270,6 +278,11 @@ func (s *CreateJobInfo) SetCreateReport(v bool) *CreateJobInfo {
 
 func (s *CreateJobInfo) SetDestAddress(v string) *CreateJobInfo {
 	s.DestAddress = &v
+	return s
+}
+
+func (s *CreateJobInfo) SetEnableIncrement(v bool) *CreateJobInfo {
+	s.EnableIncrement = &v
 	return s
 }
 

@@ -43,6 +43,8 @@ type iAddressDetail interface {
 	GetInvRole() *string
 	SetPrefix(v string) *AddressDetail
 	GetPrefix() *string
+	SetQueueConfig(v *QueueConfig) *AddressDetail
+	GetQueueConfig() *QueueConfig
 	SetRegionId(v string) *AddressDetail
 	GetRegionId() *string
 	SetRole(v string) *AddressDetail
@@ -50,7 +52,7 @@ type iAddressDetail interface {
 }
 
 type AddressDetail struct {
-	// The AccessKey ID used to access the bucket.
+	// The AccessKey ID of the storage space.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +60,7 @@ type AddressDetail struct {
 	//
 	// test_access_id
 	AccessId *string `json:"AccessId,omitempty" xml:"AccessId,omitempty"`
-	// The AccessKey Secret used to access the bucket.
+	// The AccessKey secret of the storage space.
 	//
 	// This parameter is required.
 	//
@@ -66,27 +68,27 @@ type AddressDetail struct {
 	//
 	// test_secret_key
 	AccessSecret *string `json:"AccessSecret,omitempty" xml:"AccessSecret,omitempty"`
-	// The address type. Valid values:
+	// The data address type. Valid values:
 	//
-	// Object storage: `oss`, `s3`, `qiniu`, `cos`, `bos`, `obs`, `ks3`, `ucloud`, `upyun`, `azure`, `gcp`, and `tos`.
+	// - Object storage: oss, s3, qiniu, cos, bos, obs, ks3, ucloud, upyun, azure, gcp, and tos
 	//
-	// File storage: `local`, `obsfs`, and `ftp`.
+	// - File storage: local, obsfs, and ftp
 	//
-	// Inventory: `inv`.
+	// - Inventory: inv
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// ossinv
+	// oss
 	AddressType *string `json:"AddressType,omitempty" xml:"AddressType,omitempty"`
-	// A list of agents required to access data over a leased line or a VPN connection.
+	// The associated agent. To access data through Express Connect circuits or VPNs, you must associate an agent.
 	//
 	// example:
 	//
 	// agent1,agent2
 	AgentList *string `json:"AgentList,omitempty" xml:"AgentList,omitempty"`
-	// The name of the bucket.
+	// The storage space.
 	//
 	// This parameter is required.
 	//
@@ -94,13 +96,13 @@ type AddressDetail struct {
 	//
 	// test_bucket
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
-	// Specifies the underlying storage type, such as `oss`, `s3`, or `obs`, when `AddressType` is `inv`.
+	// The data type used for general inventory. When AddressType is set to inv, DataType specifies the actual storage type. Valid values: oss, s3, and obs.
 	//
 	// example:
 	//
 	// oss
 	DataType *string `json:"DataType,omitempty" xml:"DataType,omitempty"`
-	// The domain of the bucket.
+	// The domain name of the storage space.
 	//
 	// This parameter is required.
 	//
@@ -109,69 +111,69 @@ type AddressDetail struct {
 	// test_domain
 	Domain         *string         `json:"Domain,omitempty" xml:"Domain,omitempty"`
 	HdfsAuthConfig *HdfsAuthConfig `json:"HdfsAuthConfig,omitempty" xml:"HdfsAuthConfig,omitempty"`
-	// The AccessKey ID used to access the inventory bucket.
+	// The AccessKey ID of the inventory storage space.
 	//
 	// example:
 	//
 	// test_inv_access_id
 	InvAccessId *string `json:"InvAccessId,omitempty" xml:"InvAccessId,omitempty"`
-	// The AccessKey Secret used to access the inventory bucket.
+	// The AccessKey secret of the inventory storage space.
 	//
 	// example:
 	//
 	// test_inv_secret_key
 	InvAccessSecret *string `json:"InvAccessSecret,omitempty" xml:"InvAccessSecret,omitempty"`
-	// The name of the inventory bucket.
+	// The inventory storage space.
 	//
 	// example:
 	//
 	// test_inv_bucket
 	InvBucket *string `json:"InvBucket,omitempty" xml:"InvBucket,omitempty"`
-	// The domain of the inventory bucket.
+	// The domain name of the inventory storage space.
 	//
 	// example:
 	//
 	// test_inv_domain
 	InvDomain *string `json:"InvDomain,omitempty" xml:"InvDomain,omitempty"`
-	// The type of the inventory bucket.<br>
-	//
-	// Valid values: `oss` and `s3`.<br>
+	// The type of the inventory storage space. Valid values: oss and s3.
 	//
 	// example:
 	//
 	// oss
 	InvLocation *string `json:"InvLocation,omitempty" xml:"InvLocation,omitempty"`
-	// The path to the manifest file, which lists the objects and their format.
+	// The inventory manifest file. Specifies the inventory list and format.
 	//
 	// example:
 	//
 	// manifest.json
 	InvPath *string `json:"InvPath,omitempty" xml:"InvPath,omitempty"`
-	// The region of the inventory bucket. This parameter is required for OSS inventory buckets and eliminates the need to specify a domain. Use the OSS-specific region ID format.
+	// The region of the inventory storage space. If the inventory storage space is OSS, you must specify the region of the inventory storage space by using the OSS-specific region ID format, and you do not need to specify the domain name of the inventory storage space.
 	//
 	// example:
 	//
-	// test_inv_region_id
+	// oss-cn-hangzhou
 	InvRegionId *string `json:"InvRegionId,omitempty" xml:"InvRegionId,omitempty"`
-	// The authorization role for the inventory bucket. If the inventory bucket is an OSS bucket, you can use this role to grant access instead of an AccessKey.
+	// The authorized role of the inventory storage space. If the inventory storage space is OSS, you can specify an authorized role instead of specifying the AccessKey pair of the inventory storage space.
 	//
 	// example:
 	//
 	// test_inv_role
 	InvRole *string `json:"InvRole,omitempty" xml:"InvRole,omitempty"`
-	// The object prefix in the bucket.
+	// The prefix of the storage space.
 	//
 	// example:
 	//
 	// test_prefix
 	Prefix *string `json:"Prefix,omitempty" xml:"Prefix,omitempty"`
-	// The region of the bucket. This parameter is required for OSS buckets and eliminates the need to specify a domain. Use the OSS-specific region ID format.
+	// The MSMQ configuration. The source data address for creating a synchronization node must have this configuration.
+	QueueConfig *QueueConfig `json:"QueueConfig,omitempty" xml:"QueueConfig,omitempty"`
+	// The region of the storage space. If the storage space is OSS, you must specify the region of the storage space by using the OSS-specific region ID format, and you do not need to specify the domain name of the storage space.
 	//
 	// example:
 	//
-	// test_region_id
+	// oss-cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The authorization role. If the bucket is an OSS bucket, you can use this role to grant access instead of an AccessKey.
+	// The authorized role. If the storage space is OSS, you can specify an authorized role instead of specifying the AccessKey pair of the storage space.
 	//
 	// example:
 	//
@@ -253,6 +255,10 @@ func (s *AddressDetail) GetInvRole() *string {
 
 func (s *AddressDetail) GetPrefix() *string {
 	return s.Prefix
+}
+
+func (s *AddressDetail) GetQueueConfig() *QueueConfig {
+	return s.QueueConfig
 }
 
 func (s *AddressDetail) GetRegionId() *string {
@@ -348,6 +354,11 @@ func (s *AddressDetail) SetPrefix(v string) *AddressDetail {
 	return s
 }
 
+func (s *AddressDetail) SetQueueConfig(v *QueueConfig) *AddressDetail {
+	s.QueueConfig = v
+	return s
+}
+
 func (s *AddressDetail) SetRegionId(v string) *AddressDetail {
 	s.RegionId = &v
 	return s
@@ -361,6 +372,11 @@ func (s *AddressDetail) SetRole(v string) *AddressDetail {
 func (s *AddressDetail) Validate() error {
 	if s.HdfsAuthConfig != nil {
 		if err := s.HdfsAuthConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.QueueConfig != nil {
+		if err := s.QueueConfig.Validate(); err != nil {
 			return err
 		}
 	}

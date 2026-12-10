@@ -86,7 +86,7 @@ type JobHistory struct {
 	JobVersion *string `json:"JobVersion,omitempty" xml:"JobVersion,omitempty"`
 	// The data listing status.<br>
 	//
-	// Valid values: \\`Listing\\` (Listing in progress) and \\`Finished\\` (Listing complete).<br><br>
+	// Valid values: \`Listing\` (Listing in progress) and \`Finished\` (Listing complete).<br><br>
 	//
 	// example:
 	//
@@ -106,7 +106,7 @@ type JobHistory struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The operator.<br>
 	//
-	// Valid values: \\`user\\` and \\`system\\`.<br><br>
+	// Valid values: \`user\` and \`system\`.<br><br>
 	//
 	// example:
 	//
@@ -120,7 +120,7 @@ type JobHistory struct {
 	RuntimeId *string `json:"RuntimeId,omitempty" xml:"RuntimeId,omitempty"`
 	// The running status.<br>
 	//
-	// Valid values: \\`Normal\\` (Normal) and \\`Interrupt\\` (Abnormal interruption).<br><br>
+	// Valid values: \`Normal\` (Normal) and \`Interrupt\` (Abnormal interruption).<br><br>
 	//
 	// example:
 	//

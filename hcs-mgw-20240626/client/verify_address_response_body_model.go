@@ -14,7 +14,7 @@ type iVerifyAddressResponseBody interface {
 }
 
 type VerifyAddressResponseBody struct {
-	// The details for verifying the data address.
+	// The details of the data address verification.
 	VerifyAddressResponse *VerifyAddressResp `json:"VerifyAddressResponse,omitempty" xml:"VerifyAddressResponse,omitempty"`
 }
 

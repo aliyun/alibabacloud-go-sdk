@@ -16,23 +16,23 @@ type iListTunnelRequest interface {
 }
 
 type ListTunnelRequest struct {
-	// Specifies the number of tunnels to be returned.\\
+	// Specifies the number of tunnels to return.
 	//
-	// Valid values: 0 - 1000.\\
+	// Valid values: 1 to 1000.
 	//
 	// Default value: 1000.
 	//
 	// example:
 	//
-	// 2
+	// 100
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// The marker after which tunnels are listed.\\
+	// The marker after which tunnels are listed.
 	//
-	// By default, this parameter is left empty.
+	// Default value: none.
 	//
 	// example:
 	//
-	// 1
+	// test_marker
 	Marker *string `json:"marker,omitempty" xml:"marker,omitempty"`
 }
 

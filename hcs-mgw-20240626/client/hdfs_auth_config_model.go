@@ -16,9 +16,17 @@ type iHdfsAuthConfig interface {
 }
 
 type HdfsAuthConfig struct {
-	// The authentication type for HDFS.
+	// The HDFS authentication type.
+	//
+	// example:
+	//
+	// simple
 	AuthType *string `json:"AuthType,omitempty" xml:"AuthType,omitempty"`
-	// The username for HDFS authentication.
+	// The HDFS username.
+	//
+	// example:
+	//
+	// hdfs
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
 }
 

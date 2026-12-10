@@ -16,13 +16,13 @@ type iImportQos interface {
 }
 
 type ImportQos struct {
-	// The maximum bandwidth. Unit: bit/s.
+	// The bandwidth in bit/s.
 	//
 	// example:
 	//
 	// 1073741824
 	MaxBandWidth *int64 `json:"MaxBandWidth,omitempty" xml:"MaxBandWidth,omitempty"`
-	// The number of files that are migrated per second.
+	// The number of migrated files per second.
 	//
 	// example:
 	//

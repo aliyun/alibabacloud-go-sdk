@@ -14,11 +14,7 @@ type iGetAddressResponseBody interface {
 }
 
 type GetAddressResponseBody struct {
-	// The details for obtaining the data address.
-	//
-	// Valid values:
-	//
-	// - 1:1
+	// The details of the data address.
 	ImportAddress *GetAddressResp `json:"ImportAddress,omitempty" xml:"ImportAddress,omitempty"`
 }
 

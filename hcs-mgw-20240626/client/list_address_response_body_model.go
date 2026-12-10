@@ -14,7 +14,7 @@ type iListAddressResponseBody interface {
 }
 
 type ListAddressResponseBody struct {
-	// The details of migration addresses.
+	// The details of the address list.
 	ImportAddressList *ListAddressResp `json:"ImportAddressList,omitempty" xml:"ImportAddressList,omitempty"`
 }
 

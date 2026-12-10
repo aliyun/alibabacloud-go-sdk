@@ -14,7 +14,13 @@ type iAudit interface {
 }
 
 type Audit struct {
-	// Specifies whether to push migration logs to Simple Log Service (SLS). To push migration logs to SLS, you must create the AliyunOSSImportSlsAuditRole role and grant the required permissions to the role. Valid values: off, basic, and detail. off: does not push migration logs. basic: pushes only migration failure logs. detail: pushes migration success logs and migration failure logs.
+	// The log delivery. To deliver migration logs to Simple Log Service (SLS), you must create the AliyunOSSImportSlsAuditRole role and grant permissions to the role. Valid values:
+	//
+	// - off: Logs are not delivered.
+	//
+	// - basic: Only file migration failure logs are delivered.
+	//
+	// - detail: Both file migration success and failure logs are delivered.
 	//
 	// example:
 	//

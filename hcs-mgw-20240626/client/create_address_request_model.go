@@ -14,7 +14,7 @@ type iCreateAddressRequest interface {
 }
 
 type CreateAddressRequest struct {
-	// The details for creating the data address.
+	// The details of the data address to be created.
 	ImportAddress *CreateAddressInfo `json:"ImportAddress,omitempty" xml:"ImportAddress,omitempty"`
 }
 

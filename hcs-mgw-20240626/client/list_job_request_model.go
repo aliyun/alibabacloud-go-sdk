@@ -30,7 +30,7 @@ type ListJobRequest struct {
 	All *bool `json:"all,omitempty" xml:"all,omitempty"`
 	// Specifies the number of migration tasks to return.
 	//
-	// Valid values: 1 to 1000.
+	// Valid values: greater than 0 and less than or equal to 1000.
 	//
 	// Default value: 1000.
 	//
@@ -38,7 +38,7 @@ type ListJobRequest struct {
 	//
 	// 1000
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// Specifies the marker after which migration tasks are listed.
+	// Specifies the marker after which to list migration tasks.
 	//
 	// Default value: None.
 	//

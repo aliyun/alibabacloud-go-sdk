@@ -14,7 +14,7 @@ type iLastModifyFilterItem interface {
 }
 
 type LastModifyFilterItem struct {
-	// The time filters.
+	// The time filter list.
 	TimeFilter []*TimeFilter `json:"TimeFilter,omitempty" xml:"TimeFilter,omitempty" type:"Repeated"`
 }
 

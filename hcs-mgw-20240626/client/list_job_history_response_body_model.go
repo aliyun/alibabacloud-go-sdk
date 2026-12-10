@@ -14,7 +14,7 @@ type iListJobHistoryResponseBody interface {
 }
 
 type ListJobHistoryResponseBody struct {
-	// The list of task run history entries.
+	// The list of task history records.
 	JobHistoryList *ListJobHistoryResp `json:"JobHistoryList,omitempty" xml:"JobHistoryList,omitempty"`
 }
 

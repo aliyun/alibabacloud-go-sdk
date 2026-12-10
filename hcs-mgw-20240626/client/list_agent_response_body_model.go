@@ -14,7 +14,7 @@ type iListAgentResponseBody interface {
 }
 
 type ListAgentResponseBody struct {
-	// The details of the agents.
+	// The details of the agent list.
 	ImportAgentList *ListAgentResp `json:"ImportAgentList,omitempty" xml:"ImportAgentList,omitempty"`
 }
 

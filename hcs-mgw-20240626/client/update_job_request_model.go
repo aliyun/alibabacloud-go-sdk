@@ -14,7 +14,7 @@ type iUpdateJobRequest interface {
 }
 
 type UpdateJobRequest struct {
-	// The details for updating the task.
+	// The details of the task to update.
 	ImportJob *UpdateJobInfo `json:"ImportJob,omitempty" xml:"ImportJob,omitempty"`
 }
 

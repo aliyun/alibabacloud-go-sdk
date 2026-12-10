@@ -106,7 +106,7 @@ type GetReportResp struct {
 	//
 	// test_skipped_prefix/
 	SkippedListPrefix *string `json:"SkippedListPrefix,omitempty" xml:"SkippedListPrefix,omitempty"`
-	// The state of the migration report.\\
+	// The state of the migration report.\
 	//
 	// Valid values: Running, NotExist, Finished, and Failed.
 	//

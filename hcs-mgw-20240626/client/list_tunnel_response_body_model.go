@@ -14,7 +14,7 @@ type iListTunnelResponseBody interface {
 }
 
 type ListTunnelResponseBody struct {
-	// The details of the tunnels.
+	// The details of the tunnel list.
 	ImportTunnelList *ListTunnelResp `json:"ImportTunnelList,omitempty" xml:"ImportTunnelList,omitempty"`
 }
 

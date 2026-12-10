@@ -43,9 +43,15 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		"cn-hongkong":    dara.String("cn-hongkong.mgw.aliyuncs.com"),
 		"ap-northeast-1": dara.String("ap-northeast-1.mgw.aliyuncs.com"),
 		"ap-southeast-1": dara.String("ap-southeast-1.mgw.aliyuncs.com"),
+		"ap-southeast-5": dara.String("ap-southeast-5.mgw.aliyuncs.com"),
+		"cn-zhangjiakou": dara.String("cn-zhangjiakou.mgw.aliyuncs.com"),
+		"cn-guangzhou":   dara.String("cn-guangzhou.mgw.aliyuncs.com"),
+		"us-southeast-1": dara.String("us-southeast-1.mgw.aliyuncs.com"),
+		"sa-east-1":      dara.String("sa-east-1.mgw.aliyuncs.com"),
+		"us-west-1":      dara.String("us-west-1.mgw.aliyuncs.com"),
 		"eu-central-1":   dara.String("eu-central-1.mgw.aliyuncs.com"),
 		"us-east-1":      dara.String("us-east-1.mgw.aliyuncs.com"),
-		"us-west-1":      dara.String("us-west-1.mgw.aliyuncs.com"),
+		"me-east-1":      dara.String("me-east-1.mgw.aliyuncs.com"),
 	}
 	return nil
 }
@@ -56,9 +62,9 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 //
 // Description:
 //
-//	  To create a data address, you must have the permission on mgw:CreateImportAddress.
+// - To create a data address, you must have the mgw:CreateImportAddress permission.
 //
-//		- If you want to use an agent to migrate data, you must create an agent first and then associate the agent with a data address when you create the data address.
+// - If you use an agent to migrate data, you must first create the agent and associate it when creating the data address.
 //
 // @param request - CreateAddressRequest
 //
@@ -112,9 +118,9 @@ func (client *Client) CreateAddressWithOptions(userid *string, request *CreateAd
 //
 // Description:
 //
-//	  To create a data address, you must have the permission on mgw:CreateImportAddress.
+// - To create a data address, you must have the mgw:CreateImportAddress permission.
 //
-//		- If you want to use an agent to migrate data, you must create an agent first and then associate the agent with a data address when you create the data address.
+// - If you use an agent to migrate data, you must first create the agent and associate it when creating the data address.
 //
 // @param request - CreateAddressRequest
 //
@@ -218,15 +224,15 @@ func (client *Client) CreateAgent(userid *string, request *CreateAgentRequest) (
 
 // Summary:
 //
-// Creates a migration task.
+// Creates a migration job.
 //
 // Description:
 //
-//	  To create a migration task, you must have the permission on mgw:CreateImportJob.
+// - To create a migration job, you must have the mgw:CreateImportJob permission.
 //
-//		- Before you create a migration task, you must create data addresses.
+// - Before creating a migration job, you must create a data address.
 //
-//		- A migration task can run multiple rounds. Each round has an execution ID.
+// - A migration job can run in multiple rounds, and each round has an execution ID.
 //
 // @param request - CreateJobRequest
 //
@@ -276,15 +282,15 @@ func (client *Client) CreateJobWithOptions(userid *string, request *CreateJobReq
 
 // Summary:
 //
-// Creates a migration task.
+// Creates a migration job.
 //
 // Description:
 //
-//	  To create a migration task, you must have the permission on mgw:CreateImportJob.
+// - To create a migration job, you must have the mgw:CreateImportJob permission.
 //
-//		- Before you create a migration task, you must create data addresses.
+// - Before creating a migration job, you must create a data address.
 //
-//		- A migration task can run multiple rounds. Each round has an execution ID.
+// - A migration job can run in multiple rounds, and each round has an execution ID.
 //
 // @param request - CreateJobRequest
 //
@@ -473,7 +479,7 @@ func (client *Client) CreateTunnel(userid *string, request *CreateTunnelRequest)
 //
 // Description:
 //
-//	To delete a data address, you must have the permission on mgw:DeleteImportAddress.
+// - To delete a data address, you must have the mgw:DeleteImportAddress permission.
 //
 // @param headers - map
 //
@@ -513,7 +519,7 @@ func (client *Client) DeleteAddressWithOptions(userid *string, addressName *stri
 //
 // Description:
 //
-//	To delete a data address, you must have the permission on mgw:DeleteImportAddress.
+// - To delete a data address, you must have the mgw:DeleteImportAddress permission.
 //
 // @return DeleteAddressResponse
 func (client *Client) DeleteAddress(userid *string, addressName *string) (_result *DeleteAddressResponse, _err error) {
@@ -595,9 +601,9 @@ func (client *Client) DeleteAgent(userid *string, agentName *string) (_result *D
 //
 // Description:
 //
-//	  To delete a migration task, you must have the permission on mgw:DeleteImportJob.
+// - To delete a migration task, you must have the mgw:DeleteImportJob permission.
 //
-//		- The operation to delete a migration task is asynchronous. The migration task remains in the Deleting state until it is deleted.
+// - The deletion of a migration task is asynchronous. The task status is first set to Deleting.
 //
 // @param request - DeleteJobRequest
 //
@@ -651,9 +657,9 @@ func (client *Client) DeleteJobWithOptions(userid *string, jobName *string, requ
 //
 // Description:
 //
-//	  To delete a migration task, you must have the permission on mgw:DeleteImportJob.
+// - To delete a migration task, you must have the mgw:DeleteImportJob permission.
 //
-//		- The operation to delete a migration task is asynchronous. The migration task remains in the Deleting state until it is deleted.
+// - The deletion of a migration task is asynchronous. The task status is first set to Deleting.
 //
 // @param request - DeleteJobRequest
 //
@@ -733,11 +739,11 @@ func (client *Client) DeleteTunnel(userid *string, tunnelId *string) (_result *D
 
 // Summary:
 //
-// Obtains the details of a data address.
+// Retrieves the details of a data address.
 //
 // Description:
 //
-// - To query the information about a data address, you must have the permission on mgw:GetImportAddress.
+// - To retrieve a data address, you must have the mgw:GetImportAddress permission.
 //
 // @param headers - map
 //
@@ -773,11 +779,11 @@ func (client *Client) GetAddressWithOptions(userid *string, addressName *string,
 
 // Summary:
 //
-// Obtains the details of a data address.
+// Retrieves the details of a data address.
 //
 // Description:
 //
-// - To query the information about a data address, you must have the permission on mgw:GetImportAddress.
+// - To retrieve a data address, you must have the mgw:GetImportAddress permission.
 //
 // @return GetAddressResponse
 func (client *Client) GetAddress(userid *string, addressName *string) (_result *GetAddressResponse, _err error) {
@@ -916,11 +922,11 @@ func (client *Client) GetAgentStatus(userid *string, agentName *string) (_result
 
 // Summary:
 //
-// Retrieves the details of a migration task.
+// Retrieves the details of a migration job.
 //
 // Description:
 //
-// - To retrieve a migration task, you must have the mgw:GetImportJob permission.
+// - To retrieve a migration job, you must have the mgw:GetImportJob permission.
 //
 // @param request - GetJobRequest
 //
@@ -970,11 +976,11 @@ func (client *Client) GetJobWithOptions(userid *string, jobName *string, request
 
 // Summary:
 //
-// Retrieves the details of a migration task.
+// Retrieves the details of a migration job.
 //
 // Description:
 //
-// - To retrieve a migration task, you must have the mgw:GetImportJob permission.
+// - To retrieve a migration job, you must have the mgw:GetImportJob permission.
 //
 // @param request - GetJobRequest
 //
@@ -993,13 +999,13 @@ func (client *Client) GetJob(userid *string, jobName *string, request *GetJobReq
 
 // Summary:
 //
-// Retrieves the retry information for failed files in a migration task.
+// Queries the retry information for failed files in a migration task.
 //
 // Description:
 //
 // - To retrieve task retry information, you must have the mgw:GetImportJobResult permission.
 //
-// - If a task has failed files, the migration service generates a list of these failed files. Call this operation to retrieve the details of the list. You can then create a new data address and a subtask to remigrate the failed files.
+// - When a task has failed files, the migration service generates a list of failed files. Call this operation to obtain the details of the list. You can then create a new data address and a subtask based on the details. This way, you can migrate these failed files again.
 //
 // @param request - GetJobResultRequest
 //
@@ -1049,13 +1055,13 @@ func (client *Client) GetJobResultWithOptions(userid *string, jobName *string, r
 
 // Summary:
 //
-// Retrieves the retry information for failed files in a migration task.
+// Queries the retry information for failed files in a migration task.
 //
 // Description:
 //
 // - To retrieve task retry information, you must have the mgw:GetImportJobResult permission.
 //
-// - If a task has failed files, the migration service generates a list of these failed files. Call this operation to retrieve the details of the list. You can then create a new data address and a subtask to remigrate the failed files.
+// - When a task has failed files, the migration service generates a list of failed files. Call this operation to obtain the details of the list. You can then create a new data address and a subtask based on the details. This way, you can migrate these failed files again.
 //
 // @param request - GetJobResultRequest
 //
@@ -1220,11 +1226,11 @@ func (client *Client) GetTunnel(userid *string, tunnelId *string) (_result *GetT
 
 // Summary:
 //
-// Lists the data addresses created by a user in the specific region.
+// Lists the data addresses of the user in the region.
 //
 // Description:
 //
-// - To query a list of data addresses, you must have the permission on mgw:ListImportAddress.
+// - To list data addresses, you must have the mgw:ListImportAddress permission.
 //
 // @param request - ListAddressRequest
 //
@@ -1278,11 +1284,11 @@ func (client *Client) ListAddressWithOptions(userid *string, request *ListAddres
 
 // Summary:
 //
-// Lists the data addresses created by a user in the specific region.
+// Lists the data addresses of the user in the region.
 //
 // Description:
 //
-// - To query a list of data addresses, you must have the permission on mgw:ListImportAddress.
+// - To list data addresses, you must have the mgw:ListImportAddress permission.
 //
 // @param request - ListAddressRequest
 //
@@ -1301,11 +1307,11 @@ func (client *Client) ListAddress(userid *string, request *ListAddressRequest) (
 
 // Summary:
 //
-// Lists the agents created by a user in the specific region.
+// Lists the agents in the specified region.
 //
 // Description:
 //
-//	To query a list of agents, you must have the permission on mgw:ListImportAgent.
+// - To list agents, you must have the mgw:ListImportAgent permission.
 //
 // @param request - ListAgentRequest
 //
@@ -1359,11 +1365,11 @@ func (client *Client) ListAgentWithOptions(userid *string, request *ListAgentReq
 
 // Summary:
 //
-// Lists the agents created by a user in the specific region.
+// Lists the agents in the specified region.
 //
 // Description:
 //
-//	To query a list of agents, you must have the permission on mgw:ListImportAgent.
+// - To list agents, you must have the mgw:ListImportAgent permission.
 //
 // @param request - ListAgentRequest
 //
@@ -1471,13 +1477,15 @@ func (client *Client) ListJob(userid *string, request *ListJobRequest) (_result 
 
 // Summary:
 //
-// Lists the run history of a migration task.
+// Lists the execution history of migration tasks.
 //
 // Description:
 //
-// - Call this operation to retrieve the run history of a specified migration task. A migration task can have multiple runs, each identified by a unique execution ID. The run history records status changes that occur during each execution.
+// - To list the task execution history, you must have the mgw:ListImportJobHistory permission.
 //
-// - Required permission: mgw:ListImportJobHistory
+// - A migration task can be executed in multiple rounds. Each round has a unique execution ID.
+//
+// - The task execution history records the status changes of the task.
 //
 // @param request - ListJobHistoryRequest
 //
@@ -1535,13 +1543,15 @@ func (client *Client) ListJobHistoryWithOptions(userid *string, jobName *string,
 
 // Summary:
 //
-// Lists the run history of a migration task.
+// Lists the execution history of migration tasks.
 //
 // Description:
 //
-// - Call this operation to retrieve the run history of a specified migration task. A migration task can have multiple runs, each identified by a unique execution ID. The run history records status changes that occur during each execution.
+// - To list the task execution history, you must have the mgw:ListImportJobHistory permission.
 //
-// - Required permission: mgw:ListImportJobHistory
+// - A migration task can be executed in multiple rounds. Each round has a unique execution ID.
+//
+// - The task execution history records the status changes of the task.
 //
 // @param request - ListJobHistoryRequest
 //
@@ -1564,7 +1574,7 @@ func (client *Client) ListJobHistory(userid *string, jobName *string, request *L
 //
 // Description:
 //
-//	To query a list of tunnels, you must have the permission on mgw:ListImportTunnel.
+// - To list tunnels, you must have the mgw:ListImportTunnel permission.
 //
 // @param request - ListTunnelRequest
 //
@@ -1622,7 +1632,7 @@ func (client *Client) ListTunnelWithOptions(userid *string, request *ListTunnelR
 //
 // Description:
 //
-//	To query a list of tunnels, you must have the permission on mgw:ListImportTunnel.
+// - To list tunnels, you must have the mgw:ListImportTunnel permission.
 //
 // @param request - ListTunnelRequest
 //
@@ -1722,13 +1732,13 @@ func (client *Client) UpdateAddress(userid *string, addressName *string, request
 
 // Summary:
 //
-// Updates the status or throttling of a task.
+// Updates a task. After creating a task, you can use this operation to start, pause, or stop the task, or adjust its throttling settings.
 //
 // Description:
 //
-//	  To update a migration task, you must have the permission on mgw:UpdateImportJob.
+// - To update a migration task, you must have the mgw:UpdateImportJob permission.
 //
-//		- You can update only the status or throttling settings of a task in a single request.
+// - A single request can update either the task status or the task throttling settings, but not both.
 //
 // @param request - UpdateJobRequest
 //
@@ -1778,13 +1788,13 @@ func (client *Client) UpdateJobWithOptions(userid *string, jobName *string, requ
 
 // Summary:
 //
-// Updates the status or throttling of a task.
+// Updates a task. After creating a task, you can use this operation to start, pause, or stop the task, or adjust its throttling settings.
 //
 // Description:
 //
-//	  To update a migration task, you must have the permission on mgw:UpdateImportJob.
+// - To update a migration task, you must have the mgw:UpdateImportJob permission.
 //
-//		- You can update only the status or throttling settings of a task in a single request.
+// - A single request can update either the task status or the task throttling settings, but not both.
 //
 // @param request - UpdateJobRequest
 //
@@ -1884,9 +1894,9 @@ func (client *Client) UpdateTunnel(userid *string, tunnelId *string, request *Up
 //
 // Description:
 //
-//	  To verify a data address, you must have the permission on mgw:VerifyImportAddress.
+// - To verify a data address, you must have the mgw:VerifyImportAddress permission.
 //
-//		- A data address may not be available even if the data address passes the availability verification. The data migration results prevail.
+// - Even if a data address is verified as available, it is not guaranteed to be available. The actual availability is subject to the migration task result.
 //
 // @param headers - map
 //
@@ -1926,9 +1936,9 @@ func (client *Client) VerifyAddressWithOptions(userid *string, addressName *stri
 //
 // Description:
 //
-//	  To verify a data address, you must have the permission on mgw:VerifyImportAddress.
+// - To verify a data address, you must have the mgw:VerifyImportAddress permission.
 //
-//		- A data address may not be available even if the data address passes the availability verification. The data migration results prevail.
+// - Even if a data address is verified as available, it is not guaranteed to be available. The actual availability is subject to the migration task result.
 //
 // @return VerifyAddressResponse
 func (client *Client) VerifyAddress(userid *string, addressName *string) (_result *VerifyAddressResponse, _err error) {

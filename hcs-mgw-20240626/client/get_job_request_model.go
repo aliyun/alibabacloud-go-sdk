@@ -14,7 +14,7 @@ type iGetJobRequest interface {
 }
 
 type GetJobRequest struct {
-	// Specifies whether to retrieve the task by task ID.
+	// Specifies whether to retrieve the job by job ID.
 	//
 	// example:
 	//

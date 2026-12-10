@@ -13,9 +13,9 @@ import (
 //
 // Description:
 //
-//	  To create a data address, you must have the permission on mgw:CreateImportAddress.
+// - To create a data address, you must have the mgw:CreateImportAddress permission.
 //
-//		- If you want to use an agent to migrate data, you must create an agent first and then associate the agent with a data address when you create the data address.
+// - If you use an agent to migrate data, you must first create the agent and associate it when creating the data address.
 //
 // @param request - CreateAddressRequest
 //
@@ -123,15 +123,15 @@ func (client *Client) CreateAgentWithContext(ctx context.Context, userid *string
 
 // Summary:
 //
-// Creates a migration task.
+// Creates a migration job.
 //
 // Description:
 //
-//	  To create a migration task, you must have the permission on mgw:CreateImportJob.
+// - To create a migration job, you must have the mgw:CreateImportJob permission.
 //
-//		- Before you create a migration task, you must create data addresses.
+// - Before creating a migration job, you must create a data address.
 //
-//		- A migration task can run multiple rounds. Each round has an execution ID.
+// - A migration job can run in multiple rounds, and each round has an execution ID.
 //
 // @param request - CreateJobRequest
 //
@@ -299,7 +299,7 @@ func (client *Client) CreateTunnelWithContext(ctx context.Context, userid *strin
 //
 // Description:
 //
-//	To delete a data address, you must have the permission on mgw:DeleteImportAddress.
+// - To delete a data address, you must have the mgw:DeleteImportAddress permission.
 //
 // @param headers - map
 //
@@ -379,9 +379,9 @@ func (client *Client) DeleteAgentWithContext(ctx context.Context, userid *string
 //
 // Description:
 //
-//	  To delete a migration task, you must have the permission on mgw:DeleteImportJob.
+// - To delete a migration task, you must have the mgw:DeleteImportJob permission.
 //
-//		- The operation to delete a migration task is asynchronous. The migration task remains in the Deleting state until it is deleted.
+// - The deletion of a migration task is asynchronous. The task status is first set to Deleting.
 //
 // @param request - DeleteJobRequest
 //
@@ -471,11 +471,11 @@ func (client *Client) DeleteTunnelWithContext(ctx context.Context, userid *strin
 
 // Summary:
 //
-// Obtains the details of a data address.
+// Retrieves the details of a data address.
 //
 // Description:
 //
-// - To query the information about a data address, you must have the permission on mgw:GetImportAddress.
+// - To retrieve a data address, you must have the mgw:GetImportAddress permission.
 //
 // @param headers - map
 //
@@ -591,11 +591,11 @@ func (client *Client) GetAgentStatusWithContext(ctx context.Context, userid *str
 
 // Summary:
 //
-// Retrieves the details of a migration task.
+// Retrieves the details of a migration job.
 //
 // Description:
 //
-// - To retrieve a migration task, you must have the mgw:GetImportJob permission.
+// - To retrieve a migration job, you must have the mgw:GetImportJob permission.
 //
 // @param request - GetJobRequest
 //
@@ -645,13 +645,13 @@ func (client *Client) GetJobWithContext(ctx context.Context, userid *string, job
 
 // Summary:
 //
-// Retrieves the retry information for failed files in a migration task.
+// Queries the retry information for failed files in a migration task.
 //
 // Description:
 //
 // - To retrieve task retry information, you must have the mgw:GetImportJobResult permission.
 //
-// - If a task has failed files, the migration service generates a list of these failed files. Call this operation to retrieve the details of the list. You can then create a new data address and a subtask to remigrate the failed files.
+// - When a task has failed files, the migration service generates a list of failed files. Call this operation to obtain the details of the list. You can then create a new data address and a subtask based on the details. This way, you can migrate these failed files again.
 //
 // @param request - GetJobResultRequest
 //
@@ -801,11 +801,11 @@ func (client *Client) GetTunnelWithContext(ctx context.Context, userid *string, 
 
 // Summary:
 //
-// Lists the data addresses created by a user in the specific region.
+// Lists the data addresses of the user in the region.
 //
 // Description:
 //
-// - To query a list of data addresses, you must have the permission on mgw:ListImportAddress.
+// - To list data addresses, you must have the mgw:ListImportAddress permission.
 //
 // @param request - ListAddressRequest
 //
@@ -859,11 +859,11 @@ func (client *Client) ListAddressWithContext(ctx context.Context, userid *string
 
 // Summary:
 //
-// Lists the agents created by a user in the specific region.
+// Lists the agents in the specified region.
 //
 // Description:
 //
-//	To query a list of agents, you must have the permission on mgw:ListImportAgent.
+// - To list agents, you must have the mgw:ListImportAgent permission.
 //
 // @param request - ListAgentRequest
 //
@@ -983,13 +983,15 @@ func (client *Client) ListJobWithContext(ctx context.Context, userid *string, re
 
 // Summary:
 //
-// Lists the run history of a migration task.
+// Lists the execution history of migration tasks.
 //
 // Description:
 //
-// - Call this operation to retrieve the run history of a specified migration task. A migration task can have multiple runs, each identified by a unique execution ID. The run history records status changes that occur during each execution.
+// - To list the task execution history, you must have the mgw:ListImportJobHistory permission.
 //
-// - Required permission: mgw:ListImportJobHistory
+// - A migration task can be executed in multiple rounds. Each round has a unique execution ID.
+//
+// - The task execution history records the status changes of the task.
 //
 // @param request - ListJobHistoryRequest
 //
@@ -1051,7 +1053,7 @@ func (client *Client) ListJobHistoryWithContext(ctx context.Context, userid *str
 //
 // Description:
 //
-//	To query a list of tunnels, you must have the permission on mgw:ListImportTunnel.
+// - To list tunnels, you must have the mgw:ListImportTunnel permission.
 //
 // @param request - ListTunnelRequest
 //
@@ -1161,13 +1163,13 @@ func (client *Client) UpdateAddressWithContext(ctx context.Context, userid *stri
 
 // Summary:
 //
-// Updates the status or throttling of a task.
+// Updates a task. After creating a task, you can use this operation to start, pause, or stop the task, or adjust its throttling settings.
 //
 // Description:
 //
-//	  To update a migration task, you must have the permission on mgw:UpdateImportJob.
+// - To update a migration task, you must have the mgw:UpdateImportJob permission.
 //
-//		- You can update only the status or throttling settings of a task in a single request.
+// - A single request can update either the task status or the task throttling settings, but not both.
 //
 // @param request - UpdateJobRequest
 //
@@ -1275,9 +1277,9 @@ func (client *Client) UpdateTunnelWithContext(ctx context.Context, userid *strin
 //
 // Description:
 //
-//	  To verify a data address, you must have the permission on mgw:VerifyImportAddress.
+// - To verify a data address, you must have the mgw:VerifyImportAddress permission.
 //
-//		- A data address may not be available even if the data address passes the availability verification. The data migration results prevail.
+// - Even if a data address is verified as available, it is not guaranteed to be available. The actual availability is subject to the migration task result.
 //
 // @param headers - map
 //
