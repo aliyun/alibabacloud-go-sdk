@@ -301,6 +301,168 @@ func (client *Client) AddTagsToResourceWithContext(ctx context.Context, request 
 
 // Summary:
 //
+// Aggregates the details of SQL assets.
+//
+// Description:
+//
+// The time range is a half-open interval with a time zone. GroupBy, Measures, TimeBucket, Filter, and OrderBy use complete JSON values. Do not pass the Field parameter for COUNT. Other functions must be allowed for the current field. The unit of the execution duration field exec_latency_us is microseconds. The result Records are dynamically decoded based on Columns. NextToken maintains a fixed snapshot and cannot be reused across different conditions. NodeId filters data based on the current topology. Watermarks, scan budgets, and response budgets must be interpreted separately.
+//
+// ### Request example
+//
+// The following is a sanitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+//
+// ```json
+//
+// {
+//
+//	"Action": "AggregateAuditLogs",
+//
+//	"RegionId": "cn-beijing",
+//
+//	"DBInstanceId": "rm-example",
+//
+//	"StartTime": "2026-12-01T00:00:00Z",
+//
+//	"EndTime": "2026-12-01T01:00:00Z",
+//
+//	"GroupBy": [
+//
+//	  "account"
+//
+//	],
+//
+//	"Measures": [
+//
+//	  {
+//
+//	    "Function": "COUNT",
+//
+//	    "Alias": "execution_count"
+//
+//	  }
+//
+//	]
+//
+// }
+//
+// ```
+//
+// @param tmpReq - AggregateAuditLogsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AggregateAuditLogsResponse
+func (client *Client) AggregateAuditLogsWithContext(ctx context.Context, tmpReq *AggregateAuditLogsRequest, runtime *dara.RuntimeOptions) (_result *AggregateAuditLogsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &AggregateAuditLogsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Filter) {
+		request.FilterShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Filter, dara.String("Filter"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.GroupBy) {
+		request.GroupByShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.GroupBy, dara.String("GroupBy"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Measures) {
+		request.MeasuresShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Measures, dara.String("Measures"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.OrderBy) {
+		request.OrderByShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.OrderBy, dara.String("OrderBy"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.TimeBucket) {
+		request.TimeBucketShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.TimeBucket, dara.String("TimeBucket"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.FilterShrink) {
+		query["Filter"] = request.FilterShrink
+	}
+
+	if !dara.IsNil(request.GroupByShrink) {
+		query["GroupBy"] = request.GroupByShrink
+	}
+
+	if !dara.IsNil(request.Limit) {
+		query["Limit"] = request.Limit
+	}
+
+	if !dara.IsNil(request.MeasuresShrink) {
+		query["Measures"] = request.MeasuresShrink
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.NodeId) {
+		query["NodeId"] = request.NodeId
+	}
+
+	if !dara.IsNil(request.OrderByShrink) {
+		query["OrderBy"] = request.OrderByShrink
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.RequireCommitted) {
+		query["RequireCommitted"] = request.RequireCommitted
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.TimeBucketShrink) {
+		query["TimeBucket"] = request.TimeBucketShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AggregateAuditLogs"),
+		Version:     dara.String("2014-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AggregateAuditLogsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Allocates a public endpoint for an ApsaraDB RDS instance.
 //
 // Description:
@@ -2373,6 +2535,126 @@ func (client *Client) CreateAccountWithContext(ctx context.Context, request *Cre
 		BodyType:    dara.String("json"),
 	}
 	_result = &CreateAccountResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates an export task for SQL asset details.
+//
+// Description:
+//
+// Creates an asynchronous export task. For network retries of the same logical request, reuse the ClientToken. If parameters are modified, use a new token. After the ExportId is returned, call DescribeAuditLogExport. The PENDING or RUNNING status does not indicate completion. You can download the file only when the status is SUCCESS and a DownloadUrl is provided. Supported formats include CSV, JSONL, and PARQUET. The actual downloaded file is a compressed artifact and must be decompressed and parsed based on the file content. The scan budget differs from the file size. Narrowing the time window on the same day does not guarantee a decrease in the estimated size. A failure does not result in a false success or a partial download.
+//
+// ### Request example
+//
+// The following is a sample request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+//
+// ```json
+//
+// {
+//
+//	"Action": "CreateAuditLogExport",
+//
+//	"RegionId": "cn-beijing",
+//
+//	"DBInstanceId": "rm-example",
+//
+//	"StartTime": "2026-12-01T00:00:00Z",
+//
+//	"EndTime": "2026-12-01T01:00:00Z",
+//
+//	"ClientToken": "example-export-request-1",
+//
+//	"ExportFormat": "CSV"
+//
+// }
+//
+// ```
+//
+// @param tmpReq - CreateAuditLogExportRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateAuditLogExportResponse
+func (client *Client) CreateAuditLogExportWithContext(ctx context.Context, tmpReq *CreateAuditLogExportRequest, runtime *dara.RuntimeOptions) (_result *CreateAuditLogExportResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateAuditLogExportShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Fields) {
+		request.FieldsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Fields, dara.String("Fields"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Filter) {
+		request.FilterShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Filter, dara.String("Filter"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.OrderBy) {
+		request.OrderByShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.OrderBy, dara.String("OrderBy"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.ExportFormat) {
+		query["ExportFormat"] = request.ExportFormat
+	}
+
+	if !dara.IsNil(request.FieldsShrink) {
+		query["Fields"] = request.FieldsShrink
+	}
+
+	if !dara.IsNil(request.FilterShrink) {
+		query["Filter"] = request.FilterShrink
+	}
+
+	if !dara.IsNil(request.OrderByShrink) {
+		query["OrderBy"] = request.OrderByShrink
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateAuditLogExport"),
+		Version:     dara.String("2014-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateAuditLogExportResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -8929,6 +9211,290 @@ func (client *Client) DescribeAnalyticdbByPrimaryDBInstanceWithContext(ctx conte
 
 // Summary:
 //
+// Queries the data freshness of SQL assets.
+//
+// Description:
+//
+// Data freshness indicates the range of data that has been discovered or submitted, which does not prove end-to-end zero loss from the source to the data lake. When CompleteThrough does not cover the end of the request, an empty query cannot be interpreted as an absence of SQL statements in the entire time window. Time is interpreted in the ISO 8601 format with a time zone.
+//
+// ### Request example
+//
+// The following is a redacted request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+//
+// ```json
+//
+// {
+//
+//	"Action": "DescribeAuditDataFreshness",
+//
+//	"RegionId": "cn-beijing",
+//
+//	"DBInstanceId": "rm-example"
+//
+// }
+//
+// ```
+//
+// @param request - DescribeAuditDataFreshnessRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeAuditDataFreshnessResponse
+func (client *Client) DescribeAuditDataFreshnessWithContext(ctx context.Context, request *DescribeAuditDataFreshnessRequest, runtime *dara.RuntimeOptions) (_result *DescribeAuditDataFreshnessResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeAuditDataFreshness"),
+		Version:     dara.String("2014-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeAuditDataFreshnessResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the export tasks for SQL asset details.
+//
+// Description:
+//
+// Query the ExportId returned by the create operation for the same instance. If the status is PENDING or RUNNING, continue limited polling. Use the short-lived DownloadUrl only when the status is SUCCESS. If the status is FAILED or EXPIRED, read the fault or initiate an appropriate request. Refresh the URL before downloading, and do not persist the URL or write it to logs. FileSize represents the size of the downloaded artifact in bytes, not the audit scan volume or billing storage volume.
+//
+// ### Request example
+//
+// The following is a redacted request structure, not an actual invoke receipt. Replace the instance ID, template ID, and time window.
+//
+// ```json
+//
+// {
+//
+//	"Action": "DescribeAuditLogExport",
+//
+//	"RegionId": "cn-beijing",
+//
+//	"DBInstanceId": "rm-example",
+//
+//	"ExportId": "example"
+//
+// }
+//
+// ```
+//
+// @param request - DescribeAuditLogExportRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeAuditLogExportResponse
+func (client *Client) DescribeAuditLogExportWithContext(ctx context.Context, request *DescribeAuditLogExportRequest, runtime *dara.RuntimeOptions) (_result *DescribeAuditLogExportResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.ExportId) {
+		query["ExportId"] = request.ExportId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeAuditLogExport"),
+		Version:     dara.String("2014-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeAuditLogExportResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries SQL asset fields and capability limits.
+//
+// Description:
+//
+// Reads the current schema for the same instance and identity before constructing a query. The readability of a field does not imply that it can be filtered, sorted, grouped, or aggregated. Refer to the specific capabilities of each column and the Max	- limits. Re-read the schema when the version changes instead of fixing an old schemaVersion. NodeId applies only to QueryAuditLogs and AggregateAuditLogs, attributing based on the current node topology without tracing historical ownership.
+//
+// ### Request example
+//
+// The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+//
+// ```json
+//
+// {
+//
+//	"Action": "DescribeAuditLogSchema",
+//
+//	"RegionId": "cn-beijing",
+//
+//	"DBInstanceId": "rm-example"
+//
+// }
+//
+// ```
+//
+// @param request - DescribeAuditLogSchemaRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeAuditLogSchemaResponse
+func (client *Client) DescribeAuditLogSchemaWithContext(ctx context.Context, request *DescribeAuditLogSchemaRequest, runtime *dara.RuntimeOptions) (_result *DescribeAuditLogSchemaResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.SchemaVersion) {
+		query["SchemaVersion"] = request.SchemaVersion
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeAuditLogSchema"),
+		Version:     dara.String("2014-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeAuditLogSchemaResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the storage usage of SQL assets.
+//
+// Description:
+//
+// The effective region is determined by the host of the region-specific RDS endpoint. A RegionId parameter with the same name in the query cannot override the host. The SDK must select the endpoint that corresponds to the region of the instance. This operation reads the most recent fully sealed sample and does not trigger a new scan. When the status is PENDING, the capacity and time are unknown and must not be displayed as 0. When the status is STALE, the old value is retained and marked as delayed. StorageBytes and BillableStorageBytes are measured in bytes. Time fields are measured in UNIX seconds. When Billable is false, the billable usage can be an actual 0. The usage is not the billing amount.
+//
+// ### Request example
+//
+// The following is a desensitized request structure, not an actual API response. Replace the instance ID, template ID, and time window.
+//
+// ```json
+//
+// {
+//
+//	"Action": "DescribeAuditStorageUsage",
+//
+//	"DBInstanceId": "rm-example"
+//
+// }
+//
+// ```
+//
+// @param request - DescribeAuditStorageUsageRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeAuditStorageUsageResponse
+func (client *Client) DescribeAuditStorageUsageWithContext(ctx context.Context, request *DescribeAuditStorageUsageRequest, runtime *dara.RuntimeOptions) (_result *DescribeAuditStorageUsageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeAuditStorageUsage"),
+		Version:     dara.String("2014-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeAuditStorageUsageResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the available specifications and storage space of an ApsaraDB RDS instance.
 //
 // Description:
@@ -15141,6 +15707,84 @@ func (client *Client) DescribeInstanceLinkedWhitelistTemplateWithContext(ctx con
 
 // Summary:
 //
+// Queries the SQL asset configurations of instances.
+//
+// Description:
+//
+// If DBInstanceNames is not specified, the discovery mode for the account and region is used. By default, ACTIVE instances are filtered, and pagination is based on MaxResults and NextToken. In the specified instance mode, up to 100 instances can be queried at a time. PageCount and status counts reflect the results of the current page or the current specified set. The discovery mode does not provide the account-wide TotalCount. Pagination is a dynamic list and does not guarantee a point-in-time snapshot. Changing the query conditions clears the cursor. The ErrorCode for each item must not be ignored.
+//
+// ### Request example
+//
+// The following is a desensitized request structure, not an actual call response. Replace the instance ID, template ID, and time window.
+//
+// ```json
+//
+// {
+//
+//	"Action": "DescribeIntelligentAuditConfigs"
+//
+// }
+//
+// ```
+//
+// @param request - DescribeIntelligentAuditConfigsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeIntelligentAuditConfigsResponse
+func (client *Client) DescribeIntelligentAuditConfigsWithContext(ctx context.Context, request *DescribeIntelligentAuditConfigsRequest, runtime *dara.RuntimeOptions) (_result *DescribeIntelligentAuditConfigsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AuditStatus) {
+		query["AuditStatus"] = request.AuditStatus
+	}
+
+	if !dara.IsNil(request.DBInstanceNames) {
+		query["DBInstanceNames"] = request.DBInstanceNames
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeIntelligentAuditConfigs"),
+		Version:     dara.String("2014-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeIntelligentAuditConfigsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries whether a specified Key Management Service (KMS) resource is associated with an ApsaraDB RDS instance.
 //
 // Description:
@@ -19119,6 +19763,212 @@ func (client *Client) DescribeResourceUsageWithContext(ctx context.Context, requ
 
 // Summary:
 //
+// Queries the details of an SQL asset template.
+//
+// Description:
+//
+// Obtain the complete TemplateId from the current instance list. IncludeSQL and IncludeAnomalyEvidence default to false. Request sensitive information only on demand. The 7-day metrics and fact coverage are explained separately. Legacy cumulative, 30-day, and percentile fields may not be returned, and missing values are not padded with zeros. ProfileStatus and ProfileTaskId are used to read back profiling tasks. A profile is not an execution plan or verified business semantics. Dynamic profile container members may be returned as JSON strings.
+//
+// ### Request example
+//
+// The following is a desensitized request shape, not an actual call receipt. Replace the instance, template ID, and time window.
+//
+// ```json
+//
+// {
+//
+//	"Action": "DescribeSQLCatalogTemplate",
+//
+//	"RegionId": "cn-beijing",
+//
+//	"DBInstanceId": "rm-example",
+//
+//	"TemplateId": "t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+//
+// }
+//
+// ```
+//
+// @param request - DescribeSQLCatalogTemplateRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeSQLCatalogTemplateResponse
+func (client *Client) DescribeSQLCatalogTemplateWithContext(ctx context.Context, request *DescribeSQLCatalogTemplateRequest, runtime *dara.RuntimeOptions) (_result *DescribeSQLCatalogTemplateResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.IncludeAnomalyEvidence) {
+		query["IncludeAnomalyEvidence"] = request.IncludeAnomalyEvidence
+	}
+
+	if !dara.IsNil(request.IncludeSQL) {
+		query["IncludeSQL"] = request.IncludeSQL
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.TemplateId) {
+		query["TemplateId"] = request.TemplateId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeSQLCatalogTemplate"),
+		Version:     dara.String("2014-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeSQLCatalogTemplateResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries SQL asset templates.
+//
+// Description:
+//
+// In normal mode, this operation returns catalog facts for the current 7 calendar days, with a default page size of 100 and a maximum of 500. The results are interpreted based on generation and watermark. If the NextToken becomes invalid, the query restarts from the first page. When WindowAnalysis is set to true, a specified positive time window of up to 7 days is used, MaxResults ranges from 1 to 10, and NextToken, SQLType, SortOrder, and TableKeyword are prohibited. The WindowMetrics in this mode differ from the 7-day fields. Window trends select a fixed top 5 with up to 1,000 data points. In normal mode, trends are based on existing calendar day facts, and uncovered periods cannot be padded with zeros. The SQL text is not returned by default. For details, call DescribeSQLCatalogTemplate as needed.
+//
+// ### Request example
+//
+// The following is a desensitized request shape, not an actual call receipt. Replace the instance ID, template ID, and time window.
+//
+// ```json
+//
+// {
+//
+//	"Action": "DescribeSQLCatalogTemplates",
+//
+//	"RegionId": "cn-beijing",
+//
+//	"DBInstanceId": "rm-example"
+//
+// }
+//
+// ```
+//
+// @param request - DescribeSQLCatalogTemplatesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeSQLCatalogTemplatesResponse
+func (client *Client) DescribeSQLCatalogTemplatesWithContext(ctx context.Context, request *DescribeSQLCatalogTemplatesRequest, runtime *dara.RuntimeOptions) (_result *DescribeSQLCatalogTemplatesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.DatabaseName) {
+		query["DatabaseName"] = request.DatabaseName
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.IncludeSQL) {
+		query["IncludeSQL"] = request.IncludeSQL
+	}
+
+	if !dara.IsNil(request.IncludeTrend) {
+		query["IncludeTrend"] = request.IncludeTrend
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.SQLType) {
+		query["SQLType"] = request.SQLType
+	}
+
+	if !dara.IsNil(request.SortBy) {
+		query["SortBy"] = request.SortBy
+	}
+
+	if !dara.IsNil(request.SortOrder) {
+		query["SortOrder"] = request.SortOrder
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.TableKeyword) {
+		query["TableKeyword"] = request.TableKeyword
+	}
+
+	if !dara.IsNil(request.TimeBucketInterval) {
+		query["TimeBucketInterval"] = request.TimeBucketInterval
+	}
+
+	if !dara.IsNil(request.WindowAnalysis) {
+		query["WindowAnalysis"] = request.WindowAnalysis
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeSQLCatalogTemplates"),
+		Version:     dara.String("2014-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeSQLCatalogTemplatesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries whether the SQL Explorer (SQL Audit) feature is enabled for an ApsaraDB RDS instance. This operation is deprecated. You can still call it, but it is no longer maintained.
 //
 // Description:
@@ -21265,6 +22115,96 @@ func (client *Client) EvaluateLocalExtendDiskWithContext(ctx context.Context, re
 		BodyType:    dara.String("json"),
 	}
 	_result = &EvaluateLocalExtendDiskResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Generates SQL asset template profiles.
+//
+// Description:
+//
+// Submit 1 to 100 templates of the current instance at a time. If Force is set to false and a profile already exists, the system directly returns READY. Otherwise, an asynchronous task is created. Read the Status and TaskId of each item in Tasks[], and then call DescribeSQLCatalogTemplate to retrieve ProfileStatus, ProfileTaskId, and ProfileVersion. The TaskId of a profile task cannot be used in DescribeTaskInfo. If a task fails or the response is uncertain, check the details first instead of blindly creating a new task. AI profiles serve as analytical materials and do not indicate that the SQL statements have been optimized or that changes can be directly applied.
+//
+// ### Request example
+//
+// The following is a redacted request structure, not an actual API response. Replace the instance ID, template IDs, and time window.
+//
+// ```json
+//
+// {
+//
+//	"Action": "GenerateSQLCatalogProfiles",
+//
+//	"RegionId": "cn-beijing",
+//
+//	"DBInstanceId": "rm-example",
+//
+//	"TemplateIds": [
+//
+//	  "t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+//
+//	]
+//
+// }
+//
+// ```
+//
+// @param tmpReq - GenerateSQLCatalogProfilesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GenerateSQLCatalogProfilesResponse
+func (client *Client) GenerateSQLCatalogProfilesWithContext(ctx context.Context, tmpReq *GenerateSQLCatalogProfilesRequest, runtime *dara.RuntimeOptions) (_result *GenerateSQLCatalogProfilesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &GenerateSQLCatalogProfilesShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.TemplateIds) {
+		request.TemplateIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.TemplateIds, dara.String("TemplateIds"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.Force) {
+		query["Force"] = request.Force
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.TemplateIdsShrink) {
+		query["TemplateIds"] = request.TemplateIdsShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GenerateSQLCatalogProfiles"),
+		Version:     dara.String("2014-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GenerateSQLCatalogProfilesResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -27587,6 +28527,88 @@ func (client *Client) ModifyInstanceCrossBackupPolicyWithContext(ctx context.Con
 
 // Summary:
 //
+// Modifies the SQL asset configuration of an instance.
+//
+// Description:
+//
+// Changes to the switch and retention period are asynchronous operations. Returning a TaskId or PENDING status only indicates that the request is accepted. Use the existing DescribeTaskInfo operation to poll the task status, and then call DescribeIntelligentAuditConfigs to read the configuration. If the retention period is omitted, the current value is retained. The default value for the first time is 7 days. Data disposal after disabling is subject to the actual product policies, and immediate deletion of all data is not guaranteed. Before use, confirm the billing method for SQL assets. Capacity usage is not the billed amount.
+//
+// ### Request example
+//
+// The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+//
+// ```json
+//
+// {
+//
+//	"Action": "ModifyIntelligentAudit",
+//
+//	"DBInstanceName": "rm-example",
+//
+//	"AuditSwitch": "enable"
+//
+// }
+//
+// ```
+//
+// @param request - ModifyIntelligentAuditRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyIntelligentAuditResponse
+func (client *Client) ModifyIntelligentAuditWithContext(ctx context.Context, request *ModifyIntelligentAuditRequest, runtime *dara.RuntimeOptions) (_result *ModifyIntelligentAuditResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AuditRetentionDays) {
+		query["AuditRetentionDays"] = request.AuditRetentionDays
+	}
+
+	if !dara.IsNil(request.AuditSwitch) {
+		query["AuditSwitch"] = request.AuditSwitch
+	}
+
+	if !dara.IsNil(request.DBInstanceName) {
+		query["DBInstanceName"] = request.DBInstanceName
+	}
+
+	if !dara.IsNil(request.KeepOldAudit) {
+		query["KeepOldAudit"] = request.KeepOldAudit
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyIntelligentAudit"),
+		Version:     dara.String("2014-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyIntelligentAuditResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Modifies the encryption or masking rules for a specified instance.
 //
 // Description:
@@ -29337,6 +30359,110 @@ func (client *Client) ModifyResourceGroupWithContext(ctx context.Context, reques
 
 // Summary:
 //
+// Modifies the profile and tags of an SQL asset template.
+//
+// Description:
+//
+// You must specify TemplateId, ManualProfile, Tags, and ExpectedProfileVersion. Set ManualProfile to {} to clear the manual profile, and set Tags to [] to clear tags. You can specify up to 20 tags. Each tag must be 1 to 64 UTF-8 bytes in length. The manual profile can be up to 16,384 UTF-8 bytes in length. Use the most recently read non-negative version. If a conflict occurs, read the details first. A READY status indicates that the task is complete, whereas PROCESSING indicates that you must read the result back. Do not consider the modification complete simply because a TaskId is returned. Do not blindly overwrite modifications made by others with a new version.
+//
+// ### Request example
+//
+// The following is a desensitized request structure, not an actual call receipt. Replace the instance ID, template ID, and time window.
+//
+// ```json
+//
+// {
+//
+//	"Action": "ModifySQLCatalogProfile",
+//
+//	"RegionId": "cn-beijing",
+//
+//	"DBInstanceId": "rm-example",
+//
+//	"TemplateId": "t2_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+//
+//	"ManualProfile": {},
+//
+//	"Tags": [],
+//
+//	"ExpectedProfileVersion": 1
+//
+// }
+//
+// ```
+//
+// @param tmpReq - ModifySQLCatalogProfileRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifySQLCatalogProfileResponse
+func (client *Client) ModifySQLCatalogProfileWithContext(ctx context.Context, tmpReq *ModifySQLCatalogProfileRequest, runtime *dara.RuntimeOptions) (_result *ModifySQLCatalogProfileResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ModifySQLCatalogProfileShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ManualProfile) {
+		request.ManualProfileShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ManualProfile, dara.String("ManualProfile"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Tags) {
+		request.TagsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Tags, dara.String("Tags"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.ExpectedProfileVersion) {
+		query["ExpectedProfileVersion"] = request.ExpectedProfileVersion
+	}
+
+	if !dara.IsNil(request.ManualProfileShrink) {
+		query["ManualProfile"] = request.ManualProfileShrink
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.TagsShrink) {
+		query["Tags"] = request.TagsShrink
+	}
+
+	if !dara.IsNil(request.TemplateId) {
+		query["TemplateId"] = request.TemplateId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifySQLCatalogProfile"),
+		Version:     dara.String("2014-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifySQLCatalogProfileResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Enables or disables the SQL Explorer (SQL Audit) feature for an instance. This operation is deprecated and no longer maintained, but can still be called.
 //
 // Description:
@@ -30075,6 +31201,130 @@ func (client *Client) PurgeDBInstanceLogWithContext(ctx context.Context, request
 		BodyType:    dara.String("json"),
 	}
 	_result = &PurgeDBInstanceLogResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of SQL assets.
+//
+// Description:
+//
+// The time window is [StartTime, EndTime) with a time zone, and the end time is exclusive. Fields, Filter, and OrderBy are serialized as complete JSON values. Filter supports single conditions or one-level logical scalar sub-conditions, but does not support arbitrary recursive expressions. Records are dynamic objects whose types are interpreted by Columns. NextToken is bound to a fixed snapshot and the original conditions, and pagination only changes the token. NodeId is the current customer-facing RN node of the MySQL cluster, and historical ownership is not traced. The scan budget is independent of the result size; MaxResults or LIMIT does not indicate a small scan size.
+//
+// ### Request example
+//
+// The following is a redacted request structure, not an actual call response. Replace the instance ID, template ID, and time window.
+//
+// ```json
+//
+// {
+//
+//	"Action": "QueryAuditLogs",
+//
+//	"RegionId": "cn-beijing",
+//
+//	"DBInstanceId": "rm-example",
+//
+//	"StartTime": "2026-12-01T00:00:00Z",
+//
+//	"EndTime": "2026-12-01T01:00:00Z"
+//
+// }
+//
+// ```
+//
+// @param tmpReq - QueryAuditLogsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryAuditLogsResponse
+func (client *Client) QueryAuditLogsWithContext(ctx context.Context, tmpReq *QueryAuditLogsRequest, runtime *dara.RuntimeOptions) (_result *QueryAuditLogsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &QueryAuditLogsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Fields) {
+		request.FieldsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Fields, dara.String("Fields"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Filter) {
+		request.FilterShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Filter, dara.String("Filter"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.OrderBy) {
+		request.OrderByShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.OrderBy, dara.String("OrderBy"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.FieldsShrink) {
+		query["Fields"] = request.FieldsShrink
+	}
+
+	if !dara.IsNil(request.FilterShrink) {
+		query["Filter"] = request.FilterShrink
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.NodeId) {
+		query["NodeId"] = request.NodeId
+	}
+
+	if !dara.IsNil(request.OrderByShrink) {
+		query["OrderBy"] = request.OrderByShrink
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("QueryAuditLogs"),
+		Version:     dara.String("2014-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &QueryAuditLogsResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
