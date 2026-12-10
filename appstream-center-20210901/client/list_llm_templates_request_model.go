@@ -36,27 +36,37 @@ type ListLlmTemplatesRequest struct {
 	//
 	// 1
 	BizType *int32 `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The display language of the model. Valid values: zh-CN (Simplified Chinese), en-US (English), ja-JP (Japanese), and zh-TW (Traditional Chinese). Default value: zh-CN. Currently, zh-TW returns Simplified Chinese, and ja-JP returns English. If the model is not recorded in Model Studio or the English copy is missing, the original source copy is retained without automatic translation.
+	// The display language of the model. Valid values:
+	//
+	// - zh-CN: Simplified Chinese.
+	//
+	// - en-US: English.
+	//
+	// - ja-JP: Japanese.
+	//
+	// - zh-TW: Traditional Chinese.
+	//
+	// Default value: zh-CN. Currently, zh-TW returns Simplified Chinese, and ja-JP returns English. If the text is not included in Model Studio or the English text is missing, the original source text is retained without automatic translation.
 	//
 	// example:
 	//
 	// en-US
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
-	// The model code for filtering. Fuzzy match is supported.
+	// The filter for model codes. Fuzzy match is supported.
 	//
 	// example:
 	//
 	// qwen3.6-plus
 	LlmCode *string `json:"LlmCode,omitempty" xml:"LlmCode,omitempty"`
-	// The model template IDs for filtering.
+	// The filter for model template IDs.
 	LlmTemplateIds []*string `json:"LlmTemplateIds,omitempty" xml:"LlmTemplateIds,omitempty" type:"Repeated"`
-	// The associated model group ID.
+	// The ID of the associated model group.
 	//
 	// example:
 	//
 	// mt-xxxx
 	ModelTemplateId *string `json:"ModelTemplateId,omitempty" xml:"ModelTemplateId,omitempty"`
-	// The page number. Pages start from page 1. If you set this parameter to 0, the system returns the same result as when you set it to 1.
+	// The page number. Pages start from page 1. If you set this parameter to 0, the system returns the same result as page 1.
 	//
 	// example:
 	//
@@ -68,7 +78,7 @@ type ListLlmTemplatesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The model provider template ID.
+	// The ID of the parent model provider template.
 	//
 	// example:
 	//

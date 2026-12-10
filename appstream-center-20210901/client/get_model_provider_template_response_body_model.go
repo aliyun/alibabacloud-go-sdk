@@ -82,7 +82,7 @@ type GetModelProviderTemplateResponseBodyData struct {
 	//
 	// Alibaba Cloud Model Studio provider
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether the Wuying security gateway proxy is enabled.
+	// Specifies whether the Wuying secure gateway proxy is enabled.
 	//
 	// example:
 	//

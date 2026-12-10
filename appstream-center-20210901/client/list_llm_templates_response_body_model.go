@@ -155,7 +155,7 @@ type ListLlmTemplatesResponseBodyData struct {
 	//
 	// }
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The credit consumption multiplier. An empty value indicates that the model is not billed by credits.
+	// The credit consumption multiplier. If this field is empty, the model does not participate in credit billing.
 	CreditMultiplier *ListLlmTemplatesResponseBodyDataCreditMultiplier `json:"CreditMultiplier,omitempty" xml:"CreditMultiplier,omitempty" type:"Struct"`
 	// The template description.
 	//
@@ -197,9 +197,9 @@ type ListLlmTemplatesResponseBodyData struct {
 	//
 	// Qwen3.6-Plus
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The list of price information.
+	// The list of pricing information.
 	Prices []*ListLlmTemplatesResponseBodyDataPrices `json:"Prices,omitempty" xml:"Prices,omitempty" type:"Repeated"`
-	// The model provider template ID.
+	// The ID of the parent model provider template.
 	//
 	// example:
 	//
@@ -211,18 +211,24 @@ type ListLlmTemplatesResponseBodyData struct {
 	//
 	// 2026-03-04T06:25:17.000+00:00
 	PublishedTime *string `json:"PublishedTime,omitempty" xml:"PublishedTime,omitempty"`
-	// The authorization scope of the associated model group. Valid values: ALL_USER (all users), USER_MIXED (specified users and user groups), and RESOURCE_MIXED (specified resources). This parameter is returned only when SmartModel is true.
+	// The authorization scope of the associated model group. This field is returned only when SmartModel is set to true. Valid values: ALL_USER (all users), USER_MIXED (specified users and user groups), and RESOURCE_MIXED (specified resources).
 	//
 	// example:
 	//
 	// ALL_USER
 	RefScope *string `json:"RefScope,omitempty" xml:"RefScope,omitempty"`
-	// The number of route policies. This is the number of route policies configured for the model tier. This parameter is returned only when SmartModel is true. If no policies are configured for the tier, 0 is returned.
+	// The number of route policies configured for the model tier. This field is returned only when SmartModel is set to true. If no policies are configured for the tier, 0 is returned.
 	//
 	// example:
 	//
 	// 1
 	RoutePolicyCount *int32 `json:"RoutePolicyCount,omitempty" xml:"RoutePolicyCount,omitempty"`
+	// The listing status of the model in the associated provider directory when you query common groups by ModelTemplateId. Enabled indicates that the model is listed. Disabled indicates that the model is explicitly delisted. This field is omitted when no authoritative basis is available.
+	//
+	// example:
+	//
+	// Enabled
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 
 func (s ListLlmTemplatesResponseBodyData) String() string {
@@ -291,6 +297,10 @@ func (s *ListLlmTemplatesResponseBodyData) GetRefScope() *string {
 
 func (s *ListLlmTemplatesResponseBodyData) GetRoutePolicyCount() *int32 {
 	return s.RoutePolicyCount
+}
+
+func (s *ListLlmTemplatesResponseBodyData) GetStatus() *string {
+	return s.Status
 }
 
 func (s *ListLlmTemplatesResponseBodyData) SetConfig(v string) *ListLlmTemplatesResponseBodyData {
@@ -368,6 +378,11 @@ func (s *ListLlmTemplatesResponseBodyData) SetRoutePolicyCount(v int32) *ListLlm
 	return s
 }
 
+func (s *ListLlmTemplatesResponseBodyData) SetStatus(v string) *ListLlmTemplatesResponseBodyData {
+	s.Status = &v
+	return s
+}
+
 func (s *ListLlmTemplatesResponseBodyData) Validate() error {
 	if s.CreditMultiplier != nil {
 		if err := s.CreditMultiplier.Validate(); err != nil {
@@ -392,13 +407,13 @@ func (s *ListLlmTemplatesResponseBodyData) Validate() error {
 }
 
 type ListLlmTemplatesResponseBodyDataCreditMultiplier struct {
-	// The upper limit of the multiplier. An empty value indicates no upper limit. For example, if Min=1 and Max is empty, it is displayed as starting from 1x.
+	// The upper limit of the multiplier. If this field is empty, there is no upper limit. For example, if Min is 1 and Max is empty, it is displayed as starting from 1x.
 	//
 	// example:
 	//
 	// 3
 	Max *float32 `json:"Max,omitempty" xml:"Max,omitempty"`
-	// The lower limit of the multiplier. When it is equal to the maximum value, it is a fixed multiplier. For example, if Min=Max=2, it is displayed as 2x.
+	// The lower limit of the multiplier. When this value is equal to the maximum multiplier, it is a fixed multiplier. For example, if Min and Max are both 2, it is displayed as 2x.
 	//
 	// example:
 	//

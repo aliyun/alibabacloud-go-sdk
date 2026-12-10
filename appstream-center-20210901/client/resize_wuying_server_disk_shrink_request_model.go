@@ -20,7 +20,7 @@ type iResizeWuyingServerDiskShrinkRequest interface {
 }
 
 type ResizeWuyingServerDiskShrinkRequest struct {
-	// The size and specifications of the data cloud disks.
+	// The size and specification configurations of the data cloud disks.
 	DataDiskListShrink *string `json:"DataDiskList,omitempty" xml:"DataDiskList,omitempty"`
 	// The product type.
 	//
@@ -28,13 +28,13 @@ type ResizeWuyingServerDiskShrinkRequest struct {
 	//
 	// WuyingServer
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The new size of the system cloud disk, in GB.
+	// The new capacity of the system cloud disk, in GB.
 	//
 	// example:
 	//
 	// 220
 	SystemDiskNewSize *int32 `json:"SystemDiskNewSize,omitempty" xml:"SystemDiskNewSize,omitempty"`
-	// The ID of the WUYING Workspace.
+	// The workstation ID.
 	//
 	// example:
 	//

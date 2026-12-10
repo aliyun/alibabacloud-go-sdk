@@ -94,9 +94,9 @@ type GetConnectionTicketResponseBody struct {
 	//
 	// 148871678899****
 	TenantId *int64 `json:"TenantId,omitempty" xml:"TenantId,omitempty"`
-	// The credential for connecting to the cloud application.
+	// The credentials used to connect to the cloud application.
 	//
-	// > This parameter is returned only for non-initial calls.
+	// > This parameter is returned for non-initial calls.
 	//
 	// example:
 	//

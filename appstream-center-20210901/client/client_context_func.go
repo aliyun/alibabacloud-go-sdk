@@ -9,7 +9,55 @@ import (
 
 // Summary:
 //
-// Sets the execution time for an OTA upgrade.
+// Adds a third-party access configuration of the current tenant to a self-managed model group for the same business. Supports managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.
+//
+// @param request - AddProviderTemplateToModelTemplateRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AddProviderTemplateToModelTemplateResponse
+func (client *Client) AddProviderTemplateToModelTemplateWithContext(ctx context.Context, request *AddProviderTemplateToModelTemplateRequest, runtime *dara.RuntimeOptions) (_result *AddProviderTemplateToModelTemplateResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ModelTemplateId) {
+		query["ModelTemplateId"] = request.ModelTemplateId
+	}
+
+	if !dara.IsNil(request.ProviderTemplateId) {
+		query["ProviderTemplateId"] = request.ProviderTemplateId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AddProviderTemplateToModelTemplate"),
+		Version:     dara.String("2021-09-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AddProviderTemplateToModelTemplateResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Sets the execution time settings for an OTA upgrade.
 //
 // @param request - ApproveOtaTaskRequest
 //
@@ -314,7 +362,7 @@ func (client *Client) AuthorizeUsersForAppWithContext(ctx context.Context, tmpRe
 
 // Summary:
 //
-// Configures third-party channels for multiple agent runtimes in batches, supports delivering different channel configurations to different runtimes, and returns the configuration result for each configuration item.
+// Configures third-party channels for multiple agent runtimes in batches, delivers different channel configurations to different runtimes, and returns the configuration result for each configuration item.
 //
 // @param request - BatchConfigRuntimeChannelRequest
 //
@@ -374,7 +422,7 @@ func (client *Client) BatchConfigRuntimeChannelWithContext(ctx context.Context, 
 //
 // Description:
 //
-// You can create multiple model templates under a model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped to prevent duplicate model creation.
+// You can perform batch model creation for model templates under a model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again.
 //
 // Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
 //
@@ -397,6 +445,10 @@ func (client *Client) BatchCreateLlmTemplatesWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.ModelTemplateId) {
 		body["ModelTemplateId"] = request.ModelTemplateId
+	}
+
+	if !dara.IsNil(request.ProviderName) {
+		body["ProviderName"] = request.ProviderName
 	}
 
 	if !dara.IsNil(request.ProviderTemplateId) {
@@ -622,17 +674,17 @@ func (client *Client) ClearAgentInstanceMemoryWithContext(ctx context.Context, r
 //
 // Description:
 //
-// You can assign model groups to the resource groups that contain agent runtimes such as JVS Computer, OpenClaw, and Hermes Agent in the WUYING Agent Management Center. These model groups serve as inference engines for agents within the resource groups to execute tasks.
+// You can assign a model group to the resource group to which agent runtimes such as JVS Computer, OpenClaw, and Hermes Agent in the WUYING Agent Management Center belong. The assigned model group serves as the inference engine for agents in the resource group to execute tasks.
 //
-// If an agent runtime has its own model group configured and its resource group also has a model group configured, the model group bound to the resource group takes effect. That is, the resource group settings take precedence over the agent runtime settings.
+// If an agent runtime is configured with a model group and its resource group is also configured with a model group, the model group bound to the resource group takes effect. That is, the resource group settings take precedence over the agent runtime settings.
 //
 // **Before you begin**
 //
-// - The ResourceGroupId parameter in this operation specifically refers to the WUYING Enterprise Edition resource group ID, which starts with rg-. This resource group is managed by the WUYING Enterprise Edition control plane and must be created before you deploy agent runtimes such as JVS Computer, OpenClaw, and Hermes Agent. You do not need to and cannot create it by using the API operations of this service. Although the account-level resource group IDs in Alibaba Cloud Resource Manager also start with rg-, they do not belong to WUYING resource groups and cannot be passed as this parameter.
+// - The ResourceGroupId parameter in this operation specifically refers to the WUYING Enterprise Edition resource group ID, which starts with rg-. This resource group is managed by the WUYING Enterprise Edition control service and must be created before you deploy agent runtimes such as JVS Computer, OpenClaw, and Hermes Agent. You do not need to and cannot create it by using the API of this service. Although the account-level resource group ID in Alibaba Cloud Resource Manager also starts with rg-, it does not belong to WUYING resource groups and cannot be passed as this parameter.
 //
 // - Before you call this operation, obtain an existing WUYING resource group ID by using one of the following methods:
 //
-//   - Call the DescribeResourceGroups operation of WUYING Cloud Desktop eds-user (API version 2021-03-08). The ResourceGroup[].ResourceGroupId field in the response is the resource group ID required for this parameter. You can set the ResourceClassification request parameter to DesktopAgent and filter agent resource groups by AgentType (JVSClaw or HermesAgent). The AliyunResourceGroupId field in the response is the resource group ID of Alibaba Cloud Resource Manager and cannot be used for this operation.
+//   - Call the DescribeResourceGroups operation of WUYING Cloud Desktop eds-user (API version 2021-03-08). The ResourceGroup[].ResourceGroupId field in the response is the resource group ID required for this parameter. You can set the ResourceClassification request parameter to DesktopAgent and filter agent resource groups by AgentType (JVSClaw or HermesAgent). The AliyunResourceGroupId field in the response is the resource group ID of Alibaba Cloud Resource Manager and cannot be used in this operation.
 //
 //   - Call the GetRuntimeModelConfig operation of this service. The Data.ResourceGroupId field in the response is the WUYING resource group ID to which the specified agent runtime currently belongs. If the runtime does not belong to any resource group, this field is null.
 //
@@ -640,7 +692,7 @@ func (client *Client) ClearAgentInstanceMemoryWithContext(ctx context.Context, r
 //
 // - The ListModelTemplateResourceGroup operation returns only the resource groups that have been authorized for a specified model group. It cannot be used to discover resource groups that have not been authorized for any model group.
 //
-// Make sure that you are fully familiar with the operations and usage of the WUYING Agent Management Center before you call this operation.
+// Make sure that you are fully familiar with the operations and usage of the WUYING Agent Management Center before you use this operation.
 //
 // @param request - ConfigResourceGroupModelTemplateRequest
 //
@@ -766,13 +818,13 @@ func (client *Client) ConfigRuntimeChannelWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Configures model groups for agent runtime resources.
+// Configures the model group for agent runtime resources.
 //
 // Description:
 //
 // You can authorize model groups for agent runtime resources such as JVS Computer, OpenClaw, and Hermes Agent in the Wuying Agent Management Center to serve as inference engines for agent task execution.
 //
-// Before you call this operation, make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center.
+// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
 //
 // @param request - ConfigRuntimeModelTemplateRequest
 //
@@ -1100,33 +1152,33 @@ func (client *Client) CreateAppInstanceGroupWithContext(ctx context.Context, tmp
 //
 // - Prepare an available office network, image, and specifications in the target business region, and ensure that the account has the corresponding browser configurations and resource quotas.
 //
-// - Specify `CloudBrowserName` and `BizRegionId`. You must set `OsType` to `Windows`.
+// - Specify CloudBrowserName and BizRegionId. You must set OsType to Windows.
 //
-// - Authorized users must be created in advance and match the account type. Authorized user groups must belong to the current account and match the account type of the office network.
+// - The authorized users must be created in advance and match the account type. The authorized user groups must belong to the current account and match the account type of the office network.
 //
-// - **`Users` and `UserGroupIds` cannot be both non-empty.**
+// - **Users and UserGroupIds cannot be specified at the same time.**
 //
 // ## MAU billing parameters
 //
-// - Set `ChargeType` to `PostPaid`.
+// - Set ChargeType to PostPaid.
 //
-// - **You must explicitly set `SubPayType` to `mau`. Omitting this field does not enable MAU billing.**
+// - **You must explicitly set SubPayType to mau. Omitting this parameter does not enable MAU billing.**
 //
-// - Set `ChargeResourceMode` to `AppInstance`.
+// - Set ChargeResourceMode to AppInstance.
 //
-// - You do not need to specify `Period`, `PeriodUnit`, `AppPackageType`, `AutoPay`, `AutoRenew`, or `NodePool`.
+// - You do not need to specify Period, PeriodUnit, AppPackageType, AutoPay, AutoRenew, or NodePool.
 //
 // ## Post-call processing
 //
 // **A successful API response does not indicate that the browser resources are ready.*	- After creation, query the status of the browser group and use it only after confirming that it is connectable.
 //
-// This operation creates a new cloud browser group and does not require a delivery group to be created in advance.
+// This operation creates a new cloud browser group. You do not need to create a delivery group in advance.
 //
 // ## Example descriptions
 //
-// Field examples are used to demonstrate how to specify values. Replace resource identifiers with the actual values under the current account. Capacity examples do not represent default values or upper limits.
+// Field examples are provided only to demonstrate data formats. They do not indicate that the parameter is required or supported in the current invoke scenario, nor do they represent default values or upper limits.
 //
-// An example value of `-` indicates that the field is not required. When calling the API, omit the corresponding parameter and do not pass the `-` character.
+// **For parameters and sub-fields annotated as "You do not need to specify" or "Not supported" in the metric descriptions, omit them when you invoke this operation, even if example values are listed.*	- Do not include these examples in your request, and do not pass the hyphen (-) character. For parameters that are supported in the current scenario, replace the resource identity with the actual values under the current account.
 //
 // @param tmpReq - CreateBrowserInstanceGroupRequest
 //
@@ -1516,13 +1568,11 @@ func (client *Client) CreateImageFromAppInstanceGroupWithContext(ctx context.Con
 
 // Summary:
 //
-// Creates a provider template for model creation.
+// Creates a model creation provider template.
 //
 // Description:
 //
-// You can create a provider template for model creation under the model templates in the Wuying Agent Management Center to configure the connection information and keys for model services (such as Alibaba Cloud Model Studio, Token Plan, and Moonshot AI) that can be invoked by agents. The created model provider template is automatically associated with the specified model template.
-//
-// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
+// You can create a model creation provider template under the model templates in the Wuying Agent Management Center to configure the connection information and keys for model services (such as Alibaba Cloud Bailian, Token Plan, and Moonshot) that agents can invoke. The created model provider template is automatically associated with the specified model template. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you use this operation.
 //
 // @param request - CreateModelProviderTemplateRequest
 //
@@ -1674,24 +1724,48 @@ func (client *Client) CreateModelTemplateWithContext(ctx context.Context, reques
 //
 // Description:
 //
-// 1. A project is equivalent to the resource configuration module in the CloudFlow console.
+// Creates one or more workstations.
 //
-// 2. If the ContentId parameter has multiple versions, this operation <notice>uses the default version</notice> for binding.
+// ### Before you begin
 //
-// 3. This operation succeeds only when the default version of the content is in the available state.
+// 1. Determine the region where the workstation is located and specify `BizRegionId`. You can call [ListZones](~~ListZones~~) to query the zones in the region. This operation does not return the office network ID.
 //
-// @param request - CreateWuyingServerRequest
+// 2. Call [ListImage](~~ListImage~~) to query the images applicable to the target workstation and obtain the `ImageId`.
+//
+// 3. Call [ListNodeInstanceType](~~ListNodeInstanceType~~) to query the workstation specifications available for purchase in the target region, obtain the `ServerInstanceType`, and confirm that the specification supports the selected billing method.
+//
+// 4. To specify an office network, specify an available `OfficeSiteId` for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password `Password` that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
+//
+// ### Billing parameters
+//
+// - To use the subscription billing method, set `ChargeType` to `PrePaid` and specify both `Period` and `PeriodUnit`. Set `SubPayType` to `prePaid`. If `SubPayType` is not specified, the corresponding value is selected based on the billing method.
+//
+// - The combination of `Period` and `PeriodUnit` indicates the subscription duration. For example, `1` and `Month` indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.
+//
+// ### Creation results and subsequent operations
+//
+// **A returned workstation ID does not indicate that the resource has been created.*	- If `AutoPay` is set to `false` and the order is unpaid, the returned `WuyingServerIdList` contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to `OrderId` first, and then call [ListWuyingServer](~~ListWuyingServer~~) to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
+//
+// To associate the workstation with a virtual node pool, you must prepare an existing `VirtualNodePoolId` under the current account. This operation only associates existing node pools and does not create virtual node pools.
+//
+// @param tmpReq - CreateWuyingServerRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreateWuyingServerResponse
-func (client *Client) CreateWuyingServerWithContext(ctx context.Context, request *CreateWuyingServerRequest, runtime *dara.RuntimeOptions) (_result *CreateWuyingServerResponse, _err error) {
+func (client *Client) CreateWuyingServerWithContext(ctx context.Context, tmpReq *CreateWuyingServerRequest, runtime *dara.RuntimeOptions) (_result *CreateWuyingServerResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &CreateWuyingServerShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ModelConfig) {
+		request.ModelConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ModelConfig, dara.String("ModelConfig"), dara.String("json"))
+	}
+
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.Amount) {
 		body["Amount"] = request.Amount
@@ -1746,6 +1820,10 @@ func (client *Client) CreateWuyingServerWithContext(ctx context.Context, request
 		body["MaxPrice"] = request.MaxPrice
 	}
 
+	if !dara.IsNil(request.ModelConfigShrink) {
+		body["ModelConfig"] = request.ModelConfigShrink
+	}
+
 	if !dara.IsNil(request.NetworkStrategyType) {
 		body["NetworkStrategyType"] = request.NetworkStrategyType
 	}
@@ -1764,6 +1842,10 @@ func (client *Client) CreateWuyingServerWithContext(ctx context.Context, request
 
 	if !dara.IsNil(request.PeriodUnit) {
 		body["PeriodUnit"] = request.PeriodUnit
+	}
+
+	if !dara.IsNil(request.ProductType) {
+		body["ProductType"] = request.ProductType
 	}
 
 	if !dara.IsNil(request.PromotionId) {
@@ -2019,11 +2101,11 @@ func (client *Client) DeleteAppInstanceGroupWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Deletes specified application instances.
+// Deletes a specified application instance.
 //
 // Description:
 //
-// Only instances in the initializing or idle state can be deleted. This operation is available only to specific customers.
+// Only instances in the initializing or idle state can be deleted. This API operation is available only to specific customers.
 //
 // @param request - DeleteAppInstancesRequest
 //
@@ -2129,13 +2211,27 @@ func (client *Client) DeleteImageWithContext(ctx context.Context, request *Delet
 
 // Summary:
 //
-// Deletes an LLM template.
+// Deletes a large language model (LLM) template.
 //
 // Description:
 //
-// You can delete a model template created under a model service provider template in the Wuying Agent Management Center. Before deletion, make sure that the model is not the default model of an associated model group. Otherwise, the deletion fails. After the model template is deleted, the model configurations of the associated cloud desktops are automatically refreshed.
+// Deletes a created model template under a model provider template. After the deletion succeeds, the system triggers a configuration refresh for the associated model groups.
 //
-// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
+// ### Before you begin
+//
+// **The model to be deleted cannot be the default model of any associated model group.*	- If the Settings still specify it as the default model, the attempt to invoke the operation failed and `LlmTemplate.IsDefaultModel` is returned.
+//
+// For model groups that allow modifying the default model, follow these steps:
+//
+// 1. Confirm the `ProviderTemplateId` to which the model to be deleted belongs, and the `ModelTemplateId` of the model group that sets it as the default model.
+//
+// 2. You can invoke [BatchCreateLlmTemplates](~~BatchCreateLlmTemplates~~) to create another active model under the same provider template, and set the `IsDefaultModel` parameter of the new model to `true`. Specify the model group for which you want to switch the default model by using the `ModelTemplateId` parameter.
+//
+// 3. Confirm that you switch the default model for all relevant model groups, and then invoke this operation by using the `LlmTemplateId` of the original model. If you switch the default model for only one group, it does not remove the restriction on the original default model imposed by other groups.
+//
+// When you invoke `BatchCreateLlmTemplates`, if the model group Settings do not yet specify a default model and you do not explicitly specify one in the current request, the service sets the first model in the list as the default model. Therefore, when you create only one model for the first time, the model may still become the default model even if you pass `IsDefaultModel=false`, and it cannot be directly deleted. The default model for the `Common` model group is fixed and cannot be modified by using the preceding method.
+//
+// Models that are under system administration and cannot be modified, as well as models that are not available to customers, cannot be deleted when you invoke this operation. Even if a model is not the default model, it does not necessarily mean that it can be deleted.
 //
 // @param request - DeleteLlmTemplateRequest
 //
@@ -2152,6 +2248,10 @@ func (client *Client) DeleteLlmTemplateWithContext(ctx context.Context, request 
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.LlmTemplateId) {
 		query["LlmTemplateId"] = request.LlmTemplateId
+	}
+
+	if !dara.IsNil(request.ModelTemplateId) {
+		query["ModelTemplateId"] = request.ModelTemplateId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -2183,9 +2283,9 @@ func (client *Client) DeleteLlmTemplateWithContext(ctx context.Context, request 
 //
 // Description:
 //
-// You can delete a model provider template created under model templates in the Wuying Agent Management Center. Before deletion, ensure that the model provider is not the provider of the default model and is not a system-preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also removed.
+// You can delete a created model provider template under model templates in the Wuying Agent Management Center. Before deletion, make sure that the model provider is not the provider of the default model and is not a system-preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
 //
-// Before you call this operation, make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center.
+// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
 //
 // @param request - DeleteModelProviderTemplateRequest
 //
@@ -2233,9 +2333,7 @@ func (client *Client) DeleteModelProviderTemplateWithContext(ctx context.Context
 //
 // Description:
 //
-// You can delete a model group created in the Wuying Agent Management Center. Before deletion, ensure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model providers and models in the model group are also removed.
-//
-// Before you use this API operation, ensure that you fully understand the operations and usage of the Wuying Agent Management Center.
+// You can delete a model group created in the Wuying Agent Management Center. Before deletion, make sure that the template is not authorized for any resources. Otherwise, the deletion fails. After the model group is deleted, the model service providers and models in the model group are also deleted. Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this API operation.
 //
 // @param request - DeleteModelTemplateRequest
 //
@@ -2414,11 +2512,11 @@ func (client *Client) DeliverToUserSlsWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Performs a paged query of the resource and session events of the current account within the last 30 days, supporting paging.
+// Queries the resource and session events of the current account within the last 30 days by using paging.
 //
 // Description:
 //
-// Queries the resource and session events of the current account. `StartTime` and `EndTime` must be specified at the same time, and the time range includes the start and end times. The service only retrieves logs from 30 days before the call time to the current time, so events outside this window are not returned. If multiple filter parameters are specified, the intersection is used. Results are returned in descending order of the event log time. To use page number-based pagination, specify `PageSize` and `PageNumber`. The current version does not use `MaxResults` and `NextToken`.
+// Queries the resource and session events of the current account. Both `StartTime` and `EndTime` must be specified, and the time range is inclusive. The service only retrieves logs from 30 days before the call time to the current time, so events outside this window are not returned. If multiple filter parameters are specified, the intersection of the conditions is applied. The results are returned in descending order of the event log time. To use page number-based pagination, specify `PageSize` and `PageNumber`. The current version does not use `MaxResults` and `NextToken`.
 //
 // @param request - DescribeEventsRequest
 //
@@ -2646,11 +2744,11 @@ func (client *Client) DescribeShareImageWithContext(ctx context.Context, request
 //
 // ## Query description
 //
-// - Queries existing delivery configurations under the current account. This operation does not create or modify configurations.
+// - Queries existing delivery configurations under the current account without creating or modifying configurations.
 //
-// - You can filter configurations by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.
+// - You can filter by SLS region, project name, Logstore name, and product type. If multiple conditions are specified, they take effect together.
 //
-// - If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match the conditions, an empty list is returned.
+// - If no filter conditions are specified, all delivery configurations under the current account are queried. If no configurations match, an empty list is returned.
 //
 // - The returned results are displayed hierarchically by project, Logstore, and delivery scope.
 //
@@ -3165,27 +3263,27 @@ func (client *Client) GetBrowserInstanceGroupWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Retrieves the connection credential for a cloud application.
+// Retrieves the connection credentials for a cloud application.
 //
 // Description:
 //
 // Call protocol description: operation_type: polling, required_steps: 1.
 //
-// This operation may require multiple calls (at least one) to obtain the connection credential.
+// This API operation may require multiple calls (at least one) to finally obtain the connection credentials.
 //
-// On the first call, an application instance is allocated to the specified convenience account and the application is started. If a Ticket is returned, the result is obtained synchronously. If a startup task ID (`TaskId`) is returned, subsequent calls are required.
+// The first call assigns an application instance to the specified convenience user and starts the application. If a ticket is returned, it indicates that the result is obtained synchronously. If a startup task ID (TaskId) is returned, subsequent calls are required.
 //
-// On subsequent calls, include the `TaskId` request parameter to invoke the operation and query whether the node is complete. When the returned node status (`TaskStatus`) is completed (`Finished`), the connection credential (`Ticket`) is also returned.
+// For subsequent calls, you must pass the TaskId parameter in the request parameters to query whether the task is completed. When the returned task status (TaskStatus) is Finished, the connection credentials (Ticket) are returned at the same time.
 //
 // > Prerequisites
 //
-// > - Before calling this operation, make sure that you have created a delivery group and authorized users for the delivery group:
+// > - Before you call this operation, make sure that a delivery group is created and authorized for the user:
 //
-// > - 1. The API for creating a delivery group is CreateAppInstanceGroup. For more information about the parameters, see the corresponding API documentation.
+// > - 1. The API operation used to create a delivery group is CreateAppInstanceGroup. For more information about the parameters, see the documentation for the corresponding API operation.
 //
-// > - 2. You can call the ListAppInstanceGroup operation to query the list of delivery groups. If the corresponding delivery group is not found, verify that the delivery group has been created and that the authentication credentials belong to the correct tenant.
+// > - 2. You can call the ListAppInstanceGroup API operation to query the list of delivery groups. If the corresponding delivery group is not found, check whether the delivery group is created or whether the authentication credentials used belong to the correct tenant.
 //
-// > - 3. The API for authorizing users for a delivery group is AuthorizeInstanceGroup. For more information about the parameters, see the corresponding API documentation.
+// > - 3. The API operation used to authorize a delivery group for a user is AuthorizeInstanceGroup. For more information about the parameters, see the documentation for the corresponding API operation.
 //
 // @param request - GetConnectionTicketRequest
 //
@@ -3405,7 +3503,7 @@ func (client *Client) GetEffectiveImageByIdWithContext(ctx context.Context, requ
 //
 // Description:
 //
-// Visitor information is filled in by visitors on the lead capture page when they execute a cloud flow. Therefore, the usage of cloud applications does not generate visitor information.
+// Visitor information is entered by visitors on the lead capture page when executing a cloud flow. Therefore, using cloud applications does not generate visitor information.
 //
 // @param request - GetFileUploadInfoRequest
 //
@@ -3575,7 +3673,7 @@ func (client *Client) GetImageDistributeInfoWithContext(ctx context.Context, req
 //
 // You can query the details of a specified model provider template in the Wuying Agent Management Center, including the provider name, description, and connection configuration list.
 //
-// Before you call this operation, make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center.
+// Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this operation.
 //
 // @param request - GetModelProviderTemplateRequest
 //
@@ -3699,7 +3797,7 @@ func (client *Client) GetMqttTicketWithContext(ctx context.Context, tmpReq *GetM
 
 // Summary:
 //
-// Queries the details of an over-the-air update task, including the available version and release notes.
+// Queries the details of an over-the-air update task, including upgradable versions and release notes.
 //
 // @param request - GetOtaTaskByTaskIdRequest
 //
@@ -4037,7 +4135,7 @@ func (client *Client) GetResourceQuotaWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the renewal price of WUYING Cloud Application resources.
+// Queries the renewal price of WUYING cloud application resources.
 //
 // @param request - GetResourceRenewPriceRequest
 //
@@ -4477,7 +4575,7 @@ func (client *Client) GetUploadInfoWithContext(ctx context.Context, request *Get
 
 // Summary:
 //
-// Imports an image file from Object Storage Service (OSS) as a custom Cloud Desktop image and returns the image ID and version ID.
+// Imports an image file from Object Storage Service (OSS) as a custom image for Cloud Desktop and returns the image ID and version ID.
 //
 // Description:
 //
@@ -5940,15 +6038,15 @@ func (client *Client) ListBrowserRestrictedURLsWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the execution results of commands delivered by calling RunAppInstanceCommand in persistent sessions, including the execution status, start and end times, and command output.
+// Queries the execution results of commands delivered by RunAppInstanceCommand in persistent sessions, including the execution status, start and end times, and command output.
 //
 // Description:
 //
-// Call this operation to query the execution results of a command delivery (InvocationId) in each persistent session to track the execution status and obtain the command output. InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
+// You can call this operation to query the execution results of a command invocation (InvocationId) across persistent sessions to track the command execution status and obtain the command output. The InvocationId is the command execution ID returned when you call RunAppInstanceCommand to deliver a command.
 //
-// Currently, only WuyingServer is supported for ProductType. You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. When AppInstanceGroupIds is specified, you can pass up to 200 delivery group IDs, and these delivery groups must be in the same region. If any delivery group does not exist, a delivery group not found error is returned. If the delivery groups are in different regions, a region mismatch error is returned. When only AppInstanceGroupId is specified, the command execution results under this delivery group are queried.
+// Currently, only WuyingServer is supported for ProductType. Specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence. If you specify AppInstanceGroupIds, you can pass up to 200 app instance group IDs, and all groups must reside in the same region. If any specified group does not exist, an error indicating that the app instance group does not exist is returned. If the groups span multiple regions, a region mismatch error is returned. If you specify only AppInstanceGroupId, the command execution results under that app instance group are queried.
 //
-// You can use AppInstancePersistentIds to query only the execution results of specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions belonging to these delivery groups are retained. If no matching persistent sessions are found, an empty list is returned directly, and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect currently.
+// You can use AppInstancePersistentIds to query the execution results of only specified persistent sessions. When AppInstanceGroupIds is specified, only persistent sessions belonging to these app instance groups are retained. If no matching persistent sessions are found, an empty list is returned and TotalCount is 0. For pagination, use PageNumber and PageSize. MaxResults and NextToken do not take effect in the current version.
 //
 // @param request - ListCommandInvocationResultsRequest
 //
@@ -6444,13 +6542,13 @@ func (client *Client) ListImageTagsWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// Queries a list of LLM templates.
+// Queries the list of LLM templates.
 //
 // Description:
 //
-// You can use paging to query the list of model templates under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by model group, the default model is automatically pinned to the top.
+// You can use paging to perform a paged query to retrieve the model template list under a model provider template in the Wuying Agent Management Center. You can filter the results by model group ID, model provider template ID, model template ID, and model encoding. When you query by the model group dimension, the default model is automatically pinned to the top.
 //
-// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
+// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
 //
 // @param tmpReq - ListLlmTemplatesRequest
 //
@@ -6559,6 +6657,10 @@ func (client *Client) ListModelProviderEndpointsWithContext(ctx context.Context,
 		query["BizType"] = request.BizType
 	}
 
+	if !dara.IsNil(request.Language) {
+		query["Language"] = request.Language
+	}
+
 	if !dara.IsNil(request.ProviderName) {
 		query["ProviderName"] = request.ProviderName
 	}
@@ -6588,7 +6690,7 @@ func (client *Client) ListModelProviderEndpointsWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommended tier, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.
+// Queries a list of available LLM model codes for a specified model provider. Supports filtering by LLM code, model brand, recommendation level, and recommendation status, and returns model information such as the model name, description, release time, features, inference modality, pricing, credit multiplier, and risk type.
 //
 // @param request - ListModelProviderLlmCodesRequest
 //
@@ -6603,6 +6705,10 @@ func (client *Client) ListModelProviderLlmCodesWithContext(ctx context.Context, 
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.Capabilities) {
+		query["Capabilities"] = request.Capabilities
+	}
+
 	if !dara.IsNil(request.Language) {
 		query["Language"] = request.Language
 	}
@@ -6664,11 +6770,13 @@ func (client *Client) ListModelProviderLlmCodesWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries a list of model provider templates.
+// Queries model provider templates.
 //
 // Description:
 //
-// You can use paging to query the list of model provider templates under a specified model group in the Wuying Agent Management Center. You can filter the templates by provider name, model group ID, and provider template ID. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
+// You can perform a paged query for the list of model provider templates under a specified model group in the Wuying Agent Management Center. The paging feature supports filtering by provider name, model group ID, and provider template ID.
+//
+// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
 //
 // @param tmpReq - ListModelProviderTemplatesRequest
 //
@@ -6721,6 +6829,10 @@ func (client *Client) ListModelProviderTemplatesWithContext(ctx context.Context,
 		query["ProviderTemplateIds"] = request.ProviderTemplateIdsShrink
 	}
 
+	if !dara.IsNil(request.ProviderTypes) {
+		query["ProviderTypes"] = request.ProviderTypes
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -6736,6 +6848,50 @@ func (client *Client) ListModelProviderTemplatesWithContext(ctx context.Context,
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListModelProviderTemplatesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries available third-party model providers based on the routing scenario. You can call ListModelsForRouting by using the returned provider code to query candidate models for the provider.
+//
+// @param request - ListModelProvidersForRoutingRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListModelProvidersForRoutingResponse
+func (client *Client) ListModelProvidersForRoutingWithContext(ctx context.Context, request *ListModelProvidersForRoutingRequest, runtime *dara.RuntimeOptions) (_result *ListModelProvidersForRoutingResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.RoutingScene) {
+		query["RoutingScene"] = request.RoutingScene
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListModelProvidersForRouting"),
+		Version:     dara.String("2021-09-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListModelProvidersForRoutingResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -6808,13 +6964,13 @@ func (client *Client) ListModelTemplateResourceGroupWithContext(ctx context.Cont
 
 // Summary:
 //
-// Queries a list of model templates.
+// Queries the list of model templates.
 //
 // Description:
 //
-// You can use paged query to retrieve the list of model groups created in the Wuying Agent Management Center. You can filter results by Agent provider, Agent platform, template group ID, and whether models have been configured. Paging is supported.
+// You can use paging to query the list of created model groups in the Wuying Agent Management Center. You can filter the results by conditions such as the agent provider, agent platform, template group ID, and whether a model is configured.
 //
-// Before using this operation, make sure that you are familiar with the operations and usage of the Wuying Agent Management Center.
+// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
 //
 // @param tmpReq - ListModelTemplatesRequest
 //
@@ -6857,6 +7013,14 @@ func (client *Client) ListModelTemplatesWithContext(ctx context.Context, tmpReq 
 
 	if !dara.IsNil(request.HasModel) {
 		query["HasModel"] = request.HasModel
+	}
+
+	if !dara.IsNil(request.IncludeSystemDefaultGroup) {
+		query["IncludeSystemDefaultGroup"] = request.IncludeSystemDefaultGroup
+	}
+
+	if !dara.IsNil(request.Language) {
+		query["Language"] = request.Language
 	}
 
 	if !dara.IsNil(request.ModelTemplateIdListShrink) {
@@ -6908,7 +7072,7 @@ func (client *Client) ListModelTemplatesWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
-// Queries the resource specifications available for selection when creating a delivery group.
+// Queries the resource specifications available for purchase when creating a delivery group.
 //
 // @param request - ListNodeInstanceTypeRequest
 //
@@ -6927,6 +7091,10 @@ func (client *Client) ListNodeInstanceTypeWithContext(ctx context.Context, reque
 		query["BizRegionId"] = request.BizRegionId
 	}
 
+	if !dara.IsNil(request.BizType) {
+		query["BizType"] = request.BizType
+	}
+
 	if !dara.IsNil(request.ChargeType) {
 		query["ChargeType"] = request.ChargeType
 	}
@@ -6943,6 +7111,10 @@ func (client *Client) ListNodeInstanceTypeWithContext(ctx context.Context, reque
 		query["GpuMemory"] = request.GpuMemory
 	}
 
+	if !dara.IsNil(request.GpuSpec) {
+		query["GpuSpec"] = request.GpuSpec
+	}
+
 	if !dara.IsNil(request.InstanceTypeForModify) {
 		query["InstanceTypeForModify"] = request.InstanceTypeForModify
 	}
@@ -6953,6 +7125,10 @@ func (client *Client) ListNodeInstanceTypeWithContext(ctx context.Context, reque
 
 	if !dara.IsNil(request.Memory) {
 		query["Memory"] = request.Memory
+	}
+
+	if !dara.IsNil(request.ModelId) {
+		query["ModelId"] = request.ModelId
 	}
 
 	if !dara.IsNil(request.NodeInstanceType) {
@@ -7823,6 +7999,10 @@ func (client *Client) ListWuyingServerWithContext(ctx context.Context, request *
 		body["ImageId"] = request.ImageId
 	}
 
+	if !dara.IsNil(request.ModelName) {
+		body["ModelName"] = request.ModelName
+	}
+
 	if !dara.IsNil(request.NetworkInterfaceIp) {
 		body["NetworkInterfaceIp"] = request.NetworkInterfaceIp
 	}
@@ -7898,11 +8078,27 @@ func (client *Client) ListWuyingServerWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the available Wuying workstation workload templates for a specified virtual node pool.
+// Queries the Wuying workstation workload templates available for a specified virtual node pool.
 //
 // Description:
 //
-// Queries the available workload templates for a specified virtual node pool. Before calling this operation, call [ListWuyingServer](~~ListWuyingServer~~) to obtain the `VirtualNodePoolId` under the current account. This operation verifies the ownership of the node pool and returns up to the first 100 records sorted by template configuration order. The template content is Base64-encoded after being encoded in UTF-8. You must decode the Base64 string before use. The current version does not use `MaxResults` and `NextToken` for pagination.
+// Queries the workload templates available for existing virtual node pools under the current account.
+//
+// ### Prerequisites and invocation sequence
+//
+// **You must provide a valid virtual node pool ID that exists under the current account. Querying templates does not require the node pool to be attached to a workstation.**
+//
+// 1. If you already have a node pool ID, you can directly pass it as `VirtualNodePoolId` to invoke this operation.
+//
+// 2. If a workstation is already associated with a node pool, you can also invoke [ListWuyingServer](~~ListWuyingServer~~) to obtain a non-empty `VirtualNodePoolId` from the corresponding record. This is one way to obtain the ID, but it is not a mandatory step for querying templates.
+//
+// 3. If an empty ID is returned, do not use this value to continue querying. You must obtain a valid node pool ID under the current account before invoking this operation. Do not use a workstation ID, cluster ID, the character string `null`, or a self-constructed ID.
+//
+// This operation does not create node pools. [CreateWuyingServer](~~CreateWuyingServer~~) only associates existing node pools and does not support automatic creation of node pools. If the node pool does not exist or does not belong to the current account, `InvalidParameter.VirtualNodePoolId` is returned.
+//
+// ### Response
+//
+// Returns the first 100 records sorted by template configuration order. The template content is Base64-encoded after UTF-8 encoding. You must perform Base64 decoding before use. The current version does not use `MaxResults` and `NextToken` for pagination.
 //
 // @param request - ListWuyingServerWorkloadTemplateRequest
 //
@@ -8032,11 +8228,11 @@ func (client *Client) ListZonesWithContext(ctx context.Context, request *ListZon
 
 // Summary:
 //
-// Unregisters all sessions in a pay-as-you-go delivery group that has a scheduled auto scaling policy enabled.
+// Logs off all sessions under a pay-as-you-go delivery group that has a scheduled scaling policy enabled.
 //
 // Description:
 //
-// > This operation is applicable only to pay-as-you-go resource delivery groups that have a scheduled auto scaling policy enabled. It can be called successfully only outside the scaling time windows specified in the scheduled auto scaling policy.
+// > This operation applies only to pay-as-you-go resource delivery groups that have a scheduled scaling policy enabled. It can be called successfully only outside the scaling time windows specified in the scheduled scaling policy.
 //
 // @param request - LogOffAllSessionsInAppInstanceGroupRequest
 //
@@ -8646,7 +8842,7 @@ func (client *Client) ModifyNodePoolAttributeWithContext(ctx context.Context, tm
 
 // Summary:
 //
-// Shares an image with other WUYING users or cancels image sharing.
+// Shares an image with other WUYING Workspace users or cancels image sharing.
 //
 // @param request - ModifyShareImageRequest
 //
@@ -8878,13 +9074,13 @@ func (client *Client) ModifyWuyingServerAttributeWithContext(ctx context.Context
 //
 // - The workstation is created and belongs to the current account.
 //
-// - When you change the specifications, the resource must be in the Deployed, Published Successfully, or Maintenance Failed state. The target specifications must be available in the region where the resource is located and compatible with the operating system and existing resource configurations.
+// - When you change the specifications, the resource must be in the Deployed, Published, or Maintenance Failed state. The target specifications must be available in the region where the resource resides and must be compatible with the operating system and existing resource configurations.
 //
 // - Conversion between CPU specifications and GPU specifications is not supported.
 //
-// ## Post-processing
+// ## Post-call processing
 //
-// A successful response from the API does not mean that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.
+// A successful API response does not indicate that the specification change is complete. If the generated order is unpaid, complete the payment first, and then query the workstation status and specifications to confirm the change result.
 //
 // @param request - ModifyWuyingServerSpecRequest
 //
@@ -9294,6 +9490,204 @@ func (client *Client) QueryMauReportDataWithContext(ctx context.Context, request
 		BodyType:    dara.String("json"),
 	}
 	_result = &QueryMauReportDataResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the number of invoked models, total number of calls, and consumed points by business type, statistical window, and model type.
+//
+// Description:
+//
+// ## Prerequisites
+//
+// The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call has been counted in real time.
+//
+// ## Time and missing data
+//
+// Time boundaries are uniformly based on Asia/Shanghai (UTC+8). For a custom range, set StatDateType to 1d and specify both StartDate and EndDate. The range includes both the start and end dates, and the maximum span is 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+//
+// If no statistical results are available for 24h or 1d queries without specified dates, the summary API returns zero values and the list API returns an empty list. **This does not mean that no actual calls were made.*	- If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.
+//
+// ## Combined calls
+//
+// You can call QueryModelUsageInfo to obtain summary metrics and QueryModelUsageList to obtain model details. Both API operations can be called independently. When comparing summary and detail data, BizType, StatDateType, StartDate, EndDate, and ModelType must be consistent. Keyword applies only to the detail API. Details filtered by keyword cannot be directly compared with unfiltered summary results.
+//
+// [QueryModelUsageInfo](~~QueryModelUsageInfo~~)
+//
+// [QueryModelUsageList](~~QueryModelUsageList~~)
+//
+// ## Request example combinations
+//
+// In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+//
+// The number of calls, points, and model information in the examples are used to illustrate the meaning of the fields. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response.
+//
+// @param request - QueryModelUsageInfoRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryModelUsageInfoResponse
+func (client *Client) QueryModelUsageInfoWithContext(ctx context.Context, request *QueryModelUsageInfoRequest, runtime *dara.RuntimeOptions) (_result *QueryModelUsageInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizType) {
+		query["BizType"] = request.BizType
+	}
+
+	if !dara.IsNil(request.EndDate) {
+		query["EndDate"] = request.EndDate
+	}
+
+	if !dara.IsNil(request.ModelType) {
+		query["ModelType"] = request.ModelType
+	}
+
+	if !dara.IsNil(request.StartDate) {
+		query["StartDate"] = request.StartDate
+	}
+
+	if !dara.IsNil(request.StatDateType) {
+		query["StatDateType"] = request.StatDateType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("QueryModelUsageInfo"),
+		Version:     dara.String("2021-09-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &QueryModelUsageInfoResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query to retrieve the invoke count, consumed points, success rate, and time to first token (TTFT) latency for each model by business type, statistical window, and model type.
+//
+// Description:
+//
+// ## Prerequisites
+//
+// The caller must have the RAM permissions for the corresponding API operation. The query scope is limited to the model usage of the specified business for the current account. The returned results depend on the generated statistical data and do not indicate that every call is counted in real time.
+//
+// ## Time and missing data
+//
+// Time boundaries are uniformly based on Asia/Shanghai (UTC+8). To specify a custom range, set StatDateType=1d and specify both StartDate and EndDate. The range includes the start and end dates and can span up to 90 days. If statistical data is unavailable for some dates, only the existing data within the range is aggregated.
+//
+// If no statistical results are available for 24h or 1d queries without specified dates, the aggregation API operation returns zero values and the list API operation returns an empty list. **This does not mean that no actual calls were made.*	- If no statistical results are available for other windows or custom date ranges, metrics or lists may be empty. Do not treat empty values as zeros.
+//
+// ## Combined calls
+//
+// You can call [QueryModelUsageInfo](~~QueryModelUsageInfo~~) to obtain aggregated metrics and [QueryModelUsageList](~~QueryModelUsageList~~) to obtain model details. Both API operations can be called independently. When comparing aggregated metrics with details, you must keep BizType, StatDateType, StartDate, EndDate, and ModelType consistent. Keyword applies only to the detail API operation. Details filtered by keyword cannot be directly compared with unfiltered aggregated results.
+//
+// ## Pagination and metrics
+//
+// Start with PageNumber=1 and increment the page number as needed. Keep other filter conditions and sorting methods consistent. The model list may include models that have historical usage but zero calls in the current query range. All ratio fields are returned as decimals between 0 and 1. An empty metric indicates that the value is incalculable or the data is unavailable, which is not equivalent to zero.
+//
+// When new statistical data is continuously generated, the count and sorting of different pagination requests may change. When comparing totals with details, ensure that the query conditions are consistent and consider the data update time difference between the two requests.
+//
+// ## Request example combinations
+//
+// In the parameter table, StatDateType=1d, StartDate=2026-08-01, and EndDate=2026-08-07 indicate querying the cumulative usage from August 1 to August 7, 2026 (inclusive), in the Asia/Shanghai (UTC+8) time zone. To query the usage for the last 7 days, change the value to StatDateType=1w and omit both date parameters.
+//
+// The call counts, points, and model information in the examples are used to illustrate field meanings. They do not represent the actual usage of the current account and do not constitute a commitment to model specifications or pricing. The actual usage and available model information are subject to the API response. Custom date queries do not provide TtftP95Ms. The example details show only some fields. Unshown fields do not necessarily return empty values.
+//
+// ## Missing statistical records for a single model
+//
+// If an existing model in the model list has no active statistical records in the selected statistical range, CallCount, FailureCount, and PointsConsumption return 0. The input and output point ratios, success rate, cache hit rate, and time to first token latency are empty. In this case, you cannot determine that the model has no actual invokes based solely on the zero values.
+//
+// @param request - QueryModelUsageListRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryModelUsageListResponse
+func (client *Client) QueryModelUsageListWithContext(ctx context.Context, request *QueryModelUsageListRequest, runtime *dara.RuntimeOptions) (_result *QueryModelUsageListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizType) {
+		query["BizType"] = request.BizType
+	}
+
+	if !dara.IsNil(request.EndDate) {
+		query["EndDate"] = request.EndDate
+	}
+
+	if !dara.IsNil(request.Keyword) {
+		query["Keyword"] = request.Keyword
+	}
+
+	if !dara.IsNil(request.Language) {
+		query["Language"] = request.Language
+	}
+
+	if !dara.IsNil(request.ModelType) {
+		query["ModelType"] = request.ModelType
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SortType) {
+		query["SortType"] = request.SortType
+	}
+
+	if !dara.IsNil(request.StartDate) {
+		query["StartDate"] = request.StartDate
+	}
+
+	if !dara.IsNil(request.StatDateType) {
+		query["StatDateType"] = request.StatDateType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("QueryModelUsageList"),
+		Version:     dara.String("2021-09-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &QueryModelUsageListResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -9734,7 +10128,33 @@ func (client *Client) QueryUserAppUsageTimeRankWithContext(ctx context.Context, 
 //
 // Description:
 //
-// Queries user usage reports. `ProductType`, `StartDate`, and `EndDate` are required for server-side validation, and the time span cannot exceed 60 months. During the query, the start and end times are converted to the `yyyyMMdd` format and aggregated in a closed interval of natural days. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine `ConnectionStatus`, `UserId`, `BizRegionId`, and `AppInstanceGroupId` for filtering.
+// Queries user usage reports. **`ProductType`, `StartDate`, and `EndDate` are all required.*	- The interval between the start and end times calculated by full months must not exceed 60 months.
+//
+// The query aggregates data within the closed interval of natural days specified by the start and end dates. Records for the same user under the same app instance group are merged and counted. The results are paginated in descending order of cumulative usage duration, with a maximum of 1,500 records per page. You can combine `ConnectionStatus`, `UserId`, `BizRegionId`, and `AppInstanceGroupId` for filtering.
+//
+// ### Response handling
+//
+// A successful response may not contain `Code` and `Message`. Do not require these two fields to be `200` and `success` respectively. When no matching records are found, the API can normally return `Count=0` and an empty `UserUsageReportDataModel` list. This does not indicate a request failure.
+//
+// Example of a successful response when no matching records are found (HTTP status code: 200):
+//
+// ```json
+//
+// {
+//
+//	"RequestId": "01A1F2C3-572F-544E-880D-B0E347E3DCB3",
+//
+//	"PageSize": 1,
+//
+//	"PageNumber": 1,
+//
+//	"Count": 0,
+//
+//	"UserUsageReportDataModel": []
+//
+// }
+//
+// ```
 //
 // @param request - QueryUserUsageReportRequest
 //
@@ -9800,6 +10220,54 @@ func (client *Client) QueryUserUsageReportWithContext(ctx context.Context, reque
 		BodyType:    dara.String("json"),
 	}
 	_result = &QueryUserUsageReportResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes third-party integration configurations from the current model group. The source configuration, models, and associations with other groups are retained after the removal. If the default model of the current group uses these configurations, change the default model first.
+//
+// @param request - RemoveProviderTemplateFromModelTemplateRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveProviderTemplateFromModelTemplateResponse
+func (client *Client) RemoveProviderTemplateFromModelTemplateWithContext(ctx context.Context, request *RemoveProviderTemplateFromModelTemplateRequest, runtime *dara.RuntimeOptions) (_result *RemoveProviderTemplateFromModelTemplateResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ModelTemplateId) {
+		query["ModelTemplateId"] = request.ModelTemplateId
+	}
+
+	if !dara.IsNil(request.ProviderTemplateId) {
+		query["ProviderTemplateId"] = request.ProviderTemplateId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveProviderTemplateFromModelTemplate"),
+		Version:     dara.String("2021-09-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RemoveProviderTemplateFromModelTemplateResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -9876,15 +10344,15 @@ func (client *Client) RemoveResourceGroupModelTemplateWithContext(ctx context.Co
 //
 // Make sure that you are fully familiar with the operations and usage of the WUYING Agent Management Center before you call this operation.
 //
-// Prerequisites:
+// Before you begin:
 //
-// - The RuntimeIds passed to this operation must be agent runtimes managed by the WUYING Agent Management Center. The hosted cloud desktops are created by API operations such as CreateDesktop of the Elastic Desktop Service (EDS) product. Example of a cross-product call chain: CreateDesktop → ListDesktops → Use DesktopId as RuntimeIds.
+// - The RuntimeIds passed to this operation must be agent runtimes that are managed by the WUYING Agent Management Center. The cloud desktops that host these runtimes must be created by calling API operations such as CreateDesktop of Elastic Desktop Service (EDS). Cross-product call chain example: CreateDesktop → ListDesktops → use DesktopId as RuntimeIds.
 //
-// - OpenClaw scenario: RuntimeIds are cloud desktop IDs in the format of ecd-xxxx, which are the DesktopId values returned by the ListDesktops operation of the EDS product.
+// - OpenClaw scenario: RuntimeIds are cloud desktop IDs in the format of ecd-xxxx, which are the DesktopId values returned by the ListDesktops operation of EDS.
 //
-// - JVS Computer and Hermes Agent scenarios: RuntimeIds are the corresponding JVS IDs in the format of jvs-xxxx. The hosted cloud desktops are also created by API operations such as CreateDesktop of the EDS product.
+// - JVS Computer and Hermes Agent scenarios: RuntimeIds are the corresponding JVS IDs in the format of jvs-xxxx. The cloud desktops that host these runtimes are also created by calling API operations such as CreateDesktop of EDS.
 //
-// - You can call the ListDesktopAgentRuntime operation of this product to query the agent runtimes managed by the WUYING Agent Management Center. If the query result is empty, the corresponding cloud desktop is not managed. You must first call the CreateDesktop operation of the EDS product to create the desktop. The WUYING Agent Management Center automatically manages the desktop after receiving the desktop lifecycle event. Then, you can call this operation.
+// - You can call the ListDesktopAgentRuntime operation of this product to query the agent runtimes managed by the WUYING Agent Management Center. If the query result is empty, the corresponding cloud desktop is not managed. In this case, you must first call the CreateDesktop operation of EDS to create the cloud desktop. The WUYING Agent Management Center automatically manages the cloud desktop after it receives the desktop lifecycle event. After that, you can call this operation.
 //
 // @param request - RemoveRuntimeChannelRequest
 //
@@ -9944,13 +10412,13 @@ func (client *Client) RemoveRuntimeChannelWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Removes the model group from an agent runtime resource.
+// Removes the model group from agent runtime resources.
 //
 // Description:
 //
-// You can remove the model group from agent runtime resources such as JVS Computer, OpenClaw, and Hermes Agent in the Wuying Agent Management Center. When an agent runtime resource needs to change its model group, you must first call this operation to remove the authorization relationship between the agent runtime resource and the original model group.
+// You can remove a model group from agent runtime resources such as JVS Computer, OpenClaw, and Hermes Agent in the Wuying Agent Management Center. When an agent runtime resource needs to change its model group, you must first call this operation to remove the authorization relationship between the agent runtime resource and the original model group.
 //
-// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you use this operation.
+// Make sure that you fully understand the operations and usage of the Wuying Agent Management Center before you call this operation.
 //
 // @param request - RemoveRuntimeModelTemplateRequest
 //
@@ -10006,11 +10474,11 @@ func (client *Client) RemoveRuntimeModelTemplateWithContext(ctx context.Context,
 //
 // Description:
 //
-// Make sure you understand the [billing methods and pricing](https://help.aliyun.com/document_detail/426039.html) of WUYING Workspace before calling this operation.
+// Make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/426039.html) of WUYING Cloud App before you call this operation.
 //
-// > Prerequisites:
+// > Before you begin:
 //
-// > - The delivery group must be in the PUBLISHED state and ChargeType must be PrePaid.
+// > - The delivery group must be in the PUBLISHED state and the ChargeType parameter must be set to PrePaid.
 //
 // @param tmpReq - RenewAppInstanceGroupRequest
 //
@@ -10152,11 +10620,11 @@ func (client *Client) RenewWuyingServerWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Resizes the system cloud disk or user data cloud disk of a WUYING Workspace Enterprise Edition instance and returns the related order information.
+// Expands the system cloud disk or user data cloud disk of a WUYING Workspace Enterprise Edition instance and returns the related order information.
 //
 // Description:
 //
-// This operation resizes the disks of a WUYING Workspace.
+// This operation expands the disks of a WUYING Workspace.
 //
 // @param tmpReq - ResizeWuyingServerDiskRequest
 //
@@ -10275,21 +10743,21 @@ func (client *Client) RestartWuyingServerWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. This operation supports issuing commands to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.
+// Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups, supports batch delivery to a single delivery group or multiple delivery groups in the same region, and returns the command execution ID.
 //
 // Description:
 //
-// Issues Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, the ProductType parameter only supports WuyingServer, and the CommandType parameter only supports CloudAssistantCmd. Specifying other values results in a parameter error.
+// Call this operation to issue Cloud Assistant commands to persistent sessions in WUYING Workspace delivery groups. Currently, ProductType only supports WuyingServer, and CommandType only supports CloudAssistantCmd. Passing other values returns a parameter error.
 //
-// You can specify the execution scope in two ways:
+// You can specify the delivery scope in two ways:
 //
-// - Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify persistent sessions within the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.
+// - Single delivery group: Specify the delivery group by using AppInstanceGroupId. You can also specify the persistent sessions in the delivery group by using AppInstancePersistentId or AppInstancePersistentIds.
 //
-// - Multiple delivery groups in the same region: Specify a list of delivery groups by using AppInstanceGroupIds. The command is executed on all persistent sessions in each delivery group in the list. All delivery groups must belong to the same region. Otherwise, the InvalidRegion.NotMatch error is returned. If any delivery group does not exist or none of the delivery groups have persistent sessions, the InvalidAppInstanceGroup.NotFound error is returned.
+// - Multiple delivery groups in the same region: Specify a list of delivery groups by using AppInstanceGroupIds. The command is executed on all persistent sessions in each delivery group in the list. All delivery groups must belong to the same region. Otherwise, InvalidRegion.NotMatch is returned. If any delivery group does not exist or none of the delivery groups have persistent sessions, InvalidAppInstanceGroup.NotFound is returned.
 //
 // You must specify at least one of AppInstanceGroupIds and AppInstanceGroupId. If both are specified, AppInstanceGroupIds takes precedence.
 //
-// This operation only issues the command. The command is executed asynchronously in the sessions. Regardless of whether the command is issued to one or multiple delivery groups, only one command execution ID (InvocationId) is returned. You can use this ID to call the ListCommandInvocationResults operation to query the execution status and output on each session.
+// This operation only issues commands, which are executed asynchronously in sessions. Regardless of whether the command is issued to one or multiple delivery groups, only one command execution ID (InvocationId) is returned. You can use this ID to call ListCommandInvocationResults to query the execution status and output on each session.
 //
 // @param request - RunAppInstanceCommandRequest
 //
@@ -10373,23 +10841,23 @@ func (client *Client) RunAppInstanceCommandWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Initiates the third-party channel QR code configuration process in batches for the specified cloud desktop runtimes, generates the URLs of the QR code configuration pages, and notifies the authorized users of the runtimes by email and SMS.
+// Initiates the third-party channel QR code configuration process for the specified cloud desktop runtimes in batches, generates the QR code configuration page URLs, and notifies the authorized users of the runtimes by email and SMS.
 //
 // Description:
 //
-// Initiates the third-party channel QR code configuration process in batches for managed cloud desktop runtimes in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
+// You can call this operation to initiate the third-party channel QR code configuration process in batches for cloud desktop runtimes managed in the Wuying Agent Management Center. The system generates a QR code configuration page URL for each runtime and notifies the authorized user of the runtime by email and SMS. The user can complete the channel configuration by opening the page and scanning the QR code.
 //
 // Usage notes:
 //
-// - Currently, only CloudDesktop is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.
+// - Only CloudDesktop (cloud desktop) is supported for RuntimeType. You can specify up to 200 runtime IDs in a single request.
 //
-// - Each runtime must have exactly one authorized user. Otherwise, the sending result for the runtime returns the Runtime.UserNotSupported error code.
+// - Each runtime must have exactly one authorized user. Otherwise, the sending result for the runtime returns the error code Runtime.UserNotSupported.
 //
 // - The taskId in the QR code configuration page URL is valid for 1 hour. After it expires, you must call this operation again to initiate the process.
 //
-// - If the sending fails for some runtimes, the operation still returns a success response overall. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the operation returns a failure response. If the error codes for all runtimes are the same, that error code is returned. Otherwise, SendQrCodeConfigMessage.SendFailed is returned.
+// - If the sending fails for some runtimes, the operation still returns a success response. Check the Success, Code, and Message fields for each runtime in Data. If the sending fails for all runtimes, the operation returns a failure response. If the error codes for all runtimes are the same, the operation returns that error code. Otherwise, the operation returns SendQrCodeConfigMessage.SendFailed.
 //
-// - Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the API response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.
+// - Email and SMS notifications are sent on a best-effort basis. Notification failures do not affect the operation response. After initiation, you can call GetRuntimeChannelQrCodeDetail to query the details of the QR code configuration process.
 //
 // @param request - SendRuntimeQrCodeConfigChannelMessageRequest
 //
@@ -10971,6 +11439,50 @@ func (client *Client) TagResourcesWithContext(ctx context.Context, request *TagR
 
 // Summary:
 //
+// Tests whether the model list of a provider can be accessed using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.
+//
+// @param request - TestModelProviderConnectionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return TestModelProviderConnectionResponse
+func (client *Client) TestModelProviderConnectionWithContext(ctx context.Context, request *TestModelProviderConnectionRequest, runtime *dara.RuntimeOptions) (_result *TestModelProviderConnectionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ProviderTemplateId) {
+		query["ProviderTemplateId"] = request.ProviderTemplateId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("TestModelProviderConnection"),
+		Version:     dara.String("2021-09-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &TestModelProviderConnectionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Disassociates secondary private IP addresses from a development host.
 //
 // @param request - UnassignWuyingServerPrivateAddressesRequest
@@ -11368,15 +11880,37 @@ func (client *Client) UpdateAdaptorWithContext(ctx context.Context, tmpReq *Upda
 
 // Summary:
 //
-// Updates the image of a delivery group.
+// Updates the image of an app instance group.
 //
 // Description:
 //
-//	Warning: After the image update starts, sessions of end users who are accessing cloud applications will be disconnected. Proceed with caution to avoid data loss for end users.
+// ## Before you begin
 //
-// > Before calling this API, the delivery group must be in the PUBLISHED, DEPLOYED, or MAINTAIN_FAILED state. You can call GetAppInstanceGroup to query the current state of the delivery group.
+// Before you call UpdateAppInstanceGroupImage, the target app instance group must be in one of the following states:
 //
-// > After the update is published, you typically need to wait about 2 minutes for the changes to take effect on the client.
+// - `PUBLISHED` (Published successfully).
+//
+// - `DEPLOYED` (Deployed successfully, pending publish).
+//
+// - `MAINTAIN_FAILED` (Update failed).
+//
+// Other states such as `DEPLOYING` do not meet the state requirements for updating the image. This operation cannot be used to transition an app instance group from the `DEPLOYING` state to any of the preceding updatable states.
+//
+// ## Call sequence and state exception handling
+//
+// 1. Call [GetAppInstanceGroup](~~GetAppInstanceGroup~~) and pass the `AppInstanceGroupId` and `ProductType` of the target app instance group to query the `AppInstanceGroupModels.Status` in the response.
+//
+// 2. Call this operation to update the image only when the state is `PUBLISHED`, `DEPLOYED`, or `MAINTAIN_FAILED`.
+//
+// 3. If `InvalidAppInstanceGroup.StatusInvalid` (HTTP 400) is returned, it indicates that the current state of the app instance group does not meet the update conditions. Query the state of the same app instance group again and try the update after the state meets the preceding conditions.
+//
+// 4. If the app instance group remains in the `DEPLOYING` state, pause the current image update and troubleshoot the publish process of the app instance group. Do not repeatedly call this operation when the state does not meet the conditions, and do not repeatedly create new app instance groups just to bypass this error.
+//
+// ## Precautions
+//
+//	Warning: After the image update starts, the sessions of end users accessing cloud applications are disconnected. Proceed with caution to avoid data loss for end users.
+//
+// > After the update is published, it generally takes about 2 minutes for the changes to take effect on the terminals.
 //
 // @param request - UpdateAppInstanceGroupImageRequest
 //
@@ -11586,9 +12120,9 @@ func (client *Client) UpdateImageTaskWithContext(ctx context.Context, request *U
 //
 // Description:
 //
-// You can update a model provider template that has been created in the WUYING Agent Management Center, including the template name, description, model service connection configuration, and WUYING security proxy switch. Partial field updates are supported. You only need to pass in the fields that you want to modify.
+// You can update a model provider template created in the Wuying Agent Management Center, including the template name, description, model service connection configuration, and Wuying secure proxy switch. Partial updates are supported. Simply pass the fields that you want to modify.
 //
-// Before using this operation, make sure that you are familiar with the operations and usage of the WUYING Agent Management Center.
+// Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
 //
 // @param tmpReq - UpdateModelProviderTemplateRequest
 //

@@ -22,7 +22,7 @@ type iModifyShareImageRequest interface {
 }
 
 type ModifyShareImageRequest struct {
-	// The Alibaba Cloud account IDs to add for sharing.
+	// The list of destination Alibaba Cloud account IDs to which you want to share the image. When you call this operation, you must specify at least one of AddAccount and RemoveAccount, and at least one of the lists must not be empty. If both lists are empty (not specifying a parameter is also considered empty), the operation returns the InvalidParameter.AddAccount/RemoveAccount error.
 	AddAccount []*int64 `json:"AddAccount,omitempty" xml:"AddAccount,omitempty" type:"Repeated"`
 	// The business line. Only the Enterprise Edition scenario is supported. Default value: 1.
 	//
@@ -30,19 +30,19 @@ type ModifyShareImageRequest struct {
 	//
 	// 1
 	BizType *int32 `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The source image ID.
+	// The ID of the source image.
 	//
 	// example:
 	//
 	// img-bp13mu****
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The product type, such as cloud desktop, cloud application, and workstation.
+	// The product type, such as cloud desktop, cloud application, or workstation.
 	//
 	// example:
 	//
 	// CloudDesktop
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The Alibaba Cloud account IDs to remove from sharing.
+	// The list of destination Alibaba Cloud account IDs from which you want to cancel image sharing. When you call this operation, you must specify at least one of AddAccount and RemoveAccount, and at least one of the lists must not be empty. If both lists are empty (not specifying a parameter is also considered empty), the operation returns the InvalidParameter.AddAccount/RemoveAccount error.
 	RemoveAccount []*int64 `json:"RemoveAccount,omitempty" xml:"RemoveAccount,omitempty" type:"Repeated"`
 }
 

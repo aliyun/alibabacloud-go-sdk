@@ -136,7 +136,7 @@ type GetAppInstanceGroupResponseBodyAppInstanceGroupModels struct {
 	//
 	// PrePaid
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The expiration time of the delivery group. The time is in ISO 8601 format, including milliseconds and time zone offset. Format: yyyy-MM-dd\\"T\\"HH:mm:ss.SSSXXX.
+	// The expiration time of the delivery group. The time is in ISO 8601 format, including milliseconds and time zone offset. Format: yyyy-MM-dd\"T\"HH:mm:ss.SSSXXX.
 	//
 	// example:
 	//

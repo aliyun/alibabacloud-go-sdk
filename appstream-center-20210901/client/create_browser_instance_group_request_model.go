@@ -66,21 +66,21 @@ type iCreateBrowserInstanceGroupRequest interface {
 }
 
 type CreateBrowserInstanceGroupRequest struct {
-	// The package identifier.
+	// The package ID.
 	//
 	// You do not need to specify this parameter.
 	//
 	// example:
 	//
-	// -
+	// browser.package.5.250.appstreaming.general.basic
 	AppPackageType *string `json:"AppPackageType,omitempty" xml:"AppPackageType,omitempty"`
 	// Specifies whether to send notification emails for authorization and deauthorization.
 	//
 	// Valid values:
 	//
-	// - `true`: Sends notification emails.
+	// - `true`: sends notification emails.
 	//
-	// - `false`: Does not send notification emails.
+	// - `false`: does not send notification emails.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type CreateBrowserInstanceGroupRequest struct {
 	//
 	// example:
 	//
-	// -
+	// false
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
 	// The auto-renewal parameter.
 	//
@@ -100,9 +100,9 @@ type CreateBrowserInstanceGroupRequest struct {
 	//
 	// example:
 	//
-	// -
+	// false
 	AutoRenew *bool `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
-	// The business region identifier. This parameter is required.
+	// The ID of the business region. This parameter is required.
 	//
 	// This parameter is required.
 	//
@@ -122,7 +122,7 @@ type CreateBrowserInstanceGroupRequest struct {
 	ChargeResourceMode *string `json:"ChargeResourceMode,omitempty" xml:"ChargeResourceMode,omitempty"`
 	// The billing method.
 	//
-	// **For MAU scenarios:*	- Set this parameter to `PostPaid`, which indicates pay-as-you-go.
+	// **For MAU scenarios:*	- Set this parameter to PostPaid, which indicates pay-as-you-go.
 	//
 	// example:
 	//
@@ -138,17 +138,17 @@ type CreateBrowserInstanceGroupRequest struct {
 	CloudBrowserName *string `json:"CloudBrowserName,omitempty" xml:"CloudBrowserName,omitempty"`
 	// The image ID used by the cloud browser. The image must be compatible with the operating system.
 	//
-	// If this parameter is omitted, the default image available for the account is used. If no default image is available, the creation may fail.
+	// If you omit this parameter, the default image available for the account is used. If no default image is available, the creation may fail.
 	//
-	// **Usage condition:*	- When CookiesSync is enabled, explicitly specify an image that supports cookie synchronization.
+	// **Usage conditions:*	- When `CookiesSync` is enabled, explicitly specify an image that supports cookie synchronization.
 	//
 	// example:
 	//
 	// img-bp13mu****
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The instance type identifier. Select an instance type that matches the target region, operating system, and inventory conditions.
+	// The instance type ID. Select an instance type that matches the target region, operating system, and inventory conditions.
 	//
-	// If this parameter is omitted, the default instance type is used.
+	// If you omit this parameter, the default instance type is used.
 	//
 	// example:
 	//
@@ -160,43 +160,39 @@ type CreateBrowserInstanceGroupRequest struct {
 	//
 	// 5
 	MaxAmount *int32 `json:"MaxAmount,omitempty" xml:"MaxAmount,omitempty"`
-	// The configurations for the office network and website access restrictions. The selected office network must belong to the current account and be located in the region specified by `BizRegionId`.
+	// The configurations of the office network and website access restrictions. The selected office network must belong to the current account and reside in the region specified by BizRegionId.
 	Network *CreateBrowserInstanceGroupRequestNetwork `json:"Network,omitempty" xml:"Network,omitempty" type:"Struct"`
 	// The node pool configuration.
 	//
 	// You do not need to specify this parameter.
-	//
-	// example:
-	//
-	// -
 	NodePool *CreateBrowserInstanceGroupRequestNodePool `json:"NodePool,omitempty" xml:"NodePool,omitempty" type:"Struct"`
 	// The operating system type. This parameter is required.
 	//
-	// Only Windows is supported. Other operating systems are not supported.
+	// Only `Windows` is supported. Other operating systems are not supported.
 	//
 	// example:
 	//
 	// Windows
 	OsType *string `json:"OsType,omitempty" xml:"OsType,omitempty"`
-	// The number of billing cycles for the purchase.
+	// The number of billing cycles.
 	//
 	// You do not need to specify this parameter.
 	//
 	// example:
 	//
-	// -
+	// 1
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The unit of the billing cycle for the purchase.
+	// The unit of the billing cycle.
 	//
 	// You do not need to specify this parameter.
 	//
 	// example:
 	//
-	// -
+	// Week
 	PeriodUnit *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
-	// The configurations for clipboard, video, watermark, session, and client access policies.
+	// Configures policies for the clipboard, video, watermark, session, and client access.
 	Policy *CreateBrowserInstanceGroupRequestPolicy `json:"Policy,omitempty" xml:"Policy,omitempty" type:"Struct"`
-	// The promotion identifier, which is used to specify the promotional offer applied to the order.
+	// The promotion ID, which is used to specify the promotional offer applied to the order.
 	//
 	// Applicability and specific discounts are subject to the promotion rules. You do not need to specify this parameter if no promotional offer is applied.
 	//
@@ -210,36 +206,28 @@ type CreateBrowserInstanceGroupRequest struct {
 	StoragePolicy *CreateBrowserInstanceGroupRequestStoragePolicy `json:"StoragePolicy,omitempty" xml:"StoragePolicy,omitempty" type:"Struct"`
 	// The billing sub-type.
 	//
-	// **You must explicitly set this parameter to `mau`, which indicates billing by monthly active users.*	- Omitting this field does not enable MAU billing.
+	// **You must explicitly set this parameter to mau, which indicates billing by monthly active users.*	- Omitting this parameter does not enable MAU billing.
 	//
 	// example:
 	//
 	// mau
 	SubPayType *string `json:"SubPayType,omitempty" xml:"SubPayType,omitempty"`
-	// Not supported. Leave this parameter empty.
-	//
-	// example:
-	//
-	// -
+	// Not supported. You do not need to specify this parameter.
 	Tag []*CreateBrowserInstanceGroupRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// Not supported. Leave this parameter empty.
-	//
-	// example:
-	//
-	// -
+	// Not supported. You do not need to specify this parameter.
 	Timers []*CreateBrowserInstanceGroupRequestTimers `json:"Timers,omitempty" xml:"Timers,omitempty" type:"Repeated"`
 	// The list of authorized user group IDs. You can specify up to 10 user group IDs. The user groups must belong to the current account and match the office network account type.
 	//
-	// **Limits:*	- This parameter cannot be specified together with a non-empty Users parameter.
+	// **Limits:*	- This parameter cannot be specified together with a non-empty `Users` parameter.
 	//
 	// if can be null:
 	// true
 	UserGroupIds []*string `json:"UserGroupIds,omitempty" xml:"UserGroupIds,omitempty" type:"Repeated"`
 	// The authorized user account information. The information must match the user and office network types.
 	UserInfo *CreateBrowserInstanceGroupRequestUserInfo `json:"UserInfo,omitempty" xml:"UserInfo,omitempty" type:"Struct"`
-	// The list of authorized users. You can specify up to 200 users. Users must be created in advance and match the account type.
+	// The list of authorized users. You can specify up to 200 users. The users must be created in advance and match the account type.
 	//
-	// **Limits:*	- This parameter cannot be specified together with a non-empty `UserGroupIds` parameter.
+	// **Limits:*	- This parameter cannot be specified together with a non-empty UserGroupIds parameter.
 	Users []*CreateBrowserInstanceGroupRequestUsers `json:"Users,omitempty" xml:"Users,omitempty" type:"Repeated"`
 }
 
@@ -563,9 +551,9 @@ func (s *CreateBrowserInstanceGroupRequest) Validate() error {
 type CreateBrowserInstanceGroupRequestBrowserConfig struct {
 	// The list of browser bookmarks.
 	//
-	// **Limits:*	- This parameter cannot be specified together with a non-empty BookmarksFilePath, and bookmark URLs cannot be duplicated.
+	// **Limits:*	- This parameter cannot be specified together with a non-empty `BookmarksFilePath`, and bookmark URLs cannot be duplicated.
 	Bookmarks []*CreateBrowserInstanceGroupRequestBrowserConfigBookmarks `json:"Bookmarks,omitempty" xml:"Bookmarks,omitempty" type:"Repeated"`
-	// The path of the uploaded bookmark file. This parameter cannot be specified together with a non-empty Bookmarks parameter.
+	// The path of the uploaded bookmark file. This parameter cannot be specified together with a non-empty `Bookmarks` parameter.
 	//
 	// **File format:*	- A CSV file without a header. Specify the following four columns in order:
 	//
@@ -680,7 +668,7 @@ type CreateBrowserInstanceGroupRequestBrowserConfigBookmarks struct {
 	//
 	// Work portal
 	BookmarkFolder *string `json:"BookmarkFolder,omitempty" xml:"BookmarkFolder,omitempty"`
-	// The bookmark name. This parameter is required and cannot be empty when you create a bookmark. The length cannot exceed 64 characters after leading and trailing spaces are removed.
+	// The name of the bookmark. This parameter is required and cannot be empty when you create a bookmark. The length cannot exceed 64 characters after leading and trailing spaces are removed.
 	//
 	// This parameter is required.
 	//
@@ -740,43 +728,43 @@ func (s *CreateBrowserInstanceGroupRequestBrowserConfigBookmarks) Validate() err
 type CreateBrowserInstanceGroupRequestNetwork struct {
 	// The website access restriction mode.
 	//
-	// - `ALLOW_ALL`: allows access to all domain names.
+	// - ALLOW_ALL: allows access to all domain names.
 	//
-	// - `ALLOW_LIST`: allows access only to websites in the list.
+	// - ALLOW_LIST: allows access only to websites in the whitelist.
 	//
 	// example:
 	//
 	// ALLOW_ALL
 	AccessRestriction *string `json:"AccessRestriction,omitempty" xml:"AccessRestriction,omitempty"`
-	// The identifier of the created office network. The office network must belong to the current account and the target region specified by BizRegionId. You can view the office network ID on the Network & Storage > Office Networks page in the Wuying Workspace Enterprise Edition console, or call the DescribeOfficeSites operation of Wuying Workspace Enterprise Edition to query it.
+	// The ID of the created office network. The office network must belong to the current account and reside in the target region specified by BizRegionId. You can view the office network ID on the Office Networks page in the Wuying Workspace Enterprise Edition console, or call the DescribeOfficeSites operation of Wuying Workspace Enterprise Edition to query the ID.
 	//
 	// example:
 	//
 	// cn-hangzhou+dir-643067****
 	OfficeSiteId *string `json:"OfficeSiteId,omitempty" xml:"OfficeSiteId,omitempty"`
-	// The list of websites that are allowed for access. This parameter is used in `ALLOW_LIST` mode.
+	// The list of websites that are allowed for access. This parameter is used in ALLOW_LIST mode.
 	//
 	// **Limits:**
 	//
-	// - You can specify up to 20 URLs directly. To specify more than 20 URLs, use `RestrictedURLsFilePath` to import them from a file.
+	// - You can specify up to 20 URLs directly. To specify more than 20 URLs, use RestrictedURLsFilePath to import them from a file.
 	//
-	// - This parameter cannot be specified together with `RestrictedURLsFilePath`.
+	// - This parameter cannot be specified together with RestrictedURLsFilePath.
 	//
-	// - URLs in the list cannot be duplicated.
+	// - The URLs in the list cannot be duplicated.
 	RestrictedURLs []*CreateBrowserInstanceGroupRequestNetworkRestrictedURLs `json:"RestrictedURLs,omitempty" xml:"RestrictedURLs,omitempty" type:"Repeated"`
-	// The path of the uploaded website allowlist file. This parameter is used in `ALLOW_LIST` mode.
+	// The path of the uploaded website whitelist file. This parameter is used in ALLOW_LIST mode.
 	//
-	// To specify more than 20 URLs, import them from a file. By default, you can configure up to 1,000 URLs.
+	// If you need to specify more than 20 URLs, import them from a file. By default, you can configure up to 1,000 URLs.
 	//
-	// This parameter cannot be specified together with `RestrictedURLs`.
+	// This parameter cannot be specified together with RestrictedURLs.
 	//
 	// example:
 	//
-	// cn-hangzhou/aig_upm/xxx/temp/BrowserRestrictionUrls/URL_allowlist_template.csv
+	// cn-hangzhou/aig_upm/xxx/temp/BrowserRestrictionUrls/URL_whitelist_template.csv
 	RestrictedURLsFilePath *string `json:"RestrictedURLsFilePath,omitempty" xml:"RestrictedURLsFilePath,omitempty"`
-	// The list of vSwitch identifiers.
+	// The list of vSwitch IDs.
 	//
-	// **Conditions:*	- This parameter is required only when a custom office network is used. Do not specify this parameter for other types of office networks.
+	// **Conditions:*	- This parameter is required only when you use a custom office network. Do not specify this parameter for other types of office networks.
 	//
 	// Select vSwitches that match the target business region and the custom office network.
 	VSwitchIds []*string `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty" type:"Repeated"`
@@ -885,7 +873,7 @@ type CreateBrowserInstanceGroupRequestNodePool struct {
 	//
 	// example:
 	//
-	// -
+	// 1
 	NodeAmount *int32 `json:"NodeAmount,omitempty" xml:"NodeAmount,omitempty"`
 	// The identity of the node specifications.
 	//
@@ -893,7 +881,7 @@ type CreateBrowserInstanceGroupRequestNodePool struct {
 	//
 	// example:
 	//
-	// -
+	// appstreaming.general.4c8g
 	NodeInstanceType *string `json:"NodeInstanceType,omitempty" xml:"NodeInstanceType,omitempty"`
 	// The node scaling policy.
 	//
@@ -901,7 +889,7 @@ type CreateBrowserInstanceGroupRequestNodePool struct {
 	//
 	// example:
 	//
-	// -
+	// NODE_FIXED
 	StrategyType *string `json:"StrategyType,omitempty" xml:"StrategyType,omitempty"`
 }
 
@@ -947,9 +935,9 @@ func (s *CreateBrowserInstanceGroupRequestNodePool) Validate() error {
 type CreateBrowserInstanceGroupRequestPolicy struct {
 	// The screen capture prevention switch.
 	//
-	// - `on`: enables screen capture prevention.
+	// - on: enables screen capture prevention.
 	//
-	// - `off`: disables screen capture prevention.
+	// - off: disables screen capture prevention.
 	//
 	// example:
 	//
@@ -959,13 +947,13 @@ type CreateBrowserInstanceGroupRequestPolicy struct {
 	AuthorizeAccessPolicyRules []*CreateBrowserInstanceGroupRequestPolicyAuthorizeAccessPolicyRules `json:"AuthorizeAccessPolicyRules,omitempty" xml:"AuthorizeAccessPolicyRules,omitempty" type:"Repeated"`
 	// The client access control list.
 	ClientTypes []*CreateBrowserInstanceGroupRequestPolicyClientTypes `json:"ClientTypes,omitempty" xml:"ClientTypes,omitempty" type:"Repeated"`
-	// Sets the clipboard transfer direction, content types, and size limits. The value `read` indicates transfer from the local PC to the cloud browser, and `write` indicates transfer from the cloud browser to the local PC.
+	// Configures the clipboard transfer direction, content types, and size limits. The `read` value indicates transfer from the local PC to the cloud browser, and the `write` value indicates transfer from the cloud browser to the local PC.
 	ClipboardPolicy *CreateBrowserInstanceGroupRequestPolicyClipboardPolicy `json:"ClipboardPolicy,omitempty" xml:"ClipboardPolicy,omitempty" type:"Struct"`
-	// The session data retention policy after disconnection. Valid values:
+	// The data retention policy for sessions after disconnection. Valid values:
 	//
-	// - `customTime`: Retains the session based on the session data retention policy. Custom durations through `DisconnectKeepSessionTime` are not supported.
+	// - `customTime`: Retains the session based on the session retention policy. Custom durations through `DisconnectKeepSessionTime` are not supported.
 	//
-	// - `persistent`: The session is not subject to automatic release based on the disconnection duration.
+	// - `persistent`: Sessions are not subject to automatic release based on the disconnection duration.
 	//
 	// **Note:*	- The `persistent` value is still subject to authorization and other release policies.
 	//
@@ -973,13 +961,13 @@ type CreateBrowserInstanceGroupRequestPolicy struct {
 	//
 	// customTime
 	DisconnectKeepSession *string `json:"DisconnectKeepSession,omitempty" xml:"DisconnectKeepSession,omitempty"`
-	// Not supported. Leave this parameter empty.
+	// Not supported. You do not need to specify this parameter.
 	//
 	// example:
 	//
-	// -
+	// 15
 	DisconnectKeepSessionTime *int32 `json:"DisconnectKeepSessionTime,omitempty" xml:"DisconnectKeepSessionTime,omitempty"`
-	// Specifies whether to enable the file manager floating button. Valid values:
+	// The file manager toggle on the floating button. Valid values:
 	//
 	// - `on`: Enabled.
 	//
@@ -993,13 +981,13 @@ type CreateBrowserInstanceGroupRequestPolicy struct {
 	FileManager *string `json:"FileManager,omitempty" xml:"FileManager,omitempty"`
 	// The file transfer policy for the web client. Valid values:
 	//
-	// - `off`: Prohibits file transfer.
+	// - `off`: Transfer is disabled.
 	//
-	// - `upload`: Allows only uploads.
+	// - `upload`: Only uploads are allowed.
 	//
-	// - `download`: Allows only downloads.
+	// - `download`: Only downloads are allowed.
 	//
-	// - `full`: Allows both uploads and downloads.
+	// - `full`: Both uploads and downloads are allowed.
 	//
 	// Configure this parameter in conjunction with the clipboard policy.
 	//
@@ -1007,17 +995,17 @@ type CreateBrowserInstanceGroupRequestPolicy struct {
 	//
 	// full
 	Html5FileTransfer *string `json:"Html5FileTransfer,omitempty" xml:"Html5FileTransfer,omitempty"`
-	// Specifies whether to enable the dual-screen mode for the cloud browser. Valid values:
+	// The dual-screen toggle for the cloud browser. Valid values:
 	//
-	// - `on`: Enables dual-screen mode.
+	// - `on`: Enables dual screens.
 	//
-	// - `off`: Disables dual-screen mode.
+	// - `off`: Disables dual screens.
 	//
 	// example:
 	//
 	// off
 	MultiScreen *string `json:"MultiScreen,omitempty" xml:"MultiScreen,omitempty"`
-	// Specifies whether to automatically disconnect the session after a period of inactivity. The value is not case-sensitive. Valid values:
+	// The automatic disconnection toggle for idle sessions. The value is not case-sensitive. Valid values:
 	//
 	// - `on`: Enabled.
 	//
@@ -1029,7 +1017,7 @@ type CreateBrowserInstanceGroupRequestPolicy struct {
 	//
 	// on
 	NoOperationDisconnect *string `json:"NoOperationDisconnect,omitempty" xml:"NoOperationDisconnect,omitempty"`
-	// The idle timeout in seconds before the session is automatically disconnected.
+	// The idle timeout in seconds before the session is disconnected.
 	//
 	// **Prerequisites:*	- When `NoOperationDisconnect` is enabled, you must specify a value greater than 0.
 	//
@@ -1274,15 +1262,15 @@ func (s *CreateBrowserInstanceGroupRequestPolicyAuthorizeAccessPolicyRules) Vali
 type CreateBrowserInstanceGroupRequestPolicyClientTypes struct {
 	// The type of the client for which you want to configure an access policy.
 	//
-	// - `windows`: Windows client.
+	// - windows: Windows client.
 	//
-	// - `macos`: macOS client.
+	// - macos: macOS client.
 	//
-	// - `html5`: Web client.
+	// - html5: Web client.
 	//
-	// - `android`: Android client.
+	// - android: Android client.
 	//
-	// - `ios`: iOS client.
+	// - ios: iOS client.
 	//
 	// example:
 	//
@@ -1290,9 +1278,9 @@ type CreateBrowserInstanceGroupRequestPolicyClientTypes struct {
 	ClientType *string `json:"ClientType,omitempty" xml:"ClientType,omitempty"`
 	// The access policy switch for the client type.
 	//
-	// - `on`: allows access from this type of client.
+	// - on: allows access from this type of client.
 	//
-	// - `off`: denies access from this type of client.
+	// - off: denies access from this type of client.
 	//
 	// example:
 	//
@@ -1333,11 +1321,11 @@ func (s *CreateBrowserInstanceGroupRequestPolicyClientTypes) Validate() error {
 type CreateBrowserInstanceGroupRequestPolicyClipboardPolicy struct {
 	// The clipboard transfer direction. The value is not case-sensitive. Valid values:
 	//
-	// - `off`: Bidirectional transfer is prohibited.
+	// - `off`: Bidirectional transfer is disabled.
 	//
-	// - `read`: Allows copy and paste from the local PC to the cloud browser.
+	// - `read`: Copy and paste from the local PC to the cloud browser is allowed.
 	//
-	// - `write`: Allows copy and paste from the cloud browser to the local PC.
+	// - `write`: Copy and paste from the cloud browser to the local PC is allowed.
 	//
 	// - `readwrite`: Bidirectional transfer is allowed.
 	//
@@ -1349,7 +1337,7 @@ type CreateBrowserInstanceGroupRequestPolicyClipboardPolicy struct {
 	//
 	// **Value limits:*	- The value ranges from 1 to 102400. The unit is specified by ClipboardSizeUnit.
 	//
-	// The value range remains unchanged regardless of the unit.
+	// The value range does not change with unit conversion.
 	//
 	// example:
 	//
@@ -1379,7 +1367,7 @@ type CreateBrowserInstanceGroupRequestPolicyClipboardPolicy struct {
 	//
 	// **Value limits:*	- The value ranges from 1 to 102400. The unit is specified by ClipboardSizeUnit.
 	//
-	// The value range remains unchanged regardless of the unit.
+	// The value range does not change with unit conversion.
 	//
 	// example:
 	//
@@ -1387,11 +1375,11 @@ type CreateBrowserInstanceGroupRequestPolicyClipboardPolicy struct {
 	ClipboardWriteLimit *int32 `json:"ClipboardWriteLimit,omitempty" xml:"ClipboardWriteLimit,omitempty"`
 	// The clipboard transfer direction. The value is not case-sensitive. Valid values:
 	//
-	// - `off`: Bidirectional transfer is prohibited.
+	// - `off`: Bidirectional transfer is disabled.
 	//
-	// - `read`: Allows copy and paste from the local PC to the cloud browser.
+	// - `read`: Copy and paste from the local PC to the cloud browser is allowed.
 	//
-	// - `write`: Allows copy and paste from the cloud browser to the local PC.
+	// - `write`: Copy and paste from the cloud browser to the local PC is allowed.
 	//
 	// - `readwrite`: Bidirectional transfer is allowed.
 	//
@@ -1401,11 +1389,11 @@ type CreateBrowserInstanceGroupRequestPolicyClipboardPolicy struct {
 	FileClipboard *string `json:"FileClipboard,omitempty" xml:"FileClipboard,omitempty"`
 	// The clipboard transfer direction. The value is not case-sensitive. Valid values:
 	//
-	// - `off`: Bidirectional transfer is prohibited.
+	// - `off`: Bidirectional transfer is disabled.
 	//
-	// - `read`: Allows copy and paste from the local PC to the cloud browser.
+	// - `read`: Copy and paste from the local PC to the cloud browser is allowed.
 	//
-	// - `write`: Allows copy and paste from the cloud browser to the local PC.
+	// - `write`: Copy and paste from the cloud browser to the local PC is allowed.
 	//
 	// - `readwrite`: Bidirectional transfer is allowed.
 	//
@@ -1417,7 +1405,7 @@ type CreateBrowserInstanceGroupRequestPolicyClipboardPolicy struct {
 	//
 	// **Value limits:*	- The value ranges from 1 to 204800. The unit is specified by RichTextClipboardSizeUnit.
 	//
-	// The value range remains unchanged regardless of the unit.
+	// The value range does not change with unit conversion.
 	//
 	// example:
 	//
@@ -1427,7 +1415,7 @@ type CreateBrowserInstanceGroupRequestPolicyClipboardPolicy struct {
 	//
 	// **Value limits:*	- The value ranges from 1 to 204800. The unit is specified by RichTextClipboardReadSizeUnit.
 	//
-	// The value range remains unchanged regardless of the unit.
+	// The value range does not change with unit conversion.
 	//
 	// example:
 	//
@@ -1459,7 +1447,7 @@ type CreateBrowserInstanceGroupRequestPolicyClipboardPolicy struct {
 	//
 	// **Value limits:*	- The value ranges from 1 to 204800. The unit is specified by RichTextClipboardWriteSizeUnit.
 	//
-	// The value range remains unchanged regardless of the unit.
+	// The value range does not change with unit conversion.
 	//
 	// example:
 	//
@@ -1479,11 +1467,11 @@ type CreateBrowserInstanceGroupRequestPolicyClipboardPolicy struct {
 	RichTextClipboardWriteSizeUnit *string `json:"RichTextClipboardWriteSizeUnit,omitempty" xml:"RichTextClipboardWriteSizeUnit,omitempty"`
 	// The clipboard transfer direction. The value is not case-sensitive. Valid values:
 	//
-	// - `off`: Bidirectional transfer is prohibited.
+	// - `off`: Bidirectional transfer is disabled.
 	//
-	// - `read`: Allows copy and paste from the local PC to the cloud browser.
+	// - `read`: Copy and paste from the local PC to the cloud browser is allowed.
 	//
-	// - `write`: Allows copy and paste from the cloud browser to the local PC.
+	// - `write`: Copy and paste from the cloud browser to the local PC is allowed.
 	//
 	// - `readwrite`: Bidirectional transfer is allowed.
 	//
@@ -1495,7 +1483,7 @@ type CreateBrowserInstanceGroupRequestPolicyClipboardPolicy struct {
 	//
 	// **Value limits:*	- The value ranges from 1 to 102400. The unit is specified by TextClipboardReadSizeUnit.
 	//
-	// The value range remains unchanged regardless of the unit.
+	// The value range does not change with unit conversion.
 	//
 	// example:
 	//
@@ -1517,7 +1505,7 @@ type CreateBrowserInstanceGroupRequestPolicyClipboardPolicy struct {
 	//
 	// **Value limits:*	- The value ranges from 1 to 102400. The unit is specified by TextClipboardWriteSizeUnit.
 	//
-	// The value range remains unchanged regardless of the unit.
+	// The value range does not change with unit conversion.
 	//
 	// example:
 	//
@@ -1742,15 +1730,15 @@ func (s *CreateBrowserInstanceGroupRequestPolicyVideoPolicy) Validate() error {
 }
 
 type CreateBrowserInstanceGroupRequestPolicyWatermarkPolicy struct {
-	// The watermark switch. The value is case-insensitive.
+	// Specifies whether to enable the watermark. The value is case-insensitive.
 	//
 	// Valid values:
 	//
-	// - `ON`: Enables the watermark.
+	// - `ON`: enables the watermark.
 	//
-	// - `OFF`: Disables the watermark.
+	// - `OFF`: disables the watermark.
 	//
-	// When the watermark is disabled, the watermark content type list is not used.
+	// When the watermark is disabled, the list of watermark content types is not used.
 	//
 	// example:
 	//
@@ -1760,11 +1748,11 @@ type CreateBrowserInstanceGroupRequestPolicyWatermarkPolicy struct {
 	//
 	// Valid values:
 	//
-	// - `EndUserId`: The user identifier.
+	// - `EndUserId`: the user ID.
 	//
-	// - `InstanceGroupId`: The delivery group identifier.
+	// - `InstanceGroupId`: the delivery group ID.
 	//
-	// - `ClientTime`: The current client time.
+	// - `ClientTime`: the current time of the client.
 	//
 	// Use the watermark types supported by the browser and the client.
 	WatermarkTypes []*string `json:"WatermarkTypes,omitempty" xml:"WatermarkTypes,omitempty" type:"Repeated"`
@@ -1805,11 +1793,11 @@ type CreateBrowserInstanceGroupRequestSecurityPolicy struct {
 	//
 	// Valid values:
 	//
-	// - `true`: Skips the check.
+	// - `true`: skips the check.
 	//
-	// - `false`: Performs the check.
+	// - `false`: performs the check.
 	//
-	// If you configure SecurityPolicy but omit this field, the user authorization check is performed.
+	// If you configure `SecurityPolicy` but omit this field, the user authorization check is performed.
 	//
 	// **Note:*	- This field cannot be used to skip OpenAPI authentication and RAM permission verification.
 	//
@@ -1872,7 +1860,7 @@ func (s *CreateBrowserInstanceGroupRequestStoragePolicy) Validate() error {
 }
 
 type CreateBrowserInstanceGroupRequestStoragePolicyUserProfile struct {
-	// The disk size for user data roaming, in GB.
+	// The size of the user data roaming disk. Unit: GB.
 	//
 	// example:
 	//
@@ -1882,11 +1870,11 @@ type CreateBrowserInstanceGroupRequestStoragePolicyUserProfile struct {
 	//
 	// Valid values:
 	//
-	// - `true`: Enables user data roaming.
+	// - `true`: enables user data roaming.
 	//
-	// - `false`: Disables user data roaming.
+	// - `false`: disables user data roaming.
 	//
-	// In Windows scenarios, if this parameter is explicitly specified, the specified value is used. If this parameter is omitted, the user roaming configuration of the current account is used.
+	// In Windows scenarios, if you explicitly specify this parameter, the specified value is used. If you omit this parameter, the user roaming configuration of the current account is used.
 	//
 	// example:
 	//
@@ -1925,17 +1913,17 @@ func (s *CreateBrowserInstanceGroupRequestStoragePolicyUserProfile) Validate() e
 }
 
 type CreateBrowserInstanceGroupRequestTag struct {
-	// Not supported. Leave this parameter empty.
+	// Not supported. You do not need to specify this parameter.
 	//
 	// example:
 	//
-	// -
+	// environment
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// Not supported. Leave this parameter empty.
+	// Not supported. You do not need to specify this parameter.
 	//
 	// example:
 	//
-	// -
+	// production
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 
@@ -1970,17 +1958,17 @@ func (s *CreateBrowserInstanceGroupRequestTag) Validate() error {
 }
 
 type CreateBrowserInstanceGroupRequestTimers struct {
-	// Not supported. Leave this parameter empty.
+	// Not supported. You do not need to specify this parameter.
 	//
 	// example:
 	//
-	// -
+	// 15
 	Interval *int32 `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// Not supported. Leave this parameter empty.
+	// Not supported. You do not need to specify this parameter.
 	//
 	// example:
 	//
-	// -
+	// SESSION_TIMEOUT
 	TimerType *string `json:"TimerType,omitempty" xml:"TimerType,omitempty"`
 }
 
@@ -2019,7 +2007,7 @@ type CreateBrowserInstanceGroupRequestUserInfo struct {
 	//
 	// Valid values:
 	//
-	// - `simple`: Convenience account.
+	// - `simple`: convenience account.
 	//
 	// - `ad`: AD domain account.
 	//
@@ -2053,7 +2041,7 @@ func (s *CreateBrowserInstanceGroupRequestUserInfo) Validate() error {
 }
 
 type CreateBrowserInstanceGroupRequestUsers struct {
-	// Authorized user identifier of authorized user to be authorized.
+	// Authorized user ID of authorized user to be authorized.
 	//
 	// example:
 	//

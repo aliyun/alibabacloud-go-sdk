@@ -27,6 +27,8 @@ type iListWuyingServerRequest interface {
 	GetExpiredTimeStart() *string
 	SetImageId(v string) *ListWuyingServerRequest
 	GetImageId() *string
+	SetModelName(v string) *ListWuyingServerRequest
+	GetModelName() *string
 	SetNetworkInterfaceIp(v string) *ListWuyingServerRequest
 	GetNetworkInterfaceIp() *string
 	SetOfficeSiteId(v string) *ListWuyingServerRequest
@@ -58,7 +60,7 @@ type ListWuyingServerRequest struct {
 	//
 	// example:
 	//
-	// RUNNING
+	// ["RUNNING"]
 	AddVirtualNodePoolStatusList []*string `json:"AddVirtualNodePoolStatusList,omitempty" xml:"AddVirtualNodePoolStatusList,omitempty" type:"Repeated"`
 	// The region ID.
 	//
@@ -78,25 +80,25 @@ type ListWuyingServerRequest struct {
 	//
 	// PrePaid
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The end time of the creation time range. The time is in ISO 8601 format and exclusive.
+	// The end time of the creation time range in ISO 8601 format, exclusive.
 	//
 	// example:
 	//
 	// 2026-08-01T00:00:00Z
 	CreateTimeEnd *string `json:"CreateTimeEnd,omitempty" xml:"CreateTimeEnd,omitempty"`
-	// The start time of the creation time range. The time is in ISO 8601 format and inclusive.
+	// The start time of the creation time range in ISO 8601 format, inclusive.
 	//
 	// example:
 	//
 	// 2026-07-01T00:00:00Z
 	CreateTimeStart *string `json:"CreateTimeStart,omitempty" xml:"CreateTimeStart,omitempty"`
-	// The end time of the expiration time range. The time is in ISO 8601 format and exclusive.
+	// The end time of the expiration time range in ISO 8601 format, exclusive.
 	//
 	// example:
 	//
 	// 2026-08-01T00:00:00Z
 	ExpiredTimeEnd *string `json:"ExpiredTimeEnd,omitempty" xml:"ExpiredTimeEnd,omitempty"`
-	// The start time of the expiration time range. The time is in ISO 8601 format and inclusive.
+	// The start time of the expiration time range in ISO 8601 format, inclusive.
 	//
 	// example:
 	//
@@ -108,6 +110,12 @@ type ListWuyingServerRequest struct {
 	//
 	// img-bp13mu****
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
+	// The substring of the model display name. This parameter is used for filtering only when ProductType is set to WuyingModelServer.
+	//
+	// example:
+	//
+	// Example
+	ModelName *string `json:"ModelName,omitempty" xml:"ModelName,omitempty"`
 	// The internal IP address.
 	//
 	// example:
@@ -154,7 +162,7 @@ type ListWuyingServerRequest struct {
 	//
 	// example:
 	//
-	// user1
+	// ["user1"]
 	Users []*string `json:"Users,omitempty" xml:"Users,omitempty" type:"Repeated"`
 	// The virtual node pool ID.
 	//
@@ -166,7 +174,7 @@ type ListWuyingServerRequest struct {
 	//
 	// example:
 	//
-	// 1
+	// ["ws-0bydg****2lwi"]
 	WuyingServerIdList []*string `json:"WuyingServerIdList,omitempty" xml:"WuyingServerIdList,omitempty" type:"Repeated"`
 	// The workstation name or workstation ID.
 	//
@@ -224,6 +232,10 @@ func (s *ListWuyingServerRequest) GetExpiredTimeStart() *string {
 
 func (s *ListWuyingServerRequest) GetImageId() *string {
 	return s.ImageId
+}
+
+func (s *ListWuyingServerRequest) GetModelName() *string {
+	return s.ModelName
 }
 
 func (s *ListWuyingServerRequest) GetNetworkInterfaceIp() *string {
@@ -316,6 +328,11 @@ func (s *ListWuyingServerRequest) SetExpiredTimeStart(v string) *ListWuyingServe
 
 func (s *ListWuyingServerRequest) SetImageId(v string) *ListWuyingServerRequest {
 	s.ImageId = &v
+	return s
+}
+
+func (s *ListWuyingServerRequest) SetModelName(v string) *ListWuyingServerRequest {
+	s.ModelName = &v
 	return s
 }
 

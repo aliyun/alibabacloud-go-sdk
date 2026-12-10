@@ -28,9 +28,9 @@ type UpdateModelProviderTemplateShrinkRequest struct {
 	//
 	// example:
 	//
-	// 阿里云百炼服务商
+	// Alibaba Cloud Model Studio provider
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether to enable the WUYING security gateway proxy.
+	// Specifies whether to enable the Wuying secure gateway proxy.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type UpdateModelProviderTemplateShrinkRequest struct {
 	//
 	// example:
 	//
-	// 阿里云百炼
+	// Alibaba Cloud Model Studio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The ID of the model provider template.
 	//

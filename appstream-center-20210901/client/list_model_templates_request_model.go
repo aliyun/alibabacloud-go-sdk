@@ -21,6 +21,10 @@ type iListModelTemplatesRequest interface {
 	GetBizType() *int32
 	SetHasModel(v bool) *ListModelTemplatesRequest
 	GetHasModel() *bool
+	SetIncludeSystemDefaultGroup(v bool) *ListModelTemplatesRequest
+	GetIncludeSystemDefaultGroup() *bool
+	SetLanguage(v string) *ListModelTemplatesRequest
+	GetLanguage() *string
 	SetModelTemplateIdList(v []*string) *ListModelTemplatesRequest
 	GetModelTemplateIdList() []*string
 	SetName(v string) *ListModelTemplatesRequest
@@ -36,29 +40,29 @@ type iListModelTemplatesRequest interface {
 }
 
 type ListModelTemplatesRequest struct {
-	// The Agent platform.
+	// The agent platform.
 	//
 	// example:
 	//
 	// ENTERPRISE_AGENTIC_COMPUTER
 	AgentPlatform *string `json:"AgentPlatform,omitempty" xml:"AgentPlatform,omitempty"`
-	// The list of Agent platforms. Supports COMMON. If specified together with AgentPlatform, AgentPlatform takes precedence and this list is ignored. If neither platform filter is specified, the default value is ENTERPRISE. To query Common model groups, explicitly include COMMON. If filtering by Provider at the same time, set the value to Common.
+	// The list of agent platforms. This parameter supports Common. If both AgentPlatform and this list are specified, AgentPlatform takes precedence and this list is ignored. If no platform filter is specified, ENTERPRISE is used by default, and you must explicitly include COMMON to query Common model groups. If you also filter by provider, set the value to Common.
 	//
 	// example:
 	//
-	// ENTERPRISE
+	// ["ENTERPRISE"]
 	AgentPlatformList []*string `json:"AgentPlatformList,omitempty" xml:"AgentPlatformList,omitempty" type:"Repeated"`
-	// The Agent provider name.
+	// The name of the agent provider.
 	//
 	// example:
 	//
 	// OpenClaw
 	AgentProvider *string `json:"AgentProvider,omitempty" xml:"AgentProvider,omitempty"`
-	// The list of Agent providers. Supports Common. If specified together with AgentProvider, AgentProvider takes precedence and this list is ignored. To query Common model groups, explicitly include COMMON in the platform filter.
+	// The list of agent providers. This parameter supports Common. If both AgentProvider and this list are specified, AgentProvider takes precedence and this list is ignored. You must explicitly include COMMON in the platform filter when querying Common model groups.
 	//
 	// example:
 	//
-	// OpenClaw
+	// ["OpenClaw"]
 	AgentProviderList []*string `json:"AgentProviderList,omitempty" xml:"AgentProviderList,omitempty" type:"Repeated"`
 	// The business type.
 	//
@@ -68,21 +72,33 @@ type ListModelTemplatesRequest struct {
 	//
 	// 1
 	BizType *int32 `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// Specifies whether models are configured in the group.
+	// Specifies whether a model is configured in the group.
 	//
 	// example:
 	//
 	// true
 	HasModel *bool `json:"HasModel,omitempty" xml:"HasModel,omitempty"`
-	// The list of template group IDs used for filtering.
+	// Specifies whether to include the system default group when querying User in the Enterprise and Commercial Edition COMMON or Common authorization list. Default value: false. Matched default groups are ranked after all tenant-created groups.
+	//
+	// example:
+	//
+	// true
+	IncludeSystemDefaultGroup *bool `json:"IncludeSystemDefaultGroup,omitempty" xml:"IncludeSystemDefaultGroup,omitempty"`
+	// The display language for the names and descriptions of system default groups. This parameter is also used for name-based searches. Valid values: zh-CN, en-US, ja-JP, and zh-TW. If this parameter is not specified or an unsupported value is provided, Simplified Chinese is used.
+	//
+	// example:
+	//
+	// en-US
+	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
+	// The list of template group IDs to filter.
 	ModelTemplateIdList []*string `json:"ModelTemplateIdList,omitempty" xml:"ModelTemplateIdList,omitempty" type:"Repeated"`
-	// The model group name. Fuzzy match is supported.
+	// The name of the model group. Fuzzy match is supported.
 	//
 	// example:
 	//
 	// coding-openai
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The page number, starting from 1. Values 0 and 1 return the same result.
+	// The page number. Pages start from 1. Specifying 0 or 1 returns the same result.
 	//
 	// example:
 	//
@@ -94,13 +110,13 @@ type ListModelTemplatesRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The authorization scope filter. Valid values: ALL_USER, USER_MIXED, and RESOURCE_MIXED (strictly uppercase. Case variants and unknown values return InvalidParameter). If not specified, no filtering is applied. Unlike the create/update operations, the filter scenario allows RESOURCE_MIXED (to filter non-Common model groups).
+	// The authorization scope filter. Valid values: ALL_USER, USER_MIXED, and RESOURCE_MIXED in strict uppercase. Case variants and unknown values return an InvalidParameter error. If this parameter is not specified, no filtering is applied. Unlike the create and update operations, RESOURCE_MIXED is allowed in filter scenarios to filter non-Common model groups.
 	//
 	// example:
 	//
 	// ALL_USER
 	RefScope *string `json:"RefScope,omitempty" xml:"RefScope,omitempty"`
-	// The template source filter. Valid values: User (tenant-created, default if not specified) and System (system preset).
+	// The template source filter. Valid values: User for tenant-created templates (default if not specified) and System for system-preset templates.
 	//
 	// example:
 	//
@@ -138,6 +154,14 @@ func (s *ListModelTemplatesRequest) GetBizType() *int32 {
 
 func (s *ListModelTemplatesRequest) GetHasModel() *bool {
 	return s.HasModel
+}
+
+func (s *ListModelTemplatesRequest) GetIncludeSystemDefaultGroup() *bool {
+	return s.IncludeSystemDefaultGroup
+}
+
+func (s *ListModelTemplatesRequest) GetLanguage() *string {
+	return s.Language
 }
 
 func (s *ListModelTemplatesRequest) GetModelTemplateIdList() []*string {
@@ -191,6 +215,16 @@ func (s *ListModelTemplatesRequest) SetBizType(v int32) *ListModelTemplatesReque
 
 func (s *ListModelTemplatesRequest) SetHasModel(v bool) *ListModelTemplatesRequest {
 	s.HasModel = &v
+	return s
+}
+
+func (s *ListModelTemplatesRequest) SetIncludeSystemDefaultGroup(v bool) *ListModelTemplatesRequest {
+	s.IncludeSystemDefaultGroup = &v
+	return s
+}
+
+func (s *ListModelTemplatesRequest) SetLanguage(v string) *ListModelTemplatesRequest {
+	s.Language = &v
 	return s
 }
 

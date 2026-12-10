@@ -234,7 +234,7 @@ type BuilderImageByParentRequest struct {
 	//
 	// example:
 	//
-	// {"DRIVER_LIST":"[\\"6d4af751-f522-40d7-ab6c-4a0ae587****\\",\\"b5bdf6c0-41de-4878-8963-e8324106****\\"]"}
+	// {"DRIVER_LIST":"[\"6d4af751-f522-40d7-ab6c-4a0ae587****\",\"b5bdf6c0-41de-4878-8963-e8324106****\"]"}
 	PropertyMap map[string]*string `json:"PropertyMap,omitempty" xml:"PropertyMap,omitempty"`
 	// The list of resources required for image creation, such as the download URLs of applications to be installed. You can specify up to 100 resources. The ResourceType and Resource of each resource must correspond to each other.
 	ResourceList []*BuilderImageByParentRequestResourceList `json:"ResourceList,omitempty" xml:"ResourceList,omitempty" type:"Repeated"`

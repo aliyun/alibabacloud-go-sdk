@@ -38,7 +38,7 @@ type GetRuntimeChannelQrCodeDetailRequest struct {
 	//
 	// OpenClaw
 	AgentProvider *string `json:"AgentProvider,omitempty" xml:"AgentProvider,omitempty"`
-	// The channel code. It must be the same as the channel code used when initiating the QR code configuration channel, such as dingtalk-connector (DingTalk), feishu (Lark), or wecom (WeCom).
+	// The channel code. It must be the same as the channel code used when initiating the QR code configuration channel, such as dingtalk-connector (DingTalk), feishu (Lark), and wecom (WeCom).
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type GetRuntimeChannelQrCodeDetailRequest struct {
 	//
 	// dingtalk-connector
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The ID of the runtime, such as the ID of a cloud desktop.
+	// The ID of the runtime, such as a cloud desktop ID.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type GetRuntimeChannelQrCodeDetailRequest struct {
 	//
 	// ecd-sdfdsx
 	RuntimeId *string `json:"RuntimeId,omitempty" xml:"RuntimeId,omitempty"`
-	// The runtime environment type of the runtime resource.
+	// The runtime environment type.
 	//
 	// This parameter is required.
 	//

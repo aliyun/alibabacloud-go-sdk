@@ -34,7 +34,7 @@ type ListImageResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The total number of entries.
+	// The total count.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListImageResponseBody struct {
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
 	// The returned data object.
 	Data []*ListImageResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The message returned for the API request.
+	// The message returned in the response.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ListImageResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of items returned per page.
 	//
 	// example:
 	//
@@ -194,13 +194,13 @@ type ListImageResponseBodyData struct {
 	//
 	// 1
 	BizType *int32 `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// Indicates whether the compatibility mode is enabled.
+	// Indicates whether compatibility mode is enabled.
 	//
 	// example:
 	//
 	// true
 	CompatibleMode *bool `json:"CompatibleMode,omitempty" xml:"CompatibleMode,omitempty"`
-	// The data cloud disk size. Unit: GiB.
+	// The size of the data cloud disk. Unit: GiB.
 	//
 	// example:
 	//
@@ -210,27 +210,29 @@ type ListImageResponseBodyData struct {
 	//
 	// example:
 	//
-	// 描述
+	// Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The distribution name.
 	//
 	// example:
 	//
-	// Ubuntu 22.04 64位
+	// Ubuntu 22.04 64-bit
 	Distro *string `json:"Distro,omitempty" xml:"Distro,omitempty"`
-	// The list of driver information.
+	// The driver information list.
 	DriverList []*string `json:"DriverList,omitempty" xml:"DriverList,omitempty" type:"Repeated"`
+	// The ID of the environment where the image is used.
+	//
 	// example:
 	//
 	// env-164c321f405ca84143e4b730dbe4
 	EnvironmentId *string `json:"EnvironmentId,omitempty" xml:"EnvironmentId,omitempty"`
 	// The list of image feature tags.
 	FeatureList []*string `json:"FeatureList,omitempty" xml:"FeatureList,omitempty" type:"Repeated"`
-	// > This parameter is not publicly available.
+	// > This parameter is not available for public use.
 	//
 	// example:
 	//
-	// 镜像支持的fota渠道，暂未启用
+	// The FOTA channel supported by the image. Not enabled
 	FotaChannel *string `json:"FotaChannel,omitempty" xml:"FotaChannel,omitempty"`
 	// The FOTA version.
 	//
@@ -250,14 +252,19 @@ type ListImageResponseBodyData struct {
 	//
 	// 2025-04-25 15:13:57
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The image creation type.
+	// The image creation mode.
 	//
 	// example:
 	//
 	// BUILDER_MANUAL
 	ImageCreateMode *string `json:"ImageCreateMode,omitempty" xml:"ImageCreateMode,omitempty"`
-	ImageIconUrl    *string `json:"ImageIconUrl,omitempty" xml:"ImageIconUrl,omitempty"`
-	// The image ID. System image IDs are meaningful, while custom image IDs are auto-generated.
+	// The URL of the image icon.
+	//
+	// example:
+	//
+	// https://img.alicdn.com/imgextra/i1/O1CN01no88qo****-4096-4096.png
+	ImageIconUrl *string `json:"ImageIconUrl,omitempty" xml:"ImageIconUrl,omitempty"`
+	// The image ID. System image IDs have specific meanings, while custom image IDs are automatically generated.
 	//
 	// example:
 	//
@@ -269,9 +276,9 @@ type ListImageResponseBodyData struct {
 	//
 	// DemoImage
 	ImageName *string `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
-	// The overlay effective region information.
+	// The layered valid region information.
 	ImageRegionDistributeList []*ListImageResponseBodyDataImageRegionDistributeList `json:"ImageRegionDistributeList,omitempty" xml:"ImageRegionDistributeList,omitempty" type:"Repeated"`
-	// The regions.
+	// The region.
 	ImageRegionList []*string `json:"ImageRegionList,omitempty" xml:"ImageRegionList,omitempty" type:"Repeated"`
 	// The image type.
 	//
@@ -279,7 +286,7 @@ type ListImageResponseBodyData struct {
 	//
 	// User
 	ImageType *string `json:"ImageType,omitempty" xml:"ImageType,omitempty"`
-	// The image language. If the package type is VHD/Container, this property is inherited from the ECS package type image in the image combination.
+	// The image language. If the package type is VHD or Container, this property is inherited from the image whose package type is ECS in the same image combination.
 	//
 	// example:
 	//
@@ -291,13 +298,13 @@ type ListImageResponseBodyData struct {
 	//
 	// iv-xxx
 	LatestVersionId *string `json:"LatestVersionId,omitempty" xml:"LatestVersionId,omitempty"`
-	// Indicates whether the current version is the active version.
+	// Specifies whether the current version is the active version.
 	//
 	// example:
 	//
 	// true
 	OnlineVersion *bool `json:"OnlineVersion,omitempty" xml:"OnlineVersion,omitempty"`
-	// The sub-version from which the current image reads the main image information. An image consists of multiple sub-versions.
+	// The online version ID of the current image. The main image information is read from this sub-version. An image consists of multiple sub-versions.
 	//
 	// example:
 	//
@@ -315,7 +322,7 @@ type ListImageResponseBodyData struct {
 	//
 	// ECS
 	PackageType *string `json:"PackageType,omitempty" xml:"PackageType,omitempty"`
-	// The parent image ID. This only indicates the inheritance relationship. System images have no parent image.
+	// The parent image ID. This ID only indicates the inheritance relationship. System images do not have parent images.
 	//
 	// example:
 	//
@@ -327,13 +334,13 @@ type ListImageResponseBodyData struct {
 	//
 	// iv-xxx
 	ParentImageVersion *string `json:"ParentImageVersion,omitempty" xml:"ParentImageVersion,omitempty"`
-	// The image operating system platform.
+	// The operating system platform of the image.
 	//
-	// > If the package type is VHD/Container, this property is inherited from the ECS package type image in the image combination.
+	// > If the package type is VHD or Container, this property is inherited from the image whose package type is ECS in the same image combination.
 	//
 	// example:
 	//
-	// Windows
+	// 33
 	Platform *int32 `json:"Platform,omitempty" xml:"Platform,omitempty"`
 	// The system platform name.
 	//
@@ -353,16 +360,20 @@ type ListImageResponseBodyData struct {
 	//
 	// ASP
 	ProtocolType *string `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty"`
+	// The image rating out of 100.
+	//
 	// example:
 	//
 	// 95
 	Rating *int32 `json:"Rating,omitempty" xml:"Rating,omitempty"`
-	// The resource type supported by the image.
+	// The supported resource type of the image.
 	//
 	// example:
 	//
 	// ["eds.cpu.category"]
 	ResourceInstanceCategory *string `json:"ResourceInstanceCategory,omitempty" xml:"ResourceInstanceCategory,omitempty"`
+	// The scenario description.
+	//
 	// example:
 	//
 	// AIGC
@@ -372,7 +383,8 @@ type ListImageResponseBodyData struct {
 	// example:
 	//
 	// SINGLE_SESSION
-	SessionType  *string                                  `json:"SessionType,omitempty" xml:"SessionType,omitempty"`
+	SessionType *string `json:"SessionType,omitempty" xml:"SessionType,omitempty"`
+	// The list of cloud disk snapshots associated with the image, including the version, purpose, binding type, disk medium, and capacity of each snapshot. This field may be omitted or return an empty list if the image has no associated snapshots or if the snapshots have no available region distribution information.
 	SnapshotList []*ListImageResponseBodyDataSnapshotList `json:"SnapshotList,omitempty" xml:"SnapshotList,omitempty" type:"Repeated"`
 	// The image status.
 	//
@@ -380,17 +392,18 @@ type ListImageResponseBodyData struct {
 	//
 	// INIT
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The list of supported languages.
+	// The supported language list.
 	SupportedLanguageList []*string `json:"SupportedLanguageList,omitempty" xml:"SupportedLanguageList,omitempty" type:"Repeated"`
-	// The system cloud disk size. Unit: GiB.
+	// The size of the system cloud disk. Unit: GiB.
 	//
 	// > The system cloud disk size cannot be smaller than the image file.
 	//
 	// example:
 	//
 	// 40
-	SystemDiskSize *int32                              `json:"SystemDiskSize,omitempty" xml:"SystemDiskSize,omitempty"`
-	TagList        []*ListImageResponseBodyDataTagList `json:"TagList,omitempty" xml:"TagList,omitempty" type:"Repeated"`
+	SystemDiskSize *int32 `json:"SystemDiskSize,omitempty" xml:"SystemDiskSize,omitempty"`
+	// The tag list.
+	TagList []*ListImageResponseBodyDataTagList `json:"TagList,omitempty" xml:"TagList,omitempty" type:"Repeated"`
 	// The image version.
 	//
 	// example:
@@ -403,13 +416,13 @@ type ListImageResponseBodyData struct {
 	//
 	// v0.1.0
 	VersionName *string `json:"VersionName,omitempty" xml:"VersionName,omitempty"`
-	// Indicates whether disk encryption is enabled.
+	// Indicates whether cloud disk encryption is enabled.
 	//
 	// example:
 	//
 	// true
 	VolumeEncryptionEnabled *bool `json:"VolumeEncryptionEnabled,omitempty" xml:"VolumeEncryptionEnabled,omitempty"`
-	// The KMS key ID used when disk encryption is enabled.
+	// The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled.
 	//
 	// example:
 	//
@@ -908,7 +921,7 @@ type ListImageResponseBodyDataAppList struct {
 	//
 	// example:
 	//
-	// 应用名称
+	// Application name
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
 }
 
@@ -943,7 +956,7 @@ func (s *ListImageResponseBodyDataAppList) Validate() error {
 }
 
 type ListImageResponseBodyDataImageRegionDistributeList struct {
-	// The image ID. System image IDs are meaningful, while custom image IDs are auto-generated.
+	// The image ID. System image IDs have specific meanings, while custom image IDs are automatically generated.
 	//
 	// example:
 	//
@@ -1033,13 +1046,86 @@ func (s *ListImageResponseBodyDataImageRegionDistributeList) Validate() error {
 }
 
 type ListImageResponseBodyDataSnapshotList struct {
-	BindType     *string `json:"BindType,omitempty" xml:"BindType,omitempty"`
+	// The object type to which the disk associated with the snapshot is attached.
+	//
+	// - `user`: Attached to a user.
+	//
+	// - `node`: Attached to a resource node.
+	//
+	// - `appInstancePersistent`: Attached to a persistent session.
+	//
+	// example:
+	//
+	// node
+	BindType *string `json:"BindType,omitempty" xml:"BindType,omitempty"`
+	// The cloud disk type of the disk corresponding to the snapshot. Valid values:
+	//
+	// - `cloud`: Standard cloud disk.
+	//
+	// - `cloud_efficiency`: Ultra disk.
+	//
+	// - `cloud_ssd`: Standard SSD.
+	//
+	// - `cloud_essd`: ESSD.
+	//
+	// - `cloud_auto`: ESSD AutoPL.
+	//
+	// example:
+	//
+	// cloud_essd
 	DiskCategory *string `json:"DiskCategory,omitempty" xml:"DiskCategory,omitempty"`
-	DiskSubType  *string `json:"DiskSubType,omitempty" xml:"DiskSubType,omitempty"`
-	DiskType     *string `json:"DiskType,omitempty" xml:"DiskType,omitempty"`
-	Size         *int32  `json:"Size,omitempty" xml:"Size,omitempty"`
-	SnapshotId   *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
-	VersionId    *string `json:"VersionId,omitempty" xml:"VersionId,omitempty"`
+	// The specific purpose classification of the cloud disk. Valid values:
+	//
+	// - `COMPONENT_WY`: WUYING component disk.
+	//
+	// - `COMPONENT_BIZ`: business component disk.
+	//
+	// - `COMPONENT_GPU`: GPU component disk.
+	//
+	// - `USER_SYSTEM`: user system cloud disk.
+	//
+	// - `USER_DATA`: user data cloud disk.
+	//
+	// - `CONTAINER_IMAGE`: container image disk.
+	//
+	// - `CACHE_OSS`: Object Storage Service (OSS) cache disk.
+	//
+	// example:
+	//
+	// CONTAINER_IMAGE
+	DiskSubType *string `json:"DiskSubType,omitempty" xml:"DiskSubType,omitempty"`
+	// The purpose of the cloud disk corresponding to the snapshot. Valid values:
+	//
+	// - `SYSTEM`: system cloud disk.
+	//
+	// - `DATA`: data cloud disk that retains data.
+	//
+	// - `IMMUTABLE_DATA`: read-only data cloud disk that does not retain data.
+	//
+	// - `COMPONENT`: component disk used to provide runtime components.
+	//
+	// example:
+	//
+	// DATA
+	DiskType *string `json:"DiskType,omitempty" xml:"DiskType,omitempty"`
+	// The size of the disk corresponding to the snapshot, in GB.
+	//
+	// example:
+	//
+	// 50
+	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
+	// The snapshot ID, which is used together with VersionId to identify the snapshot and its version.
+	//
+	// example:
+	//
+	// snap-WuyingW****
+	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
+	// The snapshot version identifier, which is used together with SnapshotId.
+	//
+	// example:
+	//
+	// sv-0aae4rg****
+	VersionId *string `json:"VersionId,omitempty" xml:"VersionId,omitempty"`
 }
 
 func (s ListImageResponseBodyDataSnapshotList) String() string {
@@ -1118,10 +1204,14 @@ func (s *ListImageResponseBodyDataSnapshotList) Validate() error {
 }
 
 type ListImageResponseBodyDataTagList struct {
+	// The tag key.
+	//
 	// example:
 	//
 	// 1630348213973321
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value.
+	//
 	// example:
 	//
 	// inner

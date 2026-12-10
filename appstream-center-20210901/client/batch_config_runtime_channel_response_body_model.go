@@ -26,7 +26,7 @@ type BatchConfigRuntimeChannelResponseBody struct {
 	//
 	// 1CBAFFAB-B697-4049-A9B1-67E1FC5F****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The number of configuration results, which is the same as the number of configuration items in ChannelConfigs.
+	// The total number of configuration results, which is the same as the number of configuration items in ChannelConfigs.
 	//
 	// example:
 	//

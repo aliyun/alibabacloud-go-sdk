@@ -18,7 +18,7 @@ type iDeleteAppInstancesRequest interface {
 }
 
 type DeleteAppInstancesRequest struct {
-	// The ID of the delivery group. You can call the [ListAppInstanceGroup](https://help.aliyun.com/document_detail/428506.html) operation to query the ID.
+	// The ID of the delivery group. You can obtain the ID by calling the [ListAppInstanceGroup](https://help.aliyun.com/document_detail/428506.html) operation.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type DeleteAppInstancesRequest struct {
 	//
 	// aig-9ciijz60n4xsv****
 	AppInstanceGroupId *string `json:"AppInstanceGroupId,omitempty" xml:"AppInstanceGroupId,omitempty"`
-	// The application instance IDs.
+	// The list of application instance IDs.
 	//
 	// This parameter is required.
 	//

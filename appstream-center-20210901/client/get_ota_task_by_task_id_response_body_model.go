@@ -24,13 +24,13 @@ type iGetOtaTaskByTaskIdResponseBody interface {
 }
 
 type GetOtaTaskByTaskIdResponseBody struct {
-	// The error code returned if the request failed.
+	// The error code returned when an error occurs.
 	//
 	// example:
 	//
 	// OtaTask.Running
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The error message returned if the request failed.
+	// The error message returned when an error occurs.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type GetOtaTaskByTaskIdResponseBody struct {
 	//
 	// 0.0.1-R-20220708.110604
 	OtaVersion *string `json:"OtaVersion,omitempty" xml:"OtaVersion,omitempty"`
-	// The release note that describes the content of the over-the-air update.
+	// The release notes that describe the content of the over-the-air update.
 	//
 	// example:
 	//
-	// 测试升级
+	// Test upgrade
 	ReleaseNote *string `json:"ReleaseNote,omitempty" xml:"ReleaseNote,omitempty"`
 	// The request ID.
 	//

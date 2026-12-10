@@ -18,13 +18,13 @@ type iApproveOtaTaskResponseBody interface {
 }
 
 type ApproveOtaTaskResponseBody struct {
-	// The execution result. A value of `success` indicates success. Otherwise, an error message is returned.
+	// The execution result. A value of `success` indicates that the call was successful. Otherwise, an error message is returned.
 	//
 	// example:
 	//
 	// OtaTask.Running
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The error message. This parameter is not returned if `Code` is `success`.
+	// The error message. This parameter is not returned when `Code` is `success`.
 	//
 	// example:
 	//

@@ -66,7 +66,7 @@ type BatchCreateLlmTemplatesResponseBodyData struct {
 	LlmTemplateIds []*string `json:"LlmTemplateIds,omitempty" xml:"LlmTemplateIds,omitempty" type:"Repeated"`
 	// The list of skipped model configuration items.
 	SkippedItems []*BatchCreateLlmTemplatesResponseBodyDataSkippedItems `json:"SkippedItems,omitempty" xml:"SkippedItems,omitempty" type:"Repeated"`
-	// The number of successfully created items.
+	// The number of successfully created templates.
 	//
 	// example:
 	//

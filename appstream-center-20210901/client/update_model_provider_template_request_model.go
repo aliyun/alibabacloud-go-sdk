@@ -28,9 +28,9 @@ type UpdateModelProviderTemplateRequest struct {
 	//
 	// example:
 	//
-	// 阿里云百炼服务商
+	// Alibaba Cloud Model Studio provider
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether to enable the WUYING security gateway proxy.
+	// Specifies whether to enable the Wuying secure gateway proxy.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type UpdateModelProviderTemplateRequest struct {
 	//
 	// example:
 	//
-	// 阿里云百炼
+	// Alibaba Cloud Model Studio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The ID of the model provider template.
 	//
@@ -115,7 +115,7 @@ func (s *UpdateModelProviderTemplateRequest) Validate() error {
 }
 
 type UpdateModelProviderTemplateRequestConfig struct {
-	// The API key of the model service, used for authentication. The key is stored in encrypted form after creation.
+	// The API key of the model service, used for authentication. The key is encrypted and stored after creation.
 	//
 	// example:
 	//
@@ -127,7 +127,7 @@ type UpdateModelProviderTemplateRequestConfig struct {
 	//
 	// openai-completions
 	ApiType *string `json:"ApiType,omitempty" xml:"ApiType,omitempty"`
-	// The base URL of the model service API.
+	// The base API URL of the model service.
 	//
 	// example:
 	//

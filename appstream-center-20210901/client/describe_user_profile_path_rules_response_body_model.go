@@ -317,7 +317,7 @@ type DescribeUserProfilePathRulesResponseBodyDataRulesBlackPath struct {
 	//
 	// example:
 	//
-	// AppData\\Local
+	// AppData\Local
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
 	// The path type. Valid values:
 	//
@@ -366,7 +366,7 @@ type DescribeUserProfilePathRulesResponseBodyDataRulesWhitePaths struct {
 	//
 	// example:
 	//
-	// .\\Microsoft\\Office
+	// .\Microsoft\Office
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
 	// The path type. Valid values:
 	//

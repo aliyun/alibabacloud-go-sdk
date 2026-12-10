@@ -52,7 +52,7 @@ type ImportImageRequest struct {
 	//
 	// 1
 	BizType *int32 `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The image boot mode. Valid values:
+	// The boot mode of the image. Valid values:
 	//
 	// - BIOS: Legacy BIOS boot.
 	//
@@ -66,7 +66,7 @@ type ImportImageRequest struct {
 	//
 	// example:
 	//
-	// Custom Cloud Desktop image
+	// Custom image for Cloud Desktop
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// Specifies whether to enable the image security check. Valid values:
 	//
@@ -118,15 +118,15 @@ type ImportImageRequest struct {
 	//
 	// Windows
 	OsType *string `json:"OsType,omitempty" xml:"OsType,omitempty"`
-	// The complete OSS object URL of the image file to be imported, including the bucket domain name and file path. The file must be uploaded before you call this operation. Example: https://BucketName.oss-cn-hangzhou.aliyuncs.com/FilePath.
+	// The complete OSS object address of the image file to be imported, including the bucket domain name and file path. The file must be uploaded before you call this operation. You can obtain this address in the OSS console.
 	OssObjectPath *string `json:"OssObjectPath,omitempty" xml:"OssObjectPath,omitempty"`
-	// The product type. Currently, only CloudDesktop (Cloud Desktop) is supported.
+	// The product type. Currently, only CloudDesktop is supported.
 	//
 	// example:
 	//
 	// CloudDesktop
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The image connection protocol. Valid values: ASP and HDX. Default value: ASP.
+	// The connection protocol of the image. Valid values: ASP and HDX. Default value: ASP.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iResizeWuyingServerDiskRequest interface {
 }
 
 type ResizeWuyingServerDiskRequest struct {
-	// The size and specifications of the data cloud disks.
+	// The size and specification configurations of the data cloud disks.
 	DataDiskList []*ResizeWuyingServerDiskRequestDataDiskList `json:"DataDiskList,omitempty" xml:"DataDiskList,omitempty" type:"Repeated"`
 	// The product type.
 	//
@@ -28,13 +28,13 @@ type ResizeWuyingServerDiskRequest struct {
 	//
 	// WuyingServer
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The new size of the system cloud disk, in GB.
+	// The new capacity of the system cloud disk, in GB.
 	//
 	// example:
 	//
 	// 220
 	SystemDiskNewSize *int32 `json:"SystemDiskNewSize,omitempty" xml:"SystemDiskNewSize,omitempty"`
-	// The ID of the WUYING Workspace.
+	// The workstation ID.
 	//
 	// example:
 	//
@@ -112,13 +112,13 @@ type ResizeWuyingServerDiskRequestDataDiskList struct {
 	//
 	// USER_DATA
 	DiskSubType *string `json:"DiskSubType,omitempty" xml:"DiskSubType,omitempty"`
-	// The type of disk data included in the image. By default, the system cloud disk and data cloud disks of the instance are included.
+	// The types of disk data included in the image. By default, the system cloud disk and data cloud disks of the instance are included.
 	//
 	// example:
 	//
 	// SYSTEM
 	DiskType *string `json:"DiskType,omitempty" xml:"DiskType,omitempty"`
-	// The new size.
+	// The new capacity.
 	//
 	// example:
 	//

@@ -232,7 +232,7 @@ type ListAppResponseBodyData struct {
 	//
 	// example:
 	//
-	// C:\\Program Files\\BusinessApp\\BusinessApp.exe
+	// C:\Program Files\BusinessApp\BusinessApp.exe
 	ExecuteFileAddress *string `json:"ExecuteFileAddress,omitempty" xml:"ExecuteFileAddress,omitempty"`
 	// The time when the application was created. The time is in ISO 8601 format, accurate to milliseconds, and the time zone offset is +00:00.
 	//

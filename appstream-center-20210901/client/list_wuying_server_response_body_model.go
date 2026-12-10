@@ -46,7 +46,7 @@ type ListWuyingServerResponseBody struct {
 	//
 	// 15
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The workstation information list.
+	// The list of workstation information.
 	WuyingServerList []*ListWuyingServerResponseBodyWuyingServerList `json:"WuyingServerList,omitempty" xml:"WuyingServerList,omitempty" type:"Repeated"`
 }
 
@@ -117,25 +117,25 @@ func (s *ListWuyingServerResponseBody) Validate() error {
 }
 
 type ListWuyingServerResponseBodyWuyingServerList struct {
-	// The status of adding to the virtual node pool.
+	// The status of joining a virtual node pool.
 	//
 	// example:
 	//
 	// Added
 	AddVirtualNodePoolStatus *string `json:"AddVirtualNodePoolStatus,omitempty" xml:"AddVirtualNodePoolStatus,omitempty"`
-	// The UID of the tenant.
+	// The tenant UID.
 	//
 	// example:
 	//
 	// 1234567890123456
 	AliUid *int64 `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The bandwidth, in Mbit/s.
+	// The bandwidth in Mbit/s.
 	//
 	// example:
 	//
 	// 10
 	Bandwidth *int32 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
-	// The region ID.
+	// The region.
 	//
 	// example:
 	//
@@ -173,7 +173,7 @@ type ListWuyingServerResponseBodyWuyingServerList struct {
 	//
 	// 2025-09-03T16:00:00.000+00:00
 	ExpiredTime *string `json:"ExpiredTime,omitempty" xml:"ExpiredTime,omitempty"`
-	// The FOTA version number.
+	// The FOTA version.
 	//
 	// example:
 	//
@@ -185,15 +185,15 @@ type ListWuyingServerResponseBodyWuyingServerList struct {
 	//
 	// imgc-06****oagaev
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The name of the image.
+	// The image name.
 	//
 	// example:
 	//
 	// Alibaba Cloud Linux 3.2104 LTS 64-bit
 	ImageName *string `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
-	// The list of workstation instance information.
+	// The list of workspace instance information.
 	InstanceInfoList []*ListWuyingServerResponseBodyWuyingServerListInstanceInfoList `json:"InstanceInfoList,omitempty" xml:"InstanceInfoList,omitempty" type:"Repeated"`
-	// The maximum price for the spot instance.
+	// The maximum price of a spot instance.
 	//
 	// example:
 	//
@@ -211,19 +211,19 @@ type ListWuyingServerResponseBodyWuyingServerList struct {
 	//
 	// cn-hangzhou+dir-1b****ayv2
 	OfficeSiteId *string `json:"OfficeSiteId,omitempty" xml:"OfficeSiteId,omitempty"`
-	// The name of the office network.
+	// The office network name.
 	//
 	// example:
 	//
 	// exampleOfficeSite
 	OfficeSiteName *string `json:"OfficeSiteName,omitempty" xml:"OfficeSiteName,omitempty"`
-	// The network type.
+	// The office network type.
 	//
 	// example:
 	//
 	// SIMPLE
 	OfficeSiteType *string `json:"OfficeSiteType,omitempty" xml:"OfficeSiteType,omitempty"`
-	// The type of the operating system.
+	// The operating system type.
 	//
 	// example:
 	//
@@ -233,7 +233,7 @@ type ListWuyingServerResponseBodyWuyingServerList struct {
 	PolicyGroupIdList []*string `json:"PolicyGroupIdList,omitempty" xml:"PolicyGroupIdList,omitempty" type:"Repeated"`
 	// The set of private IP addresses, including the primary and secondary IP addresses.
 	PrivateIpSets []*ListWuyingServerResponseBodyWuyingServerListPrivateIpSets `json:"PrivateIpSets,omitempty" xml:"PrivateIpSets,omitempty" type:"Repeated"`
-	// The resource session status.
+	// The status of the resource session.
 	//
 	// example:
 	//
@@ -243,6 +243,8 @@ type ListWuyingServerResponseBodyWuyingServerList struct {
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Repeated"`
 	// The instance type information.
 	ServerInstanceTypeInfo *ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo `json:"ServerInstanceTypeInfo,omitempty" xml:"ServerInstanceTypeInfo,omitempty" type:"Struct"`
+	// The model workspace information. This parameter is returned when a real model ID is configured for the delivery group.
+	ServerModelInfo *ListWuyingServerResponseBodyWuyingServerListServerModelInfo `json:"ServerModelInfo,omitempty" xml:"ServerModelInfo,omitempty" type:"Struct"`
 	// The list of sessions.
 	Sessions []*ListWuyingServerResponseBodyWuyingServerListSessions `json:"Sessions,omitempty" xml:"Sessions,omitempty" type:"Repeated"`
 	// The workstation status.
@@ -263,7 +265,7 @@ type ListWuyingServerResponseBodyWuyingServerList struct {
 	//
 	// true
 	SupportASP *bool `json:"SupportASP,omitempty" xml:"SupportASP,omitempty"`
-	// The category of the system cloud disk.
+	// The system cloud disk type.
 	//
 	// example:
 	//
@@ -275,13 +277,13 @@ type ListWuyingServerResponseBodyWuyingServerList struct {
 	//
 	// d-bp1234567890abcde
 	SystemDiskId *string `json:"SystemDiskId,omitempty" xml:"SystemDiskId,omitempty"`
-	// The performance level of the system cloud disk.
+	// The system cloud disk performance level.
 	//
 	// example:
 	//
 	// PL0
 	SystemDiskPerformanceLevel *string `json:"SystemDiskPerformanceLevel,omitempty" xml:"SystemDiskPerformanceLevel,omitempty"`
-	// The size of the system cloud disk in GB.
+	// The system cloud disk size in GB.
 	//
 	// example:
 	//
@@ -307,7 +309,7 @@ type ListWuyingServerResponseBodyWuyingServerList struct {
 	//
 	// vnp-bp1234567890abcde
 	VirtualNodePoolId *string `json:"VirtualNodePoolId,omitempty" xml:"VirtualNodePoolId,omitempty"`
-	// Indicates whether a Virtual Kubelet upgrade is required.
+	// Specifies whether a Virtual Kubelet upgrade is required.
 	VkUpgradeNeeded *bool `json:"VkUpgradeNeeded,omitempty" xml:"VkUpgradeNeeded,omitempty"`
 	// The Virtual Kubelet version.
 	//
@@ -321,7 +323,7 @@ type ListWuyingServerResponseBodyWuyingServerList struct {
 	//
 	// ws-0byd****8wn2lwi
 	WuyingServerId *string `json:"WuyingServerId,omitempty" xml:"WuyingServerId,omitempty"`
-	// The name of the workstation.
+	// The workstation name.
 	//
 	// example:
 	//
@@ -441,6 +443,10 @@ func (s *ListWuyingServerResponseBodyWuyingServerList) GetSecurityGroupIds() []*
 
 func (s *ListWuyingServerResponseBodyWuyingServerList) GetServerInstanceTypeInfo() *ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo {
 	return s.ServerInstanceTypeInfo
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerList) GetServerModelInfo() *ListWuyingServerResponseBodyWuyingServerListServerModelInfo {
+	return s.ServerModelInfo
 }
 
 func (s *ListWuyingServerResponseBodyWuyingServerList) GetSessions() []*ListWuyingServerResponseBodyWuyingServerListSessions {
@@ -636,6 +642,11 @@ func (s *ListWuyingServerResponseBodyWuyingServerList) SetServerInstanceTypeInfo
 	return s
 }
 
+func (s *ListWuyingServerResponseBodyWuyingServerList) SetServerModelInfo(v *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) *ListWuyingServerResponseBodyWuyingServerList {
+	s.ServerModelInfo = v
+	return s
+}
+
 func (s *ListWuyingServerResponseBodyWuyingServerList) SetSessions(v []*ListWuyingServerResponseBodyWuyingServerListSessions) *ListWuyingServerResponseBodyWuyingServerList {
 	s.Sessions = v
 	return s
@@ -754,6 +765,11 @@ func (s *ListWuyingServerResponseBodyWuyingServerList) Validate() error {
 			return err
 		}
 	}
+	if s.ServerModelInfo != nil {
+		if err := s.ServerModelInfo.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Sessions != nil {
 		for _, item := range s.Sessions {
 			if item != nil {
@@ -767,31 +783,31 @@ func (s *ListWuyingServerResponseBodyWuyingServerList) Validate() error {
 }
 
 type ListWuyingServerResponseBodyWuyingServerListDataDisk struct {
-	// The category of the data cloud disk.
+	// The data cloud disk type.
 	//
 	// example:
 	//
 	// cloud_auto
 	DataDiskCategory *string `json:"DataDiskCategory,omitempty" xml:"DataDiskCategory,omitempty"`
-	// The ID of the data cloud disk.
+	// The data cloud disk ID.
 	//
 	// example:
 	//
 	// d-bp1234567890abcde
 	DataDiskId *string `json:"DataDiskId,omitempty" xml:"DataDiskId,omitempty"`
-	// The serial number of the data cloud disk.
+	// The data cloud disk sequence number.
 	//
 	// example:
 	//
 	// 1
 	DataDiskNo *string `json:"DataDiskNo,omitempty" xml:"DataDiskNo,omitempty"`
-	// The performance level of the data cloud disk.
+	// The data cloud disk performance level.
 	//
 	// example:
 	//
 	// PL0
 	DataDiskPerformanceLevel *string `json:"DataDiskPerformanceLevel,omitempty" xml:"DataDiskPerformanceLevel,omitempty"`
-	// The size of the data cloud disk, in GB.
+	// The data cloud disk size in GB.
 	//
 	// example:
 	//
@@ -863,7 +879,7 @@ type ListWuyingServerResponseBodyWuyingServerListInstanceInfoList struct {
 	//
 	// p-0ceitx****c5
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the ENI.
+	// The ID of the elastic network interface.
 	//
 	// example:
 	//
@@ -902,7 +918,7 @@ func (s *ListWuyingServerResponseBodyWuyingServerListInstanceInfoList) Validate(
 }
 
 type ListWuyingServerResponseBodyWuyingServerListPrivateIpSets struct {
-	// Indicates whether the IP address is the primary private IP address. A value of true indicates that it is the primary private IP address. A value of false indicates that it is a secondary private IP address.
+	// Specifies whether the IP address is the primary private IP address. A value of true indicates the primary private IP address, and a value of false indicates a secondary private IP address.
 	//
 	// example:
 	//
@@ -963,9 +979,9 @@ type ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo struct {
 	//
 	// example:
 	//
-	// 196,608
+	// 196608
 	GpuMemory *int32 `json:"GpuMemory,omitempty" xml:"GpuMemory,omitempty"`
-	// The description of the GPU specifications.
+	// The GPU specification description.
 	//
 	// example:
 	//
@@ -975,7 +991,7 @@ type ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo struct {
 	//
 	// example:
 	//
-	// 393,216
+	// 393216
 	Memory *int32 `json:"Memory,omitempty" xml:"Memory,omitempty"`
 	// The workstation specifications.
 	//
@@ -1051,6 +1067,171 @@ func (s *ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo) Val
 	return dara.Validate(s)
 }
 
+type ListWuyingServerResponseBodyWuyingServerListServerModelInfo struct {
+	// The default inference engine in the deployment configuration.
+	//
+	// example:
+	//
+	// vLLM
+	InferenceEngine *string `json:"InferenceEngine,omitempty" xml:"InferenceEngine,omitempty"`
+	// The list of model input modalities.
+	//
+	// example:
+	//
+	// ["text"]
+	InputModalities []*string `json:"InputModalities,omitempty" xml:"InputModalities,omitempty" type:"Repeated"`
+	// The maximum context length in the runtime configuration, in tokens.
+	//
+	// example:
+	//
+	// 16384
+	MaxModelLen *int64 `json:"MaxModelLen,omitempty" xml:"MaxModelLen,omitempty"`
+	// The maximum concurrency in the runtime configuration.
+	//
+	// example:
+	//
+	// 4
+	MaxNumSeqs *int32 `json:"MaxNumSeqs,omitempty" xml:"MaxNumSeqs,omitempty"`
+	// The model access method. A value of Normal indicates standard access, and a value of Lan indicates local area network (LAN) access.
+	//
+	// example:
+	//
+	// Lan
+	ModelAccessMethod *string `json:"ModelAccessMethod,omitempty" xml:"ModelAccessMethod,omitempty"`
+	// The ID of the real model associated with the workspace.
+	//
+	// example:
+	//
+	// demo-model
+	ModelId *string `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
+	// The display name of the model.
+	//
+	// example:
+	//
+	// Sample model
+	ModelName *string `json:"ModelName,omitempty" xml:"ModelName,omitempty"`
+	// The model service inference status reported by the unique persistent session of the workstation. This field is omitted when no available status is present.
+	//
+	// example:
+	//
+	// Running
+	ModelServiceInferenceStatus *string `json:"ModelServiceInferenceStatus,omitempty" xml:"ModelServiceInferenceStatus,omitempty"`
+	// The list of model output modalities.
+	//
+	// example:
+	//
+	// ["text"]
+	OutputModalities []*string `json:"OutputModalities,omitempty" xml:"OutputModalities,omitempty" type:"Repeated"`
+	// The custom model ID used when accessing the model service.
+	//
+	// example:
+	//
+	// demo-model
+	ServedModelName *string `json:"ServedModelName,omitempty" xml:"ServedModelName,omitempty"`
+}
+
+func (s ListWuyingServerResponseBodyWuyingServerListServerModelInfo) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListWuyingServerResponseBodyWuyingServerListServerModelInfo) GoString() string {
+	return s.String()
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) GetInferenceEngine() *string {
+	return s.InferenceEngine
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) GetInputModalities() []*string {
+	return s.InputModalities
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) GetMaxModelLen() *int64 {
+	return s.MaxModelLen
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) GetMaxNumSeqs() *int32 {
+	return s.MaxNumSeqs
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) GetModelAccessMethod() *string {
+	return s.ModelAccessMethod
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) GetModelId() *string {
+	return s.ModelId
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) GetModelName() *string {
+	return s.ModelName
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) GetModelServiceInferenceStatus() *string {
+	return s.ModelServiceInferenceStatus
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) GetOutputModalities() []*string {
+	return s.OutputModalities
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) GetServedModelName() *string {
+	return s.ServedModelName
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) SetInferenceEngine(v string) *ListWuyingServerResponseBodyWuyingServerListServerModelInfo {
+	s.InferenceEngine = &v
+	return s
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) SetInputModalities(v []*string) *ListWuyingServerResponseBodyWuyingServerListServerModelInfo {
+	s.InputModalities = v
+	return s
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) SetMaxModelLen(v int64) *ListWuyingServerResponseBodyWuyingServerListServerModelInfo {
+	s.MaxModelLen = &v
+	return s
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) SetMaxNumSeqs(v int32) *ListWuyingServerResponseBodyWuyingServerListServerModelInfo {
+	s.MaxNumSeqs = &v
+	return s
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) SetModelAccessMethod(v string) *ListWuyingServerResponseBodyWuyingServerListServerModelInfo {
+	s.ModelAccessMethod = &v
+	return s
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) SetModelId(v string) *ListWuyingServerResponseBodyWuyingServerListServerModelInfo {
+	s.ModelId = &v
+	return s
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) SetModelName(v string) *ListWuyingServerResponseBodyWuyingServerListServerModelInfo {
+	s.ModelName = &v
+	return s
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) SetModelServiceInferenceStatus(v string) *ListWuyingServerResponseBodyWuyingServerListServerModelInfo {
+	s.ModelServiceInferenceStatus = &v
+	return s
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) SetOutputModalities(v []*string) *ListWuyingServerResponseBodyWuyingServerListServerModelInfo {
+	s.OutputModalities = v
+	return s
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) SetServedModelName(v string) *ListWuyingServerResponseBodyWuyingServerListServerModelInfo {
+	s.ServedModelName = &v
+	return s
+}
+
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) Validate() error {
+	return dara.Validate(s)
+}
+
 type ListWuyingServerResponseBodyWuyingServerListSessions struct {
 	// The start time of the session in ISO 8601 format.
 	//
@@ -1058,7 +1239,7 @@ type ListWuyingServerResponseBodyWuyingServerListSessions struct {
 	//
 	// 2026-01-01T08:00:00Z
 	ResourceSessionStartTime *string `json:"ResourceSessionStartTime,omitempty" xml:"ResourceSessionStartTime,omitempty"`
-	// The user ID.
+	// The ID of the user.
 	//
 	// example:
 	//

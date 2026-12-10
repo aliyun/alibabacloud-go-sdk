@@ -26,39 +26,39 @@ type iDescribeEventsResponseBody interface {
 }
 
 type DescribeEventsResponseBody struct {
-	// The list of events on the current page, returned in descending order of the event log time.
+	// The list of events on the current page. The events are returned in descending order of the event log time.
 	EventList []*DescribeEventsResponseBodyEventList `json:"EventList,omitempty" xml:"EventList,omitempty" type:"Repeated"`
-	// The compatibility field. The current version does not set this field. Do not rely on its value.
+	// A compatibility field. The current version does not set this field. Do not rely on its value.
 	//
 	// example:
 	//
 	// 0
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The compatibility field. The current version does not generate a next page token. Do not use this field for pagination.
+	// A compatibility field. The current version does not generate a next page token. Do not use this field for pagination.
 	//
 	// example:
 	//
 	// unused
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The page number corresponding to the current response.
+	// The page number corresponding to this response.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of events per page used in the current response.
+	// The number of events per page used in this response.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique identifier of the request, which can be used to troubleshoot the request.
+	// The unique identifier of the request. You can use this ID to troubleshoot request issues.
 	//
 	// example:
 	//
 	// 1CBAFFAB-B697-4049-A9B1-67E1FC5F****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of events that meet all filter conditions within the retrievable window of the last 30 days. Unit: events.
+	// The total number of events that meet all filter conditions within the 30-day retrievable window. Unit: entries.
 	//
 	// example:
 	//
@@ -151,19 +151,19 @@ func (s *DescribeEventsResponseBody) Validate() error {
 }
 
 type DescribeEventsResponseBodyEventList struct {
-	// The delivery group ID associated with the event. This field may be empty if the event is not associated with a delivery group.
+	// The ID of the delivery group associated with the event. This field may be empty if the event is not associated with a delivery group.
 	//
 	// example:
 	//
 	// aig-9ciijz60n4xsv****
 	AppInstanceGroupId *string `json:"AppInstanceGroupId,omitempty" xml:"AppInstanceGroupId,omitempty"`
-	// The delivery group name associated with the event. This field may be empty if the event is not associated with a delivery group.
+	// The name of the delivery group associated with the event. This field may be empty if the event is not associated with a delivery group.
 	//
 	// example:
 	//
 	// R&D workstation group
 	AppInstanceGroupName *string `json:"AppInstanceGroupName,omitempty" xml:"AppInstanceGroupName,omitempty"`
-	// The event detail text. The content varies with `EventType` and may be empty. For example, a session release event may return a JSON text that describes the release cause.
+	// The event detail text. The content varies based on the `EventType` and may be empty. For example, a session release event may return a JSON text that describes the release cause.
 	//
 	// example:
 	//
@@ -175,7 +175,7 @@ type DescribeEventsResponseBodyEventList struct {
 	//
 	// evt-9ciijz60n4xsv****
 	EventId *string `json:"EventId,omitempty" xml:"EventId,omitempty"`
-	// The event type identifier. Different products may return different values. You can use this value for subsequent exact filtering.
+	// The event type identifier. Different products may return different values. You can use this value for subsequent precise filtering.
 	//
 	// example:
 	//
@@ -193,19 +193,19 @@ type DescribeEventsResponseBodyEventList struct {
 	//
 	// 2026-09-29 14:17:33
 	OccurredTime *string `json:"OccurredTime,omitempty" xml:"OccurredTime,omitempty"`
-	// The office network ID associated with the event. This field may be empty if it is not applicable.
+	// The ID of the office network associated with the event. This field may be empty if it is not applicable.
 	//
 	// example:
 	//
 	// cn-shanghai+dir-123456****
 	OfficeSiteId *string `json:"OfficeSiteId,omitempty" xml:"OfficeSiteId,omitempty"`
-	// The product type to which the event belongs. This field is an open string and may be extended as supported event sources increase. The caller should not restrict the values to the products currently listed in the `ProductType` request parameter.
+	// The product type to which the event belongs. This field is an open string and may be extended as supported event sources expand. Callers should not restrict the value to the products currently listed in the `ProductType` request parameter.
 	//
 	// example:
 	//
 	// CloudApp
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The end user ID that generated the event. This field may be empty if the event is not associated with an end user.
+	// The ID of the end user who generated the event. This field may be empty if the event is not associated with an end user.
 	//
 	// example:
 	//

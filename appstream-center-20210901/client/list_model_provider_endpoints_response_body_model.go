@@ -18,7 +18,7 @@ type iListModelProviderEndpointsResponseBody interface {
 type ListModelProviderEndpointsResponseBody struct {
 	// The data object.
 	Data []*ListModelProviderEndpointsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The unique ID of the request.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type ListModelProviderEndpointsResponseBodyData struct {
 	//
 	// Qwen-Plus series models
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The list of all endpoints under this provider.
+	// The list of all endpoints under the provider.
 	Endpoints []*ListModelProviderEndpointsResponseBodyDataEndpoints `json:"Endpoints,omitempty" xml:"Endpoints,omitempty" type:"Repeated"`
 	// The name of the provider, such as bailian or moonshot.
 	//
@@ -80,7 +80,7 @@ type ListModelProviderEndpointsResponseBodyData struct {
 	//
 	// bailian
 	ProviderName *string `json:"ProviderName,omitempty" xml:"ProviderName,omitempty"`
-	// The URL of the provider\\"s official website, which directs users to obtain an API key.
+	// The URL of the provider\"s official website, used to prompt users to obtain an API key.
 	//
 	// example:
 	//
@@ -158,7 +158,7 @@ type ListModelProviderEndpointsResponseBodyDataEndpoints struct {
 	//
 	// https://coding.dashscope.aliyuncs.com/v1
 	BaseUrl *string `json:"BaseUrl,omitempty" xml:"BaseUrl,omitempty"`
-	// The description of the endpoint, such as Coding Plan - OpenAI-compatible protocol.
+	// The description of the endpoint, such as Coding Plan - OpenAI compatible protocol.
 	//
 	// example:
 	//
@@ -170,7 +170,7 @@ type ListModelProviderEndpointsResponseBodyDataEndpoints struct {
 	//
 	// coding-openai
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The provider URL.
+	// The URL of the provider.
 	//
 	// example:
 	//

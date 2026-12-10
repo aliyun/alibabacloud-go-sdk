@@ -13,6 +13,8 @@ type iBatchCreateLlmTemplatesRequest interface {
 	GetLlmTemplateItems() []*BatchCreateLlmTemplatesRequestLlmTemplateItems
 	SetModelTemplateId(v string) *BatchCreateLlmTemplatesRequest
 	GetModelTemplateId() *string
+	SetProviderName(v string) *BatchCreateLlmTemplatesRequest
+	GetProviderName() *string
 	SetProviderTemplateId(v string) *BatchCreateLlmTemplatesRequest
 	GetProviderTemplateId() *string
 }
@@ -26,9 +28,13 @@ type BatchCreateLlmTemplatesRequest struct {
 	//
 	// mt-xxxx
 	ModelTemplateId *string `json:"ModelTemplateId,omitempty" xml:"ModelTemplateId,omitempty"`
-	// The ID of the model provider template.
+	// To add an intelligent tier to the target business model group, set this parameter to wuying-preset. To add a configured route, set this parameter to wuying-routing, where the LlmCode of each item is RouterModelId. In this case, ModelTemplateId is required and is mutually exclusive with ProviderTemplateId.
 	//
-	// This parameter is required.
+	// example:
+	//
+	// wuying-routing
+	ProviderName *string `json:"ProviderName,omitempty" xml:"ProviderName,omitempty"`
+	// The ID of the associated model provider template.
 	//
 	// example:
 	//
@@ -52,6 +58,10 @@ func (s *BatchCreateLlmTemplatesRequest) GetModelTemplateId() *string {
 	return s.ModelTemplateId
 }
 
+func (s *BatchCreateLlmTemplatesRequest) GetProviderName() *string {
+	return s.ProviderName
+}
+
 func (s *BatchCreateLlmTemplatesRequest) GetProviderTemplateId() *string {
 	return s.ProviderTemplateId
 }
@@ -63,6 +73,11 @@ func (s *BatchCreateLlmTemplatesRequest) SetLlmTemplateItems(v []*BatchCreateLlm
 
 func (s *BatchCreateLlmTemplatesRequest) SetModelTemplateId(v string) *BatchCreateLlmTemplatesRequest {
 	s.ModelTemplateId = &v
+	return s
+}
+
+func (s *BatchCreateLlmTemplatesRequest) SetProviderName(v string) *BatchCreateLlmTemplatesRequest {
+	s.ProviderName = &v
 	return s
 }
 
@@ -85,7 +100,7 @@ func (s *BatchCreateLlmTemplatesRequest) Validate() error {
 }
 
 type BatchCreateLlmTemplatesRequestLlmTemplateItems struct {
-	// The model configuration JSON object.
+	// The JSON object for the model configuration.
 	//
 	// example:
 	//
@@ -123,7 +138,7 @@ type BatchCreateLlmTemplatesRequestLlmTemplateItems struct {
 	//
 	// }
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The model description.
+	// The description of the model.
 	//
 	// example:
 	//
@@ -135,13 +150,13 @@ type BatchCreateLlmTemplatesRequestLlmTemplateItems struct {
 	//
 	// false
 	IsDefaultModel *bool `json:"IsDefaultModel,omitempty" xml:"IsDefaultModel,omitempty"`
-	// The model code. The code must be unique under the same provider.
+	// The model code, which must be unique under the same provider.
 	//
 	// example:
 	//
 	// qwen3.6-plus
 	LlmCode *string `json:"LlmCode,omitempty" xml:"LlmCode,omitempty"`
-	// The model name.
+	// The name of the model.
 	//
 	// example:
 	//

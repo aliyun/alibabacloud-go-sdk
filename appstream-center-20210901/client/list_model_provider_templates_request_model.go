@@ -25,6 +25,8 @@ type iListModelProviderTemplatesRequest interface {
 	GetProviderName() *string
 	SetProviderTemplateIds(v []*string) *ListModelProviderTemplatesRequest
 	GetProviderTemplateIds() []*string
+	SetProviderTypes(v []*string) *ListModelProviderTemplatesRequest
+	GetProviderTypes() []*string
 }
 
 type ListModelProviderTemplatesRequest struct {
@@ -42,7 +44,7 @@ type ListModelProviderTemplatesRequest struct {
 	//
 	// OpenClaw
 	AgentProvider *string `json:"AgentProvider,omitempty" xml:"AgentProvider,omitempty"`
-	// The business type. Not all business types are supported. Only specific BizType values are supported. Refer to the valid values for the supported scope.
+	// The business type. Not all business types are supported. Only specific BizType values are supported. Refer to the valid values for details.
 	//
 	// This parameter is required.
 	//
@@ -50,13 +52,13 @@ type ListModelProviderTemplatesRequest struct {
 	//
 	// 1
 	BizType *int32 `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The model group ID.
+	// The filter for the model group ID.
 	//
 	// example:
 	//
 	// mt-xxxx
 	ModelTemplateId *string `json:"ModelTemplateId,omitempty" xml:"ModelTemplateId,omitempty"`
-	// The page number. The value starts from 1. Entering 0 or 1 returns the same result.
+	// The page number. Pages start from 1. Entering 0 or 1 returns the same result.
 	//
 	// example:
 	//
@@ -68,14 +70,20 @@ type ListModelProviderTemplatesRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The model provider name.
+	// The filter for the model provider name.
 	//
 	// example:
 	//
 	// bailian
 	ProviderName *string `json:"ProviderName,omitempty" xml:"ProviderName,omitempty"`
-	// The model provider template IDs.
+	// The filter for the model provider template IDs.
 	ProviderTemplateIds []*string `json:"ProviderTemplateIds,omitempty" xml:"ProviderTemplateIds,omitempty" type:"Repeated"`
+	// Filters by provider type. Valid values: WuyingPlan, WuyingCredit, Managed, Custom, WuyingPreset, and WuyingRouting. The results match any of the selected types. If this parameter is not specified or is an empty array, no filtering by type is applied. If only WuyingPlan is selected and no filtering by model group or configuration ID is applied, only the latest matching configuration is displayed, and TotalCount is 0 or 1.
+	//
+	// example:
+	//
+	// ["Managed","Custom"]
+	ProviderTypes []*string `json:"ProviderTypes,omitempty" xml:"ProviderTypes,omitempty" type:"Repeated"`
 }
 
 func (s ListModelProviderTemplatesRequest) String() string {
@@ -118,6 +126,10 @@ func (s *ListModelProviderTemplatesRequest) GetProviderTemplateIds() []*string {
 	return s.ProviderTemplateIds
 }
 
+func (s *ListModelProviderTemplatesRequest) GetProviderTypes() []*string {
+	return s.ProviderTypes
+}
+
 func (s *ListModelProviderTemplatesRequest) SetAgentPlatform(v string) *ListModelProviderTemplatesRequest {
 	s.AgentPlatform = &v
 	return s
@@ -155,6 +167,11 @@ func (s *ListModelProviderTemplatesRequest) SetProviderName(v string) *ListModel
 
 func (s *ListModelProviderTemplatesRequest) SetProviderTemplateIds(v []*string) *ListModelProviderTemplatesRequest {
 	s.ProviderTemplateIds = v
+	return s
+}
+
+func (s *ListModelProviderTemplatesRequest) SetProviderTypes(v []*string) *ListModelProviderTemplatesRequest {
+	s.ProviderTypes = v
 	return s
 }
 

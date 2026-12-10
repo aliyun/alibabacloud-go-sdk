@@ -11,6 +11,8 @@ type iListNodeInstanceTypeRequest interface {
 	GoString() string
 	SetBizRegionId(v string) *ListNodeInstanceTypeRequest
 	GetBizRegionId() *string
+	SetBizType(v int32) *ListNodeInstanceTypeRequest
+	GetBizType() *int32
 	SetChargeType(v string) *ListNodeInstanceTypeRequest
 	GetChargeType() *string
 	SetCpu(v float32) *ListNodeInstanceTypeRequest
@@ -19,12 +21,16 @@ type iListNodeInstanceTypeRequest interface {
 	GetGpu() *float32
 	SetGpuMemory(v int32) *ListNodeInstanceTypeRequest
 	GetGpuMemory() *int32
+	SetGpuSpec(v string) *ListNodeInstanceTypeRequest
+	GetGpuSpec() *string
 	SetInstanceTypeForModify(v string) *ListNodeInstanceTypeRequest
 	GetInstanceTypeForModify() *string
 	SetLanguage(v string) *ListNodeInstanceTypeRequest
 	GetLanguage() *string
 	SetMemory(v int32) *ListNodeInstanceTypeRequest
 	GetMemory() *int32
+	SetModelId(v string) *ListNodeInstanceTypeRequest
+	GetModelId() *string
 	SetNodeInstanceType(v string) *ListNodeInstanceTypeRequest
 	GetNodeInstanceType() *string
 	SetNodeInstanceTypeFamily(v string) *ListNodeInstanceTypeRequest
@@ -52,7 +58,13 @@ type ListNodeInstanceTypeRequest struct {
 	//
 	// cn-hangzhou
 	BizRegionId *string `json:"BizRegionId,omitempty" xml:"BizRegionId,omitempty"`
-	// The billing type.
+	// The business type. This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.
+	//
+	// example:
+	//
+	// 1
+	BizType *int32 `json:"BizType,omitempty" xml:"BizType,omitempty"`
+	// The billing method.
 	//
 	// example:
 	//
@@ -70,13 +82,19 @@ type ListNodeInstanceTypeRequest struct {
 	//
 	// 1
 	Gpu *float32 `json:"Gpu,omitempty" xml:"Gpu,omitempty"`
-	// The GPU memory size. This value is meaningful for GPU-accelerated cloud desktops. Unit: MB.
+	// The GPU memory size. This value is meaningful for GPU-accelerated cloud computers. Unit: MB.
 	//
 	// example:
 	//
 	// 2048
 	GpuMemory *int32 `json:"GpuMemory,omitempty" xml:"GpuMemory,omitempty"`
-	// The current specification of the instance for specification change.
+	// The GPU model. Exact match is performed based on a single model. This parameter takes effect only when you configure a Wuying Model Server by model.
+	//
+	// example:
+	//
+	// RTX 5880
+	GpuSpec *string `json:"GpuSpec,omitempty" xml:"GpuSpec,omitempty"`
+	// The current instance type of the instance to be modified.
 	//
 	// example:
 	//
@@ -94,7 +112,13 @@ type ListNodeInstanceTypeRequest struct {
 	//
 	// 10240
 	Memory *int32 `json:"Memory,omitempty" xml:"Memory,omitempty"`
-	// The resource specification type to query. If this parameter is not specified, all specification types are returned.
+	// The model ID. Specify this parameter when you configure a Wuying Model Server by model.
+	//
+	// example:
+	//
+	// demo-model
+	ModelId *string `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
+	// The resource specification type to query. If you do not specify this parameter, all specification types are returned.
 	//
 	// example:
 	//
@@ -112,7 +136,7 @@ type ListNodeInstanceTypeRequest struct {
 	//
 	// CPU
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The specification change type.
+	// The modification type.
 	//
 	// example:
 	//
@@ -124,7 +148,7 @@ type ListNodeInstanceTypeRequest struct {
 	//
 	// Windows
 	OsType *string `json:"OsType,omitempty" xml:"OsType,omitempty"`
-	// The page number of the query results to display.
+	// The page number of the page to return.
 	//
 	// This parameter is required.
 	//
@@ -132,7 +156,7 @@ type ListNodeInstanceTypeRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of query results per page. Valid values: 1 to 100.
+	// The number of entries to return on each page. Valid values: 1 to 100.
 	//
 	// This parameter is required.
 	//
@@ -168,6 +192,10 @@ func (s *ListNodeInstanceTypeRequest) GetBizRegionId() *string {
 	return s.BizRegionId
 }
 
+func (s *ListNodeInstanceTypeRequest) GetBizType() *int32 {
+	return s.BizType
+}
+
 func (s *ListNodeInstanceTypeRequest) GetChargeType() *string {
 	return s.ChargeType
 }
@@ -184,6 +212,10 @@ func (s *ListNodeInstanceTypeRequest) GetGpuMemory() *int32 {
 	return s.GpuMemory
 }
 
+func (s *ListNodeInstanceTypeRequest) GetGpuSpec() *string {
+	return s.GpuSpec
+}
+
 func (s *ListNodeInstanceTypeRequest) GetInstanceTypeForModify() *string {
 	return s.InstanceTypeForModify
 }
@@ -194,6 +226,10 @@ func (s *ListNodeInstanceTypeRequest) GetLanguage() *string {
 
 func (s *ListNodeInstanceTypeRequest) GetMemory() *int32 {
 	return s.Memory
+}
+
+func (s *ListNodeInstanceTypeRequest) GetModelId() *string {
+	return s.ModelId
 }
 
 func (s *ListNodeInstanceTypeRequest) GetNodeInstanceType() *string {
@@ -237,6 +273,11 @@ func (s *ListNodeInstanceTypeRequest) SetBizRegionId(v string) *ListNodeInstance
 	return s
 }
 
+func (s *ListNodeInstanceTypeRequest) SetBizType(v int32) *ListNodeInstanceTypeRequest {
+	s.BizType = &v
+	return s
+}
+
 func (s *ListNodeInstanceTypeRequest) SetChargeType(v string) *ListNodeInstanceTypeRequest {
 	s.ChargeType = &v
 	return s
@@ -257,6 +298,11 @@ func (s *ListNodeInstanceTypeRequest) SetGpuMemory(v int32) *ListNodeInstanceTyp
 	return s
 }
 
+func (s *ListNodeInstanceTypeRequest) SetGpuSpec(v string) *ListNodeInstanceTypeRequest {
+	s.GpuSpec = &v
+	return s
+}
+
 func (s *ListNodeInstanceTypeRequest) SetInstanceTypeForModify(v string) *ListNodeInstanceTypeRequest {
 	s.InstanceTypeForModify = &v
 	return s
@@ -269,6 +315,11 @@ func (s *ListNodeInstanceTypeRequest) SetLanguage(v string) *ListNodeInstanceTyp
 
 func (s *ListNodeInstanceTypeRequest) SetMemory(v int32) *ListNodeInstanceTypeRequest {
 	s.Memory = &v
+	return s
+}
+
+func (s *ListNodeInstanceTypeRequest) SetModelId(v string) *ListNodeInstanceTypeRequest {
+	s.ModelId = &v
 	return s
 }
 

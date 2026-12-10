@@ -26,19 +26,19 @@ type DescribeSlsDeliveryConfigRequest struct {
 	//
 	// [{"ProductType":"WuyingServer"}]
 	DeliveryScopes []*DescribeSlsDeliveryConfigRequestDeliveryScopes `json:"DeliveryScopes,omitempty" xml:"DeliveryScopes,omitempty" type:"Repeated"`
-	// The name of the SLS Logstore. Exact match is used. If this parameter is omitted, delivery scopes are not filtered by Logstore name.
+	// The name of the SLS Logstore. Exact match. If this parameter is omitted, delivery scopes are not filtered by Logstore name.
 	//
 	// example:
 	//
 	// wuying-session-audit
 	LogStoreName *string `json:"LogStoreName,omitempty" xml:"LogStoreName,omitempty"`
-	// The name of the SLS project. Exact match is used. If this parameter is omitted, delivery scopes are not filtered by project name.
+	// The name of the SLS project. Exact match. If this parameter is omitted, delivery scopes are not filtered by project name.
 	//
 	// example:
 	//
 	// wuying-audit-cn-hangzhou
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The ID of the region where the SLS project is located. Exact match is used. If this parameter is omitted, delivery scopes are not filtered by region.
+	// The ID of the region where the SLS project is located. Exact match. If this parameter is omitted, delivery scopes are not filtered by region.
 	//
 	// example:
 	//
@@ -104,7 +104,9 @@ func (s *DescribeSlsDeliveryConfigRequest) Validate() error {
 }
 
 type DescribeSlsDeliveryConfigRequestDeliveryScopes struct {
-	// The query condition for the product type to which the logs belong. If you specify this parameter, delivery scopes are filtered by the specified product type. The value must be consistent with the existing delivery configurations. For example, `WuyingServer` indicates Enterprise Edition workstations.
+	// The query condition for the product type to which the logs belong. If specified, delivery scopes are filtered by this product type, which must be consistent with the existing delivery configurations.
+	//
+	// For example, `WuyingServer` indicates Enterprise Edition workstations.
 	//
 	// This parameter is required.
 	//

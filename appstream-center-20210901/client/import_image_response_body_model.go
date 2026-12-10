@@ -22,13 +22,13 @@ type iImportImageResponseBody interface {
 }
 
 type ImportImageResponseBody struct {
-	// The response code. A value of 200 indicates success. If the call fails, the corresponding error code is returned.
+	// The return code of the API. A value of 200 indicates success. If the call fails, the corresponding error code is returned.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The image identifiers returned for the import request.
+	// The image identifier returned by the import request.
 	Data *ImportImageResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The processing message returned by the API.
 	//
@@ -42,7 +42,7 @@ type ImportImageResponseBody struct {
 	//
 	// 8737D130-BFD0-5D51-96F6-C08EB1139A25
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call is successful. Valid values:
+	// Indicates whether the API call was successful. Valid values:
 	//
 	// - true: Successful.
 	//

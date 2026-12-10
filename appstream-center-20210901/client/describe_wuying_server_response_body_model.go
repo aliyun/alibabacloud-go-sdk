@@ -16,7 +16,7 @@ type iDescribeWuyingServerResponseBody interface {
 }
 
 type DescribeWuyingServerResponseBody struct {
-	// The details of the development host.
+	// The development host details.
 	Data *DescribeWuyingServerResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// Id of the request
 	//
@@ -80,7 +80,7 @@ type DescribeWuyingServerResponseBodyData struct {
 	//
 	// PrePaid
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The creation time. The time is displayed in the 12-hour US English date and time format.
+	// The creation time in the US English date and time format, using the 12-hour clock.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type DescribeWuyingServerResponseBodyData struct {
 	//
 	// 10
 	EniPrivateIpAddressQuantity *int32 `json:"EniPrivateIpAddressQuantity,omitempty" xml:"EniPrivateIpAddressQuantity,omitempty"`
-	// The expiration time. The time is displayed in the 12-hour US English date and time format.
+	// The expiration time in the US English date and time format, using the 12-hour clock.
 	//
 	// example:
 	//
@@ -142,6 +142,10 @@ type DescribeWuyingServerResponseBodyData struct {
 	OsType *string `json:"OsType,omitempty" xml:"OsType,omitempty"`
 	// The set of private IP addresses, including the primary and secondary IP addresses.
 	PrivateIpSets []*DescribeWuyingServerResponseBodyDataPrivateIpSets `json:"PrivateIpSets,omitempty" xml:"PrivateIpSets,omitempty" type:"Repeated"`
+	// The instance type information.
+	ServerInstanceTypeInfo *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo `json:"ServerInstanceTypeInfo,omitempty" xml:"ServerInstanceTypeInfo,omitempty" type:"Struct"`
+	// The model workstation information. This parameter is returned when a real model ID is configured for the delivery group.
+	ServerModelInfo *DescribeWuyingServerResponseBodyDataServerModelInfo `json:"ServerModelInfo,omitempty" xml:"ServerModelInfo,omitempty" type:"Struct"`
 	// The status of the development host.
 	//
 	// example:
@@ -154,7 +158,7 @@ type DescribeWuyingServerResponseBodyData struct {
 	//
 	// true
 	SupportASP *bool `json:"SupportASP,omitempty" xml:"SupportASP,omitempty"`
-	// The category of the system cloud disk.
+	// The type of the system cloud disk.
 	//
 	// example:
 	//
@@ -242,6 +246,14 @@ func (s *DescribeWuyingServerResponseBodyData) GetOsType() *string {
 
 func (s *DescribeWuyingServerResponseBodyData) GetPrivateIpSets() []*DescribeWuyingServerResponseBodyDataPrivateIpSets {
 	return s.PrivateIpSets
+}
+
+func (s *DescribeWuyingServerResponseBodyData) GetServerInstanceTypeInfo() *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo {
+	return s.ServerInstanceTypeInfo
+}
+
+func (s *DescribeWuyingServerResponseBodyData) GetServerModelInfo() *DescribeWuyingServerResponseBodyDataServerModelInfo {
+	return s.ServerModelInfo
 }
 
 func (s *DescribeWuyingServerResponseBodyData) GetStatus() *string {
@@ -338,6 +350,16 @@ func (s *DescribeWuyingServerResponseBodyData) SetPrivateIpSets(v []*DescribeWuy
 	return s
 }
 
+func (s *DescribeWuyingServerResponseBodyData) SetServerInstanceTypeInfo(v *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo) *DescribeWuyingServerResponseBodyData {
+	s.ServerInstanceTypeInfo = v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyData) SetServerModelInfo(v *DescribeWuyingServerResponseBodyDataServerModelInfo) *DescribeWuyingServerResponseBodyData {
+	s.ServerModelInfo = v
+	return s
+}
+
 func (s *DescribeWuyingServerResponseBodyData) SetStatus(v string) *DescribeWuyingServerResponseBodyData {
 	s.Status = &v
 	return s
@@ -378,11 +400,21 @@ func (s *DescribeWuyingServerResponseBodyData) Validate() error {
 			}
 		}
 	}
+	if s.ServerInstanceTypeInfo != nil {
+		if err := s.ServerInstanceTypeInfo.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.ServerModelInfo != nil {
+		if err := s.ServerModelInfo.Validate(); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
 type DescribeWuyingServerResponseBodyDataPrivateIpSets struct {
-	// Indicates whether the IP address is the primary private IP address. Valid values: true: The IP address is the primary private IP address. false: The IP address is a secondary private IP address.
+	// Specifies whether the IP address is the primary private IP address. A value of true indicates that the IP address is the primary private IP address. A value of false indicates that the IP address is a secondary private IP address.
 	//
 	// example:
 	//
@@ -423,5 +455,275 @@ func (s *DescribeWuyingServerResponseBodyDataPrivateIpSets) SetPrivateIpAddress(
 }
 
 func (s *DescribeWuyingServerResponseBodyDataPrivateIpSets) Validate() error {
+	return dara.Validate(s)
+}
+
+type DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo struct {
+	// The number of CPU cores.
+	//
+	// example:
+	//
+	// 4
+	Cpu *string `json:"Cpu,omitempty" xml:"Cpu,omitempty"`
+	// The number of GPUs, represented as a string.
+	//
+	// example:
+	//
+	// 1.00
+	Gpu *string `json:"Gpu,omitempty" xml:"Gpu,omitempty"`
+	// The GPU memory size of the instance type, in MB.
+	//
+	// example:
+	//
+	// 16384
+	GpuMemory *int32 `json:"GpuMemory,omitempty" xml:"GpuMemory,omitempty"`
+	// The description of the GPU specifications.
+	//
+	// example:
+	//
+	// NVIDIA T4
+	GpuSpec *string `json:"GpuSpec,omitempty" xml:"GpuSpec,omitempty"`
+	// The memory size. Unit: MB.
+	//
+	// example:
+	//
+	// 8192
+	Memory *int32 `json:"Memory,omitempty" xml:"Memory,omitempty"`
+	// The instance type.
+	//
+	// example:
+	//
+	// appstreaming.general.4c8g
+	ServerInstanceType *string `json:"ServerInstanceType,omitempty" xml:"ServerInstanceType,omitempty"`
+}
+
+func (s DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo) GetCpu() *string {
+	return s.Cpu
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo) GetGpu() *string {
+	return s.Gpu
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo) GetGpuMemory() *int32 {
+	return s.GpuMemory
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo) GetGpuSpec() *string {
+	return s.GpuSpec
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo) GetMemory() *int32 {
+	return s.Memory
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo) GetServerInstanceType() *string {
+	return s.ServerInstanceType
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo) SetCpu(v string) *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo {
+	s.Cpu = &v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo) SetGpu(v string) *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo {
+	s.Gpu = &v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo) SetGpuMemory(v int32) *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo {
+	s.GpuMemory = &v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo) SetGpuSpec(v string) *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo {
+	s.GpuSpec = &v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo) SetMemory(v int32) *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo {
+	s.Memory = &v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo) SetServerInstanceType(v string) *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo {
+	s.ServerInstanceType = &v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo) Validate() error {
+	return dara.Validate(s)
+}
+
+type DescribeWuyingServerResponseBodyDataServerModelInfo struct {
+	// The default inference engine in the deployment configuration.
+	//
+	// example:
+	//
+	// vLLM
+	InferenceEngine *string `json:"InferenceEngine,omitempty" xml:"InferenceEngine,omitempty"`
+	// The list of input modalities for the model.
+	//
+	// example:
+	//
+	// ["text"]
+	InputModalities []*string `json:"InputModalities,omitempty" xml:"InputModalities,omitempty" type:"Repeated"`
+	// The maximum context length in the runtime configuration. Unit: tokens.
+	//
+	// example:
+	//
+	// 16384
+	MaxModelLen *int64 `json:"MaxModelLen,omitempty" xml:"MaxModelLen,omitempty"`
+	// The maximum concurrency in the runtime configuration.
+	//
+	// example:
+	//
+	// 4
+	MaxNumSeqs *int32 `json:"MaxNumSeqs,omitempty" xml:"MaxNumSeqs,omitempty"`
+	// The model access method. Valid values: Normal (standard access) and Lan (LAN access).
+	//
+	// example:
+	//
+	// Lan
+	ModelAccessMethod *string `json:"ModelAccessMethod,omitempty" xml:"ModelAccessMethod,omitempty"`
+	// The real model ID associated with the workstation.
+	//
+	// example:
+	//
+	// demo-model
+	ModelId *string `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
+	// The display name of the model.
+	//
+	// example:
+	//
+	// Sample model
+	ModelName *string `json:"ModelName,omitempty" xml:"ModelName,omitempty"`
+	// The model service inference status reported by the unique persistent session of the workstation. This parameter is omitted when no status is available.
+	//
+	// example:
+	//
+	// Running
+	ModelServiceInferenceStatus *string `json:"ModelServiceInferenceStatus,omitempty" xml:"ModelServiceInferenceStatus,omitempty"`
+	// The list of output modalities for the model.
+	//
+	// example:
+	//
+	// ["text"]
+	OutputModalities []*string `json:"OutputModalities,omitempty" xml:"OutputModalities,omitempty" type:"Repeated"`
+	// The custom model ID used when integrating with the model service.
+	//
+	// example:
+	//
+	// demo-model
+	ServedModelName *string `json:"ServedModelName,omitempty" xml:"ServedModelName,omitempty"`
+}
+
+func (s DescribeWuyingServerResponseBodyDataServerModelInfo) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeWuyingServerResponseBodyDataServerModelInfo) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) GetInferenceEngine() *string {
+	return s.InferenceEngine
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) GetInputModalities() []*string {
+	return s.InputModalities
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) GetMaxModelLen() *int64 {
+	return s.MaxModelLen
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) GetMaxNumSeqs() *int32 {
+	return s.MaxNumSeqs
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) GetModelAccessMethod() *string {
+	return s.ModelAccessMethod
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) GetModelId() *string {
+	return s.ModelId
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) GetModelName() *string {
+	return s.ModelName
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) GetModelServiceInferenceStatus() *string {
+	return s.ModelServiceInferenceStatus
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) GetOutputModalities() []*string {
+	return s.OutputModalities
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) GetServedModelName() *string {
+	return s.ServedModelName
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) SetInferenceEngine(v string) *DescribeWuyingServerResponseBodyDataServerModelInfo {
+	s.InferenceEngine = &v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) SetInputModalities(v []*string) *DescribeWuyingServerResponseBodyDataServerModelInfo {
+	s.InputModalities = v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) SetMaxModelLen(v int64) *DescribeWuyingServerResponseBodyDataServerModelInfo {
+	s.MaxModelLen = &v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) SetMaxNumSeqs(v int32) *DescribeWuyingServerResponseBodyDataServerModelInfo {
+	s.MaxNumSeqs = &v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) SetModelAccessMethod(v string) *DescribeWuyingServerResponseBodyDataServerModelInfo {
+	s.ModelAccessMethod = &v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) SetModelId(v string) *DescribeWuyingServerResponseBodyDataServerModelInfo {
+	s.ModelId = &v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) SetModelName(v string) *DescribeWuyingServerResponseBodyDataServerModelInfo {
+	s.ModelName = &v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) SetModelServiceInferenceStatus(v string) *DescribeWuyingServerResponseBodyDataServerModelInfo {
+	s.ModelServiceInferenceStatus = &v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) SetOutputModalities(v []*string) *DescribeWuyingServerResponseBodyDataServerModelInfo {
+	s.OutputModalities = v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) SetServedModelName(v string) *DescribeWuyingServerResponseBodyDataServerModelInfo {
+	s.ServedModelName = &v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) Validate() error {
 	return dara.Validate(s)
 }

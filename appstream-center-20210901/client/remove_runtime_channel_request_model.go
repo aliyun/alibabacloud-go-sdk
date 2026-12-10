@@ -28,13 +28,13 @@ type RemoveRuntimeChannelRequest struct {
 	//
 	// ENTERPRISE
 	AgentPlatform *string `json:"AgentPlatform,omitempty" xml:"AgentPlatform,omitempty"`
-	// The agent provider. The mappings with the agent runtime type are as follows:
+	// The agent provider. The mappings to the agent runtime types are as follows:
 	//
-	// - JVS Computer: Set to OpenClaw.
+	// - JVS Computer: set to OpenClaw.
 	//
-	// - OpenClaw: Set to OpenClaw.
+	// - OpenClaw: set to OpenClaw.
 	//
-	// - Hermes Agent: Set to HermesAgent, and you must also set AgentPlatform to ENTERPRISE_JVS. If AgentPlatform is not specified, the default value is ENTERPRISE, and only OpenClaw is supported in this case.
+	// - Hermes Agent: set to HermesAgent, and you must also set AgentPlatform to ENTERPRISE_JVS. If AgentPlatform is not specified, the default value is ENTERPRISE, and only OpenClaw is supported in this case.
 	//
 	// This parameter is required.
 	//

@@ -74,7 +74,7 @@ type DescribeWuyingServerEipInfoResponseBodyEipInfoModel struct {
 	//
 	// 171.xxx.xxx.221
 	IpAddress *string `json:"IpAddress,omitempty" xml:"IpAddress,omitempty"`
-	// The ID of the network interface.
+	// The ID of the network interface controller (NIC).
 	//
 	// example:
 	//

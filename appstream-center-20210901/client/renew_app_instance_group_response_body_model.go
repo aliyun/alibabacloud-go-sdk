@@ -32,13 +32,13 @@ type RenewAppInstanceGroupResponseBody struct {
 	//
 	// The parameter ProductType is invalid.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The order ID.
+	// The ID of the order.
 	//
 	// example:
 	//
 	// 123456****
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

@@ -20,25 +20,25 @@ type iListWuyingServerWorkloadTemplateResponseBody interface {
 }
 
 type ListWuyingServerWorkloadTemplateResponseBody struct {
-	// The compatibility field. The current version does not use this field to indicate the number of returned entries.
+	// A compatibility field. The current version does not use this field to indicate the number of returned entries.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The compatibility field. The current version does not generate a next page token.
+	// A compatibility field. The current version does not generate a next page token.
 	//
 	// example:
 	//
 	// unused
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The unique identifier of the request. You can use this ID to troubleshoot request issues.
+	// The unique identifier of the request, which can be used to troubleshoot request issues.
 	//
 	// example:
 	//
 	// 1CBAFFAB-B697-4049-A9B1-67E1FC5F****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of workload templates. The templates are returned in the order of their configuration, with a maximum of 100 entries.
+	// The list of workload templates. A maximum of 100 templates are returned, sorted by template configuration order.
 	WorkloadTemplates []*ListWuyingServerWorkloadTemplateResponseBodyWorkloadTemplates `json:"WorkloadTemplates,omitempty" xml:"WorkloadTemplates,omitempty" type:"Repeated"`
 }
 
@@ -100,13 +100,13 @@ func (s *ListWuyingServerWorkloadTemplateResponseBody) Validate() error {
 }
 
 type ListWuyingServerWorkloadTemplateResponseBodyWorkloadTemplates struct {
-	// The rendered template content. The original text is Base64-encoded after being encoded in UTF-8. You must decode the Base64 string before use.
+	// The rendered template content. The original text is Base64-encoded after UTF-8 encoding. You must perform Base64 decoding before use.
 	//
 	// example:
 	//
 	// IyB3b3JrbG9hZCB0ZW1wbGF0ZQo=
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The description of the workload template.
+	// The purpose description of the workload template.
 	//
 	// example:
 	//

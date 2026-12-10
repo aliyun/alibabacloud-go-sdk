@@ -46,11 +46,11 @@ type SendRuntimeQrCodeConfigChannelMessageRequest struct {
 	//
 	// feishu
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The IDs of the runtime resources, such as cloud desktop IDs. You can specify 1 to 200 IDs.
+	// The list of runtime resource IDs, such as cloud desktop IDs. You can specify 1 to 200 IDs.
 	//
 	// This parameter is required.
 	RuntimeIds []*string `json:"RuntimeIds,omitempty" xml:"RuntimeIds,omitempty" type:"Repeated"`
-	// The runtime environment type of the runtime resource. Currently, only CloudDesktop is supported.
+	// The runtime environment type. Only CloudDesktop (cloud desktop) is supported.
 	//
 	// This parameter is required.
 	//

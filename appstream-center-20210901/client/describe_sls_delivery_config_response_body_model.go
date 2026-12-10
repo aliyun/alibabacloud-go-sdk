@@ -16,9 +16,9 @@ type iDescribeSlsDeliveryConfigResponseBody interface {
 }
 
 type DescribeSlsDeliveryConfigResponseBody struct {
-	// The list of delivery configurations that match the filter conditions. If no configurations match the conditions, an empty list is returned.
+	// The list of delivery configurations that match the filter conditions. If no configurations match, an empty list is returned.
 	DeliveryConfigs []*DescribeSlsDeliveryConfigResponseBodyDeliveryConfigs `json:"DeliveryConfigs,omitempty" xml:"DeliveryConfigs,omitempty" type:"Repeated"`
-	// The request ID used to locate the current call.
+	// The request ID, which is used to locate this call.
 	//
 	// example:
 	//
@@ -208,9 +208,9 @@ type DescribeSlsDeliveryConfigResponseBodyDeliveryConfigsLogStoresDeliveryScopes
 	//
 	// - `Enabled`: Delivery is enabled.
 	//
-	// - `AbnormalLogstoreDeleted`: The destination Logstore is deleted, and delivery is abnormal.
+	// - `AbnormalLogstoreDeleted`: The destination Logstore is deleted, causing a delivery exception.
 	//
-	// - `AbnormalProjectDeleted`: The destination project is deleted, and delivery is abnormal.
+	// - `AbnormalProjectDeleted`: The destination project is deleted, causing a delivery exception.
 	//
 	// example:
 	//

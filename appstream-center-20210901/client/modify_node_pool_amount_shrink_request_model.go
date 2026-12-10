@@ -26,7 +26,7 @@ type ModifyNodePoolAmountShrinkRequest struct {
 	//
 	// aig-9ciijz60n4xsv****
 	AppInstanceGroupId *string `json:"AppInstanceGroupId,omitempty" xml:"AppInstanceGroupId,omitempty"`
-	// The parameters for node pool specification changes.
+	// The parameters for changing the specifications of the node pool.
 	//
 	// This parameter is required.
 	NodePoolShrink *string `json:"NodePool,omitempty" xml:"NodePool,omitempty"`

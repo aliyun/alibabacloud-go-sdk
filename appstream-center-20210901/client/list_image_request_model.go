@@ -56,17 +56,22 @@ type iListImageRequest interface {
 }
 
 type ListImageRequest struct {
-	// The list of supported regions. WUYING images are centralized. Use this parameter to query the regions where the image is deployed.
+	// The list of supported regions. WUYING images are centralized. You can use this parameter to query the regions where the image is deployed.
 	BizRegionIdList []*string `json:"BizRegionIdList,omitempty" xml:"BizRegionIdList,omitempty" type:"Repeated"`
-	// The business type. This parameter is not publicly available.
+	// The business type. This parameter is not exposed for external use.
 	//
 	// example:
 	//
 	// 1
 	BizType *int32 `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The list of all business types. This parameter is not publicly available.
+	// The list of all business types. This parameter is not exposed for external use.
 	BizTypeList []*int32 `json:"BizTypeList,omitempty" xml:"BizTypeList,omitempty" type:"Repeated"`
-	Distro      *string  `json:"Distro,omitempty" xml:"Distro,omitempty"`
+	// The image distribution identifier. Used to filter images by inclusion relationship. Fuzzy match is supported. Example: AgenticComputer. If this parameter is omitted, images are not filtered by distribution. It can be used together with other query conditions.
+	//
+	// example:
+	//
+	// AgenticComputer
+	Distro *string `json:"Distro,omitempty" xml:"Distro,omitempty"`
 	// The list of features supported by the image.
 	FeatureList []*string `json:"FeatureList,omitempty" xml:"FeatureList,omitempty" type:"Repeated"`
 	// The image version information.
@@ -81,7 +86,7 @@ type ListImageRequest struct {
 	//
 	// img-bp13mu****
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The image name. Fuzzy match is supported.
+	// The image name. Fuzzy search is supported.
 	//
 	// example:
 	//
@@ -117,7 +122,7 @@ type ListImageRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for paging queries. Maximum value: 100. Default value: 10.
+	// The number of entries per page for paging in a paged query. Maximum value: 100. Default value: 10.
 	//
 	// example:
 	//
@@ -129,7 +134,7 @@ type ListImageRequest struct {
 	//
 	// Windows Server 2019
 	PlatformName *string `json:"PlatformName,omitempty" xml:"PlatformName,omitempty"`
-	// The list of supported platform types. For valid values, refer to PlatformName above.
+	// The list of supported platform types. For valid values, refer to PlatformName.
 	PlatformNameList []*string `json:"PlatformNameList,omitempty" xml:"PlatformNameList,omitempty" type:"Repeated"`
 	// The product type.
 	//
@@ -137,27 +142,27 @@ type ListImageRequest struct {
 	//
 	// CloudApp
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The list of products supported when the image supports multiple products.
+	// The list of supported products when the image supports multiple products.
 	ProductTypeList []*string `json:"ProductTypeList,omitempty" xml:"ProductTypeList,omitempty" type:"Repeated"`
-	// The protocol type of the image.
+	// The image protocol type.
 	//
 	// example:
 	//
 	// ASP
 	ProtocolType *string `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty"`
-	// Queries images of specific defined specifications.
+	// The defined specifications of the images to query.
 	//
 	// example:
 	//
 	// eds.enterprise_office.2c4g
 	ResourceInstanceType *string `json:"ResourceInstanceType,omitempty" xml:"ResourceInstanceType,omitempty"`
-	// The image status. Specifies the status of images to query. By default, all images that are not deleted are queried.
+	// The image status. Specifies the status of the images to query. By default, all non-deleted images are queried.
 	//
 	// example:
 	//
 	// INIT
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tags for query.
+	// The tags used for the query.
 	TagList []*ListImageRequestTagList `json:"TagList,omitempty" xml:"TagList,omitempty" type:"Repeated"`
 }
 
@@ -381,13 +386,13 @@ func (s *ListImageRequest) Validate() error {
 }
 
 type ListImageRequestTagList struct {
-	// The user-defined tag key.
+	// The custom tag key.
 	//
 	// example:
 	//
 	// env
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The user-defined tag value.
+	// The custom tag value.
 	//
 	// example:
 	//

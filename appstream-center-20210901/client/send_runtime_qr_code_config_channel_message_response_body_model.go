@@ -95,7 +95,7 @@ type SendRuntimeQrCodeConfigChannelMessageResponseBodyData struct {
 	//
 	// Runtime has no authorized user
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The access URL of the QR code configuration channel page. It carries the taskId, channel code, and region parameters for the current process, and has been sent to the authorized user of the runtime by email and SMS. This parameter is returned only when the sending is successful. The taskId is valid for 1 hour.
+	// The access URL of the QR code configuration channel page. The URL contains the taskId, channel code, and region parameters for the current process, and has been sent to the authorized user of the runtime by email and SMS. This parameter is returned only when the sending is successful. The taskId is valid for 1 hour.
 	//
 	// example:
 	//
@@ -107,7 +107,7 @@ type SendRuntimeQrCodeConfigChannelMessageResponseBodyData struct {
 	//
 	// ecd-xgads
 	RuntimeId *string `json:"RuntimeId,omitempty" xml:"RuntimeId,omitempty"`
-	// Indicates whether the QR code configuration channel message for the runtime was initiated successfully. If the value is false, you can check the Code and Message fields for the cause of the failure.
+	// Indicates whether the QR code configuration channel message for the runtime is successfully initiated. If the value is false, you can check Code and Message for the cause of the failure.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 

@@ -46,7 +46,7 @@ type SetUserProfilePathRulesRequest struct {
 	//
 	// example:
 	//
-	// [{"blackPath":{"path":"AppData\\\\Local","type":"folder"},"whitePaths":[{"path":".\\\\Microsoft\\\\Office","type":"folder"}]}]
+	// [{"blackPath":{"path":"AppData\\Local","type":"folder"},"whitePaths":[{"path":".\\Microsoft\\Office","type":"folder"}]}]
 	UserProfilePathRules *string `json:"UserProfilePathRules,omitempty" xml:"UserProfilePathRules,omitempty"`
 	// The type of rule to configure. Set this parameter to `AppInstanceGroup` when you configure rules for an app instance group or an app instance group set.
 	//

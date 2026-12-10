@@ -64,7 +64,7 @@ func (s *GetResourceRenewPriceResponseBody) Validate() error {
 type GetResourceRenewPriceResponseBodyData struct {
 	// The price details.
 	Price *GetResourceRenewPriceResponseBodyDataPrice `json:"Price,omitempty" xml:"Price,omitempty" type:"Struct"`
-	// The pricing rules.
+	// The price calculation rules.
 	Rules []*GetResourceRenewPriceResponseBodyDataRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Repeated"`
 }
 
@@ -119,7 +119,7 @@ type GetResourceRenewPriceResponseBodyDataPrice struct {
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// The discount amount. The actual price equals the original price minus the discount amount.
+	// The discount amount. The actual price is the original price minus the discount amount.
 	//
 	// example:
 	//
@@ -131,9 +131,9 @@ type GetResourceRenewPriceResponseBodyDataPrice struct {
 	//
 	// 11
 	OriginalPrice *string `json:"OriginalPrice,omitempty" xml:"OriginalPrice,omitempty"`
-	// The coupon descriptions.
+	// The coupon description.
 	Promotions []*GetResourceRenewPriceResponseBodyDataPricePromotions `json:"Promotions,omitempty" xml:"Promotions,omitempty" type:"Repeated"`
-	// The actual price. The actual price equals the original price minus the discount amount.
+	// The transaction price. The actual price is the original price minus the discount amount.
 	//
 	// example:
 	//
@@ -208,17 +208,17 @@ func (s *GetResourceRenewPriceResponseBodyDataPrice) Validate() error {
 }
 
 type GetResourceRenewPriceResponseBodyDataPricePromotions struct {
-	// The coupon code.
+	// The coupon option code.
 	//
 	// example:
 	//
 	// coupon****
 	OptionCode *string `json:"OptionCode,omitempty" xml:"OptionCode,omitempty"`
-	// The coupon descriptions.
+	// The coupon description.
 	//
 	// example:
 	//
-	// **活动
+	// **Promotion
 	PromotionDesc *string `json:"PromotionDesc,omitempty" xml:"PromotionDesc,omitempty"`
 	// The coupon ID.
 	//
@@ -230,7 +230,7 @@ type GetResourceRenewPriceResponseBodyDataPricePromotions struct {
 	//
 	// example:
 	//
-	// **活动
+	// **Promotion
 	PromotionName *string `json:"PromotionName,omitempty" xml:"PromotionName,omitempty"`
 	// Indicates whether the coupon is selected.
 	//
@@ -298,13 +298,13 @@ func (s *GetResourceRenewPriceResponseBodyDataPricePromotions) Validate() error 
 }
 
 type GetResourceRenewPriceResponseBodyDataRules struct {
-	// The pricing rule description.
+	// The description of the price calculation rule.
 	//
 	// example:
 	//
-	// **活动
+	// **Promotion
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The pricing rule ID.
+	// The ID of the price calculation rule.
 	//
 	// example:
 	//

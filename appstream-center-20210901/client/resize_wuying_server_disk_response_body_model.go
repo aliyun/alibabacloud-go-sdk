@@ -62,7 +62,7 @@ func (s *ResizeWuyingServerDiskResponseBody) Validate() error {
 }
 
 type ResizeWuyingServerDiskResponseBodyData struct {
-	// The ID of the order.
+	// The order ID.
 	//
 	// example:
 	//

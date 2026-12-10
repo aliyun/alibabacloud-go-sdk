@@ -24,7 +24,7 @@ type iListModelTemplatesResponseBody interface {
 type ListModelTemplatesResponseBody struct {
 	// The list of returned data objects.
 	Data []*ListModelTemplatesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The page number of the current query results.
+	// The current page number of the query results.
 	//
 	// example:
 	//
@@ -117,19 +117,19 @@ func (s *ListModelTemplatesResponseBody) Validate() error {
 }
 
 type ListModelTemplatesResponseBodyData struct {
-	// The Agent platform (such as ENTERPRISE or ENTERPRISE_JVS).
+	// The Agent platform, such as ENTERPRISE or ENTERPRISE_JVS.
 	//
 	// example:
 	//
 	// ENTERPRISE_AGENTIC_COMPUTER
 	AgentPlatform *string `json:"AgentPlatform,omitempty" xml:"AgentPlatform,omitempty"`
-	// The Agent provider name.
+	// The name of the agent provider.
 	//
 	// example:
 	//
 	// OpenClaw
 	AgentProvider *string `json:"AgentProvider,omitempty" xml:"AgentProvider,omitempty"`
-	// The model group configuration JSON object.
+	// The JSON object for the model group configuration.
 	//
 	// example:
 	//
@@ -147,49 +147,55 @@ type ListModelTemplatesResponseBodyData struct {
 	//
 	// }
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The template group description.
+	// The description of the template group.
 	//
 	// example:
 	//
 	// Test model group
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether models are configured in the group.
+	// Specifies whether a model is configured in the group.
 	//
 	// example:
 	//
 	// true
 	HasModel *bool `json:"HasModel,omitempty" xml:"HasModel,omitempty"`
-	// The number of models in the model group, including referenced system provider models.
+	// The number of models in the model group, including the number of referenced system provider models.
 	//
 	// example:
 	//
 	// 8
 	ModelCount *int32 `json:"ModelCount,omitempty" xml:"ModelCount,omitempty"`
-	// The model group ID.
+	// The ID of the model group.
 	//
 	// example:
 	//
 	// mt-xxxx
 	ModelTemplateId *string `json:"ModelTemplateId,omitempty" xml:"ModelTemplateId,omitempty"`
-	// The template group name.
+	// The name of the template group.
 	//
 	// example:
 	//
 	// model-template-001
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The group authorization scope. Valid values: ALL_USER (all users) and USER_MIXED (a mix of user groups and users, only for Common groups).
+	// The authorization scope of the group. Valid values: ALL_USER: all users. USER_MIXED: a mix of user groups and users, which applies only to Common groups.
 	//
 	// example:
 	//
 	// ALL_USER
 	RefScope *string `json:"RefScope,omitempty" xml:"RefScope,omitempty"`
-	// The number of authorized users in the group. This value is returned only when ListModelTemplates is called and refScope is USER_MIXED. Otherwise, the value is null.
+	// The source of the group. A value of User indicates a custom group, and a value of System indicates a system group.
+	//
+	// example:
+	//
+	// System
+	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
+	// The number of authorized users in the group. This parameter is returned only when ListModelTemplates is called and refScope is set to USER_MIXED. Otherwise, null is returned.
 	//
 	// example:
 	//
 	// 1
 	UserCount *int32 `json:"UserCount,omitempty" xml:"UserCount,omitempty"`
-	// The number of authorized user groups in the group. This value is returned only when ListModelTemplates is called and refScope is USER_MIXED. Otherwise, the value is null.
+	// The number of authorized user groups in the group. This parameter is returned only when ListModelTemplates is called and refScope is set to USER_MIXED. Otherwise, null is returned.
 	//
 	// example:
 	//
@@ -239,6 +245,10 @@ func (s *ListModelTemplatesResponseBodyData) GetName() *string {
 
 func (s *ListModelTemplatesResponseBodyData) GetRefScope() *string {
 	return s.RefScope
+}
+
+func (s *ListModelTemplatesResponseBodyData) GetSource() *string {
+	return s.Source
 }
 
 func (s *ListModelTemplatesResponseBodyData) GetUserCount() *int32 {
@@ -291,6 +301,11 @@ func (s *ListModelTemplatesResponseBodyData) SetName(v string) *ListModelTemplat
 
 func (s *ListModelTemplatesResponseBodyData) SetRefScope(v string) *ListModelTemplatesResponseBodyData {
 	s.RefScope = &v
+	return s
+}
+
+func (s *ListModelTemplatesResponseBodyData) SetSource(v string) *ListModelTemplatesResponseBodyData {
+	s.Source = &v
 	return s
 }
 

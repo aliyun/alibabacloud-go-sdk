@@ -22,7 +22,7 @@ type iApproveOtaTaskRequest interface {
 }
 
 type ApproveOtaTaskRequest struct {
-	// The delivery group ID. You can call [ListAppInstanceGroup](~~ListAppInstanceGroup~~) to obtain the ID.
+	// The ID of the delivery group. You can call the [ListAppInstanceGroup](~~ListAppInstanceGroup~~) operation to obtain the ID.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type ApproveOtaTaskRequest struct {
 	//
 	// aig-9ciijz60n4xsv****
 	AppInstanceGroupId *string `json:"AppInstanceGroupId,omitempty" xml:"AppInstanceGroupId,omitempty"`
-	// The region ID of the delivery group. You can call [ListRegions](~~ListRegions~~) to query the list of regions supported by Wuying Cloud Application.
+	// The ID of the region to which the delivery group belongs. You can call the [ListRegions](~~ListRegions~~) operation to query the regions supported by Wuying Cloud Application.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type ApproveOtaTaskRequest struct {
 	//
 	// cn-hangzhou
 	BizRegionId *string `json:"BizRegionId,omitempty" xml:"BizRegionId,omitempty"`
-	// The OTA upgrade task type.
+	// The type of the OTA upgrade task.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type ApproveOtaTaskRequest struct {
 	//
 	// Fota
 	OtaType *string `json:"OtaType,omitempty" xml:"OtaType,omitempty"`
-	// The start time of the OTA upgrade task. Specify the time in ISO 8601 format.
+	// The start time of the OTA upgrade task. Specify the time in the ISO 8601 format.
 	//
 	// This parameter is required.
 	//
@@ -56,9 +56,9 @@ type ApproveOtaTaskRequest struct {
 	//
 	// 2022-08-04T14:36:00+08:00
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The OTA upgrade task ID. You can call [ListAppInstanceGroup](~~ListAppInstanceGroup~~) to obtain the ID.
+	// The ID of the OTA upgrade task. You can call the [ListAppInstanceGroup](~~ListAppInstanceGroup~~) operation to obtain the ID.
 	//
-	// > Each successful call to `ApproveOtaTask` causes the `TaskId` to change. Therefore, before calling this operation again, call `ListAppInstanceGroup` again to obtain the latest `TaskId`.
+	// > After you successfully call `ApproveOtaTask`, the `TaskId` changes. Therefore, before you call this operation again, call `ListAppInstanceGroup` to obtain the latest `TaskId`.
 	//
 	// This parameter is required.
 	//

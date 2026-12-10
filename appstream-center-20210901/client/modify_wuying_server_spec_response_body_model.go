@@ -18,7 +18,7 @@ type iModifyWuyingServerSpecResponseBody interface {
 type ModifyWuyingServerSpecResponseBody struct {
 	// The processing result of the specification change.
 	ModifyWuyingServerSpecModel *ModifyWuyingServerSpecResponseBodyModifyWuyingServerSpecModel `json:"ModifyWuyingServerSpecModel,omitempty" xml:"ModifyWuyingServerSpecModel,omitempty" type:"Struct"`
-	// The ID of the request. It is used for troubleshooting.
+	// The ID of the request, which is used for troubleshooting.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *ModifyWuyingServerSpecResponseBody) Validate() error {
 }
 
 type ModifyWuyingServerSpecResponseBodyModifyWuyingServerSpecModel struct {
-	// The ID of the order generated for this specification change. Returning an order ID does not mean that the specification change is complete.
+	// The ID of the order generated for the specification change. Returning an order ID does not indicate that the specification change is complete.
 	//
 	// example:
 	//

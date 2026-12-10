@@ -62,7 +62,7 @@ func (s *RunAppInstanceCommandResponseBody) Validate() error {
 }
 
 type RunAppInstanceCommandResponseBodyCommandResultModel struct {
-	// The command execution ID. When commands are issued in batches to multiple delivery groups, only one execution ID is returned. You can use this ID to call the ListCommandInvocationResults operation to query the command execution results on each session.
+	// The command execution ID. When a command is issued in batches to multiple delivery groups, only one execution ID is returned. You can use this ID to call ListCommandInvocationResults to query the command execution results on each session.
 	//
 	// example:
 	//
