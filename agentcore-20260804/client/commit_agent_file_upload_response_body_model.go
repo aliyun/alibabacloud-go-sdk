@@ -30,7 +30,7 @@ type CommitAgentFileUploadResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The business result of submitting the agent file upload.
+	// The business result of submitting the Agent file upload.
 	Data *CommitAgentFileUploadResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code returned by the operation.
 	//
@@ -38,7 +38,7 @@ type CommitAgentFileUploadResponseBody struct {
 	//
 	// 202
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The result description of the call.
+	// The result message of the call.
 	//
 	// example:
 	//
@@ -136,13 +136,13 @@ type CommitAgentFileUploadResponseBodyData struct {
 	//
 	// PUBLISHING
 	State *string `json:"state,omitempty" xml:"state,omitempty"`
-	// The asynchronous task ID. Call GetAgentFileTask in the same file space to query the progress and result.
+	// The ID of the asynchronous task. Call GetAgentFileTask in the same file space to query the progress and result.
 	//
 	// example:
 	//
 	// tu1
 	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
-	// The upload session ID of a single file, used to submit the publish request or stop the upload.
+	// The upload session ID for a single file, used to submit the publication or stop the upload.
 	//
 	// example:
 	//

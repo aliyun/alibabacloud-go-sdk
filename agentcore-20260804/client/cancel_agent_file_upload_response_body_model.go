@@ -30,7 +30,7 @@ type CancelAgentFileUploadResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The business result of stopping the agent file upload.
+	// The business result of stopping the file upload for the agent.
 	Data *CancelAgentFileUploadResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code returned by the operation.
 	//
@@ -38,7 +38,7 @@ type CancelAgentFileUploadResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The description of the call result.
+	// The result description of the call.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type CancelAgentFileUploadResponseBody struct {
 	//
 	// req-example
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call is successful.
 	//
 	// example:
 	//
@@ -136,13 +136,13 @@ type CancelAgentFileUploadResponseBodyData struct {
 	//
 	// PUBLISHING
 	State *string `json:"state,omitempty" xml:"state,omitempty"`
-	// The ID of the asynchronous task. You can call the GetAgentFileTask operation in the same file space to query the progress and result.
+	// The ID of the asynchronous task. You can call GetAgentFileTask in the same file space to query the progress and result.
 	//
 	// example:
 	//
 	// tu1
 	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
-	// The ID of the upload session for a single file, used to submit and publish or stop the upload.
+	// The upload session ID of a single file, which is used to submit and publish or stop the upload.
 	//
 	// example:
 	//

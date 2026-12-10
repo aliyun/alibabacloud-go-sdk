@@ -24,7 +24,7 @@ type iBatchDeleteAgentFilesResponseBody interface {
 }
 
 type BatchDeleteAgentFilesResponseBody struct {
-	// The service result code.
+	// The business result code.
 	//
 	// example:
 	//
@@ -130,13 +130,13 @@ func (s *BatchDeleteAgentFilesResponseBody) Validate() error {
 }
 
 type BatchDeleteAgentFilesResponseBodyData struct {
-	// The processing mode. Valid values: DONE (the deletion is completed) and TASK (the deletion is processed asynchronously).
+	// The deletion mode. Valid values: DONE if the deletion is completed, TASK if the deletion is processed asynchronously.
 	//
 	// example:
 	//
 	// DONE
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The list of deletion results returned for each selected item.
+	// The list of deletion results returned for the selected items.
 	Results []*BatchDeleteAgentFilesResponseBodyDataResults `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
 	// The overall status of the deletion.
 	//
@@ -144,7 +144,7 @@ type BatchDeleteAgentFilesResponseBodyData struct {
 	//
 	// SUCCEEDED
 	State *string `json:"state,omitempty" xml:"state,omitempty"`
-	// The ID of the asynchronous task. You can call the GetAgentFileTask operation in the same file space to query the progress and result.
+	// The ID of the asynchronous task. You can call GetAgentFileTask in the same file space to query the progress and results.
 	//
 	// example:
 	//
@@ -210,7 +210,7 @@ func (s *BatchDeleteAgentFilesResponseBodyData) Validate() error {
 }
 
 type BatchDeleteAgentFilesResponseBodyDataResults struct {
-	// The service error code returned when the deletion of the item fails.
+	// The business error code returned when the deletion of the item fails.
 	//
 	// example:
 	//
@@ -218,7 +218,7 @@ type BatchDeleteAgentFilesResponseBodyDataResults struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The list of paths that failed to be deleted during recursive deletion.
 	FailedPaths []*string `json:"failedPaths,omitempty" xml:"failedPaths,omitempty" type:"Repeated"`
-	// The path of the item in the selected file space. A directory path must end with a forward slash (/).
+	// The path of the item in the selected file space. Directory paths end with a forward slash (/).
 	//
 	// example:
 	//

@@ -30,7 +30,7 @@ type GetAgentFileTaskResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The business result of querying the agent file task.
+	// The business result of the agent file task query.
 	Data *GetAgentFileTaskResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code returned by the operation.
 	//
@@ -44,13 +44,13 @@ type GetAgentFileTaskResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The unique identifier of the request, which can be used to locate the call record.
+	// The unique identifier of the request, which is used to locate call records.
 	//
 	// example:
 	//
 	// req-example
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call is successful.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type GetAgentFileTaskResponseBodyData struct {
 	//
 	// ACCESS_DENIED
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The number of bytes published to the destination space. This parameter is empty when the progress is unknown.
+	// The number of bytes published to the destination space. This value is empty when the progress is unknown.
 	//
 	// example:
 	//
@@ -146,7 +146,7 @@ type GetAgentFileTaskResponseBodyData struct {
 	PublishedBytes *int64 `json:"publishedBytes,omitempty" xml:"publishedBytes,omitempty"`
 	// The list of deletion results returned for the selected items.
 	Results []*GetAgentFileTaskResponseBodyDataResults `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
-	// The execution status of the current task.
+	// The execution state of the current task.
 	//
 	// example:
 	//
@@ -164,13 +164,13 @@ type GetAgentFileTaskResponseBodyData struct {
 	//
 	// UPLOAD
 	TaskType *string `json:"taskType,omitempty" xml:"taskType,omitempty"`
-	// The total number of bytes of the files in the upload task.
+	// The total number of bytes for the file in the current upload task.
 	//
 	// example:
 	//
 	// 256
 	TotalBytes *int64 `json:"totalBytes,omitempty" xml:"totalBytes,omitempty"`
-	// The upload session ID of a single file, which is used to commit and publish or stop the upload.
+	// The upload session ID of a single file, which is used to commit or stop the upload.
 	//
 	// example:
 	//
@@ -292,7 +292,7 @@ type GetAgentFileTaskResponseBodyDataDownload struct {
 	//
 	// 2026-11-30T02:30:00Z
 	ExpiresAt *string `json:"expiresAt,omitempty" xml:"expiresAt,omitempty"`
-	// The recommended file name for downloading.
+	// The recommended file name to use when downloading.
 	//
 	// example:
 	//
@@ -361,7 +361,7 @@ func (s *GetAgentFileTaskResponseBodyDataDownload) Validate() error {
 }
 
 type GetAgentFileTaskResponseBodyDataResults struct {
-	// The business error code returned when the deletion of the item fails.
+	// The business error code returned when the item fails to be deleted.
 	//
 	// example:
 	//

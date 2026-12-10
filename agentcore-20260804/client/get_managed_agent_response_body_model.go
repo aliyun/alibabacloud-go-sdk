@@ -24,7 +24,7 @@ type iGetManagedAgentResponseBody interface {
 }
 
 type GetManagedAgentResponseBody struct {
-	// The business status code. A value of SUCCESS indicates success.
+	// The business status code. The value is SUCCESS if the request is successful.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type GetManagedAgentResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The details of the managed Harness agent.
 	Data *GetManagedAgentResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code. A value of 200 indicates success.
+	// The HTTP status code. The value is 200 if the request is successful.
 	//
 	// example:
 	//
@@ -148,11 +148,11 @@ type GetManagedAgentResponseBodyData struct {
 	//
 	// agent-1
 	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
-	// The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. A maximum of 10 NAS mounts are allowed in total with ossMounts.
+	// The NAS storage mount configuration. Currently, the AgenticFS type is supported, which is used to mount file directories in the access point to the agent runtime instance. For NAS mounts, up to 10 items are allowed in total with ossMounts.
 	AgenticFsMounts []*GetManagedAgentResponseBodyDataAgenticFsMounts `json:"agenticFsMounts,omitempty" xml:"agenticFsMounts,omitempty" type:"Repeated"`
 	// The explicitly configured skills.
 	ConfiguredSkills []*GetManagedAgentResponseBodyDataConfiguredSkills `json:"configuredSkills,omitempty" xml:"configuredSkills,omitempty" type:"Repeated"`
-	// The target configuration accepted by the managed agent, which does not necessarily mean it has taken effect at runtime. This field is used in the detail responses of CreateManagedAgent, UpdateManagedAgent, and GetManagedAgent. In the configuration of a fixed version, it represents the configuration snapshot saved for that version. A returned object with enabled:false indicates that the configuration is disabled. The absence of the entire object indicates that the response does not provide the configuration.
+	// The accepted target configuration for the managed agent, which does not indicate that it has taken effect at runtime. The detail responses of CreateManagedAgent, UpdateManagedAgent, and GetManagedAgent use this field. In the configuration of a fixed version, it represents the saved configuration snapshot of that version. A returned object with enabled:false indicates that the configuration is disabled. A missing entire object indicates that the response does not provide the configuration.
 	ContextConfiguration *GetManagedAgentResponseBodyDataContextConfiguration `json:"contextConfiguration,omitempty" xml:"contextConfiguration,omitempty" type:"Struct"`
 	// The creation mode.
 	//
@@ -178,12 +178,17 @@ type GetManagedAgentResponseBodyData struct {
 	//
 	// Agent for code review
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Read-only. This field is provided only by GetManagedAgent when an effective version exists, corresponding to the configuration snapshot of effectiveSpecVersion. It remains the original effective configuration when a new version is being prepared or fails to be released. It is not returned before the first time it takes effect, or in the configuration of CreateManagedAgent, UpdateManagedAgent, and fixed versions. Omission does not indicate that it is disabled, and the client must not automatically supplement it with enabled:false.
+	// Read-only. This field is provided only by GetManagedAgent when an effective version exists, corresponding to the configuration snapshot of effectiveSpecVersion. When a new version is being prepared or fails to be published, it remains the original effective configuration. It is not returned before the first time it takes effect, or in CreateManagedAgent, UpdateManagedAgent, and the configuration of a fixed version. Omission does not mean it is disabled, and the client cannot automatically supplement it as enabled:false.
 	EffectiveContextConfiguration *GetManagedAgentResponseBodyDataEffectiveContextConfiguration `json:"effectiveContextConfiguration,omitempty" xml:"effectiveContextConfiguration,omitempty" type:"Struct"`
 	// The environment configuration information.
 	Environment *GetManagedAgentResponseBodyDataEnvironment `json:"environment,omitempty" xml:"environment,omitempty" type:"Struct"`
 	// The agent runtime framework.
 	Harness *GetManagedAgentResponseBodyDataHarness `json:"harness,omitempty" xml:"harness,omitempty" type:"Struct"`
+	// The saved human-in-the-loop (HITL) configuration for the managed agent. CreateManagedAgent, UpdateManagedAgent, and GetManagedAgent return askUser.enabled through this field. A missing object or null value does not mean it is explicitly disabled. This field does not indicate that the runtime configuration has taken effect.
+	//
+	// if can be null:
+	// true
+	Hitl *GetManagedAgentResponseBodyDataHitl `json:"hitl,omitempty" xml:"hitl,omitempty" type:"Struct"`
 	// The agent instruction used to guide the behavior of the agent.
 	//
 	// example:
@@ -212,7 +217,7 @@ type GetManagedAgentResponseBodyData struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The network configuration information.
 	Network *GetManagedAgentResponseBodyDataNetwork `json:"network,omitempty" xml:"network,omitempty" type:"Struct"`
-	// The list of OSS mounts. A maximum of 10 items are allowed.
+	// The list of OSS mounts, with a maximum of 10 items.
 	OssMounts []*GetManagedAgentResponseBodyDataOssMounts `json:"ossMounts,omitempty" xml:"ossMounts,omitempty" type:"Repeated"`
 	// The prompt variable declarations.
 	PromptVariables []*GetManagedAgentResponseBodyDataPromptVariables `json:"promptVariables,omitempty" xml:"promptVariables,omitempty" type:"Repeated"`
@@ -224,7 +229,7 @@ type GetManagedAgentResponseBodyData struct {
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
 	// The runtime configuration information.
 	Runtime *GetManagedAgentResponseBodyDataRuntime `json:"runtime,omitempty" xml:"runtime,omitempty" type:"Struct"`
-	// The instance counts of managed Harness agents by sandbox phase. Current keys: PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed at runtime). Only phases that actually occur are returned, and missing keys are treated as 0. This field is a dynamic mapping and new keys may be added in the future. The frontend can use FAILED > 0 to determine whether abnormal instances exist.
+	// The number of managed Harness agent instances grouped by sandbox phase. Current keys: PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed during runtime). Only phases that actually occur are returned. Missing keys are treated as 0. This field is a dynamic map and new keys may be added in the future. The frontend can use FAILED > 0 to determine whether abnormal instances exist.
 	SandboxPhaseCounts map[string]*int64 `json:"sandboxPhaseCounts,omitempty" xml:"sandboxPhaseCounts,omitempty"`
 	// The list of skill configurations.
 	Skills []*GetManagedAgentResponseBodyDataSkills `json:"skills,omitempty" xml:"skills,omitempty" type:"Repeated"`
@@ -312,6 +317,10 @@ func (s *GetManagedAgentResponseBodyData) GetEnvironment() *GetManagedAgentRespo
 
 func (s *GetManagedAgentResponseBodyData) GetHarness() *GetManagedAgentResponseBodyDataHarness {
 	return s.Harness
+}
+
+func (s *GetManagedAgentResponseBodyData) GetHitl() *GetManagedAgentResponseBodyDataHitl {
+	return s.Hitl
 }
 
 func (s *GetManagedAgentResponseBodyData) GetInstruction() *string {
@@ -451,6 +460,11 @@ func (s *GetManagedAgentResponseBodyData) SetHarness(v *GetManagedAgentResponseB
 	return s
 }
 
+func (s *GetManagedAgentResponseBodyData) SetHitl(v *GetManagedAgentResponseBodyDataHitl) *GetManagedAgentResponseBodyData {
+	s.Hitl = v
+	return s
+}
+
 func (s *GetManagedAgentResponseBodyData) SetInstruction(v string) *GetManagedAgentResponseBodyData {
 	s.Instruction = &v
 	return s
@@ -580,6 +594,11 @@ func (s *GetManagedAgentResponseBodyData) Validate() error {
 			return err
 		}
 	}
+	if s.Hitl != nil {
+		if err := s.Hitl.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Model != nil {
 		if err := s.Model.Validate(); err != nil {
 			return err
@@ -649,25 +668,25 @@ func (s *GetManagedAgentResponseBodyData) Validate() error {
 }
 
 type GetManagedAgentResponseBodyDataAgenticFsMounts struct {
-	// The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
+	// The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child overlaps, and must avoid platform-reserved directories.
 	//
 	// example:
 	//
 	// /mnt/agenticfs/data
 	MountPath *string `json:"mountPath,omitempty" xml:"mountPath,omitempty"`
-	// The existing non-empty relative directory under the access point. This field is required and verified by the backend for each mount item. Root directories, absolute paths, or parent directory segments are not allowed.
+	// The existing non-empty relative directory under the access point. This parameter is required for each mount item and is validated by the backend. The root directory, absolute paths, or parent directory segments are not allowed.
 	//
 	// example:
 	//
 	// workspace/data
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// Specifies whether the mount is read-only. If omitted, the default value is false. This is not the read-only policy of the RAM role.
+	// Specifies whether the mount is read-only. If omitted, the default value is false. This is not a read-only policy for a RAM role.
 	//
 	// example:
 	//
 	// false
 	ReadOnly *bool `json:"readOnly,omitempty" xml:"readOnly,omitempty"`
-	// The domain name of the access point. This field is required and verified by the backend for each mount item. It does not include the protocol, port, or path. Use the DomainName from the NAS ListAccessPoints response.
+	// The domain name of the access point. This parameter is required for each mount item and is validated by the backend. It does not include the protocol, port, or path, and takes the DomainName from the NAS ListAccessPoints response.
 	//
 	// example:
 	//
@@ -724,7 +743,7 @@ func (s *GetManagedAgentResponseBodyDataAgenticFsMounts) Validate() error {
 }
 
 type GetManagedAgentResponseBodyDataConfiguredSkills struct {
-	// The name of the skill in the Workspace AI Registry.
+	// The name of the skill in Workspace AI Registry.
 	//
 	// This parameter is required.
 	//
@@ -732,7 +751,7 @@ type GetManagedAgentResponseBodyDataConfiguredSkills struct {
 	//
 	// web-search
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The source type of the skill. REFERENCE references the AI Registry, and STATIC is statically provided with the deployment artifact.
+	// The source type of the skill: REFERENCE indicates referencing the AI Registry, and STATIC indicates static provision with the package.
 	//
 	// example:
 	//
@@ -744,7 +763,7 @@ type GetManagedAgentResponseBodyDataConfiguredSkills struct {
 	//
 	// 1.0.0
 	Version *string `json:"version,omitempty" xml:"version,omitempty"`
-	// The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. STATIC sources do not provide a selector.
+	// The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
 	VersionSelector *GetManagedAgentResponseBodyDataConfiguredSkillsVersionSelector `json:"versionSelector,omitempty" xml:"versionSelector,omitempty" type:"Struct"`
 }
 
@@ -802,7 +821,7 @@ func (s *GetManagedAgentResponseBodyDataConfiguredSkills) Validate() error {
 }
 
 type GetManagedAgentResponseBodyDataConfiguredSkillsVersionSelector struct {
-	// The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
+	// The type of the version selector: LABEL indicates selection by tag, and VERSION indicates selection by specific version.
 	//
 	// example:
 	//
@@ -847,9 +866,9 @@ func (s *GetManagedAgentResponseBodyDataConfiguredSkillsVersionSelector) Validat
 }
 
 type GetManagedAgentResponseBodyDataContextConfiguration struct {
-	// Read-only resource references. This field may be omitted when no selection is made. A disabled configuration can still retain a non-empty selection. You cannot determine whether the configuration is enabled solely based on whether the array is empty.
+	// Read-only resource references. This field may be omitted when no selection is made. A disabled configuration can still retain a non-empty selection. You cannot determine whether it is enabled solely based on whether the array is empty.
 	Bindings []*GetManagedAgentResponseBodyDataContextConfigurationBindings `json:"bindings,omitempty" xml:"bindings,omitempty" type:"Repeated"`
-	// Read-only. When the configuration object is returned, this field indicates the enablement status of the configuration. A value of false indicates that the configuration is disabled. The absence of the entire configuration object indicates that the response does not provide the configuration, which cannot be treated as false.
+	// Read-only. When the configuration object is returned, it indicates the enablement status of the configuration. A value of false indicates that the configuration is disabled. A missing entire configuration object indicates that the response does not provide the configuration and cannot be treated as false.
 	//
 	// example:
 	//
@@ -903,7 +922,7 @@ type GetManagedAgentResponseBodyDataContextConfigurationBindings struct {
 	//
 	// kb-example
 	ResourceId *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
-	// Read-only string. The currently known types are KNOWLEDGE_BASE (knowledge base) and DATA_CONNECTOR (data connector). The response may be extended with new types. The client should retain unknown values and should not fail to parse the entire response due to unknown types. The new request types are subject to the actual support scope of the server.
+	// Read-only string. The currently known types are KNOWLEDGE_BASE (knowledge base) and DATA_CONNECTOR (data connector). The response may extend to new types. The client should retain unknown values and should not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.
 	//
 	// example:
 	//
@@ -942,9 +961,9 @@ func (s *GetManagedAgentResponseBodyDataContextConfigurationBindings) Validate()
 }
 
 type GetManagedAgentResponseBodyDataEffectiveContextConfiguration struct {
-	// Read-only resource references. This field may be omitted when no selection is made. A disabled configuration can still retain a non-empty selection. You cannot determine whether the configuration is enabled solely based on whether the array is empty.
+	// Read-only resource references. This field may be omitted when no selection is made. A disabled configuration can still retain a non-empty selection. You cannot determine whether it is enabled solely based on whether the array is empty.
 	Bindings []*GetManagedAgentResponseBodyDataEffectiveContextConfigurationBindings `json:"bindings,omitempty" xml:"bindings,omitempty" type:"Repeated"`
-	// Read-only. When the configuration object is returned, this field indicates the enablement status of the configuration. A value of false indicates that the configuration is disabled. The absence of the entire configuration object indicates that the response does not provide the configuration, which cannot be treated as false.
+	// Read-only. When the configuration object is returned, it indicates the enablement status of the configuration. A value of false indicates that the configuration is disabled. A missing entire configuration object indicates that the response does not provide the configuration and cannot be treated as false.
 	//
 	// example:
 	//
@@ -998,7 +1017,7 @@ type GetManagedAgentResponseBodyDataEffectiveContextConfigurationBindings struct
 	//
 	// kb-example
 	ResourceId *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
-	// Read-only string. The currently known types are KNOWLEDGE_BASE (knowledge base) and DATA_CONNECTOR (data connector). The response may be extended with new types. The client should retain unknown values and should not fail to parse the entire response due to unknown types. The new request types are subject to the actual support scope of the server.
+	// Read-only string. The currently known types are KNOWLEDGE_BASE (knowledge base) and DATA_CONNECTOR (data connector). The response may extend to new types. The client should retain unknown values and should not fail to parse the entire response due to unknown types. New request types are subject to the actual support scope of the server.
 	//
 	// example:
 	//
@@ -1124,7 +1143,7 @@ func (s *GetManagedAgentResponseBodyDataEnvironmentCredentialReferences) Validat
 }
 
 type GetManagedAgentResponseBodyDataEnvironmentVariables struct {
-	// The name of the environment variable.
+	// The environment variable name.
 	//
 	// This parameter is required.
 	//
@@ -1132,7 +1151,7 @@ type GetManagedAgentResponseBodyDataEnvironmentVariables struct {
 	//
 	// API_KEY
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The value of the environment variable.
+	// The environment variable value.
 	//
 	// This parameter is required.
 	//
@@ -1249,7 +1268,7 @@ func (s *GetManagedAgentResponseBodyDataHarness) Validate() error {
 }
 
 type GetManagedAgentResponseBodyDataHarnessConfiguration struct {
-	// The ID of the connector account key record bound to qodercli. This is not the original service account key.
+	// The ID of the connector account key record bound to qodercli, not the original service account key.
 	//
 	// example:
 	//
@@ -1293,6 +1312,69 @@ func (s *GetManagedAgentResponseBodyDataHarnessConfiguration) Validate() error {
 	return dara.Validate(s)
 }
 
+type GetManagedAgentResponseBodyDataHitl struct {
+	// The optional Agent inquiry configuration. An empty object or null is allowed. The default value of enabled is not automatically populated.
+	//
+	// if can be null:
+	// true
+	AskUser *GetManagedAgentResponseBodyDataHitlAskUser `json:"askUser,omitempty" xml:"askUser,omitempty" type:"Struct"`
+}
+
+func (s GetManagedAgentResponseBodyDataHitl) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetManagedAgentResponseBodyDataHitl) GoString() string {
+	return s.String()
+}
+
+func (s *GetManagedAgentResponseBodyDataHitl) GetAskUser() *GetManagedAgentResponseBodyDataHitlAskUser {
+	return s.AskUser
+}
+
+func (s *GetManagedAgentResponseBodyDataHitl) SetAskUser(v *GetManagedAgentResponseBodyDataHitlAskUser) *GetManagedAgentResponseBodyDataHitl {
+	s.AskUser = v
+	return s
+}
+
+func (s *GetManagedAgentResponseBodyDataHitl) Validate() error {
+	if s.AskUser != nil {
+		if err := s.AskUser.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type GetManagedAgentResponseBodyDataHitlAskUser struct {
+	// Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If this parameter is omitted or set to null, it is unspecified and cannot be automatically converted to false.
+	//
+	// if can be null:
+	// true
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+}
+
+func (s GetManagedAgentResponseBodyDataHitlAskUser) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetManagedAgentResponseBodyDataHitlAskUser) GoString() string {
+	return s.String()
+}
+
+func (s *GetManagedAgentResponseBodyDataHitlAskUser) GetEnabled() *bool {
+	return s.Enabled
+}
+
+func (s *GetManagedAgentResponseBodyDataHitlAskUser) SetEnabled(v bool) *GetManagedAgentResponseBodyDataHitlAskUser {
+	s.Enabled = &v
+	return s
+}
+
+func (s *GetManagedAgentResponseBodyDataHitlAskUser) Validate() error {
+	return dara.Validate(s)
+}
+
 type GetManagedAgentResponseBodyDataModel struct {
 	// The model connection ID.
 	//
@@ -1306,7 +1388,7 @@ type GetManagedAgentResponseBodyDataModel struct {
 	//
 	// qwen-max
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The model token quota configuration and usage status for the current period. This field is empty if no quota is configured.
+	// The model token quota configuration and usage status for the current cycle. This field is empty if no quota is configured.
 	Quota *GetManagedAgentResponseBodyDataModelQuota `json:"quota,omitempty" xml:"quota,omitempty" type:"Struct"`
 	// The thinking level. Valid values: off, low, medium, high, xhigh, and max. If not set, the default thinking level (default) is used. In the response, this field may be missing, null, or an empty string, all of which indicate default. The specific effect depends on the support of the selected Harness and model.
 	//
@@ -1373,7 +1455,7 @@ func (s *GetManagedAgentResponseBodyDataModel) Validate() error {
 }
 
 type GetManagedAgentResponseBodyDataModelQuota struct {
-	// Indicates whether the quota is enabled. This field is not returned if no quota is configured.
+	// Specifies whether the quota is enabled. This field is not returned if no quota is configured.
 	//
 	// example:
 	//
@@ -1385,17 +1467,13 @@ type GetManagedAgentResponseBodyDataModelQuota struct {
 	//
 	// token
 	LimitType *string `json:"limitType,omitempty" xml:"limitType,omitempty"`
-	// Indicates whether the quota is exceeded in the current period. This field is read-only and returned by the backend.
+	// Specifies whether the quota is exceeded in the current cycle. This field is read-only and returned by the backend.
 	//
 	// example:
 	//
 	// false
 	OverLimit *bool `json:"overLimit,omitempty" xml:"overLimit,omitempty"`
-	// The quota statistical period. Valid values:
-	//
-	// - day: Daily.
-	//
-	// - month: Monthly.
+	// The quota statistical period. day indicates daily, and month indicates monthly.
 	//
 	// example:
 	//
@@ -1407,13 +1485,13 @@ type GetManagedAgentResponseBodyDataModelQuota struct {
 	//
 	// ACTIVE
 	RuleStatus *string `json:"ruleStatus,omitempty" xml:"ruleStatus,omitempty"`
-	// The maximum number of tokens allowed to be consumed in a single period.
+	// The maximum number of tokens allowed to be consumed within a single cycle.
 	//
 	// example:
 	//
 	// 1000000
 	UsageLimit *int64 `json:"usageLimit,omitempty" xml:"usageLimit,omitempty"`
-	// The number of tokens consumed in the current period. This field is read-only and returned by the backend.
+	// The number of tokens consumed in the current cycle. This field is read-only and returned by the backend.
 	//
 	// example:
 	//
@@ -1544,7 +1622,7 @@ func (s *GetManagedAgentResponseBodyDataNetwork) Validate() error {
 }
 
 type GetManagedAgentResponseBodyDataNetworkAccessInternet struct {
-	// Indicates whether Internet access is allowed.
+	// Specifies whether access to the Internet is allowed.
 	//
 	// example:
 	//
@@ -1604,13 +1682,13 @@ func (s *GetManagedAgentResponseBodyDataNetworkAccessVpc) Validate() error {
 }
 
 type GetManagedAgentResponseBodyDataOssMounts struct {
-	// The name of the OSS bucket. This field is required and validated by the backend for each mount item.
+	// The name of the OSS bucket. This parameter is required for each mount item and is validated by the backend.
 	//
 	// example:
 	//
 	// bucket-001
 	BucketName *string `json:"bucketName,omitempty" xml:"bucketName,omitempty"`
-	// The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child overrides, and must avoid platform-reserved directories.
+	// The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or form parent-child overlaps, and must avoid platform-reserved directories.
 	//
 	// example:
 	//
@@ -1622,7 +1700,7 @@ type GetManagedAgentResponseBodyDataOssMounts struct {
 	//
 	// datasets
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// Specifies whether to mount as read-only. Default value: false.
+	// Specifies whether the mount is read-only. If not specified, the default value is false.
 	ReadOnly *bool `json:"readOnly,omitempty" xml:"readOnly,omitempty"`
 }
 
@@ -1834,7 +1912,7 @@ func (s *GetManagedAgentResponseBodyDataRuntimeCompute) Validate() error {
 }
 
 type GetManagedAgentResponseBodyDataRuntimeHpa struct {
-	// Indicates whether elastic auto scaling is enabled in the current configuration.
+	// Specifies whether elastic auto scaling is enabled in the current configuration.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// The maximum number of concurrent sessions per instance in the current configuration.
 	//
@@ -1842,13 +1920,13 @@ type GetManagedAgentResponseBodyDataRuntimeHpa struct {
 	//
 	// 5
 	MaxConcurrentSessionsPerSandbox *int32 `json:"maxConcurrentSessionsPerSandbox,omitempty" xml:"maxConcurrentSessionsPerSandbox,omitempty"`
-	// The maximum number of instances in the current configuration.
+	// The upper limit of the number of instances in the current configuration.
 	//
 	// example:
 	//
 	// 3
 	MaxSandboxCount *int32 `json:"maxSandboxCount,omitempty" xml:"maxSandboxCount,omitempty"`
-	// The minimum number of instances in the current configuration.
+	// The lower limit of the number of instances in the current configuration.
 	//
 	// example:
 	//
@@ -1920,7 +1998,7 @@ func (s *GetManagedAgentResponseBodyDataRuntimeHpa) Validate() error {
 }
 
 type GetManagedAgentResponseBodyDataRuntimeSessionPolicy struct {
-	// The HTTP header name used for session affinity. This field takes effect when sessionPolicy.type is set to ISOLATED_HEADER_FIELD.
+	// The HTTP header name used for session affinity. This field takes effect when sessionPolicy.type is ISOLATED_HEADER_FIELD.
 	//
 	// example:
 	//
@@ -1967,13 +2045,13 @@ func (s *GetManagedAgentResponseBodyDataRuntimeSessionPolicy) Validate() error {
 }
 
 type GetManagedAgentResponseBodyDataSkills struct {
-	// The effective version at runtime. This field is read-only.
+	// The effective runtime version. This field is read-only.
 	//
 	// example:
 	//
 	// 1.0.0
 	AppliedVersion *string `json:"appliedVersion,omitempty" xml:"appliedVersion,omitempty"`
-	// Specifies whether it is from a fixed template. This field is read-only, and template items cannot be removed.
+	// Indicates whether the skill is from a fixed template. This field is read-only, and template items cannot be removed.
 	//
 	// example:
 	//
@@ -1991,19 +2069,19 @@ type GetManagedAgentResponseBodyDataSkills struct {
 	//
 	// 1.0.0
 	ResolvedVersion *string `json:"resolvedVersion,omitempty" xml:"resolvedVersion,omitempty"`
-	// The source type of the skill. REFERENCE references the AI Registry, and STATIC is statically provided with the deployment artifact.
+	// The source type of the skill: REFERENCE indicates referencing the AI Registry, and STATIC indicates static provision with the package.
 	//
 	// example:
 	//
 	// REFERENCE
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the runtime effective version based on appliedVersion.
+	// The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
 	//
 	// example:
 	//
 	// 1.0.0
 	Version *string `json:"version,omitempty" xml:"version,omitempty"`
-	// The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. STATIC sources do not provide a selector.
+	// The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
 	VersionSelector *GetManagedAgentResponseBodyDataSkillsVersionSelector `json:"versionSelector,omitempty" xml:"versionSelector,omitempty" type:"Struct"`
 }
 
@@ -2088,7 +2166,7 @@ func (s *GetManagedAgentResponseBodyDataSkills) Validate() error {
 }
 
 type GetManagedAgentResponseBodyDataSkillsVersionSelector struct {
-	// The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
+	// The type of the version selector: LABEL indicates selection by tag, and VERSION indicates selection by specific version.
 	//
 	// example:
 	//

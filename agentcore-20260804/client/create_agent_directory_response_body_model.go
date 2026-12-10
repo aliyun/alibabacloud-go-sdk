@@ -32,7 +32,7 @@ type CreateAgentDirectoryResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The business result of creating an agent file directory.
 	Data *CreateAgentDirectoryResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code returned by the operation.
+	// The HTTP status code returned for the operation.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ func (s *CreateAgentDirectoryResponseBody) Validate() error {
 }
 
 type CreateAgentDirectoryResponseBodyData struct {
-	// The entry type. FILE indicates a file, and DIRECTORY indicates a directory.
+	// The type of the entry. FILE indicates a file, and DIRECTORY indicates a directory.
 	//
 	// example:
 	//

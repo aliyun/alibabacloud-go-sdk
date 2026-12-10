@@ -16,7 +16,7 @@ type iCreateAgentFileDownloadRequest interface {
 }
 
 type CreateAgentFileDownloadRequest struct {
-	// The request parameters for the agent file download request.
+	// The request parameters for requesting the download of agent files.
 	//
 	// This parameter is required.
 	Body *CreateAgentFileDownloadRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
@@ -109,7 +109,7 @@ type CreateAgentFileDownloadRequestBodyItems struct {
 	//
 	// FILE
 	Kind *string `json:"kind,omitempty" xml:"kind,omitempty"`
-	// The path of the item in the selected file space. A directory path must end with a forward slash (/).
+	// The path of the item in the selected file space. Directory paths must end with a forward slash (/).
 	//
 	// This parameter is required.
 	//

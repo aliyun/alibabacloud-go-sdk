@@ -16,11 +16,11 @@ type iCreateAgentFileUploadRequest interface {
 }
 
 type CreateAgentFileUploadRequest struct {
-	// The request parameters for initiating an agent file upload.
+	// The request parameters for the agent file upload request.
 	//
 	// This parameter is required.
 	Body *CreateAgentFileUploadRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
-	// The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If provided, the file space of the specified endpoint is selected.
+	// The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If specified, the file space of the endpoint is selected.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ func (s *CreateAgentFileUploadRequest) Validate() error {
 }
 
 type CreateAgentFileUploadRequestBody struct {
-	// The path of the parent directory in the selected file space. The root directory is /, and subdirectories must end with /.
+	// The parent directory path in the selected file space. The root directory is /, and subdirectories end with /.
 	//
 	// This parameter is required.
 	//
@@ -72,7 +72,7 @@ type CreateAgentFileUploadRequestBody struct {
 	//
 	// /data/
 	Directory *string `json:"directory,omitempty" xml:"directory,omitempty"`
-	// The list of files to upload. Specify one item for a single file or multiple items for batch upload.
+	// The list of files to upload. Pass one item for a single file and multiple items for batch upload.
 	//
 	// This parameter is required.
 	Files []*CreateAgentFileUploadRequestBodyFiles `json:"files,omitempty" xml:"files,omitempty" type:"Repeated"`
@@ -118,7 +118,7 @@ func (s *CreateAgentFileUploadRequestBody) Validate() error {
 }
 
 type CreateAgentFileUploadRequestBodyFiles struct {
-	// The unique identifier assigned to the file by the caller in this upload batch. This ID is used to match the returned upload session.
+	// The unique identifier assigned to the file by the caller in this batch upload, used to match the returned upload session.
 	//
 	// This parameter is required.
 	//
@@ -134,7 +134,7 @@ type CreateAgentFileUploadRequestBodyFiles struct {
 	//
 	// notes.txt
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The size of the file in bytes. A single file can be 0 to 5,000,000,000 bytes.
+	// The size of the file in bytes. The allowed size for a single file is 0 to 5,000,000,000 bytes.
 	//
 	// This parameter is required.
 	//

@@ -17,7 +17,7 @@ type iBatchDeleteAgentFilesHeaders interface {
 
 type BatchDeleteAgentFilesHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// The idempotency key for the operation. When retrying a timed-out request, reuse the original key and parameters.
+	// The idempotency key for this operation. When retrying a timed-out request, reuse the original key and parameters.
 	//
 	// This parameter is required.
 	//

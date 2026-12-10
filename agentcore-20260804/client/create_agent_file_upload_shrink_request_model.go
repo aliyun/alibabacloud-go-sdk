@@ -16,11 +16,11 @@ type iCreateAgentFileUploadShrinkRequest interface {
 }
 
 type CreateAgentFileUploadShrinkRequest struct {
-	// The request parameters for initiating an agent file upload.
+	// The request parameters for the agent file upload request.
 	//
 	// This parameter is required.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`
-	// The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If provided, the file space of the specified endpoint is selected.
+	// The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If specified, the file space of the endpoint is selected.
 	//
 	// example:
 	//

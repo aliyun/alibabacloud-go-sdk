@@ -194,8 +194,6 @@ type UpdateCustomAgentResponseBodyData struct {
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The effective configuration version.
 	//
-	// This parameter is required.
-	//
 	// if can be null:
 	// true
 	//

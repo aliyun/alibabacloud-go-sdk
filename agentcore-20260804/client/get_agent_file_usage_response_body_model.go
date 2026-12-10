@@ -30,7 +30,7 @@ type GetAgentFileUsageResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The business result of the agent file space usage query.
+	// The business result of querying the file space usage of the agent.
 	Data *GetAgentFileUsageResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code returned by the operation.
 	//
@@ -38,13 +38,13 @@ type GetAgentFileUsageResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The description of the call result.
+	// The result description of the call.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The unique identifier of the request, used to locate the call record.
+	// The unique identifier of the request, which can be used to locate the call record.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ func (s *GetAgentFileUsageResponseBody) Validate() error {
 }
 
 type GetAgentFileUsageResponseBodyData struct {
-	// The list of operations allowed based on the current capacity and availability state.
+	// The list of operations allowed under the current capacity and availability state.
 	AllowedActions []*string `json:"allowedActions,omitempty" xml:"allowedActions,omitempty" type:"Repeated"`
 	// The number of available bytes for the current agent after deducting the total used and reserved bytes.
 	//
@@ -144,7 +144,7 @@ type GetAgentFileUsageResponseBodyData struct {
 	//
 	// 2026-11-30T01:00:00Z
 	LastCheckedAt *string `json:"lastCheckedAt,omitempty" xml:"lastCheckedAt,omitempty"`
-	// The shared byte limit of the current agent.
+	// The byte limit shared by the current agent.
 	//
 	// example:
 	//
@@ -156,7 +156,7 @@ type GetAgentFileUsageResponseBodyData struct {
 	//
 	// https://console.example.invalid/storage
 	ManageUrl *string `json:"manageUrl,omitempty" xml:"manageUrl,omitempty"`
-	// The identifier of the capacity recheck. You can use this identifier to match the recheck in subsequent usage queries.
+	// The identifier of the capacity recheck, which can be used to match the recheck in subsequent usage queries.
 	//
 	// example:
 	//
@@ -174,7 +174,7 @@ type GetAgentFileUsageResponseBodyData struct {
 	//
 	// 0
 	ReservedBytes *int64 `json:"reservedBytes,omitempty" xml:"reservedBytes,omitempty"`
-	// The number of used bytes in the currently selected space. This value is empty if unknown.
+	// The number of bytes used in the currently selected space. This field is empty if the value is unknown.
 	//
 	// example:
 	//
@@ -192,7 +192,7 @@ type GetAgentFileUsageResponseBodyData struct {
 	//
 	// PLATFORM
 	StorageMode *string `json:"storageMode,omitempty" xml:"storageMode,omitempty"`
-	// The total number of used bytes across all file spaces of the current agent.
+	// The total number of bytes used across all file spaces of the current agent.
 	//
 	// example:
 	//

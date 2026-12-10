@@ -130,13 +130,13 @@ func (s *DeleteAgentFilesResponseBody) Validate() error {
 }
 
 type DeleteAgentFilesResponseBodyData struct {
-	// The mode. DONE indicates that the deletion is completed, and TASK indicates asynchronous processing.
+	// The deletion mode. Valid values: DONE: indicates that the deletion is completed. TASK: indicates that the deletion is processed asynchronously.
 	//
 	// example:
 	//
 	// DONE
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The list of deletion results returned for the selected items.
+	// The list of deletion results returned for each selected item.
 	Results []*DeleteAgentFilesResponseBodyDataResults `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
 	// The overall state of the deletion.
 	//
@@ -210,7 +210,7 @@ func (s *DeleteAgentFilesResponseBodyData) Validate() error {
 }
 
 type DeleteAgentFilesResponseBodyDataResults struct {
-	// The business error code when the item fails to be deleted.
+	// The business error code returned when the item fails to be deleted.
 	//
 	// example:
 	//

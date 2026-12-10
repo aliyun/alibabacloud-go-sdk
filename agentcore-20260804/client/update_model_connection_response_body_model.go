@@ -24,7 +24,7 @@ type iUpdateModelConnectionResponseBody interface {
 }
 
 type UpdateModelConnectionResponseBody struct {
-	// The business status code. The value is SUCCESS if the request succeeds.
+	// The business status code. The value is SUCCESS if the request is successful.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type UpdateModelConnectionResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The updated model connection information.
 	Data *UpdateModelConnectionResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code. The value is 200 if the request succeeds.
+	// The HTTP status code. The value is 200 if the request is successful.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ func (s *UpdateModelConnectionResponseBody) Validate() error {
 }
 
 type UpdateModelConnectionResponseBodyData struct {
-	// The number of API keys configured for the model connection.
+	// The number of API keys configured in the model connection.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type UpdateModelConnectionResponseBodyData struct {
 	//
 	// mc-1
 	ConnectionId *string `json:"connectionId,omitempty" xml:"connectionId,omitempty"`
-	// The time when the resource was created, in RFC 3339 UTC format.
+	// The time when the resource was created. The time is in RFC 3339 UTC format.
 	//
 	// example:
 	//
@@ -146,25 +146,25 @@ type UpdateModelConnectionResponseBodyData struct {
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
 	// Indicates whether access credentials are configured for the model connection.
 	CredentialConfigured *bool `json:"credentialConfigured,omitempty" xml:"credentialConfigured,omitempty"`
-	// The description of the model connection, which can be up to 255 characters in length.
+	// The description of the model connection. The maximum length is 255 characters.
 	//
 	// example:
 	//
 	// description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The absolute HTTP or HTTPS URL of the upstream model service, which can be up to 1,024 characters in length.
+	// The absolute HTTP or HTTPS URL of the upstream model service. The maximum length is 1,024 characters.
 	//
 	// example:
 	//
 	// https://dashscope.aliyuncs.com/compatible-mode/v1
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// The name of the model connection, which must be 1 to 128 non-whitespace characters in length.
+	// The name of the model connection. The length is 1 to 128 non-whitespace characters.
 	//
 	// example:
 	//
 	// name
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The model invoke protocol. Currently, only OpenAI/v1 is supported. If Settings are not specified during model creation, this default value is used.
+	// The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not provided during model creation for the connection, this default value is used.
 	//
 	// example:
 	//
@@ -188,7 +188,7 @@ type UpdateModelConnectionResponseBodyData struct {
 	//
 	// GatewayOperationException
 	StatusReason *string `json:"statusReason,omitempty" xml:"statusReason,omitempty"`
-	// The time when the resource was last updated, in RFC 3339 UTC format.
+	// The time when the resource was last updated. The time is in RFC 3339 UTC format.
 	//
 	// example:
 	//

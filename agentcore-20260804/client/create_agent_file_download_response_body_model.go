@@ -50,7 +50,7 @@ type CreateAgentFileDownloadResponseBody struct {
 	//
 	// req-example
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the call is successful.
+	// Indicates whether the call was successful.
 	//
 	// example:
 	//
@@ -132,7 +132,7 @@ func (s *CreateAgentFileDownloadResponseBody) Validate() error {
 type CreateAgentFileDownloadResponseBodyData struct {
 	// The information about the downloadable file or archive, including the temporary URL, file name, size, and expiration time.
 	Download *CreateAgentFileDownloadResponseBodyDataDownload `json:"download,omitempty" xml:"download,omitempty" type:"Struct"`
-	// The download mode. DIRECT indicates that the address is directly returned for a single file. TASK indicates a packaged download.
+	// The download mode. DIRECT indicates that the download URL is returned directly for a single file. TASK indicates that an archive task is returned for packaged downloads.
 	//
 	// example:
 	//

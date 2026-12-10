@@ -120,6 +120,12 @@ type UpdateCustomAgentRequestBody struct {
 	//
 	// true
 	UseImageCache *bool `json:"useImageCache,omitempty" xml:"useImageCache,omitempty"`
+	// 省略时保留原值。true 表示挂载当前工作空间配置的平台或私有 OSS，false 表示关闭挂载并保留已存文件。配置随相应版本部署生效。
+	//
+	// example:
+	//
+	// true
+	WorkspaceStorageMountEnabled *bool `json:"workspaceStorageMountEnabled,omitempty" xml:"workspaceStorageMountEnabled,omitempty"`
 }
 
 func (s UpdateCustomAgentRequestBody) String() string {
@@ -196,6 +202,10 @@ func (s *UpdateCustomAgentRequestBody) GetRuntime() *UpdateCustomAgentRequestBod
 
 func (s *UpdateCustomAgentRequestBody) GetUseImageCache() *bool {
 	return s.UseImageCache
+}
+
+func (s *UpdateCustomAgentRequestBody) GetWorkspaceStorageMountEnabled() *bool {
+	return s.WorkspaceStorageMountEnabled
 }
 
 func (s *UpdateCustomAgentRequestBody) SetAccessMode(v string) *UpdateCustomAgentRequestBody {
@@ -280,6 +290,11 @@ func (s *UpdateCustomAgentRequestBody) SetRuntime(v *UpdateCustomAgentRequestBod
 
 func (s *UpdateCustomAgentRequestBody) SetUseImageCache(v bool) *UpdateCustomAgentRequestBody {
 	s.UseImageCache = &v
+	return s
+}
+
+func (s *UpdateCustomAgentRequestBody) SetWorkspaceStorageMountEnabled(v bool) *UpdateCustomAgentRequestBody {
+	s.WorkspaceStorageMountEnabled = &v
 	return s
 }
 

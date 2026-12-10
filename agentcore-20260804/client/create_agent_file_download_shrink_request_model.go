@@ -16,7 +16,7 @@ type iCreateAgentFileDownloadShrinkRequest interface {
 }
 
 type CreateAgentFileDownloadShrinkRequest struct {
-	// The request parameters for the agent file download request.
+	// The request parameters for requesting the download of agent files.
 	//
 	// This parameter is required.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`

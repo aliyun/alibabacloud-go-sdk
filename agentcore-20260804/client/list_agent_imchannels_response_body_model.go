@@ -44,7 +44,7 @@ type ListAgentIMChannelsResponseBody struct {
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
 	// The list of IM channels.
 	Items []*ListAgentIMChannelsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The maximum number of entries returned per page for the current request.
+	// The maximum number of entries returned on a single page for this request.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type ListAgentIMChannelsResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 	// Indicates whether the request is successful.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The total number of records that meet the conditions.
+	// The total number of records that match the query conditions.
 	//
 	// example:
 	//
@@ -187,9 +187,18 @@ type ListAgentIMChannelsResponseBodyItems struct {
 	//
 	// agent-1
 	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
+	// The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
+	//
+	// if can be null:
+	// true
+	//
+	// example:
+	//
+	// OPENAI_CHAT_COMPLETIONS
+	AppliedProtocolType *string `json:"appliedProtocolType,omitempty" xml:"appliedProtocolType,omitempty"`
 	// The behavior configuration of the channel.
 	ChannelConfig *ListAgentIMChannelsResponseBodyItemsChannelConfig `json:"channelConfig,omitempty" xml:"channelConfig,omitempty" type:"Struct"`
-	// The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), WECOM (WeCom).
+	// The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
 	//
 	// example:
 	//
@@ -201,9 +210,9 @@ type ListAgentIMChannelsResponseBodyItems struct {
 	//
 	// 2026-01-01T00:00:00Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The channel credential summary. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
+	// The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
 	CredentialSummary *ListAgentIMChannelsResponseBodyItemsCredentialSummary `json:"credentialSummary,omitempty" xml:"credentialSummary,omitempty" type:"Struct"`
-	// Specifies whether the IM channel is enabled. The default value is true upon creation.
+	// Indicates whether the IM channel is enabled. Default value: true.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// The public network access URL of the attached ServiceEndpoint.
 	//
@@ -217,13 +226,13 @@ type ListAgentIMChannelsResponseBodyItems struct {
 	//
 	// imc-1
 	ImChannelId *string `json:"imChannelId,omitempty" xml:"imChannelId,omitempty"`
-	// The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the Ready state, and have a public network address.
+	// The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public network address.
 	//
 	// example:
 	//
 	// se-1
 	ServiceEndpointId *string `json:"serviceEndpointId,omitempty" xml:"serviceEndpointId,omitempty"`
-	// The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), DELETE_FAILED (Deletion failed).
+	// The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
 	//
 	// example:
 	//
@@ -259,6 +268,10 @@ func (s ListAgentIMChannelsResponseBodyItems) GoString() string {
 
 func (s *ListAgentIMChannelsResponseBodyItems) GetAgentId() *string {
 	return s.AgentId
+}
+
+func (s *ListAgentIMChannelsResponseBodyItems) GetAppliedProtocolType() *string {
+	return s.AppliedProtocolType
 }
 
 func (s *ListAgentIMChannelsResponseBodyItems) GetChannelConfig() *ListAgentIMChannelsResponseBodyItemsChannelConfig {
@@ -311,6 +324,11 @@ func (s *ListAgentIMChannelsResponseBodyItems) GetWorkspaceId() *string {
 
 func (s *ListAgentIMChannelsResponseBodyItems) SetAgentId(v string) *ListAgentIMChannelsResponseBodyItems {
 	s.AgentId = &v
+	return s
+}
+
+func (s *ListAgentIMChannelsResponseBodyItems) SetAppliedProtocolType(v string) *ListAgentIMChannelsResponseBodyItems {
+	s.AppliedProtocolType = &v
 	return s
 }
 
@@ -389,9 +407,9 @@ func (s *ListAgentIMChannelsResponseBodyItems) Validate() error {
 }
 
 type ListAgentIMChannelsResponseBodyItemsChannelConfig struct {
-	// Specifies whether to display the thinking process in IM messages. Default value: false.
+	// Indicates whether to display the thinking process in IM messages. Default value: false.
 	ShowThinking *bool `json:"showThinking,omitempty" xml:"showThinking,omitempty"`
-	// Specifies whether to display the tool calling process in IM messages. Default value: false.
+	// Indicates whether to display the tool calling process in IM messages. Default value: false.
 	ShowToolCalls *bool `json:"showToolCalls,omitempty" xml:"showToolCalls,omitempty"`
 }
 

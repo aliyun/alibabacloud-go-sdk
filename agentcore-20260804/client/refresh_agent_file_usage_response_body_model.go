@@ -30,7 +30,7 @@ type RefreshAgentFileUsageResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The business result of refreshing the agent file space usage.
+	// The business result of refreshing the file space usage of the agent.
 	Data *RefreshAgentFileUsageResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code returned by the operation.
 	//
@@ -38,13 +38,13 @@ type RefreshAgentFileUsageResponseBody struct {
 	//
 	// 202
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The result message of the call.
+	// The description of the call result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The unique identifier of the request. You can use this ID to locate the call record.
+	// The unique identifier of the request, which can be used to locate the call record.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ func (s *RefreshAgentFileUsageResponseBody) Validate() error {
 }
 
 type RefreshAgentFileUsageResponseBodyData struct {
-	// The identifier of the capacity refresh. You can use this ID to match the refresh in subsequent usage queries.
+	// The identifier of the capacity refresh, which can be used to match the refresh in subsequent usage queries.
 	//
 	// example:
 	//

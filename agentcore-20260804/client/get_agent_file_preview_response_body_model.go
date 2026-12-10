@@ -30,9 +30,9 @@ type GetAgentFilePreviewResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The business result of previewing the agent text file.
+	// The business result of previewing the text file of the agent.
 	Data *GetAgentFilePreviewResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code returned for the operation.
+	// The HTTP status code returned by the operation.
 	//
 	// example:
 	//
@@ -136,7 +136,7 @@ type GetAgentFilePreviewResponseBodyData struct {
 	//
 	// # Agent Files
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The path of the entry in the selected file space. A directory path ends with a forward slash (/).
+	// The path of the entry in the selected file space. Directory paths end with a forward slash (/).
 	//
 	// example:
 	//

@@ -64,7 +64,7 @@ func (s *DeleteAgentFilesRequest) Validate() error {
 }
 
 type DeleteAgentFilesRequestBody struct {
-	// The items selected for this operation. At least one item is required. If a directory is selected, all its descendants are included.
+	// The selected items for this operation. At least one item is required. If a directory is selected, all its descendants are included.
 	//
 	// This parameter is required.
 	Items []*DeleteAgentFilesRequestBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
@@ -101,7 +101,7 @@ func (s *DeleteAgentFilesRequestBody) Validate() error {
 }
 
 type DeleteAgentFilesRequestBodyItems struct {
-	// The item type. FILE indicates a file, and DIRECTORY indicates a directory.
+	// The type of the item. Valid values: FILE: indicates a file. DIRECTORY: indicates a directory.
 	//
 	// This parameter is required.
 	//

@@ -56,7 +56,7 @@ type ListAgentFileEntriesResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The token for the next page. This parameter is empty for the last page.
+	// The token for the next page. Empty for the last page.
 	//
 	// example:
 	//
@@ -185,11 +185,7 @@ func (s *ListAgentFileEntriesResponseBody) Validate() error {
 }
 
 type ListAgentFileEntriesResponseBodyItems struct {
-	// The item type. Valid values:
-	//
-	// - FILE: File.
-	//
-	// - DIRECTORY: Directory.
+	// The item type. FILE indicates a file, and DIRECTORY indicates a directory.
 	//
 	// example:
 	//
@@ -219,7 +215,7 @@ type ListAgentFileEntriesResponseBodyItems struct {
 	//
 	// true
 	Previewable *bool `json:"previewable,omitempty" xml:"previewable,omitempty"`
-	// The size of the file, in bytes.
+	// The file size in bytes.
 	//
 	// example:
 	//

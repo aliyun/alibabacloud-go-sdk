@@ -14,7 +14,7 @@ type iRefreshAgentFileUsageRequest interface {
 }
 
 type RefreshAgentFileUsageRequest struct {
-	// The optional service endpoint ID. If you omit this parameter, the workspace of the current agent is selected. If you specify this parameter, the file space of the endpoint is selected. The refresh results are queried in the same space.
+	// The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If specified, the file space of the endpoint is selected. The refresh results are queried in the same space.
 	//
 	// example:
 	//

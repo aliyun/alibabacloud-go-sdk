@@ -38,7 +38,7 @@ type UpdateAgentIMChannelResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The message about the request processing result.
+	// The message indicating the request processing result.
 	//
 	// example:
 	//
@@ -132,15 +132,18 @@ type UpdateAgentIMChannelResponseBodyData struct {
 	//
 	// agent-1
 	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
+	// The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
+	//
+	// if can be null:
+	// true
+	//
+	// example:
+	//
+	// OPENAI_CHAT_COMPLETIONS
+	AppliedProtocolType *string `json:"appliedProtocolType,omitempty" xml:"appliedProtocolType,omitempty"`
 	// The channel behavior configuration.
 	ChannelConfig *UpdateAgentIMChannelResponseBodyDataChannelConfig `json:"channelConfig,omitempty" xml:"channelConfig,omitempty" type:"Struct"`
-	// The IM channel type. Valid values:
-	//
-	// - DINGTALK: DingTalk
-	//
-	// - FEISHU: Lark
-	//
-	// - WECOM: WeCom
+	// The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
 	//
 	// example:
 	//
@@ -156,7 +159,7 @@ type UpdateAgentIMChannelResponseBodyData struct {
 	CredentialSummary *UpdateAgentIMChannelResponseBodyDataCredentialSummary `json:"credentialSummary,omitempty" xml:"credentialSummary,omitempty" type:"Struct"`
 	// Specifies whether to enable the IM channel. Default value: true.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The public network access URL of the attached ServiceEndpoint.
+	// The public network access address of the attached ServiceEndpoint.
 	//
 	// example:
 	//
@@ -168,25 +171,13 @@ type UpdateAgentIMChannelResponseBodyData struct {
 	//
 	// imc-1
 	ImChannelId *string `json:"imChannelId,omitempty" xml:"imChannelId,omitempty"`
-	// The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.
+	// The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
 	//
 	// example:
 	//
 	// se-1
 	ServiceEndpointId *string `json:"serviceEndpointId,omitempty" xml:"serviceEndpointId,omitempty"`
-	// The IM channel status. Valid values:
-	//
-	// - CREATING: Creating
-	//
-	// - READY: Ready
-	//
-	// - UPDATING: Updating
-	//
-	// - FAILED: Failed
-	//
-	// - DELETING: Deleting
-	//
-	// - DELETE_FAILED: Deletion failed
+	// The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
 	//
 	// example:
 	//
@@ -222,6 +213,10 @@ func (s UpdateAgentIMChannelResponseBodyData) GoString() string {
 
 func (s *UpdateAgentIMChannelResponseBodyData) GetAgentId() *string {
 	return s.AgentId
+}
+
+func (s *UpdateAgentIMChannelResponseBodyData) GetAppliedProtocolType() *string {
+	return s.AppliedProtocolType
 }
 
 func (s *UpdateAgentIMChannelResponseBodyData) GetChannelConfig() *UpdateAgentIMChannelResponseBodyDataChannelConfig {
@@ -274,6 +269,11 @@ func (s *UpdateAgentIMChannelResponseBodyData) GetWorkspaceId() *string {
 
 func (s *UpdateAgentIMChannelResponseBodyData) SetAgentId(v string) *UpdateAgentIMChannelResponseBodyData {
 	s.AgentId = &v
+	return s
+}
+
+func (s *UpdateAgentIMChannelResponseBodyData) SetAppliedProtocolType(v string) *UpdateAgentIMChannelResponseBodyData {
+	s.AppliedProtocolType = &v
 	return s
 }
 
@@ -389,7 +389,7 @@ func (s *UpdateAgentIMChannelResponseBodyDataChannelConfig) Validate() error {
 }
 
 type UpdateAgentIMChannelResponseBodyDataCredentialSummary struct {
-	// The list of configured secret field names. Secret values are not included.
+	// The list of configured secret field names, excluding secret values.
 	ConfiguredSecretFields []*string `json:"configuredSecretFields,omitempty" xml:"configuredSecretFields,omitempty" type:"Repeated"`
 	// The non-sensitive credential fields and their values.
 	NonSecretFields map[string]*string `json:"nonSecretFields,omitempty" xml:"nonSecretFields,omitempty"`

@@ -72,13 +72,19 @@ type CreateAgentIMChannelRequestBody struct {
 	//
 	// DINGTALK
 	ChannelType *string `json:"channelType,omitempty" xml:"channelType,omitempty"`
-	// The channel credential. All fields must be provided and their values must be non-empty strings. DingTalk uses clientID and clientSecret, Lark uses appId and appSecret, and WeCom uses botId and secret.
+	// The channel credentials. You must pass all credential fields and ensure that the field values are non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.
 	//
 	// This parameter is required.
 	Credential map[string]*string `json:"credential,omitempty" xml:"credential,omitempty"`
 	// Specifies whether to enable the IM channel. Default value: true.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
+	// Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If you do not specify this parameter, the system automatically selects a protocol. If both protocols are supported, AG-UI is preferred.
+	//
+	// example:
+	//
+	// OPENAI_CHAT_COMPLETIONS
+	ProtocolType *string `json:"protocolType,omitempty" xml:"protocolType,omitempty"`
+	// The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
 	//
 	// This parameter is required.
 	//
@@ -112,6 +118,10 @@ func (s *CreateAgentIMChannelRequestBody) GetEnabled() *bool {
 	return s.Enabled
 }
 
+func (s *CreateAgentIMChannelRequestBody) GetProtocolType() *string {
+	return s.ProtocolType
+}
+
 func (s *CreateAgentIMChannelRequestBody) GetServiceEndpointId() *string {
 	return s.ServiceEndpointId
 }
@@ -133,6 +143,11 @@ func (s *CreateAgentIMChannelRequestBody) SetCredential(v map[string]*string) *C
 
 func (s *CreateAgentIMChannelRequestBody) SetEnabled(v bool) *CreateAgentIMChannelRequestBody {
 	s.Enabled = &v
+	return s
+}
+
+func (s *CreateAgentIMChannelRequestBody) SetProtocolType(v string) *CreateAgentIMChannelRequestBody {
+	s.ProtocolType = &v
 	return s
 }
 
