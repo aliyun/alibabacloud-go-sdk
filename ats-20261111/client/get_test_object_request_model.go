@@ -9,6 +9,8 @@ type iGetTestObjectRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetIncludeOverviewMetrics(v bool) *GetTestObjectRequest
+	GetIncludeOverviewMetrics() *bool
 	SetTestObjectRef(v *GetTestObjectRequestTestObjectRef) *GetTestObjectRequest
 	GetTestObjectRef() *GetTestObjectRequestTestObjectRef
 	SetWorkspaceId(v string) *GetTestObjectRequest
@@ -16,6 +18,12 @@ type iGetTestObjectRequest interface {
 }
 
 type GetTestObjectRequest struct {
+	// 请求 current_object 所选目标类型的功能覆盖与最近可见终态测试摘要。
+	//
+	// example:
+	//
+	// true
+	IncludeOverviewMetrics *bool `json:"IncludeOverviewMetrics,omitempty" xml:"IncludeOverviewMetrics,omitempty"`
 	// 测试对象引用。可从 ListTestObjects 获取。查询当前对象时使用类型和 ID，引用智能体快照时同时提供版本和摘要。
 	//
 	// This parameter is required.
@@ -38,12 +46,21 @@ func (s GetTestObjectRequest) GoString() string {
 	return s.String()
 }
 
+func (s *GetTestObjectRequest) GetIncludeOverviewMetrics() *bool {
+	return s.IncludeOverviewMetrics
+}
+
 func (s *GetTestObjectRequest) GetTestObjectRef() *GetTestObjectRequestTestObjectRef {
 	return s.TestObjectRef
 }
 
 func (s *GetTestObjectRequest) GetWorkspaceId() *string {
 	return s.WorkspaceId
+}
+
+func (s *GetTestObjectRequest) SetIncludeOverviewMetrics(v bool) *GetTestObjectRequest {
+	s.IncludeOverviewMetrics = &v
+	return s
 }
 
 func (s *GetTestObjectRequest) SetTestObjectRef(v *GetTestObjectRequestTestObjectRef) *GetTestObjectRequest {

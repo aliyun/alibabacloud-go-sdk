@@ -144,7 +144,7 @@ type StartSessionRunRequestMessage struct {
 	//
 	// 7a048d11-7db9-51e0-ae5d-2014369051d6
 	MessageId *string `json:"MessageId,omitempty" xml:"MessageId,omitempty"`
-	// 用户的非空白问题，1–200000 个字符。
+	// 用户的非空白问题，长度为 1–200000 个 UTF-16 码元。超长时返回 InvalidText。
 	//
 	// This parameter is required.
 	//
@@ -407,6 +407,8 @@ type StartSessionRunRequestResourcesTestObjectRefs struct {
 	//
 	// 1
 	Revision *int64 `json:"Revision,omitempty" xml:"Revision,omitempty"`
+	// 为当前对象的新消息选择模块（含子模块）或功能，可提交预期功能修订。服务在受理时固定范围，执行仍需授权。
+	Selection *StartSessionRunRequestResourcesTestObjectRefsSelection `json:"Selection,omitempty" xml:"Selection,omitempty" type:"Struct"`
 }
 
 func (s StartSessionRunRequestResourcesTestObjectRefs) String() string {
@@ -437,6 +439,10 @@ func (s *StartSessionRunRequestResourcesTestObjectRefs) GetRevision() *int64 {
 	return s.Revision
 }
 
+func (s *StartSessionRunRequestResourcesTestObjectRefs) GetSelection() *StartSessionRunRequestResourcesTestObjectRefsSelection {
+	return s.Selection
+}
+
 func (s *StartSessionRunRequestResourcesTestObjectRefs) SetDigest(v string) *StartSessionRunRequestResourcesTestObjectRefs {
 	s.Digest = &v
 	return s
@@ -462,7 +468,133 @@ func (s *StartSessionRunRequestResourcesTestObjectRefs) SetRevision(v int64) *St
 	return s
 }
 
+func (s *StartSessionRunRequestResourcesTestObjectRefs) SetSelection(v *StartSessionRunRequestResourcesTestObjectRefsSelection) *StartSessionRunRequestResourcesTestObjectRefs {
+	s.Selection = v
+	return s
+}
+
 func (s *StartSessionRunRequestResourcesTestObjectRefs) Validate() error {
+	if s.Selection != nil {
+		if err := s.Selection.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type StartSessionRunRequestResourcesTestObjectRefsSelection struct {
+	// Mode 为 features 时使用。传入所选功能点的 ID 列表。
+	FeatureIds       []*string                                                                 `json:"FeatureIds,omitempty" xml:"FeatureIds,omitempty" type:"Repeated"`
+	FeatureRevisions []*StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions `json:"FeatureRevisions,omitempty" xml:"FeatureRevisions,omitempty" type:"Repeated"`
+	// 提交 Selection 时必填。modules 按模块选择，features 按功能点选择。
+	//
+	// example:
+	//
+	// modules
+	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	// Mode 为 modules 时使用。传入所选模块的 ID 列表。
+	ModuleIds []*string `json:"ModuleIds,omitempty" xml:"ModuleIds,omitempty" type:"Repeated"`
+}
+
+func (s StartSessionRunRequestResourcesTestObjectRefsSelection) String() string {
+	return dara.Prettify(s)
+}
+
+func (s StartSessionRunRequestResourcesTestObjectRefsSelection) GoString() string {
+	return s.String()
+}
+
+func (s *StartSessionRunRequestResourcesTestObjectRefsSelection) GetFeatureIds() []*string {
+	return s.FeatureIds
+}
+
+func (s *StartSessionRunRequestResourcesTestObjectRefsSelection) GetFeatureRevisions() []*StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions {
+	return s.FeatureRevisions
+}
+
+func (s *StartSessionRunRequestResourcesTestObjectRefsSelection) GetMode() *string {
+	return s.Mode
+}
+
+func (s *StartSessionRunRequestResourcesTestObjectRefsSelection) GetModuleIds() []*string {
+	return s.ModuleIds
+}
+
+func (s *StartSessionRunRequestResourcesTestObjectRefsSelection) SetFeatureIds(v []*string) *StartSessionRunRequestResourcesTestObjectRefsSelection {
+	s.FeatureIds = v
+	return s
+}
+
+func (s *StartSessionRunRequestResourcesTestObjectRefsSelection) SetFeatureRevisions(v []*StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions) *StartSessionRunRequestResourcesTestObjectRefsSelection {
+	s.FeatureRevisions = v
+	return s
+}
+
+func (s *StartSessionRunRequestResourcesTestObjectRefsSelection) SetMode(v string) *StartSessionRunRequestResourcesTestObjectRefsSelection {
+	s.Mode = &v
+	return s
+}
+
+func (s *StartSessionRunRequestResourcesTestObjectRefsSelection) SetModuleIds(v []*string) *StartSessionRunRequestResourcesTestObjectRefsSelection {
+	s.ModuleIds = v
+	return s
+}
+
+func (s *StartSessionRunRequestResourcesTestObjectRefsSelection) Validate() error {
+	if s.FeatureRevisions != nil {
+		for _, item := range s.FeatureRevisions {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions struct {
+	// 每个 FeatureRevisions 条目必填。填写要校验修订号的功能点 ID。
+	//
+	// example:
+	//
+	// 124f1851-aa33-5046-9089-7cbf1149338e
+	FeatureId *string `json:"FeatureId,omitempty" xml:"FeatureId,omitempty"`
+	// 每个 FeatureRevisions 条目必填。填写预期的功能点修订号。
+	//
+	// example:
+	//
+	// 3
+	Revision *int64 `json:"Revision,omitempty" xml:"Revision,omitempty"`
+}
+
+func (s StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions) String() string {
+	return dara.Prettify(s)
+}
+
+func (s StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions) GoString() string {
+	return s.String()
+}
+
+func (s *StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions) GetFeatureId() *string {
+	return s.FeatureId
+}
+
+func (s *StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions) GetRevision() *int64 {
+	return s.Revision
+}
+
+func (s *StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions) SetFeatureId(v string) *StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions {
+	s.FeatureId = &v
+	return s
+}
+
+func (s *StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions) SetRevision(v int64) *StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions {
+	s.Revision = &v
+	return s
+}
+
+func (s *StartSessionRunRequestResourcesTestObjectRefsSelectionFeatureRevisions) Validate() error {
 	return dara.Validate(s)
 }
 

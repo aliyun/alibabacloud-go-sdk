@@ -9,6 +9,8 @@ type iGetTestObjectShrinkRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetIncludeOverviewMetrics(v bool) *GetTestObjectShrinkRequest
+	GetIncludeOverviewMetrics() *bool
 	SetTestObjectRefShrink(v string) *GetTestObjectShrinkRequest
 	GetTestObjectRefShrink() *string
 	SetWorkspaceId(v string) *GetTestObjectShrinkRequest
@@ -16,6 +18,12 @@ type iGetTestObjectShrinkRequest interface {
 }
 
 type GetTestObjectShrinkRequest struct {
+	// 请求 current_object 所选目标类型的功能覆盖与最近可见终态测试摘要。
+	//
+	// example:
+	//
+	// true
+	IncludeOverviewMetrics *bool `json:"IncludeOverviewMetrics,omitempty" xml:"IncludeOverviewMetrics,omitempty"`
 	// 测试对象引用。可从 ListTestObjects 获取。查询当前对象时使用类型和 ID，引用智能体快照时同时提供版本和摘要。
 	//
 	// This parameter is required.
@@ -38,12 +46,21 @@ func (s GetTestObjectShrinkRequest) GoString() string {
 	return s.String()
 }
 
+func (s *GetTestObjectShrinkRequest) GetIncludeOverviewMetrics() *bool {
+	return s.IncludeOverviewMetrics
+}
+
 func (s *GetTestObjectShrinkRequest) GetTestObjectRefShrink() *string {
 	return s.TestObjectRefShrink
 }
 
 func (s *GetTestObjectShrinkRequest) GetWorkspaceId() *string {
 	return s.WorkspaceId
+}
+
+func (s *GetTestObjectShrinkRequest) SetIncludeOverviewMetrics(v bool) *GetTestObjectShrinkRequest {
+	s.IncludeOverviewMetrics = &v
+	return s
 }
 
 func (s *GetTestObjectShrinkRequest) SetTestObjectRefShrink(v string) *GetTestObjectShrinkRequest {

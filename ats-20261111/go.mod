@@ -1,4 +1,4 @@
-module github.com/alibabacloud-go/ats-20261111
+module github.com/alibabacloud-go/ats-20261111/v2
 
 go 1.14
 

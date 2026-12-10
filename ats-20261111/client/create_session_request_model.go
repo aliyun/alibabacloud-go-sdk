@@ -11,6 +11,10 @@ type iCreateSessionRequest interface {
 	GoString() string
 	SetClientToken(v string) *CreateSessionRequest
 	GetClientToken() *string
+	SetModelTier(v string) *CreateSessionRequest
+	GetModelTier() *string
+	SetThinkingOption(v string) *CreateSessionRequest
+	GetThinkingOption() *string
 	SetTitle(v string) *CreateSessionRequest
 	GetTitle() *string
 	SetWorkspaceId(v string) *CreateSessionRequest
@@ -26,6 +30,18 @@ type CreateSessionRequest struct {
 	//
 	// create-login-001
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// 会话的新任务使用的模型档位。省略时采用当前部署的默认档位。
+	//
+	// example:
+	//
+	// fast
+	ModelTier *string `json:"ModelTier,omitempty" xml:"ModelTier,omitempty"`
+	// 模型档位下的思考选项。省略时采用该档默认值，可用组合由当前部署决定。
+	//
+	// example:
+	//
+	// high
+	ThinkingOption *string `json:"ThinkingOption,omitempty" xml:"ThinkingOption,omitempty"`
 	// 用户输入的非空白会话标题。创建时省略则采用默认标题。
 	//
 	// example:
@@ -54,6 +70,14 @@ func (s *CreateSessionRequest) GetClientToken() *string {
 	return s.ClientToken
 }
 
+func (s *CreateSessionRequest) GetModelTier() *string {
+	return s.ModelTier
+}
+
+func (s *CreateSessionRequest) GetThinkingOption() *string {
+	return s.ThinkingOption
+}
+
 func (s *CreateSessionRequest) GetTitle() *string {
 	return s.Title
 }
@@ -64,6 +88,16 @@ func (s *CreateSessionRequest) GetWorkspaceId() *string {
 
 func (s *CreateSessionRequest) SetClientToken(v string) *CreateSessionRequest {
 	s.ClientToken = &v
+	return s
+}
+
+func (s *CreateSessionRequest) SetModelTier(v string) *CreateSessionRequest {
+	s.ModelTier = &v
+	return s
+}
+
+func (s *CreateSessionRequest) SetThinkingOption(v string) *CreateSessionRequest {
+	s.ThinkingOption = &v
 	return s
 }
 

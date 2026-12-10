@@ -124,6 +124,12 @@ type GetSessionResponseBodyData struct {
 	//
 	// This parameter is required.
 	Messages []*GetSessionResponseBodyDataMessages `json:"Messages,omitempty" xml:"Messages,omitempty" type:"Repeated"`
+	// 会话的新任务使用的模型档位。无法确定时省略。
+	//
+	// example:
+	//
+	// fast
+	ModelTier *string `json:"ModelTier,omitempty" xml:"ModelTier,omitempty"`
 	// HasMore 为 true 时返回。在同一会话或相同列表筛选条件下原样续页。
 	//
 	// example:
@@ -158,6 +164,12 @@ type GetSessionResponseBodyData struct {
 	//
 	// This parameter is required.
 	Tasks []*GetSessionResponseBodyDataTasks `json:"Tasks,omitempty" xml:"Tasks,omitempty" type:"Repeated"`
+	// 会话的新任务使用的思考选项。无法确定时省略。
+	//
+	// example:
+	//
+	// default
+	ThinkingOption *string `json:"ThinkingOption,omitempty" xml:"ThinkingOption,omitempty"`
 	// 标题。
 	//
 	// This parameter is required.
@@ -224,6 +236,10 @@ func (s *GetSessionResponseBodyData) GetMessages() []*GetSessionResponseBodyData
 	return s.Messages
 }
 
+func (s *GetSessionResponseBodyData) GetModelTier() *string {
+	return s.ModelTier
+}
+
 func (s *GetSessionResponseBodyData) GetNextToken() *string {
 	return s.NextToken
 }
@@ -250,6 +266,10 @@ func (s *GetSessionResponseBodyData) GetSessionId() *string {
 
 func (s *GetSessionResponseBodyData) GetTasks() []*GetSessionResponseBodyDataTasks {
 	return s.Tasks
+}
+
+func (s *GetSessionResponseBodyData) GetThinkingOption() *string {
+	return s.ThinkingOption
 }
 
 func (s *GetSessionResponseBodyData) GetTitle() *string {
@@ -310,6 +330,11 @@ func (s *GetSessionResponseBodyData) SetMessages(v []*GetSessionResponseBodyData
 	return s
 }
 
+func (s *GetSessionResponseBodyData) SetModelTier(v string) *GetSessionResponseBodyData {
+	s.ModelTier = &v
+	return s
+}
+
 func (s *GetSessionResponseBodyData) SetNextToken(v string) *GetSessionResponseBodyData {
 	s.NextToken = &v
 	return s
@@ -342,6 +367,11 @@ func (s *GetSessionResponseBodyData) SetSessionId(v string) *GetSessionResponseB
 
 func (s *GetSessionResponseBodyData) SetTasks(v []*GetSessionResponseBodyDataTasks) *GetSessionResponseBodyData {
 	s.Tasks = v
+	return s
+}
+
+func (s *GetSessionResponseBodyData) SetThinkingOption(v string) *GetSessionResponseBodyData {
+	s.ThinkingOption = &v
 	return s
 }
 
@@ -1282,6 +1312,8 @@ type GetSessionResponseBodyDataRequestedRun struct {
 	//
 	// success
 	Outcome *string `json:"Outcome,omitempty" xml:"Outcome,omitempty"`
+	// 此轮受理时固定的目录范围与目标信息。仅提交结构化范围时返回。
+	ResolvedScopes []*GetSessionResponseBodyDataRequestedRunResolvedScopes `json:"ResolvedScopes,omitempty" xml:"ResolvedScopes,omitempty" type:"Repeated"`
 	// 运行 ID。
 	//
 	// This parameter is required.
@@ -1322,6 +1354,10 @@ func (s *GetSessionResponseBodyDataRequestedRun) GetOutcome() *string {
 	return s.Outcome
 }
 
+func (s *GetSessionResponseBodyDataRequestedRun) GetResolvedScopes() []*GetSessionResponseBodyDataRequestedRunResolvedScopes {
+	return s.ResolvedScopes
+}
+
 func (s *GetSessionResponseBodyDataRequestedRun) GetRunId() *string {
 	return s.RunId
 }
@@ -1349,6 +1385,11 @@ func (s *GetSessionResponseBodyDataRequestedRun) SetOutcome(v string) *GetSessio
 	return s
 }
 
+func (s *GetSessionResponseBodyDataRequestedRun) SetResolvedScopes(v []*GetSessionResponseBodyDataRequestedRunResolvedScopes) *GetSessionResponseBodyDataRequestedRun {
+	s.ResolvedScopes = v
+	return s
+}
+
 func (s *GetSessionResponseBodyDataRequestedRun) SetRunId(v string) *GetSessionResponseBodyDataRequestedRun {
 	s.RunId = &v
 	return s
@@ -1367,6 +1408,15 @@ func (s *GetSessionResponseBodyDataRequestedRun) SetTaskRefs(v []*GetSessionResp
 func (s *GetSessionResponseBodyDataRequestedRun) Validate() error {
 	if s.BusinessTaskRefs != nil {
 		for _, item := range s.BusinessTaskRefs {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.ResolvedScopes != nil {
+		for _, item := range s.ResolvedScopes {
 			if item != nil {
 				if err := item.Validate(); err != nil {
 					return err
@@ -1447,6 +1497,656 @@ func (s *GetSessionResponseBodyDataRequestedRunBusinessTaskRefs) SetType(v strin
 }
 
 func (s *GetSessionResponseBodyDataRequestedRunBusinessTaskRefs) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetSessionResponseBodyDataRequestedRunResolvedScopes struct {
+	// 本轮受理时的对象功能目录修订号。
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 12
+	CatalogRevision *int64 `json:"CatalogRevision,omitempty" xml:"CatalogRevision,omitempty"`
+	// This parameter is required.
+	Features []*GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures `json:"Features,omitempty" xml:"Features,omitempty" type:"Repeated"`
+	// 提交轮次时选用的范围模式，取值为 modules 或 features。
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// modules
+	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	// 固定范围包含的模块 ID 列表。
+	//
+	// This parameter is required.
+	ModuleIds []*string `json:"ModuleIds,omitempty" xml:"ModuleIds,omitempty" type:"Repeated"`
+	// 本轮固定范围所关联的测试对象 ID。
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// de608ced-5ecb-48d9-94b4-6eb1f7613d12
+	ObjectId *string `json:"ObjectId,omitempty" xml:"ObjectId,omitempty"`
+	// 本轮固定范围所关联的对象类型。
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// service
+	ObjectType *string `json:"ObjectType,omitempty" xml:"ObjectType,omitempty"`
+}
+
+func (s GetSessionResponseBodyDataRequestedRunResolvedScopes) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetSessionResponseBodyDataRequestedRunResolvedScopes) GoString() string {
+	return s.String()
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopes) GetCatalogRevision() *int64 {
+	return s.CatalogRevision
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopes) GetFeatures() []*GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures {
+	return s.Features
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopes) GetMode() *string {
+	return s.Mode
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopes) GetModuleIds() []*string {
+	return s.ModuleIds
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopes) GetObjectId() *string {
+	return s.ObjectId
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopes) GetObjectType() *string {
+	return s.ObjectType
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopes) SetCatalogRevision(v int64) *GetSessionResponseBodyDataRequestedRunResolvedScopes {
+	s.CatalogRevision = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopes) SetFeatures(v []*GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures) *GetSessionResponseBodyDataRequestedRunResolvedScopes {
+	s.Features = v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopes) SetMode(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopes {
+	s.Mode = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopes) SetModuleIds(v []*string) *GetSessionResponseBodyDataRequestedRunResolvedScopes {
+	s.ModuleIds = v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopes) SetObjectId(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopes {
+	s.ObjectId = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopes) SetObjectType(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopes {
+	s.ObjectType = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopes) Validate() error {
+	if s.Features != nil {
+		for _, item := range s.Features {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures struct {
+	// 本轮固定的功能点 ID。
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 124f1851-aa33-5046-9089-7cbf1149338e
+	FeatureId *string `json:"FeatureId,omitempty" xml:"FeatureId,omitempty"`
+	// 该功能点所属的模块 ID。
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 9a8f246e-2767-4c38-bf44-b20b617a51c6
+	ModuleId *string `json:"ModuleId,omitempty" xml:"ModuleId,omitempty"`
+	// 本轮受理时记录的模块名称。
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 订单查询
+	ModuleName *string `json:"ModuleName,omitempty" xml:"ModuleName,omitempty"`
+	// 本轮受理时记录的功能点名称。
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 按订单号查询
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// 本轮受理时固定的功能点修订号。
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 3
+	Revision *int64 `json:"Revision,omitempty" xml:"Revision,omitempty"`
+	// This parameter is required.
+	TargetScope *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope `json:"TargetScope,omitempty" xml:"TargetScope,omitempty" type:"Struct"`
+}
+
+func (s GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures) GoString() string {
+	return s.String()
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures) GetFeatureId() *string {
+	return s.FeatureId
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures) GetModuleId() *string {
+	return s.ModuleId
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures) GetModuleName() *string {
+	return s.ModuleName
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures) GetName() *string {
+	return s.Name
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures) GetRevision() *int64 {
+	return s.Revision
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures) GetTargetScope() *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope {
+	return s.TargetScope
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures) SetFeatureId(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures {
+	s.FeatureId = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures) SetModuleId(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures {
+	s.ModuleId = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures) SetModuleName(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures {
+	s.ModuleName = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures) SetName(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures {
+	s.Name = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures) SetRevision(v int64) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures {
+	s.Revision = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures) SetTargetScope(v *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures {
+	s.TargetScope = v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeatures) Validate() error {
+	if s.TargetScope != nil {
+		if err := s.TargetScope.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope struct {
+	Apis []*GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis `json:"Apis,omitempty" xml:"Apis,omitempty" type:"Repeated"`
+	// 固定范围引用的接入配置 ID 列表。
+	ConfigIds []*string                                                                           `json:"ConfigIds,omitempty" xml:"ConfigIds,omitempty" type:"Repeated"`
+	Scenarios []*GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios `json:"Scenarios,omitempty" xml:"Scenarios,omitempty" type:"Repeated"`
+	// 固定范围引用的目标 ID 列表。
+	TargetIds []*string `json:"TargetIds,omitempty" xml:"TargetIds,omitempty" type:"Repeated"`
+}
+
+func (s GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope) GoString() string {
+	return s.String()
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope) GetApis() []*GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis {
+	return s.Apis
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope) GetConfigIds() []*string {
+	return s.ConfigIds
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope) GetScenarios() []*GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios {
+	return s.Scenarios
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope) GetTargetIds() []*string {
+	return s.TargetIds
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope) SetApis(v []*GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope {
+	s.Apis = v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope) SetConfigIds(v []*string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope {
+	s.ConfigIds = v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope) SetScenarios(v []*GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope {
+	s.Scenarios = v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope) SetTargetIds(v []*string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope {
+	s.TargetIds = v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScope) Validate() error {
+	if s.Apis != nil {
+		for _, item := range s.Apis {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.Scenarios != nil {
+		for _, item := range s.Scenarios {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis struct {
+	// 该接口操作绑定的接入配置键，有值时返回。
+	//
+	// example:
+	//
+	// daily
+	AccessConfigKey *string `json:"AccessConfigKey,omitempty" xml:"AccessConfigKey,omitempty"`
+	// 该接口操作绑定的接入配置 ID，有值时返回。
+	//
+	// example:
+	//
+	// de608ced-5ecb-4bd9-94b4-6eb1f7613d10
+	ConfigId       *string `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
+	DocumentedOnly *bool   `json:"DocumentedOnly,omitempty" xml:"DocumentedOnly,omitempty"`
+	// 该接口操作的 HTTP 方法。
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// GET
+	Method *string `json:"Method,omitempty" xml:"Method,omitempty"`
+	// 关联接口操作的标识，有值时返回。
+	//
+	// example:
+	//
+	// GetOrder
+	OperationId *string `json:"OperationId,omitempty" xml:"OperationId,omitempty"`
+	// 该接口操作的相对路径，可以包含路径参数。
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// /orders/{orderId}
+	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	// 该接口操作绑定的目标 ID，有值时返回。
+	//
+	// example:
+	//
+	// de608ced-5ecb-4b9b-94b4-6eb1f7613d09
+	TargetId *string `json:"TargetId,omitempty" xml:"TargetId,omitempty"`
+}
+
+func (s GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) GoString() string {
+	return s.String()
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) GetAccessConfigKey() *string {
+	return s.AccessConfigKey
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) GetConfigId() *string {
+	return s.ConfigId
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) GetDocumentedOnly() *bool {
+	return s.DocumentedOnly
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) GetMethod() *string {
+	return s.Method
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) GetOperationId() *string {
+	return s.OperationId
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) GetPath() *string {
+	return s.Path
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) GetTargetId() *string {
+	return s.TargetId
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) SetAccessConfigKey(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis {
+	s.AccessConfigKey = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) SetConfigId(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis {
+	s.ConfigId = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) SetDocumentedOnly(v bool) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis {
+	s.DocumentedOnly = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) SetMethod(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis {
+	s.Method = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) SetOperationId(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis {
+	s.OperationId = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) SetPath(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis {
+	s.Path = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) SetTargetId(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis {
+	s.TargetId = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeApis) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios struct {
+	// 该业务场景的执行约束列表。
+	Constraints []*string `json:"Constraints,omitempty" xml:"Constraints,omitempty" type:"Repeated"`
+	// 业务场景的预期结果，有值时返回。
+	//
+	// example:
+	//
+	// 返回指定订单的详情
+	Expected *string `json:"Expected,omitempty" xml:"Expected,omitempty"`
+	// 本轮固定的业务场景 ID。
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// order-query-by-id
+	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
+	// 本轮固定的业务场景名称。
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 查询已存在的订单
+	Name       *string                                                                                       `json:"Name,omitempty" xml:"Name,omitempty"`
+	Operations []*GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations `json:"Operations,omitempty" xml:"Operations,omitempty" type:"Repeated"`
+	// 该业务场景必须验证的断言列表。
+	RequiredAssertions []*string `json:"RequiredAssertions,omitempty" xml:"RequiredAssertions,omitempty" type:"Repeated"`
+}
+
+func (s GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios) GoString() string {
+	return s.String()
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios) GetConstraints() []*string {
+	return s.Constraints
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios) GetExpected() *string {
+	return s.Expected
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios) GetId() *string {
+	return s.Id
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios) GetName() *string {
+	return s.Name
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios) GetOperations() []*GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations {
+	return s.Operations
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios) GetRequiredAssertions() []*string {
+	return s.RequiredAssertions
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios) SetConstraints(v []*string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios {
+	s.Constraints = v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios) SetExpected(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios {
+	s.Expected = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios) SetId(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios {
+	s.Id = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios) SetName(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios {
+	s.Name = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios) SetOperations(v []*GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios {
+	s.Operations = v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios) SetRequiredAssertions(v []*string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios {
+	s.RequiredAssertions = v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenarios) Validate() error {
+	if s.Operations != nil {
+		for _, item := range s.Operations {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations struct {
+	// 该接口操作绑定的接入配置键，有值时返回。
+	//
+	// example:
+	//
+	// daily
+	AccessConfigKey *string `json:"AccessConfigKey,omitempty" xml:"AccessConfigKey,omitempty"`
+	// 该接口操作绑定的接入配置 ID，有值时返回。
+	//
+	// example:
+	//
+	// de608ced-5ecb-4bd9-94b4-6eb1f7613d10
+	ConfigId       *string `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
+	DocumentedOnly *bool   `json:"DocumentedOnly,omitempty" xml:"DocumentedOnly,omitempty"`
+	// 该接口操作的 HTTP 方法。
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// GET
+	Method *string `json:"Method,omitempty" xml:"Method,omitempty"`
+	// 关联接口操作的标识，有值时返回。
+	//
+	// example:
+	//
+	// GetOrder
+	OperationId *string `json:"OperationId,omitempty" xml:"OperationId,omitempty"`
+	// 该接口操作的相对路径，可以包含路径参数。
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// /orders/{orderId}
+	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	// 该接口操作绑定的目标 ID，有值时返回。
+	//
+	// example:
+	//
+	// de608ced-5ecb-4b9b-94b4-6eb1f7613d09
+	TargetId *string `json:"TargetId,omitempty" xml:"TargetId,omitempty"`
+}
+
+func (s GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) GoString() string {
+	return s.String()
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) GetAccessConfigKey() *string {
+	return s.AccessConfigKey
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) GetConfigId() *string {
+	return s.ConfigId
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) GetDocumentedOnly() *bool {
+	return s.DocumentedOnly
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) GetMethod() *string {
+	return s.Method
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) GetOperationId() *string {
+	return s.OperationId
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) GetPath() *string {
+	return s.Path
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) GetTargetId() *string {
+	return s.TargetId
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) SetAccessConfigKey(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations {
+	s.AccessConfigKey = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) SetConfigId(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations {
+	s.ConfigId = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) SetDocumentedOnly(v bool) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations {
+	s.DocumentedOnly = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) SetMethod(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations {
+	s.Method = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) SetOperationId(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations {
+	s.OperationId = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) SetPath(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations {
+	s.Path = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) SetTargetId(v string) *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations {
+	s.TargetId = &v
+	return s
+}
+
+func (s *GetSessionResponseBodyDataRequestedRunResolvedScopesFeaturesTargetScopeScenariosOperations) Validate() error {
 	return dara.Validate(s)
 }
 

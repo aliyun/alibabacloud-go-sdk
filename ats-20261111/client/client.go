@@ -331,6 +331,14 @@ func (client *Client) CreateSessionWithOptions(request *CreateSessionRequest, ru
 		query["ClientToken"] = request.ClientToken
 	}
 
+	if !dara.IsNil(request.ModelTier) {
+		query["ModelTier"] = request.ModelTier
+	}
+
+	if !dara.IsNil(request.ThinkingOption) {
+		query["ThinkingOption"] = request.ThinkingOption
+	}
+
 	if !dara.IsNil(request.Title) {
 		query["Title"] = request.Title
 	}
@@ -1050,6 +1058,10 @@ func (client *Client) GetTestObjectWithOptions(tmpReq *GetTestObjectRequest, run
 	}
 
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.IncludeOverviewMetrics) {
+		query["IncludeOverviewMetrics"] = request.IncludeOverviewMetrics
+	}
+
 	if !dara.IsNil(request.TestObjectRefShrink) {
 		query["TestObjectRef"] = request.TestObjectRefShrink
 	}
@@ -1096,6 +1108,98 @@ func (client *Client) GetTestObject(request *GetTestObjectRequest) (_result *Get
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetTestObjectResponse{}
 	_body, _err := client.GetTestObjectWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 读取测试对象的固定版本用例
+//
+// Description:
+//
+// 读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。
+//
+// @param tmpReq - GetTestObjectCaseRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetTestObjectCaseResponse
+func (client *Client) GetTestObjectCaseWithOptions(tmpReq *GetTestObjectCaseRequest, runtime *dara.RuntimeOptions) (_result *GetTestObjectCaseResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &GetTestObjectCaseShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.TestObjectRef) {
+		request.TestObjectRefShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, dara.String("TestObjectRef"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CaseId) {
+		query["CaseId"] = request.CaseId
+	}
+
+	if !dara.IsNil(request.CaseVersion) {
+		query["CaseVersion"] = request.CaseVersion
+	}
+
+	if !dara.IsNil(request.ContentDigest) {
+		query["ContentDigest"] = request.ContentDigest
+	}
+
+	if !dara.IsNil(request.TestObjectRefShrink) {
+		query["TestObjectRef"] = request.TestObjectRefShrink
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		query["WorkspaceId"] = request.WorkspaceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetTestObjectCase"),
+		Version:     dara.String("2026-11-11"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetTestObjectCaseResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 读取测试对象的固定版本用例
+//
+// Description:
+//
+// 读取对象管理用例的指定版本，ContentDigest 可用于核对。返回 Git 提交、正文与脚本相对引用。
+//
+// @param request - GetTestObjectCaseRequest
+//
+// @return GetTestObjectCaseResponse
+func (client *Client) GetTestObjectCase(request *GetTestObjectCaseRequest) (_result *GetTestObjectCaseResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetTestObjectCaseResponse{}
+	_body, _err := client.GetTestObjectCaseWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1198,6 +1302,10 @@ func (client *Client) GetWorkspaceWithOptions(request *GetWorkspaceRequest, runt
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.RefreshRuntime) {
+		query["RefreshRuntime"] = request.RefreshRuntime
+	}
+
 	if !dara.IsNil(request.WorkspaceId) {
 		query["WorkspaceId"] = request.WorkspaceId
 	}
@@ -1240,6 +1348,194 @@ func (client *Client) GetWorkspace(request *GetWorkspaceRequest) (_result *GetWo
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetWorkspaceResponse{}
 	_body, _err := client.GetWorkspaceWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询功能点关联的设计用例
+//
+// Description:
+//
+// 按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。
+//
+// @param tmpReq - ListFeatureDesignCasesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListFeatureDesignCasesResponse
+func (client *Client) ListFeatureDesignCasesWithOptions(tmpReq *ListFeatureDesignCasesRequest, runtime *dara.RuntimeOptions) (_result *ListFeatureDesignCasesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListFeatureDesignCasesShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.TestObjectRef) {
+		request.TestObjectRefShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, dara.String("TestObjectRef"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.FeatureId) {
+		query["FeatureId"] = request.FeatureId
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.TestObjectRefShrink) {
+		query["TestObjectRef"] = request.TestObjectRefShrink
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		query["WorkspaceId"] = request.WorkspaceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListFeatureDesignCases"),
+		Version:     dara.String("2026-11-11"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListFeatureDesignCasesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询功能点关联的设计用例
+//
+// Description:
+//
+// 按已存储的明确设计关联查询功能点对应的有效当前用例版本。仅在关联版本和目标匹配时返回。
+//
+// @param request - ListFeatureDesignCasesRequest
+//
+// @return ListFeatureDesignCasesResponse
+func (client *Client) ListFeatureDesignCases(request *ListFeatureDesignCasesRequest) (_result *ListFeatureDesignCasesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListFeatureDesignCasesResponse{}
+	_body, _err := client.ListFeatureDesignCasesWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询功能点关联的测试引用
+//
+// Description:
+//
+// 按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。
+//
+// @param tmpReq - ListFeatureTestingReferencesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListFeatureTestingReferencesResponse
+func (client *Client) ListFeatureTestingReferencesWithOptions(tmpReq *ListFeatureTestingReferencesRequest, runtime *dara.RuntimeOptions) (_result *ListFeatureTestingReferencesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListFeatureTestingReferencesShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.TestObjectRef) {
+		request.TestObjectRefShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, dara.String("TestObjectRef"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.FeatureId) {
+		query["FeatureId"] = request.FeatureId
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.ReferenceType) {
+		query["ReferenceType"] = request.ReferenceType
+	}
+
+	if !dara.IsNil(request.TestObjectRefShrink) {
+		query["TestObjectRef"] = request.TestObjectRefShrink
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		query["WorkspaceId"] = request.WorkspaceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListFeatureTestingReferences"),
+		Version:     dara.String("2026-11-11"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListFeatureTestingReferencesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询功能点关联的测试引用
+//
+// Description:
+//
+// 按类型读取已确认的任务范围或执行报告中冻结的功能引用。仅限当前可见会话中的同对象、同目标类型记录。
+//
+// @param request - ListFeatureTestingReferencesRequest
+//
+// @return ListFeatureTestingReferencesResponse
+func (client *Client) ListFeatureTestingReferences(request *ListFeatureTestingReferencesRequest) (_result *ListFeatureTestingReferencesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListFeatureTestingReferencesResponse{}
+	_body, _err := client.ListFeatureTestingReferencesWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1589,6 +1885,282 @@ func (client *Client) ListSessions(request *ListSessionsRequest) (_result *ListS
 
 // Summary:
 //
+// 分页查询测试对象的用例集
+//
+// Description:
+//
+// 分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。
+//
+// @param tmpReq - ListTestObjectCaseSetsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListTestObjectCaseSetsResponse
+func (client *Client) ListTestObjectCaseSetsWithOptions(tmpReq *ListTestObjectCaseSetsRequest, runtime *dara.RuntimeOptions) (_result *ListTestObjectCaseSetsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListTestObjectCaseSetsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.TestObjectRef) {
+		request.TestObjectRefShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, dara.String("TestObjectRef"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.TestObjectRefShrink) {
+		query["TestObjectRef"] = request.TestObjectRefShrink
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		query["WorkspaceId"] = request.WorkspaceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListTestObjectCaseSets"),
+		Version:     dara.String("2026-11-11"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListTestObjectCaseSetsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询测试对象的用例集
+//
+// Description:
+//
+// 分页读取对象管理用例集及当前可见成员数。CaseSetId 可用于筛选 ListTestObjectCases。
+//
+// @param request - ListTestObjectCaseSetsRequest
+//
+// @return ListTestObjectCaseSetsResponse
+func (client *Client) ListTestObjectCaseSets(request *ListTestObjectCaseSetsRequest) (_result *ListTestObjectCaseSetsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListTestObjectCaseSetsResponse{}
+	_body, _err := client.ListTestObjectCaseSetsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询测试对象的用例
+//
+// Description:
+//
+// 分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。
+//
+// @param tmpReq - ListTestObjectCasesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListTestObjectCasesResponse
+func (client *Client) ListTestObjectCasesWithOptions(tmpReq *ListTestObjectCasesRequest, runtime *dara.RuntimeOptions) (_result *ListTestObjectCasesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListTestObjectCasesShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.TestObjectRef) {
+		request.TestObjectRefShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, dara.String("TestObjectRef"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CaseSetId) {
+		query["CaseSetId"] = request.CaseSetId
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.TestObjectRefShrink) {
+		query["TestObjectRef"] = request.TestObjectRefShrink
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		query["WorkspaceId"] = request.WorkspaceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListTestObjectCases"),
+		Version:     dara.String("2026-11-11"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListTestObjectCasesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询测试对象的用例
+//
+// Description:
+//
+// 分页读取对象或指定用例集中的当前固定版本引用；CaseId、CaseVersion、ContentDigest 可传给 GetTestObjectCase。
+//
+// @param request - ListTestObjectCasesRequest
+//
+// @return ListTestObjectCasesResponse
+func (client *Client) ListTestObjectCases(request *ListTestObjectCasesRequest) (_result *ListTestObjectCasesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListTestObjectCasesResponse{}
+	_body, _err := client.ListTestObjectCasesWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询测试对象的功能目录
+//
+// Description:
+//
+// 按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。
+//
+// @param tmpReq - ListTestObjectFeaturesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListTestObjectFeaturesResponse
+func (client *Client) ListTestObjectFeaturesWithOptions(tmpReq *ListTestObjectFeaturesRequest, runtime *dara.RuntimeOptions) (_result *ListTestObjectFeaturesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListTestObjectFeaturesShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.TestObjectRef) {
+		request.TestObjectRefShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.TestObjectRef, dara.String("TestObjectRef"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.ModuleId) {
+		query["ModuleId"] = request.ModuleId
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.TargetId) {
+		query["TargetId"] = request.TargetId
+	}
+
+	if !dara.IsNil(request.TestObjectRefShrink) {
+		query["TestObjectRef"] = request.TestObjectRefShrink
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		query["WorkspaceId"] = request.WorkspaceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListTestObjectFeatures"),
+		Version:     dara.String("2026-11-11"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListTestObjectFeaturesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询测试对象的功能目录
+//
+// Description:
+//
+// 按对象类型分页读取模块层级、功能修订与适用目标。FeatureMapStatus 返回地图可用性和新鲜度，missing 时仍可查询独立功能目录。
+//
+// @param request - ListTestObjectFeaturesRequest
+//
+// @return ListTestObjectFeaturesResponse
+func (client *Client) ListTestObjectFeatures(request *ListTestObjectFeaturesRequest) (_result *ListTestObjectFeaturesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListTestObjectFeaturesResponse{}
+	_body, _err := client.ListTestObjectFeaturesWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 查询工作空间中的测试对象及智能体快照。
 //
 // Description:
@@ -1681,6 +2253,10 @@ func (client *Client) ListTestObjects(request *ListTestObjectsRequest) (_result 
 //
 // 查询当前阿里云主账号可用的 ATS 工作空间
 //
+// Description:
+//
+// 分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。
+//
 // @param request - ListWorkspacesRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -1728,6 +2304,10 @@ func (client *Client) ListWorkspacesWithOptions(request *ListWorkspacesRequest, 
 // Summary:
 //
 // 查询当前阿里云主账号可用的 ATS 工作空间
+//
+// Description:
+//
+// 分页列出当前云账号有权访问的 ATS 工作空间，首次查询省略 NextToken。
 //
 // @param request - ListWorkspacesRequest
 //
@@ -1797,10 +2377,6 @@ func (client *Client) StartSessionRunWithOptions(tmpReq *StartSessionRunRequest,
 	}
 
 	query := map[string]interface{}{}
-	if !dara.IsNil(request.MessageShrink) {
-		query["Message"] = request.MessageShrink
-	}
-
 	if !dara.IsNil(request.ResourcesShrink) {
 		query["Resources"] = request.ResourcesShrink
 	}
@@ -1821,8 +2397,14 @@ func (client *Client) StartSessionRunWithOptions(tmpReq *StartSessionRunRequest,
 		query["WorkspaceId"] = request.WorkspaceId
 	}
 
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.MessageShrink) {
+		body["Message"] = request.MessageShrink
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("StartSessionRun"),
@@ -2135,10 +2717,6 @@ func (client *Client) startSessionRunWithSSE_opYieldFunc(_yield chan *StartSessi
 	}
 
 	query := map[string]interface{}{}
-	if !dara.IsNil(request.MessageShrink) {
-		query["Message"] = request.MessageShrink
-	}
-
 	if !dara.IsNil(request.ResourcesShrink) {
 		query["Resources"] = request.ResourcesShrink
 	}
@@ -2159,8 +2737,14 @@ func (client *Client) startSessionRunWithSSE_opYieldFunc(_yield chan *StartSessi
 		query["WorkspaceId"] = request.WorkspaceId
 	}
 
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.MessageShrink) {
+		body["Message"] = request.MessageShrink
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("StartSessionRun"),

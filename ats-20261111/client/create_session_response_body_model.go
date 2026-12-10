@@ -92,6 +92,12 @@ type CreateSessionResponseBodyData struct {
 	//
 	// "lifecycle-1"
 	LifecycleETag *string `json:"LifecycleETag,omitempty" xml:"LifecycleETag,omitempty"`
+	// 会话的新任务使用的模型档位。无法确定时省略。
+	//
+	// example:
+	//
+	// fast
+	ModelTier *string `json:"ModelTier,omitempty" xml:"ModelTier,omitempty"`
 	// 修订版本。
 	//
 	// This parameter is required.
@@ -108,6 +114,12 @@ type CreateSessionResponseBodyData struct {
 	//
 	// b2a5b118-684c-513f-80c0-5265081790a8
 	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
+	// 会话的新任务使用的思考选项。无法确定时省略。
+	//
+	// example:
+	//
+	// default
+	ThinkingOption *string `json:"ThinkingOption,omitempty" xml:"ThinkingOption,omitempty"`
 	// 标题。
 	//
 	// This parameter is required.
@@ -150,12 +162,20 @@ func (s *CreateSessionResponseBodyData) GetLifecycleETag() *string {
 	return s.LifecycleETag
 }
 
+func (s *CreateSessionResponseBodyData) GetModelTier() *string {
+	return s.ModelTier
+}
+
 func (s *CreateSessionResponseBodyData) GetRevision() *int64 {
 	return s.Revision
 }
 
 func (s *CreateSessionResponseBodyData) GetSessionId() *string {
 	return s.SessionId
+}
+
+func (s *CreateSessionResponseBodyData) GetThinkingOption() *string {
+	return s.ThinkingOption
 }
 
 func (s *CreateSessionResponseBodyData) GetTitle() *string {
@@ -186,6 +206,11 @@ func (s *CreateSessionResponseBodyData) SetLifecycleETag(v string) *CreateSessio
 	return s
 }
 
+func (s *CreateSessionResponseBodyData) SetModelTier(v string) *CreateSessionResponseBodyData {
+	s.ModelTier = &v
+	return s
+}
+
 func (s *CreateSessionResponseBodyData) SetRevision(v int64) *CreateSessionResponseBodyData {
 	s.Revision = &v
 	return s
@@ -193,6 +218,11 @@ func (s *CreateSessionResponseBodyData) SetRevision(v int64) *CreateSessionRespo
 
 func (s *CreateSessionResponseBodyData) SetSessionId(v string) *CreateSessionResponseBodyData {
 	s.SessionId = &v
+	return s
+}
+
+func (s *CreateSessionResponseBodyData) SetThinkingOption(v string) *CreateSessionResponseBodyData {
+	s.ThinkingOption = &v
 	return s
 }
 

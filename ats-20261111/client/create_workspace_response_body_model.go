@@ -100,6 +100,12 @@ type CreateWorkspaceResponseBodyData struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// 工作空间运行环境的汇总状态。
+	//
+	// example:
+	//
+	// READY
+	RuntimeStatus *string `json:"RuntimeStatus,omitempty" xml:"RuntimeStatus,omitempty"`
 	// 测试网络。
 	TestNetwork *CreateWorkspaceResponseBodyDataTestNetwork `json:"TestNetwork,omitempty" xml:"TestNetwork,omitempty" type:"Struct"`
 	// 工作空间 ID。使用目标工作空间的标识，可从 ListWorkspaces 的返回结果获取。
@@ -140,6 +146,10 @@ func (s *CreateWorkspaceResponseBodyData) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *CreateWorkspaceResponseBodyData) GetRuntimeStatus() *string {
+	return s.RuntimeStatus
+}
+
 func (s *CreateWorkspaceResponseBodyData) GetTestNetwork() *CreateWorkspaceResponseBodyDataTestNetwork {
 	return s.TestNetwork
 }
@@ -170,6 +180,11 @@ func (s *CreateWorkspaceResponseBodyData) SetName(v string) *CreateWorkspaceResp
 
 func (s *CreateWorkspaceResponseBodyData) SetRegionId(v string) *CreateWorkspaceResponseBodyData {
 	s.RegionId = &v
+	return s
+}
+
+func (s *CreateWorkspaceResponseBodyData) SetRuntimeStatus(v string) *CreateWorkspaceResponseBodyData {
+	s.RuntimeStatus = &v
 	return s
 }
 
