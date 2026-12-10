@@ -20,7 +20,7 @@ type iQueryAiVoiceAgentDetailRequest interface {
 }
 
 type QueryAiVoiceAgentDetailRequest struct {
-	// The agent ID.
+	// The ID of the agent.
 	//
 	// example:
 	//

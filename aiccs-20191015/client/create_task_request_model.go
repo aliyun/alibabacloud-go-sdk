@@ -44,23 +44,23 @@ type iCreateTaskRequest interface {
 }
 
 type CreateTaskRequest struct {
-	// Call string (callee information and parameter list). Valid values:
+	// The call string, which includes the callee information and parameter list. Valid values:
 	//
 	// - **LIST**: `05715678****,05715679****`
 	//
-	// - **JSON**: `{"ParamNames":["name","age"],"CalleeList":[{"Callee":"1810000****","Params":["Zhang San","20"]},{"Callee":"1810001****","Params":["Li Si","21"]}]}`. In this example, ParamNames represents the List of Parameter Names; Params represents the List of parameter values.
+	// - **JSON**: `{"ParamNames":["name","age"],"CalleeList":[{"Callee":"1810000****","Params":["Zhang San","20"]},{"Callee":"1810001****","Params":["Li Si","21"]}]}`. ParamNames represents the list of parameter names, and Params represents the list of parameter values.
 	//
-	// > - The order of the Parameter Name List and the parameter value List must correspond.
+	// > - The order of the parameter name list and the parameter value list must match.
 	//
-	// - A maximum of 1 000 callee numbers is allowed.
+	// - A maximum of 1,000 callee numbers are supported.
 	//
 	// example:
 	//
-	// {"ParamNames":["name","age"],"CalleeList":[{"Callee":"1810000****","Params":["张三","20"]},{"Callee":"1810001****","Params":["李四","21"]}]}
+	// {"ParamNames":["name","age"],"CalleeList":[{"Callee":"1810000****","Params":["Zhang San","20"]},{"Callee":"1810001****","Params":["Li Si","21"]}]}
 	CallString *string `json:"CallString,omitempty" xml:"CallString,omitempty"`
-	// Call string type. Valid values:
+	// The type of the call string. Valid values:
 	//
-	// - **LIST*	-
+	// - **LIST**
 	//
 	// - **JSON**
 	//
@@ -70,9 +70,9 @@ type CreateTaskRequest struct {
 	//
 	// JSON
 	CallStringType *string `json:"CallStringType,omitempty" xml:"CallStringType,omitempty"`
-	// Outbound caller number.
+	// The caller ID for outbound calls.
 	//
-	// > The number must be a purchased number. Separate multiple numbers with commas (,).
+	// > The number must be purchased. Separate multiple numbers with commas (,).
 	//
 	// This parameter is required.
 	//
@@ -83,47 +83,47 @@ type CreateTaskRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// Retry Count.
+	// The number of redial attempts.
 	//
 	// example:
 	//
 	// 2
 	RetryCount *int32 `json:"RetryCount,omitempty" xml:"RetryCount,omitempty"`
-	// Whether to enable automatic retry. Valid values:
+	// Specifies whether to automatically redial. Valid values:
 	//
-	// - **1**: Retry.
+	// - **1**: Redial.
 	//
-	// - **0**: No retry.
+	// - **0**: Do not redial.
 	//
 	// example:
 	//
 	// 1
 	RetryFlag *int32 `json:"RetryFlag,omitempty" xml:"RetryFlag,omitempty"`
-	// Retry interval. Unit: minute. Must be greater than 1.
+	// The redial interval. Unit: minutes. The value must be greater than 1.
 	//
 	// example:
 	//
 	// 2
 	RetryInterval *int32 `json:"RetryInterval,omitempty" xml:"RetryInterval,omitempty"`
-	// Call statuses that require redialing. Separate multiple statuses with commas (,). Valid values:
+	// The call statuses that require redialing. Separate multiple statuses with commas (,). Valid values:
 	//
-	// - **200010**: Power off
+	// - **200010**: Power off.
 	//
-	// - **200011**: Service suspended
+	// - **200011**: Service suspended.
 	//
-	// - **200002**: Busy
+	// - **200002**: Busy.
 	//
-	// - **200012**: Call failed
+	// - **200012**: Call failure.
 	//
-	// - **200005**: Unable to connect
+	// - **200005**: Unreachable.
 	//
-	// - **200003**: No acknowledgement
+	// - **200003**: No answer.
 	//
 	// example:
 	//
 	// 200010,200011
 	RetryStatusCode *string `json:"RetryStatusCode,omitempty" xml:"RetryStatusCode,omitempty"`
-	// ID of the specified robot (script ID), indicating which robot script to use for initiating calls.
+	// The ID of the chatbot (script ID). This parameter specifies the chatbot script used to initiate the call.
 	//
 	// You can obtain the script ID on the [Script Management](https://aiccs.console.aliyun.com/patter/list) page in the console.
 	//
@@ -133,7 +133,7 @@ type CreateTaskRequest struct {
 	//
 	// 12****
 	RobotId *string `json:"RobotId,omitempty" xml:"RobotId,omitempty"`
-	// Concurrency (number of agents).
+	// The number of concurrent calls (number of agents).
 	//
 	// This parameter is required.
 	//
@@ -141,7 +141,7 @@ type CreateTaskRequest struct {
 	//
 	// 3
 	SeatCount *string `json:"SeatCount,omitempty" xml:"SeatCount,omitempty"`
-	// Indicates whether to start immediately.
+	// Specifies whether to start the task immediately. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -149,17 +149,17 @@ type CreateTaskRequest struct {
 	//
 	// example:
 	//
-	// 是
+	// true
 	StartNow *bool `json:"StartNow,omitempty" xml:"StartNow,omitempty"`
-	// Task Name. Supports Chinese and English characters. Length: 0 to 30 characters.
+	// The task name. The name supports Chinese and English characters and must be 0 to 30 characters in length.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 测试任务
+	// Test task
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// Work day. Valid values:
+	// The working days. Valid values:
 	//
 	// - **1**: Monday.
 	//
@@ -181,7 +181,7 @@ type CreateTaskRequest struct {
 	//
 	// 1
 	WorkDay *string `json:"WorkDay,omitempty" xml:"WorkDay,omitempty"`
-	// List of working hours (accurate to the minute).
+	// The list of working hours, accurate to the minute.
 	//
 	// This parameter is required.
 	//

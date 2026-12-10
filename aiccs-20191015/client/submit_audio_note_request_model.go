@@ -20,7 +20,7 @@ type iSubmitAudioNoteRequest interface {
 }
 
 type SubmitAudioNoteRequest struct {
-	// The ID of the notes agent. Specify the ID of a published recording notes agent.
+	// The ID of the audio note agent. You must specify the ID of an online audio note agent.
 	//
 	// This parameter is required.
 	//
@@ -28,13 +28,13 @@ type SubmitAudioNoteRequest struct {
 	//
 	// 200
 	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
-	// The custom task ID defined by the business side. This ID is used to associate external business records during callbacks or troubleshooting.
+	// The custom task ID defined by the caller. This ID is used to associate external business records during callbacks or troubleshooting.
 	//
 	// example:
 	//
 	// biz-001
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// The storage path of the recording file in OSS. Use the FilePath returned by the upload address retrieval operation.
+	// The storage path of the audio file in OSS. You must use the FilePath returned by the API operation for obtaining the upload URL.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type SubmitAudioNoteRequest struct {
 	//
 	// audio-note/100/uuid/test.wav
 	FilePath *string `json:"FilePath,omitempty" xml:"FilePath,omitempty"`
-	// The ID of the LLM model used for notes inference. If this parameter is not specified, the default model configuration of the agent is used.
+	// The ID of the large language model (LLM) used for audio note inference. If you do not specify this parameter, the default model configuration of the agent is used.
 	//
 	// example:
 	//

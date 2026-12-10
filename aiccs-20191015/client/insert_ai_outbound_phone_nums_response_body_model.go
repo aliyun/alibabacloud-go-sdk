@@ -28,9 +28,9 @@ type InsertAiOutboundPhoneNumsResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Import result.
+	// The import result.
 	Data *InsertAiOutboundPhoneNumsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type InsertAiOutboundPhoneNumsResponseBody struct {
 	//
 	// D9CB3933-9FE3-4870-BA8E-2BEE91B69D23
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the operation was successful.
 	//
-	// - **true**: Succeeded.
+	// - **true**: The operation was successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The operation failed.
 	//
 	// example:
 	//
@@ -117,15 +117,15 @@ func (s *InsertAiOutboundPhoneNumsResponseBody) Validate() error {
 }
 
 type InsertAiOutboundPhoneNumsResponseBodyData struct {
-	// Details of failed numbers.
+	// The details of the failed numbers.
 	FailInfo []*InsertAiOutboundPhoneNumsResponseBodyDataFailInfo `json:"FailInfo,omitempty" xml:"FailInfo,omitempty" type:"Repeated"`
-	// Number of successfully imported entries.
+	// The number of successfully imported numbers.
 	//
 	// example:
 	//
 	// 7
 	SuccessCount *int32 `json:"SuccessCount,omitempty" xml:"SuccessCount,omitempty"`
-	// Total number of imported entries.
+	// The total number of imported numbers.
 	//
 	// example:
 	//
@@ -182,19 +182,19 @@ func (s *InsertAiOutboundPhoneNumsResponseBodyData) Validate() error {
 }
 
 type InsertAiOutboundPhoneNumsResponseBodyDataFailInfo struct {
-	// Custom business information.
+	// The custom business information.
 	//
 	// example:
 	//
-	// xxxx
+	// cycuaqmw
 	BizData *string `json:"BizData,omitempty" xml:"BizData,omitempty"`
-	// Description of the failure reason.
+	// The description of the failure reason.
 	//
 	// example:
 	//
-	// 号码格式异常
+	// Invalid number format
 	Msg *string `json:"Msg,omitempty" xml:"Msg,omitempty"`
-	// The callee number for outbound calls.
+	// The outbound called number.
 	//
 	// example:
 	//

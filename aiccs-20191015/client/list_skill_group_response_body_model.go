@@ -22,29 +22,29 @@ type iListSkillGroupResponseBody interface {
 }
 
 type ListSkillGroupResponseBody struct {
-	// Status code. A value of "Success" indicates that the request succeeded.
+	// The status code. A value of Success indicates that the call is successful.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Skill group information.
+	// The skill group information.
 	Data []*ListSkillGroupResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded. Valid values:
+	// Indicates whether the API call is successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: Successful.
 	//
 	// - **false**: Failed.
 	//
@@ -121,31 +121,31 @@ func (s *ListSkillGroupResponseBody) Validate() error {
 }
 
 type ListSkillGroupResponseBodyData struct {
-	// Channel type of the skill group.
+	// The channel type of the skill group.
 	//
 	// example:
 	//
 	// 2
 	ChannelType *int32 `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
-	// Skill group description.
+	// The description of the skill group.
 	//
 	// example:
 	//
-	// 自动化技能组
+	// Automated skill group
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Display name of the skill group.
+	// The display name of the skill group.
 	//
 	// example:
 	//
-	// 自动化技能组
+	// Automated skill group
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// Name of the skill group.
+	// The name of the skill group.
 	//
 	// example:
 	//
-	// 自动化技能组
+	// Automated skill group
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Skill group ID.
+	// The ID of the skill group.
 	//
 	// example:
 	//

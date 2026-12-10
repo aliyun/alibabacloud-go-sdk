@@ -22,7 +22,7 @@ type iResetHotlineNumberResponseBody interface {
 }
 
 type ResetHotlineNumberResponseBody struct {
-	// The status code. A return value of "Success" indicates that the request succeeded.
+	// The status code. A value of Success indicates that the request is successful.
 	//
 	// example:
 	//
@@ -34,19 +34,19 @@ type ResetHotlineNumberResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int64 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// xxx
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the API call is successful.
 	//
 	// example:
 	//

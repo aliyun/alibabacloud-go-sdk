@@ -24,19 +24,19 @@ type iTestLargeModelResponseBody interface {
 }
 
 type TestLargeModelResponseBody struct {
-	// The authentication error details.
+	// The authentication error message.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The status code. A value of OK indicates that the call was successful.
+	// The status code. A value of OK indicates that the call is successful.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The data list.
+	// The list of data.
 	Data []*TestLargeModelResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The status code description.
 	//
@@ -50,7 +50,7 @@ type TestLargeModelResponseBody struct {
 	//
 	// F2051E18-FF3F-5C08-8D24-6F150D2AF757
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call was successful. Valid values:
+	// Indicates whether the API call is successful. Valid values:
 	//
 	// - **true**: Successful.
 	//
@@ -142,7 +142,7 @@ type TestLargeModelResponseBodyData struct {
 	//
 	// example:
 	//
-	// {\\"code\\":\\"InvalidApiKey\\",\\"message\\":\\"Invalid API-key provided.\\",\\"request_id\\":\\"dd14065e-3dd5-90a1-b8ee-d6c80891defe\\"}
+	// {\"code\":\"InvalidApiKey\",\"message\":\"Invalid API-key provided.\",\"request_id\":\"dd14065e-3dd5-90a1-b8ee-d6c80891defe\"}
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
 	// The model version number.
 	//
@@ -154,7 +154,7 @@ type TestLargeModelResponseBodyData struct {
 	//
 	// example:
 	//
-	// ⌈Hello! I am the AI assistant on the Alibaba Cloud website.\\n\\nYour input seems incomplete. What specific information about Alibaba Cloud would you like to know?\\n\\nFor example:\\n	- What are the core products of Alibaba Cloud (such as ECS, RDS, OSS, etc.)?\\n	- How do I purchase or renew a cloud server?\\n	- What security protection capabilities does Alibaba Cloud offer?\\n	- How do I get technical support or view documentation?\\n\\nFeel free to ask your specific questions, and I will answer them for you!⌋
+	// ⌈Hello! I am the AI assistant on the Alibaba Cloud official website.\n\nThe input \"obtained\" does not seem to be a complete question. What specific information about Alibaba Cloud would you like to know?\n\nFor example:\n	- What are the core products of Alibaba Cloud (such as ECS, RDS, and OSS)?\n	- How do I purchase or renew a cloud server?\n	- What are the security protection capabilities of Alibaba Cloud?\n	- How do I get technical support or view documentation?\n\nFeel free to ask your specific questions, and I will answer them for you!⌋
 	Output *string `json:"Output,omitempty" xml:"Output,omitempty"`
 	// Indicates whether the operation is successful.
 	//

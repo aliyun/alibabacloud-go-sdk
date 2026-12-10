@@ -24,7 +24,7 @@ type iStartCallV2Request interface {
 }
 
 type StartCallV2Request struct {
-	// Agent account name (agent logon name).
+	// The name of the agent account, which is the logon name of the agent.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type StartCallV2Request struct {
 	//
 	// 123@123.com
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// Callee number for hotline outbound calls.
+	// The called number for the hotline outbound call.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type StartCallV2Request struct {
 	//
 	// 136****1111
 	Callee *string `json:"Callee,omitempty" xml:"Callee,omitempty"`
-	// Caller number for hotline outbound calls.
+	// The calling number for the hotline outbound call.
 	//
 	// This parameter is required.
 	//
@@ -48,11 +48,11 @@ type StartCallV2Request struct {
 	//
 	// 9065****
 	Caller *string `json:"Caller,omitempty" xml:"Caller,omitempty"`
-	// Call type. Valid values:
+	// The call type. Valid values:
 	//
-	// - **1**: Inbound
+	// - **1**: Inbound call.
 	//
-	// - **2**: Outbound
+	// - **2**: Outbound call.
 	//
 	// This parameter is required.
 	//
@@ -60,13 +60,13 @@ type StartCallV2Request struct {
 	//
 	// 1
 	CallerType *int32 `json:"CallerType,omitempty" xml:"CallerType,omitempty"`
-	// Unique customer request ID. Used for idempotency validation. You can generate it using UUID.
+	// The unique ID of the client request. This parameter is used to ensure idempotence. You can use a UUID to generate the value.
 	//
 	// example:
 	//
 	// 46c1341e-2648-447a-9b11-70b6a298d94d
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// AICCS instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
+	// The AICCS instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
 	//
 	// This parameter is required.
 	//

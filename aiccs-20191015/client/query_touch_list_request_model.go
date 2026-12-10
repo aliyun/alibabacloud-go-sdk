@@ -50,23 +50,23 @@ type iQueryTouchListRequest interface {
 }
 
 type QueryTouchListRequest struct {
-	// The list of session IDs to query exactly.
+	// The list of session IDs for exact match.
 	ChannelId []*string `json:"ChannelId,omitempty" xml:"ChannelId,omitempty" type:"Repeated"`
 	// The channel type.
 	ChannelType []*int32 `json:"ChannelType,omitempty" xml:"ChannelType,omitempty" type:"Repeated"`
-	// The end of the time range for session end time. The value is a timestamp in milliseconds.
+	// The end time of the time range for the session end time. Specify a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1614600500000
 	CloseTimeEnd *int64 `json:"CloseTimeEnd,omitempty" xml:"CloseTimeEnd,omitempty"`
-	// The start of the time range for session end time. The value is a timestamp in milliseconds.
+	// The start time of the time range for the session end time. Specify a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1614600400000
 	CloseTimeStart *int64 `json:"CloseTimeStart,omitempty" xml:"CloseTimeStart,omitempty"`
-	// The current page number. The value must be greater than **0**. Default value: **1**.
+	// The current page number. Valid values: any integer greater than **0**. Default value: **1**.
 	//
 	// example:
 	//
@@ -78,21 +78,19 @@ type QueryTouchListRequest struct {
 	EvaluationScore []*int32 `json:"EvaluationScore,omitempty" xml:"EvaluationScore,omitempty" type:"Repeated"`
 	// The evaluation status.
 	EvaluationStatus []*int32 `json:"EvaluationStatus,omitempty" xml:"EvaluationStatus,omitempty" type:"Repeated"`
-	// The end of the time range for session start time. The value is a timestamp in milliseconds.
+	// The end time of the time range for the session start time. Specify a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1614599400000
 	FirstTimeEnd *int64 `json:"FirstTimeEnd,omitempty" xml:"FirstTimeEnd,omitempty"`
-	// The start of the time range for session start time. The value is a timestamp in milliseconds.
+	// The start time of the time range for the session start time. Specify a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1614596400000
 	FirstTimeStart *int64 `json:"FirstTimeStart,omitempty" xml:"FirstTimeStart,omitempty"`
-	// The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance.
-	//
-	// You can obtain the instance ID from **Instance Management*	- in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+	// The AICCS instance ID. You can obtain the ID in the **Instances*	- section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
 	//
 	// This parameter is required.
 	//
@@ -104,21 +102,21 @@ type QueryTouchListRequest struct {
 	MemberId []*int64 `json:"MemberId,omitempty" xml:"MemberId,omitempty" type:"Repeated"`
 	// The list of member names to query.
 	MemberName []*string `json:"MemberName,omitempty" xml:"MemberName,omitempty" type:"Repeated"`
-	// The number of entries per page. The value must be greater than **0**. Default value: **20**.
+	// The number of entries per page. Valid values: any integer greater than **0**. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The list of inbound skill group IDs.
+	// The list of routing queue IDs.
 	QueueId []*int64 `json:"QueueId,omitempty" xml:"QueueId,omitempty" type:"Repeated"`
-	// The list of agent IDs to query.
+	// The list of customer service representative IDs to query.
 	ServicerId []*int64 `json:"ServicerId,omitempty" xml:"ServicerId,omitempty" type:"Repeated"`
-	// The list of agent names to query.
+	// The list of customer service representative names to query.
 	ServicerName []*string `json:"ServicerName,omitempty" xml:"ServicerName,omitempty" type:"Repeated"`
-	// The list of contact IDs to query exactly.
+	// The list of touch IDs for exact match.
 	TouchId []*int64 `json:"TouchId,omitempty" xml:"TouchId,omitempty" type:"Repeated"`
-	// The contact type.
+	// The touch type.
 	TouchType []*int32 `json:"TouchType,omitempty" xml:"TouchType,omitempty" type:"Repeated"`
 }
 

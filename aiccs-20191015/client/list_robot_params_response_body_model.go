@@ -22,29 +22,29 @@ type iListRobotParamsResponseBody interface {
 }
 
 type ListRobotParamsResponseBody struct {
-	// Status code. A value of 200 indicates that the request succeeded.
+	// The status code. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Parameter information.
+	// The parameter information.
 	Data []*ListRobotParamsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// FF67D4D5-4E90-1DF5-BB8F-060BBFAD72DB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API invocation succeeded. Valid values:
+	// Indicates whether the operation is called successfully. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: Successful.
 	//
 	// - **false**: Failed.
 	//
@@ -121,7 +121,7 @@ func (s *ListRobotParamsResponseBody) Validate() error {
 }
 
 type ListRobotParamsResponseBodyData struct {
-	// Indicates whether the parameter is required. Valid values:
+	// Specifies whether the parameter is required. Valid values:
 	//
 	// - 0: Not required.
 	//
@@ -131,17 +131,17 @@ type ListRobotParamsResponseBodyData struct {
 	//
 	// 0
 	IsEmpty *int32 `json:"IsEmpty,omitempty" xml:"IsEmpty,omitempty"`
-	// Parameter ID.
+	// The parameter ID.
 	//
 	// example:
 	//
 	// 1
 	ParamCode *string `json:"ParamCode,omitempty" xml:"ParamCode,omitempty"`
-	// Parameter name.
+	// The parameter name.
 	//
 	// example:
 	//
-	// 名称
+	// Name
 	ParamName *string `json:"ParamName,omitempty" xml:"ParamName,omitempty"`
 }
 

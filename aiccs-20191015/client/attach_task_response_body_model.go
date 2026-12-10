@@ -22,19 +22,19 @@ type iAttachTaskResponseBody interface {
 }
 
 type AttachTaskResponseBody struct {
-	// The request status code. A value of OK indicates that the request succeeded.
+	// The status code of the request. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The quantity of successfully appended entries.
+	// The number of successfully appended records.
 	//
 	// example:
 	//
 	// 10
 	Data *int64 `json:"Data,omitempty" xml:"Data,omitempty"`
-	// Description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -46,9 +46,9 @@ type AttachTaskResponseBody struct {
 	//
 	// D9CB3933-9FE3-4870-BA8E-2BEE91B69D23
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: Successful.
 	//
 	// - **false**: Failed.
 	//

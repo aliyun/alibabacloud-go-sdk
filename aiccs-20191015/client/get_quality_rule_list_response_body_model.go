@@ -22,11 +22,32 @@ type iGetQualityRuleListResponseBody interface {
 }
 
 type GetQualityRuleListResponseBody struct {
-	Code      *string                             `json:"Code,omitempty" xml:"Code,omitempty"`
-	Data      *GetQualityRuleListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	Message   *string                             `json:"Message,omitempty" xml:"Message,omitempty"`
-	RequestId *string                             `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Success   *bool                               `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The status code. A value of 200 indicates that the request is successful.
+	//
+	// example:
+	//
+	// 200
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The quality check rule information.
+	Data *GetQualityRuleListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The description of the status code.
+	//
+	// example:
+	//
+	// successful
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The ID of the request.
+	//
+	// example:
+	//
+	// EE338D98-9BD3-4413-B165
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the API call is successful.
+	//
+	// example:
+	//
+	// true
+	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
 func (s GetQualityRuleListResponseBody) String() string {
@@ -92,10 +113,26 @@ func (s *GetQualityRuleListResponseBody) Validate() error {
 }
 
 type GetQualityRuleListResponseBodyData struct {
-	PageNo          *int32                                               `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	PageSize        *int32                                               `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The current page number.
+	//
+	// example:
+	//
+	// 1
+	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
+	// The number of entries per page.
+	//
+	// example:
+	//
+	// 10
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The list of rule details.
 	QualityRuleList []*GetQualityRuleListResponseBodyDataQualityRuleList `json:"QualityRuleList,omitempty" xml:"QualityRuleList,omitempty" type:"Repeated"`
-	Total           *int64                                               `json:"Total,omitempty" xml:"Total,omitempty"`
+	// The total number of records.
+	//
+	// example:
+	//
+	// 84
+	Total *int64 `json:"Total,omitempty" xml:"Total,omitempty"`
 }
 
 func (s GetQualityRuleListResponseBodyData) String() string {
@@ -156,12 +193,44 @@ func (s *GetQualityRuleListResponseBodyData) Validate() error {
 }
 
 type GetQualityRuleListResponseBodyDataQualityRuleList struct {
-	KeyWords       []*string `json:"KeyWords,omitempty" xml:"KeyWords,omitempty" type:"Repeated"`
-	MatchType      *int32    `json:"MatchType,omitempty" xml:"MatchType,omitempty"`
-	Name           *string   `json:"Name,omitempty" xml:"Name,omitempty"`
-	RuleCreateTime *string   `json:"RuleCreateTime,omitempty" xml:"RuleCreateTime,omitempty"`
-	RuleId         *int64    `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-	RuleTag        *int32    `json:"RuleTag,omitempty" xml:"RuleTag,omitempty"`
+	// The keywords.
+	KeyWords []*string `json:"KeyWords,omitempty" xml:"KeyWords,omitempty" type:"Repeated"`
+	// The keyword match type. Valid values:
+	//
+	// - **1**: Any keyword appears.
+	//
+	// - **2**: All keywords appear.
+	//
+	// - **3**: No keywords appear.
+	//
+	// example:
+	//
+	// 1
+	MatchType *int32 `json:"MatchType,omitempty" xml:"MatchType,omitempty"`
+	// The name of the rule.
+	//
+	// example:
+	//
+	// Automatically created quality check rule
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The time when the rule was created.
+	//
+	// example:
+	//
+	// Mon Mar 29 22:14:02 CST 2021
+	RuleCreateTime *string `json:"RuleCreateTime,omitempty" xml:"RuleCreateTime,omitempty"`
+	// The ID of the rule.
+	//
+	// example:
+	//
+	// 5369
+	RuleId *int64 `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
+	// The tag of the rule.
+	//
+	// example:
+	//
+	// 638
+	RuleTag *int32 `json:"RuleTag,omitempty" xml:"RuleTag,omitempty"`
 }
 
 func (s GetQualityRuleListResponseBodyDataQualityRuleList) String() string {

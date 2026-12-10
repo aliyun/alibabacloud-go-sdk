@@ -40,11 +40,11 @@ type CreateAiOutboundTaskRequest struct {
 	//
 	// 10
 	ConcurrentRate *int32 `json:"ConcurrentRate,omitempty" xml:"ConcurrentRate,omitempty"`
-	// The task description. The description can be up to 100 characters in length.
+	// The task description. The description must be 0 to 100 characters in length.
 	//
 	// example:
 	//
-	// RealEstateSales
+	// Real estate sales
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The task execution time. The value is in JSON format.
 	//
@@ -56,13 +56,13 @@ type CreateAiOutboundTaskRequest struct {
 	//
 	// {"TUESDAY":[{"start":"06:00","end":"06:05"}],"MONDAY":[{"start":"09:00","end":"18:00"},{"start":"20:30","end":"21:45"},{"start":"22:30","end":"22:50"}],"WEDNESDAY":[{"start":"09:00","end":"18:00"}],"THURSDAY":[{"start":"09:00","end":"18:00"}],"FRIDAY":[{"start":"09:00","end":"18:00"}],"SATURDAY":[{"start":"09:00","end":"18:00"}],"SUNDAY":[{"start":"17:00","end":"23:45"}]}
 	ExecutionTime *string `json:"ExecutionTime,omitempty" xml:"ExecutionTime,omitempty"`
-	// The fixed call ratio for predictive outbound calls. Valid values: **≥ 1**.
+	// The fixed outbound call ratio for predictive outbound calls. Valid values: **≥1**.
 	//
 	// example:
 	//
 	// 1.5
 	ForecastCallRate *float32 `json:"ForecastCallRate,omitempty" xml:"ForecastCallRate,omitempty"`
-	// The skill group ID (for predictive outbound calls) or IVR ID (for automatic outbound calls). You can obtain this information from the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+	// The ID of the corresponding skill group (for predictive outbound calls) or the IVR ID (for automatic outbound calls). You can obtain the information in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
 	//
 	// This parameter is required.
 	//
@@ -70,9 +70,9 @@ type CreateAiOutboundTaskRequest struct {
 	//
 	// 123456
 	HandlerId *int64 `json:"HandlerId,omitempty" xml:"HandlerId,omitempty"`
-	// The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance.
+	// The AICCS instance ID.
 	//
-	// You can obtain the instance ID from **Instance Management*	- in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+	// You can obtain the ID in the **Instance management*	- section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
 	//
 	// This parameter is required.
 	//
@@ -86,13 +86,13 @@ type CreateAiOutboundTaskRequest struct {
 	//
 	// example:
 	//
-	// TestTask
+	// Test task
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The callee number deduplication policy. Valid values:
 	//
 	// - **0**: deduplicate within the task.
 	//
-	// - **1**: no deduplication.
+	// - **1**: do not deduplicate.
 	//
 	// This parameter is required.
 	//
@@ -100,15 +100,15 @@ type CreateAiOutboundTaskRequest struct {
 	//
 	// 1
 	NumRepeated *int32 `json:"NumRepeated,omitempty" xml:"NumRepeated,omitempty"`
-	// The outbound caller numbers.
+	// The caller numbers for outbound calls.
 	//
 	// > The numbers must be purchased numbers. Separate multiple numbers with commas (,).
 	//
 	// This parameter is required.
 	OutboundNums []*string `json:"OutboundNums,omitempty" xml:"OutboundNums,omitempty" type:"Repeated"`
-	// The failed call retry policy.
+	// The recall policy for failed calls.
 	//
-	// > If the value is empty, no retry is performed.
+	// > If this parameter is left empty, no recall is performed.
 	RecallRule *CreateAiOutboundTaskRequestRecallRule `json:"RecallRule,omitempty" xml:"RecallRule,omitempty" type:"Struct"`
 	// The task type. Valid values:
 	//
@@ -244,13 +244,13 @@ func (s *CreateAiOutboundTaskRequest) Validate() error {
 }
 
 type CreateAiOutboundTaskRequestRecallRule struct {
-	// The number of retries. Valid values: **1 to 3**.
+	// The number of recalls. Valid values: **1 to 3**.
 	//
 	// example:
 	//
 	// 1
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The retry interval. Valid values: **1 to 60**. Unit: minutes.
+	// The recall interval. Valid values: **1 to 60**. Unit: minutes.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type iAddHotlineNumberResponseBody interface {
 }
 
 type AddHotlineNumberResponseBody struct {
-	// The status code. A value of "Success" indicates that the request succeeded.
+	// The status code. A value of Success indicates that the request is successful.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type AddHotlineNumberResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int64 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type AddHotlineNumberResponseBody struct {
 	//
 	// EE339D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the API call is successful.
 	//
 	// example:
 	//

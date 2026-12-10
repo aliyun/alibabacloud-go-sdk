@@ -18,11 +18,29 @@ type iInsertTaskDetailRequest interface {
 }
 
 type InsertTaskDetailRequest struct {
+	// The outbound call information.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// [{"dnis":"1","memberId":1133,"memberName":"Test member","priority":10}]
 	CallInfos *string `json:"CallInfos,omitempty" xml:"CallInfos,omitempty"`
+	// Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// ccc_xp_pre***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The ID of the outbound task.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 120001
 	OutboundTaskId *int64 `json:"OutboundTaskId,omitempty" xml:"OutboundTaskId,omitempty"`
 }
 

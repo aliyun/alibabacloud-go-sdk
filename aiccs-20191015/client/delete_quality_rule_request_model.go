@@ -16,9 +16,21 @@ type iDeleteQualityRuleRequest interface {
 }
 
 type DeleteQualityRuleRequest struct {
+	// The ID of the quality check rule.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 5369
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
+	// Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// ccc_xp_pre***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 }
 

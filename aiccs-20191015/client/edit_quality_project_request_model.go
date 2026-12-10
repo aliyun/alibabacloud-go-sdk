@@ -38,26 +38,89 @@ type iEditQualityProjectRequest interface {
 }
 
 type EditQualityProjectRequest struct {
+  // The list of quality inspection rules.
+  // 
   // This parameter is required.
   AnalysisIds []*int64 `json:"AnalysisIds,omitempty" xml:"AnalysisIds,omitempty" type:"Repeated"`
+  // The list of session channels.
+  // 
   // This parameter is required.
   ChannelTouchType []*int32 `json:"ChannelTouchType,omitempty" xml:"ChannelTouchType,omitempty" type:"Repeated"`
+  // The check frequency type. Valid values:
+  // 
+  // - **1**: Periodic quality inspection.
+  // 
+  // - **4**: Temporary quality inspection.
+  // 
   // This parameter is required.
+  // 
+  // example:
+  // 
+  // 1
   CheckFreqType *int32 `json:"CheckFreqType,omitempty" xml:"CheckFreqType,omitempty"`
+  // The list of departments.
   DepList []*int64 `json:"DepList,omitempty" xml:"DepList,omitempty" type:"Repeated"`
+  // The list of skill groups.
   GroupList []*int64 `json:"GroupList,omitempty" xml:"GroupList,omitempty" type:"Repeated"`
+  // The instance ID.
+  // 
   // This parameter is required.
+  // 
+  // example:
+  // 
+  // ccc_xp_pre***
   InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+  // The Artificial Intelligence Cloud Call Service instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.
+  // 
   // This parameter is required.
+  // 
+  // example:
+  // 
+  // 15
   ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+  // The name of the quality inspection task.
+  // 
   // This parameter is required.
+  // 
+  // example:
+  // 
+  // Automated quality inspection task
   ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
+  // The version of the quality inspection task.
+  // 
   // This parameter is required.
+  // 
+  // example:
+  // 
+  // 2
   ProjectVersion *int32 `json:"ProjectVersion,omitempty" xml:"ProjectVersion,omitempty"`
+  // The quality inspection scope. Valid values:
+  // 
+  // - **1**: Instance (all skill groups).
+  // 
+  // - **2**: Department or skill group list.
+  // 
+  // - **3**: Customer service representative list.
+  // 
   // This parameter is required.
+  // 
+  // example:
+  // 
+  // 2
   ScopeType *int32 `json:"ScopeType,omitempty" xml:"ScopeType,omitempty"`
+  // The list of customer service representatives.
   ServicerList []*string `json:"ServicerList,omitempty" xml:"ServicerList,omitempty" type:"Repeated"`
+  // The end time of the temporary quality inspection session. The value is a timestamp in milliseconds.
+  // 
+  // example:
+  // 
+  // 1619425576000
   TimeRangeEnd *string `json:"TimeRangeEnd,omitempty" xml:"TimeRangeEnd,omitempty"`
+  // The start time of the temporary quality inspection session. The value is a timestamp in milliseconds.
+  // 
+  // example:
+  // 
+  // 1619424556000
   TimeRangeStart *string `json:"TimeRangeStart,omitempty" xml:"TimeRangeStart,omitempty"`
 }
 

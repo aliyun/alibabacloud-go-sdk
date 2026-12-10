@@ -22,27 +22,27 @@ type iListRolesResponseBody interface {
 }
 
 type ListRolesResponseBody struct {
-	// Role information.
+	// The role information.
 	Data []*ListRolesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Status code. A return value of 200 indicates that the request succeeded.
+	// The HTTP status code. A value of 200 indicates that the request was successful.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Status code description.
+	// The description of the status code.
 	//
 	// example:
 	//
-	// xxxx
+	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the API call was successful.
 	//
 	// example:
 	//
@@ -117,53 +117,53 @@ func (s *ListRolesResponseBody) Validate() error {
 }
 
 type ListRolesResponseBodyData struct {
-	// Tenant ID.
+	// The tenant ID.
 	//
 	// example:
 	//
 	// 1
 	BuId *int64 `json:"BuId,omitempty" xml:"BuId,omitempty"`
-	// Role code.
+	// The role code.
 	//
 	// example:
 	//
 	// admin
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Creation Time. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+	// The creation time. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2020-01-03T20:25:33Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Role description.
+	// The description of the role.
 	//
 	// example:
 	//
 	// Admin
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// ID of the group to which the role belongs.
+	// The ID of the role group to which the role belongs.
 	//
 	// example:
 	//
 	// 0
 	RoleGroupId *int64 `json:"RoleGroupId,omitempty" xml:"RoleGroupId,omitempty"`
-	// Name of the role group to which the role belongs.
+	// The name of the role group to which the role belongs.
 	//
 	// example:
 	//
-	// 角色组名称
+	// Role group name
 	RoleGroupName *string `json:"RoleGroupName,omitempty" xml:"RoleGroupName,omitempty"`
-	// Role ID.
+	// The role ID.
 	//
 	// example:
 	//
 	// 1
 	RoleId *int64 `json:"RoleId,omitempty" xml:"RoleId,omitempty"`
-	// Role name.
+	// The name of the role.
 	//
 	// example:
 	//
-	// 企业管理员
+	// Enterprise administrator
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 

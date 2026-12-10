@@ -22,7 +22,7 @@ type iListRobotCallDialogResponseBody interface {
 }
 
 type ListRobotCallDialogResponseBody struct {
-	// The request status code. OK indicates that the request was successful.
+	// The status code of the request. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
@@ -44,9 +44,9 @@ type ListRobotCallDialogResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the operation was successful. Valid values:
 	//
-	// - **true**: Successful.
+	// - **true**: The operation was successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The operation failed.
 	//
 	// example:
 	//
@@ -125,13 +125,13 @@ type ListRobotCallDialogResponseBodyData struct {
 	//
 	// example:
 	//
-	// I am a customer service representative from XX. I noticed that you previously looked for a job with us. I am doing a follow-up. How is your work going?
+	// I am a customer service representative from XX. I noticed that you previously looked for a job with us, so I am making a follow-up call. How is your current job going?
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The node type.
 	//
 	// example:
 	//
-	// Opening
+	// Opening statement
 	NodeType *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
 	// The role in the conversation.
 	//
@@ -139,13 +139,13 @@ type ListRobotCallDialogResponseBodyData struct {
 	//
 	// robot
 	Role *string `json:"Role,omitempty" xml:"Role,omitempty"`
-	// The intent label.
+	// The intent tag.
 	//
 	// example:
 	//
 	// Rejection
 	Tag *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
-	// The start time. The value is a UNIX timestamp. Unit: milliseconds.
+	// The start time. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//

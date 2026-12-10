@@ -16,9 +16,17 @@ type iEditQualityRuleTagRequest interface {
 }
 
 type EditQualityRuleTagRequest struct {
+  // The parsing types.
+  // 
   // This parameter is required.
   AnalysisTypes []*EditQualityRuleTagRequestAnalysisTypes `json:"AnalysisTypes,omitempty" xml:"AnalysisTypes,omitempty" type:"Repeated"`
+  // Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+  // 
   // This parameter is required.
+  // 
+  // example:
+  // 
+  // ccc_xp_pre***
   InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 }
 
@@ -62,7 +70,17 @@ func (s *EditQualityRuleTagRequest) Validate() error {
 }
 
 type EditQualityRuleTagRequestAnalysisTypes struct {
+  // The ID of the rule tag. Default value: null.
+  // 
+  // example:
+  // 
+  // 123456
   Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
+  // The name of the rule tag.
+  // 
+  // example:
+  // 
+  // 639
   Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 }
 

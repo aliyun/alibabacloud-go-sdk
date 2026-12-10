@@ -24,7 +24,7 @@ type iCreateThirdSsoAgentResponseBody interface {
 }
 
 type CreateThirdSsoAgentResponseBody struct {
-	// Status code.
+	// The status code.
 	//
 	// example:
 	//
@@ -36,13 +36,13 @@ type CreateThirdSsoAgentResponseBody struct {
 	//
 	// 123456
 	Data *int64 `json:"Data,omitempty" xml:"Data,omitempty"`
-	// HTTP status code.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int64 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type CreateThirdSsoAgentResponseBody struct {
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the API operation is called successfully.
 	//
 	// example:
 	//

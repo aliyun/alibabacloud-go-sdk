@@ -24,15 +24,15 @@ type iDeleteDepartmentResponseBody interface {
 }
 
 type DeleteDepartmentResponseBody struct {
-	// The status code. A value of 200 indicates that the request succeeded.
+	// The status code. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Indicates whether the operation succeeded. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: Succeeded
+	// - **true**: Successful.
 	//
 	// - **false**: Failed.
 	//
@@ -46,7 +46,7 @@ type DeleteDepartmentResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int64 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Description of the status code.
+	// The status message.
 	//
 	// example:
 	//
@@ -58,9 +58,9 @@ type DeleteDepartmentResponseBody struct {
 	//
 	// 98B032F5-6473-4EAC-8BA8-C28993513A1F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API was invoked successfully. Valid values:
+	// Indicates whether the API call is successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: Successful.
 	//
 	// - **false**: Failed.
 	//

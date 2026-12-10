@@ -24,13 +24,13 @@ type iImportTaskNumberDatasResponseBody interface {
 }
 
 type ImportTaskNumberDatasResponseBody struct {
-	// The detailed reason why access was denied.
+	// The detailed reason for the access denial.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The request status code. OK indicates that the request was successful.
+	// The request status code. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ImportTaskNumberDatasResponseBody struct {
 	//
 	// 123497836486******
 	Data *int64 `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -54,11 +54,11 @@ type ImportTaskNumberDatasResponseBody struct {
 	//
 	// CFC2F07E-F763-7C48-1A32-6EFFB6EA344E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the operation call was successful. Valid values:
 	//
-	// - **true**: Successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

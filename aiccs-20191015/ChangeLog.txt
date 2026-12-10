@@ -1,3 +1,11 @@
+2026-12-10 Version: v5.4.4
+- Update API QueryAiCallDetailPage: add response parameters Body.Data.List.$.ExperimentGroupName.
+- Update API QueryAiCallDetailPage: add response parameters Body.Data.List.$.ExperimentName.
+- Update API QueryAiVoiceAgentDetail: add response parameters Body.Data.AiVoiceAgentCallConfig.HangupConfig.
+- Update API QueryAiVoiceAgentDetailNew: add response parameters Body.Data.AgentCallConfig.HangupConfig.
+- Update API QueryConversationDetailInfoNew: add response parameters Body.Data.FrozenSkills.
+
+
 2026-09-24 Version: v5.4.3
 - Update API PageQueryAgentListNew: add request parameters InboundConfigurableOnly.
 - Update API PageQueryAgentListNew: add request parameters ServiceDirection.

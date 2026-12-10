@@ -24,45 +24,45 @@ type iLlmFullDuplexCallOperateResponseBody interface {
 }
 
 type LlmFullDuplexCallOperateResponseBody struct {
-	// The details about the access denial. This parameter is returned only when RAM authentication fails.
+	// The details of the access denial. This field is returned only when RAM authentication fails.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The status code. A value of Success indicates that the request was successful.
+	// The status code. Success indicates that the request is successful.
 	//
 	// example:
 	//
-	// 示例值示例值
+	// Sample value
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The result of the command execution. Valid values:
+	// The command execution result.
 	//
-	// - **true**: The command was executed.
+	// - **true**: The command is executed successfully.
 	//
-	// - **false**: The command failed to be executed.
+	// - **false**: The command execution fails.
 	//
 	// example:
 	//
 	// false
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Sample value
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Sample value
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the API operation is called successfully. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: Successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: Failed.
 	//
 	// example:
 	//

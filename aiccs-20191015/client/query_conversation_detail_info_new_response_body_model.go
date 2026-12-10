@@ -24,7 +24,7 @@ type iQueryConversationDetailInfoNewResponseBody interface {
 }
 
 type QueryConversationDetailInfoNewResponseBody struct {
-	// The detailed reason why access was denied.
+	// The detailed reasons for access denial.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type QueryConversationDetailInfoNewResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned data.
+	// The response data.
 	Data *QueryConversationDetailInfoNewResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The description of the status code.
 	//
@@ -50,11 +50,11 @@ type QueryConversationDetailInfoNewResponseBody struct {
 	//
 	// D9CB3933-9FE3-4870-BA8E-2BEE91B69D23
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Specifies whether the operation was called successfully. Valid values:
 	//
-	// - **true**: Successful.
+	// - **true**: success
 	//
-	// - **false**: Failed.
+	// - **false**: failure
 	//
 	// example:
 	//
@@ -154,53 +154,53 @@ type QueryConversationDetailInfoNewResponseBodyData struct {
 	CallId *string `json:"CallId,omitempty" xml:"CallId,omitempty"`
 	// The call result. Valid values:
 	//
-	// - CALL_FORWARDING: Call forwarding.
+	// - CALL_FORWARDING: call forwarding
 	//
-	// - INCOMING_CALL_BARRED: Incoming call barred.
+	// - INCOMING_CALL_BARRED: incoming call barred
 	//
-	// - CALL_REJECTED: Call rejected.
+	// - CALL_REJECTED: call rejected
 	//
-	// - ANSWERED: Answered by the user.
+	// - ANSWERED: answered
 	//
-	// - USER_BUSY: Callee busy.
+	// - USER_BUSY: callee busy
 	//
-	// - POWERED_OFF: Powered off.
+	// - POWERED_OFF: powered off
 	//
-	// - NO_USER_RESPONSE: Out of service area.
+	// - NO_USER_RESPONSE: out of service area
 	//
-	// - OPERATOR_BLOCK: Blocked by the carrier.
+	// - OPERATOR_BLOCK: blocked by carrier
 	//
-	// - OTHERS: Other status.
+	// - OTHERS: other statuses
 	//
-	// - SUSPEND: Service suspended.
+	// - SUSPEND: suspended
 	//
-	// - CANCEL: Canceled by the caller.
+	// - CANCEL: canceled by caller
 	//
-	// - INVALID_NUMBER: Invalid number.
+	// - INVALID_NUMBER: invalid number
 	//
-	// - UNAVAILABLE: Temporarily unavailable.
+	// - UNAVAILABLE: temporarily unavailable
 	//
-	// - NETWORK_BUSY: Network busy.
+	// - NETWORK_BUSY: network busy
 	//
-	// - NO_ANSWER: No answer.
+	// - NO_ANSWER: no answer
 	//
 	// example:
 	//
 	// ANSWERED
 	CallResult *string `json:"CallResult,omitempty" xml:"CallResult,omitempty"`
-	// The callee number.
+	// The called number.
 	//
 	// example:
 	//
 	// 130********
 	CalledPhone *string `json:"CalledPhone,omitempty" xml:"CalledPhone,omitempty"`
-	// The caller number.
+	// The calling number.
 	//
 	// example:
 	//
 	// 0571*******
 	CallerPhone *string `json:"CallerPhone,omitempty" xml:"CallerPhone,omitempty"`
-	// The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. The format is as follows:
+	// The chat record information. The structure is a JSON array. The chat records are sorted in chronological order. Details:
 	//
 	// ```json
 	//
@@ -210,7 +210,7 @@ type QueryConversationDetailInfoNewResponseBodyData struct {
 	//
 	//         "content":"Chat content",
 	//
-	//         "role":"Role",//Valid values: user, assistant (robot)
+	//         "role":"Role",//Valid values: user (user), assistant (chatbot)
 	//
 	//     }
 	//
@@ -224,7 +224,7 @@ type QueryConversationDetailInfoNewResponseBodyData struct {
 	//
 	//   {
 	//
-	//     "content": "111Hello, age 222, gender male, I am the official consultant of *	- Auto. We have a new model called **; *	- is now available, starting at *	- RMB. It sold 	- units in *	- minutes. Would you like to learn more?",
+	//     "content": "Hello 111, age 222, male. I am the official consultant for *	- Motors. We have launched a new model, **; it is now on the market with a starting price of *	- ten thousand yuan, and 	- units were sold in *	- minutes. Would you like to know more?",
 	//
 	//     "role": "assistant"
 	//
@@ -264,6 +264,16 @@ type QueryConversationDetailInfoNewResponseBodyData struct {
 	//
 	// 30
 	Duration *int64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
+	// The encryption method. Valid values:
+	//
+	// - 0: no encryption
+	//
+	// - 1: MD5
+	//
+	// - 2: SHA256
+	//
+	// - 3: SM3
+	//
 	// example:
 	//
 	// 28
@@ -272,31 +282,33 @@ type QueryConversationDetailInfoNewResponseBodyData struct {
 	//
 	// example:
 	//
-	// Actively canceled
+	// Manually canceled
 	FailedReason *string `json:"FailedReason,omitempty" xml:"FailedReason,omitempty"`
-	// The hangup direction. Valid values:
+	// The list of frozen skill snapshots at the start of the call.
+	FrozenSkills []*QueryConversationDetailInfoNewResponseBodyDataFrozenSkills `json:"FrozenSkills,omitempty" xml:"FrozenSkills,omitempty" type:"Repeated"`
+	// The hang-up direction. Valid values:
 	//
-	// - **0**: User.
+	// - **0**: user
 	//
-	// - **1**: Robot.
+	// - **1**: chatbot
 	//
 	// example:
 	//
 	// 0
 	HangupDirection *string `json:"HangupDirection,omitempty" xml:"HangupDirection,omitempty"`
-	// The import time. This value is a UNIX timestamp in milliseconds.
+	// The import time. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 43
 	ImportedTime *int64 `json:"ImportedTime,omitempty" xml:"ImportedTime,omitempty"`
-	// The major intent.
+	// The primary intent.
 	//
 	// example:
 	//
 	// A
 	MajorIntent *string `json:"MajorIntent,omitempty" xml:"MajorIntent,omitempty"`
-	// The variable information used at runtime, stored in key-value format in this field.
+	// The variable information used at runtime. The information is stored in this field as key-value pairs.
 	//
 	// example:
 	//
@@ -318,7 +330,7 @@ type QueryConversationDetailInfoNewResponseBodyData struct {
 	//
 	// }
 	Options *string `json:"Options,omitempty" xml:"Options,omitempty"`
-	// The external business serial number. You can use a unique ID for business association.
+	// The business transaction ID passed from external systems. You can use a unique ID to associate business data.
 	//
 	// example:
 	//
@@ -326,25 +338,25 @@ type QueryConversationDetailInfoNewResponseBodyData struct {
 	OutId *string `json:"OutId,omitempty" xml:"OutId,omitempty"`
 	// The output tag information.
 	OutputTags []*QueryConversationDetailInfoNewResponseBodyDataOutputTags `json:"OutputTags,omitempty" xml:"OutputTags,omitempty" type:"Repeated"`
-	// The time when the call was answered. This value is a UNIX timestamp in milliseconds.
+	// The time when the call was answered. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 12349732441
 	PickUpTime *int64 `json:"PickUpTime,omitempty" xml:"PickUpTime,omitempty"`
-	// The download URL of the recording file. This field is available only after a recording file is generated.
+	// The download URL of the recording file. This field is returned only after the recording file is generated.
 	//
 	// example:
 	//
 	// recording.oss.file
 	RecordingFileDownloadUrl *string `json:"RecordingFileDownloadUrl,omitempty" xml:"RecordingFileDownloadUrl,omitempty"`
-	// The time when the call ended. This value is a UNIX timestamp in milliseconds.
+	// The time when the call ended. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 7
 	ReleaseTime *int64 `json:"ReleaseTime,omitempty" xml:"ReleaseTime,omitempty"`
-	// The time when the call started. This value is a UNIX timestamp in milliseconds.
+	// The time when the call started. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -362,11 +374,11 @@ type QueryConversationDetailInfoNewResponseBodyData struct {
 	//
 	// 200005
 	StatusCode *string `json:"StatusCode,omitempty" xml:"StatusCode,omitempty"`
-	// The call status information returned by the carrier.
+	// The call status message returned by the carrier.
 	//
 	// example:
 	//
-	// Call ended (dual call)
+	// Call ended (two-way call)
 	StatusMsg *string `json:"StatusMsg,omitempty" xml:"StatusMsg,omitempty"`
 	// The task ID.
 	//
@@ -432,6 +444,10 @@ func (s *QueryConversationDetailInfoNewResponseBodyData) GetEncryptionType() *in
 
 func (s *QueryConversationDetailInfoNewResponseBodyData) GetFailedReason() *string {
 	return s.FailedReason
+}
+
+func (s *QueryConversationDetailInfoNewResponseBodyData) GetFrozenSkills() []*QueryConversationDetailInfoNewResponseBodyDataFrozenSkills {
+	return s.FrozenSkills
 }
 
 func (s *QueryConversationDetailInfoNewResponseBodyData) GetHangupDirection() *string {
@@ -554,6 +570,11 @@ func (s *QueryConversationDetailInfoNewResponseBodyData) SetFailedReason(v strin
 	return s
 }
 
+func (s *QueryConversationDetailInfoNewResponseBodyData) SetFrozenSkills(v []*QueryConversationDetailInfoNewResponseBodyDataFrozenSkills) *QueryConversationDetailInfoNewResponseBodyData {
+	s.FrozenSkills = v
+	return s
+}
+
 func (s *QueryConversationDetailInfoNewResponseBodyData) SetHangupDirection(v string) *QueryConversationDetailInfoNewResponseBodyData {
 	s.HangupDirection = &v
 	return s
@@ -630,6 +651,15 @@ func (s *QueryConversationDetailInfoNewResponseBodyData) SetVariables(v []*Query
 }
 
 func (s *QueryConversationDetailInfoNewResponseBodyData) Validate() error {
+	if s.FrozenSkills != nil {
+		for _, item := range s.FrozenSkills {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.OutputTags != nil {
 		for _, item := range s.OutputTags {
 			if item != nil {
@@ -651,6 +681,96 @@ func (s *QueryConversationDetailInfoNewResponseBodyData) Validate() error {
 	return nil
 }
 
+type QueryConversationDetailInfoNewResponseBodyDataFrozenSkills struct {
+	// The load mode.
+	//
+	// example:
+	//
+	// PRELOAD / ON_DEMAND
+	LoadMode *string `json:"LoadMode,omitempty" xml:"LoadMode,omitempty"`
+	// The skill business ID.
+	//
+	// example:
+	//
+	// 111111
+	SkillId *string `json:"SkillId,omitempty" xml:"SkillId,omitempty"`
+	// The skill name.
+	//
+	// example:
+	//
+	// Name
+	SkillName *string `json:"SkillName,omitempty" xml:"SkillName,omitempty"`
+	// The frozen skill version.
+	//
+	// example:
+	//
+	// V3-Test
+	SkillVersion *string `json:"SkillVersion,omitempty" xml:"SkillVersion,omitempty"`
+	// The version policy.
+	//
+	// example:
+	//
+	// PINNED / FOLLOW_CURRENT
+	VersionPolicy *string `json:"VersionPolicy,omitempty" xml:"VersionPolicy,omitempty"`
+}
+
+func (s QueryConversationDetailInfoNewResponseBodyDataFrozenSkills) String() string {
+	return dara.Prettify(s)
+}
+
+func (s QueryConversationDetailInfoNewResponseBodyDataFrozenSkills) GoString() string {
+	return s.String()
+}
+
+func (s *QueryConversationDetailInfoNewResponseBodyDataFrozenSkills) GetLoadMode() *string {
+	return s.LoadMode
+}
+
+func (s *QueryConversationDetailInfoNewResponseBodyDataFrozenSkills) GetSkillId() *string {
+	return s.SkillId
+}
+
+func (s *QueryConversationDetailInfoNewResponseBodyDataFrozenSkills) GetSkillName() *string {
+	return s.SkillName
+}
+
+func (s *QueryConversationDetailInfoNewResponseBodyDataFrozenSkills) GetSkillVersion() *string {
+	return s.SkillVersion
+}
+
+func (s *QueryConversationDetailInfoNewResponseBodyDataFrozenSkills) GetVersionPolicy() *string {
+	return s.VersionPolicy
+}
+
+func (s *QueryConversationDetailInfoNewResponseBodyDataFrozenSkills) SetLoadMode(v string) *QueryConversationDetailInfoNewResponseBodyDataFrozenSkills {
+	s.LoadMode = &v
+	return s
+}
+
+func (s *QueryConversationDetailInfoNewResponseBodyDataFrozenSkills) SetSkillId(v string) *QueryConversationDetailInfoNewResponseBodyDataFrozenSkills {
+	s.SkillId = &v
+	return s
+}
+
+func (s *QueryConversationDetailInfoNewResponseBodyDataFrozenSkills) SetSkillName(v string) *QueryConversationDetailInfoNewResponseBodyDataFrozenSkills {
+	s.SkillName = &v
+	return s
+}
+
+func (s *QueryConversationDetailInfoNewResponseBodyDataFrozenSkills) SetSkillVersion(v string) *QueryConversationDetailInfoNewResponseBodyDataFrozenSkills {
+	s.SkillVersion = &v
+	return s
+}
+
+func (s *QueryConversationDetailInfoNewResponseBodyDataFrozenSkills) SetVersionPolicy(v string) *QueryConversationDetailInfoNewResponseBodyDataFrozenSkills {
+	s.VersionPolicy = &v
+	return s
+}
+
+func (s *QueryConversationDetailInfoNewResponseBodyDataFrozenSkills) Validate() error {
+	return dara.Validate(s)
+}
+
 type QueryConversationDetailInfoNewResponseBodyDataOutputTags struct {
 	// The tag ID.
 	//
@@ -662,7 +782,7 @@ type QueryConversationDetailInfoNewResponseBodyDataOutputTags struct {
 	//
 	// example:
 	//
-	// Evaluate the customer\\"s interest in the vehicle model and purchase likelihood
+	// Evaluate the customer\"s interest in the vehicle model and purchase likelihood
 	OutputTagDescription *string `json:"OutputTagDescription,omitempty" xml:"OutputTagDescription,omitempty"`
 	// The tag name.
 	//
@@ -674,7 +794,7 @@ type QueryConversationDetailInfoNewResponseBodyDataOutputTags struct {
 	//
 	// example:
 	//
-	// ["High (very positive, high conversion probability)"]
+	// ["High (very positive, high probability of conversion)"]
 	OutputTagValue *string `json:"OutputTagValue,omitempty" xml:"OutputTagValue,omitempty"`
 }
 
@@ -745,7 +865,7 @@ type QueryConversationDetailInfoNewResponseBodyDataVariables struct {
 	//
 	// user name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Indicates whether the variable is required.
+	// Specifies whether the variable is required.
 	//
 	// example:
 	//

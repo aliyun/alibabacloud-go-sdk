@@ -22,35 +22,35 @@ type iUpdateOuterAccountResponseBody interface {
 }
 
 type UpdateOuterAccountResponseBody struct {
-	// Status code. A value of 200 indicates that the request succeeded.
+	// The status code. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Indicates whether the operation succeeded. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: Succeeded
+	// - **true**: Successful.
 	//
-	// - **false**: Failed
+	// - **false**: Failed.
 	//
 	// example:
 	//
 	// true
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// Description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
-	// xxxx
+	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the API call is successful.
 	//
 	// example:
 	//

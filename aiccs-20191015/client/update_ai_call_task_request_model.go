@@ -58,35 +58,35 @@ type iUpdateAiCallTaskRequest interface {
 }
 
 type UpdateAiCallTaskRequest struct {
-	// The callable days.
+	// The allowed calling days.
 	//
 	// This parameter is required.
 	CallDay []*string `json:"CallDay,omitempty" xml:"CallDay,omitempty" type:"Repeated"`
-	// The expiration date of outbound call details (the specific deadline). Format: YYYY-MM-DD HH:mm:ss.
+	// The expiration date for outbound call details, which specifies the exact end time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2026-07-30 20:00:20
 	CallExpireDate *string `json:"CallExpireDate,omitempty" xml:"CallExpireDate,omitempty"`
-	// The expiration duration of outbound call details. Unit: minutes.
+	// The expiration duration for outbound call details. Unit: minutes.
 	//
 	// example:
 	//
 	// 10
 	CallExpireMinutes *int64 `json:"CallExpireMinutes,omitempty" xml:"CallExpireMinutes,omitempty"`
-	// The outbound call validity type. Valid values:
+	// The validity period type for outbound calls. Valid values:
 	//
-	// 0: Permanently valid.
+	// 0: Long-term validity.
 	//
 	// 1: Valid for a specified period after import.
 	//
-	// 2: Valid until a specified date.
+	// 2: Valid until a specified time.
 	//
 	// example:
 	//
 	// 0
 	CallExpireType *int64 `json:"CallExpireType,omitempty" xml:"CallExpireType,omitempty"`
-	// The retry interval. Unit: minutes. The maximum value is 120.
+	// The retry interval. Unit: minutes. The value cannot exceed 120.
 	//
 	// example:
 	//
@@ -94,16 +94,17 @@ type UpdateAiCallTaskRequest struct {
 	CallRetryInterval *int64 `json:"CallRetryInterval,omitempty" xml:"CallRetryInterval,omitempty"`
 	// The reasons for retrying failed calls.
 	CallRetryReason []*string `json:"CallRetryReason,omitempty" xml:"CallRetryReason,omitempty" type:"Repeated"`
-	// The number of retries. The maximum value is 3.
+	// The maximum number of retries. The value cannot exceed 3.
 	//
 	// example:
 	//
 	// 2
 	CallRetryTimes *int64 `json:"CallRetryTimes,omitempty" xml:"CallRetryTimes,omitempty"`
-	// The callable time periods.
+	// The allowed calling periods.
 	//
 	// This parameter is required.
-	CallTime     []*string `json:"CallTime,omitempty" xml:"CallTime,omitempty" type:"Repeated"`
+	CallTime []*string `json:"CallTime,omitempty" xml:"CallTime,omitempty" type:"Repeated"`
+	// The list of allowed calling time periods. Each element is represented as a JSON string that contains startTime and endTime.
 	CallableTime []*string `json:"CallableTime,omitempty" xml:"CallableTime,omitempty" type:"Repeated"`
 	// The line encoding.
 	//
@@ -111,24 +112,24 @@ type UpdateAiCallTaskRequest struct {
 	//
 	// JILIANG_***_***_NET
 	LineEncoding *string `json:"LineEncoding,omitempty" xml:"LineEncoding,omitempty"`
-	// The customer-provided line number.
+	// The phone number of the customer-provided line.
 	//
 	// example:
 	//
 	// 152****3120
 	LinePhoneNum *string `json:"LinePhoneNum,omitempty" xml:"LinePhoneNum,omitempty"`
-	// Specifies whether to enable retry. Valid values:
+	// Specifies whether to enable retries. Valid values:
 	//
-	// - true: Enabled.
+	// - true: Enables retries.
 	//
-	// - false (default): Disabled.
+	// - false: Disables retries. This is the default value.
 	//
 	// example:
 	//
 	// true
 	MissCallRetry *bool  `json:"MissCallRetry,omitempty" xml:"MissCallRetry,omitempty"`
 	OwnerId       *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The number type. This parameter is used when the creation source is engine-based.
+	// The number type. This parameter is used when the creation source is engine creation. Valid values:
 	//
 	// 0: Alibaba Cloud number.
 	//
@@ -142,19 +143,21 @@ type UpdateAiCallTaskRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The creation source. Valid values:
 	//
-	// 0: Created by agent.
+	// 0: Created by an agent.
 	//
-	// 1: Created by engine.
+	// 1: Created by an engine.
+	//
+	// This parameter cannot be modified and does not need to be specified.
 	//
 	// example:
 	//
-	// Cannot be modified. You do not need to specify this parameter
+	// 0
 	Source *int64 `json:"Source,omitempty" xml:"Source,omitempty"`
 	// The start mode. Valid values:
 	//
-	// - IMMEDIATE: Starts immediately.
+	// - IMMEDIATE: Starts the task immediately.
 	//
-	// - SCHEDULE: Starts at a scheduled time.
+	// - SCHEDULE: Starts the task at a scheduled time.
 	//
 	// This parameter is required.
 	//
@@ -162,7 +165,7 @@ type UpdateAiCallTaskRequest struct {
 	//
 	// IMMEDIATE
 	StartType *string `json:"StartType,omitempty" xml:"StartType,omitempty"`
-	// The task concurrency. The maximum value is 500.
+	// The task concurrency. The value cannot exceed 500.
 	//
 	// This parameter is required.
 	//
@@ -170,7 +173,7 @@ type UpdateAiCallTaskRequest struct {
 	//
 	// 57
 	TaskCps *int64 `json:"TaskCps,omitempty" xml:"TaskCps,omitempty"`
-	// The ID of the task to update.
+	// The ID of the task to be updated.
 	//
 	// This parameter is required.
 	//
@@ -178,15 +181,15 @@ type UpdateAiCallTaskRequest struct {
 	//
 	// 1187**************
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The task name. The name must be unique within the same account.
+	// The name of the task. The name must be unique within the same account.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// TestTask
+	// Test task
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The preset start time of the task. The value is a UNIX timestamp in milliseconds. This parameter is valid and required when StartType is set to SCHEDULE. The task automatically starts at the time specified by this parameter.
+	// The preset start time of the task. The value is a timestamp in milliseconds. This parameter is valid and required only when the StartType parameter is set to SCHEDULE. The task automatically starts at the specified time.
 	//
 	// example:
 	//

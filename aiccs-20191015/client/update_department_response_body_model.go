@@ -24,17 +24,17 @@ type iUpdateDepartmentResponseBody interface {
 }
 
 type UpdateDepartmentResponseBody struct {
-	// The status code. A value of 200 indicates that the request succeeded.
+	// The status code. A value of 200 indicates that the request was successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Indicates whether the operation succeeded. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// - **true**: Succeeded
+	// - **true**: The request was successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The request failed.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type UpdateDepartmentResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int64 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -58,11 +58,11 @@ type UpdateDepartmentResponseBody struct {
 	//
 	// 98B032F5-6473-4EAC-8BA8-C28993513A1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API was invoked successfully. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: The operation was successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The operation failed.
 	//
 	// example:
 	//

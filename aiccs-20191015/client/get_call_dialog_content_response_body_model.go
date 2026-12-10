@@ -164,7 +164,7 @@ type GetCallDialogContentResponseBodyData struct {
 	//
 	// example:
 	//
-	// [{\\"content\\":\\"您好。\\",\\"role\\":\\"assistant\\"},{\\"content\\":\\"不用了。\\",\\"role\\":\\"user\\"},{\\"content\\":\\"呃，不用了，再见，谢谢。\\",\\"role\\":\\"user\\"}]
+	// [{\"content\":\"您好。\",\"role\":\"assistant\"},{\"content\":\"不用了。\",\"role\":\"user\"},{\"content\":\"呃，不用了，再见，谢谢。\",\"role\":\"user\"}]
 	DialogContent *string `json:"DialogContent,omitempty" xml:"DialogContent,omitempty"`
 }
 

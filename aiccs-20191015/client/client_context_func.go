@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// Invoke the AddHotlineNumber API to add a hotline number.
+// Adds a hotline number.
 //
 // Description:
 //
@@ -103,7 +103,7 @@ func (client *Client) AddHotlineNumberWithContext(ctx context.Context, tmpReq *A
 
 // Summary:
 //
-// Adds one or more inbound numbers.
+// Adds inbound numbers.
 //
 // @param tmpReq - AddInboundNumberRequest
 //
@@ -177,7 +177,7 @@ func (client *Client) AddInboundNumberWithContext(ctx context.Context, tmpReq *A
 
 // Summary:
 //
-// Adds a large language model.
+// Adds a large language model gateway.
 //
 // @param tmpReq - AddLargeModelRequest
 //
@@ -263,7 +263,7 @@ func (client *Client) AddLargeModelWithContext(ctx context.Context, tmpReq *AddL
 
 // Summary:
 //
-// Creates a large language model application.
+// Creates a model application.
 //
 // @param tmpReq - AddModelApplicationRequest
 //
@@ -401,7 +401,7 @@ func (client *Client) AddModelApplicationWithContext(ctx context.Context, tmpReq
 
 // Summary:
 //
-// Invoke AddOuterAccount to add an external account.
+// Adds an external account.
 //
 // @param request - AddOuterAccountRequest
 //
@@ -441,7 +441,7 @@ func (client *Client) AddOuterAccountWithContext(ctx context.Context, request *A
 
 // Summary:
 //
-// Invoke AddSkillGroup to create an external skill group.
+// Creates an external skill group.
 //
 // @param request - AddSkillGroupRequest
 //
@@ -649,7 +649,7 @@ func (client *Client) AiccsSmartCallWithContext(ctx context.Context, request *Ai
 
 // Summary:
 //
-// Invoke the AiccsSmartCallOperate API to initiate a specified action during an Intelligent outbound call. This API is only used for scenarios such as parallel transfer to a human agent or allowing a human agent to listen in on the man-machine dialogue.
+// Invokes the AiccsSmartCallOperate operation to initiate a specified action during an intelligent outbound call. This operation applies only to scenarios such as parallel transfer to a human agent, where the agent can monitor the man-machine dialogue.
 //
 // @param request - AiccsSmartCallOperateRequest
 //
@@ -717,7 +717,7 @@ func (client *Client) AiccsSmartCallOperateWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Invoke AnswerCall to answer an incoming call.
+// Answers an incoming call.
 //
 // @param request - AnswerCallRequest
 //
@@ -781,23 +781,23 @@ func (client *Client) AnswerCallWithContext(ctx context.Context, request *Answer
 
 // Summary:
 //
-// Append job details.
+// Appends task details.
 //
 // Description:
 //
-// - After creating an Intelligent Contact Robot calling job, you can invoke this API to append job details.
+// After you create an intelligent contact robot call task, you can call this operation to append task details.
 //
-// - Before invoking this API, ensure that you already have a successfully created Intelligent Contact Robot calling job.
+// Before you call this operation, make sure that you have a successfully created intelligent contact robot call task.
 //
-// - If you do not have a successfully created Intelligent Contact Robot calling job, you can click **Create Job*	- on the [Task Management](https://aiccs.console.aliyun.com/job/list) interface or create a job by using the [CreateTask](https://help.aliyun.com/document_detail/2718003.html) API.
+// If you do not have a successfully created intelligent contact robot call task, you can click Create Task on the [Task Management](https://aiccs.console.aliyun.com/job/list) page or call the [CreateTask](https://help.aliyun.com/document_detail/2718003.html) operation to create a task.
 //
-// ### Queries per second (QPS) limits
+// ### Rate limit
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Call frequency per user: not limited.
 //
-// - API frequency: 500 queries per second (QPS).
+// - API rate limit: 500 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - AttachTaskRequest
 //
@@ -855,6 +855,10 @@ func (client *Client) AttachTaskWithContext(ctx context.Context, request *Attach
 	return _result, _err
 }
 
+// Summary:
+//
+// Creates multiple quality check tasks.
+//
 // @param request - BatchCreateQualityProjectsRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -921,17 +925,17 @@ func (client *Client) BatchCreateQualityProjectsWithContext(ctx context.Context,
 
 // Summary:
 //
-// This operation cancels calls from a call task. You cannot cancel a call if its detail record is already in the pending call queue or is in progress.
+// Cancels a voice call task. If detail records have entered the pending call queue or are currently being called, they cannot be canceled.
 //
 // Description:
 //
-// - Use this operation to cancel calls. Alternatively, you can manually cancel calls in the console by navigating to **Call Task Management*	- > **Manage*	- > **Execution Records*	- > **Pending**.
+// - You can call this operation to cancel a voice call task. You can also manually cancel the task on the **Voice Call Task Management*	- > **Manage*	- > **Execution Records*	- > **Pending*	- page.
 //
-// - Before calling this operation, ensure you have created a call task and imported callee data.
+// - Before you call this operation, make sure that you have created a voice call task and imported the callee data.
 //
-// - If you have not created a call task, you can create one and import callee data on the **Call Task Management*	- page. You can also call the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926815.html) and [ImportTaskNumberDatas]() operations.
+// - If you do not have an existing voice call task, you can create a task and import callee data on the Voice Call Task Management page, or call the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) and [ImportTaskNumberDatas](https://help.aliyun.com/document_detail/2926815.html) operations to create a task and import callee data.
 //
-// - Canceling a call task may affect your business. Please proceed with caution.
+// - Canceling a voice call task may affect your business. Proceed with caution.
 //
 // @param tmpReq - CancelAiCallDetailsRequest
 //
@@ -1013,23 +1017,23 @@ func (client *Client) CancelAiCallDetailsWithContext(ctx context.Context, tmpReq
 
 // Summary:
 //
-// Cancel an Intelligent Contact Robot calling job.
+// Cancels an intelligent contact robot call task.
 //
 // Description:
 //
-// - You can invoke this API to cancel an Intelligent Contact Robot calling job, or manually cancel the job in the [Task Management](https://aiccs.console.aliyun.com/job/list) interface.
+// - You can call this operation to cancel an intelligent contact robot call task, or manually cancel the task on the [Task Management](https://aiccs.console.aliyun.com/job/list) page.
 //
-// - After an Intelligent Contact Robot calling job is canceled, it cannot be started again. Proceed with caution.
+// - After an intelligent contact robot call task is canceled, it cannot be restarted. Proceed with caution.
 //
-// - If you want to pause a job and restart it later, you can manually pause the job in the [Task Management](https://aiccs.console.aliyun.com/job/list) interface or pause it by using the [StopTask](https://help.aliyun.com/document_detail/2718006.html) API.
+// - If you want to pause a task and restart it later, you can manually pause the task on the [Task Management](https://aiccs.console.aliyun.com/job/list) page or call the [StopTask](https://help.aliyun.com/document_detail/2718006.html) operation to pause the task.
 //
-// ### Queries per second (QPS) limits
+// ### Rate limit
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Rate limit per user: None.
 //
-// - API frequency: 500 queries per second (QPS).
+// - API rate limit: 500 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - CancelTaskRequest
 //
@@ -1085,11 +1089,11 @@ func (client *Client) CancelTaskWithContext(ctx context.Context, request *Cancel
 
 // Summary:
 //
-// Invoke ChangeChatAgentStatus to modify the Live Support status.
+// Modifies the status of an online customer service agent.
 //
 // Description:
 //
-// > Currently, only changing the Live Support status to offline is supported.
+// Currently, you can only change the status of an online customer service agent to offline.
 //
 // @param request - ChangeChatAgentStatusRequest
 //
@@ -1143,6 +1147,10 @@ func (client *Client) ChangeChatAgentStatusWithContext(ctx context.Context, requ
 	return _result, _err
 }
 
+// Summary:
+//
+// Updates the status of a quality inspection task based on the task ID.
+//
 // @param request - ChangeQualityProjectStatusRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -1193,23 +1201,23 @@ func (client *Client) ChangeQualityProjectStatusWithContext(ctx context.Context,
 
 // Summary:
 //
-// Create an agent account in the Cloud Customer Service System and return the agent ID.
+// Creates an agent account in Cloud Customer Service System and returns the agent ID.
 //
 // Description:
 //
-// - Before calling this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).
+// - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
 //
-// - If you need to specify skill group information, refer to the guidance in [Request Parameters](#api-detail-35).
+// - If you need to specify skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
 //
-// - You can manage agents by calling [DeleteAgent](https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent) to delete an agent or [UpdateAgent](https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent) to update agent data.
+// - You can call [DeleteAgent](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-deleteagent) to delete an agent, or call [UpdateAgent](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent) to update agent data and manage agents.
 //
-// ### QPS Limit
+// ### QPS limits
 //
-// - Per-user call frequency: No rate limiting.
+// - Call frequency per user: Not limited.
 //
-// - API call frequency: 100 queries per second (QPS).
+// - API frequency: 100 calls per second.
 //
-// > If the total calls from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
 //
 // @param request - CreateAgentRequest
 //
@@ -1280,7 +1288,7 @@ func (client *Client) CreateAgentWithContext(ctx context.Context, request *Creat
 //
 // Description:
 //
-// Before creating a voice call task, use an agent to perform a test call to confirm that the results meet your requirements.
+// Before creating a voice call task, use an agent to perform a test call to ensure that the results meet your requirements.
 //
 // @param tmpReq - CreateAiCallTaskRequest
 //
@@ -1434,21 +1442,21 @@ func (client *Client) CreateAiCallTaskWithContext(ctx context.Context, tmpReq *C
 
 // Summary:
 //
-// Creates an intelligent outbound call task. You can set the task type, task name, outbound caller numbers, callee number deduplication policy, and more when creating the task.
+// Creates an intelligent outbound call task. You can specify the task type, task name, caller numbers, and callee number deduplication policy when you create the task.
 //
 // Description:
 //
-// - The **Data*	- parameter in the response is the task ID.
+// - The **Data*	- parameter in the response of this operation is the task ID.
 //
-// - After you create an intelligent outbound call task, you can call the [UpdateAiOutboundTask](https://help.aliyun.com/document_detail/2718021.html) operation to update the task.
+// - After you create an intelligent outbound call task, you can call the [UpdateAiOutboundTask](https://help.aliyun.com/document_detail/2718021.html) operation to update the task if needed.
 //
-// ### QPS limit
+// ### Rate limit
 //
-// - Per-user call frequency: not throttled.
+// - Rate limit per user: None.
 //
-// - API frequency: 20 calls per second.
+// - API rate limit: 20 calls per second.
 //
-// > If the total calls from multiple users exceed the API frequency, throttling is triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param tmpReq - CreateAiOutboundTaskRequest
 //
@@ -1542,19 +1550,19 @@ func (client *Client) CreateAiOutboundTaskWithContext(ctx context.Context, tmpRe
 
 // Summary:
 //
-// Creates a batch for an Intelligent Outbound Calling job based on the instance ID and job ID, enabling data under the job to be queried by batch.
+// Creates a task batch for an intelligent outbound calling task based on the instance ID and task ID so that data under the task can be queried by batch.
 //
 // Description:
 //
-// Before invoking this API, we recommend that you confirm the instance ID and job ID. For guidance on how to obtain them, see the instructions in [Request Parameters](#api-detail-35).
+// Before you call this operation, confirm the instance ID and task ID. For more information, see the instructions in the [Request parameters](#api-detail-35) section.
 //
-// ### QPS limit
+// ### QPS limits
 //
-// - Per-user invocation frequency: 20 queries per second (QPS).
+// - Calls per user: 20 calls per second.
 //
-// - API-wide invocation frequency: 20 queries per second (QPS).
+// - API rate limit: 20 calls per second.
 //
-// > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - CreateAiOutboundTaskBatchRequest
 //
@@ -1602,21 +1610,21 @@ func (client *Client) CreateAiOutboundTaskBatchWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Creates department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department name. Upon successful creation, the department ID is returned.
+// Creates department information based on the AICCS instance ID and department name, and returns the department ID upon successful creation.
 //
 // Description:
 //
-// - If you need to update department information, you can invoke the [UpdateDepartment](https://help.aliyun.com/document_detail/2717977.html) API.
+// - To update department information, call the [UpdateDepartment](https://help.aliyun.com/document_detail/2717977.html) operation.
 //
-// - After successfully creating department information by invoking this API, the **Data*	- field in the response contains the department ID. If you need to query the department ID later, you can invoke the [GetAllDepartment](https://help.aliyun.com/document_detail/2717975.html) API.
+// - After you successfully call this operation to create department information, the **Data*	- response parameter indicates the department ID. To query the department ID later, call the [GetAllDepartment](https://help.aliyun.com/document_detail/2717975.html) operation.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limit
 //
-// - Per-user invocation frequency: 100 times/second.
+// - Calls per second per user: 100.
 //
-// - API invocation frequency: 100 times/second.
+// - API calls per second: 100.
 //
-// > Throttling is triggered if the total invocations from multiple users exceed the API frequency limit.
+// > Throttling is also triggered if the total number of calls from multiple users exceeds the API rate limit.
 //
 // @param request - CreateDepartmentRequest
 //
@@ -1662,6 +1670,10 @@ func (client *Client) CreateDepartmentWithContext(ctx context.Context, request *
 	return _result, _err
 }
 
+// Summary:
+//
+// Creates an outbound call task.
+//
 // @param request - CreateOutboundTaskRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -1766,6 +1778,10 @@ func (client *Client) CreateOutboundTaskWithContext(ctx context.Context, request
 	return _result, _err
 }
 
+// Summary:
+//
+// Creates a quality check task.
+//
 // @param request - CreateQualityProjectRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -1846,6 +1862,10 @@ func (client *Client) CreateQualityProjectWithContext(ctx context.Context, reque
 	return _result, _err
 }
 
+// Summary:
+//
+// Creates a quality check rule.
+//
 // @param request - CreateQualityRuleRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -1904,21 +1924,21 @@ func (client *Client) CreateQualityRuleWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Create a skill group based on the skill group name and channel type.
+// Creates a skill group based on the skill group name and channel type.
 //
 // Description:
 //
-// - This API allows you to define information such as the external display name and description of the skill group. For details, see [Request Parameters](#api-detail-35).
+// - You can use this operation to define the display name and description of a skill group. For more information, see [Request parameters](#api-detail-35).
 //
-// - The **Data*	- parameter returned by this API is the ID of the successfully created skill group.
+// - The **Data*	- parameter returned by this operation is the ID of the created skill group.
 //
-// ### Queries per second (QPS) limits
+// ### Rate limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Call frequency per user: Unlimited.
 //
-// - API frequency: 1000 queries per second.
+// - API rate: 1,000 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API rate, throttling is triggered.
 //
 // @param request - CreateSkillGroupRequest
 //
@@ -1986,21 +2006,21 @@ func (client *Client) CreateSkillGroupWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Create an Artificial Intelligence Cloud Call Service robot outbound calling job.
+// Creates an outbound call task for the Artificial Intelligence Cloud Call Service chatbot.
 //
 // Description:
 //
-// - You can invoke this API to create a job, or create one in the **Artificial Intelligence Cloud Call Service console*	- > **Outbound Robot (Standard Edition)*	- > [Task Management](https://aiccs.console.aliyun.com/job/list) by clicking **Create Job**.
+// - You can call this operation to create a task, or go to the **Artificial Intelligence Cloud Call Service console*	- > **Intelligent Outbound Chatbot (Standard Edition)*	- > [Task Management](https://aiccs.console.aliyun.com/job/list) and click **Create Task**.
 //
-// - After invoking this API, the **Data*	- field in the response contains the unique job ID of the robot outbound calling task.
+// - After you call this operation, the **Data*	- response parameter returns the unique task ID of the chatbot outbound call task.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Call frequency per user: Not limited.
 //
-// - API frequency: 500 queries per second (QPS).
+// - API frequency: 500 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
 //
 // @param request - CreateTaskRequest
 //
@@ -2104,7 +2124,7 @@ func (client *Client) CreateTaskWithContext(ctx context.Context, request *Create
 
 // Summary:
 //
-// Create an agent that enables password-free login to the Cloud Customer Service System based on a User Account.
+// Creates an agent for passwordless logon to the Cloud Customer Service System based on a user account.
 //
 // @param request - CreateThirdSsoAgentRequest
 //
@@ -2179,23 +2199,23 @@ func (client *Client) CreateThirdSsoAgentWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Deletes an agent account in the Cloud Customer Service System based on the instance ID and agent account name.
+// Deletes an agent account in the Xixi Cloud Customer Service System based on the instance ID and agent account name.
 //
 // Description:
 //
-// - Before deletion, we recommend that you confirm the agent account name and instance ID to be deleted. For guidance on how to obtain them, see the description of [Request Parameters](#api-detail-35).
+// - Before deleting an agent account, verify the agent account name and instance ID. For more information, see the instructions in the [Request parameters](#api-detail-35) section.
 //
-// - If an agent is accidentally deleted, you can invoke the [CreateAgent](https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-createagent) API to recreate the agent.
+// - If you delete an agent account by mistake, you can call the [CreateAgent](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-createagent) operation to recreate the agent account.
 //
-// > If an account is re-added after deletion, the agent ID remains unchanged.
+// > If you add the account again after it is deleted, the agent ID remains unchanged.
 //
-// ### Queries per second (QPS) Limit
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Call frequency per user: Not limited.
 //
-// - API frequency: 100 queries per second.
+// - API frequency: 100 calls per second.
 //
-// > Throttling is triggered if the total invocations from multiple users exceed the API frequency limit.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
 //
 // @param request - DeleteAgentRequest
 //
@@ -2247,23 +2267,23 @@ func (client *Client) DeleteAgentWithContext(ctx context.Context, request *Delet
 
 // Summary:
 //
-// Deletes an Intelligent Outbound Calling job by instance ID and job ID. After deletion, the job will no longer appear in the outbound calling job list.
+// Deletes an AI outbound call task based on the instance ID and task ID. After the task is deleted, it cannot be retrieved when you query the list of outbound call tasks.
 //
 // Description:
 //
 //	Notice: Deletion is a sensitive operation. Proceed with caution.
 //
-// - Before deletion, we recommend that you confirm the job ID and related information. You can call the [GetAiOutboundTaskList](https://help.aliyun.com/document_detail/2718026.html) API to view the outbound calling job list and verify the task name, description, and corresponding job ID.
+// - Before deletion, confirm the ID and information of the task to be deleted. You can call the [GetAiOutboundTaskList](https://help.aliyun.com/document_detail/2718026.html) operation to view the list of outbound call tasks and confirm the task name, description, and corresponding task ID.
 //
-// - If you need to recreate an Intelligent Outbound Calling job, you can call the [CreateAiOutboundTask](https://help.aliyun.com/document_detail/312260.html) API.
+// - To recreate an AI outbound call task, call the [CreateAiOutboundTask](https://help.aliyun.com/document_detail/312260.html) operation.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 20 times/second.
+// - Call frequency per user: 20 calls per second.
 //
-// - API invocation frequency: 20 times/second.
+// - API rate limit: 20 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - DeleteAiOutboundTaskRequest
 //
@@ -2311,23 +2331,23 @@ func (client *Client) DeleteAiOutboundTaskWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Deletes department information based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department ID.
+// Deletes department information based on the AICCS instance ID and department ID.
 //
 // Description:
 //
 // - Deletion is a sensitive operation. Proceed with caution.
 //
-// - Before invoking this API, we recommend that you confirm the AICCS instance ID and department ID. For guidance on how to obtain them, see the instructions in [Request Parameters](#api-detail-35).
+// - Before calling this operation, confirm the AICCS instance ID and department ID. Refer to the instructions in the [request parameters](#api-detail-35) section to obtain them.
 //
-// - If you accidentally delete department information, you can call the [CreateDepartment](https://help.aliyun.com/document_detail/2717974.html) API to recreate it.
+// - If you accidentally delete department information, you can call the [CreateDepartment](https://help.aliyun.com/document_detail/2717974.html) operation to recreate it.
 //
-// ### Queries per second (QPS) limit
+// ### QPS limits
 //
-// - Per-user invocation frequency: 100 times/second.
+// - Rate limit per user: 100 calls per second.
 //
-// - API invocation frequency: 100 times/second.
+// - API rate limit: 100 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - DeleteDepartmentRequest
 //
@@ -2375,7 +2395,7 @@ func (client *Client) DeleteDepartmentWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Invoke the DeleteHotlineNumber API to delete a configured hotline number.
+// Deletes a configured hotline number.
 //
 // @param request - DeleteHotlineNumberRequest
 //
@@ -2421,6 +2441,10 @@ func (client *Client) DeleteHotlineNumberWithContext(ctx context.Context, reques
 	return _result, _err
 }
 
+// Summary:
+//
+// Deletes an outbound task by outbound task ID.
+//
 // @param request - DeleteOutboundTaskRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -2467,7 +2491,7 @@ func (client *Client) DeleteOutboundTaskWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Invoke DeleteOuterAccount to delete an external account by its external Account ID.
+// Deletes an external account based on the external account ID.
 //
 // @param request - DeleteOuterAccountRequest
 //
@@ -2505,6 +2529,10 @@ func (client *Client) DeleteOuterAccountWithContext(ctx context.Context, request
 	return _result, _err
 }
 
+// Summary:
+//
+// Deletes a quality inspection task by task ID.
+//
 // @param request - DeleteQualityProjectRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -2549,6 +2577,10 @@ func (client *Client) DeleteQualityProjectWithContext(ctx context.Context, reque
 	return _result, _err
 }
 
+// Summary:
+//
+// Deletes a quality check rule based on the rule ID.
+//
 // @param request - DeleteQualityRuleRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -2595,7 +2627,7 @@ func (client *Client) DeleteQualityRuleWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Deletes an external skill group based on the skill group ID and skill group channel type.
+// Deletes an external skill group by skill group ID and channel type.
 //
 // @param request - DeleteSkillGroupRequest
 //
@@ -2705,6 +2737,10 @@ func (client *Client) DescribeRecordDataWithContext(ctx context.Context, request
 	return _result, _err
 }
 
+// Summary:
+//
+// Modifies a quality inspection project.
+//
 // @param request - EditQualityProjectRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -2795,6 +2831,10 @@ func (client *Client) EditQualityProjectWithContext(ctx context.Context, request
 	return _result, _err
 }
 
+// Summary:
+//
+// Modifies a quality check rule based on the quality check rule ID.
+//
 // @param request - EditQualityRuleRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -2855,6 +2895,10 @@ func (client *Client) EditQualityRuleWithContext(ctx context.Context, request *E
 	return _result, _err
 }
 
+// Summary:
+//
+// Modifies a quality check rule tag based on the tag ID.
+//
 // @param request - EditQualityRuleTagRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -2901,7 +2945,7 @@ func (client *Client) EditQualityRuleTagWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Invoke EncryptPhoneNum to encrypt the User\\"s Phone number.
+// Encrypts the mobile phone number of a user.
 //
 // @param request - EncryptPhoneNumRequest
 //
@@ -2941,7 +2985,7 @@ func (client *Client) EncryptPhoneNumWithContext(ctx context.Context, request *E
 
 // Summary:
 //
-// Retrieve or recover a call.
+// Retrieves or resumes a call.
 //
 // @param request - FetchCallRequest
 //
@@ -3071,21 +3115,21 @@ func (client *Client) FinishHotlineServiceWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Generate a message channel access signature based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and agent account name.
+// Generates a message channel access signature based on the AICCS instance ID and the agent account name.
 //
 // Description:
 //
-// - You can invoke this API to generate a message channel access signature. The **Data*	- field in the response contains the MessageBox message channel signature code.
+// - You can call this operation to generate a message channel access signature. The **Data*	- parameter in the response is the MessageBox message channel signature code.
 //
-// - Before invoking the API, we recommend that you confirm your AICCS instance ID. For instructions on how to obtain it, see the description of [Request Parameters](#api-detail-35).
+// - Before calling this operation, confirm the AICCS instance ID. Refer to the instructions in the [request parameters](#api-detail-35) section to obtain the ID.
 //
-// ### Queries per second (QPS) limit
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Call frequency per user: Not throttled.
 //
-// - API-wide frequency: 100 queries per second.
+// - API frequency: 100 calls per second.
 //
-// > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+// > Throttling is also triggered if the total number of calls from multiple users exceeds the API frequency limit.
 //
 // @param request - GenerateWebSocketSignRequest
 //
@@ -3253,6 +3297,10 @@ func (client *Client) GetAgentBasisStatusWithContext(ctx context.Context, tmpReq
 	return _result, _err
 }
 
+// Summary:
+//
+// Retrieves agent information by agent ID.
+//
 // @param request - GetAgentByIdRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -3363,21 +3411,21 @@ func (client *Client) GetAgentDetailReportWithContext(ctx context.Context, tmpRe
 
 // Summary:
 //
-// Obtain real-time agent detail data grouped by instance, department, and skill group (real-time data).
+// Retrieves real-time details of agents grouped by instance, department, and skill group.
 //
 // Description:
 //
-// - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).
+// - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
 //
-// - If you need to specify department or skill group information, refer to the instructions in the [Request Parameters](#api-detail-35) section.
+// - If you need to specify department and skill group information, refer to the instructions in the [request parameters](#api-detail-35) section.
 //
-// ### queries per second (QPS) Limit
+// ### Rate limit
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Rate limit per user: None.
 //
-// - API frequency: 10 requests per second.
+// - API rate limit: 10 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - GetAgentIndexRealTimeRequest
 //
@@ -3501,21 +3549,21 @@ func (client *Client) GetAgentServiceStatusWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// Obtain agent-level statistics under hotline monitoring. Supports querying by instance, time range, agent, and department group.
+// Retrieves agent-level statistics for hotline monitoring. Supports querying by instance, time range, agent, and department grouping.
 //
 // Description:
 //
-// - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).
+// - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
 //
-// - If you need to specify agent or department information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
+// - If you need to specify agent or department information, refer to the instructions in the [Request parameters](#api-detail-35) section.
 //
-// ### queries per second (QPS) limit
+// ### QPS limit
 //
-// - Per-user invocation frequency: 100 times per second.
+// - Call frequency per user: 100 calls per second.
 //
-// - API-wide invocation frequency: 100 times per second.
+// - API frequency: 100 calls per second.
 //
-// > Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
 //
 // @param tmpReq - GetAgentStatisticsRequest
 //
@@ -3667,19 +3715,19 @@ func (client *Client) GetAiOutboundTaskDetailWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Obtain task execution details by instance ID and job ID.
+// Queries the execution details of a task based on the instance ID and task ID.
 //
 // Description:
 //
-// The task execution details include the total number of jobs, job batches, outbound call numbers, corresponding call counts, execution status, and other information.
+// The task execution details include information such as the total number of tasks, task batches, outbound call numbers and their corresponding call counts, and execution statuses.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 100 times/second.
+// - Call frequency per user: 100 calls per second.
 //
-// - API invocation frequency: 100 times/second.
+// - API frequency: 100 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
 //
 // @param request - GetAiOutboundTaskExecDetailRequest
 //
@@ -3719,21 +3767,21 @@ func (client *Client) GetAiOutboundTaskExecDetailWithContext(ctx context.Context
 
 // Summary:
 //
-// Retrieve the outbound call job list by instance ID and Task Type.
+// Queries a list of outbound call tasks based on the instance ID and task type.
 //
 // Description:
 //
-// - The job list contains job information, including job ID, Task Status, Task Name, task completion rate, and more. For details, see [Response parameters](#api-detail-40).
+// - The task list is a list of task information. The task information includes the task ID, task status, task name, and task completion rate. For more information, see [Response parameters](#api-detail-40).
 //
-// - If you need to update job information, you can invoke the [UpdateAiOutboundTask](https://help.aliyun.com/document_detail/2718021.html) API.
+// - To update task information, call the [UpdateAiOutboundTask](https://help.aliyun.com/document_detail/2718021.html) operation.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 100 times/second.
+// - Rate limit per user: 100 calls per second.
 //
-// - API invocation frequency: 100 times/second.
+// - API rate limit: 100 calls per second.
 //
-// > Throttling is triggered if the total invocations from multiple users exceed the API frequency limit.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - GetAiOutboundTaskListRequest
 //
@@ -3881,7 +3929,7 @@ func (client *Client) GetAllDepartmentWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Retrieves the upload address for a voice memo recording.
+// Retrieves the upload URL for voice notes.
 //
 // @param request - GetAudioNoteUploadUrlRequest
 //
@@ -3989,27 +4037,27 @@ func (client *Client) GetCallDialogContentWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Obtain the URL of a call recording file based on the call creation time and the unique call ID, and then retrieve the call recording file using the URL.
+// Retrieves the URL of a call recording file based on the call creation time and the unique call ID.
 //
 // Description:
 //
-// ### Prerequisites
+// ### Before you begin
 //
-// Before invoking this API, ensure that call recording was enabled during the invocation of the [RobotCall](https://help.aliyun.com/document_detail/223270.html) API and that you successfully received the recording receipt, indicating that the recording file has been generated. Otherwise, an invalid URL will be returned.
+// Before you call this operation, make sure that call recording is enabled when you call the [RobotCall](https://help.aliyun.com/document_detail/223270.html) operation and that a recording receipt is successfully obtained. This means the recording file is generated. Otherwise, an invalid URL is returned.
 //
-// ### How-To
+// ### Usage notes
 //
-// This API serves as a supplementary method to the recording receipt. If the URL in the recording receipt message expires, you can use this API to obtain a new recording URL. By default, the validity period of the recording receipt URL is three days.
+// This operation is a supplementary operation for recording receipts. If the URL in the recording receipt message expires, you can call this operation to obtain a new recording URL. By default, the URL in a recording receipt is valid for three days.
 //
-// > We recommend that you directly download the recording content using the recording receipt URL and save it locally, rather than relying on the receipt URL, to avoid issues caused by expiration.
+// > Download and save the recording content locally by using the recording receipt URL instead of relying on the receipt URL to avoid expiration issues.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Rate limit per user: none.
 //
-// - API frequency: 500 queries per second (QPS).
+// - API rate limit: 500 calls per second.
 //
-// > Throttling will be triggered if the total invocations from multiple users exceed the API frequency limit.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - GetCallSoundRecordRequest
 //
@@ -4069,7 +4117,7 @@ func (client *Client) GetCallSoundRecordWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Invoke the GetConfigNumList API to obtain the hotline settings number list.
+// Queries the list of hotline configuration numbers.
 //
 // @param request - GetConfigNumListRequest
 //
@@ -4109,7 +4157,7 @@ func (client *Client) GetConfigNumListWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// You can invoke the GetCustomerInfo API to obtain membership details by Workbench membership ID.
+// Retrieves the details of a member based on the workspace member ID.
 //
 // @param request - GetCustomerInfoRequest
 //
@@ -4149,23 +4197,23 @@ func (client *Client) GetCustomerInfoWithContext(ctx context.Context, request *G
 
 // Summary:
 //
-// Queries skill group categories and the skill group list by AICCS instance ID and agent ID.
+// Queries skill group categories and skill groups based on the AICCS instance ID and agent ID.
 //
 // Description:
 //
-// - The skill groups returned by this API are grouped by department ID, which can be specified when you [create a skill group](https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-createskillgroup).
+// - The skill groups queried by this operation are grouped by department ID. You can specify the department ID when you [create a skill group](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-createskillgroup).
 //
-// - To query detailed skill group information, you can invoke the [QuerySkillGroups](https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-queryskillgroups) API.
+// - To query detailed skill group information, call the [QuerySkillGroups](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-queryskillgroups) operation.
 //
-// - Before invoking this API, you should confirm the AICCS instance ID and agent ID. For guidance on how to obtain them, see the description of [Request Parameters](#api-detail-35).
+// - Before calling this operation, verify the AICCS instance ID and agent ID. For more information, see the instructions in the [Request parameters](#api-detail-35) section.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 1000 queries per second.
+// - Call frequency per user: 1,000 calls per second.
 //
-// - API-wide invocation frequency: 1000 queries per second.
+// - API frequency: 1,000 calls per second.
 //
-// > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
 //
 // @param request - GetDepGroupTreeDataRequest
 //
@@ -4205,21 +4253,21 @@ func (client *Client) GetDepGroupTreeDataWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Obtain department-level status metrics under hotline monitoring. Supports queries by instance, time range, and department group.
+// Retrieves the department-level status metrics for hotline monitoring. Supports queries by instance, time range, and department group.
 //
 // Description:
 //
-// - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).
+// - Before calling this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
 //
-// - If you need to specify department information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
+// - If you need to specify department information, refer to the instructions in the [request parameters](#api-detail-35) section.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 100 times/second.
+// - Call frequency per user: 100 calls per second.
 //
-// - API-wide invocation frequency: 100 times/second.
+// - API frequency: 100 calls per second.
 //
-// > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
 //
 // @param tmpReq - GetDepartmentalLatitudeAgentStatusRequest
 //
@@ -4265,19 +4313,19 @@ func (client *Client) GetDepartmentalLatitudeAgentStatusWithContext(ctx context.
 
 // Summary:
 //
-// Obtain the current service details of a hotline agent based on the instance ID and agent account name.
+// Queries the current service details of a hotline agent based on the instance ID and agent account name.
 //
 // Description:
 //
-// The hotline agent details include information such as agent posture status, agent ID, and heartbeat signature. For more information, see [Response parameters](#api-detail-40).
+// The hotline agent details include the agent status, agent ID, heartbeat signature, and other information. For more information, see [Response parameters](#api-detail-40).
 //
-// ### Queries per second (QPS) limit
+// ### QPS limits
 //
-// - Per-user invocation frequency: Rate Limiting is not applied.
+// - Rate limit per user: None.
 //
-// - API frequency: 100 queries per second (QPS).
+// - API rate limit: 100 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - GetHotlineAgentDetailRequest
 //
@@ -4317,29 +4365,29 @@ func (client *Client) GetHotlineAgentDetailWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Obtain detailed data metrics by hotline agent dimension (T+1). Supports grouping queries by instance, time range, department, and skill group.
+// Queries the details of hotline agent dimension (T+1) data. Supports querying by instance, time range, department, and skill group.
 //
 // Description:
 //
-// - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/document_detail/276009.html) and [created an instance](https://help.aliyun.com/document_detail/276011.html).
+// - Before you call this operation, make sure that you have [activated the service](https://help.aliyun.com/document_detail/276009.html) and [created an instance](https://help.aliyun.com/document_detail/276011.html).
 //
-// - If you need to specify department or skill group information, refer to the instructions in the [Request Parameters](#api-detail-35) section.
+// - If you need to specify department and skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
 //
 // > Query logic priority:
 //
-// > - If GroupIds is not empty, query data metrics under the specified skill groups.
+// > - If GroupIds is not empty, the system queries the data metrics under the specified skill groups.
 //
-// > - Otherwise, if DepIds is not empty, query data metrics under the corresponding department groups.
+// > - Otherwise, if DepIds is not empty, the system queries the data metrics under the specified departments.
 //
-// > - Otherwise, query data metrics under the AICCS instance.
+// > - Otherwise, the system queries the data metrics under the AICCS instance.
 //
-// ### QPS Limit
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Call frequency per user: Not limited.
 //
-// - API frequency: 10 queries per second (QPS).
+// - API frequency: 10 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
 //
 // @param request - GetHotlineAgentDetailReportRequest
 //
@@ -4407,21 +4455,21 @@ func (client *Client) GetHotlineAgentDetailReportWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries the hotline agent status in the Cloud Customer Service System by AICCS instance ID and agent account name.
+// Queries the hotline agent status in the Cloud Customer Service System based on the AICCS instance ID and agent account name.
 //
 // Description:
 //
-// - Before invoking this API, confirm the AICCS instance information and the agent account name. For guidance on how to obtain these details, see the description in [Request Parameters](#api-detail-35).
+// Before calling this operation, verify the AICCS instance information and agent account name. For more information, see the instructions in the [request parameters](#api-detail-35) section.
 //
-// - To retrieve detailed information about a hotline agent, you can invoke the [GetHotlineAgentDetail](https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail) API.
+// To obtain hotline agent details, call the [GetHotlineAgentDetail](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-gethotlineagentdetail) operation.
 //
-// ### Queries per second (QPS) Limit
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Calls per user: Not throttled.
 //
-// - API-wide frequency: 200 queries per second.
+// - API frequency: 200 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
 //
 // @param request - GetHotlineAgentStatusRequest
 //
@@ -4469,17 +4517,17 @@ func (client *Client) GetHotlineAgentStatusWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Invoke the GetHotlineCallAction API to query the result data of call actions.
+// Queries the result data of hotline call actions.
 //
 // Description:
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 50 times/second.
+// - Call frequency per user: 50 calls per second.
 //
-// - API invocation frequency: 100 times/second.
+// - API frequency: 100 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > Throttling is also triggered if the total call volume from multiple users exceeds the API rate limit.
 //
 // @param request - GetHotlineCallActionRequest
 //
@@ -4547,21 +4595,21 @@ func (client *Client) GetHotlineCallActionWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Retrieve detailed (T+1) data by hotline skill group dimension. Supports grouping by instance, time range, department, and skill group.
+// Retrieves the T+1 data details for hotline skill groups. Supports data retrieval by instance, time range, department, and skill group.
 //
 // Description:
 //
-// - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/document_detail/276009.html) and [created an instance](https://help.aliyun.com/document_detail/276011.html).
+// - Before you call this operation, make sure that you have [activated the service](https://help.aliyun.com/document_detail/276009.html) and [created an instance](https://help.aliyun.com/document_detail/276011.html).
 //
-// - If you need to specify agent, department, or skill group information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
+// - If you need to specify agent, department, or skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: No Rate Limiting.
+// - Call frequency per user: Not throttled.
 //
-// - API frequency: 10 queries per second.
+// - API frequency: 10 calls per second.
 //
-// > Throttle will be triggered if the total invocations from multiple users exceed the API frequency limit.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
 //
 // @param request - GetHotlineGroupDetailReportRequest
 //
@@ -4629,7 +4677,7 @@ func (client *Client) GetHotlineGroupDetailReportWithContext(ctx context.Context
 
 // Summary:
 //
-// Invoke the GetHotlineMessageLog API to retrieve hotline message records.
+// Retrieves hotline message logs.
 //
 // @param request - GetHotlineMessageLogRequest
 //
@@ -4669,7 +4717,7 @@ func (client *Client) GetHotlineMessageLogWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Invoke the GetHotlineRuntimeInfo API to query hotline runtime information.
+// Queries the hotline runtime information.
 //
 // @param request - GetHotlineRuntimeInfoRequest
 //
@@ -4709,21 +4757,21 @@ func (client *Client) GetHotlineRuntimeInfoWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Obtain service statistics under hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.
+// Retrieves service statistics for hotline monitoring. Supports grouped queries by instance, time dimension, agent, department, and skill group.
 //
 // Description:
 //
-// - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).
+// - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
 //
-// - If you need to provide agent, department, or skill group information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
+// - To specify agent, department, or skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 100 times per second.
+// - Call frequency per user: 100 calls per second.
 //
-// - API-wide invocation frequency: 100 times per second.
+// - API frequency: 100 calls per second.
 //
-// > Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
 //
 // @param tmpReq - GetHotlineServiceStatisticsRequest
 //
@@ -4777,7 +4825,7 @@ func (client *Client) GetHotlineServiceStatisticsWithContext(ctx context.Context
 
 // Summary:
 //
-// Obtain the queue length of hotline members.
+// Retrieves the number of hotline customers in the queue.
 //
 // @param request - GetHotlineWaitingNumberRequest
 //
@@ -4817,29 +4865,29 @@ func (client *Client) GetHotlineWaitingNumberWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Retrieves current data statistics metrics (real-time data), supporting queries grouped by instance ID, department, or skill group.
+// Queries current data statistical metrics (real-time data) and supports grouped queries by instance ID, department, and skill group.
 //
 // Description:
 //
-// - Current data statistics metrics include cumulative metrics for the current day and real-time metrics.
+// - Current data statistical metrics include daily cumulative metrics and current metrics.
 //
-// - To specify department or skill group information, follow the instructions in the [request parameters](#api-detail-35) descriptions to obtain the required values.
+// - To fill in department and skill group information, refer to the instructions in the [Request parameters](#api-detail-35) description.
 //
 // > Query logic priority:
 //
-// > - If GroupIds is not empty, the data metrics for the corresponding skill group list are queried.
+// > - If GroupIds is not empty, the data metrics under the corresponding skill group list are queried.
 //
-// > - Otherwise, if DepIds is not empty, the data metrics for the corresponding department list are queried.
+// > - Otherwise, if DepIds is not empty, the data metrics under the corresponding department list are queried.
 //
-// > - Otherwise, the data metrics for the AICCS instance are queried.
+// > - Otherwise, the data metrics under the AICCS instance are queried.
 //
-// ### QPS limit
+// ### QPS limits
 //
-// - Per-user call frequency: No throttling.
+// - Call frequency per user: Not throttled.
 //
 // - API frequency: 100 calls per second.
 //
-// > If the total calls from multiple users exceed the API frequency, throttling is also triggered.
+// > If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.
 //
 // @param request - GetIndexCurrentValueRequest
 //
@@ -4889,6 +4937,10 @@ func (client *Client) GetIndexCurrentValueWithContext(ctx context.Context, reque
 	return _result, _err
 }
 
+// Summary:
+//
+// Retrieves a list of instances.
+//
 // @param request - GetInstanceListRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -4939,7 +4991,7 @@ func (client *Client) GetInstanceListWithContext(ctx context.Context, request *G
 
 // Summary:
 //
-// Invoke the GetMcuLvsIp API to query the hotline server IP address.
+// Queries the IP addresses of hotline servers.
 //
 // @param request - GetMcuLvsIpRequest
 //
@@ -4979,17 +5031,17 @@ func (client *Client) GetMcuLvsIpWithContext(ctx context.Context, request *GetMc
 
 // Summary:
 //
-// Obtain the number\\"s归属地 information based on the instance ID and phone number.
+// Retrieves the location information of a phone number based on the instance ID and phone number.
 //
 // Description:
 //
-// ### Queries per second (QPS) limit
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Call frequency per user: Not throttled.
 //
-// - API frequency: 100 queries per second (QPS).
+// - API frequency: 100 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.
 //
 // @param request - GetNumLocationRequest
 //
@@ -5029,21 +5081,21 @@ func (client *Client) GetNumLocationWithContext(ctx context.Context, request *Ge
 
 // Summary:
 //
-// Obtain online agent information data under real-time monitoring. Support queries by instance, time range, agent, and department group.
+// Retrieves online agent information for online monitoring. Supports querying by instance, time range, agent, and department.
 //
 // Description:
 //
-// - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).
+// - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
 //
-// - If you need to specify agent or department information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
+// - If you need to enter agent or department information, refer to the instructions in the [request parameters](#api-detail-35) description.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 100 times per second.
+// - Call frequency per user: 100 calls per second.
 //
-// - API-wide invocation frequency: 100 times per second.
+// - API call frequency: 100 calls per second.
 //
-// > Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.
+// > If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.
 //
 // @param tmpReq - GetOnlineSeatInformationRequest
 //
@@ -5093,21 +5145,21 @@ func (client *Client) GetOnlineSeatInformationWithContext(ctx context.Context, t
 
 // Summary:
 //
-// Obtain the volume of Online Services under online monitoring. Support grouped queries by instance, time range, agent, department, and skill group.
+// Retrieves the online service volume in online monitoring. Supports grouped queries by instance, time range, agent, department, and skill group.
 //
 // Description:
 //
-// - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).
+// - Before you call this API operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
 //
-// - If you need to specify agent, department, or skill group information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
+// - If you need to specify agent, department, or skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 100 times per second.
+// - Call frequency per user: 100 calls per second.
 //
-// - API-wide invocation frequency: 100 times per second.
+// - API frequency: 100 calls per second.
 //
-// > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
 //
 // @param tmpReq - GetOnlineServiceVolumeRequest
 //
@@ -5161,7 +5213,7 @@ func (client *Client) GetOnlineServiceVolumeWithContext(ctx context.Context, tmp
 
 // Summary:
 //
-// Retrieve the list of external hotline numbers.
+// Retrieves a list of external hotline numbers.
 //
 // @param request - GetOutbounNumListRequest
 //
@@ -5213,7 +5265,7 @@ func (client *Client) GetOutbounNumListWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Invoke GetQualityProjectDetail to obtain the quality inspection job details.
+// Queries the details of a quality inspection task.
 //
 // @param request - GetQualityProjectDetailRequest
 //
@@ -5261,7 +5313,7 @@ func (client *Client) GetQualityProjectDetailWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Invoke GetQualityProjectList to obtain the quality inspection job list.
+// Queries the list of quality check tasks.
 //
 // @param request - GetQualityProjectListRequest
 //
@@ -5327,6 +5379,10 @@ func (client *Client) GetQualityProjectListWithContext(ctx context.Context, requ
 	return _result, _err
 }
 
+// Summary:
+//
+// Retrieves the task logs of a quality inspection node.
+//
 // @param request - GetQualityProjectLogRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -5371,6 +5427,10 @@ func (client *Client) GetQualityProjectLogWithContext(ctx context.Context, reque
 	return _result, _err
 }
 
+// Summary:
+//
+// Retrieves the quality inspection task report.
+//
 // @param request - GetQualityResultRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -5447,6 +5507,10 @@ func (client *Client) GetQualityResultWithContext(ctx context.Context, request *
 	return _result, _err
 }
 
+// Summary:
+//
+// Retrieves the details of a quality check rule.
+//
 // @param request - GetQualityRuleDetailRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -5491,6 +5555,10 @@ func (client *Client) GetQualityRuleDetailWithContext(ctx context.Context, reque
 	return _result, _err
 }
 
+// Summary:
+//
+// Retrieves a list of quality check rules.
+//
 // @param request - GetQualityRuleListRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -5539,6 +5607,10 @@ func (client *Client) GetQualityRuleListWithContext(ctx context.Context, request
 	return _result, _err
 }
 
+// Summary:
+//
+// Retrieves the list of quality check rule tags.
+//
 // @param request - GetQualityRuleTagListRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -5581,21 +5653,21 @@ func (client *Client) GetQualityRuleTagListWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Obtain queue information under the skill group dimension in online monitoring. Supports queries grouped by instance, time range, department, and skill group.
+// Retrieves queue information at the skill group dimension for online monitoring. Supports queries grouped by instance, time range, department, and skill group.
 //
 // Description:
 //
-// - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).
+// - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
 //
-// - If you need to specify department or skill group information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
+// - If you need to specify department and skill group information, refer to the instructions in the [request parameters](#api-detail-35) description to obtain the information.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 100 times per second.
+// - Call frequency per user: 100 calls per second.
 //
-// - API-wide invocation frequency: 100 times per second.
+// - API call frequency: 100 calls per second.
 //
-// > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API call frequency, throttling is also triggered.
 //
 // @param tmpReq - GetQueueInformationRequest
 //
@@ -5645,7 +5717,7 @@ func (client *Client) GetQueueInformationWithContext(ctx context.Context, tmpReq
 
 // Summary:
 //
-// Invoke the GetRecordData API to obtain a recording file.
+// Retrieves the recording file.
 //
 // @param request - GetRecordDataRequest
 //
@@ -5773,21 +5845,21 @@ func (client *Client) GetRtcTokenWithContext(ctx context.Context, request *GetRt
 
 // Summary:
 //
-// Obtain agent service capacity data under online monitoring. Supports queries by instance, time range, and department group.
+// Retrieves the service capacity data of agents in departments under online monitoring. Supports queries by instance, time range, and department grouping.
 //
 // Description:
 //
-// - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).
+// - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
 //
-// - If you need to specify department information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
+// - If you need to specify department information, refer to the instructions in the [Request parameters](#api-detail-35) section.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limit
 //
-// - Per-user invocation frequency: 100 times per second.
+// - Calls per second per user: 100.
 //
-// - API-wide invocation frequency: 100 times per second.
+// - API calls per second: 100.
 //
-// > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param tmpReq - GetSeatInformationRequest
 //
@@ -5833,21 +5905,21 @@ func (client *Client) GetSeatInformationWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
-// Obtain the service status metrics of skill groups. Support grouped queries by instance, time range, department, and skill group.
+// Queries the service status metrics of skill groups. Supports querying by instance, time range, department, and skill group.
 //
 // Description:
 //
-// - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).
+// - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
 //
-// - If you need to specify department or skill group information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
+// - If you need to specify department and skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 100 times per second.
+// - Per-user call frequency: 100 calls per second.
 //
-// - API-wide invocation frequency: 100 times per second.
+// - API call frequency: 100 calls per second.
 //
-// > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.
 //
 // @param tmpReq - GetSkillGroupAgentStatusDetailsRequest
 //
@@ -5897,21 +5969,21 @@ func (client *Client) GetSkillGroupAgentStatusDetailsWithContext(ctx context.Con
 
 // Summary:
 //
-// Obtain the aggregated agent status metrics for skill groups under hotline monitoring. Supports grouped queries by instance, time range, department, and skill group.
+// Queries the summary status of agents in skill groups under hotline monitoring. Supports querying by instance, time range, department, and skill group.
 //
 // Description:
 //
-// - Before invoking this API, ensure that you have [activated the service](https://help.aliyun.com/zh/aiccs/user-guide/activate-aiccs?spm=a2c4g.11186623.0.0.38365923RQDwdH) and [created an instance](https://help.aliyun.com/zh/aiccs/user-guide/create-an-instance?spm=a2c4g.11186623.0.0.8e0b5a2fWNeRUn).
+// - Before you call this operation, make sure that you have [activated the service](https://www.alibabacloud.com/help/en/aiccs/user-guide/activate-aiccs) and [created an instance](https://www.alibabacloud.com/help/en/aiccs/user-guide/create-an-instance).
 //
-// - If you need to specify department or skill group information, refer to the guidance in the [Request Parameters](#api-detail-35) section.
+// - If you need to specify department and skill group information, refer to the instructions in the [request parameters](#api-detail-35) section.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 100 times per second.
+// - Call frequency per user: 100 calls per second.
 //
-// - API-wide invocation frequency: 100 times per second.
+// - API frequency: 100 calls per second.
 //
-// > Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.
+// > If the total number of calls from multiple users exceeds the API frequency, throttling is triggered.
 //
 // @param tmpReq - GetSkillGroupAndAgentStatusSummaryRequest
 //
@@ -6269,7 +6341,7 @@ func (client *Client) HangUpDoubleCallWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Invoke HangupCall to execute the agent hang-up operation.
+// Hangs up a call for an agent.
 //
 // @param request - HangupCallRequest
 //
@@ -6333,13 +6405,13 @@ func (client *Client) HangupCallWithContext(ctx context.Context, request *Hangup
 
 // Summary:
 //
-// Hangs up a call in Communication Intelligence Engine.
+// Hangs up a call proactively in the intelligent communication engine.
 //
 // Description:
 //
-// - Before you hang up a call in Communication Intelligence Engine, ensure that a call has been initiated by a large model.
+// - Before proactively hanging up a call in the intelligent communication engine, ensure that a call initiated by a large language model is in progress.
 //
-// - If a call has not been initiated, use the [LlmSmartCall](https://help.aliyun.com/document_detail/2862828.html) or [LlmSmartCallEncrypt](https://help.aliyun.com/document_detail/2881065.html) operation to do so.
+// - If no call initiated by a large language model is in progress, you can initiate a call by calling the [LlmSmartCall](https://help.aliyun.com/document_detail/2862828.html) or [LlmSmartCallEncrypt](https://help.aliyun.com/document_detail/2881065.html) operation.
 //
 // @param request - HangupOperateRequest
 //
@@ -6387,7 +6459,7 @@ func (client *Client) HangupOperateWithContext(ctx context.Context, request *Han
 
 // Summary:
 //
-// Hang up a third-party call.
+// Disconnects a third-party call.
 //
 // @param request - HangupThirdCallRequest
 //
@@ -6451,7 +6523,7 @@ func (client *Client) HangupThirdCallWithContext(ctx context.Context, request *H
 
 // Summary:
 //
-// Hold the call.
+// Places a call on hold.
 //
 // @param request - HoldCallRequest
 //
@@ -6675,7 +6747,7 @@ func (client *Client) HotlineSessionQueryWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Imports a single phone number record.
+// Imports data for a single phone number.
 //
 // @param tmpReq - ImportOneTaskPhoneNumberRequest
 //
@@ -6757,17 +6829,17 @@ func (client *Client) ImportOneTaskPhoneNumberWithContext(ctx context.Context, t
 
 // Summary:
 //
-// Imports callee data for a voice call task.
+// Imports called party data for a call task.
 //
 // Description:
 //
-// - You can call this operation to import callee data, or import callee data on the **Call Task Management*	- page by clicking Import Callee Data, downloading the template, and uploading the file.
+// - You can call this operation to import called party data, or go to the **Call Task Management*	- page, click Import Called Party Data, download the template, and upload a file to import the data.
 //
-// - This operation currently supports only the JSON data type for importing callee data.
+// - This operation currently supports only the JSON data type for importing called party data.
 //
-// - Before calling this operation, make sure that you have a successfully created call task.
+// - Before calling this operation, ensure that a call task has been created.
 //
-// - If you do not have a successfully created call task, create one on the **Call Task Management*	- page or by calling the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) operation.
+// - If you do not have a call task, you can create one on the **Call Task Management*	- page or by calling the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) operation.
 //
 // @param tmpReq - ImportTaskNumberDatasRequest
 //
@@ -6847,21 +6919,21 @@ func (client *Client) ImportTaskNumberDatasWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// Import outbound call callee numbers based on the instance ID and job ID.
+// Imports outbound called numbers based on the instance ID and task ID.
 //
 // Description:
 //
-// - After importing outbound call callee numbers, the outbound calling job can operate normally.
+// - After you import outbound called numbers, the outbound call task can make calls normally.
 //
-// - Before invoking this API, we recommend that you confirm the instance ID and job ID. For more information, see [Request Parameters](#api-detail-35).
+// - Before you call this operation, verify the instance ID and task ID. For more information, see [Request parameters](#api-detail-35).
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 20 times/second.
+// - Calls per second (CPS) per user: 20.
 //
-// - API invocation frequency: 50 times/second.
+// - CPS per API: 50.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API CPS limit, throttling is triggered.
 //
 // @param tmpReq - InsertAiOutboundPhoneNumsRequest
 //
@@ -6921,6 +6993,10 @@ func (client *Client) InsertAiOutboundPhoneNumsWithContext(ctx context.Context, 
 	return _result, _err
 }
 
+// Summary:
+//
+// Supplements an outbound task based on the outbound task ID.
+//
 // @param request - InsertTaskDetailRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -6971,7 +7047,7 @@ func (client *Client) InsertTaskDetailWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Add a third party to the call.
+// Adds a third party to a call.
 //
 // @param request - JoinThirdCallRequest
 //
@@ -7163,11 +7239,11 @@ func (client *Client) ListAiccsRobotWithContext(ctx context.Context, request *Li
 
 // Summary:
 //
-// Lists the system and custom TTS voices available for large model-based outbound calls.
+// Retrieves the list of text-to-speech (TTS) voices supported for large model outbound calls, including system preset voices and personalized voices.
 //
 // Description:
 //
-// If you have not created and published any custom voices on the [Custom Voice](https://aiccs.console.aliyun.com/engine/voiceprint) page, the operation returns only system voices.
+// If you do not have any created and online voices on the [Personalized Voices](https://aiccs.console.aliyun.com/engine/voiceprint) page, only system preset voices are returned.
 //
 // @param request - ListAvailableTtsRequest
 //
@@ -7227,21 +7303,21 @@ func (client *Client) ListAvailableTtsWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Invoke ListChatRecordDetail to query online session details by time period.
+// Queries the details of online sessions within a specified time period.
 //
 // Description:
 //
-// This API queries information about completed online sessions within a specified time range, including session content. The query rules are as follows:
+// This operation queries online session information for sessions completed within a specified time period, including the session content. The query rules are as follows:
 //
-// - The maximum time span for the query is 1 Day.
+// - The maximum time span for a query is one day.
 //
-// - If only the query End Time is provided, the query Start Time is set to 1 hour before the End Time.
+// - If only the end time is specified, the start time is set to one hour before the end time.
 //
-// - If only the query Start Time is provided, the End Time is set to 1 hour after the Start Time.
+// - If only the start time is specified, the end time is set to one hour after the start time.
 //
-// - If neither time is provided, the End Time defaults to the current time, and the Start Time is set to 1 hour before the End Time.
+// - If neither is specified, the end time is set to the current time, and the start time is set to one hour before the end time.
 //
-// - If both times are provided but the time span exceeds 1 Day, an abnormal response is returned.
+// - If both are specified but the time span exceeds one day, an error message is returned.
 //
 // @param request - ListChatRecordDetailRequest
 //
@@ -7281,23 +7357,23 @@ func (client *Client) ListChatRecordDetailWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Query Intelligent Contact Bot conversation records.
+// Queries the conversation records of the intelligent contact robot.
 //
 // Description:
 //
-// - You can invoke this API to query Intelligent Contact Bot conversation records, or view them in the **Task Management*	- > **Details*	- > **View Conversation Records*	- interface.
+// - You can call this operation to query the conversation records of the intelligent contact robot. You can also view the records on the [**Task Management**](https://aiccs.console.aliyun.com/job/list) > **Details*	- > **View Conversation Records*	- page.
 //
-// - Before invoking this API, ensure that your created Intelligent Contact Bot calling job has successfully connected to at least one phone number.
+// - Before calling this operation, make sure that the intelligent contact robot call task you created has successfully connected calls.
 //
-// - If you do not have an existing Intelligent Contact Bot calling job, you can create and start a job in the [Task Management](https://aiccs.console.aliyun.com/job/list) interface, or use the [CreateTask](https://help.aliyun.com/document_detail/2718003.html) and [StartTask](https://help.aliyun.com/document_detail/2718005.html) APIs to create and start a job.
+// - If you do not have an existing intelligent contact robot call task, you can create and start a task on the [Task Management](https://aiccs.console.aliyun.com/job/list) page, or by calling the [CreateTask](https://help.aliyun.com/document_detail/2718003.html) and [StartTask](https://help.aliyun.com/document_detail/2718005.html) operations.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Call frequency per user: not limited.
 //
-// - API frequency: 500 queries per second (QPS).
+// - API frequency: 500 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
 //
 // @param request - ListDialogRequest
 //
@@ -7357,7 +7433,7 @@ func (client *Client) ListDialogWithContext(ctx context.Context, request *ListDi
 
 // Summary:
 //
-// Invoke ListHotlineRecord to query the hotline recording list by hotline session ID.
+// Queries a list of hotline recordings based on the hotline session ID.
 //
 // @param request - ListHotlineRecordRequest
 //
@@ -7397,21 +7473,21 @@ func (client *Client) ListHotlineRecordWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Query the list of hotline details by time period.
+// Queries hotline details based on a time range.
 //
 // Description:
 //
-// This API queries detailed hotline information within a specified time range, including hotline call information. The query rules are as follows:
+// This operation queries hotline details within a specified time range, including hotline call information. The query rules are as follows:
 //
-// - The maximum time span for the query is 1 Day.
+// - The maximum time span for a query is 1 day.
 //
-// - If only the query End Time is provided, the query Start Time is set to 1 hour before the End Time.
+// - If only the end time is specified, the start time is set to 1 hour before the end time.
 //
-// - If only the query Start Time is provided, the End Time is set to 1 hour after the Start Time.
+// - If only the start time is specified, the end time is set to 1 hour after the start time.
 //
-// - If neither time is provided, the End Time defaults to the current time, and the Start Time is set to 1 hour before the End Time.
+// - If neither is specified, the end time is set to the current time, and the start time is set to 1 hour before the end time.
 //
-// - If both times are provided but the time span exceeds 1 Day, an abnormal result is returned.
+// - If both are specified but the time span exceeds 1 day, an error is returned.
 //
 // @param request - ListHotlineRecordDetailRequest
 //
@@ -7501,21 +7577,21 @@ func (client *Client) ListOutboundPhoneNumberWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the call records of an intelligent contact robot.
+// Queries the call records of the intelligent contact robot.
 //
 // Description:
 //
 // - Before calling this operation, make sure that you have initiated an outbound call task by using the intelligent contact robot.
 //
-// - If you have not initiated an outbound call task by using the intelligent contact robot, call the [RobotCall](https://help.aliyun.com/document_detail/2717996.html) operation to initiate an outbound call task.
+// - If you have not initiated an outbound call task by using the intelligent contact robot, you can call the [RobotCall](https://help.aliyun.com/document_detail/2717996.html) operation to initiate an outbound call task.
 //
-// ### QPS limit
+// ### QPS limits
 //
-// - Per-user call frequency: not throttled.
+// - Call frequency per user: Not throttled.
 //
 // - API frequency: 500 calls per second.
 //
-// > If the total calls from multiple users exceed the API frequency, throttling is triggered.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is also triggered.
 //
 // @param request - ListRobotCallDialogRequest
 //
@@ -7575,21 +7651,21 @@ func (client *Client) ListRobotCallDialogWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Retrieves the list of robot node information based on the robot ID, which is the script ID.
+// Retrieves a list of robot nodes based on the robot ID, which is the script ID.
 //
 // Description:
 //
-// - Robot node information includes flow name, model name, node name, whether it is an output, and output ID.
+// - Robot node information includes the process name, model name, node name, whether to output, and output ID.
 //
-// - Before invoking this API, you can confirm the robot ID (that is, the script ID) by following the instructions in the [Request Parameters](#api-detail-35) section.
+// - Before you call this operation, make sure that you have confirmed the robot ID, which is the script ID. For more information, see the instructions in the [Request parameters](#api-detail-35) section.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Call frequency per user: Not limited.
 //
-// - API frequency: 500 queries per second (QPS).
+// - API frequency: 500 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
 //
 // @param request - ListRobotNodeRequest
 //
@@ -7645,21 +7721,23 @@ func (client *Client) ListRobotNodeWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// Queries the list of robot parameters by robot ID, which is also the script ID.
+// Queries the list of chatbot parameters based on the chatbot ID, which is the dialog flow ID.
 //
 // Description:
 //
-// - Before invoking this API, ensure that you have already added input parameters for the robot.
+// - Before calling this operation, make sure that you have added input parameters for the chatbot.
 //
-// - If your robot does not have any input parameters, go to the [**Script Management**](https://aiccs.console.aliyun.com/patter/list) > **Configuration*	- > **Input and Output Parameters*	- interface and click to add an input parameter.
+// - If you have not added input parameters for your chatbot, click Add Input Parameter on the **Dialog Flow Management*	- > **Configuration*	- > **Input and Output Parameters*	- page.
 //
-// ### Queries per second (QPS) Limit
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Call frequency per user: No throttling.
 //
-// - API frequency: 500 queries per second.
+// - API frequency: 500 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttle will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
+//
+// [**Script management**](https://aiccs.console.aliyun.com/patter/list)
 //
 // @param request - ListRobotParamsRequest
 //
@@ -7715,7 +7793,7 @@ func (client *Client) ListRobotParamsWithContext(ctx context.Context, request *L
 
 // Summary:
 //
-// Invoke ListRoles to obtain the list of all roles under a tenant.
+// Queries a list of all roles for a tenant.
 //
 // @param request - ListRolesRequest
 //
@@ -7755,17 +7833,17 @@ func (client *Client) ListRolesWithContext(ctx context.Context, request *ListRol
 
 // Summary:
 //
-// Query skill groups in the Cloud Customer Service System by instance ID and skill group channel type.
+// Queries skill groups in the Cloud Customer Service System based on the instance ID and skill group channel type.
 //
 // Description:
 //
-// ### Queries per second (QPS) limit
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Rate limit per user: Unlimited.
 //
-// - API frequency: 100 queries per second (QPS).
+// - API rate limit: 100 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - ListSkillGroupRequest
 //
@@ -7999,9 +8077,9 @@ func (client *Client) ListTaskDetailWithContext(ctx context.Context, request *Li
 //
 // Description:
 //
-// - This operation can be called only during an intelligent outbound call. When you call this operation, set the **CallId*	- request parameter to the unique receipt ID of the ongoing call.
+// - This API operation can only be successfully called during an intelligent outbound call. When calling this operation, note that the **CallId*	- request parameter must be set to the unique receipt ID of the ongoing call.
 //
-// - **CallId*	- is the **CallId*	- parameter returned by the [LlmSmartCallFullDuplex](https://help.aliyun.com/document_detail/2718012.html) operation.
+// - The **CallId*	- is the **CallId*	- response parameter returned when you call the [LlmSmartCallFullDuplex](https://help.aliyun.com/document_detail/2718012.html) operation.
 //
 // @param request - LlmFullDuplexCallOperateRequest
 //
@@ -8053,13 +8131,13 @@ func (client *Client) LlmFullDuplexCallOperateWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Intelligent outbound call based on an LLM.
+// Initiates an intelligent outbound call based on a large language model.
 //
 // Description:
 //
-// - Each API invocation supports adding only one called number. If you have multiple called numbers, invoke the API multiple times.
+// - You can add only one called number in a single API call. To add multiple called numbers, call the API multiple times.
 //
-// - Before initiating an intelligent call based on an LLM, ensure that you have created an LLM application in the [Application Management](https://aiccs.console.aliyun.com/engine/llmApp) interface and have successfully requested a real number in the Voice Service [Number Management](https://dyvmsnext.console.aliyun.com/number/list/normal) interface.
+// - Before you initiate an intelligent call based on a large language model, make sure that you have created a large language model application on the [Large Model Application Management](https://aiccs.console.aliyun.com/engine/llmApp) page and have successfully applied for a real number on the [Real Number Management](https://dyvmsnext.console.aliyun.com/number/list/normal) page of Voice Messaging.
 //
 // @param tmpReq - LlmSmartCallRequest
 //
@@ -8165,7 +8243,7 @@ func (client *Client) LlmSmartCallWithContext(ctx context.Context, tmpReq *LlmSm
 
 // Summary:
 //
-// Initiates a smart call to an encrypted number using a large language model.
+// Initiates an intelligent call to an encrypted number based on a large language model.
 //
 // @param tmpReq - LlmSmartCallEncryptRequest
 //
@@ -8255,21 +8333,21 @@ func (client *Client) LlmSmartCallEncryptWithContext(ctx context.Context, tmpReq
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// - Before calling this operation, make sure that you have configured the ASR callback URL.
+// - Before calling this operation, ensure that the ASR callback URL is configured.
 //
-// - This operation is available only to users whose UIDs are added to the whitelist.
+// - This operation is only available to specific users in the UID whitelist.
 //
-// - The request rate limit for a single user is 100 QPS.
+// - The request frequency limit for a single user is 100 QPS.
 //
-// - `CalledNumber` and `CallerNumber` are required parameters that specify the called number and the calling number, respectively.
+// - `CalledNumber` and `CallerNumber` are required parameters, which represent the called number and the caller display number, respectively.
 //
-// - Optional parameters such as `StartWordParam`, `TtsVoiceCode`, `TtsSpeed`, and `TtsVolume` allow you to customize the call experience. If these parameters are not specified, the default settings of the application are used.
+// - Optional parameters such as `StartWordParam`, `TtsVoiceCode`, `TtsSpeed`, and `TtsVolume` allow you to customize the call experience. If these parameters are not provided, the default settings of the application are used.
 //
-// - The `SessionTimeout` parameter specifies the maximum call duration in seconds. The call is automatically ended when the specified duration is exceeded. For the default value and valid range, refer to the relevant documentation.
+// - The `SessionTimeout` parameter is used to set the maximum call duration in seconds. The call is automatically ended when this duration is exceeded. For the default value and valid range, refer to the specific documentation.
 //
-// - The `OutId` field can be used to track a unique identifier in an external system. The value must be 1 to 32 bytes in length.
+// - The `OutId` field can be used to track a unique identifier in an external system. The length is limited to 1 to 32 bytes.
 //
 // @param tmpReq - LlmSmartCallFullDuplexRequest
 //
@@ -8351,7 +8429,7 @@ func (client *Client) LlmSmartCallFullDuplexWithContext(ctx context.Context, tmp
 
 // Summary:
 //
-// Invoke MakeCall to initiate a call.
+// Initiates a hotline call.
 //
 // @param request - MakeCallRequest
 //
@@ -8415,7 +8493,7 @@ func (client *Client) MakeCallWithContext(ctx context.Context, request *MakeCall
 
 // Summary:
 //
-// You can invoke MakeDoubleCall to initiate a call by using the server-side software development kit (SDK).
+// Initiates a call through the server-side SDK.
 //
 // @param request - MakeDoubleCallRequest
 //
@@ -8627,13 +8705,13 @@ func (client *Client) PageQueryAgentListNewWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the details of voice call tasks by page.
+// Performs a paging query to retrieve the details of call tasks.
 //
 // Description:
 //
-// - Before querying voice call task details, make sure that you have created a voice call task.
+// - Before querying call task details, make sure that you have created a call task.
 //
-// - If you have not created a voice call task, create one on the **Call Task Management*	- page or by calling the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) operation.
+// - If you have not created a call task, you can create one on the **Call Task Management*	- page or by calling the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) operation.
 //
 // @param tmpReq - QueryAiCallDetailPageRequest
 //
@@ -8955,7 +9033,7 @@ func (client *Client) QueryAiVoiceAgentDetailWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the details of a specified agent, including basic information, branch information, and version information.
+// Queries the details of a specified agent, including the basic information, branch information, and version information.
 //
 // Description:
 //
@@ -8963,13 +9041,13 @@ func (client *Client) QueryAiVoiceAgentDetailWithContext(ctx context.Context, re
 //
 // - This operation queries the details of a communication agent.
 //
-// - If both `BranchId` and `VersionId` are empty, the latest published version configuration of the currently active branch is returned. If the active branch has only a draft version, no configuration is returned.
+// - If both `BranchId` and `VersionId` are left empty, the configuration of the latest published version of the current active branch is returned. If the active branch has only a draft version, no configuration is returned.
 //
-// - If only `BranchId` has a value, the latest published version configuration of the specified branch is returned. If the branch has only a draft version, no configuration is returned.
+// - If only `BranchId` is specified, the configuration of the latest published version of the specified branch is returned. If the branch has only a draft version, no configuration is returned.
 //
-// - If both `BranchId` and `VersionId` have values, the configuration of the specified version is returned.
+// - If both `BranchId` and `VersionId` are specified, the configuration of the specified version is returned.
 //
-// - When `BranchDeployStatus = 1` (branch is deployed and online) and `VersionPublishStatus = 1` (version is published), the branch configuration is the one used by imported outbound call tasks.
+// - When `BranchDeployStatus = 1` (the branch is deployed and online) and `VersionPublishStatus = 1` (the version is published), the branch configuration is the one used by currently imported outbound call tasks.
 //
 // @param request - QueryAiVoiceAgentDetailNewRequest
 //
@@ -9025,11 +9103,11 @@ func (client *Client) QueryAiVoiceAgentDetailNewWithContext(ctx context.Context,
 //
 // Description:
 //
-// - You can use this operation to query call details. You can also view call details in the **Call Task Management*	- > **Details*	- > **Execution Records*	- > **Completed*	- > **Call Details*	- page.
+// - You can call this operation to query call details. You can also view call details on the **Call task management*	- > **Details*	- > **Execution records*	- > **Completed*	- > **Call details*	- page.
 //
-// - Before calling this operation, make sure that you have created a call task and imported callee data.
+// - Before you call this operation, make sure that you have created a call task and imported the called numbers.
 //
-// - If you do not have a created call task, create a call task and import callee data on the **Call Task Management*	- page, or use the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) and [ImportTaskNumberDatas](https://help.aliyun.com/document_detail/2926815.html) operations to create a call task and import callee data.
+// - If you do not have a call task, you can create a call task and import called numbers on the **Call task management*	- page, or call the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) and [ImportTaskNumberDatas](https://help.aliyun.com/document_detail/2926815.html) operations to create a call task and import called numbers.
 //
 // @param request - QueryConversationDetailInfoRequest
 //
@@ -9093,15 +9171,15 @@ func (client *Client) QueryConversationDetailInfoWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries the details of a call task and call conversation information.
+// Queries the details of call tasks and call records.
 //
 // Description:
 //
-// - You can use this operation to query call details. You can also view call details in the **Call Task Management*	- > **Details*	- > **Execution Records*	- > **Completed*	- > **Call Details*	- console.
+// - You can call this operation to query call details. You can also view call details on the **Call Task Management*	- > **Details*	- > **Execution Records*	- > **Completed*	- > **Call Details*	- page.
 //
-// - Before calling this operation, make sure that you have created a call task and imported callee data.
+// - Before calling this operation, make sure that you have created a call task and imported the called numbers.
 //
-// - If you do not have a created call task, create a call task and import callee data in the **Call Task Management*	- console, or use the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) and [ImportTaskNumberDatas](https://help.aliyun.com/document_detail/2926815.html) operations to create a call task and import callee data.
+// - If you do not have a call task, you can create a call task and import called numbers on the **Call Task Management*	- page, or call the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) and [ImportTaskNumberDatas](https://help.aliyun.com/document_detail/2926815.html) operations to create a call task and import called numbers.
 //
 // @param request - QueryConversationDetailInfoNewRequest
 //
@@ -9169,7 +9247,7 @@ func (client *Client) QueryConversationDetailInfoNewWithContext(ctx context.Cont
 
 // Summary:
 //
-// Invoke QueryHotlineInQueue to obtain hotline agent data for a skill group by skill group ID.
+// Queries the agent data of a hotline skill group based on the skill group ID.
 //
 // @param request - QueryHotlineInQueueRequest
 //
@@ -9325,6 +9403,10 @@ func (client *Client) QueryInboundCallIdWithContext(ctx context.Context, request
 	return _result, _err
 }
 
+// Summary:
+//
+// Queries outbound call tasks.
+//
 // @param request - QueryOutboundTaskRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -9423,19 +9505,19 @@ func (client *Client) QueryOutboundTaskWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the skill group list of the Cloud Customer Service System by instance ID.
+// Queries the skill groups of the Cloud Customer Service System based on the instance ID.
 //
 // Description:
 //
-// This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see [Response elements](#api-detail-40).
+// This operation queries information about skill groups, such as the display name, description, channel type, and ID. For more information, see [Response parameters](#api-detail-40).
 //
-// ### QPS limit
+// ### QPS limits
 //
-// - Single-user call frequency: not throttled.
+// - Calls per user: Unlimited.
 //
-// - API frequency: 1,000 calls per second.
+// - API rate limit: 1,000 calls per second.
 //
-// > If the total calls from multiple users exceed the API frequency, throttling is triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - QuerySkillGroupsRequest
 //
@@ -9497,6 +9579,10 @@ func (client *Client) QuerySkillGroupsWithContext(ctx context.Context, request *
 	return _result, _err
 }
 
+// Summary:
+//
+// Queries the details of outbound tasks.
+//
 // @param request - QueryTaskDetailRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -9595,7 +9681,7 @@ func (client *Client) QueryTaskDetailWithContext(ctx context.Context, request *Q
 
 // Summary:
 //
-// Invoke the QueryTickets API to query ticket information.
+// Queries ticket information.
 //
 // @param tmpReq - QueryTicketsRequest
 //
@@ -9693,19 +9779,19 @@ func (client *Client) QueryTicketsWithContext(ctx context.Context, tmpReq *Query
 
 // Summary:
 //
-// Queries contact data based on instance, contact ID list, session ID list, and other conditions.
+// Queries touch data based on conditions such as the instance ID, touch IDs, and session IDs.
 //
 // Description:
 //
-// This operation queries contact data, including contact status, session acceptor, agent name, contact channel, satisfaction score, and evaluation status. For more information, see [Response elements](#api-detail-40).
+// This operation queries touch data such as the touch status, session recipient, customer service representative name, touch channel, satisfaction score, and evaluation status. For more information, see [Response parameters](#api-detail-40).
 //
-// ### QPS limit
+// ### QPS limits
 //
-// - Per-user call frequency: not throttled.
+// - Rate limit per user: None.
 //
-// - API frequency: 50 calls per second.
+// - API rate limit: 50 calls per second.
 //
-// > If the total calls from multiple users exceed the API frequency, throttling is triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - QueryTouchListRequest
 //
@@ -9821,23 +9907,23 @@ func (client *Client) QueryTouchListWithContext(ctx context.Context, request *Qu
 
 // Summary:
 //
-// Remove agent accounts from a skill group by specifying the skill group and agent IDs.
+// Removes an agent account from a skill group by specifying the skill group ID and agent IDs.
 //
 // Description:
 //
-// - If you need to provide agent or skill group information, refer to the instructions in the [Request Parameters](#api-detail-35) section.
+// - To obtain the agent and skill group information, refer to the instructions in the [Request parameters](#api-detail-35) section.
 //
-// - You can invoke [ListAgentBySkillGroupId](https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-listagentbyskillgroupid) to retrieve agent information under a skill group and verify whether the removal aligns with your expectations.
+// - You can call the [ListAgentBySkillGroupId](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-listagentbyskillgroupid) operation to query the agents in the skill group and verify whether the removal meets your expectations.
 //
-// - If you accidentally remove an agent, you can invoke [UpdateAgent](https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent) to update the agent data and reassign the skill group to the agent.
+// - If an agent is removed by mistake, you can call the [UpdateAgent](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-updateagent) operation to update the agent data and reassign the skill group to the agent.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 50 times/second.
+// - Call frequency per user: 50 calls per second.
 //
-// - API-wide invocation frequency: 100 times/second.
+// - API call frequency: 100 calls per second.
 //
-// > Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.
+// > If the total number of calls from multiple users exceeds the API call frequency, throttling is triggered.
 //
 // @param tmpReq - RemoveAgentFromSkillGroupRequest
 //
@@ -9901,19 +9987,19 @@ func (client *Client) RemoveAgentFromSkillGroupWithContext(ctx context.Context, 
 //
 // - Deletion is a sensitive operation. Proceed with caution.
 //
-// - Before deletion, confirm the AICCS instance ID and the skill group ID to be deleted. Refer to the guidance in [Request Parameters](#api-detail-35) for details on how to obtain them.
+// - Before deleting a skill group, confirm the AICCS instance ID and the ID of the skill group to be deleted. For more information about how to obtain these IDs, see the instructions in the [request parameters](#api-detail-35) section.
 //
-// - After deletion, you can invoke the [QuerySkillGroups](https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-queryskillgroups) API to verify the skill group status.
+// - After deletion, you can call the [QuerySkillGroups](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-queryskillgroups) operation to query skill groups and verify the deletion.
 //
-// - If you accidentally delete a skill group, you can recreate it by invoking the [CreateSkillGroup](https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-createskillgroup) API.
+// - If a skill group is deleted by mistake, you can call the [CreateSkillGroup](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-createskillgroup) operation to recreate the skill group.
 //
-// ### Queries per second (QPS) Limit
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Rate limit per user: no limit.
 //
-// - API frequency: 1000 queries per second.
+// - API rate limit: 1,000 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - RemoveSkillGroupRequest
 //
@@ -9965,7 +10051,7 @@ func (client *Client) RemoveSkillGroupWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Invoke the ResetHotlineNumber API to reset the inbound (IVR flow) and outbound (effective scope) configuration information of a hotline number.
+// Resets the inbound (IVR flow) and outbound (effective scope) configurations of a hotline number.
 //
 // @param tmpReq - ResetHotlineNumberRequest
 //
@@ -10053,6 +10139,10 @@ func (client *Client) ResetHotlineNumberWithContext(ctx context.Context, tmpReq 
 	return _result, _err
 }
 
+// Summary:
+//
+// Restarts an outbound task based on the outbound task ID.
+//
 // @param request - RestartOutboundTaskRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -10195,21 +10285,21 @@ func (client *Client) RobotCallWithContext(ctx context.Context, request *RobotCa
 
 // Summary:
 //
-// Initiates an intelligent interactive voice response call based on the China-only caller ID, called number, and intelligent outbound call audio file.
+// Initiates an intelligent interactive voice response call based on the called display number, the called number, and the intelligent outbound call audio file.
 //
 // Description:
 //
-// - The following characters cannot appear in the intelligent interactive voice response SendCcoSmartCall callback: `@ = : "" $ { } ^ 	- ￥`.
+// - The following characters cannot appear in the SendCcoSmartCall callback for intelligent interactive voice response: `@ = : "" $ { } ^ 	- ￥`.
 //
 // - After you invoke this operation, the **Data*	- response parameter returns the unique receipt ID for this call, which can be used to invoke the [SendCcoSmartCallOperate](https://help.aliyun.com/document_detail/2718013.html) operation.
 //
-// ### QPS limit
+// ### QPS limits
 //
-// - Per-user call frequency: No throttling.
+// - Invoke frequency per user: Not limited.
 //
-// - API frequency: 100 calls per second.
+// - API frequency: 100 invocations per second.
 //
-// > If the total calls from multiple users exceed the API frequency, throttling is also triggered.
+// > If the total number of invocations from multiple users exceeds the API frequency limit, throttling is also triggered.
 //
 // @param request - SendCcoSmartCallRequest
 //
@@ -10377,13 +10467,13 @@ func (client *Client) SendCcoSmartCallWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Initiates a specified action during an Intelligent Outbound Call, applicable only to scenarios such as parallel transfer to a human agent or allowing a human agent to listen in on the man-machine dialogue.
+// Initiates a specified action during an intelligent outbound call. This operation applies only to scenarios such as parallel transfer to a human agent, where the agent can listen to the man-machine dialogue.
 //
 // Description:
 //
-// - This API can be successfully invoked only during an ongoing Intelligent Outbound Call. When invoking it, note that the **CallId*	- in the request parameters must be set to the unique receipt ID of the active call.
+// - This API operation can only be successfully called during an intelligent outbound call. When calling this operation, note that the **CallId*	- request parameter must be set to the unique receipt ID of the ongoing call.
 //
-// - The **CallId*	- is the **Data*	- parameter returned when you invoke the [SendCcoSmartCall](https://help.aliyun.com/document_detail/2718012.html) API.
+// - **CallId*	- is the **Data*	- response parameter returned when you call the [SendCcoSmartCall](https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall) operation.
 //
 // @param request - SendCcoSmartCallOperateRequest
 //
@@ -10451,17 +10541,17 @@ func (client *Client) SendCcoSmartCallOperateWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Send a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.
+// Sends a hotline heartbeat request based on the instance ID, agent account name, and heartbeat signature.
 //
 // Description:
 //
-// ### Queries per second (QPS) limit
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Call frequency per user: Not throttled.
 //
-// - API frequency: 100 queries per second (QPS).
+// - API frequency: 100 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.
 //
 // @param request - SendHotlineHeartBeatRequest
 //
@@ -10517,11 +10607,11 @@ func (client *Client) SendHotlineHeartBeatWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Starts a call task.
+// Starts a voice call task.
 //
 // Description:
 //
-// - Before you start a call task, ensure its status is Stopped.
+// - Before starting an outbound call task, ensure that the task is in the Stopped state.
 //
 // - If you do not have a call task, create one on the **Call Task Management*	- page or by calling the [CreateAiCallTask](https://help.aliyun.com/document_detail/2926796.html) operation.
 //
@@ -10579,21 +10669,21 @@ func (client *Client) StartAiCallTaskWithContext(ctx context.Context, request *S
 
 // Summary:
 //
-// Start an outbound calling job by instance ID and job ID.
+// Starts an outbound call task based on the instance ID and task ID.
 //
 // Description:
 //
-// - You can invoke this API to start an outbound calling job that is in the paused state.
+// - You can call this operation to start a paused outbound call task.
 //
-// - An outbound calling job in the stopped state cannot be started again.
+// - A stopped outbound call task cannot be started again.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 20 times per second.
+// - Rate limit per user: 20 calls per second.
 //
-// - API invocation frequency: 20 times per second.
+// - Rate limit per API: 20 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - StartAiOutboundTaskRequest
 //
@@ -10641,17 +10731,17 @@ func (client *Client) StartAiOutboundTaskWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Initiate an outbound call based on the instance ID, agent account name, hotline outbound caller number, and callee number.
+// Initiates an outbound call based on the instance ID, agent account name, caller number, and callee number.
 //
 // Description:
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Call frequency per user: Unlimited.
 //
-// - API frequency: 100 queries per second (QPS).
+// - API rate limit: 100 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > Throttling is also triggered if the total number of calls from multiple users exceeds the API rate limit.
 //
 // @param request - StartCallRequest
 //
@@ -10711,7 +10801,7 @@ func (client *Client) StartCallWithContext(ctx context.Context, request *StartCa
 
 // Summary:
 //
-// Invoke StartCallV2 to initiate an outbound call V2.
+// Initiates an outbound call.
 //
 // @param request - StartCallV2Request
 //
@@ -10973,23 +11063,23 @@ func (client *Client) StartMicroOutboundWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Start a successfully created Intelligent Contact Robot calling job.
+// Starts a successfully created outbound call task for the Artificial Intelligence Cloud Call Service chatbot.
 //
 // Description:
 //
-// - You can invoke this API to start a successfully created Intelligent Contact Robot calling job, or manually start the job on the [Task Management](https://aiccs.console.aliyun.com/job/list) page.
+// - You can call this operation to start a successfully created outbound call task for the Artificial Intelligence Cloud Call Service chatbot. You can also manually start the task on the [Task Management](https://aiccs.console.aliyun.com/job/list) page.
 //
-// - Before invoking this API, ensure that you already have a successfully created Intelligent Contact Robot calling job.
+// - Before calling this operation, ensure that you have a successfully created outbound call task for the Artificial Intelligence Cloud Call Service chatbot.
 //
-// - If you do not have a successfully created Intelligent Contact Robot outbound calling job, you can click to create a job on the [Task Management](https://aiccs.console.aliyun.com/job/list) page or create one by using the [CreateTask](https://help.aliyun.com/document_detail/2718003.html) API.
+// - If you do not have a successfully created outbound call task, you can click Create Task on the [Task Management](https://aiccs.console.aliyun.com/job/list) page or call the [CreateTask](https://help.aliyun.com/document_detail/2718003.html) operation to create one.
 //
-// ### queries per second (QPS) Limit
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Call frequency per user: Not throttled.
 //
-// - API frequency: 500 queries per second.
+// - API frequency: 500 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency limit, throttling is triggered.
 //
 // @param request - StartTaskRequest
 //
@@ -11111,19 +11201,19 @@ func (client *Client) StopAiCallTaskWithContext(ctx context.Context, request *St
 
 // Summary:
 //
-// Pause an outbound calling job by instance ID and job ID.
+// Pauses an outbound call task based on the instance ID and task ID.
 //
 // Description:
 //
-// After pausing an outbound calling job, you can invoke the [StartAiOutboundTask](https://help.aliyun.com/document_detail/2718027.html) API to restart it.
+// After you pause an outbound call task, you can call the [StartAiOutboundTask](https://help.aliyun.com/document_detail/2718027.html) operation to restart the task.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 20 times/second.
+// - Call frequency per user: 20 calls per second.
 //
-// - API invocation frequency: 20 times/second.
+// - API frequency: 20 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.
 //
 // @param request - StopAiOutboundTaskRequest
 //
@@ -11171,23 +11261,23 @@ func (client *Client) StopAiOutboundTaskWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Pause an Intelligent Contact Robot calling job that has been successfully started.
+// Pauses a successfully started outbound call task.
 //
 // Description:
 //
-// - You can use this API to pause an Intelligent Contact Robot calling job that has been successfully started, or manually pause the job on the [Task Management](https://aiccs.console.aliyun.com/job/list) interface.
+// - You can call this operation to pause a successfully started intelligent contact robot call task. You can also manually pause the task on the [Task Management](https://aiccs.console.aliyun.com/job/list) page.
 //
-// - Before invoking this API, ensure that you already have a successfully started Intelligent Contact Robot calling job.
+// - Before you call this operation, make sure that you have a successfully started intelligent contact robot call task.
 //
-// - If you do not have a successfully started Intelligent Contact Robot calling job, click **Start*	- on the [Task Management](https://aiccs.console.aliyun.com/job/list) interface or start a job by using the [StartTask](https://help.aliyun.com/document_detail/2718005.html) API.
+// - If you do not have a successfully started intelligent contact robot call task, click Start on the [Task Management](https://aiccs.console.aliyun.com/job/list) page or call the [StartTask](https://help.aliyun.com/document_detail/2718005.html) operation to start a task.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Rate limit per user: None.
 //
-// - API frequency: 500 queries per second (QPS).
+// - API rate limit: 500 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - StopTaskRequest
 //
@@ -11243,7 +11333,7 @@ func (client *Client) StopTaskWithContext(ctx context.Context, request *StopTask
 
 // Summary:
 //
-// Submits a recording notes task.
+// Submits an audio note task.
 //
 // @param request - SubmitAudioNoteRequest
 //
@@ -11299,19 +11389,19 @@ func (client *Client) SubmitAudioNoteWithContext(ctx context.Context, request *S
 
 // Summary:
 //
-// Pause hotline service when an agent takes a short break.
+// Pauses the hotline service when an agent takes a break.
 //
 // Description:
 //
-// If the break ends and you need to resume hotline service, you can invoke the [StartHotlineService](https://help.aliyun.com/document_detail/2718045.html) API.
+// To resume the hotline service after a break, call the [StartHotlineService](https://help.aliyun.com/document_detail/2718045.html) operation.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Call frequency per user: Not limited.
 //
-// - API frequency: 100 queries per second (QPS).
+// - API frequency: 100 calls per second.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency, throttling is also triggered.
 //
 // @param request - SuspendHotlineServiceRequest
 //
@@ -11365,6 +11455,10 @@ func (client *Client) SuspendHotlineServiceWithContext(ctx context.Context, requ
 	return _result, _err
 }
 
+// Summary:
+//
+// Pauses an outbound call task based on the task ID.
+//
 // @param request - SuspendOutboundTaskRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -11411,21 +11505,21 @@ func (client *Client) SuspendOutboundTaskWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Terminate an outbound call job by instance ID and job ID.
+// Terminates an outbound call task based on the instance ID and task ID.
 //
 // Description:
 //
-// - This API supports terminating an outbound call job. Once terminated, the job cannot be restarted.
+// - This operation terminates an outbound call task. A terminated task cannot be restarted.
 //
-// - To temporarily stop an outbound call job, you can invoke the [StopAiOutboundTask](https://help.aliyun.com/document_detail/2718024.html) API.
+// - To temporarily pause an outbound call task, call the [StopAiOutboundTask](https://help.aliyun.com/document_detail/2718024.html) operation.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: 20 times/second.
+// - QPS per user: 20.
 //
-// - API-wide invocation frequency: 20 times/second.
+// - API QPS: 20.
 //
-// > If the total invocations from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from all users exceeds the API QPS, throttling is triggered.
 //
 // @param request - TerminateAiOutboundTaskRequest
 //
@@ -11473,7 +11567,7 @@ func (client *Client) TerminateAiOutboundTaskWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Tests a gateway large language model.
+// Tests the gateway large language model.
 //
 // @param tmpReq - TestLargeModelRequest
 //
@@ -11543,7 +11637,7 @@ func (client *Client) TestLargeModelWithContext(ctx context.Context, tmpReq *Tes
 
 // Summary:
 //
-// Invoke the TransferCallToSkillGroup API to execute a single-step or two-step transfer to a skill group.
+// Transfers a call to a skill group by using a single-step or two-step transfer.
 //
 // @param request - TransferCallToSkillGroupRequest
 //
@@ -11623,23 +11717,23 @@ func (client *Client) TransferCallToSkillGroupWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Modify agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can modify the agent\\"s display name and the skill groups to which the agent belongs.
+// Modifies the agent information in the Cloud Customer Service System based on the instance ID and agent account name. You can modify the display name and the skill groups of the agent.
 //
 // Description:
 //
-// - Before invoking this API, we recommend that you confirm your Artificial Intelligence Cloud Call Service (AICCS) instance ID. For guidance on how to obtain it, see the description of [Request Parameters](#api-detail-35).
+// - Before calling this operation, confirm the AICCS instance ID. Refer to the instructions in the [request parameters](#api-detail-35) section to obtain the ID.
 //
-// - After the update, you can invoke the [GetAgent](https://help.aliyun.com/document_detail/2717961.html) API to confirm whether the update meets your expectations.
+// - After the update, you can call the [GetAgent](https://help.aliyun.com/document_detail/2717961.html) operation to check whether the update meets your expectations.
 //
-// > Currently, only the display name and assigned skill groups can be modified.
+// > Currently, only the display name and skill groups can be modified.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limits
 //
-// - Per-user invocation frequency: No rate limiting.
+// - Rate limit per user: Unlimited.
 //
-// - API-wide invocation frequency: 100 queries per second.
+// - API rate limit: 100 calls per second.
 //
-// > Throttling is triggered if the total invocations from multiple users exceed the API-wide frequency limit.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - UpdateAgentRequest
 //
@@ -11703,11 +11797,11 @@ func (client *Client) UpdateAgentWithContext(ctx context.Context, request *Updat
 
 // Summary:
 //
-// Updates the configuration of a voice call task.
+// Updates the configuration of a call task.
 //
 // Description:
 //
-// Before updating the configuration of a call task, make sure that the task is in the Stopped state.
+// Before updating the configuration of a call task, ensure that the call task is stopped.
 //
 // @param tmpReq - UpdateAiCallTaskRequest
 //
@@ -11861,15 +11955,15 @@ func (client *Client) UpdateAiCallTaskWithContext(ctx context.Context, tmpReq *U
 //
 // Description:
 //
-// This operation allows you to update the task name, task description, outbound caller number, skill group ID, and other information. For more details, refer to [Request parameters](#api-detail-35).
+// This operation updates information such as the task name, task description, outbound caller number, and skill group ID. For more information, see [Request parameters](#api-detail-35).
 //
-// ### QPS limit
+// ### QPS limits
 //
-// - Per-user call frequency: not throttled.
+// - Rate limit per user: None.
 //
-// - API frequency: 20 calls per second.
+// - API rate limit: 20 calls per second.
 //
-// > If the total calls from multiple users exceed the API frequency, throttling is also triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param tmpReq - UpdateAiOutboundTaskRequest
 //
@@ -11963,23 +12057,23 @@ func (client *Client) UpdateAiOutboundTaskWithContext(ctx context.Context, tmpRe
 
 // Summary:
 //
-// Update the department name based on the Artificial Intelligence Cloud Call Service (AICCS) instance ID and department ID.
+// Updates the department name based on the AICCS instance ID and department ID.
 //
 // Description:
 //
-// - This API supports updating only the department name and does not support updating the department ID.
+// - This operation only supports updating the department name and does not support updating the department ID.
 //
-// - Before invoking this API, we recommend that you confirm the AICCS instance ID and department ID. For guidance on how to obtain them, see the instructions in [Request Parameters](#api-detail-35).
+// - Before you call this operation, make sure that you have obtained the AICCS instance ID and department ID. For more information, see the instructions in the [Request parameters](#api-detail-35) section.
 //
-// - After the update is complete, you can invoke the [GetAllDepartment](https://help.aliyun.com/document_detail/2717975.html) API to confirm whether the department information matches your expectations.
+// - After the update is complete, you can call the [GetAllDepartment](https://help.aliyun.com/document_detail/2717975.html) operation to check whether the department information meets your expectations.
 //
-// ### Queries per second (QPS) limits
+// ### QPS limit
 //
-// - Per-user invocation frequency: 100 times/second.
+// - Calls per second per user: 100.
 //
-// - API-wide invocation frequency: 100 times/second.
+// - API calls per second: 100.
 //
-// > If the total invocations from multiple users exceed the API-wide frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API rate limit, throttling is triggered.
 //
 // @param request - UpdateDepartmentRequest
 //
@@ -12339,7 +12433,7 @@ func (client *Client) UpdateModelApplicationWithContext(ctx context.Context, tmp
 
 // Summary:
 //
-// Invoke UpdateOuterAccount to update an external account based on the external account ID.
+// Updates an external account by external account ID.
 //
 // @param request - UpdateOuterAccountRequest
 //
@@ -12379,23 +12473,23 @@ func (client *Client) UpdateOuterAccountWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Update the skill group information in the Cloud Customer Service System based on the AICCS instance ID and skill group ID. This API supports updating the skill group description and display name.
+// Updates the skill group information in the Cloud Customer Service System based on the AICCS instance ID and skill group ID. You can update the description and display name of the skill group.
 //
 // Description:
 //
-// - This API does not support updating the skill group ID or skill group name.
+// - This operation does not support updating the skill group ID or skill group name.
 //
-// - After the update, you can invoke the [QuerySkillGroups](https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-queryskillgroups) API to query the skill group information.
+// - After the update, you can call the [QuerySkillGroups](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-queryskillgroups) operation to query the skill group information.
 //
-// - If you need to provide the AICCS instance ID and skill group ID, refer to the instructions in the [Request Parameters](#api-detail-35) section.
+// - To obtain the AICCS instance ID and skill group ID, refer to the instructions in the [Request parameters](#api-detail-35) section.
 //
-// ### Queries per second (QPS) limit
+// ### QPS limits
 //
-// - Per-user call frequency: No rate limiting.
+// - Call frequency per user: Not throttled.
 //
-// - API call frequency: 1000 calls per second.
+// - API frequency: 1,000 calls per second.
 //
-// > If the total calls from multiple users exceed the API frequency limit, throttling will be triggered.
+// > If the total number of calls from multiple users exceeds the API frequency, throttling is triggered.
 //
 // @param request - UpdateSkillGroupRequest
 //

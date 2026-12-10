@@ -24,25 +24,25 @@ type iAddLargeModelResponseBody interface {
 }
 
 type AddLargeModelResponseBody struct {
-	// The reason for the authentication failure.
+	// The cause of authentication failure.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The status code. A value of `OK` indicates that the request was successful.
+	// The status code. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The result of the operation.
+	// The data list.
 	//
 	// example:
 	//
 	// false
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The response message.
+	// The status code description.
 	//
 	// example:
 	//
@@ -54,11 +54,11 @@ type AddLargeModelResponseBody struct {
 	//
 	// B1B8E483-372F-5AA8-A4B2-CA82EC967B0C
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the API operation was successful. Valid values:
 	//
-	// - **true**: The request succeeded.
+	// - **true**: Successful.
 	//
-	// - **false**: The request failed.
+	// - **false**: Failed.
 	//
 	// example:
 	//

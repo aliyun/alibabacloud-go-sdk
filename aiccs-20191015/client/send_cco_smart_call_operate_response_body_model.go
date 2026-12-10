@@ -20,29 +20,29 @@ type iSendCcoSmartCallOperateResponseBody interface {
 }
 
 type SendCcoSmartCallOperateResponseBody struct {
-	// Request status code. A return value of OK indicates that the request succeeded.
+	// The status code of the request. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Result of the command execution.
+	// The result of the command execution.
 	//
-	// - **true**: The command executed successfully.
+	// - **true**: The command is executed successfully.
 	//
-	// - **false**: The command execution failed.
+	// - **false**: The command execution fails.
 	//
 	// example:
 	//
 	// true
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//

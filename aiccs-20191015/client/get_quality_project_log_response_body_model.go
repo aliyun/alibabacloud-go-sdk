@@ -22,11 +22,32 @@ type iGetQualityProjectLogResponseBody interface {
 }
 
 type GetQualityProjectLogResponseBody struct {
-	Code      *string                                 `json:"Code,omitempty" xml:"Code,omitempty"`
-	Data      []*GetQualityProjectLogResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	Message   *string                                 `json:"Message,omitempty" xml:"Message,omitempty"`
-	RequestId *string                                 `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Success   *bool                                   `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The status code. A value of 200 indicates that the request was successful.
+	//
+	// example:
+	//
+	// 200
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The task logs of the quality inspection node.
+	Data []*GetQualityProjectLogResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
+	// The description of the status code.
+	//
+	// example:
+	//
+	// successful
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The ID of the request.
+	//
+	// example:
+	//
+	// EE338D98-9BD3-4413-B165
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the API call was successful.
+	//
+	// example:
+	//
+	// true
+	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
 func (s GetQualityProjectLogResponseBody) String() string {
@@ -96,11 +117,36 @@ func (s *GetQualityProjectLogResponseBody) Validate() error {
 }
 
 type GetQualityProjectLogResponseBodyData struct {
-	ActionData        *string `json:"ActionData,omitempty" xml:"ActionData,omitempty"`
-	ActionTime        *string `json:"ActionTime,omitempty" xml:"ActionTime,omitempty"`
-	ActionType        *string `json:"ActionType,omitempty" xml:"ActionType,omitempty"`
+	// The execution data of the task.
+	//
+	// example:
+	//
+	// Sampling quality inspection details: Total number of eligible samples=0
+	ActionData *string `json:"ActionData,omitempty" xml:"ActionData,omitempty"`
+	// The time when the task was executed.
+	//
+	// example:
+	//
+	// 2021-04-16 08:44:26
+	ActionTime *string `json:"ActionTime,omitempty" xml:"ActionTime,omitempty"`
+	// The execution type.
+	//
+	// example:
+	//
+	// Sampling quality inspection
+	ActionType *string `json:"ActionType,omitempty" xml:"ActionType,omitempty"`
+	// The time when the quality inspection task was created.
+	//
+	// example:
+	//
+	// 2021-04-07 18:07:18
 	ProjectCreateTime *string `json:"ProjectCreateTime,omitempty" xml:"ProjectCreateTime,omitempty"`
-	ProjectId         *int64  `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+	// The ID of the quality inspection task.
+	//
+	// example:
+	//
+	// 15977801
+	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
 }
 
 func (s GetQualityProjectLogResponseBodyData) String() string {

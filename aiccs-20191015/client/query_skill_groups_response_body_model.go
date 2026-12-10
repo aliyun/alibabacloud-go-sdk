@@ -38,7 +38,7 @@ type QuerySkillGroupsResponseBody struct {
 	//
 	// 20
 	OnePageSize *int32 `json:"OnePageSize,omitempty" xml:"OnePageSize,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -144,13 +144,13 @@ type QuerySkillGroupsResponseBodyData struct {
 	//
 	// example:
 	//
-	// Automation skill group
+	// Automated skill group
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The display name of the skill group.
 	//
 	// example:
 	//
-	// Automation skill group
+	// Automated skill group
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
 	// The ID of the skill group.
 	//
@@ -162,7 +162,7 @@ type QuerySkillGroupsResponseBodyData struct {
 	//
 	// example:
 	//
-	// Automation skill group
+	// Automated skill group
 	SkillGroupName *string `json:"SkillGroupName,omitempty" xml:"SkillGroupName,omitempty"`
 }
 

@@ -26,16 +26,47 @@ type iBatchCreateQualityProjectsRequest interface {
 }
 
 type BatchCreateQualityProjectsRequest struct {
+	// The list of quality check rules.
+	//
 	// This parameter is required.
-	AnalysisIds      []*int64 `json:"AnalysisIds,omitempty" xml:"AnalysisIds,omitempty" type:"Repeated"`
+	AnalysisIds []*int64 `json:"AnalysisIds,omitempty" xml:"AnalysisIds,omitempty" type:"Repeated"`
+	// The list of session channels.
 	ChannelTouchType []*int32 `json:"ChannelTouchType,omitempty" xml:"ChannelTouchType,omitempty" type:"Repeated"`
+	// The check frequency type. Valid values:
+	//
+	// - **1**: periodic quality check
+	//
+	// - **4**: ad-hoc quality check
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 4
 	CheckFreqType *int32 `json:"CheckFreqType,omitempty" xml:"CheckFreqType,omitempty"`
+	// The list of instances.
+	//
 	// This parameter is required.
 	InstanceList []*string `json:"InstanceList,omitempty" xml:"InstanceList,omitempty" type:"Repeated"`
+	// The name of the quality check task.
+	//
 	// This parameter is required.
-	ProjectName    *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	TimeRangeEnd   *string `json:"TimeRangeEnd,omitempty" xml:"TimeRangeEnd,omitempty"`
+	//
+	// example:
+	//
+	// Automated quality check task
+	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
+	// The end time of the ad-hoc quality check session. The value is a timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1619425576000
+	TimeRangeEnd *string `json:"TimeRangeEnd,omitempty" xml:"TimeRangeEnd,omitempty"`
+	// The start time of the ad-hoc quality check session. The value is a timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1619424556000
 	TimeRangeStart *string `json:"TimeRangeStart,omitempty" xml:"TimeRangeStart,omitempty"`
 }
 

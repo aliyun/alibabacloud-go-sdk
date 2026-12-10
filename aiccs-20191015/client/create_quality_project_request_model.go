@@ -34,22 +34,72 @@ type iCreateQualityProjectRequest interface {
 }
 
 type CreateQualityProjectRequest struct {
+	// The list of quality check rules.
+	//
 	// This parameter is required.
-	AnalysisIds      []*int64 `json:"AnalysisIds,omitempty" xml:"AnalysisIds,omitempty" type:"Repeated"`
+	AnalysisIds []*int64 `json:"AnalysisIds,omitempty" xml:"AnalysisIds,omitempty" type:"Repeated"`
+	// The list of session channels.
 	ChannelTouchType []*int32 `json:"ChannelTouchType,omitempty" xml:"ChannelTouchType,omitempty" type:"Repeated"`
+	// The check frequency type. Valid values:
+	//
+	// - **1**: Periodic quality check.
+	//
+	// - **4**: Ad hoc quality check.
+	//
 	// This parameter is required.
-	CheckFreqType *int32   `json:"CheckFreqType,omitempty" xml:"CheckFreqType,omitempty"`
-	DepList       []*int64 `json:"DepList,omitempty" xml:"DepList,omitempty" type:"Repeated"`
-	GroupList     []*int64 `json:"GroupList,omitempty" xml:"GroupList,omitempty" type:"Repeated"`
+	//
+	// example:
+	//
+	// 1
+	CheckFreqType *int32 `json:"CheckFreqType,omitempty" xml:"CheckFreqType,omitempty"`
+	// The list of departments.
+	DepList []*int64 `json:"DepList,omitempty" xml:"DepList,omitempty" type:"Repeated"`
+	// The list of skill groups.
+	GroupList []*int64 `json:"GroupList,omitempty" xml:"GroupList,omitempty" type:"Repeated"`
+	// Instance ID of the Artificial Intelligence Cloud Call Service (AICCS) instance. You can obtain instance ID from Instance Management in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// ccc_xp_pre***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The name of the quality check task.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// Automated quality check task
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
+	// The quality check scope. Valid values:
+	//
+	// - **1**: Instance (all skill groups).
+	//
+	// - **2**: Department or skill group list.
+	//
+	// - **3**: Customer service representative list.
+	//
 	// This parameter is required.
-	ScopeType      *int32    `json:"ScopeType,omitempty" xml:"ScopeType,omitempty"`
-	ServicerList   []*string `json:"ServicerList,omitempty" xml:"ServicerList,omitempty" type:"Repeated"`
-	TimeRangeEnd   *string   `json:"TimeRangeEnd,omitempty" xml:"TimeRangeEnd,omitempty"`
-	TimeRangeStart *string   `json:"TimeRangeStart,omitempty" xml:"TimeRangeStart,omitempty"`
+	//
+	// example:
+	//
+	// 2
+	ScopeType *int32 `json:"ScopeType,omitempty" xml:"ScopeType,omitempty"`
+	// The list of customer service representatives.
+	ServicerList []*string `json:"ServicerList,omitempty" xml:"ServicerList,omitempty" type:"Repeated"`
+	// The end time of the ad hoc quality check session. The value is a timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1619425576000
+	TimeRangeEnd *string `json:"TimeRangeEnd,omitempty" xml:"TimeRangeEnd,omitempty"`
+	// The start time of the ad hoc quality check session. The value is a timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1619424556000
+	TimeRangeStart *string `json:"TimeRangeStart,omitempty" xml:"TimeRangeStart,omitempty"`
 }
 
 func (s CreateQualityProjectRequest) String() string {

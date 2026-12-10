@@ -26,7 +26,7 @@ type UpdateAiOutboundTaskResponseBody struct {
 	//
 	// ok
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type UpdateAiOutboundTaskResponseBody struct {
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - **true**: The call was successful.
+	// - **true**: The operation was successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: The operation failed.
 	//
 	// example:
 	//

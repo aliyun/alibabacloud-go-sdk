@@ -20,13 +20,13 @@ type iGetIndexCurrentValueRequest interface {
 type GetIndexCurrentValueRequest struct {
 	// The list of department IDs. Separate multiple IDs with commas (,).
 	//
-	// Call the [GetAllDepartment](https://help.aliyun.com/document_detail/2717975.html) operation and check the **DepartmentId*	- parameter in the response to obtain the department ID.
+	// You can call the [GetAllDepartment](https://help.aliyun.com/document_detail/2717975.html) operation to view the **DepartmentId*	- response parameter, which is the department ID.
 	//
 	// > When this parameter is not empty:
 	//
-	// > - If GroupIds is not empty, the query is performed based on the skill group list corresponding to GroupIds.
+	// > - If GroupIds is not empty, the query prioritizes the skill group list corresponding to the GroupIds parameter.
 	//
-	// > - If GroupIds is empty, the query is performed based on the department list corresponding to this parameter.
+	// > - If GroupIds is empty, the query prioritizes the department list corresponding to this parameter.
 	//
 	// example:
 	//
@@ -34,15 +34,17 @@ type GetIndexCurrentValueRequest struct {
 	DepIds *string `json:"DepIds,omitempty" xml:"DepIds,omitempty"`
 	// The list of skill group IDs. Separate multiple IDs with commas (,).
 	//
-	// Call the [QuerySkillGroups](https://help.aliyun.com/document_detail/2717970.html) operation and check the **SkillGroupId*	- parameter in the response to obtain the skill group ID.
+	// You can call the [QuerySkillGroups](https://help.aliyun.com/document_detail/2717970.html) operation to view the **SkillGroupId*	- response parameter, which is the skill group ID.
 	//
-	// > When this parameter is not empty, the query is performed based on the skill group list corresponding to this parameter.
+	// > When this parameter is not empty, the query prioritizes the skill group list corresponding to this parameter.
 	//
 	// example:
 	//
 	// 2323****,2324****
 	GroupIds *string `json:"GroupIds,omitempty" xml:"GroupIds,omitempty"`
-	// The AICCS instance ID. You can obtain the instance ID from <b>Instance Management</b> in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+	// The ID of the AICCS instance.
+	//
+	// You can obtain the ID in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview) by choosing <b>Instance management</b>.
 	//
 	// > The AICCS instance ID is required.
 	//

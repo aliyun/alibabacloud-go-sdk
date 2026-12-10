@@ -23,7 +23,7 @@ type ListRobotParamsRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// Robot ID, which is also the script ID. You can view it on the [Script Management](https://aiccs.console.aliyun.com/patter/list) interface or obtain it by using the [ListAiccsRobot](https://help.aliyun.com/document_detail/2717998.html) API.
+	// The chatbot ID, which is the dialog flow ID. You can view the ID on the [Dialog Flow Management](https://aiccs.console.aliyun.com/patter/list) page or obtain it by calling the [ListAiccsRobot](https://help.aliyun.com/document_detail/2717998.html) operation.
 	//
 	// This parameter is required.
 	//

@@ -22,11 +22,32 @@ type iGetAgentByIdResponseBody interface {
 }
 
 type GetAgentByIdResponseBody struct {
-	Code      *string                       `json:"Code,omitempty" xml:"Code,omitempty"`
-	Data      *GetAgentByIdResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	Message   *string                       `json:"Message,omitempty" xml:"Message,omitempty"`
-	RequestId *string                       `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Success   *bool                         `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The status code. A value of Success indicates that the request is successful.
+	//
+	// example:
+	//
+	// Success
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The agent information.
+	Data *GetAgentByIdResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The description of the status code.
+	//
+	// example:
+	//
+	// successful
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The ID of the request.
+	//
+	// example:
+	//
+	// EE338D98-9BD3-4413-B165
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the API call is successful.
+	//
+	// example:
+	//
+	// true
+	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
 func (s GetAgentByIdResponseBody) String() string {
@@ -92,13 +113,48 @@ func (s *GetAgentByIdResponseBody) Validate() error {
 }
 
 type GetAgentByIdResponseBodyData struct {
-	AgentId        *int32  `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
+	// The ID of the agent.
+	//
+	// example:
+	//
+	// 123456
+	AgentId *int32 `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
+	// The name of the user who created the agent.
+	//
+	// example:
+	//
+	// Zhang San
 	CreateUserName *string `json:"CreateUserName,omitempty" xml:"CreateUserName,omitempty"`
-	ForeignKey     *string `json:"ForeignKey,omitempty" xml:"ForeignKey,omitempty"`
-	ForeignNick    *string `json:"ForeignNick,omitempty" xml:"ForeignNick,omitempty"`
-	RealName       *string `json:"RealName,omitempty" xml:"RealName,omitempty"`
-	ServicerType   *int32  `json:"ServicerType,omitempty" xml:"ServicerType,omitempty"`
-	ShowName       *string `json:"ShowName,omitempty" xml:"ShowName,omitempty"`
+	// The external key.
+	//
+	// example:
+	//
+	// 43990666****
+	ForeignKey *string `json:"ForeignKey,omitempty" xml:"ForeignKey,omitempty"`
+	// The logon name of the agent.
+	//
+	// example:
+	//
+	// 123@123.com
+	ForeignNick *string `json:"ForeignNick,omitempty" xml:"ForeignNick,omitempty"`
+	// The name of the agent.
+	//
+	// example:
+	//
+	// Liu Ceshi
+	RealName *string `json:"RealName,omitempty" xml:"RealName,omitempty"`
+	// The service type. Default value: 3.
+	//
+	// example:
+	//
+	// 3
+	ServicerType *int32 `json:"ServicerType,omitempty" xml:"ServicerType,omitempty"`
+	// The display name of the agent.
+	//
+	// example:
+	//
+	// Liu Ceshi
+	ShowName *string `json:"ShowName,omitempty" xml:"ShowName,omitempty"`
 }
 
 func (s GetAgentByIdResponseBodyData) String() string {

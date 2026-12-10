@@ -28,23 +28,23 @@ type GetAiOutboundTaskExecDetailResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// List of task executions.
+	// The task execution list.
 	Data *GetAiOutboundTaskExecDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Status code description.
+	// The status message.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// D9CB3933-9FE3-4870-BA8E-2BEE91B69D23
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API was invoked successfully.
+	// Indicates whether the API operation was called successfully. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: Successful.
 	//
 	// - **false**: Failed.
 	//
@@ -117,7 +117,7 @@ func (s *GetAiOutboundTaskExecDetailResponseBody) Validate() error {
 }
 
 type GetAiOutboundTaskExecDetailResponseBodyData struct {
-	// Current page number.
+	// The current page number.
 	//
 	// example:
 	//
@@ -129,15 +129,15 @@ type GetAiOutboundTaskExecDetailResponseBodyData struct {
 	//
 	// true
 	HasNextPage *bool `json:"HasNextPage,omitempty" xml:"HasNextPage,omitempty"`
-	// List of outbound call executions.
+	// The execution list of outbound call numbers.
 	List []*GetAiOutboundTaskExecDetailResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// Page size.
+	// The page size.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Total number of jobs.
+	// The total number of tasks.
 	//
 	// example:
 	//
@@ -212,13 +212,13 @@ func (s *GetAiOutboundTaskExecDetailResponseBodyData) Validate() error {
 }
 
 type GetAiOutboundTaskExecDetailResponseBodyDataList struct {
-	// Job batch.
+	// The task batch.
 	//
 	// example:
 	//
 	// 1
 	BatchVersion *int32 `json:"BatchVersion,omitempty" xml:"BatchVersion,omitempty"`
-	// Custom business information
+	// The custom business information.
 	//
 	// example:
 	//
@@ -230,51 +230,51 @@ type GetAiOutboundTaskExecDetailResponseBodyDataList struct {
 	//
 	// 1
 	CallCount *int32 `json:"CallCount,omitempty" xml:"CallCount,omitempty"`
-	// The activity ID associated with this outbound call.
+	// The ID of the campaign associated with the outbound call.
 	//
 	// example:
 	//
 	// 123456
 	CaseId *int64 `json:"CaseId,omitempty" xml:"CaseId,omitempty"`
-	// Number import time. UNIX timestamp format, unit: milliseconds.
+	// The number import time. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1632289999000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Result of the last outbound call.
+	// The result of the last outbound call.
 	//
 	// example:
 	//
-	// 未接通
+	// Not connected
 	LastCallResult *string `json:"LastCallResult,omitempty" xml:"LastCallResult,omitempty"`
-	// Outbound phone number.
+	// The outbound call number.
 	//
 	// example:
 	//
 	// 150****0000
 	PhoneNum *string `json:"PhoneNum,omitempty" xml:"PhoneNum,omitempty"`
-	// Execution status. Valid values:
+	// The execution status. Valid values:
 	//
-	// - **1**: Pending call.
+	// - **1**: Pending.
 	//
 	// - **2**: Calling.
 	//
 	// - **3**: Completed.
 	//
-	// - **4**: Stopped.
+	// - **4**: Terminated.
 	//
-	// - **5**: Pending retry.
+	// - **5**: Pending recall.
 	//
 	// example:
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Execution status description.
+	// The execution status description.
 	//
 	// example:
 	//
-	// 待呼叫
+	// 1
 	StatusDesc *int32 `json:"StatusDesc,omitempty" xml:"StatusDesc,omitempty"`
 }
 

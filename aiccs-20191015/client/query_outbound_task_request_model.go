@@ -42,22 +42,116 @@ type iQueryOutboundTaskRequest interface {
 }
 
 type QueryOutboundTaskRequest struct {
-	Ani          *string `json:"Ani,omitempty" xml:"Ani,omitempty"`
-	CurrentPage  *int32  `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
+	// The caller number.
+	//
+	// example:
+	//
+	// 130****0000
+	Ani *string `json:"Ani,omitempty" xml:"Ani,omitempty"`
+	// The current page number. Default value: **1**.
+	//
+	// example:
+	//
+	// 1
+	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
+	// The department ID.
+	//
+	// example:
+	//
+	// 123
 	DepartmentId *string `json:"DepartmentId,omitempty" xml:"DepartmentId,omitempty"`
-	EndDate      *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	EndTime      *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	GroupName    *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
+	// The end date of task execution. The maximum time span between the start time and the end time is 7 days.
+	//
+	// example:
+	//
+	// 2020-08-09
+	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
+	// The end time of task execution.
+	//
+	// example:
+	//
+	// 23:00:00
+	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The skill group name.
+	//
+	// example:
+	//
+	// Test skill group
+	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
+	// The AICCS instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// ccc_xp_pre***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	PageSize   *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	SkillGroup *int64  `json:"SkillGroup,omitempty" xml:"SkillGroup,omitempty"`
-	StartDate  *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
-	StartTime  *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	Status     *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	TaskId     *int64  `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	TaskName   *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	TaskType   *int32  `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
+	// The number of entries per page. Default value: **20**.
+	//
+	// example:
+	//
+	// 20
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The skill group ID.
+	//
+	// example:
+	//
+	// 123456
+	SkillGroup *int64 `json:"SkillGroup,omitempty" xml:"SkillGroup,omitempty"`
+	// The start date of task execution. The maximum time span between the start time and the end time is 7 days.
+	//
+	// example:
+	//
+	// 2020-08-08
+	StartDate *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
+	// The start time of task execution.
+	//
+	// example:
+	//
+	// 09:09:09
+	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
+	// The task status. Valid values:
+	//
+	// - **1**: not started
+	//
+	// - **2**: running
+	//
+	// - **3**: paused
+	//
+	// - **4**: expired
+	//
+	// - **5**: completed
+	//
+	// - **6**: deleted
+	//
+	// example:
+	//
+	// 5
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The task ID.
+	//
+	// example:
+	//
+	// 120001
+	TaskId *int64 `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	// The task name.
+	//
+	// example:
+	//
+	// Test task
+	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
+	// The task type. Valid values:
+	//
+	// - **1**: PREVIEW (preview)
+	//
+	// - **2**: FORECAST (forecast)
+	//
+	// - **3**: ROBOT (robot)
+	//
+	// example:
+	//
+	// 2
+	TaskType *int32 `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
 }
 
 func (s QueryOutboundTaskRequest) String() string {

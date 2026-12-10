@@ -24,7 +24,7 @@ type iQueryConversationDetailInfoResponseBody interface {
 }
 
 type QueryConversationDetailInfoResponseBody struct {
-	// The access denied details.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type QueryConversationDetailInfoResponseBody struct {
 	//
 	// example:
 	//
-	// OK
+	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -50,11 +50,11 @@ type QueryConversationDetailInfoResponseBody struct {
 	//
 	// F2051E18-FF3F-5C08-8D24-6F150D2AF757
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - **true**: Successful.
+	// - **true**: yes
 	//
-	// - **false**: Failed.
+	// - **false**: no
 	//
 	// example:
 	//
@@ -142,41 +142,41 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	CallId *string `json:"CallId,omitempty" xml:"CallId,omitempty"`
 	// The call result. Valid values:
 	//
-	// - CALL_FORWARDING: Call forwarding.
+	// - CALL_FORWARDING: call forwarding
 	//
-	// - INCOMING_CALL_BARRED: Incoming call barred.
+	// - INCOMING_CALL_BARRED: incoming calls barred
 	//
-	// - CALL_REJECTED: Call rejected.
+	// - CALL_REJECTED: call rejected
 	//
-	// - ANSWERED: Answered by user.
+	// - ANSWERED: answered
 	//
-	// - USER_BUSY: Callee busy.
+	// - USER_BUSY: user busy
 	//
-	// - POWERED_OFF: Powered off.
+	// - POWERED_OFF: powered off
 	//
-	// - NO_USER_RESPONSE: Out of service area.
+	// - NO_USER_RESPONSE: no user response
 	//
-	// - OPERATOR_BLOCK: Blocked by carrier.
+	// - OPERATOR_BLOCK: blocked by the carrier
 	//
-	// - OTHERS: Other status.
+	// - OTHERS: other statuses
 	//
-	// - SUSPEND: Service suspended.
+	// - SUSPEND: suspended
 	//
-	// - CANCEL: Canceled by caller.
+	// - CANCEL: canceled by the caller
 	//
-	// - INVALID_NUMBER: Invalid number.
+	// - INVALID_NUMBER: invalid number
 	//
-	// - UNAVAILABLE: Temporarily unavailable.
+	// - UNAVAILABLE: temporarily unavailable
 	//
-	// - NETWORK_BUSY: Network busy.
+	// - NETWORK_BUSY: network busy
 	//
-	// - NO_ANSWER: No answer.
+	// - NO_ANSWER: no answer
 	//
 	// example:
 	//
 	// ANSWERED
 	CallResult *string `json:"CallResult,omitempty" xml:"CallResult,omitempty"`
-	// The callee number.
+	// The called number.
 	//
 	// example:
 	//
@@ -188,7 +188,7 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	//
 	// 0571*******
 	CallerPhone *string `json:"CallerPhone,omitempty" xml:"CallerPhone,omitempty"`
-	// The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. The format is as follows:
+	// The chat record information. The structure is a JSON array. The chat records are sorted in chronological order. Details:
 	//
 	// ```json
 	//
@@ -198,7 +198,7 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	//
 	//         "content":"Chat content",
 	//
-	//         "role":"Role",//Valid values: user, assistant (robot)
+	//         "role":"Role",//Valid values: user (user), assistant (chatbot)
 	//
 	//     }
 	//
@@ -212,7 +212,7 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	//
 	//   {
 	//
-	//     "content": "111您好，年龄222，性别男，我这边是**汽车的官方顾问，我们新出了一款车型为**；**已经上市了，售价**万元起，**分钟破*台，您看要不了解一下？",
+	//     "content": "111 Hello, age 222, male. I am the official consultant of *	- Automobile. We have launched a new model **; *	- is now on the market, starting at *	- 10,000 yuan, with 	- units sold in *	- minutes. Would you like to learn more?",
 	//
 	//     "role": "assistant"
 	//
@@ -220,7 +220,7 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	//
 	//   {
 	//
-	//     "content": "<客户打断>哎，你是谁？",
+	//     "content": "<Customer interrupts> Hey, who are you?",
 	//
 	//     "role": "user"
 	//
@@ -228,7 +228,7 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	//
 	//   {
 	//
-	//     "content": "<客户打断>你再说一遍。",
+	//     "content": "<Customer interrupts> Say that again.",
 	//
 	//     "role": "user"
 	//
@@ -236,7 +236,7 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	//
 	//   {
 	//
-	//     "content": "哎，我没听清。",
+	//     "content": "Hey, I didn\"t catch that.",
 	//
 	//     "role": "user"
 	//
@@ -244,7 +244,7 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	//
 	//   {
 	//
-	//     "content": "你在说什么？",
+	//     "content": "What are you saying?",
 	//
 	//     "role": "user"
 	//
@@ -252,7 +252,7 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	//
 	//   {
 	//
-	//     "content": "您好，",
+	//     "content": "Hello,",
 	//
 	//     "role": "assistant"
 	//
@@ -260,7 +260,7 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	//
 	//   {
 	//
-	//     "content": "我是**汽车总部销售服务顾问。",
+	//     "content": "I am the sales service consultant at the *	- Automobile headquarters.",
 	//
 	//     "role": "assistant"
 	//
@@ -268,7 +268,7 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	//
 	//   {
 	//
-	//     "content": "我们最近推出了一款新车**，想了解一下您是否对这款车型感兴趣？",
+	//     "content": "We recently launched a new car, **. Would you like to know if you are interested in this model?",
 	//
 	//     "role": "assistant"
 	//
@@ -276,7 +276,7 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	//
 	//   {
 	//
-	//     "content": "<客户打断>哎，那我是谁？",
+	//     "content": "<Customer interrupts> Hey, then who am I?",
 	//
 	//     "role": "user"
 	//
@@ -284,7 +284,7 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	//
 	//   {
 	//
-	//     "content": "你在说什么呢？",
+	//     "content": "What are you talking about?",
 	//
 	//     "role": "user"
 	//
@@ -292,7 +292,7 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	//
 	//   {
 	//
-	//     "content": "抱歉打扰了，111先生。",
+	//     "content": "Sorry to bother you, Mr. 111.",
 	//
 	//     "role": "assistant"
 	//
@@ -300,7 +300,7 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	//
 	//   {
 	//
-	//     "content": "祝您生活愉快！再见！",
+	//     "content": "Have a great day! Goodbye!",
 	//
 	//     "role": "assistant"
 	//
@@ -308,39 +308,49 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	//
 	// ]
 	ConversationRecord *string `json:"ConversationRecord,omitempty" xml:"ConversationRecord,omitempty"`
-	// The call duration, in seconds. The value is 0 if the call is not connected.
+	// The duration of the call. The value is 0 if the call is not connected. Unit: seconds.
 	//
 	// example:
 	//
 	// 16
 	Duration *int64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
+	// The encryption method. Valid values:
+	//
+	// - 0: no encryption
+	//
+	// - 1: MD5
+	//
+	// - 2: SHA256
+	//
+	// - 3: SM3
+	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// Sample value
 	EncryptionType *string `json:"EncryptionType,omitempty" xml:"EncryptionType,omitempty"`
-	// The failure reason.
+	// The reason for the failure.
 	//
 	// example:
 	//
-	// Actively canceled
+	// Canceled by the caller
 	FailedReason *string `json:"FailedReason,omitempty" xml:"FailedReason,omitempty"`
-	// The hangup direction. Valid values:
+	// The party that hung up. Valid values:
 	//
-	// - **0**: User.
+	// - **0**: user
 	//
-	// - **1**: Robot.
+	// - **1**: chatbot
 	//
 	// example:
 	//
 	// User
 	HangupDirection *string `json:"HangupDirection,omitempty" xml:"HangupDirection,omitempty"`
-	// The major intent.
+	// The primary intent.
 	//
 	// example:
 	//
 	// D
 	MajorIntent *string `json:"MajorIntent,omitempty" xml:"MajorIntent,omitempty"`
-	// The external business serial number. You can use a unique ID for business association.
+	// The external business transaction ID. You can use a unique ID to associate business data.
 	//
 	// example:
 	//
@@ -348,43 +358,43 @@ type QueryConversationDetailInfoResponseBodyData struct {
 	OutId *string `json:"OutId,omitempty" xml:"OutId,omitempty"`
 	// The list of output tags.
 	OutputTags []*QueryConversationDetailInfoResponseBodyDataOutputTags `json:"OutputTags,omitempty" xml:"OutputTags,omitempty" type:"Repeated"`
-	// The time when the call was answered. This value is a UNIX timestamp in milliseconds.
+	// The time when the call was answered. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1754617273000
 	PickUpTime *int64 `json:"PickUpTime,omitempty" xml:"PickUpTime,omitempty"`
-	// The download URL of the recording file. This field is available only after a recording file is generated.
+	// The download URL of the recording file. This field is returned only after the recording file is generated.
 	//
 	// example:
 	//
 	// https://********
 	RecordingFileDownloadUrl *string `json:"RecordingFileDownloadUrl,omitempty" xml:"RecordingFileDownloadUrl,omitempty"`
-	// The time when the call ended. This value is a UNIX timestamp in milliseconds.
+	// The time when the call ended. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 98
 	ReleaseTime *int64 `json:"ReleaseTime,omitempty" xml:"ReleaseTime,omitempty"`
-	// The time when the call started. This value is a UNIX timestamp in milliseconds.
+	// The time when the call started. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 123123123123123
 	StartCallTime *int64 `json:"StartCallTime,omitempty" xml:"StartCallTime,omitempty"`
-	// The call status code. For more information, see [Call status codes](https://help.aliyun.com/document_detail/112804.html) in Voice Messaging.
+	// The call status code. For more information, see [Call status codes](https://help.aliyun.com/document_detail/112804.html) of Voice Messaging.
 	//
 	// example:
 	//
 	// 200005
 	StatusCode *string `json:"StatusCode,omitempty" xml:"StatusCode,omitempty"`
-	// The call status information returned by the carrier.
+	// The call status message returned by the carrier.
 	//
 	// example:
 	//
-	// Call ended (dual call)
+	// Call ended (two-way call)
 	StatusMsg *string `json:"StatusMsg,omitempty" xml:"StatusMsg,omitempty"`
-	// The list of call variables. These are the call variables associated with the call task you created.
+	// The list of call variables. These are the call variables associated with the call task that you created.
 	Variables []*QueryConversationDetailInfoResponseBodyDataVariables `json:"Variables,omitempty" xml:"Variables,omitempty" type:"Repeated"`
 }
 
@@ -590,29 +600,29 @@ func (s *QueryConversationDetailInfoResponseBodyData) Validate() error {
 }
 
 type QueryConversationDetailInfoResponseBodyDataOutputTags struct {
-	// The tag ID.
+	// The ID of the tag.
 	//
 	// example:
 	//
 	// 9ca2*****************************
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The tag description.
+	// The description of the tag.
 	//
 	// example:
 	//
-	// Evaluate the customer\\"s interest in the vehicle model and purchase likelihood
+	// Evaluate the customer\"s interest in the car model and likelihood of purchase
 	OutputTagDescription *string `json:"OutputTagDescription,omitempty" xml:"OutputTagDescription,omitempty"`
-	// The tag name.
+	// The name of the tag.
 	//
 	// example:
 	//
 	// Customer intent level
 	OutputTagName *string `json:"OutputTagName,omitempty" xml:"OutputTagName,omitempty"`
-	// The tag value.
+	// The value of the tag.
 	//
 	// example:
 	//
-	// ["High (very positive, high conversion probability)"]
+	// ["High (very positive, high probability of conversion)"]
 	OutputTagValue *string `json:"OutputTagValue,omitempty" xml:"OutputTagValue,omitempty"`
 }
 
@@ -665,45 +675,45 @@ func (s *QueryConversationDetailInfoResponseBodyDataOutputTags) Validate() error
 }
 
 type QueryConversationDetailInfoResponseBodyDataVariables struct {
-	// The variable ID.
+	// The ID of the variable.
 	//
 	// example:
 	//
 	// 22
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The variable key.
+	// The key of the variable.
 	//
 	// example:
 	//
 	// name
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The variable name.
+	// The name of the variable.
 	//
 	// example:
 	//
 	// Name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Indicates whether the variable is required. Valid values:
+	// Specifies whether the variable is required. Valid values:
 	//
-	// - true: Required.
+	// - true: yes
 	//
-	// - false: Not required.
+	// - false: no
 	//
 	// example:
 	//
 	// false
 	Required *bool `json:"Required,omitempty" xml:"Required,omitempty"`
-	// The variable source.
+	// The source of the variable.
 	//
 	// example:
 	//
 	// Sample value
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The variable value.
+	// The value of the variable.
 	//
 	// example:
 	//
-	// John
+	// John Doe
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 

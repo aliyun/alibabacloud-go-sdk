@@ -22,29 +22,29 @@ type iGetAgentIndexRealTimeResponseBody interface {
 }
 
 type GetAgentIndexRealTimeResponseBody struct {
-	// Status code. A return value of 200 indicates that the request succeeded.
+	// The status code. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Data list.
+	// The data list.
 	Data *GetAgentIndexRealTimeResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: Successful.
 	//
 	// - **false**: Failed.
 	//
@@ -117,23 +117,23 @@ func (s *GetAgentIndexRealTimeResponseBody) Validate() error {
 }
 
 type GetAgentIndexRealTimeResponseBodyData struct {
-	// Description of returned columns.
+	// The descriptions of the returned columns.
 	Columns []*GetAgentIndexRealTimeResponseBodyDataColumns `json:"Columns,omitempty" xml:"Columns,omitempty" type:"Repeated"`
-	// Current page number.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	Page *int32 `json:"Page,omitempty" xml:"Page,omitempty"`
-	// Page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Returned data results.
+	// The returned data results.
 	Rows []map[string]interface{} `json:"Rows,omitempty" xml:"Rows,omitempty" type:"Repeated"`
-	// Total number of records.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -208,13 +208,13 @@ func (s *GetAgentIndexRealTimeResponseBodyData) Validate() error {
 }
 
 type GetAgentIndexRealTimeResponseBodyDataColumns struct {
-	// Metric.
+	// The metric.
 	//
 	// example:
 	//
-	// 客服ID
+	// Agent ID
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// Metric description.
+	// The metric description.
 	//
 	// example:
 	//

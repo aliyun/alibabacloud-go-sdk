@@ -16,17 +16,17 @@ type iCreateDepartmentRequest interface {
 }
 
 type CreateDepartmentRequest struct {
-	// Department name.
+	// The department name.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 部门A
+	// Department A
 	DepartmentName *string `json:"DepartmentName,omitempty" xml:"DepartmentName,omitempty"`
-	// Artificial Intelligence Cloud Call Service (AICCS) instance ID.
+	// The AICCS instance ID.
 	//
-	// You can obtain it from **Instance Management*	- in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+	// You can obtain the instance ID in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview) by choosing <b>Instance Management</b>.
 	//
 	// This parameter is required.
 	//

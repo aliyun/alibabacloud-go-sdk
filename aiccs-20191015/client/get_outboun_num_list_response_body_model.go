@@ -24,33 +24,33 @@ type iGetOutbounNumListResponseBody interface {
 }
 
 type GetOutbounNumListResponseBody struct {
-	// Status code.
+	// The status code.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Information about the number list.
+	// The information about the number list.
 	Data *GetOutbounNumListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// HTTP status code.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int64 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the API call was successful.
 	//
 	// example:
 	//
@@ -130,9 +130,9 @@ func (s *GetOutbounNumListResponseBody) Validate() error {
 }
 
 type GetOutbounNumListResponseBodyData struct {
-	// Caller number information.
+	// The information about the caller numbers.
 	Num []*GetOutbounNumListResponseBodyDataNum `json:"Num,omitempty" xml:"Num,omitempty" type:"Repeated"`
-	// Number group information.
+	// The information about the number groups.
 	NumGroup []*GetOutbounNumListResponseBodyDataNumGroup `json:"NumGroup,omitempty" xml:"NumGroup,omitempty" type:"Repeated"`
 }
 
@@ -185,23 +185,23 @@ func (s *GetOutbounNumListResponseBodyData) Validate() error {
 }
 
 type GetOutbounNumListResponseBodyDataNum struct {
-	// Description of the caller number (geographic location information).
+	// The description of the caller number, which indicates the location information.
 	//
 	// example:
 	//
-	// 浙江省杭州市
+	// Hangzhou, Zhejiang
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Caller number type. Valid values:
+	// The type of the caller number. Valid values:
 	//
-	// - **1**: Number.
+	// - **1**: number.
 	//
-	// - **2**: Number group.
+	// - **2**: number group.
 	//
 	// example:
 	//
 	// 1
 	Type *int32 `json:"Type,omitempty" xml:"Type,omitempty"`
-	// Caller number.
+	// The caller number.
 	//
 	// example:
 	//
@@ -249,23 +249,23 @@ func (s *GetOutbounNumListResponseBodyDataNum) Validate() error {
 }
 
 type GetOutbounNumListResponseBodyDataNumGroup struct {
-	// Number group description (number group name).
+	// The description of the number group, which indicates the name of the number group.
 	//
 	// example:
 	//
 	// Jella
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Number group type. Valid values:
+	// The type of the number group. Valid values:
 	//
-	// - **1**: Number.
+	// - **1**: number.
 	//
-	// - **2**: Number group.
+	// - **2**: number group.
 	//
 	// example:
 	//
 	// 2
 	Type *int32 `json:"Type,omitempty" xml:"Type,omitempty"`
-	// Number group ID.
+	// The ID of the number group.
 	//
 	// example:
 	//

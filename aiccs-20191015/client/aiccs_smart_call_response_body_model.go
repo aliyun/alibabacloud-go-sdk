@@ -26,7 +26,7 @@ type AiccsSmartCallResponseBody struct {
 	//
 	// 116012854210^10281427****
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The request status code. OK indicates that the request was successful.
+	// The request status code. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//

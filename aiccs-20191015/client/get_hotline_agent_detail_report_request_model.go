@@ -34,7 +34,7 @@ type GetHotlineAgentDetailReportRequest struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The list of department IDs.
 	DepIds []*int64 `json:"DepIds,omitempty" xml:"DepIds,omitempty" type:"Repeated"`
-	// The UNIX timestamp of the end date. Unit: milliseconds.
+	// The end date timestamp. Unit: milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -44,9 +44,9 @@ type GetHotlineAgentDetailReportRequest struct {
 	EndDate *int64 `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
 	// The list of skill group IDs.
 	GroupIds []*int64 `json:"GroupIds,omitempty" xml:"GroupIds,omitempty" type:"Repeated"`
-	// The Artificial Intelligence Cloud Call Service (AICCS) instance ID.
+	// The AICCS instance ID.
 	//
-	// You can obtain it from **Instance Management*	- in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+	// You can obtain the instance ID in the <b>Instances</b> section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
 	//
 	// This parameter is required.
 	//
@@ -60,7 +60,7 @@ type GetHotlineAgentDetailReportRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The UNIX timestamp of the start date. Unit: milliseconds.
+	// The start date timestamp. Unit: milliseconds.
 	//
 	// This parameter is required.
 	//

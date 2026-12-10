@@ -20,13 +20,13 @@ type iHangupOperateResponseBody interface {
 }
 
 type HangupOperateResponseBody struct {
-	// The status code. A value of \\"OK\\" indicates that the request was successful.
+	// The status code of the request. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The status message.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type HangupOperateResponseBody struct {
 	//
 	// EFD543DD-E087-54A2-AC0B-54E0656511D7
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The result of the operation. Valid values:
+	// The return result. Valid values:
 	//
-	// - **true**: The hang-up was successful.
+	// - **true**: The call is hung up successfully.
 	//
-	// - **false**: The hang-up operation failed.
+	// - **false**: The call fails to be hung up.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iSendCcoSmartCallResponseBody interface {
 }
 
 type SendCcoSmartCallResponseBody struct {
-	// The request status code. OK indicates a successful request.
+	// The request status code. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//

@@ -22,31 +22,31 @@ type iGetHotlineCallActionResponseBody interface {
 }
 
 type GetHotlineCallActionResponseBody struct {
-	// Status code.
+	// The status code.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Returned data.
+	// The returned data.
 	Data *GetHotlineCallActionResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// EE339D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded. Valid values:
+	// Indicates whether the API call is successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: The API call is successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The API call fails.
 	//
 	// example:
 	//
@@ -117,53 +117,53 @@ func (s *GetHotlineCallActionResponseBody) Validate() error {
 }
 
 type GetHotlineCallActionResponseBodyData struct {
-	// Customer ID.
+	// The customer ID.
 	//
 	// example:
 	//
 	// 8999****
 	ActionId *int64 `json:"ActionId,omitempty" xml:"ActionId,omitempty"`
-	// Tenant ID.
+	// The tenant ID.
 	//
 	// example:
 	//
 	// 2367****
 	BuId *int64 `json:"BuId,omitempty" xml:"BuId,omitempty"`
-	// Callout ID.
+	// The call ID.
 	//
 	// example:
 	//
 	// 1122****
 	CalloutId *int64 `json:"CalloutId,omitempty" xml:"CalloutId,omitempty"`
-	// Call name.
+	// The call name.
 	//
 	// example:
 	//
-	// 王XX
+	// Wang XX
 	CalloutName *string `json:"CalloutName,omitempty" xml:"CalloutName,omitempty"`
-	// Ticket ID.
+	// The ticket ID.
 	//
 	// example:
 	//
 	// 1138902****
 	CaseId *int64 `json:"CaseId,omitempty" xml:"CaseId,omitempty"`
-	// Channel ID.
+	// The channel ID.
 	//
 	// example:
 	//
 	// 2377****
 	ChannelId *string `json:"ChannelId,omitempty" xml:"ChannelId,omitempty"`
-	// Channel Type. Valid values:
+	// The channel type. Valid values:
 	//
-	// - **1**: Hotline.
+	// - **1**: hotline.
 	//
-	// - **2**: Online.
+	// - **2**: online.
 	//
 	// example:
 	//
 	// 2
 	ChannelType *int64 `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
-	// Department ID.
+	// The department ID.
 	//
 	// example:
 	//
@@ -175,49 +175,49 @@ type GetHotlineCallActionResponseBodyData struct {
 	//
 	// true
 	IsTransfer *string `json:"IsTransfer,omitempty" xml:"IsTransfer,omitempty"`
-	// Membership ID.
+	// The member ID.
 	//
 	// example:
 	//
 	// 7856876****
 	MemberId *int64 `json:"MemberId,omitempty" xml:"MemberId,omitempty"`
-	// Membership List.
+	// The list of members.
 	//
 	// example:
 	//
 	// 8900****
 	MemberList *string `json:"MemberList,omitempty" xml:"MemberList,omitempty"`
-	// Membership name.
+	// The name of the member.
 	//
 	// example:
 	//
-	// 匿名会员
+	// Anonymous Member
 	MemberName *string `json:"MemberName,omitempty" xml:"MemberName,omitempty"`
-	// Agent ID.
+	// The agent ID.
 	//
 	// example:
 	//
 	// 1332****
 	ServicerId *int64 `json:"ServicerId,omitempty" xml:"ServicerId,omitempty"`
-	// Agent name.
+	// The name of the customer service representative.
 	//
 	// example:
 	//
-	// XX测试
+	// XX Test
 	ServicerName *string `json:"ServicerName,omitempty" xml:"ServicerName,omitempty"`
-	// Sub-touch ID.
+	// The sub-touch ID.
 	//
 	// example:
 	//
 	// 3423****
 	SubTouchId *int64 `json:"SubTouchId,omitempty" xml:"SubTouchId,omitempty"`
-	// Job ID.
+	// The task ID.
 	//
 	// example:
 	//
 	// 12345****
 	TaskId *int64 `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// Touch ID.
+	// The touch ID.
 	//
 	// example:
 	//

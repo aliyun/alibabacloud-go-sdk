@@ -22,10 +22,31 @@ type iEditQualityProjectResponseBody interface {
 }
 
 type EditQualityProjectResponseBody struct {
+  // The status code. A value of 200 indicates that the request is successful.
+  // 
+  // example:
+  // 
+  // 200
   Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+  // The quality inspection task information.
   Data []*EditQualityProjectResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
+  // The status message.
+  // 
+  // example:
+  // 
+  // successful
   Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+  // The request ID.
+  // 
+  // example:
+  // 
+  // EE338D98-9BD3-4413-B165
   RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+  // Indicates whether the API call is successful.
+  // 
+  // example:
+  // 
+  // true
   Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -96,8 +117,23 @@ func (s *EditQualityProjectResponseBody) Validate() error {
 }
 
 type EditQualityProjectResponseBodyData struct {
+  // The instance ID.
+  // 
+  // example:
+  // 
+  // ccc_xp_pre***
   InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+  // The quality inspection task ID.
+  // 
+  // example:
+  // 
+  // 15
   ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+  // The version of the quality inspection task.
+  // 
+  // example:
+  // 
+  // 2
   Version *int32 `json:"Version,omitempty" xml:"Version,omitempty"`
 }
 

@@ -24,33 +24,33 @@ type iListHotlineRecordDetailResponseBody interface {
 }
 
 type ListHotlineRecordDetailResponseBody struct {
-	// Status code. A return value of 200 indicates that the request succeeded.
+	// The status code. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// HTTP status code.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Description of the status code.
+	// The status message.
 	//
 	// example:
 	//
-	// xxxx
+	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Returned data.
+	// The returned data.
 	ResultData *ListHotlineRecordDetailResponseBodyResultData `json:"ResultData,omitempty" xml:"ResultData,omitempty" type:"Struct"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the API call is successful.
 	//
 	// example:
 	//
@@ -130,27 +130,27 @@ func (s *ListHotlineRecordDetailResponseBody) Validate() error {
 }
 
 type ListHotlineRecordDetailResponseBodyResultData struct {
-	// Current page.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int64 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Query result data.
+	// The query result data.
 	Data []*ListHotlineRecordDetailResponseBodyResultDataData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 100
 	OnePageSize *int64 `json:"OnePageSize,omitempty" xml:"OnePageSize,omitempty"`
-	// Total number of pages.
+	// The total number of pages.
 	//
 	// example:
 	//
 	// 10
 	TotalPage *int64 `json:"TotalPage,omitempty" xml:"TotalPage,omitempty"`
-	// Total number of records.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -225,25 +225,25 @@ func (s *ListHotlineRecordDetailResponseBodyResultData) Validate() error {
 }
 
 type ListHotlineRecordDetailResponseBodyResultDataData struct {
-	// Hotline End Time.
+	// The end time of the hotline call.
 	//
 	// example:
 	//
 	// 1614578410000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// OSS URL of the hotline call recording.
+	// The URL of the hotline call recording.
 	//
 	// example:
 	//
 	// http://xxx.xxxxx/xx.wav
 	OssUrl *string `json:"OssUrl,omitempty" xml:"OssUrl,omitempty"`
-	// Servicer Account.
+	// The customer service representative account.
 	//
 	// example:
 	//
 	// 123@123.com
 	ServicerName *string `json:"ServicerName,omitempty" xml:"ServicerName,omitempty"`
-	// Start Time of the hotline call.
+	// The start time of the hotline call.
 	//
 	// example:
 	//

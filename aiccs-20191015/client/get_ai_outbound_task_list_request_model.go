@@ -28,13 +28,13 @@ type iGetAiOutboundTaskListRequest interface {
 }
 
 type GetAiOutboundTaskListRequest struct {
-	// The end time for job creation. The value is a UNIX timestamp in milliseconds.
+	// The end time for task creation. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1617761765000
 	CreateTimeEnd *int64 `json:"CreateTimeEnd,omitempty" xml:"CreateTimeEnd,omitempty"`
-	// The start time for job creation. The value is a UNIX timestamp in milliseconds.
+	// The start time for task creation. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -48,9 +48,9 @@ type GetAiOutboundTaskListRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Artificial Intelligence Cloud Call Service (AICCS) instance ID.
+	// The AICCS instance ID.
 	//
-	// You can obtain it from **Instance Management*	- in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+	// You can obtain the ID in the <b>Instance Management</b> section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type GetAiOutboundTaskListRequest struct {
 	//
 	// agent_****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Page size. The value must be greater than **0**. Default value: **20**.
+	// The number of entries per page. The value must be greater than **0**. Default value: **20**.
 	//
 	// This parameter is required.
 	//
@@ -66,37 +66,37 @@ type GetAiOutboundTaskListRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Filter condition.
+	// The filter condition.
 	//
-	// > Matches job ID or performs fuzzy matching on job name.
+	// > Matches the task ID or performs a fuzzy match on the task name.
 	//
 	// example:
 	//
 	// 1763****
 	SearchKey *string `json:"SearchKey,omitempty" xml:"SearchKey,omitempty"`
-	// Job status. Valid values:
+	// The task status. Valid values:
 	//
-	// - **0**: Not started.
+	// - **0**: not started.
 	//
-	// - **1**: In progress.
+	// - **1**: in progress.
 	//
-	// - **2**: Paused by the system.
+	// - **2**: paused by the system.
 	//
-	// - **3**: Manually paused.
+	// - **3**: paused manually.
 	//
-	// - **4**: Completed.
+	// - **4**: completed.
 	//
-	// - **5**: Stopped.
+	// - **5**: terminated.
 	//
 	// example:
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Task Type. Valid values:
+	// The task type. Valid values:
 	//
-	// - **2**: Predictive outbound call.
+	// - **2**: predictive outbound call.
 	//
-	// - **3**: Automated outbound call.
+	// - **3**: automatic outbound call.
 	//
 	// This parameter is required.
 	//

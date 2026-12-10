@@ -24,37 +24,37 @@ type iGetHotlineAgentDetailReportResponseBody interface {
 }
 
 type GetHotlineAgentDetailReportResponseBody struct {
-	// The status code. A value of "Success" indicates that the request succeeded.
+	// The status code. A value of Success indicates that the request is successful.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Query result data.
+	// The query result data.
 	Data *GetHotlineAgentDetailReportResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// HTTP status code.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int64 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API was invoked successfully. Valid values:
+	// Indicates whether the API call is successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: The call is successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The call fails.
 	//
 	// example:
 	//
@@ -134,23 +134,23 @@ func (s *GetHotlineAgentDetailReportResponseBody) Validate() error {
 }
 
 type GetHotlineAgentDetailReportResponseBodyData struct {
-	// Description of returned columns.
+	// The descriptions of the returned columns.
 	Columns []*GetHotlineAgentDetailReportResponseBodyDataColumns `json:"Columns,omitempty" xml:"Columns,omitempty" type:"Repeated"`
-	// Current page.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	Page *int32 `json:"Page,omitempty" xml:"Page,omitempty"`
-	// Number of records per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The returned data result.
+	// The returned data results.
 	Rows []map[string]interface{} `json:"Rows,omitempty" xml:"Rows,omitempty" type:"Repeated"`
-	// Total number of records.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -225,17 +225,17 @@ func (s *GetHotlineAgentDetailReportResponseBodyData) Validate() error {
 }
 
 type GetHotlineAgentDetailReportResponseBodyDataColumns struct {
-	// Metric.
+	// The metric.
 	//
 	// example:
 	//
 	// realName
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// Metric description.
+	// The metric description.
 	//
 	// example:
 	//
-	// 客服姓名
+	// Agent name
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 

@@ -26,7 +26,7 @@ type iGetQualityProjectListRequest interface {
 }
 
 type GetQualityProjectListRequest struct {
-	// Artificial Intelligence Cloud Call Service (AICCS) instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
+	// Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
 	//
 	// This parameter is required.
 	//
@@ -34,45 +34,45 @@ type GetQualityProjectListRequest struct {
 	//
 	// ccc_xp_pre***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The current page. Default value: **1**.
+	// The page number. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// Page size. Default value: **10**.
+	// The number of entries per page. Default value: **10**.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Quality inspection job ID (supports fuzzy search).
+	// The ID of the quality check task. Fuzzy search is supported.
 	//
 	// example:
 	//
 	// 15
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// Quality inspection job name (supports fuzzy search).
+	// The name of the quality check task. Fuzzy search is supported.
 	//
 	// example:
 	//
-	// 质检
+	// Quality check
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// Quality inspection job status. Valid values:
+	// The status of the quality check task. Valid values:
 	//
-	// - **0**: Start
+	// - **0**: Started.
 	//
-	// - **1**: Shutdown
+	// - **1**: Stopped.
 	//
 	// example:
 	//
 	// 0
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The check frequency type. Valid values:
+	// The type of the check frequency. Valid values:
 	//
-	// - **1**: Periodic quality inspection
+	// - **1**: Periodic quality check.
 	//
-	// - **4**: Temporary quality inspection
+	// - **4**: Temporary quality check.
 	//
 	// example:
 	//

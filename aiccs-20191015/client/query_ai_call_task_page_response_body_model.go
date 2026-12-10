@@ -38,11 +38,11 @@ type QueryAiCallTaskPageResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The task details.
 	Data *QueryAiCallTaskPageResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The error message. This parameter is not returned if the call is successful.
+	// The error message. This parameter is not returned when the call is successful.
 	//
 	// example:
 	//
-	// Invalid parameter.
+	// Invalid parameter
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -50,11 +50,11 @@ type QueryAiCallTaskPageResponseBody struct {
 	//
 	// B99C5955-5664-573D-97BE-A7CC1AFD8401
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the API call is successful. Valid values:
 	//
-	// - **true**: successful.
+	// - **true**: Successful.
 	//
-	// - **false**: failed.
+	// - **false**: Failed.
 	//
 	// example:
 	//
@@ -224,24 +224,34 @@ type QueryAiCallTaskPageResponseBodyDataList struct {
 	//
 	// example:
 	//
-	// TestAgent.
+	// Test agent
 	AgentName *string `json:"AgentName,omitempty" xml:"AgentName,omitempty"`
+	// The application code.
+	//
 	// example:
 	//
-	// Sample value.
+	// Sample value
 	ApplicationCode *string `json:"ApplicationCode,omitempty" xml:"ApplicationCode,omitempty"`
+	// The application name.
+	//
 	// example:
 	//
-	// Sample value.
+	// Sample value
 	ApplicationName *string `json:"ApplicationName,omitempty" xml:"ApplicationName,omitempty"`
+	// The call expiration date.
+	//
 	// example:
 	//
-	// Sample value.
+	// Sample value
 	CallExpireDate *string `json:"CallExpireDate,omitempty" xml:"CallExpireDate,omitempty"`
+	// The call expiration duration in minutes.
+	//
 	// example:
 	//
 	// 39
 	CallExpireMinutes *int64 `json:"CallExpireMinutes,omitempty" xml:"CallExpireMinutes,omitempty"`
+	// The call expiration type.
+	//
 	// example:
 	//
 	// 72
@@ -258,25 +268,25 @@ type QueryAiCallTaskPageResponseBodyDataList struct {
 	//
 	// 70%
 	CompleteRate *string `json:"CompleteRate,omitempty" xml:"CompleteRate,omitempty"`
-	// The task concurrency.
+	// The concurrency of the task.
 	//
 	// example:
 	//
 	// 10
 	ConcurrentCount *int64 `json:"ConcurrentCount,omitempty" xml:"ConcurrentCount,omitempty"`
-	// The creation time. This value is a UNIX timestamp in milliseconds.
+	// The creation time. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1748932499000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The number of calls made on the current day.
+	// The number of voice calls on the current day.
 	//
 	// example:
 	//
 	// 22
 	DayCallCount *int64 `json:"DayCallCount,omitempty" xml:"DayCallCount,omitempty"`
-	// The daily connection rate. Daily connection rate = number of connections on the current day ÷ number of calls on the current day (DayCallCount).
+	// The connection rate on the current day. The daily connection rate is calculated by dividing the number of connected calls on the current day by the number of voice calls on the current day (DayCallCount).
 	//
 	// example:
 	//
@@ -288,31 +298,31 @@ type QueryAiCallTaskPageResponseBodyDataList struct {
 	//
 	// 400
 	DayImportCount *int64 `json:"DayImportCount,omitempty" xml:"DayImportCount,omitempty"`
-	// The total number of failed task executions.
+	// The total number of failures for the task.
 	//
 	// example:
 	//
 	// 61
 	FailedCount *int64 `json:"FailedCount,omitempty" xml:"FailedCount,omitempty"`
-	// The historical connection rate. Historical connection rate = historical number of connections ÷ total number of calls (TotalCallCount).
+	// The historical connection rate. The historical connection rate is calculated by dividing the historical number of connected calls by the total number of voice calls (TotalCallCount).
 	//
 	// example:
 	//
 	// 95.89%
 	HistoryConnectRate *string `json:"HistoryConnectRate,omitempty" xml:"HistoryConnectRate,omitempty"`
-	// The actual start time of the task. This value is a UNIX timestamp in milliseconds.
+	// The actual start time of the task. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1748932499000
 	RealStartTime *int64 `json:"RealStartTime,omitempty" xml:"RealStartTime,omitempty"`
-	// The reason for startup failure.
+	// The reason for the start failure.
 	//
 	// example:
 	//
-	// Agent is offline.
+	// The agent is offline
 	StartFailedReason *string `json:"StartFailedReason,omitempty" xml:"StartFailedReason,omitempty"`
-	// The scheduled start time of the task. This value is a UNIX timestamp in milliseconds.
+	// The scheduled start time of the task. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -324,7 +334,7 @@ type QueryAiCallTaskPageResponseBodyDataList struct {
 	//
 	// 1
 	Status *int64 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The total number of successful task executions.
+	// The total number of successes for the task.
 	//
 	// example:
 	//
@@ -340,15 +350,15 @@ type QueryAiCallTaskPageResponseBodyDataList struct {
 	//
 	// example:
 	//
-	// TestTask.
+	// Test task
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The total number of calls made by the task.
+	// The total number of voice calls for the task.
 	//
 	// example:
 	//
 	// 58
 	TotalCallCount *int64 `json:"TotalCallCount,omitempty" xml:"TotalCallCount,omitempty"`
-	// The total number of task items.
+	// The total count of the task.
 	//
 	// example:
 	//

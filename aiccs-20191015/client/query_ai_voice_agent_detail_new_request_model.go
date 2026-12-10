@@ -26,7 +26,7 @@ type QueryAiVoiceAgentDetailNewRequest struct {
 	//
 	// 1234***5678
 	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
-	// The branch ID. If this parameter is left empty, the currently active branch is automatically used.
+	// The branch ID. If this parameter is left empty, the current active branch is automatically selected.
 	//
 	// example:
 	//

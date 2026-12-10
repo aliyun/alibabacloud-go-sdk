@@ -63,7 +63,7 @@ type UpdateLargeModelShrinkRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// Controls the randomness of the model\\"s output. A higher value increases randomness, and a lower value makes the output more deterministic.
+	// Controls the randomness of the model\"s output. A higher value increases randomness, and a lower value makes the output more deterministic.
 	//
 	// example:
 	//

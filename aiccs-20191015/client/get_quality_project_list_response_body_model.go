@@ -22,27 +22,27 @@ type iGetQualityProjectListResponseBody interface {
 }
 
 type GetQualityProjectListResponseBody struct {
-	// Status code. A return value of 200 indicates that the request succeeded.
+	// The status code. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Quality inspection job information.
+	// The quality check task information.
 	Data *GetQualityProjectListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
-	// xxxx
+	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the API call is successful.
 	//
 	// example:
 	//
@@ -113,21 +113,21 @@ func (s *GetQualityProjectListResponseBody) Validate() error {
 }
 
 type GetQualityProjectListResponseBodyData struct {
-	// Current page number.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// Page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// List of quality inspection jobs.
+	// The list of quality check tasks.
 	QualityProjectList []*GetQualityProjectListResponseBodyDataQualityProjectList `json:"QualityProjectList,omitempty" xml:"QualityProjectList,omitempty" type:"Repeated"`
-	// Total number of records.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -193,57 +193,57 @@ func (s *GetQualityProjectListResponseBodyData) Validate() error {
 }
 
 type GetQualityProjectListResponseBodyDataQualityProjectList struct {
-	// Quality inspection job frequency.
+	// The frequency of the quality check task.
 	//
 	// example:
 	//
 	// 1
 	CheckFreqType *int32 `json:"CheckFreqType,omitempty" xml:"CheckFreqType,omitempty"`
-	// Creation Time.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2021-04-07 18:07:18
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Quality inspection sampling scope.
+	// The sampling scope of the quality check.
 	DepList []*int64 `json:"DepList,omitempty" xml:"DepList,omitempty" type:"Repeated"`
-	// Quality inspection sampling scope.
+	// The sampling scope of the quality check.
 	GroupList []*int64 `json:"GroupList,omitempty" xml:"GroupList,omitempty" type:"Repeated"`
-	// Quality inspection job ID.
+	// The ID of the quality check task.
 	//
 	// example:
 	//
 	// 15977801
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Updated At.
+	// The update time.
 	//
 	// example:
 	//
 	// 2021-04-07 18:07:19
 	ModifyTime *string `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// Quality inspection job name.
+	// The name of the quality check task.
 	//
 	// example:
 	//
-	// 自动化质检任务
+	// Automated quality check task
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// Quality inspection rule IDs.
+	// The IDs of the quality check rules.
 	QualityRuleIds []*int64 `json:"QualityRuleIds,omitempty" xml:"QualityRuleIds,omitempty" type:"Repeated"`
-	// Quality inspection type. Fixed value is **1*	- (Consultation).
+	// The quality check type. Fixed value: **1*	- (Consulting).
 	//
 	// example:
 	//
 	// 1
 	QualityType *int32 `json:"QualityType,omitempty" xml:"QualityType,omitempty"`
-	// Scope of quality inspection sampling.
+	// The sampling scope of the quality check.
 	ServicerList []*int64 `json:"ServicerList,omitempty" xml:"ServicerList,omitempty" type:"Repeated"`
-	// Status of the quality inspection job.
+	// The status of the quality check task.
 	//
 	// example:
 	//
 	// 0
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Quality inspection job version number.
+	// The version number of the quality check task.
 	//
 	// example:
 	//

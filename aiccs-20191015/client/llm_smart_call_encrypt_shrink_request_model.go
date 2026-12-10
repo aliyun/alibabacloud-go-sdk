@@ -30,7 +30,7 @@ type iLlmSmartCallEncryptShrinkRequest interface {
 }
 
 type LlmSmartCallEncryptShrinkRequest struct {
-	// The application code for the large language model.
+	// The code of the large language model application.
 	//
 	// This parameter is required.
 	//
@@ -54,26 +54,26 @@ type LlmSmartCallEncryptShrinkRequest struct {
 	//
 	// 140*********243
 	EncryptCalledNumber *string `json:"EncryptCalledNumber,omitempty" xml:"EncryptCalledNumber,omitempty"`
-	// A user-defined ID for the outbound call.
+	// The custom outId specified by the customer.
 	//
 	// example:
 	//
 	// dsa*******sad
 	OutId   *string `json:"OutId,omitempty" xml:"OutId,omitempty"`
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// Parameters for the large language model\\"s prompt.
+	// The prompt parameters for the large language model application.
 	//
 	// example:
 	//
-	// {"prompt":"推荐一部电影"}
+	// {"prompt":"Recommend a movie"}
 	PromptParamShrink    *string `json:"PromptParam,omitempty" xml:"PromptParam,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// Parameters for the large language model\\"s opening statement.
+	// The greeting parameters for the large language model application.
 	//
 	// example:
 	//
-	// {"name":"小明","address":"浙江省杭州市"}
+	// {"name":"Xiao Ming","address":"Hangzhou, Zhejiang"}
 	StartWordParamShrink *string `json:"StartWordParam,omitempty" xml:"StartWordParam,omitempty"`
 }
 

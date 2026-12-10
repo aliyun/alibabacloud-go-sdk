@@ -22,35 +22,35 @@ type iGetNumLocationResponseBody interface {
 }
 
 type GetNumLocationResponseBody struct {
-	// Status code. A return value of "Success" indicates that the request succeeded.
+	// The status code. A value of Success indicates that the request is successful.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Number归属地.
+	// The location of the phone number.
 	//
 	// example:
 	//
-	// 杭州
+	// Hangzhou
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
-	// xxxx
+	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the API call is successful.
 	//
-	// - **true**: Succeeded.
+	// - **true**: The call is successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

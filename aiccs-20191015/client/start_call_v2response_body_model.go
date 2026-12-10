@@ -20,19 +20,19 @@ type iStartCallV2ResponseBody interface {
 }
 
 type StartCallV2ResponseBody struct {
-	// Status code. A return value of Success indicates that the request succeeded.
+	// The status code. A value of Success indicates that the request succeeded.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
-	// xxxx
+	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

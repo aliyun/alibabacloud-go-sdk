@@ -24,13 +24,13 @@ type iAddModelApplicationResponseBody interface {
 }
 
 type AddModelApplicationResponseBody struct {
-	// The detailed reason for access denial.
+	// The detailed reasons for access denial.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The status code. A value of OK indicates that the request was successful.
+	// The status code. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type AddModelApplicationResponseBody struct {
 	//
 	// 8C93B345-F702-5449-BA7E-7D110D4BF798
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the API operation was called successfully.
 	//
 	// example:
 	//

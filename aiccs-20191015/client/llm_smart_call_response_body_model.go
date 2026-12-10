@@ -20,25 +20,25 @@ type iLlmSmartCallResponseBody interface {
 }
 
 type LlmSmartCallResponseBody struct {
-	// Unique receipt ID for this call.
+	// The unique receipt ID for the call.
 	//
 	// example:
 	//
 	// 125165515***^11195613****
 	CallId *string `json:"CallId,omitempty" xml:"CallId,omitempty"`
-	// Request status code. A return value of "OK" indicates that the request succeeded.
+	// The status code of the request. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//

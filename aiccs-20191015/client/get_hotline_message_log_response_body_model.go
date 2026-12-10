@@ -22,19 +22,19 @@ type iGetHotlineMessageLogResponseBody interface {
 }
 
 type GetHotlineMessageLogResponseBody struct {
-	// Status code. A return value of "Success" indicates that the request succeeded.
+	// The status code. A value of Success indicates that the request succeeded.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Voice messages.
+	// The voice message information.
 	Data []*GetHotlineMessageLogResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
-	// xxxx
+	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -42,7 +42,11 @@ type GetHotlineMessageLogResponseBody struct {
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the API call succeeded. Valid values:
+	//
+	// - **true**: The call succeeded.
+	//
+	// - **false**: The call failed.
 	//
 	// example:
 	//
@@ -127,7 +131,7 @@ type GetHotlineMessageLogResponseBodyData struct {
 	//
 	// example:
 	//
-	// 您好。
+	// Hello
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The end time.
 	//
@@ -143,9 +147,9 @@ type GetHotlineMessageLogResponseBodyData struct {
 	Mid *string `json:"Mid,omitempty" xml:"Mid,omitempty"`
 	// The sender type. Valid values:
 	//
-	// - **1**: Membership
+	// - **1**: member
 	//
-	// - **2**: Agent
+	// - **2**: agent
 	//
 	// example:
 	//

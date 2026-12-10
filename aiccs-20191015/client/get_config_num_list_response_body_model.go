@@ -22,19 +22,19 @@ type iGetConfigNumListResponseBody interface {
 }
 
 type GetConfigNumListResponseBody struct {
-	// The status code. A return value of "Success" indicates that the request succeeded.
+	// The status code. A value of Success indicates that the request succeeded.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The number list.
+	// The list of phone numbers.
 	Data []*string `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
-	// xxxx
+	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -42,7 +42,11 @@ type GetConfigNumListResponseBody struct {
 	//
 	// EE339D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the API call succeeded. Valid values:
+	//
+	// - **true**: The call succeeded.
+	//
+	// - **false**: The call failed.
 	//
 	// example:
 	//

@@ -22,15 +22,15 @@ type iGetDepGroupTreeDataResponseBody interface {
 }
 
 type GetDepGroupTreeDataResponseBody struct {
-	// The status code. A value of Success indicates that the request succeeded.
+	// The status code. A value of Success indicates that the request is successful.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Department information.
+	// The department information.
 	Data []*GetDepGroupTreeDataResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type GetDepGroupTreeDataResponseBody struct {
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: The call was successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//
@@ -131,9 +131,9 @@ type GetDepGroupTreeDataResponseBodyData struct {
 	//
 	// example:
 	//
-	// 部门A
+	// Department A
 	DepGroupName *string `json:"DepGroupName,omitempty" xml:"DepGroupName,omitempty"`
-	// Skill group data.
+	// The skill group data.
 	GroupDTOS []*GetDepGroupTreeDataResponseBodyDataGroupDTOS `json:"GroupDTOS,omitempty" xml:"GroupDTOS,omitempty" type:"Repeated"`
 }
 
@@ -186,11 +186,11 @@ func (s *GetDepGroupTreeDataResponseBodyData) Validate() error {
 }
 
 type GetDepGroupTreeDataResponseBodyDataGroupDTOS struct {
-	// The name of the skill group.
+	// The skill group name.
 	//
 	// example:
 	//
-	// 自动化技能组
+	// Automated skill group
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The skill group ID.
 	//

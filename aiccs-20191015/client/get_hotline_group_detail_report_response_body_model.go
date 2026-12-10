@@ -22,29 +22,29 @@ type iGetHotlineGroupDetailReportResponseBody interface {
 }
 
 type GetHotlineGroupDetailReportResponseBody struct {
-	// Status code. A return value of "Success" indicates that the request succeeded.
+	// The status code. A value of Success indicates that the request is successful.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Query result data.
+	// The query result data.
 	Data *GetHotlineGroupDetailReportResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API was invoked successfully. Valid values:
+	// Specifies whether the operation was called successfully. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: Successful.
 	//
 	// - **false**: Failed.
 	//
@@ -117,23 +117,23 @@ func (s *GetHotlineGroupDetailReportResponseBody) Validate() error {
 }
 
 type GetHotlineGroupDetailReportResponseBodyData struct {
-	// Description of returned columns.
+	// The descriptions of the returned columns.
 	Columns []*GetHotlineGroupDetailReportResponseBodyDataColumns `json:"Columns,omitempty" xml:"Columns,omitempty" type:"Repeated"`
-	// Current page.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	Page *int32 `json:"Page,omitempty" xml:"Page,omitempty"`
-	// Number of records per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Returned data results.
+	// The returned data results.
 	Rows []map[string]interface{} `json:"Rows,omitempty" xml:"Rows,omitempty" type:"Repeated"`
-	// Total number of records.
+	// The total number of records.
 	//
 	// example:
 	//
@@ -208,17 +208,17 @@ func (s *GetHotlineGroupDetailReportResponseBodyData) Validate() error {
 }
 
 type GetHotlineGroupDetailReportResponseBodyDataColumns struct {
-	// Metric.
+	// The metric.
 	//
 	// example:
 	//
 	// skillGroupName
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// Metric description.
+	// The metric description.
 	//
 	// example:
 	//
-	// 技能组名称
+	// Skill group name
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 

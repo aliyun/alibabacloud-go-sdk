@@ -16,7 +16,7 @@ type iDeleteOuterAccountRequest interface {
 }
 
 type DeleteOuterAccountRequest struct {
-	// External Account ID.
+	// The external account ID.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type DeleteOuterAccountRequest struct {
 	//
 	// 123456
 	OuterAccountId *string `json:"OuterAccountId,omitempty" xml:"OuterAccountId,omitempty"`
-	// Type of the external account.
+	// The external account type.
 	//
 	// This parameter is required.
 	//

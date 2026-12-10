@@ -96,7 +96,7 @@ type iUpdateModelApplicationRequest interface {
 }
 
 type UpdateModelApplicationRequest struct {
-	// The code of the application.
+	// The application code.
 	//
 	// This parameter is required.
 	//
@@ -114,39 +114,39 @@ type UpdateModelApplicationRequest struct {
 	//
 	// example:
 	//
-	// TestApplication
+	// Test application
 	ApplicationName *string `json:"ApplicationName,omitempty" xml:"ApplicationName,omitempty"`
-	// Specifies whether to hang up when an intelligent answering service is detected.
+	// Specifies whether to hang up when an intelligent answering machine is detected.
 	//
 	// example:
 	//
 	// false
 	CallAssistantHangup *bool `json:"CallAssistantHangup,omitempty" xml:"CallAssistantHangup,omitempty"`
-	// Specifies whether to enable call assistant recognition.
+	// The call assistant recognition.
 	//
 	// example:
 	//
 	// true
 	CallAssistantRecognize *bool `json:"CallAssistantRecognize,omitempty" xml:"CallAssistantRecognize,omitempty"`
-	// Specifies whether to enable call-connected event push. This feature is disabled by default.
+	// Specifies whether call connected event push is enabled. Default value: disabled.
 	//
 	// example:
 	//
 	// false
 	CallConnectedTriggerModel *bool `json:"CallConnectedTriggerModel,omitempty" xml:"CallConnectedTriggerModel,omitempty"`
-	// The enumeration of allowed key digits, specified as comma-separated text such as 1,2,3. A maximum of 20 values are supported.
+	// The allowed DTMF digits. Separate multiple digits with commas, such as 1,2,3. You can specify up to 20 digits.
 	//
 	// example:
 	//
 	// 1
 	DtmfAllowedDigits *string `json:"DtmfAllowedDigits,omitempty" xml:"DtmfAllowedDigits,omitempty"`
-	// Specifies whether to enable automatic key value validation.
+	// Specifies whether automatic validation of DTMF digits is enabled.
 	//
 	// example:
 	//
 	// true
 	DtmfAutoValidateEnable *bool `json:"DtmfAutoValidateEnable,omitempty" xml:"DtmfAutoValidateEnable,omitempty"`
-	// The number of DTMF key digits. Valid values: 1 to 12.
+	// The number of DTMF digits. Valid values: 1 to 12.
 	//
 	// example:
 	//
@@ -158,59 +158,55 @@ type UpdateModelApplicationRequest struct {
 	//
 	// 1
 	DtmfInputTimeout *int64 `json:"DtmfInputTimeout,omitempty" xml:"DtmfInputTimeout,omitempty"`
-	// The action to take when the input is out of range. Valid values:
-	//
-	// - RETURN_MODEL
-	//
-	// - AUTO_RETRY
+	// The action to take when the input is out of range. Valid values: RETURN_MODEL and AUTO_RETRY.
 	//
 	// example:
 	//
 	// RETURN_MODEL
 	DtmfOutOfRangeAction *string `json:"DtmfOutOfRangeAction,omitempty" xml:"DtmfOutOfRangeAction,omitempty"`
-	// The number of retry attempts (PlayTimes). Valid values: 1 to 3. This parameter takes effect only when DtmfOutOfRangeAction is set to AUTO_RETRY.
+	// The number of retries. Valid values: 1 to 3. This parameter takes effect only when DtmfOutOfRangeAction is set to AUTO_RETRY.
 	//
 	// example:
 	//
 	// 1
 	DtmfRetryPlayTimes *int64 `json:"DtmfRetryPlayTimes,omitempty" xml:"DtmfRetryPlayTimes,omitempty"`
-	// The custom retry prompt text. The maximum length is 50 characters. If this parameter is left empty, the default prompt "Invalid input. Enter again." is used.
+	// The custom retry prompt text. The text can be up to 50 characters in length. If this parameter is left empty, the default prompt "Invalid input. Please try again." is used.
 	//
 	// example:
 	//
-	// Sample text
+	// Test text
 	DtmfRetryPromptText *string `json:"DtmfRetryPromptText,omitempty" xml:"DtmfRetryPromptText,omitempty"`
-	// The maximum number of DTMF key sending attempts.
+	// The maximum number of times DTMF keys can be sent.
 	//
 	// example:
 	//
 	// 90
 	DtmfSendMaxCount *int64 `json:"DtmfSendMaxCount,omitempty" xml:"DtmfSendMaxCount,omitempty"`
-	// The timeout period for waiting for DTMF key sending.
+	// The timeout period for waiting to send DTMF keys.
 	//
 	// example:
 	//
 	// 58
 	DtmfSendWaitTimeout *int64 `json:"DtmfSendWaitTimeout,omitempty" xml:"DtmfSendWaitTimeout,omitempty"`
-	// The name of the scenario.
+	// The scenario name.
 	//
 	// example:
 	//
-	// TestScenario
+	// Test scenario
 	DyvmsSceneName *string `json:"DyvmsSceneName,omitempty" xml:"DyvmsSceneName,omitempty"`
-	// Specifies whether to enable DTMF key collection. Default value: false.
+	// Specifies whether DTMF key collection is enabled. Default value: false.
 	//
 	// example:
 	//
 	// false
 	EnableDtmfReceive *bool `json:"EnableDtmfReceive,omitempty" xml:"EnableDtmfReceive,omitempty"`
-	// Specifies whether to enable DTMF key sending.
+	// Specifies whether DTMF key sending is enabled.
 	//
 	// example:
 	//
 	// true
 	EnableDtmfSend *bool `json:"EnableDtmfSend,omitempty" xml:"EnableDtmfSend,omitempty"`
-	// Specifies whether to enable Morse code configuration. This feature is disabled by default.
+	// Specifies whether to enable Morse code configuration. Default value: false.
 	//
 	// example:
 	//
@@ -218,19 +214,19 @@ type UpdateModelApplicationRequest struct {
 	EnableMorse *bool `json:"EnableMorse,omitempty" xml:"EnableMorse,omitempty"`
 	// The interruption configuration.
 	InterruptConfig *UpdateModelApplicationRequestInterruptConfig `json:"InterruptConfig,omitempty" xml:"InterruptConfig,omitempty" type:"Struct"`
-	// The code of the model.
+	// The model code.
 	//
 	// example:
 	//
 	// 1231
 	ModelCode *string `json:"ModelCode,omitempty" xml:"ModelCode,omitempty"`
-	// The version of the model.
+	// The model version.
 	//
 	// example:
 	//
 	// 1
 	ModelVersion *string `json:"ModelVersion,omitempty" xml:"ModelVersion,omitempty"`
-	// Specifies whether the first mute event triggers the model.
+	// Specifies whether the first mute event invokes the model.
 	//
 	// example:
 	//
@@ -242,7 +238,7 @@ type UpdateModelApplicationRequest struct {
 	//
 	// 85
 	MuteDuration *int64 `json:"MuteDuration,omitempty" xml:"MuteDuration,omitempty"`
-	// The number of consecutive mute events before the system proactively hangs up.
+	// The number of consecutive mute events that trigger an active hang-up.
 	//
 	// example:
 	//
@@ -255,7 +251,7 @@ type UpdateModelApplicationRequest struct {
 	// FIRST_ONLY
 	MutePushMode *string `json:"MutePushMode,omitempty" xml:"MutePushMode,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ASR recognition pause duration.
+	// The pause duration for automatic speech recognition (ASR).
 	//
 	// example:
 	//
@@ -265,21 +261,21 @@ type UpdateModelApplicationRequest struct {
 	//
 	// example:
 	//
-	// TestPrompt
+	// Test prompt
 	Prompt *string `json:"Prompt,omitempty" xml:"Prompt,omitempty"`
-	// The ID of the qualification.
+	// The qualification ID.
 	//
 	// example:
 	//
 	// 61
 	QualificationId *int64 `json:"QualificationId,omitempty" xml:"QualificationId,omitempty"`
-	// The name of the qualification.
+	// The qualification name.
 	//
 	// example:
 	//
-	// TestQualification
+	// Test qualification
 	QualificationName *string `json:"QualificationName,omitempty" xml:"QualificationName,omitempty"`
-	// The URL of the recording audio file.
+	// The URL of the recorded audio file.
 	//
 	// example:
 	//
@@ -293,31 +289,31 @@ type UpdateModelApplicationRequest struct {
 	//
 	// 49
 	SessionTimeout *int64 `json:"SessionTimeout,omitempty" xml:"SessionTimeout,omitempty"`
-	// The source. Fixed value: USER.
+	// The source. Set the value to USER.
 	//
 	// example:
 	//
 	// USER
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The content of the speech script.
+	// The speech content.
 	//
 	// example:
 	//
-	// TestSpeechScript
+	// Test speech
 	SpeechContent *string `json:"SpeechContent,omitempty" xml:"SpeechContent,omitempty"`
-	// The ID of the speech script.
+	// The speech ID.
 	//
 	// example:
 	//
 	// 15
 	SpeechId *int64 `json:"SpeechId,omitempty" xml:"SpeechId,omitempty"`
-	// The opening statement.
+	// The greeting.
 	//
 	// example:
 	//
-	// Hello, this is a test opening statement
+	// Hello, this is a test greeting
 	StartWord *string `json:"StartWord,omitempty" xml:"StartWord,omitempty"`
-	// The type of the opening statement.
+	// The greeting type.
 	//
 	// example:
 	//
@@ -325,11 +321,11 @@ type UpdateModelApplicationRequest struct {
 	StartWordType *int64 `json:"StartWordType,omitempty" xml:"StartWordType,omitempty"`
 	// The text-to-speech (TTS) configuration, including voice, volume, and speed.
 	TtsConfig *UpdateModelApplicationRequestTtsConfig `json:"TtsConfig,omitempty" xml:"TtsConfig,omitempty" type:"Struct"`
-	// The usage description.
+	// The purpose.
 	//
 	// example:
 	//
-	// TestUsage
+	// Test purpose
 	UsageDesc *string `json:"UsageDesc,omitempty" xml:"UsageDesc,omitempty"`
 }
 
@@ -734,33 +730,33 @@ func (s *UpdateModelApplicationRequest) Validate() error {
 }
 
 type UpdateModelApplicationRequestInterruptConfig struct {
-	// The continuous interruption prevention configuration.
+	// The configuration for the continuous barge-in prevention feature.
 	AvoidInterruptDTO *UpdateModelApplicationRequestInterruptConfigAvoidInterruptDTO `json:"AvoidInterruptDTO,omitempty" xml:"AvoidInterruptDTO,omitempty" type:"Struct"`
-	// Specifies whether to enable the continuous interruption prevention feature.
+	// Specifies whether the continuous barge-in prevention feature is enabled.
 	//
 	// example:
 	//
 	// true
 	EnableAvoidInterrupt *bool `json:"EnableAvoidInterrupt,omitempty" xml:"EnableAvoidInterrupt,omitempty"`
-	// Specifies whether to enable the interrupt filler word configuration.
+	// Specifies whether the configuration for interruption filler words is enabled.
 	//
 	// example:
 	//
 	// true
 	EnableInterruptBackchannel *bool `json:"EnableInterruptBackchannel,omitempty" xml:"EnableInterruptBackchannel,omitempty"`
-	// Specifies whether to disable interruption during the entire opening statement.
+	// Specifies whether to disable interruptions during the entire greeting.
 	//
 	// example:
 	//
 	// true
 	EnableStartwordEntireNotInterrupt *bool `json:"EnableStartwordEntireNotInterrupt,omitempty" xml:"EnableStartwordEntireNotInterrupt,omitempty"`
-	// Specifies whether to enable the opening line no-interrupt configuration.
+	// Specifies whether the non-interruption configuration for the greeting is enabled.
 	//
 	// example:
 	//
 	// true
 	EnableStartwordNotInterrupt *bool `json:"EnableStartwordNotInterrupt,omitempty" xml:"EnableStartwordNotInterrupt,omitempty"`
-	// The opening line protection duration.
+	// The protection duration for the greeting.
 	//
 	// example:
 	//
@@ -846,7 +842,7 @@ type UpdateModelApplicationRequestInterruptConfigAvoidInterruptDTO struct {
 	//
 	// 3
 	InterruptNum *int64 `json:"InterruptNum,omitempty" xml:"InterruptNum,omitempty"`
-	// The interrupt protection duration.
+	// The interruption protection duration.
 	//
 	// example:
 	//
@@ -885,25 +881,19 @@ func (s *UpdateModelApplicationRequestInterruptConfigAvoidInterruptDTO) Validate
 }
 
 type UpdateModelApplicationRequestTtsConfig struct {
-	// Specifies whether to enable background sound.
+	// Specifies whether to enable background audio.
 	//
 	// example:
 	//
 	// true
 	BackgroundEnabled *bool `json:"BackgroundEnabled,omitempty" xml:"BackgroundEnabled,omitempty"`
-	// The ID of the background sound.
+	// The background audio ID.
 	//
 	// example:
 	//
 	// 111
 	BackgroundSound *int64 `json:"BackgroundSound,omitempty" xml:"BackgroundSound,omitempty"`
-	// The background sound volume (ID). Valid values:
-	//
-	// - 0: low.
-	//
-	// - 1: medium.
-	//
-	// - 2: high.
+	// The background audio volume. Valid values: 0 (low), 1 (medium), and 2 (high).
 	//
 	// example:
 	//
@@ -921,7 +911,7 @@ type UpdateModelApplicationRequestTtsConfig struct {
 	//
 	// true
 	MixingEnabled *bool `json:"MixingEnabled,omitempty" xml:"MixingEnabled,omitempty"`
-	// The ID of the mixing template.
+	// The audio mixing template ID.
 	//
 	// example:
 	//
@@ -933,7 +923,7 @@ type UpdateModelApplicationRequestTtsConfig struct {
 	//
 	// 122
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The speed for TTS variable playback. Valid values: -200 to 200. Default value: 0.
+	// The voice speed for TTS variable playback. Valid values: -200 to 200. Default value: 0.
 	//
 	// example:
 	//
@@ -951,7 +941,7 @@ type UpdateModelApplicationRequestTtsConfig struct {
 	//
 	// 11
 	TtsVolume *int64 `json:"TtsVolume,omitempty" xml:"TtsVolume,omitempty"`
-	// The code of the voice.
+	// The voice code.
 	//
 	// example:
 	//
@@ -959,11 +949,11 @@ type UpdateModelApplicationRequestTtsConfig struct {
 	VoiceCode *string `json:"VoiceCode,omitempty" xml:"VoiceCode,omitempty"`
 	// The voice type. Valid values:
 	//
-	// - SYSTEM: system voice.
+	// - SYSTEM: System voice.
 	//
-	// - COSYCLONE: cloned voice.
+	// - COSYCLONE: Cloned voice.
 	//
-	// - BL-CUSTOM: custom premium cloned voice.
+	// - BL-CUSTOM: Custom premium cloned voice.
 	//
 	// example:
 	//

@@ -24,33 +24,33 @@ type iGetRecordDataResponseBody interface {
 }
 
 type GetRecordDataResponseBody struct {
-	// Status code. A return value of 200 indicates that the request succeeded.
+	// The status code. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Data list.
+	// The list of data.
 	Data *GetRecordDataResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// HTTP status code.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int64 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the API call is successful.
 	//
 	// example:
 	//
@@ -130,13 +130,13 @@ func (s *GetRecordDataResponseBody) Validate() error {
 }
 
 type GetRecordDataResponseBodyData struct {
-	// Session ID.
+	// The session ID.
 	//
 	// example:
 	//
 	// 1001067****
 	Acid *string `json:"Acid,omitempty" xml:"Acid,omitempty"`
-	// Recording file URL.
+	// The URL of the recording file.
 	//
 	// example:
 	//

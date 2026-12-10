@@ -40,13 +40,13 @@ type UpdateAiOutboundTaskShrinkRequest struct {
 	//
 	// 10
 	ConcurrentRate *int32 `json:"ConcurrentRate,omitempty" xml:"ConcurrentRate,omitempty"`
-	// The task description. The description can be up to 100 characters in length.
+	// The task description. The description must be 0 to 100 characters in length.
 	//
 	// example:
 	//
-	// PropertySales
+	// Real estate sales
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The task execution time. Use a JSON object to configure time periods by day of the week. The start and end values must be in the HH:mm format. The end time must be later than the start time.
+	// The task execution time. Use a JSON object to configure time periods by day of the week. The start and end times must be in the HH:mm format. The end time must be later than the start time.
 	//
 	// This parameter is required.
 	//
@@ -54,13 +54,13 @@ type UpdateAiOutboundTaskShrinkRequest struct {
 	//
 	// {"TUESDAY":[{"start":"06:00","end":"06:05"}],"MONDAY":[{"start":"09:00","end":"18:00"},{"start":"20:30","end":"21:45"},{"start":"22:30","end":"22:50"}],"WEDNESDAY":[{"start":"09:00","end":"18:00"}],"THURSDAY":[{"start":"09:00","end":"18:00"}],"FRIDAY":[{"start":"09:00","end":"18:00"}],"SATURDAY":[{"start":"09:00","end":"18:00"}],"SUNDAY":[{"start":"17:00","end":"23:45"}]}
 	ExecutionTime *string `json:"ExecutionTime,omitempty" xml:"ExecutionTime,omitempty"`
-	// The fixed call ratio for predictive outbound calls. Valid values: **≥ 1**.
+	// The fixed outbound call ratio for predictive outbound calls. Valid values: **≥1**.
 	//
 	// example:
 	//
 	// 1.2
 	ForecastCallRate *float32 `json:"ForecastCallRate,omitempty" xml:"ForecastCallRate,omitempty"`
-	// The skill group ID for predictive outbound calls, or the IVR ID for automatic outbound calls.
+	// The skill group ID for predictive outbound calls or the IVR ID for automatic outbound calls.
 	//
 	// This parameter is required.
 	//
@@ -68,9 +68,9 @@ type UpdateAiOutboundTaskShrinkRequest struct {
 	//
 	// 123
 	HandlerId *int64 `json:"HandlerId,omitempty" xml:"HandlerId,omitempty"`
-	// The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance.
+	// The AICCS instance ID.
 	//
-	// You can obtain the instance ID from **Instance Management*	- in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+	// You can obtain the ID in the <b>Instance Management</b> section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
 	//
 	// This parameter is required.
 	//
@@ -84,13 +84,13 @@ type UpdateAiOutboundTaskShrinkRequest struct {
 	//
 	// example:
 	//
-	// SampleOutboundCall
+	// xxxx outbound call
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The called number deduplication policy. Valid values:
 	//
-	// - **0**: Deduplicate within the task.
+	// - **0**: Deduplicates called numbers within the task.
 	//
-	// - **1**: Do not deduplicate within the task.
+	// - **1**: Does not deduplicate called numbers within the task.
 	//
 	// This parameter is required.
 	//
@@ -98,17 +98,17 @@ type UpdateAiOutboundTaskShrinkRequest struct {
 	//
 	// 1
 	NumRepeated *int32 `json:"NumRepeated,omitempty" xml:"NumRepeated,omitempty"`
-	// The outbound caller numbers.
+	// The outbound caller number.
 	//
 	// This parameter is required.
 	OutboundNumsShrink *string `json:"OutboundNums,omitempty" xml:"OutboundNums,omitempty"`
-	// The failed recall policy.
+	// The recall policy for failed calls.
 	//
-	// > If this parameter is left empty, the system does not recall when an outbound call fails.
+	// > If this parameter is left empty, no recall is initiated when an outbound call fails.
 	RecallRuleShrink *string `json:"RecallRule,omitempty" xml:"RecallRule,omitempty"`
 	// The task ID.
 	//
-	// You can call the [CreateAiOutboundTask](https://help.aliyun.com/document_detail/312260.html) operation and check the **Data*	- parameter in the response, or call the [GetAiOutboundTaskList](https://help.aliyun.com/document_detail/2718026.html) operation and check the **TaskId*	- parameter in the response.
+	// You can call the [CreateAiOutboundTask](https://help.aliyun.com/document_detail/312260.html) operation and view the **Data*	- response parameter, or call the [GetAiOutboundTaskList](https://help.aliyun.com/document_detail/2718026.html) operation and view the **TaskId*	- response parameter to obtain the task ID.
 	//
 	// This parameter is required.
 	//

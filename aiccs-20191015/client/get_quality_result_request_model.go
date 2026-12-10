@@ -32,18 +32,67 @@ type iGetQualityResultRequest interface {
 }
 
 type GetQualityResultRequest struct {
-	ChannelType *string  `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
-	GroupIds    []*int64 `json:"GroupIds,omitempty" xml:"GroupIds,omitempty" type:"Repeated"`
-	HitStatus   *int32   `json:"HitStatus,omitempty" xml:"HitStatus,omitempty"`
+	// The channel type. Valid values:
+	//
+	// - **online**: Online.
+	//
+	// - **hotline**: Hotline.
+	//
+	// example:
+	//
+	// online
+	ChannelType *string `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
+	// The IDs of the skill groups.
+	GroupIds []*int64 `json:"GroupIds,omitempty" xml:"GroupIds,omitempty" type:"Repeated"`
+	// The hit status. Valid values:
+	//
+	// - **0**: Not hit.
+	//
+	// - **1**: Hit.
+	//
+	// example:
+	//
+	// 1
+	HitStatus *int32 `json:"HitStatus,omitempty" xml:"HitStatus,omitempty"`
+	// Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+	//
 	// This parameter is required.
-	InstanceId     *string  `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	PageNo         *int32   `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	PageSize       *int32   `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	ProjectIds     []*int64 `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
+	//
+	// example:
+	//
+	// ccc_xp_pre***
+	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The current page number. Default value: **1**.
+	//
+	// example:
+	//
+	// 1
+	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
+	// The number of entries per page. Default value: 20.
+	//
+	// example:
+	//
+	// 20
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The IDs of the quality inspection tasks.
+	ProjectIds []*int64 `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
+	// The IDs of the quality inspection rules.
 	QualityRuleIds []*int64 `json:"QualityRuleIds,omitempty" xml:"QualityRuleIds,omitempty" type:"Repeated"`
+	// The end time of the session.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 2020-04-18 16:04:20
 	TouchEndTime *string `json:"TouchEndTime,omitempty" xml:"TouchEndTime,omitempty"`
+	// The start time of the session.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 2020-11-18 16:02:20
 	TouchStartTime *string `json:"TouchStartTime,omitempty" xml:"TouchStartTime,omitempty"`
 }
 

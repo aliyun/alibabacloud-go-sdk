@@ -22,31 +22,31 @@ type iGetAiOutboundTaskListResponseBody interface {
 }
 
 type GetAiOutboundTaskListResponseBody struct {
-	// Status code.
+	// The status code.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Job list.
+	// The task list.
 	Data *GetAiOutboundTaskListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the API call is successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: successful.
 	//
-	// - **false**: Failed.
+	// - **false**: failed.
 	//
 	// example:
 	//
@@ -117,31 +117,31 @@ func (s *GetAiOutboundTaskListResponseBody) Validate() error {
 }
 
 type GetAiOutboundTaskListResponseBodyData struct {
-	// Current page number.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Indicates whether there is a next page. Valid values:
+	// Specifies whether a next page exists. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: yes.
 	//
-	// - **false**: No.
+	// - **false**: no.
 	//
 	// example:
 	//
 	// false
 	HasNextPage *bool `json:"HasNextPage,omitempty" xml:"HasNextPage,omitempty"`
-	// Job information.
+	// The task information.
 	List []*GetAiOutboundTaskListResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	// Page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Total number of data entries.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -216,25 +216,25 @@ func (s *GetAiOutboundTaskListResponseBodyData) Validate() error {
 }
 
 type GetAiOutboundTaskListResponseBodyDataList struct {
-	// Concurrent outbound calls.
+	// The outbound call concurrency.
 	//
-	// > Parameter specific to auto dialing.
+	// > This parameter is specific to automatic outbound calls.
 	//
 	// example:
 	//
 	// 1
 	ConcurrentRate *int32 `json:"ConcurrentRate,omitempty" xml:"ConcurrentRate,omitempty"`
-	// The deadline for job creation. UNIX timestamp format, in milliseconds.
+	// The end time for task creation. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1615083365000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Job description.
+	// The task description.
 	//
 	// example:
 	//
-	// 房产销售
+	// Real estate sales
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The number of completed tasks.
 	//
@@ -242,61 +242,61 @@ type GetAiOutboundTaskListResponseBodyDataList struct {
 	//
 	// 70
 	FinishCount *int32 `json:"FinishCount,omitempty" xml:"FinishCount,omitempty"`
-	// Job completion rate.
+	// The task completion rate.
 	//
 	// example:
 	//
 	// 0.7
 	FinishRate *float32 `json:"FinishRate,omitempty" xml:"FinishRate,omitempty"`
-	// Skill group ID (for predictive dialing) or IVR ID (for auto dialing).
+	// The skill group ID for predictive outbound calls or the IVR ID for automatic outbound calls.
 	//
 	// example:
 	//
 	// 2468****
 	HandlerId *int64 `json:"HandlerId,omitempty" xml:"HandlerId,omitempty"`
-	// Skill group name or IVR name.
+	// The skill group name or IVR name.
 	//
 	// example:
 	//
-	// 热线技能组
+	// Hotline skill group
 	HandlerName *string `json:"HandlerName,omitempty" xml:"HandlerName,omitempty"`
-	// Job name.
+	// The task name.
 	//
 	// example:
 	//
-	// xxxx外呼任务
+	// xxxx outbound call task
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Task Status. Valid values:
+	// The task status. Valid values:
 	//
-	// - **0**: Not started.
+	// - **0**: not started.
 	//
-	// - **1**: In progress.
+	// - **1**: in progress.
 	//
-	// - **2**: System paused.
+	// - **2**: paused by the system.
 	//
-	// - **3**: Manually paused.
+	// - **3**: paused manually.
 	//
-	// - **4**: Completed.
+	// - **4**: completed.
 	//
-	// - **5**: Stopped.
+	// - **5**: terminated.
 	//
 	// example:
 	//
 	// 0
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Task status description.
+	// The description of the task status.
 	//
 	// example:
 	//
-	// 未开始
+	// Not started
 	StatusDesc *string `json:"StatusDesc,omitempty" xml:"StatusDesc,omitempty"`
-	// Job ID.
+	// The task ID.
 	//
 	// example:
 	//
 	// 1763****
 	TaskId *int64 `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// Total number of jobs.
+	// The total number of tasks.
 	//
 	// example:
 	//

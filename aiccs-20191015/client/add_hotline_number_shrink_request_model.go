@@ -34,15 +34,15 @@ type iAddHotlineNumberShrinkRequest interface {
 }
 
 type AddHotlineNumberShrinkRequest struct {
-	// Description of the number.
+	// The description of the hotline number.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 热线号码
+	// Hotline number
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether the number is used for inbound calls.
+	// Specifies whether the hotline number is used for inbound calls.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type AddHotlineNumberShrinkRequest struct {
 	//
 	// true
 	EnableInbound *bool `json:"EnableInbound,omitempty" xml:"EnableInbound,omitempty"`
-	// Whether inbound satisfaction evaluation is enabled.
+	// Specifies whether to enable the satisfaction survey for inbound calls.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type AddHotlineNumberShrinkRequest struct {
 	//
 	// true
 	EnableInboundEvaluation *bool `json:"EnableInboundEvaluation,omitempty" xml:"EnableInboundEvaluation,omitempty"`
-	// Whether it is used for outbound calls.
+	// Specifies whether the hotline number is used for outbound calls.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type AddHotlineNumberShrinkRequest struct {
 	//
 	// true
 	EnableOutbound *bool `json:"EnableOutbound,omitempty" xml:"EnableOutbound,omitempty"`
-	// Indicates whether outbound call satisfaction evaluation is enabled.
+	// Specifies whether to enable the satisfaction survey for outbound calls.
 	//
 	// This parameter is required.
 	//
@@ -74,21 +74,21 @@ type AddHotlineNumberShrinkRequest struct {
 	//
 	// true
 	EnableOutboundEvaluation *bool `json:"EnableOutboundEvaluation,omitempty" xml:"EnableOutboundEvaluation,omitempty"`
-	// Satisfaction Level. Valid values:
+	// The satisfaction level. Valid values:
 	//
-	// - **2**: Two-level (Satisfied, Not satisfied)
+	// - **2**: Level 2 (Satisfied, Unsatisfied).
 	//
-	// - **3**: Three-level (Satisfied, Neutral, Not satisfied)
+	// - **3**: Level 3 (Satisfied, Neutral, Unsatisfied).
 	//
-	// - **4**: Four-level (Very satisfied, Satisfied, Neutral, Not satisfied)
+	// - **4**: Level 4 (Very satisfied, Satisfied, Neutral, Unsatisfied).
 	//
-	// - **5**: Five-level (Very satisfied, Satisfied, Neutral, Not satisfied, Very poor)
+	// - **5**: Level 5 (Very satisfied, Satisfied, Neutral, Unsatisfied, Very dissatisfied).
 	//
 	// example:
 	//
 	// 2
 	EvaluationLevel *int32 `json:"EvaluationLevel,omitempty" xml:"EvaluationLevel,omitempty"`
-	// Hotline number.
+	// The hotline number.
 	//
 	// This parameter is required.
 	//
@@ -96,13 +96,13 @@ type AddHotlineNumberShrinkRequest struct {
 	//
 	// 05710000****
 	HotlineNumber *string `json:"HotlineNumber,omitempty" xml:"HotlineNumber,omitempty"`
-	// The IVR flow ID for inbound calls. You can obtain it on the SaaS Workbench > Channel Integration > IVR Flow Management page.
+	// The ID of the inbound IVR flow. You can obtain the ID from the Hotline > Channel Access > IVR Flow Management page in the SaaS workspace.
 	//
 	// example:
 	//
 	// 123456
 	InboundFlowId *int64 `json:"InboundFlowId,omitempty" xml:"InboundFlowId,omitempty"`
-	// The Artificial Intelligence Cloud Call Service (AICCS) instance ID. You can obtain it in the Intelligent Contact Center console.
+	// The AICCS instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.
 	//
 	// This parameter is required.
 	//
@@ -110,7 +110,7 @@ type AddHotlineNumberShrinkRequest struct {
 	//
 	// ccc_xp_pre-cn-***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Whether outbound calls apply to all departments under the instance.
+	// Specifies whether outbound calls apply to all departments under the instance.
 	//
 	// This parameter is required.
 	//
@@ -118,7 +118,7 @@ type AddHotlineNumberShrinkRequest struct {
 	//
 	// true
 	OutboundAllDepart *bool `json:"OutboundAllDepart,omitempty" xml:"OutboundAllDepart,omitempty"`
-	// Outbound call effective scope.
+	// The effective scope of outbound calls.
 	OutboundRangeListShrink *string `json:"OutboundRangeList,omitempty" xml:"OutboundRangeList,omitempty"`
 }
 

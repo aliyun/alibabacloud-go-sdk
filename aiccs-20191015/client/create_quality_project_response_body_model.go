@@ -22,11 +22,32 @@ type iCreateQualityProjectResponseBody interface {
 }
 
 type CreateQualityProjectResponseBody struct {
-	Code      *string                               `json:"Code,omitempty" xml:"Code,omitempty"`
-	Data      *CreateQualityProjectResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	Message   *string                               `json:"Message,omitempty" xml:"Message,omitempty"`
-	RequestId *string                               `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Success   *bool                                 `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The status code. A value of 200 indicates that the request is successful.
+	//
+	// example:
+	//
+	// 200
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The quality check task information.
+	Data *CreateQualityProjectResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The description of the status code.
+	//
+	// example:
+	//
+	// successful
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The ID of the request.
+	//
+	// example:
+	//
+	// EE338D98-9BD3-4413-B165
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the API call is successful.
+	//
+	// example:
+	//
+	// true
+	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
 func (s CreateQualityProjectResponseBody) String() string {
@@ -92,9 +113,24 @@ func (s *CreateQualityProjectResponseBody) Validate() error {
 }
 
 type CreateQualityProjectResponseBodyData struct {
+	// The instance ID.
+	//
+	// example:
+	//
+	// ccc_xp_pre***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	ProjectId  *int64  `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	Version    *int32  `json:"Version,omitempty" xml:"Version,omitempty"`
+	// The ID of the quality check task.
+	//
+	// example:
+	//
+	// 15
+	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+	// The version number of the quality check task.
+	//
+	// example:
+	//
+	// 1
+	Version *int32 `json:"Version,omitempty" xml:"Version,omitempty"`
 }
 
 func (s CreateQualityProjectResponseBodyData) String() string {

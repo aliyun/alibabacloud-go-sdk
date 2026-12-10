@@ -22,31 +22,31 @@ type iGetOnlineSeatInformationResponseBody interface {
 }
 
 type GetOnlineSeatInformationResponseBody struct {
-	// Status code. A return value of 200 indicates that the request succeeded.
+	// The status code. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Data list.
+	// The data list.
 	Data *GetOnlineSeatInformationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Status code description.
+	// The status code description.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded. Valid values:
+	// Indicates whether the operation was called successfully. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: The call was successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//
@@ -117,25 +117,25 @@ func (s *GetOnlineSeatInformationResponseBody) Validate() error {
 }
 
 type GetOnlineSeatInformationResponseBodyData struct {
-	// Current page number.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// Page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 2000
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The information is a JSON string of the List<Map> type.
+	// The information as a JSON string of the List<Map> type.
 	//
 	// example:
 	//
-	// {"tenant_id":"905","max_service_num":"3","servicer_id":"36****","tenant_name":"非单元测试化BU","record_gmt_modified":"2021-04-01 23:20:03","pk_id":"3690012021****","record_gmt_create":"2021-04-01 23:19:55","department_id":"10****"}
+	// {"tenant_id":"905","max_service_num":"3","servicer_id":"36****","tenant_name":"Non-Unit Testing BU","record_gmt_modified":"2021-04-01 23:20:03","pk_id":"3690012021****","record_gmt_create":"2021-04-01 23:19:55","department_id":"10****"}
 	Rows *string `json:"Rows,omitempty" xml:"Rows,omitempty"`
-	// Total number of records.
+	// The total number of records.
 	//
 	// example:
 	//

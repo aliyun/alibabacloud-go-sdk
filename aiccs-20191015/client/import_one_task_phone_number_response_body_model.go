@@ -24,7 +24,7 @@ type iImportOneTaskPhoneNumberResponseBody interface {
 }
 
 type ImportOneTaskPhoneNumberResponseBody struct {
-	// The detailed reason why access was denied.
+	// The detailed reason for the access denial.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ImportOneTaskPhoneNumberResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned result.
 	Data *ImportOneTaskPhoneNumberResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -52,9 +52,9 @@ type ImportOneTaskPhoneNumberResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the API call was successful. Valid values:
 	//
-	// - **true**: Successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

@@ -24,33 +24,33 @@ type iStartAiCallTaskResponseBody interface {
 }
 
 type StartAiCallTaskResponseBody struct {
-	// The detailed reason why access is denied.
+	// The details of the access denial.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The status code. OK indicates that the request was successful.
+	// The request status code. A value of OK indicates that the request succeeded.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Indicates whether the task was successfully started. Valid values:
+	// The start result. Valid values:
 	//
-	// - **true**: Success.
+	// - **true**: Succeeded.
 	//
-	// - **false**: Failure.
+	// - **false**: Failed.
 	//
 	// example:
 	//
 	// false
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The status message.
+	// The status code description.
 	//
 	// example:
 	//
-	// 成功
+	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -60,9 +60,9 @@ type StartAiCallTaskResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the API call was successful. Valid values:
 	//
-	// - **true**: Success.
+	// - **true**: Succeeded.
 	//
-	// - **false**: Failure.
+	// - **false**: Failed.
 	//
 	// example:
 	//

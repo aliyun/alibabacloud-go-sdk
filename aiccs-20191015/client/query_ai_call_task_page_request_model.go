@@ -34,11 +34,11 @@ type iQueryAiCallTaskPageRequest interface {
 }
 
 type QueryAiCallTaskPageRequest struct {
-	// The agent name. The system performs a fuzzy match based on the agent name.
+	// The agent name. The system performs a fuzzy search based on the agent name.
 	//
 	// example:
 	//
-	// TestAgent.
+	// Test agent
 	AgentName *string `json:"AgentName,omitempty" xml:"AgentName,omitempty"`
 	// The application code.
 	//
@@ -53,7 +53,7 @@ type QueryAiCallTaskPageRequest struct {
 	//
 	// 1
 	PageNo *int64 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of entries per page in paging. Settings for the number of rows per page.
+	// The paging Settings for the number of entries per page in a paged query.
 	//
 	// example:
 	//
@@ -63,9 +63,9 @@ type QueryAiCallTaskPageRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The creation source. Valid values:
 	//
-	// 0: created by agent.
+	// - 0: Created by an agent.
 	//
-	// 1: created by engine.
+	// - 1: Created by the engine.
 	//
 	// example:
 	//
@@ -73,13 +73,13 @@ type QueryAiCallTaskPageRequest struct {
 	Source *int64 `json:"Source,omitempty" xml:"Source,omitempty"`
 	// The task status. Valid values:
 	//
-	// - INIT: init (not started).
+	// - INIT: Initialized (not started).
 	//
-	// - FAILED: startup failed.
+	// - FAILED: Failed to start.
 	//
-	// - RUNNING: running.
+	// - RUNNING: Running.
 	//
-	// - STOPPED: stopped.
+	// - STOPPED: Stopped.
 	//
 	// example:
 	//
@@ -91,11 +91,11 @@ type QueryAiCallTaskPageRequest struct {
 	//
 	// 1187**************
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The task name. The system performs a fuzzy match based on the task name.
+	// The task name. The system performs a fuzzy search based on the task name.
 	//
 	// example:
 	//
-	// TestTask.
+	// Test task
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
 }
 

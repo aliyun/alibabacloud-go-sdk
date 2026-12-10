@@ -24,12 +24,38 @@ type iGetQualityResultResponseBody interface {
 }
 
 type GetQualityResultResponseBody struct {
-	ChannelTypeName *string                           `json:"ChannelTypeName,omitempty" xml:"ChannelTypeName,omitempty"`
-	Code            *string                           `json:"Code,omitempty" xml:"Code,omitempty"`
-	Data            *GetQualityResultResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	Message         *string                           `json:"Message,omitempty" xml:"Message,omitempty"`
-	RequestId       *string                           `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Success         *bool                             `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The name of the channel type.
+	//
+	// example:
+	//
+	// Online
+	ChannelTypeName *string `json:"ChannelTypeName,omitempty" xml:"ChannelTypeName,omitempty"`
+	// The status code. A value of 200 indicates that the request is successful.
+	//
+	// example:
+	//
+	// 200
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The quality inspection task data.
+	Data *GetQualityResultResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The description of the status code.
+	//
+	// example:
+	//
+	// xxxx
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The request ID.
+	//
+	// example:
+	//
+	// EE338D98-9BD3-4413-B165
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the API call is successful.
+	//
+	// example:
+	//
+	// true
+	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
 func (s GetQualityResultResponseBody) String() string {
@@ -104,10 +130,26 @@ func (s *GetQualityResultResponseBody) Validate() error {
 }
 
 type GetQualityResultResponseBodyData struct {
-	PageNo                    *int32                                                       `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	PageSize                  *int32                                                       `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The current page number.
+	//
+	// example:
+	//
+	// 1
+	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
+	// The number of entries per page.
+	//
+	// example:
+	//
+	// 20
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The list of data details.
 	QualityResultResponseList []*GetQualityResultResponseBodyDataQualityResultResponseList `json:"QualityResultResponseList,omitempty" xml:"QualityResultResponseList,omitempty" type:"Repeated"`
-	TotalNum                  *int32                                                       `json:"TotalNum,omitempty" xml:"TotalNum,omitempty"`
+	// The total number of records.
+	//
+	// example:
+	//
+	// 84
+	TotalNum *int32 `json:"TotalNum,omitempty" xml:"TotalNum,omitempty"`
 }
 
 func (s GetQualityResultResponseBodyData) String() string {
@@ -168,22 +210,106 @@ func (s *GetQualityResultResponseBodyData) Validate() error {
 }
 
 type GetQualityResultResponseBodyDataQualityResultResponseList struct {
-	ChannelType     *string `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
+	// The channel type. Valid values:
+	//
+	// - **1**: Hotline.
+	//
+	// - **2**: Online.
+	//
+	// example:
+	//
+	// 2
+	ChannelType *string `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
+	// The name of the channel type.
+	//
+	// example:
+	//
+	// Online
 	ChannelTypeName *string `json:"ChannelTypeName,omitempty" xml:"ChannelTypeName,omitempty"`
-	GroupId         *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	GroupName       *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	HitDetail       *string `json:"HitDetail,omitempty" xml:"HitDetail,omitempty"`
-	HitStatus       *bool   `json:"HitStatus,omitempty" xml:"HitStatus,omitempty"`
-	InstanceName    *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	MemberName      *string `json:"MemberName,omitempty" xml:"MemberName,omitempty"`
-	ProjectId       *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	ProjectName     *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	RuleId          *string `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-	RuleName        *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	ServicerId      *string `json:"ServicerId,omitempty" xml:"ServicerId,omitempty"`
-	ServicerName    *string `json:"ServicerName,omitempty" xml:"ServicerName,omitempty"`
-	TouchId         *string `json:"TouchId,omitempty" xml:"TouchId,omitempty"`
-	TouchStartTime  *string `json:"TouchStartTime,omitempty" xml:"TouchStartTime,omitempty"`
+	// The ID of the skill group.
+	//
+	// example:
+	//
+	// 123456
+	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
+	// The name of the skill group.
+	//
+	// example:
+	//
+	// Automated skill group
+	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
+	// The details of the quality inspection result, including the hit keywords and context chat information.
+	//
+	// example:
+	//
+	// null
+	HitDetail *string `json:"HitDetail,omitempty" xml:"HitDetail,omitempty"`
+	// Indicates whether the rule is hit.
+	//
+	// example:
+	//
+	// 1
+	HitStatus *bool `json:"HitStatus,omitempty" xml:"HitStatus,omitempty"`
+	// The name of the instance.
+	//
+	// example:
+	//
+	// xspace commercial service
+	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
+	// The name of the member.
+	//
+	// example:
+	//
+	// Anonymous member
+	MemberName *string `json:"MemberName,omitempty" xml:"MemberName,omitempty"`
+	// The ID of the quality inspection task.
+	//
+	// example:
+	//
+	// 15977801
+	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+	// The name of the quality inspection task.
+	//
+	// example:
+	//
+	// Automated quality inspection task
+	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
+	// The ID of the quality inspection rule.
+	//
+	// example:
+	//
+	// 5369
+	RuleId *string `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
+	// The name of the quality inspection rule.
+	//
+	// example:
+	//
+	// Automated quality inspection rule
+	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
+	// The ID of the customer service representative.
+	//
+	// example:
+	//
+	// 555555
+	ServicerId *string `json:"ServicerId,omitempty" xml:"ServicerId,omitempty"`
+	// The name of the customer service representative.
+	//
+	// example:
+	//
+	// Liu Test
+	ServicerName *string `json:"ServicerName,omitempty" xml:"ServicerName,omitempty"`
+	// The session ID.
+	//
+	// example:
+	//
+	// 20928756
+	TouchId *string `json:"TouchId,omitempty" xml:"TouchId,omitempty"`
+	// The start time of the session.
+	//
+	// example:
+	//
+	// 2020-11-26 12:11:06
+	TouchStartTime *string `json:"TouchStartTime,omitempty" xml:"TouchStartTime,omitempty"`
 }
 
 func (s GetQualityResultResponseBodyDataQualityResultResponseList) String() string {

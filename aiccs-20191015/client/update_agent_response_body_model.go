@@ -22,35 +22,35 @@ type iUpdateAgentResponseBody interface {
 }
 
 type UpdateAgentResponseBody struct {
-	// Status code. A value of "Success" indicates a successful call.
+	// The status code. A value of Success indicates that the call is successful.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// HTTP status code.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int64 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded. Valid values:
+	// Indicates whether the call is successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: The call is successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The call fails.
 	//
 	// example:
 	//

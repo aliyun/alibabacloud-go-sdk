@@ -30,6 +30,16 @@ type iImportOneTaskPhoneNumberRequest interface {
 }
 
 type ImportOneTaskPhoneNumberRequest struct {
+	// The encryption method. Valid values:
+	//
+	// - 0: no encryption
+	//
+	// - 1: MD5
+	//
+	// - 2: SHA256
+	//
+	// - 3: SM3
+	//
 	// example:
 	//
 	// 81
@@ -38,9 +48,9 @@ type ImportOneTaskPhoneNumberRequest struct {
 	//
 	// example:
 	//
-	// 示例值示例值示例值
+	// SampleValueSampleValueSampleValue
 	Extension *string `json:"Extension,omitempty" xml:"Extension,omitempty"`
-	// The external serial number. We recommend that you use a unique ID. The value cannot exceed 128 characters.
+	// The external serial number. Use a unique ID. The value cannot exceed 128 characters in length.
 	//
 	// example:
 	//
@@ -65,17 +75,15 @@ type ImportOneTaskPhoneNumberRequest struct {
 	//
 	// 1231231212****
 	TaskId *int64 `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The variable list in Map format.
+	// The list of variables in map format.
 	//
-	// > Variable format for engine-based voice call tasks:
+	// > Variable format for engine call tasks
 	//
-	// > - {"startWordParam.VariableKey1":"VariableValue1","promptParam.VariableKey2":"VariableValue2","bizParam.VariableKey3":"VariableValue3"}
+	// > - {"startWordParam.variableKey1":"variableValue1","promptParam.variableKey2":"variableValue2","bizParam.variableKey3":"variableValue3"}
 	//
 	// example:
 	//
-	// {"VariableKey1":"VariableValue1","VariableKey2":"VariableValue2"}
-	//
-	// For example values of engine-based voice call tasks, refer to the description on the left
+	// {"variableKey1":"variableValue1","variableKey2":"variableValue2"}
 	Variables map[string]interface{} `json:"Variables,omitempty" xml:"Variables,omitempty"`
 }
 

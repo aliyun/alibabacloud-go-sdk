@@ -24,19 +24,19 @@ type iSubmitAudioNoteResponseBody interface {
 }
 
 type SubmitAudioNoteResponseBody struct {
-	// The detailed reason why access is denied.
+	// The details of the access denial.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The request status code.
+	// The status code of the request.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The recording notes task ID returned after successful submission. This value corresponds to the CallId in the subsequent asynchronous notes result callback.
+	// The ID of the audio note task returned after a successful submission. This ID is used as the CallId in the subsequent asynchronous callback for the audio note result.
 	//
 	// example:
 	//
@@ -46,15 +46,15 @@ type SubmitAudioNoteResponseBody struct {
 	//
 	// example:
 	//
-	// 成功
+	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 12345678-1234-1234-1234-123456789012
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call is successful.
+	// Indicates whether the API call was successful.
 	//
 	// example:
 	//

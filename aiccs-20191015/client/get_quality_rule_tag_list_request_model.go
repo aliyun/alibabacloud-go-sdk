@@ -14,7 +14,13 @@ type iGetQualityRuleTagListRequest interface {
 }
 
 type GetQualityRuleTagListRequest struct {
+	// Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// ccc_xp_pre***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 }
 

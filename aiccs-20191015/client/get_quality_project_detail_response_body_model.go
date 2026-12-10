@@ -22,27 +22,27 @@ type iGetQualityProjectDetailResponseBody interface {
 }
 
 type GetQualityProjectDetailResponseBody struct {
-	// The status code. A return value of 200 indicates that the request succeeded.
+	// The status code. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Quality inspection job information.
+	// The quality inspection task information.
 	Data *GetQualityProjectDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Status code description.
+	// The description of the status code.
 	//
 	// example:
 	//
-	// xxxx
+	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the API call is successful.
 	//
 	// example:
 	//
@@ -113,65 +113,65 @@ func (s *GetQualityProjectDetailResponseBody) Validate() error {
 }
 
 type GetQualityProjectDetailResponseBodyData struct {
-	// Inspection frequency type. Valid values:
+	// The check frequency type. Valid values:
 	//
-	// - **1**: Periodic quality inspection
+	// - **1**: Periodic quality inspection.
 	//
-	// - **4**: Ad hoc quality inspection
+	// - **4**: Ad-hoc quality inspection.
 	//
 	// example:
 	//
 	// 1
 	CheckFreqType *int32 `json:"CheckFreqType,omitempty" xml:"CheckFreqType,omitempty"`
-	// Creation Time.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2021-04-07 18:07:18
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Quality inspection sampling scope.
+	// The quality inspection sampling scope.
 	DepList []*int64 `json:"DepList,omitempty" xml:"DepList,omitempty" type:"Repeated"`
-	// Quality inspection sampling scope.
+	// The quality inspection sampling scope.
 	GroupList []*int64 `json:"GroupList,omitempty" xml:"GroupList,omitempty" type:"Repeated"`
-	// Quality inspection job ID.
+	// The ID of the quality inspection task.
 	//
 	// example:
 	//
 	// 15977801
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Updated At.
+	// The update time.
 	//
 	// example:
 	//
 	// 2021-04-07 18:07:19
 	ModifyTime *string `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// Quality inspection job name
+	// The name of the quality inspection task.
 	//
 	// example:
 	//
-	// 自动化质检任务
+	// Automated quality inspection task
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// Quality inspection rule IDs.
+	// The IDs of the quality inspection rules.
 	QualityRuleIds []*int64 `json:"QualityRuleIds,omitempty" xml:"QualityRuleIds,omitempty" type:"Repeated"`
-	// Quality inspection type. Fixed value: **1*	- (Consultation).
+	// The quality inspection type. The value is fixed to **1*	- (consulting).
 	//
 	// example:
 	//
 	// 1
 	QualityType *int32 `json:"QualityType,omitempty" xml:"QualityType,omitempty"`
-	// Quality inspection sampling scope.
+	// The quality inspection sampling scope.
 	ServicerList []*int64 `json:"ServicerList,omitempty" xml:"ServicerList,omitempty" type:"Repeated"`
-	// Quality inspection job status. Valid values:
+	// The status of the quality inspection task. Valid values:
 	//
-	// - **0**: Start
+	// - **0**: Started.
 	//
-	// - **1**: Shutdown
+	// - **1**: Stopped.
 	//
 	// example:
 	//
 	// 0
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Quality inspection job version number.
+	// The version number of the quality inspection task.
 	//
 	// example:
 	//

@@ -24,12 +24,38 @@ type iQueryOutboundTaskResponseBody interface {
 }
 
 type QueryOutboundTaskResponseBody struct {
-	Code           *string                            `json:"Code,omitempty" xml:"Code,omitempty"`
-	Data           *QueryOutboundTaskResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	HttpStatusCode *string                            `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	Message        *string                            `json:"Message,omitempty" xml:"Message,omitempty"`
-	RequestId      *string                            `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Success        *string                            `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The status code. A value of 200 indicates that the request is successful.
+	//
+	// example:
+	//
+	// 200
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The outbound call task information.
+	Data *QueryOutboundTaskResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The HTTP status code.
+	//
+	// example:
+	//
+	// 200
+	HttpStatusCode *string `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
+	// The status code description.
+	//
+	// example:
+	//
+	// successful
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The request ID.
+	//
+	// example:
+	//
+	// EE338D98-9BD3-4413-B165
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the API call is successful.
+	//
+	// example:
+	//
+	// true
+	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
 func (s QueryOutboundTaskResponseBody) String() string {
@@ -104,10 +130,26 @@ func (s *QueryOutboundTaskResponseBody) Validate() error {
 }
 
 type QueryOutboundTaskResponseBodyData struct {
-	CurrentPage  *string                                  `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	List         []*QueryOutboundTaskResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	PageSize     *string                                  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	TotalResults *string                                  `json:"TotalResults,omitempty" xml:"TotalResults,omitempty"`
+	// The current page number.
+	//
+	// example:
+	//
+	// 1
+	CurrentPage *string `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
+	// The list of outbound call records.
+	List []*QueryOutboundTaskResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
+	// The number of entries per page.
+	//
+	// example:
+	//
+	// 20
+	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The total number of records.
+	//
+	// example:
+	//
+	// 194
+	TotalResults *string `json:"TotalResults,omitempty" xml:"TotalResults,omitempty"`
 }
 
 func (s QueryOutboundTaskResponseBodyData) String() string {
@@ -168,28 +210,138 @@ func (s *QueryOutboundTaskResponseBodyData) Validate() error {
 }
 
 type QueryOutboundTaskResponseBodyDataList struct {
-	BuId          *int64  `json:"BuId,omitempty" xml:"BuId,omitempty"`
-	CallerNum     *string `json:"CallerNum,omitempty" xml:"CallerNum,omitempty"`
-	Creator       *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
-	DepartmentId  *int64  `json:"DepartmentId,omitempty" xml:"DepartmentId,omitempty"`
-	Description   *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	EndDate       *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	EndTime       *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	ExtAttrs      *string `json:"ExtAttrs,omitempty" xml:"ExtAttrs,omitempty"`
-	GmtCreate     *int64  `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	GmtModified   *int64  `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	GroupName     *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	Id            *int64  `json:"Id,omitempty" xml:"Id,omitempty"`
-	Model         *int32  `json:"Model,omitempty" xml:"Model,omitempty"`
-	Modifier      *string `json:"Modifier,omitempty" xml:"Modifier,omitempty"`
-	Name          *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	RetryInterval *int32  `json:"RetryInterval,omitempty" xml:"RetryInterval,omitempty"`
-	RetryTime     *int32  `json:"RetryTime,omitempty" xml:"RetryTime,omitempty"`
-	SkillGroup    *int64  `json:"SkillGroup,omitempty" xml:"SkillGroup,omitempty"`
-	StartDate     *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
-	StartTime     *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	Status        *int32  `json:"Status,omitempty" xml:"Status,omitempty"`
-	Type          *int32  `json:"Type,omitempty" xml:"Type,omitempty"`
+	// The tenant ID.
+	//
+	// example:
+	//
+	// 0
+	BuId *int64 `json:"BuId,omitempty" xml:"BuId,omitempty"`
+	// The caller number.
+	//
+	// example:
+	//
+	// 130****0000
+	CallerNum *string `json:"CallerNum,omitempty" xml:"CallerNum,omitempty"`
+	// The creator.
+	//
+	// example:
+	//
+	// Zhang San
+	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
+	// The department ID.
+	//
+	// example:
+	//
+	// 123
+	DepartmentId *int64 `json:"DepartmentId,omitempty" xml:"DepartmentId,omitempty"`
+	// The task description.
+	//
+	// example:
+	//
+	// test
+	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The end date of task execution. The maximum time span between the start time and the end time is 7 days.
+	//
+	// example:
+	//
+	// 2020-08-09
+	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
+	// The end time of task execution.
+	//
+	// example:
+	//
+	// 23:00:00
+	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// The extended attributes.
+	//
+	// example:
+	//
+	// {"Note":"Outbound call test"}
+	ExtAttrs *string `json:"ExtAttrs,omitempty" xml:"ExtAttrs,omitempty"`
+	// The task creation time. The value is a timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1615445263000
+	GmtCreate *int64 `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
+	// The task update time. The value is a timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1615478401000
+	GmtModified *int64 `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
+	// The skill group name.
+	//
+	// example:
+	//
+	// Test skill group
+	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
+	// The task ID.
+	//
+	// example:
+	//
+	// 120001
+	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
+	// The model.
+	//
+	// example:
+	//
+	// 1
+	Model *int32 `json:"Model,omitempty" xml:"Model,omitempty"`
+	// The modifier.
+	//
+	// example:
+	//
+	// Zhang San
+	Modifier *string `json:"Modifier,omitempty" xml:"Modifier,omitempty"`
+	// The task name.
+	//
+	// example:
+	//
+	// Test task
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The retry interval. Unit: minutes.
+	//
+	// example:
+	//
+	// 10
+	RetryInterval *int32 `json:"RetryInterval,omitempty" xml:"RetryInterval,omitempty"`
+	// The next retry time.
+	//
+	// example:
+	//
+	// 1
+	RetryTime *int32 `json:"RetryTime,omitempty" xml:"RetryTime,omitempty"`
+	// The skill group ID.
+	//
+	// example:
+	//
+	// 19467
+	SkillGroup *int64 `json:"SkillGroup,omitempty" xml:"SkillGroup,omitempty"`
+	// The start date of task execution. The maximum time span between the start time and the end time is 7 days.
+	//
+	// example:
+	//
+	// 2020-08-08
+	StartDate *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
+	// The start time of task execution.
+	//
+	// example:
+	//
+	// 09:09:09
+	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
+	// The task status.
+	//
+	// example:
+	//
+	// 5
+	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The task type.
+	//
+	// example:
+	//
+	// 2
+	Type *int32 `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
 func (s QueryOutboundTaskResponseBodyDataList) String() string {

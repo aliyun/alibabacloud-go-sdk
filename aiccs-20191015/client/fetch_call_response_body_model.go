@@ -20,25 +20,25 @@ type iFetchCallResponseBody interface {
 }
 
 type FetchCallResponseBody struct {
-	// Fault encoding
+	// The error code.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Fault description
+	// The error message.
 	//
 	// example:
 	//
-	// xxxx
+	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID, used to trail the cause of a fault
+	// The ID of the request. You can use the request ID to troubleshoot errors.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded
+	// Indicates whether the API call was successful.
 	//
 	// example:
 	//

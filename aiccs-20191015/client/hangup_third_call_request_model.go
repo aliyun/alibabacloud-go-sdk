@@ -24,7 +24,7 @@ type iHangupThirdCallRequest interface {
 }
 
 type HangupThirdCallRequest struct {
-	// Agent account name (agent logon name)
+	// The name of the agent account, which is the logon name of the agent.
 	//
 	// This parameter is required.
 	//
@@ -32,25 +32,25 @@ type HangupThirdCallRequest struct {
 	//
 	// 123@123.com
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// The acid from the WebSocket after an incoming call
+	// The acid value in the WebSocket after an inbound call.
 	//
 	// example:
 	//
 	// 7719786
 	CallId *string `json:"CallId,omitempty" xml:"CallId,omitempty"`
-	// Unique ID of the customer request, used for idempotency validation; can be generated using UUID
+	// The unique ID of the client request, which is used to ensure idempotence. You can use a UUID to generate the ID.
 	//
 	// example:
 	//
 	// 46c1341e-2648-447a-9b11-70b6a298d94d
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The connId from the WebSocket after an incoming call
+	// The connId value in the WebSocket after an inbound call.
 	//
 	// example:
 	//
 	// 7719788
 	ConnectionId *string `json:"ConnectionId,omitempty" xml:"ConnectionId,omitempty"`
-	// Artificial Intelligence Cloud Call Service (AICCS) instance ID, visible in the Artificial Intelligence Cloud Call Service console
+	// The ID of the AICCS instance. You can view the instance ID in the Artificial Intelligence Cloud Call Service console.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type HangupThirdCallRequest struct {
 	//
 	// ccc_xp_pre-cn-***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The jobId from the WebSocket after an incoming call
+	// The jobId value in the WebSocket after an inbound call.
 	//
 	// example:
 	//

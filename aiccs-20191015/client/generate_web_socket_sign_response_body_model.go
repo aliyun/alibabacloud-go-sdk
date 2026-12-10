@@ -24,41 +24,41 @@ type iGenerateWebSocketSignResponseBody interface {
 }
 
 type GenerateWebSocketSignResponseBody struct {
-	// Status code. A value of "Success" indicates that the request succeeded.
+	// The status code. A value of Success indicates that the request is successful.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// MessageBox message channel signature code.
+	// The MessageBox message channel signature code.
 	//
 	// example:
 	//
 	// dnthF_oinHg7JMJDmKqex3UxDD7
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// HTTP status code.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int64 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API invocation succeeded. Valid values:
+	// Indicates whether the API operation is called successfully. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: The call was successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

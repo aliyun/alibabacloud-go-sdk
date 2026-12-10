@@ -24,13 +24,13 @@ type iUpdateModelApplicationResponseBody interface {
 }
 
 type UpdateModelApplicationResponseBody struct {
-	// The detailed reason why access was denied.
+	// The detailed reason for access denial.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The request status code. OK indicates that the request was successful.
+	// The request status code. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type UpdateModelApplicationResponseBody struct {
 	//
 	// DKSDLSA
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -54,11 +54,11 @@ type UpdateModelApplicationResponseBody struct {
 	//
 	// D9CB3933-9FE3-4870-BA8E-2BEE91B69D23
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call was successful. Valid values:
+	// Indicates whether the API call is successful. Valid values:
 	//
-	// - **true**: Successful.
+	// - **true**: The call is successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The call fails.
 	//
 	// example:
 	//

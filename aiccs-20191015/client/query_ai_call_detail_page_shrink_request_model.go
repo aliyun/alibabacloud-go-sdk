@@ -52,7 +52,7 @@ type iQueryAiCallDetailPageShrinkRequest interface {
 }
 
 type QueryAiCallDetailPageShrinkRequest struct {
-	// The batch ID. On the **Call Task Management*	- page, click Details to view the batch ID.
+	// The batch ID. You can view the batch ID by clicking Details on the **Call Task Management*	- page.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type QueryAiCallDetailPageShrinkRequest struct {
 	BatchId *string `json:"BatchId,omitempty" xml:"BatchId,omitempty"`
 	// The call result. Valid values:
 	//
-	// - CALL_FORWARDING: Call forwarding.
+	// - CALL_FORWARDING: Call forwarded.
 	//
 	// - INCOMING_CALL_BARRED: Incoming call barred.
 	//
@@ -74,13 +74,13 @@ type QueryAiCallDetailPageShrinkRequest struct {
 	//
 	// - NO_USER_RESPONSE: Out of service area.
 	//
-	// - OPERATOR_BLOCK: Blocked by carrier.
+	// - OPERATOR_BLOCK: Blocked by operator.
 	//
-	// - OTHERS: Other status.
+	// - OTHERS: Other statuses.
 	//
 	// - SUSPEND: Service suspended.
 	//
-	// - CANCEL: Caller canceled.
+	// - CANCEL: Canceled by caller.
 	//
 	// - INVALID_NUMBER: Invalid number.
 	//
@@ -100,27 +100,35 @@ type QueryAiCallDetailPageShrinkRequest struct {
 	//
 	// 053714454****
 	CalledNumber *string `json:"CalledNumber,omitempty" xml:"CalledNumber,omitempty"`
-	// The list of task detail IDs. A maximum of 100 IDs can be specified.
+	// The list of task detail IDs. You can specify up to 100 IDs.
 	DetailIdsShrink *string `json:"DetailIds,omitempty" xml:"DetailIds,omitempty"`
-	// The encryption type. Valid values: 0: no encryption. 1: MD5. 2: SHA256. 3: SM3.
+	// The encryption method. Valid values:
+	//
+	// - 0: No encryption.
+	//
+	// - 1: MD5.
+	//
+	// - 2: SHA256.
+	//
+	// - 3: SM3.
 	//
 	// example:
 	//
 	// 1
 	EncryptionType *int64 `json:"EncryptionType,omitempty" xml:"EncryptionType,omitempty"`
-	// The end calling time. This value is a UNIX timestamp. Unit: ms.
+	// The end time of the call. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1748948749000
 	EndCallingTime *int64 `json:"EndCallingTime,omitempty" xml:"EndCallingTime,omitempty"`
-	// The end import time. This value is a UNIX timestamp. Unit: ms.
+	// The end time of the import. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1748948749000
 	EndImportedTime *int64 `json:"EndImportedTime,omitempty" xml:"EndImportedTime,omitempty"`
-	// The major intent. On the [Communication Agent Management](https://aiccs.console.aliyun.com/agent/customize) page, click the agent details to view the major intent.
+	// The primary intent. You can view the primary intent by clicking Agent Details on the [Communication Agent Management](https://aiccs.console.aliyun.com/agent/customize) page.
 	//
 	// example:
 	//
@@ -145,7 +153,7 @@ type QueryAiCallDetailPageShrinkRequest struct {
 	// 94ba739b-c01a-ef91-335d-4be006c34899
 	OutId   *string `json:"OutId,omitempty" xml:"OutId,omitempty"`
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The current page number. The value must be greater than **0**. Default value: **1**.
+	// The page number. Valid values: greater than **0**. Default value: **1**.
 	//
 	// example:
 	//
@@ -159,13 +167,13 @@ type QueryAiCallDetailPageShrinkRequest struct {
 	PageSize             *int64  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The start calling time. This value is a UNIX timestamp. Unit: ms.
+	// The start time of the call. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1748948749000
 	StartCallingTime *int64 `json:"StartCallingTime,omitempty" xml:"StartCallingTime,omitempty"`
-	// The start import time. This value is a UNIX timestamp. Unit: ms.
+	// The start time of the import. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//

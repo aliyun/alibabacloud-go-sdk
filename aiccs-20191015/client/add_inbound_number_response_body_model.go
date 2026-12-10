@@ -24,7 +24,7 @@ type iAddInboundNumberResponseBody interface {
 }
 
 type AddInboundNumberResponseBody struct {
-	// Details about why access was denied.
+	// The detailed reason for the access denial.
 	//
 	// example:
 	//
@@ -50,11 +50,11 @@ type AddInboundNumberResponseBody struct {
 	//
 	// D6A51251-F7C4-596A-9F45-3C3219A5450D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the API call is successful. Valid values:
 	//
-	// - **true**: The call succeeded.
+	// - **true**: Successful.
 	//
-	// - **false**: The call failed.
+	// - **false**: Failed.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ func (s *AddInboundNumberResponseBody) Validate() error {
 }
 
 type AddInboundNumberResponseBodyData struct {
-	// The inbound number.
+	// The inbound phone number.
 	//
 	// example:
 	//
@@ -148,9 +148,9 @@ type AddInboundNumberResponseBodyData struct {
 	//
 	// example:
 	//
-	// 号码不合法
+	// Invalid number
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Indicates whether the number was added successfully. `true` indicates success, and `false` indicates failure.
+	// Indicates whether the inbound number is added successfully. Valid values: true: Added successfully. false: Failed to add.
 	//
 	// example:
 	//

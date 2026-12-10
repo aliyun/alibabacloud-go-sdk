@@ -40,13 +40,13 @@ type QueryTouchListResponseBody struct {
 	//
 	// 865658FD-80DE-5D49-ABEB-F3CC9863F4F1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The data result.
+	// The result data.
 	ResultData *QueryTouchListResponseBodyResultData `json:"ResultData,omitempty" xml:"ResultData,omitempty" type:"Struct"`
 	// Indicates whether the API call was successful. Valid values:
 	//
-	// - **true**: Successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//
@@ -269,7 +269,7 @@ type QueryTouchListResponseBodyResultDataData struct {
 	//
 	// 4f8807a9de024507a3090b5b66a8****
 	ChannelId *string `json:"ChannelId,omitempty" xml:"ChannelId,omitempty"`
-	// The touch channel.
+	// The contact channel.
 	//
 	// example:
 	//
@@ -285,7 +285,7 @@ type QueryTouchListResponseBodyResultDataData struct {
 	//
 	// example:
 	//
-	// Test1
+	// Test 1
 	CommonQueueName *string `json:"CommonQueueName,omitempty" xml:"CommonQueueName,omitempty"`
 	// The department ID.
 	//
@@ -293,17 +293,21 @@ type QueryTouchListResponseBodyResultDataData struct {
 	//
 	// 100
 	DepId *int64 `json:"DepId,omitempty" xml:"DepId,omitempty"`
-	// The extended fields.
+	// The extended attributes.
 	ExtAttrs *QueryTouchListResponseBodyResultDataDataExtAttrs `json:"ExtAttrs,omitempty" xml:"ExtAttrs,omitempty" type:"Struct"`
 	// The large field.
+	//
+	// example:
+	//
+	// {"test":"test","test2":1}
 	ExtAttrsString map[string]interface{} `json:"ExtAttrsString,omitempty" xml:"ExtAttrsString,omitempty"`
 	// The feedback.
 	//
 	// example:
 	//
-	// xxxx
+	// Great service
 	Feedback *string `json:"Feedback,omitempty" xml:"Feedback,omitempty"`
-	// The session pickup time. The value is a timestamp in milliseconds.
+	// The session answer time. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -351,13 +355,13 @@ type QueryTouchListResponseBodyResultDataData struct {
 	//
 	// 111
 	QueueId *int64 `json:"QueueId,omitempty" xml:"QueueId,omitempty"`
-	// The agent ID.
+	// The customer service representative ID.
 	//
 	// example:
 	//
 	// 67****
 	ServicerId *int64 `json:"ServicerId,omitempty" xml:"ServicerId,omitempty"`
-	// The agent name.
+	// The customer service representative name.
 	//
 	// example:
 	//
@@ -365,11 +369,11 @@ type QueryTouchListResponseBodyResultDataData struct {
 	ServicerName *string `json:"ServicerName,omitempty" xml:"ServicerName,omitempty"`
 	// The touch status. Valid values:
 	//
-	// - **1**: Queued.
+	// - **1**: Entered the queue.
 	//
 	// - **2**: Agent connected.
 	//
-	// - **3**: In call.
+	// - **3**: In progress.
 	//
 	// - **4**: Ended.
 	//
@@ -383,7 +387,7 @@ type QueryTouchListResponseBodyResultDataData struct {
 	//
 	// null
 	SwitchUser *string `json:"SwitchUser,omitempty" xml:"SwitchUser,omitempty"`
-	// The session receiver.
+	// The session recipient.
 	//
 	// example:
 	//
@@ -393,17 +397,17 @@ type QueryTouchListResponseBodyResultDataData struct {
 	//
 	// - **0**: Unknown.
 	//
-	// - **1**: Touch unsuccessful.
+	// - **1**: Touch failed.
 	//
-	// - **2**: Customer terminated.
+	// - **2**: Terminated by customer.
 	//
-	// - **3**: Agent terminated.
+	// - **3**: Terminated by agent.
 	//
 	// - **4**: Call abnormally interrupted.
 	//
-	// - **5**: Transfer terminated.
+	// - **5**: Terminated during transfer.
 	//
-	// - **6**: System terminated.
+	// - **6**: Terminated by system.
 	//
 	// example:
 	//
@@ -415,13 +419,13 @@ type QueryTouchListResponseBodyResultDataData struct {
 	//
 	// 2
 	TouchEndReason *int32 `json:"TouchEndReason,omitempty" xml:"TouchEndReason,omitempty"`
-	// The contact ID.
+	// The touch ID.
 	//
 	// example:
 	//
 	// 1386****
 	TouchId *string `json:"TouchId,omitempty" xml:"TouchId,omitempty"`
-	// The session duration, in seconds.
+	// The session duration in seconds.
 	//
 	// example:
 	//
@@ -429,9 +433,9 @@ type QueryTouchListResponseBodyResultDataData struct {
 	TouchTime *string `json:"TouchTime,omitempty" xml:"TouchTime,omitempty"`
 	// The touch type. Valid values:
 	//
-	// - **1**: Active touch.
+	// - **1**: Outbound touch.
 	//
-	// - **2**: Passive touch.
+	// - **2**: Inbound touch.
 	//
 	// example:
 	//
@@ -721,7 +725,7 @@ type QueryTouchListResponseBodyResultDataDataExtAttrs struct {
 	//
 	// 187****0000
 	Ani *string `json:"Ani,omitempty" xml:"Ani,omitempty"`
-	// The called number for both outbound and inbound calls.
+	// The called number for outbound and inbound calls.
 	//
 	// example:
 	//
@@ -729,13 +733,13 @@ type QueryTouchListResponseBodyResultDataDataExtAttrs struct {
 	Dnis *string `json:"Dnis,omitempty" xml:"Dnis,omitempty"`
 	// The satisfaction level. Valid values:
 	//
-	// - **2**: 2-level satisfaction.
+	// - **2**: Level 2 satisfaction.
 	//
-	// - **3**: 3-level satisfaction.
+	// - **3**: Level 3 satisfaction.
 	//
-	// - **4**: 4-level satisfaction.
+	// - **4**: Level 4 satisfaction.
 	//
-	// - **5**: 5-level satisfaction.
+	// - **5**: Level 5 satisfaction.
 	//
 	// example:
 	//
@@ -757,7 +761,7 @@ type QueryTouchListResponseBodyResultDataDataExtAttrs struct {
 	//
 	// 1
 	EvaluationScore *int32 `json:"EvaluationScore,omitempty" xml:"EvaluationScore,omitempty"`
-	// The evaluation Solutions.
+	// The evaluation solutions.
 	//
 	// example:
 	//
@@ -775,7 +779,7 @@ type QueryTouchListResponseBodyResultDataDataExtAttrs struct {
 	//
 	// 1
 	EvaluationStatus *int32 `json:"EvaluationStatus,omitempty" xml:"EvaluationStatus,omitempty"`
-	// The first response duration, in seconds.
+	// The first response duration in seconds.
 	//
 	// example:
 	//

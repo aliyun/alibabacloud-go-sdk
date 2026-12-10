@@ -16,7 +16,7 @@ type iQueryHotlineInQueueRequest interface {
 }
 
 type QueryHotlineInQueueRequest struct {
-	// External skill group ID.
+	// The external skill group ID.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type QueryHotlineInQueueRequest struct {
 	//
 	// 123456
 	OuterGroupId *string `json:"OuterGroupId,omitempty" xml:"OuterGroupId,omitempty"`
-	// External skill group type.
+	// The external skill group type.
 	//
 	// This parameter is required.
 	//

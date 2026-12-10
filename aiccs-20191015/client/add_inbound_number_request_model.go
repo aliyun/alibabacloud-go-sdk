@@ -26,7 +26,7 @@ type iAddInboundNumberRequest interface {
 }
 
 type AddInboundNumberRequest struct {
-	// The code of the large model application.
+	// The large language model application code.
 	//
 	// This parameter is required.
 	//
@@ -34,11 +34,11 @@ type AddInboundNumberRequest struct {
 	//
 	// DLWERWLD
 	ApplicationCode *string `json:"ApplicationCode,omitempty" xml:"ApplicationCode,omitempty"`
-	// A list of inbound numbers.
+	// The list of inbound numbers.
 	//
 	// This parameter is required.
 	InboundNumbers []*string `json:"InboundNumbers,omitempty" xml:"InboundNumbers,omitempty" type:"Repeated"`
-	// The line type. Valid values: `1` (cloud communication resource) and `2` (customer-owned line).
+	// The line type. Valid values: 1: Cloud communication resource. 2: Customer-provided line.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type AddInboundNumberRequest struct {
 	//
 	// 8
 	InboundType *int64 `json:"InboundType,omitempty" xml:"InboundType,omitempty"`
-	// The code for the custom line.
+	// The custom line code.
 	//
 	// example:
 	//

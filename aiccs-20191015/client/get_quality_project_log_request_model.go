@@ -16,9 +16,20 @@ type iGetQualityProjectLogRequest interface {
 }
 
 type GetQualityProjectLogRequest struct {
+	// Instance ID of the AICCS instance. You can obtain instance ID in the Instances section of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// ccc_xp_pre***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	ProjectId  *int64  `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+	// The ID of the quality inspection task.
+	//
+	// example:
+	//
+	// 15977801
+	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
 }
 
 func (s GetQualityProjectLogRequest) String() string {

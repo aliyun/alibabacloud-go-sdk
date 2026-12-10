@@ -34,15 +34,15 @@ type iResetHotlineNumberRequest interface {
 }
 
 type ResetHotlineNumberRequest struct {
-	// Number description.
+	// The description of the hotline number.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 热线号码
+	// Hotline number
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether the number is used for inbound calls.
+	// Specifies whether the hotline number is used for inbound calls.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type ResetHotlineNumberRequest struct {
 	//
 	// true
 	EnableInbound *bool `json:"EnableInbound,omitempty" xml:"EnableInbound,omitempty"`
-	// Whether inbound call satisfaction evaluation is enabled.
+	// Specifies whether to enable the satisfaction survey for inbound calls.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type ResetHotlineNumberRequest struct {
 	//
 	// true
 	EnableInboundEvaluation *bool `json:"EnableInboundEvaluation,omitempty" xml:"EnableInboundEvaluation,omitempty"`
-	// Whether used for outbound calls.
+	// Specifies whether the hotline number is used for outbound calls.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type ResetHotlineNumberRequest struct {
 	//
 	// true
 	EnableOutbound *bool `json:"EnableOutbound,omitempty" xml:"EnableOutbound,omitempty"`
-	// Indicates whether outbound satisfaction evaluation is enabled.
+	// Specifies whether to enable the satisfaction survey for outbound calls.
 	//
 	// This parameter is required.
 	//
@@ -74,21 +74,21 @@ type ResetHotlineNumberRequest struct {
 	//
 	// true
 	EnableOutboundEvaluation *bool `json:"EnableOutboundEvaluation,omitempty" xml:"EnableOutboundEvaluation,omitempty"`
-	// Satisfaction level. Valid values:
+	// The satisfaction survey level. Valid values:
 	//
-	// - **2**: Two-level (Satisfied, Not Satisfied)
+	// - **2**: level 2 (satisfied, dissatisfied)
 	//
-	// - **3**: Three-level (Satisfied, Neutral, Not Satisfied)
+	// - **3**: level 3 (satisfied, neutral, dissatisfied)
 	//
-	// - **4**: Four-level (Very Satisfied, Satisfied, Neutral, Not Satisfied)
+	// - **4**: level 4 (very satisfied, satisfied, neutral, dissatisfied)
 	//
-	// - **5**: Five-level (Very Satisfied, Satisfied, Neutral, Not Satisfied, Very Poor)
+	// - **5**: level 5 (very satisfied, satisfied, neutral, dissatisfied, very poor)
 	//
 	// example:
 	//
 	// 2
 	EvaluationLevel *int32 `json:"EvaluationLevel,omitempty" xml:"EvaluationLevel,omitempty"`
-	// Hotline number.
+	// The hotline number.
 	//
 	// This parameter is required.
 	//
@@ -96,13 +96,13 @@ type ResetHotlineNumberRequest struct {
 	//
 	// 0571********
 	HotlineNumber *string `json:"HotlineNumber,omitempty" xml:"HotlineNumber,omitempty"`
-	// The IVR flow ID for inbound calls.
+	// The ID of the inbound Interactive Voice Response (IVR) flow.
 	//
 	// example:
 	//
 	// 123456
 	InboundFlowId *int64 `json:"InboundFlowId,omitempty" xml:"InboundFlowId,omitempty"`
-	// The Artificial Intelligence Cloud Call Service (AICCS) instance ID. You can obtain it from the console.
+	// Instance ID of the Artificial Intelligence Cloud Call Service (AICCS) instance. You can obtain instance ID from the AICCS console.
 	//
 	// This parameter is required.
 	//
@@ -110,7 +110,7 @@ type ResetHotlineNumberRequest struct {
 	//
 	// ccc_xp_pre-cn-***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Indicates whether outbound calls apply to all departments.
+	// Specifies whether outbound calls apply to all departments.
 	//
 	// This parameter is required.
 	//
@@ -118,7 +118,7 @@ type ResetHotlineNumberRequest struct {
 	//
 	// true
 	OutboundAllDepart *bool `json:"OutboundAllDepart,omitempty" xml:"OutboundAllDepart,omitempty"`
-	// Outbound call effective scope.
+	// The effective scope of outbound calls.
 	OutboundRangeList []*ResetHotlineNumberRequestOutboundRangeList `json:"OutboundRangeList,omitempty" xml:"OutboundRangeList,omitempty" type:"Repeated"`
 }
 
@@ -243,15 +243,15 @@ func (s *ResetHotlineNumberRequest) Validate() error {
 }
 
 type ResetHotlineNumberRequestOutboundRangeList struct {
-	// Effective department ID.
+	// The ID of the effective department.
 	//
 	// example:
 	//
 	// 123456
 	DepartmentId *int64 `json:"DepartmentId,omitempty" xml:"DepartmentId,omitempty"`
-	// List of effective skill groups.
+	// The list of effective skill groups.
 	//
-	// > If the skill group list is empty, the setting applies to the entire department. Otherwise, it applies only to the specified skill groups under the department.
+	// > If the skill group list is empty, the configuration applies to the entire department. Otherwise, it applies only to the specified skill groups under the department.
 	GroupIdList []*int64 `json:"GroupIdList,omitempty" xml:"GroupIdList,omitempty" type:"Repeated"`
 }
 

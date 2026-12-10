@@ -32,19 +32,19 @@ type iAddOuterAccountRequest interface {
 }
 
 type AddOuterAccountRequest struct {
-	// Profile picture.
+	// The profile picture.
 	//
 	// example:
 	//
 	// http://****
 	Avatar *string `json:"Avatar,omitempty" xml:"Avatar,omitempty"`
-	// Extension field, in JSON string format.
+	// The extension field. The value is a JSON string.
 	//
 	// example:
 	//
-	// {"备注":"临时技能组"}
+	// {"Note":"Temporary skill group"}
 	Ext *string `json:"Ext,omitempty" xml:"Ext,omitempty"`
-	// External Account ID.
+	// The ID of the external account.
 	//
 	// This parameter is required.
 	//
@@ -52,13 +52,13 @@ type AddOuterAccountRequest struct {
 	//
 	// 1212
 	OuterAccountId *string `json:"OuterAccountId,omitempty" xml:"OuterAccountId,omitempty"`
-	// External account name.
+	// The name of the external account.
 	//
 	// example:
 	//
-	// 测试
+	// Test
 	OuterAccountName *string `json:"OuterAccountName,omitempty" xml:"OuterAccountName,omitempty"`
-	// External account type.
+	// The type of the external account.
 	//
 	// This parameter is required.
 	//
@@ -66,35 +66,35 @@ type AddOuterAccountRequest struct {
 	//
 	// alipay
 	OuterAccountType *string `json:"OuterAccountType,omitempty" xml:"OuterAccountType,omitempty"`
-	// External department ID.
+	// The ID of the external department.
 	//
 	// example:
 	//
 	// 3
 	OuterDepartmentId *string `json:"OuterDepartmentId,omitempty" xml:"OuterDepartmentId,omitempty"`
-	// External department type: Invalid department type.
+	// The type of the external department: invalid department type.
 	//
 	// example:
 	//
 	// type_invalid
 	OuterDepartmentType *string `json:"OuterDepartmentType,omitempty" xml:"OuterDepartmentType,omitempty"`
-	// List of external skill group IDs. Separate multiple IDs with commas (,).
+	// The IDs of the external skill groups. Separate multiple IDs with commas (,).
 	//
 	// example:
 	//
 	// ["222","333","444"]
 	OuterGroupIds *string `json:"OuterGroupIds,omitempty" xml:"OuterGroupIds,omitempty"`
-	// Skill group type.
+	// The type of the skill group.
 	//
 	// example:
 	//
 	// mybank
 	OuterGroupType *string `json:"OuterGroupType,omitempty" xml:"OuterGroupType,omitempty"`
-	// Real name of the account.
+	// The real name of the account.
 	//
 	// example:
 	//
-	// 张三
+	// Zhang San
 	RealName *string `json:"RealName,omitempty" xml:"RealName,omitempty"`
 }
 

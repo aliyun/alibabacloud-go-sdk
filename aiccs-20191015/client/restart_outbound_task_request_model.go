@@ -16,9 +16,21 @@ type iRestartOutboundTaskRequest interface {
 }
 
 type RestartOutboundTaskRequest struct {
+	// Instance ID of the Artificial Intelligence Cloud Call Service (AICCS) instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// ccc_xp_pre***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The ID of the outbound task.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 120001
 	OutboundTaskId *int64 `json:"OutboundTaskId,omitempty" xml:"OutboundTaskId,omitempty"`
 }
 

@@ -22,29 +22,29 @@ type iListRobotNodeResponseBody interface {
 }
 
 type ListRobotNodeResponseBody struct {
-	// Request status code. A return value of OK indicates that the request succeeded.
+	// The request status code. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// List of robot nodes.
+	// The list of robot nodes.
 	Data []*ListRobotNodeResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// Ok
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// D9CB3933-9FE3-4870-BA8E-2BEE91B69D23
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Whether the API invocation succeeded. Valid values:
+	// Indicates whether the API call is successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: Successful.
 	//
 	// - **false**: Failed.
 	//
@@ -121,7 +121,7 @@ func (s *ListRobotNodeResponseBody) Validate() error {
 }
 
 type ListRobotNodeResponseBodyData struct {
-	// Whether it is an output. Valid values:
+	// Specifies whether to output. Valid values:
 	//
 	// - **1**: Yes.
 	//
@@ -131,29 +131,29 @@ type ListRobotNodeResponseBodyData struct {
 	//
 	// 1
 	IsOutput *int32 `json:"IsOutput,omitempty" xml:"IsOutput,omitempty"`
-	// Model name.
+	// The model name.
 	//
 	// example:
 	//
-	// 模型一
+	// Model 1
 	ModelName *string `json:"ModelName,omitempty" xml:"ModelName,omitempty"`
-	// Output ID.
+	// The output ID.
 	//
 	// example:
 	//
 	// 12****
 	NodeIdentifier *string `json:"NodeIdentifier,omitempty" xml:"NodeIdentifier,omitempty"`
-	// Node name.
+	// The node name.
 	//
 	// example:
 	//
-	// 理财
+	// Wealth management
 	NodeName *string `json:"NodeName,omitempty" xml:"NodeName,omitempty"`
-	// Flow name.
+	// The process name.
 	//
 	// example:
 	//
-	// 开场白
+	// Opening
 	ProcessName *string `json:"ProcessName,omitempty" xml:"ProcessName,omitempty"`
 }
 

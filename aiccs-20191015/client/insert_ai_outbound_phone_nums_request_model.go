@@ -20,23 +20,23 @@ type iInsertAiOutboundPhoneNumsRequest interface {
 }
 
 type InsertAiOutboundPhoneNumsRequest struct {
-	// The batch version number of the job.
+	// The task batch number.
 	//
-	// > If this parameter is not specified, numbers are imported into the default batch.
+	// > If you do not specify this parameter, the numbers are imported to the default batch.
 	//
 	// example:
 	//
 	// 2
 	BatchVersion *int32 `json:"BatchVersion,omitempty" xml:"BatchVersion,omitempty"`
-	// Number details.
+	// The number details.
 	//
-	// > A maximum of 30 entries are allowed.
+	// > A maximum of 30 entries are supported.
 	//
 	// This parameter is required.
 	Details []*InsertAiOutboundPhoneNumsRequestDetails `json:"Details,omitempty" xml:"Details,omitempty" type:"Repeated"`
-	// The Artificial Intelligence Cloud Call Service (AICCS) instance ID.
+	// The AICCS instance ID.
 	//
-	// You can obtain it from **Instance Management*	- in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+	// You can obtain the instance ID in the <b>Instances</b> section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
 	//
 	// This parameter is required.
 	//
@@ -44,9 +44,9 @@ type InsertAiOutboundPhoneNumsRequest struct {
 	//
 	// agent_***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The job ID.
+	// The task ID.
 	//
-	// You can invoke the [CreateAiOutboundTask](https://help.aliyun.com/document_detail/312260.html) API and check the **Data*	- field in the response, or invoke the [GetAiOutboundTaskList](https://help.aliyun.com/document_detail/2718026.html) API and check the **TaskId*	- field in the response.
+	// You can call the [CreateAiOutboundTask](https://help.aliyun.com/document_detail/312260.html) operation and view the **Data*	- response parameter, or call the [GetAiOutboundTaskList](https://help.aliyun.com/document_detail/2718026.html) operation and view the **TaskId*	- response parameter.
 	//
 	// This parameter is required.
 	//
@@ -114,13 +114,13 @@ func (s *InsertAiOutboundPhoneNumsRequest) Validate() error {
 }
 
 type InsertAiOutboundPhoneNumsRequestDetails struct {
-	// Custom business information.
+	// The custom business information.
 	//
 	// example:
 	//
-	// xxxx
+	// ioi-qerhne-hoz-114c
 	BizData *string `json:"BizData,omitempty" xml:"BizData,omitempty"`
-	// The callee number for outbound calls.
+	// The outbound called number.
 	//
 	// example:
 	//

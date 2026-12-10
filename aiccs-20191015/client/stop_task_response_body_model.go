@@ -22,15 +22,15 @@ type iStopTaskResponseBody interface {
 }
 
 type StopTaskResponseBody struct {
-	// The request status code. A value of OK indicates that the request succeeded.
+	// The request status code. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Indicates whether the operation succeeded. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: Successful.
 	//
 	// - **false**: Failed.
 	//
@@ -38,7 +38,7 @@ type StopTaskResponseBody struct {
 	//
 	// true
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -50,9 +50,9 @@ type StopTaskResponseBody struct {
 	//
 	// D9CB3933-9FE3-4870-BA8E-2BEE91B69D23
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: Successful.
 	//
 	// - **false**: Failed.
 	//

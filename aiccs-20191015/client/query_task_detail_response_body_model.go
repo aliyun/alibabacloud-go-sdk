@@ -24,12 +24,38 @@ type iQueryTaskDetailResponseBody interface {
 }
 
 type QueryTaskDetailResponseBody struct {
-	Code           *string                          `json:"Code,omitempty" xml:"Code,omitempty"`
-	Data           *QueryTaskDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	HttpStatusCode *string                          `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	Message        *string                          `json:"Message,omitempty" xml:"Message,omitempty"`
-	RequestId      *string                          `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Success        *string                          `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The status code. A value of 200 indicates that the request is successful.
+	//
+	// example:
+	//
+	// 200
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The queried data.
+	Data *QueryTaskDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The HTTP status code.
+	//
+	// example:
+	//
+	// 200
+	HttpStatusCode *string `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
+	// The status code description.
+	//
+	// example:
+	//
+	// xxxx
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The ID of the request.
+	//
+	// example:
+	//
+	// EE338D98-9BD3-4413-B165
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the API call is successful.
+	//
+	// example:
+	//
+	// true
+	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
 func (s QueryTaskDetailResponseBody) String() string {
@@ -104,10 +130,26 @@ func (s *QueryTaskDetailResponseBody) Validate() error {
 }
 
 type QueryTaskDetailResponseBodyData struct {
-	CurrentPage  *string                                `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	List         []*QueryTaskDetailResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
-	PageSize     *string                                `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	TotalResults *string                                `json:"TotalResults,omitempty" xml:"TotalResults,omitempty"`
+	// The current page number.
+	//
+	// example:
+	//
+	// 1
+	CurrentPage *string `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
+	// The outbound task information.
+	List []*QueryTaskDetailResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
+	// The number of entries per page.
+	//
+	// example:
+	//
+	// 20
+	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The total number of entries.
+	//
+	// example:
+	//
+	// 34
+	TotalResults *string `json:"TotalResults,omitempty" xml:"TotalResults,omitempty"`
 }
 
 func (s QueryTaskDetailResponseBodyData) String() string {
@@ -168,25 +210,132 @@ func (s *QueryTaskDetailResponseBodyData) Validate() error {
 }
 
 type QueryTaskDetailResponseBodyDataList struct {
-	Ani            *string `json:"Ani,omitempty" xml:"Ani,omitempty"`
-	BuId           *int64  `json:"BuId,omitempty" xml:"BuId,omitempty"`
-	DepartmentId   *int64  `json:"DepartmentId,omitempty" xml:"DepartmentId,omitempty"`
-	Dnis           *string `json:"Dnis,omitempty" xml:"Dnis,omitempty"`
-	EndReason      *int32  `json:"EndReason,omitempty" xml:"EndReason,omitempty"`
-	ExtAttrs       *string `json:"ExtAttrs,omitempty" xml:"ExtAttrs,omitempty"`
-	GmtCreate      *int64  `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	GmtModified    *int64  `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	Id             *int32  `json:"Id,omitempty" xml:"Id,omitempty"`
-	MemberId       *int64  `json:"MemberId,omitempty" xml:"MemberId,omitempty"`
-	MemberName     *string `json:"MemberName,omitempty" xml:"MemberName,omitempty"`
-	OutboundNum    *int32  `json:"OutboundNum,omitempty" xml:"OutboundNum,omitempty"`
-	OutboundTaskId *int64  `json:"OutboundTaskId,omitempty" xml:"OutboundTaskId,omitempty"`
-	Priority       *int32  `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	RetryTime      *string `json:"RetryTime,omitempty" xml:"RetryTime,omitempty"`
-	ServicerId     *int64  `json:"ServicerId,omitempty" xml:"ServicerId,omitempty"`
-	ServicerName   *string `json:"ServicerName,omitempty" xml:"ServicerName,omitempty"`
-	SkillGroup     *int32  `json:"SkillGroup,omitempty" xml:"SkillGroup,omitempty"`
-	Status         *int32  `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The caller number.
+	//
+	// example:
+	//
+	// 1367123xxxx
+	Ani *string `json:"Ani,omitempty" xml:"Ani,omitempty"`
+	// The ID of the tenant.
+	//
+	// example:
+	//
+	// 0
+	BuId *int64 `json:"BuId,omitempty" xml:"BuId,omitempty"`
+	// The department ID of the skill group.
+	//
+	// example:
+	//
+	// 123
+	DepartmentId *int64 `json:"DepartmentId,omitempty" xml:"DepartmentId,omitempty"`
+	// The called number.
+	//
+	// example:
+	//
+	// 0571456****
+	Dnis *string `json:"Dnis,omitempty" xml:"Dnis,omitempty"`
+	// The call end reasons.
+	//
+	// example:
+	//
+	// 110
+	EndReason *int32 `json:"EndReason,omitempty" xml:"EndReason,omitempty"`
+	// The extended attributes.
+	//
+	// example:
+	//
+	// {"Note":"Outbound call test"}
+	ExtAttrs *string `json:"ExtAttrs,omitempty" xml:"ExtAttrs,omitempty"`
+	// The time when the task was created. The value is a UNIX timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1615445263000
+	GmtCreate *int64 `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
+	// The time when the task was updated. The value is a UNIX timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1615478401000
+	GmtModified *int64 `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
+	// The ID of the task.
+	//
+	// example:
+	//
+	// 120001
+	Id *int32 `json:"Id,omitempty" xml:"Id,omitempty"`
+	// The ID of the member. The ID of an anonymous member is -1.
+	//
+	// example:
+	//
+	// -1
+	MemberId *int64 `json:"MemberId,omitempty" xml:"MemberId,omitempty"`
+	// The name of the member.
+	//
+	// example:
+	//
+	// Anonymous member
+	MemberName *string `json:"MemberName,omitempty" xml:"MemberName,omitempty"`
+	// The outbound call number.
+	//
+	// example:
+	//
+	// 130****0000
+	OutboundNum *int32 `json:"OutboundNum,omitempty" xml:"OutboundNum,omitempty"`
+	// The ID of the outbound task.
+	//
+	// example:
+	//
+	// 120001
+	OutboundTaskId *int64 `json:"OutboundTaskId,omitempty" xml:"OutboundTaskId,omitempty"`
+	// The priority.
+	//
+	// example:
+	//
+	// 1
+	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
+	// The next retry time.
+	//
+	// example:
+	//
+	// 1
+	RetryTime *string `json:"RetryTime,omitempty" xml:"RetryTime,omitempty"`
+	// The ID of the customer service representative.
+	//
+	// example:
+	//
+	// 1212
+	ServicerId *int64 `json:"ServicerId,omitempty" xml:"ServicerId,omitempty"`
+	// The name of the customer service representative.
+	//
+	// example:
+	//
+	// John Doe
+	ServicerName *string `json:"ServicerName,omitempty" xml:"ServicerName,omitempty"`
+	// The ID of the skill group.
+	//
+	// example:
+	//
+	// 123456
+	SkillGroup *int32 `json:"SkillGroup,omitempty" xml:"SkillGroup,omitempty"`
+	// The outbound call status. Valid values:
+	//
+	// - **1**: Inbound call ringing.
+	//
+	// - **2**: Inbound call answered.
+	//
+	// - **3**: Inbound call disconnected.
+	//
+	// - **4**: Outbound call ringing.
+	//
+	// - **5**: Outbound call answered.
+	//
+	// - **6**: Outbound call disconnected.
+	//
+	// example:
+	//
+	// 3
+	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 
 func (s QueryTaskDetailResponseBodyDataList) String() string {

@@ -26,28 +26,28 @@ type iAiccsSmartCallOperateRequest interface {
 }
 
 type AiccsSmartCallOperateRequest struct {
-	// Unique receipt ID of the call. You can obtain it by invoking [SendCcoSmartCall](https://help.aliyun.com/document_detail/311247.html).
+	// The unique receipt ID of the call. You can obtain this ID by calling the [SendCcoSmartCall](https://api.aliyun.com/document/aiccs/2019-10-15/SendCcoSmartCall) operation.
 	//
 	// example:
 	//
 	// 116012854210^102814279****
 	CallId *string `json:"CallId,omitempty" xml:"CallId,omitempty"`
-	// Specifies the action to be initiated for the called number during an Intelligent outbound call.
+	// The action initiated by the called number during an intelligent outbound call.
 	//
-	// > Currently, only the **parallelBridge*	- parameter is supported, which indicates bridging the called number with a call center agent.
+	// > Only the **parallelBridge*	- value is supported. This value indicates that the specified action is to bridge the called number and a call center agent.
 	//
 	// example:
 	//
 	// parallelBridge
 	Command *string `json:"Command,omitempty" xml:"Command,omitempty"`
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// Extension field.
+	// The extended field.
 	//
 	// example:
 	//
 	// Param
 	Param *string `json:"Param,omitempty" xml:"Param,omitempty"`
-	// Product name. Default value: **aiccs**.
+	// The product name. Default value: **aiccs**.
 	//
 	// example:
 	//

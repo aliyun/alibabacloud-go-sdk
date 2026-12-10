@@ -18,11 +18,33 @@ type iChangeQualityProjectStatusRequest interface {
 }
 
 type ChangeQualityProjectStatusRequest struct {
+	// Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// ccc_xp_pre***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The ID of the quality inspection task.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 15
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+	// The status of the quality inspection task. Valid values:
+	//
+	// - **0**: Start.
+	//
+	// - **1**: Stop.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 

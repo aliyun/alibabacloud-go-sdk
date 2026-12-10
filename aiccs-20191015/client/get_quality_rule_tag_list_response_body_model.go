@@ -22,11 +22,32 @@ type iGetQualityRuleTagListResponseBody interface {
 }
 
 type GetQualityRuleTagListResponseBody struct {
-	Code      *string                                  `json:"Code,omitempty" xml:"Code,omitempty"`
-	Data      []*GetQualityRuleTagListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	Message   *string                                  `json:"Message,omitempty" xml:"Message,omitempty"`
-	RequestId *string                                  `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Success   *bool                                    `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The status code. A value of 200 indicates that the request is successful.
+	//
+	// example:
+	//
+	// 200
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The list of rule tags.
+	Data []*GetQualityRuleTagListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
+	// The description of the status code.
+	//
+	// example:
+	//
+	// xxxx
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The ID of the request.
+	//
+	// example:
+	//
+	// EE338D98-9BD3-4413-B165
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the API call was successful.
+	//
+	// example:
+	//
+	// true
+	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
 func (s GetQualityRuleTagListResponseBody) String() string {
@@ -96,7 +117,17 @@ func (s *GetQualityRuleTagListResponseBody) Validate() error {
 }
 
 type GetQualityRuleTagListResponseBodyData struct {
-	RuleTagId   *int64  `json:"RuleTagId,omitempty" xml:"RuleTagId,omitempty"`
+	// The ID of the rule tag.
+	//
+	// example:
+	//
+	// 70
+	RuleTagId *int64 `json:"RuleTagId,omitempty" xml:"RuleTagId,omitempty"`
+	// The name of the rule tag.
+	//
+	// example:
+	//
+	// Modify tag
 	RuleTagName *string `json:"RuleTagName,omitempty" xml:"RuleTagName,omitempty"`
 }
 

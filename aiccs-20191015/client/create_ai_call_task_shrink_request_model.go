@@ -60,7 +60,7 @@ type iCreateAiCallTaskShrinkRequest interface {
 }
 
 type CreateAiCallTaskShrinkRequest struct {
-	// The code of the agent that has been published.
+	// The code of the online agent.
 	//
 	// example:
 	//
@@ -76,37 +76,37 @@ type CreateAiCallTaskShrinkRequest struct {
 	//
 	// This parameter is required.
 	CallDayShrink *string `json:"CallDay,omitempty" xml:"CallDay,omitempty"`
-	// The expiration date of outbound call details (specific deadline). Format: YYYY-MM-DD HH:mm:ss.
+	// The expiration date for outbound call details, which is the specific cutoff time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2026-07-30 20:00:20
 	CallExpireDate *string `json:"CallExpireDate,omitempty" xml:"CallExpireDate,omitempty"`
-	// The expiration duration of outbound call details. Unit: minutes.
+	// The expiration duration for outbound call details. Unit: minutes.
 	//
 	// example:
 	//
 	// 10
 	CallExpireMinutes *int64 `json:"CallExpireMinutes,omitempty" xml:"CallExpireMinutes,omitempty"`
-	// The outbound call validity type. Valid values:
+	// The validity period type for outbound calls. Valid values:
 	//
-	// 0: Permanently valid.
+	// 0: Long-term valid.
 	//
-	// 1: Valid for a specified duration after import.
+	// 1: Valid for a period of time after import.
 	//
-	// 2: Valid until a specified date.
+	// 2: Valid until a specified time.
 	//
 	// example:
 	//
 	// 0
 	CallExpireType *int64 `json:"CallExpireType,omitempty" xml:"CallExpireType,omitempty"`
-	// The retry interval. Unit: minutes. The maximum value is 720 minutes.
+	// The retry interval. Unit: minutes. The maximum value is 720.
 	//
 	// example:
 	//
 	// 32
 	CallRetryInterval *int64 `json:"CallRetryInterval,omitempty" xml:"CallRetryInterval,omitempty"`
-	// The list of retry reasons for failed calls.
+	// The list of reasons for retrying failed calls.
 	CallRetryReasonShrink *string `json:"CallRetryReason,omitempty" xml:"CallRetryReason,omitempty"`
 	// The number of retries. The maximum value is 3.
 	//
@@ -117,7 +117,8 @@ type CreateAiCallTaskShrinkRequest struct {
 	// The list of callable time periods.
 	//
 	// This parameter is required.
-	CallTimeShrink     *string `json:"CallTime,omitempty" xml:"CallTime,omitempty"`
+	CallTimeShrink *string `json:"CallTime,omitempty" xml:"CallTime,omitempty"`
+	// The list of callable time periods. Each element is represented as a JSON string that contains startTime and endTime.
 	CallableTimeShrink *string `json:"CallableTime,omitempty" xml:"CallableTime,omitempty"`
 	// The line encoding.
 	//
@@ -133,9 +134,9 @@ type CreateAiCallTaskShrinkRequest struct {
 	LinePhoneNum *string `json:"LinePhoneNum,omitempty" xml:"LinePhoneNum,omitempty"`
 	// Specifies whether to enable retry. Valid values:
 	//
-	// - true: Enabled.
+	// - true: Yes.
 	//
-	// - false (default): Disabled.
+	// - false: No. Default value.
 	//
 	// example:
 	//
@@ -164,11 +165,11 @@ type CreateAiCallTaskShrinkRequest struct {
 	//
 	// 0
 	Source *int64 `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The start type. Valid values:
+	// The start mode. Valid values:
 	//
-	// - IMMEDIATE: Start immediately.
+	// - IMMEDIATE: Starts immediately.
 	//
-	// - SCHEDULE: Start at a scheduled time.
+	// - SCHEDULE: Starts at a scheduled time.
 	//
 	// This parameter is required.
 	//
@@ -182,7 +183,7 @@ type CreateAiCallTaskShrinkRequest struct {
 	//
 	// 75
 	TaskCps *int64 `json:"TaskCps,omitempty" xml:"TaskCps,omitempty"`
-	// The task name. The name must be unique within the same account.
+	// The name of the task. The name must be unique within the same account.
 	//
 	// This parameter is required.
 	//
@@ -190,7 +191,7 @@ type CreateAiCallTaskShrinkRequest struct {
 	//
 	// TestTask
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The preset start time of the task. The value is a UNIX timestamp in milliseconds. This parameter is valid and required when StartType is set to SCHEDULE. The task automatically starts at the time specified by this parameter.
+	// The preset start time of the task. The value is a timestamp in milliseconds. This parameter is valid and required only when the StartType parameter is set to SCHEDULE. The task automatically starts at the specified time.
 	//
 	// example:
 	//

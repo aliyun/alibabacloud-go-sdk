@@ -22,31 +22,31 @@ type iDeleteSkillGroupResponseBody interface {
 }
 
 type DeleteSkillGroupResponseBody struct {
-	// Fault encoding
+	// The error code.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Data
+	// The data.
 	//
 	// example:
 	//
 	// true
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
-	// Fault description
+	// The error message.
 	//
 	// example:
 	//
-	// xxxx
+	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID, used to trail the cause of an error
+	// The request ID used to trace the cause of the error.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded
+	// Indicates whether the API call was successful.
 	//
 	// example:
 	//

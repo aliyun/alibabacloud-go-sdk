@@ -16,9 +16,21 @@ type iGetAgentByIdRequest interface {
 }
 
 type GetAgentByIdRequest struct {
+	// The ID of the agent.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 123456
 	AgentId *int64 `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
+	// Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// ccc_xp_pre-cn-***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 }
 

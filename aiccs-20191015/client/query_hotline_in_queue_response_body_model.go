@@ -22,31 +22,31 @@ type iQueryHotlineInQueueResponseBody interface {
 }
 
 type QueryHotlineInQueueResponseBody struct {
-	// Status code. A return value of 200 indicates that the request succeeded.
+	// The status code. A value of 200 indicates that the request was successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Hotline agent data.
+	// The hotline agent data.
 	//
 	// example:
 	//
 	// {"n_online_now":10,"n_idle_now":3,"n_resttype_now":3,"n_acw_now":1}
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// Status code description.
+	// The status code description.
 	//
 	// example:
 	//
-	// xxxx
+	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Whether the API call succeeded.
+	// Indicates whether the API call was successful.
 	//
 	// example:
 	//

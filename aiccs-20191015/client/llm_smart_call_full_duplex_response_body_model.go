@@ -20,9 +20,9 @@ type iLlmSmartCallFullDuplexResponseBody interface {
 }
 
 type LlmSmartCallFullDuplexResponseBody struct {
-	// The call record ID that identifies a call record.
+	// The call record ID, which is used to identify a call record.
 	//
-	// > When you call the LlmSmartCall operation to initiate an LLM-based outbound call, this call record ID (CallId) is returned.
+	// > When you call the LlmSmartCall operation for large model outbound calls, this call record ID, namely CallId, is returned.
 	//
 	// example:
 	//

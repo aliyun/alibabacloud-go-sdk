@@ -20,25 +20,25 @@ type iJoinThirdCallResponseBody interface {
 }
 
 type JoinThirdCallResponseBody struct {
-	// Fault encoding
+	// The error code.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Fault description
+	// The error description.
 	//
 	// example:
 	//
-	// xxxx
+	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID, used to trail the cause of a fault
+	// The request ID used to trace the cause of the error.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Whether the API call succeeded
+	// Indicates whether the API call is successful.
 	//
 	// example:
 	//

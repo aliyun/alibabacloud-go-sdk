@@ -42,22 +42,110 @@ type iQueryTaskDetailRequest interface {
 }
 
 type QueryTaskDetailRequest struct {
-	Ani              *string `json:"Ani,omitempty" xml:"Ani,omitempty"`
-	CurrentPage      *int32  `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
+	// The caller number.
+	//
+	// example:
+	//
+	// 130****0000
+	Ani *string `json:"Ani,omitempty" xml:"Ani,omitempty"`
+	// The current page number. Default value: **1**.
+	//
+	// example:
+	//
+	// 1
+	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
+	// The list of department IDs.
+	//
+	// example:
+	//
+	// 123
 	DepartmentIdList *string `json:"DepartmentIdList,omitempty" xml:"DepartmentIdList,omitempty"`
-	Dnis             *string `json:"Dnis,omitempty" xml:"Dnis,omitempty"`
-	EndReasonList    *string `json:"EndReasonList,omitempty" xml:"EndReasonList,omitempty"`
+	// The called number.
+	//
+	// example:
+	//
+	// 0571456****
+	Dnis *string `json:"Dnis,omitempty" xml:"Dnis,omitempty"`
+	// The call end reasons.
+	//
+	// example:
+	//
+	// 110
+	EndReasonList *string `json:"EndReasonList,omitempty" xml:"EndReasonList,omitempty"`
+	// Instance ID of the AICCS instance. You can obtain instance ID in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview) by choosing Instances.
+	//
 	// This parameter is required.
-	InstanceId     *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	//
+	// example:
+	//
+	// ccc_xp_pre***
+	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The ID of the outbound task.
+	//
+	// example:
+	//
+	// 120001
 	OutboundTaskId *string `json:"OutboundTaskId,omitempty" xml:"OutboundTaskId,omitempty"`
-	PageSize       *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	PriorityList   *string `json:"PriorityList,omitempty" xml:"PriorityList,omitempty"`
-	ServicerId     *string `json:"ServicerId,omitempty" xml:"ServicerId,omitempty"`
-	ServicerName   *string `json:"ServicerName,omitempty" xml:"ServicerName,omitempty"`
-	Sid            *string `json:"Sid,omitempty" xml:"Sid,omitempty"`
-	SkillGroup     *string `json:"SkillGroup,omitempty" xml:"SkillGroup,omitempty"`
-	StatusList     *string `json:"StatusList,omitempty" xml:"StatusList,omitempty"`
-	TaskId         *int64  `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	// The number of entries per page. Default value: **1**.
+	//
+	// example:
+	//
+	// 20
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The list of priorities. Valid values: **1*	- to **100**. A larger value indicates a higher priority.
+	//
+	// example:
+	//
+	// [1,2,3,5]
+	PriorityList *string `json:"PriorityList,omitempty" xml:"PriorityList,omitempty"`
+	// The ID of the agent.
+	//
+	// example:
+	//
+	// 1212
+	ServicerId *string `json:"ServicerId,omitempty" xml:"ServicerId,omitempty"`
+	// The name of the agent.
+	//
+	// example:
+	//
+	// John Doe
+	ServicerName *string `json:"ServicerName,omitempty" xml:"ServicerName,omitempty"`
+	// The ID of the session.
+	//
+	// example:
+	//
+	// 1004849
+	Sid *string `json:"Sid,omitempty" xml:"Sid,omitempty"`
+	// The ID of the skill group.
+	//
+	// example:
+	//
+	// 123456
+	SkillGroup *string `json:"SkillGroup,omitempty" xml:"SkillGroup,omitempty"`
+	// The list of task statuses. Valid values:
+	//
+	// - **1**: Not started.
+	//
+	// - **2**: In progress.
+	//
+	// - **3**: Paused.
+	//
+	// - **4**: Expired.
+	//
+	// - **5**: Completed.
+	//
+	// - **6**: Deleted.
+	//
+	// example:
+	//
+	// [1,2,3,5]
+	StatusList *string `json:"StatusList,omitempty" xml:"StatusList,omitempty"`
+	// The ID of the task detail.
+	//
+	// example:
+	//
+	// 123
+	TaskId *int64 `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 }
 
 func (s QueryTaskDetailRequest) String() string {

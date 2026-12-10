@@ -24,7 +24,7 @@ type iMakeDoubleCallRequest interface {
 }
 
 type MakeDoubleCallRequest struct {
-	// Account name.
+	// The account name.
 	//
 	// This parameter is required.
 	//
@@ -32,13 +32,13 @@ type MakeDoubleCallRequest struct {
 	//
 	// 12345
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// Business data carried in the request. The value must be in JSON format.
+	// The business data in JSON format.
 	//
 	// example:
 	//
 	// {"bizId": 123456}
 	BizData *string `json:"BizData,omitempty" xml:"BizData,omitempty"`
-	// Artificial Intelligence Cloud Call Service (AICCS) instance ID. You can obtain it from the Artificial Intelligence Cloud Call Service console.
+	// The AICCS instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type MakeDoubleCallRequest struct {
 	//
 	// agent_***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// User\\"s phone number.
+	// The mobile phone number of the user.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type MakeDoubleCallRequest struct {
 	//
 	// 1502123****
 	MemberPhone *string `json:"MemberPhone,omitempty" xml:"MemberPhone,omitempty"`
-	// Outbound caller number.
+	// The outbound caller number.
 	//
 	// This parameter is required.
 	//
@@ -62,9 +62,7 @@ type MakeDoubleCallRequest struct {
 	//
 	// 0571000****
 	OutboundCallNumber *string `json:"OutboundCallNumber,omitempty" xml:"OutboundCallNumber,omitempty"`
-	// Agent\\"s phone number.
-	//
-	// > This parameter is required only if the call needs to be placed through the agent\\"s phone.
+	// The mobile phone number of the agent. This parameter is required only when you make a call through the agent\"s mobile phone.
 	//
 	// example:
 	//

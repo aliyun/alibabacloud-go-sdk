@@ -24,7 +24,7 @@ type iPageQueryAgentListResponseBody interface {
 }
 
 type PageQueryAgentListResponseBody struct {
-	// The detailed reason why access was denied.
+	// The detailed reason for access denial.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type PageQueryAgentListResponseBody struct {
 	//
 	// example:
 	//
-	// Succeeded
+	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -50,7 +50,7 @@ type PageQueryAgentListResponseBody struct {
 	//
 	// 742C9243-2870-B8D6-0C68-C60BEB2DF09A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Specifies whether the API call is successful. Valid values:
 	//
 	// - **true**: Successful.
 	//
@@ -134,7 +134,7 @@ func (s *PageQueryAgentListResponseBody) Validate() error {
 }
 
 type PageQueryAgentListResponseBodyData struct {
-	// The list of agent data.
+	// The list of agents.
 	List []*PageQueryAgentListResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -142,7 +142,7 @@ type PageQueryAgentListResponseBodyData struct {
 	//
 	// 1
 	PageNo *int64 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -224,7 +224,7 @@ type PageQueryAgentListResponseBodyDataList struct {
 	//
 	// example:
 	//
-	// TestAgent
+	// Test agent
 	AgentName *string `json:"AgentName,omitempty" xml:"AgentName,omitempty"`
 	// The application code.
 	//
@@ -236,7 +236,7 @@ type PageQueryAgentListResponseBodyDataList struct {
 	//
 	// example:
 	//
-	// Provide additional process description
+	// Please provide the process description
 	AuditReason *string `json:"AuditReason,omitempty" xml:"AuditReason,omitempty"`
 	// The reason for build failure.
 	//
@@ -248,9 +248,9 @@ type PageQueryAgentListResponseBodyDataList struct {
 	//
 	// example:
 	//
-	// Personal customer lead conversion
+	// Individual customer lead conversion
 	BusinessTypeName *string `json:"BusinessTypeName,omitempty" xml:"BusinessTypeName,omitempty"`
-	// The creation time, in the format of YYYY-MM-DD HH:mm:ss.
+	// The creation time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -262,13 +262,13 @@ type PageQueryAgentListResponseBodyDataList struct {
 	//
 	// Used for daily testing
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The most recent online time, in the format of YYYY-MM-DD HH:mm:ss.
+	// The last online time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2025-10-28 14:38:15
 	LastOnlineTime *string `json:"LastOnlineTime,omitempty" xml:"LastOnlineTime,omitempty"`
-	// The most recent modification time, in the format of YYYY-MM-DD HH:mm:ss.
+	// The last modification time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
@@ -280,11 +280,17 @@ type PageQueryAgentListResponseBodyDataList struct {
 	//
 	// 7
 	Status *int64 `json:"Status,omitempty" xml:"Status,omitempty"`
+	// Specifies whether the agent has an active prompt. Valid values:
+	//
+	// - true: Active.
+	//
+	// - false: Inactive.
+	//
 	// example:
 	//
 	// false
 	WithActivePrompt *bool `json:"WithActivePrompt,omitempty" xml:"WithActivePrompt,omitempty"`
-	// Indicates whether the agent has been configured.
+	// Specifies whether the agent has been configured.
 	//
 	// example:
 	//

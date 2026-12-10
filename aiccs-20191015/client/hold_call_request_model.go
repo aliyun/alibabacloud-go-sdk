@@ -24,7 +24,7 @@ type iHoldCallRequest interface {
 }
 
 type HoldCallRequest struct {
-	// Agent account name (agent logon name)
+	// The agent account name, which is the agent logon name.
 	//
 	// This parameter is required.
 	//
@@ -32,25 +32,25 @@ type HoldCallRequest struct {
 	//
 	// 123@123.com
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// acid in WebSocket after an inbound call
+	// The ACID in the WebSocket connection after an inbound call.
 	//
 	// example:
 	//
 	// 7719786
 	CallId *string `json:"CallId,omitempty" xml:"CallId,omitempty"`
-	// Unique ID of the customer request, used for idempotency validation; can be generated using UUID
+	// The unique client request ID used for idempotency checks. You can use a UUID to generate this ID.
 	//
 	// example:
 	//
 	// 46c1341e-2648-447a-9b11-70b6a298d94d
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// connId in WebSocket after an inbound call
+	// The connection ID in the WebSocket connection after an inbound call.
 	//
 	// example:
 	//
 	// 7719788
 	ConnectionId *string `json:"ConnectionId,omitempty" xml:"ConnectionId,omitempty"`
-	// Artificial Intelligence Cloud Call Service (AICCS) instance ID, visible in the Artificial Intelligence Cloud Call Service console
+	// The AICCS instance ID. You can view it in the Artificial Intelligence Cloud Call Service console.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type HoldCallRequest struct {
 	//
 	// ccc_xp_pre-cn-***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// jobId in WebSocket after an inbound call
+	// The job ID in the WebSocket connection after an inbound call.
 	//
 	// example:
 	//

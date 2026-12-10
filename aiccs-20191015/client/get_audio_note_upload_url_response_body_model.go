@@ -24,7 +24,7 @@ type iGetAudioNoteUploadUrlResponseBody interface {
 }
 
 type GetAudioNoteUploadUrlResponseBody struct {
-	// The detailed reason why access is denied.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type GetAudioNoteUploadUrlResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *GetAudioNoteUploadUrlResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The status code description.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -178,13 +178,13 @@ type GetAudioNoteUploadUrlResponseBodyData struct {
 	//
 	// text
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
-	// The authorization licensing key.
+	// The authorization key.
 	//
 	// example:
 	//
 	// text
 	SecurityToken *string `json:"SecurityToken,omitempty" xml:"SecurityToken,omitempty"`
-	// The signature of the temporary upload credential, used to verify legitimacy during upload.
+	// The signature information of the temporary credential for file upload, used to verify legitimacy during the upload.
 	//
 	// example:
 	//

@@ -24,25 +24,25 @@ type iLlmSmartCallEncryptResponseBody interface {
 }
 
 type LlmSmartCallEncryptResponseBody struct {
-	// Details about the access denied error.
+	// The detailed reasons for access denial.
 	//
 	// example:
 	//
 	// None
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// The request status code. A value of \\"ok\\" indicates that the request succeeded.
+	// The status code of the request. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
 	// ok
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response data.
+	// The returned result.
 	Data *LlmSmartCallEncryptResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// A description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
-	// 成功
+	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -50,11 +50,11 @@ type LlmSmartCallEncryptResponseBody struct {
 	//
 	// F92F9749-105E-518F-8B08-CF16EF36A0E2
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call was successful. Valid values:
+	// Indicates whether the API operation was called successfully. Valid values:
 	//
-	// - **true**: The API call was successful.
+	// - **true**: Successful.
 	//
-	// - **false**: The API call failed.
+	// - **false**: Failed.
 	//
 	// example:
 	//

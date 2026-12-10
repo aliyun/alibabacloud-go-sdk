@@ -22,35 +22,35 @@ type iGetCallSoundRecordResponseBody interface {
 }
 
 type GetCallSoundRecordResponseBody struct {
-	// Request status code. A return value of OK indicates that the request succeeded.
+	// The request status code. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// URL of the call recording file.
+	// The URL of the call recording file.
 	//
 	// example:
 	//
 	// http://aliccrec-shvpc.oss-cn-shanghai.aliyuncs.com/accrec_tmp/1001067****.wav
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// D9CB3933-9FE3-4870-BA8E-2BEE91B69D23
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API invocation succeeded. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: The call was successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

@@ -38,7 +38,7 @@ type AddLargeModelRequest struct {
 	//
 	// sk-xxxxxxxxxxx*******xx
 	AuthCode *string `json:"AuthCode,omitempty" xml:"AuthCode,omitempty"`
-	// The base model.
+	// The foundation model.
 	BaseModel []*string `json:"BaseModel,omitempty" xml:"BaseModel,omitempty" type:"Repeated"`
 	// The model name.
 	//
@@ -61,13 +61,13 @@ type AddLargeModelRequest struct {
 	//
 	// 0.1
 	Temperature *float64 `json:"Temperature,omitempty" xml:"Temperature,omitempty"`
-	// The `top-k` value.
+	// topK
 	//
 	// example:
 	//
 	// 1
 	TopK *int64 `json:"TopK,omitempty" xml:"TopK,omitempty"`
-	// The `top-p` value.
+	// topP
 	//
 	// example:
 	//

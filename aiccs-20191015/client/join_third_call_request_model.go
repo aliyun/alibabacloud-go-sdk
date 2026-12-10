@@ -26,7 +26,7 @@ type iJoinThirdCallRequest interface {
 }
 
 type JoinThirdCallRequest struct {
-	// Agent account name (agent logon name)
+	// The name of the agent account, which is the logon name of the agent.
 	//
 	// This parameter is required.
 	//
@@ -34,31 +34,31 @@ type JoinThirdCallRequest struct {
 	//
 	// 123@123.com
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// acid from WebSocket after an inbound call
+	// The acid in the WebSocket after an inbound call.
 	//
 	// example:
 	//
 	// 7719786
 	CallId *string `json:"CallId,omitempty" xml:"CallId,omitempty"`
-	// Unique customer request ID used for idempotency validation; can be generated using UUID
+	// The unique client request ID used for idempotency checks. You can generate it by using a UUID.
 	//
 	// example:
 	//
 	// 46c1341e-2648-447a-9b11-70b6a298d94d
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// connId from WebSocket after an inbound call
+	// The connId in the WebSocket after an inbound call.
 	//
 	// example:
 	//
 	// 7719788
 	ConnectionId *string `json:"ConnectionId,omitempty" xml:"ConnectionId,omitempty"`
-	// holdConnId from WebSocket after an inbound call (only provided during two-step transfer)
+	// The holdConnId in the WebSocket after an inbound call. This parameter is required only for two-step transfers.
 	//
 	// example:
 	//
 	// 0
 	HoldConnectionId *string `json:"HoldConnectionId,omitempty" xml:"HoldConnectionId,omitempty"`
-	// AICCS instance ID, visible in the Artificial Intelligence Cloud Call Service console
+	// The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance. You can view the instance ID in the AICCS console.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type JoinThirdCallRequest struct {
 	//
 	// ccc_xp_pre-cn-***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// jobId from WebSocket after an inbound call
+	// The jobId in the WebSocket after an inbound call.
 	//
 	// example:
 	//

@@ -20,29 +20,29 @@ type iAiccsSmartCallOperateResponseBody interface {
 }
 
 type AiccsSmartCallOperateResponseBody struct {
-	// Request status code. A return value of OK indicates that the request succeeded.
+	// The status code of the request. A value of OK indicates a successful request.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Result of the command execution.
+	// The execution result of the command.
 	//
-	// - **true**: The command executed successfully.
+	// - **true**: The command is executed successfully.
 	//
-	// - **false**: The command failed to execute.
+	// - **false**: The command fails to be executed.
 	//
 	// example:
 	//
 	// true
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//

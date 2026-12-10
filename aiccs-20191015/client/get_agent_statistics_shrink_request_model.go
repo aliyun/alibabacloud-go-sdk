@@ -32,23 +32,23 @@ type iGetAgentStatisticsShrinkRequest interface {
 }
 
 type GetAgentStatisticsShrinkRequest struct {
-	// List of agent IDs.
+	// The list of agent IDs.
 	AgentIdsShrink *string `json:"AgentIds,omitempty" xml:"AgentIds,omitempty"`
-	// Current page number. The value must be greater than **0**. Default value: **1**.
+	// The page number. The value must be greater than **0**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// List of department IDs.
+	// The list of department IDs.
 	DepIdsShrink *string `json:"DepIds,omitempty" xml:"DepIds,omitempty"`
-	// End Datetime Variable as a UNIX timestamp. Unit: milliseconds.
+	// The end timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1617761765000
 	EndDate *int64 `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// Whether to query by agent group. Valid values:
+	// Specifies whether to group query results by agent. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -58,19 +58,19 @@ type GetAgentStatisticsShrinkRequest struct {
 	//
 	// false
 	ExistAgentGrouping *bool `json:"ExistAgentGrouping,omitempty" xml:"ExistAgentGrouping,omitempty"`
-	// Indicates whether to query by department grouping. Valid values:
+	// Specifies whether to group query results by department. Valid values:
 	//
-	// - **true**: Yes
+	// - **true**: Yes.
 	//
-	// - **false**: No
+	// - **false**: No.
 	//
 	// example:
 	//
 	// false
 	ExistDepartmentGrouping *bool `json:"ExistDepartmentGrouping,omitempty" xml:"ExistDepartmentGrouping,omitempty"`
-	// AICCS instance ID.
+	// The AICCS instance ID.
 	//
-	// You can obtain it from **Instance Management*	- in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+	// You can obtain the ID in the **Instances*	- section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
 	//
 	// This parameter is required.
 	//
@@ -78,23 +78,23 @@ type GetAgentStatisticsShrinkRequest struct {
 	//
 	// ccc_xp_pre-cn-***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Page size. The value must be greater than **0**. Default value: **20**.
+	// The number of entries per page. The value must be greater than **0**. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Start UNIX timestamp, in milliseconds.
+	// The start timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1615083365000
 	StartDate *int64 `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
-	// Time latitude type. Valid values:
+	// The time dimension type. Valid values:
 	//
-	// - **minute**: minute
+	// - **minute**: Minute.
 	//
-	// - **hour**: hour
+	// - **hour**: Hour.
 	//
 	// example:
 	//

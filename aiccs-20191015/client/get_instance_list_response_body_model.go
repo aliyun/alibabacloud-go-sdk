@@ -30,15 +30,56 @@ type iGetInstanceListResponseBody interface {
 }
 
 type GetInstanceListResponseBody struct {
-	Code               *string                                          `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The status code. A value of 200 indicates that the request is successful.
+	//
+	// example:
+	//
+	// 200
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The commodity instances.
 	CommodityInstances []*GetInstanceListResponseBodyCommodityInstances `json:"CommodityInstances,omitempty" xml:"CommodityInstances,omitempty" type:"Repeated"`
-	HttpStatusCode     *int32                                           `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	Message            *string                                          `json:"Message,omitempty" xml:"Message,omitempty"`
-	PageNumber         *int32                                           `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	PageSize           *int32                                           `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	RequestId          *string                                          `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Success            *bool                                            `json:"Success,omitempty" xml:"Success,omitempty"`
-	TotalCount         *int32                                           `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
+	// The HTTP status code.
+	//
+	// example:
+	//
+	// 200
+	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
+	// The status code description.
+	//
+	// example:
+	//
+	// successful
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The current page number.
+	//
+	// example:
+	//
+	// 1
+	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries per page.
+	//
+	// example:
+	//
+	// 10
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The request ID.
+	//
+	// example:
+	//
+	// EE338D98-9BD3-4413-B165
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the API operation is successful.
+	//
+	// example:
+	//
+	// true
+	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The total number of entries.
+	//
+	// example:
+	//
+	// 25
+	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
 }
 
 func (s GetInstanceListResponseBody) String() string {
@@ -144,8 +185,18 @@ func (s *GetInstanceListResponseBody) Validate() error {
 }
 
 type GetInstanceListResponseBodyCommodityInstances struct {
+	// The instance ID.
+	//
+	// example:
+	//
+	// ccc_xp_pre-cn-***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	Name       *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The instance name.
+	//
+	// example:
+	//
+	// Xspace commercialization service
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 }
 
 func (s GetInstanceListResponseBodyCommodityInstances) String() string {

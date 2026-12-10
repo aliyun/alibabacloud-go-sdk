@@ -36,23 +36,23 @@ type iGetOnlineServiceVolumeRequest interface {
 }
 
 type GetOnlineServiceVolumeRequest struct {
-	// List of agent IDs.
+	// The list of agent IDs.
 	AgentIds []*int64 `json:"AgentIds,omitempty" xml:"AgentIds,omitempty" type:"Repeated"`
-	// Current page number. The value must be greater than **0**. Default value: **1**.
+	// The current page number. The value must be greater than **0**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// List of department IDs.
+	// The list of department IDs.
 	DepIds []*int64 `json:"DepIds,omitempty" xml:"DepIds,omitempty" type:"Repeated"`
-	// End Datetime UNIX timestamp. Unit: milliseconds.
+	// The end date timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1617761765000
 	EndDate *int64 `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// Whether to query by agent grouping. Default value: **false**. Valid values:
+	// Specifies whether to group query results by agent. Default value: **false**. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -62,7 +62,7 @@ type GetOnlineServiceVolumeRequest struct {
 	//
 	// false
 	ExistAgentGrouping *bool `json:"ExistAgentGrouping,omitempty" xml:"ExistAgentGrouping,omitempty"`
-	// Whether to group by department in the query. Default Value: **false**. Valid values:
+	// Specifies whether to group query results by department. Default value: **false**. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -72,7 +72,7 @@ type GetOnlineServiceVolumeRequest struct {
 	//
 	// false
 	ExistDepartmentGrouping *bool `json:"ExistDepartmentGrouping,omitempty" xml:"ExistDepartmentGrouping,omitempty"`
-	// Indicates whether to query by skill group grouping. Default value: **false**. Valid values:
+	// Specifies whether to group query results by skill group. Default value: **false**. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -82,11 +82,11 @@ type GetOnlineServiceVolumeRequest struct {
 	//
 	// false
 	ExistSkillGroupGrouping *bool `json:"ExistSkillGroupGrouping,omitempty" xml:"ExistSkillGroupGrouping,omitempty"`
-	// List of skill group IDs.
+	// The list of skill group IDs.
 	GroupIds []*int64 `json:"GroupIds,omitempty" xml:"GroupIds,omitempty" type:"Repeated"`
-	// AICCS instance ID.
+	// The AICCS instance ID.
 	//
-	// You can obtain it from **Instance Management*	- in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+	// You can obtain the ID in the **Instances*	- section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
 	//
 	// This parameter is required.
 	//
@@ -94,19 +94,19 @@ type GetOnlineServiceVolumeRequest struct {
 	//
 	// ccc_xp_pre-cn-***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Page size. The value must be greater than **0**. Default value: **20**.
+	// The number of entries per page. The value must be greater than **0**. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Start date UNIX timestamp. Unit: milliseconds.
+	// The start date timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1615083365000
 	StartDate *int64 `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
-	// Time latitude type. Valid values:
+	// The time granularity type. Valid values:
 	//
 	// - **minute**: Minute.
 	//

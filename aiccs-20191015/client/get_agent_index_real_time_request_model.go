@@ -22,19 +22,17 @@ type iGetAgentIndexRealTimeRequest interface {
 }
 
 type GetAgentIndexRealTimeRequest struct {
-	// Current page number. The value must be greater than **0**. Default value: **1**.
+	// The page number. Valid values: integers greater than **0**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// List of department IDs.
+	// The list of department IDs.
 	DepIds []*int64 `json:"DepIds,omitempty" xml:"DepIds,omitempty" type:"Repeated"`
-	// List of skill group IDs.
+	// The list of skill group IDs.
 	GroupIds []*int64 `json:"GroupIds,omitempty" xml:"GroupIds,omitempty" type:"Repeated"`
-	// AICCS instance ID.
-	//
-	// You can obtain it from **Instance Management*	- in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+	// The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance. You can obtain the instance ID in the <b>Instances</b> section of the left-side navigation pane in the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
 	//
 	// This parameter is required.
 	//
@@ -42,7 +40,7 @@ type GetAgentIndexRealTimeRequest struct {
 	//
 	// ccc_xp_pre-cn-***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Page size. The value must be greater than **0**. Default value: **20**.
+	// The number of entries per page. Valid values: integers greater than **0**. Default value: **20**.
 	//
 	// example:
 	//

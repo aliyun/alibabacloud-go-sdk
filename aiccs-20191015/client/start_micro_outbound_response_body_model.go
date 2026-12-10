@@ -34,7 +34,7 @@ type StartMicroOutboundResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"caseId\\":2323****}
+	// {\"caseId\":2323****}
 	CustomerInfo *string `json:"CustomerInfo,omitempty" xml:"CustomerInfo,omitempty"`
 	// Command ID.
 	//

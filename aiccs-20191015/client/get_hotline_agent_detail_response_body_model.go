@@ -24,37 +24,37 @@ type iGetHotlineAgentDetailResponseBody interface {
 }
 
 type GetHotlineAgentDetailResponseBody struct {
-	// Status code.
+	// The status code.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Agent service data.
+	// The agent service data.
 	Data *GetHotlineAgentDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// HTTP status code.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int64 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded. Valid values:
+	// Indicates whether the API call is successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: successful
 	//
-	// - **false**: Failed.
+	// - **false**: failed
 	//
 	// example:
 	//
@@ -134,29 +134,29 @@ func (s *GetHotlineAgentDetailResponseBody) Validate() error {
 }
 
 type GetHotlineAgentDetailResponseBodyData struct {
-	// Agent ID.
+	// The agent ID.
 	//
 	// example:
 	//
 	// 2235****
 	AgentId *int64 `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
-	// Agent status. Valid values: **1~6**.
+	// The agent status. Valid values: **1*	- to **6**.
 	//
 	// example:
 	//
 	// 1
 	AgentStatus *int32 `json:"AgentStatus,omitempty" xml:"AgentStatus,omitempty"`
-	// Agent status code. Valid values:
+	// The agent status code. Valid values:
 	//
-	// - **AgentCheckout**: Agent logged off.
+	// - **AgentCheckout**: off duty
 	//
-	// - **AgentReady**: Agent idle.
+	// - **AgentReady**: idle
 	//
-	// - **AgentBreak**: Agent on break.
+	// - **AgentBreak**: on break
 	//
-	// - **AgentAcw**: Post-processing after a call.
+	// - **AgentAcw**: in after-call work
 	//
-	// - **AgentBusyForCall**: In a call.
+	// - **AgentBusyForCall**: on a call
 	//
 	// example:
 	//
@@ -164,37 +164,37 @@ type GetHotlineAgentDetailResponseBodyData struct {
 	AgentStatusCode *string `json:"AgentStatusCode,omitempty" xml:"AgentStatusCode,omitempty"`
 	// Indicates whether the agent is assigned. Valid values:
 	//
-	// **false**: Not assigned (no call).
+	// - **false**: not assigned (no active calls)
 	//
-	// **true**: Assigned (in a call).
+	// - **true**: assigned (active calls)
 	//
 	// example:
 	//
 	// false
 	Assigned *bool `json:"Assigned,omitempty" xml:"Assigned,omitempty"`
-	// Break type. Valid values:
+	// The break type. Valid values:
 	//
-	// - **1**: Short break.
+	// - **1**: break
 	//
-	// - **2**: Meal break.
+	// - **2**: meal
 	//
-	// - **3**: Meeting.
+	// - **3**: meeting
 	//
-	// - **4**: Coaching.
+	// - **4**: coaching
 	//
-	// - **5**: Training.
+	// - **5**: training
 	//
 	// example:
 	//
 	// 1
 	RestType *int32 `json:"RestType,omitempty" xml:"RestType,omitempty"`
-	// Tenant ID to which the agent belongs, corresponding to the instance ID in the input parameter.
+	// The ID of the tenant to which the agent belongs. This ID corresponds to the instance ID in the request parameters.
 	//
 	// example:
 	//
-	// ccc_xp_pre-cn-***
+	// 205282
 	TenantId *int64 `json:"TenantId,omitempty" xml:"TenantId,omitempty"`
-	// Heartbeat signature.
+	// The heartbeat signature.
 	//
 	// example:
 	//

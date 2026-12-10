@@ -22,7 +22,7 @@ type iGetIndexCurrentValueResponseBody interface {
 }
 
 type GetIndexCurrentValueResponseBody struct {
-	// The status code. A value of 200 indicates that the request was successful.
+	// The status code. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type GetIndexCurrentValueResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The data list.
 	Data []map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type GetIndexCurrentValueResponseBody struct {
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the API call is successful. Valid values:
 	//
 	// - **true**: Successful.
 	//

@@ -18,15 +18,13 @@ type iRemoveSkillGroupRequest interface {
 }
 
 type RemoveSkillGroupRequest struct {
-	// Unique ID for the customer request. Used for idempotency validation. You can generate it using UUID.
+	// The unique ID of the client request. This parameter is used to ensure the idempotence of the request. You can use a UUID to generate the ID.
 	//
 	// example:
 	//
 	// 46c1341e-2648-447a-****-70b6a298d94d
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// AICCS instance ID.
-	//
-	// You can obtain it from **Instance Management*	- in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
+	// The AICCS instance ID. You can obtain the ID from the <b>Instances</b> page in the left-side navigation pane of the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview).
 	//
 	// This parameter is required.
 	//
@@ -34,9 +32,7 @@ type RemoveSkillGroupRequest struct {
 	//
 	// ccc_xp_pre-cn-***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Skill group ID.
-	//
-	// You can invoke the [QuerySkillGroups](https://help.aliyun.com/zh/aiccs/developer-reference/api-aiccs-2019-10-15-queryskillgroups) API and check the **SkillGroupId*	- field in the response to obtain the skill group ID.
+	// The skill group ID. You can call the [QuerySkillGroups](https://www.alibabacloud.com/help/en/aiccs/developer-reference/api-aiccs-2019-10-15-queryskillgroups) operation and view the **SkillGroupId*	- response parameter to obtain the skill group ID.
 	//
 	// This parameter is required.
 	//

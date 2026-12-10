@@ -22,27 +22,31 @@ type iListHotlineRecordResponseBody interface {
 }
 
 type ListHotlineRecordResponseBody struct {
-	// Status code. A return value of Success indicates that the request succeeded.
+	// The status code. A value of Success indicates that the request is successful.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Hotline session information.
+	// The hotline session information.
 	Data []*ListHotlineRecordResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
-	// xxxx
+	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Whether the API call succeeded.
+	// Indicates whether the API call was successful. Valid values:
+	//
+	// - **true**: Successful.
+	//
+	// - **false**: Failed.
 	//
 	// example:
 	//
@@ -117,31 +121,31 @@ func (s *ListHotlineRecordResponseBody) Validate() error {
 }
 
 type ListHotlineRecordResponseBodyData struct {
-	// Session ID. This corresponds to the acid in WebSocket after an inbound call.
+	// The session ID. This is the acid value in the WebSocket after an inbound call.
 	//
 	// example:
 	//
 	// 100365558
 	CallId *string `json:"CallId,omitempty" xml:"CallId,omitempty"`
-	// Connection ID.
+	// The connection ID.
 	//
 	// example:
 	//
 	// 100365548
 	ConnectionId *string `json:"ConnectionId,omitempty" xml:"ConnectionId,omitempty"`
-	// Recording end UNIX timestamp. Unit: milliseconds.
+	// The timestamp when the recording ended. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 16128694810
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// Recording start UNIX timestamp. Unit: milliseconds.
+	// The timestamp when the recording started. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 16128694110
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// Recording file URL.
+	// The URL of the recording file.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iUpdateAiCallTaskResponseBody interface {
 }
 
 type UpdateAiCallTaskResponseBody struct {
-	// The detailed reason for access denial.
+	// The detailed reasons for access denial.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type UpdateAiCallTaskResponseBody struct {
 	//
 	// - **true**: The update is successful.
 	//
-	// - **false**: The update failed.
+	// - **false**: The update fails.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type UpdateAiCallTaskResponseBody struct {
 	//
 	// example:
 	//
-	// Invalid parameter
+	// The parameter is invalid
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -60,9 +60,9 @@ type UpdateAiCallTaskResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the API call is successful. Valid values:
 	//
-	// - **true**: Successful.
+	// - **true**: The call is successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The call fails.
 	//
 	// example:
 	//

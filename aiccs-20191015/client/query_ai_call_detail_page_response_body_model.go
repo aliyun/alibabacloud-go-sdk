@@ -24,7 +24,7 @@ type iQueryAiCallDetailPageResponseBody interface {
 }
 
 type QueryAiCallDetailPageResponseBody struct {
-	// The detailed reason why access was denied.
+	// The detailed reasons for access denial.
 	//
 	// example:
 	//
@@ -36,9 +36,9 @@ type QueryAiCallDetailPageResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned data.
+	// The response data.
 	Data *QueryAiCallDetailPageResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type QueryAiCallDetailPageResponseBody struct {
 	//
 	// A57441B2-8EB6-5B93-9F37-0A51B8E2C9F5
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the API call is successful. Valid values:
 	//
 	// - **true**: Successful.
 	//
@@ -142,7 +142,7 @@ type QueryAiCallDetailPageResponseBodyData struct {
 	//
 	// 60
 	PageNo *int64 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -238,11 +238,11 @@ type QueryAiCallDetailPageResponseBodyDataList struct {
 	//
 	// 9
 	BranchVersionId *int64 `json:"BranchVersionId,omitempty" xml:"BranchVersionId,omitempty"`
-	// The expiration time of the outbound call detail. Format: YYYY-MM-DD HH:mm:ss.
+	// The expiration time of the outbound call detail. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2026-07-30 20:00:20
+	// 1785412820000
 	CallExpireTime *int64 `json:"CallExpireTime,omitempty" xml:"CallExpireTime,omitempty"`
 	// The call ID.
 	//
@@ -262,7 +262,7 @@ type QueryAiCallDetailPageResponseBodyDataList struct {
 	//
 	// 0537101****
 	CalledNumber *string `json:"CalledNumber,omitempty" xml:"CalledNumber,omitempty"`
-	// The calling time. This value is a UNIX timestamp. Unit: milliseconds.
+	// The call time. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -274,7 +274,7 @@ type QueryAiCallDetailPageResponseBodyDataList struct {
 	//
 	// 100
 	ConversationDuration *int64 `json:"ConversationDuration,omitempty" xml:"ConversationDuration,omitempty"`
-	// The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. The structure is as follows:
+	// The chat record information. The structure is a JSON array, and the chat records are sorted in chronological order. Details are as follows:
 	//
 	// ```json
 	//
@@ -284,7 +284,7 @@ type QueryAiCallDetailPageResponseBodyDataList struct {
 	//
 	//         "content":"Chat content",
 	//
-	//         "role":"Role",//Valid values: user and assistant (bot).
+	//         "role":"Role",// Valid values: user (user), assistant (bot)
 	//
 	//     }
 	//
@@ -298,7 +298,7 @@ type QueryAiCallDetailPageResponseBodyDataList struct {
 	//
 	//     {
 	//
-	//         "content": "111您好，年龄222，性别男，我这边是**汽车的官方顾问，我们新出了一款车型为**；**已经上市了，售价**万元起，**分钟破*台，您看要不了解一下？",
+	//         "content": "Hello 111, age 222, male. I am the official consultant for *	- Automobile. We have launched a new model called **; *	- is now on the market, starting at *	- 10,000 CNY, and 	- units were sold in *	- minutes. Would you like to learn more about it?",
 	//
 	//         "role": "assistant"
 	//
@@ -306,89 +306,89 @@ type QueryAiCallDetailPageResponseBodyDataList struct {
 	//
 	//     {
 	//
-	//         "content": "<客户打断>哎，你是谁？",
+	//         "content": "<Customer interrupts> Hey, who are you?",
 	//
-	//         "role": "user",
-	//
-	//     },
-	//
-	//     {
-	//
-	//         "content": "<客户打断>你再说一遍。",
-	//
-	//         "role": "user",
+	//         "role": "user"
 	//
 	//     },
 	//
 	//     {
 	//
-	//         "content": "哎，我没听清。",
+	//         "content": "<Customer interrupts> Say that again.",
 	//
-	//         "role": "user",
-	//
-	//     },
-	//
-	//     {
-	//
-	//         "content": "你在说什么？",
-	//
-	//         "role": "user",
+	//         "role": "user"
 	//
 	//     },
 	//
 	//     {
 	//
-	//         "content": "您好，",
+	//         "content": "Hey, I didn\"t catch that.",
 	//
-	//         "role": "assistant",
-	//
-	//     },
-	//
-	//     {
-	//
-	//         "content": "我是**汽车总部销售服务顾问。",
-	//
-	//         "role": "assistant",
+	//         "role": "user"
 	//
 	//     },
 	//
 	//     {
 	//
-	//         "content": "我们最近推出了一款新车**，想了解一下您是否对这款车型感兴趣？",
+	//         "content": "What are you saying?",
 	//
-	//         "role": "assistant",
-	//
-	//     },
-	//
-	//     {
-	//
-	//         "content": "<客户打断>哎，那我是谁？",
-	//
-	//         "role": "user",
+	//         "role": "user"
 	//
 	//     },
 	//
 	//     {
 	//
-	//         "content": "你在说什么呢？",
+	//         "content": "Hello,",
 	//
-	//         "role": "user",
-	//
-	//     },
-	//
-	//     {
-	//
-	//         "content": "抱歉打扰了，111先生。",
-	//
-	//         "role": "assistant",
+	//         "role": "assistant"
 	//
 	//     },
 	//
 	//     {
 	//
-	//         "content": "祝您生活愉快！再见！",
+	//         "content": "I am the sales service consultant at *	- Automobile headquarters.",
 	//
-	//         "role": "assistant",
+	//         "role": "assistant"
+	//
+	//     },
+	//
+	//     {
+	//
+	//         "content": "We recently launched a new car, **. Would you like to know if you are interested in this model?",
+	//
+	//         "role": "assistant"
+	//
+	//     },
+	//
+	//     {
+	//
+	//         "content": "<Customer interrupts> Hey, then who am I?",
+	//
+	//         "role": "user"
+	//
+	//     },
+	//
+	//     {
+	//
+	//         "content": "What are you talking about?",
+	//
+	//         "role": "user"
+	//
+	//     },
+	//
+	//     {
+	//
+	//         "content": "Sorry to bother you, Mr. 111.",
+	//
+	//         "role": "assistant"
+	//
+	//     },
+	//
+	//     {
+	//
+	//         "content": "Have a nice day! Goodbye!",
+	//
+	//         "role": "assistant"
 	//
 	//     }
 	//
@@ -406,25 +406,45 @@ type QueryAiCallDetailPageResponseBodyDataList struct {
 	//
 	// 9662*************
 	DetailId *string `json:"DetailId,omitempty" xml:"DetailId,omitempty"`
-	// The encryption type. Valid values: 0: no encryption. 1: MD5. 2: SHA256. 3: SM3.
+	// The encryption method. Valid values:
+	//
+	// - 0: No encryption.
+	//
+	// - 1: MD5.
+	//
+	// - 2: SHA256.
+	//
+	// - 3: SM3.
 	//
 	// example:
 	//
 	// 1
 	EncryptionType *int64 `json:"EncryptionType,omitempty" xml:"EncryptionType,omitempty"`
+	// The experiment group name.
+	//
+	// example:
+	//
+	// Control group
+	ExperimentGroupName *string `json:"ExperimentGroupName,omitempty" xml:"ExperimentGroupName,omitempty"`
+	// The experiment name.
+	//
+	// example:
+	//
+	// AB test 1
+	ExperimentName *string `json:"ExperimentName,omitempty" xml:"ExperimentName,omitempty"`
 	// The reason for the call failure. This field is returned only when the call fails.
 	//
 	// example:
 	//
 	// Account suspended
 	FailedReason *string `json:"FailedReason,omitempty" xml:"FailedReason,omitempty"`
-	// The import time. This value is a UNIX timestamp. Unit: milliseconds.
+	// The import time. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1748948749000
 	ImportedTime *int64 `json:"ImportedTime,omitempty" xml:"ImportedTime,omitempty"`
-	// The major intent.
+	// The primary intent.
 	//
 	// example:
 	//
@@ -452,7 +472,7 @@ type QueryAiCallDetailPageResponseBodyDataList struct {
 	//
 	// }
 	Options *string `json:"Options,omitempty" xml:"Options,omitempty"`
-	// The external business serial number reserved for external input. You can use a unique ID for business association.
+	// The business transaction ID reserved for external input. You can use a unique ID for business association.
 	//
 	// example:
 	//
@@ -466,7 +486,7 @@ type QueryAiCallDetailPageResponseBodyDataList struct {
 	RecordingFilePath *string `json:"RecordingFilePath,omitempty" xml:"RecordingFilePath,omitempty"`
 	// The task detail status. Valid values:
 	//
-	// - 0: Initialization.
+	// - 0: Initialized.
 	//
 	// - 1: Waiting for call.
 	//
@@ -478,7 +498,7 @@ type QueryAiCallDetailPageResponseBodyDataList struct {
 	//
 	// - 5: Call failed.
 	//
-	// Only 4 and 5 are desired states.
+	// Only 4 and 5 are final states.
 	//
 	// example:
 	//
@@ -566,6 +586,14 @@ func (s *QueryAiCallDetailPageResponseBodyDataList) GetDetailId() *string {
 
 func (s *QueryAiCallDetailPageResponseBodyDataList) GetEncryptionType() *int64 {
 	return s.EncryptionType
+}
+
+func (s *QueryAiCallDetailPageResponseBodyDataList) GetExperimentGroupName() *string {
+	return s.ExperimentGroupName
+}
+
+func (s *QueryAiCallDetailPageResponseBodyDataList) GetExperimentName() *string {
+	return s.ExperimentName
 }
 
 func (s *QueryAiCallDetailPageResponseBodyDataList) GetFailedReason() *string {
@@ -675,6 +703,16 @@ func (s *QueryAiCallDetailPageResponseBodyDataList) SetDetailId(v string) *Query
 
 func (s *QueryAiCallDetailPageResponseBodyDataList) SetEncryptionType(v int64) *QueryAiCallDetailPageResponseBodyDataList {
 	s.EncryptionType = &v
+	return s
+}
+
+func (s *QueryAiCallDetailPageResponseBodyDataList) SetExperimentGroupName(v string) *QueryAiCallDetailPageResponseBodyDataList {
+	s.ExperimentGroupName = &v
+	return s
+}
+
+func (s *QueryAiCallDetailPageResponseBodyDataList) SetExperimentName(v string) *QueryAiCallDetailPageResponseBodyDataList {
+	s.ExperimentName = &v
 	return s
 }
 

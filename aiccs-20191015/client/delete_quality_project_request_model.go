@@ -16,9 +16,20 @@ type iDeleteQualityProjectRequest interface {
 }
 
 type DeleteQualityProjectRequest struct {
+	// The AICCS instance ID. You can obtain the ID from the Artificial Intelligence Cloud Call Service console.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// ccc_xp_pre***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	ProjectId  *int64  `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+	// The quality inspection task ID.
+	//
+	// example:
+	//
+	// 15
+	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
 }
 
 func (s DeleteQualityProjectRequest) String() string {

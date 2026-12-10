@@ -24,7 +24,7 @@ type iCancelAiCallDetailsResponseBody interface {
 }
 
 type CancelAiCallDetailsResponseBody struct {
-	// The detailed reason why the access was denied.
+	// The detailed reason for access denial.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type CancelAiCallDetailsResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *CancelAiCallDetailsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The message returned for the request.
+	// The status code description.
 	//
 	// example:
 	//
-	// 成功
+	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//
@@ -50,7 +50,7 @@ type CancelAiCallDetailsResponseBody struct {
 	//
 	// 46C98E28-9239-5D95-AC76-648B8FD4889A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
 	// - **true**: The request succeeded.
 	//
@@ -134,23 +134,23 @@ func (s *CancelAiCallDetailsResponseBody) Validate() error {
 }
 
 type CancelAiCallDetailsResponseBodyData struct {
-	// The number of calls that could not be canceled.
+	// The number of records that failed to be canceled.
 	//
 	// example:
 	//
 	// 75
 	FailedCount *int64 `json:"FailedCount,omitempty" xml:"FailedCount,omitempty"`
-	// Details about the failed cancellations. This is a map where the key is the failed detail ID or phone number, and the value is the reason for the failure.
+	// The details of failed records. This is a map where the key is the ID or phone number of the failed record, and the value is the reason for the failure.
 	//
 	// example:
 	//
 	// {
 	//
-	//   "176********": "明细记录当前状态不可取消"
+	//   "176********": "The detail record cannot be canceled in its current status."
 	//
 	// }
 	FailedDetails map[string]interface{} `json:"FailedDetails,omitempty" xml:"FailedDetails,omitempty"`
-	// The result code of the cancellation. Valid values:
+	// The cancellation result. Valid values:
 	//
 	// - ALL_FAILED: All cancellations failed.
 	//
@@ -162,13 +162,13 @@ type CancelAiCallDetailsResponseBodyData struct {
 	//
 	// PART_FAILED
 	ResultCode *string `json:"ResultCode,omitempty" xml:"ResultCode,omitempty"`
-	// The number of calls that were successfully canceled.
+	// The number of records that were successfully canceled.
 	//
 	// example:
 	//
 	// 81
 	SucceedCount *int64 `json:"SucceedCount,omitempty" xml:"SucceedCount,omitempty"`
-	// The total number of items.
+	// The total count.
 	//
 	// example:
 	//

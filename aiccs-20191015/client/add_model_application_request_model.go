@@ -72,9 +72,9 @@ type AddModelApplicationRequest struct {
 	//
 	// example:
 	//
-	// TestApplication
+	// Test application
 	ApplicationName *string `json:"ApplicationName,omitempty" xml:"ApplicationName,omitempty"`
-	// Specifies whether to enable call-connected event push. Disabled by default.
+	// Specifies whether to enable push notifications for call connected events. Default value: false.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type AddModelApplicationRequest struct {
 	//
 	// example:
 	//
-	// TestScenario
+	// Test scenario
 	DyvmsSceneName *string `json:"DyvmsSceneName,omitempty" xml:"DyvmsSceneName,omitempty"`
 	// The model code.
 	//
@@ -100,7 +100,7 @@ type AddModelApplicationRequest struct {
 	//
 	// 1
 	ModelVersion *string `json:"ModelVersion,omitempty" xml:"ModelVersion,omitempty"`
-	// Specifies whether the first mute event triggers the model.
+	// Specifies whether to invoke the model upon the first mute event.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type AddModelApplicationRequest struct {
 	//
 	// 70
 	MuteDuration *int64 `json:"MuteDuration,omitempty" xml:"MuteDuration,omitempty"`
-	// The number of consecutive mute events before the system proactively hangs up the call.
+	// The number of consecutive mute events required to trigger an automatic hang-up.
 	//
 	// example:
 	//
@@ -135,9 +135,9 @@ type AddModelApplicationRequest struct {
 	//
 	// example:
 	//
-	// TestQualification
+	// Test qualification
 	QualificationName *string `json:"QualificationName,omitempty" xml:"QualificationName,omitempty"`
-	// The URL of the recorded audio file for the opening statement. This parameter is required when the opening statement type is set to 1.
+	// The URL of the audio file for the opening remark recording. This parameter is required when the opening remark type is set to 1.
 	//
 	// example:
 	//
@@ -145,47 +145,47 @@ type AddModelApplicationRequest struct {
 	RecordingFile        *string `json:"RecordingFile,omitempty" xml:"RecordingFile,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The source. Fixed value: USER.
+	// The source. Set the value to USER.
 	//
 	// example:
 	//
 	// USER
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The speech script content.
+	// The speech content.
 	//
 	// example:
 	//
-	// Test speech script
+	// Test speech
 	SpeechContent *string `json:"SpeechContent,omitempty" xml:"SpeechContent,omitempty"`
-	// The speech script ID.
+	// The speech ID.
 	//
 	// example:
 	//
 	// 88
 	SpeechId *int64 `json:"SpeechId,omitempty" xml:"SpeechId,omitempty"`
-	// The opening statement.
+	// The opening remark.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Hello, this is an opening statement
+	// Hello, this is an opening remark
 	StartWord *string `json:"StartWord,omitempty" xml:"StartWord,omitempty"`
-	// The type of the opening statement.
+	// The type of the opening remark.
 	//
 	// example:
 	//
 	// 0
 	StartWordType *int64 `json:"StartWordType,omitempty" xml:"StartWordType,omitempty"`
-	// The text-to-speech (TTS) configuration, including voice, volume, and speed.
+	// The text-to-speech (TTS) configuration, including the voice, volume, and speed.
 	//
 	// This parameter is required.
 	TtsConfig *AddModelApplicationRequestTtsConfig `json:"TtsConfig,omitempty" xml:"TtsConfig,omitempty" type:"Struct"`
-	// The usage description.
+	// The usage.
 	//
 	// example:
 	//
-	// TestUsage
+	// Test usage
 	UsageDesc *string `json:"UsageDesc,omitempty" xml:"UsageDesc,omitempty"`
 }
 
@@ -414,19 +414,19 @@ func (s *AddModelApplicationRequest) Validate() error {
 }
 
 type AddModelApplicationRequestTtsConfig struct {
-	// Specifies whether to enable background sound.
+	// Specifies whether to enable background audio.
 	//
 	// example:
 	//
 	// true
 	BackgroundEnabled *bool `json:"BackgroundEnabled,omitempty" xml:"BackgroundEnabled,omitempty"`
-	// The background sound ID.
+	// The ID of the background audio.
 	//
 	// example:
 	//
 	// 111
 	BackgroundSound *int64 `json:"BackgroundSound,omitempty" xml:"BackgroundSound,omitempty"`
-	// The background sound volume.
+	// The volume of the background audio.
 	//
 	// example:
 	//
@@ -444,7 +444,7 @@ type AddModelApplicationRequestTtsConfig struct {
 	//
 	// true
 	MixingEnabled *bool `json:"MixingEnabled,omitempty" xml:"MixingEnabled,omitempty"`
-	// The mixing template ID.
+	// The ID of the audio mixing template.
 	//
 	// example:
 	//
@@ -456,7 +456,7 @@ type AddModelApplicationRequestTtsConfig struct {
 	//
 	// example
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The speed for TTS variable playback. Valid values: -200 to 200. Default value: 0.
+	// The speed of the TTS variable playback. Valid values: -200 to 200. Default value: 0.
 	//
 	// example:
 	//
@@ -466,9 +466,9 @@ type AddModelApplicationRequestTtsConfig struct {
 	//
 	// example:
 	//
-	// 龙小夏
+	// Long Xiaoxia
 	TtsStyle *string `json:"TtsStyle,omitempty" xml:"TtsStyle,omitempty"`
-	// The volume for TTS variable playback. Valid values: 0 to 100. Default value: 0.
+	// The volume of the TTS variable playback. Valid values: 0 to 100. Default value: 0.
 	//
 	// example:
 	//
@@ -482,11 +482,15 @@ type AddModelApplicationRequestTtsConfig struct {
 	VoiceCode *string `json:"VoiceCode,omitempty" xml:"VoiceCode,omitempty"`
 	// The voice type. Valid values:
 	//
-	// - SYSTEM: system voice.
+	// ```
 	//
-	// - COSYCLONE: cloned voice.
+	// SYSTEM: System voice
 	//
-	// - BL-CUSTOM: custom premium cloned voice.
+	// COSYCLONE: Cloned voice
+	//
+	// BL-CUSTOM: Custom premium cloned voice
+	//
+	// ```
 	//
 	// example:
 	//

@@ -22,15 +22,15 @@ type iMakeDoubleCallResponseBody interface {
 }
 
 type MakeDoubleCallResponseBody struct {
-	// Status code.
+	// The status code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Returned data.
+	// The response data.
 	Data *MakeDoubleCallResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Description of the status code.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type MakeDoubleCallResponseBody struct {
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded.
+	// Indicates whether the API call is successful.
 	//
 	// example:
 	//
@@ -113,7 +113,7 @@ func (s *MakeDoubleCallResponseBody) Validate() error {
 }
 
 type MakeDoubleCallResponseBodyData struct {
-	// Session ID.
+	// The session ID.
 	//
 	// example:
 	//

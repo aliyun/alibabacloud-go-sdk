@@ -34,7 +34,7 @@ type ImportTaskNumberDatasShrinkRequest struct {
 	//
 	// - JSON
 	//
-	// 	Notice: API calls currently support only the JSON data type.
+	// 	Notice: API calls currently support only the JSON data type.</notice>
 	//
 	// This parameter is required.
 	//
@@ -42,20 +42,22 @@ type ImportTaskNumberDatasShrinkRequest struct {
 	//
 	// JSON
 	DataType *string `json:"DataType,omitempty" xml:"DataType,omitempty"`
+	// The encryption method. Valid values: 0: no encryption. 1: MD5. 2: SHA256. 3: SM3.
+	//
 	// example:
 	//
 	// 1
 	EncryptionType *int64 `json:"EncryptionType,omitempty" xml:"EncryptionType,omitempty"`
-	// The OSS file path. This parameter is optional.
+	// The OSS file path. This parameter is not required.
 	//
-	// > API calls do not currently support the Excel data type. Therefore, uploading an OSS file path is currently unavailable.
+	// > API calls do not currently support the Excel data type. Therefore, the method of uploading an OSS file path is currently unavailable.
 	//
 	// example:
 	//
 	// 123dsdfsdfsdf.xlsx
 	OssFileName *string `json:"OssFileName,omitempty" xml:"OssFileName,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// If DataType is set to JSON, upload data through this field. A maximum of 1000 records can be uploaded at a time.
+	// If DataType is set to JSON, you must use this field to upload data. A maximum of 1,000 entries can be uploaded in a single request.
 	PhoneNumberListShrink *string `json:"PhoneNumberList,omitempty" xml:"PhoneNumberList,omitempty"`
 	ResourceOwnerAccount  *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId       *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`

@@ -25,19 +25,19 @@ type ListAvailableTtsRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The voice code for a custom voice. You can find it on the [Custom Voice](https://aiccs.console.aliyun.com/engine/voiceprint) page.
+	// The personalized voice code. You can view the voice code on the [Personalized Voices](https://aiccs.console.aliyun.com/engine/voiceprint) page.
 	//
 	// example:
 	//
 	// V9A******
 	TtsVoiceCode *string `json:"TtsVoiceCode,omitempty" xml:"TtsVoiceCode,omitempty"`
-	// The type of the TTS voice. Valid values:
+	// The TTS voice type. Valid values:
 	//
-	// `SYSTEM`: system voice.
+	// - `SYSTEM`: System voice.
 	//
-	// `COSYCLONE`: cloned voice.
+	// - `COSYCLONE`: Cloned voice.
 	//
-	// `BL-CUSTOM`: premium custom voice.
+	// - `BL-CUSTOM`: Custom premium cloned voice.
 	//
 	// example:
 	//

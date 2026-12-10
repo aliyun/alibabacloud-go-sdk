@@ -18,9 +18,24 @@ type iGetInstanceListRequest interface {
 }
 
 type GetInstanceListRequest struct {
-	Name       *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	PageNumber *int32  `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	PageSize   *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The instance name.
+	//
+	// example:
+	//
+	// Xspace commercialization service
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The current page number. Default value: **1**.
+	//
+	// example:
+	//
+	// 1
+	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries per page. Default value: **10**.
+	//
+	// example:
+	//
+	// 10
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 }
 
 func (s GetInstanceListRequest) String() string {

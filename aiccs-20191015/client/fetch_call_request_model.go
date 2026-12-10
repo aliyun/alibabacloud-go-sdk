@@ -26,7 +26,7 @@ type iFetchCallRequest interface {
 }
 
 type FetchCallRequest struct {
-	// Agent account name (agent logon name)
+	// The name of the agent account, which is the logon name of the agent.
 	//
 	// This parameter is required.
 	//
@@ -34,31 +34,31 @@ type FetchCallRequest struct {
 	//
 	// 123@123.com
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// The acid from WebSocket after an inbound call
+	// The acid in the WebSocket after an inbound call.
 	//
 	// example:
 	//
 	// 7719786
 	CallId *string `json:"CallId,omitempty" xml:"CallId,omitempty"`
-	// Unique ID of the customer request, used for idempotency validation; can be generated using UUID
+	// The unique ID of the client request. This parameter is used to ensure idempotence. You can generate the ID by using a UUID.
 	//
 	// example:
 	//
 	// 46c1341e-2648-447a-9b11-70b6a298d94d
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The connId from WebSocket after an inbound call
+	// The connection ID in the WebSocket after an inbound call.
 	//
 	// example:
 	//
 	// 7719788
 	ConnectionId *string `json:"ConnectionId,omitempty" xml:"ConnectionId,omitempty"`
-	// The holdConnId from WebSocket after an inbound call (only provided during two-step transfer)
+	// The hold connection ID in the WebSocket after an inbound call. This parameter is required only for a two-step transfer.
 	//
 	// example:
 	//
 	// 0
 	HoldConnectionId *string `json:"HoldConnectionId,omitempty" xml:"HoldConnectionId,omitempty"`
-	// AICCS instance ID, visible in the Artificial Intelligence Cloud Call Service console
+	// The ID of the Artificial Intelligence Cloud Call Service (AICCS) instance. You can view the instance ID in the AICCS console.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type FetchCallRequest struct {
 	//
 	// ccc_xp_pre-cn-***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The jobId from WebSocket after an inbound call
+	// The job ID in the WebSocket after an inbound call.
 	//
 	// example:
 	//

@@ -22,31 +22,31 @@ type iGetSkillGroupAndAgentStatusSummaryResponseBody interface {
 }
 
 type GetSkillGroupAndAgentStatusSummaryResponseBody struct {
-	// Status code. A return value of 200 indicates that the request succeeded.
+	// The status code. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Data list.
+	// The data list.
 	Data *GetSkillGroupAndAgentStatusSummaryResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
 	// message
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: Success.
 	//
-	// - **false**: Failed.
+	// - **false**: Failure.
 	//
 	// example:
 	//
@@ -117,25 +117,25 @@ func (s *GetSkillGroupAndAgentStatusSummaryResponseBody) Validate() error {
 }
 
 type GetSkillGroupAndAgentStatusSummaryResponseBodyData struct {
-	// Current page number.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// Page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 2000
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// A JSON string of type List<Map>.
+	// The JSON string of the List<Map> type.
 	//
 	// example:
 	//
-	// {"tenant_id":"905","n_resttype_now":0,"tenant_name":"非单元测试化BU","n_resttype1_now":0,"group_name":"-1","department_id":"-1","department_name":"-1","n_resttype98_now":0,"n_online_now":0,"date_id":"20210401","n_resttype3_now":0,"n_resttype5_now":0,"n_busy_now":0,"n_resttype2_now":0,"group_id":"-1","n_idle_now":0,"n_resttype4_now":0,"n_ack_now":0,"n_resttype99_now":0}
+	// {"tenant_id":"905","n_resttype_now":0,"tenant_name":"Non-unit testing BU","n_resttype1_now":0,"group_name":"-1","department_id":"-1","department_name":"-1","n_resttype98_now":0,"n_online_now":0,"date_id":"20210401","n_resttype3_now":0,"n_resttype5_now":0,"n_busy_now":0,"n_resttype2_now":0,"group_id":"-1","n_idle_now":0,"n_resttype4_now":0,"n_ack_now":0,"n_resttype99_now":0}
 	Rows *string `json:"Rows,omitempty" xml:"Rows,omitempty"`
-	// Total number of records.
+	// The total number of records.
 	//
 	// example:
 	//

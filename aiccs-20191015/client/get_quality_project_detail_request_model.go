@@ -16,7 +16,7 @@ type iGetQualityProjectDetailRequest interface {
 }
 
 type GetQualityProjectDetailRequest struct {
-	// The Artificial Intelligence Cloud Call Service (AICCS) instance ID. You can obtain it from the console of Artificial Intelligence Cloud Call Service.
+	// Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetQualityProjectDetailRequest struct {
 	//
 	// ccc_xp_pre***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The quality inspection job ID.
+	// The ID of the quality inspection task.
 	//
 	// This parameter is required.
 	//

@@ -22,15 +22,47 @@ type iCreateQualityRuleRequest interface {
 }
 
 type CreateQualityRuleRequest struct {
+	// Instance ID of the AICCS instance. You can obtain instance ID from the Artificial Intelligence Cloud Call Service console.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// ccc_xp_pre***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The keywords.
+	//
 	// This parameter is required.
 	KeyWords []*string `json:"KeyWords,omitempty" xml:"KeyWords,omitempty" type:"Repeated"`
+	// The keyword match type. Valid values:
+	//
+	// - **1**: Any keyword appears.
+	//
+	// - **2**: All keywords appear.
+	//
+	// - **3**: No keyword appears.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 1
 	MatchType *int32 `json:"MatchType,omitempty" xml:"MatchType,omitempty"`
+	// The name of the quality check.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// Automated quality check rule
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The tag of the quality check rule.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 638
 	RuleTag *int32 `json:"RuleTag,omitempty" xml:"RuleTag,omitempty"`
 }
 

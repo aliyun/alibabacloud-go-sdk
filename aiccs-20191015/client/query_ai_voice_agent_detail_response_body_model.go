@@ -24,7 +24,7 @@ type iQueryAiVoiceAgentDetailResponseBody interface {
 }
 
 type QueryAiVoiceAgentDetailResponseBody struct {
-	// The detailed reason why access was denied.
+	// The detailed reason for the access denial.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type QueryAiVoiceAgentDetailResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The agent details.
+	// The agent details data.
 	Data *QueryAiVoiceAgentDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The status code description.
 	//
@@ -50,11 +50,11 @@ type QueryAiVoiceAgentDetailResponseBody struct {
 	//
 	// 742C9243-2870-B8D6-0C68-C60BEB2DF09A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call is successful. Valid values:
+	// Indicates whether the API call was successful. Valid values:
 	//
-	// - **true**: Successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *QueryAiVoiceAgentDetailResponseBody) Validate() error {
 }
 
 type QueryAiVoiceAgentDetailResponseBodyData struct {
-	// The agent ID.
+	// The ID of the agent.
 	//
 	// example:
 	//
@@ -174,7 +174,7 @@ type QueryAiVoiceAgentDetailResponseBodyData struct {
 	//
 	// 7
 	Status *int64 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The language style name.
+	// The voice style name.
 	//
 	// example:
 	//
@@ -288,6 +288,8 @@ func (s *QueryAiVoiceAgentDetailResponseBodyData) Validate() error {
 type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig struct {
 	// The call event configuration.
 	EventConfig *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventConfig `json:"EventConfig,omitempty" xml:"EventConfig,omitempty" type:"Struct"`
+	// The hang-up configuration.
+	HangupConfig *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig `json:"HangupConfig,omitempty" xml:"HangupConfig,omitempty" type:"Struct"`
 	// The TTS configuration.
 	TtsConfig *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigTtsConfig `json:"TtsConfig,omitempty" xml:"TtsConfig,omitempty" type:"Struct"`
 	// The hot word ID.
@@ -310,6 +312,10 @@ func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig) GetEvent
 	return s.EventConfig
 }
 
+func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig) GetHangupConfig() *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig {
+	return s.HangupConfig
+}
+
 func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig) GetTtsConfig() *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigTtsConfig {
 	return s.TtsConfig
 }
@@ -320,6 +326,11 @@ func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig) GetVocab
 
 func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig) SetEventConfig(v *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventConfig) *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig {
 	s.EventConfig = v
+	return s
+}
+
+func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig) SetHangupConfig(v *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig) *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig {
+	s.HangupConfig = v
 	return s
 }
 
@@ -339,6 +350,11 @@ func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig) Validate
 			return err
 		}
 	}
+	if s.HangupConfig != nil {
+		if err := s.HangupConfig.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.TtsConfig != nil {
 		if err := s.TtsConfig.Validate(); err != nil {
 			return err
@@ -348,13 +364,13 @@ func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfig) Validate
 }
 
 type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventConfig struct {
-	// Specifies whether to hang up when an intelligent answering service is detected.
+	// Specifies whether to hang up when an AI call assistant is detected.
 	//
 	// example:
 	//
 	// false
 	CallAssistantHangup *bool `json:"CallAssistantHangup,omitempty" xml:"CallAssistantHangup,omitempty"`
-	// Specifies whether intelligent answering service detection is enabled.
+	// Specifies whether to enable AI call assistant detection.
 	//
 	// example:
 	//
@@ -370,21 +386,21 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventConfig st
 	//
 	// >
 	//
-	// >- Maximum value: 15s.
+	// > - Maximum value: 15.
 	//
-	// >- Minimum value: 3s.
+	// > - Minimum value: 3.
 	//
 	// example:
 	//
 	// 10
 	MuteDuration *int64 `json:"MuteDuration,omitempty" xml:"MuteDuration,omitempty"`
-	// The number of consecutive silence events before the system proactively hangs up.
+	// The number of consecutive silence events that trigger an automatic hang-up.
 	//
 	// >
 	//
-	// >- Maximum value: 5.
+	// > - Maximum value: 5.
 	//
-	// >- Minimum value: 1.
+	// > - Minimum value: 1.
 	//
 	// example:
 	//
@@ -394,9 +410,9 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventConfig st
 	//
 	// >
 	//
-	// >- Maximum value: 3600.
+	// > - Maximum value: 3600.
 	//
-	// >- Minimum value: 600.
+	// > - Minimum value: 600.
 	//
 	// example:
 	//
@@ -470,8 +486,94 @@ func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigEventConfi
 	return dara.Validate(s)
 }
 
+type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig struct {
+	// Specifies whether the hang-up can be interrupted and canceled by the user.
+	//
+	// example:
+	//
+	// false
+	AllowInterrupt *bool `json:"AllowInterrupt,omitempty" xml:"AllowInterrupt,omitempty"`
+	// The editable business judgment rule snippet.
+	//
+	// example:
+	//
+	// Hang up at an appropriate time
+	CustomJudgePrompt *string `json:"CustomJudgePrompt,omitempty" xml:"CustomJudgePrompt,omitempty"`
+	// The hang-up judgment mode.
+	//
+	// example:
+	//
+	// KEYWORD_ONLY (hangs up immediately upon a keyword match) / KEYWORD_WITH_MODEL (keyword match combined with hang-up model review)
+	JudgeMode *string `json:"JudgeMode,omitempty" xml:"JudgeMode,omitempty"`
+	// The hang-up keywords.
+	Keywords []*string `json:"Keywords,omitempty" xml:"Keywords,omitempty" type:"Repeated"`
+	// The evaluation timing of the hang-up model.
+	//
+	// example:
+	//
+	// IMMEDIATE / WAIT_USER_REPLY
+	ModelJudgeTiming *string `json:"ModelJudgeTiming,omitempty" xml:"ModelJudgeTiming,omitempty"`
+}
+
+func (s QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig) String() string {
+	return dara.Prettify(s)
+}
+
+func (s QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig) GoString() string {
+	return s.String()
+}
+
+func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig) GetAllowInterrupt() *bool {
+	return s.AllowInterrupt
+}
+
+func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig) GetCustomJudgePrompt() *string {
+	return s.CustomJudgePrompt
+}
+
+func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig) GetJudgeMode() *string {
+	return s.JudgeMode
+}
+
+func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig) GetKeywords() []*string {
+	return s.Keywords
+}
+
+func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig) GetModelJudgeTiming() *string {
+	return s.ModelJudgeTiming
+}
+
+func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig) SetAllowInterrupt(v bool) *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig {
+	s.AllowInterrupt = &v
+	return s
+}
+
+func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig) SetCustomJudgePrompt(v string) *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig {
+	s.CustomJudgePrompt = &v
+	return s
+}
+
+func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig) SetJudgeMode(v string) *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig {
+	s.JudgeMode = &v
+	return s
+}
+
+func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig) SetKeywords(v []*string) *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig {
+	s.Keywords = v
+	return s
+}
+
+func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig) SetModelJudgeTiming(v string) *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig {
+	s.ModelJudgeTiming = &v
+	return s
+}
+
+func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigHangupConfig) Validate() error {
+	return dara.Validate(s)
+}
+
 type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigTtsConfig struct {
-	// Indicates whether background sound is enabled.
+	// Specifies whether to enable background sound.
 	//
 	// example:
 	//
@@ -483,13 +585,13 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigTtsConfig stru
 	//
 	// 1
 	BackgroundSound *int64 `json:"BackgroundSound,omitempty" xml:"BackgroundSound,omitempty"`
-	// The background sound volume. Valid values: 0: low. 1: medium. 2: high.
+	// The background sound volume. Valid values: 0 (low), 1 (medium), and 2 (high).
 	//
 	// example:
 	//
 	// 1
 	BackgroundVolume *int64 `json:"BackgroundVolume,omitempty" xml:"BackgroundVolume,omitempty"`
-	// Indicates whether audio mixing is enabled.
+	// Specifies whether to enable audio mixing.
 	//
 	// example:
 	//
@@ -501,13 +603,13 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigTtsConfig stru
 	//
 	// 1
 	MixingTemplate *int64 `json:"MixingTemplate,omitempty" xml:"MixingTemplate,omitempty"`
-	// The voice speed during TTS playback.
+	// The TTS playback speed.
 	//
 	// >
 	//
 	// > - Valid values: -200 to 200. Default value: 0.
 	//
-	// > - If no value is specified, the voice speed configured in the large model application is used by default.
+	// > - If you do not specify a value, the voice speed configured for the large language model application is used by default.
 	//
 	// example:
 	//
@@ -525,7 +627,7 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigTtsConfig stru
 	//
 	// > - Valid values: 0 to 100. Default value: 0.
 	//
-	// > - If no value is specified, the volume configured in the large model application is used by default.
+	// > - If you do not specify a value, the volume configured for the large language model application is used by default.
 	//
 	// example:
 	//
@@ -537,7 +639,7 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentCallConfigTtsConfig stru
 	//
 	// Sample value
 	VoiceCode *string `json:"VoiceCode,omitempty" xml:"VoiceCode,omitempty"`
-	// The voice type. Valid values: SYSTEM: system voice. COSYCLONE: cloned voice. BL-CUSTOM: custom premium cloned voice.
+	// The voice type. Valid values: SYSTEM (system voice), COSYCLONE (cloned voice), and BL-CUSTOM (custom premium cloned voice).
 	//
 	// example:
 	//
@@ -660,9 +762,9 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfig struct {
 	//
 	// 1
 	BusinessType *int64 `json:"BusinessType,omitempty" xml:"BusinessType,omitempty"`
-	// The list of subtask configurations.
+	// The list of child task configurations.
 	ChildTaskList []*QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigChildTaskList `json:"ChildTaskList,omitempty" xml:"ChildTaskList,omitempty" type:"Repeated"`
-	// Indicates whether custom exception handling is enabled.
+	// Specifies whether to enable custom exception handling.
 	//
 	// example:
 	//
@@ -672,13 +774,13 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfig struct {
 	//
 	// example:
 	//
-	// OSS文件ID
+	// OSS file ID
 	CustomExceptionFileId *string `json:"CustomExceptionFileId,omitempty" xml:"CustomExceptionFileId,omitempty"`
-	// The name of the custom exception file.
+	// The custom exception file name.
 	//
 	// example:
 	//
-	// 异常测试文件.xlsx
+	// Exception test file.xlsx
 	CustomExceptionFileName *string `json:"CustomExceptionFileName,omitempty" xml:"CustomExceptionFileName,omitempty"`
 	// **[Deprecated]*	- This field is deprecated and will be removed in the future.
 	CustomExceptionList []*QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigCustomExceptionList `json:"CustomExceptionList,omitempty" xml:"CustomExceptionList,omitempty" type:"Repeated"`
@@ -688,7 +790,7 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfig struct {
 	//
 	// -
 	CustomExceptionUrlPath *string `json:"CustomExceptionUrlPath,omitempty" xml:"CustomExceptionUrlPath,omitempty"`
-	// The language style.
+	// The voice style.
 	//
 	// example:
 	//
@@ -698,15 +800,15 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfig struct {
 	//
 	// example:
 	//
-	// This outbound call communicates with parents through three core steps, ........ 3. User needs > Proactive introduction
+	// This outbound call communicates with parents through three core steps... 3. User needs > Proactive introduction
 	FlowDesc *string `json:"FlowDesc,omitempty" xml:"FlowDesc,omitempty"`
 	// The list of knowledge document IDs.
 	KnowledgeDocIdList []*string `json:"KnowledgeDocIdList,omitempty" xml:"KnowledgeDocIdList,omitempty" type:"Repeated"`
 	// The list of knowledge document names.
 	KnowledgeDocNameList []*string `json:"KnowledgeDocNameList,omitempty" xml:"KnowledgeDocNameList,omitempty" type:"Repeated"`
-	// The list of original file names of knowledge base documents.
+	// The list of original file names for knowledge base documents.
 	KnowledgeDocOriginalNameList []*string `json:"KnowledgeDocOriginalNameList,omitempty" xml:"KnowledgeDocOriginalNameList,omitempty" type:"Repeated"`
-	// Indicates whether a knowledge base is associated.
+	// Specifies whether to associate a knowledge base.
 	//
 	// example:
 	//
@@ -720,23 +822,23 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfig struct {
 	KnowledgeId *string `json:"KnowledgeId,omitempty" xml:"KnowledgeId,omitempty"`
 	// The main intent configuration.
 	MainPurpose *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigMainPurpose `json:"MainPurpose,omitempty" xml:"MainPurpose,omitempty" type:"Struct"`
-	// The output tag configurations.
+	// The output tag configuration.
 	OutputTagConfig []*QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigOutputTagConfig `json:"OutputTagConfig,omitempty" xml:"OutputTagConfig,omitempty" type:"Repeated"`
 	// The call variable configuration.
 	PhoneTagConfig []*QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhoneTagConfig `json:"PhoneTagConfig,omitempty" xml:"PhoneTagConfig,omitempty" type:"Repeated"`
-	// The opening statement.
+	// The opening remark.
 	//
 	// example:
 	//
 	// Hello, this is ******
 	Prologue *string `json:"Prologue,omitempty" xml:"Prologue,omitempty"`
-	// The URL of the opening greeting recording audio file. This field has a value only when StartWordType is set to 1.
+	// The URL of the opening remark audio file. This field has a value only when StartWordType is set to 1.
 	//
 	// example:
 	//
 	// Sample value
 	RecordingFile *string `json:"RecordingFile,omitempty" xml:"RecordingFile,omitempty"`
-	// The opening statement type. Valid values: 0: text. 1: recording.
+	// The opening remark type. Valid values: 0: Text. 1: Recording.
 	//
 	// example:
 	//
@@ -1032,19 +1134,19 @@ func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfig) Validat
 }
 
 type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigChildTaskList struct {
-	// The subtask description.
+	// The child task description.
 	//
 	// example:
 	//
-	// 新用户邀约: \\"喂，家长您好！我是*****的王老师，我们现在有**课程100个试听名额，想帮宝贝安排一下体验，您看什么时候比较方便呢？\\
+	// New user invitation: "Hello, parent! I am Teacher Wang from *****. We currently have 100 trial slots for the *	- course. I would like to arrange a trial experience for your child. When would be convenient for you?"
 	ChildTaskDescription *string `json:"ChildTaskDescription,omitempty" xml:"ChildTaskDescription,omitempty"`
-	// The subtask name.
+	// The child task name.
 	//
 	// example:
 	//
 	// Opening and invitation
 	ChildTaskName *string `json:"ChildTaskName,omitempty" xml:"ChildTaskName,omitempty"`
-	// The unique ID of the subtask.
+	// The unique ID of the child task.
 	//
 	// example:
 	//
@@ -1173,11 +1275,11 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigMainPurpose s
 	//
 	// 1ee6e994-08e0-xxxx-f662-1659cc54d409
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The description of the main intent.
+	// The main intent description.
 	//
 	// example:
 	//
-	// Call effectiveness rating: A, B, C, D (A is the best)
+	// Call quality rating: A, B, C, D (A is the best)
 	MainPurposeDescription *string `json:"MainPurposeDescription,omitempty" xml:"MainPurposeDescription,omitempty"`
 	// The list of valid values for the main intent.
 	MainPurposeEnum []*QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigMainPurposeMainPurposeEnum `json:"MainPurposeEnum,omitempty" xml:"MainPurposeEnum,omitempty" type:"Repeated"`
@@ -1185,7 +1287,7 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigMainPurpose s
 	//
 	// example:
 	//
-	// Call effectiveness rating
+	// Call quality rating
 	MainPurposeName *string `json:"MainPurposeName,omitempty" xml:"MainPurposeName,omitempty"`
 	// The value type of the main intent. Currently, only the ENUM type is supported.
 	//
@@ -1266,7 +1368,7 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigMainPurposeMa
 	//
 	// example:
 	//
-	// Strong intent
+	// Strong intention
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The unique ID of the valid value.
 	//
@@ -1340,7 +1442,7 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigOutputTagConf
 	//
 	// example:
 	//
-	// Customer intent level
+	// Customer intent
 	OutputTagName *string `json:"OutputTagName,omitempty" xml:"OutputTagName,omitempty"`
 	// The tag value type.
 	//
@@ -1487,9 +1589,9 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhoneTagConfi
 	//
 	// example:
 	//
-	// The car series the user is interested in
+	// The car series that the user is interested in
 	PhoneTagDescription *string `json:"PhoneTagDescription,omitempty" xml:"PhoneTagDescription,omitempty"`
-	// The list of enumeration values for the variable. This field is present only when the variable value type is ENUM.
+	// The list of enumerated values for the variable. This field is available only when the variable value type is ENUM.
 	PhoneTagEnum []*QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhoneTagConfigPhoneTagEnum `json:"PhoneTagEnum,omitempty" xml:"PhoneTagEnum,omitempty" type:"Repeated"`
 	// The variable key name.
 	//
@@ -1501,9 +1603,9 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhoneTagConfi
 	//
 	// example:
 	//
-	// 意向车系
+	// Preferred car series
 	PhoneTagName *string `json:"PhoneTagName,omitempty" xml:"PhoneTagName,omitempty"`
-	// Indicates whether the variable is required.
+	// Specifies whether the variable is required.
 	//
 	// example:
 	//
@@ -1617,11 +1719,11 @@ func (s *QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhoneTagC
 }
 
 type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhoneTagConfigPhoneTagEnum struct {
-	// The description of the enumeration value.
+	// The description of the enumerated value.
 	//
 	// example:
 	//
-	// The customer completely rejects retention
+	// The customer completely refuses retention
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The unique ID of the enum value.
 	//
@@ -1629,7 +1731,7 @@ type QueryAiVoiceAgentDetailResponseBodyDataAiVoiceAgentModelConfigPhoneTagConfi
 	//
 	// c3d4ff4e-*********bc26dc044682
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The enumeration value.
+	// The enumerated value.
 	//
 	// example:
 	//

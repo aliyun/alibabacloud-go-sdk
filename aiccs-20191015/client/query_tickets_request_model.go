@@ -38,61 +38,61 @@ type iQueryTicketsRequest interface {
 }
 
 type QueryTicketsRequest struct {
-	// Ticket ID.
+	// The ticket ID.
 	//
 	// example:
 	//
 	// 223468****
 	CaseId *int64 `json:"CaseId,omitempty" xml:"CaseId,omitempty"`
-	// Ticket status code.
+	// The ticket status number.
 	//
 	// example:
 	//
 	// 2
 	CaseStatus *int32 `json:"CaseStatus,omitempty" xml:"CaseStatus,omitempty"`
-	// Ticket type code (assigned by the system).
+	// The ticket type number, which is automatically assigned by the system.
 	//
 	// example:
 	//
 	// 1223
 	CaseType *int32 `json:"CaseType,omitempty" xml:"CaseType,omitempty"`
-	// Channel ID.
+	// The channel ID.
 	//
 	// example:
 	//
 	// 02acfefd3fa14049826ac1a89e1xxxxx
 	ChannelId *string `json:"ChannelId,omitempty" xml:"ChannelId,omitempty"`
-	// Channel Type. Valid values:
+	// The channel type. Valid values:
 	//
-	// - **0**: Not filled in
+	// - **0**: unspecified
 	//
-	// - **1**: Hotline
+	// - **1**: hotline
 	//
-	// - **2**: Online
+	// - **2**: online
 	//
 	// example:
 	//
 	// 1
 	ChannelType *int32 `json:"ChannelType,omitempty" xml:"ChannelType,omitempty"`
-	// Current page. Default Value: **1**.
+	// The current page number. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Assignee ID.
+	// The handler ID.
 	//
 	// example:
 	//
 	// 123456
 	DealId *int64 `json:"DealId,omitempty" xml:"DealId,omitempty"`
-	// Additional information.
+	// The additional information.
 	//
 	// example:
 	//
-	// 无
+	// {"test":"test","test2":1}
 	Extra map[string]interface{} `json:"Extra,omitempty" xml:"Extra,omitempty"`
-	// Instance ID.
+	// The instance ID.
 	//
 	// Log on to the [Artificial Intelligence Cloud Call Service console](https://aiccs.console.aliyun.com/overview) and view the instance ID in **Instance Management**.
 	//
@@ -102,25 +102,25 @@ type QueryTicketsRequest struct {
 	//
 	// ccc_xp_pre-cn-***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Page size. Default Value: **10**.
+	// The number of entries per page. Default value: **10**.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Template ID.
+	// The ticket template ID.
 	//
 	// example:
 	//
 	// 29506
 	SrType *int64 `json:"SrType,omitempty" xml:"SrType,omitempty"`
-	// Job status.
+	// The task status.
 	//
 	// example:
 	//
 	// 3
 	TaskStatus *int32 `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
-	// Touch ID.
+	// The touch ID.
 	//
 	// example:
 	//

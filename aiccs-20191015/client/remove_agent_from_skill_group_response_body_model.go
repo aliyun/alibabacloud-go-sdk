@@ -22,15 +22,15 @@ type iRemoveAgentFromSkillGroupResponseBody interface {
 }
 
 type RemoveAgentFromSkillGroupResponseBody struct {
-	// The status code. A value of "Success" indicates that the request succeeded.
+	// The status code. A value of Success indicates that the request is successful.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Returned data.
+	// The returned data.
 	Data *RemoveAgentFromSkillGroupResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -42,9 +42,9 @@ type RemoveAgentFromSkillGroupResponseBody struct {
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API invocation succeeded. Valid values:
+	// Indicates whether the API call is successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: Successful.
 	//
 	// - **false**: Failed.
 	//
@@ -117,7 +117,7 @@ func (s *RemoveAgentFromSkillGroupResponseBody) Validate() error {
 }
 
 type RemoveAgentFromSkillGroupResponseBodyData struct {
-	// The number of agents successfully removed.
+	// The number of agents that are successfully removed.
 	//
 	// example:
 	//

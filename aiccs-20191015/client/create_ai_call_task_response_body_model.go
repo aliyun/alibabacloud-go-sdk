@@ -24,7 +24,7 @@ type iCreateAiCallTaskResponseBody interface {
 }
 
 type CreateAiCallTaskResponseBody struct {
-	// The detailed reason for the access denial.
+	// The detailed reasons for access denial.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type CreateAiCallTaskResponseBody struct {
 	//
 	// 1213123123*****
 	Data *int64 `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
-	// OK
+	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//

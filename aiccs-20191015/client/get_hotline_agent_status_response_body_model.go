@@ -24,59 +24,59 @@ type iGetHotlineAgentStatusResponseBody interface {
 }
 
 type GetHotlineAgentStatusResponseBody struct {
-	// Status code. A value of "Success" indicates that the request succeeded.
+	// The status code. A value of Success indicates that the request is successful.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Agent status. Valid values:
+	// The agent status. Valid values:
 	//
-	// - **Offline*	-
+	// - **Offline**
 	//
-	// - **Idle*	-
+	// - **Idle**
 	//
-	// - **Post-processing*	-
+	// - **Wrap-up**
 	//
-	// - **In Call*	-
+	// - **Talking**
 	//
-	// - **Break - Rest*	-
+	// - **Break - Rest**
 	//
-	// - **Break - Meal*	-
+	// - **Break - Meal**
 	//
-	// - **Break - Meeting*	-
+	// - **Break - Meeting**
 	//
-	// - **Break - Training*	-
+	// - **Break - Training**
 	//
 	// - **Break - Coaching**
 	//
 	// example:
 	//
-	// 通话中
+	// Talking
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// HTTP status code.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int64 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// EE338D98-9BD3-4413-B165
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call succeeded. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// - **true**: Succeeded.
+	// - **true**: The request was successful.
 	//
-	// - **false**: Failed.
+	// - **false**: The request failed.
 	//
 	// example:
 	//
