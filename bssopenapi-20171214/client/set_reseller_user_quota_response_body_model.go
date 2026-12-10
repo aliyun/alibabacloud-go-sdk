@@ -22,31 +22,31 @@ type iSetResellerUserQuotaResponseBody interface {
 }
 
 type SetResellerUserQuotaResponseBody struct {
-	// The error code returned if the call failed. For more information, see the "Error codes" section of this topic.
+	// The error code returned when the call fails. For more information, see Error codes.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the call is successful.
 	//
 	// example:
 	//
 	// true
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The message returned.
+	// The additional information about the call result.
 	//
 	// example:
 	//
 	// Successful!
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// F5B803CF-94D8-43AF-ADB3-D819AAD30E27
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. A value of true indicates that the call is successful. A value of false indicates that the call failed.
+	// A value of true indicates that the call is completed. A value of false indicates that an error occurred.
 	//
 	// example:
 	//

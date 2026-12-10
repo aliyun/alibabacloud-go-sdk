@@ -28,7 +28,7 @@ type CreateResellerUserQuotaResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Indicates whether the call is successful.
+	// Indicates whether the operation is successful.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type CreateResellerUserQuotaResponseBody struct {
 	//
 	// 79EE7556-0CFD-44EB-9CD6-B3B526E3A85F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. A value of true indicates that the call is completed. A value of false indicates that an error occurred during execution.
+	// A value of true indicates that the call is completed. A value of false indicates that an error occurred.
 	//
 	// example:
 	//

@@ -20,11 +20,11 @@ type iSetResellerUserStatusRequest interface {
 }
 
 type SetResellerUserStatusRequest struct {
-	// The type of business operation. Valid values:
+	// The business type. Valid values:
 	//
-	// FREEZE: Freeze operations.
+	// - FREEZE: User freeze.
 	//
-	// TRUSTEESHIP: Hosting operations.
+	// - TRUSTEESHIP: User trusteeship.
 	//
 	// This parameter is required.
 	//
@@ -34,15 +34,15 @@ type SetResellerUserStatusRequest struct {
 	BusinessType *string `json:"BusinessType,omitempty" xml:"BusinessType,omitempty"`
 	// This parameter is required.
 	OwnerId *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The status to set for the user account. Valid values:
+	// The user status to set. Valid values:
 	//
-	// Freeze: The user account is frozen.
+	// - Freeze: The frozen status.
 	//
-	// Thaw: The user account is restored.
+	// - Thaw: The unfrozen status.
 	//
-	// Trusteeship: The user account is hosted.
+	// - Trusteeship: The trusteeship status.
 	//
-	// TrusteeshipCancel: The user account is not hosted.
+	// - TrusteeshipCancel: The non-trusteeship status.
 	//
 	// This parameter is required.
 	//
@@ -50,11 +50,11 @@ type SetResellerUserStatusRequest struct {
 	//
 	// Freeze
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The stopping mode. Valid values:
+	// The shutdown mode. Valid values:
 	//
-	// 0: Normal shutdown.
+	// - 0: Normal shutdown.
 	//
-	// 1: Immediate shutdown.
+	// - 1: Immediate shutdown.
 	//
 	// example:
 	//

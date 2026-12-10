@@ -41,28 +41,64 @@ type AttributeValueInfoDTO struct {
 	// The upper and lower bounds.
 	BoundedValue *AttributeValueInfoDTOBoundedValue `json:"BoundedValue,omitempty" xml:"BoundedValue,omitempty" type:"Struct"`
 	// The property code.
+	//
+	// example:
+	//
+	// cpu
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The default value.
+	//
+	// example:
+	//
+	// 2
 	DefaultValue *string `json:"DefaultValue,omitempty" xml:"DefaultValue,omitempty"`
 	// The description (translated).
+	//
+	// example:
+	//
+	// 实例 CPU 核数
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The description property values.
 	DescriptionAttributeValues []*AttributeValueInfoDTO `json:"DescriptionAttributeValues,omitempty" xml:"DescriptionAttributeValues,omitempty" type:"Repeated"`
 	// The unique identifier.
+	//
+	// example:
+	//
+	// 2
 	IdentifyKey *string `json:"IdentifyKey,omitempty" xml:"IdentifyKey,omitempty"`
 	// The maximum value.
+	//
+	// example:
+	//
+	// 16
 	Max *string `json:"Max,omitempty" xml:"Max,omitempty"`
 	// The minimum value.
+	//
+	// example:
+	//
+	// 1
 	Min *string `json:"Min,omitempty" xml:"Min,omitempty"`
 	// The operation tags.
 	OperationTags []*string `json:"OperationTags,omitempty" xml:"OperationTags,omitempty" type:"Repeated"`
 	// The step size.
+	//
+	// example:
+	//
+	// 1
 	Step *string `json:"Step,omitempty" xml:"Step,omitempty"`
 	// The sub-property values.
 	SubAttributeValues map[string][]*AttributeValueInfoDTO `json:"SubAttributeValues,omitempty" xml:"SubAttributeValues,omitempty"`
 	// The enum value.
+	//
+	// example:
+	//
+	// 2
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 	// The value name (translated).
+	//
+	// example:
+	//
+	// 2 核
 	ValueName *string `json:"ValueName,omitempty" xml:"ValueName,omitempty"`
 }
 

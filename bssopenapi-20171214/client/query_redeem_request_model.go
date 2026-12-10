@@ -22,11 +22,11 @@ type iQueryRedeemRequest interface {
 }
 
 type QueryRedeemRequest struct {
-	// Specifies whether the redemption ticket is effective. Valid values:
+	// Specifies whether the redemption voucher is effective. Valid values:
 	//
 	// - true: Effective.
 	//
-	// - false: Not effective.
+	// - false: Ineffective.
 	//
 	// Default value: false.
 	//
@@ -52,7 +52,7 @@ type QueryRedeemRequest struct {
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// The number of entries per page. The value cannot exceed 300.
+	// The number of entries per page. The maximum number of entries per page is 300.
 	//
 	// example:
 	//

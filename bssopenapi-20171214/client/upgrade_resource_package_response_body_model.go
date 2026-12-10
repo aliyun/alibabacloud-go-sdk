@@ -24,27 +24,27 @@ type iUpgradeResourcePackageResponseBody interface {
 }
 
 type UpgradeResourcePackageResponseBody struct {
-	// The status code returned.
+	// The status code.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The data returned.
+	// The returned data.
 	Data *UpgradeResourcePackageResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The message returned.
+	// The error message.
 	//
 	// example:
 	//
 	// Successful!
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the order.
+	// The order ID.
 	//
 	// example:
 	//
 	// 73387246238746
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -130,13 +130,13 @@ func (s *UpgradeResourcePackageResponseBody) Validate() error {
 }
 
 type UpgradeResourcePackageResponseBodyData struct {
-	// The ID of the resource plan.
+	// The instance ID.
 	//
 	// example:
 	//
 	// OSSBAG-cn-0xl*****002
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the order.
+	// The order ID.
 	//
 	// example:
 	//

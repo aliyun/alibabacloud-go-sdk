@@ -115,6 +115,10 @@ func (s *QueryEvaluateListResponseBody) Validate() error {
 type QueryEvaluateListResponseBodyData struct {
 	EvaluateList *QueryEvaluateListResponseBodyDataEvaluateList `json:"EvaluateList,omitempty" xml:"EvaluateList,omitempty" type:"Struct"`
 	// The ID of the host.
+	//
+	// example:
+	//
+	// xm
 	HostId *string `json:"HostId,omitempty" xml:"HostId,omitempty"`
 	// The page number.
 	//

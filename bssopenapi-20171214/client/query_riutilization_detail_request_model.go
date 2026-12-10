@@ -34,7 +34,7 @@ type QueryRIUtilizationDetailRequest struct {
 	//
 	// jsdgfsdhgsdjh
 	DeductedInstanceId *string `json:"DeductedInstanceId,omitempty" xml:"DeductedInstanceId,omitempty"`
-	// The end time. Specify the time in the YYYY-MM-DD HH:mm:ss format.
+	// The end time. Format: YYYY-MM-dd HH:mm:ss.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type QueryRIUtilizationDetailRequest struct {
 	//
 	// 2019-05-23 12:00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The instance type of the reserved instance.
+	// The instance type corresponding to the reserved instance.
 	//
 	// example:
 	//
@@ -62,9 +62,9 @@ type QueryRIUtilizationDetailRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// Valid values:
 	//
-	// - ecsRi: ECS reserved instances. This is the default value.
+	// - ecsRi (default): ECS reserved instances.
 	//
-	// - scu_bag: storage capacity units (SCUs).
+	// - scu_bag: storage capacity units.
 	//
 	// This parameter is required.
 	//
@@ -72,13 +72,13 @@ type QueryRIUtilizationDetailRequest struct {
 	//
 	// ecsRi
 	RICommodityCode *string `json:"RICommodityCode,omitempty" xml:"RICommodityCode,omitempty"`
-	// The instance ID of the reserved instance for the filtered query. If this parameter is left empty, the details of all used reserved instances are returned.
+	// The reserved instance ID for the filtered query. If this parameter is left empty, the details of all used reserved instances are returned.
 	//
 	// example:
 	//
 	// dsudfgdsjh
 	RIInstanceId *string `json:"RIInstanceId,omitempty" xml:"RIInstanceId,omitempty"`
-	// The start time. Specify the time in the YYYY-MM-DD HH:mm:ss format.
+	// The start time. Format: YYYY-MM-dd HH:mm:ss.
 	//
 	// This parameter is required.
 	//

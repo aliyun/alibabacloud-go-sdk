@@ -22,7 +22,7 @@ type iGetAccountRelationResponseBody interface {
 }
 
 type GetAccountRelationResponseBody struct {
-	// The request status code.
+	// The status code of the request.
 	//
 	// example:
 	//
@@ -117,15 +117,15 @@ type GetAccountRelationResponseBodyData struct {
 	//
 	// example:
 	//
-	// Alibaba Cloud account UID of the child account
+	// 1234567890123457
 	ChildUserId *int64 `json:"ChildUserId,omitempty" xml:"ChildUserId,omitempty"`
-	// The end time of the account linking, in the YYYY-MM-DD format.
+	// The end time of the account linking. Format: YYYY-MM-DD.
 	//
 	// example:
 	//
 	// 2021-12-01
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The update time of the account linking.
+	// The time when the account linking was updated.
 	//
 	// example:
 	//
@@ -135,41 +135,41 @@ type GetAccountRelationResponseBodyData struct {
 	//
 	// example:
 	//
-	// Account linking ID
+	// 123456789
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The UID of the parent account.
 	//
 	// example:
 	//
-	// Alibaba Cloud UID of the main account
+	// 1234567890123456
 	ParentUserId *int64 `json:"ParentUserId,omitempty" xml:"ParentUserId,omitempty"`
-	// The start time of the account linking, in the YYYY-MM-DD format.
+	// The start time of the account linking. Format: YYYY-MM-DD.
 	//
 	// example:
 	//
 	// 2021-11-01
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The account linking status. Valid values:
+	// The status of the account linking. Valid values:
 	//
-	// - RELATED: linked.
+	// - RELATED: The account linking is established.
 	//
-	// - CONFIRMING: pending confirmation from the other party.
+	// - CONFIRMING: The account linking is pending confirmation from the other party.
 	//
-	// - REJECTED: rejected by the other party.
+	// - REJECTED: The account linking is rejected by the other party.
 	//
-	// - CONNECTION_CANCELED: application canceled by the child account.
+	// - CONNECTION_CANCELED: The application is canceled by the child account.
 	//
-	// - CONNECTION_MASTER_CANCEL: invitation canceled by the main account.
+	// - CONNECTION_MASTER_CANCEL: The invitation is canceled by the parent account.
 	//
-	// - CHANGE_CONFIRMING: pending confirmation for relationship change.
+	// - CHANGE_CONFIRMING: The relationship change is pending confirmation.
 	//
-	// - INITIAL: initial status of a newly created linking.
+	// - INITIAL: The account linking is in the initial state.
 	//
 	// example:
 	//
-	// RELATED: linked
+	// RELATED [Established]
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The account linking type.
+	// The type of the account linking.
 	//
 	// example:
 	//

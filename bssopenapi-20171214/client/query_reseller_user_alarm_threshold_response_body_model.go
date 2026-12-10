@@ -24,13 +24,13 @@ type iQueryResellerUserAlarmThresholdResponseBody interface {
 }
 
 type QueryResellerUserAlarmThresholdResponseBody struct {
-	// The code returned by the call. Typically, this is an error code.
+	// The code returned by the call. This is typically an error code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The total count.
+	// The total number of entries returned.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type QueryResellerUserAlarmThresholdResponseBody struct {
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
 	// The returned data.
 	Data []*QueryResellerUserAlarmThresholdResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The message returned by the call. Typically, this is an error message.
+	// The message returned by the call. This is typically an error message.
 	//
 	// example:
 	//
@@ -134,25 +134,25 @@ func (s *QueryResellerUserAlarmThresholdResponseBody) Validate() error {
 }
 
 type QueryResellerUserAlarmThresholdResponseBodyData struct {
-	// The denominator of the alert percentage. This parameter is valid when the alert type is 1.
+	// The denominator of the alert percentage. This parameter is valid when the alert type is set to 1.
 	//
 	// example:
 	//
 	// 100
 	Denominator *int32 `json:"Denominator,omitempty" xml:"Denominator,omitempty"`
-	// The numerator of the alert percentage. This parameter is valid when the alert type is 1.
+	// The numerator of the alert percentage. This parameter is valid when the alert type is set to 1.
 	//
 	// example:
 	//
 	// 10
 	Numerator *int32 `json:"Numerator,omitempty" xml:"Numerator,omitempty"`
-	// The alert threshold amount. This parameter is valid when the alert type is 0.
+	// The alert threshold amount. This parameter is valid when the alert type is set to 0.
 	//
 	// example:
 	//
 	// 100
 	ThresholdAmount *string `json:"ThresholdAmount,omitempty" xml:"ThresholdAmount,omitempty"`
-	// The alert type. Valid values: 0: Numerical value. 1: Percentage.
+	// The threshold type. Valid values: 0: numeric value. 1: percentage.
 	//
 	// example:
 	//

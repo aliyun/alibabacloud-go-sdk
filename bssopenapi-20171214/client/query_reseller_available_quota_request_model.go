@@ -16,7 +16,7 @@ type iQueryResellerAvailableQuotaRequest interface {
 }
 
 type QueryResellerAvailableQuotaRequest struct {
-	// This parameter is not required.
+	// You do not need to specify this parameter.
 	//
 	// example:
 	//

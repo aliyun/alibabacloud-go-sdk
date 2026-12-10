@@ -207,8 +207,16 @@ func (s *DescribeSavingsPlansCoverageDetailRequestFilterParam) Validate() error 
 
 type DescribeSavingsPlansCoverageDetailRequestFilterParamDimensions struct {
 	// The dimension code.
+	//
+	// example:
+	//
+	// Type
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The selection method for dimension filtering.
+	//
+	// example:
+	//
+	// Include
 	SelectType *string `json:"SelectType,omitempty" xml:"SelectType,omitempty"`
 	// The list of dimension filter values.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
@@ -255,8 +263,16 @@ func (s *DescribeSavingsPlansCoverageDetailRequestFilterParamDimensions) Validat
 
 type DescribeSavingsPlansCoverageDetailRequestFilterParamTags struct {
 	// The tag code.
+	//
+	// example:
+	//
+	// my-test
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The selection method for tag filtering.
+	//
+	// example:
+	//
+	// Include
 	SelectType *string `json:"SelectType,omitempty" xml:"SelectType,omitempty"`
 	// The list of tag filter values.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`

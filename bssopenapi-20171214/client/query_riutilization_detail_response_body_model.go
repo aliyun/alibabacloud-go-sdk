@@ -22,7 +22,7 @@ type iQueryRIUtilizationDetailResponseBody interface {
 }
 
 type QueryRIUtilizationDetailResponseBody struct {
-	// The HTTP status code.
+	// The status code.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type QueryRIUtilizationDetailResponseBodyData struct {
 	//
 	// 20
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries.
+	// The total number of records.
 	//
 	// example:
 	//

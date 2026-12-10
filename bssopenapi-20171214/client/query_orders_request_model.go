@@ -32,13 +32,13 @@ type iQueryOrdersRequest interface {
 }
 
 type QueryOrdersRequest struct {
-	// The end time of the creation time range. By default, orders created within the last hour are queried. Specify the time in the ISO 8601 standard in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The end of the time range during which orders were created. By default, orders created within the last hour are queried. Specify the time in the ISO 8601 standard in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2016-05-23T12:00:00Z
 	CreateTimeEnd *string `json:"CreateTimeEnd,omitempty" xml:"CreateTimeEnd,omitempty"`
-	// The start time of the creation time range. By default, orders created within the last hour are queried. Specify the time in the ISO 8601 standard in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The start of the time range during which orders were created. By default, orders created within the last hour are queried. Specify the time in the ISO 8601 standard in the YYYY-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
@@ -46,29 +46,29 @@ type QueryOrdersRequest struct {
 	CreateTimeStart *string `json:"CreateTimeStart,omitempty" xml:"CreateTimeStart,omitempty"`
 	// The order type. Valid values:
 	//
-	// - New: new purchase
+	// - New: new purchase.
 	//
-	// - Renew: renewal
+	// - Renew: renewal.
 	//
-	// - Upgrade: upgrade
+	// - Upgrade: upgrade.
 	//
-	// - TempUpgrade: temporary upgrade
+	// - TempUpgrade: temporary upgrade.
 	//
-	// - Downgrade: downgrade
+	// - Downgrade: downgrade.
 	//
-	// - Refund: refund
+	// - Refund: refund.
 	//
-	// - Convert: billing method conversion
+	// - Convert: billing method change.
 	//
-	// - ResizeDisk: disk resizing
+	// - ResizeDisk: disk resize.
 	//
-	// - CompensatoryRenew: compensatory renewal
+	// - CompensatoryRenew: compensatory renewal.
 	//
-	// - IncreaseUpgrade: bandwidth upgrade
+	// - IncreaseUpgrade: bandwidth upgrade.
 	//
-	// - Exchange: exchange
+	// - Exchange: exchange.
 	//
-	// - ChangeOperatingSystem: operating system replacement
+	// - ChangeOperatingSystem: operating system change.
 	//
 	// example:
 	//
@@ -89,11 +89,11 @@ type QueryOrdersRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The payment status. For non-refund orders, valid values:
 	//
-	// - Unpaid: unpaid
+	// - Unpaid: unpaid.
 	//
-	// - Paid: paid
+	// - Paid: paid.
 	//
-	// - Cancelled: canceled
+	// - Cancelled: canceled.
 	//
 	// > For refund orders, this parameter can be set to NULL.
 	//
@@ -115,9 +115,9 @@ type QueryOrdersRequest struct {
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
 	// The subscription type. Valid values:
 	//
-	// - Subscription: subscription
+	// - Subscription: subscription.
 	//
-	// - PayAsYouGo: pay-as-you-go
+	// - PayAsYouGo: pay-as-you-go.
 	//
 	// example:
 	//

@@ -138,7 +138,7 @@ type GetSubscriptionPriceResponseBodyData struct {
 	//
 	// 900
 	OriginalPrice *float32 `json:"OriginalPrice,omitempty" xml:"OriginalPrice,omitempty"`
-	// The parameters for fixed-fee installments.
+	// The fixed-fee installment parameters.
 	PaymentScheme    *GetSubscriptionPriceResponseBodyDataPaymentScheme    `json:"PaymentScheme,omitempty" xml:"PaymentScheme,omitempty" type:"Struct"`
 	PromotionDetails *GetSubscriptionPriceResponseBodyDataPromotionDetails `json:"PromotionDetails,omitempty" xml:"PromotionDetails,omitempty" type:"Struct"`
 	// The quantity.
@@ -354,25 +354,25 @@ func (s *GetSubscriptionPriceResponseBodyDataModuleDetailsModuleDetail) Validate
 }
 
 type GetSubscriptionPriceResponseBodyDataPaymentScheme struct {
-	// The payable amount for the order, in cents.
+	// The payable amount for this order. Unit: cents.
 	//
 	// example:
 	//
 	// 35092
 	OrderDownPaymentFee *string `json:"OrderDownPaymentFee,omitempty" xml:"OrderDownPaymentFee,omitempty"`
-	// The payable amount in the settlement currency for the order, in cents.
+	// The payable amount in the settlement currency for this order. Unit: cents.
 	//
 	// example:
 	//
 	// 35092
 	OrderDownPaymentSettleFee *string `json:"OrderDownPaymentSettleFee,omitempty" xml:"OrderDownPaymentSettleFee,omitempty"`
-	// The total payable amount for the order, including the prepayment and installment parts, in cents.
+	// The total payable amount for the order, including the prepayment and installment parts. Unit: cents.
 	//
 	// example:
 	//
 	// 70184
 	OrderTotalFee *string `json:"OrderTotalFee,omitempty" xml:"OrderTotalFee,omitempty"`
-	// The total payable amount in the settlement currency for the order, including the prepayment and installment parts, in cents.
+	// The total payable amount in the settlement currency for the order, including the prepayment and installment parts. Unit: cents.
 	//
 	// example:
 	//

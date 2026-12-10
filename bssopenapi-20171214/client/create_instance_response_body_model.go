@@ -28,7 +28,7 @@ type CreateInstanceResponseBody struct {
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response data.
+	// The returned information.
 	Data *CreateInstanceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -42,7 +42,7 @@ type CreateInstanceResponseBody struct {
 	//
 	// C880B065-A781-4F19-B6DD-3E0E3B715C64
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -113,13 +113,13 @@ func (s *CreateInstanceResponseBody) Validate() error {
 }
 
 type CreateInstanceResponseBodyData struct {
-	// The instance ID associated with the order.
+	// The instance ID that corresponds to the order.
 	//
 	// example:
 	//
 	// OSSBAG-cn-v1hxxxxx23
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the order that was created.
+	// The ID of the created order.
 	//
 	// example:
 	//

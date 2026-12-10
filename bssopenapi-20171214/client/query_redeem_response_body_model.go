@@ -126,7 +126,7 @@ type QueryRedeemResponseBodyData struct {
 	// 10
 	PageSize *int64                             `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	Redeem   *QueryRedeemResponseBodyDataRedeem `json:"Redeem,omitempty" xml:"Redeem,omitempty" type:"Struct"`
-	// The total number of entries.
+	// The total number of records.
 	//
 	// example:
 	//

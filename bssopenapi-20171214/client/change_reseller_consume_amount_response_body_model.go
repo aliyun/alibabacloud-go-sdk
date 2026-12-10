@@ -28,7 +28,7 @@ type ChangeResellerConsumeAmountResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The consumption quota of the corresponding quota ledger after the update.
+	// The quota ledger consumption amount after the modification.
 	//
 	// example:
 	//
@@ -46,7 +46,11 @@ type ChangeResellerConsumeAmountResponseBody struct {
 	//
 	// D6E068C3-25BC-455A-85FE-45F0B22ECB1F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. A value of true indicates that the call was successful. A value of false indicates that an error occurred.
+	// Indicates whether the call was successful. Valid values:
+	//
+	// - true: The call was successful.
+	//
+	// - false: An error occurred.
 	//
 	// example:
 	//

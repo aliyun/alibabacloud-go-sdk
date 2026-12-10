@@ -22,7 +22,7 @@ type iModifyAccountRelationResponseBody interface {
 }
 
 type ModifyAccountRelationResponseBody struct {
-	// The status code.
+	// The business status code.
 	//
 	// example:
 	//
@@ -34,15 +34,15 @@ type ModifyAccountRelationResponseBody struct {
 	//
 	// example:
 	//
-	// 返回消息
+	// Returned message
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique ID of the request.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// 48602faf-abbe-4d46-8029-654cc5aead5d
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

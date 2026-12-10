@@ -34,7 +34,7 @@ type iGetSubscriptionPriceRequest interface {
 }
 
 type GetSubscriptionPriceRequest struct {
-	// The ID of the instance for which you want to inquire about the price. This parameter is required in upgrade scenarios to obtain the configurations of the instance before the upgrade.
+	// The ID of the instance for which you want to query the price. This parameter is required in upgrade scenarios to obtain the configurations of the instance before the upgrade.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type GetSubscriptionPriceRequest struct {
 	ModuleList []*GetSubscriptionPriceRequestModuleList `json:"ModuleList,omitempty" xml:"ModuleList,omitempty" type:"Repeated"`
 	// The order type. Valid values:
 	//
-	// - NewOrder: new purchase.
+	// - NewOrder: new order.
 	//
 	// - Renewal: renewal.
 	//
@@ -67,7 +67,7 @@ type GetSubscriptionPriceRequest struct {
 	//
 	// ecs
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
-	// The product type. Whether this parameter is required depends on the price inquiry documentation of the specific product.
+	// The product type. Whether this parameter is required depends on the pricing documentation of the specific product.
 	//
 	// example:
 	//
@@ -101,7 +101,7 @@ type GetSubscriptionPriceRequest struct {
 	//
 	// Year
 	ServicePeriodUnit *string `json:"ServicePeriodUnit,omitempty" xml:"ServicePeriodUnit,omitempty"`
-	// The subscription type. Valid value: Subscription (subscription).
+	// The subscription type. Valid value: Subscription.
 	//
 	// This parameter is required.
 	//
@@ -232,7 +232,7 @@ func (s *GetSubscriptionPriceRequest) Validate() error {
 }
 
 type GetSubscriptionPriceRequestModuleList struct {
-	// The configuration of the nth pricing module. Valid values of n: 1 to 50. Format: AA:aa,BB:bb. AA and BB are the identifiers of the pricing module attributes, and aa and bb are the attribute values of the pricing module attributes.
+	// The configuration of the nth pricing module. Valid values of n: 1 to 50. Format: AA:aa,BB:bb. AA and BB are the identifiers of the pricing module attributes. aa and bb are the values of the pricing module attributes.
 	//
 	// This parameter is required.
 	//
@@ -248,11 +248,11 @@ type GetSubscriptionPriceRequestModuleList struct {
 	//
 	// PackageCode
 	ModuleCode *string `json:"ModuleCode,omitempty" xml:"ModuleCode,omitempty"`
-	// The change status of the pricing module for this inquiry. This parameter is required only when the order type is Upgrade. Valid values:
+	// Required only when the order type is Upgrade. Specifies the change status of the pricing module for the current price query. Valid values:
 	//
-	// - 1: add.
+	// - 1: added.
 	//
-	// - 2: modify. If the configuration of the pricing module changes in an upgrade scenario, you must explicitly specify this value.
+	// - 2: changed. If the configuration of the pricing module changes in an upgrade scenario, you must explicitly specify this value.
 	//
 	// Default value: 1.
 	//
@@ -260,7 +260,7 @@ type GetSubscriptionPriceRequestModuleList struct {
 	//
 	// 1
 	ModuleStatus *int32 `json:"ModuleStatus,omitempty" xml:"ModuleStatus,omitempty"`
-	// The identifier of the specified resource. This parameter is required only for the upgrade and configuration change of specific products. For example, if you change the configuration of a cloud disk, you can use Tag to identify the ID of the specific cloud disk.
+	// Required only for the upgrade and specification change of specific products. Represents the identifier of the specified resource. For example, for the specification change of a cloud disk, Tag identifies the ID of the specific cloud disk.
 	//
 	// example:
 	//

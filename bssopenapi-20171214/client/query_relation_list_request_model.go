@@ -32,11 +32,11 @@ type QueryRelationListRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The list of relationship statuses. The statuses are enumerated values of RelationshipStatusEnum. If you do not specify this parameter, the current effective statuses are queried by default.
+	// The list of relationship statuses. The statuses are enumerated values of RelationshipStatusEnum. If you do not specify this parameter, the system queries the currently effective statuses by default.
 	//
 	// example:
 	//
-	// RELATED
+	// ["RELATED"]
 	StatusList []*string `json:"StatusList,omitempty" xml:"StatusList,omitempty" type:"Repeated"`
 	// The UID of the Alibaba Cloud account.
 	//

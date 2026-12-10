@@ -126,13 +126,13 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Creates a financial relationship.
+// Creates an account linking relationship.
 //
 // Description:
 //
-// For more information about a financial relationship, see <props="intl">[Usage notes on the trusteeship]( https://www.alibabacloud.com/help/doc-detail/116383.html).
+// 1. For the business rules of account linking, refer to <props="china">[Invite linked accounts](https://help.aliyun.com/document_detail/100376.html)<props="intl">[Finance trusteeship agreement](https://www.alibabacloud.com/help/doc-detail/116383.html).
 //
-// If enterprise names used by the management account and a member for real-name verification are the same, you do not need to call an API operation for confirmation. Otherwise, you must call the ConfirmRelation operation for confirmation.
+// 2. If the main account and the linked account have the same real-name verification information, the linked account does not need to confirm the invitation through OpenAPI. Otherwise, you must call ConfirmRelation to confirm the invitation.
 //
 // @param request - AddAccountRelationRequest
 //
@@ -200,13 +200,13 @@ func (client *Client) AddAccountRelationWithOptions(request *AddAccountRelationR
 
 // Summary:
 //
-// Creates a financial relationship.
+// Creates an account linking relationship.
 //
 // Description:
 //
-// For more information about a financial relationship, see <props="intl">[Usage notes on the trusteeship]( https://www.alibabacloud.com/help/doc-detail/116383.html).
+// 1. For the business rules of account linking, refer to <props="china">[Invite linked accounts](https://help.aliyun.com/document_detail/100376.html)<props="intl">[Finance trusteeship agreement](https://www.alibabacloud.com/help/doc-detail/116383.html).
 //
-// If enterprise names used by the management account and a member for real-name verification are the same, you do not need to call an API operation for confirmation. Otherwise, you must call the ConfirmRelation operation for confirmation.
+// 2. If the main account and the linked account have the same real-name verification information, the linked account does not need to confirm the invitation through OpenAPI. Otherwise, you must call ConfirmRelation to confirm the invitation.
 //
 // @param request - AddAccountRelationRequest
 //
@@ -568,11 +568,11 @@ func (client *Client) ChangeResellerConsumeAmount(request *ChangeResellerConsume
 
 // Summary:
 //
-// Confirms a financial association invitation initiated by the primary account.
+// Confirms an invitation initiated by a primary account.
 //
 // Description:
 //
-// 1. Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts is inconsistent. 2. To ensure a successful confirmation, the confirmed permissions must match the permissions specified in the invitation initiated by the primary account.
+// 1. Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts differs. 2. The permissions confirmed must match the permissions specified in the invitation initiated by the primary account for the confirmation to succeed.
 //
 // @param request - ConfirmRelationRequest
 //
@@ -640,11 +640,11 @@ func (client *Client) ConfirmRelationWithOptions(request *ConfirmRelationRequest
 
 // Summary:
 //
-// Confirms a financial association invitation initiated by the primary account.
+// Confirms an invitation initiated by a primary account.
 //
 // Description:
 //
-// 1. Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts is inconsistent. 2. To ensure a successful confirmation, the confirmed permissions must match the permissions specified in the invitation initiated by the primary account.
+// 1. Currently, secondary account confirmation is required only for financial management associations when the real-name verification information of the primary and secondary accounts differs. 2. The permissions confirmed must match the permissions specified in the invitation initiated by the primary account for the confirmation to succeed.
 //
 // @param request - ConfirmRelationRequest
 //
@@ -662,7 +662,7 @@ func (client *Client) ConfirmRelation(request *ConfirmRelationRequest) (_result 
 
 // Summary:
 //
-// Changes the subscription type for an instance. Currently, this operation supports converting pay-as-you-go instances of SLB, EIP, and NAT Gateway to subscription instances, and converting subscription instances of SLB and EIP to pay-as-you-go instances.
+// Changes the billing method of an instance. You can change the billing method of pay-as-you-go SLB, EIP, and NAT gateway instances to subscription, and change the billing method of subscription SLB and EIP instances to pay-as-you-go.
 //
 // @param request - ConvertChargeTypeRequest
 //
@@ -726,7 +726,7 @@ func (client *Client) ConvertChargeTypeWithOptions(request *ConvertChargeTypeReq
 
 // Summary:
 //
-// Changes the subscription type for an instance. Currently, this operation supports converting pay-as-you-go instances of SLB, EIP, and NAT Gateway to subscription instances, and converting subscription instances of SLB and EIP to pay-as-you-go instances.
+// Changes the billing method of an instance. You can change the billing method of pay-as-you-go SLB, EIP, and NAT gateway instances to subscription, and change the billing method of subscription SLB and EIP instances to pay-as-you-go.
 //
 // @param request - ConvertChargeTypeRequest
 //
@@ -744,7 +744,7 @@ func (client *Client) ConvertChargeType(request *ConvertChargeTypeRequest) (_res
 
 // Summary:
 //
-// Creates a financial association.
+// Creates an account linking relationship.
 //
 // Description:
 //
@@ -824,7 +824,7 @@ func (client *Client) CreateAgAccountWithOptions(request *CreateAgAccountRequest
 
 // Summary:
 //
-// Creates a financial association.
+// Creates an account linking relationship.
 //
 // Description:
 //
@@ -908,7 +908,15 @@ func (client *Client) CreateCostUnit(request *CreateCostUnitRequest) (_result *C
 
 // Summary:
 //
-// Creates an instance resource. This operation creates an order for a new instance resource and completes automatic payment. ECS and RDS product series are not supported.
+// Creates an instance resource, generates an order for the new instance, and completes automatic payment. This operation does not support the creation of ECS or ApsaraDB RDS instances.
+//
+// Description:
+//
+// ### API description
+//
+// 1. Call the QueryProductList operation to obtain the product code. For more information, see [Query product information](https://help.aliyun.com/document_detail/95984.html).
+//
+// 2. Call the DescribePricingModule operation to obtain the module configuration parameters of the product. For more information, see [Query product module information](https://help.aliyun.com/document_detail/96469.html).
 //
 // @param request - CreateInstanceRequest
 //
@@ -992,7 +1000,15 @@ func (client *Client) CreateInstanceWithOptions(request *CreateInstanceRequest, 
 
 // Summary:
 //
-// Creates an instance resource. This operation creates an order for a new instance resource and completes automatic payment. ECS and RDS product series are not supported.
+// Creates an instance resource, generates an order for the new instance, and completes automatic payment. This operation does not support the creation of ECS or ApsaraDB RDS instances.
+//
+// Description:
+//
+// ### API description
+//
+// 1. Call the QueryProductList operation to obtain the product code. For more information, see [Query product information](https://help.aliyun.com/document_detail/95984.html).
+//
+// 2. Call the DescribePricingModule operation to obtain the module configuration parameters of the product. For more information, see [Query product module information](https://help.aliyun.com/document_detail/96469.html).
 //
 // @param request - CreateInstanceRequest
 //
@@ -1010,7 +1026,7 @@ func (client *Client) CreateInstance(request *CreateInstanceRequest) (_result *C
 
 // Summary:
 //
-// Creates a user quota ledger and a quota consumption ledger.
+// Creates user quota ledgers and quota consumption ledgers.
 //
 // @param request - CreateResellerUserQuotaRequest
 //
@@ -1066,7 +1082,7 @@ func (client *Client) CreateResellerUserQuotaWithOptions(request *CreateReseller
 
 // Summary:
 //
-// Creates a user quota ledger and a quota consumption ledger.
+// Creates user quota ledgers and quota consumption ledgers.
 //
 // @param request - CreateResellerUserQuotaRequest
 //
@@ -2562,7 +2578,7 @@ func (client *Client) DescribeResourceCoverageTotal(request *DescribeResourceCov
 
 // Summary:
 //
-// Queries the information about a specific resource plan product.
+// Queries the information about a resource plan product.
 //
 // @param request - DescribeResourcePackageProductRequest
 //
@@ -2606,7 +2622,7 @@ func (client *Client) DescribeResourcePackageProductWithOptions(request *Describ
 
 // Summary:
 //
-// Queries the information about a specific resource plan product.
+// Queries the information about a resource plan product.
 //
 // @param request - DescribeResourcePackageProductRequest
 //
@@ -3340,7 +3356,7 @@ func (client *Client) GetAccountRelation(request *GetAccountRelationRequest) (_r
 
 // Summary:
 //
-// Queries the account information of an end customer under a partner.
+// Queries the account information of end customers under a reseller.
 //
 // @param request - GetCustomerAccountInfoRequest
 //
@@ -3384,7 +3400,7 @@ func (client *Client) GetCustomerAccountInfoWithOptions(request *GetCustomerAcco
 
 // Summary:
 //
-// Queries the account information of an end customer under a partner.
+// Queries the account information of end customers under a reseller.
 //
 // @param request - GetCustomerAccountInfoRequest
 //
@@ -3402,11 +3418,11 @@ func (client *Client) GetCustomerAccountInfo(request *GetCustomerAccountInfoRequ
 
 // Summary:
 //
-// Queries the list of end customer UIDs under a partner.
+// Queries the UIDs of end customers under the reseller.
 //
 // Description:
 //
-// The system queries the list of associated end customer UIDs based on the AccessKey pair in the request.
+// The system queries the associated end customer UIDs based on the AccessKey ID and AccessKey secret in the request.
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
@@ -3435,11 +3451,11 @@ func (client *Client) GetCustomerListWithOptions(runtime *dara.RuntimeOptions) (
 
 // Summary:
 //
-// Queries the list of end customer UIDs under a partner.
+// Queries the UIDs of end customers under the reseller.
 //
 // Description:
 //
-// The system queries the list of associated end customer UIDs based on the AccessKey pair in the request.
+// The system queries the associated end customer UIDs based on the AccessKey ID and AccessKey secret in the request.
 //
 // @return GetCustomerListResponse
 func (client *Client) GetCustomerList() (_result *GetCustomerListResponse, _err error) {
@@ -3529,9 +3545,9 @@ func (client *Client) GetOrderDetail(request *GetOrderDetailRequest) (_result *G
 //
 // 1. Call QueryProductList to obtain the product code. For more information, see [Query product information](https://help.aliyun.com/document_detail/95984.html).
 //
-// 2. Call the DescribePricingModule operation to retrieve the configuration parameters of the product. For more information, see [Query product module information](https://help.aliyun.com/document_detail/96469.html).
+// 2. Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see [Query product module information](https://help.aliyun.com/document_detail/96469.html).
 //
-// 3. Call this operation to query the prices of pay-as-you-go products based on the retrieved configuration parameters.
+// 3. Call this operation to query the prices of pay-as-you-go products based on the obtained configuration parameters.
 //
 // @param request - GetPayAsYouGoPriceRequest
 //
@@ -3603,9 +3619,9 @@ func (client *Client) GetPayAsYouGoPriceWithOptions(request *GetPayAsYouGoPriceR
 //
 // 1. Call QueryProductList to obtain the product code. For more information, see [Query product information](https://help.aliyun.com/document_detail/95984.html).
 //
-// 2. Call the DescribePricingModule operation to retrieve the configuration parameters of the product. For more information, see [Query product module information](https://help.aliyun.com/document_detail/96469.html).
+// 2. Call the DescribePricingModule operation to obtain the configuration parameters of the product. For more information, see [Query product module information](https://help.aliyun.com/document_detail/96469.html).
 //
-// 3. Call this operation to query the prices of pay-as-you-go products based on the retrieved configuration parameters.
+// 3. Call this operation to query the prices of pay-as-you-go products based on the obtained configuration parameters.
 //
 // @param request - GetPayAsYouGoPriceRequest
 //
@@ -3623,7 +3639,7 @@ func (client *Client) GetPayAsYouGoPrice(request *GetPayAsYouGoPriceRequest) (_r
 
 // Summary:
 //
-// Queries the price of a resource plan.
+// Queries the price of a resource plan for a user.
 //
 // @param request - GetResourcePackagePriceRequest
 //
@@ -3699,7 +3715,7 @@ func (client *Client) GetResourcePackagePriceWithOptions(request *GetResourcePac
 
 // Summary:
 //
-// Queries the price of a resource plan.
+// Queries the price of a resource plan for a user.
 //
 // @param request - GetResourcePackagePriceRequest
 //
@@ -3727,7 +3743,7 @@ func (client *Client) GetResourcePackagePrice(request *GetResourcePackagePriceRe
 //
 // 3. Call this operation to query the prices of subscription products based on the obtained product configuration parameters.
 //
-// 4. Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any parameters. Otherwise, an error occurs during the price inquiry.
+// 4. Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any items. Otherwise, an error occurs during the price query.
 //
 // @param request - GetSubscriptionPriceRequest
 //
@@ -3821,7 +3837,7 @@ func (client *Client) GetSubscriptionPriceWithOptions(request *GetSubscriptionPr
 //
 // 3. Call this operation to query the prices of subscription products based on the obtained product configuration parameters.
 //
-// 4. Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any parameters. Otherwise, an error occurs during the price inquiry.
+// 4. Concatenate the Config parameter under ModuleList based on the config parameter returned by the DescribePricingModule operation. Do not omit any items. Otherwise, an error occurs during the price query.
 //
 // @param request - GetSubscriptionPriceRequest
 //
@@ -3929,7 +3945,7 @@ func (client *Client) InquiryPriceRefundInstance(request *InquiryPriceRefundInst
 
 // Summary:
 //
-// Adds or deletes permissions for an account linking relationship.
+// Adds or deletes account linking permissions.
 //
 // @param request - ModifyAccountRelationRequest
 //
@@ -4005,7 +4021,7 @@ func (client *Client) ModifyAccountRelationWithOptions(request *ModifyAccountRel
 
 // Summary:
 //
-// Adds or deletes permissions for an account linking relationship.
+// Adds or deletes account linking permissions.
 //
 // @param request - ModifyAccountRelationRequest
 //
@@ -4955,7 +4971,7 @@ func (client *Client) QueryBillToOSSSubscription() (_result *QueryBillToOSSSubsc
 
 // Summary:
 //
-// Queries user voucher information.
+// Queries the cash coupon information for a user.
 //
 // @param request - QueryCashCouponsRequest
 //
@@ -5007,7 +5023,7 @@ func (client *Client) QueryCashCouponsWithOptions(request *QueryCashCouponsReque
 
 // Summary:
 //
-// Queries user voucher information.
+// Queries the cash coupon information for a user.
 //
 // @param request - QueryCashCouponsRequest
 //
@@ -5525,7 +5541,7 @@ func (client *Client) QueryEvaluateList(request *QueryEvaluateListRequest) (_res
 
 // Summary:
 //
-// Queries the enterprise financial account information of an account that has primary-subsidiary relationship permissions.
+// Queries the enterprise finance account information for accounts with master-member relationship permissions.
 //
 // @param request - QueryFinancialAccountInfoRequest
 //
@@ -5569,7 +5585,7 @@ func (client *Client) QueryFinancialAccountInfoWithOptions(request *QueryFinanci
 
 // Summary:
 //
-// Queries the enterprise financial account information of an account that has primary-subsidiary relationship permissions.
+// Queries the enterprise finance account information for accounts with master-member relationship permissions.
 //
 // @param request - QueryFinancialAccountInfoRequest
 //
@@ -5799,7 +5815,7 @@ func (client *Client) QueryInstanceByTag(request *QueryInstanceByTagRequest) (_r
 
 // Summary:
 //
-// This API is deprecated. Use the following APIs to retrieve the amortized cost: `DescribeInstanceAmortizedCostByAmortizationPeriod` - retrieves instance costs by amortization period; `DescribeProductAmortizedCostByAmortizationPeriod` - retrieves product costs by amortization period; `DescribeInstanceAmortizedCostByConsumePeriod` - retrieves instance costs by consume period; `DescribeProductAmortizedCostByConsumePeriod` - retrieves product costs by consume period.
+// This API is no longer updated. To obtain the corresponding allocated costs, use the following APIs: DescribeInstanceAmortizedCostByAmortizationPeriod to query the monthly amortized cost of instances by amortization period, DescribeProductAmortizedCostByAmortizationPeriod to query the monthly amortized cost of products by amortization period, DescribeInstanceAmortizedCostByConsumePeriod to query the monthly amortized cost of instances by billing cycle, and DescribeProductAmortizedCostByConsumePeriod to query the monthly amortized cost of products by billing cycle.
 //
 // @param request - QueryInstanceGaapCostRequest
 //
@@ -5863,7 +5879,7 @@ func (client *Client) QueryInstanceGaapCostWithOptions(request *QueryInstanceGaa
 
 // Summary:
 //
-// This API is deprecated. Use the following APIs to retrieve the amortized cost: `DescribeInstanceAmortizedCostByAmortizationPeriod` - retrieves instance costs by amortization period; `DescribeProductAmortizedCostByAmortizationPeriod` - retrieves product costs by amortization period; `DescribeInstanceAmortizedCostByConsumePeriod` - retrieves instance costs by consume period; `DescribeProductAmortizedCostByConsumePeriod` - retrieves product costs by consume period.
+// This API is no longer updated. To obtain the corresponding allocated costs, use the following APIs: DescribeInstanceAmortizedCostByAmortizationPeriod to query the monthly amortized cost of instances by amortization period, DescribeProductAmortizedCostByAmortizationPeriod to query the monthly amortized cost of products by amortization period, DescribeInstanceAmortizedCostByConsumePeriod to query the monthly amortized cost of instances by billing cycle, and DescribeProductAmortizedCostByConsumePeriod to query the monthly amortized cost of products by billing cycle.
 //
 // @param request - QueryInstanceGaapCostRequest
 //
@@ -5943,7 +5959,7 @@ func (client *Client) QueryInvoicingCustomerList(request *QueryInvoicingCustomer
 
 // Summary:
 //
-// Queries the orders of users or distribution customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.
+// Queries the orders of users or reseller customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.
 //
 // @param request - QueryOrdersRequest
 //
@@ -6023,7 +6039,7 @@ func (client *Client) QueryOrdersWithOptions(request *QueryOrdersRequest, runtim
 
 // Summary:
 //
-// Queries the orders of users or distribution customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.
+// Queries the orders of users or reseller customers. By default, this operation queries orders created within the last hour. To query orders over a longer period, specify the CreateTimeStart and CreateTimeEnd parameters.
 //
 // @param request - QueryOrdersRequest
 //
@@ -6041,7 +6057,7 @@ func (client *Client) QueryOrders(request *QueryOrdersRequest) (_result *QueryOr
 
 // Summary:
 //
-// Queries the permissions for a master-member relationship based on the relationship ID.
+// Queries the permissions of a master-member relationship based on the relationship ID.
 //
 // @param request - QueryPermissionListRequest
 //
@@ -6085,7 +6101,7 @@ func (client *Client) QueryPermissionListWithOptions(request *QueryPermissionLis
 
 // Summary:
 //
-// Queries the permissions for a master-member relationship based on the relationship ID.
+// Queries the permissions of a master-member relationship based on the relationship ID.
 //
 // @param request - QueryPermissionListRequest
 //
@@ -6399,7 +6415,7 @@ func (client *Client) QueryRIUtilizationDetail(request *QueryRIUtilizationDetail
 
 // Summary:
 //
-// Queries the redemption ticket information of a user.
+// Queries the redemption voucher information of a user.
 //
 // @param request - QueryRedeemRequest
 //
@@ -6439,7 +6455,7 @@ func (client *Client) QueryRedeemWithOptions(request *QueryRedeemRequest, runtim
 
 // Summary:
 //
-// Queries the redemption ticket information of a user.
+// Queries the redemption voucher information of a user.
 //
 // @param request - QueryRedeemRequest
 //
@@ -6457,7 +6473,7 @@ func (client *Client) QueryRedeem(request *QueryRedeemRequest) (_result *QueryRe
 
 // Summary:
 //
-// Queries the list of member accounts relationships for accounts with master-member relationship permissions.
+// Queries the member accounts relationship list for accounts that have master-member relationship permissions.
 //
 // @param request - QueryRelationListRequest
 //
@@ -6513,7 +6529,7 @@ func (client *Client) QueryRelationListWithOptions(request *QueryRelationListReq
 
 // Summary:
 //
-// Queries the list of member accounts relationships for accounts with master-member relationship permissions.
+// Queries the member accounts relationship list for accounts that have master-member relationship permissions.
 //
 // @param request - QueryRelationListRequest
 //
@@ -6531,7 +6547,7 @@ func (client *Client) QueryRelationList(request *QueryRelationListRequest) (_res
 
 // Summary:
 //
-// Queries the current available quota balance for a user in a consolidated billing scenario where a consumption quota is set.
+// Queries the current available quota balance for a user whose consumption quota is configured in a consolidated billing scenario.
 //
 // @param request - QueryResellerAvailableQuotaRequest
 //
@@ -6579,7 +6595,7 @@ func (client *Client) QueryResellerAvailableQuotaWithOptions(request *QueryResel
 
 // Summary:
 //
-// Queries the current available quota balance for a user in a consolidated billing scenario where a consumption quota is set.
+// Queries the current available quota balance for a user whose consumption quota is configured in a consolidated billing scenario.
 //
 // @param request - QueryResellerAvailableQuotaRequest
 //
@@ -6671,7 +6687,7 @@ func (client *Client) QueryResellerUserAlarmThreshold(request *QueryResellerUser
 
 // Summary:
 //
-// Queries the instances of a resource plan for a user. Only valid resource plans can be queried.
+// Queries the instances of a resource plan for a user. Only valid resource plans are supported.
 //
 // @param request - QueryResourcePackageInstancesRequest
 //
@@ -6739,7 +6755,7 @@ func (client *Client) QueryResourcePackageInstancesWithOptions(request *QueryRes
 
 // Summary:
 //
-// Queries the instances of a resource plan for a user. Only valid resource plans can be queried.
+// Queries the instances of a resource plan for a user. Only valid resource plans are supported.
 //
 // @param request - QueryResourcePackageInstancesRequest
 //
@@ -7487,7 +7503,7 @@ func (client *Client) RefundInstance(request *RefundInstanceRequest) (_result *R
 //
 // Description:
 //
-// Releases **upfront*	- instances that have **expired and stopped**. After an instance expires and stops, you can use this operation to release it in advance instead of waiting for the automatic release by the system after the retention period. **The release operation is irreversible. Before you invoke this operation, confirm that you no longer need the instance data or underlying resources.**
+// Releases **expired and stopped*	- **upfront*	- instances. After an instance expires and is stopped, you can use this operation to release it in advance instead of waiting for the system\\"s automatic release after the retention period. **The release operation is irrevocable. Before you invoke this operation, confirm that the instance data and underlying resources are no longer needed.**
 //
 // @param request - ReleaseExpiredPrepaidInstanceRequest
 //
@@ -7543,7 +7559,7 @@ func (client *Client) ReleaseExpiredPrepaidInstanceWithOptions(request *ReleaseE
 //
 // Description:
 //
-// Releases **upfront*	- instances that have **expired and stopped**. After an instance expires and stops, you can use this operation to release it in advance instead of waiting for the automatic release by the system after the retention period. **The release operation is irreversible. Before you invoke this operation, confirm that you no longer need the instance data or underlying resources.**
+// Releases **expired and stopped*	- **upfront*	- instances. After an instance expires and is stopped, you can use this operation to release it in advance instead of waiting for the system\\"s automatic release after the retention period. **The release operation is irrevocable. Before you invoke this operation, confirm that the instance data and underlying resources are no longer needed.**
 //
 // @param request - ReleaseExpiredPrepaidInstanceRequest
 //
@@ -7655,7 +7671,7 @@ func (client *Client) ReleaseInstance(request *ReleaseInstanceRequest) (_result 
 
 // Summary:
 //
-// Disassociates a RAM user from an Alibaba Cloud account.
+// Dissociates a linked account from a main account.
 //
 // @param request - RelieveAccountRelationRequest
 //
@@ -7715,7 +7731,7 @@ func (client *Client) RelieveAccountRelationWithOptions(request *RelieveAccountR
 
 // Summary:
 //
-// Disassociates a RAM user from an Alibaba Cloud account.
+// Dissociates a linked account from a main account.
 //
 // @param request - RelieveAccountRelationRequest
 //
@@ -7819,7 +7835,7 @@ func (client *Client) RenewChangeInstance(request *RenewChangeInstanceRequest) (
 
 // Summary:
 //
-// Renews a specified instance. This operation does not support renewing ECS, RDS, or Redis instances. To renew these instances, call the dedicated renewal API of the corresponding service.
+// Renews the specified instance. This operation does not support renewing ECS, ApsaraDB RDS, or Redis instances. To renew instances of these services, use the dedicated renewal APIs for the corresponding products.
 //
 // @param request - RenewInstanceRequest
 //
@@ -7883,7 +7899,7 @@ func (client *Client) RenewInstanceWithOptions(request *RenewInstanceRequest, ru
 
 // Summary:
 //
-// Renews a specified instance. This operation does not support renewing ECS, RDS, or Redis instances. To renew these instances, call the dedicated renewal API of the corresponding service.
+// Renews the specified instance. This operation does not support renewing ECS, ApsaraDB RDS, or Redis instances. To renew instances of these services, use the dedicated renewal APIs for the corresponding products.
 //
 // @param request - RenewInstanceRequest
 //
@@ -7901,7 +7917,7 @@ func (client *Client) RenewInstance(request *RenewInstanceRequest) (_result *Ren
 
 // Summary:
 //
-// Renews a specified resource plan instance.
+// Renews a resource plan instance.
 //
 // @param request - RenewResourcePackageRequest
 //
@@ -7961,7 +7977,7 @@ func (client *Client) RenewResourcePackageWithOptions(request *RenewResourcePack
 
 // Summary:
 //
-// Renews a specified resource plan instance.
+// Renews a resource plan instance.
 //
 // @param request - RenewResourcePackageRequest
 //
@@ -8135,11 +8151,11 @@ func (client *Client) SetRenewal(request *SetRenewalRequest) (_result *SetRenewa
 
 // Summary:
 //
-// Configures low-balance alert rules for quotas.
+// Sets the low-balance alert rule for quotas.
 //
 // Description:
 //
-// Configures low-balance alert rules for quotas.
+// Sets the low-balance alert rule for quotas.
 //
 // @param request - SetResellerUserAlarmThresholdRequest
 //
@@ -8191,11 +8207,11 @@ func (client *Client) SetResellerUserAlarmThresholdWithOptions(request *SetResel
 
 // Summary:
 //
-// Configures low-balance alert rules for quotas.
+// Sets the low-balance alert rule for quotas.
 //
 // Description:
 //
-// Configures low-balance alert rules for quotas.
+// Sets the low-balance alert rule for quotas.
 //
 // @param request - SetResellerUserAlarmThresholdRequest
 //
@@ -8213,7 +8229,11 @@ func (client *Client) SetResellerUserAlarmThreshold(request *SetResellerUserAlar
 
 // Summary:
 //
-// Modify the quota ledger and consumption ledger.
+// Creates user quota ledgers and quota consumption ledgers.
+//
+// Description:
+//
+// Sets the quota limit for a user quota ledger.
 //
 // @param request - SetResellerUserQuotaRequest
 //
@@ -8269,7 +8289,11 @@ func (client *Client) SetResellerUserQuotaWithOptions(request *SetResellerUserQu
 
 // Summary:
 //
-// Modify the quota ledger and consumption ledger.
+// Creates user quota ledgers and quota consumption ledgers.
+//
+// Description:
+//
+// Sets the quota limit for a user quota ledger.
 //
 // @param request - SetResellerUserQuotaRequest
 //
@@ -8291,7 +8315,7 @@ func (client *Client) SetResellerUserQuota(request *SetResellerUserQuotaRequest)
 //
 // Description:
 //
-// Sets the status of a reseller\\"s user account, such as frozen or hosted.
+// Sets the trusteeship and freeze status based on the specified parameters.
 //
 // @param request - SetResellerUserStatusRequest
 //
@@ -8351,7 +8375,7 @@ func (client *Client) SetResellerUserStatusWithOptions(request *SetResellerUserS
 //
 // Description:
 //
-// Sets the status of a reseller\\"s user account, such as frozen or hosted.
+// Sets the trusteeship and freeze status based on the specified parameters.
 //
 // @param request - SetResellerUserStatusRequest
 //
@@ -8867,7 +8891,7 @@ func (client *Client) UntagResources(request *UntagResourcesRequest) (_result *U
 
 // Summary:
 //
-// Upgrades a resource plan.
+// Upgrades an instance of a resource plan. If the resource plan has already been upgraded in the current cycle, it cannot be upgraded again until the next cycle takes effect.
 //
 // @param request - UpgradeResourcePackageRequest
 //
@@ -8923,7 +8947,7 @@ func (client *Client) UpgradeResourcePackageWithOptions(request *UpgradeResource
 
 // Summary:
 //
-// Upgrades a resource plan.
+// Upgrades an instance of a resource plan. If the resource plan has already been upgraded in the current cycle, it cannot be upgraded again until the next cycle takes effect.
 //
 // @param request - UpgradeResourcePackageRequest
 //

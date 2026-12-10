@@ -32,7 +32,7 @@ type ChangeResellerConsumeAmountRequest struct {
 	//
 	// - increase: Increases the consumption amount.
 	//
-	// - decrease: Decreases the consumption amount for user top-ups.
+	// - decrease: Decreases the recharge amount.
 	//
 	// This parameter is required.
 	//
@@ -66,13 +66,13 @@ type ChangeResellerConsumeAmountRequest struct {
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// The extended message fields.
+	// The message extension fields.
 	//
 	// example:
 	//
 	// {}
 	ExtendMap *string `json:"ExtendMap,omitempty" xml:"ExtendMap,omitempty"`
-	// The external business primary key ID used for idempotence verification.
+	// The external business primary key ID, used for idempotence verification.
 	//
 	// This parameter is required.
 	//

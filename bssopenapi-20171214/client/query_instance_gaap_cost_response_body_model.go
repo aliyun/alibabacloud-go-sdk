@@ -28,7 +28,7 @@ type QueryInstanceGaapCostResponseBody struct {
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response data.
+	// The returned data.
 	Data *QueryInstanceGaapCostResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -42,7 +42,7 @@ type QueryInstanceGaapCostResponseBody struct {
 	//
 	// CCBB1BB9-22F1-4177-867B-7A75D665B488
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -113,13 +113,12 @@ func (s *QueryInstanceGaapCostResponseBody) Validate() error {
 }
 
 type QueryInstanceGaapCostResponseBodyData struct {
-	// The ID of the host.
+	// The host ID.
 	//
 	// example:
 	//
 	// 1.1.1.1
-	HostId *string `json:"HostId,omitempty" xml:"HostId,omitempty"`
-	// A container for cost details.
+	HostId  *string                                       `json:"HostId,omitempty" xml:"HostId,omitempty"`
 	Modules *QueryInstanceGaapCostResponseBodyDataModules `json:"Modules,omitempty" xml:"Modules,omitempty" type:"Struct"`
 	// The page number.
 	//

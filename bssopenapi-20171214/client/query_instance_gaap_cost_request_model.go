@@ -24,7 +24,7 @@ type iQueryInstanceGaapCostRequest interface {
 }
 
 type QueryInstanceGaapCostRequest struct {
-	// The billing cycle, in the YYYY-MM format.
+	// The billing cycle. Format: YYYY-MM.
 	//
 	// This parameter is required.
 	//
@@ -56,11 +56,11 @@ type QueryInstanceGaapCostRequest struct {
 	//
 	// rds
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The billing method. Valid values:
+	// The subscription type. Valid values:
 	//
-	// - `Subscription`: subscription
+	// - Subscription: subscription.
 	//
-	// - `PayAsYouGo`: pay-as-you-go
+	// - PayAsYouGo: pay-as-you-go.
 	//
 	// example:
 	//

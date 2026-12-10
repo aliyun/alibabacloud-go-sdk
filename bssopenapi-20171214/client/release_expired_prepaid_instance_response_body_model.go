@@ -24,13 +24,13 @@ type iReleaseExpiredPrepaidInstanceResponseBody interface {
 }
 
 type ReleaseExpiredPrepaidInstanceResponseBody struct {
-	// **[Deprecated]*	- The field is deprecated.
+	// **[Deprecated]*	- The host ID.
 	//
 	// example:
 	//
 	// deprecated
 	Class *string `json:"Class,omitempty" xml:"Class,omitempty"`
-	// The error code returned when the call fails. For more information, see Error codes.
+	// The error code returned when the call fails. For more information, see error codes.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ func (s *ReleaseExpiredPrepaidInstanceResponseBody) Validate() error {
 }
 
 type ReleaseExpiredPrepaidInstanceResponseBodyData struct {
-	// **[Deprecated]*	- The field is deprecated.
+	// **[Deprecated]*	- The host ID.
 	//
 	// example:
 	//

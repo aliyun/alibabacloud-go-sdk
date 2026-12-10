@@ -29,19 +29,23 @@ type QueryCashCouponsResponseBody struct {
 	// Success
 	Code *string                           `json:"Code,omitempty" xml:"Code,omitempty"`
 	Data *QueryCashCouponsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The execution result message.
+	// The description of the execution result.
 	//
 	// example:
 	//
 	// Successful！
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 147B566E-DB4C-4E43-BDBB-5DB1D9D268DB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. Valid values: true (the call is successful) and false (the call fails).
+	// Indicates whether the call is successful. Valid values:
+	//
+	// - true: The call is successful.
+	//
+	// - false: The call failed.
 	//
 	// example:
 	//

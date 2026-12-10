@@ -18,11 +18,11 @@ type iSetResellerUserAlarmThresholdRequest interface {
 }
 
 type SetResellerUserAlarmThresholdRequest struct {
-	// The list of user alert rules for this alert type. If this parameter is not specified, no alert threshold is set.
+	// The list of user alert rules for this alert type. If you do not specify this parameter, no alert threshold is set.
 	//
 	// example:
 	//
-	// [{\\"denominator\\":100,\\"numerator\\":30,\\"thresholdType\\":1}]
+	// [{\"denominator\":100,\"numerator\":30,\"thresholdType\":1}]
 	AlarmThresholds *string `json:"AlarmThresholds,omitempty" xml:"AlarmThresholds,omitempty"`
 	// The alert type. Valid value: quota_low_balance, which indicates a low-balance alert for quotas.
 	//

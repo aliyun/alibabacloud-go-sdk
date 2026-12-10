@@ -22,7 +22,7 @@ type GetAccountRelationRequest struct {
 	//
 	// 1234
 	RelationId *int64 `json:"RelationId,omitempty" xml:"RelationId,omitempty"`
-	// The unique request ID, used to identify the request and facilitate troubleshooting.
+	// The unique identifier of the request. This identifier is used to track the request and troubleshoot issues.
 	//
 	// example:
 	//

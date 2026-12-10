@@ -14,7 +14,7 @@ type iQueryFinancialAccountInfoRequest interface {
 }
 
 type QueryFinancialAccountInfoRequest struct {
-	// The Alibaba Cloud account ID.
+	// The UID of the Alibaba Cloud account.
 	//
 	// This parameter is required.
 	//

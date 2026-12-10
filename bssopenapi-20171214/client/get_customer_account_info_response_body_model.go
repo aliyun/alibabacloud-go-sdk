@@ -42,7 +42,7 @@ type GetCustomerAccountInfoResponseBody struct {
 	//
 	// 94017C56-1725-5DD9-AB41-B3BAE791D600
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. A value of true indicates that the call was completed. A value of false indicates that an error occurred.
+	// Indicates whether the request was successful. A value of true indicates that the request was successful. A value of false indicates that an error occurred.
 	//
 	// example:
 	//
@@ -115,37 +115,33 @@ func (s *GetCustomerAccountInfoResponseBody) Validate() error {
 type GetCustomerAccountInfoResponseBodyData struct {
 	// The account type. Valid values:
 	//
-	// - 1: enterprise account.
+	// - 1: Enterprise.
 	//
-	// - 0: individual account.
+	// - 0: Individual.
 	//
 	// example:
 	//
 	// 1
 	AccountType *string `json:"AccountType,omitempty" xml:"AccountType,omitempty"`
-	// The business type of the end user.
+	// The business type of the end user. Valid values:
 	//
-	// Valid values:
+	// - Freeze: The user is frozen.
 	//
-	// 1. Freeze: The user is in a frozen state.
+	// - Thaw: The user is unfrozen.
 	//
-	// 2. Thaw: The user is in a thawed state.
+	// - Trusteeship: The user is hosted.
 	//
-	// 3. Trusteeship: The user is in a trusteeship state.
-	//
-	// 4. TrusteeshipCancel: The user is in a non-trusteeship state.
+	// - TrusteeshipCancel: The user is not hosted.
 	//
 	// example:
 	//
 	// Freeze
 	CreditLimitStatus *string `json:"CreditLimitStatus,omitempty" xml:"CreditLimitStatus,omitempty"`
-	// The hosting status. This parameter is provided by the credit control system and indicates whether the instance is managed by Alibaba Cloud. If the instance is managed, Alibaba Cloud handles resource suspension/resumption due to overdue payments.
+	// The hosting status. This status is provided by the credit control system and indicates whether the instance is managed by Alibaba Cloud. If the instance is hosted, Alibaba Cloud is responsible for stopping the instance due to overdue payment. Valid values:
 	//
-	// Valid values:
+	// - FREEZE: The user\"s service is frozen.
 	//
-	// 1. FREEZE: The user\\"s business is frozen.
-	//
-	// 2. TRUSTEESHIP: The user\\"s business is under trusteeship.
+	// - TRUSTEESHIP: The user\"s service is hosted.
 	//
 	// example:
 	//

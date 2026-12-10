@@ -20,15 +20,15 @@ type iUpgradeResourcePackageRequest interface {
 }
 
 type UpgradeResourcePackageRequest struct {
-	// The time when the resource plan takes effect. If you leave this parameter empty, the resource plan immediately takes effect by default.
+	// The effective period of the resource plan. If you do not specify this parameter, the resource plan takes effect in the next epoch by default.
 	//
-	// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The date format follows the ISO 8601 standard and must be in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2020-02-02T12:00:00Z
 	EffectiveDate *string `json:"EffectiveDate,omitempty" xml:"EffectiveDate,omitempty"`
-	// The ID of the resource plan.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -37,7 +37,7 @@ type UpgradeResourcePackageRequest struct {
 	// OSSBAG-cn-0xl*****x002
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	OwnerId    *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The specifications to which you want to upgrade the resource plan.
+	// The upgraded specification of the resource plan.
 	//
 	// example:
 	//

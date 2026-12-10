@@ -43,28 +43,56 @@ type AttributeInfoDTO struct {
 	// The attribute categories.
 	AttributeCategories []*string `json:"AttributeCategories,omitempty" xml:"AttributeCategories,omitempty" type:"Repeated"`
 	// The attribute source.
+	//
+	// example:
+	//
+	// SELF_DEFINE
 	AttributeSource *string `json:"AttributeSource,omitempty" xml:"AttributeSource,omitempty"`
 	// The attribute type.
 	AttributeType *string `json:"AttributeType,omitempty" xml:"AttributeType,omitempty"`
 	// The attribute code.
+	//
+	// example:
+	//
+	// cpu
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The composite attributes (basic information).
 	CompositeAttributes []*BaseAttributeInfoDTO `json:"CompositeAttributes,omitempty" xml:"CompositeAttributes,omitempty" type:"Repeated"`
 	// The attribute description (translated).
+	//
+	// example:
+	//
+	// 实例 CPU 核数
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The description attributes (basic information).
 	DescriptionAttributes []*BaseAttributeInfoDTO `json:"DescriptionAttributes,omitempty" xml:"DescriptionAttributes,omitempty" type:"Repeated"`
 	// The attribute name (translated).
+	//
+	// example:
+	//
+	// CPU 核数
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The O&M attribute configuration.
 	OperationalAttributeConfig *string `json:"OperationalAttributeConfig,omitempty" xml:"OperationalAttributeConfig,omitempty"`
 	// The O&M attribute type.
+	//
+	// example:
+	//
+	// VPC
 	OperationalAttributeType *string `json:"OperationalAttributeType,omitempty" xml:"OperationalAttributeType,omitempty"`
 	// The sub-attributes (complete information).
 	SubAttributes []*AttributeInfoDTO `json:"SubAttributes,omitempty" xml:"SubAttributes,omitempty" type:"Repeated"`
 	// The unit.
+	//
+	// example:
+	//
+	// 核
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
 	// The value type.
+	//
+	// example:
+	//
+	// single_string
 	ValueType *string `json:"ValueType,omitempty" xml:"ValueType,omitempty"`
 	// The attribute value list.
 	Values []*AttributeValueInfoDTO `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`

@@ -48,7 +48,7 @@ type QuerySavingsPlansDeductLogRequest struct {
 	//
 	// spn
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The language of the response. Default value: ZH. Valid values: \\`ZH\\`: Chinese. \\`EN\\`: English.
+	// The language of the response. Default value: ZH. Valid values: \`ZH\`: Chinese. \`EN\`: English.
 	//
 	// example:
 	//

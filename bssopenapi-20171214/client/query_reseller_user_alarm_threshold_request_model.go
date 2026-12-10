@@ -16,7 +16,7 @@ type iQueryResellerUserAlarmThresholdRequest interface {
 }
 
 type QueryResellerUserAlarmThresholdRequest struct {
-	// The alert type. Required. Valid values: quota_low_balance: Quota low-balance alert.
+	// The alert type. This parameter is required. Valid values: quota_low_balance: low-balance alert for quotas.
 	//
 	// example:
 	//

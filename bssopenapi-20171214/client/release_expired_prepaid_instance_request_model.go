@@ -18,7 +18,7 @@ type iReleaseExpiredPrepaidInstanceRequest interface {
 }
 
 type ReleaseExpiredPrepaidInstanceRequest struct {
-	// The instance IDs. Separate multiple IDs with commas. You can specify up to 20 IDs.
+	// The instance IDs. Separate multiple IDs with commas (,). You can specify up to 20 IDs.
 	//
 	// This parameter is required.
 	//

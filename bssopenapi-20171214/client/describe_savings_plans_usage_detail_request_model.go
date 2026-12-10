@@ -213,8 +213,16 @@ func (s *DescribeSavingsPlansUsageDetailRequestFilterParam) Validate() error {
 
 type DescribeSavingsPlansUsageDetailRequestFilterParamDimensions struct {
 	// The dimension code.
+	//
+	// example:
+	//
+	// Type
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The selection method for the dimension filter.
+	//
+	// example:
+	//
+	// Include
 	SelectType *string `json:"SelectType,omitempty" xml:"SelectType,omitempty"`
 	// The list of dimension filter values.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
@@ -261,8 +269,16 @@ func (s *DescribeSavingsPlansUsageDetailRequestFilterParamDimensions) Validate()
 
 type DescribeSavingsPlansUsageDetailRequestFilterParamTags struct {
 	// The tag code.
+	//
+	// example:
+	//
+	// my-test
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The selection method for the tag filter.
+	//
+	// example:
+	//
+	// Include
 	SelectType *string `json:"SelectType,omitempty" xml:"SelectType,omitempty"`
 	// The list of tag filter values.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`

@@ -21,10 +21,22 @@ type iAttributeDetailDTO interface {
 
 type AttributeDetailDTO struct {
 	// The property code.
+	//
+	// example:
+	//
+	// subscription_spec
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The default value.
+	//
+	// example:
+	//
+	// lite
 	DefaultValue *string `json:"DefaultValue,omitempty" xml:"DefaultValue,omitempty"`
 	// The property status.
+	//
+	// example:
+	//
+	// Available
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The list of valid values for the property.
 	Values []*AttributeDetailDTOValues `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
@@ -91,6 +103,10 @@ type AttributeDetailDTOValues struct {
 	// The list of cascading property values (recursive structure).
 	CascadingAttributeValues []*AttributeDetailDTO `json:"CascadingAttributeValues,omitempty" xml:"CascadingAttributeValues,omitempty" type:"Repeated"`
 	// The property value, which corresponds to the identifyKey in the property value definition.
+	//
+	// example:
+	//
+	// lite
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 

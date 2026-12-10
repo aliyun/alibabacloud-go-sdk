@@ -28,9 +28,9 @@ type QueryFinancialAccountInfoResponseBody struct {
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The data message body.
+	// The data payload.
 	Data *QueryFinancialAccountInfoResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The message description.
+	// The message.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type QueryFinancialAccountInfoResponseBody struct {
 	//
 	// 97426BC2-792E-41F5-92B8-73C710DA7779
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -113,21 +113,21 @@ func (s *QueryFinancialAccountInfoResponseBody) Validate() error {
 }
 
 type QueryFinancialAccountInfoResponseBodyData struct {
-	// The enterprise financial account type. Valid values:
+	// The type of the enterprise finance account. Valid values:
 	//
-	// - MASTER: primary account.
+	// - MASTER: The main account.
 	//
-	// - MEMBER: member accounts.
+	// - MEMBER: The member accounts.
 	//
 	// example:
 	//
 	// MEMBER
 	AccountType *string `json:"AccountType,omitempty" xml:"AccountType,omitempty"`
-	// Indicates whether the account is an enterprise financial account. Valid values:
+	// Indicates whether the account is an enterprise finance account. Valid values:
 	//
-	// - true: The account is an enterprise financial account.
+	// - true: Yes.
 	//
-	// - false: The account is not an enterprise financial account.
+	// - false: No.
 	//
 	// example:
 	//
@@ -143,7 +143,7 @@ type QueryFinancialAccountInfoResponseBodyData struct {
 	//
 	// example:
 	//
-	// TestGroup
+	// Test group
 	MemberGroupName *string `json:"MemberGroupName,omitempty" xml:"MemberGroupName,omitempty"`
 	// The display name of the member accounts.
 	//

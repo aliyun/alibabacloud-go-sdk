@@ -28,9 +28,9 @@ type QueryPermissionListResponseBody struct {
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The data returned.
+	// The response body.
 	Data *QueryPermissionListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The message returned.
+	// The message.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type QueryPermissionListResponseBody struct {
 	//
 	// F6E29451-A3CD-4705-806D-0112D08F5C49
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -113,45 +113,45 @@ func (s *QueryPermissionListResponseBody) Validate() error {
 }
 
 type QueryPermissionListResponseBodyData struct {
-	// The time when the relationship expires. If this parameter is empty, the relationship has not expired.
+	// The effective period of the relationship. An empty value indicates that the relationship has not expired and therefore has no expiration time.
 	//
 	// example:
 	//
 	// 2021-03-06T15:12Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The ID of the Alibaba Cloud account.
+	// The ID of the master account.
 	//
 	// example:
 	//
 	// 1990699401005016
 	MasterId *int64 `json:"MasterId,omitempty" xml:"MasterId,omitempty"`
-	// The ID of the member account.
+	// The ID of the member accounts.
 	//
 	// example:
 	//
 	// 1851253838840762
 	MemberId *int64 `json:"MemberId,omitempty" xml:"MemberId,omitempty"`
-	// The list of permissions.
+	// The permission list.
 	PermissionList []*QueryPermissionListResponseBodyDataPermissionList `json:"PermissionList,omitempty" xml:"PermissionList,omitempty" type:"Repeated"`
-	// The type of the relationship. Valid values: FinancialManagement and FinancialTrusteeship.
+	// The relationship policy. Valid values: FinancialManagement (financial management) and FinancialTrusteeship (finance trusteeship).
 	//
 	// example:
 	//
 	// FinancialManagement
 	RelationType *string `json:"RelationType,omitempty" xml:"RelationType,omitempty"`
-	// The time when the relationship was established. The time is in UTC and follows the ISO 8601 standard. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2016-05-23T12:00:00Z is 20:00:00 on May 23, 2016 in UTC+8.
+	// The time when the relationship was established. The time follows the ISO 8601 standard format in UTC, such as 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).
 	//
 	// example:
 	//
 	// 2021-03-02T15:12Z
 	SetupTime *string `json:"SetupTime,omitempty" xml:"SetupTime,omitempty"`
-	// The time when the relationship takes effect. The time is in UTC and follows the ISO 8601 standard. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2016-05-23T12:00:00Z is 20:00:00 on May 23, 2016 in UTC+8.
+	// The effective period of the relationship. The time follows the ISO 8601 standard format in UTC, such as 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).
 	//
 	// example:
 	//
 	// 2021-03-02T15:12Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The status of the relationship. The value is an enumeration member of RelationshipStatusEnum.
+	// The relationship status. The value is an enumeration value of RelationshipStatusEnum.
 	//
 	// example:
 	//
@@ -253,7 +253,7 @@ func (s *QueryPermissionListResponseBodyData) Validate() error {
 }
 
 type QueryPermissionListResponseBodyDataPermissionList struct {
-	// The time when the permission expires. If this parameter is empty, the permission is still valid. The time is in UTC and follows the ISO 8601 standard. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2016-05-23T12:00:00Z is 20:00:00 on May 23, 2016 in UTC+8.
+	// The expiration time of the permission. An empty value indicates that the permission is currently active. The time follows the ISO 8601 standard format in UTC, such as 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).
 	//
 	// example:
 	//
@@ -269,9 +269,9 @@ type QueryPermissionListResponseBodyDataPermissionList struct {
 	//
 	// example:
 	//
-	// 主帐号允许子帐号共享主帐号信控身份
+	// The master account allows the member account to share the credit identity of the master account
 	PermissionName *string `json:"PermissionName,omitempty" xml:"PermissionName,omitempty"`
-	// The time when the permission takes effect. The time is in UTC and follows the ISO 8601 standard. The format is YYYY-MM-DDThh:mm:ssZ. For example, 2016-05-23T12:00:00Z is 20:00:00 on May 23, 2016 in UTC+8.
+	// The effective period of the permission. The time follows the ISO 8601 standard format in UTC, such as 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).
 	//
 	// example:
 	//

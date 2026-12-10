@@ -35,20 +35,48 @@ type BaseAttributeInfoDTO struct {
 	// The property categories.
 	AttributeCategories []*string `json:"AttributeCategories,omitempty" xml:"AttributeCategories,omitempty" type:"Repeated"`
 	// The property source.
+	//
+	// example:
+	//
+	// SELF_DEFINE
 	AttributeSource *string `json:"AttributeSource,omitempty" xml:"AttributeSource,omitempty"`
 	// The property type.
 	AttributeType *string `json:"AttributeType,omitempty" xml:"AttributeType,omitempty"`
 	// The property code.
+	//
+	// example:
+	//
+	// cpu
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The property description (translated).
+	//
+	// example:
+	//
+	// 实例 CPU 核数
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The property name (translated).
+	//
+	// example:
+	//
+	// CPU 核数
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The O&M property type.
+	//
+	// example:
+	//
+	// VPC
 	OperationalAttributeType *string `json:"OperationalAttributeType,omitempty" xml:"OperationalAttributeType,omitempty"`
 	// The unit.
+	//
+	// example:
+	//
+	// 核
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
 	// The value type.
+	//
+	// example:
+	//
+	// single_string
 	ValueType *string `json:"ValueType,omitempty" xml:"ValueType,omitempty"`
 	// The list of property values.
 	Values []*AttributeValueInfoDTO `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`

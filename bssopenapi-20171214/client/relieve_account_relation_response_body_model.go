@@ -34,9 +34,9 @@ type RelieveAccountRelationResponseBody struct {
 	//
 	// example:
 	//
-	// 返回消息
+	// The returned message
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique ID of the request.
+	// The unique request ID.
 	//
 	// example:
 	//
@@ -113,7 +113,7 @@ func (s *RelieveAccountRelationResponseBody) Validate() error {
 }
 
 type RelieveAccountRelationResponseBodyData struct {
-	// The ID of the host.
+	// hostid
 	//
 	// example:
 	//

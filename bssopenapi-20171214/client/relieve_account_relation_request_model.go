@@ -22,31 +22,31 @@ type iRelieveAccountRelationRequest interface {
 }
 
 type RelieveAccountRelationRequest struct {
-	// The UID of the RAM user. You must specify either the RelationId parameter, or the ParentUserId, ChildUserId, and RelationType parameters.
+	// The Alibaba Cloud UID of the linked account. You must specify either the combination of parentUserId, childUserId, and RelationType, or relationId.
 	//
 	// example:
 	//
 	// 1512996702208737
 	ChildUserId *int64 `json:"ChildUserId,omitempty" xml:"ChildUserId,omitempty"`
-	// The UID of the Alibaba Cloud account. You must specify either the RelationId parameter, or the ParentUserId, ChildUserId, and RelationType parameters.
+	// The Alibaba Cloud UID of the main account. You must specify either the combination of parentUserId, childUserId, and RelationType, or relationId.
 	//
 	// example:
 	//
 	// 1738376485192612
 	ParentUserId *int64 `json:"ParentUserId,omitempty" xml:"ParentUserId,omitempty"`
-	// The ID of the account association. You must specify either the RelationId parameter, or the ParentUserId, ChildUserId, and RelationType parameters.
+	// The account association ID. You must specify either the combination of parentUserId, childUserId, and RelationType, or relationId.
 	//
 	// example:
 	//
 	// 123456
 	RelationId *int64 `json:"RelationId,omitempty" xml:"RelationId,omitempty"`
-	// The relationship type. Only enterprise_group is supported.
+	// The relationship type. Currently, only enterprise_group is supported.
 	//
 	// example:
 	//
 	// enterprise_group
 	RelationType *string `json:"RelationType,omitempty" xml:"RelationType,omitempty"`
-	// The unique ID of the request. This ID is used to troubleshoot issues.
+	// The unique identifier of the request, which is used to trace and troubleshoot issues.
 	//
 	// This parameter is required.
 	//

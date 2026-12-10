@@ -42,7 +42,7 @@ type QueryOrdersResponseBody struct {
 	//
 	// 61293E7A-3406-4447-8620-EC88B0AA66AD
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the request was successful.
 	//
 	// example:
 	//

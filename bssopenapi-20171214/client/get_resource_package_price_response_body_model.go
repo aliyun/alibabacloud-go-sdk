@@ -42,7 +42,7 @@ type GetResourcePackagePriceResponseBody struct {
 	//
 	// BBEF51A3-E933-4F40-A534-C673CBDB9C80
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the request was successful.
 	//
 	// example:
 	//
@@ -119,7 +119,7 @@ type GetResourcePackagePriceResponseBodyData struct {
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// The discount price. Unit: CNY.
+	// The discount amount. Unit: CNY.
 	//
 	// example:
 	//

@@ -26,6 +26,8 @@ type iGetPayAsYouGoPriceRequest interface {
 type GetPayAsYouGoPriceRequest struct {
 	// The list of pricing modules.
 	//
+	// > You can obtain the Module parameter by calling the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation.
+	//
 	// This parameter is required.
 	ModuleList []*GetPayAsYouGoPriceRequestModuleList `json:"ModuleList,omitempty" xml:"ModuleList,omitempty" type:"Repeated"`
 	OwnerId    *int64                                 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
@@ -135,9 +137,9 @@ func (s *GetPayAsYouGoPriceRequest) Validate() error {
 }
 
 type GetPayAsYouGoPriceRequestModuleList struct {
-	// The configuration of the Nth pricing module. Valid values of N: 1 to 50. Format: AA:aa,BB:bb, where AA and BB are the identifiers of the pricing module attributes, and aa and bb are the attribute values of the pricing module attributes.
+	// The configuration of the Nth pricing module. Valid values of N: 1 to 50. Format: AA:aa,BB:bb, where AA and BB are the attribute codes of the pricing module, and aa and bb are the attribute values of the pricing module.
 	//
-	// > You can call the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation to retrieve the Module parameter.
+	// > You can obtain the Module parameter by calling the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation.
 	//
 	// This parameter is required.
 	//
@@ -145,10 +147,10 @@ type GetPayAsYouGoPriceRequestModuleList struct {
 	//
 	// InstanceType:ecs.g5.xlarge,IoOptimized:IoOptimized,ImageOs:linux
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The identifier of the Nth pricing module.
+	// The module code of the Nth pricing module.
 	//
 	//
-	// > You can call the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation to retrieve the Module parameter.
+	// > You can obtain the Module parameter by calling the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation.
 	//
 	// This parameter is required.
 	//
@@ -166,7 +168,7 @@ type GetPayAsYouGoPriceRequestModuleList struct {
 	//
 	// - Year: yearly price.
 	//
-	// > You can call the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation to retrieve the Module parameter.
+	// > You can obtain the Module parameter by calling the [DescribePricingModule](https://help.aliyun.com/document_detail/96469.html) operation.
 	//
 	// This parameter is required.
 	//

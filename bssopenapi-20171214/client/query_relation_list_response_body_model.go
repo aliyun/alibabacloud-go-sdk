@@ -30,7 +30,7 @@ type QueryRelationListResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The message body.
 	Data *QueryRelationListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The message.
+	// The message description.
 	//
 	// example:
 	//
@@ -229,25 +229,25 @@ type QueryRelationListResponseBodyDataFinancialRelationInfoList struct {
 	//
 	// 51463
 	RelationId *int64 `json:"RelationId,omitempty" xml:"RelationId,omitempty"`
-	// The relationship policy. A value of FinancialManagement indicates financial management, and a value of FinancialTrusteeship indicates finance trusteeship.
+	// The relationship policy. Valid values: FinancialManagement (financial management) and FinancialTrusteeship (finance trusteeship).
 	//
 	// example:
 	//
 	// FinancialManagement
 	RelationType *string `json:"RelationType,omitempty" xml:"RelationType,omitempty"`
-	// The time when the relationship is established. The time follows the ISO 8601 standard in the UTC format. Example: 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).
+	// The time when the relationship is established. The time follows the ISO 8601 standard and is displayed in UTC. Example: 2016-05-23T12:00:00Z, which indicates 20:00:00 on May 23, 2016 (UTC+8).
 	//
 	// example:
 	//
 	// 2021-03-02T15:12Z
 	SetupTime *string `json:"SetupTime,omitempty" xml:"SetupTime,omitempty"`
-	// The effective period of the relationship. The time follows the ISO 8601 standard in the UTC format. Example: 2016-05-23T12:00:00Z (which is 20:00:00 on May 23, 2016 in UTC+8).
+	// The effective period of the relationship. The time is in the UTC format that conforms to the ISO 8601 standard. Example: 2016-05-23T12:00:00Z, which indicates 20:00:00 on May 23, 2016 (UTC+8).
 	//
 	// example:
 	//
 	// 2021-03-02T15:12Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The relationship status. Valid values are the enumerated values of RelationshipStatusEnum.
+	// The relationship status. Valid values are enumerated values of RelationshipStatusEnum.
 	//
 	// example:
 	//

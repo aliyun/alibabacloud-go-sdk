@@ -22,21 +22,21 @@ type iAddAccountRelationResponseBody interface {
 }
 
 type AddAccountRelationResponseBody struct {
-	// The status code returned.
+	// The status code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The data returned.
+	// The data.
 	Data *AddAccountRelationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The message returned.
+	// The returned message.
 	//
 	// example:
 	//
-	// Message returned
+	// Returned message
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -113,17 +113,17 @@ func (s *AddAccountRelationResponseBody) Validate() error {
 }
 
 type AddAccountRelationResponseBodyData struct {
-	// The IP address of the request
+	// The source IP address of the request.
 	//
 	// example:
 	//
 	// HostId
 	HostId *string `json:"HostId,omitempty" xml:"HostId,omitempty"`
-	// The ID of the financial relationship.
+	// The ID of the account linking relationship.
 	//
 	// example:
 	//
-	// RelationId
+	// 123456789
 	RelationId *int64 `json:"RelationId,omitempty" xml:"RelationId,omitempty"`
 }
 

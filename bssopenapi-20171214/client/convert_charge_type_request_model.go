@@ -33,7 +33,7 @@ type ConvertChargeTypeRequest struct {
 	// rm-kasjgfjshgf
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	OwnerId    *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The subscription period in months. If you convert the billing method to subscription, specify the subscription period. Valid values:
+	// The subscription period in months. If you change the billing method to subscription, you must specify the subscription period. Valid values:
 	//
 	// - 1 to 9.
 	//
@@ -67,7 +67,7 @@ type ConvertChargeTypeRequest struct {
 	//
 	// - PayAsYouGo: pay-as-you-go.
 	//
-	// > After a successful call, the resource is changed to the opposite billing method.
+	// > After the call succeeds, the billing method of the resource is changed to the opposite type.
 	//
 	// This parameter is required.
 	//

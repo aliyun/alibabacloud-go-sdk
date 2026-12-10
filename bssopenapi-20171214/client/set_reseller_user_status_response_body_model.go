@@ -22,7 +22,7 @@ type iSetResellerUserStatusResponseBody interface {
 }
 
 type SetResellerUserStatusResponseBody struct {
-	// The error code returned if the call fails. For more information, see the Error codes section.
+	// The error code returned if the call fails. For more information, see Error codes.
 	//
 	// example:
 	//
@@ -34,19 +34,19 @@ type SetResellerUserStatusResponseBody struct {
 	//
 	// true
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The message returned for the request.
+	// The additional information about the call result.
 	//
 	// example:
 	//
 	// Successful!
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// F5B803CF-94D8-43AF-ADB3-D819AAD30E27
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. `true`: success. `false`: an error occurred.
+	// A value of true indicates that the call was successful. A value of false indicates that an error occurred.
 	//
 	// example:
 	//

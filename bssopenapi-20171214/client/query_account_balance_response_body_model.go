@@ -133,11 +133,11 @@ type QueryAccountBalanceResponseBodyData struct {
 	CreditAmount *string `json:"CreditAmount,omitempty" xml:"CreditAmount,omitempty"`
 	// The currency. Valid values:
 	//
-	// - CNY: Chinese yuan
+	// - CNY: Chinese yuan.
 	//
-	// - USD: US dollar
+	// - USD: US dollar.
 	//
-	// - JPY: Japanese yen
+	// - JPY: Japanese yen.
 	//
 	// example:
 	//

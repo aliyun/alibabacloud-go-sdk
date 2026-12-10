@@ -38,7 +38,7 @@ type ConfirmRelationRequest struct {
 	//
 	// - child_disagree: The secondary account rejects.
 	//
-	// - parent_cancel: The primary account cancels the confirmation.
+	// - 主账号取消确认: The primary account cancels the confirmation.
 	//
 	// This parameter is required.
 	//
@@ -54,11 +54,11 @@ type ConfirmRelationRequest struct {
 	ParentUserId *int64 `json:"ParentUserId,omitempty" xml:"ParentUserId,omitempty"`
 	// The permissions granted to the secondary account. Valid values:
 	//
-	// - SYNCHRONIZE_FINANCE_IDENTITY: Allows synchronization of the credit control identity to the linked account.
+	// - SYNCHRONIZE_FINANCE_IDENTITY: Allows synchronizing the credit-based payment identity to the linked account.
 	//
-	// - SYNCHRONIZE_FINANCE_DISCOUNT_POLICY_TO_TARGET: Allows synchronization of discounts to the linked account.
+	// - SYNCHRONIZE_FINANCE_DISCOUNT_POLICY_TO_TARGET: Allows synchronizing discounts to the linked account.
 	//
-	// - FORBID_WITHDRAW_CASH: Prohibits the linked account from withdrawing the balance.
+	// - FORBID_WITHDRAW_CASH: Prohibits the linked account from withdrawing cash from its balance.
 	//
 	// - FORBID_MANAGE_INVOICE: Prohibits the linked account from managing invoices.
 	//
@@ -72,7 +72,7 @@ type ConfirmRelationRequest struct {
 	//
 	// example:
 	//
-	// SYNCHRONIZE_FINANCE_IDENTITY
+	// ["SYNCHRONIZE_FINANCE_IDENTITY"]
 	PermissionCodes []*string `json:"PermissionCodes,omitempty" xml:"PermissionCodes,omitempty" type:"Repeated"`
 	// The relationship ID. You can obtain the value from the relationId field in the response of the QueryRelationList operation.
 	//
@@ -80,7 +80,7 @@ type ConfirmRelationRequest struct {
 	//
 	// 51463
 	RelationId *int64 `json:"RelationId,omitempty" xml:"RelationId,omitempty"`
-	// The relationship type. Valid value: enterprise_group.
+	// The relationship type. Valid values: enterprise_group.
 	//
 	// example:
 	//

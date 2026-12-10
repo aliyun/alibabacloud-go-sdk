@@ -22,19 +22,19 @@ type QueryPrepaidCardsRequest struct {
 	//
 	// - true: Effective.
 	//
-	// - false: Ineffective.
+	// - false: Not effective.
 	//
 	// example:
 	//
 	// true
 	EffectiveOrNot *bool `json:"EffectiveOrNot,omitempty" xml:"EffectiveOrNot,omitempty"`
-	// The end time of card package expiration. Format: yyyy-MM-dd HH:mm:ss.
+	// The end time of the card package expiration range. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
 	// 2018-08-01 00:00:00
 	ExpiryTimeEnd *string `json:"ExpiryTimeEnd,omitempty" xml:"ExpiryTimeEnd,omitempty"`
-	// The start time of card package expiration. Format: yyyy-MM-dd.
+	// The start time of the card package expiration range. Format: yyyy-MM-dd.
 	//
 	// example:
 	//

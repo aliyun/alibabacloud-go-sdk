@@ -30,19 +30,19 @@ type iCreateAgAccountRequest interface {
 }
 
 type CreateAgAccountRequest struct {
-	// The attributes of the new account. To view the attributes, click Account Attributes in the top menu bar of the console to go to the **Security Settings*	- page.
+	// The attribute of the new account. To view the attribute, click Account Attribute in the top menu bar of the console to go to the **Security Settings*	- page.
 	//
 	// example:
 	//
 	// 1
 	AccountAttr *string `json:"AccountAttr,omitempty" xml:"AccountAttr,omitempty"`
-	// The name of the city in English.
+	// The city name in English.
 	//
 	// example:
 	//
 	// Beijing
 	CityName *string `json:"CityName,omitempty" xml:"CityName,omitempty"`
-	// The name of the enterprise. The name must be the same as the enterprise name associated with the unified social credit code.
+	// The enterprise name, which corresponds to the unified social credit code.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type CreateAgAccountRequest struct {
 	//
 	// 350000
 	Postcode *string `json:"Postcode,omitempty" xml:"Postcode,omitempty"`
-	// The name of the province. This parameter is optional.
+	// The province name. This parameter is optional.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iSetResellerUserQuotaRequest interface {
 }
 
 type SetResellerUserQuotaRequest struct {
-	// The quota of a quota ledger. Unit: CNY.
+	// The amount. Unit: yuan.
 	//
 	// This parameter is required.
 	//
@@ -28,13 +28,13 @@ type SetResellerUserQuotaRequest struct {
 	//
 	// 750
 	Amount *string `json:"Amount,omitempty" xml:"Amount,omitempty"`
-	// You do not need to set the parameter.
+	// The currency type.
 	//
 	// example:
 	//
-	// N/A
+	// CNY: Chinese yuan. USD: US dollar
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// The ID of the business.
+	// The business ID.
 	//
 	// example:
 	//
