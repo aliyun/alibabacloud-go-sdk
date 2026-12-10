@@ -28,7 +28,7 @@ type BatchGetAcpConnectionTicketRequest struct {
 	//
 	// example:
 	//
-	// custom
+	// Empty by default
 	ConnectionMode *string `json:"ConnectionMode,omitempty" xml:"ConnectionMode,omitempty"`
 	// The ID of the assigned user. If you do not specify this parameter, the system user assigned in the background is used to obtain the ticket.
 	//
@@ -36,11 +36,11 @@ type BatchGetAcpConnectionTicketRequest struct {
 	//
 	// The usage of this parameter varies based on the Cloud Phone edition and the instance streaming mode:
 	//
-	// - Cloud Phone Instance Edition or Cloud Phone Matrix Edition (preemptive mode): You can obtain a `Ticket` only by using the same `EnduserId`.
+	// - Cloud Phone Instance Edition or Cloud Phone Matrix Edition (preemptive mode): You can obtain a ticket only by using the same EnduserId.
 	//
-	// - Cloud Phone Matrix Edition (collaborative mode): You can pass different `EnduserId` values to obtain `Ticket` values and stream for different users (up to 5) at the same time. You can pass only one `EnduserId` at a time.
+	// - Cloud Phone Matrix Edition (collaborative mode): You can pass different EnduserId values to obtain tickets and stream data for different users (up to 5) at the same time. You can pass only one EnduserId at a time.
 	//
-	// > You can define the instance streaming mode by using the `StreamMode` parameter of the `ModifyCloudPhoneNode` operation.
+	// > You can define the instance streaming mode by using the StreamMode parameter of the ModifyCloudPhoneNode operation.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type BatchGetAcpConnectionTicketRequest struct {
 	InstanceGroupId *string `json:"InstanceGroupId,omitempty" xml:"InstanceGroupId,omitempty"`
 	// The list of Cloud Phone instance IDs. You can specify 1 to 100 IDs.
 	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
-	// The instance connection tasks. This parameter is used to query whether the ticket retrieval task is completed.
+	// The instance connection tasks. Used to query whether the ticket retrieval task is completed.
 	InstanceTasks []*BatchGetAcpConnectionTicketRequestInstanceTasks `json:"InstanceTasks,omitempty" xml:"InstanceTasks,omitempty" type:"Repeated"`
 	// The list of custom connection ports.
 	Ports []*string `json:"Ports,omitempty" xml:"Ports,omitempty" type:"Repeated"`

@@ -17,6 +17,8 @@ type iBackupFileRequest interface {
 	GetBackupFileName() *string
 	SetBackupFilePath(v string) *BackupFileRequest
 	GetBackupFilePath() *string
+	SetBackupType(v string) *BackupFileRequest
+	GetBackupType() *string
 	SetCustomScripts(v []*BackupFileRequestCustomScripts) *BackupFileRequest
 	GetCustomScripts() []*BackupFileRequestCustomScripts
 	SetDescription(v string) *BackupFileRequest
@@ -39,12 +41,8 @@ type BackupFileRequest struct {
 	// The list of instance IDs.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// acp-bhiqzl82zfebta****
 	AndroidInstanceIdList []*string `json:"AndroidInstanceIdList,omitempty" xml:"AndroidInstanceIdList,omitempty" type:"Repeated"`
-	// Specifies whether to back up the entire instance.
+	// Specifies whether to perform a full-device backup.
 	//
 	// example:
 	//
@@ -56,13 +54,19 @@ type BackupFileRequest struct {
 	//
 	// MyBackup
 	BackupFileName *string `json:"BackupFileName,omitempty" xml:"BackupFileName,omitempty"`
-	// The upload path for the backup file.
+	// The upload address of the backup file.
 	//
 	// > If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucketName, and select ossObjectList to obtain the key. The key is the folder path in the OSS bucket. Concatenate them into `oss://${bucketName}/${key}`.
 	//
 	// This parameter is required.
 	BackupFilePath *string `json:"BackupFilePath,omitempty" xml:"BackupFilePath,omitempty"`
-	// The user-defined backup scripts (optional). If this parameter is not specified, all instances use the built-in scripts of the platform, and the behavior remains exactly the same as before. Each item represents a script. If TestInstanceIds is specified, only the instances in the list use this script, and the list must be a subset of AndroidInstanceIdList. If TestInstanceIds is not specified, the script serves as the full fallback script for this task, and at most one item without TestInstanceIds is allowed per task. The array limit is 11. Contact Wuying technical support to use this field.
+	// The full-device backup link mode (optional). Specifies the backup method used for full-device backup. Different methods have different instance version requirements. PARTIAL_FILE (default): if not specified, the system selects based on the existing policy. FULL_FILE: full-device backup, which requires image version > 26.04 and Android system version 12, 14, or 17. FILE_SYSTEM: block-level file system image backup (fully retains file system data to resolve some app compatibility issues), which requires image version >= 26.09 and Android system version 12 or 14. If the corresponding version requirements are not met, the default method is used. This parameter takes effect only for full-device backup of VM instances.
+	//
+	// example:
+	//
+	// PARTIAL_FILE
+	BackupType *string `json:"BackupType,omitempty" xml:"BackupType,omitempty"`
+	// The user-defined backup scripts (optional). If this parameter is not specified, all instances use the built-in scripts of the platform, and the behavior remains exactly the same as before. Each item represents a script: if TestInstanceIds is specified, only the instances in the list use this script (which must be a subset of AndroidInstanceIdList); if not specified, the script serves as the full fallback script for this task (a task can have at most one item without TestInstanceIds). The array limit is 11. Contact Wuying technical support to use this field.
 	//
 	// example:
 	//
@@ -74,31 +78,15 @@ type BackupFileRequest struct {
 	//
 	// This is a request to back up /data
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The list of application package names excluded from full-instance backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.
-	//
-	// example:
-	//
-	// com.android.chrome
+	// The list of application package names excluded from full-device backup. For matched applications, only APK collection is skipped, and user data is backed up as usual. If this parameter is not specified, no applications are excluded.
 	ExcludeAppList []*string `json:"ExcludeAppList,omitempty" xml:"ExcludeAppList,omitempty" type:"Repeated"`
-	// The list of file paths in the Android container to exclude from the backup.
-	//
-	// example:
-	//
-	// /data/exclude.txt
+	// The list of file paths in the Android container to exclude during backup.
 	ExcludeSourceFilePathList []*string `json:"ExcludeSourceFilePathList,omitempty" xml:"ExcludeSourceFilePathList,omitempty" type:"Repeated"`
 	// The list of application package names to back up.
-	//
-	// example:
-	//
-	// com.example.xhs
 	SourceAppList []*string `json:"SourceAppList,omitempty" xml:"SourceAppList,omitempty" type:"Repeated"`
 	// The list of file paths to back up.
-	//
-	// example:
-	//
-	// /data
 	SourceFilePathList []*string `json:"SourceFilePathList,omitempty" xml:"SourceFilePathList,omitempty" type:"Repeated"`
-	// The domain name of the backup endpoint.
+	// The domain name of the backup address.
 	//
 	// > If you upload the file to an OSS bucket, call the describeBuckets operation to obtain the bucket. If the cloud phone and the bucket are in the same region, obtain the intranetEndpoint field. If they are in different regions, obtain the extranetEndpoint field.
 	//
@@ -136,6 +124,10 @@ func (s *BackupFileRequest) GetBackupFileName() *string {
 
 func (s *BackupFileRequest) GetBackupFilePath() *string {
 	return s.BackupFilePath
+}
+
+func (s *BackupFileRequest) GetBackupType() *string {
+	return s.BackupType
 }
 
 func (s *BackupFileRequest) GetCustomScripts() []*BackupFileRequestCustomScripts {
@@ -187,6 +179,11 @@ func (s *BackupFileRequest) SetBackupFileName(v string) *BackupFileRequest {
 
 func (s *BackupFileRequest) SetBackupFilePath(v string) *BackupFileRequest {
 	s.BackupFilePath = &v
+	return s
+}
+
+func (s *BackupFileRequest) SetBackupType(v string) *BackupFileRequest {
+	s.BackupType = &v
 	return s
 }
 
@@ -250,25 +247,25 @@ type BackupFileRequestCustomScripts struct {
 	//
 	// my-bucket
 	OssBucket *string `json:"OssBucket,omitempty" xml:"OssBucket,omitempty"`
-	// The internal endpoint of the user OSS, which must end with -internal.aliyuncs.com.
+	// The internal endpoint of the user OSS (must end with -internal.aliyuncs.com).
 	//
 	// example:
 	//
 	// oss-cn-hangzhou-internal.aliyuncs.com
 	OssEndpoint *string `json:"OssEndpoint,omitempty" xml:"OssEndpoint,omitempty"`
-	// The objectKey of the user OSS, which is the path of the script in the bucket.
+	// The objectKey of the user OSS (the path of the script in the bucket).
 	//
 	// example:
 	//
 	// script/backup.sh
 	OssObjectKey *string `json:"OssObjectKey,omitempty" xml:"OssObjectKey,omitempty"`
-	// The region of the user OSS bucket, which must be the same as the instance region.
+	// The region of the user OSS bucket (must be the same as the instance region).
 	//
 	// example:
 	//
 	// cn-hangzhou
 	OssRegion *string `json:"OssRegion,omitempty" xml:"OssRegion,omitempty"`
-	// Optional. The list of instance IDs bound to this script, which must be a subset of the current AndroidInstanceIdList. If this parameter is not specified, the script serves as the full fallback script for the current task. The maximum number of instance IDs is 100.
+	// Optional. The list of instance IDs bound to this script, which must be a subset of the current AndroidInstanceIdList. If this parameter is not specified, the script serves as the full fallback script for this task. Maximum 100.
 	//
 	// example:
 	//

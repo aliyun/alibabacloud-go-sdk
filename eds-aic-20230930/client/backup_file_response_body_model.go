@@ -27,10 +27,6 @@ type BackupFileResponseBody struct {
 	// 1
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
 	// The returned result object.
-	//
-	// example:
-	//
-	// 6C8439B9-7DBF-57F4-92AE-55A9B9D3****
 	Data []*BackupFileResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The request ID.
 	//

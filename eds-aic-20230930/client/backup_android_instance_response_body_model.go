@@ -26,15 +26,15 @@ type BackupAndroidInstanceResponseBody struct {
 	//
 	// 1
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The returned result object.
+	// The result object.
 	Data []*BackupAndroidInstanceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 440D7342-5FC2-5E7C-B2DB-D0B4EAC2BDF1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//
@@ -100,13 +100,13 @@ func (s *BackupAndroidInstanceResponseBody) Validate() error {
 }
 
 type BackupAndroidInstanceResponseBodyData struct {
-	// The cloud phone instance ID.
+	// The instance ID of the cloud phone.
 	//
 	// example:
 	//
 	// acp-34pqe4r0kd9kn****
 	AndroidInstanceId *string `json:"AndroidInstanceId,omitempty" xml:"AndroidInstanceId,omitempty"`
-	// The backup file ID.
+	// The ID of the backup file.
 	//
 	// example:
 	//
@@ -118,7 +118,7 @@ type BackupAndroidInstanceResponseBodyData struct {
 	//
 	// a-58ftsoo90p0qa****.ab
 	BackupFileName *string `json:"BackupFileName,omitempty" xml:"BackupFileName,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//

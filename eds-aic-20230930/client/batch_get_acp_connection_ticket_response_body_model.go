@@ -108,7 +108,7 @@ type BatchGetAcpConnectionTicketResponseBodyInstanceConnectionModels struct {
 	//
 	// cn-hangzhou@c9f5c2e8-f5c4-4b01-8602-000cae94****
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The task status. A value of FINISHED indicates that you can obtain the ticket from the Ticket field. Otherwise, you must use the TaskId to call this operation and query the ticket generation result.
+	// The task status. A value of FINISHED indicates that you can obtain the ticket from the Ticket field. Otherwise, you must call this operation by using the TaskId to query the ticket generation result.
 	//
 	// example:
 	//
