@@ -13,6 +13,10 @@ type iCreateEmbodiedAIPlatformShrinkRequest interface {
 	GetDBClusterId() *string
 	SetDeviceCount(v int32) *CreateEmbodiedAIPlatformShrinkRequest
 	GetDeviceCount() *int32
+	SetEnableLakeCache(v bool) *CreateEmbodiedAIPlatformShrinkRequest
+	GetEnableLakeCache() *bool
+	SetLakeCacheCapacityTB(v int64) *CreateEmbodiedAIPlatformShrinkRequest
+	GetLakeCacheCapacityTB() *int64
 	SetPlatformName(v string) *CreateEmbodiedAIPlatformShrinkRequest
 	GetPlatformName() *string
 	SetRayConfigShrink(v string) *CreateEmbodiedAIPlatformShrinkRequest
@@ -26,7 +30,7 @@ type iCreateEmbodiedAIPlatformShrinkRequest interface {
 }
 
 type CreateEmbodiedAIPlatformShrinkRequest struct {
-	// The instance cluster ID.
+	// The cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -34,15 +38,27 @@ type CreateEmbodiedAIPlatformShrinkRequest struct {
 	//
 	// amv-bp11q28kvl688****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The device count.
+	// The number of embodied devices.
 	//
 	// example:
 	//
 	// 3
 	DeviceCount *int32 `json:"DeviceCount,omitempty" xml:"DeviceCount,omitempty"`
+	// Specifies whether to enable LakeCache acceleration.
+	//
+	// example:
+	//
+	// true
+	EnableLakeCache *bool `json:"EnableLakeCache,omitempty" xml:"EnableLakeCache,omitempty"`
+	// The cluster capacity when LakeCache acceleration is enabled.
+	//
+	// example:
+	//
+	// 8
+	LakeCacheCapacityTB *int64 `json:"LakeCacheCapacityTB,omitempty" xml:"LakeCacheCapacityTB,omitempty"`
 	// The name of the embodied intelligence multimodal data platform.
 	//
-	// > The name can contain lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. The name can be up to 16 characters in length.
+	// > It must consist of lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. It can be up to 16 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -88,6 +104,14 @@ func (s *CreateEmbodiedAIPlatformShrinkRequest) GetDeviceCount() *int32 {
 	return s.DeviceCount
 }
 
+func (s *CreateEmbodiedAIPlatformShrinkRequest) GetEnableLakeCache() *bool {
+	return s.EnableLakeCache
+}
+
+func (s *CreateEmbodiedAIPlatformShrinkRequest) GetLakeCacheCapacityTB() *int64 {
+	return s.LakeCacheCapacityTB
+}
+
 func (s *CreateEmbodiedAIPlatformShrinkRequest) GetPlatformName() *string {
 	return s.PlatformName
 }
@@ -115,6 +139,16 @@ func (s *CreateEmbodiedAIPlatformShrinkRequest) SetDBClusterId(v string) *Create
 
 func (s *CreateEmbodiedAIPlatformShrinkRequest) SetDeviceCount(v int32) *CreateEmbodiedAIPlatformShrinkRequest {
 	s.DeviceCount = &v
+	return s
+}
+
+func (s *CreateEmbodiedAIPlatformShrinkRequest) SetEnableLakeCache(v bool) *CreateEmbodiedAIPlatformShrinkRequest {
+	s.EnableLakeCache = &v
+	return s
+}
+
+func (s *CreateEmbodiedAIPlatformShrinkRequest) SetLakeCacheCapacityTB(v int64) *CreateEmbodiedAIPlatformShrinkRequest {
+	s.LakeCacheCapacityTB = &v
 	return s
 }
 

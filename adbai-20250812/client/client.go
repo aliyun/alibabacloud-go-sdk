@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("ADBAI")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
@@ -142,7 +150,7 @@ func (client *Client) CreateAgentPlatform(request *CreateAgentPlatformRequest) (
 //
 // Description:
 //
-// Queries the actual resource amount corresponding to the backend of the instance ontology count.
+// Used to view the actual resource volume corresponding to the backend of the instance device count.
 //
 // @param tmpReq - CreateEmbodiedAIPlatformRequest
 //
@@ -173,6 +181,14 @@ func (client *Client) CreateEmbodiedAIPlatformWithOptions(tmpReq *CreateEmbodied
 
 	if !dara.IsNil(request.DeviceCount) {
 		query["DeviceCount"] = request.DeviceCount
+	}
+
+	if !dara.IsNil(request.EnableLakeCache) {
+		query["EnableLakeCache"] = request.EnableLakeCache
+	}
+
+	if !dara.IsNil(request.LakeCacheCapacityTB) {
+		query["LakeCacheCapacityTB"] = request.LakeCacheCapacityTB
 	}
 
 	if !dara.IsNil(request.PlatformName) {
@@ -224,7 +240,7 @@ func (client *Client) CreateEmbodiedAIPlatformWithOptions(tmpReq *CreateEmbodied
 //
 // Description:
 //
-// Queries the actual resource amount corresponding to the backend of the instance ontology count.
+// Used to view the actual resource volume corresponding to the backend of the instance device count.
 //
 // @param request - CreateEmbodiedAIPlatformRequest
 //
@@ -492,11 +508,11 @@ func (client *Client) DeleteEmbodiedAIPlatform(request *DeleteEmbodiedAIPlatform
 
 // Summary:
 //
-// Deletes an ADB multimodal knowledge base.
+// Deletes an AnalyticDB for MySQL multimodal knowledge base.
 //
 // Description:
 //
-// Deletes an ADB multimodal knowledge base.
+// Deletes an AnalyticDB for MySQL multimodal knowledge base.
 //
 // @param request - DeleteMultiModalKnowledgeBaseRequest
 //
@@ -548,11 +564,11 @@ func (client *Client) DeleteMultiModalKnowledgeBaseWithOptions(request *DeleteMu
 
 // Summary:
 //
-// Deletes an ADB multimodal knowledge base.
+// Deletes an AnalyticDB for MySQL multimodal knowledge base.
 //
 // Description:
 //
-// Deletes an ADB multimodal knowledge base.
+// Deletes an AnalyticDB for MySQL multimodal knowledge base.
 //
 // @param request - DeleteMultiModalKnowledgeBaseRequest
 //
@@ -753,7 +769,7 @@ func (client *Client) DescribeEapDeviceResourceAllocation(request *DescribeEapDe
 
 // Summary:
 //
-// Queries embodied intelligence multimodal data platforms.
+// Queries the embodied AI multimodal data platform.
 //
 // @param request - DescribeEmbodiedAIPlatformsRequest
 //
@@ -833,7 +849,7 @@ func (client *Client) DescribeEmbodiedAIPlatformsWithOptions(request *DescribeEm
 
 // Summary:
 //
-// Queries embodied intelligence multimodal data platforms.
+// Queries the embodied AI multimodal data platform.
 //
 // @param request - DescribeEmbodiedAIPlatformsRequest
 //

@@ -40,7 +40,7 @@ type DescribeEmbodiedAIPlatformsRequest struct {
 	//
 	// amv-bp11q28kvl688****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The end time of platform creation, used to filter query results. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+	// The end time of platform creation, used to filter queries. The time follows the ISO 8601 standard and is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -48,13 +48,13 @@ type DescribeEmbodiedAIPlatformsRequest struct {
 	//
 	// 2025-12-01T03:05Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// Use PageSize and PageNumber for pagination.
+	// For pagination, use the PageSize and PageNumber parameters.
 	//
 	// example:
 	//
 	// 30
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// Use PageSize and PageNumber for pagination.
+	// For pagination, use the PageSize and PageNumber parameters.
 	//
 	// example:
 	//
@@ -66,13 +66,13 @@ type DescribeEmbodiedAIPlatformsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page in a paged query. Default value: 30.
+	// The number of entries per page in a paging query. Default value: 30.
 	//
 	// example:
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The name of the embodied intelligence multimodal data platform.
+	// The name of the embodied AI multimodal data platform.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type DescribeEmbodiedAIPlatformsRequest struct {
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The start time of platform creation, used to filter query results. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+	// The start time of platform creation, used to filter queries. The time follows the ISO 8601 standard and is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//

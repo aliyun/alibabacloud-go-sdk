@@ -26,13 +26,13 @@ type iDescribeEmbodiedAIPlatformsResponseBody interface {
 }
 
 type DescribeEmbodiedAIPlatformsResponseBody struct {
-	// Use the paged query parameters PageSize, PageNumber, and TotalCount for paging.
+	// For paging query parameters, use PageSize, PageNumber, and TotalCount.
 	//
 	// example:
 	//
 	// 30
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// Use the paged query parameters PageSize, PageNumber, and TotalCount for paging.
+	// For paging query parameters, use PageSize, PageNumber, and TotalCount.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type DescribeEmbodiedAIPlatformsResponseBody struct {
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The list of embodied intelligence multimodal data platforms.
+	// The list of embodied AI multimodal data platforms.
 	Platforms []*DescribeEmbodiedAIPlatformsResponseBodyPlatforms `json:"Platforms,omitempty" xml:"Platforms,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -155,24 +155,31 @@ type DescribeEmbodiedAIPlatformsResponseBodyPlatforms struct {
 	//
 	// example:
 	//
-	// 2025-12-01 14:55:36
+	// 1793702212000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The webserver configuration of the platform.
+	// The web server configuration of the platform.
 	EapConfig *DescribeEmbodiedAIPlatformsResponseBodyPlatformsEapConfig `json:"EapConfig,omitempty" xml:"EapConfig,omitempty" type:"Struct"`
-	// The lake storage name.
+	// The name of the bound LakeCache cluster.
+	//
+	// example:
+	//
+	// lc-xxx
+	LakeCacheClusterName *string `json:"LakeCacheClusterName,omitempty" xml:"LakeCacheClusterName,omitempty"`
+	// The name of the lake storage.
 	//
 	// example:
 	//
 	// adb-lake-cn-beijing-5q1w******
 	OssBucketName *string `json:"OssBucketName,omitempty" xml:"OssBucketName,omitempty"`
-	// The platform name.
+	// The name of the platform.
 	//
 	// example:
 	//
 	// platform1
 	PlatformName *string `json:"PlatformName,omitempty" xml:"PlatformName,omitempty"`
 	// The Ray specification information of the platform.
-	RayConfig      *DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfig      `json:"RayConfig,omitempty" xml:"RayConfig,omitempty" type:"Struct"`
+	RayConfig *DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfig `json:"RayConfig,omitempty" xml:"RayConfig,omitempty" type:"Struct"`
+	// The development and training resource configuration.
 	RayTrainConfig *DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfig `json:"RayTrainConfig,omitempty" xml:"RayTrainConfig,omitempty" type:"Struct"`
 	// The running status.
 	//
@@ -196,6 +203,10 @@ func (s *DescribeEmbodiedAIPlatformsResponseBodyPlatforms) GetCreateTime() *int6
 
 func (s *DescribeEmbodiedAIPlatformsResponseBodyPlatforms) GetEapConfig() *DescribeEmbodiedAIPlatformsResponseBodyPlatformsEapConfig {
 	return s.EapConfig
+}
+
+func (s *DescribeEmbodiedAIPlatformsResponseBodyPlatforms) GetLakeCacheClusterName() *string {
+	return s.LakeCacheClusterName
 }
 
 func (s *DescribeEmbodiedAIPlatformsResponseBodyPlatforms) GetOssBucketName() *string {
@@ -225,6 +236,11 @@ func (s *DescribeEmbodiedAIPlatformsResponseBodyPlatforms) SetCreateTime(v int64
 
 func (s *DescribeEmbodiedAIPlatformsResponseBodyPlatforms) SetEapConfig(v *DescribeEmbodiedAIPlatformsResponseBodyPlatformsEapConfig) *DescribeEmbodiedAIPlatformsResponseBodyPlatforms {
 	s.EapConfig = v
+	return s
+}
+
+func (s *DescribeEmbodiedAIPlatformsResponseBodyPlatforms) SetLakeCacheClusterName(v string) *DescribeEmbodiedAIPlatformsResponseBodyPlatforms {
+	s.LakeCacheClusterName = &v
 	return s
 }
 
@@ -273,13 +289,13 @@ func (s *DescribeEmbodiedAIPlatformsResponseBodyPlatforms) Validate() error {
 }
 
 type DescribeEmbodiedAIPlatformsResponseBodyPlatformsEapConfig struct {
-	// The public network access address of the platform webserver.
+	// The public network access address of the web server of the platform.
 	//
 	// example:
 	//
 	// http://amv-2z******-***-roboto.ads.example.com:80
 	WebserverAddress *string `json:"WebserverAddress,omitempty" xml:"WebserverAddress,omitempty"`
-	// The webserver specification of the platform.
+	// The specification of the web server.
 	//
 	// example:
 	//
@@ -318,23 +334,23 @@ func (s *DescribeEmbodiedAIPlatformsResponseBodyPlatformsEapConfig) Validate() e
 }
 
 type DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfig struct {
-	// The Ray cluster type. Valid values:
+	// The type of the Ray cluster. Valid values:
 	//
-	// - BASIC: basic type without high availability.
+	// - BASIC: Basic type, not highly available.
 	//
-	// - HIGH_AVAILABILITY: high-availability type.
+	// - HIGH_AVAILABILITY: High-availability type.
 	//
 	// example:
 	//
-	// BASIC
+	// Basic
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The disk size of the head node.
+	// The disk capacity of the head node.
 	//
 	// example:
 	//
 	// 100G
 	HeadDiskCapacity *string `json:"HeadDiskCapacity,omitempty" xml:"HeadDiskCapacity,omitempty"`
-	// The node specifications of the head node.
+	// The head node specifications.
 	//
 	// example:
 	//
@@ -346,19 +362,19 @@ type DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfig struct {
 	//
 	// CPU
 	HeadSpecType *string `json:"HeadSpecType,omitempty" xml:"HeadSpecType,omitempty"`
-	// The Ray cluster address.
+	// The address of the Ray cluster.
 	//
 	// example:
 	//
 	// http://ray-cluster-address.example.com
 	RayClusterAddress *string `json:"RayClusterAddress,omitempty" xml:"RayClusterAddress,omitempty"`
-	// The Ray Dashboard address.
+	// The address of the Ray dashboard.
 	//
 	// example:
 	//
 	// http://ray-dashboard-address.example.com
 	RayDashboardAddress *string `json:"RayDashboardAddress,omitempty" xml:"RayDashboardAddress,omitempty"`
-	// The Ray Grafana address.
+	// The address of Ray Grafana.
 	//
 	// example:
 	//
@@ -486,19 +502,19 @@ type DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfigWorkerGroups struc
 	//
 	// 1
 	MinWorkerQuantity *int32 `json:"MinWorkerQuantity,omitempty" xml:"MinWorkerQuantity,omitempty"`
-	// The disk size of each worker.
+	// The disk capacity per worker.
 	//
 	// example:
 	//
 	// 100G
 	WorkerDiskCapacity *string `json:"WorkerDiskCapacity,omitempty" xml:"WorkerDiskCapacity,omitempty"`
-	// The worker resource model.
+	// The resource specification of the worker.
 	//
 	// example:
 	//
 	// large
 	WorkerSpecName *string `json:"WorkerSpecName,omitempty" xml:"WorkerSpecName,omitempty"`
-	// The Ray worker resource type.
+	// The resource type of the Ray worker.
 	//
 	// example:
 	//
@@ -582,8 +598,15 @@ func (s *DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayConfigWorkerGroups) 
 }
 
 type DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfig struct {
-	CpuAcu         *int64                                                                        `json:"CpuAcu,omitempty" xml:"CpuAcu,omitempty"`
-	GpuSpecs       []*DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigGpuSpecs     `json:"GpuSpecs,omitempty" xml:"GpuSpecs,omitempty" type:"Repeated"`
+	// The number of CPU ACUs.
+	//
+	// example:
+	//
+	// 0
+	CpuAcu *int64 `json:"CpuAcu,omitempty" xml:"CpuAcu,omitempty"`
+	// The list of purchased GPU types.
+	GpuSpecs []*DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigGpuSpecs `json:"GpuSpecs,omitempty" xml:"GpuSpecs,omitempty" type:"Repeated"`
+	// The development machine configuration.
 	TerminalConfig *DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalConfig `json:"TerminalConfig,omitempty" xml:"TerminalConfig,omitempty" type:"Struct"`
 }
 
@@ -641,14 +664,20 @@ func (s *DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfig) Validat
 }
 
 type DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigGpuSpecs struct {
+	// The allocation unit.
+	//
 	// example:
 	//
 	// "1"
 	AllocateUnit *string `json:"AllocateUnit,omitempty" xml:"AllocateUnit,omitempty"`
+	// The number of GPUs.
+	//
 	// example:
 	//
 	// 1
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
+	// The GPU model.
+	//
 	// example:
 	//
 	// ADB.MLTensor.2
@@ -695,6 +724,7 @@ func (s *DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigGpuSpecs)
 }
 
 type DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalConfig struct {
+	// The image repository configuration.
 	AcrConfig *DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalConfigAcrConfig `json:"AcrConfig,omitempty" xml:"AcrConfig,omitempty" type:"Struct"`
 }
 
@@ -725,11 +755,16 @@ func (s *DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalC
 }
 
 type DescribeEmbodiedAIPlatformsResponseBodyPlatformsRayTrainConfigTerminalConfigAcrConfig struct {
+	// The instance ID of the image repository.
+	//
 	// example:
 	//
 	// cri-***
-	InstanceId *string   `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The address of the image repository instance.
 	Namespaces []*string `json:"Namespaces,omitempty" xml:"Namespaces,omitempty" type:"Repeated"`
+	// The namespace.
+	//
 	// example:
 	//
 	// example-vpc.example-region.cr.aliyuncs.com

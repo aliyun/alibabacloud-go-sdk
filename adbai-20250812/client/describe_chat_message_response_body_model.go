@@ -421,7 +421,7 @@ type DescribeChatMessageResponseBodyContent struct {
 	//
 	// example:
 	//
-	// 3 MB\\n-
+	// 3 MB\n-
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 	// The message type.
 	//
@@ -539,19 +539,19 @@ func (s *DescribeChatMessageResponseBodyContent) Validate() error {
 }
 
 type DescribeChatMessageResponseBodyContentData struct {
-	// The ID of the invoked data API.
+	// The ID of the called data API.
 	//
 	// example:
 	//
 	// call_e0e9ee423c7e4ba88d058fd6
 	CallId *string `json:"CallId,omitempty" xml:"CallId,omitempty"`
-	// The name of the invoked data API.
+	// The name of the called data API.
 	//
 	// example:
 	//
 	// describeScalingRecommendation
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The output of the invoked data API.
+	// The output of the called data API.
 	//
 	// example:
 	//
@@ -599,25 +599,25 @@ func (s *DescribeChatMessageResponseBodyContentData) Validate() error {
 }
 
 type DescribeChatMessageResponseBodyData struct {
-	// The parameters of the invoked data API.
+	// The parameters of the called data API.
 	//
 	// example:
 	//
 	// {"instanceName": "amv-bp1b9y9xhvpzm9p0", "pageNumber": 1, "pageSize": 10}
 	Arguments *string `json:"Arguments,omitempty" xml:"Arguments,omitempty"`
-	// The ID of the invoked data API.
+	// The ID of the called data API.
 	//
 	// example:
 	//
 	// call_1891f1689bc44ab292aadff3
 	CallId *string `json:"CallId,omitempty" xml:"CallId,omitempty"`
-	// The name of the invoked data API.
+	// The name of the called data API.
 	//
 	// example:
 	//
 	// describeScalingRecommendation
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The output of the invoked data API.
+	// The output of the called data API.
 	//
 	// example:
 	//

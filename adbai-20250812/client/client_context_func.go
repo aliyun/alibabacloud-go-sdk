@@ -76,7 +76,7 @@ func (client *Client) CreateAgentPlatformWithContext(ctx context.Context, tmpReq
 //
 // Description:
 //
-// Queries the actual resource amount corresponding to the backend of the instance ontology count.
+// Used to view the actual resource volume corresponding to the backend of the instance device count.
 //
 // @param tmpReq - CreateEmbodiedAIPlatformRequest
 //
@@ -107,6 +107,14 @@ func (client *Client) CreateEmbodiedAIPlatformWithContext(ctx context.Context, t
 
 	if !dara.IsNil(request.DeviceCount) {
 		query["DeviceCount"] = request.DeviceCount
+	}
+
+	if !dara.IsNil(request.EnableLakeCache) {
+		query["EnableLakeCache"] = request.EnableLakeCache
+	}
+
+	if !dara.IsNil(request.LakeCacheCapacityTB) {
+		query["LakeCacheCapacityTB"] = request.LakeCacheCapacityTB
 	}
 
 	if !dara.IsNil(request.PlatformName) {
@@ -346,11 +354,11 @@ func (client *Client) DeleteEmbodiedAIPlatformWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Deletes an ADB multimodal knowledge base.
+// Deletes an AnalyticDB for MySQL multimodal knowledge base.
 //
 // Description:
 //
-// Deletes an ADB multimodal knowledge base.
+// Deletes an AnalyticDB for MySQL multimodal knowledge base.
 //
 // @param request - DeleteMultiModalKnowledgeBaseRequest
 //
@@ -541,7 +549,7 @@ func (client *Client) DescribeEapDeviceResourceAllocationWithContext(ctx context
 
 // Summary:
 //
-// Queries embodied intelligence multimodal data platforms.
+// Queries the embodied AI multimodal data platform.
 //
 // @param request - DescribeEmbodiedAIPlatformsRequest
 //

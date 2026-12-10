@@ -13,6 +13,10 @@ type iCreateEmbodiedAIPlatformRequest interface {
 	GetDBClusterId() *string
 	SetDeviceCount(v int32) *CreateEmbodiedAIPlatformRequest
 	GetDeviceCount() *int32
+	SetEnableLakeCache(v bool) *CreateEmbodiedAIPlatformRequest
+	GetEnableLakeCache() *bool
+	SetLakeCacheCapacityTB(v int64) *CreateEmbodiedAIPlatformRequest
+	GetLakeCacheCapacityTB() *int64
 	SetPlatformName(v string) *CreateEmbodiedAIPlatformRequest
 	GetPlatformName() *string
 	SetRayConfig(v *CreateEmbodiedAIPlatformRequestRayConfig) *CreateEmbodiedAIPlatformRequest
@@ -26,7 +30,7 @@ type iCreateEmbodiedAIPlatformRequest interface {
 }
 
 type CreateEmbodiedAIPlatformRequest struct {
-	// The instance cluster ID.
+	// The cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -34,15 +38,27 @@ type CreateEmbodiedAIPlatformRequest struct {
 	//
 	// amv-bp11q28kvl688****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The device count.
+	// The number of embodied devices.
 	//
 	// example:
 	//
 	// 3
 	DeviceCount *int32 `json:"DeviceCount,omitempty" xml:"DeviceCount,omitempty"`
+	// Specifies whether to enable LakeCache acceleration.
+	//
+	// example:
+	//
+	// true
+	EnableLakeCache *bool `json:"EnableLakeCache,omitempty" xml:"EnableLakeCache,omitempty"`
+	// The cluster capacity when LakeCache acceleration is enabled.
+	//
+	// example:
+	//
+	// 8
+	LakeCacheCapacityTB *int64 `json:"LakeCacheCapacityTB,omitempty" xml:"LakeCacheCapacityTB,omitempty"`
 	// The name of the embodied intelligence multimodal data platform.
 	//
-	// > The name can contain lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. The name can be up to 16 characters in length.
+	// > It must consist of lowercase letters, digits, and underscores. It must start with a letter and end with a letter or digit. It can be up to 16 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -88,6 +104,14 @@ func (s *CreateEmbodiedAIPlatformRequest) GetDeviceCount() *int32 {
 	return s.DeviceCount
 }
 
+func (s *CreateEmbodiedAIPlatformRequest) GetEnableLakeCache() *bool {
+	return s.EnableLakeCache
+}
+
+func (s *CreateEmbodiedAIPlatformRequest) GetLakeCacheCapacityTB() *int64 {
+	return s.LakeCacheCapacityTB
+}
+
 func (s *CreateEmbodiedAIPlatformRequest) GetPlatformName() *string {
 	return s.PlatformName
 }
@@ -115,6 +139,16 @@ func (s *CreateEmbodiedAIPlatformRequest) SetDBClusterId(v string) *CreateEmbodi
 
 func (s *CreateEmbodiedAIPlatformRequest) SetDeviceCount(v int32) *CreateEmbodiedAIPlatformRequest {
 	s.DeviceCount = &v
+	return s
+}
+
+func (s *CreateEmbodiedAIPlatformRequest) SetEnableLakeCache(v bool) *CreateEmbodiedAIPlatformRequest {
+	s.EnableLakeCache = &v
+	return s
+}
+
+func (s *CreateEmbodiedAIPlatformRequest) SetLakeCacheCapacityTB(v int64) *CreateEmbodiedAIPlatformRequest {
+	s.LakeCacheCapacityTB = &v
 	return s
 }
 
@@ -158,11 +192,11 @@ func (s *CreateEmbodiedAIPlatformRequest) Validate() error {
 }
 
 type CreateEmbodiedAIPlatformRequestRayConfig struct {
-	// The Ray cluster type. Valid values:
+	// The type of the Ray cluster. Valid values:
 	//
-	// - BASIC: basic type, non-high-availability.
+	// - BASIC: Basic type, non-high-availability.
 	//
-	// - HIGH_AVAILABILITY: high-availability type.
+	// - HIGH_AVAILABILITY: High-availability type.
 	//
 	// example:
 	//
@@ -174,7 +208,7 @@ type CreateEmbodiedAIPlatformRequestRayConfig struct {
 	//
 	// xlarge
 	HeadSpec *string `json:"HeadSpec,omitempty" xml:"HeadSpec,omitempty"`
-	// The list of Ray worker group configurations.
+	// The list of Ray worker group configuration information.
 	WorkerGroups []*CreateEmbodiedAIPlatformRequestRayConfigWorkerGroups `json:"WorkerGroups,omitempty" xml:"WorkerGroups,omitempty" type:"Repeated"`
 }
 
@@ -233,7 +267,7 @@ type CreateEmbodiedAIPlatformRequestRayConfigWorkerGroups struct {
 	//
 	// 1
 	AllocateUnit *string `json:"AllocateUnit,omitempty" xml:"AllocateUnit,omitempty"`
-	// The worker group name.
+	// The name of the worker group.
 	//
 	// example:
 	//
@@ -263,7 +297,7 @@ type CreateEmbodiedAIPlatformRequestRayConfigWorkerGroups struct {
 	//
 	// xlarge
 	WorkerSpecName *string `json:"WorkerSpecName,omitempty" xml:"WorkerSpecName,omitempty"`
-	// The worker node resource type.
+	// The resource type of the worker node.
 	//
 	// example:
 	//
@@ -348,8 +382,12 @@ func (s *CreateEmbodiedAIPlatformRequestRayConfigWorkerGroups) Validate() error 
 
 type CreateEmbodiedAIPlatformRequestRayTrainConfig struct {
 	// The number of CPU ACUs to purchase.
+	//
+	// example:
+	//
+	// 0
 	CpuAcu *int64 `json:"CpuAcu,omitempty" xml:"CpuAcu,omitempty"`
-	// The list of GPU model types to purchase.
+	// The list of GPU models to purchase.
 	GpuSpecs []*CreateEmbodiedAIPlatformRequestRayTrainConfigGpuSpecs `json:"GpuSpecs,omitempty" xml:"GpuSpecs,omitempty" type:"Repeated"`
 	// The development machine configuration.
 	TerminalConfig *CreateEmbodiedAIPlatformRequestRayTrainConfigTerminalConfig `json:"TerminalConfig,omitempty" xml:"TerminalConfig,omitempty" type:"Struct"`
@@ -415,7 +453,7 @@ type CreateEmbodiedAIPlatformRequestRayTrainConfigGpuSpecs struct {
 	//
 	// "1"
 	AllocateUnit *string `json:"AllocateUnit,omitempty" xml:"AllocateUnit,omitempty"`
-	// The number of GPU cards.
+	// The number of GPUs.
 	//
 	// example:
 	//
@@ -500,15 +538,15 @@ func (s *CreateEmbodiedAIPlatformRequestRayTrainConfigTerminalConfig) Validate()
 }
 
 type CreateEmbodiedAIPlatformRequestRayTrainConfigTerminalConfigAcrConfig struct {
-	// The image repository instance ID.
+	// The instance ID of the image repository.
 	//
 	// example:
 	//
 	// cri-***
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The namespace list.
+	// The list of namespaces.
 	Namespaces []*string `json:"Namespaces,omitempty" xml:"Namespaces,omitempty" type:"Repeated"`
-	// The image repository instance address.
+	// The address of the image repository instance.
 	//
 	// example:
 	//

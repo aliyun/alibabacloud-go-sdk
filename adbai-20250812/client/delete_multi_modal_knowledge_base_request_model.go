@@ -24,7 +24,12 @@ type DeleteMultiModalKnowledgeBaseRequest struct {
 	//
 	// amv-bp11q28kvl688****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	MmkbName    *string `json:"MmkbName,omitempty" xml:"MmkbName,omitempty"`
+	// The name of the AnalyticDB for MySQL multimodal knowledge base to delete.
+	//
+	// example:
+	//
+	// crxe_lk21uonr9wvc5r8z
+	MmkbName *string `json:"MmkbName,omitempty" xml:"MmkbName,omitempty"`
 	// The region ID.
 	//
 	// > You can call the DescribeRegions operation to query the region ID of a specified Data Lakehouse Edition cluster.

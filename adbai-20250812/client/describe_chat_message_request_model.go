@@ -44,8 +44,14 @@ type DescribeChatMessageRequest struct {
 	//
 	// df94eec5-3d95-435c-87d4-43e8bb3f9519
 	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
+	// The name of the diagnostic skill used to process the current conversation.
+	//
 	// if can be null:
 	// true
+	//
+	// example:
+	//
+	// alibabacloud-analyticdb-mysql-copilot
 	Skill *string `json:"Skill,omitempty" xml:"Skill,omitempty"`
 	// The time zone.
 	//
