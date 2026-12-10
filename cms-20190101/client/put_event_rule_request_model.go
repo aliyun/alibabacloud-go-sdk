@@ -34,15 +34,15 @@ type PutEventRuleRequest struct {
 	//
 	// Event alert test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The pattern of the event-triggered alert rule.
+	// The event pattern of the event-triggered alert rule.
 	//
 	// This parameter is required.
 	EventPattern []*PutEventRuleRequestEventPattern `json:"EventPattern,omitempty" xml:"EventPattern,omitempty" type:"Repeated"`
 	// The type of the event-triggered alert rule. Valid values:
 	//
-	// - SYSTEM: system event.
+	// - SYSTEM: system event
 	//
-	// - CUSTOM: custom event.
+	// - CUSTOM: custom event
 	//
 	// example:
 	//
@@ -71,9 +71,9 @@ type PutEventRuleRequest struct {
 	SilenceTime *int64 `json:"SilenceTime,omitempty" xml:"SilenceTime,omitempty"`
 	// The status of the event-triggered alert rule. Valid values:
 	//
-	// - ENABLED: Enabled.
+	// - ENABLED: enabled
 	//
-	// - DISABLED: Disabled.
+	// - DISABLED: disabled
 	//
 	// example:
 	//
@@ -175,49 +175,37 @@ func (s *PutEventRuleRequest) Validate() error {
 }
 
 type PutEventRuleRequestEventPattern struct {
-	// The keyword for event filtering. When the event content contains this keyword, an alert is automatically triggered.
+	// The event filter keywords. If the event content contains the keyword, an alert is automatically triggered.
 	//
 	// example:
 	//
 	// Stopping
 	CustomFilters *string `json:"CustomFilters,omitempty" xml:"CustomFilters,omitempty"`
-	// The type of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:
+	// The event types of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:
 	//
-	// - StatusNotification: fault notification.
+	// - StatusNotification: fault notification
 	//
-	// - Exception: exception.
+	// - Exception: exception
 	//
-	// - Maintenance: O&M.
+	// - Maintenance: O&M
 	//
-	// - \*: unlimited.
-	//
-	// example:
-	//
-	// Exception
+	// - *: unlimited
 	EventTypeList []*string `json:"EventTypeList,omitempty" xml:"EventTypeList,omitempty" type:"Repeated"`
-	// The level of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:
+	// The levels of the event-triggered alert rule. Valid values of N: 1 to 50. Valid values:
 	//
-	// - CRITICAL: critical.
+	// - CRITICAL: critical
 	//
-	// - WARN: warning.
+	// - WARN: warning
 	//
-	// - INFO: information.
+	// - INFO: information
 	//
-	// - \*: all levels.
-	//
-	// example:
-	//
-	// CRITICAL
+	// - *: all levels
 	LevelList []*string `json:"LevelList,omitempty" xml:"LevelList,omitempty" type:"Repeated"`
-	// The name of the event-triggered alert rule. Valid values of N: 1 to 50.
-	//
-	// example:
-	//
-	// Agent_Status_Stopped
+	// The names of the event-triggered alert rules. Valid values of N: 1 to 50.
 	NameList []*string `json:"NameList,omitempty" xml:"NameList,omitempty" type:"Repeated"`
-	// The Alibaba Cloud service type. Valid values of N: 1 to 50.
+	// The types of Alibaba Cloud services. Valid values of N: 1 to 50.
 	//
-	// >For information about the Alibaba Cloud services supported by event-triggered alert rules, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
+	// > For more information about the Alibaba Cloud services supported by event-triggered alert rules, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
 	//
 	// This parameter is required.
 	//
@@ -225,19 +213,15 @@ type PutEventRuleRequestEventPattern struct {
 	//
 	// ecs
 	Product *string `json:"Product,omitempty" xml:"Product,omitempty"`
-	// The SQL filter for events. When the event content meets the SQL condition, an alert is automatically triggered.
+	// The SQL event filter. If the event content meets the SQL conditions, an alert is automatically triggered.
 	//
-	// > The syntax of the SQL event filter is consistent with the query syntax of Simple Log Service (SLS).
+	// > The syntax of the SQL event filter is consistent with the query syntax of Simple Log Service.
 	//
 	// example:
 	//
 	// 192.168.XX.XX and Executed
 	SQLFilter *string `json:"SQLFilter,omitempty" xml:"SQLFilter,omitempty"`
-	// The status of the event-triggered alert rule. Valid values of N: 1 to 50.
-	//
-	// example:
-	//
-	// Failed
+	// The statuses of the event-triggered alert rule. Valid values of N: 1 to 50.
 	StatusList []*string `json:"StatusList,omitempty" xml:"StatusList,omitempty" type:"Repeated"`
 }
 

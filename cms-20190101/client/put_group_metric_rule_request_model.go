@@ -59,17 +59,17 @@ type PutGroupMetricRuleRequest struct {
 	Escalations *PutGroupMetricRuleRequestEscalations `json:"Escalations,omitempty" xml:"Escalations,omitempty" type:"Struct"`
 	// The abbreviation of the Alibaba Cloud service name.
 	//
-	// For information about how to obtain the abbreviation of the Alibaba Cloud service name, see `metricCategory` in the `Labels` response parameter of the [DescribeProjectMeta](https://help.aliyun.com/document_detail/114916.html) operation.
+	// For more information about how to obtain the abbreviation of an Alibaba Cloud service name, see the `metricCategory` field in the `Labels` response parameter of the [DescribeProjectMeta](https://help.aliyun.com/document_detail/114916.html) operation.
 	//
 	// example:
 	//
 	// ECS
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// Ensures the idempotence of the request. You can generate a unique value for this parameter from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
+	// The client token that is used to ensure the idempotence of the request. You can generate the value from your client. Make sure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
 	//
 	// example:
 	//
-	// xxxx
+	// 550e8400-e29b-41d4-a716-446655440000
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The alert contact group.
 	//
@@ -87,9 +87,9 @@ type PutGroupMetricRuleRequest struct {
 	Dimensions *string `json:"Dimensions,omitempty" xml:"Dimensions,omitempty"`
 	// Specifies whether to only precheck the request. Valid values:
 	//
-	// - **true**: sends a precheck request. The system does not bind the security group to the instance. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the system returns an error. If the request passes the precheck, the system returns the `DryRunOperation` error code.
+	// - **true**: A check request is sent, and no security group is associated with the instance. Check items include whether required parameters are specified, the request format, and service limits. If the check fails, an error is returned. If the check succeeds, the error code `DryRunOperation` is returned.
 	//
-	// - **false**: sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation. This is the default value.
+	// - **false**: A normal request is sent. If the check succeeds, an HTTP 2xx status code is returned and the operation is performed. This is the default value.
 	//
 	// example:
 	//
@@ -117,9 +117,9 @@ type PutGroupMetricRuleRequest struct {
 	//
 	// {"/dev/xvda":"d-m5e6yphgzn3aprwu****"}
 	ExtraDimensionJson *string `json:"ExtraDimensionJson,omitempty" xml:"ExtraDimensionJson,omitempty"`
-	// The application group ID.
+	// The ID of the application group.
 	//
-	// For information about how to obtain the application group ID, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
+	// For more information about how to obtain the ID of an application group, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
 	//
 	// This parameter is required.
 	//
@@ -129,7 +129,7 @@ type PutGroupMetricRuleRequest struct {
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
 	// The detection period of the alert rule. Unit: seconds.
 	//
-	// > Set the detection period of the alert rule to the same value as the data reporting period. If the detection period is shorter than the data reporting period, alerts cannot be triggered due to insufficient data.
+	// > Set the detection period of the alert rule to the same as the data reporting period. If the detection period is shorter than the data reporting period, alerts may not be triggered due to insufficient data.
 	//
 	// example:
 	//
@@ -139,9 +139,9 @@ type PutGroupMetricRuleRequest struct {
 	//
 	// Alert notifications include the tags.
 	Labels []*PutGroupMetricRuleRequestLabels `json:"Labels,omitempty" xml:"Labels,omitempty" type:"Repeated"`
-	// The metric name.
+	// The name of the metric.
 	//
-	// For information about how to obtain the metric name, see [DescribeMetricMetaList](https://help.aliyun.com/document_detail/98846.html) or [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+	// For more information about how to obtain the name of a metric, see [DescribeMetricMetaList](https://help.aliyun.com/document_detail/98846.html) or [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
 	// This parameter is required.
 	//
@@ -151,7 +151,7 @@ type PutGroupMetricRuleRequest struct {
 	MetricName *string `json:"MetricName,omitempty" xml:"MetricName,omitempty"`
 	// The namespace of the Alibaba Cloud service.
 	//
-	// For information about how to obtain the namespace of the Alibaba Cloud service, see [DescribeMetricMetaList](https://help.aliyun.com/document_detail/98846.html) or [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+	// For more information about how to obtain the namespace of an Alibaba Cloud service, see [DescribeMetricMetaList](https://help.aliyun.com/document_detail/98846.html) or [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
 	// This parameter is required.
 	//
@@ -161,17 +161,17 @@ type PutGroupMetricRuleRequest struct {
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
 	// The action to take when no monitoring data is available. Valid values:
 	//
-	// - KEEP_LAST_STATE: no action is taken. This is the default value.
+	// - KEEP_LAST_STATE: No action is taken. This is the default value.
 	//
-	// - INSUFFICIENT_DATA: an alert indicating no data is triggered.
+	// - INSUFFICIENT_DATA: An alert indicating that no data is available is triggered.
 	//
-	// - OK: normal.
+	// - OK: A normal status is reported.
 	//
 	// example:
 	//
 	// KEEP_LAST_STATE
 	NoDataPolicy *string `json:"NoDataPolicy,omitempty" xml:"NoDataPolicy,omitempty"`
-	// The time range during which the alert rule is inactive.
+	// The inactive time range of the alert rule.
 	//
 	// example:
 	//
@@ -179,7 +179,7 @@ type PutGroupMetricRuleRequest struct {
 	NoEffectiveInterval *string `json:"NoEffectiveInterval,omitempty" xml:"NoEffectiveInterval,omitempty"`
 	// The advanced settings.
 	//
-	// Format: `{"key1":"value1","key2":"value2"}`. Example: `{"NotSendOK":true}`, which specifies whether to send alert recovery notifications. The key is `NotSendOK`, and the value is `true` (do not send) or `false` (send, default).
+	// Format: `{"key1":"value1","key2":"value2"}`. Example: `{"NotSendOK":true}`, which specifies whether to send alert recovery notifications. The key is `NotSendOK`, and the value is `true` (do not send) or `false` (send, which is the default).
 	//
 	// example:
 	//
@@ -193,11 +193,11 @@ type PutGroupMetricRuleRequest struct {
 	//
 	// 60
 	Period *string `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The alert rule ID.
+	// The ID of the alert rule.
 	//
-	// - When you create an alert rule for the application group, enter the alert rule ID.
+	// - If you create an alert rule for the application group, enter the ID of the alert rule.
 	//
-	// - When you modify a specified alert rule in the application group, you must obtain the alert rule ID. For information about how to obtain the alert rule ID, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
+	// - If you modify a specified alert rule in the application group, you must obtain the ID of the alert rule. For more information about how to obtain the ID of an alert rule, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
 	//
 	// This parameter is required.
 	//
@@ -205,11 +205,11 @@ type PutGroupMetricRuleRequest struct {
 	//
 	// 123456
 	RuleId *string `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-	// The alert rule name.
+	// The name of the alert rule.
 	//
-	// - When you create an alert rule for the application group, enter the alert rule name.
+	// - If you create an alert rule for the application group, enter the name of the alert rule.
 	//
-	// - When you modify a specified alert rule in the application group, you must obtain the alert rule name. For information about how to obtain the alert rule name, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
+	// - If you modify a specified alert rule in the application group, you must obtain the name of the alert rule. For more information about how to obtain the name of an alert rule, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
 	//
 	// This parameter is required.
 	//
@@ -217,7 +217,7 @@ type PutGroupMetricRuleRequest struct {
 	//
 	// Rule_01
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The mute period.
+	// The mute for epoch.
 	//
 	// Unit: seconds. Default value: 86400.
 	//
@@ -225,7 +225,7 @@ type PutGroupMetricRuleRequest struct {
 	//
 	// 86400
 	SilenceTime *int32 `json:"SilenceTime,omitempty" xml:"SilenceTime,omitempty"`
-	// The alert callback URL.
+	// The webhook URL that is called when an alert is triggered.
 	//
 	// Enter a publicly accessible URL. CloudMonitor pushes alert notifications to this URL by sending POST requests. Only HTTP is supported.
 	//
@@ -520,49 +520,49 @@ func (s *PutGroupMetricRuleRequestEscalations) Validate() error {
 }
 
 type PutGroupMetricRuleRequestEscalationsCritical struct {
-	// The threshold comparison operator for Critical alerts. Valid values:
+	// The comparison operator for the Critical-level threshold. Valid values:
 	//
-	// - GreaterThanOrEqualToThreshold: greater than or equal to the threshold.
+	// - GreaterThanOrEqualToThreshold: greater than or equal to.
 	//
-	// - GreaterThanThreshold: greater than the threshold.
+	// - GreaterThanThreshold: greater than.
 	//
-	// - LessThanOrEqualToThreshold: less than or equal to the threshold.
+	// - LessThanOrEqualToThreshold: less than or equal to.
 	//
-	// - LessThanThreshold: less than the threshold.
+	// - LessThanThreshold: less than.
 	//
-	// - NotEqualToThreshold: not equal to the threshold.
+	// - NotEqualToThreshold: not equal to.
 	//
-	// - GreaterThanYesterday: greater than the metric value at the same time yesterday.
+	// - GreaterThanYesterday: greater than the value at the same time yesterday.
 	//
-	// - LessThanYesterday: less than the metric value at the same time yesterday.
+	// - LessThanYesterday: less than the value at the same time yesterday.
 	//
-	// - GreaterThanLastWeek: greater than the metric value at the same time last week.
+	// - GreaterThanLastWeek: greater than the value at the same time last week.
 	//
-	// - LessThanLastWeek: less than the metric value at the same time last week.
+	// - LessThanLastWeek: less than the value at the same time last week.
 	//
-	// - GreaterThanLastPeriod: greater than the metric value in the last period.
+	// - GreaterThanLastPeriod: greater than the value in the last period.
 	//
-	// - LessThanLastPeriod: less than the metric value in the last period.
+	// - LessThanLastPeriod: less than the value in the last period.
 	//
 	// example:
 	//
 	// GreaterThanOrEqualToThreshold
 	ComparisonOperator *string `json:"ComparisonOperator,omitempty" xml:"ComparisonOperator,omitempty"`
-	// The statistical method for Critical alerts. Separate multiple statistical methods with commas (,).
+	// The statistical method for Critical-level alerts. Separate multiple statistical methods with commas (,).
 	//
-	// The valid values of this parameter are determined by the `Statistics` column corresponding to the `MetricName` of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For information about how to obtain the valid values of this parameter, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+	// The valid values of this parameter are determined by the `Statistics` column that corresponds to the `MetricName` of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
 	// example:
 	//
 	// Average
 	Statistics *string `json:"Statistics,omitempty" xml:"Statistics,omitempty"`
-	// The threshold for Critical alerts.
+	// The threshold for Critical-level alerts.
 	//
 	// example:
 	//
 	// 90
 	Threshold *string `json:"Threshold,omitempty" xml:"Threshold,omitempty"`
-	// The number of retries for Critical alerts.
+	// The number of retries for Critical-level alerts.
 	//
 	// example:
 	//
@@ -619,49 +619,49 @@ func (s *PutGroupMetricRuleRequestEscalationsCritical) Validate() error {
 }
 
 type PutGroupMetricRuleRequestEscalationsInfo struct {
-	// The threshold comparison operator for Info alerts. Valid values:
+	// The comparison operator for the Info-level threshold. Valid values:
 	//
-	// - GreaterThanOrEqualToThreshold: greater than or equal to the threshold.
+	// - GreaterThanOrEqualToThreshold: greater than or equal to.
 	//
-	// - GreaterThanThreshold: greater than the threshold.
+	// - GreaterThanThreshold: greater than.
 	//
-	// - LessThanOrEqualToThreshold: less than or equal to the threshold.
+	// - LessThanOrEqualToThreshold: less than or equal to.
 	//
-	// - LessThanThreshold: less than the threshold.
+	// - LessThanThreshold: less than.
 	//
-	// - NotEqualToThreshold: not equal to the threshold.
+	// - NotEqualToThreshold: not equal to.
 	//
-	// - GreaterThanYesterday: greater than the metric value at the same time yesterday.
+	// - GreaterThanYesterday: greater than the value at the same time yesterday.
 	//
-	// - LessThanYesterday: less than the metric value at the same time yesterday.
+	// - LessThanYesterday: less than the value at the same time yesterday.
 	//
-	// - GreaterThanLastWeek: greater than the metric value at the same time last week.
+	// - GreaterThanLastWeek: greater than the value at the same time last week.
 	//
-	// - LessThanLastWeek: less than the metric value at the same time last week.
+	// - LessThanLastWeek: less than the value at the same time last week.
 	//
-	// - GreaterThanLastPeriod: greater than the metric value in the last period.
+	// - GreaterThanLastPeriod: greater than the value in the last period.
 	//
-	// - LessThanLastPeriod: less than the metric value in the last period.
+	// - LessThanLastPeriod: less than the value in the last period.
 	//
 	// example:
 	//
 	// GreaterThanOrEqualToThreshold
 	ComparisonOperator *string `json:"ComparisonOperator,omitempty" xml:"ComparisonOperator,omitempty"`
-	// The statistical method for Info alerts. Separate multiple statistical methods with commas (,).
+	// The statistical method for Info-level alerts. Separate multiple statistical methods with commas (,).
 	//
-	// The valid values of this parameter are determined by the `Statistics` column corresponding to the `MetricName` of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For information about how to obtain the valid values of this parameter, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+	// The valid values of this parameter are determined by the `Statistics` column that corresponds to the `MetricName` of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
 	// example:
 	//
 	// Average
 	Statistics *string `json:"Statistics,omitempty" xml:"Statistics,omitempty"`
-	// The threshold for Info alerts.
+	// The threshold for Info-level alerts.
 	//
 	// example:
 	//
 	// 90
 	Threshold *string `json:"Threshold,omitempty" xml:"Threshold,omitempty"`
-	// The number of retries for Info alerts.
+	// The number of retries for Info-level alerts.
 	//
 	// example:
 	//
@@ -718,49 +718,49 @@ func (s *PutGroupMetricRuleRequestEscalationsInfo) Validate() error {
 }
 
 type PutGroupMetricRuleRequestEscalationsWarn struct {
-	// The threshold comparison operator for Warn alerts. Valid values:
+	// The comparison operator for the Warn-level threshold. Valid values:
 	//
-	// - GreaterThanOrEqualToThreshold: greater than or equal to the threshold.
+	// - GreaterThanOrEqualToThreshold: greater than or equal to.
 	//
-	// - GreaterThanThreshold: greater than the threshold.
+	// - GreaterThanThreshold: greater than.
 	//
-	// - LessThanOrEqualToThreshold: less than or equal to the threshold.
+	// - LessThanOrEqualToThreshold: less than or equal to.
 	//
-	// - LessThanThreshold: less than the threshold.
+	// - LessThanThreshold: less than.
 	//
-	// - NotEqualToThreshold: not equal to the threshold.
+	// - NotEqualToThreshold: not equal to.
 	//
-	// - GreaterThanYesterday: greater than the metric value at the same time yesterday.
+	// - GreaterThanYesterday: greater than the value at the same time yesterday.
 	//
-	// - LessThanYesterday: less than the metric value at the same time yesterday.
+	// - LessThanYesterday: less than the value at the same time yesterday.
 	//
-	// - GreaterThanLastWeek: greater than the metric value at the same time last week.
+	// - GreaterThanLastWeek: greater than the value at the same time last week.
 	//
-	// - LessThanLastWeek: less than the metric value at the same time last week.
+	// - LessThanLastWeek: less than the value at the same time last week.
 	//
-	// - GreaterThanLastPeriod: greater than the metric value in the last period.
+	// - GreaterThanLastPeriod: greater than the value in the last period.
 	//
-	// - LessThanLastPeriod: less than the metric value in the last period.
+	// - LessThanLastPeriod: less than the value in the last period.
 	//
 	// example:
 	//
 	// GreaterThanOrEqualToThreshold
 	ComparisonOperator *string `json:"ComparisonOperator,omitempty" xml:"ComparisonOperator,omitempty"`
-	// The statistical method for Warn alerts. Separate multiple statistical methods with commas (,).
+	// The statistical method for Warn-level alerts. Separate multiple statistical methods with commas (,).
 	//
-	// The valid values of this parameter are determined by the `Statistics` column corresponding to the `MetricName` of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For information about how to obtain the valid values of this parameter, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+	// The valid values of this parameter are determined by the `Statistics` column that corresponds to the `MetricName` of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
 	// example:
 	//
 	// Average
 	Statistics *string `json:"Statistics,omitempty" xml:"Statistics,omitempty"`
-	// The threshold for Warn alerts.
+	// The threshold for Warn-level alerts.
 	//
 	// example:
 	//
 	// 90
 	Threshold *string `json:"Threshold,omitempty" xml:"Threshold,omitempty"`
-	// The number of retries for Warn alerts.
+	// The number of retries for Warn-level alerts.
 	//
 	// example:
 	//

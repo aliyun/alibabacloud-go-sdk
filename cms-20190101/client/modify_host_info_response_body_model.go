@@ -22,7 +22,7 @@ type iModifyHostInfoResponseBody interface {
 type ModifyHostInfoResponseBody struct {
 	// The status code.
 	//
-	// > The value 200 indicates that the call was successful.
+	// > 200 indicates success.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ModifyHostInfoResponseBody struct {
 	//
 	// EBB5215C-44AB-4000-A2D7-48634FDC4F04
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. The value true indicates that the call was successful. The value false indicates that the call failed.
+	// Indicates whether the operation is successful. A value of true indicates success, and a value of false indicates failure.
 	//
 	// example:
 	//

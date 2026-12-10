@@ -22,11 +22,11 @@ type iDescribeAlertLogCountResponseBody interface {
 }
 
 type DescribeAlertLogCountResponseBody struct {
-	// The statistics of the alert history count.
+	// The alert history statistics.
 	AlertLogCount []*DescribeAlertLogCountResponseBodyAlertLogCount `json:"AlertLogCount,omitempty" xml:"AlertLogCount,omitempty" type:"Repeated"`
-	// The status code.
+	// The HTTP status code.
 	//
-	// > 200 indicates success.
+	// > A status code of 200 indicates that the request is successful.
 	//
 	// example:
 	//
@@ -46,9 +46,9 @@ type DescribeAlertLogCountResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: The operation is successful.
 	//
-	// - false: Failed.
+	// - false: The operation fails.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ func (s *DescribeAlertLogCountResponseBody) Validate() error {
 }
 
 type DescribeAlertLogCountResponseBodyAlertLogCount struct {
-	// The number of alert history records.
+	// The total number of alert history records.
 	//
 	// example:
 	//

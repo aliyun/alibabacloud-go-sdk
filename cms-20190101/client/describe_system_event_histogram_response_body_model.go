@@ -22,15 +22,15 @@ type iDescribeSystemEventHistogramResponseBody interface {
 }
 
 type DescribeSystemEventHistogramResponseBody struct {
-	// The response code.
+	// The status code.
 	//
-	// > The status code 200 indicates that the request was successful.
+	// A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message.
+	// The error message.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type DescribeSystemEventHistogramResponseBody struct {
 	//
 	// 486029C9-53E1-44B4-85A8-16A571A043FD
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values: true: The request was successful. false: The request failed.
+	// Indicates whether the operation was successful. A value of true indicates success. A value of false indicates failure.
 	//
 	// example:
 	//

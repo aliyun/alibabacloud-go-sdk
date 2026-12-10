@@ -22,7 +22,7 @@ type iPutMonitoringConfigResponseBody interface {
 type PutMonitoringConfigResponseBody struct {
 	// The status code.
 	//
-	// > 200 indicates success.
+	// > A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type PutMonitoringConfigResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: The operation succeeded.
+	// - true: The operation is successful.
 	//
 	// - false: The operation failed.
 	//

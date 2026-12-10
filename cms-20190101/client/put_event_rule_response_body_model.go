@@ -24,13 +24,13 @@ type iPutEventRuleResponseBody interface {
 type PutEventRuleResponseBody struct {
 	// The status code.
 	//
-	// >A value of 200 indicates success.
+	// > 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The number of rows affected when the event-triggered alert rule is created or modified.
+	// The number of affected rows returned when the event-triggered alert rule is created or modified.
 	//
 	// example:
 	//
@@ -48,11 +48,11 @@ type PutEventRuleResponseBody struct {
 	//
 	// 0B47C47B-E68A-4429-BB23-370E91889C7D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: The operation was successful.
+	// - true: successful
 	//
-	// - false: The operation failed.
+	// - false: failed
 	//
 	// example:
 	//

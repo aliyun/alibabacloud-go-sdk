@@ -32,9 +32,9 @@ type DescribeEventRuleListRequest struct {
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
 	// Specifies whether to enable the event-triggered alert rule. Valid values:
 	//
-	// - true: enabled. This is the default value.
+	// - true (default): The rule is enabled.
 	//
-	// - false: disabled.
+	// - false: The rule is disabled.
 	//
 	// example:
 	//
@@ -46,13 +46,17 @@ type DescribeEventRuleListRequest struct {
 	//
 	// test
 	NamePrefix *string `json:"NamePrefix,omitempty" xml:"NamePrefix,omitempty"`
-	// The page number. Minimum value: 1. Default value: 1.
+	// The page number.
+	//
+	// Starting value: 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *string `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. Minimum value: 1. Default value: 10.
+	// The number of entries to return on each page.
+	//
+	// Starting value: 1. Default value: 10.
 	//
 	// example:
 	//

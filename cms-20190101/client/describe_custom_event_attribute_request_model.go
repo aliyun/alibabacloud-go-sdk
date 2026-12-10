@@ -32,7 +32,7 @@ type iDescribeCustomEventAttributeRequest interface {
 type DescribeCustomEventAttributeRequest struct {
 	// The end time.
 	//
-	// The value is a UNIX timestamp that indicates the number of milliseconds that have elapsed since January 1, 1970.
+	// The value is a UNIX timestamp, which indicates the number of milliseconds that have elapsed since January 1, 1970.
 	//
 	// example:
 	//
@@ -81,7 +81,7 @@ type DescribeCustomEventAttributeRequest struct {
 	SearchKeywords *string `json:"SearchKeywords,omitempty" xml:"SearchKeywords,omitempty"`
 	// The start time.
 	//
-	// The value is a UNIX timestamp that indicates the number of milliseconds that have elapsed since January 1, 1970.
+	// The value is a UNIX timestamp, which indicates the number of milliseconds that have elapsed since January 1, 1970.
 	//
 	// example:
 	//

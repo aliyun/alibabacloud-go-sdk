@@ -40,11 +40,11 @@ type DisableEventRulesResponseBody struct {
 	//
 	// 3FD0E8B5-F132-4F4E-A081-2878AF378B12
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation is successful. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: Success.
 	//
-	// - false: Failed.
+	// - false: Failure.
 	//
 	// example:
 	//

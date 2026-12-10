@@ -34,27 +34,23 @@ type iCreateDynamicTagGroupRequest interface {
 }
 
 type CreateDynamicTagGroupRequest struct {
-	// Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length. For more information, see How to ensure idempotence.
+	// Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
 	//
 	// example:
 	//
 	// 6868E9A1-56E6-5FD7-9684-E2963BBAFB5F
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The alert contact groups. Valid values of N: 1 to 100. Alert notifications for the application group are sent to the alert contacts in the specified alert contact groups.
+	// The alert contact group. Valid values of N: 1 to 100. Alert notifications for the application group are sent to the alert contacts in this alert contact group.
 	//
-	// An alert contact group contains one or more alert contacts. For more information about how to create alert contacts and alert contact groups, see [PutContact](https://help.aliyun.com/document_detail/114923.html) and [PutContactGroup](https://help.aliyun.com/document_detail/114929.html). For more information about how to query alert contact groups, see [DescribeContactGroupList](https://help.aliyun.com/document_detail/114922.html).
+	// An alert contact group contains one or more alert contacts. For more information about how to create an alert contact and an alert contact group, see [PutContact](https://help.aliyun.com/document_detail/114923.html) and [PutContactGroup](https://help.aliyun.com/document_detail/114929.html). For more information about how to query alert contact groups, see [DescribeContactGroupList](https://help.aliyun.com/document_detail/114922.html).
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// ECS_Group
 	ContactGroupList []*string `json:"ContactGroupList,omitempty" xml:"ContactGroupList,omitempty" type:"Repeated"`
 	// Specifies whether to only precheck the request. Valid values:
 	//
-	// - **true**: Sends a check request and does not create the queue. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the check fails, the system returns an error. If the check succeeds, the system returns the `DryRunOperation` error code.
+	// - **true**: sends a check request. The application group is not created. The check items include whether the required parameters are specified, the request format, and the service limits. If the check fails, an error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
 	//
-	// - **false**: Sends a normal request and creates the queue after the check succeeds. This is the default value.
+	// - **false**: sends a normal request and directly creates the application group after the check succeeds. This is the default value.
 	//
 	// example:
 	//
@@ -70,7 +66,7 @@ type CreateDynamicTagGroupRequest struct {
 	//
 	// true
 	EnableInstallAgent *bool `json:"EnableInstallAgent,omitempty" xml:"EnableInstallAgent,omitempty"`
-	// Specifies whether to enable automatic subscription to event notifications for the application group. When critical or warning events occur on the resources in the application group, CloudMonitor sends alert notifications. Valid values:
+	// Specifies whether to enable automatic subscription to event notifications for the application group. When a critical or warning event occurs on a resource in the application group, CloudMonitor sends an alert notification. Valid values:
 	//
 	// - true: Enabled.
 	//
@@ -111,13 +107,9 @@ type CreateDynamicTagGroupRequest struct {
 	//
 	// cn-hangzhou
 	TagRegionId *string `json:"TagRegionId,omitempty" xml:"TagRegionId,omitempty"`
-	// The IDs of the alert templates.
+	// The ID of the alert template.
 	//
-	// For more information about how to query the IDs of alert templates, see [DescribeMetricRuleTemplateList](https://help.aliyun.com/document_detail/114982.html).
-	//
-	// example:
-	//
-	// 85****
+	// For more information about how to query the ID of an alert template, see [DescribeMetricRuleTemplateList](https://help.aliyun.com/document_detail/114982.html).
 	TemplateIdList []*string `json:"TemplateIdList,omitempty" xml:"TemplateIdList,omitempty" type:"Repeated"`
 }
 
@@ -242,7 +234,7 @@ func (s *CreateDynamicTagGroupRequest) Validate() error {
 }
 
 type CreateDynamicTagGroupRequestMatchExpress struct {
-	// The tag key used to create the group. If multiple resources contain this key, the resources that meet the filter conditions are added to the same group based on the same key-value pair.
+	// The tag key used to create the group. If multiple resources contain this key, the resources that meet the filter conditions are added to the same group based on the identical key-value pair.
 	//
 	// example:
 	//
@@ -250,7 +242,7 @@ type CreateDynamicTagGroupRequestMatchExpress struct {
 	TagName *string `json:"TagName,omitempty" xml:"TagName,omitempty"`
 	// The resource tag value. Valid values of N: 1.
 	//
-	// > You must specify both the `MatchExpress.N.TagValueMatchFunction` and `MatchExpress.N.TagValue` parameters.
+	// > The `MatchExpress.N.TagValueMatchFunction` and `MatchExpress.N.TagValue` parameters must be specified at the same time.
 	//
 	// example:
 	//
@@ -260,17 +252,17 @@ type CreateDynamicTagGroupRequestMatchExpress struct {
 	//
 	// - contains: Includes.
 	//
-	// - startWith: Prefix.
+	// - startWith: Starts with.
 	//
-	// - endWith: Suffix.
+	// - endWith: Ends with.
 	//
-	// - notContains: Excludes.
+	// - notContains: Does not include.
 	//
 	// - equals: Equals.
 	//
 	// - all: All.
 	//
-	// > You must specify both the `MatchExpress.N.TagValueMatchFunction` and `MatchExpress.N.TagValue` parameters.
+	// > The `MatchExpress.N.TagValueMatchFunction` and `MatchExpress.N.TagValue` parameters must be specified at the same time.
 	//
 	// example:
 	//

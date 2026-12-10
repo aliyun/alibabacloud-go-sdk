@@ -20,9 +20,9 @@ type iPutResourceMetricRuleResponseBody interface {
 }
 
 type PutResourceMetricRuleResponseBody struct {
-	// The HTTP status code.
+	// The status code.
 	//
-	// > 200 indicates success.
+	// > A status code of 200 indicates success.
 	//
 	// example:
 	//
@@ -42,9 +42,9 @@ type PutResourceMetricRuleResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: successful.
+	// - true: The operation was successful.
 	//
-	// - false: failed.
+	// - false: The operation failed.
 	//
 	// example:
 	//

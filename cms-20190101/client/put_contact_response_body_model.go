@@ -22,7 +22,7 @@ type iPutContactResponseBody interface {
 type PutContactResponseBody struct {
 	// The status code.
 	//
-	// > A value of 200 indicates success.
+	// > 200 indicates success.
 	//
 	// example:
 	//
@@ -40,11 +40,11 @@ type PutContactResponseBody struct {
 	//
 	// 181C406E-9DE4-484C-9C61-37AE9A1A12EE
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: The operation was successful.
+	// - true: The operation is successful.
 	//
-	// - false: The operation failed.
+	// - false: The operation fails.
 	//
 	// example:
 	//

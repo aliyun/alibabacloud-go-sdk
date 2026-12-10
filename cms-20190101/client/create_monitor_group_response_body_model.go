@@ -50,9 +50,9 @@ type CreateMonitorGroupResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: Success.
+	// - true: The operation is successful.
 	//
-	// - false: Failure.
+	// - false: The operation fails.
 	//
 	// example:
 	//

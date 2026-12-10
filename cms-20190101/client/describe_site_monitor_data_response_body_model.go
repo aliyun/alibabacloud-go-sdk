@@ -24,9 +24,9 @@ type iDescribeSiteMonitorDataResponseBody interface {
 }
 
 type DescribeSiteMonitorDataResponseBody struct {
-	// The responses code.
+	// The status code.
 	//
-	// > The status code 200 indicates that the request was successful.
+	// > A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type DescribeSiteMonitorDataResponseBody struct {
 	//
 	// 3febb181-0d98-4af9-8b04-7faf36b048b9
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values: true: The request was successful. false: The request failed.
+	// Indicates whether the operation is successful. A value of true indicates success, and a value of false indicates failure.
 	//
 	// example:
 	//

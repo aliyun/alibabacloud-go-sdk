@@ -20,18 +20,16 @@ type iDescribeSiteMonitorAttributeRequest interface {
 type DescribeSiteMonitorAttributeRequest struct {
 	// Specifies whether the returned task details include alert rules. Valid values:
 	//
-	// - true: The alert rules are returned.
+	// - true: The returned task details include alert rules.
 	//
-	// - false: The alert rules are not returned.
-	//
-	// Default value: false.
+	// - false: The returned task details do not include alert rules. This is the default value.
 	//
 	// example:
 	//
 	// false
 	IncludeAlert *bool   `json:"IncludeAlert,omitempty" xml:"IncludeAlert,omitempty"`
 	RegionId     *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the site monitoring task.
+	// The ID of the monitoring task.
 	//
 	// This parameter is required.
 	//

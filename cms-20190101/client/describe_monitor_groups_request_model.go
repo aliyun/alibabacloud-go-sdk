@@ -42,19 +42,19 @@ type iDescribeMonitorGroupsRequest interface {
 }
 
 type DescribeMonitorGroupsRequest struct {
-	// The ID of the intelligent tag rule.
+	// The ID of the dynamic tag rule.
 	//
 	// example:
 	//
 	// 6b882d9a-5117-42e2-9d0c-4749a0c6****
 	DynamicTagRuleId *string `json:"DynamicTagRuleId,omitempty" xml:"DynamicTagRuleId,omitempty"`
-	// The tag key used to create the application group by using intelligent tags.
+	// The tag key used to create the application group by using dynamic tags.
 	//
 	// example:
 	//
 	// GroupKey1
 	GroupFounderTagKey *string `json:"GroupFounderTagKey,omitempty" xml:"GroupFounderTagKey,omitempty"`
-	// The tag value used to create the application group by using intelligent tags.
+	// The tag value used to create the application group by using dynamic tags.
 	//
 	// example:
 	//
@@ -127,17 +127,17 @@ type DescribeMonitorGroupsRequest struct {
 	//
 	// - custom: custom application group
 	//
-	// - ehpc_cluster: application group from EHPC cluster synchronization
+	// - ehpc_cluster: application group created through synchronization with an EHPC cluster
 	//
-	// - kubernetes: application group from Container Service for Kubernetes synchronization
+	// - kubernetes: application group created through synchronization with Container Service for Kubernetes
 	//
-	// - tag: application group from automatic creation by using labels
+	// - tag: application group created through automatic creation by using labels
 	//
 	// - resMgr: application group created by using resource groups
 	//
-	// - ess: application group from elastic scaling synchronization
+	// - ess: application group created through synchronization with elastic scaling (ESS)
 	//
-	// - aone_group: application group synchronized from or associated with an Aone application
+	// - aone_group: application group created through synchronization with or associated with an Aone application
 	//
 	// example:
 	//
@@ -147,17 +147,17 @@ type DescribeMonitorGroupsRequest struct {
 	//
 	// - custom: custom application group
 	//
-	// - ehpc_cluster: application group from EHPC cluster synchronization
+	// - ehpc_cluster: application group created through synchronization with an EHPC cluster
 	//
-	// - kubernetes: application group from Container Service for Kubernetes synchronization
+	// - kubernetes: application group created through synchronization with Container Service for Kubernetes
 	//
-	// - tag: application group from automatic creation by using labels
+	// - tag: application group created through automatic creation by using labels
 	//
 	// - resMgr: application group created by using resource groups
 	//
-	// - ess: application group from elastic scaling synchronization
+	// - ess: application group created through synchronization with elastic scaling (ESS)
 	//
-	// - aone_group: application group synchronized from or associated with an Aone application
+	// - aone_group: application group created through synchronization with or associated with an Aone application
 	//
 	// example:
 	//

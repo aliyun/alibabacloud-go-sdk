@@ -22,28 +22,28 @@ type iDescribeCustomEventCountResponseBody interface {
 }
 
 type DescribeCustomEventCountResponseBody struct {
-	// The status code.
+	// The HTTP status code.
 	//
-	// > The status code 200 indicates that the request was successful.
+	// >A status code of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code              *string                                                `json:"Code,omitempty" xml:"Code,omitempty"`
 	CustomEventCounts *DescribeCustomEventCountResponseBodyCustomEventCounts `json:"CustomEventCounts,omitempty" xml:"CustomEventCounts,omitempty" type:"Struct"`
-	// The returned message. If the request was successful, a success message is returned. If the request failed, an error message is returned.
+	// The returned message. A success message is returned if the request is successful. The cause of the failure is returned if the request fails.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 60912C8D-B340-4253-ADE7-61ACDFD25CFC
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values: true and false.
+	// Indicates whether the operation was successful. A value of true indicates success. A value of false indicates failure.
 	//
 	// example:
 	//

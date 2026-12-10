@@ -36,7 +36,7 @@ type CreateMonitorAgentProcessRequest struct {
 	//
 	// AliYunDun
 	ProcessName *string `json:"ProcessName,omitempty" xml:"ProcessName,omitempty"`
-	// The user who launches the process.
+	// The user that runs the process.
 	//
 	// example:
 	//

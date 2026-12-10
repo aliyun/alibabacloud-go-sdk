@@ -43,11 +43,11 @@ type DescribeContactListByContactGroupResponseBody struct {
 	//
 	// 06D5ECC2-B9BE-42A4-8FA3-1A610FB08B83
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation is successful. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: Success.
+	// - true: The operation was successful.
 	//
-	// - false: Failure.
+	// - false: The operation failed.
 	//
 	// example:
 	//

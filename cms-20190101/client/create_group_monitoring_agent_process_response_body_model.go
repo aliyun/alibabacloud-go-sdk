@@ -46,9 +46,9 @@ type CreateGroupMonitoringAgentProcessResponseBody struct {
 	Resource *CreateGroupMonitoringAgentProcessResponseBodyResource `json:"Resource,omitempty" xml:"Resource,omitempty" type:"Struct"`
 	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: The operation was successful.
+	// - true: Successful.
 	//
-	// - false: The operation failed.
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -119,7 +119,7 @@ func (s *CreateGroupMonitoringAgentProcessResponseBody) Validate() error {
 }
 
 type CreateGroupMonitoringAgentProcessResponseBodyResource struct {
-	// The group process ID.
+	// The ID of the group process.
 	//
 	// example:
 	//

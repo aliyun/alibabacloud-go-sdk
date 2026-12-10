@@ -20,9 +20,9 @@ type iDeleteSiteMonitorsRequest interface {
 type DeleteSiteMonitorsRequest struct {
 	// Specifies whether to delete alert rules when deleting tasks. Valid values:
 	//
-	// - true (default): Deletes alert rules.
+	// - true (default): Deletes the alert rules.
 	//
-	// - false: Does not delete alert rules.
+	// - false: Does not delete the alert rules.
 	//
 	// example:
 	//

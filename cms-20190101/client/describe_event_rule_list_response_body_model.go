@@ -24,7 +24,9 @@ type iDescribeEventRuleListResponseBody interface {
 }
 
 type DescribeEventRuleListResponseBody struct {
-	// The status code. A value of 200 indicates success.
+	// The status code.
+	//
+	// > 200 indicates success.
 	//
 	// example:
 	//
@@ -43,17 +45,17 @@ type DescribeEventRuleListResponseBody struct {
 	//
 	// D0E6D82B-16B5-422A-8136-EE5BDC01E415
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: The operation was successful.
+	// - true: The operation is successful.
 	//
-	// - false: The operation failed.
+	// - false: The operation fails.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of entries.
+	// The total number of records.
 	//
 	// example:
 	//

@@ -32,7 +32,7 @@ type iDescribeSystemEventCountRequest interface {
 }
 
 type DescribeSystemEventCountRequest struct {
-	// The timestamp of the end time for the event query. Unit: milliseconds.
+	// The end timestamp of the events to query. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -40,13 +40,13 @@ type DescribeSystemEventCountRequest struct {
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// The event type.
 	//
-	// Call the DescribeSystemEventMetaList operation to obtain the value of the `EventType` response parameter, which provides the event types for all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
+	// You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation and obtain the value of the EventType response parameter to get the event types of all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
 	//
 	// example:
 	//
 	// StatusNotification
 	EventType *string `json:"EventType,omitempty" xml:"EventType,omitempty"`
-	// The application group ID.
+	// The ID of the application group.
 	//
 	// example:
 	//
@@ -54,13 +54,13 @@ type DescribeSystemEventCountRequest struct {
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
 	// The event level. Valid values:
 	//
-	// - Critical: critical.
+	// - Critical: critical
 	//
-	// - Warn: warning.
+	// - Warn: warning
 	//
-	// - Info: information.
+	// - Info: info
 	//
-	// Call the DescribeSystemEventMetaList operation to obtain the value of the `Level` response parameter, which provides the event levels for all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
+	// You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation and obtain the value of the Level response parameter to get the event levels of all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
 	//
 	// example:
 	//
@@ -68,32 +68,32 @@ type DescribeSystemEventCountRequest struct {
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
 	// The event name.
 	//
-	// Call the DescribeSystemEventMetaList operation to obtain the value of the `Name` response parameter, which provides the event names for all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
+	// You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation and obtain the value of the Name response parameter to get the event names of all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
 	//
 	// example:
 	//
 	// Instance:StateChange
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The name of the Alibaba Cloud service.
+	// Service name of the Alibaba Cloud service.
 	//
-	// Call the DescribeSystemEventMetaList operation to obtain the value of the `Product` response parameter, which provides the Alibaba Cloud service names for all events under the current Alibaba Cloud account. For more information, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
+	// You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation and obtain the value of the Product response parameter to get service names of all Alibaba Cloud services that have events under the current Alibaba Cloud account. For more information, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
 	//
 	// example:
 	//
 	// ECS
 	Product  *string `json:"Product,omitempty" xml:"Product,omitempty"`
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The keywords contained in the event content for searching. Valid values:
+	// The keywords used to search for event content. Valid values:
 	//
-	// - To search for event content that contains both a and b, search for `a and b`.
+	// - If you want to search for events whose content includes both a and b, you can search for `a and b`.
 	//
-	// - To search for event content that contains either a or b, search for `a or b`.
+	// - If you want to search for events whose content includes either a or b, you can search for `a or b`.
 	//
 	// example:
 	//
 	// ECS
 	SearchKeywords *string `json:"SearchKeywords,omitempty" xml:"SearchKeywords,omitempty"`
-	// The timestamp of the start time for the event query. Unit: milliseconds.
+	// The start timestamp of the events to query. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -101,7 +101,7 @@ type DescribeSystemEventCountRequest struct {
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The event status.
 	//
-	// Call the DescribeSystemEventMetaList operation to obtain the value of the `Status` response parameter, which provides the event statuses for all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
+	// You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation and obtain the value of the Status response parameter to get the event statuses of all Alibaba Cloud services under the current Alibaba Cloud account. For more information, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
 	//
 	// example:
 	//

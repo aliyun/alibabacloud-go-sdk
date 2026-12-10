@@ -44,11 +44,11 @@ type CreateInstantSiteMonitorResponseBody struct {
 	//
 	// 68192f5d-0d45-4b98-9724-892813f86c71
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation is successful. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// 	- true: Successful.
+	// 	- true: The operation was successful.
 	//
-	// 	- false: Failed.
+	// 	- false: The operation failed.
 	//
 	// example:
 	//

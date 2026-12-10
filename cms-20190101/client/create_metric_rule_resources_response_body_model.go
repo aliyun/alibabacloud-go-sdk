@@ -22,7 +22,7 @@ type iCreateMetricRuleResourcesResponseBody interface {
 type CreateMetricRuleResourcesResponseBody struct {
 	// The status code.
 	//
-	// > The value 200 indicates success.
+	// > A value of 200 indicates success.
 	//
 	// >
 	//
@@ -42,7 +42,7 @@ type CreateMetricRuleResourcesResponseBody struct {
 	//
 	// 0671A721-0D7A-4F11-BB77-2416325D65AB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. The value true indicates success, and the value false indicates failure.
+	// Indicates whether the operation was successful. A value of true indicates success. A value of false indicates failure.
 	//
 	// example:
 	//

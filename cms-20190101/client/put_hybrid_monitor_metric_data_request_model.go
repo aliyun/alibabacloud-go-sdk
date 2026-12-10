@@ -24,9 +24,9 @@ type PutHybridMonitorMetricDataRequest struct {
 	//
 	// This parameter is required.
 	MetricList []*PutHybridMonitorMetricDataRequestMetricList `json:"MetricList,omitempty" xml:"MetricList,omitempty" type:"Repeated"`
-	// The name of the metric namespace.
+	// The name of the metric repository.
 	//
-	// For more information about how to obtain the name of a metric namespace, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
+	// For information about how to obtain the name of a metric repository, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
 	//
 	// This parameter is required.
 	//
@@ -86,17 +86,17 @@ func (s *PutHybridMonitorMetricDataRequest) Validate() error {
 }
 
 type PutHybridMonitorMetricDataRequestMetricList struct {
-	// The list of labels for the metric.
+	// The list of labels for the monitoring metrics.
 	//
 	// Valid values of N: 1 to 100.
 	//
-	// Identifiers such as app, ip, and hostName.
+	// Identity information such as app, ip, and hostName.
 	//
 	// example:
 	//
 	// [{"Key":"IP","Value":"192.168.XX.XX"}]
 	Labels []*PutHybridMonitorMetricDataRequestMetricListLabels `json:"Labels,omitempty" xml:"Labels,omitempty" type:"Repeated"`
-	// The name of the metric.
+	// The name of the monitoring metrics.
 	//
 	// Valid values of N: 1 to 100.
 	//
@@ -118,7 +118,7 @@ type PutHybridMonitorMetricDataRequestMetricList struct {
 	//
 	// 1640776119473
 	TS *int64 `json:"TS,omitempty" xml:"TS,omitempty"`
-	// The value of the metric.
+	// The value of the monitoring metrics.
 	//
 	// Valid values of N: 1 to 100.
 	//
@@ -190,23 +190,23 @@ func (s *PutHybridMonitorMetricDataRequestMetricList) Validate() error {
 }
 
 type PutHybridMonitorMetricDataRequestMetricListLabels struct {
-	// The label key of the metric.
+	// The label key of the monitoring metrics.
 	//
 	// Valid values of N: 1 to 100.
 	//
 	// Format: The key can contain uppercase letters, lowercase letters, digits, and underscores (_). It must start with an uppercase letter, a lowercase letter, or an underscore.
 	//
-	// > You must specify both Key and Value.
+	// > You must specify the Settings for both Key and Value.
 	//
 	// example:
 	//
 	// IP
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The label value of the metric.
+	// The label value of the monitoring metrics.
 	//
 	// Valid values of N: 1 to 100.
 	//
-	// > You must specify both Key and Value.
+	// > You must specify the Settings for both Key and Value.
 	//
 	// example:
 	//

@@ -22,9 +22,9 @@ type iDescribeSystemEventMetaListResponseBody interface {
 }
 
 type DescribeSystemEventMetaListResponseBody struct {
-	// The HTTP status code.
+	// The status code.
 	//
-	// > A value of 200 indicates success.
+	// > 200 indicates success.
 	//
 	// example:
 	//
@@ -43,11 +43,11 @@ type DescribeSystemEventMetaListResponseBody struct {
 	//
 	// A6582C8B-E67C-4A19-BC15-EAEFEBDC7995
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: The operation was successful.
+	// - true: Successful.
 	//
-	// - false: The operation failed.
+	// - false: Failed.
 	//
 	// example:
 	//

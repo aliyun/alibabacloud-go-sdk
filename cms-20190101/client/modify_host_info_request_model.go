@@ -18,7 +18,7 @@ type iModifyHostInfoRequest interface {
 }
 
 type ModifyHostInfoRequest struct {
-	// The host name.
+	// The hostname.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type iDescribeAlertingMetricRuleResourcesResponseBody interface {
 type DescribeAlertingMetricRuleResourcesResponseBody struct {
 	// The status code.
 	//
-	// >A value of 200 indicates success.
+	// >200 indicates success.
 	//
 	// example:
 	//
@@ -55,7 +55,7 @@ type DescribeAlertingMetricRuleResourcesResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//

@@ -18,13 +18,9 @@ type iRemoveTagsRequest interface {
 }
 
 type RemoveTagsRequest struct {
-	// The ID of the application group.
+	// The IDs of the application groups.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// 12345
 	GroupIds []*string `json:"GroupIds,omitempty" xml:"GroupIds,omitempty" type:"Repeated"`
 	RegionId *string   `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The list of tags.

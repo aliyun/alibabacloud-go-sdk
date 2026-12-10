@@ -1,3 +1,6 @@
+2026-12-10 Version: v10.0.15
+- Generated golang 2019-01-01 for Cms.
+
 2026-12-01 Version: v10.0.14
 - Generated golang 2019-01-01 for Cms.
 

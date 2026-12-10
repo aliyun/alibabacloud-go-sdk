@@ -24,7 +24,7 @@ type iCreateDynamicTagGroupResponseBody interface {
 type CreateDynamicTagGroupResponseBody struct {
 	// The status code.
 	//
-	// > 200 indicates success.
+	// > A status code of 200 indicates success.
 	//
 	// example:
 	//
@@ -50,9 +50,9 @@ type CreateDynamicTagGroupResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: The operation was successful.
 	//
-	// - false: Failed.
+	// - false: The operation failed.
 	//
 	// example:
 	//

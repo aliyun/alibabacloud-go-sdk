@@ -37,9 +37,9 @@ type DescribeSiteMonitorStatisticsRequest struct {
 	// Availability
 	MetricName *string `json:"MetricName,omitempty" xml:"MetricName,omitempty"`
 	RegionId   *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The beginning of the time range to query.
+	// The start timestamp.
 	//
-	// Unit: milliseconds. Default value: 1 hour before the current time.
+	// Unit: milliseconds. Default value: the time one hour before the current time.
 	//
 	// example:
 	//
@@ -47,7 +47,7 @@ type DescribeSiteMonitorStatisticsRequest struct {
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The ID of the site monitoring task.
 	//
-	// For information about how to obtain the ID of a site monitoring task, see [DescribeSiteMonitorList](https://help.aliyun.com/document_detail/115052.html).
+	// For more information about how to obtain the ID of a site monitoring task, see [DescribeSiteMonitorList](https://help.aliyun.com/document_detail/115052.html).
 	//
 	// This parameter is required.
 	//
@@ -57,8 +57,7 @@ type DescribeSiteMonitorStatisticsRequest struct {
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 	// The statistical period.
 	//
-	//
-	// Unit: minutes. Default value: 1440 (1 day). Maximum value: 43200 (30 days).
+	// Unit: minutes. Default value: 1440, which indicates one day. Maximum value: 43200, which indicates 30 days.
 	//
 	// example:
 	//

@@ -44,7 +44,7 @@ type CreateHybridMonitorTaskRequest struct {
 	//
 	// > This parameter is required only when TaskType is set to aliyun_sls.
 	AttachLabels []*CreateHybridMonitorTaskRequestAttachLabels `json:"AttachLabels,omitempty" xml:"AttachLabels,omitempty" type:"Repeated"`
-	// The list of Alibaba Cloud account IDs used by other cloud providers to connect to CloudMonitor.
+	// The list of Alibaba Cloud account IDs used to connect other cloud providers to CloudMonitor.
 	CloudAccessId []*string `json:"CloudAccessId,omitempty" xml:"CloudAccessId,omitempty" type:"Repeated"`
 	// The collection period of the metric. Valid values:
 	//
@@ -62,7 +62,7 @@ type CreateHybridMonitorTaskRequest struct {
 	CollectInterval *string `json:"CollectInterval,omitempty" xml:"CollectInterval,omitempty"`
 	// The type of the collection target for monitoring data.
 	//
-	// - If TaskType is set to aliyun_fc, set this parameter to aliyun_fc.
+	// - If TaskType is set to aliyun_fc, enter aliyun_fc.
 	//
 	// - If TaskType is set to aliyun_sls, enter the name of the Logstore group for SLS logs.
 	//
@@ -80,7 +80,7 @@ type CreateHybridMonitorTaskRequest struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The ID of the application group.
 	//
-	// For information about how to obtain the ID of an application group, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
+	// For more information about how to obtain the ID of an application group, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
 	//
 	// > This parameter is required only when TaskType is set to aliyun_sls.
 	//
@@ -90,7 +90,7 @@ type CreateHybridMonitorTaskRequest struct {
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
 	// The name of the metric repository.
 	//
-	// For information about how to obtain the name of a metric repository, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
+	// For more information about how to obtain the name of a metric repository, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
 	//
 	// This parameter is required.
 	//
@@ -99,15 +99,15 @@ type CreateHybridMonitorTaskRequest struct {
 	// aliyun
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
 	RegionId  *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The configurations for SLS logs.
+	// The SLS log configuration.
 	//
 	// > This parameter is required only when TaskType is set to aliyun_sls.
 	SLSProcessConfig *CreateHybridMonitorTaskRequestSLSProcessConfig `json:"SLSProcessConfig,omitempty" xml:"SLSProcessConfig,omitempty" type:"Struct"`
 	// The ID of the member.
 	//
-	// When you invoke this API by using a management account, you can use the cloud native mode to connect the Alibaba Cloud services of any member in the resource folder to Hybrid Cloud Monitoring (CloudMonitor). This allows you to monitor the target Alibaba Cloud services across accounts in an enterprise by using the resource folder.
+	// When you call this operation by using a management account, you can import the Alibaba Cloud services of any member in the resource directory to Hybrid Cloud Monitoring. This allows you to implement unified cross-account monitoring of target Alibaba Cloud services in an enterprise by using the resource directory.
 	//
-	// > The Settings for this parameter are required only when TaskType is set to aliyun_fc.
+	// > This parameter is required only when TaskType is set to aliyun_fc.
 	//
 	// example:
 	//
@@ -133,9 +133,9 @@ type CreateHybridMonitorTaskRequest struct {
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
 	// The type of the monitoring task. Valid values:
 	//
-	// - aliyun_fc: data import task for Alibaba Cloud services
+	// - aliyun_fc: data import task for Alibaba Cloud services.
 	//
-	// - aliyun_sls: metric for SLS logs
+	// - aliyun_sls: metric for SLS logs.
 	//
 	// This parameter is required.
 	//
@@ -145,9 +145,9 @@ type CreateHybridMonitorTaskRequest struct {
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
 	// The configuration file for the Alibaba Cloud service that is connected to Hybrid Cloud Monitoring.
 	//
-	// - namespace: the namespace of the Alibaba Cloud service. For information about how to query the namespace of an Alibaba Cloud service, see [DescribeMetricMetaList](https://help.aliyun.com/document_detail/98846.html).
+	// - namespace: the namespace of the Alibaba Cloud service. For more information about how to query the namespace of an Alibaba Cloud service, see [DescribeMetricMetaList](https://help.aliyun.com/document_detail/98846.html).
 	//
-	// - metric_list: the metrics of the Alibaba Cloud service. For information about how to query the metrics of an Alibaba Cloud service, see [DescribeMetricMetaList](https://help.aliyun.com/document_detail/98846.html).
+	// - metric_list: the metrics of the Alibaba Cloud service. For more information about how to query the metrics of an Alibaba Cloud service, see [DescribeMetricMetaList](https://help.aliyun.com/document_detail/98846.html).
 	//
 	// Sample configuration file:
 	//
@@ -399,7 +399,7 @@ type CreateHybridMonitorTaskRequestSLSProcessConfig struct {
 	Express []*CreateHybridMonitorTaskRequestSLSProcessConfigExpress `json:"Express,omitempty" xml:"Express,omitempty" type:"Repeated"`
 	// The filter conditions for parameters in SLS logs.
 	Filter *CreateHybridMonitorTaskRequestSLSProcessConfigFilter `json:"Filter,omitempty" xml:"Filter,omitempty" type:"Struct"`
-	// Aggregates data by dimension, which is equivalent to GROUP BY in SQL.
+	// Aggregates data by spatial dimension, which is equivalent to the GROUP BY clause in SQL.
 	GroupBy []*CreateHybridMonitorTaskRequestSLSProcessConfigGroupBy `json:"GroupBy,omitempty" xml:"GroupBy,omitempty" type:"Repeated"`
 	// The statistical method for SLS logs.
 	Statistics []*CreateHybridMonitorTaskRequestSLSProcessConfigStatistics `json:"Statistics,omitempty" xml:"Statistics,omitempty" type:"Repeated"`
@@ -585,23 +585,23 @@ func (s *CreateHybridMonitorTaskRequestSLSProcessConfigFilter) Validate() error 
 }
 
 type CreateHybridMonitorTaskRequestSLSProcessConfigFilterFilters struct {
-	// The filtering method for parameter values in SLS logs. Valid values:
+	// The filter method for parameter values in SLS logs. Valid values:
 	//
-	// - contain: includes
+	// - contain: Contains.
 	//
-	// - notContain: does not include
+	// - notContain: Does not contain.
 	//
-	// - >: greater than
+	// - >: Greater than.
 	//
-	// - <: less than
+	// - <: Less than.
 	//
-	// - =: equal to
+	// - =: Equal to.
 	//
-	// - !=: not equal to
+	// - !=: Not equal to.
 	//
-	// - >=: greater than or equal to
+	// - >=: Greater than or equal to.
 	//
-	// - <=: less than or equal to
+	// - <=: Less than or equal to.
 	//
 	// example:
 	//
@@ -712,29 +712,29 @@ type CreateHybridMonitorTaskRequestSLSProcessConfigStatistics struct {
 	//
 	// level_count
 	Alias *string `json:"Alias,omitempty" xml:"Alias,omitempty"`
-	// The aggregation method used to process log data based on the selected statistical method within the calculation period. Valid values:
+	// Aggregates log data based on the selected statistical method within the calculation period. Valid values:
 	//
-	// - count: count
+	// - count: Counts the occurrences.
 	//
-	// - sum: sum
+	// - sum: Calculates the sum.
 	//
-	// - avg: average value
+	// - avg: Calculates the average value.
 	//
-	// - max: maximum value
+	// - max: Calculates the maximum value.
 	//
-	// - min: minimum value
+	// - min: Calculates the minimum value.
 	//
-	// - value: sampling within the period
+	// - value: Samples data within the period.
 	//
-	// - countps: average count per second of the specified field within the statistical period
+	// - countps: Calculates the average count per second of the specified field within the statistical period.
 	//
-	// - sumps: average sum per second of the specified field within the statistical period
+	// - sumps: Calculates the average sum per second of the specified field within the statistical period.
 	//
-	// - distinct: number of occurrences of the specified field within the statistical period after deduplication
+	// - distinct: Calculates the number of occurrences of the specified field after deduplication within the statistical period.
 	//
-	// - distribution: number of occurrences of the field value within a specified range
+	// - distribution: Calculates the number of occurrences of field values within a specific range.
 	//
-	// - percentile: percentile of the field value, such as P50
+	// - percentile: Calculates the percentile distribution of field values, such as P50.
 	//
 	// example:
 	//

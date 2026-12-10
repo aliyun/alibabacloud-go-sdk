@@ -22,7 +22,7 @@ type iDescribeAlertLogHistogramResponseBody interface {
 }
 
 type DescribeAlertLogHistogramResponseBody struct {
-	// The histogram list of the queried alert history.
+	// The histogram list of alert history.
 	AlertLogHistogramList []*DescribeAlertLogHistogramResponseBodyAlertLogHistogramList `json:"AlertLogHistogramList,omitempty" xml:"AlertLogHistogramList,omitempty" type:"Repeated"`
 	// The status code.
 	//
@@ -44,11 +44,11 @@ type DescribeAlertLogHistogramResponseBody struct {
 	//
 	// 1C4A3709-BF52-42EE-87B5-7435F0929585
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation is successful. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: The operation is successful.
+	// - true: The operation was successful.
 	//
-	// - false: The operation fails.
+	// - false: The operation failed.
 	//
 	// example:
 	//
@@ -129,7 +129,7 @@ type DescribeAlertLogHistogramResponseBodyAlertLogHistogramList struct {
 	//
 	// 20
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The start timestamp of the queried alert history.
+	// The start timestamp for querying alert history.
 	//
 	// Unit: seconds.
 	//
@@ -137,7 +137,7 @@ type DescribeAlertLogHistogramResponseBodyAlertLogHistogramList struct {
 	//
 	// 1610074791
 	From *int64 `json:"From,omitempty" xml:"From,omitempty"`
-	// The end timestamp of the queried alert history.
+	// The end timestamp for querying alert history.
 	//
 	// Unit: seconds.
 	//

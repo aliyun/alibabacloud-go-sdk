@@ -22,9 +22,9 @@ type iPutGroupMetricRuleResponseBody interface {
 }
 
 type PutGroupMetricRuleResponseBody struct {
-	// The status code.
+	// The HTTP status code.
 	//
-	// > A value of 200 indicates success.
+	// > A status code of 200 indicates success.
 	//
 	// example:
 	//
@@ -46,9 +46,9 @@ type PutGroupMetricRuleResponseBody struct {
 	Result *PutGroupMetricRuleResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: successful.
+	// - true: The operation is successful.
 	//
-	// - false: failed.
+	// - false: The operation fails.
 	//
 	// example:
 	//
@@ -119,7 +119,7 @@ func (s *PutGroupMetricRuleResponseBody) Validate() error {
 }
 
 type PutGroupMetricRuleResponseBodyResult struct {
-	// The alert rule ID.
+	// The ID of the alert rule.
 	//
 	// example:
 	//

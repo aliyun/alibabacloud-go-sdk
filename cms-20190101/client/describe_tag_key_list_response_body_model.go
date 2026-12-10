@@ -24,7 +24,7 @@ type iDescribeTagKeyListResponseBody interface {
 type DescribeTagKeyListResponseBody struct {
 	// The status code.
 	//
-	// >A value of 200 indicates success.
+	// >200 indicates success.
 	//
 	// example:
 	//

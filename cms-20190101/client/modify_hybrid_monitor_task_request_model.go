@@ -44,14 +44,14 @@ type ModifyHybridMonitorTaskRequest struct {
 	//
 	// example:
 	//
-	// SLS Log Monitoring data.
+	// SLS log monitoring data
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	RegionId    *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The SLS log configuration.
+	// The SLS log configuration. This parameter is required when you modify a task of the `aliyun_sls` type, and at least one valid statistical rule must be configured in `Statistics`. If the SLS log configuration is missing, an HTTP 400 error is returned with the error code `Invalid.SLSConfig`.
 	SLSProcessConfig *ModifyHybridMonitorTaskRequestSLSProcessConfig `json:"SLSProcessConfig,omitempty" xml:"SLSProcessConfig,omitempty" type:"Struct"`
 	// The ID of the monitoring task.
 	//
-	// For information about how to obtain the monitoring task ID, see [DescribeHybridMonitorTaskList](https://help.aliyun.com/document_detail/428624.html).
+	// For more information about how to obtain the ID of a monitoring task, see [DescribeHybridMonitorTaskList](https://help.aliyun.com/document_detail/428624.html).
 	//
 	// This parameter is required.
 	//
@@ -61,7 +61,7 @@ type ModifyHybridMonitorTaskRequest struct {
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 	// The name of the monitoring task.
 	//
-	// For information about how to obtain the monitoring task ID, see [DescribeHybridMonitorTaskList](https://help.aliyun.com/document_detail/428624.html).
+	// For more information about how to obtain the ID of a monitoring task, see [DescribeHybridMonitorTaskList](https://help.aliyun.com/document_detail/428624.html).
 	//
 	// example:
 	//
@@ -159,13 +159,13 @@ func (s *ModifyHybridMonitorTaskRequest) Validate() error {
 }
 
 type ModifyHybridMonitorTaskRequestAttachLabels struct {
-	// The key of the metric label.
+	// The key of the label for the metric.
 	//
 	// example:
 	//
 	// app_service
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The value of the metric label.
+	// The value of the label for the metric.
 	//
 	// example:
 	//
@@ -204,11 +204,11 @@ func (s *ModifyHybridMonitorTaskRequestAttachLabels) Validate() error {
 }
 
 type ModifyHybridMonitorTaskRequestSLSProcessConfig struct {
-	// The result of arithmetic operations on the extended fields of the SLS log statistics.
+	// The arithmetic operation result of the extended fields for the SLS log statistical results.
 	Express []*ModifyHybridMonitorTaskRequestSLSProcessConfigExpress `json:"Express,omitempty" xml:"Express,omitempty" type:"Repeated"`
 	// The filter conditions for parameters in SLS logs.
 	Filter *ModifyHybridMonitorTaskRequestSLSProcessConfigFilter `json:"Filter,omitempty" xml:"Filter,omitempty" type:"Struct"`
-	// The spatial dimension for data aggregation, equivalent to the GROUP BY clause in SQL.
+	// The dimensional aggregation of data, equivalent to GROUP BY in SQL.
 	GroupBy []*ModifyHybridMonitorTaskRequestSLSProcessConfigGroupBy `json:"GroupBy,omitempty" xml:"GroupBy,omitempty" type:"Repeated"`
 	// None.
 	Statistics []*ModifyHybridMonitorTaskRequestSLSProcessConfigStatistics `json:"Statistics,omitempty" xml:"Statistics,omitempty" type:"Repeated"`
@@ -295,13 +295,13 @@ func (s *ModifyHybridMonitorTaskRequestSLSProcessConfig) Validate() error {
 }
 
 type ModifyHybridMonitorTaskRequestSLSProcessConfigExpress struct {
-	// The alias for the result of arithmetic operations on the extended fields of the SLS log statistics.
+	// The alias of the arithmetic operation result of the extended fields for the SLS log statistical results.
 	//
 	// example:
 	//
 	// SuccRate
 	Alias *string `json:"Alias,omitempty" xml:"Alias,omitempty"`
-	// The result of arithmetic operations on the extended fields of the SLS log statistics.
+	// The arithmetic operation result of the extended fields for the SLS log statistical results.
 	//
 	// example:
 	//
@@ -342,11 +342,11 @@ func (s *ModifyHybridMonitorTaskRequestSLSProcessConfigExpress) Validate() error
 type ModifyHybridMonitorTaskRequestSLSProcessConfigFilter struct {
 	// None.
 	Filters []*ModifyHybridMonitorTaskRequestSLSProcessConfigFilterFilters `json:"Filters,omitempty" xml:"Filters,omitempty" type:"Repeated"`
-	// The relationship between multiple filter conditions for parameters. Valid values:
+	// The relationship between multiple parameter filter conditions. Valid values:
 	//
-	// - and: logs are processed only when all filter conditions are met. This is the default value.
+	// - and (default value): The logs are processed only when all filter conditions are met.
 	//
-	// - or: logs are processed when any filter condition is met.
+	// - or: The logs are processed when any filter condition is met.
 	//
 	// example:
 	//
@@ -396,9 +396,9 @@ func (s *ModifyHybridMonitorTaskRequestSLSProcessConfigFilter) Validate() error 
 type ModifyHybridMonitorTaskRequestSLSProcessConfigFilterFilters struct {
 	// The filter method for parameter values in SLS logs. Valid values:
 	//
-	// - `contain`: includes
+	// - `contain`: contains
 	//
-	// - `notContain`: does not include
+	// - `notContain`: does not contain
 	//
 	// - `>`: greater than
 	//
@@ -416,7 +416,7 @@ type ModifyHybridMonitorTaskRequestSLSProcessConfigFilterFilters struct {
 	//
 	// =
 	Operator *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
-	// The name of the parameter to be filtered in SLS logs.
+	// The name of the parameter to filter in SLS logs.
 	//
 	// example:
 	//
@@ -470,7 +470,7 @@ func (s *ModifyHybridMonitorTaskRequestSLSProcessConfigFilterFilters) Validate()
 }
 
 type ModifyHybridMonitorTaskRequestSLSProcessConfigGroupBy struct {
-	// The alias for the SLS log statistics result.
+	// The alias of the SLS log statistical result.
 	//
 	// example:
 	//
@@ -515,35 +515,35 @@ func (s *ModifyHybridMonitorTaskRequestSLSProcessConfigGroupBy) Validate() error
 }
 
 type ModifyHybridMonitorTaskRequestSLSProcessConfigStatistics struct {
-	// The alias for the SLS log statistics result.
+	// The alias of the SLS log statistical result.
 	//
 	// example:
 	//
 	// level_count
 	Alias *string `json:"Alias,omitempty" xml:"Alias,omitempty"`
-	// The aggregation method used to process log data within the calculation period. Valid values:
+	// The aggregation method used to process log data based on the selected statistical method within the calculation period. Valid values:
 	//
-	// - count: count
+	// - count: counts the occurrences
 	//
-	// - sum: sum
+	// - sum: calculates the sum
 	//
-	// - avg: average value
+	// - avg: calculates the average value
 	//
-	// - max: maximum value
+	// - max: calculates the maximum value
 	//
-	// - min: minimum value
+	// - min: calculates the minimum value
 	//
-	// - value: sampling within the period
+	// - value: samples data within the period
 	//
-	// - countps: average count per second of the specified field within the statistical period
+	// - countps: calculates the average count per second of the specified field within the statistical period
 	//
-	// - sumps: average sum per second of the specified field within the statistical period
+	// - sumps: calculates the average sum per second of the specified field within the statistical period
 	//
-	// - distinct: count of occurrences of the specified field after deduplication within the statistical period
+	// - distinct: counts the occurrences of the specified field within the statistical period after deduplication
 	//
-	// - distribution: count of occurrences of field values within a specified range
+	// - distribution: calculates the number of occurrences of field values within a specific range
 	//
-	// - percentile: percentile of field values, such as P50
+	// - percentile: calculates the percentile of field values, such as P50
 	//
 	// example:
 	//
@@ -551,7 +551,7 @@ type ModifyHybridMonitorTaskRequestSLSProcessConfigStatistics struct {
 	Function *string `json:"Function,omitempty" xml:"Function,omitempty"`
 	// The statistical value of SLS logs.
 	//
-	// - If `Function` is set to `distribution`, this parameter specifies the lower limit of the statistical range. For example, to count the number of 2XX `HttpCode` status codes, enter 200.
+	// - If `Function` is set to `distribution`, this parameter specifies the lower limit of the statistical range. For example, to count the number of 2XX HTTP status codes, enter 200.
 	//
 	// - If `Function` is set to `percentile`, this parameter specifies the percentile of the statistical distribution. For example, 0.5 indicates P50.
 	//
@@ -561,7 +561,7 @@ type ModifyHybridMonitorTaskRequestSLSProcessConfigStatistics struct {
 	Parameter1 *string `json:"Parameter1,omitempty" xml:"Parameter1,omitempty"`
 	// The statistical value of SLS logs.
 	//
-	// > This parameter is required only when `Function` is set to `distribution`. It specifies the upper limit of the statistical range. For example, to count the number of 2XX `HttpCode` status codes, enter 299.
+	// > This parameter is required only when `Function` is set to `distribution`. It specifies the upper limit of the statistical range. For example, to count the number of 2XX HTTP status codes, enter 299.
 	//
 	// example:
 	//

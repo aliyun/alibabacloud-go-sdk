@@ -52,7 +52,7 @@ type DescribeContactListRequest struct {
 	//
 	// Alice
 	ContactName *string `json:"ContactName,omitempty" xml:"ContactName,omitempty"`
-	// The current page number.
+	// The page number.
 	//
 	// Default value: 1.
 	//
@@ -60,7 +60,7 @@ type DescribeContactListRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries to return on each page.
 	//
 	// Default value: 100.
 	//

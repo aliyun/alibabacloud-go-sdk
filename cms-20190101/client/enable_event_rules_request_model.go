@@ -17,7 +17,7 @@ type iEnableEventRulesRequest interface {
 
 type EnableEventRulesRequest struct {
   RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-  // The names of the event rules to enable.
+  // The list of event rule names to enable.
   // 
   // This parameter is required.
   RuleNames []*string `json:"RuleNames,omitempty" xml:"RuleNames,omitempty" type:"Repeated"`

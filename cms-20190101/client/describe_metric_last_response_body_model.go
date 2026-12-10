@@ -34,7 +34,7 @@ type DescribeMetricLastResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The monitoring data list.
+	// The list of monitoring data.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type DescribeMetricLastResponseBody struct {
 	//
 	// The specified resource is not found.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The pagination cursor.
+	// The pagination token.
 	//
 	// example:
 	//
-	// xxxxxx
+	// 15761432850009dd70bb64cff1f0fff6c0b08ffff073be5fb1e785e2b020f7fed9b5e137bd810a6d6cff5ae****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The time interval.
 	//

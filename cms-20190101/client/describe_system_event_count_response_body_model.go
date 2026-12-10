@@ -24,7 +24,7 @@ type iDescribeSystemEventCountResponseBody interface {
 type DescribeSystemEventCountResponseBody struct {
 	// The status code.
 	//
-	// >A value of 200 indicates success.
+	// > 200 indicates success.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type DescribeSystemEventCountResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned message.
 	//
-	// If the request is successful, a success message is returned. If the request fails, the failure reason is returned.
+	// If the request is successful, a success message is returned. If the request fails, the cause of the failure is returned.
 	//
 	// example:
 	//
@@ -44,9 +44,9 @@ type DescribeSystemEventCountResponseBody struct {
 	//
 	// C7A7B776-0ACE-5A93-9B07-DE8008D9CCDF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation is successful. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: The operation is successful.
+	// - true: The operation was successful.
 	//
 	// - false: The operation failed.
 	//

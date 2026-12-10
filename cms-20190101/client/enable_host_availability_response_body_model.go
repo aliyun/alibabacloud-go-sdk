@@ -40,7 +40,7 @@ type EnableHostAvailabilityResponseBody struct {
   // 
   // ACBDBB40-DFB6-4F4C-8957-51FFB233969C
   RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-  // Indicates whether the operation is successful. true indicates success, and false indicates failure.
+  // Indicates whether the operation is successful. A value of true indicates success, and a value of false indicates failure.
   Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 

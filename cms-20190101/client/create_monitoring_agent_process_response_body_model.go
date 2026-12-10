@@ -24,13 +24,13 @@ type iCreateMonitoringAgentProcessResponseBody interface {
 type CreateMonitoringAgentProcessResponseBody struct {
 	// The status code.
 	//
-	// > The status code 200 indicates that the request was successful.
+	// > 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The process ID.
+	// The ID of the process.
 	//
 	// example:
 	//
@@ -42,17 +42,17 @@ type CreateMonitoringAgentProcessResponseBody struct {
 	//
 	// User not authorized to operate on the specified resource.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 0DFCB47D-E7E1-4CBE-A381-8339F7B300EF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true
+	// - true: The operation was successful.
 	//
-	// - false
+	// - false: The operation failed.
 	//
 	// example:
 	//

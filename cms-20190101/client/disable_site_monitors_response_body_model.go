@@ -24,13 +24,13 @@ type iDisableSiteMonitorsResponseBody interface {
 type DisableSiteMonitorsResponseBody struct {
 	// The status code.
 	//
-	// > A value of 200 indicates success.
+	// > 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The number of detection point records affected by the site monitoring tasks.
+	// The number of records of detection points affected by the site monitoring tasks.
 	Data *DisableSiteMonitorsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The returned message.
 	//
@@ -46,9 +46,9 @@ type DisableSiteMonitorsResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: The operation is successful.
 	//
-	// - false: Failed.
+	// - false: The operation fails.
 	//
 	// example:
 	//
@@ -119,7 +119,7 @@ func (s *DisableSiteMonitorsResponseBody) Validate() error {
 }
 
 type DisableSiteMonitorsResponseBodyData struct {
-	// The number of detection point records.
+	// The number of records of detection points.
 	//
 	// example:
 	//

@@ -63,7 +63,7 @@ func (s *PutCustomEventRequest) Validate() error {
 }
 
 type PutCustomEventRequestEventInfo struct {
-	// The event content. Valid values of N: 1 to 50.
+	// The content of the event. Valid values of N: 1 to 50.
 	//
 	// This parameter is required.
 	//
@@ -71,7 +71,7 @@ type PutCustomEventRequestEventInfo struct {
 	//
 	// IOException
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The event name. Valid values of N: 1 to 50.
+	// The name of the event. Valid values of N: 1 to 50.
 	//
 	// This parameter is required.
 	//
@@ -81,7 +81,7 @@ type PutCustomEventRequestEventInfo struct {
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
 	// The ID of the application group. Valid values of N: 0 to 50.
 	//
-	// Default value: 0. A value of 0 indicates that the reported event does not belong to any application group.
+	// Default value: 0.0. A value of 0.0 indicates that the reported event does not belong to any application group.
 	//
 	// example:
 	//

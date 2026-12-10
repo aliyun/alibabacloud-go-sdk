@@ -24,7 +24,7 @@ type iCreateHybridMonitorTaskResponseBody interface {
 type CreateHybridMonitorTaskResponseBody struct {
 	// The status code.
 	//
-	// > A status code of 200 indicates that the call was successful.
+	// > A status code of 200 indicates that the request was successful.
 	//
 	// example:
 	//

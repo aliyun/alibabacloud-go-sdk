@@ -30,7 +30,7 @@ type DeleteMonitoringAgentProcessRequest struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The process ID.
 	//
-	// > You must specify either ProcessId or ProcessName.
+	// > You must specify either `ProcessId` or `ProcessName`. Obtain the ProcessId from the returned records of DescribeMonitoringAgentProcesses for the target InstanceId. Do not guess based on the operating system process name or records from other hosts.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type DeleteMonitoringAgentProcessRequest struct {
 	ProcessId *string `json:"ProcessId,omitempty" xml:"ProcessId,omitempty"`
 	// The process name.
 	//
-	// > You must specify either ProcessId or ProcessName.
+	// > You must specify either `ProcessId` or `ProcessName`. Obtain the ProcessName from the returned records of DescribeMonitoringAgentProcesses for the target InstanceId. Do not guess based on the operating system process name or records from other hosts.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type iDescribeSiteMonitorAttributeResponseBody interface {
 type DescribeSiteMonitorAttributeResponseBody struct {
 	// The status code.
 	//
-	// >A value of 200 indicates success.
+	// > A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -47,11 +47,11 @@ type DescribeSiteMonitorAttributeResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The details of the monitoring task.
 	SiteMonitors *DescribeSiteMonitorAttributeResponseBodySiteMonitors `json:"SiteMonitors,omitempty" xml:"SiteMonitors,omitempty" type:"Struct"`
-	// Indicates whether the operation is successful. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: The operation was successful.
 	//
-	// - false: Failed.
+	// - false: The operation failed.
 	//
 	// example:
 	//
@@ -353,15 +353,15 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitors struct {
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
 	// The type of the detection point. Default value: PC. Valid values:
 	//
-	// - PC: fixed network
+	// - PC: Fixed broadband.
 	//
-	// - MOBILE: mobile network
+	// - MOBILE: Mobile network.
 	//
 	// example:
 	//
 	// PC
 	AgentGroup *string `json:"AgentGroup,omitempty" xml:"AgentGroup,omitempty"`
-	// The custom detection period. You can only select a specific time period from Monday to Sunday for detection.
+	// The custom detection schedule. You can only select a specific time period from Monday to Sunday for detection.
 	CustomSchedule *DescribeSiteMonitorAttributeResponseBodySiteMonitorsCustomSchedule `json:"CustomSchedule,omitempty" xml:"CustomSchedule,omitempty" type:"Struct"`
 	// The interval of the monitoring task. Unit: minutes. Valid values: 1, 5, 15, 30, and 60.
 	//
@@ -372,7 +372,7 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitors struct {
 	IspCities *DescribeSiteMonitorAttributeResponseBodySiteMonitorsIspCities `json:"IspCities,omitempty" xml:"IspCities,omitempty" type:"Struct"`
 	// The extended options. Each detection type has different extended options. For more information, see [CreateSiteMonitor](https://help.aliyun.com/document_detail/115048.html).
 	OptionJson *DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson `json:"OptionJson,omitempty" xml:"OptionJson,omitempty" type:"Struct"`
-	// The ID of the site monitoring task.
+	// The ID of the monitoring task.
 	//
 	// example:
 	//
@@ -384,7 +384,7 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitors struct {
 	//
 	// test123
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The state of the monitoring task. Valid values:
+	// The status of the monitoring task. Valid values:
 	//
 	// - 1: Enabled.
 	//
@@ -537,7 +537,7 @@ func (s *DescribeSiteMonitorAttributeResponseBodySiteMonitors) Validate() error 
 
 type DescribeSiteMonitorAttributeResponseBodySiteMonitorsCustomSchedule struct {
 	Days *DescribeSiteMonitorAttributeResponseBodySiteMonitorsCustomScheduleDays `json:"days,omitempty" xml:"days,omitempty" type:"Struct"`
-	// The end time of the custom detection.
+	// The end time of the custom detection schedule.
 	//
 	// Unit: hours.
 	//
@@ -545,7 +545,7 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsCustomSchedule struct {
 	//
 	// 18
 	EndHour *int32 `json:"end_hour,omitempty" xml:"end_hour,omitempty"`
-	// The start time of the custom detection.
+	// The start time of the custom detection schedule.
 	//
 	// Unit: hours.
 	//
@@ -553,7 +553,7 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsCustomSchedule struct {
 	//
 	// 8
 	StartHour *int32 `json:"start_hour,omitempty" xml:"start_hour,omitempty"`
-	// The time zone for the custom detection.
+	// The time zone for the custom detection schedule.
 	//
 	// example:
 	//
@@ -754,19 +754,19 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	BrowserInfo    *DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonBrowserInfo    `json:"browser_info,omitempty" xml:"browser_info,omitempty" type:"Struct"`
 	// Specifies whether to ignore certificate errors. Valid values:
 	//
-	// - false: do not ignore certificate errors
+	// - false: Do not ignore certificate errors.
 	//
-	// - true: ignore certificate errors
+	// - true: Ignore certificate errors.
 	//
 	// example:
 	//
 	// false
 	BrowserInsecure *bool `json:"browser_insecure,omitempty" xml:"browser_insecure,omitempty"`
-	// The browser monitoring version. Valid values:
+	// The browser probing version. Valid values:
 	//
-	// - 1: Single-page monitoring.
+	// - 1: Single-page probing.
 	//
-	// - 2: Multi-page monitoring.
+	// - 2: Multi-page probing.
 	//
 	// example:
 	//
@@ -799,7 +799,7 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	//
 	// false
 	DiagnosisPing *bool `json:"diagnosis_ping,omitempty" xml:"diagnosis_ping,omitempty"`
-	// The DNS hijacking whitelist.
+	// The DNS hijacking configuration list.
 	//
 	// example:
 	//
@@ -821,15 +821,15 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	DnsMatchRule *string `json:"dns_match_rule,omitempty" xml:"dns_match_rule,omitempty"`
 	// The IP address of the DNS server.
 	//
-	// > This parameter applies only to the DNS monitoring type.
+	// > This parameter applies only to the DNS probing type.
 	//
 	// example:
 	//
 	// 192.168.XX.XX
 	DnsServer *string `json:"dns_server,omitempty" xml:"dns_server,omitempty"`
-	// The DNS record type. This parameter applies only to the DNS monitoring type. Valid values:
+	// The DNS resolution type. This parameter applies only to the DNS probing type. Valid values:
 	//
-	// - A: Specifies the IP address that corresponds to a hostname or domain name.
+	// - A: Specifies the IP address corresponding to a hostname or domain name.
 	//
 	// - CNAME: Maps multiple domain names to another domain name.
 	//
@@ -863,7 +863,7 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	ExpectNonExistString *DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonExpectNonExistString `json:"expect_non_exist_string,omitempty" xml:"expect_non_exist_string,omitempty" type:"Struct"`
 	// The alias or address to be resolved.
 	//
-	// > This parameter applies only to the DNS monitoring type.
+	// > This parameter applies only to the DNS probing type.
 	//
 	// example:
 	//
@@ -871,13 +871,13 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	ExpectValue *string `json:"expect_value,omitempty" xml:"expect_value,omitempty"`
 	// The packet loss rate.
 	//
-	// > This parameter applies only to the PING monitoring type.
+	// > This parameter applies only to the PING probing type.
 	//
 	// example:
 	//
 	// 0.4
 	FailureRate *float32 `json:"failure_rate,omitempty" xml:"failure_rate,omitempty"`
-	// The HTTP request header.
+	// The HTTP request headers.
 	//
 	// example:
 	//
@@ -889,13 +889,17 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	//
 	// 20
 	Hops *int32 `json:"hops,omitempty" xml:"hops,omitempty"`
-	// The custom host for an HTTP task. The format is ip1,ip2:address. You can configure multiple lines of mappings. The left side of the colon contains the A records or CNAMEs to which the domain name can be resolved, separated by commas. The right side of the colon is the domain name.
+	// The custom host for an HTTP task. The format is ip1,ip2:address. You can configure multiple lines of mappings. The left side of the colon contains the A records or CNAME records to which the domain name can be resolved, separated by commas. The right side of the colon is the domain name.
 	//
 	// example:
 	//
 	// 127.0.0.1:www.aliyun.com
 	HostBinding *string `json:"host_binding,omitempty" xml:"host_binding,omitempty"`
-	// Specifies the effective mode of the custom host. Valid values: 0: random. 1: round-robin.
+	// The effective method of the custom host. Valid values:
+	//
+	// - 0: Random.
+	//
+	// - 1: Round-robin.
 	//
 	// example:
 	//
@@ -919,17 +923,17 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	//
 	// 3000
 	IcmpTimeoutMillis *int32 `json:"icmp_timeout_millis,omitempty" xml:"icmp_timeout_millis,omitempty"`
-	// The network type of the task. Valid values: v4, v6, and auto. Default value: v4.
+	// The network type of the task indicated by ip_network. Valid values: v4, v6, and auto. Default value: v4.
 	//
 	// example:
 	//
 	// v4
 	IpNetwork *string `json:"ip_network,omitempty" xml:"ip_network,omitempty"`
-	// Specifies whether to store the password in Base64 encoding. Valid values:
+	// Specifies whether to decode and store the password in Base64. Valid values:
 	//
-	// - true: The password is stored in Base64 encoding.
+	// - true: The password is decoded and stored in Base64.
 	//
-	// - false: The password is not stored in Base64 encoding.
+	// - false: The password is not decoded and stored in Base64.
 	//
 	// example:
 	//
@@ -957,13 +961,13 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	//
 	// tlsv1.2
 	MinTlsVersion *string `json:"min_tls_version,omitempty" xml:"min_tls_version,omitempty"`
-	// The password for the SMTP, POP3, or FTP monitoring type.
+	// The password for the SMTP, POP3, or FTP probing type.
 	//
 	// example:
 	//
 	// 123****
 	Password *string `json:"password,omitempty" xml:"password,omitempty"`
-	// The heartbeat for the PING monitoring type.
+	// The heartbeat for the PING probing type.
 	//
 	// example:
 	//
@@ -987,7 +991,7 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	//
 	// icmp
 	PingType *string `json:"ping_type,omitempty" xml:"ping_type,omitempty"`
-	// The port for the TCP, UDP, SMTP, or POP3 monitoring type.
+	// The port for the TCP, UDP, SMTP, or POP3 probing type.
 	//
 	// example:
 	//
@@ -999,13 +1003,13 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	//
 	// cert.pem
 	PrivateCrtFileName *string `json:"private_crt_file_name,omitempty" xml:"private_crt_file_name,omitempty"`
-	// The monitoring protocol.
+	// The probing protocol.
 	//
 	// example:
 	//
 	// TCP
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// Specifies whether the browser monitoring task uses the QUIC protocol. Valid values:
+	// Specifies whether the browser probing task uses the QUIC protocol. Valid values:
 	//
 	// - true: The QUIC protocol is used.
 	//
@@ -1018,7 +1022,7 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	// true
 	QuicEnabled *bool                                                                     `json:"quic_enabled,omitempty" xml:"quic_enabled,omitempty"`
 	QuicTarget  *DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonQuicTarget `json:"quic_target,omitempty" xml:"quic_target,omitempty" type:"Struct"`
-	// The request content for the HTTP monitoring type.
+	// The request content for the HTTP probing type.
 	//
 	// example:
 	//
@@ -1034,7 +1038,7 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	//
 	// txt
 	RequestFormat *string `json:"request_format,omitempty" xml:"request_format,omitempty"`
-	// The expected response content to match.
+	// The matched response content.
 	//
 	// example:
 	//
@@ -1050,13 +1054,13 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	//
 	// txt
 	ResponseFormat *string `json:"response_format,omitempty" xml:"response_format,omitempty"`
-	// The number of retries after a monitoring task fails.
+	// The number of retries after a probing failure.
 	//
 	// example:
 	//
 	// 0
 	RetryDelay *int32 `json:"retry_delay,omitempty" xml:"retry_delay,omitempty"`
-	// This parameter applies to SMTP tasks. If set to 1, a secure connection is used. Default value: 0.
+	// Specifies whether to use a secure connection. This parameter applies to SMTP tasks. If this parameter is set to 1, a secure connection is used. Default value: 0.
 	//
 	// example:
 	//
@@ -1068,7 +1072,7 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	//
 	// false
 	ScreenShot *bool `json:"screen_shot,omitempty" xml:"screen_shot,omitempty"`
-	// Specifies whether to scroll to the bottom of the page after it is opened. This parameter applies only to browser monitoring tasks.
+	// Specifies whether to scroll to the bottom of the page after it is opened. This parameter applies when the task is a browser probing task.
 	//
 	// example:
 	//
@@ -1099,13 +1103,13 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	//
 	// 3
 	TimeOut *int64 `json:"time_out,omitempty" xml:"time_out,omitempty"`
-	// The deployment region of the target application when integrating with the OpenTelemetry edition of Tracing Analysis.
+	// The deployment region of the target application when integrating with the OpenTelemetry edition of Managed Service for Observability.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	TraceRegion *string `json:"trace_region,omitempty" xml:"trace_region,omitempty"`
-	// The tracing protocol used when integrating with the OpenTelemetry edition of Tracing Analysis. Valid values:
+	// The settings for the Tracing Analysis protocol used when integrating with the OpenTelemetry edition of Managed Service for Observability. Valid values:
 	//
 	// - OpenTelemetry
 	//
@@ -1131,7 +1135,7 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	//
 	// example:
 	//
-	// tlsv1.0
+	// true
 	UseSsl *bool `json:"use_ssl,omitempty" xml:"use_ssl,omitempty"`
 	// The username for FTP, SMTP, or POP3.
 	//
@@ -1139,7 +1143,7 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	//
 	// testUser
 	Username *string `json:"username,omitempty" xml:"username,omitempty"`
-	// The additional waiting time after the page is opened in a browser monitoring task.
+	// The additional waiting time after the page is opened in a browser probing task.
 	//
 	// example:
 	//
@@ -1908,25 +1912,25 @@ func (s *DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAssertion
 }
 
 type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthInfo struct {
-	// Supported only in multi-step monitoring. The AccessKey ID passed when using Alibaba Cloud authentication. Store it in an encrypted format.
+	// Supported only in multi-step monitoring. The AccessKey ID used for Alibaba Cloud authentication. We recommend that you store it in an encrypted format.
 	//
 	// example:
 	//
 	// testAk
 	AccessKeyId *string `json:"access_key_id,omitempty" xml:"access_key_id,omitempty"`
-	// Supported only in multi-step monitoring. The AccessKey secret passed when using Alibaba Cloud authentication. Store it in an encrypted format.
+	// Supported only in multi-step monitoring. The AccessKey secret used for Alibaba Cloud authentication. We recommend that you store it in an encrypted format.
 	//
 	// example:
 	//
 	// testSk
 	AccessKeySecret *string `json:"access_key_secret,omitempty" xml:"access_key_secret,omitempty"`
-	// Supported only in multi-step monitoring. The requested API operation when using Alibaba Cloud operations.
+	// Supported only in multi-step monitoring. The API operation requested when using Alibaba Cloud operations.
 	//
 	// example:
 	//
 	// example_api
 	ApiAction *string `json:"api_action,omitempty" xml:"api_action,omitempty"`
-	// Supported only in multi-step monitoring. The requested API version when using Alibaba Cloud operations.
+	// Supported only in multi-step monitoring. The API version requested when using Alibaba Cloud operations.
 	//
 	// example:
 	//
@@ -1950,7 +1954,7 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthInfo stru
 	//
 	// client_secret
 	ClientSecret *string `json:"client_secret,omitempty" xml:"client_secret,omitempty"`
-	// The authentication type used in OAuth 2.0 authentication. Valid values: client_credentials and password.
+	// The grant type used in OAuth 2.0 authentication. Valid values: client_credentials and password.
 	//
 	// example:
 	//
@@ -1962,14 +1966,14 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthInfo stru
 	//
 	// test_password
 	Password *string `json:"password,omitempty" xml:"password,omitempty"`
-	// Supported only in multi-step monitoring. The region ID of the request when using Alibaba Cloud authentication.
+	// Supported only in multi-step monitoring. The region ID requested when using Alibaba Cloud authentication.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string                                                                       `json:"region_id,omitempty" xml:"region_id,omitempty"`
 	Scopes   *DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthInfoScopes `json:"scopes,omitempty" xml:"scopes,omitempty" type:"Struct"`
-	// The service name when using AWS authentication.
+	// The service name requested when AWS authentication is used.
 	//
 	// example:
 	//
@@ -1981,7 +1985,7 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthInfo stru
 	//
 	// example_token
 	SessionToken *string `json:"session_token,omitempty" xml:"session_token,omitempty"`
-	// The authentication server address in OAuth 2.0.
+	// The authorization server URL in OAuth 2.0.
 	//
 	// example:
 	//
@@ -1993,7 +1997,7 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthInfo stru
 	//
 	// basic
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// In digest authentication, this parameter specifies whether the key is stored in the cookie of the client.
+	// Specifies whether the key is stored in the client cookie during digest authentication.
 	//
 	// example:
 	//
@@ -2005,7 +2009,7 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonAuthInfo stru
 	//
 	// test_username
 	Username *string `json:"username,omitempty" xml:"username,omitempty"`
-	// Supported only in multi-step monitoring. Specifies whether the operation has additional resources when this step uses Alibaba Cloud authentication.
+	// Supported only in multi-step monitoring. Specifies whether the operation involves additional resources when Alibaba Cloud authentication is used in this step.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type iModifyMonitorGroupResponseBody interface {
 type ModifyMonitorGroupResponseBody struct {
 	// The status code.
 	//
-	// > A value of 200 indicates that the request was successful.
+	// > 200 indicates success.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ModifyMonitorGroupResponseBody struct {
 	//
 	// C85A2870-5DF4-4269-BC50-ECB5E4591A80
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. A value of true indicates success. A value of false indicates failure.
+	// Indicates whether the operation is successful. true indicates success, and false indicates failure.
 	//
 	// example:
 	//

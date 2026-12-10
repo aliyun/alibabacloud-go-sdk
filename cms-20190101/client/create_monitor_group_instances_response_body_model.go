@@ -20,9 +20,9 @@ type iCreateMonitorGroupInstancesResponseBody interface {
 }
 
 type CreateMonitorGroupInstancesResponseBody struct {
-	// The status code.
+	// The HTTP status code.
 	//
-	// > 200 indicates success.
+	// > A status code of 200 indicates success.
 	//
 	// example:
 	//

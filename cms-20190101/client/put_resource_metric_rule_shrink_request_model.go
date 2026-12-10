@@ -55,7 +55,7 @@ type iPutResourceMetricRuleShrinkRequest interface {
 
 type PutResourceMetricRuleShrinkRequest struct {
 	Escalations *PutResourceMetricRuleShrinkRequestEscalations `json:"Escalations,omitempty" xml:"Escalations,omitempty" type:"Struct"`
-	// The client token that is used to ensure the idempotence of the request. You can generate the token on your client. Make sure that the token is unique across different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
+	// Ensures the idempotence of the request. You can generate a value for this parameter on your client to ensure that the value is unique across different requests. The ClientToken parameter can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
 	//
 	// example:
 	//
@@ -77,9 +77,9 @@ type PutResourceMetricRuleShrinkRequest struct {
 	ContactGroups *string `json:"ContactGroups,omitempty" xml:"ContactGroups,omitempty"`
 	// Specifies whether to only precheck the request. Valid values:
 	//
-	// - **true**: sends a check request and does not bind a security group to the instance. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the check, the system returns an error. If the request passes the check, the system returns the error code `DryRunOperation`.
+	// - **true**: sends a check request. The system does not bind the security group to the instance. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the check fails, the system returns an error. If the check succeeds, the system returns the error code `DryRunOperation`.
 	//
-	// - **false**: sends a normal request. If the request passes the check, the system returns an HTTP 2xx status code and performs the operation. This is the default value.
+	// - **false**: sends a normal request. If the check succeeds, the system returns an HTTP 2xx status code and performs the operation. This is the default value.
 	//
 	// example:
 	//
@@ -99,7 +99,7 @@ type PutResourceMetricRuleShrinkRequest struct {
 	EmailSubject *string `json:"EmailSubject,omitempty" xml:"EmailSubject,omitempty"`
 	// The trigger epoch of the alert rule. Unit: seconds.
 	//
-	// > For more information about how to query the statistical period of a metric, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+	// > For more information about how to query the statistical epoch of a metric, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
 	// example:
 	//
@@ -109,9 +109,9 @@ type PutResourceMetricRuleShrinkRequest struct {
 	//
 	// > This feature is the same as the Label feature in Prometheus alerts.
 	Labels []*PutResourceMetricRuleShrinkRequestLabels `json:"Labels,omitempty" xml:"Labels,omitempty" type:"Repeated"`
-	// The metric name. For more information about how to query the metric name, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+	// The metric name. For more information about how to query the metric name, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
-	// > When you create a Prometheus alert rule for Hybrid CloudMonitor, this parameter specifies the metric repository name. For more information about how to obtain the metric repository name, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
+	// > When you create a Prometheus alert rule for Hybrid Cloud Monitoring, this parameter specifies the name of the metric repository. For more information about how to obtain the name of the metric repository, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
 	//
 	// This parameter is required.
 	//
@@ -119,9 +119,9 @@ type PutResourceMetricRuleShrinkRequest struct {
 	//
 	// cpu_total
 	MetricName *string `json:"MetricName,omitempty" xml:"MetricName,omitempty"`
-	// The data namespace of the Alibaba Cloud service. For more information about how to query the data namespace of an Alibaba Cloud service, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+	// The data namespace of the Alibaba Cloud service. For more information about how to query the data namespace of an Alibaba Cloud service, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
-	// > When you create a Prometheus alert rule for Hybrid CloudMonitor, you must set this parameter to `acs_prometheus`.
+	// > When you create a Prometheus alert rule for Hybrid Cloud Monitoring, you must set this parameter to `acs_prometheus`.
 	//
 	// This parameter is required.
 	//
@@ -141,27 +141,27 @@ type PutResourceMetricRuleShrinkRequest struct {
 	//
 	// KEEP_LAST_STATE
 	NoDataPolicy *string `json:"NoDataPolicy,omitempty" xml:"NoDataPolicy,omitempty"`
-	// The period during which the alert rule is inactive.
+	// The time range during which the alert rule is inactive.
 	//
 	// example:
 	//
 	// 00:00-06:00
 	NoEffectiveInterval *string `json:"NoEffectiveInterval,omitempty" xml:"NoEffectiveInterval,omitempty"`
-	// The statistical period of the metric. Unit: seconds. The default value is the original reporting epoch of the metric.
+	// The statistical epoch of the metric. Unit: seconds. The default value is the original reporting epoch of the metric.
 	//
-	// > For more information about how to query the statistical period of a metric, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+	// > For more information about how to query the statistical epoch of a metric, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
 	// example:
 	//
 	// 60
 	Period *string `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The Prometheus alert.
+	// The Prometheus alert configurations.
 	//
 	// > You need to configure this parameter only when you create a Prometheus alert rule for Hybrid Cloud Monitoring.
 	PrometheusShrink *string `json:"Prometheus,omitempty" xml:"Prometheus,omitempty"`
 	// The resource information. Examples: `[{"instanceId":"i-uf6j91r34rnwawoo****"}]` and `[{"userId":"100931896542****"}]`.
 	//
-	// For more information about the dimensions supported by the resource information, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+	// For more information about the dimensions supported by the resource information, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
 	// example:
 	//
@@ -171,7 +171,7 @@ type PutResourceMetricRuleShrinkRequest struct {
 	//
 	// You can enter a new alert rule ID or use an existing alert rule ID in CloudMonitor. For more information about how to query the alert rule ID, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
 	//
-	// > Entering a new alert rule ID indicates that a threshold-based alert rule is created.
+	// > Entering a new alert rule ID indicates that a threshold alert rule is created.
 	//
 	// This parameter is required.
 	//
@@ -183,7 +183,7 @@ type PutResourceMetricRuleShrinkRequest struct {
 	//
 	// You can enter a new alert rule name or use an existing alert rule name in CloudMonitor. For more information about how to query the alert rule name, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
 	//
-	// > Entering a new alert rule name indicates that a threshold-based alert rule is created.
+	// > Entering a new alert rule name indicates that a threshold alert rule is created.
 	//
 	// This parameter is required.
 	//
@@ -191,7 +191,7 @@ type PutResourceMetricRuleShrinkRequest struct {
 	//
 	// test123
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// Specifies whether to send a recovery notification.
+	// Specifies whether to send recovery notifications.
 	//
 	// example:
 	//
@@ -489,19 +489,19 @@ func (s *PutResourceMetricRuleShrinkRequestEscalations) Validate() error {
 }
 
 type PutResourceMetricRuleShrinkRequestEscalationsCritical struct {
-	// The comparison operator for the Critical-level threshold. Valid values:
+	// The comparison operator for Critical-level thresholds. Valid values:
 	//
-	// - GreaterThanOrEqualToThreshold: greater than or equal to.
+	// - GreaterThanOrEqualToThreshold: greater than or equal to the threshold.
 	//
-	// - GreaterThanThreshold: greater than.
+	// - GreaterThanThreshold: greater than the threshold.
 	//
-	// - LessThanOrEqualToThreshold: less than or equal to.
+	// - LessThanOrEqualToThreshold: less than or equal to the threshold.
 	//
-	// - LessThanThreshold: less than.
+	// - LessThanThreshold: less than the threshold.
 	//
-	// - NotEqualToThreshold: not equal to.
+	// - NotEqualToThreshold: not equal to the threshold.
 	//
-	// - EqualToThreshold: equal to.
+	// - EqualToThreshold: equal to the threshold.
 	//
 	// - GreaterThanYesterday: greater than the value at the same time yesterday.
 	//
@@ -515,33 +515,33 @@ type PutResourceMetricRuleShrinkRequestEscalationsCritical struct {
 	//
 	// - LessThanLastPeriod: less than the value in the last period.
 	//
-	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
 	//
 	// example:
 	//
 	// GreaterThanOrEqualToThreshold
 	ComparisonOperator *string `json:"ComparisonOperator,omitempty" xml:"ComparisonOperator,omitempty"`
-	// The statistical method for the Critical-level alert.
+	// The statistical method for Critical-level alerts.
 	//
-	// The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values of this parameter, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+	// The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values for this parameter, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
-	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, the Settings for the Statistics, ComparisonOperator, Threshold, and Times parameters must be specified at the same time.
+	// > You must configure the Settings for at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
 	//
 	// example:
 	//
 	// Average
 	Statistics *string `json:"Statistics,omitempty" xml:"Statistics,omitempty"`
-	// The Critical-level alert threshold.
+	// The threshold for Critical-level alerts.
 	//
-	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
 	//
 	// example:
 	//
 	// 90
 	Threshold *string `json:"Threshold,omitempty" xml:"Threshold,omitempty"`
-	// The number of retries for the Critical-level alert.
+	// The number of retries for Critical-level alerts.
 	//
-	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
 	//
 	// example:
 	//
@@ -598,19 +598,19 @@ func (s *PutResourceMetricRuleShrinkRequestEscalationsCritical) Validate() error
 }
 
 type PutResourceMetricRuleShrinkRequestEscalationsInfo struct {
-	// The comparison operator for the Info-level threshold. Valid values:
+	// The comparison operator for Info-level thresholds. Valid values:
 	//
-	// - GreaterThanOrEqualToThreshold: greater than or equal to.
+	// - GreaterThanOrEqualToThreshold: greater than or equal to the threshold.
 	//
-	// - GreaterThanThreshold: greater than.
+	// - GreaterThanThreshold: greater than the threshold.
 	//
-	// - LessThanOrEqualToThreshold: less than or equal to.
+	// - LessThanOrEqualToThreshold: less than or equal to the threshold.
 	//
-	// - LessThanThreshold: less than.
+	// - LessThanThreshold: less than the threshold.
 	//
-	// - NotEqualToThreshold: not equal to.
+	// - NotEqualToThreshold: not equal to the threshold.
 	//
-	// - EqualToThreshold: equal to.
+	// - EqualToThreshold: equal to the threshold.
 	//
 	// - GreaterThanYesterday: greater than the value at the same time yesterday.
 	//
@@ -624,33 +624,33 @@ type PutResourceMetricRuleShrinkRequestEscalationsInfo struct {
 	//
 	// - LessThanLastPeriod: less than the value in the last period.
 	//
-	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
 	//
 	// example:
 	//
 	// GreaterThanOrEqualToThreshold
 	ComparisonOperator *string `json:"ComparisonOperator,omitempty" xml:"ComparisonOperator,omitempty"`
-	// The statistical method for the Info-level alert.
+	// The statistical method for Info-level alerts.
 	//
-	// The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values of this parameter, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+	// The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values for this parameter, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
-	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, the Settings for the Statistics, ComparisonOperator, Threshold, and Times parameters must be specified at the same time.
+	// > You must configure the Settings for at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
 	//
 	// example:
 	//
 	// Average
 	Statistics *string `json:"Statistics,omitempty" xml:"Statistics,omitempty"`
-	// The Info-level alert threshold.
+	// The threshold for Info-level alerts.
 	//
-	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
 	//
 	// example:
 	//
 	// 90
 	Threshold *string `json:"Threshold,omitempty" xml:"Threshold,omitempty"`
-	// The number of retries for the Info-level alert.
+	// The number of retries for Info-level alerts.
 	//
-	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
 	//
 	// example:
 	//
@@ -707,19 +707,19 @@ func (s *PutResourceMetricRuleShrinkRequestEscalationsInfo) Validate() error {
 }
 
 type PutResourceMetricRuleShrinkRequestEscalationsWarn struct {
-	// The comparison operator for the Warn-level threshold. Valid values:
+	// The comparison operator for Warn-level thresholds. Valid values:
 	//
-	// - GreaterThanOrEqualToThreshold: greater than or equal to.
+	// - GreaterThanOrEqualToThreshold: greater than or equal to the threshold.
 	//
-	// - GreaterThanThreshold: greater than.
+	// - GreaterThanThreshold: greater than the threshold.
 	//
-	// - LessThanOrEqualToThreshold: less than or equal to.
+	// - LessThanOrEqualToThreshold: less than or equal to the threshold.
 	//
-	// - LessThanThreshold: less than.
+	// - LessThanThreshold: less than the threshold.
 	//
-	// - NotEqualToThreshold: not equal to.
+	// - NotEqualToThreshold: not equal to the threshold.
 	//
-	// - EqualToThreshold: equal to.
+	// - EqualToThreshold: equal to the threshold.
 	//
 	// - GreaterThanYesterday: greater than the value at the same time yesterday.
 	//
@@ -733,33 +733,33 @@ type PutResourceMetricRuleShrinkRequestEscalationsWarn struct {
 	//
 	// - LessThanLastPeriod: less than the value in the last period.
 	//
-	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
 	//
 	// example:
 	//
 	// GreaterThanOrEqualToThreshold
 	ComparisonOperator *string `json:"ComparisonOperator,omitempty" xml:"ComparisonOperator,omitempty"`
-	// The statistical method for the Warn-level alert.
+	// The statistical method for Warn-level alerts.
 	//
-	// The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values of this parameter, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+	// The valid values of this parameter are determined by the Statistics column corresponding to the MetricName of the specified Alibaba Cloud service. Examples: Maximum, Minimum, and Average. For more information about how to obtain the valid values for this parameter, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
-	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, the Settings for the Statistics, ComparisonOperator, Threshold, and Times parameters must be specified at the same time.
+	// > You must configure the Settings for at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
 	//
 	// example:
 	//
 	// Average
 	Statistics *string `json:"Statistics,omitempty" xml:"Statistics,omitempty"`
-	// The Warn-level alert threshold.
+	// The threshold for Warn-level alerts.
 	//
-	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
 	//
 	// example:
 	//
 	// 90
 	Threshold *string `json:"Threshold,omitempty" xml:"Threshold,omitempty"`
-	// The number of retries for the Warn-level alert.
+	// The number of retries for Warn-level alerts.
 	//
-	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must configure the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
+	// > You must configure at least one of the following alert levels: Critical, Warn, and Info. For the configured alert level, you must specify the Statistics, ComparisonOperator, Threshold, and Times parameters at the same time.
 	//
 	// example:
 	//

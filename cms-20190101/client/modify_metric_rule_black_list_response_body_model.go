@@ -22,7 +22,7 @@ type iModifyMetricRuleBlackListResponseBody interface {
 }
 
 type ModifyMetricRuleBlackListResponseBody struct {
-	// The HTTP status code.
+	// The status code.
 	//
 	// > 200 indicates success.
 	//
@@ -50,9 +50,9 @@ type ModifyMetricRuleBlackListResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: The operation was successful.
+	// - true: Successful.
 	//
-	// - false: The operation failed.
+	// - false: Failed.
 	//
 	// example:
 	//

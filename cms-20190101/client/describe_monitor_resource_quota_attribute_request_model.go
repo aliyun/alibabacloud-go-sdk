@@ -17,11 +17,11 @@ type iDescribeMonitorResourceQuotaAttributeRequest interface {
 
 type DescribeMonitorResourceQuotaAttributeRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Specifies whether the response includes used quotas. Valid values:
+	// Specifies whether the response includes the used quotas. Valid values:
 	//
-	// - true (default): Included.
+	// - true (default): The used quotas are included.
 	//
-	// - false: Not included.
+	// - false: The used quotas are not included.
 	//
 	// example:
 	//

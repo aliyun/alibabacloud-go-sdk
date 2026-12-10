@@ -62,13 +62,13 @@ type DescribeAlertLogHistogramRequest struct {
 	//
 	// > - You can only query the alert history of the last year.
 	//
-	// > - The time interval between the start time (`StartTime`) and the end time (`EndTime`) must be less than or equal to 15 days.
+	// > - The interval between the start time (`StartTime`) and the end time (`EndTime`) must be less than or equal to 15 days.
 	//
 	// example:
 	//
 	// 1609989009694
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The alert type. Valid values:
+	// The Alarm Metric. Valid values:
 	//
 	// - TRIGGERED: The alert is triggered.
 	//
@@ -78,17 +78,17 @@ type DescribeAlertLogHistogramRequest struct {
 	//
 	// RESOLVED
 	EventType *string `json:"EventType,omitempty" xml:"EventType,omitempty"`
-	// The dimension for data aggregation, which is equivalent to the GROUP BY clause in SQL. Valid values:
+	// Aggregates data by dimension, which is equivalent to the GROUP BY clause in SQL. Valid values:
 	//
-	// - `product`: Aggregates data by cloud service.
+	// - `product`: Statistics by cloud service.
 	//
-	// - `level`: Aggregates data by alert level.
+	// - `level`: Statistics by alert level.
 	//
-	// - `groupId`: Aggregates data by application group.
+	// - `groupId`: Statistics by application group.
 	//
-	// - `contactGroup`: Aggregates data by alert contact group.
+	// - `contactGroup`: Statistics by alert contact group.
 	//
-	// - `product,metricName`: Aggregates data by cloud service and metric.
+	// - `product,metricName`: Statistics by cloud service and metric.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ type DescribeAlertLogHistogramRequest struct {
 	//
 	// 7301****
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The period for retrieving logs. Unit: minutes.
+	// The time period for retrieving logs. Unit: minutes.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type DescribeAlertLogHistogramRequest struct {
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
 	// The name of the metric.
 	//
-	// > For more information about the metrics of cloud services, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
+	// > For more information about the metrics of cloud services, see [Metrics for cloud services](https://help.aliyun.com/document_detail/163515.html).
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type DescribeAlertLogHistogramRequest struct {
 	MetricName *string `json:"MetricName,omitempty" xml:"MetricName,omitempty"`
 	// The namespace of the cloud service.
 	//
-	// > For more information about the namespaces of cloud services, see [Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
+	// > For more information about the namespaces of cloud services, see [Metrics for cloud services](https://help.aliyun.com/document_detail/163515.html).
 	//
 	// example:
 	//
@@ -198,13 +198,13 @@ type DescribeAlertLogHistogramRequest struct {
 	//
 	// - 3: The host is restarting.
 	//
-	// - 4: Does not send alert notifications.
+	// - 4: Do not send alerts.
 	//
-	// <props="china">If the alert status is 0 and the value of Level is P2, P3, or P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
+	// <props="china">When the alert status is 0, if the value of Level is P2, P3, or P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
 	//
-	// <props="intl">If the alert status is 0 and the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
+	// <props="intl">When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
 	//
-	// <props="partner">If the alert status is 0 and the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
+	// <props="partner">When the alert status is 0, if the value of Level is P4, an alert is triggered. If the value of Level is OK, the alert recovers to Normal.
 	//
 	// example:
 	//
@@ -212,7 +212,7 @@ type DescribeAlertLogHistogramRequest struct {
 	SendStatus *string `json:"SendStatus,omitempty" xml:"SendStatus,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- This parameter is deprecated. You do not need to specify this parameter.
+	// **[Deprecated]*	- This parameter is deprecated and can be ignored.
 	//
 	// example:
 	//
@@ -224,7 +224,7 @@ type DescribeAlertLogHistogramRequest struct {
 	//
 	// > - You can only query the alert history of the last year.
 	//
-	// > - The time interval between the start time (`StartTime`) and the end time (`EndTime`) must be less than or equal to 15 days.
+	// > - The interval between the start time (`StartTime`) and the end time (`EndTime`) must be less than or equal to 15 days.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type iPutLogMonitorResponseBody interface {
 }
 
 type PutLogMonitorResponseBody struct {
-	// The HTTP status code.
+	// The status code.
 	//
 	// > 200 indicates success.
 	//
@@ -30,13 +30,13 @@ type PutLogMonitorResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The ID of the log monitoring metric.
+	// The ID of the log monitoring task.
 	//
 	// example:
 	//
 	// 16****
 	LogId *string `json:"LogId,omitempty" xml:"LogId,omitempty"`
-	// The returned message. Results:
+	// The returned message. The results are as follows:
 	//
 	// - If the operation is successful, `successful` is returned.
 	//
@@ -54,9 +54,9 @@ type PutLogMonitorResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: The operation is successful.
+	// - true: successful.
 	//
-	// - false: The operation failed.
+	// - false: failed.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type iDescribeMonitoringAgentConfigResponseBody interface {
 }
 
 type DescribeMonitoringAgentConfigResponseBody struct {
-	// Indicates whether the CloudMonitor agent is automatically installed on existing Elastic Compute Service (ECS) instances. Valid values:
+	// Indicates whether the CloudMonitor agent is automatically installed on existing ECS instances. Valid values:
 	//
 	// - true
 	//
@@ -38,13 +38,13 @@ type DescribeMonitoringAgentConfigResponseBody struct {
 	AutoInstall *bool `json:"AutoInstall,omitempty" xml:"AutoInstall,omitempty"`
 	// The status code.
 	//
-	// > The status code 200 indicates that the request was successful.
+	// > A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The cloud services for which proactive alerting is enabled.
+	// The Alibaba Cloud services for which one-click alerting is enabled.
 	//
 	// example:
 	//
@@ -72,11 +72,11 @@ type DescribeMonitoringAgentConfigResponseBody struct {
 	//
 	// E9F4FA2A-54BE-4EF9-9D1D-1A0B1DC86B8D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true
+	// - true: The operation is successful.
 	//
-	// - false
+	// - false: The operation failed.
 	//
 	// example:
 	//

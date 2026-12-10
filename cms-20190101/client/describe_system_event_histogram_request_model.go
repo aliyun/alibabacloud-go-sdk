@@ -34,7 +34,7 @@ type iDescribeSystemEventHistogramRequest interface {
 type DescribeSystemEventHistogramRequest struct {
 	// The end time.
 	//
-	// This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type DescribeSystemEventHistogramRequest struct {
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// The event type.
 	//
-	// > You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation to query the types of system events.
+	// For valid values, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
 	//
 	// example:
 	//
@@ -54,13 +54,13 @@ type DescribeSystemEventHistogramRequest struct {
 	//
 	// 12345
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The level of the event. Valid values:
+	// The event level. Valid values:
 	//
-	// - CRITICAL
+	// - CRITICAL: Critical.
 	//
-	// - WARN
+	// - WARN: Warning.
 	//
-	// - INFO
+	// - INFO: Information.
 	//
 	// example:
 	//
@@ -68,26 +68,26 @@ type DescribeSystemEventHistogramRequest struct {
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
 	// The event name.
 	//
-	// > You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation to query the names of system events.
+	// For valid values, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
 	//
 	// example:
 	//
 	// BucketIngressBandwidth
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The abbreviation of the service name.
+	// The abbreviation of the cloud service name.
 	//
-	// > You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation to query the abbreviations of service names.
+	// For valid values, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
 	//
 	// example:
 	//
 	// OSS
 	Product  *string `json:"Product,omitempty" xml:"Product,omitempty"`
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The keywords that are used to search for the system event. Valid values:
+	// The keywords used to search for event content. Valid values:
 	//
-	// - If you want to search for the system event whose content contains a and b, set the value to `a and b`.
+	// - To search for events whose content includes both a and b, search for `a and b`.
 	//
-	// - If you want to search for the system event whose content contains a or b, set the value to `a or b`.
+	// - To search for events whose content includes either a or b, search for `a or b`.
 	//
 	// example:
 	//
@@ -95,7 +95,7 @@ type DescribeSystemEventHistogramRequest struct {
 	SearchKeywords *string `json:"SearchKeywords,omitempty" xml:"SearchKeywords,omitempty"`
 	// The start time.
 	//
-	// This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -103,7 +103,7 @@ type DescribeSystemEventHistogramRequest struct {
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The event status.
 	//
-	// > You can call the [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html) operation to query the status of system events.
+	// For valid values, see [DescribeSystemEventMetaList](https://help.aliyun.com/document_detail/114972.html).
 	//
 	// example:
 	//

@@ -28,9 +28,7 @@ type iPutEventRuleTargetsResponseBody interface {
 }
 
 type PutEventRuleTargetsResponseBody struct {
-	// The status code.
-	//
-	// >The value 200 indicates success.
+	// The status code. A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -39,7 +37,7 @@ type PutEventRuleTargetsResponseBody struct {
 	FailedContactParameters *PutEventRuleTargetsResponseBodyFailedContactParameters `json:"FailedContactParameters,omitempty" xml:"FailedContactParameters,omitempty" type:"Struct"`
 	FailedFcParameters      *PutEventRuleTargetsResponseBodyFailedFcParameters      `json:"FailedFcParameters,omitempty" xml:"FailedFcParameters,omitempty" type:"Struct"`
 	FailedMnsParameters     *PutEventRuleTargetsResponseBodyFailedMnsParameters     `json:"FailedMnsParameters,omitempty" xml:"FailedMnsParameters,omitempty" type:"Struct"`
-	// The number of failed parameters.
+	// The number of invalid parameters.
 	//
 	// example:
 	//
@@ -57,7 +55,7 @@ type PutEventRuleTargetsResponseBody struct {
 	//
 	// 409C64DA-CF14-45DF-B463-471C790DD15A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. The value true indicates success. The value false indicates failure.
+	// Indicates whether the operation is successful. A value of true indicates success. A value of false indicates failure.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iDescribeCustomEventAttributeResponseBody interface {
 type DescribeCustomEventAttributeResponseBody struct {
 	// The status code.
 	//
-	// A value of 200 indicates success.
+	// >A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -43,11 +43,11 @@ type DescribeCustomEventAttributeResponseBody struct {
 	//
 	// 60912C8D-B340-4253-ADE7-61ACDFD25CFC
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation is successful. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: The operation was successful.
 	//
-	// - false: Failed.
+	// - false: The operation failed.
 	//
 	// example:
 	//

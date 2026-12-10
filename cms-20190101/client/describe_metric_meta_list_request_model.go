@@ -22,19 +22,19 @@ type iDescribeMetricMetaListRequest interface {
 }
 
 type DescribeMetricMetaListRequest struct {
-	// The tags for filtering metrics. Specify a JSON string.
+	// Filters resources by tag. The value is a JSON string.
 	//
-	// Format: `[{"name":"tag key","value":"tag value"},{"name":"tag key","value":"tag value"}] `. The following tags are available:
+	// Format: `[{"name":"Tag key","value":"Tag value"},{"name":"Tag key","value":"Tag value"}]`. The following tags are supported:
 	//
 	// - metricCategory: the category of the metric.
 	//
-	// - alertEnable: specifies whether to report alerts for the metric.
+	// - alertEnable: specifies whether alerts are enabled.
 	//
-	// - alertUnit: the unit of the metric in the alerts.
+	// - alertUnit: the recommended alert unit.
 	//
-	// - unitFactor: the factor for metric unit conversion.
+	// - unitFactor: the unit conversion factor.
 	//
-	// - minAlertPeriod: the minimum interval at which the alert is reported.
+	// - minAlertPeriod: the minimum alert period.
 	//
 	// - productCategory: the category of the service.
 	//
@@ -42,15 +42,15 @@ type DescribeMetricMetaListRequest struct {
 	//
 	// [{"name":"productCategory","value":"kvstore_old"}]
 	Labels *string `json:"Labels,omitempty" xml:"Labels,omitempty"`
-	// The metric name. For more information, see [Appendix 1: Metrics](https://help.aliyun.com/document_detail/163515.html).
+	// The name of the metric. For more details, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
 	// example:
 	//
 	// CPUUtilization
 	MetricName *string `json:"MetricName,omitempty" xml:"MetricName,omitempty"`
-	// The namespace of the cloud service.
+	// The namespace of the Alibaba Cloud service.
 	//
-	// For more information about the namespaces of cloud services, see [Appendix 1: Metrics](https://help.aliyun.com/document_detail/163515.html).
+	// For more information about the namespaces of Alibaba Cloud services, see [Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
 	// example:
 	//

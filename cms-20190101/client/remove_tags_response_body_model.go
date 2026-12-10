@@ -24,7 +24,7 @@ type iRemoveTagsResponseBody interface {
 type RemoveTagsResponseBody struct {
 	// The status code.
 	//
-	// > A status code of 200 indicates that the request was successful.
+	// > 200 indicates success.
 	//
 	// example:
 	//
@@ -42,9 +42,9 @@ type RemoveTagsResponseBody struct {
 	//
 	// 195390D2-69D0-4D9E-81AA-A7F5BC1B91EB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: The operation was successful.
+	// - true: The operation is successful.
 	//
 	// - false: The operation failed.
 	//

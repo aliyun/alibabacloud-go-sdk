@@ -18,9 +18,9 @@ type iPutHybridMonitorMetricDataResponseBody interface {
 }
 
 type PutHybridMonitorMetricDataResponseBody struct {
-	// The HTTP status code.
+	// The status code.
 	//
-	// > A status code of 200 indicates a successful call.
+	// > 200 indicates success.
 	//
 	// example:
 	//
@@ -28,9 +28,9 @@ type PutHybridMonitorMetricDataResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The details of the invalid parameters.
 	//
-	// If the request parameters that you specify do not meet the requirements, the details of the invalid parameters are returned.
+	// If the request parameters you specified do not meet the requirements, the details of the invalid parameters are displayed.
 	ErrorDetail []*PutHybridMonitorMetricDataResponseBodyErrorDetail `json:"ErrorDetail,omitempty" xml:"ErrorDetail,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

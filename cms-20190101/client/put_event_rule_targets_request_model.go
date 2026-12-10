@@ -45,9 +45,9 @@ type PutEventRuleTargetsRequest struct {
 	//
 	// testEventRule
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The Simple Log Service notification method.
+	// The Simple Log Service (SLS) notification method.
 	SlsParameters []*PutEventRuleTargetsRequestSlsParameters `json:"SlsParameters,omitempty" xml:"SlsParameters,omitempty" type:"Repeated"`
-	// The URL callback notification method.
+	// The webhook URL notification method.
 	WebhookParameters []*PutEventRuleTargetsRequestWebhookParameters `json:"WebhookParameters,omitempty" xml:"WebhookParameters,omitempty" type:"Repeated"`
 }
 
@@ -194,9 +194,9 @@ type PutEventRuleTargetsRequestContactParameters struct {
 	//
 	// example:
 	//
-	// 默认报警联系组
+	// Default alert contact group
 	ContactGroupName *string `json:"ContactGroupName,omitempty" xml:"ContactGroupName,omitempty"`
-	// The unique identifier of the rule target. Valid values of N: 1 to 5.
+	// The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
 	//
 	// example:
 	//
@@ -212,7 +212,7 @@ type PutEventRuleTargetsRequestContactParameters struct {
 	//
 	// <props="intl">4: DingTalk and email
 	//
-	// <props="partner">4: DingTalk and email.
+	// <props="partner">4: DingTalk and email
 	//
 	// example:
 	//
@@ -266,7 +266,7 @@ type PutEventRuleTargetsRequestFcParameters struct {
 	//
 	// fc-test
 	FunctionName *string `json:"FunctionName,omitempty" xml:"FunctionName,omitempty"`
-	// The unique identifier of the rule target. Valid values of N: 1 to 5.
+	// The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
 	//
 	// example:
 	//
@@ -335,7 +335,7 @@ func (s *PutEventRuleTargetsRequestFcParameters) Validate() error {
 }
 
 type PutEventRuleTargetsRequestMnsParameters struct {
-	// The unique identifier of the rule target. Valid values of N: 1 to 5.
+	// The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
 	//
 	// example:
 	//
@@ -410,13 +410,13 @@ func (s *PutEventRuleTargetsRequestMnsParameters) Validate() error {
 }
 
 type PutEventRuleTargetsRequestOpenApiParameters struct {
-	// The API name.
+	// The name of the API operation.
 	//
 	// example:
 	//
 	// PutLogs
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The Alibaba Cloud Resource Name (ARN) of the resource. Valid values of N: 1 to 5.
+	// The ARN of the resource. Valid values of N: 1 to 5.
 	//
 	// Format: `arn:acs:${Service}:${Region}:${Account}:${ResourceType}/${ResourceId}`. The fields are described as follows:
 	//
@@ -436,13 +436,13 @@ type PutEventRuleTargetsRequestOpenApiParameters struct {
 	//
 	// 3
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The JSON-formatted parameters of the alert callback.
+	// The JSON-formatted parameters for the alert callback.
 	//
 	// example:
 	//
 	// {"customField1":"value1","customField2":"$.name"}
 	JsonParams *string `json:"JsonParams,omitempty" xml:"JsonParams,omitempty"`
-	// The ID of the Alibaba Cloud service to which the API belongs.
+	// The ID of the Alibaba Cloud service corresponding to the API operation.
 	//
 	// example:
 	//
@@ -454,13 +454,13 @@ type PutEventRuleTargetsRequestOpenApiParameters struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The role name.
+	// The name of the role.
 	//
 	// example:
 	//
 	// MyRole
 	Role *string `json:"Role,omitempty" xml:"Role,omitempty"`
-	// The API version.
+	// The version of the API operation.
 	//
 	// example:
 	//
@@ -553,7 +553,7 @@ func (s *PutEventRuleTargetsRequestOpenApiParameters) Validate() error {
 }
 
 type PutEventRuleTargetsRequestSlsParameters struct {
-	// The unique identifier of the rule target. Valid values of N: 1 to 5.
+	// The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
 	//
 	// example:
 	//
@@ -628,13 +628,13 @@ func (s *PutEventRuleTargetsRequestSlsParameters) Validate() error {
 }
 
 type PutEventRuleTargetsRequestWebhookParameters struct {
-	// The unique identifier of the rule target. Valid values of N: 1 to 5.
+	// The unique identifier of the notification target for the rule. Valid values of N: 1 to 5.
 	//
 	// example:
 	//
 	// 4
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The request method of the HTTP callback. Valid values of N: 1 to 5.
+	// The HTTP request method for the webhook. Valid values of N: 1 to 5.
 	//
 	// Only GET and POST are supported.
 	//
@@ -642,19 +642,19 @@ type PutEventRuleTargetsRequestWebhookParameters struct {
 	//
 	// GET
 	Method *string `json:"Method,omitempty" xml:"Method,omitempty"`
-	// The protocol name. Valid values of N: 1 to 5. Valid values:
+	// The name of the protocol. Valid values of N: 1 to 5. Valid values:
 	//
 	// - http
 	//
 	// - telnet
 	//
-	// - ping.
+	// - ping
 	//
 	// example:
 	//
 	// http
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The callback URL. Valid values of N: 1 to 5.
+	// The webhook URL. Valid values of N: 1 to 5.
 	//
 	// example:
 	//

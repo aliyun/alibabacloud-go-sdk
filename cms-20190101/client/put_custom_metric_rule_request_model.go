@@ -56,7 +56,7 @@ type PutCustomMetricRuleRequest struct {
 	//
 	// - `<`
 	//
-	// - `!=`.
+	// - `!=`
 	//
 	// This parameter is required.
 	//
@@ -64,7 +64,7 @@ type PutCustomMetricRuleRequest struct {
 	//
 	// >=
 	ComparisonOperator *string `json:"ComparisonOperator,omitempty" xml:"ComparisonOperator,omitempty"`
-	// The alert contact group. Separate multiple alert contact groups with commas (,).
+	// The alert contact groups. Separate multiple alert contact groups with commas (,).
 	//
 	// This parameter is required.
 	//
@@ -72,7 +72,7 @@ type PutCustomMetricRuleRequest struct {
 	//
 	// ECS_Group
 	ContactGroups *string `json:"ContactGroups,omitempty" xml:"ContactGroups,omitempty"`
-	// The time range during which the alert rule is effective. Valid values: 00:00-23:59.
+	// The time period during which the alert rule takes effect. Valid values: 00:00 to 23:59.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type PutCustomMetricRuleRequest struct {
 	//
 	// ECS instance
 	EmailSubject *string `json:"EmailSubject,omitempty" xml:"EmailSubject,omitempty"`
-	// The number of retries for the alert.
+	// The number of alert retries.
 	//
 	// This parameter is required.
 	//
@@ -100,13 +100,13 @@ type PutCustomMetricRuleRequest struct {
 	//
 	// 7378****
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The severity level of the alert. Valid values:
+	// The alert level. Valid values:
 	//
-	// - CRITICAL: critical.
+	// - CRITICAL: critical
 	//
-	// - WARN: warning.
+	// - WARN: warning
 	//
-	// - INFO: information.
+	// - INFO: info
 	//
 	// This parameter is required.
 	//
@@ -116,7 +116,7 @@ type PutCustomMetricRuleRequest struct {
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
 	// The name of the metric.
 	//
-	// > For information about how to obtain the metric name, see [DescribeCustomMetricList](https://help.aliyun.com/document_detail/115005.html).
+	// > For more information about how to obtain the metric name, see [DescribeCustomMetricList](https://help.aliyun.com/document_detail/115005.html).
 	//
 	// This parameter is required.
 	//
@@ -124,13 +124,13 @@ type PutCustomMetricRuleRequest struct {
 	//
 	// cpu_total
 	MetricName *string `json:"MetricName,omitempty" xml:"MetricName,omitempty"`
-	// The aggregation period of the custom monitoring data. Unit: seconds. The value must be 60 or a multiple of 60. Default value: the original reporting period of the custom monitoring data.
+	// The aggregation period of the custom monitoring data. Unit: seconds. The value must be 60 or a multiple of 60. The default value is the original reporting period of the custom monitoring data.
 	//
 	// example:
 	//
 	// 300
 	Period *string `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The custom monitoring data to which the alert rule applies. The value consists of the application group ID to which the custom monitoring data belongs and the dimensions of the metric.
+	// The custom monitoring data to which the alert rule applies. The data consists of the ID of the application group to which the custom monitoring data belongs and the dimension to which the metric belongs.
 	//
 	// This parameter is required.
 	//
@@ -154,9 +154,9 @@ type PutCustomMetricRuleRequest struct {
 	//
 	// CpuUsage
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The mute for period. Unit: seconds. Default value: 86400 (1 day).
+	// The mute for. Unit: seconds. Default value: 86400 (1 day).
 	//
-	// > If monitoring data continuously exceeds the alert rule threshold, only one alert notification is sent within each mute for period.
+	// > If the monitoring data continuously exceeds the alert rule threshold, the system will send only one alert notification within each mute for epoch.
 	//
 	// example:
 	//
@@ -178,7 +178,7 @@ type PutCustomMetricRuleRequest struct {
 	//
 	// 90
 	Threshold *string `json:"Threshold,omitempty" xml:"Threshold,omitempty"`
-	// The webhook URL that is called when an alert is triggered. A POST request is sent to this URL.
+	// The webhook URL to which a POST request is sent when an alert is triggered.
 	//
 	// example:
 	//

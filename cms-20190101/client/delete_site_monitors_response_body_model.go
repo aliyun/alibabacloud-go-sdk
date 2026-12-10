@@ -32,13 +32,13 @@ type DeleteSiteMonitorsResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The number of affected rows.
 	Data *DeleteSiteMonitorsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The returned message. If the request succeeds, a success message is returned. If the request fails, the cause of the failure is returned, such as `TaskId not found`.
+	// The returned message. If the request is successful, a success message is returned. If the request fails, the cause of the failure is returned, such as `TaskId not found`.
 	//
 	// example:
 	//
 	// Request succeeded
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

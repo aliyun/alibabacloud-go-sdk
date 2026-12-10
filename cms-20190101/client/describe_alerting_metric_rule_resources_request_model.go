@@ -28,19 +28,19 @@ type iDescribeAlertingMetricRuleResourcesRequest interface {
 }
 
 type DescribeAlertingMetricRuleResourcesRequest struct {
-	// Queries alerts that occurred before this point in time. The value is a millisecond-level timestamp.
+	// The time before which alerts are queried. Millisecond timestamps are supported.
 	//
 	// example:
 	//
 	// 1698827400000
 	AlertBeforeTime *string `json:"AlertBeforeTime,omitempty" xml:"AlertBeforeTime,omitempty"`
-	// The dimension map used to query monitoring data of a specified resource.
+	// The dimension map, which is used to query the monitoring data of a specified resource.
 	//
 	// example:
 	//
 	// {\"userId\":\"120886317861****\",\"region\":\"cn-huhehaote\",\"queue\":\"test-0128\"}
 	Dimensions *string `json:"Dimensions,omitempty" xml:"Dimensions,omitempty"`
-	// The ID of the application group. For more information about how to query application group IDs, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
+	// The application group ID. For more information about how to query the application group ID, see [DescribeMonitorGroups](https://help.aliyun.com/document_detail/115032.html).
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type DescribeAlertingMetricRuleResourcesRequest struct {
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
 	// The data namespace of the Alibaba Cloud service.
 	//
-	// For more information about how to obtain the data namespace of an Alibaba Cloud service, see [Alibaba Cloud service monitoring metrics](https://help.aliyun.com/document_detail/163515.html).
+	// For more information about how to obtain the data namespace of an Alibaba Cloud service, see [Alibaba Cloud service metrics](https://help.aliyun.com/document_detail/163515.html).
 	//
 	// example:
 	//
@@ -71,7 +71,7 @@ type DescribeAlertingMetricRuleResourcesRequest struct {
 	// 10
 	PageSize *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the alert rule. For more information about how to query alert rule IDs, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
+	// The alert rule ID. For more information about how to query the alert rule ID, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
 	//
 	// example:
 	//

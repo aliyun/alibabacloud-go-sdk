@@ -16,29 +16,29 @@ type iDisableActiveMetricRuleRequest interface {
 }
 
 type DisableActiveMetricRuleRequest struct {
-	// The cloud service for which you want to disable proactive alerting. Valid values:
+	// The name of the Alibaba Cloud service that supports one-click alert rules. Valid values:
 	//
-	// - ECS: Elastic Compute Service (ECS)
+	// 	- ecs: cloud server.
 	//
-	// - rds: ApsaraDB RDS
+	// 	- rds: ApsaraDB RDS.
 	//
-	// - slb: Server Load Balancer (SLB)
+	// 	- slb: load balancing.
 	//
-	// - redis_standard: Redis Open-Source Edition (standard architecture)
+	// 	- redis_standard: open-source Redis standard architecture.
 	//
-	// - redis_sharding: Redis Open-Source Edition (cluster architecture)
+	// 	- redis_sharding: open-source Redis cluster architecture.
 	//
-	// - redis_splitrw: Redis Open-Source Edition (read/write splitting architecture)
+	// 	- redis_splitrw: open-source Redis read/write splitting architecture.
 	//
-	// - mongodb: ApsaraDB for MongoDB of the replica set architecture
+	// 	- mongodb: ApsaraDB for MongoDB (replica set).
 	//
-	// - mongodb_sharding: ApsaraDB for MongoDB of the sharded cluster architecture
+	// 	- mongodb_sharding: ApsaraDB for MongoDB (sharded cluster).
 	//
-	// - hbase: ApsaraDB for HBase
+	// 	- hbase: ApsaraDB for HBase.
 	//
-	// - elasticsearch: Elasticsearch
+	// 	- elasticsearch: Elasticsearch.
 	//
-	// - opensearch: OpenSearch
+	// 	- opensearch: OpenSearch.
 	//
 	// This parameter is required.
 	//

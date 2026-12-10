@@ -22,7 +22,7 @@ type iCreateHybridMonitorSLSGroupResponseBody interface {
 type CreateHybridMonitorSLSGroupResponseBody struct {
 	// The status code.
 	//
-	// > 200 indicates success.
+	// > A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -42,9 +42,9 @@ type CreateHybridMonitorSLSGroupResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: The operation is successful.
 	//
-	// - false: Failed.
+	// - false: The operation failed.
 	//
 	// example:
 	//

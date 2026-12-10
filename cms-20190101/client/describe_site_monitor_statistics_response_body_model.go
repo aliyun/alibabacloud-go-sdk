@@ -22,15 +22,15 @@ type iDescribeSiteMonitorStatisticsResponseBody interface {
 }
 
 type DescribeSiteMonitorStatisticsResponseBody struct {
-	// The HTTP status code.
+	// The status code.
 	//
-	// > The value 200 indicates that the call is successful.
+	// > A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The statistical result.
+	// The statistical results.
 	//
 	// example:
 	//
@@ -42,17 +42,17 @@ type DescribeSiteMonitorStatisticsResponseBody struct {
 	//
 	// Successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 3AD2724D-E317-4BFB-B422-D6691D071BE1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: The call is successful.
+	// - true: The operation was successful.
 	//
-	// - false: The call failed.
+	// - false: The operation failed.
 	//
 	// example:
 	//

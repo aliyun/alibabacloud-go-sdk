@@ -30,11 +30,11 @@ type iDescribeSiteMonitorDataRequest interface {
 }
 
 type DescribeSiteMonitorDataRequest struct {
-	// The end of the time range to query. The following formats are supported:
+	// The end time. Supported formats:
 	//
-	// - UNIX timestamp: the number of milliseconds that have elapsed since 00:00:00 UTC on Thursday, January 1, 1970.
+	// - UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970.
 	//
-	// - UTC time: the UTC time that follows the YYYY-MM-DDThh:mm:ssZ format.
+	// - Format: YYYY-MM-DDThh:mm:ssZ.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type DescribeSiteMonitorDataRequest struct {
 	//
 	// 1000
 	Length *int32 `json:"Length,omitempty" xml:"Length,omitempty"`
-	// The metric name. Valid values:
+	// The name of the metric. Valid values:
 	//
-	// - Availability
+	// - Availability: availability
 	//
-	// - ResponseTime
+	// - ResponseTime: response time
 	//
 	// This parameter is required.
 	//
@@ -64,26 +64,26 @@ type DescribeSiteMonitorDataRequest struct {
 	//
 	// 49f7b317-7645-4cc9-94fd-ea42e5220930ea42e5220930ea42e522****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The statistical period. The value is an integral multiple of 60. Unit: seconds.
+	// The statistical period. Unit: seconds. The value must be 60 or an integer multiple of 60.
 	//
-	// > The default value equals the minimum interval at which detection requests are sent to the monitored address.
+	// > By default, data is returned based on the minimum period of the probing frequency.
 	//
 	// example:
 	//
 	// 60
 	Period   *string `json:"Period,omitempty" xml:"Period,omitempty"`
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The start of the time range to query. The following formats are supported:
+	// The start time. Supported formats:
 	//
-	// - UNIX timestamp: the number of milliseconds that have elapsed since 00:00:00 UTC on Thursday, January 1, 1970.
+	// - UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970.
 	//
-	// - UTC time: the UTC time that follows the YYYY-MM-DDThh:mm:ssZ format.
+	// - Format: YYYY-MM-DDThh:mm:ssZ.
 	//
 	// example:
 	//
 	// 1551579637000
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The job ID.
+	// The task ID.
 	//
 	// This parameter is required.
 	//
@@ -91,11 +91,11 @@ type DescribeSiteMonitorDataRequest struct {
 	//
 	// 49f7b317-7645-4cc9-94fd-ea42e522****
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The type of the monitored object whose monitoring data is to be queried. Valid values:
+	// The type of monitoring data. Valid values:
 	//
-	// - metric
+	// - metric: time series metric monitoring
 	//
-	// - event
+	// - event: event monitoring
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type iCreateMonitorGroupRequest interface {
 }
 
 type CreateMonitorGroupRequest struct {
-	// Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
+	// Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
 	//
 	// example:
 	//
@@ -30,17 +30,17 @@ type CreateMonitorGroupRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The alert contact group. Alert notifications for the application group are sent to the alert contacts in this alert contact group.
 	//
-	// > An alert contact group is a collection of alert contacts and can contain one or more alert contacts. For more information about how to create alert contacts and alert contact groups, see [PutContact](~~PutContact~~) and [PutContactGroup](~~PutContactGroup~~).
+	// > An alert contact group contains one or more alert contacts. For more information about how to create alert contacts and alert contact groups, see [PutContact](~~PutContact~~) and [PutContactGroup](~~PutContactGroup~~).
 	//
 	// example:
 	//
 	// ECS_Alert_Group
 	ContactGroups *string `json:"ContactGroups,omitempty" xml:"ContactGroups,omitempty"`
-	// Specifies whether to perform a dry run on the request, including permission and instance status checks. Valid values:
+	// Specifies whether to perform a dry run on the request, including checks on permissions and instance status. Valid values:
 	//
 	// - **false*	- (default): Sends a normal request. If the request passes the check, the name and description of the route table are modified.
 	//
-	// - **true**: Sends a dry run request. Only validation is performed, and the name and description of the route table are not modified. Check items include whether required parameters are specified and the request format. If the check fails, the corresponding error is returned. If the check passes, the `DryRunOperation` error code is returned.
+	// - **true**: Sends a dry run request. Only the check is performed, and the name and description of the route table are not modified. Check items include whether required parameters are specified and the request format. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
 	//
 	// example:
 	//

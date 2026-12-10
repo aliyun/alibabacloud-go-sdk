@@ -22,9 +22,9 @@ type iCreateHostAvailabilityResponseBody interface {
 }
 
 type CreateHostAvailabilityResponseBody struct {
-	// The HTTP status code.
+	// The status code.
 	//
-	// > A status code of 200 indicates that the request is successful.
+	// > 200 indicates success.
 	//
 	// example:
 	//

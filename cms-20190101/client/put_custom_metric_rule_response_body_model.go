@@ -20,7 +20,7 @@ type iPutCustomMetricRuleResponseBody interface {
 }
 
 type PutCustomMetricRuleResponseBody struct {
-	// The HTTP status code.
+	// The status code.
 	//
 	// > A value of 200 indicates success.
 	//
@@ -28,7 +28,7 @@ type PutCustomMetricRuleResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. If the call is successful, this parameter is empty. If the call fails, the error message is returned.
+	// The returned message. If the call is successful, this parameter is left empty. If the call fails, the cause of the failure is returned.
 	//
 	// example:
 	//
@@ -40,11 +40,11 @@ type PutCustomMetricRuleResponseBody struct {
 	//
 	// 65D50468-ECEF-48F1-A6E1-D952E89D9432
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation is successful. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: successful.
+	// - true: The operation was successful.
 	//
-	// - false: failed.
+	// - false: The operation failed.
 	//
 	// example:
 	//

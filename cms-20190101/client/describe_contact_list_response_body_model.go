@@ -26,7 +26,7 @@ type iDescribeContactListResponseBody interface {
 type DescribeContactListResponseBody struct {
 	// The status code.
 	//
-	// > 200 indicates success.
+	// > A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -45,7 +45,7 @@ type DescribeContactListResponseBody struct {
 	//
 	// 06D5ECC2-B9BE-42A4-8FA3-1A610FB08B83
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
 	// - true: Successful.
 	//
@@ -55,7 +55,7 @@ type DescribeContactListResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//

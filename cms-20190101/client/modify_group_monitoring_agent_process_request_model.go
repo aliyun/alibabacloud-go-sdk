@@ -22,11 +22,11 @@ type iModifyGroupMonitoringAgentProcessRequest interface {
 }
 
 type ModifyGroupMonitoringAgentProcessRequest struct {
-	// The alert rule configurations.
+	// The list of alert rule configurations.
 	//
 	// This parameter is required.
 	AlertConfig []*ModifyGroupMonitoringAgentProcessRequestAlertConfig `json:"AlertConfig,omitempty" xml:"AlertConfig,omitempty" type:"Repeated"`
-	// The application group ID.
+	// The ID of the application group.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type ModifyGroupMonitoringAgentProcessRequest struct {
 	//
 	// 92E3065F-0980-4E31-9AA0-BA6****
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Not required.
+	// Ignore this parameter.
 	//
 	// example:
 	//
@@ -118,29 +118,29 @@ func (s *ModifyGroupMonitoringAgentProcessRequest) Validate() error {
 }
 
 type ModifyGroupMonitoringAgentProcessRequestAlertConfig struct {
-	// The comparison operator for the Critical level threshold. Valid values of N: 1 to 200. Valid values:
+	// The comparison operator for the Critical-level threshold. Valid values of N: 1 to 200. Valid values:
 	//
-	// - GreaterThanOrEqualToThreshold: greater than or equal to.
+	// - GreaterThanOrEqualToThreshold: Greater than or equal to.
 	//
-	// - GreaterThanThreshold: greater than.
+	// - GreaterThanThreshold: Greater than.
 	//
-	// - LessThanOrEqualToThreshold: less than or equal to.
+	// - LessThanOrEqualToThreshold: Less than or equal to.
 	//
-	// - LessThanThreshold: less than.
+	// - LessThanThreshold: Less than.
 	//
-	// - NotEqualToThreshold: not equal to.
+	// - NotEqualToThreshold: Not equal to.
 	//
-	// - GreaterThanYesterday: greater than the value at the same time yesterday.
+	// - GreaterThanYesterday: Greater than the value at the same time yesterday.
 	//
-	// - LessThanYesterday: less than the value at the same time yesterday.
+	// - LessThanYesterday: Less than the value at the same time yesterday.
 	//
-	// - GreaterThanLastWeek: greater than the value at the same time last week.
+	// - GreaterThanLastWeek: Greater than the value at the same time last week.
 	//
-	// - LessThanLastWeek: less than the value at the same time last week.
+	// - LessThanLastWeek: Less than the value at the same time last week.
 	//
-	// - GreaterThanLastPeriod: greater than the value in the last period.
+	// - GreaterThanLastPeriod: Greater than the value in the previous period.
 	//
-	// - LessThanLastPeriod: less than the value in the last period.
+	// - LessThanLastPeriod: Less than the value in the previous period.
 	//
 	// This parameter is required.
 	//
@@ -156,11 +156,11 @@ type ModifyGroupMonitoringAgentProcessRequestAlertConfig struct {
 	EffectiveInterval *string `json:"EffectiveInterval,omitempty" xml:"EffectiveInterval,omitempty"`
 	// The alert level. Valid values of N: 1 to 200. Valid values:
 	//
-	// - critical (default): critical.
+	// - critical: Critical. Default value.
 	//
-	// - warn: warning.
+	// - warn: Warning.
 	//
-	// - info: information.
+	// - info: Information.
 	//
 	// This parameter is required.
 	//
@@ -168,7 +168,7 @@ type ModifyGroupMonitoringAgentProcessRequestAlertConfig struct {
 	//
 	// warn
 	EscalationsLevel *string `json:"EscalationsLevel,omitempty" xml:"EscalationsLevel,omitempty"`
-	// Not required.
+	// Ignore this parameter.
 	//
 	// example:
 	//
@@ -176,17 +176,17 @@ type ModifyGroupMonitoringAgentProcessRequestAlertConfig struct {
 	NoEffectiveInterval *string `json:"NoEffectiveInterval,omitempty" xml:"NoEffectiveInterval,omitempty"`
 	// The mute period. Valid values of N: 1 to 200.
 	//
-	// Unit: seconds. Minimum value: 3600 seconds (1 hour). Default value: 86400 seconds (1 day).
+	// Unit: seconds. Minimum value: 3600 (1 hour). Default value: 86400 (1 day).
 	//
-	// >If the monitoring data continuously exceeds the alert rule threshold, only one alert notification is sent within each mute period.
+	// >If the monitoring data continuously exceeds the threshold of the alert rule, the system sends only one alert notification within each mute period.
 	//
 	// example:
 	//
 	// 86400
 	SilenceTime *string `json:"SilenceTime,omitempty" xml:"SilenceTime,omitempty"`
-	// The statistical method for alerts. Valid values of N: 1 to 200.
+	// The statistical method for the alert. Valid values of N: 1 to 200.
 	//
-	// >Currently, only Average is supported.
+	// >Only Average is supported.
 	//
 	// example:
 	//
@@ -202,9 +202,9 @@ type ModifyGroupMonitoringAgentProcessRequestAlertConfig struct {
 	//
 	// 5
 	Threshold *string `json:"Threshold,omitempty" xml:"Threshold,omitempty"`
-	// The number of consecutive occurrences of the alert level. Valid values of N: 1 to 200. Default value: 3.
+	// The number of consecutive times the alert level is reached. Valid values of N: 1 to 200. Default value: 3.
 	//
-	// >An alert is triggered only when the alert level consecutively occurs the specified number of times and the alert threshold is reached.
+	// >An alert is triggered only when the alert level is reached for the specified number of consecutive times and the alert threshold is met.
 	//
 	// This parameter is required.
 	//
@@ -212,7 +212,7 @@ type ModifyGroupMonitoringAgentProcessRequestAlertConfig struct {
 	//
 	// 3
 	Times *string `json:"Times,omitempty" xml:"Times,omitempty"`
-	// The callback URL to which a POST request is sent when an alert is triggered. Valid values of N: 1 to 200.
+	// The webhook URL to which a POST request is sent when an alert is triggered. Valid values of N: 1 to 200.
 	//
 	// example:
 	//
@@ -332,25 +332,25 @@ func (s *ModifyGroupMonitoringAgentProcessRequestAlertConfig) Validate() error {
 }
 
 type ModifyGroupMonitoringAgentProcessRequestAlertConfigTargetList struct {
-	// The resource ARN.
+	// The ARN of the resource.
 	//
-	// For information about how to obtain the resource ARN, see [DescribeMetricRuleTargets](https://help.aliyun.com/document_detail/121592.html).
+	// For more information about how to obtain the ARN of a resource, see [DescribeMetricRuleTargets](https://help.aliyun.com/document_detail/121592.html).
 	//
-	// The resource ARN is in the format of `acs:{cloud_service_abbreviation}:{regionId}:{userId}:/{resource_type}/{resource_name}/message`. Example: `acs:mns:cn-hangzhou:120886317861****:/queues/test123/message`. The parameters are described as follows:
+	// The ARN of a resource is in the following format: `acs:{service abbreviation}:{regionId}:{userId}:/{resource type}/{resource name}/message`. Example: `acs:mns:cn-hangzhou:120886317861****:/queues/test123/message`. The parameter descriptions are as follows:
 	//
-	// - {cloud_service_abbreviation}: Currently, only Simple Message Queue (formerly MNS) is supported.
+	// - {service abbreviation}: The abbreviation of the Alibaba Cloud service. Only Simple Message Queue (formerly MNS) is supported.
 	//
 	// - {userId}: The Alibaba Cloud account ID.
 	//
-	// - {regionId}: The region where Simple Message Queue (formerly MNS) or the topic resides.
+	// - {regionId}: The region where the Simple Message Queue (formerly MNS) queue or topic resides.
 	//
-	// - {resource_type}: The type of the resource that accepts alerts. Valid values:
+	// - {resource type}: The type of the resource used to accept the alert. Valid values:
 	//
-	//   - **queues**: queue.
+	//   - **queues**: Queue.
 	//
-	//   - **topics**: topic.
+	//   - **topics**: Topic.
 	//
-	// - {resource_name}: The resource name.
+	// - {resource name}: The name of the resource.
 	//
 	//   - If the resource type is **queues**, the resource name is the queue name.
 	//
@@ -362,7 +362,7 @@ type ModifyGroupMonitoringAgentProcessRequestAlertConfigTargetList struct {
 	Arn *string `json:"Arn,omitempty" xml:"Arn,omitempty"`
 	// The ID of the alert trigger target.
 	//
-	// For information about how to obtain the alert trigger target ID, see [DescribeMetricRuleTargets](https://help.aliyun.com/document_detail/121592.html).
+	// For more information about how to obtain the ID of an alert trigger target, see [DescribeMetricRuleTargets](https://help.aliyun.com/document_detail/121592.html).
 	//
 	// example:
 	//
@@ -376,11 +376,11 @@ type ModifyGroupMonitoringAgentProcessRequestAlertConfigTargetList struct {
 	JsonParams *string `json:"JsonParams,omitempty" xml:"JsonParams,omitempty"`
 	// The alert level. Valid values:
 	//
-	// - INFO: information.
+	// - INFO: Information.
 	//
-	// - WARN: warning.
+	// - WARN: Warning.
 	//
-	// - CRITICAL: critical.
+	// - CRITICAL: Critical.
 	//
 	// example:
 	//

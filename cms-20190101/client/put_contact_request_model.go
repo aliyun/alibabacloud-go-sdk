@@ -39,19 +39,19 @@ type PutContactRequest struct {
 	//
 	// ECS_Instance
 	Describe *string `json:"Describe,omitempty" xml:"Describe,omitempty"`
-	// Specifies whether to perform only a dry run.
+	// Specifies whether to perform a dry run on the request.
 	//
 	// example:
 	//
 	// false
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The language of the alert notification. Valid values:
+	// The language of alert notifications. Valid values:
 	//
 	// - zh-cn: Simplified Chinese.
 	//
 	// - en: English.
 	//
-	// > If you do not specify this parameter, the system automatically determines the language based on the region of the account.
+	// > If you do not specify this parameter, the system automatically determines the language based on the region to which the account belongs.
 	//
 	// example:
 	//
@@ -122,7 +122,7 @@ func (s *PutContactRequest) Validate() error {
 }
 
 type PutContactRequestChannels struct {
-	// The TradeManager contact.
+	// The TradeManager account.
 	//
 	// <props="china">You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
 	//
@@ -134,7 +134,7 @@ type PutContactRequestChannels struct {
 	//
 	// Jim
 	AliIM *string `json:"AliIM,omitempty" xml:"AliIM,omitempty"`
-	// The DingTalk chatbot.
+	// The webhook URL of the DingTalk chatbot.
 	//
 	// <props="china">You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
 	//
@@ -146,7 +146,7 @@ type PutContactRequestChannels struct {
 	//
 	// https://oapi.dingtalk.com/robot/send?access_token=7d49515e8ebf21106a80a9cc4bb3d247771305d52fb15d6201234565****
 	DingWebHook *string `json:"DingWebHook,omitempty" xml:"DingWebHook,omitempty"`
-	// The email address. The email address receives an activation link. The contact is added only after the link is activated.
+	// The email address. An activation link is sent to this email address, and the contact is added only after the link is activated.
 	//
 	// <props="china">You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
 	//
@@ -158,7 +158,7 @@ type PutContactRequestChannels struct {
 	//
 	// test@aliyun.com
 	Mail *string `json:"Mail,omitempty" xml:"Mail,omitempty"`
-	// The mobile phone number. The mobile phone number receives an activation link. The contact is added only after the link is activated.
+	// The mobile phone number. An activation link is sent to this number, and the contact is added only after the link is activated.
 	//
 	// <props="china">You must specify at least one of the following contact methods: mobile phone number, email address, DingTalk chatbot, and TradeManager.
 	//

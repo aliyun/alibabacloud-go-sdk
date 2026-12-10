@@ -20,9 +20,9 @@ type iAddTagsResponseBody interface {
 }
 
 type AddTagsResponseBody struct {
-	// The HTTP status code.
+	// The status code.
 	//
-	// > 200 indicates success.
+	// >A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -40,11 +40,11 @@ type AddTagsResponseBody struct {
 	//
 	// DAE4B115-3847-5438-8709-423627F0A3A3
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: The call was successful.
+	// - true: Successful.
 	//
-	// - false: The call failed.
+	// - false: Failed.
 	//
 	// example:
 	//

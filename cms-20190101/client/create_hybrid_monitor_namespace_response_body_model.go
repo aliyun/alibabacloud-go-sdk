@@ -20,7 +20,7 @@ type iCreateHybridMonitorNamespaceResponseBody interface {
 }
 
 type CreateHybridMonitorNamespaceResponseBody struct {
-	// The call result.
+	// The result of the call.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type CreateHybridMonitorNamespaceResponseBody struct {
 	//
 	// 3843D23A-FB9E-5DC8-BCCC-458768B79296
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation is successful. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: The operation is successful.
+	// - true: The operation was successful.
 	//
-	// - false: The operation fails.
+	// - false: The operation failed.
 	//
 	// example:
 	//

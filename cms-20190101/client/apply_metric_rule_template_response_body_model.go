@@ -24,7 +24,7 @@ type iApplyMetricRuleTemplateResponseBody interface {
 type ApplyMetricRuleTemplateResponseBody struct {
 	// The HTTP status code.
 	//
-	// >200 indicates success.
+	// > A status code of 200 indicates that the request was successful.
 	//
 	// example:
 	//
@@ -171,7 +171,7 @@ func (s *ApplyMetricRuleTemplateResponseBodyResource) Validate() error {
 type ApplyMetricRuleTemplateResponseBodyResourceAlertResults struct {
 	// The HTTP status code.
 	//
-	// >200 indicates success.
+	// > A status code of 200 indicates that the request was successful.
 	//
 	// example:
 	//

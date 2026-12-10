@@ -22,7 +22,7 @@ type iModifyHybridMonitorTaskResponseBody interface {
 type ModifyHybridMonitorTaskResponseBody struct {
 	// The status code.
 	//
-	// > 200 indicates success.
+	// > A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -42,9 +42,9 @@ type ModifyHybridMonitorTaskResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: successful
+	// - true: The operation is successful.
 	//
-	// - false: failed
+	// - false: The operation fails.
 	//
 	// example:
 	//

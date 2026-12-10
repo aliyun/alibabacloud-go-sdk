@@ -42,11 +42,7 @@ type DescribeUnhealthyHostAvailabilityResponseBody struct {
 	//
 	// ACBDBB40-DFB6-4F4C-8957-51FFB233969C
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation is successful. Valid values:
-	//
-	// - true: Successful.
-	//
-	// - false: Failed.
+	// Indicates whether the operation is successful. Valid values: - true: Successful. - false: Failed.
 	//
 	// example:
 	//

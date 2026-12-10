@@ -32,15 +32,15 @@ type DescribeDynamicTagRuleListRequest struct {
 	DynamicTagRuleId *string `json:"DynamicTagRuleId,omitempty" xml:"DynamicTagRuleId,omitempty"`
 	// The page number.
 	//
-	// Start value: 1. Default value: 1.
+	// Starting value: 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *string `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page.
+	// The number of entries per page.
 	//
-	// Start value: 1. Default value: 30.
+	// Starting value: 1. Default value: 30.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type DescribeDynamicTagRuleListRequest struct {
 	//
 	// tagkey1
 	TagKey *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
-	// The region ID of the tag.
+	// The region ID to which the tag belongs.
 	//
 	// example:
 	//
