@@ -27,6 +27,8 @@ type iDescribePropertySoftwareDetailRequest interface {
 	GetPath() *string
 	SetRemark(v string) *DescribePropertySoftwareDetailRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *DescribePropertySoftwareDetailRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSoftwareVersion(v string) *DescribePropertySoftwareDetailRequest
 	GetSoftwareVersion() *string
 	SetUseNextToken(v bool) *DescribePropertySoftwareDetailRequest
@@ -36,45 +38,45 @@ type iDescribePropertySoftwareDetailRequest interface {
 }
 
 type DescribePropertySoftwareDetailRequest struct {
-	// Set which page of the returned results to start displaying the query results. The default value is **1**, indicating that the display starts from the first page.
+	// The page number of the returned results. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Whether the software name supports fuzzy search. To enable fuzzy search, set the value of this parameter to 1; other values or an empty value indicate that fuzzy search is not supported.
+	// Specifies whether fuzzy match is supported for the software name. Set the value to 1 to enable fuzzy match. Any other value or an empty value disables fuzzy match.
 	//
 	// example:
 	//
 	// 1
 	Extend *string `json:"Extend,omitempty" xml:"Extend,omitempty"`
-	// The timestamp when the software update ended. Unit: milliseconds.
+	// The end timestamp of the software update. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1650012695000
 	InstallTimeEnd *int64 `json:"InstallTimeEnd,omitempty" xml:"InstallTimeEnd,omitempty"`
-	// The timestamp when the software update started. Unit: milliseconds.
+	// The start timestamp of the software update. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1649321495000
 	InstallTimeStart *int64 `json:"InstallTimeStart,omitempty" xml:"InstallTimeStart,omitempty"`
-	// The name of the software to be queried.
+	// The name of the software to query.
 	//
 	// example:
 	//
 	// kernel
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Used to mark the starting position for reading. Leave it blank to start from the beginning.
+	// The token that marks the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.
 	//
-	// > For the first call, you do not need to fill this in; the response will include the NextToken for the second call, and each subsequent call\"s response will contain the NextToken for the next call.
+	// > You do not need to specify this parameter for the first call. The response will include a NextToken for the second call. Subsequent calls will also return a NextToken for the next call.
 	//
 	// example:
 	//
 	// E17B501887A2D3AA5E8360A6EFA3B***
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// Set the number of software asset fingerprint information items displayed per page during pagination. The default value is **10**, indicating that 10 items of software asset fingerprint information are displayed per page.
+	// The Settings for paging in a paged query. The number of Asset Fingerprints entries for software assets to return on each page. Default value: **10**, which indicates that 10 Asset Fingerprints entries for software assets are returned on each page.
 	//
 	// example:
 	//
@@ -86,23 +88,31 @@ type DescribePropertySoftwareDetailRequest struct {
 	//
 	// /etc/test
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
-	// The name or IP address of the server to be queried.
+	// The name or IP address of the server to query.
 	//
 	// example:
 	//
 	// 192.168.XX.XX
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The ID of the member accounts in the Resource folder (Alibaba Cloud account).
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The version information of the software.
 	//
 	// example:
 	//
 	// 3.10.0
 	SoftwareVersion *string `json:"SoftwareVersion,omitempty" xml:"SoftwareVersion,omitempty"`
-	// Whether to use the NextToken method to pull asset list data. If this parameter is used, TotalCount will no longer be returned. Values:
+	// Specifies whether to use the NextToken method to retrieve the asset list. If this parameter is used, TotalCount is not returned. Valid values:
 	//
-	// - **true**: Use the NextToken method.
+	// - **true**: uses the NextToken method.
 	//
-	// - **false**: Do not use the NextToken method.
+	// - **false**: does not use the NextToken method.
 	//
 	// example:
 	//
@@ -160,6 +170,10 @@ func (s *DescribePropertySoftwareDetailRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *DescribePropertySoftwareDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribePropertySoftwareDetailRequest) GetSoftwareVersion() *string {
 	return s.SoftwareVersion
 }
@@ -214,6 +228,11 @@ func (s *DescribePropertySoftwareDetailRequest) SetPath(v string) *DescribePrope
 
 func (s *DescribePropertySoftwareDetailRequest) SetRemark(v string) *DescribePropertySoftwareDetailRequest {
 	s.Remark = &v
+	return s
+}
+
+func (s *DescribePropertySoftwareDetailRequest) SetResourceDirectoryAccountId(v int64) *DescribePropertySoftwareDetailRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

@@ -1,3 +1,10 @@
+2026-12-10 Version: v12.0.1
+- Update API DescribePropertySoftwareDetail: add request parameters ResourceDirectoryAccountId.
+- Update API DescribePropertySoftwareItem: add request parameters ResourceDirectoryAccountId.
+- Update API GetAssetsPropertyDetail: add request parameters ResourceDirectoryAccountId.
+- Update API GetAssetsPropertyItem: add request parameters ResourceDirectoryAccountId.
+
+
 2026-12-09 Version: v12.0.0
 - Support API CreateCheckConfig.
 - Support API DeleteCheckConfig.

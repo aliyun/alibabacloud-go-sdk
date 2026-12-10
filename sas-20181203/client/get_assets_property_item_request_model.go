@@ -19,6 +19,8 @@ type iGetAssetsPropertyItemRequest interface {
 	GetLang() *string
 	SetPageSize(v int32) *GetAssetsPropertyItemRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *GetAssetsPropertyItemRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSearchInfo(v string) *GetAssetsPropertyItemRequest
 	GetSearchInfo() *string
 	SetSearchItem(v string) *GetAssetsPropertyItemRequest
@@ -32,7 +34,7 @@ type GetAssetsPropertyItemRequest struct {
 	//
 	// - **autorun**: startup item
 	//
-	// - **web_server**: website.
+	// - **web_server**: website
 	//
 	// This parameter is required.
 	//
@@ -46,19 +48,19 @@ type GetAssetsPropertyItemRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies whether to forcefully refresh the data to be queried. Valid values:
+	// Specifies whether to forcibly refresh the data to be queried. Valid values:
 	//
-	// - **true**: Forcefully refresh.
+	// - **true**: Forcibly refreshes the data.
 	//
-	// - **false**: Do not forcefully refresh.
+	// - **false**: Does not forcibly refresh the data.
 	//
 	// example:
 	//
 	// false
 	ForceFlush *bool `json:"ForceFlush,omitempty" xml:"ForceFlush,omitempty"`
-	// The language type for the request and response messages. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - zh: Chinese
+	// - zh: Chinese.
 	//
 	// - en: English.
 	//
@@ -66,43 +68,51 @@ type GetAssetsPropertyItemRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page when using paging. Default value: 20. If the PageSize parameter is left empty, 20 entries are returned by default.
+	// The maximum number of entries to return per page during paging in a paged query. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default.
 	//
-	// > Do not leave PageSize empty.
+	// > We recommend that you specify a value for PageSize.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The content to query. Specify different query content based on the value of **SearchItem**:
+	// The ID of the member accounts in the resource folder (Alibaba Cloud account).
 	//
-	// - If **SearchItem*	- is set to **domain**, enter the domain name of the Asset Fingerprints entry.
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
 	//
-	// - If **SearchItem*	- is set to **module_name**, enter the module name of the Asset Fingerprints entry.
+	// example:
 	//
-	// - If **SearchItem*	- is set to **path**, enter the startup item path of the Asset Fingerprints entry.
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The content to query. You must enter different query content based on the value of **SearchItem**:
 	//
-	// > The **SearchItem*	- and **SearchInfo*	- parameters must be used together. Both parameters must be set at the same time for the query to take effect. Setting only one parameter does not take effect. You can use these parameters to query all data of a specific Asset Fingerprints entry by name.
+	// - If **SearchItem*	- is set to **domain**, enter the domain name of the Asset Fingerprints.
+	//
+	// - If **SearchItem*	- is set to **module_name**, enter the module name of the Asset Fingerprints.
+	//
+	// - If **SearchItem*	- is set to **path**, enter the path of the startup item for the Asset Fingerprints.
+	//
+	// > You must use **SearchItem*	- and **SearchInfo*	- together. By specifying both parameters at the same time (Settings for only one parameter is invalid), you can view all data of the Asset Fingerprints with the specified name.
 	//
 	// example:
 	//
 	// /lib/systemd/s****
 	SearchInfo *string `json:"SearchInfo,omitempty" xml:"SearchInfo,omitempty"`
-	// The type of query condition. Set different aggregation search conditions based on the **Biz*	- parameter. Valid values:
+	// The Settings for the conditional search type. You can specify different aggregation search conditions based on the **Biz*	- parameter. Valid values:
 	//
-	// - If **Biz*	- is set to **web_server**, the following search conditions are supported for **SearchItem**:
+	// - If **Biz*	- is set to **web_server**, **SearchItem*	- supports the following search conditions:
 	//
 	//     - **domain**: domain name
 	//
-	// - If **Biz*	- is set to **lkm**, the following search conditions are supported for **SearchItem**:
+	// - If **Biz*	- is set to **lkm**, **SearchItem*	- supports the following search conditions:
 	//
 	//     - **module_name**: module name
 	//
-	// - If **Biz*	- is set to **autorun**, the following search conditions are supported for **SearchItem**:
+	// - If **Biz*	- is set to **autorun**, **SearchItem*	- supports the following search conditions:
 	//
-	//     - **path**: startup item path
+	//     - **path**: path of the startup item
 	//
-	// > The **SearchItem*	- and **SearchInfo*	- parameters must be used together. Both parameters must be set at the same time for the query to take effect. Setting only one parameter does not take effect. You can use these parameters to query all data of a specific Asset Fingerprints entry by name.
+	// > You must use **SearchItem*	- and **SearchInfo*	- together. By specifying both parameters at the same time (Settings for only one parameter is invalid), you can view all data of the Asset Fingerprints with the specified name.
 	//
 	// example:
 	//
@@ -138,6 +148,10 @@ func (s *GetAssetsPropertyItemRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *GetAssetsPropertyItemRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetAssetsPropertyItemRequest) GetSearchInfo() *string {
 	return s.SearchInfo
 }
@@ -168,6 +182,11 @@ func (s *GetAssetsPropertyItemRequest) SetLang(v string) *GetAssetsPropertyItemR
 
 func (s *GetAssetsPropertyItemRequest) SetPageSize(v int32) *GetAssetsPropertyItemRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *GetAssetsPropertyItemRequest) SetResourceDirectoryAccountId(v int64) *GetAssetsPropertyItemRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

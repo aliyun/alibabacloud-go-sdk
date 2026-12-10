@@ -18,11 +18,11 @@ type iDescribePropertySoftwareItemResponseBody interface {
 }
 
 type DescribePropertySoftwareItemResponseBody struct {
-	// The pagination information.
+	// The pagination information of the returned results.
 	PageInfo *DescribePropertySoftwareItemResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
-	// An array that consists of the software assets returned.
+	// The returned list of software.
 	PropertyItems []*DescribePropertySoftwareItemResponseBodyPropertyItems `json:"PropertyItems,omitempty" xml:"PropertyItems,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -90,7 +90,7 @@ type DescribePropertySoftwareItemResponseBodyPageInfo struct {
 	//
 	// 2
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the returned page.
+	// The current page number of the returned results.
 	//
 	// example:
 	//
@@ -102,7 +102,7 @@ type DescribePropertySoftwareItemResponseBodyPageInfo struct {
 	//
 	// 2
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries returned.
+	// The total number of returned entries.
 	//
 	// example:
 	//
@@ -159,13 +159,13 @@ func (s *DescribePropertySoftwareItemResponseBodyPageInfo) Validate() error {
 }
 
 type DescribePropertySoftwareItemResponseBodyPropertyItems struct {
-	// The number of servers on which the software is installed.
+	// The number of servers that correspond to the software asset in the returned results.
 	//
 	// example:
 	//
 	// 23
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The name of the software.
+	// The name of the software asset.
 	//
 	// example:
 	//

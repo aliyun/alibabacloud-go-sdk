@@ -19513,15 +19513,15 @@ func (client *Client) DescribeInstallCodeWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries the installation commands for manually installing the Security Center agent.
+// Queries the list of installation commands for manually installing the Security Center agent.
 //
 // Description:
 //
-// This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
+// This operation queries the installation commands for manually installing the Security Center agent on a server. The query results include the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.
 //
-// ### QPS limits
+// ### QPS limit
 //
-// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
 //
 // @param request - DescribeInstallCodesRequest
 //
@@ -21489,7 +21489,7 @@ func (client *Client) DescribePropertyScheduleConfigWithContext(ctx context.Cont
 
 // Summary:
 //
-// # Query details of asset fingerprint software collection
+// Queries the details of a specific software asset in the software list.
 //
 // @param request - DescribePropertySoftwareDetailRequest
 //
@@ -21540,6 +21540,10 @@ func (client *Client) DescribePropertySoftwareDetailWithContext(ctx context.Cont
 		query["Remark"] = request.Remark
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SoftwareVersion) {
 		query["SoftwareVersion"] = request.SoftwareVersion
 	}
@@ -21577,7 +21581,7 @@ func (client *Client) DescribePropertySoftwareDetailWithContext(ctx context.Cont
 
 // Summary:
 //
-// Queries information about all software assets.
+// Retrieves the list of all software.
 //
 // @param request - DescribePropertySoftwareItemRequest
 //
@@ -21606,6 +21610,10 @@ func (client *Client) DescribePropertySoftwareItemWithContext(ctx context.Contex
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -29927,7 +29935,7 @@ func (client *Client) GetAssetSelectionConfigWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the details of asset fingerprints for startup items, kernel modules, or web servers.
+// Queries the details of startup items, kernel modules, or websites in Asset Fingerprints.
 //
 // @param request - GetAssetsPropertyDetailRequest
 //
@@ -29970,6 +29978,10 @@ func (client *Client) GetAssetsPropertyDetailWithContext(ctx context.Context, re
 		query["Remark"] = request.Remark
 	}
 
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
+	}
+
 	if !dara.IsNil(request.SearchCriteriaList) {
 		query["SearchCriteriaList"] = request.SearchCriteriaList
 	}
@@ -30007,7 +30019,7 @@ func (client *Client) GetAssetsPropertyDetailWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the aggregated list of Asset Fingerprints for startup items, kernel modules, or websites.
+// Queries the aggregated list of asset fingerprints for startup items, kernel modules, or websites.
 //
 // @param request - GetAssetsPropertyItemRequest
 //
@@ -30040,6 +30052,10 @@ func (client *Client) GetAssetsPropertyItemWithContext(ctx context.Context, requ
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	if !dara.IsNil(request.SearchInfo) {

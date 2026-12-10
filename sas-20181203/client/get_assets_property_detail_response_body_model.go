@@ -18,7 +18,7 @@ type iGetAssetsPropertyDetailResponseBody interface {
 }
 
 type GetAssetsPropertyDetailResponseBody struct {
-	// The paging information displayed during a paging query.
+	// The information displayed on the page during a paging query.
 	PageInfo *GetAssetsPropertyDetailResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
 	// The collection of Asset Fingerprints details.
 	Propertys []*GetAssetsPropertyDetailResponseBodyPropertys `json:"Propertys,omitempty" xml:"Propertys,omitempty" type:"Repeated"`
@@ -90,7 +90,7 @@ type GetAssetsPropertyDetailResponseBodyPageInfo struct {
 	//
 	// 20
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page during a paging query.
+	// The current page number during a paging query.
 	//
 	// example:
 	//
@@ -102,7 +102,7 @@ type GetAssetsPropertyDetailResponseBodyPageInfo struct {
 	//
 	// AAAAAV3MpHK1AP0pfERHZN5pu6k+AtdhNE3kgQEK36GujZ5on+tWdc+4WoaoMP/kUNxxxx
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The number of Asset Fingerprints details displayed per page during a paging query.
+	// The number of Asset Fingerprints details displayed on each page during a paging query.
 	//
 	// example:
 	//
@@ -186,7 +186,7 @@ type GetAssetsPropertyDetailResponseBodyPropertys struct {
 	//
 	// 5-rce_web_1
 	ContainerName *string `json:"ContainerName,omitempty" xml:"ContainerName,omitempty"`
-	// The UNIX timestamp of the latest scan for the Asset Fingerprints. Unit: milliseconds.
+	// The UNIX timestamp of the latest scan for Asset Fingerprints. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -206,13 +206,13 @@ type GetAssetsPropertyDetailResponseBodyPropertys struct {
 	//
 	// localhost
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The endpoint URL of the large language model service.
+	// The endpoint URL for the large language model service request.
 	//
 	// example:
 	//
 	// dashscope.aliyuncs.com
 	EndPoint *string `json:"EndPoint,omitempty" xml:"EndPoint,omitempty"`
-	// The file path used to request the large language model service.
+	// The file path for requesting the large language model service.
 	//
 	// example:
 	//
@@ -282,7 +282,7 @@ type GetAssetsPropertyDetailResponseBodyPropertys struct {
 	//
 	// tcp
 	ListenProtocol *string `json:"ListenProtocol,omitempty" xml:"ListenProtocol,omitempty"`
-	// The name of the MCP.
+	// The MCP name.
 	//
 	// example:
 	//
@@ -408,7 +408,7 @@ type GetAssetsPropertyDetailResponseBodyPropertys struct {
 	//
 	// test
 	TransportName *string `json:"TransportName,omitempty" xml:"TransportName,omitempty"`
-	// The number of dependencies for the kernel module.
+	// The number of dependencies of the kernel module.
 	//
 	// > This parameter is returned only when **Biz*	- is set to **lkm**.
 	//

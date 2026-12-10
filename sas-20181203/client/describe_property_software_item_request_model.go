@@ -17,33 +17,43 @@ type iDescribePropertySoftwareItemRequest interface {
 	GetName() *string
 	SetPageSize(v int32) *DescribePropertySoftwareItemRequest
 	GetPageSize() *int32
+	SetResourceDirectoryAccountId(v int64) *DescribePropertySoftwareItemRequest
+	GetResourceDirectoryAccountId() *int64
 }
 
 type DescribePropertySoftwareItemRequest struct {
-	// The number of the page to return.
+	// Specifies the current page number of the returned results.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies whether to forcefully refresh the data that you want to query.
+	// Specifies whether to forcibly refresh the data to query.
 	//
 	// example:
 	//
 	// true
 	ForceFlush *bool `json:"ForceFlush,omitempty" xml:"ForceFlush,omitempty"`
-	// The name of the software that you want to query.
+	// Specifies the name of the software to query.
 	//
 	// example:
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The number of entries to return on each page.
+	// Specifies the number of entries to return on each page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+	//
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s DescribePropertySoftwareItemRequest) String() string {
@@ -70,6 +80,10 @@ func (s *DescribePropertySoftwareItemRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *DescribePropertySoftwareItemRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *DescribePropertySoftwareItemRequest) SetCurrentPage(v int32) *DescribePropertySoftwareItemRequest {
 	s.CurrentPage = &v
 	return s
@@ -87,6 +101,11 @@ func (s *DescribePropertySoftwareItemRequest) SetName(v string) *DescribePropert
 
 func (s *DescribePropertySoftwareItemRequest) SetPageSize(v int32) *DescribePropertySoftwareItemRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *DescribePropertySoftwareItemRequest) SetResourceDirectoryAccountId(v int64) *DescribePropertySoftwareItemRequest {
+	s.ResourceDirectoryAccountId = &v
 	return s
 }
 

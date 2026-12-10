@@ -23,6 +23,8 @@ type iGetAssetsPropertyDetailRequest interface {
 	GetPageSize() *int32
 	SetRemark(v string) *GetAssetsPropertyDetailRequest
 	GetRemark() *string
+	SetResourceDirectoryAccountId(v int64) *GetAssetsPropertyDetailRequest
+	GetResourceDirectoryAccountId() *int64
 	SetSearchCriteriaList(v []*GetAssetsPropertyDetailRequestSearchCriteriaList) *GetAssetsPropertyDetailRequest
 	GetSearchCriteriaList() []*GetAssetsPropertyDetailRequestSearchCriteriaList
 	SetUseNextToken(v bool) *GetAssetsPropertyDetailRequest
@@ -38,7 +40,7 @@ type GetAssetsPropertyDetailRequest struct {
 	//
 	// - **autorun**: startup item
 	//
-	// - **web_server**: web site
+	// - **web_server**: website
 	//
 	// This parameter is required.
 	//
@@ -70,31 +72,39 @@ type GetAssetsPropertyDetailRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The token that marks the starting position of the current read operation. If this parameter is left empty, the read operation starts from the beginning.
+	// The token that marks the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.
 	//
-	// > You do not need to specify this parameter for the first call. The response to the first call contains the NextToken value for the second call, and the response to each subsequent call contains the NextToken value for the next call.
+	// > You do not need to specify this parameter for the first call. The response to the first call contains the NextToken value for the second call. The response to each subsequent call contains the NextToken value for the next call.
 	//
 	// example:
 	//
 	// 71640f04f6e7b49764c8d08ae170xxxx
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned on each page during paging.
+	// Specifies the maximum number of entries to return on each page for a paged query. The default number of entries returned per page for paging is 20. If this parameter is left empty, 20 entries are returned.
 	//
-	// > Do not leave this parameter empty.
+	// > Specify a value for this parameter.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The name or IP address of the server.
+	// The server name or IP address.
 	//
 	// example:
 	//
 	// 1.2.XX.XX
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The collection of search criteria for querying Asset Fingerprints details.
+	// The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+	//
+	// > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	//
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	// The collection of conditions for querying Asset Fingerprints details.
 	SearchCriteriaList []*GetAssetsPropertyDetailRequestSearchCriteriaList `json:"SearchCriteriaList,omitempty" xml:"SearchCriteriaList,omitempty" type:"Repeated"`
-	// Specifies whether to use the NextToken method to retrieve list data. If you use this parameter, TotalCount is not returned. Valid values:
+	// Specifies whether to use the NextToken method to retrieve the vulnerability list. If you use this method, TotalCount is not returned. Valid values:
 	//
 	// - **true**: uses the NextToken method.
 	//
@@ -150,6 +160,10 @@ func (s *GetAssetsPropertyDetailRequest) GetRemark() *string {
 	return s.Remark
 }
 
+func (s *GetAssetsPropertyDetailRequest) GetResourceDirectoryAccountId() *int64 {
+	return s.ResourceDirectoryAccountId
+}
+
 func (s *GetAssetsPropertyDetailRequest) GetSearchCriteriaList() []*GetAssetsPropertyDetailRequestSearchCriteriaList {
 	return s.SearchCriteriaList
 }
@@ -197,6 +211,11 @@ func (s *GetAssetsPropertyDetailRequest) SetRemark(v string) *GetAssetsPropertyD
 	return s
 }
 
+func (s *GetAssetsPropertyDetailRequest) SetResourceDirectoryAccountId(v int64) *GetAssetsPropertyDetailRequest {
+	s.ResourceDirectoryAccountId = &v
+	return s
+}
+
 func (s *GetAssetsPropertyDetailRequest) SetSearchCriteriaList(v []*GetAssetsPropertyDetailRequestSearchCriteriaList) *GetAssetsPropertyDetailRequest {
 	s.SearchCriteriaList = v
 	return s
@@ -226,22 +245,22 @@ func (s *GetAssetsPropertyDetailRequest) Validate() error {
 }
 
 type GetAssetsPropertyDetailRequestSearchCriteriaList struct {
-	// The name of the search criterion. Valid values:
+	// The name of the condition to query. Valid values:
 	//
 	// - **remarkItemName**: the name of the aggregation item for Asset Fingerprints. Fuzzy match is supported.
 	//
 	//
-	// > - If **Biz*	- is set to **web_server**, **remarkItemName*	- specifies the domain name.
+	// > - If **Biz*	- is set to **web_server**, **remarkItemName*	- specifies that the search condition is the domain name.
 	//
-	// > - If **Biz*	- is set to **lkm**, **remarkItemName*	- specifies the module name.
+	// > - If **Biz*	- is set to **lkm**, **remarkItemName*	- specifies that the search condition is the module name.
 	//
-	// > - If **Biz*	- is set to **autorun**, **remarkItemName*	- specifies the path of the startup item.
+	// > - If **Biz*	- is set to **autorun**, **remarkItemName*	- specifies that the search condition is the path of the startup item.
 	//
 	// example:
 	//
 	// remarkItemName
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The value of the search criterion.
+	// The value of the condition.
 	//
 	// example:
 	//
