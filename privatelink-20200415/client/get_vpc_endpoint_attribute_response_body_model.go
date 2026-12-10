@@ -33,6 +33,8 @@ type iGetVpcEndpointAttributeResponseBody interface {
 	GetEndpointStatus() *string
 	SetEndpointType(v string) *GetVpcEndpointAttributeResponseBody
 	GetEndpointType() *string
+	SetLinkType(v string) *GetVpcEndpointAttributeResponseBody
+	GetLinkType() *string
 	SetPayer(v string) *GetVpcEndpointAttributeResponseBody
 	GetPayer() *string
 	SetPolicyDocument(v string) *GetVpcEndpointAttributeResponseBody
@@ -43,6 +45,8 @@ type iGetVpcEndpointAttributeResponseBody interface {
 	GetRegionId() *string
 	SetRequestId(v string) *GetVpcEndpointAttributeResponseBody
 	GetRequestId() *string
+	SetResourceConfigurationId(v string) *GetVpcEndpointAttributeResponseBody
+	GetResourceConfigurationId() *string
 	SetResourceGroupId(v string) *GetVpcEndpointAttributeResponseBody
 	GetResourceGroupId() *string
 	SetResourceOwner(v bool) *GetVpcEndpointAttributeResponseBody
@@ -80,17 +84,17 @@ type GetVpcEndpointAttributeResponseBody struct {
 	Bandwidth *int32 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
 	// The endpoint connection status. Valid values:
 	//
-	// - **Pending**: The endpoint is being modified.
+	// - **Pending**: Updating.
 	//
-	// - **Connecting**: The endpoint is being connected.
+	// - **Connecting**: Connecting.
 	//
-	// - **Connected**: The endpoint is connected.
+	// - **Connected**: Connected.
 	//
-	// - **Disconnecting**: The endpoint is being disconnected.
+	// - **Disconnecting**: Disconnecting.
 	//
-	// - **Disconnected**: The endpoint is disconnected.
+	// - **Disconnected**: Disconnected.
 	//
-	// - **Deleting**: The endpoint is being deleted.
+	// - **Deleting**: Deleting.
 	//
 	// - **ServiceDeleted**: The associated endpoint service is deleted.
 	//
@@ -114,7 +118,7 @@ type GetVpcEndpointAttributeResponseBody struct {
 	//
 	// - **Normal**: Normal.
 	//
-	// - **FinancialLocked**: Locked due to overdue payments.
+	// - **FinancialLocked**: Locked due to an overdue payment.
 	//
 	// example:
 	//
@@ -126,13 +130,13 @@ type GetVpcEndpointAttributeResponseBody struct {
 	//
 	// This is my Endpoint.
 	EndpointDescription *string `json:"EndpointDescription,omitempty" xml:"EndpointDescription,omitempty"`
-	// The domain name of the endpoint.
+	// The endpoint domain name.
 	//
 	// example:
 	//
 	// ep-hp33b2e43fays7s8****.epsrv-hp3xdsq46ael67lo****.cn-huhehaote.privatelink.aliyuncs.com
 	EndpointDomain *string `json:"EndpointDomain,omitempty" xml:"EndpointDomain,omitempty"`
-	// The ID of the endpoint.
+	// The endpoint ID.
 	//
 	// example:
 	//
@@ -146,13 +150,13 @@ type GetVpcEndpointAttributeResponseBody struct {
 	EndpointName *string `json:"EndpointName,omitempty" xml:"EndpointName,omitempty"`
 	// The status of the endpoint. Valid values:
 	//
-	// - **Creating**: The endpoint is being created.
+	// - **Creating**: Creating.
 	//
-	// - **Active**: The endpoint is active.
+	// - **Active**: Active.
 	//
-	// - **Pending**: The endpoint is being modified.
+	// - **Pending**: Updating.
 	//
-	// - **Deleting**: The endpoint is being deleted.
+	// - **Deleting**: Deleting.
 	//
 	// example:
 	//
@@ -164,12 +168,22 @@ type GetVpcEndpointAttributeResponseBody struct {
 	//
 	// - **Reverse**: Reverse endpoint.
 	//
-	// - **GatewayLoadBalancer**: Gateway Load Balancer (GWLB) endpoint.
+	// - **GatewayLoadBalancer**: Gateway Load Balancer endpoint.
 	//
 	// example:
 	//
 	// Interface
 	EndpointType *string `json:"EndpointType,omitempty" xml:"EndpointType,omitempty"`
+	// The link type of the cross-region bandwidth for the endpoint. This parameter takes effect only for cross-region endpoints. Valid values:
+	//
+	// - **Platinum**: Platinum.
+	//
+	// - **Gold**: Gold.
+	//
+	// example:
+	//
+	// Gold
+	LinkType *string `json:"LinkType,omitempty" xml:"LinkType,omitempty"`
 	// The payer. Valid values:
 	//
 	// - **Endpoint**: The service consumer.
@@ -180,7 +194,7 @@ type GetVpcEndpointAttributeResponseBody struct {
 	//
 	// Endpoint
 	Payer *string `json:"Payer,omitempty" xml:"Payer,omitempty"`
-	// The RAM access policy. For more information about policy definitions, see [Policy elements](https://help.aliyun.com/document_detail/93738.html).
+	// The Resource Access Management (RAM) access policy. For more information about access policy definitions, see [Access policy elements](https://help.aliyun.com/document_detail/93738.html).
 	//
 	// example:
 	//
@@ -226,7 +240,7 @@ type GetVpcEndpointAttributeResponseBody struct {
 	//
 	// }
 	PolicyDocument *string `json:"PolicyDocument,omitempty" xml:"PolicyDocument,omitempty"`
-	// Indicates whether managed protection is enabled for STS calls. Valid values:
+	// Indicates whether managed protection is enabled. This takes effect only for Security Token Service (STS) calls. Valid values:
 	//
 	// - **true**: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
 	//
@@ -234,7 +248,7 @@ type GetVpcEndpointAttributeResponseBody struct {
 	//
 	// This parameter is required.
 	ProtectedEnabled *bool `json:"ProtectedEnabled,omitempty" xml:"ProtectedEnabled,omitempty"`
-	// The region ID of the endpoint.
+	// The ID of the region to which the endpoint belongs.
 	//
 	// example:
 	//
@@ -246,7 +260,13 @@ type GetVpcEndpointAttributeResponseBody struct {
 	//
 	// 8D8992C1-6712-423C-BAC5-E5E817484C6B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the resource group.
+	// The ID of the resource configuration associated with the endpoint.
+	//
+	// example:
+	//
+	// rcfg-ec1gw8vn30u2kkpr6i3r****
+	ResourceConfigurationId *string `json:"ResourceConfigurationId,omitempty" xml:"ResourceConfigurationId,omitempty"`
+	// The resource group ID.
 	//
 	// example:
 	//
@@ -274,7 +294,7 @@ type GetVpcEndpointAttributeResponseBody struct {
 	//
 	// com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3xdsq46ael67lo****
 	ServiceName *string `json:"ServiceName,omitempty" xml:"ServiceName,omitempty"`
-	// The region ID of the endpoint service associated with the endpoint.
+	// The ID of the region to which the endpoint service associated with the endpoint belongs.
 	//
 	// example:
 	//
@@ -286,7 +306,7 @@ type GetVpcEndpointAttributeResponseBody struct {
 	//
 	// vpc-fdfhkjafhjvcvdjf****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// Indicates whether nearest resolution is supported for the domain name of the endpoint service. Valid values:
+	// Indicates whether nearest resolution is supported for the endpoint domain name. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -296,7 +316,7 @@ type GetVpcEndpointAttributeResponseBody struct {
 	//
 	// true
 	ZoneAffinityEnabled *bool `json:"ZoneAffinityEnabled,omitempty" xml:"ZoneAffinityEnabled,omitempty"`
-	// The number of private IP addresses of the elastic network interface (ENI) in each zone. Valid value: **1**.
+	// The number of private IP addresses for the elastic network interface (ENI) in each zone. Valid value: **1**.
 	//
 	// example:
 	//
@@ -360,6 +380,10 @@ func (s *GetVpcEndpointAttributeResponseBody) GetEndpointType() *string {
 	return s.EndpointType
 }
 
+func (s *GetVpcEndpointAttributeResponseBody) GetLinkType() *string {
+	return s.LinkType
+}
+
 func (s *GetVpcEndpointAttributeResponseBody) GetPayer() *string {
 	return s.Payer
 }
@@ -378,6 +402,10 @@ func (s *GetVpcEndpointAttributeResponseBody) GetRegionId() *string {
 
 func (s *GetVpcEndpointAttributeResponseBody) GetRequestId() *string {
 	return s.RequestId
+}
+
+func (s *GetVpcEndpointAttributeResponseBody) GetResourceConfigurationId() *string {
+	return s.ResourceConfigurationId
 }
 
 func (s *GetVpcEndpointAttributeResponseBody) GetResourceGroupId() *string {
@@ -472,6 +500,11 @@ func (s *GetVpcEndpointAttributeResponseBody) SetEndpointType(v string) *GetVpcE
 	return s
 }
 
+func (s *GetVpcEndpointAttributeResponseBody) SetLinkType(v string) *GetVpcEndpointAttributeResponseBody {
+	s.LinkType = &v
+	return s
+}
+
 func (s *GetVpcEndpointAttributeResponseBody) SetPayer(v string) *GetVpcEndpointAttributeResponseBody {
 	s.Payer = &v
 	return s
@@ -494,6 +527,11 @@ func (s *GetVpcEndpointAttributeResponseBody) SetRegionId(v string) *GetVpcEndpo
 
 func (s *GetVpcEndpointAttributeResponseBody) SetRequestId(v string) *GetVpcEndpointAttributeResponseBody {
 	s.RequestId = &v
+	return s
+}
+
+func (s *GetVpcEndpointAttributeResponseBody) SetResourceConfigurationId(v string) *GetVpcEndpointAttributeResponseBody {
+	s.ResourceConfigurationId = &v
 	return s
 }
 

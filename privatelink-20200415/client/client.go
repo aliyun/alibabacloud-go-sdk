@@ -601,11 +601,11 @@ func (client *Client) CheckProductOpen() (_result *CheckProductOpenResponse, _er
 //
 // Description:
 //
-// The **CreateVpcEndpoint*	- operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the creation status of the endpoint:
+// The **CreateVpcEndpoint*	- operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still running. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the creation status of the endpoint:
 //
-// - If the endpoint is in the **Creating*	- state, the endpoint is being created.
+// - When the endpoint is in the **Creating*	- state, the endpoint is being created.
 //
-// - If the endpoint is in the **Active*	- state, the endpoint is created.
+// - When the endpoint is in the **Active*	- state, the endpoint is created.
 //
 // @param request - CreateVpcEndpointRequest
 //
@@ -648,6 +648,10 @@ func (client *Client) CreateVpcEndpointWithOptions(request *CreateVpcEndpointReq
 		query["EndpointType"] = request.EndpointType
 	}
 
+	if !dara.IsNil(request.LinkType) {
+		query["LinkType"] = request.LinkType
+	}
+
 	if !dara.IsNil(request.PolicyDocument) {
 		query["PolicyDocument"] = request.PolicyDocument
 	}
@@ -662,6 +666,10 @@ func (client *Client) CreateVpcEndpointWithOptions(request *CreateVpcEndpointReq
 
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceConfigurationId) {
+		query["ResourceConfigurationId"] = request.ResourceConfigurationId
 	}
 
 	if !dara.IsNil(request.ResourceGroupId) {
@@ -733,11 +741,11 @@ func (client *Client) CreateVpcEndpointWithOptions(request *CreateVpcEndpointReq
 //
 // Description:
 //
-// The **CreateVpcEndpoint*	- operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still in progress. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the creation status of the endpoint:
+// The **CreateVpcEndpoint*	- operation is asynchronous. The system returns an instance ID, but the endpoint is not yet created and background tasks are still running. You can call the [GetVpcEndpointAttribute](https://help.aliyun.com/document_detail/469349.html) operation to query the creation status of the endpoint:
 //
-// - If the endpoint is in the **Creating*	- state, the endpoint is being created.
+// - When the endpoint is in the **Creating*	- state, the endpoint is being created.
 //
-// - If the endpoint is in the **Active*	- state, the endpoint is created.
+// - When the endpoint is in the **Active*	- state, the endpoint is created.
 //
 // @param request - CreateVpcEndpointRequest
 //
@@ -2824,6 +2832,10 @@ func (client *Client) ListVpcEndpointsWithOptions(request *ListVpcEndpointsReque
 		query["RegionId"] = request.RegionId
 	}
 
+	if !dara.IsNil(request.ResourceConfigurationId) {
+		query["ResourceConfigurationId"] = request.ResourceConfigurationId
+	}
+
 	if !dara.IsNil(request.ResourceGroupId) {
 		query["ResourceGroupId"] = request.ResourceGroupId
 	}
@@ -3343,11 +3355,11 @@ func (client *Client) UntagResources(request *UntagResourcesRequest) (_result *U
 
 // Summary:
 //
-// Modifies the attributes of an endpoint.
+// Updates the attributes of an endpoint.
 //
 // Description:
 //
-// The **UpdateVpcEndpointAttribute*	- operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.
+// The **UpdateVpcEndpointAttribute*	- operation does not support concurrent updates to endpoint attributes within the same Alibaba Cloud account.
 //
 // @param request - UpdateVpcEndpointAttributeRequest
 //
@@ -3388,6 +3400,10 @@ func (client *Client) UpdateVpcEndpointAttributeWithOptions(request *UpdateVpcEn
 
 	if !dara.IsNil(request.EndpointName) {
 		query["EndpointName"] = request.EndpointName
+	}
+
+	if !dara.IsNil(request.LinkType) {
+		query["LinkType"] = request.LinkType
 	}
 
 	if !dara.IsNil(request.PolicyDocument) {
@@ -3435,11 +3451,11 @@ func (client *Client) UpdateVpcEndpointAttributeWithOptions(request *UpdateVpcEn
 
 // Summary:
 //
-// Modifies the attributes of an endpoint.
+// Updates the attributes of an endpoint.
 //
 // Description:
 //
-// The **UpdateVpcEndpointAttribute*	- operation does not support concurrent modification of endpoint attributes under the same Alibaba Cloud account.
+// The **UpdateVpcEndpointAttribute*	- operation does not support concurrent updates to endpoint attributes within the same Alibaba Cloud account.
 //
 // @param request - UpdateVpcEndpointAttributeRequest
 //

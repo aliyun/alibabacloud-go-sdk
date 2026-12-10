@@ -23,12 +23,16 @@ type iCreateVpcEndpointRequest interface {
 	GetEndpointName() *string
 	SetEndpointType(v string) *CreateVpcEndpointRequest
 	GetEndpointType() *string
+	SetLinkType(v string) *CreateVpcEndpointRequest
+	GetLinkType() *string
 	SetPolicyDocument(v string) *CreateVpcEndpointRequest
 	GetPolicyDocument() *string
 	SetProtectedEnabled(v bool) *CreateVpcEndpointRequest
 	GetProtectedEnabled() *bool
 	SetRegionId(v string) *CreateVpcEndpointRequest
 	GetRegionId() *string
+	SetResourceConfigurationId(v string) *CreateVpcEndpointRequest
+	GetResourceConfigurationId() *string
 	SetResourceGroupId(v string) *CreateVpcEndpointRequest
 	GetResourceGroupId() *string
 	SetSecurityGroupId(v []*string) *CreateVpcEndpointRequest
@@ -58,7 +62,7 @@ type CreateVpcEndpointRequest struct {
 	//
 	// - **DualStack**: dual-stack.
 	//
-	// > For an endpoint to support dual-stack, both the associated endpoint service and the VPC where the endpoint resides must support dual-stack.
+	// > To use a dual-stack endpoint, both the connected endpoint service and the VPC where the endpoint resides must support dual-stack.
 	//
 	// example:
 	//
@@ -66,7 +70,7 @@ type CreateVpcEndpointRequest struct {
 	AddressIpVersion *string `json:"AddressIpVersion,omitempty" xml:"AddressIpVersion,omitempty"`
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can generate the parameter value from your client to ensure that the value is unique across different requests. The **ClientToken*	- parameter supports only ASCII characters.
+	// You can generate the value from your client. Make sure that the value is unique across different requests. The **ClientToken*	- parameter supports only ASCII characters.
 	//
 	// example:
 	//
@@ -74,11 +78,11 @@ type CreateVpcEndpointRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The cross-region bandwidth. This parameter is required only when the endpoint and the endpoint service are in different regions. Unit: Mbit/s. Valid values:
 	//
-	// - **Default value**: 1000 for cross-region connections within the Chinese mainland, and 100 for other scenarios.
+	// - **Default value**: 1000 for cross-region connections within the Chinese mainland, and 100 for other regions.
 	//
 	// - **Minimum value**: 100.
 	//
-	// - **Maximum value**: Subject to the quota of the current account. For more information, see the [Quotas and limits](https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits) section.
+	// - **Maximum value**: limited by the quota of the current account. For more information, see [Quotas and limits](https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits).
 	//
 	// > To specify this parameter, make sure that you are creating a cross-region endpoint.
 	//
@@ -86,11 +90,11 @@ type CreateVpcEndpointRequest struct {
 	//
 	// 1000
 	CrossRegionBandwidth *int32 `json:"CrossRegionBandwidth,omitempty" xml:"CrossRegionBandwidth,omitempty"`
-	// Specifies whether to perform a dry run on the request. Valid values:
+	// Specifies whether to only perform a dry run for the request. Valid values:
 	//
-	// - **true**: The system performs a dry run and does not create an endpoint. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+	// - **true**: performs a dry run for the request without creating the endpoint. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
 	//
-	// - **false*	- (default): The system sends a normal request. If the request passes the dry run, the system returns an HTTP 2xx status code and performs the operation.
+	// - **false*	- (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
 	//
 	// example:
 	//
@@ -98,7 +102,7 @@ type CreateVpcEndpointRequest struct {
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The description of the endpoint.
 	//
-	// The description must be 2 to 256 characters in length, and cannot start with `http://` or `https://`.
+	// The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
@@ -106,7 +110,7 @@ type CreateVpcEndpointRequest struct {
 	EndpointDescription *string `json:"EndpointDescription,omitempty" xml:"EndpointDescription,omitempty"`
 	// The name of the endpoint.
 	//
-	// The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, hyphens (-), and underscores (_).
+	// The name must be 2 to 128 characters in length and start with a letter or a Chinese character. It can contain digits, hyphens (-), and underscores (_).
 	//
 	// example:
 	//
@@ -114,19 +118,20 @@ type CreateVpcEndpointRequest struct {
 	EndpointName *string `json:"EndpointName,omitempty" xml:"EndpointName,omitempty"`
 	// The endpoint type. Valid values:
 	//
-	// - **Interface**: interface endpoint. You can add service resources of the Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) EPS resource types.
+	// - **Interface**: interface endpoint. You can add service resources of the Application Load Balancer (ALB), Classic Load Balancer (CLB), and Network Load Balancer (NLB) types.
 	//
 	// - **Reverse**: reverse endpoint. You can add a VPC NAT gateway as a service resource.
 	//
 	// - **GatewayLoadBalancer**: Gateway Load Balancer endpoint (GWLBe). You can add a Gateway Load Balancer (GWLB) as a service resource.
 	//
-	// > Reverse endpoints are supported only for services provided by Alibaba Cloud and ecosystem partners. By default, you cannot create reverse endpoints yourself. To create a reverse endpoint, contact your account manager.
+	// > Services that support reverse endpoints are provided only by Alibaba Cloud and ecosystem partners. By default, you cannot create them yourself. To create one, contact your account manager.
 	//
 	// example:
 	//
 	// Interface
 	EndpointType *string `json:"EndpointType,omitempty" xml:"EndpointType,omitempty"`
-	// The Resource Access Management (RAM) access policy. For more information about access policy definitions, see [Basic elements of an access policy](https://help.aliyun.com/document_detail/93738.html).
+	LinkType     *string `json:"LinkType,omitempty" xml:"LinkType,omitempty"`
+	// The RAM access policy. For more information about policy definitions, see [Policy elements](https://help.aliyun.com/document_detail/93738.html).
 	//
 	// example:
 	//
@@ -172,13 +177,13 @@ type CreateVpcEndpointRequest struct {
 	//
 	// }
 	PolicyDocument *string `json:"PolicyDocument,omitempty" xml:"PolicyDocument,omitempty"`
-	// Specifies whether to enable managed protection. This parameter takes effect only for Security Token Service (STS) calls. Valid values:
+	// Specifies whether to enable managed protection. This parameter takes effect only when you use STS to call the operation. Valid values:
 	//
 	//
 	//
-	// - **true**: Enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
+	// - **true**: enables managed protection. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
 	//
-	// - **false*	- (default): Disabled.
+	// - **false*	- (default): disables managed protection.
 	//
 	// example:
 	//
@@ -186,7 +191,7 @@ type CreateVpcEndpointRequest struct {
 	ProtectedEnabled *bool `json:"ProtectedEnabled,omitempty" xml:"ProtectedEnabled,omitempty"`
 	// The region ID of the endpoint.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query region IDs.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
 	//
 	// This parameter is required.
 	//
@@ -194,19 +199,23 @@ type CreateVpcEndpointRequest struct {
 	//
 	// cn-huhehaote
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// example:
+	//
+	// rcfg-xxx
+	ResourceConfigurationId *string `json:"ResourceConfigurationId,omitempty" xml:"ResourceConfigurationId,omitempty"`
 	// The resource group ID.
 	//
 	// example:
 	//
 	// rg-acfmy*****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The list of security groups associated with the endpoint elastic network interface (ENI).
+	// The list of security groups that are associated with the endpoint elastic network interface (ENI).
 	//
 	// example:
 	//
 	// ["sg-bp1****o5nq"]
 	SecurityGroupId []*string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty" type:"Repeated"`
-	// The endpoint service that is associated with the endpoint.
+	// The ID of the endpoint service that is associated with the endpoint.
 	//
 	// example:
 	//
@@ -218,7 +227,7 @@ type CreateVpcEndpointRequest struct {
 	//
 	// com.aliyuncs.privatelink.cn-huhehaote.epsrv-hp3vpx8yqxblby3i****
 	ServiceName *string `json:"ServiceName,omitempty" xml:"ServiceName,omitempty"`
-	// The region ID of the endpoint service. The default value is the current region, which is the region where you create an endpoint.
+	// The region ID of the endpoint service. The default value is the current region, which is the region where you create the endpoint.
 	//
 	// example:
 	//
@@ -226,7 +235,7 @@ type CreateVpcEndpointRequest struct {
 	ServiceRegionId *string `json:"ServiceRegionId,omitempty" xml:"ServiceRegionId,omitempty"`
 	// The list of tags.
 	Tag []*CreateVpcEndpointRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The VPC to which the endpoint belongs.
+	// The ID of the VPC to which the endpoint belongs.
 	//
 	// This parameter is required.
 	//
@@ -236,17 +245,17 @@ type CreateVpcEndpointRequest struct {
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
 	// The list of endpoint zones. The specified zones must be supported by the endpoint service. Otherwise, the EndpointServiceNotSupportedZone error is returned.
 	Zone []*CreateVpcEndpointRequestZone `json:"Zone,omitempty" xml:"Zone,omitempty" type:"Repeated"`
-	// Specifies whether to support nearest resolution for the endpoint domain name of the connected service. Valid values:
+	// Specifies whether to support nearest access resolution for the endpoint domain name of the connected service. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: yes.
 	//
-	// - **false*	- (default): No.
+	// - **false*	- (default): no.
 	//
 	// example:
 	//
 	// false
 	ZoneAffinityEnabled *bool `json:"ZoneAffinityEnabled,omitempty" xml:"ZoneAffinityEnabled,omitempty"`
-	// The number of private IP addresses for the elastic network interface (ENI) in each zone. Valid value: **1**.
+	// The number of private IP addresses for the endpoint elastic network interface (ENI) in each zone. Valid value: **1**.
 	//
 	// example:
 	//
@@ -290,6 +299,10 @@ func (s *CreateVpcEndpointRequest) GetEndpointType() *string {
 	return s.EndpointType
 }
 
+func (s *CreateVpcEndpointRequest) GetLinkType() *string {
+	return s.LinkType
+}
+
 func (s *CreateVpcEndpointRequest) GetPolicyDocument() *string {
 	return s.PolicyDocument
 }
@@ -300,6 +313,10 @@ func (s *CreateVpcEndpointRequest) GetProtectedEnabled() *bool {
 
 func (s *CreateVpcEndpointRequest) GetRegionId() *string {
 	return s.RegionId
+}
+
+func (s *CreateVpcEndpointRequest) GetResourceConfigurationId() *string {
+	return s.ResourceConfigurationId
 }
 
 func (s *CreateVpcEndpointRequest) GetResourceGroupId() *string {
@@ -377,6 +394,11 @@ func (s *CreateVpcEndpointRequest) SetEndpointType(v string) *CreateVpcEndpointR
 	return s
 }
 
+func (s *CreateVpcEndpointRequest) SetLinkType(v string) *CreateVpcEndpointRequest {
+	s.LinkType = &v
+	return s
+}
+
 func (s *CreateVpcEndpointRequest) SetPolicyDocument(v string) *CreateVpcEndpointRequest {
 	s.PolicyDocument = &v
 	return s
@@ -389,6 +411,11 @@ func (s *CreateVpcEndpointRequest) SetProtectedEnabled(v bool) *CreateVpcEndpoin
 
 func (s *CreateVpcEndpointRequest) SetRegionId(v string) *CreateVpcEndpointRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *CreateVpcEndpointRequest) SetResourceConfigurationId(v string) *CreateVpcEndpointRequest {
+	s.ResourceConfigurationId = &v
 	return s
 }
 
@@ -510,7 +537,7 @@ func (s *CreateVpcEndpointRequestTag) Validate() error {
 }
 
 type CreateVpcEndpointRequestZone struct {
-	// The IPv6 address of the endpoint elastic network interface (ENI) in the specified endpoint zone.
+	// The IPv6 address of the elastic network interface (ENI) in the specified endpoint zone.
 	//
 	// > You can specify this parameter only when the AddressIpVersion property is set to DualStack.
 	//
@@ -518,9 +545,7 @@ type CreateVpcEndpointRequestZone struct {
 	//
 	// 2408:4005:34d:****:a58b:62a3:6b55:****
 	Ipv6Address *string `json:"Ipv6Address,omitempty" xml:"Ipv6Address,omitempty"`
-	// The vSwitch in which you create an endpoint elastic network interface (ENI) in the zone.
-	//
-	// You can configure settings for up to 10 vSwitches.
+	// The vSwitch in the zone where you want to create an endpoint elastic network interface (ENI). You can specify up to 10 vSwitches.
 	//
 	// example:
 	//
@@ -534,7 +559,7 @@ type CreateVpcEndpointRequestZone struct {
 	//
 	// cn-huhehaote-b
 	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
-	// The IPv4 address of the endpoint elastic network interface (ENI) in the specified endpoint zone.
+	// The IPv4 address of the elastic network interface (ENI) in the specified endpoint zone.
 	//
 	// example:
 	//

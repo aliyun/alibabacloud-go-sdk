@@ -23,6 +23,8 @@ type iUpdateVpcEndpointAttributeRequest interface {
 	GetEndpointId() *string
 	SetEndpointName(v string) *UpdateVpcEndpointAttributeRequest
 	GetEndpointName() *string
+	SetLinkType(v string) *UpdateVpcEndpointAttributeRequest
+	GetLinkType() *string
 	SetPolicyDocument(v string) *UpdateVpcEndpointAttributeRequest
 	GetPolicyDocument() *string
 	SetRegionId(v string) *UpdateVpcEndpointAttributeRequest
@@ -40,13 +42,15 @@ type UpdateVpcEndpointAttributeRequest struct {
 	//
 	// - **DualStack**: dual-stack.
 	//
-	// > To enable dual-stack for an endpoint, both the endpoint service to which the endpoint is connected and the VPC where the endpoint is deployed must support dual-stack.
+	// > To use dual-stack endpoints, both the associated endpoint service and the VPC where the endpoint resides must support dual-stack.
 	//
 	// example:
 	//
 	// IPv4
 	AddressIpVersion *string `json:"AddressIpVersion,omitempty" xml:"AddressIpVersion,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can generate the value on your client, but you must ensure that the value is unique among different requests. The **ClientToken*	- parameter supports only ASCII characters.
+	// The client token that is used to ensure the idempotence of the request.
+	//
+	// You can use the client to generate the value, but you must make sure that it is unique among different requests. The **ClientToken*	- parameter can contain only ASCII characters.
 	//
 	// example:
 	//
@@ -58,7 +62,7 @@ type UpdateVpcEndpointAttributeRequest struct {
 	//
 	// - **Maximum value**: limited by the quota of the current account. For more information, see [Quotas and limits](https://www.alibabacloud.com/help/en/privatelink/quotas-and-limits).
 	//
-	// > To specify this parameter, make sure that the endpoint is a cross-region endpoint.
+	// > To specify this parameter, make sure that you are operating on a cross-region endpoint.
 	//
 	// example:
 	//
@@ -66,7 +70,7 @@ type UpdateVpcEndpointAttributeRequest struct {
 	CrossRegionBandwidth *int32 `json:"CrossRegionBandwidth,omitempty" xml:"CrossRegionBandwidth,omitempty"`
 	// Specifies whether to perform a dry run. Valid values:
 	//
-	// - **true**: sends a dry run request. The system does not update gateway endpoint attribute. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
+	// - **true**: performs a dry run and does not update the properties of the endpoint. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
 	//
 	// - **false*	- (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
 	//
@@ -76,13 +80,13 @@ type UpdateVpcEndpointAttributeRequest struct {
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The description of the endpoint.
 	//
-	// The description must be 2 to 256 characters in length, and cannot start with `http://` or `https://`.
+	// The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
 	// This is my Endpoint.
 	EndpointDescription *string `json:"EndpointDescription,omitempty" xml:"EndpointDescription,omitempty"`
-	// The ID of the endpoint that you want to modify.
+	// The ID of the endpoint that you want to update.
 	//
 	// This parameter is required.
 	//
@@ -90,13 +94,25 @@ type UpdateVpcEndpointAttributeRequest struct {
 	//
 	// ep-hp33b2e43fays7s8****
 	EndpointId *string `json:"EndpointId,omitempty" xml:"EndpointId,omitempty"`
-	// The name of the endpoint. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, hyphens (-), and underscores (_).
+	// The name of the endpoint. The name must be 2 to 128 characters in length, start with a letter or a Chinese character, and can contain digits, hyphens (-), and underscores (_).
 	//
 	// example:
 	//
 	// test
 	EndpointName *string `json:"EndpointName,omitempty" xml:"EndpointName,omitempty"`
-	// The RAM access policy. For more information about access policy definitions, see [Basic elements of an access policy](https://help.aliyun.com/document_detail/93738.html).
+	// The link type for the cross-region bandwidth of the endpoint. This parameter takes effect only for cross-region endpoints. If this parameter is not specified, the default value is Gold. Valid values:
+	//
+	// - Platinum: Platinum.
+	//
+	// - Gold: Gold.
+	//
+	// If you need other link types, contact your account manager.
+	//
+	// example:
+	//
+	// Gold
+	LinkType *string `json:"LinkType,omitempty" xml:"LinkType,omitempty"`
+	// The Resource Access Management (RAM) access policy. For more information about access policy definitions, see [Basic elements of access policies](https://help.aliyun.com/document_detail/93738.html).
 	//
 	// example:
 	//
@@ -142,7 +158,7 @@ type UpdateVpcEndpointAttributeRequest struct {
 	//
 	// }
 	PolicyDocument *string `json:"PolicyDocument,omitempty" xml:"PolicyDocument,omitempty"`
-	// The region ID of the endpoint that you want to modify. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query the region ID.
+	// The region ID of the endpoint that you want to update. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -204,6 +220,10 @@ func (s *UpdateVpcEndpointAttributeRequest) GetEndpointName() *string {
 	return s.EndpointName
 }
 
+func (s *UpdateVpcEndpointAttributeRequest) GetLinkType() *string {
+	return s.LinkType
+}
+
 func (s *UpdateVpcEndpointAttributeRequest) GetPolicyDocument() *string {
 	return s.PolicyDocument
 }
@@ -252,6 +272,11 @@ func (s *UpdateVpcEndpointAttributeRequest) SetEndpointId(v string) *UpdateVpcEn
 
 func (s *UpdateVpcEndpointAttributeRequest) SetEndpointName(v string) *UpdateVpcEndpointAttributeRequest {
 	s.EndpointName = &v
+	return s
+}
+
+func (s *UpdateVpcEndpointAttributeRequest) SetLinkType(v string) *UpdateVpcEndpointAttributeRequest {
+	s.LinkType = &v
 	return s
 }
 

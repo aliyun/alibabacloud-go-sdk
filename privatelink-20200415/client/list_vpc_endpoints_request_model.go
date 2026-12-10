@@ -27,6 +27,8 @@ type iListVpcEndpointsRequest interface {
 	GetNextToken() *string
 	SetRegionId(v string) *ListVpcEndpointsRequest
 	GetRegionId() *string
+	SetResourceConfigurationId(v string) *ListVpcEndpointsRequest
+	GetResourceConfigurationId() *string
 	SetResourceGroupId(v string) *ListVpcEndpointsRequest
 	GetResourceGroupId() *string
 	SetServiceName(v string) *ListVpcEndpointsRequest
@@ -50,9 +52,9 @@ type ListVpcEndpointsRequest struct {
 	//
 	// IPv4
 	AddressIpVersion *string `json:"AddressIpVersion,omitempty" xml:"AddressIpVersion,omitempty"`
-	// Endpoint connection status of the endpoint. Valid values:
+	// The endpoint connection status. Valid values:
 	//
-	// - **Pending**: Endpoint connection is being modified.
+	// - **Pending**: The connection is being modified.
 	//
 	// - **Connecting**: The endpoint is being connected.
 	//
@@ -62,7 +64,7 @@ type ListVpcEndpointsRequest struct {
 	//
 	// - **Disconnected**: The endpoint is disconnected.
 	//
-	// - **Deleting**: Endpoint connection is being deleted.
+	// - **Deleting**: The connection is being deleted.
 	//
 	// - **ServiceDeleted**: The endpoint service corresponding to the endpoint is deleted.
 	//
@@ -116,17 +118,15 @@ type ListVpcEndpointsRequest struct {
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The pagination token for the next query. Valid values:
 	//
-	// - For the first query or when no subsequent query is required, leave this parameter empty.
+	// - If this is the first query or no next query is required, leave this parameter empty.
 	//
-	// - For a subsequent query, set the value to the **NextToken*	- value returned from the previous API call.
+	// - If a next query is required, set this parameter to the value of **NextToken*	- returned from the previous API call.
 	//
 	// example:
 	//
 	// caeba0bbb2be03f84eb48b699f0a4883
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The region ID of the endpoints to query.
-	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to obtain the region ID.
+	// The region ID of the endpoints to be queried. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/120468.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -134,6 +134,12 @@ type ListVpcEndpointsRequest struct {
 	//
 	// cn-huhehaote
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the resource configuration associated with the endpoint to query.
+	//
+	// example:
+	//
+	// rcfg-ec1gw8vn30u2kkpr6i3r****
+	ResourceConfigurationId *string `json:"ResourceConfigurationId,omitempty" xml:"ResourceConfigurationId,omitempty"`
 	// The ID of the resource group.
 	//
 	// example:
@@ -206,6 +212,10 @@ func (s *ListVpcEndpointsRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *ListVpcEndpointsRequest) GetResourceConfigurationId() *string {
+	return s.ResourceConfigurationId
+}
+
 func (s *ListVpcEndpointsRequest) GetResourceGroupId() *string {
 	return s.ResourceGroupId
 }
@@ -268,6 +278,11 @@ func (s *ListVpcEndpointsRequest) SetNextToken(v string) *ListVpcEndpointsReques
 
 func (s *ListVpcEndpointsRequest) SetRegionId(v string) *ListVpcEndpointsRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *ListVpcEndpointsRequest) SetResourceConfigurationId(v string) *ListVpcEndpointsRequest {
+	s.ResourceConfigurationId = &v
 	return s
 }
 

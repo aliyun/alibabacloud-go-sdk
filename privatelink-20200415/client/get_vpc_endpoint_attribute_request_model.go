@@ -24,7 +24,7 @@ type GetVpcEndpointAttributeRequest struct {
 	//
 	// ep-hp33b2e43fays7s8****
 	EndpointId *string `json:"EndpointId,omitempty" xml:"EndpointId,omitempty"`
-	// The region ID of the endpoint whose attributes you want to retrieve.
+	// The ID of the region to which the endpoint belongs.
 	//
 	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/448570.html) operation to query the region ID.
 	//

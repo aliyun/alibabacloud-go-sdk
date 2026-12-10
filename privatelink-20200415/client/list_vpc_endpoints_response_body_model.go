@@ -22,7 +22,7 @@ type iListVpcEndpointsResponseBody interface {
 }
 
 type ListVpcEndpointsResponseBody struct {
-	// The endpoint information.
+	// The endpoints.
 	Endpoints []*ListVpcEndpointsResponseBodyEndpoints `json:"Endpoints,omitempty" xml:"Endpoints,omitempty" type:"Repeated"`
 	// The number of entries per page.
 	//
@@ -32,7 +32,7 @@ type ListVpcEndpointsResponseBody struct {
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The pagination token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no subsequent query is required.
+	// - If **NextToken*	- is empty, no next query is required.
 	//
 	// - If **NextToken*	- is returned, the value indicates the token for the next query.
 	//
@@ -40,7 +40,7 @@ type ListVpcEndpointsResponseBody struct {
 	//
 	// caeba0bbb2be03f84eb48b699f0a****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -137,9 +137,9 @@ type ListVpcEndpointsResponseBodyEndpoints struct {
 	//
 	// 1024
 	Bandwidth *int64 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
-	// Endpoint connection status of the endpoint. Valid values:
+	// The endpoint connection status. Valid values:
 	//
-	// - **Pending**: Endpoint connection is being modified.
+	// - **Pending**: The connection is being modified.
 	//
 	// - **Connecting**: The endpoint is being connected.
 	//
@@ -149,7 +149,7 @@ type ListVpcEndpointsResponseBodyEndpoints struct {
 	//
 	// - **Disconnected**: The endpoint is disconnected.
 	//
-	// - **Deleting**: Endpoint connection is being deleted.
+	// - **Deleting**: The connection is being deleted.
 	//
 	// - **ServiceDeleted**: The endpoint service corresponding to the endpoint is deleted.
 	//
@@ -173,7 +173,7 @@ type ListVpcEndpointsResponseBodyEndpoints struct {
 	//
 	// - **Normal**: normal.
 	//
-	// - **FinancialLocked**: financial lock due to overdue payment.
+	// - **FinancialLocked**: financial lock.
 	//
 	// example:
 	//
@@ -229,13 +229,23 @@ type ListVpcEndpointsResponseBodyEndpoints struct {
 	//
 	// Interface
 	EndpointType *string `json:"EndpointType,omitempty" xml:"EndpointType,omitempty"`
+	// The cross-region bandwidth link type of the endpoint. This parameter takes effect only for cross-region endpoints. Valid values:
+	//
+	// - Platinum: Platinum.
+	//
+	// - Gold: Gold.
+	//
+	// example:
+	//
+	// Gold
+	LinkType *string `json:"LinkType,omitempty" xml:"LinkType,omitempty"`
 	// The RAM access policy. For more information about access policy definitions, see [Access policy elements](https://help.aliyun.com/document_detail/93738.html).
 	//
 	// example:
 	//
 	// {\n  \"Version\": \"1\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"*\",\n      \"Principal\": \"*\",\n      \"Resource\": \"*\"\n    }\n  ]\n}
 	PolicyDocument *string `json:"PolicyDocument,omitempty" xml:"PolicyDocument,omitempty"`
-	// Specifies whether to enable managed protection, which takes effect for STS calls. Valid values:
+	// Specifies whether to enable managed protection. This parameter takes effect only for Security Token Service (STS) calls. Valid values:
 	//
 	// - **true**: enabled. After managed protection is enabled, only the user who created the endpoint can modify or delete the endpoint by using STS.
 	//
@@ -247,6 +257,12 @@ type ListVpcEndpointsResponseBodyEndpoints struct {
 	//
 	// cn-huhehaote
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the resource configuration associated with the endpoint.
+	//
+	// example:
+	//
+	// rcfg-ec1gw8vn30u2kkpr6i3r****
+	ResourceConfigurationId *string `json:"ResourceConfigurationId,omitempty" xml:"ResourceConfigurationId,omitempty"`
 	// The resource instance ID.
 	//
 	// example:
@@ -289,7 +305,7 @@ type ListVpcEndpointsResponseBodyEndpoints struct {
 	//
 	// vpc-hp356stwkxg3fn2xe****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// Specifies whether nearest access resolution is supported for the endpoint domain name of the connected service. Valid values:
+	// Specifies whether to support nearest access resolution for the endpoint domain name of the connected service. Valid values:
 	//
 	// - **true**: yes.
 	//
@@ -357,6 +373,10 @@ func (s *ListVpcEndpointsResponseBodyEndpoints) GetEndpointType() *string {
 	return s.EndpointType
 }
 
+func (s *ListVpcEndpointsResponseBodyEndpoints) GetLinkType() *string {
+	return s.LinkType
+}
+
 func (s *ListVpcEndpointsResponseBodyEndpoints) GetPolicyDocument() *string {
 	return s.PolicyDocument
 }
@@ -367,6 +387,10 @@ func (s *ListVpcEndpointsResponseBodyEndpoints) GetProtectedEnabled() *bool {
 
 func (s *ListVpcEndpointsResponseBodyEndpoints) GetRegionId() *string {
 	return s.RegionId
+}
+
+func (s *ListVpcEndpointsResponseBodyEndpoints) GetResourceConfigurationId() *string {
+	return s.ResourceConfigurationId
 }
 
 func (s *ListVpcEndpointsResponseBodyEndpoints) GetResourceGroupId() *string {
@@ -461,6 +485,11 @@ func (s *ListVpcEndpointsResponseBodyEndpoints) SetEndpointType(v string) *ListV
 	return s
 }
 
+func (s *ListVpcEndpointsResponseBodyEndpoints) SetLinkType(v string) *ListVpcEndpointsResponseBodyEndpoints {
+	s.LinkType = &v
+	return s
+}
+
 func (s *ListVpcEndpointsResponseBodyEndpoints) SetPolicyDocument(v string) *ListVpcEndpointsResponseBodyEndpoints {
 	s.PolicyDocument = &v
 	return s
@@ -473,6 +502,11 @@ func (s *ListVpcEndpointsResponseBodyEndpoints) SetProtectedEnabled(v bool) *Lis
 
 func (s *ListVpcEndpointsResponseBodyEndpoints) SetRegionId(v string) *ListVpcEndpointsResponseBodyEndpoints {
 	s.RegionId = &v
+	return s
+}
+
+func (s *ListVpcEndpointsResponseBodyEndpoints) SetResourceConfigurationId(v string) *ListVpcEndpointsResponseBodyEndpoints {
+	s.ResourceConfigurationId = &v
 	return s
 }
 

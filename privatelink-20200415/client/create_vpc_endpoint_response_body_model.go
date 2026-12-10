@@ -64,23 +64,23 @@ type CreateVpcEndpointResponseBody struct {
 	Bandwidth *int64 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
 	// The endpoint connection status. Valid values:
 	//
-	// - **Pending**: Updating.
+	// - **Pending**: being modified.
 	//
-	// - **Connecting**: Connecting.
+	// - **Connecting**: being connected.
 	//
-	// - **Connected**: Connected.
+	// - **Connected**: connected.
 	//
-	// - **Disconnecting**: Disconnecting.
+	// - **Disconnecting**: being disconnected.
 	//
-	// - **Disconnected**: Disconnected.
+	// - **Disconnected**: disconnected.
 	//
-	// - **Deleting**: Deleting.
+	// - **Deleting**: being deleted.
 	//
 	// example:
 	//
 	// Disconnected
 	ConnectionStatus *string `json:"ConnectionStatus,omitempty" xml:"ConnectionStatus,omitempty"`
-	// The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
+	// The time when the endpoint was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type CreateVpcEndpointResponseBody struct {
 	//
 	// - **Normal**: Normal.
 	//
-	// - **FinancialLocked**: Locked due to overdue payment.
+	// - **FinancialLocked**: Locked due to overdue payments.
 	//
 	// example:
 	//
@@ -128,13 +128,13 @@ type CreateVpcEndpointResponseBody struct {
 	EndpointName *string `json:"EndpointName,omitempty" xml:"EndpointName,omitempty"`
 	// The status of the endpoint. Valid values:
 	//
-	// - **Creating**: Creating.
+	// - **Creating**: being created.
 	//
-	// - **Active**: Active.
+	// - **Active**: available.
 	//
-	// - **Pending**: Updating.
+	// - **Pending**: being modified.
 	//
-	// - **Deleting**: Deleting.
+	// - **Deleting**: being deleted.
 	//
 	// example:
 	//
@@ -164,17 +164,17 @@ type CreateVpcEndpointResponseBody struct {
 	//
 	// cn-huhehaote
 	ServiceRegionId *string `json:"ServiceRegionId,omitempty" xml:"ServiceRegionId,omitempty"`
-	// The VPC to which the endpoint belongs.
+	// The ID of the VPC to which the endpoint belongs.
 	//
 	// example:
 	//
 	// vpc-hp356stwkxg3fn2xe****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// Indicates whether nearest resolution is supported for the endpoint domain name of the connected service. Valid values:
+	// Indicates whether nearest access resolution is supported for the endpoint domain name of the connected service. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: yes.
 	//
-	// - **false**: No.
+	// - **false**: no.
 	//
 	// example:
 	//
