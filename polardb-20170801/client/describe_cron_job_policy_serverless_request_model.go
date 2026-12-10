@@ -30,7 +30,7 @@ type iDescribeCronJobPolicyServerlessRequest interface {
 }
 
 type DescribeCronJobPolicyServerlessRequest struct {
-	// The ID of the serverless cluster.
+	// The ID of the Serverless cluster.
 	//
 	// This parameter is required.
 	//
@@ -46,19 +46,19 @@ type DescribeCronJobPolicyServerlessRequest struct {
 	JobId        *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Default value: 1.
+	// The page number for paging in a paged query. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of records to return on each page. Valid values:
+	// The number of entries per page. Valid values:
 	//
-	// - **30**
+	// 	- **30**
 	//
-	// - **50**
+	// 	- **50**
 	//
-	// - **100**
+	// 	- **100**
 	//
 	// Default value: **30**.
 	//

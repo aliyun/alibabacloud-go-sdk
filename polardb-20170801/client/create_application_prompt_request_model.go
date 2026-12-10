@@ -20,7 +20,7 @@ type iCreateApplicationPromptRequest interface {
 }
 
 type CreateApplicationPromptRequest struct {
-	// The application ID. You must specify an application with `ApplicationType` set to `mem0`. You can first call the CreateApplication operation with `ApplicationType` set to `mem0` to create an application, and then pass the returned ApplicationId to this operation. This parameter does not apply to other application types such as standard PolarClaw or Supabase.
+	// The application ID. You must specify an application with `ApplicationType=mem0`. You can first call CreateApplication and set ApplicationType to mem0 to create an application, and then pass the returned ApplicationId to this operation. This parameter does not apply to other application types such as PolarClaw and Supabase.
 	//
 	// This parameter is required.
 	//

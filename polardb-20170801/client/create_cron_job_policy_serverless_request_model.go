@@ -52,17 +52,17 @@ type iCreateCronJobPolicyServerlessRequest interface {
 }
 
 type CreateCronJobPolicyServerlessRequest struct {
-	// Specifies whether to enable no-activity suspension. Valid values:
+	// Specifies whether to enable No-activity Suspension. Valid values:
 	//
-	// - **true**: Enables the feature.
+	// - **true**: Enabled.
 	//
-	// - **false*	- (default): Disables the feature.
+	// - **false*	- (default): Disabled.
 	//
 	// example:
 	//
 	// true
 	AllowShutDown *string `json:"AllowShutDown,omitempty" xml:"AllowShutDown,omitempty"`
-	// The Cron expression.
+	// The cron expression.
 	//
 	// This parameter is required.
 	//
@@ -78,7 +78,7 @@ type CreateCronJobPolicyServerlessRequest struct {
 	//
 	// pc-xxxxxxxxxx
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The end time of the task. Use the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+	// The end time of the task. Specify the time in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
 	//
 	// This parameter is required.
 	//
@@ -110,43 +110,43 @@ type CreateCronJobPolicyServerlessRequest struct {
 	//
 	// 1
 	ScaleApRoNumMin *string `json:"ScaleApRoNumMin,omitempty" xml:"ScaleApRoNumMin,omitempty"`
-	// The maximum number of PCUs. The value must be from 1 to 32.
+	// The maximum number of PCUs. Valid values: 1 to 32. Unit: PCU.
 	//
 	// example:
 	//
 	// 3
 	ScaleMax *string `json:"ScaleMax,omitempty" xml:"ScaleMax,omitempty"`
-	// The minimum number of PolarDB Capacity Units (PCUs). The value must be from 0.25 to 32 and must be less than or equal to the value of ScaleMax.
+	// The minimum number of PCUs. Valid values: 0.25 to 32. The minimum value must be less than or equal to the maximum value. Unit: PCU.
 	//
 	// example:
 	//
 	// 1
 	ScaleMin *string `json:"ScaleMin,omitempty" xml:"ScaleMin,omitempty"`
-	// The maximum number of read-only nodes. Valid values: 0 to 15. The value must be greater than or equal to the value of ScaleRoNumMin.
+	// The maximum number of read-only nodes for scaling. The value must be greater than or equal to the minimum number of read-only nodes. Valid values: 0 to 15.
 	//
 	// example:
 	//
 	// 4
 	ScaleRoNumMax *string `json:"ScaleRoNumMax,omitempty" xml:"ScaleRoNumMax,omitempty"`
-	// The minimum number of read-only nodes. Valid values: 0 to 15.
+	// The minimum number of read-only nodes for scaling. Valid values: 0 to 15.
 	//
 	// example:
 	//
 	// 2
 	ScaleRoNumMin *string `json:"ScaleRoNumMin,omitempty" xml:"ScaleRoNumMin,omitempty"`
-	// The period of inactivity in minutes before the cluster is automatically paused. The value must be a multiple of 5 and range from 5 to 1440.
+	// The detection duration for No-activity Suspension. Valid values: 5 to 1440. Unit: minutes. The value must be a multiple of 5.
 	//
 	// example:
 	//
 	// 10
 	SecondsUntilAutoPause *string `json:"SecondsUntilAutoPause,omitempty" xml:"SecondsUntilAutoPause,omitempty"`
-	// The CPU utilization percentage that triggers a scale-up. Valid values: 40 to 100.
+	// The CPU scale-up threshold. Valid values: 40 to 100. Unit: %.
 	//
 	// example:
 	//
 	// 60
 	ServerlessRuleCpuEnlargeThreshold *string `json:"ServerlessRuleCpuEnlargeThreshold,omitempty" xml:"ServerlessRuleCpuEnlargeThreshold,omitempty"`
-	// The CPU utilization percentage that triggers a scale-down. Valid values: 10 to 100. The value of ServerlessRuleCpuEnlargeThreshold minus the value of this parameter must be 30 or greater.
+	// The CPU scale-down threshold. Valid values: 10 to 100. Unit: %. The difference between the scale-up threshold and the scale-down threshold must be greater than or equal to 30.
 	//
 	// example:
 	//
@@ -154,15 +154,15 @@ type CreateCronJobPolicyServerlessRequest struct {
 	ServerlessRuleCpuShrinkThreshold *string `json:"ServerlessRuleCpuShrinkThreshold,omitempty" xml:"ServerlessRuleCpuShrinkThreshold,omitempty"`
 	// The scaling sensitivity. Valid values:
 	//
-	// - normal: standard
+	// - normal: Standard.
 	//
-	// - flexible: flexible
+	// - flexible: Sensitive.
 	//
 	// example:
 	//
 	// normal
 	ServerlessRuleMode *string `json:"ServerlessRuleMode,omitempty" xml:"ServerlessRuleMode,omitempty"`
-	// The start time of the task. Use the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in Coordinated Universal Time (UTC).
+	// The start time of the task. Specify the time in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
 	//
 	// example:
 	//

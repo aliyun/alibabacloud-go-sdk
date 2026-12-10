@@ -32,7 +32,7 @@ type ModifyDBClusterDescriptionZonalRequest struct {
 	//
 	// 6000170000591aed949d0f54a343f1a4233c1e7d1c5c******
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The cluster name. The cluster name must meet the following requirements:
+	// The cluster name. The name must meet the following requirements:
 	//
 	// - It cannot start with `http://` or `https://`.
 	//
@@ -46,7 +46,7 @@ type ModifyDBClusterDescriptionZonalRequest struct {
 	DBClusterDescription *string `json:"DBClusterDescription,omitempty" xml:"DBClusterDescription,omitempty"`
 	// The cluster ID.
 	//
-	// > Note: This API operation applies only to edge clusters. Edge clusters must be created by calling CreateDBCluster(CloudProvider=ENS, EnsRegionId=xxx) and can be queried by calling DescribeDBClustersZonal. For standard clusters, use ModifyDBClusterDescription.
+	// > Note: This API operation applies only to edge clusters. You must create an edge cluster by calling CreateDBCluster(CloudProvider=ENS, EnsRegionId=xxx), and you can query it by calling DescribeDBClustersZonal. For standard clusters, use ModifyDBClusterDescription.
 	//
 	// This parameter is required.
 	//

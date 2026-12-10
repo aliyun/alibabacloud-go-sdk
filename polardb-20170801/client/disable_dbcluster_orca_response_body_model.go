@@ -16,9 +16,9 @@ type iDisableDBClusterOrcaResponseBody interface {
 }
 
 type DisableDBClusterOrcaResponseBody struct {
-	// The cluster ID.
+	// The ID of the cluster.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query the details of all clusters under your account, including their cluster IDs.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to view the details of all clusters under your account, including the cluster ID.
 	//
 	// example:
 	//

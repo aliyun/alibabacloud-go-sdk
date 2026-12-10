@@ -14,7 +14,7 @@ type iDisableDBClusterCTableRequest interface {
 }
 
 type DisableDBClusterCTableRequest struct {
-	// The ID of the cluster.
+	// The ID of the database cluster.
 	//
 	// This parameter is required.
 	//

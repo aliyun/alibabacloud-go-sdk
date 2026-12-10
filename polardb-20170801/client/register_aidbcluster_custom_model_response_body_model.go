@@ -23,8 +23,16 @@ type iRegisterAIDBClusterCustomModelResponseBody interface {
 	GetModelType() *string
 	SetOssPath(v string) *RegisterAIDBClusterCustomModelResponseBody
 	GetOssPath() *string
+	SetPfsInstanceId(v string) *RegisterAIDBClusterCustomModelResponseBody
+	GetPfsInstanceId() *string
+	SetPfsPath(v string) *RegisterAIDBClusterCustomModelResponseBody
+	GetPfsPath() *string
+	SetPublicWeightId(v string) *RegisterAIDBClusterCustomModelResponseBody
+	GetPublicWeightId() *string
 	SetRequestId(v string) *RegisterAIDBClusterCustomModelResponseBody
 	GetRequestId() *string
+	SetSource(v string) *RegisterAIDBClusterCustomModelResponseBody
+	GetSource() *string
 }
 
 type RegisterAIDBClusterCustomModelResponseBody struct {
@@ -34,31 +42,31 @@ type RegisterAIDBClusterCustomModelResponseBody struct {
 	//
 	// true
 	Created *bool `json:"Created,omitempty" xml:"Created,omitempty"`
-	// The display name and the initial client invocation name.
+	// The display name and the initial name for client invocation.
 	//
 	// example:
 	//
 	// my-qwen3
 	DisplayModelName *string `json:"DisplayModelName,omitempty" xml:"DisplayModelName,omitempty"`
-	// The import status of the image. The initial value is Importing after the image is registered.
+	// The image import status. The initial value is Importing after registration with an image.
 	//
 	// example:
 	//
 	// Importing
 	ImageImportStatus *string `json:"ImageImportStatus,omitempty" xml:"ImageImportStatus,omitempty"`
-	// The ID of the model registration.
+	// The model registration ID.
 	//
 	// example:
 	//
 	// 123456
 	ModelId *int64 `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
-	// The registration key of the custom model.
+	// The custom model registration key.
 	//
 	// example:
 	//
 	// Qwen3-32B
 	ModelName *string `json:"ModelName,omitempty" xml:"ModelName,omitempty"`
-	// The type of the model.
+	// The model type.
 	//
 	// example:
 	//
@@ -70,12 +78,36 @@ type RegisterAIDBClusterCustomModelResponseBody struct {
 	//
 	// /my-model-bucket/models/qwen3
 	OssPath *string `json:"OssPath,omitempty" xml:"OssPath,omitempty"`
-	// The ID of the request.
+	// The ID of the AI cache instance for the PFS source.
+	//
+	// example:
+	//
+	// pfs-example
+	PfsInstanceId *string `json:"PfsInstanceId,omitempty" xml:"PfsInstanceId,omitempty"`
+	// The absolute weight directory for the PFS source.
+	//
+	// example:
+	//
+	// /weights/my-qwen
+	PfsPath *string `json:"PfsPath,omitempty" xml:"PfsPath,omitempty"`
+	// The model name in the public weight directory.
+	//
+	// example:
+	//
+	// qwen3.6-plus
+	PublicWeightId *string `json:"PublicWeightId,omitempty" xml:"PublicWeightId,omitempty"`
+	// The request ID.
 	//
 	// example:
 	//
 	// 3AA6E0E4-1234-5678-90AB-1234567890AB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The effective weight source.
+	//
+	// example:
+	//
+	// pfs
+	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
 }
 
 func (s RegisterAIDBClusterCustomModelResponseBody) String() string {
@@ -114,8 +146,24 @@ func (s *RegisterAIDBClusterCustomModelResponseBody) GetOssPath() *string {
 	return s.OssPath
 }
 
+func (s *RegisterAIDBClusterCustomModelResponseBody) GetPfsInstanceId() *string {
+	return s.PfsInstanceId
+}
+
+func (s *RegisterAIDBClusterCustomModelResponseBody) GetPfsPath() *string {
+	return s.PfsPath
+}
+
+func (s *RegisterAIDBClusterCustomModelResponseBody) GetPublicWeightId() *string {
+	return s.PublicWeightId
+}
+
 func (s *RegisterAIDBClusterCustomModelResponseBody) GetRequestId() *string {
 	return s.RequestId
+}
+
+func (s *RegisterAIDBClusterCustomModelResponseBody) GetSource() *string {
+	return s.Source
 }
 
 func (s *RegisterAIDBClusterCustomModelResponseBody) SetCreated(v bool) *RegisterAIDBClusterCustomModelResponseBody {
@@ -153,8 +201,28 @@ func (s *RegisterAIDBClusterCustomModelResponseBody) SetOssPath(v string) *Regis
 	return s
 }
 
+func (s *RegisterAIDBClusterCustomModelResponseBody) SetPfsInstanceId(v string) *RegisterAIDBClusterCustomModelResponseBody {
+	s.PfsInstanceId = &v
+	return s
+}
+
+func (s *RegisterAIDBClusterCustomModelResponseBody) SetPfsPath(v string) *RegisterAIDBClusterCustomModelResponseBody {
+	s.PfsPath = &v
+	return s
+}
+
+func (s *RegisterAIDBClusterCustomModelResponseBody) SetPublicWeightId(v string) *RegisterAIDBClusterCustomModelResponseBody {
+	s.PublicWeightId = &v
+	return s
+}
+
 func (s *RegisterAIDBClusterCustomModelResponseBody) SetRequestId(v string) *RegisterAIDBClusterCustomModelResponseBody {
 	s.RequestId = &v
+	return s
+}
+
+func (s *RegisterAIDBClusterCustomModelResponseBody) SetSource(v string) *RegisterAIDBClusterCustomModelResponseBody {
+	s.Source = &v
 	return s
 }
 

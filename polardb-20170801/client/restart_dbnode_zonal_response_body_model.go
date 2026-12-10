@@ -14,7 +14,7 @@ type iRestartDBNodeZonalResponseBody interface {
 }
 
 type RestartDBNodeZonalResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

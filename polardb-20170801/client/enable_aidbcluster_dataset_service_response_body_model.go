@@ -16,7 +16,7 @@ type iEnableAIDBClusterDatasetServiceResponseBody interface {
 }
 
 type EnableAIDBClusterDatasetServiceResponseBody struct {
-  // The instance ID of the dataset management service.
+  // The dataset management service instance ID.
   // 
   // example:
   // 

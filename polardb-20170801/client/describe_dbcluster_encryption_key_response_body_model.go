@@ -16,7 +16,7 @@ type iDescribeDBClusterEncryptionKeyResponseBody interface {
 }
 
 type DescribeDBClusterEncryptionKeyResponseBody struct {
-	// The list of keys.
+	// The list of encryption keys.
 	EncryptionKeyList []*DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList `json:"EncryptionKeyList,omitempty" xml:"EncryptionKeyList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -78,9 +78,9 @@ type DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList struct {
 	//
 	// 1****1
 	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
-	// The scheduled time to delete the key. The format is yyyy-MM-ddTHH:mm:ssZ (UTC).
+	// The scheduled deletion time of the key. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
 	//
-	// - This field is empty if the key is not scheduled for deletion.
+	// - If you have not scheduled the key for deletion, this field is empty.
 	//
 	// example:
 	//
@@ -102,7 +102,7 @@ type DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList struct {
 	//
 	// - Enabled: The key is enabled.
 	//
-	// - Disabled: The key is not enabled.
+	// - Disabled: The key is disabled.
 	//
 	// example:
 	//
@@ -110,37 +110,37 @@ type DescribeDBClusterEncryptionKeyResponseBodyEncryptionKeyList struct {
 	EncryptionKeyStatus *string `json:"EncryptionKeyStatus,omitempty" xml:"EncryptionKeyStatus,omitempty"`
 	// The type of the key. Valid values:
 	//
-	// - CMK: customer master key
+	// - CMK: Customer master key.
 	//
-	// - ServiceKey: service key
+	// - ServiceKey: Service key.
 	//
 	// example:
 	//
 	// ServiceKey
 	KeyType *string `json:"KeyType,omitempty" xml:"KeyType,omitempty"`
-	// The purpose of the key.
+	// The usage of the key.
 	//
 	// example:
 	//
 	// ENCRYPT/DECRYPT
 	KeyUsage *string `json:"KeyUsage,omitempty" xml:"KeyUsage,omitempty"`
-	// The expiration time of the key. The format is yyyy-MM-ddTHH:mm:ssZ (UTC).
+	// The expiration time of the key material. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
 	//
 	// example:
 	//
 	// 2025-10-18T08:14:16Z
 	MaterialExpireTime *string `json:"MaterialExpireTime,omitempty" xml:"MaterialExpireTime,omitempty"`
-	// The source of the key.
+	// The origin of the key.
 	//
 	// example:
 	//
 	// Aliyun_KMS
 	Origin *string `json:"Origin,omitempty" xml:"Origin,omitempty"`
-	// The service that uses the key. Valid values:
+	// The usage scenario of the key. Valid values:
 	//
-	// - TDE: transparent data encryption (TDE).
+	// - TDE: Transparent data encryption.
 	//
-	// - DiskEncryption: disk encryption.
+	// - DiskEncryption: Cloud disk encryption.
 	//
 	// example:
 	//

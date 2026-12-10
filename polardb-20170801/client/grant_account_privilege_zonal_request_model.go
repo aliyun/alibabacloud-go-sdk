@@ -38,17 +38,17 @@ type GrantAccountPrivilegeZonalRequest struct {
 	//
 	// testacc
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// The privileges of the account. Valid values:
+	// The permissions of the account. Valid values:
 	//
-	// - ReadWrite: read and write
+	// - ReadWrite: Read and write.
 	//
-	// - ReadOnly: read-only
+	// - ReadOnly: Read-only.
 	//
-	// - DMLOnly: DML only
+	// - DMLOnly: DML only.
 	//
-	// - DDLOnly: DDL only
+	// - DDLOnly: DDL only.
 	//
-	// - ReadIndex: read-only and index
+	// - ReadIndex: Read and index.
 	//
 	// This parameter is required.
 	//
@@ -56,13 +56,13 @@ type GrantAccountPrivilegeZonalRequest struct {
 	//
 	// ReadWrite,ReadOnly
 	AccountPrivilege *string `json:"AccountPrivilege,omitempty" xml:"AccountPrivilege,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. The token is case-sensitive and up to 64 ASCII characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token is case-sensitive and can be up to 64 ASCII characters in length.
 	//
 	// example:
 	//
 	// 6000170000591aed949d0f5********************
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The ID of the PolarDB on ENS cluster. This operation applies only to edge clusters. For standard PolarDB clusters, use GrantAccountPrivilege. You can create an edge cluster by calling CreateDBCluster and setting CloudProvider to ENS and specifying EnsRegionId.
+	// The ID of the PolarDB on ENS cluster. This operation applies only to edge clusters. For standard PolarDB clusters, use GrantAccountPrivilege. You can create an edge cluster by calling CreateDBCluster and setting CloudProvider to ENS and specifying the EnsRegionId parameter.
 	//
 	// This parameter is required.
 	//
@@ -70,7 +70,7 @@ type GrantAccountPrivilegeZonalRequest struct {
 	//
 	// pc-****************
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The name of the database to which privileges are granted. You can grant privileges to one or more databases at a time. Separate multiple database names with commas (,).
+	// The name of the database to which you want to grant permissions. You can grant permissions on one or more databases at a time. Separate multiple database names with commas (,).
 	//
 	// This parameter is required.
 	//

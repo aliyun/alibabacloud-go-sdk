@@ -36,7 +36,7 @@ type DescribeDBClusterPriceResponseBody struct {
 	//
 	// BUY
 	OrderType *string `json:"OrderType,omitempty" xml:"OrderType,omitempty"`
-	// The pricing details.
+	// The detailed pricing information.
 	PriceInfo *DescribeDBClusterPriceResponseBodyPriceInfo `json:"PriceInfo,omitempty" xml:"PriceInfo,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -45,7 +45,7 @@ type DescribeDBClusterPriceResponseBody struct {
 	// 7E2FE3BB-C677-5FF9-9FC5-XXX
 	RequestId *string                                  `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	Rules     *DescribeDBClusterPriceResponseBodyRules `json:"Rules,omitempty" xml:"Rules,omitempty" type:"Struct"`
-	// Indicates whether discounts are allowed.
+	// Specifies whether discounts are allowed.
 	//
 	// example:
 	//
@@ -128,7 +128,7 @@ type DescribeDBClusterPriceResponseBodyPriceInfo struct {
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// The discount amount.
+	// The discount.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type iUnbindResourceControlRequest interface {
 }
 
 type UnbindResourceControlRequest struct {
-	// The PolarDB cluster ID.
+	// The ID of the PolarDB cluster.
 	//
 	// This parameter is required.
 	//
@@ -30,15 +30,15 @@ type UnbindResourceControlRequest struct {
 	//
 	// pc-**************
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The region ID of the PolarDB cluster.
+	// The ID of the region where the PolarDB cluster is deployed.
 	//
-	// >You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to query region IDs.
+	// >You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to view region details.
 	//
 	// example:
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The name of the resource control rule. The name must be 1 to 63 ASCII bytes in length, start with a letter, and can contain only letters, digits, and underscores.
+	// The name of the resource control rule. The name must be 1 to 63 ASCII characters in length, start with a letter, and contain only letters, digits, and underscores.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type UnbindResourceControlRequest struct {
 	//
 	// test_rc
 	ResourceControlName *string `json:"ResourceControlName,omitempty" xml:"ResourceControlName,omitempty"`
-	// The type of the target to unbind. Valid values: USER, DATABASE, QUERY, CONNECTION. The value is case-insensitive.
+	// The type of the disassociation target. Valid values: USER, DATABASE, QUERY, and CONNECTION. The values are case-insensitive.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type UnbindResourceControlRequest struct {
 	//
 	// USER
 	TargetType *string `json:"TargetType,omitempty" xml:"TargetType,omitempty"`
-	// The value of the target to unbind. The format is the same as the TargetValue for the corresponding target type in the BindResourceControl operation.
+	// The value of the disassociation target. The format is the same as the TargetValue for the corresponding target type in BindResourceControl.
 	//
 	// This parameter is required.
 	//

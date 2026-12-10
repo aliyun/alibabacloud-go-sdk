@@ -54,7 +54,7 @@ type CreateBatchConsumerResponseBody struct {
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -165,7 +165,7 @@ type CreateBatchConsumerResponseBodyItems struct {
 	//
 	// true
 	Active *bool `json:"Active,omitempty" xml:"Active,omitempty"`
-	// The complete API key. This value is returned only in this response.
+	// The complete API key. This value is returned only in the current response.
 	//
 	// example:
 	//
@@ -195,13 +195,13 @@ type CreateBatchConsumerResponseBodyItems struct {
 	//
 	// 3000
 	BudgetLimit *int64 `json:"BudgetLimit,omitempty" xml:"BudgetLimit,omitempty"`
-	// The ID of the budget policy. Each key has an independent budget policy.
+	// The ID of the budget policy. Each key has an independent policy.
 	//
 	// example:
 	//
 	// 023aacc1effc4b56bb154bfbec6ba9**
 	BudgetPolicyId *string `json:"BudgetPolicyId,omitempty" xml:"BudgetPolicyId,omitempty"`
-	// The used budget.
+	// The used quota.
 	//
 	// example:
 	//
@@ -213,7 +213,7 @@ type CreateBatchConsumerResponseBodyItems struct {
 	//
 	// cg-xxxxxx
 	ConsumerGroupId *string `json:"ConsumerGroupId,omitempty" xml:"ConsumerGroupId,omitempty"`
-	// The user ID.
+	// The ID of the consumer.
 	//
 	// example:
 	//
@@ -233,7 +233,7 @@ type CreateBatchConsumerResponseBodyItems struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The expiration time.
 	//
-	// The time is in ISO 8601 format and UTC time zone (format: YYYY-MM-DDTHH:mm:ssZ).
+	// The time is displayed in the ISO 8601 standard in the UTC time zone. Format: YYYY-MM-DDTHH:mm:ssZ.
 	//
 	// example:
 	//

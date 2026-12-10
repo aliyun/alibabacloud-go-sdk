@@ -40,7 +40,7 @@ type CheckPolarFsQuotaConsistencyRequest struct {
 	//
 	// false
 	EnableStrictCalculate *bool `json:"EnableStrictCalculate,omitempty" xml:"EnableStrictCalculate,omitempty"`
-	// The directory.
+	// The directory path.
 	//
 	// example:
 	//

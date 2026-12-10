@@ -81,6 +81,8 @@ type iCreateApplicationRequest interface {
 	GetSecurityIPList() *string
 	SetSecurityIPType(v string) *CreateApplicationRequest
 	GetSecurityIPType() *string
+	SetShouldUseModelSpace(v bool) *CreateApplicationRequest
+	GetShouldUseModelSpace() *bool
 	SetSkillTemplateId(v string) *CreateApplicationRequest
 	GetSkillTemplateId() *string
 	SetStorages(v []*CreateApplicationRequestStorages) *CreateApplicationRequest
@@ -108,13 +110,13 @@ type CreateApplicationRequest struct {
 	//
 	// pm-xxxxxx
 	AIDBClusterId *string `json:"AIDBClusterId,omitempty" xml:"AIDBClusterId,omitempty"`
-	// The specifications of the AgenticDB branch.
+	// The AgenticDB branch specifications.
 	//
 	// example:
 	//
 	// {"DBClusterId":"pagc-2zea920mcvd5o87","TenantId":"t-cfc2d7df0e59439681f0087f51","ProjectId":"proj-d7849d0050664c758af795d468","BranchId":"br-9054b3b7649e4c0d977bd0df37","ForkFromBranch":true,"ForkFromApplicationId":"pa-source"}
 	AgenticDBBranchSpec *CreateApplicationRequestAgenticDBBranchSpec `json:"AgenticDBBranchSpec,omitempty" xml:"AgenticDBBranchSpec,omitempty" type:"Struct"`
-	// The ID of the AgenticDB cluster.
+	// The AgenticDB cluster ID.
 	//
 	// example:
 	//
@@ -122,13 +124,13 @@ type CreateApplicationRequest struct {
 	AgenticDBClusterId *string `json:"AgenticDBClusterId,omitempty" xml:"AgenticDBClusterId,omitempty"`
 	// The application type. Valid values:
 	//
-	// - supabase: Specify this value to create a managed Supabase application.
+	// - supabase: Create a managed Supabase application.
 	//
-	// - raycluster: Specify this value to create a managed Ray Cluster application.
+	// - raycluster: Create a managed Ray Cluster application.
 	//
-	// - polarclaw: Specify this value to create a managed PolarClaw application.
+	// - polarclaw: Create a managed PolarClaw application.
 	//
-	// - mem0: Specify this value to create a memory service application. The ApplicationId of this application type can be used in CreateApplicationPrompt. When you create this type of application, you must also configure the VPC, security group, and model or instance parameters as required.
+	// - mem0: Create a memory service application. The ApplicationId of this type of application can be used for CreateApplicationPrompt. When creating the application, you must also configure the VPC, security group, and model or instance parameters as required.
 	//
 	// This parameter is required.
 	//
@@ -158,13 +160,13 @@ type CreateApplicationRequest struct {
 	//
 	// {"github":{"authAppId":"example-app-id","authAppSecret":"example-secret","trustedDomain":"example.com"}}
 	AuthProviderConfig *string `json:"AuthProviderConfig,omitempty" xml:"AuthProviderConfig,omitempty"`
-	// Specifies whether automatic creation is enabled and whether to attach and associate with an EIP.
+	// Specifies whether an EIP is automatically created and attached.
 	AutoAllocatePublicEip *bool `json:"AutoAllocatePublicEip,omitempty" xml:"AutoAllocatePublicEip,omitempty"`
-	// Specifies whether to automatically create a Polarlakebase cold storage instance. Valid values:
+	// Specifies whether to automatically create a PolarLakebase cold storage instance. Valid values:
 	//
-	// 	- false: Does not automatically create the instance. This is the default value.
+	// 	- false (default): Do not automatically create.
 	//
-	// 	- true: Automatically creates the instance.
+	// 	- true: Automatically create.
 	//
 	// example:
 	//
@@ -178,9 +180,9 @@ type CreateApplicationRequest struct {
 	AutoRenew *bool `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
 	// Specifies whether to automatically use a coupon. Valid values:
 	//
-	// - true: Uses the coupon. This is the default value.
+	// - true (default): Use a coupon.
 	//
-	// - false: Does not use the coupon.
+	// - false: Do not use a coupon.
 	//
 	// example:
 	//
@@ -188,7 +190,7 @@ type CreateApplicationRequest struct {
 	AutoUseCoupon *bool `json:"AutoUseCoupon,omitempty" xml:"AutoUseCoupon,omitempty"`
 	// The list of custom application subcomponents.
 	Components []*CreateApplicationRequestComponents `json:"Components,omitempty" xml:"Components,omitempty" type:"Repeated"`
-	// The ID of the PolarDB instance on which the application depends.
+	// The ID of the PolarDB instance that the application depends on.
 	//
 	// example:
 	//
@@ -200,15 +202,15 @@ type CreateApplicationRequest struct {
 	//
 	// myapp
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The expected list of DNAT entries. This parameter must be specified together with VpcNatGatewayId. You can leave this parameter empty to indicate that no DNAT entries are created.
+	// The expected list of DNAT entries for NAT mapping. Specify this parameter together with VpcNatGatewayId. This parameter can be left empty, which indicates that no DNAT entries are created.
 	DnatEntries []*CreateApplicationRequestDnatEntries `json:"DnatEntries,omitempty" xml:"DnatEntries,omitempty" type:"Repeated"`
-	// The dedicated NAT IP address allocated for DNAT, which is separate from the SNAT IP address. The IP address must belong to the NAT gateway, be in the available state, and the vSwitch where the gateway resides must belong to a primary CIDR block reachable from the office network. This parameter must be specified together with VpcNatGatewayId. Prerequisite: An SNAT entry is associated with the vSwitch where the application resides.
+	// The dedicated DNAT IP address allocated by the customer for NAT mapping, which is separate from the SNAT IP address. The IP address must belong to the NAT gateway, be in the available state, and the vSwitch where the gateway resides must belong to the primary CIDR block reachable from the office network. Specify this parameter together with VpcNatGatewayId. Prerequisite: An SNAT entry is bound to the vSwitch where the application resides.
 	//
 	// example:
 	//
 	// 10.64.0.10
 	DnatIpAddress *string `json:"DnatIpAddress,omitempty" xml:"DnatIpAddress,omitempty"`
-	// Specifies whether to perform a dry run. Default value: false. If you set this parameter to true, only parameter and resource validations are performed, and no resources are actually created.
+	// Specifies whether to perform a dry run. Default value: `false`. If you set this parameter to `true`, only parameter and resource validation is performed, and no resources are actually created.
 	//
 	// example:
 	//
@@ -216,9 +218,9 @@ type CreateApplicationRequest struct {
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The list of custom service endpoints. By default, a VPC endpoint is created.
 	Endpoints []*CreateApplicationRequestEndpoints `json:"Endpoints,omitempty" xml:"Endpoints,omitempty" type:"Repeated"`
-	// The required parameters for knowledge applications.
+	// The required parameters for the knowledge application.
 	KnowledgeApplicationSpec *CreateApplicationRequestKnowledgeApplicationSpec `json:"KnowledgeApplicationSpec,omitempty" xml:"KnowledgeApplicationSpec,omitempty" type:"Struct"`
-	// The required parameters for mem0 applications.
+	// The required parameters for the mem0 application.
 	MemApplicationSpec *CreateApplicationRequestMemApplicationSpec `json:"MemApplicationSpec,omitempty" xml:"MemApplicationSpec,omitempty" type:"Struct"`
 	// The API of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
 	//
@@ -232,19 +234,19 @@ type CreateApplicationRequest struct {
 	//
 	// sk-xxxxxx
 	ModelApiKey *string `json:"ModelApiKey,omitempty" xml:"ModelApiKey,omitempty"`
-	// The endpoint of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+	// The base URL of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
 	//
 	// example:
 	//
 	// https://dashscope.aliyuncs.com/compatible-mode/v1
 	ModelBaseUrl *string `json:"ModelBaseUrl,omitempty" xml:"ModelBaseUrl,omitempty"`
-	// The model source. Valid values:
+	// The source of the model. Valid values:
 	//
-	// 	- bailian: Model Studio model.
+	// - bailian: Model Studio models.
 	//
-	// 	- custom: Custom model.
+	// - custom: Custom models.
 	//
-	// 	- maas: PolarDB model operator.
+	// - maas: PolarDB model operator.
 	//
 	// example:
 	//
@@ -270,7 +272,9 @@ type CreateApplicationRequest struct {
 	//
 	// Year
 	Period *string `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The ID of the Polarlakebase cold storage or high-performance instance. By default, this parameter is empty. If you specify this parameter, the corresponding storage is mounted to the application. This parameter is supported only for the following applications:
+	// The instance ID of the PolarLakebase cold storage or high-performance instance. Default value: empty. If you specify this parameter, the corresponding storage is mounted to the application.
+	//
+	// This parameter is supported only for the following applications:
 	//
 	// - supabase
 	//
@@ -292,7 +296,7 @@ type CreateApplicationRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
@@ -304,13 +308,13 @@ type CreateApplicationRequest struct {
 	//
 	// sg-********************
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The name of the IP address whitelist group. Default value: default.
+	// The name of the IP address whitelist group. Default value: `default`.
 	//
 	// example:
 	//
 	// default
 	SecurityIPArrayName *string `json:"SecurityIPArrayName,omitempty" xml:"SecurityIPArrayName,omitempty"`
-	// The IP address whitelist. If you do not specify this parameter, the default value 127.0.0.1 is used.
+	// The IP address whitelist. If you do not specify this parameter, the default value `127.0.0.1` is used.
 	//
 	// example:
 	//
@@ -322,19 +326,25 @@ type CreateApplicationRequest struct {
 	//
 	// ipv4
 	SecurityIPType *string `json:"SecurityIPType,omitempty" xml:"SecurityIPType,omitempty"`
-	// The ID of the skill template.
+	// Specifies whether to apply for the use of model space. This parameter takes effect only for Mem0 applications. The final admission is determined by the server.
+	//
+	// example:
+	//
+	// true
+	ShouldUseModelSpace *bool `json:"ShouldUseModelSpace,omitempty" xml:"ShouldUseModelSpace,omitempty"`
+	// The skill template ID.
 	//
 	// example:
 	//
 	// pst-123456
 	SkillTemplateId *string `json:"SkillTemplateId,omitempty" xml:"SkillTemplateId,omitempty"`
-	// The list of storage resources for the application.
+	// The list of application storages.
 	//
 	// example:
 	//
 	// [{"StorageType":"oss","StorageInstanceId":"pfs-xxxx","EndpointId":"pe-xxxx"}]
 	Storages []*CreateApplicationRequestStorages `json:"Storages,omitempty" xml:"Storages,omitempty" type:"Repeated"`
-	// The tags.
+	// The tag.
 	Tag []*CreateApplicationRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// The target version.
 	//
@@ -342,25 +352,25 @@ type CreateApplicationRequest struct {
 	//
 	// latest
 	TargetVersion *string `json:"TargetVersion,omitempty" xml:"TargetVersion,omitempty"`
-	// The subscription duration.
+	// The subscription period.
 	//
 	// example:
 	//
 	// 1
 	UsedTime *string `json:"UsedTime,omitempty" xml:"UsedTime,omitempty"`
-	// The vSwitch ID. Default value: the current vSwitch in the primary zone of the instance.
+	// The vSwitch ID. Default value: the vSwitch in the primary zone of the instance.
 	//
 	// example:
 	//
 	// vsw-*********************
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The ID of the virtual private cloud (VPC).
+	// The VPC ID.
 	//
 	// example:
 	//
 	// vpc-********************
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The VPC NAT gateway ID of the self-managed VPC NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The NAT gateway must be in the same VPC as the application, be of the private network (intranet) type, and be in the active state.
+	// The NAT gateway ID of the customer-managed VPC NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The NAT gateway must be in the same VPC as the application, use the private network type (intranet), and be in the active state.
 	//
 	// example:
 	//
@@ -524,6 +534,10 @@ func (s *CreateApplicationRequest) GetSecurityIPList() *string {
 
 func (s *CreateApplicationRequest) GetSecurityIPType() *string {
 	return s.SecurityIPType
+}
+
+func (s *CreateApplicationRequest) GetShouldUseModelSpace() *bool {
+	return s.ShouldUseModelSpace
 }
 
 func (s *CreateApplicationRequest) GetSkillTemplateId() *string {
@@ -742,6 +756,11 @@ func (s *CreateApplicationRequest) SetSecurityIPType(v string) *CreateApplicatio
 	return s
 }
 
+func (s *CreateApplicationRequest) SetShouldUseModelSpace(v bool) *CreateApplicationRequest {
+	s.ShouldUseModelSpace = &v
+	return s
+}
+
 func (s *CreateApplicationRequest) SetSkillTemplateId(v string) *CreateApplicationRequest {
 	s.SkillTemplateId = &v
 	return s
@@ -861,19 +880,19 @@ func (s *CreateApplicationRequest) Validate() error {
 }
 
 type CreateApplicationRequestAgenticDBBranchSpec struct {
-	// The ID of the AgenticDB branch.
+	// The AgenticDB branch ID.
 	//
 	// example:
 	//
 	// br-9054b3b7649e4c0d977bd0df37
 	BranchId *string `json:"BranchId,omitempty" xml:"BranchId,omitempty"`
-	// The ID of the AgenticDB cluster.
+	// The AgenticDB cluster ID.
 	//
 	// example:
 	//
 	// pagc-2zea920mcvd5o87
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The ID of the source application.
+	// The source application ID.
 	//
 	// example:
 	//
@@ -885,13 +904,13 @@ type CreateApplicationRequestAgenticDBBranchSpec struct {
 	//
 	// true
 	ForkFromBranch *bool `json:"ForkFromBranch,omitempty" xml:"ForkFromBranch,omitempty"`
-	// The ID of the AgenticDB project.
+	// The AgenticDB project ID.
 	//
 	// example:
 	//
 	// proj-d7849d0050664c758af795d468
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The ID of the AgenticDB tenant.
+	// The AgenticDB tenant ID.
 	//
 	// example:
 	//
@@ -972,7 +991,9 @@ type CreateApplicationRequestComponents struct {
 	//
 	// polar.app.g2.medium
 	ComponentClass *string `json:"ComponentClass,omitempty" xml:"ComponentClass,omitempty"`
-	// The maximum number of application subcomponents of the same specifications. Default value: the value of ComponentReplica. This parameter is supported only for raycluster.
+	// The maximum number of application subcomponents of the same specifications. Default value: the value of ComponentReplica.
+	//
+	// This parameter is supported only for raycluster.
 	//
 	// example:
 	//
@@ -1004,19 +1025,19 @@ type CreateApplicationRequestComponents struct {
 	//
 	// gateway
 	ComponentType *string `json:"ComponentType,omitempty" xml:"ComponentType,omitempty"`
-	// The upper limit for scaling the component.
+	// The maximum number of instances for component scaling.
 	//
 	// example:
 	//
 	// 16
 	ScaleMax *string `json:"ScaleMax,omitempty" xml:"ScaleMax,omitempty"`
-	// The lower limit for scaling the component.
+	// The minimum number of instances for component scaling.
 	//
 	// example:
 	//
 	// 1
 	ScaleMin *string `json:"ScaleMin,omitempty" xml:"ScaleMin,omitempty"`
-	// The list of security groups for the application subcomponent. Separate multiple security group IDs with commas (,).
+	// The security groups of the application subcomponent. Separate multiple security group IDs with commas (,).
 	//
 	// example:
 	//
@@ -1028,13 +1049,13 @@ type CreateApplicationRequestComponents struct {
 	//
 	// default
 	SecurityIPArrayName *string `json:"SecurityIPArrayName,omitempty" xml:"SecurityIPArrayName,omitempty"`
-	// The IP addresses in the whitelist for the application subcomponent. Separate multiple IP addresses with commas (,).
+	// The IP addresses in the whitelist of the application subcomponent. Separate multiple IP addresses with commas (,).
 	//
 	// example:
 	//
 	// 127.0.0.1
 	SecurityIPList *string `json:"SecurityIPList,omitempty" xml:"SecurityIPList,omitempty"`
-	// The type of the IP addresses in the whitelist for the application subcomponent. Default value: ipv4.
+	// The type of the IP addresses in the whitelist of the application subcomponent. Default value: ipv4.
 	//
 	// example:
 	//
@@ -1145,7 +1166,7 @@ func (s *CreateApplicationRequestComponents) Validate() error {
 }
 
 type CreateApplicationRequestDnatEntries struct {
-	// The frontend port. This parameter is optional. By default, the system automatically assigns a port, avoiding ports already occupied by the gateway. You can call the DescribeApplicationAttribute operation to query the assigned port.
+	// The frontend port. This parameter is optional. By default, the system automatically assigns a port and avoids ports already occupied by the gateway. You can query the assigned port by calling the DescribeApplicationAttribute operation.
 	//
 	// example:
 	//
@@ -1196,7 +1217,7 @@ type CreateApplicationRequestEndpoints struct {
 	//
 	// my_endpoint
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The type of the service endpoint. Set the value to Primary.
+	// The service endpoint type. Set the value to Primary.
 	//
 	// example:
 	//
@@ -1235,7 +1256,7 @@ func (s *CreateApplicationRequestEndpoints) Validate() error {
 }
 
 type CreateApplicationRequestKnowledgeApplicationSpec struct {
-	// The dashboard password.
+	// The password for the dashboard.
 	//
 	// example:
 	//
@@ -1247,7 +1268,7 @@ type CreateApplicationRequestKnowledgeApplicationSpec struct {
 	//
 	// test-user-password
 	DbPassword *string `json:"DbPassword,omitempty" xml:"DbPassword,omitempty"`
-	// Required for knowledge applications. The name of the LLM model, such as qwen3-max.
+	// The name of the LLM model, such as qwen3-max. This parameter is required for knowledge applications.
 	//
 	// example:
 	//
@@ -1355,7 +1376,7 @@ func (s *CreateApplicationRequestKnowledgeApplicationSpec) Validate() error {
 }
 
 type CreateApplicationRequestMemApplicationSpec struct {
-	// The database name.
+	// The name of the database.
 	//
 	// example:
 	//
@@ -1373,7 +1394,7 @@ type CreateApplicationRequestMemApplicationSpec struct {
 	//
 	// test-user
 	DbUser *string `json:"DbUser,omitempty" xml:"DbUser,omitempty"`
-	// Required for mem0 applications. The name of the embedder model, such as text-embedding-v4.
+	// The name of the embedder model, such as text-embedding-v4. This parameter is required for mem0 applications.
 	//
 	// example:
 	//
@@ -1391,7 +1412,7 @@ type CreateApplicationRequestMemApplicationSpec struct {
 	//
 	// qwen-plus
 	GraphLlmModel *string `json:"GraphLlmModel,omitempty" xml:"GraphLlmModel,omitempty"`
-	// Required for mem0 applications. The name of the LLM model, such as qwen3-max.
+	// The name of the LLM model, such as qwen3-max. This parameter is required for mem0 applications.
 	//
 	// example:
 	//
@@ -1427,19 +1448,19 @@ type CreateApplicationRequestMemApplicationSpec struct {
 	//
 	// pm-xxx
 	PolarAIRerankerInstanceId *string `json:"PolarAIRerankerInstanceId,omitempty" xml:"PolarAIRerankerInstanceId,omitempty"`
-	// The project name, which corresponds to the schema in the database where project data is stored.
+	// The name of the project, which corresponds to the schema used to store project data in the database.
 	//
 	// example:
 	//
 	// test-project-name
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// Required for mem0 applications. The name of the reranker model, such as qwen3-rerank.
+	// The name of the reranker model, such as qwen3-rerank. This parameter is required for mem0 applications.
 	//
 	// example:
 	//
 	// qwen3-rerank
 	RerankerModel *string `json:"RerankerModel,omitempty" xml:"RerankerModel,omitempty"`
-	// The number of shards.
+	// The number of table shards.
 	//
 	// example:
 	//
@@ -1451,13 +1472,13 @@ type CreateApplicationRequestMemApplicationSpec struct {
 	//
 	// qwen3.7-text-embedding
 	VisualEmbedderModel *string `json:"VisualEmbedderModel,omitempty" xml:"VisualEmbedderModel,omitempty"`
-	// The vector dimensions of the visual embedder.
+	// The vector dimensions of the visual embedder model.
 	//
 	// example:
 	//
 	// 2560
 	VisualEmbedderModelDimension *int32 `json:"VisualEmbedderModelDimension,omitempty" xml:"VisualEmbedderModelDimension,omitempty"`
-	// The list of modalities for the visual LLM, such as image.
+	// The list of visual LLM modalities, such as image.
 	VisualLlmModalities []*string `json:"VisualLlmModalities,omitempty" xml:"VisualLlmModalities,omitempty" type:"Repeated"`
 	// The name of the visual LLM model.
 	//
@@ -1651,13 +1672,13 @@ func (s *CreateApplicationRequestMemApplicationSpec) Validate() error {
 }
 
 type CreateApplicationRequestParameters struct {
-	// The name of the parameter.
+	// The parameter name.
 	//
 	// example:
 	//
 	// secret.gateway.auth.token
 	ParameterName *string `json:"ParameterName,omitempty" xml:"ParameterName,omitempty"`
-	// The value of the parameter.
+	// The parameter value.
 	//
 	// example:
 	//
@@ -1696,19 +1717,19 @@ func (s *CreateApplicationRequestParameters) Validate() error {
 }
 
 type CreateApplicationRequestStorages struct {
-	// The mount path inside the container.
+	// The mount path in the container.
 	//
 	// example:
 	//
 	// /data/container
 	ContainerMountPath *string `json:"ContainerMountPath,omitempty" xml:"ContainerMountPath,omitempty"`
-	// The ID of the storage endpoint.
+	// The storage endpoint ID.
 	//
 	// example:
 	//
 	// pe-xxxx
 	EndpointId *string `json:"EndpointId,omitempty" xml:"EndpointId,omitempty"`
-	// The mount path of the storage.
+	// The storage mount path.
 	//
 	// example:
 	//
@@ -1720,13 +1741,13 @@ type CreateApplicationRequestStorages struct {
 	//
 	// 100
 	StorageCapacity *string `json:"StorageCapacity,omitempty" xml:"StorageCapacity,omitempty"`
-	// The access endpoint of the storage.
+	// The storage access endpoint.
 	//
 	// example:
 	//
 	// polarfs.example.com
 	StorageEndpoint *string `json:"StorageEndpoint,omitempty" xml:"StorageEndpoint,omitempty"`
-	// The ID of the storage instance.
+	// The storage instance ID.
 	//
 	// example:
 	//
@@ -1738,7 +1759,7 @@ type CreateApplicationRequestStorages struct {
 	//
 	// PL1
 	StoragePerformanceLevel *string `json:"StoragePerformanceLevel,omitempty" xml:"StoragePerformanceLevel,omitempty"`
-	// The type of the storage.
+	// The storage type.
 	//
 	// example:
 	//

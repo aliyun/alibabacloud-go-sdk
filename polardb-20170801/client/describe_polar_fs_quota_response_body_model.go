@@ -190,13 +190,13 @@ func (s *DescribePolarFsQuotaResponseBody) Validate() error {
 }
 
 type DescribePolarFsQuotaResponseBodyPolicyItems struct {
-	// The time-to-live (TTL) for the access time. Unit: seconds.
+	// The time-to-live (TTL) corresponding to the access time. Unit: seconds.
 	//
 	// example:
 	//
 	// 7200
 	AccessTTL *int64 `json:"AccessTTL,omitempty" xml:"AccessTTL,omitempty"`
-	// The time-to-live (TTL) for the change time. Unit: seconds.
+	// The TTL corresponding to the change time. Unit: seconds.
 	//
 	// example:
 	//
@@ -218,9 +218,9 @@ type DescribePolarFsQuotaResponseBodyPolicyItems struct {
 	//
 	// false
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The matching rule for excluding specific paths.
+	// The matching rules for excluding specific paths.
 	//
-	// - Path patterns starting with `/` (supports glob syntax such as `*`, `?`, and `**`).
+	// - Path patterns starting with `/` (supports `*`, `?`, and `**` glob syntax).
 	//
 	// example:
 	//
@@ -240,7 +240,7 @@ type DescribePolarFsQuotaResponseBodyPolicyItems struct {
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The wildcard pattern for matching paths.
 	//
-	// - Path patterns starting with `/` (supports glob syntax such as `*`, `?`, and `**`).
+	// - Path patterns starting with `/` (supports `*`, `?`, and `**` glob syntax).
 	//
 	// example:
 	//
@@ -260,7 +260,7 @@ type DescribePolarFsQuotaResponseBodyPolicyItems struct {
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
 	// The total capacity limit for files in the directory. Unit: GB.
 	//
-	// - Note: The value must be at least 1 GB.
+	// - Note: Not less than 1 GB.
 	//
 	// example:
 	//
@@ -386,7 +386,7 @@ type DescribePolarFsQuotaResponseBodyQuotaItems struct {
 	//
 	// 1073741824
 	Capacity *int64 `json:"Capacity,omitempty" xml:"Capacity,omitempty"`
-	// The inode quota of the file system.
+	// The file system inode quota.
 	//
 	// example:
 	//

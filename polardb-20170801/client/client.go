@@ -927,11 +927,11 @@ func (client *Client) AnswerKnowledgeBase(request *AnswerKnowledgeBaseRequest) (
 
 // Summary:
 //
-// Applies a prompt policy to an instance.
+// Applies prompt policies to an instance.
 //
 // Description:
 //
-// Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create a prompt, and then call this operation to apply the prompt policy.
+// Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create prompts, and then call this operation to apply prompt policies.
 //
 // @param tmpReq - ApplyApplicationPromptsRequest
 //
@@ -993,11 +993,11 @@ func (client *Client) ApplyApplicationPromptsWithOptions(tmpReq *ApplyApplicatio
 
 // Summary:
 //
-// Applies a prompt policy to an instance.
+// Applies prompt policies to an instance.
 //
 // Description:
 //
-// Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create a prompt, and then call this operation to apply the prompt policy.
+// Before you begin: This operation applies only to mem0 applications created by calling CreateApplication with MemApplicationSpec specified. Create a mem0 application, call CreateApplicationPrompt to create prompts, and then call this operation to apply prompt policies.
 //
 // @param request - ApplyApplicationPromptsRequest
 //
@@ -1327,19 +1327,19 @@ func (client *Client) BindPolarClawAgent(request *BindPolarClawAgentRequest) (_r
 
 // Summary:
 //
-// Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding succeeds, the target object is subject to the CPU quota limit defined by the resource control rule.
+// Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding is successful, the target object is subject to the CPU quota limits of the resource control rule.
 //
 // Description:
 //
-// Resource Control limits the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding resource control rules. Querying Resource Control CPU usage is not supported.
+// Resource Control is used to limit the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, binding, and unbinding resource control rules, but does not support querying Resource Control CPU utilization.
 //
-// ### Before you begin
+// ### Limits
 //
 // - This feature applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
 //
 // - The cluster kernel parameter loose_enable_resource_control must be set to ON.
 //
-//	Notice: This is a notice.</notice>
+//	Notice: This is the notice content.</notice>
 //
 // @param request - BindResourceControlRequest
 //
@@ -1399,19 +1399,19 @@ func (client *Client) BindResourceControlWithOptions(request *BindResourceContro
 
 // Summary:
 //
-// Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding succeeds, the target object is subject to the CPU quota limit defined by the resource control rule.
+// Binds a specified resource control rule to a user, database, query, or connection in a PolarDB for MySQL cluster. After the binding is successful, the target object is subject to the CPU quota limits of the resource control rule.
 //
 // Description:
 //
-// Resource Control limits the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. This release supports creating, modifying, deleting, binding, and unbinding resource control rules. Querying Resource Control CPU usage is not supported.
+// Resource Control is used to limit the CPU resources that can be used by specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, binding, and unbinding resource control rules, but does not support querying Resource Control CPU utilization.
 //
-// ### Before you begin
+// ### Limits
 //
 // - This feature applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
 //
 // - The cluster kernel parameter loose_enable_resource_control must be set to ON.
 //
-//	Notice: This is a notice.</notice>
+//	Notice: This is the notice content.</notice>
 //
 // @param request - BindResourceControlRequest
 //
@@ -2105,7 +2105,7 @@ func (client *Client) CheckDBName(request *CheckDBNameRequest) (_result *CheckDB
 
 // Summary:
 //
-// Checks the database name for ApsaraDB PolarDB on ENS.
+// Checks an ApsaraDB database name for PolarDB on ENS.
 //
 // @param request - CheckDBNameZonalRequest
 //
@@ -2169,7 +2169,7 @@ func (client *Client) CheckDBNameZonalWithOptions(request *CheckDBNameZonalReque
 
 // Summary:
 //
-// Checks the database name for ApsaraDB PolarDB on ENS.
+// Checks an ApsaraDB database name for PolarDB on ENS.
 //
 // @param request - CheckDBNameZonalRequest
 //
@@ -2385,7 +2385,7 @@ func (client *Client) CheckPolarClawSkill(request *CheckPolarClawSkillRequest) (
 //
 // ## Before you begin
 //
-// Before you call this operation, you must use SetPolarFsFileQuota to configure a quota for the target path specified by the Path parameter. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.
+// Before you call this operation, you must configure a quota for the target path specified by the Path parameter by using SetPolarFsFileQuota. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.
 //
 // @param request - CheckPolarFsQuotaConsistencyRequest
 //
@@ -2447,7 +2447,7 @@ func (client *Client) CheckPolarFsQuotaConsistencyWithOptions(request *CheckPola
 //
 // ## Before you begin
 //
-// Before you call this operation, you must use SetPolarFsFileQuota to configure a quota for the target path specified by the Path parameter. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.
+// Before you call this operation, you must configure a quota for the target path specified by the Path parameter by using SetPolarFsFileQuota. Otherwise, the API returns a QuotaConsistencyCheck.Failed error.
 //
 // @param request - CheckPolarFsQuotaConsistencyRequest
 //
@@ -2917,18 +2917,24 @@ func (client *Client) ContinueDBClusterMigration(request *ContinueDBClusterMigra
 //
 // Creates an AI cluster.
 //
-// @param request - CreateAIDBClusterRequest
+// @param tmpReq - CreateAIDBClusterRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreateAIDBClusterResponse
-func (client *Client) CreateAIDBClusterWithOptions(request *CreateAIDBClusterRequest, runtime *dara.RuntimeOptions) (_result *CreateAIDBClusterResponse, _err error) {
+func (client *Client) CreateAIDBClusterWithOptions(tmpReq *CreateAIDBClusterRequest, runtime *dara.RuntimeOptions) (_result *CreateAIDBClusterResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &CreateAIDBClusterShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ContainerEnv) {
+		request.ContainerEnvShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ContainerEnv, dara.String("ContainerEnv"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AckAdmin) {
 		query["AckAdmin"] = request.AckAdmin
@@ -2950,6 +2956,10 @@ func (client *Client) CreateAIDBClusterWithOptions(request *CreateAIDBClusterReq
 		query["ClientToken"] = request.ClientToken
 	}
 
+	if !dara.IsNil(request.ContainerEnvShrink) {
+		query["ContainerEnv"] = request.ContainerEnvShrink
+	}
+
 	if !dara.IsNil(request.CreatePublicEndpoint) {
 		query["CreatePublicEndpoint"] = request.CreatePublicEndpoint
 	}
@@ -2964,6 +2974,18 @@ func (client *Client) CreateAIDBClusterWithOptions(request *CreateAIDBClusterReq
 
 	if !dara.IsNil(request.DBNodeClass) {
 		query["DBNodeClass"] = request.DBNodeClass
+	}
+
+	if !dara.IsNil(request.DeployForm) {
+		query["DeployForm"] = request.DeployForm
+	}
+
+	if !dara.IsNil(request.DirectCommand) {
+		query["DirectCommand"] = request.DirectCommand
+	}
+
+	if !dara.IsNil(request.DisplayModelName) {
+		query["DisplayModelName"] = request.DisplayModelName
 	}
 
 	if !dara.IsNil(request.Extension) {
@@ -4388,6 +4410,10 @@ func (client *Client) CreateApplicationWithOptions(tmpReq *CreateApplicationRequ
 		query["SecurityIPType"] = request.SecurityIPType
 	}
 
+	if !dara.IsNil(request.ShouldUseModelSpace) {
+		query["ShouldUseModelSpace"] = request.ShouldUseModelSpace
+	}
+
 	if !dara.IsNil(request.SkillTemplateId) {
 		query["SkillTemplateId"] = request.SkillTemplateId
 	}
@@ -4865,7 +4891,7 @@ func (client *Client) CreateBackup(request *CreateBackupRequest) (_result *Creat
 //
 // Description:
 //
-// Prerequisites: Call CreateGwConsumerOrder first, providing GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken, and then call this operation to create consumers in batches. Before the call, you must also obtain a valid ConsumerGroupId by calling DescribeConsumerGroups with GwClusterId and RegionId, and explicitly pass it in.
+// Prerequisites: First, call CreateGwConsumerOrder and specify GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken. Then, call this operation to create consumers in bulk. Before calling this operation, call DescribeConsumerGroups by specifying GwClusterId and RegionId to obtain a valid ConsumerGroupId and explicitly pass it in the request.
 //
 // @param request - CreateBatchConsumerRequest
 //
@@ -4937,7 +4963,7 @@ func (client *Client) CreateBatchConsumerWithOptions(request *CreateBatchConsume
 //
 // Description:
 //
-// Prerequisites: Call CreateGwConsumerOrder first, providing GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken, and then call this operation to create consumers in batches. Before the call, you must also obtain a valid ConsumerGroupId by calling DescribeConsumerGroups with GwClusterId and RegionId, and explicitly pass it in.
+// Prerequisites: First, call CreateGwConsumerOrder and specify GatewayId, PackageSpec, KeyCount, RegionId, and ExpireTime to obtain a CreditToken. Then, call this operation to create consumers in bulk. Before calling this operation, call DescribeConsumerGroups by specifying GwClusterId and RegionId to obtain a valid ConsumerGroupId and explicitly pass it in the request.
 //
 // @param request - CreateBatchConsumerRequest
 //
@@ -6829,9 +6855,9 @@ func (client *Client) CreateDataProcessJobTemplate(request *CreateDataProcessJob
 //
 // The cluster must meet the following conditions. Otherwise, the creation fails:
 //
-// - The cluster is in the Running state.
+// - The cluster is in the running state.
 //
-// - The lock mode of the cluster is Normal.
+// - The lock mode of the cluster is normal.
 //
 // @param request - CreateDatabaseRequest
 //
@@ -6933,9 +6959,9 @@ func (client *Client) CreateDatabaseWithOptions(request *CreateDatabaseRequest, 
 //
 // The cluster must meet the following conditions. Otherwise, the creation fails:
 //
-// - The cluster is in the Running state.
+// - The cluster is in the running state.
 //
-// - The lock mode of the cluster is Normal.
+// - The lock mode of the cluster is normal.
 //
 // @param request - CreateDatabaseRequest
 //
@@ -6953,15 +6979,15 @@ func (client *Client) CreateDatabase(request *CreateDatabaseRequest) (_result *C
 
 // Summary:
 //
-// Creates an ApsaraDB PolarDB edge database.
+// Creates a database in an ApsaraDB PolarDB on ENS edge cluster.
 //
 // Description:
 //
-// Prerequisites: The DBClusterId must be the ID of a PolarDB on ENS cluster. You can call the DescribeDBClustersZonal operation to query edge clusters in ENS dedicated regions, or call the CreateDBCluster operation with CloudProvider set to ENS to create an edge cluster, and then call CreateDatabaseZonal.
+// Prerequisites: DBClusterId must be the ID of a PolarDB on ENS cluster. You can call DescribeDBClustersZonal to query edge clusters in ENS-specific regions, or create an edge cluster by specifying CloudProvider=ENS in the CreateDBCluster operation, and then call CreateDatabaseZonal.
 //
 // ## Before you begin
 //
-// Append the complete dependency chain for creating an ENS cluster to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using the ENS API, then create an ENS cluster, and finally call CreateDatabaseZonal.
+// Append the complete dependency chain description for ENS cluster creation to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using ENS product APIs, then create an ENS cluster, and finally call CreateDatabaseZonal.
 //
 // @param request - CreateDatabaseZonalRequest
 //
@@ -7053,15 +7079,15 @@ func (client *Client) CreateDatabaseZonalWithOptions(request *CreateDatabaseZona
 
 // Summary:
 //
-// Creates an ApsaraDB PolarDB edge database.
+// Creates a database in an ApsaraDB PolarDB on ENS edge cluster.
 //
 // Description:
 //
-// Prerequisites: The DBClusterId must be the ID of a PolarDB on ENS cluster. You can call the DescribeDBClustersZonal operation to query edge clusters in ENS dedicated regions, or call the CreateDBCluster operation with CloudProvider set to ENS to create an edge cluster, and then call CreateDatabaseZonal.
+// Prerequisites: DBClusterId must be the ID of a PolarDB on ENS cluster. You can call DescribeDBClustersZonal to query edge clusters in ENS-specific regions, or create an edge cluster by specifying CloudProvider=ENS in the CreateDBCluster operation, and then call CreateDatabaseZonal.
 //
 // ## Before you begin
 //
-// Append the complete dependency chain for creating an ENS cluster to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using the ENS API, then create an ENS cluster, and finally call CreateDatabaseZonal.
+// Append the complete dependency chain description for ENS cluster creation to the detailed_description of the CreateDatabaseZonal API. Specify that you must first create a VPC and a vSwitch in an edge region by using ENS product APIs, then create an ENS cluster, and finally call CreateDatabaseZonal.
 //
 // @param request - CreateDatabaseZonalRequest
 //
@@ -10525,7 +10551,7 @@ func (client *Client) DeleteAccount(request *DeleteAccountRequest) (_result *Del
 //
 // Description:
 //
-// Before you begin, call DescribeEdgeCloudRegion to query available edge regions and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control region. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create a PolarDB on ENS cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the PolarDB on ENS cluster ID and the account name.
+// Before you begin, call DescribeEdgeCloudRegion to query available edge zones and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control zone. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create an edge cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the edge cluster ID and the account name.
 //
 // @param request - DeleteAccountZonalRequest
 //
@@ -10593,7 +10619,7 @@ func (client *Client) DeleteAccountZonalWithOptions(request *DeleteAccountZonalR
 //
 // Description:
 //
-// Before you begin, call DescribeEdgeCloudRegion to query available edge regions and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control region. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create a PolarDB on ENS cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the PolarDB on ENS cluster ID and the account name.
+// Before you begin, call DescribeEdgeCloudRegion to query available edge zones and the CentralControlRegionId. Prepare a VPC and a vSwitch in the central control zone. Call CreateDBCluster and set CloudProvider to ENS, EnsRegionId, VPCId, and VSwitchId to create an edge cluster. Then, call CreateAccountZonal to create an account. After you complete these steps, call this operation by using the edge cluster ID and the account name.
 //
 // @param request - DeleteAccountZonalRequest
 //
@@ -11181,11 +11207,11 @@ func (client *Client) DeleteApplicationEndpointAddress(request *DeleteApplicatio
 
 // Summary:
 //
-// Deletes the prompt policy for an application.
+// Deletes an application prompt policy.
 //
 // Description:
 //
-// Before you begin: Place an order on the purchase page or call CreateApplication (with MemApplicationSpec specified) to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, submit a prior application on the purchase page.
+// Prerequisites: First, place an order on the buy page or call CreateApplication with MemApplicationSpec to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, complete the prerequisite application on the buy page.
 //
 // @param request - DeleteApplicationPromptRequest
 //
@@ -11233,11 +11259,11 @@ func (client *Client) DeleteApplicationPromptWithOptions(request *DeleteApplicat
 
 // Summary:
 //
-// Deletes the prompt policy for an application.
+// Deletes an application prompt policy.
 //
 // Description:
 //
-// Before you begin: Place an order on the purchase page or call CreateApplication (with MemApplicationSpec specified) to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, submit a prior application on the purchase page.
+// Prerequisites: First, place an order on the buy page or call CreateApplication with MemApplicationSpec to create an application with mem0 capabilities enabled. Then, call CreateApplicationPrompt to create a prompt and obtain the PromptId. Finally, call this operation. If CreateApplication does not currently support the automated creation of this type of application, complete the prerequisite application on the buy page.
 //
 // @param request - DeleteApplicationPromptRequest
 //
@@ -12267,13 +12293,13 @@ func (client *Client) DeleteDataProcessJobTemplate(request *DeleteDataProcessJob
 
 // Summary:
 //
-// Deletes a database from a PolarDB cluster.
+// Deletes a database in a PolarDB cluster.
 //
 // Description:
 //
 // > - The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.
 //
-// > - The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.
+// > - The database deletion is performed asynchronously. If the database is large, the deletion may take a long time. A successful response only indicates that the deletion request was submitted. To check whether the database is deleted, query the cluster to verify whether the database still exists.
 //
 // @param request - DeleteDatabaseRequest
 //
@@ -12345,13 +12371,13 @@ func (client *Client) DeleteDatabaseWithOptions(request *DeleteDatabaseRequest, 
 
 // Summary:
 //
-// Deletes a database from a PolarDB cluster.
+// Deletes a database in a PolarDB cluster.
 //
 // Description:
 //
 // > - The cluster must be in the Running state and its lock mode must be Normal. Otherwise, the target database cannot be deleted.
 //
-// > - The database deletion operation is executed asynchronously. If the database is large, the deletion process may take a long time. A successful API response only indicates that the deletion request was successfully submitted. To verify whether the database has been successfully deleted, you must check whether the database still exists in the cluster.
+// > - The database deletion is performed asynchronously. If the database is large, the deletion may take a long time. A successful response only indicates that the deletion request was submitted. To check whether the database is deleted, query the cluster to verify whether the database still exists.
 //
 // @param request - DeleteDatabaseRequest
 //
@@ -14201,11 +14227,11 @@ func (client *Client) DeletePolarFs(request *DeletePolarFsRequest) (_result *Del
 //
 // ## Request description
 //
-// - `PolarFsInstanceId` is a required parameter that specifies the PolarFS instance to operate.
+// - The `PolarFsInstanceId` parameter is required and specifies the PolarFS instance to operate on.
 //
 // - The `DBClusterId` parameter is optional. If provided, it indicates that the operation is associated with a specific PolarDB cluster.
 //
-// - The `Objects` parameter is a required array of character strings that lists all object paths to delete.
+// - The `Objects` parameter is a required array of character strings that lists all object paths to be deleted.
 //
 // @param tmpReq - DeletePolarFsObjectsRequest
 //
@@ -14269,11 +14295,11 @@ func (client *Client) DeletePolarFsObjectsWithOptions(tmpReq *DeletePolarFsObjec
 //
 // ## Request description
 //
-// - `PolarFsInstanceId` is a required parameter that specifies the PolarFS instance to operate.
+// - The `PolarFsInstanceId` parameter is required and specifies the PolarFS instance to operate on.
 //
 // - The `DBClusterId` parameter is optional. If provided, it indicates that the operation is associated with a specific PolarDB cluster.
 //
-// - The `Objects` parameter is a required array of character strings that lists all object paths to delete.
+// - The `Objects` parameter is a required array of character strings that lists all object paths to be deleted.
 //
 // @param request - DeletePolarFsObjectsRequest
 //
@@ -14911,12 +14937,24 @@ func (client *Client) DescribeAIDBClusterAttributeWithOptions(request *DescribeA
 		query["DBClusterId"] = request.DBClusterId
 	}
 
+	if !dara.IsNil(request.ModelSpaceName) {
+		query["ModelSpaceName"] = request.ModelSpaceName
+	}
+
 	if !dara.IsNil(request.OwnerAccount) {
 		query["OwnerAccount"] = request.OwnerAccount
 	}
 
 	if !dara.IsNil(request.OwnerId) {
 		query["OwnerId"] = request.OwnerId
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
 	}
 
 	if !dara.IsNil(request.ResourceOwnerAccount) {
@@ -19098,7 +19136,7 @@ func (client *Client) DescribeAvailableCrossRegions(request *DescribeAvailableCr
 
 // Summary:
 //
-// Retrieves a list of models in an AI cluster.
+// Retrieves the list of models in an AI cluster.
 //
 // @param request - DescribeAvailableModelsRequest
 //
@@ -19113,16 +19151,32 @@ func (client *Client) DescribeAvailableModelsWithOptions(request *DescribeAvaila
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.DeployForm) {
+		query["DeployForm"] = request.DeployForm
+	}
+
 	if !dara.IsNil(request.KubeType) {
 		query["KubeType"] = request.KubeType
+	}
+
+	if !dara.IsNil(request.ModelName) {
+		query["ModelName"] = request.ModelName
 	}
 
 	if !dara.IsNil(request.ModelType) {
 		query["ModelType"] = request.ModelType
 	}
 
+	if !dara.IsNil(request.PricingOnly) {
+		query["PricingOnly"] = request.PricingOnly
+	}
+
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.TuneArch) {
+		query["TuneArch"] = request.TuneArch
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -19150,7 +19204,7 @@ func (client *Client) DescribeAvailableModelsWithOptions(request *DescribeAvaila
 
 // Summary:
 //
-// Retrieves a list of models in an AI cluster.
+// Retrieves the list of models in an AI cluster.
 //
 // @param request - DescribeAvailableModelsRequest
 //
@@ -20574,7 +20628,7 @@ func (client *Client) DescribeCostRules(request *DescribeCostRulesRequest) (_res
 
 // Summary:
 //
-// Queries the policies for automatically triggered tasks.
+// Queries periodic task policies.
 //
 // @param request - DescribeCronJobPolicyServerlessRequest
 //
@@ -20650,7 +20704,7 @@ func (client *Client) DescribeCronJobPolicyServerlessWithOptions(request *Descri
 
 // Summary:
 //
-// Queries the policies for automatically triggered tasks.
+// Queries periodic task policies.
 //
 // @param request - DescribeCronJobPolicyServerlessRequest
 //
@@ -21312,17 +21366,17 @@ func (client *Client) DescribeDBClusterConnectivity(request *DescribeDBClusterCo
 
 // Summary:
 //
-// Queries the key usage details for a specified PolarDB cluster.
+// Queries the key usage details of a specified PolarDB instance.
 //
 // Description:
 //
-// ## Description
+// ## Operation description
 //
-// - Query the key usage details for a PolarDB cluster, such as the key ID, status, and type.
+// - This operation retrieves the key usage details of a PolarDB instance, including the key ID, status, and type.
 //
-// - The `DBClusterId`Parameter is required. It specifies the ID of the PolarDB cluster to query.
+// - The `DBClusterId` parameter is required and specifies the PolarDB instance ID to query.
 //
-// - Before you call this operation, make sure that the required Resource Access Management (RAM) roles and policies are configured.
+// - Make sure that the relevant RAM roles and policy are correctly configured before you invoke this operation.
 //
 // @param request - DescribeDBClusterEncryptionKeyRequest
 //
@@ -21370,17 +21424,17 @@ func (client *Client) DescribeDBClusterEncryptionKeyWithOptions(request *Describ
 
 // Summary:
 //
-// Queries the key usage details for a specified PolarDB cluster.
+// Queries the key usage details of a specified PolarDB instance.
 //
 // Description:
 //
-// ## Description
+// ## Operation description
 //
-// - Query the key usage details for a PolarDB cluster, such as the key ID, status, and type.
+// - This operation retrieves the key usage details of a PolarDB instance, including the key ID, status, and type.
 //
-// - The `DBClusterId`Parameter is required. It specifies the ID of the PolarDB cluster to query.
+// - The `DBClusterId` parameter is required and specifies the PolarDB instance ID to query.
 //
-// - Before you call this operation, make sure that the required Resource Access Management (RAM) roles and policies are configured.
+// - Make sure that the relevant RAM roles and policy are correctly configured before you invoke this operation.
 //
 // @param request - DescribeDBClusterEncryptionKeyRequest
 //
@@ -22668,7 +22722,7 @@ func (client *Client) DescribeDBClusterVersion(request *DescribeDBClusterVersion
 
 // Summary:
 //
-// Queries the version of a PolarDB on ENS cluster.
+// Queries the version of PolarDB on ENS.
 //
 // @param request - DescribeDBClusterVersionZonalRequest
 //
@@ -22732,7 +22786,7 @@ func (client *Client) DescribeDBClusterVersionZonalWithOptions(request *Describe
 
 // Summary:
 //
-// Queries the version of a PolarDB on ENS cluster.
+// Queries the version of PolarDB on ENS.
 //
 // @param request - DescribeDBClusterVersionZonalRequest
 //
@@ -25827,7 +25881,7 @@ func (client *Client) DescribeGlobalSecurityIPGroupRelation(request *DescribeGlo
 //
 // Description:
 //
-// >-  Only PolarDB for MySQL supports this operation.
+// >- This operation is supported only by PolarDB for MySQL.
 //
 // @param request - DescribeHALogsRequest
 //
@@ -25899,7 +25953,7 @@ func (client *Client) DescribeHALogsWithOptions(request *DescribeHALogsRequest, 
 //
 // Description:
 //
-// >-  Only PolarDB for MySQL supports this operation.
+// >- This operation is supported only by PolarDB for MySQL.
 //
 // @param request - DescribeHALogsRequest
 //
@@ -28381,6 +28435,84 @@ func (client *Client) DescribeModelApis(request *DescribeModelApisRequest) (_res
 
 // Summary:
 //
+// Queries the available deployment specifications, inference engine configurations, and monthly subscription reference prices for a specified region and model.
+//
+// @param request - DescribeModelClassListRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeModelClassListResponse
+func (client *Client) DescribeModelClassListWithOptions(request *DescribeModelClassListRequest, runtime *dara.RuntimeOptions) (_result *DescribeModelClassListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClassCode) {
+		query["ClassCode"] = request.ClassCode
+	}
+
+	if !dara.IsNil(request.ModelName) {
+		query["ModelName"] = request.ModelName
+	}
+
+	if !dara.IsNil(request.ModelType) {
+		query["ModelType"] = request.ModelType
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.RelatedDBType) {
+		query["RelatedDBType"] = request.RelatedDBType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeModelClassList"),
+		Version:     dara.String("2017-08-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeModelClassListResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the available deployment specifications, inference engine configurations, and monthly subscription reference prices for a specified region and model.
+//
+// @param request - DescribeModelClassListRequest
+//
+// @return DescribeModelClassListResponse
+func (client *Client) DescribeModelClassList(request *DescribeModelClassListRequest) (_result *DescribeModelClassListResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeModelClassListResponse{}
+	_body, _err := client.DescribeModelClassListWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the list of model services.
 //
 // @param request - DescribeModelServicesRequest
@@ -30617,7 +30749,7 @@ func (client *Client) DescribePolarFsAttribute(request *DescribePolarFsAttribute
 
 // Summary:
 //
-// Queries the PolarFS path mapping list.
+// Queries the list of PolarFS path mappings.
 //
 // @param request - DescribePolarFsMappingRequest
 //
@@ -30673,7 +30805,7 @@ func (client *Client) DescribePolarFsMappingWithOptions(request *DescribePolarFs
 
 // Summary:
 //
-// Queries the PolarFS path mapping list.
+// Queries the list of PolarFS path mappings.
 //
 // @param request - DescribePolarFsMappingRequest
 //
@@ -30883,9 +31015,9 @@ func (client *Client) DescribePolarFsPerformance(request *DescribePolarFsPerform
 //
 // - This API operation is used to query all quota rules under a specific Polarlakebase instance. It supports fuzzy matching through the `QuotaNameMatch` and `PatternMatch` parameters.
 //
-// - The pagination feature is not yet public and will be available after the kernel is ready. Currently, there is no pagination limit on the returned results.
+// - The pagination feature is not yet publicly available and will be enabled after the kernel is ready. Currently, there is no pagination limit on the returned results.
 //
-// - `PolarFsInstanceId` is required and is used to specify the Polarlakebase instance to query.
+// - `PolarFsInstanceId` is a required parameter used to specify the Polarlakebase instance to query.
 //
 // - Optional parameters such as `QuotaNameMatch` and `PatternMatch` can be used to further filter the matching quota rules.
 //
@@ -30957,9 +31089,9 @@ func (client *Client) DescribePolarFsQuotaWithOptions(request *DescribePolarFsQu
 //
 // - This API operation is used to query all quota rules under a specific Polarlakebase instance. It supports fuzzy matching through the `QuotaNameMatch` and `PatternMatch` parameters.
 //
-// - The pagination feature is not yet public and will be available after the kernel is ready. Currently, there is no pagination limit on the returned results.
+// - The pagination feature is not yet publicly available and will be enabled after the kernel is ready. Currently, there is no pagination limit on the returned results.
 //
-// - `PolarFsInstanceId` is required and is used to specify the Polarlakebase instance to query.
+// - `PolarFsInstanceId` is a required parameter used to specify the Polarlakebase instance to query.
 //
 // - Optional parameters such as `QuotaNameMatch` and `PatternMatch` can be used to further filter the matching quota rules.
 //
@@ -33522,17 +33654,17 @@ func (client *Client) DisableDBClusterDynamoDB(request *DisableDBClusterDynamoDB
 
 // Summary:
 //
-// Disables Orca for a cluster.
+// Disables the Orca feature for a cluster.
 //
 // Description:
 //
 // ## Before you begin
 //
-// Cluster status constraint: The cluster must be in the Running state. After you enable Orca, wait for the status transition to complete (about 2 minutes) before you call this API operation. You can call the DescribeDBClusterAttribute operation to query the DBClusterStatus.
+// Cluster status constraints: The cluster must be in the Running state. After Orca is enabled, you must wait for the status transition to complete (about 2 minutes) before calling this API operation. You can call the DescribeDBClusterAttribute operation to query DBClusterStatus.
 //
 // ## Before you begin
 //
-// Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the link to the associated API operation.
+// Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the associated API link.
 //
 // @param request - DisableDBClusterOrcaRequest
 //
@@ -33596,17 +33728,17 @@ func (client *Client) DisableDBClusterOrcaWithOptions(request *DisableDBClusterO
 
 // Summary:
 //
-// Disables Orca for a cluster.
+// Disables the Orca feature for a cluster.
 //
 // Description:
 //
 // ## Before you begin
 //
-// Cluster status constraint: The cluster must be in the Running state. After you enable Orca, wait for the status transition to complete (about 2 minutes) before you call this API operation. You can call the DescribeDBClusterAttribute operation to query the DBClusterStatus.
+// Cluster status constraints: The cluster must be in the Running state. After Orca is enabled, you must wait for the status transition to complete (about 2 minutes) before calling this API operation. You can call the DescribeDBClusterAttribute operation to query DBClusterStatus.
 //
 // ## Before you begin
 //
-// Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the link to the associated API operation.
+// Before you call this operation, make sure that Orca is enabled for the cluster by calling the EnableDBClusterOrca operation, and add the associated API link.
 //
 // @param request - DisableDBClusterOrcaRequest
 //
@@ -34018,7 +34150,7 @@ func (client *Client) DisableSearchServerless(request *DisableSearchServerlessRe
 //
 // Description:
 //
-// Operation description: The prerequisites section describes the resource type that DBClusterId must point to, the creation API used to obtain it, the ID format requirements, and the relationship and usage scenarios between RelativeDBClusterId and DBClusterId.
+// Instructions to invoke: prerequisites section: Specifies the resource type that DBClusterId must point to, the API used to create the resource, the ID format requirements, and the relationship and Scenarios of RelativeDBClusterId and DBClusterId.
 //
 // @param request - EnableAIDBClusterDatasetServiceRequest
 //
@@ -34090,7 +34222,7 @@ func (client *Client) EnableAIDBClusterDatasetServiceWithOptions(request *Enable
 //
 // Description:
 //
-// Operation description: The prerequisites section describes the resource type that DBClusterId must point to, the creation API used to obtain it, the ID format requirements, and the relationship and usage scenarios between RelativeDBClusterId and DBClusterId.
+// Instructions to invoke: prerequisites section: Specifies the resource type that DBClusterId must point to, the API used to create the resource, the ID format requirements, and the relationship and Scenarios of RelativeDBClusterId and DBClusterId.
 //
 // @param request - EnableAIDBClusterDatasetServiceRequest
 //
@@ -34108,7 +34240,7 @@ func (client *Client) EnableAIDBClusterDatasetService(request *EnableAIDBCluster
 
 // Summary:
 //
-// Enables the column store table feature for the specified PolarDB cluster.
+// Enables the column store table feature for a specified PolarDB cluster.
 //
 // @param request - EnableDBClusterCTableRequest
 //
@@ -34152,7 +34284,7 @@ func (client *Client) EnableDBClusterCTableWithOptions(request *EnableDBClusterC
 
 // Summary:
 //
-// Enables the column store table feature for the specified PolarDB cluster.
+// Enables the column store table feature for a specified PolarDB cluster.
 //
 // @param request - EnableDBClusterCTableRequest
 //
@@ -34880,19 +35012,19 @@ func (client *Client) EnableSQLRateLimitingRules(request *EnableSQLRateLimitingR
 
 // Summary:
 //
-// Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.
+// Enables steady-state Serverless for an associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.
 //
 // Description:
 //
-// Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+// Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
 //
-// You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.
+// You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs outside the defined specifications and do not include the defined specifications.
 //
 // - If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.
 //
 // - If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.
 //
-// - To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+// - To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable Search Serverless, call DisableSearchServerless.
 //
 // A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.
 //
@@ -34958,19 +35090,19 @@ func (client *Client) EnableSearchServerlessWithOptions(request *EnableSearchSer
 
 // Summary:
 //
-// Enables steady-state Serverless for the associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.
+// Enables steady-state Serverless for an associated Search cluster and sets the upper and lower limits of additional elastic PCUs per node.
 //
 // Description:
 //
-// Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not synchronize with the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
+// Locates the associated Search cluster by using the DBClusterId of the parent PolarDB primary cluster. The DBClusterId parameter does not accept a Search cluster ID. Search Serverless is independent of DB Serverless. This operation does not affect the configurations, enabling status, or orders of the database. You cannot call this operation to manage Search Serverless for clusters that do not contain Search nodes.
 //
-// You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs beyond the defined specifications and do not include the defined specifications.
+// You must specify both ScaleMin and ScaleMax. The upper and lower limits specify the additional elastic PCUs outside the defined specifications and do not include the defined specifications.
 //
 // - If both ScaleMin and ScaleMax are set to 0, the operation returns a success response without enabling Search Serverless. If Search Serverless is already enabled, this call does not disable it.
 //
 // - If the valid upper and lower limits are not both 0, the enabling operation is submitted. You can also specify the sensitivity, CPU scale-up threshold, and CPU scale-down threshold.
 //
-// - To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable it, call DisableSearchServerless.
+// - To modify the configurations after Search Serverless is enabled, call ModifySearchServerlessConf. To disable Search Serverless, call DisableSearchServerless.
 //
 // A success response does not indicate that the node resources are immediately adjusted. You can call DescribeSearchServerlessConf to query the enabling status and configurations of Search Serverless.
 //
@@ -35260,15 +35392,15 @@ func (client *Client) FailoverDBCluster(request *FailoverDBClusterRequest) (_res
 
 // Summary:
 //
-// Performs a primary/secondary switchover.
+// Switches the primary node of an edge cluster.
 //
 // Description:
 //
-// Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed by using MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.
+// Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.
 //
 // ## Before you begin
 //
-// Complete the prerequisites. Note that this API applies only to edge clusters deployed by using MyBase or ENS. Specify the method to obtain the edge cluster ID, and note that you must use FailoverDBCluster for standard clusters.
+// Complete the prerequisites. Note that this API applies only to edge clusters deployed through MyBase or ENS, specify the method to obtain edge clusters, and state that standard clusters should use FailoverDBCluster.
 //
 // @param request - FailoverDBClusterZonalRequest
 //
@@ -35344,15 +35476,15 @@ func (client *Client) FailoverDBClusterZonalWithOptions(request *FailoverDBClust
 
 // Summary:
 //
-// Performs a primary/secondary switchover.
+// Switches the primary node of an edge cluster.
 //
 // Description:
 //
-// Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed by using MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.
+// Switches the primary node of an edge cloud cluster. This operation applies only to edge clusters deployed through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge regions and call DescribeDBClustersZonal to obtain the edge cluster ID. For standard PolarDB clusters, use FailoverDBCluster.
 //
 // ## Before you begin
 //
-// Complete the prerequisites. Note that this API applies only to edge clusters deployed by using MyBase or ENS. Specify the method to obtain the edge cluster ID, and note that you must use FailoverDBCluster for standard clusters.
+// Complete the prerequisites. Note that this API applies only to edge clusters deployed through MyBase or ENS, specify the method to obtain edge clusters, and state that standard clusters should use FailoverDBCluster.
 //
 // @param request - FailoverDBClusterZonalRequest
 //
@@ -35805,13 +35937,13 @@ func (client *Client) GetPolarClawSkillRegion(request *GetPolarClawSkillRegionRe
 //
 // >	- An account can be associated with one or more databases.
 //
-// >	- If the target account already has access permissions to the specified database, the operation directly returns a success response.
+// >	- If the target account already has access permissions for the specified database, the request succeeds directly.
 //
-// >	- The cluster must be in the running state. Otherwise, the operation fails.
+// >	- The cluster must be in the Running state. Otherwise, the operation failed.
 //
 // >	- Only PolarDB for MySQL is supported.
 //
-// >	- A privileged account has permissions on all databases in the cluster by default and does not require authorization.
+// >	- Privileged accounts have permissions on all databases in the cluster by default and do not require authorization.
 //
 // @param request - GrantAccountPrivilegeRequest
 //
@@ -35897,13 +36029,13 @@ func (client *Client) GrantAccountPrivilegeWithOptions(request *GrantAccountPriv
 //
 // >	- An account can be associated with one or more databases.
 //
-// >	- If the target account already has access permissions to the specified database, the operation directly returns a success response.
+// >	- If the target account already has access permissions for the specified database, the request succeeds directly.
 //
-// >	- The cluster must be in the running state. Otherwise, the operation fails.
+// >	- The cluster must be in the Running state. Otherwise, the operation failed.
 //
 // >	- Only PolarDB for MySQL is supported.
 //
-// >	- A privileged account has permissions on all databases in the cluster by default and does not require authorization.
+// >	- Privileged accounts have permissions on all databases in the cluster by default and do not require authorization.
 //
 // @param request - GrantAccountPrivilegeRequest
 //
@@ -35921,7 +36053,7 @@ func (client *Client) GrantAccountPrivilege(request *GrantAccountPrivilegeReques
 
 // Summary:
 //
-// Modifies the privileges of an account in a PolarDB on ENS cluster.
+// Modifies the account permissions of PolarDB on ENS.
 //
 // @param request - GrantAccountPrivilegeZonalRequest
 //
@@ -35997,7 +36129,7 @@ func (client *Client) GrantAccountPrivilegeZonalWithOptions(request *GrantAccoun
 
 // Summary:
 //
-// Modifies the privileges of an account in a PolarDB on ENS cluster.
+// Modifies the account permissions of PolarDB on ENS.
 //
 // @param request - GrantAccountPrivilegeZonalRequest
 //
@@ -36907,23 +37039,45 @@ func (client *Client) ModifyAIDBClusterDescription(request *ModifyAIDBClusterDes
 
 // Summary:
 //
-// Modifies the AI cluster model or the customer-facing invocation name.
+// Modifies the model or display name of an AI cluster.
 //
-// @param request - ModifyAIDBClusterModelRequest
+// @param tmpReq - ModifyAIDBClusterModelRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ModifyAIDBClusterModelResponse
-func (client *Client) ModifyAIDBClusterModelWithOptions(request *ModifyAIDBClusterModelRequest, runtime *dara.RuntimeOptions) (_result *ModifyAIDBClusterModelResponse, _err error) {
+func (client *Client) ModifyAIDBClusterModelWithOptions(tmpReq *ModifyAIDBClusterModelRequest, runtime *dara.RuntimeOptions) (_result *ModifyAIDBClusterModelResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
-		_err = request.Validate()
+		_err = tmpReq.Validate()
 		if _err != nil {
 			return _result, _err
 		}
 	}
+	request := &ModifyAIDBClusterModelShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.EnvironmentVariables) {
+		request.EnvironmentVariablesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.EnvironmentVariables, dara.String("EnvironmentVariables"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.RemoveEnvironmentVariables) {
+		request.RemoveEnvironmentVariablesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.RemoveEnvironmentVariables, dara.String("RemoveEnvironmentVariables"), dara.String("json"))
+	}
+
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.CustomOssBucketName) {
+		query["CustomOssBucketName"] = request.CustomOssBucketName
+	}
+
+	if !dara.IsNil(request.CustomOssBucketPath) {
+		query["CustomOssBucketPath"] = request.CustomOssBucketPath
+	}
+
 	if !dara.IsNil(request.DBClusterId) {
 		query["DBClusterId"] = request.DBClusterId
+	}
+
+	if !dara.IsNil(request.DirectCommand) {
+		query["DirectCommand"] = request.DirectCommand
 	}
 
 	if !dara.IsNil(request.DisplayModelName) {
@@ -36934,6 +37088,14 @@ func (client *Client) ModifyAIDBClusterModelWithOptions(request *ModifyAIDBClust
 		query["DryRun"] = request.DryRun
 	}
 
+	if !dara.IsNil(request.EnvironmentVariablesShrink) {
+		query["EnvironmentVariables"] = request.EnvironmentVariablesShrink
+	}
+
+	if !dara.IsNil(request.ExpectedRegistrationVersion) {
+		query["ExpectedRegistrationVersion"] = request.ExpectedRegistrationVersion
+	}
+
 	if !dara.IsNil(request.ModelName) {
 		query["ModelName"] = request.ModelName
 	}
@@ -36942,8 +37104,32 @@ func (client *Client) ModifyAIDBClusterModelWithOptions(request *ModifyAIDBClust
 		query["RegionId"] = request.RegionId
 	}
 
+	if !dara.IsNil(request.RegistryPassword) {
+		query["RegistryPassword"] = request.RegistryPassword
+	}
+
+	if !dara.IsNil(request.RegistryUsername) {
+		query["RegistryUsername"] = request.RegistryUsername
+	}
+
+	if !dara.IsNil(request.RemoveEnvironmentVariablesShrink) {
+		query["RemoveEnvironmentVariables"] = request.RemoveEnvironmentVariablesShrink
+	}
+
+	if !dara.IsNil(request.ResetInstanceOverride) {
+		query["ResetInstanceOverride"] = request.ResetInstanceOverride
+	}
+
 	if !dara.IsNil(request.RestartMode) {
 		query["RestartMode"] = request.RestartMode
+	}
+
+	if !dara.IsNil(request.Scope) {
+		query["Scope"] = request.Scope
+	}
+
+	if !dara.IsNil(request.UserImage) {
+		query["UserImage"] = request.UserImage
 	}
 
 	if !dara.IsNil(request.WorkerBatchSize) {
@@ -36975,7 +37161,7 @@ func (client *Client) ModifyAIDBClusterModelWithOptions(request *ModifyAIDBClust
 
 // Summary:
 //
-// Modifies the AI cluster model or the customer-facing invocation name.
+// Modifies the model or display name of an AI cluster.
 //
 // @param request - ModifyAIDBClusterModelRequest
 //
@@ -39085,7 +39271,7 @@ func (client *Client) ModifyCostRule(request *ModifyCostRuleRequest) (_result *M
 
 // Summary:
 //
-// Modifies a scheduled task policy.
+// Modifies the policy for a scheduled task.
 //
 // @param request - ModifyCronJobPolicyServerlessRequest
 //
@@ -39209,7 +39395,7 @@ func (client *Client) ModifyCronJobPolicyServerlessWithOptions(request *ModifyCr
 
 // Summary:
 //
-// Modifies a scheduled task policy.
+// Modifies the policy for a scheduled task.
 //
 // @param request - ModifyCronJobPolicyServerlessRequest
 //
@@ -39353,7 +39539,7 @@ func (client *Client) ModifyDBCluster(request *ModifyDBClusterRequest) (_result 
 
 // Summary:
 //
-// Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.
+// Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.
 //
 // @param request - ModifyDBClusterAccessWhitelistRequest
 //
@@ -39453,7 +39639,7 @@ func (client *Client) ModifyDBClusterAccessWhitelistWithOptions(request *ModifyD
 
 // Summary:
 //
-// Creates or modifies the whitelist of a cluster, including IP whitelists and security groups.
+// Creates or modifies the whitelist of a cluster, including IP address whitelists and security groups.
 //
 // @param request - ModifyDBClusterAccessWhitelistRequest
 //
@@ -40223,7 +40409,7 @@ func (client *Client) ModifyDBClusterEndpoint(request *ModifyDBClusterEndpointRe
 //
 // Description:
 //
-// This operation is applicable only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation is not applicable to common PolarDB clusters.
+// This operation applies only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation does not apply to common PolarDB clusters.
 //
 // @param request - ModifyDBClusterEndpointZonalRequest
 //
@@ -40327,7 +40513,7 @@ func (client *Client) ModifyDBClusterEndpointZonalWithOptions(request *ModifyDBC
 //
 // Description:
 //
-// This operation is applicable only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation is not applicable to common PolarDB clusters.
+// This operation applies only to edge cloud clusters. Before you call this operation, you must have applied for an edge cloud cluster through MyBase or ENS infrastructure. You can call DescribeEdgeCloudRegion to query edge cloud regions and call DescribeDBClustersZonal to obtain the edge cloud cluster ID. This operation does not apply to common PolarDB clusters.
 //
 // @param request - ModifyDBClusterEndpointZonalRequest
 //
@@ -40435,7 +40621,7 @@ func (client *Client) ModifyDBClusterMaintainTime(request *ModifyDBClusterMainta
 
 // Summary:
 //
-// Switches or rolls back a migration task for the one-click upgrade from ApsaraDB RDS to PolarDB.
+// Switches or rolls back a migration task for one-click upgrade from ApsaraDB RDS to PolarDB.
 //
 // Description:
 //
@@ -40527,7 +40713,7 @@ func (client *Client) ModifyDBClusterMigrationWithOptions(request *ModifyDBClust
 
 // Summary:
 //
-// Switches or rolls back a migration task for the one-click upgrade from ApsaraDB RDS to PolarDB.
+// Switches or rolls back a migration task for one-click upgrade from ApsaraDB RDS to PolarDB.
 //
 // Description:
 //
@@ -44349,7 +44535,7 @@ func (client *Client) ModifyPolarFsInstanceDescription(request *ModifyPolarFsIns
 
 // Summary:
 //
-// Modifies the bucket credentials for the PolarFS path mapping.
+// Modifies the bucket credentials for a PolarFS path mapping.
 //
 // @param request - ModifyPolarFsMappingAuthRequest
 //
@@ -44413,7 +44599,7 @@ func (client *Client) ModifyPolarFsMappingAuthWithOptions(request *ModifyPolarFs
 
 // Summary:
 //
-// Modifies the bucket credentials for the PolarFS path mapping.
+// Modifies the bucket credentials for a PolarFS path mapping.
 //
 // @param request - ModifyPolarFsMappingAuthRequest
 //
@@ -45135,7 +45321,7 @@ func (client *Client) ModifySecurityIps(request *ModifySecurityIpsRequest) (_res
 
 // Summary:
 //
-// Modifies task information in Task Center.
+// Updates task information in the task center.
 //
 // @param request - ModifyTaskInfoRequest
 //
@@ -45207,7 +45393,7 @@ func (client *Client) ModifyTaskInfoWithOptions(request *ModifyTaskInfoRequest, 
 
 // Summary:
 //
-// Modifies task information in Task Center.
+// Updates task information in the task center.
 //
 // @param request - ModifyTaskInfoRequest
 //
@@ -45810,6 +45996,10 @@ func (client *Client) RegisterAIDBClusterCustomModelWithOptions(tmpReq *Register
 	}
 
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.BaseModel) {
+		query["BaseModel"] = request.BaseModel
+	}
+
 	if !dara.IsNil(request.ContainerEnvShrink) {
 		query["ContainerEnv"] = request.ContainerEnvShrink
 	}
@@ -45850,6 +46040,18 @@ func (client *Client) RegisterAIDBClusterCustomModelWithOptions(tmpReq *Register
 		query["ModelParams"] = request.ModelParamsShrink
 	}
 
+	if !dara.IsNil(request.PfsInstanceId) {
+		query["PfsInstanceId"] = request.PfsInstanceId
+	}
+
+	if !dara.IsNil(request.PfsPath) {
+		query["PfsPath"] = request.PfsPath
+	}
+
+	if !dara.IsNil(request.PublicWeightId) {
+		query["PublicWeightId"] = request.PublicWeightId
+	}
+
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
 	}
@@ -45860,6 +46062,10 @@ func (client *Client) RegisterAIDBClusterCustomModelWithOptions(tmpReq *Register
 
 	if !dara.IsNil(request.RegistryUsername) {
 		query["RegistryUsername"] = request.RegistryUsername
+	}
+
+	if !dara.IsNil(request.Source) {
+		query["Source"] = request.Source
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -46239,7 +46445,7 @@ func (client *Client) RemoveDBClusterFromGDN(request *RemoveDBClusterFromGDNRequ
 //
 // Description:
 //
-// Before you call this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair. After approval, the device is added to the paired device list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app, and cannot be completed solely through API calls.
+// Before calling this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair to appear in the Paired list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app and cannot be completed by using API calls alone.
 //
 // @param request - RemovePolarClawDevicePairRequest
 //
@@ -46291,7 +46497,7 @@ func (client *Client) RemovePolarClawDevicePairWithOptions(request *RemovePolarC
 //
 // Description:
 //
-// Before you call this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair. After approval, the device is added to the paired device list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app, and cannot be completed solely through API calls.
+// Before calling this operation, the physical device must initiate pairing through the PolarClaw mobile app and be approved by calling ApprovePolarClawDevicePair to appear in the Paired list returned by ListPolarClawDevicePairs. Pairing initiation relies on the physical device and the mobile app and cannot be completed by using API calls alone.
 //
 // @param request - RemovePolarClawDevicePairRequest
 //
@@ -46563,7 +46769,7 @@ func (client *Client) ResetAccountPassword(request *ResetAccountPasswordRequest)
 
 // Summary:
 //
-// Resets an account in a PolarDB for Xscale cluster.
+// Resets the account of a PolarDB edge cluster.
 //
 // @param request - ResetAccountZonalRequest
 //
@@ -46635,7 +46841,7 @@ func (client *Client) ResetAccountZonalWithOptions(request *ResetAccountZonalReq
 
 // Summary:
 //
-// Resets an account in a PolarDB for Xscale cluster.
+// Resets the account of a PolarDB edge cluster.
 //
 // @param request - ResetAccountZonalRequest
 //
@@ -47375,17 +47581,17 @@ func (client *Client) RestartDBNode(request *RestartDBNodeRequest) (_result *Res
 
 // Summary:
 //
-// Restarts a node of an edge cluster for PolarDB on ENS.
+// Restarts a node in a PolarDB on ENS cluster.
 //
 // Description:
 //
-// ## 前提条件
+// ## Before you begin
 //
-// 本接口用于重启边缘云（ENS）PolarDB 集群的节点。边缘云集群需通过 CreateDBCluster 创建，并将 CloudProvider 设置为 ENS；可通过 DescribeDBClustersZonal 查询当前账号下的边缘云集群及其节点，通过 DescribeEdgeCloudRegion 查询可用的边缘云地域、中心管控地域（CentralControlRegionId）及备用边缘云地域。
+// This operation restarts a node in a PolarDB on ENS cluster. Edge clusters must be created by calling CreateDBCluster with CloudProvider set to ENS. You can call DescribeDBClustersZonal to query edge clusters and their nodes under the current account, and call DescribeEdgeCloudRegion to query available edge cloud regions, central control regions (CentralControlRegionId), and secondary edge cloud regions.
 //
-// ## 地域说明
+// ## Region information
 //
-// 本接口 spec 未声明、也不转发 RegionId 参数；但通过 SDK 或 OpenAPI 调用时仍需指定地域，请使用 DescribeEdgeCloudRegion 返回的中心管控地域 ID，以完成 endpoint 路由；未指定地域时 SDK 无法构建正确的区域化 endpoint。若研发确认该接口为非地域化接口、调用时无需地域路由，则以研发结论为准。
+// The RegionId parameter is not declared or forwarded in the specification of this operation. However, you must still specify a region when you invoke this operation through an SDK or an API call. Use the central control region ID returned by DescribeEdgeCloudRegion to complete endpoint routing. If no region is specified, the SDK cannot construct the correct area endpoint. If the development team confirms that this is a non-regionalized operation and region routing is not required when you invoke it, follow their conclusion.
 //
 // @param request - RestartDBNodeZonalRequest
 //
@@ -47453,17 +47659,17 @@ func (client *Client) RestartDBNodeZonalWithOptions(request *RestartDBNodeZonalR
 
 // Summary:
 //
-// Restarts a node of an edge cluster for PolarDB on ENS.
+// Restarts a node in a PolarDB on ENS cluster.
 //
 // Description:
 //
-// ## 前提条件
+// ## Before you begin
 //
-// 本接口用于重启边缘云（ENS）PolarDB 集群的节点。边缘云集群需通过 CreateDBCluster 创建，并将 CloudProvider 设置为 ENS；可通过 DescribeDBClustersZonal 查询当前账号下的边缘云集群及其节点，通过 DescribeEdgeCloudRegion 查询可用的边缘云地域、中心管控地域（CentralControlRegionId）及备用边缘云地域。
+// This operation restarts a node in a PolarDB on ENS cluster. Edge clusters must be created by calling CreateDBCluster with CloudProvider set to ENS. You can call DescribeDBClustersZonal to query edge clusters and their nodes under the current account, and call DescribeEdgeCloudRegion to query available edge cloud regions, central control regions (CentralControlRegionId), and secondary edge cloud regions.
 //
-// ## 地域说明
+// ## Region information
 //
-// 本接口 spec 未声明、也不转发 RegionId 参数；但通过 SDK 或 OpenAPI 调用时仍需指定地域，请使用 DescribeEdgeCloudRegion 返回的中心管控地域 ID，以完成 endpoint 路由；未指定地域时 SDK 无法构建正确的区域化 endpoint。若研发确认该接口为非地域化接口、调用时无需地域路由，则以研发结论为准。
+// The RegionId parameter is not declared or forwarded in the specification of this operation. However, you must still specify a region when you invoke this operation through an SDK or an API call. Use the central control region ID returned by DescribeEdgeCloudRegion to complete endpoint routing. If no region is specified, the SDK cannot construct the correct area endpoint. If the development team confirms that this is a non-regionalized operation and region routing is not required when you invoke it, follow their conclusion.
 //
 // @param request - RestartDBNodeZonalRequest
 //
@@ -47953,7 +48159,7 @@ func (client *Client) RevokeAccountPrivilege(request *RevokeAccountPrivilegeRequ
 
 // Summary:
 //
-// Revokes account permissions.
+// Revokes account privileges.
 //
 // @param request - RevokeAccountPrivilegeZonalRequest
 //
@@ -48025,7 +48231,7 @@ func (client *Client) RevokeAccountPrivilegeZonalWithOptions(request *RevokeAcco
 
 // Summary:
 //
-// Revokes account permissions.
+// Revokes account privileges.
 //
 // @param request - RevokeAccountPrivilegeZonalRequest
 //
@@ -48991,15 +49197,15 @@ func (client *Client) UnbindPolarClawAgent(request *UnbindPolarClawAgentRequest)
 
 // Summary:
 //
-// Unbinds a specified resource control rule from a user, database, query, or connection in a PolarDB for MySQL cluster. After the unbinding is successful, the resource control rule no longer limits the CPU quota of the corresponding target object.
+// Disassociates a specified resource control rule from users, databases, queries, or connections in a PolarDB for MySQL cluster. After the disassociation succeeds, the resource control rule no longer limits the CPU quota of the corresponding target objects.
 //
 // Description:
 //
-// Resource Control is used to limit the CPU resources that can be used by a specified user, database, query, or connection in a PolarDB for MySQL cluster. This release provides the capabilities to create, modify, delete, attach, and unbind resource control rules. It does not provide the capability to query Resource Control CPU usage.
+// Resource Control is used to limit the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, associating, and disassociating resource control rules, but does not support querying Resource Control CPU utilization.
 //
-// ### Before you begin
+// ### Limits
 //
-// - This operation applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
+// - Applicable only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
 //
 // - The cluster kernel parameter loose_enable_resource_control must be set to ON.
 //
@@ -49063,15 +49269,15 @@ func (client *Client) UnbindResourceControlWithOptions(request *UnbindResourceCo
 
 // Summary:
 //
-// Unbinds a specified resource control rule from a user, database, query, or connection in a PolarDB for MySQL cluster. After the unbinding is successful, the resource control rule no longer limits the CPU quota of the corresponding target object.
+// Disassociates a specified resource control rule from users, databases, queries, or connections in a PolarDB for MySQL cluster. After the disassociation succeeds, the resource control rule no longer limits the CPU quota of the corresponding target objects.
 //
 // Description:
 //
-// Resource Control is used to limit the CPU resources that can be used by a specified user, database, query, or connection in a PolarDB for MySQL cluster. This release provides the capabilities to create, modify, delete, attach, and unbind resource control rules. It does not provide the capability to query Resource Control CPU usage.
+// Resource Control is used to limit the CPU resources available to specified users, databases, queries, or connections in a PolarDB for MySQL cluster. The current release supports creating, modifying, deleting, associating, and disassociating resource control rules, but does not support querying Resource Control CPU utilization.
 //
-// ### Before you begin
+// ### Limits
 //
-// - This operation applies only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
+// - Applicable only to PolarDB for MySQL Cluster Edition clusters that support Resource Control. PolarDB for MySQL Standard Edition is not supported.
 //
 // - The cluster kernel parameter loose_enable_resource_control must be set to ON.
 //
@@ -50629,7 +50835,7 @@ func (client *Client) UpgradeDBClusterVersion(request *UpgradeDBClusterVersionRe
 
 // Summary:
 //
-// Upgrades the minor engine version of a PolarDB on ENS cluster.
+// Upgrades the minor version of a PolarDB on ENS cluster.
 //
 // @param request - UpgradeDBClusterVersionZonalRequest
 //
@@ -50725,7 +50931,7 @@ func (client *Client) UpgradeDBClusterVersionZonalWithOptions(request *UpgradeDB
 
 // Summary:
 //
-// Upgrades the minor engine version of a PolarDB on ENS cluster.
+// Upgrades the minor version of a PolarDB on ENS cluster.
 //
 // @param request - UpgradeDBClusterVersionZonalRequest
 //

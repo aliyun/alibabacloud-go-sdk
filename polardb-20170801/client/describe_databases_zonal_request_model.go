@@ -46,7 +46,7 @@ type DescribeDatabasesZonalRequest struct {
 	//
 	// test_db
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
-	// The maximum number of entries to return in this call.
+	// The maximum number of entries to return for the current request.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type DescribeDatabasesZonalRequest struct {
 	NextToken    *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Valid values: integers greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.
+	// The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type. Default value: 1.
 	//
 	// example:
 	//

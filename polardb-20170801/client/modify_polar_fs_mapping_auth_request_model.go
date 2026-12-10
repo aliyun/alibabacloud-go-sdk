@@ -32,15 +32,15 @@ type ModifyPolarFsMappingAuthRequest struct {
 	//
 	// pfs-xxx.oss-[regionId]-internal.aliyuncs.com
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
-	// The AccessKey ID of the storage bucket.
+	// The AccessKey ID of the bucket.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// LTAI5tExampleAccessKeyId
+	// LTAI5tExam****ccessKeyId
 	BucketAccessKeyId *string `json:"BucketAccessKeyId,omitempty" xml:"BucketAccessKeyId,omitempty"`
-	// The AccessKey secret of the storage bucket.
+	// The AccessKey secret of the bucket.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type ModifyPolarFsMappingAuthRequest struct {
 	//
 	// exampleAccessKeySecret1234567890
 	BucketAccessKeySecret *string `json:"BucketAccessKeySecret,omitempty" xml:"BucketAccessKeySecret,omitempty"`
-	// The cluster ID. This parameter is required. If you do not provide this parameter, the service returns InvalidDBClusterId.Malformed. You can call DescribeDBClusters to query the cluster ID in the destination region.
+	// The cluster ID. This parameter is required. If it is not provided, the service returns InvalidDBClusterId.Malformed. You can call DescribeDBClusters to query the cluster ID in the target region.
 	//
 	// example:
 	//

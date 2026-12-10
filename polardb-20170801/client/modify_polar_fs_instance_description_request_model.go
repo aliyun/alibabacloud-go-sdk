@@ -22,7 +22,7 @@ type iModifyPolarFsInstanceDescriptionRequest interface {
 type ModifyPolarFsInstanceDescriptionRequest struct {
 	// The cluster ID.
 	//
-	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query all clusters in the specified region, including cluster IDs.
+	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/98094.html) operation to query all clusters in the target region, including cluster IDs.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type ModifyPolarFsInstanceDescriptionRequest struct {
 	//
 	// pcs-****************
 	PolarFsInstanceDescription *string `json:"PolarFsInstanceDescription,omitempty" xml:"PolarFsInstanceDescription,omitempty"`
-	// The PolarFS instance ID.
+	// The ID of the PolarFS instance.
 	//
 	// This parameter is required.
 	//

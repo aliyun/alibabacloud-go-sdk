@@ -134,7 +134,19 @@ func (s *DescribeAvailableModelsResponseBody) Validate() error {
 }
 
 type DescribeAvailableModelsResponseBodyItems struct {
-	// The container startup environment variables registered for the custom model.
+	// The registered foundation model.
+	//
+	// example:
+	//
+	// qwen3.6-plus
+	BaseModelName *string `json:"BaseModelName,omitempty" xml:"BaseModelName,omitempty"`
+	// The preview of the full startup command for the default deployment configuration of the model. After selecting the specification and engine, use the corresponding CommandPreview in DescribeModelClassList.
+	//
+	// example:
+	//
+	// vllm serve /model/Qwen3-32B --tensor-parallel-size 4 --port 5000
+	CommandPreview *string `json:"CommandPreview,omitempty" xml:"CommandPreview,omitempty"`
+	// The container startup environment variables of the custom model registration.
 	//
 	// example:
 	//
@@ -152,13 +164,31 @@ type DescribeAvailableModelsResponseBodyItems struct {
 	//
 	// Qwen3-32B
 	CustomModelName *string `json:"CustomModelName,omitempty" xml:"CustomModelName,omitempty"`
-	// The deployment specifications registered for the custom model.
+	// The name of the source OSS bucket.
+	//
+	// example:
+	//
+	// model-bucket
+	CustomOssBucketName *string `json:"CustomOssBucketName,omitempty" xml:"CustomOssBucketName,omitempty"`
+	// The path in the source OSS bucket.
+	//
+	// example:
+	//
+	// /models
+	CustomOssBucketPath *string `json:"CustomOssBucketPath,omitempty" xml:"CustomOssBucketPath,omitempty"`
+	// The deployment specification of the custom model registration.
 	//
 	// example:
 	//
 	// polardb.gpu.gn8is.4xlarge
 	DBInstanceClass *string `json:"DBInstanceClass,omitempty" xml:"DBInstanceClass,omitempty"`
-	// The direct startup command registered for the custom model.
+	// The default input range code returned by the model catalog. Do not infer this value.
+	//
+	// example:
+	//
+	// 32k
+	DefaultModelInputRange *string `json:"DefaultModelInputRange,omitempty" xml:"DefaultModelInputRange,omitempty"`
+	// The direct startup command of the custom model registration.
 	//
 	// example:
 	//
@@ -176,7 +206,7 @@ type DescribeAvailableModelsResponseBodyItems struct {
 	//
 	// 2026-09-07 20:57:20
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The supported GPU models.
+	// The supported GPU card types.
 	GpuRequired []*DescribeAvailableModelsResponseBodyItemsGpuRequired `json:"GpuRequired,omitempty" xml:"GpuRequired,omitempty" type:"Repeated"`
 	// The image import status. Valid values: Importing, Available, and Failed.
 	//
@@ -184,37 +214,49 @@ type DescribeAvailableModelsResponseBodyItems struct {
 	//
 	// Available
 	ImageImportStatus *string `json:"ImageImportStatus,omitempty" xml:"ImageImportStatus,omitempty"`
-	// The model service image address registered by the customer.
+	// The image address of the model service registered by the customer.
 	//
 	// example:
 	//
 	// registry.example.com/customer/model:v1
 	ImageName *string `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
-	// The inference engine registered for the custom model.
+	// The inference engine of the custom model registration.
 	//
 	// example:
 	//
 	// vllm
 	InferenceEngine *string `json:"InferenceEngine,omitempty" xml:"InferenceEngine,omitempty"`
-	// The minimum CPU requirement.
+	// The minimum CPU.
 	//
 	// example:
 	//
 	// 8
 	MinimumCpu *int64 `json:"MinimumCpu,omitempty" xml:"MinimumCpu,omitempty"`
-	// The minimum memory requirement.
+	// The minimum memory.
 	//
 	// example:
 	//
 	// 16384
 	MinimumMemory *int64 `json:"MinimumMemory,omitempty" xml:"MinimumMemory,omitempty"`
+	// The registration ID of the custom model.
+	//
+	// example:
+	//
+	// 1024
+	ModelId *int64 `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
+	// The full list of input range codes returned by the model catalog.
+	//
+	// example:
+	//
+	// ["32k","128k"]
+	ModelInputRanges []*string `json:"ModelInputRanges,omitempty" xml:"ModelInputRanges,omitempty" type:"Repeated"`
 	// The model name.
 	//
 	// example:
 	//
 	// Qwen3-32B-GPTQ-Int4
 	ModelName *string `json:"ModelName,omitempty" xml:"ModelName,omitempty"`
-	// The startup parameters registered for the custom model.
+	// The startup parameters of the custom model registration.
 	//
 	// example:
 	//
@@ -226,6 +268,12 @@ type DescribeAvailableModelsResponseBodyItems struct {
 	//
 	// BERT
 	ModelSeries *string `json:"ModelSeries,omitempty" xml:"ModelSeries,omitempty"`
+	// The model billing specification, which may differ from the deployed model name.
+	//
+	// example:
+	//
+	// qwen3-32b
+	ModelSpec *string `json:"ModelSpec,omitempty" xml:"ModelSpec,omitempty"`
 	// The model type.
 	//
 	// example:
@@ -238,6 +286,42 @@ type DescribeAvailableModelsResponseBodyItems struct {
 	//
 	// /my-model-bucket/models
 	OssPath *string `json:"OssPath,omitempty" xml:"OssPath,omitempty"`
+	// The ID of the AI cache instance for the PFS source.
+	//
+	// example:
+	//
+	// pfs-example
+	PfsInstanceId *string `json:"PfsInstanceId,omitempty" xml:"PfsInstanceId,omitempty"`
+	// The absolute weight directory for the PFS source.
+	//
+	// example:
+	//
+	// /weights/my-qwen
+	PfsPath *string `json:"PfsPath,omitempty" xml:"PfsPath,omitempty"`
+	// The model name in the public weight directory.
+	//
+	// example:
+	//
+	// qwen3.6-plus
+	PublicWeightId *string `json:"PublicWeightId,omitempty" xml:"PublicWeightId,omitempty"`
+	// The registered storage region.
+	//
+	// example:
+	//
+	// cn-beijing
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The registration version fingerprint of the model-level configuration. Pass this value as is to ExpectedRegistrationVersion when modifying the model-level configuration.
+	//
+	// example:
+	//
+	// dd606c9aabc677d318dcd242e17418bd
+	RegistrationVersion *string `json:"RegistrationVersion,omitempty" xml:"RegistrationVersion,omitempty"`
+	// The weight source. Valid values: oss, pfs, and public.
+	//
+	// example:
+	//
+	// pfs
+	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
 	// The supported GPU models.
 	SupportedGpuModels []*string `json:"SupportedGpuModels,omitempty" xml:"SupportedGpuModels,omitempty" type:"Repeated"`
 	// The model fine-tuning architecture.
@@ -256,6 +340,14 @@ func (s DescribeAvailableModelsResponseBodyItems) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeAvailableModelsResponseBodyItems) GetBaseModelName() *string {
+	return s.BaseModelName
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) GetCommandPreview() *string {
+	return s.CommandPreview
+}
+
 func (s *DescribeAvailableModelsResponseBodyItems) GetContainerEnv() map[string]*string {
 	return s.ContainerEnv
 }
@@ -268,8 +360,20 @@ func (s *DescribeAvailableModelsResponseBodyItems) GetCustomModelName() *string 
 	return s.CustomModelName
 }
 
+func (s *DescribeAvailableModelsResponseBodyItems) GetCustomOssBucketName() *string {
+	return s.CustomOssBucketName
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) GetCustomOssBucketPath() *string {
+	return s.CustomOssBucketPath
+}
+
 func (s *DescribeAvailableModelsResponseBodyItems) GetDBInstanceClass() *string {
 	return s.DBInstanceClass
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) GetDefaultModelInputRange() *string {
+	return s.DefaultModelInputRange
 }
 
 func (s *DescribeAvailableModelsResponseBodyItems) GetDirectCommand() *string {
@@ -308,6 +412,14 @@ func (s *DescribeAvailableModelsResponseBodyItems) GetMinimumMemory() *int64 {
 	return s.MinimumMemory
 }
 
+func (s *DescribeAvailableModelsResponseBodyItems) GetModelId() *int64 {
+	return s.ModelId
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) GetModelInputRanges() []*string {
+	return s.ModelInputRanges
+}
+
 func (s *DescribeAvailableModelsResponseBodyItems) GetModelName() *string {
 	return s.ModelName
 }
@@ -320,6 +432,10 @@ func (s *DescribeAvailableModelsResponseBodyItems) GetModelSeries() *string {
 	return s.ModelSeries
 }
 
+func (s *DescribeAvailableModelsResponseBodyItems) GetModelSpec() *string {
+	return s.ModelSpec
+}
+
 func (s *DescribeAvailableModelsResponseBodyItems) GetModelType() *string {
 	return s.ModelType
 }
@@ -328,12 +444,46 @@ func (s *DescribeAvailableModelsResponseBodyItems) GetOssPath() *string {
 	return s.OssPath
 }
 
+func (s *DescribeAvailableModelsResponseBodyItems) GetPfsInstanceId() *string {
+	return s.PfsInstanceId
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) GetPfsPath() *string {
+	return s.PfsPath
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) GetPublicWeightId() *string {
+	return s.PublicWeightId
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) GetRegionId() *string {
+	return s.RegionId
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) GetRegistrationVersion() *string {
+	return s.RegistrationVersion
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) GetSource() *string {
+	return s.Source
+}
+
 func (s *DescribeAvailableModelsResponseBodyItems) GetSupportedGpuModels() []*string {
 	return s.SupportedGpuModels
 }
 
 func (s *DescribeAvailableModelsResponseBodyItems) GetTuneArch() *string {
 	return s.TuneArch
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) SetBaseModelName(v string) *DescribeAvailableModelsResponseBodyItems {
+	s.BaseModelName = &v
+	return s
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) SetCommandPreview(v string) *DescribeAvailableModelsResponseBodyItems {
+	s.CommandPreview = &v
+	return s
 }
 
 func (s *DescribeAvailableModelsResponseBodyItems) SetContainerEnv(v map[string]*string) *DescribeAvailableModelsResponseBodyItems {
@@ -351,8 +501,23 @@ func (s *DescribeAvailableModelsResponseBodyItems) SetCustomModelName(v string) 
 	return s
 }
 
+func (s *DescribeAvailableModelsResponseBodyItems) SetCustomOssBucketName(v string) *DescribeAvailableModelsResponseBodyItems {
+	s.CustomOssBucketName = &v
+	return s
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) SetCustomOssBucketPath(v string) *DescribeAvailableModelsResponseBodyItems {
+	s.CustomOssBucketPath = &v
+	return s
+}
+
 func (s *DescribeAvailableModelsResponseBodyItems) SetDBInstanceClass(v string) *DescribeAvailableModelsResponseBodyItems {
 	s.DBInstanceClass = &v
+	return s
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) SetDefaultModelInputRange(v string) *DescribeAvailableModelsResponseBodyItems {
+	s.DefaultModelInputRange = &v
 	return s
 }
 
@@ -401,6 +566,16 @@ func (s *DescribeAvailableModelsResponseBodyItems) SetMinimumMemory(v int64) *De
 	return s
 }
 
+func (s *DescribeAvailableModelsResponseBodyItems) SetModelId(v int64) *DescribeAvailableModelsResponseBodyItems {
+	s.ModelId = &v
+	return s
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) SetModelInputRanges(v []*string) *DescribeAvailableModelsResponseBodyItems {
+	s.ModelInputRanges = v
+	return s
+}
+
 func (s *DescribeAvailableModelsResponseBodyItems) SetModelName(v string) *DescribeAvailableModelsResponseBodyItems {
 	s.ModelName = &v
 	return s
@@ -416,6 +591,11 @@ func (s *DescribeAvailableModelsResponseBodyItems) SetModelSeries(v string) *Des
 	return s
 }
 
+func (s *DescribeAvailableModelsResponseBodyItems) SetModelSpec(v string) *DescribeAvailableModelsResponseBodyItems {
+	s.ModelSpec = &v
+	return s
+}
+
 func (s *DescribeAvailableModelsResponseBodyItems) SetModelType(v string) *DescribeAvailableModelsResponseBodyItems {
 	s.ModelType = &v
 	return s
@@ -423,6 +603,36 @@ func (s *DescribeAvailableModelsResponseBodyItems) SetModelType(v string) *Descr
 
 func (s *DescribeAvailableModelsResponseBodyItems) SetOssPath(v string) *DescribeAvailableModelsResponseBodyItems {
 	s.OssPath = &v
+	return s
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) SetPfsInstanceId(v string) *DescribeAvailableModelsResponseBodyItems {
+	s.PfsInstanceId = &v
+	return s
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) SetPfsPath(v string) *DescribeAvailableModelsResponseBodyItems {
+	s.PfsPath = &v
+	return s
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) SetPublicWeightId(v string) *DescribeAvailableModelsResponseBodyItems {
+	s.PublicWeightId = &v
+	return s
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) SetRegionId(v string) *DescribeAvailableModelsResponseBodyItems {
+	s.RegionId = &v
+	return s
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) SetRegistrationVersion(v string) *DescribeAvailableModelsResponseBodyItems {
+	s.RegistrationVersion = &v
+	return s
+}
+
+func (s *DescribeAvailableModelsResponseBodyItems) SetSource(v string) *DescribeAvailableModelsResponseBodyItems {
+	s.Source = &v
 	return s
 }
 
@@ -450,13 +660,13 @@ func (s *DescribeAvailableModelsResponseBodyItems) Validate() error {
 }
 
 type DescribeAvailableModelsResponseBodyItemsGpuRequired struct {
-	// The minimum number of GPUs.
+	// The minimum number of GPU cards.
 	//
 	// example:
 	//
 	// 1
 	GpuMinCount *string `json:"GpuMinCount,omitempty" xml:"GpuMinCount,omitempty"`
-	// The GPU model.
+	// The GPU card type.
 	//
 	// example:
 	//

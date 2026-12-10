@@ -46,29 +46,29 @@ type DescribeDBClusterVersionZonalResponseBody struct {
 	//
 	// pc-****************
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The latest version of the database kernel engine.
+	// The latest database engine version.
 	//
 	// example:
 	//
 	// 8.0.1.1.16
 	DBLatestVersion *string `json:"DBLatestVersion,omitempty" xml:"DBLatestVersion,omitempty"`
-	// The minor version number of the database engine.
+	// The minor version of the database engine.
 	//
-	// 	- If `DBVersion` is **8.0**, valid values are:
+	// 	- When `DBVersion` is **8.0**, valid values are:
 	//
 	//     	- **8.0.2**
 	//
 	//     	- **8.0.1**
 	//
-	// 	- If `DBVersion` is **5.7**, the value is **5.7.28**.
+	// 	- When `DBVersion` is **5.7**, the value is **5.7.28**.
 	//
-	// 	- If `DBVersion` is **5.6**, the value is **5.6.16**.
+	// 	- When `DBVersion` is **5.6**, the value is **5.6.16**.
 	//
 	// example:
 	//
 	// 8.0.1
 	DBMinorVersion *string `json:"DBMinorVersion,omitempty" xml:"DBMinorVersion,omitempty"`
-	// The revision version number of the database engine.
+	// The revision version of the database engine.
 	//
 	// example:
 	//
@@ -76,13 +76,13 @@ type DescribeDBClusterVersionZonalResponseBody struct {
 	DBRevisionVersion *string `json:"DBRevisionVersion,omitempty" xml:"DBRevisionVersion,omitempty"`
 	// The list of upgradable versions.
 	DBRevisionVersionList []*DescribeDBClusterVersionZonalResponseBodyDBRevisionVersionList `json:"DBRevisionVersionList,omitempty" xml:"DBRevisionVersionList,omitempty" type:"Repeated"`
-	// The major version number of the database engine. Valid values:
+	// The major version of the database engine. Valid values:
 	//
-	// - 8.0
+	// - 8.0.
 	//
-	// - 5.7
+	// - 5.7.
 	//
-	// - 5.6
+	// - 5.6.
 	//
 	// example:
 	//
@@ -102,33 +102,33 @@ type DescribeDBClusterVersionZonalResponseBody struct {
 	//
 	// Stable
 	DBVersionStatus *string `json:"DBVersionStatus,omitempty" xml:"DBVersionStatus,omitempty"`
-	// Indicates whether the current database kernel engine version is the latest version. Valid values:
+	// Indicates whether the current database engine version is the latest version. Valid values:
 	//
-	// - true
+	// - true.
 	//
-	// - false
+	// - false.
 	//
 	// example:
 	//
 	// true
 	IsLatestVersion *string `json:"IsLatestVersion,omitempty" xml:"IsLatestVersion,omitempty"`
-	// Indicates whether the current database kernel engine version is the latest version. Valid values:
+	// Indicates whether the current database engine version is the latest version. Valid values:
 	//
-	// - true
+	// - true.
 	//
-	// - false
+	// - false.
 	//
 	// example:
 	//
 	// true
 	IsProxyLatestVersion *string `json:"IsProxyLatestVersion,omitempty" xml:"IsProxyLatestVersion,omitempty"`
-	// The latest version of PolarProxy.
+	// The latest PolarProxy version.
 	//
 	// example:
 	//
 	// 2.4.17
 	ProxyLatestVersion *string `json:"ProxyLatestVersion,omitempty" xml:"ProxyLatestVersion,omitempty"`
-	// The version of PolarProxy.
+	// The PolarProxy version.
 	//
 	// example:
 	//
@@ -349,7 +349,7 @@ type DescribeDBClusterVersionZonalResponseBodyDBRevisionVersionList struct {
 	//
 	// 20230707
 	RevisionVersionCode *string `json:"RevisionVersionCode,omitempty" xml:"RevisionVersionCode,omitempty"`
-	// The revision version number of the database engine.
+	// The revision version of the database engine.
 	//
 	// example:
 	//
@@ -414,7 +414,7 @@ type DescribeDBClusterVersionZonalResponseBodyProxyRevisionVersionList struct {
 	ReleaseNote *string `json:"ReleaseNote,omitempty" xml:"ReleaseNote,omitempty"`
 	// The release type. Valid values:
 	//
-	// 	- **LTS**: Long-term support version.
+	// 	- **LTS**: Long-Term Support (LTS) version.
 	//
 	// 	- **BETA**: Preview version.
 	//

@@ -34,7 +34,7 @@ type RemovePolarClawDevicePairResponseBody struct {
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The unique identifier of the device.
+	// The unique device ID.
 	//
 	// example:
 	//

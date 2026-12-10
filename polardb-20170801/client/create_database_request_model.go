@@ -42,9 +42,9 @@ type iCreateDatabaseRequest interface {
 type CreateDatabaseRequest struct {
 	// The name of the account that is authorized to access the database. You can call the [DescribeAccounts](https://help.aliyun.com/document_detail/98107.html) operation to query account information.
 	//
-	// > - Only standard accounts are supported. Privileged accounts have all permissions on the database by default and do not require authorization.
+	// > - Only standard accounts are supported. A privileged account has all permissions on the database by default and does not require authorization.
 	//
-	// > - This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.
+	// > - This parameter is required if the cluster is a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional if the cluster is a PolarDB for MySQL cluster.
 	//
 	// example:
 	//
@@ -52,28 +52,28 @@ type CreateDatabaseRequest struct {
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
 	// The permissions of the account. Valid values:
 	//
-	// 	- **ReadWrite**: read and write permissions.
+	// 	- **ReadWrite**: read and write.
 	//
-	// 	- **ReadOnly**: read-only permissions.
+	// 	- **ReadOnly**: read-only.
 	//
-	// 	- **DMLOnly**: DML-only permissions.
+	// 	- **DMLOnly**: DML-only.
 	//
-	// 	- **DDLOnly**: DDL-only permissions.
+	// 	- **DDLOnly**: DDL-only.
 	//
-	// 	- **ReadIndex**: read-only and index permissions.
+	// 	- **ReadIndex**: read-only and index.
 	//
-	// Default value: **ReadWrite**.
+	// If you do not specify this parameter, the default value is **ReadWrite**.
 	//
 	//
 	// > - This parameter takes effect only when **AccountName*	- is not empty.
 	//
-	// > - This parameter is optional for PolarDB for PostgreSQL (Compatible with Oracle), PolarDB for PostgreSQL, and PolarDB for MySQL clusters. If **AccountName*	- is specified, the owner of the created database is the specified account.
+	// > - This parameter is optional for PolarDB for PostgreSQL (Compatible with Oracle), PolarDB for PostgreSQL, and PolarDB for MySQL clusters. If **AccountName*	- is specified, the account becomes the owner of the created database.
 	//
 	// example:
 	//
 	// ReadWrite
 	AccountPrivilege *string `json:"AccountPrivilege,omitempty" xml:"AccountPrivilege,omitempty"`
-	// The character set. For information about the valid values, see [Character sets](https://help.aliyun.com/document_detail/99716.html).
+	// The character set. For information about the valid values of the character set, see [Character sets](https://help.aliyun.com/document_detail/99716.html).
 	//
 	// This parameter is required.
 	//
@@ -87,11 +87,11 @@ type CreateDatabaseRequest struct {
 	//
 	// 123e4567-e89b-12d3-a456-426655440000
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The locale setting used to specify the collation of the new database.
+	// The locale settings used to specify the collation of the new database.
 	//
 	// > - The locale must be compatible with the character set specified by the **CharacterSetName*	- parameter.
 	//
-	// > - This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.
+	// > - This parameter is required if the cluster is a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional if the cluster is a PolarDB for MySQL cluster.
 	//
 	// To view the valid values of this parameter, log on to the PolarDB console, go to the **Databases*	- tab on the **Configuration and Management*	- page, and click **Create Database**.
 	//
@@ -99,13 +99,13 @@ type CreateDatabaseRequest struct {
 	//
 	// C
 	Collate *string `json:"Collate,omitempty" xml:"Collate,omitempty"`
-	// The locale setting used to specify the character classification of the database.
+	// The locale settings used to specify the character classification of the database.
 	//
 	// > - The locale must be compatible with the character set specified by the **CharacterSetName*	- parameter.
 	//
-	// > - The value must be the same as that of **Collate**.
+	// > - The value must be the same as the value of **Collate**.
 	//
-	// > - This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.
+	// > - This parameter is required if the cluster is a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional if the cluster is a PolarDB for MySQL cluster.
 	//
 	// To view the valid values of this parameter, log on to the PolarDB console, go to the **Databases*	- tab on the **Configuration and Management*	- page, and click **Create Database**.
 	//
@@ -127,7 +127,7 @@ type CreateDatabaseRequest struct {
 	//
 	// 	- It must be 2 to 256 characters in length.
 	//
-	// > This parameter is required for PolarDB for PostgreSQL (Compatible with Oracle) and PolarDB for PostgreSQL clusters. This parameter is optional for PolarDB for MySQL clusters.
+	// > This parameter is required if the cluster is a PolarDB for PostgreSQL (Compatible with Oracle) or PolarDB for PostgreSQL cluster. This parameter is optional if the cluster is a PolarDB for MySQL cluster.
 	//
 	// example:
 	//
@@ -141,7 +141,7 @@ type CreateDatabaseRequest struct {
 	//
 	// > - An underscore (_) counts as two characters.
 	//
-	// > - Do not use reserved keywords such as `test` and `mysql` as the database name.
+	// > - Do not use reserved keywords as the database name, such as `test` and `mysql`.
 	//
 	// This parameter is required.
 	//
@@ -149,13 +149,7 @@ type CreateDatabaseRequest struct {
 	//
 	// testDB
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
-	// Specifies whether to perform a dry run. Valid values:
-	//
-	// 	- true: performs a dry run without making actual changes. If the dry run succeeds, DryRunOperation is returned. If the dry run fails, the corresponding error code is returned.
-	//
-	// 	- false: performs the operation.
-	//
-	// Default value: false.
+	// Specifies whether to perform only a dry run. Valid values: true and false. Default value: false. If you set this parameter to true, the system checks your identity and permissions, request parameters, destination cluster, engine-related parameters, and database name availability. If the dry run succeeds, the system returns the DryRunOperation error code and does not perform actual resource changes or tasks. If the dry run fails, the system returns a corresponding error code, such as InvalidDBName.Malformed. For example, if DryRun is set to true and the checks succeed, the system returns Code=DryRunOperation. If the checks fail, the system returns Code=InvalidDBName.Malformed. A dry run does not cover all quota, dependency, or conflict checks in the actual execution phase. Passing a dry run does not guarantee the success of the subsequent actual execution. If you set this parameter to false, the request is executed normally.
 	DryRun               *bool   `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	OwnerAccount         *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`

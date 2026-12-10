@@ -30,13 +30,13 @@ type DescribeCronJobPolicyServerlessResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of records on each page. Valid values:
+	// The number of entries per page. Valid values:
 	//
-	// - **30**
+	// 	- **30**
 	//
-	// - **50**
+	// 	- **50**
 	//
-	// - **100**
+	// 	- **100**
 	//
 	// Default value: **30**.
 	//
@@ -44,7 +44,7 @@ type DescribeCronJobPolicyServerlessResponseBody struct {
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//
@@ -125,23 +125,23 @@ func (s *DescribeCronJobPolicyServerlessResponseBody) Validate() error {
 }
 
 type DescribeCronJobPolicyServerlessResponseBodyItems struct {
-	// A system parameter. Set the value to **ModifyDBClusterServerlessConf**.
+	// The system-defined parameter. The value is **ModifyDBClusterServerlessConf**.
 	//
 	// example:
 	//
 	// ModifyDBClusterServerlessConf
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// Specifies whether to enable No-activity Suspension. Valid values:
+	// Specifies whether to enable the no-activity suspension feature. Valid values:
 	//
-	// - **true**: enabled
+	// - **true**: Enabled.
 	//
-	// - **false**: disabled (default)
+	// - **false**: Disabled (default).
 	//
 	// example:
 	//
 	// true
 	AllowShutDown *string `json:"AllowShutDown,omitempty" xml:"AllowShutDown,omitempty"`
-	// The Cron expression for the scheduled task.
+	// The cron expression of the scheduled task.
 	//
 	// example:
 	//
@@ -153,7 +153,7 @@ type DescribeCronJobPolicyServerlessResponseBodyItems struct {
 	//
 	// pc-*****************
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The end time of the task. The time is in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+	// The end time of the task. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format and displayed in UTC.
 	//
 	// example:
 	//
@@ -177,71 +177,71 @@ type DescribeCronJobPolicyServerlessResponseBodyItems struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The maximum number of read-only IMCI nodes. Valid values: 1 to 15.
+	// The maximum number of read-only column store nodes. Valid values: 1 to 15.
 	//
 	// example:
 	//
 	// 2
 	ScaleApRoNumMax *string `json:"ScaleApRoNumMax,omitempty" xml:"ScaleApRoNumMax,omitempty"`
-	// The minimum number of read-only IMCI nodes. Valid values: 0 to 15.
+	// The minimum number of read-only column store nodes. Valid values: 0 to 15.
 	//
 	// example:
 	//
 	// 1
 	ScaleApRoNumMin *string `json:"ScaleApRoNumMin,omitempty" xml:"ScaleApRoNumMin,omitempty"`
-	// The maximum capacity. The value must be from 1 to 32. Unit: PCU.
+	// The maximum number of PCUs. Valid values: 1 to 32. Unit: PCU.
 	//
 	// example:
 	//
 	// 9
 	ScaleMax *string `json:"ScaleMax,omitempty" xml:"ScaleMax,omitempty"`
-	// The minimum capacity. The value must be from 0.25 to 32 and less than or equal to the maximum capacity. Unit: PolarDB Capacity Unit (PCU).
+	// The minimum number of PCUs. Valid values: 0.25 to 32. The minimum value must be less than or equal to the maximum value. Unit: PCU.
 	//
 	// example:
 	//
 	// 1
 	ScaleMin *string `json:"ScaleMin,omitempty" xml:"ScaleMin,omitempty"`
-	// The maximum number of read-only nodes. The value must be greater than or equal to the minimum value. Valid values: 0 to 15.
+	// The maximum number of read-only nodes for scaling. Valid values: 0 to 15.
 	//
 	// example:
 	//
 	// 3
 	ScaleRoNumMax *string `json:"ScaleRoNumMax,omitempty" xml:"ScaleRoNumMax,omitempty"`
-	// The minimum number of read-only nodes. Valid values: 0 to 15.
+	// The minimum number of read-only nodes for scaling. Valid values: 0 to 15.
 	//
 	// example:
 	//
 	// 2
 	ScaleRoNumMin *string `json:"ScaleRoNumMin,omitempty" xml:"ScaleRoNumMin,omitempty"`
-	// The detection period for No-activity Suspension. The value must be a multiple of 5. Valid values: 5 to 1440. Unit: minutes.
+	// The detection period for no-activity suspension. Valid values: 5 to 1440. Unit: minutes. The value must be a multiple of 5.
 	//
 	// example:
 	//
 	// 1200
 	SecondsUntilAutoPause *string `json:"SecondsUntilAutoPause,omitempty" xml:"SecondsUntilAutoPause,omitempty"`
-	// The CPU utilization threshold for scaling up. Valid values: 40 to 100. Unit: %.
+	// The CPU scale-up threshold. Valid values: 40 to 100. Unit: %.
 	//
 	// example:
 	//
 	// 70
 	ServerlessRuleCpuEnlargeThreshold *string `json:"ServerlessRuleCpuEnlargeThreshold,omitempty" xml:"ServerlessRuleCpuEnlargeThreshold,omitempty"`
-	// The CPU utilization threshold for scaling down. Valid values: 10 to 100. Unit: %. The difference between the scale-up threshold and the scale-down threshold must be 30 or greater.
+	// The CPU scale-down threshold. Valid values: 10 to 100. Unit: %. The difference between the maximum value and the minimum value must be greater than or equal to 30.
 	//
 	// example:
 	//
 	// 40
 	ServerlessRuleCpuShrinkThreshold *string `json:"ServerlessRuleCpuShrinkThreshold,omitempty" xml:"ServerlessRuleCpuShrinkThreshold,omitempty"`
-	// The elasticity sensitivity. Valid values:
+	// The elastic sensitivity. Valid values:
 	//
-	// - normal: standard
+	// - normal: Standard.
 	//
-	// - flexible: sensitive
+	// - flexible: Sensitive.
 	//
 	// example:
 	//
 	// normal
 	ServerlessRuleMode *string `json:"ServerlessRuleMode,omitempty" xml:"ServerlessRuleMode,omitempty"`
-	// The start time of the task. The time is in the `yyyy-MM-ddTHH:mmZ` format and in UTC.
+	// The start time of the task. The time is in the `yyyy-MM-ddTHH:mmZ` format and displayed in UTC.
 	//
 	// example:
 	//
@@ -249,9 +249,9 @@ type DescribeCronJobPolicyServerlessResponseBodyItems struct {
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The status of the task. Valid values:
 	//
-	// - **working**: The scheduled task is running.
+	// 	- **working**: The periodic task is in effect.
 	//
-	// - **finish**: The scheduled task is complete.
+	// 	- **finish**: The periodic task is completed.
 	//
 	// example:
 	//

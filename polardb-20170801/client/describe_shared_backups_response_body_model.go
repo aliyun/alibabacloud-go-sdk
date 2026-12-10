@@ -137,9 +137,9 @@ type DescribeSharedBackupsResponseBodyItems struct {
 	BackupMethod *string `json:"BackupMethod,omitempty" xml:"BackupMethod,omitempty"`
 	// The backup mode. Valid values:
 	//
-	// 	- **Automated**: automatic backup
+	// 	- **Automated**: automatic backup.
 	//
-	// 	- **Manual**: manual backup
+	// 	- **Manual**: manual backup.
 	//
 	// example:
 	//
@@ -175,9 +175,9 @@ type DescribeSharedBackupsResponseBodyItems struct {
 	BackupType *string `json:"BackupType,omitempty" xml:"BackupType,omitempty"`
 	// The backup set level. Valid values:
 	//
-	// 	- **Level-1**: level-1 backup
+	// 	- **Level-1**: level-1 backup.
 	//
-	// 	- **Level-2**: level-2 backup
+	// 	- **Level-2**: level-2 backup.
 	//
 	// example:
 	//
@@ -209,9 +209,9 @@ type DescribeSharedBackupsResponseBodyItems struct {
 	DBVersion *string `json:"DBVersion,omitempty" xml:"DBVersion,omitempty"`
 	// The billing method. Valid values:
 	//
-	// 	- **Postpaid**: pay-as-you-go
+	// 	- **Postpaid**: pay-as-you-go.
 	//
-	// 	- **Prepaid**: subscription
+	// 	- **Prepaid**: subscription.
 	//
 	// example:
 	//
@@ -223,7 +223,7 @@ type DescribeSharedBackupsResponseBodyItems struct {
 	//
 	// cn-hongzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The Serverless type. A value of **AgileServerless*	- indicates that the current cluster is a Serverless cluster. An empty value indicates that the current cluster is one of the common clusters.
+	// The serverless type. A value of **AgileServerless*	- indicates that the current cluster is a serverless cluster. An empty value indicates that the current cluster is one of the common clusters.
 	//
 	// example:
 	//

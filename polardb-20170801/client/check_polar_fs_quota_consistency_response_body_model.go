@@ -24,7 +24,7 @@ type CheckPolarFsQuotaConsistencyResponseBody struct {
 	//
 	// pfs-2ze0i74ka607*****
 	PolarFsInstanceId *string `json:"PolarFsInstanceId,omitempty" xml:"PolarFsInstanceId,omitempty"`
-	// The quota consistency check.
+	// The quota item.
 	//
 	// example:
 	//

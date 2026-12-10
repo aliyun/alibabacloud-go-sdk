@@ -48,11 +48,11 @@ type ModifyDBClusterMigrationRequest struct {
 	//
 	// pc-**************
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The ID of the new instance or cluster. Valid values:
+	// Instance ID of the new instance or cluster. Valid values:
 	//
-	// 	- Before the switchover, enter the PolarDB cluster ID to perform the switchover.
+	// 	- Before the switchover, enter instance ID of the PolarDB cluster to perform the switchover.
 	//
-	// 	- After the switchover, enter the ApsaraDB RDS instance ID to perform a rollback.
+	// 	- After the switchover, enter instance ID of the ApsaraDB RDS instance to perform a rollback.
 	//
 	// This parameter is required.
 	//
@@ -73,11 +73,11 @@ type ModifyDBClusterMigrationRequest struct {
 	//
 	// rm-************
 	SourceRDSDBInstanceId *string `json:"SourceRDSDBInstanceId,omitempty" xml:"SourceRDSDBInstanceId,omitempty"`
-	// Specifies whether to switch the endpoints. Valid values:
+	// Specifies whether to switch endpoints. Valid values:
 	//
-	// - **true**: Switches the endpoints. You do not need to modify the connection configurations of your application.
+	// - **true**: switches endpoints. You do not need to change the connection configurations of your application.
 	//
-	// - **false**: Does not switch the endpoints. You must modify the connection configurations of your application to use the new PolarDB endpoints.
+	// - **false**: does not switch endpoints. You must change the connection configurations of your application to the new PolarDB configurations.
 	//
 	// Default value: **false**.
 	//

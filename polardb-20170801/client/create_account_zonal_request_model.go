@@ -50,11 +50,11 @@ type CreateAccountZonalRequest struct {
 	//
 	// testdes
 	AccountDescription *string `json:"AccountDescription,omitempty" xml:"AccountDescription,omitempty"`
-	// The name of the account. The name must meet the following requirements:
+	// The account name. The name must meet the following requirements:
 	//
 	// - It must start with a lowercase letter and end with a letter or a digit.
 	//
-	// - It can contain lowercase letters, digits, and underscores (_).
+	// - It can contain only lowercase letters, digits, and underscores (_).
 	//
 	// - It must be 2 to 16 characters in length.
 	//
@@ -66,7 +66,7 @@ type CreateAccountZonalRequest struct {
 	//
 	// testacc
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// The password of the account. The password must meet the following requirements:
+	// The account password. The password must meet the following requirements:
 	//
 	// - It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
 	//
@@ -82,25 +82,25 @@ type CreateAccountZonalRequest struct {
 	AccountPassword *string `json:"AccountPassword,omitempty" xml:"AccountPassword,omitempty"`
 	// The permissions of the account. Valid values:
 	//
-	// - ReadWrite: read and write permissions
+	// - ReadWrite: Read and write permissions.
 	//
-	// - ReadOnly: read-only permissions
+	// - ReadOnly: Read-only permissions.
 	//
-	// - DMLOnly: DML-only permissions
+	// - DMLOnly: DML-only permissions.
 	//
-	// - DDLOnly: DDL-only permissions
+	// - DDLOnly: DDL-only permissions.
 	//
-	// - ReadIndex: read and index permissions
+	// - ReadIndex: Read and index permissions.
 	//
 	// example:
 	//
 	// ReadWrite
 	AccountPrivilege *string `json:"AccountPrivilege,omitempty" xml:"AccountPrivilege,omitempty"`
-	// The type of the account. Valid values:
+	// The account type. Valid values:
 	//
-	// - Normal: standard account
+	// - Normal: Standard account.
 	//
-	// - Super: privileged account
+	// - Super: Privileged account.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type CreateAccountZonalRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The cluster ID.
 	//
-	// > Note: Only edge cluster (Zonal) IDs are supported. You can query them by calling the DescribeDBClustersZonal operation. Standard PolarDB cluster IDs returned by DescribeDBClusters cannot be used for this API operation.
+	// > Note: Only edge cluster (Zonal) IDs are supported. You can query them by calling the DescribeDBClustersZonal operation. Standard PolarDB cluster IDs returned by DescribeDBClusters cannot be used for this operation.
 	//
 	// This parameter is required.
 	//
@@ -136,11 +136,11 @@ type CreateAccountZonalRequest struct {
 	NodeType     *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// Specifies whether to grant the account permissions on all existing databases and all databases to be created in the cluster. Valid values:
+	// Specifies whether to grant permissions on all existing and future databases in the cluster. Valid values:
 	//
-	// - 0 or empty: no
+	// - 0 or empty: Does not grant permissions.
 	//
-	// - 1: yes
+	// - 1: Grants permissions.
 	//
 	// example:
 	//

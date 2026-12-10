@@ -30,13 +30,13 @@ type iCreateCronJobPolicyServerlessResponseBody interface {
 }
 
 type CreateCronJobPolicyServerlessResponseBody struct {
-	// The action of the scheduled task. The value is fixed as `ModifyDBClusterServerlessConf`.
+	// The system-defined parameter. Valid value: **ModifyDBClusterServerlessConf**.
 	//
 	// example:
 	//
 	// ModifyDBClusterServerlessConf
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The Cron expression.
+	// The cron expression.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type CreateCronJobPolicyServerlessResponseBody struct {
 	//
 	// pc-****************
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The end time of the task. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format and in UTC.
+	// The end time of the task. Specify the time in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
 	//
 	// example:
 	//
@@ -66,23 +66,23 @@ type CreateCronJobPolicyServerlessResponseBody struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//
 	// 45D24263-7E3A-4140-9472-************
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The start time of the task. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format and in UTC.
+	// The start time of the task. Specify the time in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2020-05-01T00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The status of the task. Valid values:
+	// The task status. Valid values:
 	//
-	// - `working`: The scheduled task is running.
+	// 	- **working**: The periodic task is in effect.
 	//
-	// - `finish`: The scheduled task is complete.
+	// 	- **finish**: The periodic task is completed.
 	//
 	// example:
 	//

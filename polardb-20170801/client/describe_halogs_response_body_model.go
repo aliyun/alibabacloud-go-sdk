@@ -48,13 +48,13 @@ type DescribeHALogsResponseBody struct {
 	//
 	// polardb_mysql_rw
 	DBInstanceType *string `json:"DBInstanceType,omitempty" xml:"DBInstanceType,omitempty"`
-	// The list of primary/secondary switchover logs.
+	// The primary/secondary switchover log list.
 	HaLogItems []*DescribeHALogsResponseBodyHaLogItems `json:"HaLogItems,omitempty" xml:"HaLogItems,omitempty" type:"Repeated"`
 	// Indicates whether primary/secondary switchover records exist. Valid values:
 	//
-	// - **1**: No records exist.
+	// - **1**: The records do not exist.
 	//
-	// - **0**: Records exist.
+	// - **0**: The records exist.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type DescribeHALogsResponseBody struct {
 	//
 	// 10
 	ItemsNumbers *int32 `json:"ItemsNumbers,omitempty" xml:"ItemsNumbers,omitempty"`
-	// The page number. The value is a positive integer that does not exceed the maximum value of the Integer data type. Default value: 1.
+	// The page number. The value must be a positive integer that does not exceed the maximum value of the INTEGER data type. Default value: 1.
 	//
 	// example:
 	//
@@ -195,13 +195,13 @@ func (s *DescribeHALogsResponseBody) Validate() error {
 }
 
 type DescribeHALogsResponseBodyHaLogItems struct {
-	// The switchover cause code.
+	// The cause code of the switchover.
 	//
 	// example:
 	//
 	// Platform.Ha.AuroraService.ManualOperations
 	SwitchCauseCode *string `json:"SwitchCauseCode,omitempty" xml:"SwitchCauseCode,omitempty"`
-	// The switchover cause.
+	// The cause of the switchover.
 	//
 	// example:
 	//
@@ -209,7 +209,7 @@ type DescribeHALogsResponseBodyHaLogItems struct {
 	SwitchCauseDetail *string `json:"SwitchCauseDetail,omitempty" xml:"SwitchCauseDetail,omitempty"`
 	// The end time of the switchover.
 	//
-	// The time is in ISO 8601 format in UTC (format: YYYY-MM-DDTHH:mm:ssZ).
+	// The time is displayed in the ISO 8601 standard in the `YYYY-MM-DDTHH:mm:ssZ` format. The time is in UTC.
 	//
 	// example:
 	//
@@ -223,7 +223,7 @@ type DescribeHALogsResponseBodyHaLogItems struct {
 	SwitchId *string `json:"SwitchId,omitempty" xml:"SwitchId,omitempty"`
 	// The start time of the switchover.
 	//
-	// The time is in ISO 8601 format in UTC (format: YYYY-MM-DDTHH:mm:ssZ).
+	// The time is displayed in the ISO 8601 standard in the `YYYY-MM-DDTHH:mm:ssZ` format. The time is in UTC.
 	//
 	// example:
 	//

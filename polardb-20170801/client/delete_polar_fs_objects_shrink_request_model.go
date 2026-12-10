@@ -24,15 +24,15 @@ type DeletePolarFsObjectsShrinkRequest struct {
 	//
 	// pc-***
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The list of files to delete. Parameter value examples:
+	// The list of files to be deleted. Parameter value examples:
 	//
-	// - **Cold Storage Edition*	- Example directory path to delete: test001/
+	// - **Cold Storage Edition*	- Example directory path to be deleted: test001/
 	//
-	// - **Cold Storage Edition*	- Example file path to delete: test001/file.txt
+	// - **Cold Storage Edition*	- Example file path to be deleted: test001/file.txt
 	//
-	// - **Basic Edition*	- Example directory path to delete: /dir
+	// - **Basic Edition*	- Example directory path to be deleted: /dir
 	//
-	// - **Basic Edition*	- Example file path to delete: /dir/file.txt
+	// - **Basic Edition*	- Example file path to be deleted: /dir/file.txt
 	//
 	// This parameter is required.
 	ObjectsToDeleteShrink *string `json:"ObjectsToDelete,omitempty" xml:"ObjectsToDelete,omitempty"`

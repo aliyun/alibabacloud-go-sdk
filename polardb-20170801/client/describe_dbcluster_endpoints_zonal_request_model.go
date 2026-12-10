@@ -28,7 +28,7 @@ type iDescribeDBClusterEndpointsZonalRequest interface {
 type DescribeDBClusterEndpointsZonalRequest struct {
 	// The cluster ID.
 	//
-	// > Note: Only edge cluster (Zonal) IDs are supported. Regular PolarDB cluster IDs are not supported. You can call DescribeDBClustersZonal to retrieve the list of edge clusters.
+	// > Note: Only the cluster IDs of edge clusters (Zonal) are supported. Regular PolarDB cluster IDs are not supported. You can call DescribeDBClustersZonal to obtain the list of edge clusters.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type DescribeDBClusterEndpointsZonalRequest struct {
 	//
 	// pe-*************
 	DBEndpointId *string `json:"DBEndpointId,omitempty" xml:"DBEndpointId,omitempty"`
-	// Specifies whether to return AI node information.
+	// Specifies whether to return the information of AI nodes.
 	//
 	// example:
 	//

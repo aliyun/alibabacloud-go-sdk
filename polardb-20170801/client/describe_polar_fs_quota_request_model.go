@@ -44,7 +44,7 @@ type DescribePolarFsQuotaRequest struct {
 	//
 	// pfs-2ze0i74ka607*****
 	PolarFsInstanceId *string `json:"PolarFsInstanceId,omitempty" xml:"PolarFsInstanceId,omitempty"`
-	// The type of the quota to query.
+	// The type of quota to query.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type DescribePolarFsQuotaRequest struct {
 	QuotaType *string `json:"QuotaType,omitempty" xml:"QuotaType,omitempty"`
 	// The region ID.
 	//
-	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to view all available regions under the current account, including the region IDs.
+	// > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/98041.html) operation to view all available regions under the current account, including region IDs.
 	//
 	// example:
 	//

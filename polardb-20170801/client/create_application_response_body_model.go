@@ -23,6 +23,8 @@ type iCreateApplicationResponseBody interface {
 	GetResourceAvailable() *bool
 	SetResourceGroupId(v string) *CreateApplicationResponseBody
 	GetResourceGroupId() *string
+	SetUseModelSpace(v bool) *CreateApplicationResponseBody
+	GetUseModelSpace() *bool
 }
 
 type CreateApplicationResponseBody struct {
@@ -40,7 +42,7 @@ type CreateApplicationResponseBody struct {
 	//
 	// myapp
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the generated order.
+	// The generated order ID.
 	//
 	// example:
 	//
@@ -58,12 +60,18 @@ type CreateApplicationResponseBody struct {
 	//
 	// true
 	ResourceAvailable *bool `json:"ResourceAvailable,omitempty" xml:"ResourceAvailable,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
 	// rg-********************
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// Indicates whether the model space is used. This parameter is returned when DryRun is set to true.
+	//
+	// example:
+	//
+	// true
+	UseModelSpace *bool `json:"UseModelSpace,omitempty" xml:"UseModelSpace,omitempty"`
 }
 
 func (s CreateApplicationResponseBody) String() string {
@@ -102,6 +110,10 @@ func (s *CreateApplicationResponseBody) GetResourceGroupId() *string {
 	return s.ResourceGroupId
 }
 
+func (s *CreateApplicationResponseBody) GetUseModelSpace() *bool {
+	return s.UseModelSpace
+}
+
 func (s *CreateApplicationResponseBody) SetApplicationId(v string) *CreateApplicationResponseBody {
 	s.ApplicationId = &v
 	return s
@@ -134,6 +146,11 @@ func (s *CreateApplicationResponseBody) SetResourceAvailable(v bool) *CreateAppl
 
 func (s *CreateApplicationResponseBody) SetResourceGroupId(v string) *CreateApplicationResponseBody {
 	s.ResourceGroupId = &v
+	return s
+}
+
+func (s *CreateApplicationResponseBody) SetUseModelSpace(v bool) *CreateApplicationResponseBody {
+	s.UseModelSpace = &v
 	return s
 }
 

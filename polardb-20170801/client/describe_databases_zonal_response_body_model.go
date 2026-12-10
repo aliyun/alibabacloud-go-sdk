@@ -26,7 +26,7 @@ type iDescribeDatabasesZonalResponseBody interface {
 type DescribeDatabasesZonalResponseBody struct {
 	// The details of the databases.
 	Databases []*DescribeDatabasesZonalResponseBodyDatabases `json:"Databases,omitempty" xml:"Databases,omitempty" type:"Repeated"`
-	// The maximum number of entries to return in this call.
+	// The maximum number of entries to return for the current request.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ type DescribeDatabasesZonalResponseBodyDatabases struct {
 	//
 	// MySQL
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The ID of the primary node that corresponds to the database in a Multi-master Cluster (Database/Table) Edition cluster.
+	// The ID of the primary node corresponding to the database in a Multi-master Cluster (Database/Table) cluster.
 	//
 	// example:
 	//
@@ -283,15 +283,15 @@ type DescribeDatabasesZonalResponseBodyDatabasesAccounts struct {
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
 	// The permissions of the account. Valid values:
 	//
-	// 	- **ReadWrite**: read and write
+	// 	- **ReadWrite**: read and write permissions
 	//
-	// 	- **ReadOnly**: read-only
+	// 	- **ReadOnly**: read-only permissions
 	//
-	// 	- **DMLOnly**: DML only
+	// 	- **DMLOnly**: DML-only permissions
 	//
-	// 	- **DDLOnly**: DDL only
+	// 	- **DDLOnly**: DDL-only permissions
 	//
-	// 	- **ReadIndex**: read and index
+	// 	- **ReadIndex**: read-only and index permissions
 	//
 	// example:
 	//
@@ -311,9 +311,9 @@ type DescribeDatabasesZonalResponseBodyDatabasesAccounts struct {
 	AccountStatus *string `json:"AccountStatus,omitempty" xml:"AccountStatus,omitempty"`
 	// The authorization status. Valid values:
 	//
-	// - **Empowering**: The account is being authorized.
+	// - **Empowering**: The authorization is in progress.
 	//
-	// - **Empowered**: The account is authorized.
+	// - **Empowered**: The authorization is complete.
 	//
 	// - **Removing**: The permissions are being revoked.
 	//

@@ -81,6 +81,8 @@ type iCreateApplicationShrinkRequest interface {
 	GetSecurityIPList() *string
 	SetSecurityIPType(v string) *CreateApplicationShrinkRequest
 	GetSecurityIPType() *string
+	SetShouldUseModelSpace(v bool) *CreateApplicationShrinkRequest
+	GetShouldUseModelSpace() *bool
 	SetSkillTemplateId(v string) *CreateApplicationShrinkRequest
 	GetSkillTemplateId() *string
 	SetStoragesShrink(v string) *CreateApplicationShrinkRequest
@@ -108,13 +110,13 @@ type CreateApplicationShrinkRequest struct {
 	//
 	// pm-xxxxxx
 	AIDBClusterId *string `json:"AIDBClusterId,omitempty" xml:"AIDBClusterId,omitempty"`
-	// The specifications of the AgenticDB branch.
+	// The AgenticDB branch specifications.
 	//
 	// example:
 	//
 	// {"DBClusterId":"pagc-2zea920mcvd5o87","TenantId":"t-cfc2d7df0e59439681f0087f51","ProjectId":"proj-d7849d0050664c758af795d468","BranchId":"br-9054b3b7649e4c0d977bd0df37","ForkFromBranch":true,"ForkFromApplicationId":"pa-source"}
 	AgenticDBBranchSpecShrink *string `json:"AgenticDBBranchSpec,omitempty" xml:"AgenticDBBranchSpec,omitempty"`
-	// The ID of the AgenticDB cluster.
+	// The AgenticDB cluster ID.
 	//
 	// example:
 	//
@@ -122,13 +124,13 @@ type CreateApplicationShrinkRequest struct {
 	AgenticDBClusterId *string `json:"AgenticDBClusterId,omitempty" xml:"AgenticDBClusterId,omitempty"`
 	// The application type. Valid values:
 	//
-	// - supabase: Specify this value to create a managed Supabase application.
+	// - supabase: Create a managed Supabase application.
 	//
-	// - raycluster: Specify this value to create a managed Ray Cluster application.
+	// - raycluster: Create a managed Ray Cluster application.
 	//
-	// - polarclaw: Specify this value to create a managed PolarClaw application.
+	// - polarclaw: Create a managed PolarClaw application.
 	//
-	// - mem0: Specify this value to create a memory service application. The ApplicationId of this application type can be used in CreateApplicationPrompt. When you create this type of application, you must also configure the VPC, security group, and model or instance parameters as required.
+	// - mem0: Create a memory service application. The ApplicationId of this type of application can be used for CreateApplicationPrompt. When creating the application, you must also configure the VPC, security group, and model or instance parameters as required.
 	//
 	// This parameter is required.
 	//
@@ -158,13 +160,13 @@ type CreateApplicationShrinkRequest struct {
 	//
 	// {"github":{"authAppId":"example-app-id","authAppSecret":"example-secret","trustedDomain":"example.com"}}
 	AuthProviderConfig *string `json:"AuthProviderConfig,omitempty" xml:"AuthProviderConfig,omitempty"`
-	// Specifies whether automatic creation is enabled and whether to attach and associate with an EIP.
+	// Specifies whether an EIP is automatically created and attached.
 	AutoAllocatePublicEip *bool `json:"AutoAllocatePublicEip,omitempty" xml:"AutoAllocatePublicEip,omitempty"`
-	// Specifies whether to automatically create a Polarlakebase cold storage instance. Valid values:
+	// Specifies whether to automatically create a PolarLakebase cold storage instance. Valid values:
 	//
-	// 	- false: Does not automatically create the instance. This is the default value.
+	// 	- false (default): Do not automatically create.
 	//
-	// 	- true: Automatically creates the instance.
+	// 	- true: Automatically create.
 	//
 	// example:
 	//
@@ -178,9 +180,9 @@ type CreateApplicationShrinkRequest struct {
 	AutoRenew *bool `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
 	// Specifies whether to automatically use a coupon. Valid values:
 	//
-	// - true: Uses the coupon. This is the default value.
+	// - true (default): Use a coupon.
 	//
-	// - false: Does not use the coupon.
+	// - false: Do not use a coupon.
 	//
 	// example:
 	//
@@ -188,7 +190,7 @@ type CreateApplicationShrinkRequest struct {
 	AutoUseCoupon *bool `json:"AutoUseCoupon,omitempty" xml:"AutoUseCoupon,omitempty"`
 	// The list of custom application subcomponents.
 	ComponentsShrink *string `json:"Components,omitempty" xml:"Components,omitempty"`
-	// The ID of the PolarDB instance on which the application depends.
+	// The ID of the PolarDB instance that the application depends on.
 	//
 	// example:
 	//
@@ -200,15 +202,15 @@ type CreateApplicationShrinkRequest struct {
 	//
 	// myapp
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The expected list of DNAT entries. This parameter must be specified together with VpcNatGatewayId. You can leave this parameter empty to indicate that no DNAT entries are created.
+	// The expected list of DNAT entries for NAT mapping. Specify this parameter together with VpcNatGatewayId. This parameter can be left empty, which indicates that no DNAT entries are created.
 	DnatEntriesShrink *string `json:"DnatEntries,omitempty" xml:"DnatEntries,omitempty"`
-	// The dedicated NAT IP address allocated for DNAT, which is separate from the SNAT IP address. The IP address must belong to the NAT gateway, be in the available state, and the vSwitch where the gateway resides must belong to a primary CIDR block reachable from the office network. This parameter must be specified together with VpcNatGatewayId. Prerequisite: An SNAT entry is associated with the vSwitch where the application resides.
+	// The dedicated DNAT IP address allocated by the customer for NAT mapping, which is separate from the SNAT IP address. The IP address must belong to the NAT gateway, be in the available state, and the vSwitch where the gateway resides must belong to the primary CIDR block reachable from the office network. Specify this parameter together with VpcNatGatewayId. Prerequisite: An SNAT entry is bound to the vSwitch where the application resides.
 	//
 	// example:
 	//
 	// 10.64.0.10
 	DnatIpAddress *string `json:"DnatIpAddress,omitempty" xml:"DnatIpAddress,omitempty"`
-	// Specifies whether to perform a dry run. Default value: false. If you set this parameter to true, only parameter and resource validations are performed, and no resources are actually created.
+	// Specifies whether to perform a dry run. Default value: `false`. If you set this parameter to `true`, only parameter and resource validation is performed, and no resources are actually created.
 	//
 	// example:
 	//
@@ -216,9 +218,9 @@ type CreateApplicationShrinkRequest struct {
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The list of custom service endpoints. By default, a VPC endpoint is created.
 	EndpointsShrink *string `json:"Endpoints,omitempty" xml:"Endpoints,omitempty"`
-	// The required parameters for knowledge applications.
+	// The required parameters for the knowledge application.
 	KnowledgeApplicationSpecShrink *string `json:"KnowledgeApplicationSpec,omitempty" xml:"KnowledgeApplicationSpec,omitempty"`
-	// The required parameters for mem0 applications.
+	// The required parameters for the mem0 application.
 	MemApplicationSpecShrink *string `json:"MemApplicationSpec,omitempty" xml:"MemApplicationSpec,omitempty"`
 	// The API of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
 	//
@@ -232,19 +234,19 @@ type CreateApplicationShrinkRequest struct {
 	//
 	// sk-xxxxxx
 	ModelApiKey *string `json:"ModelApiKey,omitempty" xml:"ModelApiKey,omitempty"`
-	// The endpoint of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
+	// The base URL of the model. This parameter takes effect only when ApplicationType is set to polarclaw.
 	//
 	// example:
 	//
 	// https://dashscope.aliyuncs.com/compatible-mode/v1
 	ModelBaseUrl *string `json:"ModelBaseUrl,omitempty" xml:"ModelBaseUrl,omitempty"`
-	// The model source. Valid values:
+	// The source of the model. Valid values:
 	//
-	// 	- bailian: Model Studio model.
+	// - bailian: Model Studio models.
 	//
-	// 	- custom: Custom model.
+	// - custom: Custom models.
 	//
-	// 	- maas: PolarDB model operator.
+	// - maas: PolarDB model operator.
 	//
 	// example:
 	//
@@ -270,7 +272,9 @@ type CreateApplicationShrinkRequest struct {
 	//
 	// Year
 	Period *string `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The ID of the Polarlakebase cold storage or high-performance instance. By default, this parameter is empty. If you specify this parameter, the corresponding storage is mounted to the application. This parameter is supported only for the following applications:
+	// The instance ID of the PolarLakebase cold storage or high-performance instance. Default value: empty. If you specify this parameter, the corresponding storage is mounted to the application.
+	//
+	// This parameter is supported only for the following applications:
 	//
 	// - supabase
 	//
@@ -292,7 +296,7 @@ type CreateApplicationShrinkRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
@@ -304,13 +308,13 @@ type CreateApplicationShrinkRequest struct {
 	//
 	// sg-********************
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The name of the IP address whitelist group. Default value: default.
+	// The name of the IP address whitelist group. Default value: `default`.
 	//
 	// example:
 	//
 	// default
 	SecurityIPArrayName *string `json:"SecurityIPArrayName,omitempty" xml:"SecurityIPArrayName,omitempty"`
-	// The IP address whitelist. If you do not specify this parameter, the default value 127.0.0.1 is used.
+	// The IP address whitelist. If you do not specify this parameter, the default value `127.0.0.1` is used.
 	//
 	// example:
 	//
@@ -322,19 +326,25 @@ type CreateApplicationShrinkRequest struct {
 	//
 	// ipv4
 	SecurityIPType *string `json:"SecurityIPType,omitempty" xml:"SecurityIPType,omitempty"`
-	// The ID of the skill template.
+	// Specifies whether to apply for the use of model space. This parameter takes effect only for Mem0 applications. The final admission is determined by the server.
+	//
+	// example:
+	//
+	// true
+	ShouldUseModelSpace *bool `json:"ShouldUseModelSpace,omitempty" xml:"ShouldUseModelSpace,omitempty"`
+	// The skill template ID.
 	//
 	// example:
 	//
 	// pst-123456
 	SkillTemplateId *string `json:"SkillTemplateId,omitempty" xml:"SkillTemplateId,omitempty"`
-	// The list of storage resources for the application.
+	// The list of application storages.
 	//
 	// example:
 	//
 	// [{"StorageType":"oss","StorageInstanceId":"pfs-xxxx","EndpointId":"pe-xxxx"}]
 	StoragesShrink *string `json:"Storages,omitempty" xml:"Storages,omitempty"`
-	// The tags.
+	// The tag.
 	Tag []*CreateApplicationShrinkRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// The target version.
 	//
@@ -342,25 +352,25 @@ type CreateApplicationShrinkRequest struct {
 	//
 	// latest
 	TargetVersion *string `json:"TargetVersion,omitempty" xml:"TargetVersion,omitempty"`
-	// The subscription duration.
+	// The subscription period.
 	//
 	// example:
 	//
 	// 1
 	UsedTime *string `json:"UsedTime,omitempty" xml:"UsedTime,omitempty"`
-	// The vSwitch ID. Default value: the current vSwitch in the primary zone of the instance.
+	// The vSwitch ID. Default value: the vSwitch in the primary zone of the instance.
 	//
 	// example:
 	//
 	// vsw-*********************
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The ID of the virtual private cloud (VPC).
+	// The VPC ID.
 	//
 	// example:
 	//
 	// vpc-********************
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The VPC NAT gateway ID of the self-managed VPC NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The NAT gateway must be in the same VPC as the application, be of the private network (intranet) type, and be in the active state.
+	// The NAT gateway ID of the customer-managed VPC NAT gateway for NAT mapping. If you specify this parameter, NAT mapping is enabled when the instance is created. The NAT gateway must be in the same VPC as the application, use the private network type (intranet), and be in the active state.
 	//
 	// example:
 	//
@@ -524,6 +534,10 @@ func (s *CreateApplicationShrinkRequest) GetSecurityIPList() *string {
 
 func (s *CreateApplicationShrinkRequest) GetSecurityIPType() *string {
 	return s.SecurityIPType
+}
+
+func (s *CreateApplicationShrinkRequest) GetShouldUseModelSpace() *bool {
+	return s.ShouldUseModelSpace
 }
 
 func (s *CreateApplicationShrinkRequest) GetSkillTemplateId() *string {
@@ -739,6 +753,11 @@ func (s *CreateApplicationShrinkRequest) SetSecurityIPList(v string) *CreateAppl
 
 func (s *CreateApplicationShrinkRequest) SetSecurityIPType(v string) *CreateApplicationShrinkRequest {
 	s.SecurityIPType = &v
+	return s
+}
+
+func (s *CreateApplicationShrinkRequest) SetShouldUseModelSpace(v bool) *CreateApplicationShrinkRequest {
+	s.ShouldUseModelSpace = &v
 	return s
 }
 

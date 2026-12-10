@@ -26,13 +26,13 @@ type ApplyApplicationPromptsRequest struct {
 	//
 	// pa-**************
 	ApplicationId *string `json:"ApplicationId,omitempty" xml:"ApplicationId,omitempty"`
-	// The list of prompt IDs to disable. You must provide a non-empty list for at least one of EnabledPromptIds and DisabledPromptIds. Otherwise, the InvalidApplicationPromptId.Malformed error is returned.
+	// The list of prompt IDs to disable. You must specify at least one non-empty list for EnabledPromptIds or DisabledPromptIds. Otherwise, the InvalidApplicationPromptId.Malformed error is returned.
 	//
 	// example:
 	//
 	// ["papt-************"]
 	DisabledPromptIds []*string `json:"DisabledPromptIds,omitempty" xml:"DisabledPromptIds,omitempty" type:"Repeated"`
-	// The list of prompt IDs to enable. You must provide a non-empty list for at least one of EnabledPromptIds and DisabledPromptIds. Otherwise, the InvalidApplicationPromptId.Malformed error is returned.
+	// The list of prompt IDs to enable. You must specify at least one non-empty list for EnabledPromptIds or DisabledPromptIds. Otherwise, the InvalidApplicationPromptId.Malformed error is returned.
 	//
 	// example:
 	//
