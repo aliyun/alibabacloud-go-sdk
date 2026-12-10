@@ -16,7 +16,7 @@ type iRemoveFingerprintFromOIDCProviderResponseBody interface {
 }
 
 type RemoveFingerprintFromOIDCProviderResponseBody struct {
-	// The information about the OIDC IdP.
+	// The OIDC IdP information.
 	OIDCProvider *RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider `json:"OIDCProvider,omitempty" xml:"OIDCProvider,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,55 +62,67 @@ func (s *RemoveFingerprintFromOIDCProviderResponseBody) Validate() error {
 }
 
 type RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider struct {
-	// The Alibaba Cloud Resource Name (ARN) of the OIDC IdP.
+	// The ARN of the OIDC IdP.
 	//
 	// example:
 	//
 	// acs:ram::177242285274****:oidc-provider/TestOIDCProvider
 	Arn *string `json:"Arn,omitempty" xml:"Arn,omitempty"`
-	// The ID of the client. If multiple client IDs are returned, the client IDs are separated by commas (,).
+	// The client IDs. Multiple IDs are separated by commas (,).
 	//
 	// example:
 	//
 	// 0oa4u6l8x5WoaVbd****
 	ClientIds *string `json:"ClientIds,omitempty" xml:"ClientIds,omitempty"`
-	// The time when the OIDC IdP was created. The time is displayed in UTC.
+	// The creation time in UTC.
 	//
 	// example:
 	//
 	// 2021-11-11T06:56:03Z
 	CreateDate *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
+	// The custom claims specified as conditions for the RAM access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format, valid values: string and array) fields. You can specify up to 10 claims, and the claim names must be unique.
+	//
+	// Claim name: The name can contain letters, digits, and the following special characters: . _ -. The name can be up to 128 characters in length. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.
+	//
+	// Claim format: Valid values are string and array.
+	//
+	// example:
+	//
+	// [{"Name":"groups","Format":"array"},{"Name":"department","Format":"string"}]
+	CustomConditionClaims *string `json:"CustomConditionClaims,omitempty" xml:"CustomConditionClaims,omitempty"`
 	// The description of the OIDC IdP.
 	//
 	// example:
 	//
 	// This is a new OIDC Provider.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The fingerprint of the HTTPS certificate. If multiple fingerprints are returned, the fingerprints are separated by commas (,).
+	// The verification fingerprints of the HTTPS CA certificate. Multiple fingerprints are separated by commas (,).
 	//
 	// example:
 	//
 	// 5938fd4d98bab03faadb97b34396831e3780****
 	Fingerprints *string `json:"Fingerprints,omitempty" xml:"Fingerprints,omitempty"`
-	// The timestamp when the OIDC IdP was created.
+	// The creation timestamp.
 	//
 	// example:
 	//
 	// 1636613763000
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The timestamp when the OIDC IdP was modified.
+	// The update timestamp.
 	//
 	// example:
 	//
 	// 1636706309000
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The earliest time when an external IdP can issue an ID token. If the value of the iat field in the ID token is later than the current time, the request is rejected. Unit: hours. Valid values: 1 to 168.
+	// The earliest issuance time allowed for an external IdP to issue an ID token. If the difference between the current time and the value of the iat field in the ID token is greater than this value, the request is rejected.
+	//
+	// Unit: hours. Valid values: 1 to 168.
 	//
 	// example:
 	//
 	// 12
 	IssuanceLimitTime *int64 `json:"IssuanceLimitTime,omitempty" xml:"IssuanceLimitTime,omitempty"`
-	// The URL of the issuer.
+	// The issuer URL of the OIDC IdP.
 	//
 	// example:
 	//
@@ -122,7 +134,7 @@ type RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider struct {
 	//
 	// TestOIDCProvider
 	OIDCProviderName *string `json:"OIDCProviderName,omitempty" xml:"OIDCProviderName,omitempty"`
-	// The time when the OIDC IdP was modified. The time is displayed in UTC.
+	// The update time in UTC.
 	//
 	// example:
 	//
@@ -148,6 +160,10 @@ func (s *RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider) GetClientIds
 
 func (s *RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider) GetCreateDate() *string {
 	return s.CreateDate
+}
+
+func (s *RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider) GetCustomConditionClaims() *string {
+	return s.CustomConditionClaims
 }
 
 func (s *RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider) GetDescription() *string {
@@ -194,6 +210,11 @@ func (s *RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider) SetClientIds
 
 func (s *RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider) SetCreateDate(v string) *RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider {
 	s.CreateDate = &v
+	return s
+}
+
+func (s *RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider) SetCustomConditionClaims(v string) *RemoveFingerprintFromOIDCProviderResponseBodyOIDCProvider {
+	s.CustomConditionClaims = &v
 	return s
 }
 

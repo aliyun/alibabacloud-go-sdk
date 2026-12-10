@@ -16,7 +16,7 @@ type iCreateAccessKeyResponseBody interface {
 }
 
 type CreateAccessKeyResponseBody struct {
-	// The information about the AccessKey pair.
+	// The access key.
 	AccessKey *CreateAccessKeyResponseBodyAccessKey `json:"AccessKey,omitempty" xml:"AccessKey,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,29 +62,29 @@ func (s *CreateAccessKeyResponseBody) Validate() error {
 }
 
 type CreateAccessKeyResponseBodyAccessKey struct {
-	// The AccessKey ID.
+	// The access key ID.
 	//
 	// example:
 	//
 	// yourAccessKeyID
 	AccessKeyId *string `json:"AccessKeyId,omitempty" xml:"AccessKeyId,omitempty"`
-	// The AccessKey secret.
+	// The access key.
 	//
 	// example:
 	//
 	// yourAccessKeySecret
 	AccessKeySecret *string `json:"AccessKeySecret,omitempty" xml:"AccessKeySecret,omitempty"`
-	// The time when the AccessKey pair was created.
+	// The creation time of the access key. Format: RFC 3339 (UTC). Example: 2020-10-15T08:08:54Z.
 	//
 	// example:
 	//
 	// 2020-10-15T08:08:54Z
 	CreateDate *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
-	// The status of the AccessKey pair. Valid values:
+	// The status of the access key. Valid values:
 	//
-	// - Active
+	// - Active: Activated.
 	//
-	// - Inactive
+	// - Inactive: Disabled.
 	//
 	// example:
 	//

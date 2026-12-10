@@ -16,7 +16,7 @@ type iDeleteServiceCredentialRequest interface {
 }
 
 type DeleteServiceCredentialRequest struct {
-	// The service credential ID.
+	// The ID of the service credential.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type DeleteServiceCredentialRequest struct {
 	//
 	// SC****************
 	ServiceCredentialId *string `json:"ServiceCredentialId,omitempty" xml:"ServiceCredentialId,omitempty"`
-	// The logon name of the Resource Access Management (RAM) user. If this parameter is not specified, the service credential of the identity that invokes this operation is deleted.
+	// The logon name of the Resource Access Management (RAM) user. If you do not specify this parameter, the service credential under the identity used to invoke the operation is deleted.
 	//
 	// if can be null:
 	// false

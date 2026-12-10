@@ -16,7 +16,7 @@ type iGetAppSecretRequest interface {
 }
 
 type GetAppSecretRequest struct {
-	// The ID of the application.
+	// The application ID.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetAppSecretRequest struct {
 	//
 	// 472457090344041****
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The ID of the application secret.
+	// The app secret ID.
 	//
 	// This parameter is required.
 	//

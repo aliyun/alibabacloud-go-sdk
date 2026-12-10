@@ -64,29 +64,27 @@ func (s *GetServiceCredentialResponseBody) Validate() error {
 type GetServiceCredentialResponseBodyServiceCredential struct {
 	// The creation time.
 	//
-	// Format: RFC 3339 (UTC), for example, 2026-03-15T09:20:58Z.
+	// Format: RFC 3339 (UTC). Example: 2026-03-15T09:20:58Z.
 	//
 	// example:
 	//
 	// 2026-03-15T09:20:58Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The expiration time.
+	// The expiration time. This field is not returned for permanently valid service credentials.
 	//
-	// This field is not returned for permanent service credentials.
-	//
-	// Format: RFC 3339 (UTC), for example, 2026-04-15T09:20:58Z.
+	// Format: RFC 3339 (UTC). Example: 2026-04-15T09:20:58Z.
 	//
 	// example:
 	//
 	// 2026-04-15T09:20:58Z
 	ExpirationTime *string `json:"ExpirationTime,omitempty" xml:"ExpirationTime,omitempty"`
-	// The service credential ID.
+	// The ID of the service credential.
 	//
 	// example:
 	//
 	// SC***************
 	ServiceCredentialId *string `json:"ServiceCredentialId,omitempty" xml:"ServiceCredentialId,omitempty"`
-	// The service credential name.
+	// The name of the service credential.
 	//
 	// example:
 	//
@@ -98,7 +96,7 @@ type GetServiceCredentialResponseBodyServiceCredential struct {
 	//
 	// xxx.aliyuncs.com
 	ServiceName *string `json:"ServiceName,omitempty" xml:"ServiceName,omitempty"`
-	// The service credential status.
+	// The status of the service credential.
 	//
 	// example:
 	//

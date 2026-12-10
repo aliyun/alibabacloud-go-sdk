@@ -92,6 +92,16 @@ type UpdateApplicationResponseBodyApplication struct {
 	//
 	// WebApp
 	AppType *string `json:"AppType,omitempty" xml:"AppType,omitempty"`
+	// The application assignment type. Valid values:
+	//
+	// + AllowAll: Full assignment. All RAM users and roles under the account are allowed to use the application.
+	//
+	// + OnDemand: On-demand assignment. Only specified RAM users and roles under the account are allowed to use the application.
+	//
+	// example:
+	//
+	// AlloAll
+	AssignmentType *string `json:"AssignmentType,omitempty" xml:"AssignmentType,omitempty"`
 	// The creation time.
 	//
 	// Format: RFC 3339 (UTC). Example: 2020-10-23T08:06:57Z.
@@ -100,7 +110,7 @@ type UpdateApplicationResponseBodyApplication struct {
 	//
 	// 2020-10-23T08:06:57Z
 	CreateDate *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
-	// The permission scope information of the application.
+	// The application permission scope information.
 	DelegatedScope *UpdateApplicationResponseBodyApplicationDelegatedScope `json:"DelegatedScope,omitempty" xml:"DelegatedScope,omitempty" type:"Struct"`
 	// The display name of the application.
 	//
@@ -108,12 +118,22 @@ type UpdateApplicationResponseBodyApplication struct {
 	//
 	// NewApp
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// Indicates whether the application is allowed to be installed by other accounts.
+	// Indicates whether the application can be installed by other accounts.
 	//
 	// example:
 	//
 	// true
 	IsMultiTenant *bool `json:"IsMultiTenant,omitempty" xml:"IsMultiTenant,omitempty"`
+	// Specifies whether user authorization is required. Valid values:
+	//
+	// + true: User authorization is required.
+	//
+	// + false: User authorization is not required.
+	//
+	// example:
+	//
+	// true
+	NeedPrincipalConsent *bool `json:"NeedPrincipalConsent,omitempty" xml:"NeedPrincipalConsent,omitempty"`
 	// The OAuth protocol version of the application. Valid values:
 	//
 	// + `2.0`: OAuth 2.0 protocol.
@@ -175,6 +195,10 @@ func (s *UpdateApplicationResponseBodyApplication) GetAppType() *string {
 	return s.AppType
 }
 
+func (s *UpdateApplicationResponseBodyApplication) GetAssignmentType() *string {
+	return s.AssignmentType
+}
+
 func (s *UpdateApplicationResponseBodyApplication) GetCreateDate() *string {
 	return s.CreateDate
 }
@@ -189,6 +213,10 @@ func (s *UpdateApplicationResponseBodyApplication) GetDisplayName() *string {
 
 func (s *UpdateApplicationResponseBodyApplication) GetIsMultiTenant() *bool {
 	return s.IsMultiTenant
+}
+
+func (s *UpdateApplicationResponseBodyApplication) GetNeedPrincipalConsent() *bool {
+	return s.NeedPrincipalConsent
 }
 
 func (s *UpdateApplicationResponseBodyApplication) GetProtocolVersion() *string {
@@ -236,6 +264,11 @@ func (s *UpdateApplicationResponseBodyApplication) SetAppType(v string) *UpdateA
 	return s
 }
 
+func (s *UpdateApplicationResponseBodyApplication) SetAssignmentType(v string) *UpdateApplicationResponseBodyApplication {
+	s.AssignmentType = &v
+	return s
+}
+
 func (s *UpdateApplicationResponseBodyApplication) SetCreateDate(v string) *UpdateApplicationResponseBodyApplication {
 	s.CreateDate = &v
 	return s
@@ -253,6 +286,11 @@ func (s *UpdateApplicationResponseBodyApplication) SetDisplayName(v string) *Upd
 
 func (s *UpdateApplicationResponseBodyApplication) SetIsMultiTenant(v bool) *UpdateApplicationResponseBodyApplication {
 	s.IsMultiTenant = &v
+	return s
+}
+
+func (s *UpdateApplicationResponseBodyApplication) SetNeedPrincipalConsent(v bool) *UpdateApplicationResponseBodyApplication {
+	s.NeedPrincipalConsent = &v
 	return s
 }
 

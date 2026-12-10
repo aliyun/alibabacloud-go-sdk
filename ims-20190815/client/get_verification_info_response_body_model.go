@@ -25,8 +25,12 @@ type GetVerificationInfoResponseBody struct {
 	// B182C041-8C64-5F2F-A07B-FC67FAF89CF9
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The security email address information.
+	//
+	// This field is returned in the response only if the user has configured the security email address verification method. Otherwise, this field is not returned.
 	SecurityEmailDevice *GetVerificationInfoResponseBodySecurityEmailDevice `json:"SecurityEmailDevice,omitempty" xml:"SecurityEmailDevice,omitempty" type:"Struct"`
 	// The secure phone information.
+	//
+	// This field is returned in the response only if the user has configured the secure phone verification method. Otherwise, this field is not returned.
 	SecurityPhoneDevice *GetVerificationInfoResponseBodySecurityPhoneDevice `json:"SecurityPhoneDevice,omitempty" xml:"SecurityPhoneDevice,omitempty" type:"Struct"`
 }
 

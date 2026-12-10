@@ -22,9 +22,7 @@ type iListServiceCredentialsRequest interface {
 }
 
 type ListServiceCredentialsRequest struct {
-	// Specifies whether to query service credentials for all Resource Access Management (RAM) users under the Alibaba Cloud account.
-	//
-	// When the value is true, you cannot specify UserPrincipalName at the same time.
+	// Specifies whether to query the service credentials of all Resource Access Management (RAM) users under the Alibaba Cloud account. If you set this parameter to true, you cannot specify UserPrincipalName.
 	//
 	// if can be null:
 	// false
@@ -42,7 +40,7 @@ type ListServiceCredentialsRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token used to retrieve the next page of results. This parameter is not required for the first API call.
+	// The token used to retrieve the next page of results. You do not need to specify this parameter for the first API call.
 	//
 	// if can be null:
 	// false
@@ -57,9 +55,7 @@ type ListServiceCredentialsRequest struct {
 	//
 	// xxx.aliyuncs.com
 	ServiceName *string `json:"ServiceName,omitempty" xml:"ServiceName,omitempty"`
-	// The logon name of the Resource Access Management (RAM) user.
-	//
-	// Queries the service credentials of the specified RAM user.
+	// The logon name of the Resource Access Management (RAM) user. Specify this parameter to query the service credentials of a specific Resource Access Management (RAM) user.
 	//
 	// example:
 	//

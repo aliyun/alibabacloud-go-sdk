@@ -14,7 +14,7 @@ type iListPasskeysRequest interface {
 }
 
 type ListPasskeysRequest struct {
-	// The logon name of the RAM user.
+	// The logon name of the RAM user. A user identifier is required when you call this operation. Specify this parameter when you use the parameters in this document. If this parameter is not provided, the operation returns `MissingUserIdOrUserPrincipalName`.
 	//
 	// example:
 	//

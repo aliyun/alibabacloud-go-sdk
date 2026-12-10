@@ -14,7 +14,7 @@ type iCreateAppSecretRequest interface {
 }
 
 type CreateAppSecretRequest struct {
-	// The ID of the application.
+	// The application ID.
 	//
 	// This parameter is required.
 	//

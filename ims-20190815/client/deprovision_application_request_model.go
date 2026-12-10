@@ -14,7 +14,7 @@ type iDeprovisionApplicationRequest interface {
 }
 
 type DeprovisionApplicationRequest struct {
-	// The ID of the application.
+	// The application ID.
 	//
 	// This parameter is required.
 	//

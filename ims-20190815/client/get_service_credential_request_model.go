@@ -16,7 +16,7 @@ type iGetServiceCredentialRequest interface {
 }
 
 type GetServiceCredentialRequest struct {
-	// The service credential ID.
+	// The ID of the service credential.
 	//
 	// This parameter is required.
 	//
@@ -24,9 +24,7 @@ type GetServiceCredentialRequest struct {
 	//
 	// SC****************
 	ServiceCredentialId *string `json:"ServiceCredentialId,omitempty" xml:"ServiceCredentialId,omitempty"`
-	// The logon name of the Resource Access Management (RAM) user.
-	//
-	// If not specified, the service credential of the current identity that invokes this operation is retrieved.
+	// The logon name of the Resource Access Management (RAM) user. If you do not specify this parameter, the service credential for the identity that invokes the API is retrieved.
 	//
 	// if can be null:
 	// false

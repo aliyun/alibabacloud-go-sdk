@@ -20,33 +20,33 @@ type iTagResourcesRequest interface {
 }
 
 type TagResourcesRequest struct {
-	// The ID of resource N.
+	// The resource ID.
 	//
-	// Valid values of N: 1 to 50. If the ResourceType parameter is set to user, the resource ID is the ID of the RAM user.
+	// Valid values of N: 1 to 50.
 	//
-	// > You must specify only one of the following parameters: `ResourceId` and `ResourcePrincipalName`.
+	// If the resource type is user, the resource ID is the Resource Access Management (RAM) user ID.
+	//
+	// > You must specify either the ResourceId or ResourcePrincipalName parameter, but not both.
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
-	// The name of resource N.
+	// The resource name.
 	//
-	// Valid values of N: 1 to 50. If the ResourceType parameter is set to user, the resource name is the name of the RAM user.
+	// Valid values of N: 1 to 50.
 	//
-	// > You must specify only one of the following parameters: `ResourceId` and `ResourcePrincipalName`.
+	// If the resource type is user, the resource name is the username of the Resource Access Management (RAM) user.
 	//
-	// example:
-	//
-	// TagResources
+	// > You must specify either the ResourceId or ResourcePrincipalName parameter, but not both.
 	ResourcePrincipalName []*string `json:"ResourcePrincipalName,omitempty" xml:"ResourcePrincipalName,omitempty" type:"Repeated"`
-	// The type of the resource. Valid value:
+	// The resource type. Valid values:
 	//
-	// - user: a Resource Access Management (RAM) user.
+	// - user: Resource Access Management (RAM) user.
 	//
 	// example:
 	//
 	// user
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The key of tag N.
+	// The tag key of the resource.
 	//
-	// Valid values of N: 1 to 20. You cannot specify empty strings as tag keys. The tag key can be up to 128 characters in length. The tag key cannot start with aliyun or acs: and cannot contain `http://` or `https://`.
+	// Valid values of N: 1 to 20. If specified, the value cannot be an empty string. The value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain `http://` or `https://`.
 	Tag []*TagResourcesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -108,17 +108,17 @@ func (s *TagResourcesRequest) Validate() error {
 }
 
 type TagResourcesRequestTag struct {
-	// The key of tag N.
+	// The tag key of the resource.
 	//
-	// Valid values of N: 1 to 20. You cannot specify empty strings as tag keys. The tag key can be up to 128 characters in length. The tag key cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+	// Valid values of N: 1 to 20. The value cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
 	//
 	// example:
 	//
 	// operator
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of tag N.
+	// The tag value of the resource.
 	//
-	// Valid values of N: 1 to 20. The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot contain `http://` or `https://`.
+	// Valid values of N: 1 to 20. The value can be an empty string. It can be up to 128 characters in length, and cannot contain http:// or https://.
 	//
 	// example:
 	//

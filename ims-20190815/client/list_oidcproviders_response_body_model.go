@@ -20,24 +20,26 @@ type iListOIDCProvidersResponseBody interface {
 }
 
 type ListOIDCProvidersResponseBody struct {
-	// Indicates whether the response is truncated. Valid values:
+	// Specifies whether the response is truncated.
 	//
-	// - true
+	// Valid values:
 	//
-	// - false
+	// - true: The response is truncated.
+	//
+	// - false: The response is not truncated.
 	//
 	// example:
 	//
 	// false
 	IsTruncated *bool `json:"IsTruncated,omitempty" xml:"IsTruncated,omitempty"`
-	// The `marker`. This parameter is returned only if the value of `IsTruncated` is `true`. If the parameter is returned, you can call this operation again and set this parameter to obtain the truncated part.\\`\\`
+	// The marker for the next page of results. This parameter is returned only when `IsTruncated` is set to `true`. If this parameter is returned, you must call this operation again and use the `Marker` value to retrieve the remaining results.
 	//
 	// example:
 	//
 	// EXAMPLE
 	Marker        *string                                     `json:"Marker,omitempty" xml:"Marker,omitempty"`
 	OIDCProviders *ListOIDCProvidersResponseBodyOIDCProviders `json:"OIDCProviders,omitempty" xml:"OIDCProviders,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -133,17 +135,18 @@ func (s *ListOIDCProvidersResponseBodyOIDCProviders) Validate() error {
 }
 
 type ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider struct {
-	Arn               *string `json:"Arn,omitempty" xml:"Arn,omitempty"`
-	ClientIds         *string `json:"ClientIds,omitempty" xml:"ClientIds,omitempty"`
-	CreateDate        *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
-	Description       *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	Fingerprints      *string `json:"Fingerprints,omitempty" xml:"Fingerprints,omitempty"`
-	GmtCreate         *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	GmtModified       *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	IssuanceLimitTime *int64  `json:"IssuanceLimitTime,omitempty" xml:"IssuanceLimitTime,omitempty"`
-	IssuerUrl         *string `json:"IssuerUrl,omitempty" xml:"IssuerUrl,omitempty"`
-	OIDCProviderName  *string `json:"OIDCProviderName,omitempty" xml:"OIDCProviderName,omitempty"`
-	UpdateDate        *string `json:"UpdateDate,omitempty" xml:"UpdateDate,omitempty"`
+	Arn                   *string `json:"Arn,omitempty" xml:"Arn,omitempty"`
+	ClientIds             *string `json:"ClientIds,omitempty" xml:"ClientIds,omitempty"`
+	CreateDate            *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
+	CustomConditionClaims *string `json:"CustomConditionClaims,omitempty" xml:"CustomConditionClaims,omitempty"`
+	Description           *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	Fingerprints          *string `json:"Fingerprints,omitempty" xml:"Fingerprints,omitempty"`
+	GmtCreate             *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
+	GmtModified           *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
+	IssuanceLimitTime     *int64  `json:"IssuanceLimitTime,omitempty" xml:"IssuanceLimitTime,omitempty"`
+	IssuerUrl             *string `json:"IssuerUrl,omitempty" xml:"IssuerUrl,omitempty"`
+	OIDCProviderName      *string `json:"OIDCProviderName,omitempty" xml:"OIDCProviderName,omitempty"`
+	UpdateDate            *string `json:"UpdateDate,omitempty" xml:"UpdateDate,omitempty"`
 }
 
 func (s ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider) String() string {
@@ -164,6 +167,10 @@ func (s *ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider) GetClientIds() 
 
 func (s *ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider) GetCreateDate() *string {
 	return s.CreateDate
+}
+
+func (s *ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider) GetCustomConditionClaims() *string {
+	return s.CustomConditionClaims
 }
 
 func (s *ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider) GetDescription() *string {
@@ -210,6 +217,11 @@ func (s *ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider) SetClientIds(v 
 
 func (s *ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider) SetCreateDate(v string) *ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider {
 	s.CreateDate = &v
+	return s
+}
+
+func (s *ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider) SetCustomConditionClaims(v string) *ListOIDCProvidersResponseBodyOIDCProvidersOIDCProvider {
+	s.CustomConditionClaims = &v
 	return s
 }
 

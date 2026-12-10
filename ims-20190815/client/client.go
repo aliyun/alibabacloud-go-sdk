@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("Ims")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("central")
 	_err = client.CheckConfig(config)
 	if _err != nil {
@@ -58,13 +66,13 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Calls AddClientIdToOIDCProvider to add a specified client ID to an OIDC IdP.
+// Adds a specified client ID to an OIDC IdP.
 //
 // Description:
 //
 // ### Usage notes
 //
-// This topic provides an example on how to add client ID `598469743454717****` to the OIDC IdP named `TestOIDCProvider`.
+// This topic provides an example of adding the client ID `598469743454717****` to the OIDC IdP named `TestOIDCProvider`.
 //
 // @param request - AddClientIdToOIDCProviderRequest
 //
@@ -112,13 +120,13 @@ func (client *Client) AddClientIdToOIDCProviderWithOptions(request *AddClientIdT
 
 // Summary:
 //
-// Calls AddClientIdToOIDCProvider to add a specified client ID to an OIDC IdP.
+// Adds a specified client ID to an OIDC IdP.
 //
 // Description:
 //
 // ### Usage notes
 //
-// This topic provides an example on how to add client ID `598469743454717****` to the OIDC IdP named `TestOIDCProvider`.
+// This topic provides an example of adding the client ID `598469743454717****` to the OIDC IdP named `TestOIDCProvider`.
 //
 // @param request - AddClientIdToOIDCProviderRequest
 //
@@ -136,13 +144,13 @@ func (client *Client) AddClientIdToOIDCProvider(request *AddClientIdToOIDCProvid
 
 // Summary:
 //
-// Adds a fingerprint to an OpenID Connect (OIDC) identity provider (IdP).
+// Adds a verification fingerprint to an OIDC IdP.
 //
 // Description:
 //
-// ###
+// ### Usage notes
 //
-// This topic provides an example on how to add the fingerprint `902ef2deeb3c5b13ea4c3d5193629309e231****` to the OIDC IdP named `TestOIDCProvider`.
+// This topic provides an example of adding a verification fingerprint `902ef2deeb3c5b13ea4c3d5193629309e231****` to an OIDC IdP named `TestOIDCProvider`.
 //
 // @param request - AddFingerprintToOIDCProviderRequest
 //
@@ -190,13 +198,13 @@ func (client *Client) AddFingerprintToOIDCProviderWithOptions(request *AddFinger
 
 // Summary:
 //
-// Adds a fingerprint to an OpenID Connect (OIDC) identity provider (IdP).
+// Adds a verification fingerprint to an OIDC IdP.
 //
 // Description:
 //
-// ###
+// ### Usage notes
 //
-// This topic provides an example on how to add the fingerprint `902ef2deeb3c5b13ea4c3d5193629309e231****` to the OIDC IdP named `TestOIDCProvider`.
+// This topic provides an example of adding a verification fingerprint `902ef2deeb3c5b13ea4c3d5193629309e231****` to an OIDC IdP named `TestOIDCProvider`.
 //
 // @param request - AddFingerprintToOIDCProviderRequest
 //
@@ -428,7 +436,7 @@ func (client *Client) ChangePassword(request *ChangePasswordRequest) (_result *C
 
 // Summary:
 //
-// Creates an AccessKey pair for an Alibaba Cloud account or a Resource Access Management (RAM) user.
+// Creates an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
 //
 // @param request - CreateAccessKeyRequest
 //
@@ -472,7 +480,7 @@ func (client *Client) CreateAccessKeyWithOptions(request *CreateAccessKeyRequest
 
 // Summary:
 //
-// Creates an AccessKey pair for an Alibaba Cloud account or a Resource Access Management (RAM) user.
+// Creates an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
 //
 // @param request - CreateAccessKeyRequest
 //
@@ -490,7 +498,7 @@ func (client *Client) CreateAccessKey(request *CreateAccessKeyRequest) (_result 
 
 // Summary:
 //
-// Creates an application secret for an application.
+// Creates an application secret for a specified application.
 //
 // @param request - CreateAppSecretRequest
 //
@@ -534,7 +542,7 @@ func (client *Client) CreateAppSecretWithOptions(request *CreateAppSecretRequest
 
 // Summary:
 //
-// Creates an application secret for an application.
+// Creates an application secret for a specified application.
 //
 // @param request - CreateAppSecretRequest
 //
@@ -579,12 +587,20 @@ func (client *Client) CreateApplicationWithOptions(request *CreateApplicationReq
 		query["AppType"] = request.AppType
 	}
 
+	if !dara.IsNil(request.AssignmentType) {
+		query["AssignmentType"] = request.AssignmentType
+	}
+
 	if !dara.IsNil(request.DisplayName) {
 		query["DisplayName"] = request.DisplayName
 	}
 
 	if !dara.IsNil(request.IsMultiTenant) {
 		query["IsMultiTenant"] = request.IsMultiTenant
+	}
+
+	if !dara.IsNil(request.NeedPrincipalConsent) {
+		query["NeedPrincipalConsent"] = request.NeedPrincipalConsent
 	}
 
 	if !dara.IsNil(request.PredefinedScopes) {
@@ -654,7 +670,77 @@ func (client *Client) CreateApplication(request *CreateApplicationRequest) (_res
 
 // Summary:
 //
-// Creates a Resource Access Management (RAM) user group.
+// Creates an application assignment record to assign the access permissions of a specified application to a specified principal.
+//
+// @param request - CreateApplicationAssignmentRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateApplicationAssignmentResponse
+func (client *Client) CreateApplicationAssignmentWithOptions(request *CreateApplicationAssignmentRequest, runtime *dara.RuntimeOptions) (_result *CreateApplicationAssignmentResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppId) {
+		query["AppId"] = request.AppId
+	}
+
+	if !dara.IsNil(request.PrincipalName) {
+		query["PrincipalName"] = request.PrincipalName
+	}
+
+	if !dara.IsNil(request.PrincipalType) {
+		query["PrincipalType"] = request.PrincipalType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateApplicationAssignment"),
+		Version:     dara.String("2019-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateApplicationAssignmentResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates an application assignment record to assign the access permissions of a specified application to a specified principal.
+//
+// @param request - CreateApplicationAssignmentRequest
+//
+// @return CreateApplicationAssignmentResponse
+func (client *Client) CreateApplicationAssignment(request *CreateApplicationAssignmentRequest) (_result *CreateApplicationAssignmentResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateApplicationAssignmentResponse{}
+	_body, _err := client.CreateApplicationAssignmentWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a user group.
 //
 // @param request - CreateGroupRequest
 //
@@ -706,7 +792,7 @@ func (client *Client) CreateGroupWithOptions(request *CreateGroupRequest, runtim
 
 // Summary:
 //
-// Creates a Resource Access Management (RAM) user group.
+// Creates a user group.
 //
 // @param request - CreateGroupRequest
 //
@@ -724,7 +810,7 @@ func (client *Client) CreateGroup(request *CreateGroupRequest) (_result *CreateG
 
 // Summary:
 //
-// Creates a logon configuration for a Resource Access Management (RAM) user.
+// Creates a logon profile for a Resource Access Management (RAM) user.
 //
 // @param request - CreateLoginProfileRequest
 //
@@ -784,7 +870,7 @@ func (client *Client) CreateLoginProfileWithOptions(request *CreateLoginProfileR
 
 // Summary:
 //
-// Creates a logon configuration for a Resource Access Management (RAM) user.
+// Creates a logon profile for a Resource Access Management (RAM) user.
 //
 // @param request - CreateLoginProfileRequest
 //
@@ -802,25 +888,25 @@ func (client *Client) CreateLoginProfile(request *CreateLoginProfileRequest) (_r
 
 // Summary:
 //
-// Creates an OpenID Connect (OIDC) identity provider (IdP) to configure a trust relationship between Alibaba Cloud and an external IdP. This topic provides an example on how to create an IdP named TestOIDCProvider to configure a trust relationship between the external IdP Okta and Alibaba Cloud.
+// Invokes CreateOIDCProvider to create an OIDC IdP and configure the trust relationship between Alibaba Cloud and an external IdP.
 //
 // Description:
 //
-// ### [](#)Prerequisites
+// ### Before you begin
 //
-// Before you call this operation, make sure that the information such as the URL of the issuer, the fingerprints of HTTPS certificate authority (CA) certificates, and the client IDs are obtained from an external IdP, such as Google Workspace or Okta.
+// Before you call this operation, obtain the issuer URL, the verification fingerprint of the HTTPS CA certificate, and the client ID from an OIDC IdP such as Google G Suite or Okta.
 //
-// ### [](#)Limits
+// ### Limits
 //
-// - You can create a maximum of 100 OIDC IdPs in an Alibaba Cloud account.
+// - Maximum number of OIDC identity providers per Alibaba Cloud account: 100.
 //
-// - You can add a maximum of 50 client IDs to an OIDC IdP.
+// - Maximum number of client IDs per OIDC identity provider: 50.
 //
-// - You can add a maximum of five fingerprints to an OIDC IdP.
+// - Maximum number of verification fingerprints per OIDC identity provider: 5.
 //
-// ### [](#)Operation description
+// ### Usage notes
 //
-// This topic provides an example on how to create an IdP named `TestOIDCProvider` to configure a trust relationship between the external IdP and Alibaba Cloud.
+// This topic provides an example on how to create an identity provider named `TestOIDCProvider` and configure the trust relationship between an OIDC IdP and Alibaba Cloud.
 //
 // @param request - CreateOIDCProviderRequest
 //
@@ -837,6 +923,10 @@ func (client *Client) CreateOIDCProviderWithOptions(request *CreateOIDCProviderR
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClientIds) {
 		query["ClientIds"] = request.ClientIds
+	}
+
+	if !dara.IsNil(request.CustomConditionClaims) {
+		query["CustomConditionClaims"] = request.CustomConditionClaims
 	}
 
 	if !dara.IsNil(request.Description) {
@@ -884,25 +974,25 @@ func (client *Client) CreateOIDCProviderWithOptions(request *CreateOIDCProviderR
 
 // Summary:
 //
-// Creates an OpenID Connect (OIDC) identity provider (IdP) to configure a trust relationship between Alibaba Cloud and an external IdP. This topic provides an example on how to create an IdP named TestOIDCProvider to configure a trust relationship between the external IdP Okta and Alibaba Cloud.
+// Invokes CreateOIDCProvider to create an OIDC IdP and configure the trust relationship between Alibaba Cloud and an external IdP.
 //
 // Description:
 //
-// ### [](#)Prerequisites
+// ### Before you begin
 //
-// Before you call this operation, make sure that the information such as the URL of the issuer, the fingerprints of HTTPS certificate authority (CA) certificates, and the client IDs are obtained from an external IdP, such as Google Workspace or Okta.
+// Before you call this operation, obtain the issuer URL, the verification fingerprint of the HTTPS CA certificate, and the client ID from an OIDC IdP such as Google G Suite or Okta.
 //
-// ### [](#)Limits
+// ### Limits
 //
-// - You can create a maximum of 100 OIDC IdPs in an Alibaba Cloud account.
+// - Maximum number of OIDC identity providers per Alibaba Cloud account: 100.
 //
-// - You can add a maximum of 50 client IDs to an OIDC IdP.
+// - Maximum number of client IDs per OIDC identity provider: 50.
 //
-// - You can add a maximum of five fingerprints to an OIDC IdP.
+// - Maximum number of verification fingerprints per OIDC identity provider: 5.
 //
-// ### [](#)Operation description
+// ### Usage notes
 //
-// This topic provides an example on how to create an IdP named `TestOIDCProvider` to configure a trust relationship between the external IdP and Alibaba Cloud.
+// This topic provides an example on how to create an identity provider named `TestOIDCProvider` and configure the trust relationship between an OIDC IdP and Alibaba Cloud.
 //
 // @param request - CreateOIDCProviderRequest
 //
@@ -1068,11 +1158,7 @@ func (client *Client) CreateServiceCredential(request *CreateServiceCredentialRe
 
 // Summary:
 //
-// Creates a RAM user.
-//
-// Description:
-//
-// This topic provides an example on how to create a RAM user named `test`.
+// Creates a Resource Access Management (RAM) user.
 //
 // @param request - CreateUserRequest
 //
@@ -1136,11 +1222,7 @@ func (client *Client) CreateUserWithOptions(request *CreateUserRequest, runtime 
 
 // Summary:
 //
-// Creates a RAM user.
-//
-// Description:
-//
-// This topic provides an example on how to create a RAM user named `test`.
+// Creates a Resource Access Management (RAM) user.
 //
 // @param request - CreateUserRequest
 //
@@ -1471,6 +1553,76 @@ func (client *Client) DeleteApplication(request *DeleteApplicationRequest) (_res
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteApplicationResponse{}
 	_body, _err := client.DeleteApplicationWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes an application assignment record and revokes the permissions of a specified principal to use a specified application.
+//
+// @param request - DeleteApplicationAssignmentRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteApplicationAssignmentResponse
+func (client *Client) DeleteApplicationAssignmentWithOptions(request *DeleteApplicationAssignmentRequest, runtime *dara.RuntimeOptions) (_result *DeleteApplicationAssignmentResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppId) {
+		query["AppId"] = request.AppId
+	}
+
+	if !dara.IsNil(request.PrincipalName) {
+		query["PrincipalName"] = request.PrincipalName
+	}
+
+	if !dara.IsNil(request.PrincipalType) {
+		query["PrincipalType"] = request.PrincipalType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteApplicationAssignment"),
+		Version:     dara.String("2019-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteApplicationAssignmentResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes an application assignment record and revokes the permissions of a specified principal to use a specified application.
+//
+// @param request - DeleteApplicationAssignmentRequest
+//
+// @return DeleteApplicationAssignmentResponse
+func (client *Client) DeleteApplicationAssignment(request *DeleteApplicationAssignmentRequest) (_result *DeleteApplicationAssignmentResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteApplicationAssignmentResponse{}
+	_body, _err := client.DeleteApplicationAssignmentWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1818,9 +1970,9 @@ func (client *Client) DeleteSAMLProvider(request *DeleteSAMLProviderRequest) (_r
 //
 // Description:
 //
-// ### 使用说明
+// ### Usage notes
 //
-// 删除服务凭证前，必须先调用 `UpdateServiceCredential` 将目标服务凭证的 `Status` 设置为 `Inactive`，再调用本接口。`Active` 状态的服务凭证不能直接删除。
+// Before you delete a service credential, you must call `UpdateServiceCredential` to set the `Status` of the target service credential to `Inactive`, and then call this operation. Service credentials in the `Active` state cannot be directly deleted.
 //
 // @param request - DeleteServiceCredentialRequest
 //
@@ -1872,9 +2024,9 @@ func (client *Client) DeleteServiceCredentialWithOptions(request *DeleteServiceC
 //
 // Description:
 //
-// ### 使用说明
+// ### Usage notes
 //
-// 删除服务凭证前，必须先调用 `UpdateServiceCredential` 将目标服务凭证的 `Status` 设置为 `Inactive`，再调用本接口。`Active` 状态的服务凭证不能直接删除。
+// Before you delete a service credential, you must call `UpdateServiceCredential` to set the `Status` of the target service credential to `Inactive`, and then call this operation. Service credentials in the `Active` state cannot be directly deleted.
 //
 // @param request - DeleteServiceCredentialRequest
 //
@@ -2082,13 +2234,13 @@ func (client *Client) DeleteVirtualMFADevice(request *DeleteVirtualMFADeviceRequ
 
 // Summary:
 //
-// Uninstalls an external application or an internal application of the ServerApp type.
+// Uninstalls an installed external application or an internal application of the ServerApp type.
 //
 // Description:
 //
-// If you want to call this operation to uninstall an internal application, the type of the internal application must be **ServerApp**. Otherwise, an error occurs when you call this operation.
+// When you uninstall an internal application, the application must be of the **ServerApp*	- type. Otherwise, the call fails.
 //
-// > For **internal applications**, only internal applications of the ServerApp type need to be **installed or provisioned**. Therefore, only internal applications of the ServerApp type **can be uninstalled**. Internal applications of the WebApp and NativeApp types **do not need to and cannot be uninstalled**.
+// > Among **internal applications**, only applications of the ServerApp type require the **provisioning*	- operation. Therefore, only internal applications of the ServerApp type **can be uninstalled**. Internal applications of the WebApp and NativeApp types **do not require and cannot be uninstalled**.
 //
 // @param request - DeprovisionApplicationRequest
 //
@@ -2132,13 +2284,13 @@ func (client *Client) DeprovisionApplicationWithOptions(request *DeprovisionAppl
 
 // Summary:
 //
-// Uninstalls an external application or an internal application of the ServerApp type.
+// Uninstalls an installed external application or an internal application of the ServerApp type.
 //
 // Description:
 //
-// If you want to call this operation to uninstall an internal application, the type of the internal application must be **ServerApp**. Otherwise, an error occurs when you call this operation.
+// When you uninstall an internal application, the application must be of the **ServerApp*	- type. Otherwise, the call fails.
 //
-// > For **internal applications**, only internal applications of the ServerApp type need to be **installed or provisioned**. Therefore, only internal applications of the ServerApp type **can be uninstalled**. Internal applications of the WebApp and NativeApp types **do not need to and cannot be uninstalled**.
+// > Among **internal applications**, only applications of the ServerApp type require the **provisioning*	- operation. Therefore, only internal applications of the ServerApp type **can be uninstalled**. Internal applications of the WebApp and NativeApp types **do not require and cannot be uninstalled**.
 //
 // @param request - DeprovisionApplicationRequest
 //
@@ -2156,7 +2308,7 @@ func (client *Client) DeprovisionApplication(request *DeprovisionApplicationRequ
 
 // Summary:
 //
-// Deletes an installed external application.
+// Uninstalls an installed external application.
 //
 // @param request - DeprovisionExternalApplicationRequest
 //
@@ -2200,7 +2352,7 @@ func (client *Client) DeprovisionExternalApplicationWithOptions(request *Deprovi
 
 // Summary:
 //
-// Deletes an installed external application.
+// Uninstalls an installed external application.
 //
 // @param request - DeprovisionExternalApplicationRequest
 //
@@ -2370,7 +2522,7 @@ func (client *Client) GenerateGovernanceReport() (_result *GenerateGovernanceRep
 
 // Summary:
 //
-// Queries information about a specific AccessKey pair of a Resource Access Management (RAM) user in the recycle bin.
+// Queries the details of a specified revoked access key that belongs to a Resource Access Management (RAM) user.
 //
 // @param request - GetAccessKeyInfoInRecycleBinRequest
 //
@@ -2414,7 +2566,7 @@ func (client *Client) GetAccessKeyInfoInRecycleBinWithOptions(request *GetAccess
 
 // Summary:
 //
-// Queries information about a specific AccessKey pair of a Resource Access Management (RAM) user in the recycle bin.
+// Queries the details of a specified revoked access key that belongs to a Resource Access Management (RAM) user.
 //
 // @param request - GetAccessKeyInfoInRecycleBinRequest
 //
@@ -2432,7 +2584,7 @@ func (client *Client) GetAccessKeyInfoInRecycleBin(request *GetAccessKeyInfoInRe
 
 // Summary:
 //
-// Queries the time when an AccessKey pair was used for the last time.
+// Queries the last used time of a specified access key.
 //
 // @param request - GetAccessKeyLastUsedRequest
 //
@@ -2480,7 +2632,7 @@ func (client *Client) GetAccessKeyLastUsedWithOptions(request *GetAccessKeyLastU
 
 // Summary:
 //
-// Queries the time when an AccessKey pair was used for the last time.
+// Queries the last used time of a specified access key.
 //
 // @param request - GetAccessKeyLastUsedRequest
 //
@@ -2498,7 +2650,7 @@ func (client *Client) GetAccessKeyLastUsed(request *GetAccessKeyLastUsedRequest)
 
 // Summary:
 //
-// Queries the network access restriction policy of an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
+// Queries the network access restriction policy of the access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
 //
 // @param request - GetAccessKeyPolicyRequest
 //
@@ -2546,7 +2698,7 @@ func (client *Client) GetAccessKeyPolicyWithOptions(request *GetAccessKeyPolicyR
 
 // Summary:
 //
-// Queries the network access restriction policy of an access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
+// Queries the network access restriction policy of the access key for an Alibaba Cloud account or a Resource Access Management (RAM) user.
 //
 // @param request - GetAccessKeyPolicyRequest
 //
@@ -2754,7 +2906,7 @@ func (client *Client) GetAccountSummary() (_result *GetAccountSummaryResponse, _
 
 // Summary:
 //
-// Queries the details of an application secret.
+// Queries the app secret information of a specified application.
 //
 // @param request - GetAppSecretRequest
 //
@@ -2802,7 +2954,7 @@ func (client *Client) GetAppSecretWithOptions(request *GetAppSecretRequest, runt
 
 // Summary:
 //
-// Queries the details of an application secret.
+// Queries the app secret information of a specified application.
 //
 // @param request - GetAppSecretRequest
 //
@@ -2820,11 +2972,11 @@ func (client *Client) GetAppSecret(request *GetAppSecretRequest) (_result *GetAp
 
 // Summary:
 //
-// Queries the configuration information of an application.
+// Queries the configuration information of a specified application.
 //
 // Description:
 //
-// This topic provides an example on how to query the configurations of an application named `472457090344041****`.
+// This topic provides an example to query the configuration information of the application `472457090344041****`.
 //
 // @param request - GetApplicationRequest
 //
@@ -2868,11 +3020,11 @@ func (client *Client) GetApplicationWithOptions(request *GetApplicationRequest, 
 
 // Summary:
 //
-// Queries the configuration information of an application.
+// Queries the configuration information of a specified application.
 //
 // Description:
 //
-// This topic provides an example on how to query the configurations of an application named `472457090344041****`.
+// This topic provides an example to query the configuration information of the application `472457090344041****`.
 //
 // @param request - GetApplicationRequest
 //
@@ -2960,7 +3112,7 @@ func (client *Client) GetApplicationProvisionInfo(request *GetApplicationProvisi
 
 // Summary:
 //
-// Queries the user credential reports of an Alibaba Cloud account.
+// Queries the user credential report for an Alibaba Cloud account.
 //
 // @param request - GetCredentialReportRequest
 //
@@ -3008,7 +3160,7 @@ func (client *Client) GetCredentialReportWithOptions(request *GetCredentialRepor
 
 // Summary:
 //
-// Queries the user credential reports of an Alibaba Cloud account.
+// Queries the user credential report for an Alibaba Cloud account.
 //
 // @param request - GetCredentialReportRequest
 //
@@ -3256,7 +3408,7 @@ func (client *Client) GetGovernanceReportStatus() (_result *GetGovernanceReportS
 
 // Summary:
 //
-// Queries the information about a Resource Access Management (RAM) user group.
+// Queries the details of a specified user group.
 //
 // @param request - GetGroupRequest
 //
@@ -3300,7 +3452,7 @@ func (client *Client) GetGroupWithOptions(request *GetGroupRequest, runtime *dar
 
 // Summary:
 //
-// Queries the information about a Resource Access Management (RAM) user group.
+// Queries the details of a specified user group.
 //
 // @param request - GetGroupRequest
 //
@@ -3318,11 +3470,11 @@ func (client *Client) GetGroup(request *GetGroupRequest) (_result *GetGroupRespo
 
 // Summary:
 //
-// Queries the console logon settings for a Resource Access Management (RAM) user.
+// Queries the logon information of a specified Resource Access Management (RAM) user.
 //
 // Description:
 //
-// 查询前，目标 RAM 用户必须已有控制台登录配置（`LoginProfile`）；如果尚未配置，需先调用 `CreateLoginProfile` 创建登录配置。
+// Before querying, the target RAM user must have a console logon profile (LoginProfile). If the profile is not configured, call CreateLoginProfile to create a logon profile first.
 //
 // @param request - GetLoginProfileRequest
 //
@@ -3366,11 +3518,11 @@ func (client *Client) GetLoginProfileWithOptions(request *GetLoginProfileRequest
 
 // Summary:
 //
-// Queries the console logon settings for a Resource Access Management (RAM) user.
+// Queries the logon information of a specified Resource Access Management (RAM) user.
 //
 // Description:
 //
-// 查询前，目标 RAM 用户必须已有控制台登录配置（`LoginProfile`）；如果尚未配置，需先调用 `CreateLoginProfile` 创建登录配置。
+// Before querying, the target RAM user must have a console logon profile (LoginProfile). If the profile is not configured, call CreateLoginProfile to create a logon profile first.
 //
 // @param request - GetLoginProfileRequest
 //
@@ -3392,9 +3544,9 @@ func (client *Client) GetLoginProfile(request *GetLoginProfileRequest) (_result 
 //
 // Description:
 //
-// ###
+// ### Usage notes
 //
-// This topic provides an example on how to query the information about an OpenID Connect (OIDC) identity provider (IdP) named `TestOIDCProvider`.
+// This topic provides an example of querying the information about an OIDC IdP named `TestOIDCProvider`.
 //
 // @param request - GetOIDCProviderRequest
 //
@@ -3442,9 +3594,9 @@ func (client *Client) GetOIDCProviderWithOptions(request *GetOIDCProviderRequest
 //
 // Description:
 //
-// ###
+// ### Usage notes
 //
-// This topic provides an example on how to query the information about an OpenID Connect (OIDC) identity provider (IdP) named `TestOIDCProvider`.
+// This topic provides an example of querying the information about an OIDC IdP named `TestOIDCProvider`.
 //
 // @param request - GetOIDCProviderRequest
 //
@@ -3614,7 +3766,7 @@ func (client *Client) GetSecurityPreference() (_result *GetSecurityPreferenceRes
 
 // Summary:
 //
-// Retrieves a specific service credential of a Resource Access Management (RAM) user.
+// Retrieves a service credential for a Resource Access Management (RAM) user.
 //
 // @param request - GetServiceCredentialRequest
 //
@@ -3662,7 +3814,7 @@ func (client *Client) GetServiceCredentialWithOptions(request *GetServiceCredent
 
 // Summary:
 //
-// Retrieves a specific service credential of a Resource Access Management (RAM) user.
+// Retrieves a service credential for a Resource Access Management (RAM) user.
 //
 // @param request - GetServiceCredentialRequest
 //
@@ -3680,7 +3832,7 @@ func (client *Client) GetServiceCredential(request *GetServiceCredentialRequest)
 
 // Summary:
 //
-// Queries the information about a RAM user.
+// Queries the details of a specified Resource Access Management (RAM) user.
 //
 // @param request - GetUserRequest
 //
@@ -3732,7 +3884,7 @@ func (client *Client) GetUserWithOptions(request *GetUserRequest, runtime *dara.
 
 // Summary:
 //
-// Queries the information about a RAM user.
+// Queries the details of a specified Resource Access Management (RAM) user.
 //
 // @param request - GetUserRequest
 //
@@ -4171,6 +4323,150 @@ func (client *Client) ListAppSecretIds(request *ListAppSecretIdsRequest) (_resul
 
 // Summary:
 //
+// Lists the assignment records of a specified application.
+//
+// @param request - ListApplicationAssignmentsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListApplicationAssignmentsResponse
+func (client *Client) ListApplicationAssignmentsWithOptions(request *ListApplicationAssignmentsRequest, runtime *dara.RuntimeOptions) (_result *ListApplicationAssignmentsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppId) {
+		query["AppId"] = request.AppId
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListApplicationAssignments"),
+		Version:     dara.String("2019-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListApplicationAssignmentsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the assignment records of a specified application.
+//
+// @param request - ListApplicationAssignmentsRequest
+//
+// @return ListApplicationAssignmentsResponse
+func (client *Client) ListApplicationAssignments(request *ListApplicationAssignmentsRequest) (_result *ListApplicationAssignmentsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListApplicationAssignmentsResponse{}
+	_body, _err := client.ListApplicationAssignmentsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the application assignment records for a specified principal.
+//
+// @param request - ListApplicationAssignmentsForPrincipalRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListApplicationAssignmentsForPrincipalResponse
+func (client *Client) ListApplicationAssignmentsForPrincipalWithOptions(request *ListApplicationAssignmentsForPrincipalRequest, runtime *dara.RuntimeOptions) (_result *ListApplicationAssignmentsForPrincipalResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.PrincipalName) {
+		query["PrincipalName"] = request.PrincipalName
+	}
+
+	if !dara.IsNil(request.PrincipalType) {
+		query["PrincipalType"] = request.PrincipalType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListApplicationAssignmentsForPrincipal"),
+		Version:     dara.String("2019-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListApplicationAssignmentsForPrincipalResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the application assignment records for a specified principal.
+//
+// @param request - ListApplicationAssignmentsForPrincipalRequest
+//
+// @return ListApplicationAssignmentsForPrincipalResponse
+func (client *Client) ListApplicationAssignmentsForPrincipal(request *ListApplicationAssignmentsForPrincipalRequest) (_result *ListApplicationAssignmentsForPrincipalResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListApplicationAssignmentsForPrincipalResponse{}
+	_body, _err := client.ListApplicationAssignmentsForPrincipalWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the installation information of all installed applications.
 //
 // @param request - ListApplicationProvisionInfosRequest
@@ -4233,11 +4529,11 @@ func (client *Client) ListApplicationProvisionInfos(request *ListApplicationProv
 
 // Summary:
 //
-// Lists the applications that you have created.
+// Lists the applications.
 //
 // Description:
 //
-// This topic provides an example of how to query the applications in your Alibaba Cloud account. The response shows that only one application, named `myapp`, exists in the account.
+// This topic provides an example of querying the applications within the current account. The response indicates that the current account has only one application named `myapp`.
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
@@ -4266,11 +4562,11 @@ func (client *Client) ListApplicationsWithOptions(runtime *dara.RuntimeOptions) 
 
 // Summary:
 //
-// Lists the applications that you have created.
+// Lists the applications.
 //
 // Description:
 //
-// This topic provides an example of how to query the applications in your Alibaba Cloud account. The response shows that only one application, named `myapp`, exists in the account.
+// This topic provides an example of querying the applications within the current account. The response indicates that the current account has only one application named `myapp`.
 //
 // @return ListApplicationsResponse
 func (client *Client) ListApplications() (_result *ListApplicationsResponse, _err error) {
@@ -4459,13 +4755,13 @@ func (client *Client) ListGroupsForUser(request *ListGroupsForUserRequest) (_res
 
 // Summary:
 //
-// Queries OIDC IdPs.
+// Queries the list of OIDC IdPs.
 //
 // Description:
 //
-// ###
+// ### Usage notes
 //
-// This topic provides an example on how to query all OpenID Connect (OIDC) identity providers (IdPs) within your Alibaba Cloud account. The response shows that your Alibaba Cloud account has only one OIDC IdP named `TestOIDCProvider`.
+// This topic provides an example to query all OIDC IdPs under the current Alibaba Cloud account. The response shows that there is only one OIDC IdP named `TestOIDCProvider`.
 //
 // @param request - ListOIDCProvidersRequest
 //
@@ -4513,13 +4809,13 @@ func (client *Client) ListOIDCProvidersWithOptions(request *ListOIDCProvidersReq
 
 // Summary:
 //
-// Queries OIDC IdPs.
+// Queries the list of OIDC IdPs.
 //
 // Description:
 //
-// ###
+// ### Usage notes
 //
-// This topic provides an example on how to query all OpenID Connect (OIDC) identity providers (IdPs) within your Alibaba Cloud account. The response shows that your Alibaba Cloud account has only one OIDC IdP named `TestOIDCProvider`.
+// This topic provides an example to query all OIDC IdPs under the current Alibaba Cloud account. The response shows that there is only one OIDC IdP named `TestOIDCProvider`.
 //
 // @param request - ListOIDCProvidersRequest
 //
@@ -4537,7 +4833,7 @@ func (client *Client) ListOIDCProviders(request *ListOIDCProvidersRequest) (_res
 
 // Summary:
 //
-// Queries the information about the passkeys that are bound to a Resource Access Management (RAM) user.
+// Queries the passkeys bound to a user.
 //
 // @param request - ListPasskeysRequest
 //
@@ -4581,7 +4877,7 @@ func (client *Client) ListPasskeysWithOptions(request *ListPasskeysRequest, runt
 
 // Summary:
 //
-// Queries the information about the passkeys that are bound to a Resource Access Management (RAM) user.
+// Queries the passkeys bound to a user.
 //
 // @param request - ListPasskeysRequest
 //
@@ -4772,7 +5068,7 @@ func (client *Client) ListSAMLProviders(request *ListSAMLProvidersRequest) (_res
 
 // Summary:
 //
-// Retrieves the list of service credentials for a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.
+// Retrieves the service credentials of a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.
 //
 // @param request - ListServiceCredentialsRequest
 //
@@ -4832,7 +5128,7 @@ func (client *Client) ListServiceCredentialsWithOptions(request *ListServiceCred
 
 // Summary:
 //
-// Retrieves the list of service credentials for a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.
+// Retrieves the service credentials of a Resource Access Management (RAM) user or all Resource Access Management (RAM) users under an Alibaba Cloud account.
 //
 // @param request - ListServiceCredentialsRequest
 //
@@ -5478,7 +5774,7 @@ func (client *Client) ProvisionExternalApplication(request *ProvisionExternalApp
 
 // Summary:
 //
-// Invokes RemoveClientIdFromOIDCProvider to remove a specified client ID from an OIDC IdP.
+// Removes a specified client ID from an OIDC IdP.
 //
 // Description:
 //
@@ -5532,7 +5828,7 @@ func (client *Client) RemoveClientIdFromOIDCProviderWithOptions(request *RemoveC
 
 // Summary:
 //
-// Invokes RemoveClientIdFromOIDCProvider to remove a specified client ID from an OIDC IdP.
+// Removes a specified client ID from an OIDC IdP.
 //
 // Description:
 //
@@ -5556,13 +5852,13 @@ func (client *Client) RemoveClientIdFromOIDCProvider(request *RemoveClientIdFrom
 
 // Summary:
 //
-// Removes a fingerprint from an OpenID Connect (OIDC) identity provider (IdP).
+// Invokes RemoveFingerprintFromOIDCProvider to remove a specified fingerprint used to authenticate from an OIDC IdP.
 //
 // Description:
 //
-// ###
+// ### Usage notes
 //
-// This topic provides an example on how to remove the fingerprint `6938fd4d98bab03faadb97b34396831e3780****` from the OIDC IdP named `TestOIDCProvider`.
+// This topic provides an example on how to remove the fingerprint used to authenticate `6938fd4d98bab03faadb97b34396831e3780****` from an OIDC IdP named `TestOIDCProvider`.
 //
 // @param request - RemoveFingerprintFromOIDCProviderRequest
 //
@@ -5610,13 +5906,13 @@ func (client *Client) RemoveFingerprintFromOIDCProviderWithOptions(request *Remo
 
 // Summary:
 //
-// Removes a fingerprint from an OpenID Connect (OIDC) identity provider (IdP).
+// Invokes RemoveFingerprintFromOIDCProvider to remove a specified fingerprint used to authenticate from an OIDC IdP.
 //
 // Description:
 //
-// ###
+// ### Usage notes
 //
-// This topic provides an example on how to remove the fingerprint `6938fd4d98bab03faadb97b34396831e3780****` from the OIDC IdP named `TestOIDCProvider`.
+// This topic provides an example on how to remove the fingerprint used to authenticate `6938fd4d98bab03faadb97b34396831e3780****` from an OIDC IdP named `TestOIDCProvider`.
 //
 // @param request - RemoveFingerprintFromOIDCProviderRequest
 //
@@ -5828,7 +6124,7 @@ func (client *Client) RestoreUserFromRecycleBin(request *RestoreUserFromRecycleB
 
 // Summary:
 //
-// Settings the network access restriction policy for an access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.
+// Configures the network access restriction policy for the access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.
 //
 // @param request - SetAccessKeyPolicyRequest
 //
@@ -5880,7 +6176,7 @@ func (client *Client) SetAccessKeyPolicyWithOptions(request *SetAccessKeyPolicyR
 
 // Summary:
 //
-// Settings the network access restriction policy for an access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.
+// Configures the network access restriction policy for the access key of an Alibaba Cloud account or a Resource Access Management (RAM) user.
 //
 // @param request - SetAccessKeyPolicyRequest
 //
@@ -6330,7 +6626,7 @@ func (client *Client) SetUserSsoSettings(request *SetUserSsoSettingsRequest) (_r
 
 // Summary:
 //
-// Binds a mobile phone or email to a Resource Access Management (RAM) user.
+// Attaches a secure phone or security email address to a Resource Access Management (RAM) user.
 //
 // @param request - SetVerificationInfoRequest
 //
@@ -6386,7 +6682,7 @@ func (client *Client) SetVerificationInfoWithOptions(request *SetVerificationInf
 
 // Summary:
 //
-// Binds a mobile phone or email to a Resource Access Management (RAM) user.
+// Attaches a secure phone or security email address to a Resource Access Management (RAM) user.
 //
 // @param request - SetVerificationInfoRequest
 //
@@ -6404,7 +6700,7 @@ func (client *Client) SetVerificationInfo(request *SetVerificationInfoRequest) (
 
 // Summary:
 //
-// Adds tags to resources.
+// Tags resources.
 //
 // @param request - TagResourcesRequest
 //
@@ -6460,7 +6756,7 @@ func (client *Client) TagResourcesWithOptions(request *TagResourcesRequest, runt
 
 // Summary:
 //
-// Adds tags to resources.
+// Tags resources.
 //
 // @param request - TagResourcesRequest
 //
@@ -6540,7 +6836,7 @@ func (client *Client) UnbindMFADevice(request *UnbindMFADeviceRequest) (_result 
 
 // Summary:
 //
-// Unbinds a mobile phone or email from a Resource Access Management (RAM) user.
+// Unbinds a secure phone or security email address from a Resource Access Management (RAM) user.
 //
 // @param request - UnbindVerificationRequest
 //
@@ -6596,7 +6892,7 @@ func (client *Client) UnbindVerificationWithOptions(request *UnbindVerificationR
 
 // Summary:
 //
-// Unbinds a mobile phone or email from a Resource Access Management (RAM) user.
+// Unbinds a secure phone or security email address from a Resource Access Management (RAM) user.
 //
 // @param request - UnbindVerificationRequest
 //
@@ -6614,7 +6910,7 @@ func (client *Client) UnbindVerification(request *UnbindVerificationRequest) (_r
 
 // Summary:
 //
-// Removes tags from a resource.
+// Removes tags from resources.
 //
 // @param request - UntagResourcesRequest
 //
@@ -6674,7 +6970,7 @@ func (client *Client) UntagResourcesWithOptions(request *UntagResourcesRequest, 
 
 // Summary:
 //
-// Removes tags from a resource.
+// Removes tags from resources.
 //
 // @param request - UntagResourcesRequest
 //
@@ -6762,7 +7058,7 @@ func (client *Client) UpdateAccessKey(request *UpdateAccessKeyRequest) (_result 
 
 // Summary:
 //
-// Modifies the configuration of a specified application.
+// Modifies the configuration information of a specified application.
 //
 // @param request - UpdateApplicationRequest
 //
@@ -6785,12 +7081,20 @@ func (client *Client) UpdateApplicationWithOptions(request *UpdateApplicationReq
 		query["NewAccessTokenValidity"] = request.NewAccessTokenValidity
 	}
 
+	if !dara.IsNil(request.NewAssignmentType) {
+		query["NewAssignmentType"] = request.NewAssignmentType
+	}
+
 	if !dara.IsNil(request.NewDisplayName) {
 		query["NewDisplayName"] = request.NewDisplayName
 	}
 
 	if !dara.IsNil(request.NewIsMultiTenant) {
 		query["NewIsMultiTenant"] = request.NewIsMultiTenant
+	}
+
+	if !dara.IsNil(request.NewNeedPrincipalConsent) {
+		query["NewNeedPrincipalConsent"] = request.NewNeedPrincipalConsent
 	}
 
 	if !dara.IsNil(request.NewPredefinedScopes) {
@@ -6838,7 +7142,7 @@ func (client *Client) UpdateApplicationWithOptions(request *UpdateApplicationReq
 
 // Summary:
 //
-// Modifies the configuration of a specified application.
+// Modifies the configuration information of a specified application.
 //
 // @param request - UpdateApplicationRequest
 //
@@ -7008,13 +7312,13 @@ func (client *Client) UpdateLoginProfile(request *UpdateLoginProfileRequest) (_r
 
 // Summary:
 //
-// Modifies the description and client IDs of an OpenID Connect (OIDC) identity provider (IdP).
+// Invokes UpdateOIDCProvider to update the description and client IDs of an OIDC IdP.
 //
 // Description:
 //
-// ###
+// ### Usage notes
 //
-// This topic provides an example on how to change the description of the OIDC IdP named `TestOIDCProvider` to `This is a new OIDC Provider.`
+// This topic provides an example on how to update the description of an OIDC IdP named `TestOIDCProvider` to `This is a new OIDC Provider.`.
 //
 // @param request - UpdateOIDCProviderRequest
 //
@@ -7031,6 +7335,10 @@ func (client *Client) UpdateOIDCProviderWithOptions(request *UpdateOIDCProviderR
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ClientIds) {
 		query["ClientIds"] = request.ClientIds
+	}
+
+	if !dara.IsNil(request.CustomConditionClaims) {
+		query["CustomConditionClaims"] = request.CustomConditionClaims
 	}
 
 	if !dara.IsNil(request.IssuanceLimitTime) {
@@ -7070,13 +7378,13 @@ func (client *Client) UpdateOIDCProviderWithOptions(request *UpdateOIDCProviderR
 
 // Summary:
 //
-// Modifies the description and client IDs of an OpenID Connect (OIDC) identity provider (IdP).
+// Invokes UpdateOIDCProvider to update the description and client IDs of an OIDC IdP.
 //
 // Description:
 //
-// ###
+// ### Usage notes
 //
-// This topic provides an example on how to change the description of the OIDC IdP named `TestOIDCProvider` to `This is a new OIDC Provider.`
+// This topic provides an example on how to update the description of an OIDC IdP named `TestOIDCProvider` to `This is a new OIDC Provider.`.
 //
 // @param request - UpdateOIDCProviderRequest
 //
@@ -7246,7 +7554,7 @@ func (client *Client) UpdateSAMLProvider(request *UpdateSAMLProviderRequest) (_r
 
 // Summary:
 //
-// Updates the status or name of a service credential for a Resource Access Management (RAM) user.
+// Modifies the status or name of a service credential for a Resource Access Management (RAM) user.
 //
 // @param request - UpdateServiceCredentialRequest
 //
@@ -7302,7 +7610,7 @@ func (client *Client) UpdateServiceCredentialWithOptions(request *UpdateServiceC
 
 // Summary:
 //
-// Updates the status or name of a service credential for a Resource Access Management (RAM) user.
+// Modifies the status or name of a service credential for a Resource Access Management (RAM) user.
 //
 // @param request - UpdateServiceCredentialRequest
 //

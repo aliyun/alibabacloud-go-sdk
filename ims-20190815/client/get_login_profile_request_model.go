@@ -14,7 +14,7 @@ type iGetLoginProfileRequest interface {
 }
 
 type GetLoginProfileRequest struct {
-	// The logon name of the RAM user.
+	// The logon name of the Resource Access Management (RAM) user.
 	//
 	// This parameter is required.
 	//

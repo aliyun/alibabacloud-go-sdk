@@ -16,7 +16,7 @@ type iCreateLoginProfileResponseBody interface {
 }
 
 type CreateLoginProfileResponseBody struct {
-	// The console logon settings of the RAM user.
+	// The console logon profile.
 	LoginProfile *CreateLoginProfileResponseBodyLoginProfile `json:"LoginProfile,omitempty" xml:"LoginProfile,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,21 +62,19 @@ func (s *CreateLoginProfileResponseBody) Validate() error {
 }
 
 type CreateLoginProfileResponseBodyLoginProfile struct {
-	// Indicates whether the RAM user is required to enable MFA.
+	// Indicates whether the Resource Access Management (RAM) user is required to enable multi-factor authentication (MFA).
 	//
 	// example:
 	//
 	// false
 	MFABindRequired *bool `json:"MFABindRequired,omitempty" xml:"MFABindRequired,omitempty"`
-	// Indicates whether the RAM user must reset the password at the next logon.
+	// Indicates whether the Resource Access Management (RAM) user is required to reset the password upon the next logon.
 	//
 	// example:
 	//
 	// false
 	PasswordResetRequired *bool `json:"PasswordResetRequired,omitempty" xml:"PasswordResetRequired,omitempty"`
-	// The status of the initial password. This password is set when a logon configuration is created or when console logon is re-enabled.
-	//
-	// Valid values
+	// The status of the initial password. An initial password is the password set when console logon is created or re-enabled. Valid values:
 	//
 	// - "NotInitial": The password is not an initial password.
 	//
@@ -88,19 +86,19 @@ type CreateLoginProfileResponseBodyLoginProfile struct {
 	//
 	// NotInitial
 	PasswordStatus *string `json:"PasswordStatus,omitempty" xml:"PasswordStatus,omitempty"`
-	// Indicates whether password-based logon for the console is enabled or disabled.
+	// The status of console password logon.
 	//
 	// example:
 	//
 	// Active
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The time when the logon configuration was last updated.
+	// The update time. The time is in the RFC 3339 format in UTC, such as 2020-10-14T03:47:51Z.
 	//
 	// example:
 	//
 	// 2020-10-14T03:47:51Z
 	UpdateDate *string `json:"UpdateDate,omitempty" xml:"UpdateDate,omitempty"`
-	// The logon name of the RAM user.
+	// The logon name of the Resource Access Management (RAM) user.
 	//
 	// example:
 	//

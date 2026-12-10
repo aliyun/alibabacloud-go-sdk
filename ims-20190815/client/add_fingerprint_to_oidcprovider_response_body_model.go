@@ -62,55 +62,67 @@ func (s *AddFingerprintToOIDCProviderResponseBody) Validate() error {
 }
 
 type AddFingerprintToOIDCProviderResponseBodyOIDCProvider struct {
-	// The Alibaba Cloud Resource Name (ARN) of the OIDC IdP.
+	// The ARN of the OIDC IdP.
 	//
 	// example:
 	//
 	// acs:ram::177242285274****:oidc-provider/OIDCProvider
 	Arn *string `json:"Arn,omitempty" xml:"Arn,omitempty"`
-	// The ID of the client. If multiple client IDs are returned, the client IDs are separated by commas (,).
+	// The client IDs. Multiple client IDs are separated by commas (,).
 	//
 	// example:
 	//
 	// 498469743454717****
 	ClientIds *string `json:"ClientIds,omitempty" xml:"ClientIds,omitempty"`
-	// The time when the OIDC IdP was created. The time is displayed in UTC.
+	// The creation time in UTC.
 	//
 	// example:
 	//
 	// 2021-11-11T06:56:03Z
 	CreateDate *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
+	// The custom claims specified as conditions for the RAM access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format. Valid values: string and array) fields. A maximum of 10 claims can be specified, and claim names must be unique.
+	//
+	// Claim name: Letters, digits, and special characters such as periods (.), underscores (_), and hyphens (-) are allowed. Maximum length: 128 characters. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.
+	//
+	// Claim format: string or array.
+	//
+	// example:
+	//
+	// [{"Name":"groups","Format":"array"},{"Name":"department","Format":"string"}]
+	CustomConditionClaims *string `json:"CustomConditionClaims,omitempty" xml:"CustomConditionClaims,omitempty"`
 	// The description of the OIDC IdP.
 	//
 	// example:
 	//
 	// This is a new OIDC Provider.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The fingerprint of the HTTPS certificate. If multiple fingerprints are returned, the fingerprints are separated by commas (,).
+	// The verification fingerprints of the HTTPS CA certificate. Multiple fingerprints are separated by commas (,).
 	//
 	// example:
 	//
 	// 502ef2deeb3c5b13ea4c3d5193629309e231****,902ef2deeb3c5b13ea4c3d5193629309e231****
 	Fingerprints *string `json:"Fingerprints,omitempty" xml:"Fingerprints,omitempty"`
-	// The timestamp when the OIDC IdP was created.
+	// The creation time in UNIX timestamp format.
 	//
 	// example:
 	//
 	// 1636613763000
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The timestamp when the OIDC IdP was modified.
+	// The update time in UNIX timestamp format.
 	//
 	// example:
 	//
 	// 1636706309000
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The earliest time when an external IdP can issue an ID token. If the value of the iat field in the ID token is later than the current time, the request is rejected. Unit: hours. Valid values: 1 to 168.
+	// The earliest issuance time allowed for an ID token issued by an external IdP. If the difference between the current time and the value of the iat field in the ID token is greater than this value, the request is rejected.
+	//
+	// Unit: hours. Valid values: 1 to 168.
 	//
 	// example:
 	//
 	// 12
 	IssuanceLimitTime *int64 `json:"IssuanceLimitTime,omitempty" xml:"IssuanceLimitTime,omitempty"`
-	// The URL of the issuer.
+	// The issuer URL of the OIDC IdP.
 	//
 	// example:
 	//
@@ -122,7 +134,7 @@ type AddFingerprintToOIDCProviderResponseBodyOIDCProvider struct {
 	//
 	// TestOIDCProvider
 	OIDCProviderName *string `json:"OIDCProviderName,omitempty" xml:"OIDCProviderName,omitempty"`
-	// The time when the OIDC IdP was modified. The time is displayed in UTC.
+	// The update time in UTC.
 	//
 	// example:
 	//
@@ -148,6 +160,10 @@ func (s *AddFingerprintToOIDCProviderResponseBodyOIDCProvider) GetClientIds() *s
 
 func (s *AddFingerprintToOIDCProviderResponseBodyOIDCProvider) GetCreateDate() *string {
 	return s.CreateDate
+}
+
+func (s *AddFingerprintToOIDCProviderResponseBodyOIDCProvider) GetCustomConditionClaims() *string {
+	return s.CustomConditionClaims
 }
 
 func (s *AddFingerprintToOIDCProviderResponseBodyOIDCProvider) GetDescription() *string {
@@ -194,6 +210,11 @@ func (s *AddFingerprintToOIDCProviderResponseBodyOIDCProvider) SetClientIds(v st
 
 func (s *AddFingerprintToOIDCProviderResponseBodyOIDCProvider) SetCreateDate(v string) *AddFingerprintToOIDCProviderResponseBodyOIDCProvider {
 	s.CreateDate = &v
+	return s
+}
+
+func (s *AddFingerprintToOIDCProviderResponseBodyOIDCProvider) SetCustomConditionClaims(v string) *AddFingerprintToOIDCProviderResponseBodyOIDCProvider {
+	s.CustomConditionClaims = &v
 	return s
 }
 

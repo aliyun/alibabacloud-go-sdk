@@ -68,7 +68,7 @@ type CreateApplicationResponseBodyApplication struct {
 	//
 	// 3600
 	AccessTokenValidity *int32 `json:"AccessTokenValidity,omitempty" xml:"AccessTokenValidity,omitempty"`
-	// The ID of the Alibaba Cloud account to which the application belongs.
+	// The Alibaba Cloud account ID to which the application belongs.
 	//
 	// example:
 	//
@@ -92,13 +92,25 @@ type CreateApplicationResponseBodyApplication struct {
 	//
 	// WebApp
 	AppType *string `json:"AppType,omitempty" xml:"AppType,omitempty"`
-	// The time when the application was created.
+	// The application assignment type. Valid values:
+	//
+	// + AllowAll: assigns the application to all RAM users and roles in the account, allowing them to use the application.
+	//
+	// + OnDemand: assigns the application only to specified RAM users and roles in the account, allowing only them to use the application.
+	//
+	// example:
+	//
+	// AllowAll
+	AssignmentType *string `json:"AssignmentType,omitempty" xml:"AssignmentType,omitempty"`
+	// The creation time.
+	//
+	// Format: RFC 3339 (UTC). Example: 2020-10-23T08:06:57Z.
 	//
 	// example:
 	//
 	// 2020-10-23T08:06:57Z
 	CreateDate *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
-	// The information about the permissions that are granted on the application.
+	// The application scope information.
 	DelegatedScope *CreateApplicationResponseBodyApplicationDelegatedScope `json:"DelegatedScope,omitempty" xml:"DelegatedScope,omitempty" type:"Struct"`
 	// The display name of the application.
 	//
@@ -106,37 +118,48 @@ type CreateApplicationResponseBodyApplication struct {
 	//
 	// myapp
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// Indicates whether the application can be installed by using other Alibaba Cloud accounts.
+	// Indicates whether the application can be installed by other accounts.
 	//
 	// example:
 	//
 	// true
 	IsMultiTenant *bool `json:"IsMultiTenant,omitempty" xml:"IsMultiTenant,omitempty"`
+	// Specifies whether user authorization is required. Valid values:
+	//
+	// + true: User authorization is required.
+	//
+	// + false: User authorization is not required.
+	//
+	// example:
+	//
+	// true
+	NeedPrincipalConsent *bool `json:"NeedPrincipalConsent,omitempty" xml:"NeedPrincipalConsent,omitempty"`
 	// The OAuth protocol version of the application. Valid values:
 	//
-	// - `2.0`: OAuth 2.0
+	// + 2.0: OAuth 2.0 protocol.
 	//
-	// - `2.1`: OAuth 2.1
+	// + 2.1: OAuth 2.1 protocol.
 	//
 	// example:
 	//
 	// 2.0
-	ProtocolVersion *string `json:"ProtocolVersion,omitempty" xml:"ProtocolVersion,omitempty"`
-	// The redirect URLs.
-	RedirectUris *CreateApplicationResponseBodyApplicationRedirectUris `json:"RedirectUris,omitempty" xml:"RedirectUris,omitempty" type:"Struct"`
+	ProtocolVersion *string                                               `json:"ProtocolVersion,omitempty" xml:"ProtocolVersion,omitempty"`
+	RedirectUris    *CreateApplicationResponseBodyApplicationRedirectUris `json:"RedirectUris,omitempty" xml:"RedirectUris,omitempty" type:"Struct"`
 	// The validity period of the refresh token. Unit: seconds.
 	//
 	// example:
 	//
 	// 7776000
 	RefreshTokenValidity *int32 `json:"RefreshTokenValidity,omitempty" xml:"RefreshTokenValidity,omitempty"`
-	// Indicates whether a secret is required.
+	// Indicates whether an application secret is required.
 	//
 	// example:
 	//
 	// true
 	SecretRequired *bool `json:"SecretRequired,omitempty" xml:"SecretRequired,omitempty"`
-	// The time when the application information was last updated.
+	// The update time.
+	//
+	// Format: RFC 3339 (UTC). Example: 2020-10-23T08:06:57Z.
 	//
 	// example:
 	//
@@ -172,6 +195,10 @@ func (s *CreateApplicationResponseBodyApplication) GetAppType() *string {
 	return s.AppType
 }
 
+func (s *CreateApplicationResponseBodyApplication) GetAssignmentType() *string {
+	return s.AssignmentType
+}
+
 func (s *CreateApplicationResponseBodyApplication) GetCreateDate() *string {
 	return s.CreateDate
 }
@@ -186,6 +213,10 @@ func (s *CreateApplicationResponseBodyApplication) GetDisplayName() *string {
 
 func (s *CreateApplicationResponseBodyApplication) GetIsMultiTenant() *bool {
 	return s.IsMultiTenant
+}
+
+func (s *CreateApplicationResponseBodyApplication) GetNeedPrincipalConsent() *bool {
+	return s.NeedPrincipalConsent
 }
 
 func (s *CreateApplicationResponseBodyApplication) GetProtocolVersion() *string {
@@ -233,6 +264,11 @@ func (s *CreateApplicationResponseBodyApplication) SetAppType(v string) *CreateA
 	return s
 }
 
+func (s *CreateApplicationResponseBodyApplication) SetAssignmentType(v string) *CreateApplicationResponseBodyApplication {
+	s.AssignmentType = &v
+	return s
+}
+
 func (s *CreateApplicationResponseBodyApplication) SetCreateDate(v string) *CreateApplicationResponseBodyApplication {
 	s.CreateDate = &v
 	return s
@@ -250,6 +286,11 @@ func (s *CreateApplicationResponseBodyApplication) SetDisplayName(v string) *Cre
 
 func (s *CreateApplicationResponseBodyApplication) SetIsMultiTenant(v bool) *CreateApplicationResponseBodyApplication {
 	s.IsMultiTenant = &v
+	return s
+}
+
+func (s *CreateApplicationResponseBodyApplication) SetNeedPrincipalConsent(v bool) *CreateApplicationResponseBodyApplication {
+	s.NeedPrincipalConsent = &v
 	return s
 }
 
@@ -293,7 +334,6 @@ func (s *CreateApplicationResponseBodyApplication) Validate() error {
 }
 
 type CreateApplicationResponseBodyApplicationDelegatedScope struct {
-	// The information about the permissions that are granted on the application.
 	PredefinedScopes *CreateApplicationResponseBodyApplicationDelegatedScopePredefinedScopes `json:"PredefinedScopes,omitempty" xml:"PredefinedScopes,omitempty" type:"Struct"`
 }
 

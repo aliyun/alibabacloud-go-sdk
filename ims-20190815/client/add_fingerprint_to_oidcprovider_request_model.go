@@ -16,11 +16,11 @@ type iAddFingerprintToOIDCProviderRequest interface {
 }
 
 type AddFingerprintToOIDCProviderRequest struct {
-	// The fingerprint of the HTTPS CA certificate.
+	// The verification fingerprint of the HTTPS CA certificate.
 	//
-	// The fingerprint can contain letters and digits.
+	// Format: Only letters and digits are allowed.
 	//
-	// The fingerprint can be up to 128 characters in length.
+	// Length: Up to 128 characters.
 	//
 	// example:
 	//

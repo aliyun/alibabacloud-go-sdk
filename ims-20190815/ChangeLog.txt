@@ -1,3 +1,32 @@
+2026-12-10 Version: v4.6.0
+- Support API CreateApplicationAssignment.
+- Support API DeleteApplicationAssignment.
+- Support API ListApplicationAssignments.
+- Support API ListApplicationAssignmentsForPrincipal.
+- Update API AddClientIdToOIDCProvider: add response parameters Body.OIDCProvider.CustomConditionClaims.
+- Update API AddFingerprintToOIDCProvider: add response parameters Body.OIDCProvider.CustomConditionClaims.
+- Update API CreateApplication: add request parameters AssignmentType.
+- Update API CreateApplication: add request parameters NeedPrincipalConsent.
+- Update API CreateApplication: add response parameters Body.Application.AssignmentType.
+- Update API CreateApplication: add response parameters Body.Application.NeedPrincipalConsent.
+- Update API CreateOIDCProvider: add request parameters CustomConditionClaims.
+- Update API CreateOIDCProvider: add response parameters Body.OIDCProvider.CustomConditionClaims.
+- Update API GetApplication: add response parameters Body.Application.AssignmentType.
+- Update API GetApplication: add response parameters Body.Application.NeedPrincipalConsent.
+- Update API GetOIDCProvider: add response parameters Body.OIDCProvider.CustomConditionClaims.
+- Update API ListApplications: add response parameters Body.Applications.$.AssignmentType.
+- Update API ListApplications: add response parameters Body.Applications.$.NeedPrincipalConsent.
+- Update API ListOIDCProviders: add response parameters Body.OIDCProviders.$.CustomConditionClaims.
+- Update API RemoveClientIdFromOIDCProvider: add response parameters Body.OIDCProvider.CustomConditionClaims.
+- Update API RemoveFingerprintFromOIDCProvider: add response parameters Body.OIDCProvider.CustomConditionClaims.
+- Update API UpdateApplication: add request parameters NewAssignmentType.
+- Update API UpdateApplication: add request parameters NewNeedPrincipalConsent.
+- Update API UpdateApplication: add response parameters Body.Application.AssignmentType.
+- Update API UpdateApplication: add response parameters Body.Application.NeedPrincipalConsent.
+- Update API UpdateOIDCProvider: add request parameters CustomConditionClaims.
+- Update API UpdateOIDCProvider: add response parameters Body.OIDCProvider.CustomConditionClaims.
+
+
 2026-10-21 Version: v4.5.0
 - Support API GetAccessKeyPolicyForAccount.
 - Support API SetAccessKeyPolicyForAccount.

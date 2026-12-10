@@ -22,15 +22,13 @@ type iGetCredentialReportResponseBody interface {
 }
 
 type GetCredentialReportResponseBody struct {
-	// The content of the user credential report.
-	//
-	// The report is Base64-encoded. After you decode the report, the credential report is in the CSV format.
+	// The content of the user credential report. The content is Base64-encoded. After decoding, the content is in CSV format.
 	//
 	// example:
 	//
 	// OVZWK4RMOVZW****
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The time when the user credential report was generated.
+	// The time when the user credential report was generated. The time is displayed in the RFC 3339 format in UTC. Example: 2020-10-19T15:06:52Z.
 	//
 	// example:
 	//
@@ -46,13 +44,13 @@ type GetCredentialReportResponseBody struct {
 	//
 	// true
 	IsTruncated *string `json:"IsTruncated,omitempty" xml:"IsTruncated,omitempty"`
-	// The parameter that is used to obtain the truncated part. This parameter takes effect only when `IsTruncated` is set to true.
+	// The token used to retrieve the next set of results. This parameter takes effect only when IsTruncated is set to true.
 	//
 	// example:
 	//
 	// EXAMPLE
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

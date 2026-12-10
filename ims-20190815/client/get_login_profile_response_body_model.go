@@ -16,9 +16,9 @@ type iGetLoginProfileResponseBody interface {
 }
 
 type GetLoginProfileResponseBody struct {
-	// The console logon settings for the RAM user.
+	// The console logon profile.
 	LoginProfile *GetLoginProfileResponseBodyLoginProfile `json:"LoginProfile,omitempty" xml:"LoginProfile,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,41 +62,39 @@ func (s *GetLoginProfileResponseBody) Validate() error {
 }
 
 type GetLoginProfileResponseBodyLoginProfile struct {
-	// Indicates whether console logon is automatically disabled if the user is inactive. This feature is enabled by default and cannot be disabled.
+	// Specifies whether console logon is automatically disabled when the idle disablement conditions are met. This feature is enabled by default and cannot be disabled.
 	//
 	// example:
 	//
 	// true
 	AutoDisableLoginStatus *string `json:"AutoDisableLoginStatus,omitempty" xml:"AutoDisableLoginStatus,omitempty"`
-	// The time when the RAM user last logged on to the console. The time is displayed in UTC.
+	// The last console logon time in UTC.
 	//
 	// example:
 	//
 	// 2020-10-14T07:25:25Z
 	LastLoginTime *string `json:"LastLoginTime,omitempty" xml:"LastLoginTime,omitempty"`
-	// Indicates whether multi-factor authentication (MFA) is required for the user. Valid values:
+	// Specifies whether the user is required to enable multi-factor authentication (MFA). Valid values:
 	//
-	// - false
+	// - false: MFA is not required.
 	//
-	// - true
+	// - true: MFA is required.
 	//
 	// example:
 	//
 	// false
 	MFABindRequired *bool `json:"MFABindRequired,omitempty" xml:"MFABindRequired,omitempty"`
-	// Indicates whether the RAM user must reset the password at the next logon. Valid values:
+	// Specifies whether the Resource Access Management (RAM) user must reset the password upon the next logon. Valid values:
 	//
-	// - false.
+	// - false: The user is not required to reset the password.
 	//
-	// - true
+	// - true: The user must reset the password.
 	//
 	// example:
 	//
 	// false
 	PasswordResetRequired *bool `json:"PasswordResetRequired,omitempty" xml:"PasswordResetRequired,omitempty"`
-	// The status of the initial password. An initial password is the password that is configured when you create a logon profile or re-enable console logon.
-	//
-	// Valid values
+	// The status of the initial password. An initial password is the password set when console logon is newly created or re-enabled. Valid values:
 	//
 	// - "NotInitial": The password is not an initial password.
 	//
@@ -108,7 +106,7 @@ type GetLoginProfileResponseBodyLoginProfile struct {
 	//
 	// NotInitial
 	PasswordStatus *string `json:"PasswordStatus,omitempty" xml:"PasswordStatus,omitempty"`
-	// The status of console logon. Valid values:
+	// Indicates whether console logon is enabled or disabled. Valid values:
 	//
 	// - Active: Console logon is enabled.
 	//
@@ -118,13 +116,13 @@ type GetLoginProfileResponseBodyLoginProfile struct {
 	//
 	// Active
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The time when the logon settings were last updated. The time is displayed in UTC.
+	// The update time in UTC.
 	//
 	// example:
 	//
 	// 2020-10-14T06:56:45Z
 	UpdateDate *string `json:"UpdateDate,omitempty" xml:"UpdateDate,omitempty"`
-	// The logon name of the RAM user.
+	// The logon name of the Resource Access Management (RAM) user.
 	//
 	// example:
 	//

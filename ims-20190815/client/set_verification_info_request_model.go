@@ -22,7 +22,7 @@ type iSetVerificationInfoRequest interface {
 type SetVerificationInfoRequest struct {
 	// The email address.
 	//
-	// > If you set `VerifyType` to `email`, you must specify this parameter.
+	// > This parameter is required when `VerifyType` is set to `email`.
 	//
 	// example:
 	//
@@ -30,23 +30,23 @@ type SetVerificationInfoRequest struct {
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
 	// The mobile phone number.
 	//
-	// > If you set `VerifyType` to `sms`, you must specify this parameter.
+	// > This parameter is required when `VerifyType` is set to `sms`.
 	//
 	// example:
 	//
 	// 86-13900001234
 	MobilePhone *string `json:"MobilePhone,omitempty" xml:"MobilePhone,omitempty"`
-	// The logon name of the RAM user.
+	// The logon name of the Resource Access Management (RAM) user.
 	//
 	// example:
 	//
 	// test@example.onaliyun.com
 	UserPrincipalName *string `json:"UserPrincipalName,omitempty" xml:"UserPrincipalName,omitempty"`
-	// The multi-factor authentication (MFA) method. Valid values:
+	// The multi-factor authentication method. Valid values:
 	//
-	// - sms: mobile phone.
+	// - sms: secure phone
 	//
-	// - email: email.
+	// - email: security email address
 	//
 	// example:
 	//

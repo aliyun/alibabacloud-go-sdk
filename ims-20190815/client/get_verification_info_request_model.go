@@ -16,6 +16,8 @@ type iGetVerificationInfoRequest interface {
 type GetVerificationInfoRequest struct {
 	// The logon name of the Resource Access Management (RAM) user.
 	//
+	// This parameter is required. If you do not specify this parameter, the call fails and returns the error code `InvalidParameter.UserPrincipalName` (400).
+	//
 	// example:
 	//
 	// test@example.onaliyun.com

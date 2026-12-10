@@ -16,7 +16,7 @@ type iRemoveFingerprintFromOIDCProviderRequest interface {
 }
 
 type RemoveFingerprintFromOIDCProviderRequest struct {
-	// The fingerprint that you want to remove.
+	// The verification fingerprint to remove.
 	//
 	// example:
 	//

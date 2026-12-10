@@ -22,7 +22,7 @@ type GetUserResponseBody struct {
 	//
 	// 4507D1CD-526A-4E2B-A1E2-3AB045D1EE0B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The information about the RAM user.
+	// The information about the Resource Access Management (RAM) user.
 	User *GetUserResponseBodyUser `json:"User,omitempty" xml:"User,omitempty" type:"Struct"`
 }
 
@@ -68,72 +68,78 @@ type GetUserResponseBodyUser struct {
 	//
 	// This is a cloud computing engineer.
 	Comments *string `json:"Comments,omitempty" xml:"Comments,omitempty"`
-	// The time when the RAM user was created.
+	// The time when the Resource Access Management (RAM) user was created.
+	//
+	// The format is RFC 3339 (UTC). Example: 2020-10-12T09:12:00Z.
 	//
 	// example:
 	//
 	// 2020-10-12T09:12:00Z
 	CreateDate *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
-	// The display name of the RAM user.
+	// The display name of the Resource Access Management (RAM) user.
 	//
 	// example:
 	//
 	// test
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The email address of the RAM user.
+	// The electron mailbox of the Resource Access Management (RAM) user.
 	//
-	// > This parameter is valid only on the China site (aliyun.com).
+	// > This parameter applies only to the China site.
 	//
 	// example:
 	//
 	// alice@example.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// The last time when the RAM user logged on to the Alibaba Cloud Management Console.
+	// The time of the last console logon of the Resource Access Management (RAM) user.
+	//
+	// The format is RFC 3339 (UTC). Example: 2020-10-12T09:12:00Z.
 	//
 	// example:
 	//
 	// 2020-10-12T09:12:00Z
 	LastLoginDate *string `json:"LastLoginDate,omitempty" xml:"LastLoginDate,omitempty"`
-	// The mobile phone number of the RAM user.
+	// The mobile phone number of the Resource Access Management (RAM) user.
 	//
-	// > This parameter is valid only on the China site (aliyun.com).
+	// > This parameter applies only to the China site.
 	//
 	// example:
 	//
 	// 86-1868888****
 	MobilePhone *string `json:"MobilePhone,omitempty" xml:"MobilePhone,omitempty"`
-	// The source of the RAM user. Valid value:
+	// The synchronization type. Valid values:
 	//
-	// - Manual: The RAM user is manually created in the RAM console.
+	// - Manual: The Resource Access Management (RAM) user is manually created in RAM.
 	//
-	// - SCIM: The RAM user is mapped by using System for Cross-domain Identity Management (SCIM).
+	// - SCIM: The Resource Access Management (RAM) user is created through synchronization via the System for Cross-domain Identity Management protocol.
 	//
-	// - CloudSSO: The RAM user is mapped from a CloudSSO user.
+	// - CloudSSO: The user is created through CloudSSO synchronization.
 	//
 	// example:
 	//
 	// CloudSSO
 	ProvisionType *string                      `json:"ProvisionType,omitempty" xml:"ProvisionType,omitempty"`
 	Tags          *GetUserResponseBodyUserTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
-	// The time when the information about the RAM user was updated.
+	// The time when the Resource Access Management (RAM) user was updated.
+	//
+	// The format is RFC 3339 (UTC). Example: 2020-10-13T07:39:22Z.
 	//
 	// example:
 	//
 	// 2020-10-13T07:39:22Z
 	UpdateDate *string `json:"UpdateDate,omitempty" xml:"UpdateDate,omitempty"`
-	// The ID of the RAM user.
+	// The ID of the Resource Access Management (RAM) user.
 	//
 	// example:
 	//
 	// 20732900249392****
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	// The username of the RAM user, which is the prefix of the logon name of the RAM user.
+	// The name of the Resource Access Management (RAM) user, which is the prefix of the logon name.
 	//
 	// example:
 	//
 	// test
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
-	// The logon name of the RAM user.
+	// The logon name of the Resource Access Management (RAM) user.
 	//
 	// example:
 	//

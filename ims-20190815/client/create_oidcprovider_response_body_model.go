@@ -18,7 +18,7 @@ type iCreateOIDCProviderResponseBody interface {
 type CreateOIDCProviderResponseBody struct {
 	// The information about the OIDC IdP.
 	OIDCProvider *CreateOIDCProviderResponseBodyOIDCProvider `json:"OIDCProvider,omitempty" xml:"OIDCProvider,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -68,49 +68,61 @@ type CreateOIDCProviderResponseBodyOIDCProvider struct {
 	//
 	// acs:ram::177242285274****:oidc-provider/TestOIDCProvider
 	Arn *string `json:"Arn,omitempty" xml:"Arn,omitempty"`
-	// The ID of the client.
+	// The client IDs.
 	//
 	// example:
 	//
 	// 498469743454717****
 	ClientIds *string `json:"ClientIds,omitempty" xml:"ClientIds,omitempty"`
-	// The time when the OIDC IdP was created. The time is displayed in UTC.
+	// The time when the OIDC identity provider was created. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2021-11-11T06:56:03Z
 	CreateDate *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
+	// The custom claims that are used as conditions for the Resource Access Management (RAM) access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format) fields. You can specify up to 10 claims, and the claim names must be unique.
+	//
+	// Claim name: The name can contain letters, digits, and special characters such as periods (.), underscores (_), and hyphens (-). The name can be up to 128 characters in length. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.
+	//
+	// Claim format: Valid values: string and array.
+	//
+	// example:
+	//
+	// [{"Name":"groups","Format":"array"},{"Name":"department","Format":"string"}]
+	CustomConditionClaims *string `json:"CustomConditionClaims,omitempty" xml:"CustomConditionClaims,omitempty"`
 	// The description of the OIDC IdP.
 	//
 	// example:
 	//
 	// This is an OIDC Provider.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The fingerprint of the HTTPS certificate.
+	// The verification fingerprints of the HTTPS CA certificate.
 	//
 	// example:
 	//
 	// 902ef2deeb3c5b13ea4c3d5193629309e231****
 	Fingerprints *string `json:"Fingerprints,omitempty" xml:"Fingerprints,omitempty"`
-	// The timestamp when the OIDC IdP was created.
+	// The time when the OIDC identity provider was created. The time is a UNIX timestamp.
 	//
 	// example:
 	//
 	// 1636613763000
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The timestamp when the OIDC IdP was modified.
+	// The time when the OIDC identity provider was updated. The time is a UNIX timestamp.
 	//
 	// example:
 	//
 	// 1636613763000
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The earliest time when an external IdP can issue an ID token. If the value of the iat field in the ID token is later than the current time, the request is rejected. Unit: hours. Valid values: 1 to 168.
+	// The earliest allowed issuance time for the external IdP to issue an ID token. If the difference between the current time and the `iat` field in the ID token exceeds this value, the request is rejected.
+	//
+	// Unit: hours. Valid values: 1 to 168.
 	//
 	// example:
 	//
 	// 6
 	IssuanceLimitTime *int64 `json:"IssuanceLimitTime,omitempty" xml:"IssuanceLimitTime,omitempty"`
-	// The URL of the issuer.
+	// The issuer URL.
 	//
 	// example:
 	//
@@ -122,7 +134,7 @@ type CreateOIDCProviderResponseBodyOIDCProvider struct {
 	//
 	// TestOIDCProvider
 	OIDCProviderName *string `json:"OIDCProviderName,omitempty" xml:"OIDCProviderName,omitempty"`
-	// The time when the OIDC IdP was modified. The time is displayed in UTC.
+	// The time when the OIDC identity provider was updated. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -148,6 +160,10 @@ func (s *CreateOIDCProviderResponseBodyOIDCProvider) GetClientIds() *string {
 
 func (s *CreateOIDCProviderResponseBodyOIDCProvider) GetCreateDate() *string {
 	return s.CreateDate
+}
+
+func (s *CreateOIDCProviderResponseBodyOIDCProvider) GetCustomConditionClaims() *string {
+	return s.CustomConditionClaims
 }
 
 func (s *CreateOIDCProviderResponseBodyOIDCProvider) GetDescription() *string {
@@ -194,6 +210,11 @@ func (s *CreateOIDCProviderResponseBodyOIDCProvider) SetClientIds(v string) *Cre
 
 func (s *CreateOIDCProviderResponseBodyOIDCProvider) SetCreateDate(v string) *CreateOIDCProviderResponseBodyOIDCProvider {
 	s.CreateDate = &v
+	return s
+}
+
+func (s *CreateOIDCProviderResponseBodyOIDCProvider) SetCustomConditionClaims(v string) *CreateOIDCProviderResponseBodyOIDCProvider {
+	s.CustomConditionClaims = &v
 	return s
 }
 

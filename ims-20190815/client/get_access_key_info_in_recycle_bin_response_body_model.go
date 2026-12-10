@@ -16,7 +16,7 @@ type iGetAccessKeyInfoInRecycleBinResponseBody interface {
 }
 
 type GetAccessKeyInfoInRecycleBinResponseBody struct {
-	// The information about the AccessKey pair.
+	// The access key information.
 	AccessKey *GetAccessKeyInfoInRecycleBinResponseBodyAccessKey `json:"AccessKey,omitempty" xml:"AccessKey,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,47 +62,53 @@ func (s *GetAccessKeyInfoInRecycleBinResponseBody) Validate() error {
 }
 
 type GetAccessKeyInfoInRecycleBinResponseBodyAccessKey struct {
-	// The AccessKey ID.
+	// The access key ID.
 	//
 	// example:
 	//
 	// LTAI*******************
 	AccessKeyId *string `json:"AccessKeyId,omitempty" xml:"AccessKeyId,omitempty"`
-	// The time when the AccessKey pair was created.
+	// The time when the access key was created.
+	//
+	// Format: RFC 3339 (UTC). Example: 2020-10-12T09:12:00Z.
 	//
 	// example:
 	//
 	// 2020-10-12T09:12:00Z
 	CreateDate *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
-	// The time when the AccessKey pair will be permanently deleted from the recycle bin.
+	// The time when the access key will be permanently deleted from the recycle bin.
+	//
+	// Format: RFC 3339 (UTC). Example: 2020-11-12T10:12:00Z.
 	//
 	// example:
 	//
 	// 2020-11-12T10:12:00Z
 	DeleteDate *string `json:"DeleteDate,omitempty" xml:"DeleteDate,omitempty"`
-	// The time when the AccessKey pair was deleted and moved to the recycle bin.
+	// The time when the access key was deleted and moved to the recycle bin.
+	//
+	// Format: RFC 3339 (UTC). Example: 2020-10-12T10:12:00Z.
 	//
 	// example:
 	//
 	// 2020-10-12T10:12:00Z
 	RecycleDate *string `json:"RecycleDate,omitempty" xml:"RecycleDate,omitempty"`
-	// The ID of the RAM user.
+	// The ID of the Resource Access Management (RAM) user.
 	//
 	// example:
 	//
 	// 20732900249392****
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	// The logon name of the RAM user.
+	// The logon name of the Resource Access Management (RAM) user.
 	//
 	// example:
 	//
 	// test@example.onaliyun.com
 	UserPrincipalName *string `json:"UserPrincipalName,omitempty" xml:"UserPrincipalName,omitempty"`
-	// Indicates whether the RAM user to which the AccessKey pair belongs is in the recycle bin. Valid values:
+	// Indicates whether the Resource Access Management (RAM) user to which the access key belongs is revoked. Valid values:
 	//
-	// - true
+	// - true: The Resource Access Management (RAM) user is revoked.
 	//
-	// - false
+	// - false: The Resource Access Management (RAM) user is not revoked.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iDeleteServiceCredentialResponseBody interface {
 }
 
 type DeleteServiceCredentialResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

@@ -20,6 +20,8 @@ type iUpdatePasskeyRequest interface {
 type UpdatePasskeyRequest struct {
 	// The ID of the passkey.
 	//
+	// This parameter is required. If you do not specify this parameter, the call fails and returns the error code `MissingPasskeyId`.
+	//
 	// example:
 	//
 	// PASSKEY-CuZjEHhWcr7GIQOMGvkS
@@ -31,6 +33,8 @@ type UpdatePasskeyRequest struct {
 	// device1
 	PasskeyName *string `json:"PasskeyName,omitempty" xml:"PasskeyName,omitempty"`
 	// The logon name of the Resource Access Management (RAM) user.
+	//
+	// This parameter is required. If you do not specify this parameter, the invoke operation failed and a 400 fault is returned.
 	//
 	// example:
 	//

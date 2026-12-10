@@ -80,6 +80,16 @@ type RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider struct {
 	//
 	// 2021-11-11T06:56:03Z
 	CreateDate *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
+	// The custom claims specified as conditions for the RAM access policy during subsequent role assumption. The value is a JSON array. Each element contains the Name (claim name) and Format (claim format, valid values: string and array) fields. You can specify up to 10 claims, and the claim names must be unique.
+	//
+	// Claim name: The name can contain letters, digits, and the following special characters: `._-`. The name can be up to 128 characters in length. The following reserved names are not supported: iss, aud, sub, exp, iat, nbf, and nonce.
+	//
+	// Claim format: The format can be a string (string) or a string array (array).
+	//
+	// example:
+	//
+	// [{"Name":"groups","Format":"array"},{"Name":"department","Format":"string"}]
+	CustomConditionClaims *string `json:"CustomConditionClaims,omitempty" xml:"CustomConditionClaims,omitempty"`
 	// The description of the OIDC IdP.
 	//
 	// example:
@@ -92,19 +102,19 @@ type RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider struct {
 	//
 	// 902ef2deeb3c5b13ea4c3d5193629309e231****
 	Fingerprints *string `json:"Fingerprints,omitempty" xml:"Fingerprints,omitempty"`
-	// The creation time as a UNIX timestamp.
+	// The creation timestamp.
 	//
 	// example:
 	//
 	// 1636613763000
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The update time as a UNIX timestamp.
+	// The update timestamp.
 	//
 	// example:
 	//
 	// 1636706309000
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The earliest issuance time allowed for the external IdP to issue an ID token. If the time difference between the `iat` field in the ID token and the current time is greater than this value, the request is rejected.
+	// The earliest issuance time allowed for an external IdP to issue an ID token. If the time difference between the `iat` field in the ID token and the current time is greater than this value, the request is rejected.
 	//
 	// Unit: hours. Valid values: 1 to 168.
 	//
@@ -152,6 +162,10 @@ func (s *RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider) GetCreateDate()
 	return s.CreateDate
 }
 
+func (s *RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider) GetCustomConditionClaims() *string {
+	return s.CustomConditionClaims
+}
+
 func (s *RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider) GetDescription() *string {
 	return s.Description
 }
@@ -196,6 +210,11 @@ func (s *RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider) SetClientIds(v 
 
 func (s *RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider) SetCreateDate(v string) *RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider {
 	s.CreateDate = &v
+	return s
+}
+
+func (s *RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider) SetCustomConditionClaims(v string) *RemoveClientIdFromOIDCProviderResponseBodyOIDCProvider {
+	s.CustomConditionClaims = &v
 	return s
 }
 

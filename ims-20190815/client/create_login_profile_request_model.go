@@ -22,25 +22,23 @@ type iCreateLoginProfileRequest interface {
 }
 
 type CreateLoginProfileRequest struct {
-	// Specifies whether the RAM user must enable multi-factor authentication (MFA). Valid values:
+	// Specifies whether the Resource Access Management (RAM) user is required to enable multi-factor authentication (MFA). Valid values:
 	//
-	// - true: MFA is required. The RAM user must bind an MFA device at the next logon.
+	// - true: Required. The Resource Access Management (RAM) user must attach an MFA device upon the next logon.
 	//
-	// - false (default): MFA is not required.
+	// - false (default): Not required.
 	//
 	// example:
 	//
 	// false
 	MFABindRequired *bool `json:"MFABindRequired,omitempty" xml:"MFABindRequired,omitempty"`
-	// The logon password for the RAM user.
-	//
-	// The password must meet the password policy.
+	// The console logon password of the Resource Access Management (RAM) user. The password must meet the password strength requirements.
 	//
 	// example:
 	//
 	// mypassword
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// Specifies whether the RAM user must reset the password at the next logon. Valid values:
+	// Specifies whether the Resource Access Management (RAM) user is required to reset the password upon the next logon. Valid values:
 	//
 	// - true
 	//
@@ -50,17 +48,17 @@ type CreateLoginProfileRequest struct {
 	//
 	// false
 	PasswordResetRequired *bool `json:"PasswordResetRequired,omitempty" xml:"PasswordResetRequired,omitempty"`
-	// Specifies whether to enable password-based logon to the console. Valid values:
+	// The status of console password logon. Valid values:
 	//
-	// - Active (default): Enable
+	// - Active (default): Enabled.
 	//
-	// - Inactive: Disable
+	// - Inactive: Disabled.
 	//
 	// example:
 	//
 	// Active
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The logon name of the RAM user.
+	// The logon name of the Resource Access Management (RAM) user.
 	//
 	// This parameter is required.
 	//

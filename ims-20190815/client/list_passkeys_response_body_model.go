@@ -16,7 +16,7 @@ type iListPasskeysResponseBody interface {
 }
 
 type ListPasskeysResponseBody struct {
-	// The information about the passkeys.
+	// The list of passkeys.
 	Passkeys []*ListPasskeysResponseBodyPasskeys `json:"Passkeys,omitempty" xml:"Passkeys,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -66,13 +66,13 @@ func (s *ListPasskeysResponseBody) Validate() error {
 }
 
 type ListPasskeysResponseBodyPasskeys struct {
-	// The time when the passkey was created. The value is a timestamp.
+	// The creation timestamp of the passkey.
 	//
 	// example:
 	//
 	// 1737450279
 	CreateDate *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
-	// The time when the passkey was last used. The value is a timestamp.
+	// The timestamp when the passkey was last used.
 	//
 	// example:
 	//

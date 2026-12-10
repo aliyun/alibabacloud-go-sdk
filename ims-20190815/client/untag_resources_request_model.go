@@ -22,45 +22,41 @@ type iUntagResourcesRequest interface {
 }
 
 type UntagResourcesRequest struct {
-	// Specifies whether to remove all tags from the resource. Valid values:
+	// Specifies whether to remove all tags from the resources. Valid values:
 	//
-	// - true: remove all tags from the resources.
+	// - true: removes all tags.
 	//
-	// - false (default): does not remove all tags from the resources.
+	// - false: does not remove all tags. This is the default value.
 	//
-	// > This parameter takes effect only when TagKey.N is not set in the request.
+	// > This parameter takes effect only when TagKey is not specified in the request.
 	//
 	// example:
 	//
 	// false
 	All *bool `json:"All,omitempty" xml:"All,omitempty"`
-	// The IDs of resources.
+	// The resource ID.
 	//
-	// Valid values of N: 1 to 50. If the ResourceType parameter is set to user, the resource ID is the ID of the RAM user.
+	// Valid values of N: 1 to 50. If the resource type is user, the resource ID is the Resource Access Management (RAM) user ID.
 	//
-	// > You must specify only one of the following parameters: ResourceId and ResourcePrincipalName.
-	//
-	// example:
-	//
-	// UntagResources
+	// > You must specify one of the ResourceId and ResourcePrincipalName parameters, but you cannot specify both.
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
-	// The names of resources.
+	// The resource name.
 	//
-	// Valid values of N: 1 to 50. If the ResourceType parameter is set to user, the resource name is the name of the RAM user.
+	// Valid values of N: 1 to 50. If the resource type is user, the resource name is the Resource Access Management (RAM) username.
 	//
-	// > You must specify only one of the following parameters: ResourceId and ResourcePrincipalName.
+	// > You must specify one of the ResourceId and ResourcePrincipalName parameters, but you cannot specify both.
 	ResourcePrincipalName []*string `json:"ResourcePrincipalName,omitempty" xml:"ResourcePrincipalName,omitempty" type:"Repeated"`
-	// The type of the resource. Valid value:
+	// The resource type. Valid values:
 	//
-	// - user: a RAM user
+	// - user: Resource Access Management (RAM) user.
 	//
 	// example:
 	//
 	// user
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The tag keys of resources.
+	// The tag key of the resources.
 	//
-	// Valid values of N: 1 to 20. N must be consecutive.
+	// Valid values of N: 1 to 20. The value of N must be consecutive.
 	TagKey []*string `json:"TagKey,omitempty" xml:"TagKey,omitempty" type:"Repeated"`
 }
 

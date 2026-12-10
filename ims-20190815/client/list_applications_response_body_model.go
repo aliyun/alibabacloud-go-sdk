@@ -100,10 +100,12 @@ type ListApplicationsResponseBodyApplicationsApplication struct {
 	AppId                *string                                                            `json:"AppId,omitempty" xml:"AppId,omitempty"`
 	AppName              *string                                                            `json:"AppName,omitempty" xml:"AppName,omitempty"`
 	AppType              *string                                                            `json:"AppType,omitempty" xml:"AppType,omitempty"`
+	AssignmentType       *string                                                            `json:"AssignmentType,omitempty" xml:"AssignmentType,omitempty"`
 	CreateDate           *string                                                            `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
 	DelegatedScope       *ListApplicationsResponseBodyApplicationsApplicationDelegatedScope `json:"DelegatedScope,omitempty" xml:"DelegatedScope,omitempty" type:"Struct"`
 	DisplayName          *string                                                            `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
 	IsMultiTenant        *bool                                                              `json:"IsMultiTenant,omitempty" xml:"IsMultiTenant,omitempty"`
+	NeedPrincipalConsent *bool                                                              `json:"NeedPrincipalConsent,omitempty" xml:"NeedPrincipalConsent,omitempty"`
 	ProtocolVersion      *string                                                            `json:"ProtocolVersion,omitempty" xml:"ProtocolVersion,omitempty"`
 	RedirectUris         *ListApplicationsResponseBodyApplicationsApplicationRedirectUris   `json:"RedirectUris,omitempty" xml:"RedirectUris,omitempty" type:"Struct"`
 	RefreshTokenValidity *int32                                                             `json:"RefreshTokenValidity,omitempty" xml:"RefreshTokenValidity,omitempty"`
@@ -139,6 +141,10 @@ func (s *ListApplicationsResponseBodyApplicationsApplication) GetAppType() *stri
 	return s.AppType
 }
 
+func (s *ListApplicationsResponseBodyApplicationsApplication) GetAssignmentType() *string {
+	return s.AssignmentType
+}
+
 func (s *ListApplicationsResponseBodyApplicationsApplication) GetCreateDate() *string {
 	return s.CreateDate
 }
@@ -153,6 +159,10 @@ func (s *ListApplicationsResponseBodyApplicationsApplication) GetDisplayName() *
 
 func (s *ListApplicationsResponseBodyApplicationsApplication) GetIsMultiTenant() *bool {
 	return s.IsMultiTenant
+}
+
+func (s *ListApplicationsResponseBodyApplicationsApplication) GetNeedPrincipalConsent() *bool {
+	return s.NeedPrincipalConsent
 }
 
 func (s *ListApplicationsResponseBodyApplicationsApplication) GetProtocolVersion() *string {
@@ -200,6 +210,11 @@ func (s *ListApplicationsResponseBodyApplicationsApplication) SetAppType(v strin
 	return s
 }
 
+func (s *ListApplicationsResponseBodyApplicationsApplication) SetAssignmentType(v string) *ListApplicationsResponseBodyApplicationsApplication {
+	s.AssignmentType = &v
+	return s
+}
+
 func (s *ListApplicationsResponseBodyApplicationsApplication) SetCreateDate(v string) *ListApplicationsResponseBodyApplicationsApplication {
 	s.CreateDate = &v
 	return s
@@ -217,6 +232,11 @@ func (s *ListApplicationsResponseBodyApplicationsApplication) SetDisplayName(v s
 
 func (s *ListApplicationsResponseBodyApplicationsApplication) SetIsMultiTenant(v bool) *ListApplicationsResponseBodyApplicationsApplication {
 	s.IsMultiTenant = &v
+	return s
+}
+
+func (s *ListApplicationsResponseBodyApplicationsApplication) SetNeedPrincipalConsent(v bool) *ListApplicationsResponseBodyApplicationsApplication {
+	s.NeedPrincipalConsent = &v
 	return s
 }
 
