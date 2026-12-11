@@ -20,7 +20,7 @@ type iGetPodContextEventsResponseBody interface {
 }
 
 type GetPodContextEventsResponseBody struct {
-	// The list of context events returned by this query.
+	// The list of context events retrieved in this query.
 	Events []*EventInfo `json:"Events,omitempty" xml:"Events,omitempty" type:"Repeated"`
 	// The job ID.
 	//
@@ -34,7 +34,7 @@ type GetPodContextEventsResponseBody struct {
 	//
 	// dlcxxxxxx-master-0
 	PodId *string `json:"PodId,omitempty" xml:"PodId,omitempty"`
-	// The request ID used for diagnostics and troubleshooting.
+	// The ID of the request, which is used for diagnostics and troubleshooting.
 	//
 	// example:
 	//

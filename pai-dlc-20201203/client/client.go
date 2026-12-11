@@ -1261,7 +1261,7 @@ func (client *Client) GetJobMetrics(JobId *string, request *GetJobMetricsRequest
 
 // Summary:
 //
-// Queries the system events of a job by page.
+// Retrieves the system events of a task with pagination.
 //
 // @param request - GetJobPagedEventsRequest
 //
@@ -1336,7 +1336,7 @@ func (client *Client) GetJobPagedEventsWithOptions(JobId *string, request *GetJo
 
 // Summary:
 //
-// Queries the system events of a job by page.
+// Retrieves the system events of a task with pagination.
 //
 // @param request - GetJobPagedEventsRequest
 //
@@ -1355,13 +1355,13 @@ func (client *Client) GetJobPagedEvents(JobId *string, request *GetJobPagedEvent
 
 // Summary:
 //
-// Retrieves a paginated list of task-level aggregated logs.
+// Retrieves paginated task-level aggregated logs.
 //
 // Description:
 //
 // Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
 //
-//	Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+//	Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - GetJobPagedLogsRequest
 //
@@ -1448,13 +1448,13 @@ func (client *Client) GetJobPagedLogsWithOptions(JobId *string, request *GetJobP
 
 // Summary:
 //
-// Retrieves a paginated list of task-level aggregated logs.
+// Retrieves paginated task-level aggregated logs.
 //
 // Description:
 //
 // Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
 //
-//	Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+//	Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - GetJobPagedLogsRequest
 //
@@ -1747,7 +1747,7 @@ func (client *Client) GetMetrics(request *GetMetricsRequest) (_result *GetMetric
 
 // Summary:
 //
-// Retrieves the context of an event.
+// Retrieves the context of a specific event.
 //
 // @param request - GetPodContextEventsRequest
 //
@@ -1806,7 +1806,7 @@ func (client *Client) GetPodContextEventsWithOptions(JobId *string, PodId *strin
 
 // Summary:
 //
-// Retrieves the context of an event.
+// Retrieves the context of a specific event.
 //
 // @param request - GetPodContextEventsRequest
 //
@@ -3451,7 +3451,7 @@ func (client *Client) ListJobTemplates(request *ListJobTemplatesRequest) (_resul
 
 // Summary:
 //
-// Queries a list of jobs with pagination, sorting, and conditional filtering.
+// Queries a list of jobs with support for pagination, sorting, and conditional filtering.
 //
 // @param tmpReq - ListJobsRequest
 //
@@ -3648,7 +3648,7 @@ func (client *Client) ListJobsWithOptions(tmpReq *ListJobsRequest, headers map[s
 
 // Summary:
 //
-// Queries a list of jobs with pagination, sorting, and conditional filtering.
+// Queries a list of jobs with support for pagination, sorting, and conditional filtering.
 //
 // @param request - ListJobsRequest
 //

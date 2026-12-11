@@ -46,7 +46,7 @@ type GetJobPagedEventsResponseBody struct {
 	//
 	// dlcxxxxxx
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The offset of the last event in this query.
+	// The offset of the last event returned in this query.
 	//
 	// example:
 	//
@@ -60,17 +60,17 @@ type GetJobPagedEventsResponseBody struct {
 	MaxLines *int32 `json:"MaxLines,omitempty" xml:"MaxLines,omitempty"`
 	// The list of requested pod IDs.
 	Pods []*string `json:"Pods,omitempty" xml:"Pods,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The ID of the request, which can be used for troubleshooting and support.
 	//
 	// example:
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Specifies whether to sort events in descending order. Valid values:
+	// Indicates whether the events are sorted in descending order. Valid values:
 	//
-	//   - **true**: Sorts events in descending order.
+	// - **true**: The events are sorted in descending order.
 	//
-	//   - **false**: Sorts events in ascending order.
+	// - **false**: The events are sorted in ascending order.
 	Reverse *bool `json:"Reverse,omitempty" xml:"Reverse,omitempty"`
 	// The start time of the event query. The time is in UTC.
 	//

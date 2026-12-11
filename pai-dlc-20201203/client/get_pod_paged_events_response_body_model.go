@@ -34,13 +34,13 @@ type iGetPodPagedEventsResponseBody interface {
 }
 
 type GetPodPagedEventsResponseBody struct {
-	// The end time of this event query. The time is in UTC.
+	// The end time of the event query. The time is in UTC.
 	//
 	// example:
 	//
 	// 2020-11-08T18:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The job events returned in this query.
+	// The list of job events returned in this query.
 	Events []*EventInfo `json:"Events,omitempty" xml:"Events,omitempty" type:"Repeated"`
 	// The job ID.
 	//
@@ -60,15 +60,15 @@ type GetPodPagedEventsResponseBody struct {
 	//
 	// 100
 	MaxLines *int32 `json:"MaxLines,omitempty" xml:"MaxLines,omitempty"`
-	// The ID of the job node to which the events to be queried belong.
+	// The ID of the job node to which the events belong.
 	//
 	// example:
 	//
 	// dlcxxxxxx-master-0
 	PodId *string `json:"PodId,omitempty" xml:"PodId,omitempty"`
-	// The UIDs of the requested pods.
+	// The list of requested pod UIDs.
 	PodUids []*string `json:"PodUids,omitempty" xml:"PodUids,omitempty" type:"Repeated"`
-	// The request ID, which is used for diagnostics and troubleshooting.
+	// The ID of the request, which is used for diagnostics and troubleshooting.
 	//
 	// example:
 	//
@@ -76,17 +76,17 @@ type GetPodPagedEventsResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Specifies whether to sort events in descending order. Valid values:
 	//
-	//   - **true**: Sorts events in descending order.
+	// - **true**: Sorts events in descending order.
 	//
-	//   - **false**: Sorts events in ascending order.
+	// - **false**: Sorts events in ascending order.
 	Reverse *bool `json:"Reverse,omitempty" xml:"Reverse,omitempty"`
-	// The start time of this event query. The time is in UTC.
+	// The start time of the event query. The time is in UTC.
 	//
 	// example:
 	//
 	// 2020-11-08T16:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The total number of events that match this query.
+	// The total number of events that match the query.
 	//
 	// example:
 	//

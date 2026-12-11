@@ -882,7 +882,7 @@ func (client *Client) GetJobMetricsWithContext(ctx context.Context, JobId *strin
 
 // Summary:
 //
-// Queries the system events of a job by page.
+// Retrieves the system events of a task with pagination.
 //
 // @param request - GetJobPagedEventsRequest
 //
@@ -957,13 +957,13 @@ func (client *Client) GetJobPagedEventsWithContext(ctx context.Context, JobId *s
 
 // Summary:
 //
-// Retrieves a paginated list of task-level aggregated logs.
+// Retrieves paginated task-level aggregated logs.
 //
 // Description:
 //
 // Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
 //
-//	Notice: The total length of parameters in the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+//	Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - GetJobPagedLogsRequest
 //
@@ -1251,7 +1251,7 @@ func (client *Client) GetMetricsWithContext(ctx context.Context, request *GetMet
 
 // Summary:
 //
-// Retrieves the context of an event.
+// Retrieves the context of a specific event.
 //
 // @param request - GetPodContextEventsRequest
 //
@@ -2522,7 +2522,7 @@ func (client *Client) ListJobTemplatesWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries a list of jobs with pagination, sorting, and conditional filtering.
+// Queries a list of jobs with support for pagination, sorting, and conditional filtering.
 //
 // @param tmpReq - ListJobsRequest
 //

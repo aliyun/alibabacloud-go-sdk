@@ -88,9 +88,9 @@ type iListJobsShrinkRequest interface {
 type ListJobsShrinkRequest struct {
 	// The visibility of the job. Valid values:
 	//
-	// - PUBLIC: visible to all users in the workspace.
+	// - PUBLIC: The job is visible to all users in the workspace.
 	//
-	// - PRIVATE: visible only to you and administrators in the workspace. This is the default value.
+	// - PRIVATE: The job is visible only to you and administrators in the workspace. This is the default value.
 	//
 	// example:
 	//
@@ -108,17 +108,13 @@ type ListJobsShrinkRequest struct {
 	//
 	// local
 	Caller *string `json:"Caller,omitempty" xml:"Caller,omitempty"`
-	// The keyword used for full text search in the node description.
+	// The keyword used for the full text search of the node description.
 	//
 	// example:
 	//
 	// This is a training job
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The display name of the job. Fuzzy match is supported. The match is case-insensitive and does not support wildcards.
-	//
-	// For example, if you enter test, it matches test-job1, job-test, job-test2, or job-Test, but not job-t1.
-	//
-	// Default value: empty, which indicates all job names.
+	// The job name. Fuzzy match is supported. The match is case-insensitive and does not support wildcards. For example, if you enter test, the system can match test-job1, job-test, job-test2, or job-Test, but cannot match job-t1. Default value: empty, which indicates all job names.
 	//
 	// example:
 	//
@@ -136,27 +132,25 @@ type ListJobsShrinkRequest struct {
 	//
 	// true
 	EnableAssignNode *string `json:"EnableAssignNode,omitempty" xml:"EnableAssignNode,omitempty"`
-	// The end time of the query interval. The creation time of the job is used for filtering. Default value: the current time.
+	// The end time of the query interval. The system filters jobs based on their creation time. Default value: the current time.
 	//
 	// example:
 	//
 	// 2025-04-16T07:26:41Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// Specifies whether to retrieve the job list across workspaces. This parameter must be used together with `ShowOwn=true` to query the jobs recently submitted by the current user.
+	// Specifies whether to query jobs across workspaces. This parameter must be used together with the ShowOwn=true parameter to query the jobs recently submitted by the current user.
 	//
 	// example:
 	//
 	// false
 	FromAllWorkspaces *bool `json:"FromAllWorkspaces,omitempty" xml:"FromAllWorkspaces,omitempty"`
-	// Uses a full-text index to retrieve data in the images field. Chinese and English tokenization is supported.
+	// Uses the full-text index to retrieve the images field. Chinese and English tokenization are supported.
 	//
 	// example:
 	//
 	// pytorch
 	ImageSearch *string `json:"ImageSearch,omitempty" xml:"ImageSearch,omitempty"`
-	// The job ID. Fuzzy match is not supported. The match is case-insensitive and does not support wildcards.
-	//
-	// Default value: empty, which indicates any job ID.
+	// The job ID. Fuzzy match is not supported. The match is case-insensitive and does not support wildcards. Default value: empty, which indicates all job IDs.
 	//
 	// example:
 	//
@@ -212,13 +206,13 @@ type ListJobsShrinkRequest struct {
 	//
 	// desc
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The idle resource information. Valid values:
+	// The off-peak resource information. Valid values:
 	//
 	// - ForbiddenQuotaOverSold
 	//
 	// - ForceQuotaOverSold
 	//
-	// - AcceptQuotaOverSold-true: true indicates that the job actually used idle resources.
+	// - AcceptQuotaOverSold-true: true indicates that the job actually used off-peak resources.
 	//
 	// - AcceptQuotaOverSold-false: false indicates that the job actually used guaranteed resources.
 	//
@@ -226,7 +220,7 @@ type ListJobsShrinkRequest struct {
 	//
 	// ForbiddenQuotaOverSold
 	OversoldInfo *string `json:"OversoldInfo,omitempty" xml:"OversoldInfo,omitempty"`
-	// The page number for paging. Specifies the page to return in a paged query. The starting value is 1. Default value: 1.
+	// The page number for the paged query. Paging starts from 1. Default value: 1.
 	//
 	// example:
 	//
@@ -256,7 +250,7 @@ type ListJobsShrinkRequest struct {
 	//
 	// flow-*******
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// Uses a full-text index to retrieve data in the reason field of a failed node. Chinese and English tokenization is supported.
+	// Uses the full-text index to retrieve the reason field of the failed node. Chinese and English tokenization are supported.
 	//
 	// example:
 	//
@@ -274,7 +268,7 @@ type ListJobsShrinkRequest struct {
 	//
 	// r1,r2
 	ResourceIds *string `json:"ResourceIds,omitempty" xml:"ResourceIds,omitempty"`
-	// The name of the resource quota used to filter the job list. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.
+	// The name of the resource quota used to filter the query results. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.
 	//
 	// example:
 	//
@@ -286,7 +280,7 @@ type ListJobsShrinkRequest struct {
 	//
 	// true
 	ShowOwn *bool `json:"ShowOwn,omitempty" xml:"ShowOwn,omitempty"`
-	// The field used for sorting. Valid values:
+	// The field by which to sort the results. Valid values:
 	//
 	// - DisplayName
 	//
@@ -302,7 +296,7 @@ type ListJobsShrinkRequest struct {
 	//
 	// GmtCreateTime
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The start time of the query interval. The creation time of the job is used for filtering. Default value: the current time minus 7 days. If neither StartTime nor EndTime is specified, the jobs created in the last 7 days are queried by default.
+	// The start time of the query interval. The system filters jobs based on their creation time. Default value: the current time minus 7 days. If neither StartTime nor EndTime is specified, the system queries jobs created in the last 7 days by default.
 	//
 	// example:
 	//
@@ -346,7 +340,7 @@ type ListJobsShrinkRequest struct {
 	//
 	// {"app":"recommandation"}
 	TagsShrink *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// The template ID used to filter jobs created by the specified template.
+	// The template ID used to filter jobs created from a specific template.
 	//
 	// example:
 	//
@@ -358,19 +352,19 @@ type ListJobsShrinkRequest struct {
 	//
 	// GmtFinishTime
 	TimeRangeField *string `json:"TimeRangeField,omitempty" xml:"TimeRangeField,omitempty"`
-	// Uses a full-text index to retrieve data in the user_command field. Chinese and English tokenization is supported.
+	// Uses the full-text index to retrieve the user_command field. Chinese and English tokenization are supported.
 	//
 	// example:
 	//
 	// python train.py
 	UserCommandSearch *string `json:"UserCommandSearch,omitempty" xml:"UserCommandSearch,omitempty"`
-	// The user ID of the job submitter used to filter the job list.
+	// The ID of the user who submitted the job, used to filter the query results.
 	//
 	// example:
 	//
 	// 20**************
 	UserIdForFilter *string `json:"UserIdForFilter,omitempty" xml:"UserIdForFilter,omitempty"`
-	// The username of the job submitter used to filter the job list. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the username is not filtered.
+	// The username of the user who submitted the job, used to filter the query results. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the username is not filtered.
 	//
 	// example:
 	//

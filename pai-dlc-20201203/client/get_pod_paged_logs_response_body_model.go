@@ -44,7 +44,7 @@ type GetPodPagedLogsResponseBody struct {
 	//
 	// pytorch
 	Container *string `json:"Container,omitempty" xml:"Container,omitempty"`
-	// The information about the containers that may be associated with the node.
+	// The container information that may be associated with the node.
 	ContainerInfo *ContainerInfo `json:"ContainerInfo,omitempty" xml:"ContainerInfo,omitempty"`
 	// The end time of the current log query. The time is in UTC.
 	//
@@ -64,29 +64,29 @@ type GetPodPagedLogsResponseBody struct {
 	//
 	// 109
 	LatestLogOffset *int32 `json:"LatestLogOffset,omitempty" xml:"LatestLogOffset,omitempty"`
-	// The list of DLC job logs returned in the current query.
+	// The list of DLC job logs returned in this query.
 	Logs []*LogInfo `json:"Logs,omitempty" xml:"Logs,omitempty" type:"Repeated"`
-	// The number of log entries returned in the current query.
+	// The number of log lines returned in the current query.
 	//
 	// example:
 	//
 	// 100
 	MaxLines *int32 `json:"MaxLines,omitempty" xml:"MaxLines,omitempty"`
-	// The ID of the task node that contains the logs to query.
+	// The ID of the pod that generates the logs to be queried.
 	//
 	// example:
 	//
 	// dlcxxxxxx-master-0
 	PodId *string `json:"PodId,omitempty" xml:"PodId,omitempty"`
-	// The UIDs of the requested pods.
+	// The list of requested pod UIDs.
 	PodUids []*string `json:"PodUids,omitempty" xml:"PodUids,omitempty" type:"Repeated"`
-	// The request ID used for diagnostics and troubleshooting.
+	// The request ID used for troubleshooting and diagnostics.
 	//
 	// example:
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the logs are sorted in descending order. Valid values:
+	// Specifies whether the logs are sorted in descending order. Valid values:
 	//
 	// - **true**: The logs are sorted in descending order.
 	//
@@ -98,7 +98,7 @@ type GetPodPagedLogsResponseBody struct {
 	//
 	// 2023-11-08T16:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The total number of aggregated log entries in the current query.
+	// The total number of aggregated logs in the current query.
 	//
 	// example:
 	//

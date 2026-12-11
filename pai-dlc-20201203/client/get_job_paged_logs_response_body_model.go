@@ -36,7 +36,7 @@ type iGetJobPagedLogsResponseBody interface {
 }
 
 type GetJobPagedLogsResponseBody struct {
-	// The information about the containers that may be involved in the node.
+	// The container information associated with the node.
 	ContainerInfo *ContainerInfo `json:"ContainerInfo,omitempty" xml:"ContainerInfo,omitempty"`
 	// The names of the containers whose logs are filtered. Separate multiple container names with commas (,).
 	//
@@ -64,7 +64,7 @@ type GetJobPagedLogsResponseBody struct {
 	LatestLogOffset *int32 `json:"LatestLogOffset,omitempty" xml:"LatestLogOffset,omitempty"`
 	// The list of DLC job logs returned in this query.
 	Logs []*LogInfo `json:"Logs,omitempty" xml:"Logs,omitempty" type:"Repeated"`
-	// The number of log entries returned in the current query.
+	// The number of logs returned in the current query.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type GetJobPagedLogsResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Specifies whether the logs are sorted in descending order. Valid values:
+	// Indicates whether the logs are sorted in descending order. Valid values:
 	//
 	// - **true**: The logs are sorted in descending order.
 	//

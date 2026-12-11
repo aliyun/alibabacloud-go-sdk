@@ -20,19 +20,19 @@ type iGetPodContextEventsRequest interface {
 }
 
 type GetPodContextEventsRequest struct {
-	// The number of preceding context events to retrieve.
+	// The number of context events to retrieve before the event.
 	//
 	// example:
 	//
 	// 25
 	BackLines *int32 `json:"BackLines,omitempty" xml:"BackLines,omitempty"`
-	// The number of subsequent context events to retrieve.
+	// The number of context events to retrieve after the event.
 	//
 	// example:
 	//
 	// 25
 	ForwardLines *int32 `json:"ForwardLines,omitempty" xml:"ForwardLines,omitempty"`
-	// The ID of the event used to retrieve the related context.
+	// The ID of the event, which is used to retrieve the related context.
 	//
 	// example:
 	//
