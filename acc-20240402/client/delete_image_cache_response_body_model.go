@@ -14,6 +14,8 @@ type iDeleteImageCacheResponseBody interface {
 }
 
 type DeleteImageCacheResponseBody struct {
+	// The request ID.
+	//
 	// example:
 	//
 	// 0E234675-3465-4CC3-9D0F-9A864BC*****

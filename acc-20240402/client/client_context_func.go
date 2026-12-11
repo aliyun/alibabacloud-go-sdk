@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// 创建镜像缓存
+// Creates an image cache to accelerate the pulling of container images when creating ACS pods.
 //
 // @param tmpReq - CreateImageCacheRequest
 //
@@ -36,6 +36,10 @@ func (client *Client) CreateImageCacheWithContext(ctx context.Context, tmpReq *C
 
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.EnableBaseImageCacheMatch) {
+		query["EnableBaseImageCacheMatch"] = request.EnableBaseImageCacheMatch
 	}
 
 	if !dara.IsNil(request.ImageCacheName) {
@@ -70,6 +74,10 @@ func (client *Client) CreateImageCacheWithContext(ctx context.Context, tmpReq *C
 		query["Tags"] = request.Tags
 	}
 
+	if !dara.IsNil(request.Type) {
+		query["Type"] = request.Type
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -95,7 +103,7 @@ func (client *Client) CreateImageCacheWithContext(ctx context.Context, tmpReq *C
 
 // Summary:
 //
-// 删除镜像缓存
+// Deletes an image cache.
 //
 // @param request - DeleteImageCacheRequest
 //
@@ -147,7 +155,7 @@ func (client *Client) DeleteImageCacheWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// 查询镜像缓存
+// Queries the details of an image cache.
 //
 // @param request - GetImageCacheRequest
 //
@@ -195,7 +203,7 @@ func (client *Client) GetImageCacheWithContext(ctx context.Context, request *Get
 
 // Summary:
 //
-// 查询镜像缓存
+// Queries the details of image caches.
 //
 // @param request - ListImageCachesRequest
 //

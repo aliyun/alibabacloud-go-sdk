@@ -28,34 +28,52 @@ type iListImageCachesRequest interface {
 }
 
 type ListImageCachesRequest struct {
+	// The container image.
+	//
+	// example:
+	//
+	// egs-registry.cn-hangzhou.cr.aliyuncs.com/egs/vllm:0.9.0.1-pytorch2.7-cu128-20250612
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
+	// The name of the image cache.
+	//
 	// example:
 	//
 	// my-imc
 	ImageCacheName *string `json:"ImageCacheName,omitempty" xml:"ImageCacheName,omitempty"`
+	// The maximum number of results to return for a single request.
+	//
 	// example:
 	//
 	// 30
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The pagination token. Set the value to the NextToken value returned from the previous API call.
+	//
 	// example:
 	//
 	// AAAAAdDWBF*****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The region ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the resource group.
+	//
 	// example:
 	//
 	// rg-aekzh43v*****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// The cache status of the image cache.
+	//
 	// example:
 	//
 	// Ready
-	Status *string                       `json:"Status,omitempty" xml:"Status,omitempty"`
-	Tags   []*ListImageCachesRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The tags of the image cache. You can specify up to 20 tags.
+	Tags []*ListImageCachesRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 
 func (s ListImageCachesRequest) String() string {
@@ -152,10 +170,14 @@ func (s *ListImageCachesRequest) Validate() error {
 }
 
 type ListImageCachesRequestTags struct {
+	// The tag key of the image cache.
+	//
 	// example:
 	//
 	// imc
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value of the image cache.
+	//
 	// example:
 	//
 	// test

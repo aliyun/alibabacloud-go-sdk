@@ -18,16 +18,22 @@ type iDeleteImageCacheRequest interface {
 }
 
 type DeleteImageCacheRequest struct {
+	// Specifies whether to force delete the image cache. Default value: `false`.
+	//
 	// example:
 	//
 	// false
 	Force *bool `json:"Force,omitempty" xml:"Force,omitempty"`
+	// The image cache ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// imc-bp1dj*****
 	ImageCacheId *string `json:"ImageCacheId,omitempty" xml:"ImageCacheId,omitempty"`
+	// The region ID.
+	//
 	// This parameter is required.
 	//
 	// example:

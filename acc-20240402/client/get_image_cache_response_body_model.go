@@ -39,54 +39,91 @@ type iGetImageCacheResponseBody interface {
 	GetStatus() *string
 	SetTags(v []*GetImageCacheResponseBodyTags) *GetImageCacheResponseBody
 	GetTags() []*GetImageCacheResponseBodyTags
+	SetType(v string) *GetImageCacheResponseBody
+	GetType() *string
 }
 
 type GetImageCacheResponseBody struct {
+	// The time when the image cache was created, in ISO 8601 format and UTC.
+	//
 	// example:
 	//
 	// 2025-**-**T07:55:25Z
-	CreateTime *string                            `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	Events     []*GetImageCacheResponseBodyEvents `json:"Events,omitempty" xml:"Events,omitempty" type:"Repeated"`
+	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The events of the image cache.
+	Events []*GetImageCacheResponseBodyEvents `json:"Events,omitempty" xml:"Events,omitempty" type:"Repeated"`
+	// The image cache ID.
+	//
 	// example:
 	//
 	// imc-bp1dj*****
 	ImageCacheId *string `json:"ImageCacheId,omitempty" xml:"ImageCacheId,omitempty"`
+	// The name of the image cache.
+	//
 	// example:
 	//
 	// my-imc
-	ImageCacheName *string                                 `json:"ImageCacheName,omitempty" xml:"ImageCacheName,omitempty"`
-	Images         []*string                               `json:"Images,omitempty" xml:"Images,omitempty" type:"Repeated"`
-	NetworkConfig  *GetImageCacheResponseBodyNetworkConfig `json:"NetworkConfig,omitempty" xml:"NetworkConfig,omitempty" type:"Struct"`
+	ImageCacheName *string `json:"ImageCacheName,omitempty" xml:"ImageCacheName,omitempty"`
+	// The names of the container images in the image cache.
+	Images []*string `json:"Images,omitempty" xml:"Images,omitempty" type:"Repeated"`
+	// The network configurations for pulling images when the image cache is created.
+	NetworkConfig *GetImageCacheResponseBodyNetworkConfig `json:"NetworkConfig,omitempty" xml:"NetworkConfig,omitempty" type:"Struct"`
+	// The billing method.
+	//
 	// example:
 	//
 	// PayAsYouGo
 	PaymentType *string `json:"PaymentType,omitempty" xml:"PaymentType,omitempty"`
-	Platform    *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	// The platform type of the image cache. Valid values: linux/amd64 and windows/amd64.
+	//
+	// example:
+	//
+	// windows/amd64
+	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	// The time when the image cache becomes active, in ISO 8601 format and UTC.
+	//
 	// example:
 	//
 	// 2025-**-**T07:58:25Z
 	ReadyTime *string `json:"ReadyTime,omitempty" xml:"ReadyTime,omitempty"`
+	// The region ID.
+	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 0E234675-3465-4CC3-9D0F-9A864BC*****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The resource group ID.
+	//
 	// example:
 	//
 	// rg-aekzh43v*****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// The size of the image cache. Unit: GiB. Minimum value: 1 GiB.
+	//
 	// example:
 	//
 	// 8
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
+	// The status of the image cache.
+	//
 	// example:
 	//
 	// Ready
-	Status *string                          `json:"Status,omitempty" xml:"Status,omitempty"`
-	Tags   []*GetImageCacheResponseBodyTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The tags of the image cache. Up to 20 tags are supported.
+	Tags []*GetImageCacheResponseBodyTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
+	// The image cache type. Valid values: `General`, `Base`, and `Derived`.
+	//
+	// example:
+	//
+	// General
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
 func (s GetImageCacheResponseBody) String() string {
@@ -155,6 +192,10 @@ func (s *GetImageCacheResponseBody) GetStatus() *string {
 
 func (s *GetImageCacheResponseBody) GetTags() []*GetImageCacheResponseBodyTags {
 	return s.Tags
+}
+
+func (s *GetImageCacheResponseBody) GetType() *string {
+	return s.Type
 }
 
 func (s *GetImageCacheResponseBody) SetCreateTime(v string) *GetImageCacheResponseBody {
@@ -232,6 +273,11 @@ func (s *GetImageCacheResponseBody) SetTags(v []*GetImageCacheResponseBodyTags) 
 	return s
 }
 
+func (s *GetImageCacheResponseBody) SetType(v string) *GetImageCacheResponseBody {
+	s.Type = &v
+	return s
+}
+
 func (s *GetImageCacheResponseBody) Validate() error {
 	if s.Events != nil {
 		for _, item := range s.Events {
@@ -260,30 +306,44 @@ func (s *GetImageCacheResponseBody) Validate() error {
 }
 
 type GetImageCacheResponseBodyEvents struct {
+	// The number of times the event was triggered.
+	//
 	// example:
 	//
 	// 1
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
+	// The time when the event first occurred.
+	//
 	// example:
 	//
 	// 2025-**-**T02:24:48Z
 	FirstTimestamp *string `json:"FirstTimestamp,omitempty" xml:"FirstTimestamp,omitempty"`
+	// The time when the event last occurred.
+	//
 	// example:
 	//
 	// 2025-**-**T02:24:48Z
 	LastTimestamp *string `json:"LastTimestamp,omitempty" xml:"LastTimestamp,omitempty"`
+	// The event message.
+	//
 	// example:
 	//
 	// Image cache [my-imc] has been created successfully
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The event name.
+	//
 	// example:
 	//
 	// imagetest.1661f31f851*****
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The cause of the event.
+	//
 	// example:
 	//
 	// ImageCacheCreated
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
+	// The event type.
+	//
 	// example:
 	//
 	// Normal
@@ -366,12 +426,16 @@ func (s *GetImageCacheResponseBodyEvents) Validate() error {
 }
 
 type GetImageCacheResponseBodyNetworkConfig struct {
+	// The configurations of the elastic IP address (EIP) instance.
 	EipInstance *GetImageCacheResponseBodyNetworkConfigEipInstance `json:"EipInstance,omitempty" xml:"EipInstance,omitempty" type:"Struct"`
+	// The security group ID.
+	//
 	// example:
 	//
 	// sg-0jlgektkddwa42n*****
-	SecurityGroupId *string   `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	VSwitchIds      []*string `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty" type:"Repeated"`
+	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
+	// The vSwitch IDs.
+	VSwitchIds []*string `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty" type:"Repeated"`
 }
 
 func (s GetImageCacheResponseBodyNetworkConfig) String() string {
@@ -419,14 +483,20 @@ func (s *GetImageCacheResponseBodyNetworkConfig) Validate() error {
 }
 
 type GetImageCacheResponseBodyNetworkConfigEipInstance struct {
+	// Specifies whether to automatically create an EIP.
+	//
 	// example:
 	//
 	// true
 	AutoCreate *bool `json:"AutoCreate,omitempty" xml:"AutoCreate,omitempty"`
+	// The bandwidth of the automatically created EIP. Unit: Mbit/s.
+	//
 	// example:
 	//
 	// 100
 	Bandwidth *int32 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
+	// The elastic IP address.
+	//
 	// example:
 	//
 	// eip-0jl0bx3fnpnjc9i4*****
@@ -473,10 +543,14 @@ func (s *GetImageCacheResponseBodyNetworkConfigEipInstance) Validate() error {
 }
 
 type GetImageCacheResponseBodyTags struct {
+	// The tag key of the image cache.
+	//
 	// example:
 	//
 	// imc
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value of the image cache.
+	//
 	// example:
 	//
 	// test

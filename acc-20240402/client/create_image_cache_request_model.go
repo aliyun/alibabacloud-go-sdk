@@ -13,6 +13,8 @@ type iCreateImageCacheRequest interface {
 	GetAcrRegistryInfos() []*CreateImageCacheRequestAcrRegistryInfos
 	SetClientToken(v string) *CreateImageCacheRequest
 	GetClientToken() *string
+	SetEnableBaseImageCacheMatch(v bool) *CreateImageCacheRequest
+	GetEnableBaseImageCacheMatch() *bool
 	SetImageCacheName(v string) *CreateImageCacheRequest
 	GetImageCacheName() *string
 	SetImageRegistryCredentials(v []*CreateImageCacheRequestImageRegistryCredentials) *CreateImageCacheRequest
@@ -29,37 +31,71 @@ type iCreateImageCacheRequest interface {
 	GetResourceGroupId() *string
 	SetTags(v []*CreateImageCacheRequestTags) *CreateImageCacheRequest
 	GetTags() []*CreateImageCacheRequestTags
+	SetType(v string) *CreateImageCacheRequest
+	GetType() *string
 }
 
 type CreateImageCacheRequest struct {
+	// The ACR Enterprise instance information.
 	AcrRegistryInfos []*CreateImageCacheRequestAcrRegistryInfos `json:"AcrRegistryInfos,omitempty" xml:"AcrRegistryInfos,omitempty" type:"Repeated"`
+	// The idempotency token.
+	//
 	// example:
 	//
-	// *****
+	// 7f3a2c18-6c47-4eb7-a6bb-8432a394a620
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// Specifies whether to enable base image cache matching. Default value: `false`.
+	//
+	// example:
+	//
+	// false
+	EnableBaseImageCacheMatch *bool `json:"EnableBaseImageCacheMatch,omitempty" xml:"EnableBaseImageCacheMatch,omitempty"`
+	// The name of the image cache.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// my-imc
-	ImageCacheName           *string                                            `json:"ImageCacheName,omitempty" xml:"ImageCacheName,omitempty"`
+	ImageCacheName *string `json:"ImageCacheName,omitempty" xml:"ImageCacheName,omitempty"`
+	// The credentials of the image registry.
 	ImageRegistryCredentials []*CreateImageCacheRequestImageRegistryCredentials `json:"ImageRegistryCredentials,omitempty" xml:"ImageRegistryCredentials,omitempty" type:"Repeated"`
+	// The container images used to create the image cache. Currently, only one image is supported.
+	//
 	// This parameter is required.
 	Images []*string `json:"Images,omitempty" xml:"Images,omitempty" type:"Repeated"`
+	// The network configurations for pulling images when creating the image cache.
+	//
 	// This parameter is required.
 	NetworkConfig *CreateImageCacheRequestNetworkConfig `json:"NetworkConfig,omitempty" xml:"NetworkConfig,omitempty" type:"Struct"`
-	Platform      *string                               `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	// The platform type of the image cache. Valid values: linux/amd64 and windows/amd64. Default value: linux/amd64.
+	//
+	// example:
+	//
+	// windows/amd64
+	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	// The region ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the resource group.
+	//
 	// example:
 	//
 	// rg-aekzh43v*****
-	ResourceGroupId *string                        `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	Tags            []*CreateImageCacheRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
+	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// The tags of the image cache. You can specify up to 20 tags.
+	Tags []*CreateImageCacheRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
+	// The type of the image cache. Valid values: `General` and `Base`. Default value: `General`.
+	//
+	// example:
+	//
+	// General
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
 func (s CreateImageCacheRequest) String() string {
@@ -76,6 +112,10 @@ func (s *CreateImageCacheRequest) GetAcrRegistryInfos() []*CreateImageCacheReque
 
 func (s *CreateImageCacheRequest) GetClientToken() *string {
 	return s.ClientToken
+}
+
+func (s *CreateImageCacheRequest) GetEnableBaseImageCacheMatch() *bool {
+	return s.EnableBaseImageCacheMatch
 }
 
 func (s *CreateImageCacheRequest) GetImageCacheName() *string {
@@ -110,6 +150,10 @@ func (s *CreateImageCacheRequest) GetTags() []*CreateImageCacheRequestTags {
 	return s.Tags
 }
 
+func (s *CreateImageCacheRequest) GetType() *string {
+	return s.Type
+}
+
 func (s *CreateImageCacheRequest) SetAcrRegistryInfos(v []*CreateImageCacheRequestAcrRegistryInfos) *CreateImageCacheRequest {
 	s.AcrRegistryInfos = v
 	return s
@@ -117,6 +161,11 @@ func (s *CreateImageCacheRequest) SetAcrRegistryInfos(v []*CreateImageCacheReque
 
 func (s *CreateImageCacheRequest) SetClientToken(v string) *CreateImageCacheRequest {
 	s.ClientToken = &v
+	return s
+}
+
+func (s *CreateImageCacheRequest) SetEnableBaseImageCacheMatch(v bool) *CreateImageCacheRequest {
+	s.EnableBaseImageCacheMatch = &v
 	return s
 }
 
@@ -160,6 +209,11 @@ func (s *CreateImageCacheRequest) SetTags(v []*CreateImageCacheRequestTags) *Cre
 	return s
 }
 
+func (s *CreateImageCacheRequest) SetType(v string) *CreateImageCacheRequest {
+	s.Type = &v
+	return s
+}
+
 func (s *CreateImageCacheRequest) Validate() error {
 	if s.AcrRegistryInfos != nil {
 		for _, item := range s.AcrRegistryInfos {
@@ -197,10 +251,14 @@ func (s *CreateImageCacheRequest) Validate() error {
 }
 
 type CreateImageCacheRequestAcrRegistryInfos struct {
+	// The ID of the ACR Enterprise instance.
+	//
 	// example:
 	//
 	// cri-nwj395hgf6f*****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The region to which the ACR Enterprise instance belongs.
+	//
 	// example:
 	//
 	// cn-hangzhou
@@ -238,22 +296,36 @@ func (s *CreateImageCacheRequestAcrRegistryInfos) Validate() error {
 }
 
 type CreateImageCacheRequestImageRegistryCredentials struct {
+	// The password of the image registry.
+	//
 	// example:
 	//
 	// mypassword
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
+	// The address of the image registry without the http:// or https:// prefix.
+	//
 	// example:
 	//
 	// registry-vpc.cn-hangzhou.aliyuncs.com
 	Server *string `json:"Server,omitempty" xml:"Server,omitempty"`
+	// Specifies whether to skip certificate verification when you create an image cache by using images from a self-managed image registry that uses a self-signed certificate to prevent image pull failures caused by certificate verification failures.
+	//
+	// Default value: `false`.
+	//
 	// example:
 	//
 	// false
 	SkipCertVerification *bool `json:"SkipCertVerification,omitempty" xml:"SkipCertVerification,omitempty"`
+	// Specifies whether the service uses the HTTP protocol to pull images to prevent image pull failures caused by protocol mismatches.
+	//
+	// Default value: `false`.
+	//
 	// example:
 	//
 	// false
 	UsePlainHttp *bool `json:"UsePlainHttp,omitempty" xml:"UsePlainHttp,omitempty"`
+	// The username of the image registry.
+	//
 	// example:
 	//
 	// myusername
@@ -318,13 +390,18 @@ func (s *CreateImageCacheRequestImageRegistryCredentials) Validate() error {
 }
 
 type CreateImageCacheRequestNetworkConfig struct {
+	// The configurations of the elastic IP address (EIP) instance.
 	EipInstance *CreateImageCacheRequestNetworkConfigEipInstance `json:"EipInstance,omitempty" xml:"EipInstance,omitempty" type:"Struct"`
+	// The ID of the security group.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// sg-0jlgektkddwa42n*****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
+	// The IDs of the vSwitches. You can specify up to 10 vSwitch IDs. One of the vSwitches is selected to pull the image.
+	//
 	// This parameter is required.
 	VSwitchIds []*string `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty" type:"Repeated"`
 }
@@ -374,14 +451,20 @@ func (s *CreateImageCacheRequestNetworkConfig) Validate() error {
 }
 
 type CreateImageCacheRequestNetworkConfigEipInstance struct {
+	// Specifies whether automatic creation of an EIP is enabled.
+	//
 	// example:
 	//
 	// true
 	AutoCreate *bool `json:"AutoCreate,omitempty" xml:"AutoCreate,omitempty"`
+	// The bandwidth of the EIP for automatic creation. Unit: Mbit/s.
+	//
 	// example:
 	//
 	// 100
 	Bandwidth *int32 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
+	// The elastic IP address. This parameter takes precedence. If you specify this parameter, other parameters are ignored.
+	//
 	// example:
 	//
 	// eip-0jl0bx3fnpnjc9i4*****
@@ -428,10 +511,14 @@ func (s *CreateImageCacheRequestNetworkConfigEipInstance) Validate() error {
 }
 
 type CreateImageCacheRequestTags struct {
+	// The tag key of the image cache.
+	//
 	// example:
 	//
 	// imc
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value of the image cache.
+	//
 	// example:
 	//
 	// test

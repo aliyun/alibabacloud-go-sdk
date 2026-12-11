@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("acc")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	client.EndpointMap = map[string]*string{
 		"ap-northeast-2-pop":          dara.String("acc.aliyuncs.com"),
@@ -96,7 +104,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// 创建镜像缓存
+// Creates an image cache to accelerate the pulling of container images when creating ACS pods.
 //
 // @param tmpReq - CreateImageCacheRequest
 //
@@ -123,6 +131,10 @@ func (client *Client) CreateImageCacheWithOptions(tmpReq *CreateImageCacheReques
 
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.EnableBaseImageCacheMatch) {
+		query["EnableBaseImageCacheMatch"] = request.EnableBaseImageCacheMatch
 	}
 
 	if !dara.IsNil(request.ImageCacheName) {
@@ -157,6 +169,10 @@ func (client *Client) CreateImageCacheWithOptions(tmpReq *CreateImageCacheReques
 		query["Tags"] = request.Tags
 	}
 
+	if !dara.IsNil(request.Type) {
+		query["Type"] = request.Type
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -182,7 +198,7 @@ func (client *Client) CreateImageCacheWithOptions(tmpReq *CreateImageCacheReques
 
 // Summary:
 //
-// 创建镜像缓存
+// Creates an image cache to accelerate the pulling of container images when creating ACS pods.
 //
 // @param request - CreateImageCacheRequest
 //
@@ -200,7 +216,7 @@ func (client *Client) CreateImageCache(request *CreateImageCacheRequest) (_resul
 
 // Summary:
 //
-// 删除镜像缓存
+// Deletes an image cache.
 //
 // @param request - DeleteImageCacheRequest
 //
@@ -252,7 +268,7 @@ func (client *Client) DeleteImageCacheWithOptions(request *DeleteImageCacheReque
 
 // Summary:
 //
-// 删除镜像缓存
+// Deletes an image cache.
 //
 // @param request - DeleteImageCacheRequest
 //
@@ -270,7 +286,7 @@ func (client *Client) DeleteImageCache(request *DeleteImageCacheRequest) (_resul
 
 // Summary:
 //
-// 查询镜像缓存
+// Queries the details of an image cache.
 //
 // @param request - GetImageCacheRequest
 //
@@ -318,7 +334,7 @@ func (client *Client) GetImageCacheWithOptions(request *GetImageCacheRequest, ru
 
 // Summary:
 //
-// 查询镜像缓存
+// Queries the details of an image cache.
 //
 // @param request - GetImageCacheRequest
 //
@@ -336,7 +352,7 @@ func (client *Client) GetImageCache(request *GetImageCacheRequest) (_result *Get
 
 // Summary:
 //
-// 查询镜像缓存
+// Queries the details of image caches.
 //
 // @param request - ListImageCachesRequest
 //
@@ -408,7 +424,7 @@ func (client *Client) ListImageCachesWithOptions(request *ListImageCachesRequest
 
 // Summary:
 //
-// 查询镜像缓存
+// Queries the details of image caches.
 //
 // @param request - ListImageCachesRequest
 //

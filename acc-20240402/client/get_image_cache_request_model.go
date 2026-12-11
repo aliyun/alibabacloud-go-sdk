@@ -16,12 +16,16 @@ type iGetImageCacheRequest interface {
 }
 
 type GetImageCacheRequest struct {
+	// The image cache ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// imc-bp1dj*****
 	ImageCacheId *string `json:"ImageCacheId,omitempty" xml:"ImageCacheId,omitempty"`
+	// The region ID.
+	//
 	// This parameter is required.
 	//
 	// example:

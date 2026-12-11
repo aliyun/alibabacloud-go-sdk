@@ -22,19 +22,28 @@ type iListImageCachesResponseBody interface {
 }
 
 type ListImageCachesResponseBody struct {
+	// The image cache information.
 	ImageCaches []*ListImageCachesResponseBodyImageCaches `json:"ImageCaches,omitempty" xml:"ImageCaches,omitempty" type:"Repeated"`
+	// The maximum number of results to return for a single request.
+	//
 	// example:
 	//
 	// 30
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
+	// The pagination token returned for this call.
+	//
 	// example:
 	//
 	// AAAAAdDWBF*****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 0E234675-3465-4CC3-9D0F-9A864BC*****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The total number of results returned.
+	//
 	// example:
 	//
 	// 20
@@ -108,31 +117,46 @@ func (s *ListImageCachesResponseBody) Validate() error {
 }
 
 type ListImageCachesResponseBodyImageCaches struct {
+	// The time when the image cache was created. The time follows the ISO 8601 standard and is displayed in UTC.
+	//
 	// example:
 	//
 	// 2025-**-**T07:55:25Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The ID of the image cache.
+	//
 	// example:
 	//
 	// imc-bp1dj*****
 	ImageCacheId *string `json:"ImageCacheId,omitempty" xml:"ImageCacheId,omitempty"`
+	// The name of the image cache.
+	//
 	// example:
 	//
 	// my-imc
-	ImageCacheName *string   `json:"ImageCacheName,omitempty" xml:"ImageCacheName,omitempty"`
-	Images         []*string `json:"Images,omitempty" xml:"Images,omitempty" type:"Repeated"`
+	ImageCacheName *string `json:"ImageCacheName,omitempty" xml:"ImageCacheName,omitempty"`
+	// The container images in the image cache.
+	Images []*string `json:"Images,omitempty" xml:"Images,omitempty" type:"Repeated"`
+	// Available time when the image cache became available. Available time follows the ISO 8601 standard and is displayed in UTC.
+	//
 	// example:
 	//
 	// 2025-**-**T07:58:25Z
 	ReadyTime *string `json:"ReadyTime,omitempty" xml:"ReadyTime,omitempty"`
+	// The ID of the resource group.
+	//
 	// example:
 	//
 	// rg-aekzh43v*****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// The size of the image cache. Unit: GiB. Minimum value: 1.
+	//
 	// example:
 	//
 	// 8
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
+	// The cache status of the image cache.
+	//
 	// example:
 	//
 	// Ready

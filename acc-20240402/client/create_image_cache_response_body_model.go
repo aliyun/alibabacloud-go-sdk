@@ -16,10 +16,14 @@ type iCreateImageCacheResponseBody interface {
 }
 
 type CreateImageCacheResponseBody struct {
+	// The ID of the image cache.
+	//
 	// example:
 	//
 	// imc-bp1dj*****
 	ImageCacheId *string `json:"ImageCacheId,omitempty" xml:"ImageCacheId,omitempty"`
+	// The ID of the request.
+	//
 	// example:
 	//
 	// 0E234675-3465-4CC3-9D0F-9A864BC*****

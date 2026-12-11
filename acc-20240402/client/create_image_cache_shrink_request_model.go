@@ -13,6 +13,8 @@ type iCreateImageCacheShrinkRequest interface {
 	GetAcrRegistryInfos() []*CreateImageCacheShrinkRequestAcrRegistryInfos
 	SetClientToken(v string) *CreateImageCacheShrinkRequest
 	GetClientToken() *string
+	SetEnableBaseImageCacheMatch(v bool) *CreateImageCacheShrinkRequest
+	GetEnableBaseImageCacheMatch() *bool
 	SetImageCacheName(v string) *CreateImageCacheShrinkRequest
 	GetImageCacheName() *string
 	SetImageRegistryCredentials(v []*CreateImageCacheShrinkRequestImageRegistryCredentials) *CreateImageCacheShrinkRequest
@@ -29,37 +31,71 @@ type iCreateImageCacheShrinkRequest interface {
 	GetResourceGroupId() *string
 	SetTags(v []*CreateImageCacheShrinkRequestTags) *CreateImageCacheShrinkRequest
 	GetTags() []*CreateImageCacheShrinkRequestTags
+	SetType(v string) *CreateImageCacheShrinkRequest
+	GetType() *string
 }
 
 type CreateImageCacheShrinkRequest struct {
+	// The ACR Enterprise instance information.
 	AcrRegistryInfos []*CreateImageCacheShrinkRequestAcrRegistryInfos `json:"AcrRegistryInfos,omitempty" xml:"AcrRegistryInfos,omitempty" type:"Repeated"`
+	// The idempotency token.
+	//
 	// example:
 	//
-	// *****
+	// 7f3a2c18-6c47-4eb7-a6bb-8432a394a620
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// Specifies whether to enable base image cache matching. Default value: `false`.
+	//
+	// example:
+	//
+	// false
+	EnableBaseImageCacheMatch *bool `json:"EnableBaseImageCacheMatch,omitempty" xml:"EnableBaseImageCacheMatch,omitempty"`
+	// The name of the image cache.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// my-imc
-	ImageCacheName           *string                                                  `json:"ImageCacheName,omitempty" xml:"ImageCacheName,omitempty"`
+	ImageCacheName *string `json:"ImageCacheName,omitempty" xml:"ImageCacheName,omitempty"`
+	// The credentials of the image registry.
 	ImageRegistryCredentials []*CreateImageCacheShrinkRequestImageRegistryCredentials `json:"ImageRegistryCredentials,omitempty" xml:"ImageRegistryCredentials,omitempty" type:"Repeated"`
+	// The container images used to create the image cache. Currently, only one image is supported.
+	//
 	// This parameter is required.
 	Images []*string `json:"Images,omitempty" xml:"Images,omitempty" type:"Repeated"`
+	// The network configurations for pulling images when creating the image cache.
+	//
 	// This parameter is required.
 	NetworkConfigShrink *string `json:"NetworkConfig,omitempty" xml:"NetworkConfig,omitempty"`
-	Platform            *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	// The platform type of the image cache. Valid values: linux/amd64 and windows/amd64. Default value: linux/amd64.
+	//
+	// example:
+	//
+	// windows/amd64
+	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	// The region ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the resource group.
+	//
 	// example:
 	//
 	// rg-aekzh43v*****
-	ResourceGroupId *string                              `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	Tags            []*CreateImageCacheShrinkRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
+	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// The tags of the image cache. You can specify up to 20 tags.
+	Tags []*CreateImageCacheShrinkRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
+	// The type of the image cache. Valid values: `General` and `Base`. Default value: `General`.
+	//
+	// example:
+	//
+	// General
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
 func (s CreateImageCacheShrinkRequest) String() string {
@@ -76,6 +112,10 @@ func (s *CreateImageCacheShrinkRequest) GetAcrRegistryInfos() []*CreateImageCach
 
 func (s *CreateImageCacheShrinkRequest) GetClientToken() *string {
 	return s.ClientToken
+}
+
+func (s *CreateImageCacheShrinkRequest) GetEnableBaseImageCacheMatch() *bool {
+	return s.EnableBaseImageCacheMatch
 }
 
 func (s *CreateImageCacheShrinkRequest) GetImageCacheName() *string {
@@ -110,6 +150,10 @@ func (s *CreateImageCacheShrinkRequest) GetTags() []*CreateImageCacheShrinkReque
 	return s.Tags
 }
 
+func (s *CreateImageCacheShrinkRequest) GetType() *string {
+	return s.Type
+}
+
 func (s *CreateImageCacheShrinkRequest) SetAcrRegistryInfos(v []*CreateImageCacheShrinkRequestAcrRegistryInfos) *CreateImageCacheShrinkRequest {
 	s.AcrRegistryInfos = v
 	return s
@@ -117,6 +161,11 @@ func (s *CreateImageCacheShrinkRequest) SetAcrRegistryInfos(v []*CreateImageCach
 
 func (s *CreateImageCacheShrinkRequest) SetClientToken(v string) *CreateImageCacheShrinkRequest {
 	s.ClientToken = &v
+	return s
+}
+
+func (s *CreateImageCacheShrinkRequest) SetEnableBaseImageCacheMatch(v bool) *CreateImageCacheShrinkRequest {
+	s.EnableBaseImageCacheMatch = &v
 	return s
 }
 
@@ -160,6 +209,11 @@ func (s *CreateImageCacheShrinkRequest) SetTags(v []*CreateImageCacheShrinkReque
 	return s
 }
 
+func (s *CreateImageCacheShrinkRequest) SetType(v string) *CreateImageCacheShrinkRequest {
+	s.Type = &v
+	return s
+}
+
 func (s *CreateImageCacheShrinkRequest) Validate() error {
 	if s.AcrRegistryInfos != nil {
 		for _, item := range s.AcrRegistryInfos {
@@ -192,10 +246,14 @@ func (s *CreateImageCacheShrinkRequest) Validate() error {
 }
 
 type CreateImageCacheShrinkRequestAcrRegistryInfos struct {
+	// The ID of the ACR Enterprise instance.
+	//
 	// example:
 	//
 	// cri-nwj395hgf6f*****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The region to which the ACR Enterprise instance belongs.
+	//
 	// example:
 	//
 	// cn-hangzhou
@@ -233,22 +291,36 @@ func (s *CreateImageCacheShrinkRequestAcrRegistryInfos) Validate() error {
 }
 
 type CreateImageCacheShrinkRequestImageRegistryCredentials struct {
+	// The password of the image registry.
+	//
 	// example:
 	//
 	// mypassword
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
+	// The address of the image registry without the http:// or https:// prefix.
+	//
 	// example:
 	//
 	// registry-vpc.cn-hangzhou.aliyuncs.com
 	Server *string `json:"Server,omitempty" xml:"Server,omitempty"`
+	// Specifies whether to skip certificate verification when you create an image cache by using images from a self-managed image registry that uses a self-signed certificate to prevent image pull failures caused by certificate verification failures.
+	//
+	// Default value: `false`.
+	//
 	// example:
 	//
 	// false
 	SkipCertVerification *bool `json:"SkipCertVerification,omitempty" xml:"SkipCertVerification,omitempty"`
+	// Specifies whether the service uses the HTTP protocol to pull images to prevent image pull failures caused by protocol mismatches.
+	//
+	// Default value: `false`.
+	//
 	// example:
 	//
 	// false
 	UsePlainHttp *bool `json:"UsePlainHttp,omitempty" xml:"UsePlainHttp,omitempty"`
+	// The username of the image registry.
+	//
 	// example:
 	//
 	// myusername
@@ -313,10 +385,14 @@ func (s *CreateImageCacheShrinkRequestImageRegistryCredentials) Validate() error
 }
 
 type CreateImageCacheShrinkRequestTags struct {
+	// The tag key of the image cache.
+	//
 	// example:
 	//
 	// imc
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The tag value of the image cache.
+	//
 	// example:
 	//
 	// test
