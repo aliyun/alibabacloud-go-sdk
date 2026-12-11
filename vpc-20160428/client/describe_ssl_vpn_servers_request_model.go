@@ -34,9 +34,9 @@ type iDescribeSslVpnServersRequest interface {
 }
 
 type DescribeSslVpnServersRequest struct {
-	// The name of the SSL server.
+	// The name of the SSL-VPN server.
 	//
-	// The name must be 1 to 100 characters in length and cannot start with `http://` or `https://`.
+	// The name must be 1 to 100 characters in length, and cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
@@ -50,15 +50,15 @@ type DescribeSslVpnServersRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for paging. Maximum value: **50**. Default value: **10**.
+	// The number of entries per page in a paging query. Maximum value: **50**. Default value: **10**.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID of the SSL server.
+	// The region ID of the SSL-VPN server.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
 	//
 	// This parameter is required.
 	//
@@ -66,9 +66,9 @@ type DescribeSslVpnServersRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group to which the SSL server belongs.
+	// The ID of the resource group to which the SSL-VPN server belongs.
 	//
-	// The SSL server belongs to the same resource group as the associated VPN gateway instance. You can call the [DescribeVpnGateway](https://help.aliyun.com/document_detail/2794055.html) operation to query the resource group ID of the VPN gateway instance.
+	// The SSL-VPN server belongs to the same resource group as the associated VPN gateway. You can call the [DescribeVpnGateway](https://help.aliyun.com/document_detail/2794055.html) operation to query the ID of the resource group to which the VPN gateway belongs.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type DescribeSslVpnServersRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The ID of the SSL server.
+	// The ID of the SSL-VPN server.
 	//
 	// example:
 	//

@@ -48,19 +48,19 @@ type DescribeCommonBandwidthPackagesRequest struct {
 	BandwidthPackageId *string `json:"BandwidthPackageId,omitempty" xml:"BandwidthPackageId,omitempty"`
 	// Specifies whether to perform a dry run. Valid values:
 	//
-	// - **true**: sends a check request and does not query instance information. The check items include whether required parameters are specified, the request format, and the instance status. If the check fails, an error is returned. If the check succeeds, `DryRunOperation` is returned.
+	// - **true**: performs a dry run without querying instance information. The system checks whether required parameters are specified, the request format is valid, and the instance status is normal. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
 	//
-	// - **false*	- (default): sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.
+	// - **false*	- (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
 	//
 	// example:
 	//
 	// false
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// Specifies whether to include inactive subscription data. Valid values:
+	// Specifies whether to include pending subscription data. Valid values:
 	//
-	// - **false*	- (default): Does not include inactive subscription data.
+	// - **false*	- (default): Does not include pending subscription data.
 	//
-	// - **true**: Includes inactive subscription data.
+	// - **true**: Includes pending subscription data.
 	//
 	// example:
 	//
@@ -76,13 +76,13 @@ type DescribeCommonBandwidthPackagesRequest struct {
 	Name         *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The number of the page to return. Default value: **1**.
+	// The page number. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. Maximum value: **50**. Default value: **10**.
+	// The number of entries per page for paging in a paged query. Maximum value: **50**. Default value: **10**.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type DescribeCommonBandwidthPackagesRequest struct {
 	//
 	// - **true**: enables Anti-DDoS (Enhanced).
 	//
-	// > **[Deprecated]*	- This parameter is deprecated.
+	// > **[Deprecated]**
 	//
 	// example:
 	//
@@ -272,7 +272,7 @@ func (s *DescribeCommonBandwidthPackagesRequest) Validate() error {
 type DescribeCommonBandwidthPackagesRequestTag struct {
 	// The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
 	//
-	// A tag key can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
@@ -280,7 +280,7 @@ type DescribeCommonBandwidthPackagesRequestTag struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
 	//
-	// A tag value can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

@@ -34,15 +34,15 @@ type iDeleteVcoRouteEntryRequest interface {
 type DeleteVcoRouteEntryRequest struct {
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.
+	// You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
 	//
-	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- value as the **ClientToken*	- value. The **RequestId*	- value is different for each API request.
+	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request is unique.
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-4266****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The next hop of the destination route entry to delete.
+	// The next hop of the destination route entry to be deleted.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type DeleteVcoRouteEntryRequest struct {
 	//
 	// vco-p0w5112fgnl2ihlmf****
 	NextHop *string `json:"NextHop,omitempty" xml:"NextHop,omitempty"`
-	// The tunneling protocol. Set the value to **Ipsec*	- (default), which specifies the IPsec tunneling protocol.
+	// The tunneling protocol. Valid value: **Ipsec*	- (default), which specifies the IPsec tunneling protocol.
 	//
 	// example:
 	//
@@ -59,7 +59,7 @@ type DeleteVcoRouteEntryRequest struct {
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	// The region ID of the IPsec-VPN connection.
 	//
-	// You can call [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) to query the region ID.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -69,7 +69,7 @@ type DeleteVcoRouteEntryRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The destination CIDR block of the destination route entry to delete.
+	// The destination CIDR block of the destination route entry to be deleted.
 	//
 	// This parameter is required.
 	//
@@ -77,7 +77,7 @@ type DeleteVcoRouteEntryRequest struct {
 	//
 	// 192.168.10.0/24
 	RouteDest *string `json:"RouteDest,omitempty" xml:"RouteDest,omitempty"`
-	// The ID of the IPsec-VPN connection.
+	// The ID of the IPsec-VPN connection. The IPsec-VPN connection must be associated with a transit router instance. For more information, see CreateVpnAttachment.
 	//
 	// This parameter is required.
 	//
@@ -85,7 +85,7 @@ type DeleteVcoRouteEntryRequest struct {
 	//
 	// vco-p0w5112fgnl2ihlmf****
 	VpnConnectionId *string `json:"VpnConnectionId,omitempty" xml:"VpnConnectionId,omitempty"`
-	// The weight of the destination route entry to delete. Valid values:
+	// The weight of the destination route entry to be deleted. Valid values:
 	//
 	// - **0**: low priority.
 	//

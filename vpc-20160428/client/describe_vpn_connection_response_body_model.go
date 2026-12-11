@@ -9,10 +9,14 @@ type iDescribeVpnConnectionResponseBody interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAdminStatus(v string) *DescribeVpnConnectionResponseBody
+	GetAdminStatus() *string
 	SetAttachInstanceId(v string) *DescribeVpnConnectionResponseBody
 	GetAttachInstanceId() *string
 	SetAttachType(v string) *DescribeVpnConnectionResponseBody
 	GetAttachType() *string
+	SetAutoRecoverAfter(v int64) *DescribeVpnConnectionResponseBody
+	GetAutoRecoverAfter() *int64
 	SetCreateTime(v int64) *DescribeVpnConnectionResponseBody
 	GetCreateTime() *int64
 	SetCrossAccountAuthorized(v bool) *DescribeVpnConnectionResponseBody
@@ -27,12 +31,16 @@ type iDescribeVpnConnectionResponseBody interface {
 	GetEnableNatTraversal() *bool
 	SetEnableTunnelsBgp(v bool) *DescribeVpnConnectionResponseBody
 	GetEnableTunnelsBgp() *bool
+	SetFeatureTag(v string) *DescribeVpnConnectionResponseBody
+	GetFeatureTag() *string
 	SetIkeConfig(v *DescribeVpnConnectionResponseBodyIkeConfig) *DescribeVpnConnectionResponseBody
 	GetIkeConfig() *DescribeVpnConnectionResponseBodyIkeConfig
 	SetInternetIp(v string) *DescribeVpnConnectionResponseBody
 	GetInternetIp() *string
 	SetIpsecConfig(v *DescribeVpnConnectionResponseBodyIpsecConfig) *DescribeVpnConnectionResponseBody
 	GetIpsecConfig() *DescribeVpnConnectionResponseBodyIpsecConfig
+	SetLocalIpv6Subnet(v string) *DescribeVpnConnectionResponseBody
+	GetLocalIpv6Subnet() *string
 	SetLocalSubnet(v string) *DescribeVpnConnectionResponseBody
 	GetLocalSubnet() *string
 	SetName(v string) *DescribeVpnConnectionResponseBody
@@ -41,6 +49,8 @@ type iDescribeVpnConnectionResponseBody interface {
 	GetNetworkType() *string
 	SetRemoteCaCertificate(v string) *DescribeVpnConnectionResponseBody
 	GetRemoteCaCertificate() *string
+	SetRemoteIpv6Subnet(v string) *DescribeVpnConnectionResponseBody
+	GetRemoteIpv6Subnet() *string
 	SetRemoteSubnet(v string) *DescribeVpnConnectionResponseBody
 	GetRemoteSubnet() *string
 	SetRequestId(v string) *DescribeVpnConnectionResponseBody
@@ -61,6 +71,8 @@ type iDescribeVpnConnectionResponseBody interface {
 	GetTransitRouterName() *string
 	SetTunnelBandwidth(v string) *DescribeVpnConnectionResponseBody
 	GetTunnelBandwidth() *string
+	SetTunnelInsideIpVersion(v string) *DescribeVpnConnectionResponseBody
+	GetTunnelInsideIpVersion() *string
 	SetTunnelOptionsSpecification(v *DescribeVpnConnectionResponseBodyTunnelOptionsSpecification) *DescribeVpnConnectionResponseBody
 	GetTunnelOptionsSpecification() *DescribeVpnConnectionResponseBodyTunnelOptionsSpecification
 	SetVcoHealthCheck(v *DescribeVpnConnectionResponseBodyVcoHealthCheck) *DescribeVpnConnectionResponseBody
@@ -76,33 +88,43 @@ type iDescribeVpnConnectionResponseBody interface {
 }
 
 type DescribeVpnConnectionResponseBody struct {
+	// The administrative enable and disable status. For the single-tunnel mode, the status is returned at the connection level. For the dual-tunnel mode, the status is returned for each tunnel in TunnelOptions[].
+	//
+	// example:
+	//
+	// Enabled
+	AdminStatus *string `json:"AdminStatus,omitempty" xml:"AdminStatus,omitempty"`
 	// The ID of the Cloud Enterprise Network (CEN) instance to which the transit router instance belongs.
 	//
 	// example:
 	//
 	// cen-lxxpbpalc776qz****
 	AttachInstanceId *string `json:"AttachInstanceId,omitempty" xml:"AttachInstanceId,omitempty"`
-	// The type of resource associated with the IPsec-VPN connection. Valid values:
+	// The type of the resource associated with the IPsec-VPN connection. Valid values:
 	//
-	// - **CEN**: The IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.
+	// - **CEN**: The IPsec-VPN connection is associated with a transit router instance under a CEN instance.
 	//
 	// - **NO_ASSOCIATED**: The IPsec-VPN connection is not associated with any resource.
 	//
-	// - **VPNGW**: The IPsec-VPN connection is associated with a VPN gateway.
+	// - **VPNGW**: The IPsec-VPN connection is associated with a VPN gateway instance.
 	//
 	// example:
 	//
 	// CEN
 	AttachType *string `json:"AttachType,omitempty" xml:"AttachType,omitempty"`
-	// The timestamp when the IPsec-VPN connection was created. Unit: milliseconds.
+	// The expected automatic recovery time after the Disable operation is performed and AutoRecoverAfter is specified. The value is a UNIX timestamp in milliseconds. This parameter is not returned if automatic recovery is not configured.
 	//
-	// The timestamp is in UNIX timestamp format, which indicates the total number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+	// example:
+	//
+	// 1791540000000
+	AutoRecoverAfter *int64 `json:"AutoRecoverAfter,omitempty" xml:"AutoRecoverAfter,omitempty"`
+	// The timestamp when the IPsec-VPN connection was created. Unit: milliseconds. The timestamp is in the UNIX format, which indicates the total number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
 	// 1492753817000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Indicates whether the IPsec-VPN connection is associated with a cross-account transit router. Valid values:
+	// Indicates whether the IPsec-VPN connection is associated with a cross-account transit router instance. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -120,7 +142,7 @@ type DescribeVpnConnectionResponseBody struct {
 	CustomerGatewayId *string `json:"CustomerGatewayId,omitempty" xml:"CustomerGatewayId,omitempty"`
 	// Indicates whether the configuration of the IPsec-VPN connection takes effect immediately. Valid values:
 	//
-	// - **true**: Yes. A reconnection is triggered after the configuration is changed.
+	// - **true**: Yes. A reconnection is triggered after the configuration change is completed.
 	//
 	// - **false**: No. A reconnection is triggered when traffic is detected.
 	//
@@ -128,31 +150,31 @@ type DescribeVpnConnectionResponseBody struct {
 	//
 	// true
 	EffectImmediately *bool `json:"EffectImmediately,omitempty" xml:"EffectImmediately,omitempty"`
-	// Indicates whether dead peer detection (DPD) is enabled for the IPsec-VPN connection. Valid values:
+	// Indicates whether the dead peer detection (DPD) feature is enabled for the IPsec-VPN connection. Valid values:
 	//
-	// - **false**: DPD is disabled.
+	// - **false**: Disabled.
 	//
-	// - **true**: DPD is enabled.
+	// - **true**: Enabled.
 	//
-	// After DPD is enabled, the initiator of the IPsec-VPN connection sends DPD packets to check whether the peer device is alive. If no valid response is received within the specified time, the peer device is considered disconnected. The IPsec-VPN connection deletes the ISAKMP SA and the corresponding IPsec SA, and the secure tunnel is also deleted.
+	// After the DPD feature is enabled, the initiator of the IPsec-VPN connection sends DPD packets to check whether the peer device is alive. If no valid response is received within the specified time, the peer is considered disconnected. The IPsec-VPN connection then deletes the Internet Security Association and Key Management Protocol (ISAKMP) security association (SA) and the corresponding IPsec SA. The secure tunnel is also deleted.
 	//
 	// example:
 	//
 	// true
 	EnableDpd *bool `json:"EnableDpd,omitempty" xml:"EnableDpd,omitempty"`
-	// Indicates whether NAT traversal is enabled for the IPsec-VPN connection. Valid values:
+	// Indicates whether the NAT traversal feature is enabled for the IPsec-VPN connection. Valid values:
 	//
-	// - **true**: NAT traversal is enabled.
+	// - **true**: Enabled.
 	//
-	// - **false**: NAT traversal is disabled.
+	// - **false**: Disabled.
 	//
-	// After NAT traversal is enabled, the verification of the UDP port number is skipped during the IKE negotiation process, and NAT gateway devices in the VPN tunnel can be discovered.
+	// After the NAT traversal feature is enabled, the Internet Key Exchange (IKE) negotiation process skips the verification of the UDP port number and discovers the NAT gateway device in the VPN tunnel.
 	//
 	// example:
 	//
 	// true
 	EnableNatTraversal *bool `json:"EnableNatTraversal,omitempty" xml:"EnableNatTraversal,omitempty"`
-	// The enabling status of BGP for the tunnel.
+	// Indicates whether BGP is enabled for the tunnel. Valid values:
 	//
 	// - **true**: Enabled.
 	//
@@ -162,6 +184,12 @@ type DescribeVpnConnectionResponseBody struct {
 	//
 	// true
 	EnableTunnelsBgp *bool `json:"EnableTunnelsBgp,omitempty" xml:"EnableTunnelsBgp,omitempty"`
+	// The feature tag.
+	//
+	// example:
+	//
+	// {\"VpnEnableBgp\":\"true\"}
+	FeatureTag *string `json:"FeatureTag,omitempty" xml:"FeatureTag,omitempty"`
 	// The configuration of Phase 1 negotiations.
 	IkeConfig *DescribeVpnConnectionResponseBodyIkeConfig `json:"IkeConfig,omitempty" xml:"IkeConfig,omitempty" type:"Struct"`
 	// The gateway IP address of the IPsec-VPN connection.
@@ -172,9 +200,13 @@ type DescribeVpnConnectionResponseBody struct {
 	InternetIp *string `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
 	// The configuration of Phase 2 negotiations.
 	IpsecConfig *DescribeVpnConnectionResponseBodyIpsecConfig `json:"IpsecConfig,omitempty" xml:"IpsecConfig,omitempty" type:"Struct"`
-	// The CIDR block on the Alibaba Cloud side of the IPsec-VPN connection.
+	// The IPv6 CIDR block on the local VPC side that needs to communicate with the peer in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with LocalSubnet.
 	//
-	// If multiple CIDR blocks are specified, they are separated by commas (,).
+	// example:
+	//
+	// 2001:db8::/64
+	LocalIpv6Subnet *string `json:"LocalIpv6Subnet,omitempty" xml:"LocalIpv6Subnet,omitempty"`
+	// The CIDR block on the Alibaba Cloud side of the IPsec-VPN connection. Separate multiple CIDR blocks with commas (,).
 	//
 	// example:
 	//
@@ -188,7 +220,7 @@ type DescribeVpnConnectionResponseBody struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The network type of the IPsec-VPN connection. Valid values:
 	//
-	// - **public**: Internet. The IPsec-VPN connection establishes an encrypted communication channel over the Internet.
+	// - **public**: Public network. The IPsec-VPN connection establishes an encrypted communication channel over the public network.
 	//
 	// - **private**: Private network. The IPsec-VPN connection establishes an encrypted communication channel over a private network.
 	//
@@ -202,9 +234,13 @@ type DescribeVpnConnectionResponseBody struct {
 	//
 	// -----BEGIN CERTIFICATE----- MIIB7zCCAZW****
 	RemoteCaCertificate *string `json:"RemoteCaCertificate,omitempty" xml:"RemoteCaCertificate,omitempty"`
-	// The CIDR block on the data center side of the IPsec-VPN connection.
+	// The IPv6 CIDR block on the peer data center side that needs to communicate with the local side in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with RemoteSubnet.
 	//
-	// If multiple CIDR blocks are specified, they are separated by commas (,).
+	// example:
+	//
+	// 2001:db8:1::/64
+	RemoteIpv6Subnet *string `json:"RemoteIpv6Subnet,omitempty" xml:"RemoteIpv6Subnet,omitempty"`
+	// The CIDR block on the data center side. Separate multiple CIDR blocks with commas (,).
 	//
 	// example:
 	//
@@ -216,9 +252,7 @@ type DescribeVpnConnectionResponseBody struct {
 	//
 	// F2310D45-BCF6-4E2E-9082-B4503844BA4C
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the resource group to which the IPsec-VPN connection belongs.
-	//
-	// You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
+	// The ID of the resource group to which the IPsec-VPN connection belongs. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
 	//
 	// example:
 	//
@@ -234,15 +268,15 @@ type DescribeVpnConnectionResponseBody struct {
 	//
 	// - **active**: The IPsec-VPN connection is associated with a VPN gateway instance and is in a normal state.
 	//
-	// - **init**: The IPsec-VPN connection is not associated with any resource, and the IPsec-VPN connection is being initialized.
+	// - **init**: The IPsec-VPN connection is not associated with any resource and is being initialized.
 	//
-	// - **attaching**: The IPsec-VPN connection is being associated with the transit router instance.
+	// - **attaching**: The IPsec-VPN connection is being associated with a transit router instance.
 	//
-	// - **attached**: The IPsec-VPN connection is associated with the transit router instance.
+	// - **attached**: The IPsec-VPN connection is associated with a transit router instance.
 	//
-	// - **detaching**: The IPsec-VPN connection is being disassociated from the transit router instance.
+	// - **detaching**: The IPsec-VPN connection is being disassociated from a transit router instance.
 	//
-	// - **financialLocked**: The instance is locked due to overdue payments.
+	// - **financialLocked**: Locked due to overdue payment.
 	//
 	// - **provisioning**: The resource is being prepared.
 	//
@@ -258,26 +292,26 @@ type DescribeVpnConnectionResponseBody struct {
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
 	// The status of the IPsec-VPN connection. Valid values:
 	//
-	// - **ike_sa_not_established**: Phase 1 negotiation failed.
+	// - **ike_sa_not_established**: Phase 1 negotiations failed.
 	//
-	// - **ike_sa_established**: Phase 1 negotiation succeeded.
+	// - **ike_sa_established**: Phase 1 negotiations succeeded.
 	//
-	// - **ipsec_sa_not_established**: Phase 2 negotiation failed.
+	// - **ipsec_sa_not_established**: Phase 2 negotiations failed.
 	//
-	// - **ipsec_sa_established**: Phase 2 negotiation succeeded.
+	// - **ipsec_sa_established**: Phase 2 negotiations succeeded.
 	//
 	// example:
 	//
 	// ike_sa_not_established
 	Status *string                                `json:"Status,omitempty" xml:"Status,omitempty"`
 	Tags   *DescribeVpnConnectionResponseBodyTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
-	// The ID of the transit router instance associated with the IPsec-VPN connection.
+	// The instance ID of the transit router associated with the IPsec-VPN connection.
 	//
 	// example:
 	//
 	// tr-p0we2edef9qr44a85****
 	TransitRouterId *string `json:"TransitRouterId,omitempty" xml:"TransitRouterId,omitempty"`
-	// The name of the transit router.
+	// The name of the transit router instance.
 	//
 	// example:
 	//
@@ -285,14 +319,20 @@ type DescribeVpnConnectionResponseBody struct {
 	TransitRouterName *string `json:"TransitRouterName,omitempty" xml:"TransitRouterName,omitempty"`
 	// The bandwidth specification of a single VPN tunnel. Valid values:
 	//
-	// - Standard (default): The standard type. The default bandwidth is 1 Gbps.
+	// - **Standard**: Standard type. The default bandwidth is 1 Gbit/s. This is the default value.
 	//
-	// - Large: The large type. The default bandwidth is 3 Gbps.
+	// - **Large**: Large type. The default bandwidth is 3 Gbit/s.
 	//
 	// example:
 	//
 	// Standard
-	TunnelBandwidth            *string                                                      `json:"TunnelBandwidth,omitempty" xml:"TunnelBandwidth,omitempty"`
+	TunnelBandwidth *string `json:"TunnelBandwidth,omitempty" xml:"TunnelBandwidth,omitempty"`
+	// The inner IP protocol stack version of the tunnel. Valid values: **ipv4*	- and **ipv6**. Default value: **ipv4**. The value cannot be changed after the tunnel is created.
+	//
+	// example:
+	//
+	// ipv6
+	TunnelInsideIpVersion      *string                                                      `json:"TunnelInsideIpVersion,omitempty" xml:"TunnelInsideIpVersion,omitempty"`
 	TunnelOptionsSpecification *DescribeVpnConnectionResponseBodyTunnelOptionsSpecification `json:"TunnelOptionsSpecification,omitempty" xml:"TunnelOptionsSpecification,omitempty" type:"Struct"`
 	// The health check information of the IPsec-VPN connection.
 	VcoHealthCheck *DescribeVpnConnectionResponseBodyVcoHealthCheck `json:"VcoHealthCheck,omitempty" xml:"VcoHealthCheck,omitempty" type:"Struct"`
@@ -304,7 +344,7 @@ type DescribeVpnConnectionResponseBody struct {
 	//
 	// vco-bp1bbi27hojx80nck****
 	VpnConnectionId *string `json:"VpnConnectionId,omitempty" xml:"VpnConnectionId,omitempty"`
-	// The ID of the VPN gateway instance.
+	// The instance ID of the VPN gateway.
 	//
 	// example:
 	//
@@ -328,12 +368,20 @@ func (s DescribeVpnConnectionResponseBody) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeVpnConnectionResponseBody) GetAdminStatus() *string {
+	return s.AdminStatus
+}
+
 func (s *DescribeVpnConnectionResponseBody) GetAttachInstanceId() *string {
 	return s.AttachInstanceId
 }
 
 func (s *DescribeVpnConnectionResponseBody) GetAttachType() *string {
 	return s.AttachType
+}
+
+func (s *DescribeVpnConnectionResponseBody) GetAutoRecoverAfter() *int64 {
+	return s.AutoRecoverAfter
 }
 
 func (s *DescribeVpnConnectionResponseBody) GetCreateTime() *int64 {
@@ -364,6 +412,10 @@ func (s *DescribeVpnConnectionResponseBody) GetEnableTunnelsBgp() *bool {
 	return s.EnableTunnelsBgp
 }
 
+func (s *DescribeVpnConnectionResponseBody) GetFeatureTag() *string {
+	return s.FeatureTag
+}
+
 func (s *DescribeVpnConnectionResponseBody) GetIkeConfig() *DescribeVpnConnectionResponseBodyIkeConfig {
 	return s.IkeConfig
 }
@@ -374,6 +426,10 @@ func (s *DescribeVpnConnectionResponseBody) GetInternetIp() *string {
 
 func (s *DescribeVpnConnectionResponseBody) GetIpsecConfig() *DescribeVpnConnectionResponseBodyIpsecConfig {
 	return s.IpsecConfig
+}
+
+func (s *DescribeVpnConnectionResponseBody) GetLocalIpv6Subnet() *string {
+	return s.LocalIpv6Subnet
 }
 
 func (s *DescribeVpnConnectionResponseBody) GetLocalSubnet() *string {
@@ -390,6 +446,10 @@ func (s *DescribeVpnConnectionResponseBody) GetNetworkType() *string {
 
 func (s *DescribeVpnConnectionResponseBody) GetRemoteCaCertificate() *string {
 	return s.RemoteCaCertificate
+}
+
+func (s *DescribeVpnConnectionResponseBody) GetRemoteIpv6Subnet() *string {
+	return s.RemoteIpv6Subnet
 }
 
 func (s *DescribeVpnConnectionResponseBody) GetRemoteSubnet() *string {
@@ -432,6 +492,10 @@ func (s *DescribeVpnConnectionResponseBody) GetTunnelBandwidth() *string {
 	return s.TunnelBandwidth
 }
 
+func (s *DescribeVpnConnectionResponseBody) GetTunnelInsideIpVersion() *string {
+	return s.TunnelInsideIpVersion
+}
+
 func (s *DescribeVpnConnectionResponseBody) GetTunnelOptionsSpecification() *DescribeVpnConnectionResponseBodyTunnelOptionsSpecification {
 	return s.TunnelOptionsSpecification
 }
@@ -456,6 +520,11 @@ func (s *DescribeVpnConnectionResponseBody) GetZoneNo() *string {
 	return s.ZoneNo
 }
 
+func (s *DescribeVpnConnectionResponseBody) SetAdminStatus(v string) *DescribeVpnConnectionResponseBody {
+	s.AdminStatus = &v
+	return s
+}
+
 func (s *DescribeVpnConnectionResponseBody) SetAttachInstanceId(v string) *DescribeVpnConnectionResponseBody {
 	s.AttachInstanceId = &v
 	return s
@@ -463,6 +532,11 @@ func (s *DescribeVpnConnectionResponseBody) SetAttachInstanceId(v string) *Descr
 
 func (s *DescribeVpnConnectionResponseBody) SetAttachType(v string) *DescribeVpnConnectionResponseBody {
 	s.AttachType = &v
+	return s
+}
+
+func (s *DescribeVpnConnectionResponseBody) SetAutoRecoverAfter(v int64) *DescribeVpnConnectionResponseBody {
+	s.AutoRecoverAfter = &v
 	return s
 }
 
@@ -501,6 +575,11 @@ func (s *DescribeVpnConnectionResponseBody) SetEnableTunnelsBgp(v bool) *Describ
 	return s
 }
 
+func (s *DescribeVpnConnectionResponseBody) SetFeatureTag(v string) *DescribeVpnConnectionResponseBody {
+	s.FeatureTag = &v
+	return s
+}
+
 func (s *DescribeVpnConnectionResponseBody) SetIkeConfig(v *DescribeVpnConnectionResponseBodyIkeConfig) *DescribeVpnConnectionResponseBody {
 	s.IkeConfig = v
 	return s
@@ -513,6 +592,11 @@ func (s *DescribeVpnConnectionResponseBody) SetInternetIp(v string) *DescribeVpn
 
 func (s *DescribeVpnConnectionResponseBody) SetIpsecConfig(v *DescribeVpnConnectionResponseBodyIpsecConfig) *DescribeVpnConnectionResponseBody {
 	s.IpsecConfig = v
+	return s
+}
+
+func (s *DescribeVpnConnectionResponseBody) SetLocalIpv6Subnet(v string) *DescribeVpnConnectionResponseBody {
+	s.LocalIpv6Subnet = &v
 	return s
 }
 
@@ -533,6 +617,11 @@ func (s *DescribeVpnConnectionResponseBody) SetNetworkType(v string) *DescribeVp
 
 func (s *DescribeVpnConnectionResponseBody) SetRemoteCaCertificate(v string) *DescribeVpnConnectionResponseBody {
 	s.RemoteCaCertificate = &v
+	return s
+}
+
+func (s *DescribeVpnConnectionResponseBody) SetRemoteIpv6Subnet(v string) *DescribeVpnConnectionResponseBody {
+	s.RemoteIpv6Subnet = &v
 	return s
 }
 
@@ -583,6 +672,11 @@ func (s *DescribeVpnConnectionResponseBody) SetTransitRouterName(v string) *Desc
 
 func (s *DescribeVpnConnectionResponseBody) SetTunnelBandwidth(v string) *DescribeVpnConnectionResponseBody {
 	s.TunnelBandwidth = &v
+	return s
+}
+
+func (s *DescribeVpnConnectionResponseBody) SetTunnelInsideIpVersion(v string) *DescribeVpnConnectionResponseBody {
+	s.TunnelInsideIpVersion = &v
 	return s
 }
 
@@ -651,19 +745,19 @@ func (s *DescribeVpnConnectionResponseBody) Validate() error {
 }
 
 type DescribeVpnConnectionResponseBodyIkeConfig struct {
-	// The authentication algorithm at the IKE stage.
+	// The IKE authentication algorithm.
 	//
 	// example:
 	//
 	// sha1
 	IkeAuthAlg *string `json:"IkeAuthAlg,omitempty" xml:"IkeAuthAlg,omitempty"`
-	// The encryption algorithm at the IKE stage.
+	// The IKE encryption algorithm.
 	//
 	// example:
 	//
 	// aes
 	IkeEncAlg *string `json:"IkeEncAlg,omitempty" xml:"IkeEncAlg,omitempty"`
-	// The lifetime of the IKE SA. Unit: seconds.
+	// The IKE SA lifetime. Unit: seconds.
 	//
 	// example:
 	//
@@ -671,15 +765,15 @@ type DescribeVpnConnectionResponseBodyIkeConfig struct {
 	IkeLifetime *int64 `json:"IkeLifetime,omitempty" xml:"IkeLifetime,omitempty"`
 	// The IKE negotiation mode. Valid values:
 	//
-	// - **main**: Main mode. The negotiation process is highly secure.
+	// - **main**: Main mode. This mode provides high security during the negotiation process.
 	//
-	// - **aggressive**: Aggressive mode. The negotiation process is fast and has a high success rate.
+	// - **aggressive**: Aggressive mode. This mode features fast negotiation and a high success rate.
 	//
 	// example:
 	//
 	// main
 	IkeMode *string `json:"IkeMode,omitempty" xml:"IkeMode,omitempty"`
-	// The Diffie-Hellman (DH) group at the IKE stage.
+	// The IKE Diffie-Hellman (DH) group.
 	//
 	// example:
 	//
@@ -691,13 +785,13 @@ type DescribeVpnConnectionResponseBodyIkeConfig struct {
 	//
 	// - **ikev2**
 	//
-	// Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for scenarios where multiple CIDR blocks are used.
+	// Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multi-CIDR block scenarios.
 	//
 	// example:
 	//
 	// ikev1
 	IkeVersion *string `json:"IkeVersion,omitempty" xml:"IkeVersion,omitempty"`
-	// The identifier on the Alibaba Cloud side of the IPsec-VPN connection.
+	// The identifier of the Alibaba Cloud side of the IPsec-VPN connection.
 	//
 	// example:
 	//
@@ -709,7 +803,7 @@ type DescribeVpnConnectionResponseBodyIkeConfig struct {
 	//
 	// pgw6dy****
 	Psk *string `json:"Psk,omitempty" xml:"Psk,omitempty"`
-	// The identifier of the peer on the data center side of the IPsec-VPN connection.
+	// The identifier of the data center side of the IPsec-VPN connection.
 	//
 	// example:
 	//
@@ -811,25 +905,25 @@ func (s *DescribeVpnConnectionResponseBodyIkeConfig) Validate() error {
 }
 
 type DescribeVpnConnectionResponseBodyIpsecConfig struct {
-	// The authentication algorithm at the IPsec stage.
+	// The IPsec authentication algorithm.
 	//
 	// example:
 	//
 	// sha1
 	IpsecAuthAlg *string `json:"IpsecAuthAlg,omitempty" xml:"IpsecAuthAlg,omitempty"`
-	// The encryption algorithm at the IPsec stage.
+	// The IPsec encryption algorithm.
 	//
 	// example:
 	//
 	// aes
 	IpsecEncAlg *string `json:"IpsecEncAlg,omitempty" xml:"IpsecEncAlg,omitempty"`
-	// The lifetime of the IPsec SA. Unit: seconds.
+	// The IPsec SA lifetime. Unit: seconds.
 	//
 	// example:
 	//
 	// 86400
 	IpsecLifetime *int64 `json:"IpsecLifetime,omitempty" xml:"IpsecLifetime,omitempty"`
-	// The DH group at the IPsec stage.
+	// The IPsec DH group.
 	//
 	// example:
 	//
@@ -989,6 +1083,14 @@ func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecification) Validate()
 }
 
 type DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions struct {
+	// example:
+	//
+	// Enabled
+	AdminStatus *string `json:"AdminStatus,omitempty" xml:"AdminStatus,omitempty"`
+	// example:
+	//
+	// 1791540000000
+	AutoRecoverAfter    *int64                                                                                     `json:"AutoRecoverAfter,omitempty" xml:"AutoRecoverAfter,omitempty"`
 	CustomerGatewayId   *string                                                                                    `json:"CustomerGatewayId,omitempty" xml:"CustomerGatewayId,omitempty"`
 	EnableDpd           *string                                                                                    `json:"EnableDpd,omitempty" xml:"EnableDpd,omitempty"`
 	EnableNatTraversal  *string                                                                                    `json:"EnableNatTraversal,omitempty" xml:"EnableNatTraversal,omitempty"`
@@ -1011,6 +1113,14 @@ func (s DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions
 
 func (s DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions) GoString() string {
 	return s.String()
+}
+
+func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions) GetAdminStatus() *string {
+	return s.AdminStatus
+}
+
+func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions) GetAutoRecoverAfter() *int64 {
+	return s.AutoRecoverAfter
 }
 
 func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions) GetCustomerGatewayId() *string {
@@ -1067,6 +1177,16 @@ func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOption
 
 func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions) GetZoneNo() *string {
 	return s.ZoneNo
+}
+
+func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions) SetAdminStatus(v string) *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions {
+	s.AdminStatus = &v
+	return s
+}
+
+func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions) SetAutoRecoverAfter(v int64) *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions {
+	s.AutoRecoverAfter = &v
+	return s
 }
 
 func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions) SetCustomerGatewayId(v string) *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptions {
@@ -1162,9 +1282,21 @@ type DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTun
 	BgpStatus  *string `json:"BgpStatus,omitempty" xml:"BgpStatus,omitempty"`
 	LocalAsn   *string `json:"LocalAsn,omitempty" xml:"LocalAsn,omitempty"`
 	LocalBgpIp *string `json:"LocalBgpIp,omitempty" xml:"LocalBgpIp,omitempty"`
-	PeerAsn    *string `json:"PeerAsn,omitempty" xml:"PeerAsn,omitempty"`
-	PeerBgpIp  *string `json:"PeerBgpIp,omitempty" xml:"PeerBgpIp,omitempty"`
-	TunnelCidr *string `json:"TunnelCidr,omitempty" xml:"TunnelCidr,omitempty"`
+	// example:
+	//
+	// fd04::1/126
+	LocalBgpIpv6 *string `json:"LocalBgpIpv6,omitempty" xml:"LocalBgpIpv6,omitempty"`
+	PeerAsn      *string `json:"PeerAsn,omitempty" xml:"PeerAsn,omitempty"`
+	PeerBgpIp    *string `json:"PeerBgpIp,omitempty" xml:"PeerBgpIp,omitempty"`
+	// example:
+	//
+	// fd04::2/126
+	PeerBgpIpv6 *string `json:"PeerBgpIpv6,omitempty" xml:"PeerBgpIpv6,omitempty"`
+	TunnelCidr  *string `json:"TunnelCidr,omitempty" xml:"TunnelCidr,omitempty"`
+	// example:
+	//
+	// fd04::/126
+	TunnelIpv6Cidr *string `json:"TunnelIpv6Cidr,omitempty" xml:"TunnelIpv6Cidr,omitempty"`
 }
 
 func (s DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) String() string {
@@ -1187,6 +1319,10 @@ func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOption
 	return s.LocalBgpIp
 }
 
+func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) GetLocalBgpIpv6() *string {
+	return s.LocalBgpIpv6
+}
+
 func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) GetPeerAsn() *string {
 	return s.PeerAsn
 }
@@ -1195,8 +1331,16 @@ func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOption
 	return s.PeerBgpIp
 }
 
+func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) GetPeerBgpIpv6() *string {
+	return s.PeerBgpIpv6
+}
+
 func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) GetTunnelCidr() *string {
 	return s.TunnelCidr
+}
+
+func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) GetTunnelIpv6Cidr() *string {
+	return s.TunnelIpv6Cidr
 }
 
 func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) SetBgpStatus(v string) *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig {
@@ -1214,6 +1358,11 @@ func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOption
 	return s
 }
 
+func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) SetLocalBgpIpv6(v string) *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig {
+	s.LocalBgpIpv6 = &v
+	return s
+}
+
 func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) SetPeerAsn(v string) *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig {
 	s.PeerAsn = &v
 	return s
@@ -1224,8 +1373,18 @@ func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOption
 	return s
 }
 
+func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) SetPeerBgpIpv6(v string) *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig {
+	s.PeerBgpIpv6 = &v
+	return s
+}
+
 func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) SetTunnelCidr(v string) *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig {
 	s.TunnelCidr = &v
+	return s
+}
+
+func (s *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) SetTunnelIpv6Cidr(v string) *DescribeVpnConnectionResponseBodyTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig {
+	s.TunnelIpv6Cidr = &v
 	return s
 }
 
@@ -1400,11 +1559,11 @@ type DescribeVpnConnectionResponseBodyVcoHealthCheck struct {
 	//
 	// 10.0.0.1
 	Dip *string `json:"Dip,omitempty" xml:"Dip,omitempty"`
-	// Indicates whether health checks are enabled for the IPsec-VPN connection. Valid values:
+	// Specifies whether health checks are enabled for the IPsec-VPN connection.
 	//
-	// - **false**: Health checks are disabled.
+	// - **false**: Disabled.
 	//
-	// - **true**: Health checks are enabled.
+	// - **true**: Enabled.
 	//
 	// example:
 	//
@@ -1416,17 +1575,17 @@ type DescribeVpnConnectionResponseBodyVcoHealthCheck struct {
 	//
 	// 3
 	Interval *int32 `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// Indicates whether to revoke published routes when a health check fails. Valid values:
+	// Specifies whether to revoke published routes when a health check fails.
 	//
-	// - **revoke_route**: Revoke routes.
+	// - **revoke_route**: Revokes the routes.
 	//
-	// - **reserve_route**: Do not revoke routes.
+	// - **reserve_route**: Retains the routes.
 	//
 	// example:
 	//
 	// revoke_route
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
-	// The maximum number of health check retries.
+	// The number of health check retries.
 	//
 	// example:
 	//
@@ -1438,7 +1597,7 @@ type DescribeVpnConnectionResponseBodyVcoHealthCheck struct {
 	//
 	// 192.168.1.1
 	Sip *string `json:"Sip,omitempty" xml:"Sip,omitempty"`
-	// The health check status. Valid values:
+	// The health check status.
 	//
 	// - **failed**: Abnormal.
 	//
@@ -1532,7 +1691,7 @@ type DescribeVpnConnectionResponseBodyVpnBgpConfig struct {
 	//
 	// AuthKey****
 	AuthKey *string `json:"AuthKey,omitempty" xml:"AuthKey,omitempty"`
-	// The enabling status of the BGP routing protocol. Valid values:
+	// The enabling status of the BGP routing protocol.
 	//
 	// - **true**: Enabled.
 	//
@@ -1542,7 +1701,7 @@ type DescribeVpnConnectionResponseBodyVpnBgpConfig struct {
 	//
 	// true
 	EnableBgp *string `json:"EnableBgp,omitempty" xml:"EnableBgp,omitempty"`
-	// The autonomous system number on the Alibaba Cloud side.
+	// The autonomous system number (ASN) on the Alibaba Cloud side.
 	//
 	// example:
 	//
@@ -1554,7 +1713,7 @@ type DescribeVpnConnectionResponseBodyVpnBgpConfig struct {
 	//
 	// 169.254.11.2
 	LocalBgpIp *string `json:"LocalBgpIp,omitempty" xml:"LocalBgpIp,omitempty"`
-	// The autonomous system number (ASN) of the peer.
+	// The autonomous system number of the peer.
 	//
 	// example:
 	//
@@ -1566,7 +1725,7 @@ type DescribeVpnConnectionResponseBodyVpnBgpConfig struct {
 	//
 	// 169.254.11.1
 	PeerBgpIp *string `json:"PeerBgpIp,omitempty" xml:"PeerBgpIp,omitempty"`
-	// The negotiation status of the BGP routing protocol. Valid values:
+	// The negotiation status of the BGP routing protocol.
 	//
 	// - **success**: Normal.
 	//
@@ -1576,7 +1735,7 @@ type DescribeVpnConnectionResponseBodyVpnBgpConfig struct {
 	//
 	// success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The BGP CIDR block of the IPsec-VPN connection. The CIDR block must be a subnet of 169.254.0.0/16 with a subnet mask length of 30 bits.
+	// The BGP CIDR block of the IPsec-VPN connection. The CIDR block is a subnet with a subnet mask length of 30 within the 169.254.0.0/16 range.
 	//
 	// example:
 	//

@@ -28,7 +28,7 @@ type DescribeVpnAttachmentsResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page when using paging.
+	// The number of entries per page for paging in a paged query.
 	//
 	// example:
 	//
@@ -40,13 +40,13 @@ type DescribeVpnAttachmentsResponseBody struct {
 	//
 	// 9F0725BB-186A-3564-91C3-AAE48042F853
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
 	// 1
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The list of IPsec-VPN connections that are associated with transit router instances.
+	// The list of IPsec-VPN connections attached to transit router instances.
 	VpnAttachments []*DescribeVpnAttachmentsResponseBodyVpnAttachments `json:"VpnAttachments,omitempty" xml:"VpnAttachments,omitempty" type:"Repeated"`
 }
 
@@ -117,17 +117,17 @@ func (s *DescribeVpnAttachmentsResponseBody) Validate() error {
 }
 
 type DescribeVpnAttachmentsResponseBodyVpnAttachments struct {
-	// The type of resource to which the IPsec-VPN connection is attached. The value is **CEN**, which indicates that the IPsec-VPN connection is associated with a transit router instance.
+	// The type of resource to which the IPsec-VPN connection is attached. Valid value: **CEN**, which indicates that the IPsec-VPN connection is attached to a transit router instance.
 	//
 	// example:
 	//
 	// CEN
 	AttachType *string `json:"AttachType,omitempty" xml:"AttachType,omitempty"`
-	// Indicates whether the IPsec-VPN connection is associated with a transit router instance that belongs to a different Alibaba Cloud account.
+	// Specifies whether the IPsec-VPN connection is attached to a cross-account transit router instance.
 	//
-	// - **true**: The IPsec-VPN connection is associated with a cross-account transit router instance.
+	// - **true**: yes.
 	//
-	// - **false**: The IPsec-VPN connection is not associated with a cross-account transit router instance.
+	// - **false**: no.
 	//
 	// example:
 	//
@@ -153,21 +153,21 @@ type DescribeVpnAttachmentsResponseBodyVpnAttachments struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The system tags of the IPsec-VPN connection.
 	//
-	// You can use the system tags to check whether the IPsec-VPN connection supports BGP. You can ignore the other properties.
+	// You can use system tags to check whether the IPsec-VPN connection supports Border Gateway Protocol (BGP). You can ignore other attributes.
 	//
-	// **BGPSupport**: indicates whether the IPsec-VPN connection supports BGP.
+	// **BGPSupport**: specifies whether the IPsec-VPN connection supports BGP.
 	//
-	//    - **true**: Supported.
+	//    - **true**: supported.
 	//
-	//    - **false**: Not supported.
+	//    - **false**: not supported.
 	//
 	// example:
 	//
-	// {\"description\":\"forwarding1.7.22\",\"VisuallySsl\":\"true\",\"PbrPriority\":\"true\",\"BGPSupport\":\"true\",\"IDaaSNewVersion\":\"true\"}
+	// {"description":"Forwarding 1.7.22","VisuallySsl":"true","PbrPriority":"true","BGPSupport":"true","IDaaSNewVersion":"true"}
 	Tag *string `json:"Tag,omitempty" xml:"Tag,omitempty"`
 	// The list of tags associated with the IPsec-VPN connection.
 	Tags []*DescribeVpnAttachmentsResponseBodyVpnAttachmentsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The instance ID of the forward routing vRouter to which the IPsec-VPN connection is attached.
+	// The instance ID of the transit router (a vRouter used to forward traffic and manage routing) to which the IPsec-VPN connection is attached.
 	//
 	// example:
 	//
@@ -181,14 +181,20 @@ type DescribeVpnAttachmentsResponseBodyVpnAttachments struct {
 	TransitRouterName *string `json:"TransitRouterName,omitempty" xml:"TransitRouterName,omitempty"`
 	// The bandwidth specification of a single VPN tunnel. Valid values:
 	//
-	// Standard (default): Standard. The default bandwidth is 1 Gbit/s.
+	// - **Standard*	- (default): standard. The default bandwidth is 1 Gbps.
 	//
-	// Large: Large. The default bandwidth is 3 Gbit/s.
+	// - **Large**: large. The default bandwidth is 3 Gbps.
 	//
 	// example:
 	//
 	// Standard
 	TunnelBandwidth *string `json:"TunnelBandwidth,omitempty" xml:"TunnelBandwidth,omitempty"`
+	// The inner IP protocol stack version of the tunnel. Valid values: **ipv4*	- (default) and **ipv6**. This parameter cannot be modified after the connection is created.
+	//
+	// example:
+	//
+	// ipv6
+	TunnelInsideIpVersion *string `json:"TunnelInsideIpVersion,omitempty" xml:"TunnelInsideIpVersion,omitempty"`
 }
 
 func (s DescribeVpnAttachmentsResponseBodyVpnAttachments) String() string {
@@ -239,6 +245,10 @@ func (s *DescribeVpnAttachmentsResponseBodyVpnAttachments) GetTunnelBandwidth() 
 	return s.TunnelBandwidth
 }
 
+func (s *DescribeVpnAttachmentsResponseBodyVpnAttachments) GetTunnelInsideIpVersion() *string {
+	return s.TunnelInsideIpVersion
+}
+
 func (s *DescribeVpnAttachmentsResponseBodyVpnAttachments) SetAttachType(v string) *DescribeVpnAttachmentsResponseBodyVpnAttachments {
 	s.AttachType = &v
 	return s
@@ -286,6 +296,11 @@ func (s *DescribeVpnAttachmentsResponseBodyVpnAttachments) SetTransitRouterName(
 
 func (s *DescribeVpnAttachmentsResponseBodyVpnAttachments) SetTunnelBandwidth(v string) *DescribeVpnAttachmentsResponseBodyVpnAttachments {
 	s.TunnelBandwidth = &v
+	return s
+}
+
+func (s *DescribeVpnAttachmentsResponseBodyVpnAttachments) SetTunnelInsideIpVersion(v string) *DescribeVpnAttachmentsResponseBodyVpnAttachments {
+	s.TunnelInsideIpVersion = &v
 	return s
 }
 

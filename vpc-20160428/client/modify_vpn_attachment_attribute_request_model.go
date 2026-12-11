@@ -31,6 +31,8 @@ type iModifyVpnAttachmentAttributeRequest interface {
 	GetIkeConfig() *string
 	SetIpsecConfig(v string) *ModifyVpnAttachmentAttributeRequest
 	GetIpsecConfig() *string
+	SetLocalIpv6Subnet(v string) *ModifyVpnAttachmentAttributeRequest
+	GetLocalIpv6Subnet() *string
 	SetLocalSubnet(v string) *ModifyVpnAttachmentAttributeRequest
 	GetLocalSubnet() *string
 	SetName(v string) *ModifyVpnAttachmentAttributeRequest
@@ -43,6 +45,8 @@ type iModifyVpnAttachmentAttributeRequest interface {
 	GetRegionId() *string
 	SetRemoteCaCert(v string) *ModifyVpnAttachmentAttributeRequest
 	GetRemoteCaCert() *string
+	SetRemoteIpv6Subnet(v string) *ModifyVpnAttachmentAttributeRequest
+	GetRemoteIpv6Subnet() *string
 	SetRemoteSubnet(v string) *ModifyVpnAttachmentAttributeRequest
 	GetRemoteSubnet() *string
 	SetResourceOwnerAccount(v string) *ModifyVpnAttachmentAttributeRequest
@@ -68,27 +72,27 @@ type ModifyVpnAttachmentAttributeRequest struct {
 	AutoConfigRoute *bool `json:"AutoConfigRoute,omitempty" xml:"AutoConfigRoute,omitempty"`
 	// This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.
 	//
-	// BGP configuration:
+	// The BGP configurations:
 	//
-	// - **BgpConfig.EnableBgp**: specifies whether to enable BGP. Valid values:
+	// - **BgpConfig.EnableBgp**: Specifies whether to enable the BGP feature. Valid values:
 	//
-	//     - **true**: Enable BGP.
+	//     - **true**: enables the BGP feature.
 	//
-	//     - **false**: Disable BGP.
+	//     - **false**: disables the BGP feature.
 	//
-	// - **BgpConfig.LocalAsn**: the autonomous system number (ASN) on the Alibaba Cloud side. Valid values: **1*	- to **4294967295**.
+	// - **BgpConfig.LocalAsn**: The autonomous system number (ASN) on the Alibaba Cloud side. Valid values: **1*	- to **4294967295**.
 	//
-	//     You can enter the ASN in the two-segment notation: the first 16 bits.the last 16 bits. Each segment is entered in decimal format.
+	//     You can enter the ASN in the asplain or asdot format. In the asdot format, the ASN is represented as two 16-bit decimal numbers separated by a period.
 	//
-	//     For example, if you enter 123.456, the ASN is 123 × 65536 + 456 = 8061384.
+	//     For example, if you enter 123.456, the ASN is calculated as follows: 123 × 65536 + 456 = 8061384.
 	//
-	// - **BgpConfig.TunnelCidr**: the CIDR block of the IPsec tunnel. The CIDR block must be a /30 CIDR block within 169.254.0.0/16 and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, or 169.254.169.252/30.
+	// - **BgpConfig.TunnelCidr**: The CIDR block of the IPsec tunnel. The CIDR block must be a subnet with a mask length of 30 within the 169.254.0.0/16 range, and the mask cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, or 169.254.169.252/30.
 	//
-	// - **LocalBgpIp**: the BGP IP address on the Alibaba Cloud side. This address must be an IP address within the CIDR block of the IPsec tunnel.
+	// - **LocalBgpIp**: The BGP IP address on the Alibaba Cloud side. This IP address must be within the CIDR block of the IPsec tunnel.
 	//
-	// >- Before you configure BGP, we recommend that you learn about how BGP dynamic routing works and its limits. For more information, see [Configure BGP dynamic routing](https://help.aliyun.com/document_detail/445767.html).
+	// >- Before adding BGP configurations, understand the working mechanism and limits of the BGP dynamic routing feature. For more information, see [Configure BGP dynamic routing](https://help.aliyun.com/document_detail/445767.html).
 	//
-	// >- We recommend that you use a private ASN to establish a BGP connection with Alibaba Cloud. For the range of private ASNs, refer to the relevant documentation.
+	// >- Use a private ASN to establish a BGP connection with Alibaba Cloud. Refer to relevant documentation for the range of private ASNs.
 	//
 	// example:
 	//
@@ -96,37 +100,39 @@ type ModifyVpnAttachmentAttributeRequest struct {
 	BgpConfig *string `json:"BgpConfig,omitempty" xml:"BgpConfig,omitempty"`
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
+	// You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
 	//
-	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request is different.
+	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request is unique.
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-4266****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The customer gateway instance associated with the IPsec-VPN connection.
+	// The customer gateway associated with the IPsec-VPN connection.
+	//
+	// > This parameter is supported only for IPsec-VPN connections in single-tunnel mode.
 	//
 	// example:
 	//
 	// cgw-p0w2jemrcj5u61un8****
 	CustomerGatewayId *string `json:"CustomerGatewayId,omitempty" xml:"CustomerGatewayId,omitempty"`
-	// Specifies whether the configuration of the IPsec-VPN connection takes effect immediately. Valid values:
+	// Specifies whether the configurations of the IPsec-VPN connection take effect immediately. Valid values:
 	//
-	// - **true**: The system starts IPsec negotiation immediately after the configuration is complete.
+	// - **true**: The system immediately initiates IPsec negotiations after the configurations are completed.
 	//
-	// - **false**: The system starts IPsec negotiation only after traffic is detected.
+	// - **false**: The system initiates IPsec negotiations only when traffic is detected.
 	//
 	// example:
 	//
 	// false
 	EffectImmediately *bool `json:"EffectImmediately,omitempty" xml:"EffectImmediately,omitempty"`
-	// This parameter is supported when you modify a single-tunnel IPsec-VPN connection.
+	// This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.
 	//
-	// Specifies whether to enable the Dead Peer Detection (DPD) feature. Valid values:
+	// Specifies whether to enable the dead peer detection (DPD) feature. Valid values:
 	//
-	// - **true**: Enables the DPD feature. The IPsec initiator sends DPD packets to check whether the peer device is alive. If no correct response is received within the specified period of time, the peer is considered disconnected. The ISAKMP SA and the corresponding IPsec SA are deleted, and the security tunnel is also deleted.
+	// - **true**: enables the DPD feature. The initiator of the IPsec-VPN connection sends DPD packets to check whether the peer device is alive. If no valid response is received within the specified time, the peer is considered disconnected. The IPsec-VPN connection then deletes the ISAKMP SA and the corresponding IPsec SA, and the secure tunnel is also deleted.
 	//
-	// - **false**: Disables the DPD feature. The IPsec initiator does not send DPD probe packets.
+	// - **false**: disables the DPD feature. The initiator of the IPsec-VPN connection does not send DPD probe packets.
 	//
 	// example:
 	//
@@ -134,11 +140,11 @@ type ModifyVpnAttachmentAttributeRequest struct {
 	EnableDpd *bool `json:"EnableDpd,omitempty" xml:"EnableDpd,omitempty"`
 	// This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.
 	//
-	// Specifies whether to enable NAT traversal. Valid values:
+	// Specifies whether to enable the NAT traversal feature. Valid values:
 	//
-	// - **true**: Enable NAT traversal. After NAT traversal is enabled, the IKE negotiation process skips UDP port number verification and can discover NAT gateway devices in the VPN tunnel.
+	// - **true**: enables the NAT traversal feature. After this feature is enabled, the IKE negotiation process skips the verification of UDP port numbers and discovers NAT gateway devices in the VPN tunnel.
 	//
-	// - **false**: Disable NAT traversal.
+	// - **false**: disables the NAT traversal feature.
 	//
 	// example:
 	//
@@ -146,9 +152,9 @@ type ModifyVpnAttachmentAttributeRequest struct {
 	EnableNatTraversal *bool `json:"EnableNatTraversal,omitempty" xml:"EnableNatTraversal,omitempty"`
 	// This parameter is supported when you modify an IPsec-VPN connection in dual-tunnel mode.
 	//
-	// Specifies whether to enable BGP for the tunnel. Valid values: **true*	- or **false**.
+	// Specifies whether to enable the BGP feature for the tunnels. Valid values: **true*	- and **false**.
 	//
-	// > Before you add BGP configurations, we recommend that you understand the working mechanism and limits of BGP dynamic routing. For more information, see [Configure BGP dynamic routing](https://help.aliyun.com/document_detail/445767.html).
+	// > Before adding BGP configurations, understand the working mechanism and limits of the BGP dynamic routing feature. For more information, see [Configure BGP dynamic routing](https://help.aliyun.com/document_detail/445767.html).
 	//
 	// if can be null:
 	// true
@@ -157,61 +163,63 @@ type ModifyVpnAttachmentAttributeRequest struct {
 	//
 	// false
 	EnableTunnelsBgp *bool `json:"EnableTunnelsBgp,omitempty" xml:"EnableTunnelsBgp,omitempty"`
-	// This parameter is supported when you modify a single-tunnel IPsec-VPN connection.
+	// This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.
 	//
 	// The health check configurations:
 	//
-	// - **HealthCheckConfig.enable**: specifies whether to enable the health check feature. Valid values:
+	// - **HealthCheckConfig.enable**: Specifies whether to enable the health check feature. Valid values:
 	//
 	//     - **true**: enables the health check feature.
 	//
 	//     - **false**: disables the health check feature.
 	//
-	// - **HealthCheckConfig.dip**: the destination IP address for health checks. Enter the IP address of the on-premises data center that can be accessed from the VPC through the IPsec-VPN connection.
+	// - **HealthCheckConfig.dip**: The destination IP address for health checks. Enter the IP address of the data center that is accessible from the VPC side through the IPsec-VPN connection.
 	//
-	// - **HealthCheckConfig.sip**: the source IP address for health checks. Enter the IP address on the VPC side that can be accessed from the on-premises data center through the IPsec-VPN connection.
+	// - **HealthCheckConfig.sip**: The source IP address for health checks. Enter the IP address on the VPC side that is accessible from the data center through the IPsec-VPN connection.
 	//
-	// - **HealthCheckConfig.interval**: the interval at which health check retries are performed. Unit: seconds.
+	// - **HealthCheckConfig.interval**: The retry interval for health checks. Unit: seconds.
 	//
-	// - **HealthCheckConfig.retry**: the number of health check retries.
+	// - **HealthCheckConfig.retry**: The maximum number of health check retries.
 	//
-	// - **HealthCheckConfig.Policy**: specifies whether published routes are withdrawn when the health check fails. Valid values:
+	// - **HealthCheckConfig.Policy**: Specifies whether to revoke published routes when a health check fails. Valid values:
 	//
-	//     - **revoke_route**: withdraws published routes.
+	//     - **revoke_route**: revokes the published routes.
 	//
-	//     - **reserve_route**: does not withdraw published routes.
+	//     - **reserve_route**: does not revoke the published routes.
 	//
 	// example:
 	//
 	// {"enable":"true","dip":"192.168.1.1","sip":"10.1.1.1","interval":"3","retry":"3","Policy": "revoke_route"}
 	HealthCheckConfig *string `json:"HealthCheckConfig,omitempty" xml:"HealthCheckConfig,omitempty"`
-	// This parameter is supported when you modify a single-tunnel IPsec-VPN connection.
+	// This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.
 	//
-	// The configurations of Phase 1 negotiation:
+	// The configurations for Phase 1 negotiations:
 	//
-	// - **IkeConfig.Psk**: the pre-shared key used for authentication between the Alibaba Cloud-side IPsec-VPN connection and the on-premises data center.
 	//
-	//     - The key can be up to 100 characters in length, and can contain digits, letters, and the following characters. The key cannot contain spaces. ```~!`@#$%^&*()_-+={}[]|;:\",.<>/?```
 	//
-	//     - If you do not specify a pre-shared key, the system generates a random 16-character string as the pre-shared key. You can call the [DescribeVpnConnection](https://help.aliyun.com/document_detail/120374.html) operation to query the pre-shared key that is automatically generated by the system.
+	// - **IkeConfig.Psk**: The pre-shared key used for authentication between the Alibaba Cloud IPsec-VPN connection and the data center.
 	//
-	//     > The pre-shared key on the IPsec-VPN connection side must be the same as the authentication key on the on-premises data center side. Otherwise, a connection cannot be established between the on-premises data center and the VPN gateway.
+	//     - The key must be 1 to 100 characters in length and can contain digits, uppercase and lowercase letters, and the following special characters: ```~!`@#$%^&*()_-+={}[]|;:\",.<>/?``` It cannot contain spaces.
 	//
-	// - **IkeConfig.IkeVersion**: the version of the IKE protocol. Valid values: **ikev1*	- and **ikev2**.
+	//     - If you do not specify a pre-shared key, the system randomly generates a 16-character string as the pre-shared key. You can call the [DescribeVpnConnection](https://help.aliyun.com/document_detail/120374.html) operation to query the automatically generated pre-shared key.
 	//
-	// - **IkeConfig.IkeMode**: the negotiation mode. Valid values: **main*	- and **aggressive**.
+	//     > The pre-shared key on the IPsec-VPN connection side must be the same as the authentication key on the data center side. Otherwise, the connection between the data center and the VPN gateway cannot be established.
 	//
-	// - **IkeConfig.IkeEncAlg**: the encryption algorithm used in Phase 1 negotiation. Valid values: **aes**, **aes192**, **aes256**, **des**, and **3des**.
+	// - **IkeConfig.IkeVersion**: The version of the IKE protocol. Valid values: **ikev1*	- and **ikev2**.
 	//
-	// - **IkeConfig.IkeAuthAlg**: the authentication algorithm used in Phase 1 negotiation. Valid values: **md5**, **sha1**, **sha256**, **sha384**, and **sha512**.
+	// - **IkeConfig.IkeMode**: The negotiation mode. Valid values: **main*	- and **aggressive**.
 	//
-	// - **IkeConfig.IkePfs**: the Diffie-Hellman key exchange algorithm used in Phase 1 negotiation. Valid values: **group1**, **group2**, **group5**, and **group14**.
+	// - **IkeConfig.IkeEncAlg**: The encryption algorithm for Phase 1 negotiations. Valid values: **aes**, **aes192**, **aes256**, **des**, and **3des**.
 	//
-	// - **IkeConfig.IkeLifetime**: the lifetime of the SA generated by Phase 1 negotiation. Unit: seconds. Valid values: **0*	- to **86400**.
+	// - **IkeConfig.IkeAuthAlg**: The authentication algorithm for Phase 1 negotiations. Valid values: **md5**, **sha1**, **sha256**, **sha384**, and **sha512**.
 	//
-	// - **IkeConfig.LocalId**: the identifier of the Alibaba Cloud side of the IPsec-VPN connection. The identifier can be up to 100 characters in length and cannot contain spaces.
+	// - **IkeConfig.IkePfs**: The Diffie-Hellman key exchange algorithm for Phase 1 negotiations. Valid values: **group1**, **group2**, **group5**, and **group14**.
 	//
-	// - **IkeConfig.RemoteId**: the identifier of the on-premises data center side of the IPsec-VPN connection. The identifier can be up to 100 characters in length and cannot contain spaces.
+	// - **IkeConfig.IkeLifetime**: The lifetime of the SA negotiated in Phase 1. Unit: seconds. Valid values: **0*	- to **86400**.
+	//
+	// - **IkeConfig.LocalId**: The identifier of the Alibaba Cloud side of the IPsec-VPN connection. It can be up to 100 characters in length and cannot contain spaces.
+	//
+	// - **IkeConfig.RemoteId**: The identifier of the data center side of the IPsec-VPN connection. It can be up to 100 characters in length and cannot contain spaces.
 	//
 	// example:
 	//
@@ -219,13 +227,13 @@ type ModifyVpnAttachmentAttributeRequest struct {
 	IkeConfig *string `json:"IkeConfig,omitempty" xml:"IkeConfig,omitempty"`
 	// This parameter is supported when you modify an IPsec-VPN connection in single-tunnel mode.
 	//
-	// The configuration of Phase 2 negotiation:
+	// The configurations for Phase 2 negotiations:
 	//
-	// - **IpsecConfig.IpsecEncAlg**: The encryption algorithm used in Phase 2 negotiation. Valid values: **aes**, **aes192**, **aes256**, **des**, or **3des**.
+	// - **IpsecConfig.IpsecEncAlg**: The encryption algorithm for Phase 2 negotiations. Valid values: **aes**, **aes192**, **aes256**, **des**, and **3des**.
 	//
-	// - **IpsecConfig.IpsecAuthAlg**: The authentication algorithm used in Phase 2 negotiation. Valid values: **md5**, **sha1**, **sha256**, **sha384**, or **sha512**.
+	// - **IpsecConfig.IpsecAuthAlg**: The authentication algorithm for Phase 2 negotiations. Valid values: **md5**, **sha1**, **sha256**, **sha384**, and **sha512**.
 	//
-	// - **IpsecConfig.IpsecPfs**: The Diffie-Hellman key exchange algorithm used in Phase 2 negotiation. Valid values: **disabled**, **group1**, **group2**, **group5**, or **group14**.
+	// - **IpsecConfig.IpsecPfs**: The Diffie-Hellman key exchange algorithm for Phase 2 negotiations. Valid values: **disabled**, **group1**, **group2**, **group5**, and **group14**.
 	//
 	// - **IpsecConfig.IpsecLifetime**: The lifetime of the SA negotiated in Phase 2. Unit: seconds. Valid values: **0*	- to **86400**.
 	//
@@ -233,15 +241,21 @@ type ModifyVpnAttachmentAttributeRequest struct {
 	//
 	// {"IpsecEncAlg":"aes","IpsecAuthAlg":"sha1","IpsecPfs":"group2","IpsecLifetime":86400}
 	IpsecConfig *string `json:"IpsecConfig,omitempty" xml:"IpsecConfig,omitempty"`
-	// The CIDR block on the VPC side that needs to communicate with the on-premises data center. This is used for Phase 2 negotiation.
+	// The IPv6 CIDR block on the local VPC side that needs to communicate with the peer in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with LocalSubnet.
+	//
+	// example:
+	//
+	// 2001:db8::/64
+	LocalIpv6Subnet *string `json:"LocalIpv6Subnet,omitempty" xml:"LocalIpv6Subnet,omitempty"`
+	// The CIDR block on the VPC side that needs to communicate with the data center. This parameter is used for Phase 2 negotiations.
 	//
 	// Separate multiple CIDR blocks with commas (,). Example: 192.168.1.0/24,192.168.2.0/24.
 	//
-	// Description of the IPsec-VPN connection routing mode:
+	// Routing modes of the IPsec-VPN connection:
 	//
 	// - If both **LocalSubnet*	- and **RemoteSubnet*	- are set to 0.0.0.0/0, the destination routing mode is used.
 	//
-	// - If both **LocalSubnet*	- and **RemoteSubnet*	- are set to specific CIDR blocks, the protected data flow mode is used.
+	// - If both **LocalSubnet*	- and **RemoteSubnet*	- are set to specific CIDR blocks, the interesting traffic mode is used.
 	//
 	// example:
 	//
@@ -257,9 +271,9 @@ type ModifyVpnAttachmentAttributeRequest struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The network type of the IPsec-VPN connection. Valid values:
 	//
-	// - **public**: The IPsec-VPN connection establishes an encrypted communication channel over the Internet.
+	// - **public**: Internet. The IPsec-VPN connection establishes an encrypted communication tunnel over the Internet.
 	//
-	// - **private**: The IPsec-VPN connection establishes an encrypted communication channel over a private network.
+	// - **private**: private network. The IPsec-VPN connection establishes an encrypted communication tunnel over a private network.
 	//
 	// example:
 	//
@@ -278,19 +292,27 @@ type ModifyVpnAttachmentAttributeRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The CA certificate of the peer.
 	//
+	// > This parameter does not take effect.
+	//
 	// example:
 	//
 	// -----BEGIN CERTIFICATE----- MIIB7zCCAZW***	- -----END CERTIFICATE-----
 	RemoteCaCert *string `json:"RemoteCaCert,omitempty" xml:"RemoteCaCert,omitempty"`
-	// The CIDR block on the on-premises data center side that needs to communicate with the VPC. This parameter is used for Phase 2 negotiation.
+	// The IPv6 CIDR block on the peer IDC side that needs to communicate with the local end in inner IPv6 scenarios. Separate multiple CIDR blocks with commas (,). This parameter is mutually exclusive with RemoteSubnet.
 	//
-	// Separate multiple CIDR blocks with commas (,), for example, 192.168.3.0/24,192.168.4.0/24.
+	// example:
 	//
-	// Notes about the routing mode of the IPsec-VPN connection:
+	// 2001:db8:1::/64
+	RemoteIpv6Subnet *string `json:"RemoteIpv6Subnet,omitempty" xml:"RemoteIpv6Subnet,omitempty"`
+	// The CIDR block on the data center side that needs to communicate with the VPC. This parameter is used for Phase 2 negotiations.
 	//
-	// - If both **LocalSubnet*	- and **RemoteSubnet*	- are set to 0.0.0.0/0, destination-based routing is used.
+	// Separate multiple CIDR blocks with commas (,). Example: 192.168.3.0/24,192.168.4.0/24.
 	//
-	// - If both **LocalSubnet*	- and **RemoteSubnet*	- are set to specific CIDR blocks, policy-based routing is used.
+	// Routing modes of the IPsec-VPN connection:
+	//
+	// - If both **LocalSubnet*	- and **RemoteSubnet*	- are set to 0.0.0.0/0, the destination routing mode is used.
+	//
+	// - If both **LocalSubnet*	- and **RemoteSubnet*	- are set to specific CIDR blocks, the interesting traffic mode is used.
 	//
 	// example:
 	//
@@ -367,6 +389,10 @@ func (s *ModifyVpnAttachmentAttributeRequest) GetIpsecConfig() *string {
 	return s.IpsecConfig
 }
 
+func (s *ModifyVpnAttachmentAttributeRequest) GetLocalIpv6Subnet() *string {
+	return s.LocalIpv6Subnet
+}
+
 func (s *ModifyVpnAttachmentAttributeRequest) GetLocalSubnet() *string {
 	return s.LocalSubnet
 }
@@ -389,6 +415,10 @@ func (s *ModifyVpnAttachmentAttributeRequest) GetRegionId() *string {
 
 func (s *ModifyVpnAttachmentAttributeRequest) GetRemoteCaCert() *string {
 	return s.RemoteCaCert
+}
+
+func (s *ModifyVpnAttachmentAttributeRequest) GetRemoteIpv6Subnet() *string {
+	return s.RemoteIpv6Subnet
 }
 
 func (s *ModifyVpnAttachmentAttributeRequest) GetRemoteSubnet() *string {
@@ -466,6 +496,11 @@ func (s *ModifyVpnAttachmentAttributeRequest) SetIpsecConfig(v string) *ModifyVp
 	return s
 }
 
+func (s *ModifyVpnAttachmentAttributeRequest) SetLocalIpv6Subnet(v string) *ModifyVpnAttachmentAttributeRequest {
+	s.LocalIpv6Subnet = &v
+	return s
+}
+
 func (s *ModifyVpnAttachmentAttributeRequest) SetLocalSubnet(v string) *ModifyVpnAttachmentAttributeRequest {
 	s.LocalSubnet = &v
 	return s
@@ -493,6 +528,11 @@ func (s *ModifyVpnAttachmentAttributeRequest) SetRegionId(v string) *ModifyVpnAt
 
 func (s *ModifyVpnAttachmentAttributeRequest) SetRemoteCaCert(v string) *ModifyVpnAttachmentAttributeRequest {
 	s.RemoteCaCert = &v
+	return s
+}
+
+func (s *ModifyVpnAttachmentAttributeRequest) SetRemoteIpv6Subnet(v string) *ModifyVpnAttachmentAttributeRequest {
+	s.RemoteIpv6Subnet = &v
 	return s
 }
 
@@ -535,45 +575,47 @@ func (s *ModifyVpnAttachmentAttributeRequest) Validate() error {
 }
 
 type ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecification struct {
-	// The ID of the customer gateway associated with the tunnel.> This parameter can be configured only for IPsec-VPN connections in dual-tunnel mode.
+	// The ID of the customer gateway associated with the tunnel.
+	//
+	// > This parameter is supported only for IPsec-VPN connections in dual-tunnel mode.
 	//
 	// example:
 	//
 	// cgw-p0w2jemrcj5u61un8****
 	CustomerGatewayId *string `json:"CustomerGatewayId,omitempty" xml:"CustomerGatewayId,omitempty"`
-	// Specifies whether to enable the Dead Peer Detection (DPD) feature for the tunnel. Valid values:
+	// Specifies whether to enable the dead peer detection (DPD) feature for the tunnel. Valid values:
 	//
-	// - **true**: enables DPD. The IPsec initiator sends DPD packets to check whether the peer device is alive. If no correct response is received within the specified period of time, the peer is considered disconnected. In this case, IPsec deletes the ISAKMP SA and the corresponding IPsec SA, and the secure tunnel is also deleted.
+	// - **true**: enables the DPD feature. The initiator of the IPsec-VPN connection sends DPD packets to check whether the peer device is alive. If no valid response is received within the specified time, the peer is considered disconnected. The IPsec-VPN connection then deletes the ISAKMP SA and the corresponding IPsec SA, and the secure tunnel is also deleted.
 	//
-	// - **false**: disables DPD. The IPsec initiator does not send DPD probe packets.
+	// - **false**: disables the DPD feature. The initiator of the IPsec-VPN connection does not send DPD probe packets.
 	//
 	// example:
 	//
 	// true
 	EnableDpd *bool `json:"EnableDpd,omitempty" xml:"EnableDpd,omitempty"`
-	// Specifies whether to enable NAT traversal for the tunnel. Valid values:
+	// Specifies whether to enable the NAT traversal feature for the tunnel. Valid values:
 	//
-	// - **true**: Enables NAT traversal. After NAT traversal is enabled, the IKE negotiation process skips UDP port number verification and can discover NAT gateway devices along the tunnel.
+	// - **true**: enables the NAT traversal feature. After this feature is enabled, the IKE negotiation process skips the verification of UDP port numbers and discovers NAT gateway devices in the tunnel.
 	//
-	// - **false**: Disables NAT traversal.
+	// - **false**: disables the NAT traversal feature.
 	//
 	// example:
 	//
 	// true
 	EnableNatTraversal *bool `json:"EnableNatTraversal,omitempty" xml:"EnableNatTraversal,omitempty"`
-	// Adds BGP configurations for the tunnel.
+	// The BGP configurations for the tunnel.
 	//
-	// > Configure this parameter after you enable BGP for the IPsec-VPN connection (that is, set **EnableTunnelsBgp*	- to **true**).
+	// > You must configure this parameter after you enable the BGP feature for the IPsec-VPN connection (that is, after you set the **EnableTunnelsBgp*	- parameter to **true**).
 	TunnelBgpConfig *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConfig `json:"TunnelBgpConfig,omitempty" xml:"TunnelBgpConfig,omitempty" type:"Struct"`
-	// The tunnel ID.
+	// The ID of the tunnel.
 	//
 	// example:
 	//
 	// tun-0jod7plwf2a0o9lvu****
 	TunnelId *string `json:"TunnelId,omitempty" xml:"TunnelId,omitempty"`
-	// The Phase 1 negotiation configuration.
+	// The configurations for Phase 1 negotiations.
 	TunnelIkeConfig *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelIkeConfig `json:"TunnelIkeConfig,omitempty" xml:"TunnelIkeConfig,omitempty" type:"Struct"`
-	// The creation order of the tunnel.
+	// The creation sequence of the tunnel.
 	//
 	// - **1**: the first tunnel.
 	//
@@ -583,7 +625,7 @@ type ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecification struct {
 	//
 	// 1
 	TunnelIndex *int32 `json:"TunnelIndex,omitempty" xml:"TunnelIndex,omitempty"`
-	// The Phase 2 negotiation configuration.
+	// The configurations for Phase 2 negotiations.
 	TunnelIpsecConfig *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelIpsecConfig `json:"TunnelIpsecConfig,omitempty" xml:"TunnelIpsecConfig,omitempty" type:"Struct"`
 }
 
@@ -687,26 +729,40 @@ func (s *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecification) Validate
 }
 
 type ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConfig struct {
-	// The autonomous system number (ASN) on the Alibaba Cloud side of the tunnel. Valid values: **1*	- to **4294967295**. Default value: **45104**.
+	// The autonomous system number (ASN) on the local end (Alibaba Cloud side) of the tunnel. Valid values: **1*	- to **4294967295**. Default value: **45104**.
 	//
-	// > Use a private ASN to establish a BGP connection with Alibaba Cloud. For the range of private ASNs, refer to the relevant documentation.
+	// > Use a private ASN to establish a BGP connection with Alibaba Cloud. Refer to relevant documentation for the range of private ASNs.
 	//
 	// example:
 	//
 	// 65530
 	LocalAsn *int64 `json:"LocalAsn,omitempty" xml:"LocalAsn,omitempty"`
-	// The BGP address on the Alibaba Cloud side. This address is an IP address within the BGP CIDR block.
+	// The BGP IP address on the local end (Alibaba Cloud side) of the tunnel. This IP address must be within the BGP CIDR block.
 	//
 	// example:
 	//
 	// 169.254.10.1
 	LocalBgpIp *string `json:"LocalBgpIp,omitempty" xml:"LocalBgpIp,omitempty"`
-	// The BGP CIDR block of the tunnel. The CIDR block must be a CIDR block with a mask length of 30 within 169.254.0.0/16 and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, or 169.254.169.252/30.
+	// The local BGP IPv6 address. It must be within the TunnelIpv6Cidr block.
+	//
+	// example:
+	//
+	// fd04::1/126
+	LocalBgpIpv6 *string `json:"LocalBgpIpv6,omitempty" xml:"LocalBgpIpv6,omitempty"`
+	// The BGP CIDR block of the tunnel. The CIDR block must be a subnet with a mask length of 30 within the 169.254.0.0/16 range, and the mask cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, or 169.254.169.252/30.
+	//
+	// > The tunnel CIDR blocks of the two tunnels under the same IPsec-VPN connection cannot be the same.
 	//
 	// example:
 	//
 	// 169.254.10.0/30
 	TunnelCidr *string `json:"TunnelCidr,omitempty" xml:"TunnelCidr,omitempty"`
+	// The inner IPv6 CIDR block of the BGP tunnel. It must be a /126 subnet within the fd00::/8 range.
+	//
+	// example:
+	//
+	// fd04::/126
+	TunnelIpv6Cidr *string `json:"TunnelIpv6Cidr,omitempty" xml:"TunnelIpv6Cidr,omitempty"`
 }
 
 func (s ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConfig) String() string {
@@ -725,8 +781,16 @@ func (s *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpC
 	return s.LocalBgpIp
 }
 
+func (s *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConfig) GetLocalBgpIpv6() *string {
+	return s.LocalBgpIpv6
+}
+
 func (s *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConfig) GetTunnelCidr() *string {
 	return s.TunnelCidr
+}
+
+func (s *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConfig) GetTunnelIpv6Cidr() *string {
+	return s.TunnelIpv6Cidr
 }
 
 func (s *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConfig) SetLocalAsn(v int64) *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConfig {
@@ -739,8 +803,18 @@ func (s *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpC
 	return s
 }
 
+func (s *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConfig) SetLocalBgpIpv6(v string) *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConfig {
+	s.LocalBgpIpv6 = &v
+	return s
+}
+
 func (s *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConfig) SetTunnelCidr(v string) *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConfig {
 	s.TunnelCidr = &v
+	return s
+}
+
+func (s *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConfig) SetTunnelIpv6Cidr(v string) *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpConfig {
+	s.TunnelIpv6Cidr = &v
 	return s
 }
 
@@ -749,19 +823,19 @@ func (s *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelBgpC
 }
 
 type ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelIkeConfig struct {
-	// The authentication algorithm for Phase 1 negotiation. Valid values: **md5**, **sha1**, **sha256**, **sha384**, and **sha512**.
+	// The authentication algorithm for Phase 1 negotiations. Valid values: **md5**, **sha1**, **sha256**, **sha384**, and **sha512**.
 	//
 	// example:
 	//
 	// sha1
 	IkeAuthAlg *string `json:"IkeAuthAlg,omitempty" xml:"IkeAuthAlg,omitempty"`
-	// The encryption algorithm for Phase 1 negotiation. Valid values: **aes**, **aes192**, **aes256**, **des**, and **3des**.
+	// The encryption algorithm for Phase 1 negotiations. Valid values: **aes**, **aes192**, **aes256**, **des**, and **3des**.
 	//
 	// example:
 	//
 	// aes
 	IkeEncAlg *string `json:"IkeEncAlg,omitempty" xml:"IkeEncAlg,omitempty"`
-	// The lifetime of the SA generated by Phase 1 negotiation. Unit: seconds.
+	// The lifetime of the SA negotiated in Phase 1. Unit: seconds.
 	//
 	// Valid values: **0*	- to **86400**.
 	//
@@ -771,17 +845,17 @@ type ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelIkeConfi
 	IkeLifetime *int64 `json:"IkeLifetime,omitempty" xml:"IkeLifetime,omitempty"`
 	// The negotiation mode of the IKE version. Valid values: **main*	- and **aggressive**.
 	//
-	// - **main**: Main mode. The negotiation process is highly secure.
+	// - **main**: main mode. This mode provides higher security during negotiations.
 	//
-	// - **aggressive**: Aggressive mode. The negotiation is fast and has a high success rate.
+	// - **aggressive**: aggressive mode. This mode features faster negotiations and a higher success rate.
 	//
 	// example:
 	//
 	// main
 	IkeMode *string `json:"IkeMode,omitempty" xml:"IkeMode,omitempty"`
-	// The Diffie-Hellman key exchange algorithm used in the first-phase negotiation.
+	// The Diffie-Hellman key exchange algorithm for Phase 1 negotiations.
 	//
-	// Valid values: **group1**, **group2**, **group5**, **group14**.
+	// Valid values: **group1**, **group2**, **group5**, and **group14**.
 	//
 	// example:
 	//
@@ -789,29 +863,35 @@ type ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelIkeConfi
 	IkePfs *string `json:"IkePfs,omitempty" xml:"IkePfs,omitempty"`
 	// The version of the IKE protocol. Valid values: **ikev1*	- and **ikev2**.
 	//
+	// Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for scenarios with multiple CIDR blocks.
+	//
 	// example:
 	//
 	// ikev2
 	IkeVersion *string `json:"IkeVersion,omitempty" xml:"IkeVersion,omitempty"`
-	// The identifier on the Alibaba Cloud side for the tunnel, used for Phase 1 negotiation. The value can be up to 100 characters in length and cannot contain spaces.
+	// The identifier of the local end (Alibaba Cloud side) of the tunnel, which is used for Phase 1 negotiations. It can be up to 100 characters in length and cannot contain spaces.
+	//
+	// **LocalId*	- supports the FQDN format. If you use the FQDN format, set the negotiation mode to **aggressive**.
 	//
 	// example:
 	//
 	// 47.XX.XX.1
 	LocalId *string `json:"LocalId,omitempty" xml:"LocalId,omitempty"`
-	// The pre-shared key, which is used for identity authentication between the tunnel and the tunnel peer.
+	// The pre-shared key used for authentication between the tunnel and the peer.
 	//
-	// - The key must be 1 to 100 characters in length and can contain digits, uppercase letters, lowercase letters, and the following characters. It cannot contain spaces. ```~!\`@#$%^&*()_-+={}[]|;:\",.<>/?```
+	// - The key must be 1 to 100 characters in length and can contain digits, uppercase and lowercase letters, and the following special characters: ```~!\`@#$%^&*()_-+={}[]|;:\",.<>/?``` It cannot contain spaces.
 	//
-	// - If you do not specify a pre-shared key, the system randomly generates a 16-character string as the pre-shared key. You can call the [DescribeVpnAttachments](https://help.aliyun.com/document_detail/2526939.html) operation to query the pre-shared key automatically generated by the system.
+	// - If you do not specify a pre-shared key, the system randomly generates a 16-character string as the pre-shared key. You can call the [DescribeVpnAttachments](https://help.aliyun.com/document_detail/2526939.html) operation to query the automatically generated pre-shared key.
 	//
-	// > The pre-shared keys of the tunnel and the tunnel peer must be the same. Otherwise, the tunnel cannot be established.
+	// > The pre-shared key of the tunnel must be the same as that of the peer. Otherwise, the system cannot establish the tunnel.
 	//
 	// example:
 	//
 	// 123456****
 	Psk *string `json:"Psk,omitempty" xml:"Psk,omitempty"`
-	// The identifier of the tunnel peer, used for Phase 1 negotiation. The value can be up to 100 characters in length and cannot contain spaces.
+	// The identifier of the peer of the tunnel, which is used for Phase 1 negotiations. It can be up to 100 characters in length and cannot contain spaces.
+	//
+	// **RemoteId*	- supports the FQDN format. If you use the FQDN format, set the negotiation mode to **aggressive**.
 	//
 	// example:
 	//
@@ -913,21 +993,21 @@ func (s *ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelIkeC
 }
 
 type ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelIpsecConfig struct {
-	// The authentication algorithm used in Phase 2 negotiations.
+	// The authentication algorithm for Phase 2 negotiations.
 	//
-	// Valid values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**.
+	// Valid values: **md5**, **sha1**, **sha256**, **sha384**, and **sha512**.
 	//
 	// example:
 	//
 	// sha1
 	IpsecAuthAlg *string `json:"IpsecAuthAlg,omitempty" xml:"IpsecAuthAlg,omitempty"`
-	// The encryption algorithm for Phase 2 negotiation. Valid values: **aes**, **aes192**, **aes256**, **des**, and **3des**.
+	// The encryption algorithm for Phase 2 negotiations. Valid values: **aes**, **aes192**, **aes256**, **des**, and **3des**.
 	//
 	// example:
 	//
 	// aes
 	IpsecEncAlg *string `json:"IpsecEncAlg,omitempty" xml:"IpsecEncAlg,omitempty"`
-	// The lifetime of the SA generated by Phase 2 negotiation. Unit: seconds.
+	// The lifetime of the SA negotiated in Phase 2. Unit: seconds.
 	//
 	// Valid values: **0*	- to **86400**.
 	//
@@ -935,9 +1015,9 @@ type ModifyVpnAttachmentAttributeRequestTunnelOptionsSpecificationTunnelIpsecCon
 	//
 	// 86400
 	IpsecLifetime *int32 `json:"IpsecLifetime,omitempty" xml:"IpsecLifetime,omitempty"`
-	// The Diffie-Hellman key exchange algorithm used in the second phase of negotiation.
+	// The Diffie-Hellman key exchange algorithm for Phase 2 negotiations.
 	//
-	// Valid values: **disabled**, **group1**, **group2**, **group5**, **group14**.
+	// Valid values: **disabled**, **group1**, **group2**, **group5**, and **group14**.
 	//
 	// example:
 	//

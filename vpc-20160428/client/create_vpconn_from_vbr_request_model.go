@@ -22,21 +22,21 @@ type iCreateVpconnFromVbrRequest interface {
 }
 
 type CreateVpconnFromVbrRequest struct {
-	// Specifies whether to perform a dry run. Valid values:
+	// Specifies whether to only perform a dry run for this request. Valid values:
 	//
-	// - **true**: performs a dry run without transforming the shared Express Connect circuits mode. The system checks the required parameters, request format, and instance status. If the check fails, the corresponding error is returned. If the check succeeds, the corresponding request ID is returned.
+	// - **true**: performs a dry run without transforming the shared Express Connect circuits. The system checks whether required parameters are specified, the request format, and the instance status. If the request fails the dry run, an error is returned. If the request passes the dry run, the request ID is returned.
 	//
-	// - **false*	- (default): sends a Normal request. After the request passes the check, the shared Express Connect circuits mode is transformed.
+	// - **false*	- (default): sends a Normal request. If the request passes the dry run, the shared Express Connect circuits are transformed.
 	//
 	// example:
 	//
 	// false
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The payer of the shared Express Connect circuits. Valid values:
+	// The payer for the shared Express Connect circuits. Valid values:
 	//
-	// - **PayByPhysicalConnectionOwner**: The owner of the Express Connect circuit associated with the shared Express Connect circuits pays the fee.
+	// - **PayByPhysicalConnectionOwner**: The owner of the Express Connect circuit associated with the shared Express Connect circuits pays the fees.
 	//
-	// - **PayByVirtualPhysicalConnectionOwner**: The owner of the shared Express Connect circuits pays the fee.
+	// - **PayByVirtualPhysicalConnectionOwner**: The owner of the shared Express Connect circuits pays the fees.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type CreateVpconnFromVbrRequest struct {
 	OrderMode *string `json:"OrderMode,omitempty" xml:"OrderMode,omitempty"`
 	// The region ID of the shared Express Connect circuits.
 	//
-	// You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+	// You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -54,13 +54,13 @@ type CreateVpconnFromVbrRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// The client token must be unique among different requests. The maximum length is 64 ASCII characters.
+	// Make sure that the client token is unique across different requests. The token can be up to 64 ASCII characters in length.
 	//
 	// example:
 	//
 	// CBCE910E-D396-4944-8****
 	Token *string `json:"Token,omitempty" xml:"Token,omitempty"`
-	// The instance ID of the cross-account VBR.
+	// The instance ID of the cross-account VBR instance.
 	//
 	// This parameter is required.
 	//

@@ -23,13 +23,13 @@ type iDescribeCommonBandwidthPackagesResponseBody interface {
 
 type DescribeCommonBandwidthPackagesResponseBody struct {
 	CommonBandwidthPackages *DescribeCommonBandwidthPackagesResponseBodyCommonBandwidthPackages `json:"CommonBandwidthPackages,omitempty" xml:"CommonBandwidthPackages,omitempty" type:"Struct"`
-	// The page number of the returned page.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries per page for paging in a paged query.
 	//
 	// example:
 	//
@@ -41,7 +41,7 @@ type DescribeCommonBandwidthPackagesResponseBody struct {
 	//
 	// 20E6FD1C-7321-4DAD-BDFD-EC8769E4AA33
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//

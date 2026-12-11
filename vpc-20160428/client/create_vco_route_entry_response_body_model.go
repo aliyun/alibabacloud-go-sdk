@@ -30,29 +30,29 @@ type iCreateVcoRouteEntryResponseBody interface {
 }
 
 type CreateVcoRouteEntryResponseBody struct {
-	// The timestamp when the destination route entry was created. Unit: milliseconds.
+	// The timestamp when the route was created. Unit: milliseconds.
 	//
-	// The timestamp follows the UNIX timestamp format, which represents the total number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC to the time when the destination route entry was created.
+	// The timestamp is in the UNIX format and indicates the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
 	// 1658387202664
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The description of the destination route entry.
+	// The description of the route.
 	//
 	// example:
 	//
 	// desctest
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The next hop of the destination route entry.
+	// The next hop of the route.
 	//
 	// example:
 	//
 	// vco-p0w2jpkhi2eeop6q6****
 	NextHop *string `json:"NextHop,omitempty" xml:"NextHop,omitempty"`
-	// The tunneling protocol.
+	// The tunnel protocol.
 	//
-	// The value is **Ipsec**, which specifies the IPsec tunneling protocol.
+	// Valid value: **Ipsec**, which specifies the IPsec tunnel protocol.
 	//
 	// example:
 	//
@@ -64,15 +64,15 @@ type CreateVcoRouteEntryResponseBody struct {
 	//
 	// CFC4D13B-E680-3985-95B1-87AA155481DF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The destination CIDR block of the destination route entry.
+	// The destination CIDR block of the route.
 	//
 	// example:
 	//
 	// 192.168.10.0/24
 	RouteDest *string `json:"RouteDest,omitempty" xml:"RouteDest,omitempty"`
-	// The publish status of the destination route entry.
+	// The publication status of the route.
 	//
-	// The value is **published**, which indicates that the route entry is published to the transit router instance.
+	// Valid value: **published**, which indicates that the route is published to the transit router instance.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type CreateVcoRouteEntryResponseBody struct {
 	//
 	// vco-p0w2jpkhi2eeop6q6****
 	VpnConnectionId *string `json:"VpnConnectionId,omitempty" xml:"VpnConnectionId,omitempty"`
-	// The weight of the destination route entry.
+	// The weight of the route.
 	//
 	// - **0**: low priority.
 	//

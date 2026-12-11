@@ -32,7 +32,7 @@ type iCreateVpnRouteEntryResponseBody interface {
 type CreateVpnRouteEntryResponseBody struct {
 	// The timestamp when the destination route was created. Unit: milliseconds.
 	//
-	// The timestamp is in the UNIX format, which represents the total duration from 00:00:00 on January 1, 1970 (UTC) to the time when the destination route was created.
+	// The timestamp follows the UNIX time format. It is the total number of milliseconds that have elapsed since 00:00:00 Thursday, 1 January 1970.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type CreateVpnRouteEntryResponseBody struct {
 	//
 	// Ipsec
 	OverlayMode *string `json:"OverlayMode,omitempty" xml:"OverlayMode,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type CreateVpnRouteEntryResponseBody struct {
 	//
 	// 10.0.0.0/24
 	RouteDest *string `json:"RouteDest,omitempty" xml:"RouteDest,omitempty"`
-	// The publish status of the destination route. Valid values:
+	// The publish status of the destination route.
 	//
 	// - **published**: The destination route is published to the route table of the VPC.
 	//
@@ -86,9 +86,9 @@ type CreateVpnRouteEntryResponseBody struct {
 	VpnInstanceId *string `json:"VpnInstanceId,omitempty" xml:"VpnInstanceId,omitempty"`
 	// The weight of the destination route. Valid values:
 	//
-	// - **100**: The destination route has a higher priority.
+	// - **100**: indicates that the destination route has a higher priority.
 	//
-	// - **0**: The destination route has a lower priority.
+	// - **0**: indicates that the destination route has a lower priority.
 	//
 	// example:
 	//

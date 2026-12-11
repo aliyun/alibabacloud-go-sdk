@@ -52,17 +52,17 @@ type CreateVpnRouteEntryRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The description of the destination route.
 	//
-	// The description must be **1*	- to **100*	- characters in length, and cannot start with `http://` or `https://`.
+	// The description must be **1*	- to **100*	- characters in length and cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
 	// mytest
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether to only precheck the request. Valid values:
+	// Specifies whether to perform a dry run. Valid values:
 	//
-	// - **true**: Prechecks the request without creating the route. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+	// - **true**: performs a dry run and does not create the route. The system checks whether the required parameters are set, the request format, and the service limits. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the `DryRunOperation` error code.
 	//
-	// - **false*	- (default): Sends the request. If the request passes the precheck, the HTTP 2xx status code is returned and the operation is performed.
+	// - **false*	- (default): performs a dry run and sends the request. If the request passes the dry run, the system returns an HTTP 2xx status code and performs the operation.
 	//
 	// example:
 	//
@@ -86,13 +86,13 @@ type CreateVpnRouteEntryRequest struct {
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// Specifies whether to publish the destination route to the VPC. Valid values:
 	//
-	// - **true**: Publishes the destination route to the VPC. The system publishes the route only to the system route table of the VPC, but not to the custom route table of the VPC.
+	// - **true**: publishes the destination route to the VPC. The system publishes the route only to the system route table of the VPC, but not to the custom route table of the VPC.
 	//
 	//   If you want the custom route table of the VPC to include this route, you must manually add it. For more information, see [CreateRouteEntry](https://help.aliyun.com/document_detail/448722.html).
 	//
-	// - **false**: Does not publish the destination route to the VPC.
+	// - **false**: does not publish the destination route to the VPC.
 	//
-	//   You must manually add a destination route whose next hop points to the VPN gateway in both the system route table and the custom route table of the VPC. Otherwise, the VPC cannot access resources in the CIDR block through the IPsec-VPN connection.
+	//   You must manually add a destination route whose next hop points to the VPN gateway instance in the system route table and custom route table of the VPC. Otherwise, the VPC cannot access resources in the CIDR block through the IPsec-VPN connection.
 	//
 	// This parameter is required.
 	//
@@ -100,7 +100,7 @@ type CreateVpnRouteEntryRequest struct {
 	//
 	// true
 	PublishVpc *bool `json:"PublishVpc,omitempty" xml:"PublishVpc,omitempty"`
-	// The region ID of the VPN gateway.
+	// The region ID of the VPN gateway instance.
 	//
 	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
 	//
@@ -130,19 +130,17 @@ type CreateVpnRouteEntryRequest struct {
 	VpnGatewayId *string `json:"VpnGatewayId,omitempty" xml:"VpnGatewayId,omitempty"`
 	// The weight of the destination route.
 	//
-	// In scenarios where you use the same VPN gateway instance to establish active/standby IPsec-VPN connections, you can specify the active/standby links by configuring the weight of the destination route. A destination route with a weight of 100 is the active link by default, and a destination route with a weight of 0 is the standby link by default.
+	// If you use the same VPN gateway instance to create active/standby IPsec-VPN connections, you can specify the active/standby links by configuring the weight of the destination route. By default, a destination route with a weight of 100 is the active link, and a destination route with a weight of 0 is the standby link.
 	//
-	// You can configure health checks for the IPsec-VPN connection to automatically detect the connectivity of the links. If the active link is disconnected, the system automatically switches traffic to the standby link to ensure high availability of the cloud access link. For more information, see [CreateVpnConnection](https://help.aliyun.com/document_detail/120391.html).
+	// You can configure health checks for the IPsec-VPN connections to automatically detect the connectivity of the links. If the active link is disconnected, the system automatically switches traffic to the standby link to ensure high availability of the cloud access link. For more information, see [CreateVpnConnection](https://help.aliyun.com/document_detail/120391.html).
 	//
-	// Valid values:
+	// - **100**: specifies that the IPsec-VPN connection associated with the destination route is the active link.
 	//
-	// - **100**: The IPsec-VPN connection associated with the destination route is the active link.
+	// - **0**: specifies that the IPsec-VPN connection associated with the destination route is the standby link.
 	//
-	// - **0**: The IPsec-VPN connection associated with the destination route is the standby link.
+	// > - When you specify active/standby links, the destination CIDR blocks of the active and standby destination routes must be the same, the next hops must be different, and the weights must be different.
 	//
-	// > - When you specify active/standby links, the active and standby destination routes must have the same destination CIDR block, different next hops, and different weights.
-	//
-	// > - For a VPN gateway instance that supports dual-tunnel pattern IPsec-VPN connections, you do not need to configure this parameter. A dual-tunnel pattern IPsec-VPN connection contains two tunnels that automatically form active/standby links. You do not need to specify active/standby links by configuring this parameter. If you configure this parameter, the parameter settings do not take effect.
+	// > - For a VPN gateway instance that supports dual-tunnel IPsec-VPN connections, you do not need to configure this parameter. A dual-tunnel IPsec-VPN connection contains two tunnels that automatically form active/standby links. You do not need to specify active/standby links by configuring this parameter. If you configure this parameter, the configuration does not take effect.
 	//
 	// This parameter is required.
 	//

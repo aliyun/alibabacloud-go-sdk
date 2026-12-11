@@ -25,6 +25,8 @@ type iDescribeVpnAttachmentsRequest interface {
 	GetResourceOwnerAccount() *string
 	SetResourceOwnerId(v int64) *DescribeVpnAttachmentsRequest
 	GetResourceOwnerId() *int64
+	SetTunnelInsideIpVersion(v string) *DescribeVpnAttachmentsRequest
+	GetTunnelInsideIpVersion() *string
 	SetVpnConnectionId(v string) *DescribeVpnAttachmentsRequest
 	GetVpnConnectionId() *string
 }
@@ -32,7 +34,7 @@ type iDescribeVpnAttachmentsRequest interface {
 type DescribeVpnAttachmentsRequest struct {
 	// The type of resource to which the IPsec-VPN connection is attached. Default value: **CEN**.
 	//
-	// The value can only be **CEN**, which indicates that the system queries IPsec-VPN connections that are associated with transit router instances.
+	// Valid value: **CEN**, which indicates that the information about IPsec-VPN connections attached to transit router instances is queried.
 	//
 	// example:
 	//
@@ -46,7 +48,7 @@ type DescribeVpnAttachmentsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page when using paging. Default value: **10**. Valid values: **1*	- to **50**.
+	// The number of entries per page for paging in a paged query. Default value: **10**. Valid values: **1*	- to **50**.
 	//
 	// example:
 	//
@@ -54,7 +56,7 @@ type DescribeVpnAttachmentsRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The region ID of the IPsec-VPN connection.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -64,9 +66,15 @@ type DescribeVpnAttachmentsRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
+	// The inner IP protocol stack version of the tunnel. Valid values: **ipv4*	- (default) and **ipv6**. This parameter cannot be modified after the connection is created.
+	//
+	// example:
+	//
+	// ipv6
+	TunnelInsideIpVersion *string `json:"TunnelInsideIpVersion,omitempty" xml:"TunnelInsideIpVersion,omitempty"`
 	// The ID of the IPsec-VPN connection.
 	//
-	// > If you do not specify the IPsec-VPN connection ID, the system queries all IPsec-VPN connections that are associated with transit router instances in the current region.
+	// > If you do not specify an IPsec-VPN connection ID, the system queries all IPsec-VPN connections attached to transit router instances in the current region by default.
 	//
 	// example:
 	//
@@ -114,6 +122,10 @@ func (s *DescribeVpnAttachmentsRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
 }
 
+func (s *DescribeVpnAttachmentsRequest) GetTunnelInsideIpVersion() *string {
+	return s.TunnelInsideIpVersion
+}
+
 func (s *DescribeVpnAttachmentsRequest) GetVpnConnectionId() *string {
 	return s.VpnConnectionId
 }
@@ -155,6 +167,11 @@ func (s *DescribeVpnAttachmentsRequest) SetResourceOwnerAccount(v string) *Descr
 
 func (s *DescribeVpnAttachmentsRequest) SetResourceOwnerId(v int64) *DescribeVpnAttachmentsRequest {
 	s.ResourceOwnerId = &v
+	return s
+}
+
+func (s *DescribeVpnAttachmentsRequest) SetTunnelInsideIpVersion(v string) *DescribeVpnAttachmentsRequest {
+	s.TunnelInsideIpVersion = &v
 	return s
 }
 

@@ -153,6 +153,7 @@ type DescribeVSwitchesResponseBodyVSwitchesVSwitch struct {
 	EnableDns64             *bool                                                    `json:"EnableDns64,omitempty" xml:"EnableDns64,omitempty"`
 	EnabledIpv6             *bool                                                    `json:"EnabledIpv6,omitempty" xml:"EnabledIpv6,omitempty"`
 	Ipv6CidrBlock           *string                                                  `json:"Ipv6CidrBlock,omitempty" xml:"Ipv6CidrBlock,omitempty"`
+	Ipv6Only                *bool                                                    `json:"Ipv6Only,omitempty" xml:"Ipv6Only,omitempty"`
 	IsDefault               *bool                                                    `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
 	NetworkAclId            *string                                                  `json:"NetworkAclId,omitempty" xml:"NetworkAclId,omitempty"`
 	OwnerId                 *int64                                                   `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
@@ -201,6 +202,10 @@ func (s *DescribeVSwitchesResponseBodyVSwitchesVSwitch) GetEnabledIpv6() *bool {
 
 func (s *DescribeVSwitchesResponseBodyVSwitchesVSwitch) GetIpv6CidrBlock() *string {
 	return s.Ipv6CidrBlock
+}
+
+func (s *DescribeVSwitchesResponseBodyVSwitchesVSwitch) GetIpv6Only() *bool {
+	return s.Ipv6Only
 }
 
 func (s *DescribeVSwitchesResponseBodyVSwitchesVSwitch) GetIsDefault() *bool {
@@ -283,6 +288,11 @@ func (s *DescribeVSwitchesResponseBodyVSwitchesVSwitch) SetEnabledIpv6(v bool) *
 
 func (s *DescribeVSwitchesResponseBodyVSwitchesVSwitch) SetIpv6CidrBlock(v string) *DescribeVSwitchesResponseBodyVSwitchesVSwitch {
 	s.Ipv6CidrBlock = &v
+	return s
+}
+
+func (s *DescribeVSwitchesResponseBodyVSwitchesVSwitch) SetIpv6Only(v bool) *DescribeVSwitchesResponseBodyVSwitchesVSwitch {
+	s.Ipv6Only = &v
 	return s
 }
 

@@ -28,7 +28,7 @@ type DescribeVpnConnectionsResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page in a paging query.
+	// The number of entries returned per page during paging in a paged query.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type DescribeVpnConnectionsResponseBody struct {
 	//
 	// 238752DC-0693-49BE-9C85-711D5691D3E5
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -146,31 +146,65 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnections) Validate() error {
 }
 
 type DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection struct {
-	AttachInstanceId           *string                                                                                  `json:"AttachInstanceId,omitempty" xml:"AttachInstanceId,omitempty"`
-	AttachType                 *string                                                                                  `json:"AttachType,omitempty" xml:"AttachType,omitempty"`
-	CreateTime                 *int64                                                                                   `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	CrossAccountAuthorized     *bool                                                                                    `json:"CrossAccountAuthorized,omitempty" xml:"CrossAccountAuthorized,omitempty"`
-	CustomerGatewayId          *string                                                                                  `json:"CustomerGatewayId,omitempty" xml:"CustomerGatewayId,omitempty"`
-	EffectImmediately          *bool                                                                                    `json:"EffectImmediately,omitempty" xml:"EffectImmediately,omitempty"`
-	EnableDpd                  *bool                                                                                    `json:"EnableDpd,omitempty" xml:"EnableDpd,omitempty"`
-	EnableNatTraversal         *bool                                                                                    `json:"EnableNatTraversal,omitempty" xml:"EnableNatTraversal,omitempty"`
-	EnableTunnelsBgp           *bool                                                                                    `json:"EnableTunnelsBgp,omitempty" xml:"EnableTunnelsBgp,omitempty"`
-	IkeConfig                  *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionIkeConfig                  `json:"IkeConfig,omitempty" xml:"IkeConfig,omitempty" type:"Struct"`
-	InternetIp                 *string                                                                                  `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
-	IpsecConfig                *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionIpsecConfig                `json:"IpsecConfig,omitempty" xml:"IpsecConfig,omitempty" type:"Struct"`
-	LocalSubnet                *string                                                                                  `json:"LocalSubnet,omitempty" xml:"LocalSubnet,omitempty"`
-	Name                       *string                                                                                  `json:"Name,omitempty" xml:"Name,omitempty"`
-	NetworkType                *string                                                                                  `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
-	RemoteCaCertificate        *string                                                                                  `json:"RemoteCaCertificate,omitempty" xml:"RemoteCaCertificate,omitempty"`
-	RemoteSubnet               *string                                                                                  `json:"RemoteSubnet,omitempty" xml:"RemoteSubnet,omitempty"`
-	ResourceGroupId            *string                                                                                  `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	Spec                       *string                                                                                  `json:"Spec,omitempty" xml:"Spec,omitempty"`
-	State                      *string                                                                                  `json:"State,omitempty" xml:"State,omitempty"`
-	Status                     *string                                                                                  `json:"Status,omitempty" xml:"Status,omitempty"`
-	Tag                        *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTag                        `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Struct"`
-	TransitRouterId            *string                                                                                  `json:"TransitRouterId,omitempty" xml:"TransitRouterId,omitempty"`
-	TransitRouterName          *string                                                                                  `json:"TransitRouterName,omitempty" xml:"TransitRouterName,omitempty"`
-	TunnelBandwidth            *string                                                                                  `json:"TunnelBandwidth,omitempty" xml:"TunnelBandwidth,omitempty"`
+	// 管理性启停状态。单隧道形态在连接级回吐；双隧道形态在 TunnelOptions[] 内逐隧道回吐。
+	//
+	// example:
+	//
+	// Enabled
+	AdminStatus      *string `json:"AdminStatus,omitempty" xml:"AdminStatus,omitempty"`
+	AttachInstanceId *string `json:"AttachInstanceId,omitempty" xml:"AttachInstanceId,omitempty"`
+	AttachType       *string `json:"AttachType,omitempty" xml:"AttachType,omitempty"`
+	// 执行 Disable 且指定 AutoRecoverAfter 后的预计自动恢复时刻（Unix 毫秒时间戳）；未设置自动恢复时不返回。
+	//
+	// example:
+	//
+	// 1791540000000
+	AutoRecoverAfter       *int64  `json:"AutoRecoverAfter,omitempty" xml:"AutoRecoverAfter,omitempty"`
+	CreateTime             *int64  `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	CrossAccountAuthorized *bool   `json:"CrossAccountAuthorized,omitempty" xml:"CrossAccountAuthorized,omitempty"`
+	CustomerGatewayId      *string `json:"CustomerGatewayId,omitempty" xml:"CustomerGatewayId,omitempty"`
+	EffectImmediately      *bool   `json:"EffectImmediately,omitempty" xml:"EffectImmediately,omitempty"`
+	EnableDpd              *bool   `json:"EnableDpd,omitempty" xml:"EnableDpd,omitempty"`
+	EnableNatTraversal     *bool   `json:"EnableNatTraversal,omitempty" xml:"EnableNatTraversal,omitempty"`
+	EnableTunnelsBgp       *bool   `json:"EnableTunnelsBgp,omitempty" xml:"EnableTunnelsBgp,omitempty"`
+	// example:
+	//
+	// {\"VpnEnableBgp\":\"true\"}
+	FeatureTag  *string                                                                   `json:"FeatureTag,omitempty" xml:"FeatureTag,omitempty"`
+	IkeConfig   *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionIkeConfig   `json:"IkeConfig,omitempty" xml:"IkeConfig,omitempty" type:"Struct"`
+	InternetIp  *string                                                                   `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
+	IpsecConfig *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionIpsecConfig `json:"IpsecConfig,omitempty" xml:"IpsecConfig,omitempty" type:"Struct"`
+	// 内层IPv6场景下，本端VPC侧需要与对端互通的IPv6网段，多个网段用半角逗号分隔，与LocalSubnet互斥。
+	//
+	// example:
+	//
+	// 2001:db8::/64
+	LocalIpv6Subnet     *string `json:"LocalIpv6Subnet,omitempty" xml:"LocalIpv6Subnet,omitempty"`
+	LocalSubnet         *string `json:"LocalSubnet,omitempty" xml:"LocalSubnet,omitempty"`
+	Name                *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	NetworkType         *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
+	RemoteCaCertificate *string `json:"RemoteCaCertificate,omitempty" xml:"RemoteCaCertificate,omitempty"`
+	// 内层IPv6场景下，对端IDC侧需要与本端互通的IPv6网段，多个网段用半角逗号分隔，与RemoteSubnet互斥。
+	//
+	// example:
+	//
+	// 2001:db8:1::/64
+	RemoteIpv6Subnet  *string                                                           `json:"RemoteIpv6Subnet,omitempty" xml:"RemoteIpv6Subnet,omitempty"`
+	RemoteSubnet      *string                                                           `json:"RemoteSubnet,omitempty" xml:"RemoteSubnet,omitempty"`
+	ResourceGroupId   *string                                                           `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	Spec              *string                                                           `json:"Spec,omitempty" xml:"Spec,omitempty"`
+	State             *string                                                           `json:"State,omitempty" xml:"State,omitempty"`
+	Status            *string                                                           `json:"Status,omitempty" xml:"Status,omitempty"`
+	Tag               *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Struct"`
+	TransitRouterId   *string                                                           `json:"TransitRouterId,omitempty" xml:"TransitRouterId,omitempty"`
+	TransitRouterName *string                                                           `json:"TransitRouterName,omitempty" xml:"TransitRouterName,omitempty"`
+	TunnelBandwidth   *string                                                           `json:"TunnelBandwidth,omitempty" xml:"TunnelBandwidth,omitempty"`
+	// 隧道内层IP协议栈版本，取值 ipv4（默认）或 ipv6。创建后不可变更。
+	//
+	// example:
+	//
+	// ipv6
+	TunnelInsideIpVersion      *string                                                                                  `json:"TunnelInsideIpVersion,omitempty" xml:"TunnelInsideIpVersion,omitempty"`
 	TunnelOptionsSpecification *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecification `json:"TunnelOptionsSpecification,omitempty" xml:"TunnelOptionsSpecification,omitempty" type:"Struct"`
 	VcoHealthCheck             *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionVcoHealthCheck             `json:"VcoHealthCheck,omitempty" xml:"VcoHealthCheck,omitempty" type:"Struct"`
 	VpnBgpConfig               *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionVpnBgpConfig               `json:"VpnBgpConfig,omitempty" xml:"VpnBgpConfig,omitempty" type:"Struct"`
@@ -186,12 +220,20 @@ func (s DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GoString(
 	return s.String()
 }
 
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetAdminStatus() *string {
+	return s.AdminStatus
+}
+
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetAttachInstanceId() *string {
 	return s.AttachInstanceId
 }
 
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetAttachType() *string {
 	return s.AttachType
+}
+
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetAutoRecoverAfter() *int64 {
+	return s.AutoRecoverAfter
 }
 
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetCreateTime() *int64 {
@@ -222,6 +264,10 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetEnabl
 	return s.EnableTunnelsBgp
 }
 
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetFeatureTag() *string {
+	return s.FeatureTag
+}
+
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetIkeConfig() *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionIkeConfig {
 	return s.IkeConfig
 }
@@ -232,6 +278,10 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetInter
 
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetIpsecConfig() *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionIpsecConfig {
 	return s.IpsecConfig
+}
+
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetLocalIpv6Subnet() *string {
+	return s.LocalIpv6Subnet
 }
 
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetLocalSubnet() *string {
@@ -248,6 +298,10 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetNetwo
 
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetRemoteCaCertificate() *string {
 	return s.RemoteCaCertificate
+}
+
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetRemoteIpv6Subnet() *string {
+	return s.RemoteIpv6Subnet
 }
 
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetRemoteSubnet() *string {
@@ -286,6 +340,10 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetTunne
 	return s.TunnelBandwidth
 }
 
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetTunnelInsideIpVersion() *string {
+	return s.TunnelInsideIpVersion
+}
+
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetTunnelOptionsSpecification() *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecification {
 	return s.TunnelOptionsSpecification
 }
@@ -306,6 +364,11 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) GetVpnGa
 	return s.VpnGatewayId
 }
 
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetAdminStatus(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection {
+	s.AdminStatus = &v
+	return s
+}
+
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetAttachInstanceId(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection {
 	s.AttachInstanceId = &v
 	return s
@@ -313,6 +376,11 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetAttac
 
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetAttachType(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection {
 	s.AttachType = &v
+	return s
+}
+
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetAutoRecoverAfter(v int64) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection {
+	s.AutoRecoverAfter = &v
 	return s
 }
 
@@ -351,6 +419,11 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetEnabl
 	return s
 }
 
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetFeatureTag(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection {
+	s.FeatureTag = &v
+	return s
+}
+
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetIkeConfig(v *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionIkeConfig) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection {
 	s.IkeConfig = v
 	return s
@@ -363,6 +436,11 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetInter
 
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetIpsecConfig(v *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionIpsecConfig) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection {
 	s.IpsecConfig = v
+	return s
+}
+
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetLocalIpv6Subnet(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection {
+	s.LocalIpv6Subnet = &v
 	return s
 }
 
@@ -383,6 +461,11 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetNetwo
 
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetRemoteCaCertificate(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection {
 	s.RemoteCaCertificate = &v
+	return s
+}
+
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetRemoteIpv6Subnet(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection {
+	s.RemoteIpv6Subnet = &v
 	return s
 }
 
@@ -428,6 +511,11 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetTrans
 
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetTunnelBandwidth(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection {
 	s.TunnelBandwidth = &v
+	return s
+}
+
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection) SetTunnelInsideIpVersion(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnection {
+	s.TunnelInsideIpVersion = &v
 	return s
 }
 
@@ -754,6 +842,14 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOpti
 }
 
 type DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions struct {
+	// example:
+	//
+	// Enabled
+	AdminStatus *string `json:"AdminStatus,omitempty" xml:"AdminStatus,omitempty"`
+	// example:
+	//
+	// 1791540000000
+	AutoRecoverAfter    *int64                                                                                                                 `json:"AutoRecoverAfter,omitempty" xml:"AutoRecoverAfter,omitempty"`
 	CustomerGatewayId   *string                                                                                                                `json:"CustomerGatewayId,omitempty" xml:"CustomerGatewayId,omitempty"`
 	EnableDpd           *string                                                                                                                `json:"EnableDpd,omitempty" xml:"EnableDpd,omitempty"`
 	EnableNatTraversal  *string                                                                                                                `json:"EnableNatTraversal,omitempty" xml:"EnableNatTraversal,omitempty"`
@@ -776,6 +872,14 @@ func (s DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptio
 
 func (s DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions) GoString() string {
 	return s.String()
+}
+
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions) GetAdminStatus() *string {
+	return s.AdminStatus
+}
+
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions) GetAutoRecoverAfter() *int64 {
+	return s.AutoRecoverAfter
 }
 
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions) GetCustomerGatewayId() *string {
@@ -832,6 +936,16 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOpti
 
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions) GetZoneNo() *string {
 	return s.ZoneNo
+}
+
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions) SetAdminStatus(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions {
+	s.AdminStatus = &v
+	return s
+}
+
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions) SetAutoRecoverAfter(v int64) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions {
+	s.AutoRecoverAfter = &v
+	return s
 }
 
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions) SetCustomerGatewayId(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptions {
@@ -927,9 +1041,21 @@ type DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsS
 	BgpStatus  *string `json:"BgpStatus,omitempty" xml:"BgpStatus,omitempty"`
 	LocalAsn   *string `json:"LocalAsn,omitempty" xml:"LocalAsn,omitempty"`
 	LocalBgpIp *string `json:"LocalBgpIp,omitempty" xml:"LocalBgpIp,omitempty"`
-	PeerAsn    *string `json:"PeerAsn,omitempty" xml:"PeerAsn,omitempty"`
-	PeerBgpIp  *string `json:"PeerBgpIp,omitempty" xml:"PeerBgpIp,omitempty"`
-	TunnelCidr *string `json:"TunnelCidr,omitempty" xml:"TunnelCidr,omitempty"`
+	// example:
+	//
+	// fd04::1/126
+	LocalBgpIpv6 *string `json:"LocalBgpIpv6,omitempty" xml:"LocalBgpIpv6,omitempty"`
+	PeerAsn      *string `json:"PeerAsn,omitempty" xml:"PeerAsn,omitempty"`
+	PeerBgpIp    *string `json:"PeerBgpIp,omitempty" xml:"PeerBgpIp,omitempty"`
+	// example:
+	//
+	// fd04::2/126
+	PeerBgpIpv6 *string `json:"PeerBgpIpv6,omitempty" xml:"PeerBgpIpv6,omitempty"`
+	TunnelCidr  *string `json:"TunnelCidr,omitempty" xml:"TunnelCidr,omitempty"`
+	// example:
+	//
+	// fd04::/126
+	TunnelIpv6Cidr *string `json:"TunnelIpv6Cidr,omitempty" xml:"TunnelIpv6Cidr,omitempty"`
 }
 
 func (s DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) String() string {
@@ -952,6 +1078,10 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOpti
 	return s.LocalBgpIp
 }
 
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) GetLocalBgpIpv6() *string {
+	return s.LocalBgpIpv6
+}
+
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) GetPeerAsn() *string {
 	return s.PeerAsn
 }
@@ -960,8 +1090,16 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOpti
 	return s.PeerBgpIp
 }
 
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) GetPeerBgpIpv6() *string {
+	return s.PeerBgpIpv6
+}
+
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) GetTunnelCidr() *string {
 	return s.TunnelCidr
+}
+
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) GetTunnelIpv6Cidr() *string {
+	return s.TunnelIpv6Cidr
 }
 
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) SetBgpStatus(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig {
@@ -979,6 +1117,11 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOpti
 	return s
 }
 
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) SetLocalBgpIpv6(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig {
+	s.LocalBgpIpv6 = &v
+	return s
+}
+
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) SetPeerAsn(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig {
 	s.PeerAsn = &v
 	return s
@@ -989,8 +1132,18 @@ func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOpti
 	return s
 }
 
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) SetPeerBgpIpv6(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig {
+	s.PeerBgpIpv6 = &v
+	return s
+}
+
 func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) SetTunnelCidr(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig {
 	s.TunnelCidr = &v
+	return s
+}
+
+func (s *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig) SetTunnelIpv6Cidr(v string) *DescribeVpnConnectionsResponseBodyVpnConnectionsVpnConnectionTunnelOptionsSpecificationTunnelOptionsTunnelBgpConfig {
+	s.TunnelIpv6Cidr = &v
 	return s
 }
 

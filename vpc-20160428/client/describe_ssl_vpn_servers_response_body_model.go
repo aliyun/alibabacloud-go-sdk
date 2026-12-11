@@ -28,7 +28,7 @@ type DescribeSslVpnServersResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for paging.
+	// The number of entries per page in a paging query.
 	//
 	// example:
 	//
@@ -41,7 +41,7 @@ type DescribeSslVpnServersResponseBody struct {
 	// D350187B-EA41-4577-950B-95434C8302E1
 	RequestId     *string                                         `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	SslVpnServers *DescribeSslVpnServersResponseBodySslVpnServers `json:"SslVpnServers,omitempty" xml:"SslVpnServers,omitempty" type:"Struct"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//

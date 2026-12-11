@@ -34,7 +34,7 @@ type iGetVpnGatewayDiagnoseResultResponseBody interface {
 type GetVpnGatewayDiagnoseResultResponseBody struct {
 	// The time when the diagnosis started.
 	//
-	// The time is displayed in UTC in the `YYYY-MM-DDThh:mm:ssZ` format.
+	// The time follows the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -50,13 +50,13 @@ type GetVpnGatewayDiagnoseResultResponseBody struct {
 	DiagnoseResult []*GetVpnGatewayDiagnoseResultResponseBodyDiagnoseResult `json:"DiagnoseResult,omitempty" xml:"DiagnoseResult,omitempty" type:"Repeated"`
 	// The time when the diagnosis ended.
 	//
-	// The time is displayed in UTC in the `YYYY-MM-DDThh:mm:ssZ` format.
+	// The time follows the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2022-12-15T05:29:08Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The number of diagnosis items that have been completed.
+	// The number of diagnosis items that have been diagnosed.
 	//
 	// example:
 	//
@@ -212,13 +212,13 @@ type GetVpnGatewayDiagnoseResultResponseBodyDiagnoseResult struct {
 	//
 	// - **RouteEntryConflict**: route conflict.
 	//
-	// - **VpnRouteQuota**: VPN gateway destination route quota.
+	// - **VpnRouteQuota**: destination route quota of the VPN gateway.
 	//
-	// - **VpnIPsecQuota**: VPN gateway IPsec-VPN connection quota.
+	// - **VpnIPsecQuota**: IPsec-VPN connection quota of the VPN gateway.
 	//
-	// - **VpnPbrRouteQuota**: VPN gateway policy-based route quota.
+	// - **VpnPbrRouteQuota**: policy-based route quota of the VPN gateway.
 	//
-	// - **VcoConfigConsistency**: IPsec configuration consistency.
+	// - **VcoConfigConsistency**: IPsec-VPN connection configuration consistency.
 	//
 	// - **VcoUserInternetIpConnectivity**: public network connectivity of the customer gateway.
 	//
@@ -232,43 +232,43 @@ type GetVpnGatewayDiagnoseResultResponseBodyDiagnoseResult struct {
 	DiagnoseName *string `json:"DiagnoseName,omitempty" xml:"DiagnoseName,omitempty"`
 	// The diagnosis result of the diagnosis item.
 	//
-	// The operation returns different information for each diagnosis item:
+	// The operation returns different information for each diagnosis item. Details:
 	//
-	// - **RouteEntryConflict**: The system returns information about the route conflict.
+	// - **RouteEntryConflict**: The system returns information about the corresponding route conflict.
 	//
 	// - **VpnRouteQuota**:
 	//
-	//     - **quotaName**: The destination route quota ID.
+	//     - **quotaName**: The ID of the destination route quota.
 	//
-	//     - **quantity**: The number of destination routes that the current VPN gateway instance supports.
+	//     - **quantity**: The number of destination route entries that the current VPN gateway instance supports.
 	//
-	//     - **used**: The number of destination routes that have been created for the current VPN gateway instance.
+	//     - **used**: The number of destination route entries that are created for the current VPN gateway instance.
 	//
 	// - **VpnIPsecQuota**:
 	//
-	//     - **quotaName**: The IPsec-VPN connection quota ID.
+	//     - **quotaName**: The ID of the IPsec-VPN connection quota.
 	//
 	//     - **quantity**: The number of IPsec-VPN connections that the current VPN gateway instance supports.
 	//
-	//     - **used**: The number of IPsec-VPN connections that have been created for the current VPN gateway instance.
+	//     - **used**: The number of IPsec-VPN connections that are created for the current VPN gateway instance.
 	//
 	// - **VpnPbrRouteQuota**:
 	//
-	//     - **quotaName**: The policy-based route quota ID.
+	//     - **quotaName**: The ID of the policy-based route quota.
 	//
-	//     - **quantity**: The number of policy-based routes that the current VPN gateway instance supports.
+	//     - **quantity**: The number of policy-based route entries that the current VPN gateway instance supports.
 	//
-	//     - **used**: The number of policy-based routes that have been created for the current VPN gateway instance.
+	//     - **used**: The number of policy-based route entries that are created for the current VPN gateway instance.
 	//
 	// - **VcoConfigConsistency**:
 	//
-	//     - **vcoLackConf**: The system cannot obtain the configuration of the peer end of the IPsec-VPN connection.
+	//     - **vcoLackConf**: The system cannot obtain the configuration of the peer of the IPsec-VPN connection.
 	//
-	//     - **vcoRunningConf**: The configuration that has been added to the peer end of the IPsec-VPN connection.
+	//     - **vcoRunningConf**: The configuration added to the peer of the IPsec-VPN connection.
 	//
-	//     - **vcoDiffConf**: The list of configurations that are inconsistent between the local end and the peer end of the IPsec-VPN connection.
+	//     - **vcoDiffConf**: The list of inconsistent configurations between the local end and the peer end of the IPsec-VPN connection.
 	//
-	//     - **vcoConf**: The configuration that has been added to the local end of the IPsec-VPN connection.
+	//     - **vcoConf**: The configuration added to the local end of the IPsec-VPN connection.
 	//
 	// - **VcoUserInternetIpConnectivity**:
 	//
@@ -300,7 +300,7 @@ type GetVpnGatewayDiagnoseResultResponseBodyDiagnoseResult struct {
 	//
 	// - **error**: Error.
 	//
-	// For more information about the diagnosis result levels of each diagnosis item, see [Background information about one-click diagnosis](https://help.aliyun.com/document_detail/190330.html).
+	// For more information about the diagnosis result level of each diagnosis item, see [Background information about one-click diagnosis](https://help.aliyun.com/document_detail/190330.html).
 	//
 	// example:
 	//

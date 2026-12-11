@@ -69,10 +69,6 @@ type iCreateNatGatewayShrinkRequest interface {
 
 type CreateNatGatewayShrinkRequest struct {
 	// The access mode for reverse access to the VPC NAT gateway.
-	//
-	// example:
-	//
-	// MULTI_BINDED
 	AccessModeShrink *string `json:"AccessMode,omitempty" xml:"AccessMode,omitempty"`
 	// Subscription Internet NAT gateways are no longer available for purchase. This parameter is no longer used.
 	//
@@ -94,7 +90,7 @@ type CreateNatGatewayShrinkRequest struct {
 	AvailabilityMode *string `json:"AvailabilityMode,omitempty" xml:"AvailabilityMode,omitempty"`
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can use the client to generate the value, and you must ensure that the value is unique among different requests.
+	// You can use the client to generate the value, but you must ensure that it is unique among different requests.
 	//
 	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request may be different.
 	//
@@ -104,7 +100,7 @@ type CreateNatGatewayShrinkRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The description of the NAT gateway.
 	//
-	// The description can be left empty or be 2 to 256 characters in length. It cannot start with `http://` or `https://`.
+	// The description can be empty or 2 to 256 characters in length. It cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
@@ -116,13 +112,13 @@ type CreateNatGatewayShrinkRequest struct {
 	//
 	// Invalid parameter
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The EIP attach pattern of the NAT gateway. Valid values:
+	// The EIP binding mode of the NAT gateway. Valid values:
 	//
-	// - **MULTI_BINDED*	- (default): multi-EIP to network interface controller (NIC) pattern.
+	// - **MULTI_BINDED*	- (default): multi-EIP to network interface controller (NIC) mode.
 	//
-	// - **NAT**: standard EIP pattern, which is compatible with IPv4 gateways.
+	// - **NAT**: EIP standard mode, which is compatible with IPv4 gateways.
 	//
-	//   > When the EIP attach pattern of the NAT gateway is set to the standard EIP pattern, the EIP occupies a private IP address of the vSwitch to which the NAT gateway belongs. Make sure that the vSwitch has sufficient private IP addresses. If the vSwitch does not have available idle private IP addresses, you cannot attach new EIPs. When the EIP attach pattern of the NAT gateway is set to the standard EIP pattern, the NAT gateway supports a maximum of 50 EIPs to be attached.
+	//   > If the EIP binding mode of the NAT gateway is the EIP standard mode, the EIP occupies a private IP of the vSwitch to which the NAT gateway is attached. Make sure that the vSwitch has sufficient private IPs. If the vSwitch does not have available idle private IPs, you cannot associate new EIPs with the NAT gateway. In the EIP standard mode, a NAT gateway supports up to 50 EIPs.
 	//
 	// example:
 	//
@@ -144,19 +140,19 @@ type CreateNatGatewayShrinkRequest struct {
 	//
 	//
 	//
-	// For more information, see [Billing of Internet NAT gateways](https://help.aliyun.com/document_detail/48126.html) and [Billing of VPC NAT gateways](https://help.aliyun.com/document_detail/270913.html).
+	// For more information, see [Internet NAT gateway billing](https://help.aliyun.com/document_detail/48126.html) and [VPC NAT gateway billing](https://help.aliyun.com/document_detail/270913.html).
 	//
 	// example:
 	//
 	// PostPaid
 	InstanceChargeType *string `json:"InstanceChargeType,omitempty" xml:"InstanceChargeType,omitempty"`
-	// The metering method of the NAT gateway. Valid values: **PayByLcu**: pay-by-LCU.
+	// The metering method of the NAT gateway. Set the value to **PayByLcu**, which specifies pay-by-LCU.
 	//
 	// example:
 	//
 	// PayByLcu
 	InternetChargeType *string `json:"InternetChargeType,omitempty" xml:"InternetChargeType,omitempty"`
-	// The IP prefix CIDR block that is used to create NAT IP addresses in batches. Use an unassigned reserved CIDR block in the vSwitch to which the NAT gateway belongs.
+	// The IP prefix CIDR block that is used to create NAT IP addresses in batches. Use an unallocated reserved CIDR block in the vSwitch to which the NAT gateway is attached.
 	//
 	// > This parameter takes effect only for VPC NAT gateways.
 	//
@@ -164,11 +160,11 @@ type CreateNatGatewayShrinkRequest struct {
 	//
 	// 192.168.0.0/28
 	Ipv4Prefix *string `json:"Ipv4Prefix,omitempty" xml:"Ipv4Prefix,omitempty"`
-	// The IPv6 configuration information.
+	// The IPv6 configuration.
 	Ipv6ConfigShrink *string `json:"Ipv6Config,omitempty" xml:"Ipv6Config,omitempty"`
 	// The name of the NAT gateway.
 	//
-	// The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, underscores (_), and hyphens (-).
+	// The name must be 2 to 128 characters in length, and can contain digits, underscores (_), and hyphens (-). It must start with a letter or Chinese character.
 	//
 	// If you do not specify this parameter, the system creates a default name for the NAT gateway.
 	//
@@ -176,7 +172,7 @@ type CreateNatGatewayShrinkRequest struct {
 	//
 	// fortest
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The private IP address that is allocated to the NAT gateway. Use an unallocated IP address in the vSwitch CIDR block to which the NAT gateway belongs. If this parameter is left empty, an IP address is randomly allocated.
+	// The private IP that is allocated to the NAT gateway. Use an unallocated IP address in the vSwitch CIDR block to which the NAT gateway is attached. If this parameter is left empty, an IP address is randomly allocated.
 	//
 	// > This parameter takes effect only for VPC NAT gateways.
 	//
@@ -184,7 +180,7 @@ type CreateNatGatewayShrinkRequest struct {
 	//
 	// 192.168.0.2
 	NatIp *string `json:"NatIp,omitempty" xml:"NatIp,omitempty"`
-	// The type of the NAT gateway. Valid values: **Enhanced**: enhanced NAT gateway.
+	// The type of the NAT gateway. Set the value to **Enhanced**, which specifies an enhanced NAT gateway.
 	//
 	// example:
 	//
@@ -220,7 +216,7 @@ type CreateNatGatewayShrinkRequest struct {
 	PrivateLinkEnabled *bool `json:"PrivateLinkEnabled,omitempty" xml:"PrivateLinkEnabled,omitempty"`
 	// The region ID of the NAT gateway.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -254,13 +250,13 @@ type CreateNatGatewayShrinkRequest struct {
 	//
 	// [{"Key":"test-demo","Value":"test-demo-5fe0f0de68"}]
 	Tag []*CreateNatGatewayShrinkRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The ID of the vSwitch to which the NAT gateway belongs.
+	// The ID of the vSwitch to which the NAT gateway is attached.
 	//
-	// When you create a NAT gateway, you must specify the vSwitch to which the NAT gateway belongs. The system allocates an idle private IP address from the vSwitch to the NAT gateway.
+	// When you create a NAT gateway, you must specify the vSwitch to which the NAT gateway is attached. The system allocates an idle private IP from the vSwitch to the NAT gateway.
 	//
 	// - If you want to create a NAT gateway in an existing vSwitch, make sure that the zone to which the vSwitch belongs supports NAT gateways and the vSwitch has available IP addresses.
 	//
-	// - If you have not created a vSwitch, create a vSwitch in a zone that supports NAT gateways, and then specify the vSwitch to which the NAT gateway belongs.
+	// - If you have not created a vSwitch, create a vSwitch in a zone that supports NAT gateways, and then specify the vSwitch for the NAT gateway.
 	//
 	// > You can call the [ListEnhanhcedNatGatewayAvailableZones](https://api.aliyun.com/document/Vpc/2016-04-28/ListEnhanhcedNatGatewayAvailableZones) operation to query the zones that support NAT gateways, and call the [DescribeVSwitches](https://help.aliyun.com/document_detail/35748.html) operation to query the available IP address count in a vSwitch.
 	//
@@ -552,13 +548,13 @@ func (s *CreateNatGatewayShrinkRequest) Validate() error {
 }
 
 type CreateNatGatewayShrinkRequestTag struct {
-	// The tag key. When you call the API operation, use the Tag.N.Key format. Valid values of N: 1 to 20. The tag key cannot be an empty string. The tag key can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+	// The tag key. When you call the API operation, use the Tag.N.Key format. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
 	//
 	// example:
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. When you call the API operation, use the Tag.N.Value format. Valid values of N: 1 to 20. The tag value cannot be an empty string. The tag value can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+	// The tag value. When you call the API operation, use the Tag.N.Value format. Valid values of N: 1 to 20. The tag value cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
 	//
 	// example:
 	//

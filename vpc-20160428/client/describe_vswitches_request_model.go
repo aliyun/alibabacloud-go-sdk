@@ -50,11 +50,11 @@ type iDescribeVSwitchesRequest interface {
 }
 
 type DescribeVSwitchesRequest struct {
-	// Specifies whether to only precheck the request. Valid values:
+	// Specifies whether to perform only a dry run on the request. Valid values:
 	//
-	// - **true**: The system prechecks the request without creating resources. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+	// - **true**: performs only a dry run. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
 	//
-	// - **false*	- (default): The system sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation.
+	// - **false*	- (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
 	//
 	// example:
 	//
@@ -62,9 +62,9 @@ type DescribeVSwitchesRequest struct {
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// Specifies whether to query the vSwitches that have IPv6 CIDR blocks enabled in the specified region. Valid values:
 	//
-	// - **true**: Queries the vSwitches that have IPv6 CIDR blocks enabled in the specified region.
+	// - **true**: queries the vSwitches that have IPv6 CIDR blocks enabled in the specified region.
 	//
-	// - **false**: Does not query the vSwitches that have IPv6 CIDR blocks enabled in the specified region.
+	// - **false**: does not query the vSwitches that have IPv6 CIDR blocks enabled in the specified region.
 	//
 	// If you do not specify this parameter, the system queries all vSwitches in the specified region by default.
 	//
@@ -75,11 +75,11 @@ type DescribeVSwitchesRequest struct {
 	//
 	// false
 	EnableIpv6 *bool `json:"EnableIpv6,omitempty" xml:"EnableIpv6,omitempty"`
-	// Specifies whether to query the IPv6 single-stack vSwitches in the specified region. Valid values:
+	// Specifies whether to query the IPv6-only vSwitches in the specified region. Valid values:
 	//
-	// - **true**: Queries the IPv6 single-stack vSwitches in the specified region.
+	// - **true**: queries the IPv6-only vSwitches in the specified region.
 	//
-	// - **false**: Does not query the IPv6 single-stack vSwitches in the specified region.
+	// - **false**: queries the non-IPv6-only vSwitches in the specified region.
 	//
 	// If you do not specify this parameter, the system queries all vSwitches in the specified region by default.
 	//
@@ -92,9 +92,9 @@ type DescribeVSwitchesRequest struct {
 	Ipv6Only *bool `json:"Ipv6Only,omitempty" xml:"Ipv6Only,omitempty"`
 	// Specifies whether to query the default vSwitch in the specified region. Valid values:
 	//
-	// - **true**: Queries the default vSwitch in the specified region.
+	// - **true**: queries the default vSwitch in the specified region.
 	//
-	// - **false**: Does not query the default vSwitch in the specified region.
+	// - **false**: does not query the default vSwitch in the specified region.
 	//
 	// If you do not specify this parameter, the system queries all vSwitches in the specified region by default.
 	//
@@ -110,7 +110,7 @@ type DescribeVSwitchesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page in a paged query. Maximum value: **50**. Default value: **10**.
+	// The number of entries per page for paging in a paged query. Maximum value: **50**. Default value: **10**.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type DescribeVSwitchesRequest struct {
 	RouteTableId *string `json:"RouteTableId,omitempty" xml:"RouteTableId,omitempty"`
 	// The tags of the resource.
 	Tag []*DescribeVSwitchesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The ID of the vSwitch to be queried.
+	// The ID of the vSwitch that you want to query.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type DescribeVSwitchesRequest struct {
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
 	// The name of the vSwitch.
 	//
-	// The name must be 1 to 128 characters in length, and cannot start with `http://` or `https://`.
+	// The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
@@ -160,7 +160,7 @@ type DescribeVSwitchesRequest struct {
 	//
 	// 2546073170691****
 	VSwitchOwnerId *int64 `json:"VSwitchOwnerId,omitempty" xml:"VSwitchOwnerId,omitempty"`
-	// The ID of the VPC to which the vSwitch to be queried belongs.
+	// The ID of the VPC to which the vSwitch you want to query belongs.
 	//
 	// > You must specify at least one of the **RegionId*	- and **VpcId*	- parameters.
 	//
@@ -369,7 +369,7 @@ func (s *DescribeVSwitchesRequest) Validate() error {
 }
 
 type DescribeVSwitchesRequestTag struct {
-	// The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
+	// The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
 	//
 	// A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
@@ -377,7 +377,7 @@ type DescribeVSwitchesRequestTag struct {
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
+	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
 	//
 	// A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//

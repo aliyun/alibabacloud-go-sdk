@@ -26,7 +26,7 @@ type iRemoveGlobalAccelerationInstanceIpRequest interface {
 }
 
 type RemoveGlobalAccelerationInstanceIpRequest struct {
-	// The instance ID of the Internet Shared Bandwidth instance.
+	// The Internet Shared Bandwidth instance ID.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type RemoveGlobalAccelerationInstanceIpRequest struct {
 	GlobalAccelerationInstanceId *string `json:"GlobalAccelerationInstanceId,omitempty" xml:"GlobalAccelerationInstanceId,omitempty"`
 	// The ID of the EIP.
 	//
-	// You can call the [DescribeEipAddresses](https://help.aliyun.com/document_detail/36018.html) operation to query the EIP ID.
+	// You can call the [DescribeEipAddresses](https://www.alibabacloud.com/help/en/eip/developer-reference/api-vpc-2016-04-28-describeeipaddresses-eips) operation to query the EIP ID.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type RemoveGlobalAccelerationInstanceIpRequest struct {
 	IpInstanceId *string `json:"IpInstanceId,omitempty" xml:"IpInstanceId,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region where the Internet Shared Bandwidth instance is deployed. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+	// The region where the Internet Shared Bandwidth instance resides. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
 	//
 	// This parameter is required.
 	//
