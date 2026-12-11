@@ -1,3 +1,35 @@
+2026-12-11 Version: v3.1.1
+- Update API CreateCluster: add request parameters NodeGroups.$.HyperNodes.$.DataDisk.$.Device.
+- Update API CreateCluster: add request parameters NodeGroups.$.HyperNodes.$.DataDisk.$.Encrypted.
+- Update API CreateCluster: add request parameters NodeGroups.$.HyperNodes.$.DataDisk.$.KMSKeyId.
+- Update API CreateCluster: add request parameters NodeGroups.$.Nodes.$.DataDisk.$.Device.
+- Update API CreateCluster: add request parameters NodeGroups.$.Nodes.$.DataDisk.$.Encrypted.
+- Update API CreateCluster: add request parameters NodeGroups.$.Nodes.$.DataDisk.$.KMSKeyId.
+- Update API CreateCluster: add request parameters NodeGroups.$.SystemDisk.Encrypted.
+- Update API CreateCluster: add request parameters NodeGroups.$.SystemDisk.KMSKeyId.
+- Update API CreateNodeGroup: add request parameters NodeGroup.SystemDisk.Encrypted.
+- Update API CreateNodeGroup: add request parameters NodeGroup.SystemDisk.KMSKeyId.
+- Update API DescribeFaultReport: add response parameters Body.DiagnosisResult.
+- Update API DescribeHyperNode: add response parameters Body.Nodes.$.Disks.$.Encrypted.
+- Update API DescribeHyperNode: add response parameters Body.Nodes.$.Disks.$.KMSKeyId.
+- Update API DescribeNode: add response parameters Body.Disks.$.Encrypted.
+- Update API DescribeNode: add response parameters Body.Disks.$.KMSKeyId.
+- Update API DescribeNodeGroup: add response parameters Body.SystemDisk.Encrypted.
+- Update API DescribeNodeGroup: add response parameters Body.SystemDisk.KMSKeyId.
+- Update API ExtendCluster: add request parameters NodeGroups.$.HyperNodes.$.DataDisk.$.Device.
+- Update API ExtendCluster: add request parameters NodeGroups.$.HyperNodes.$.DataDisk.$.Encrypted.
+- Update API ExtendCluster: add request parameters NodeGroups.$.HyperNodes.$.DataDisk.$.KMSKeyId.
+- Update API ExtendCluster: add request parameters NodeGroups.$.Nodes.$.DataDisk.$.Device.
+- Update API ExtendCluster: add request parameters NodeGroups.$.Nodes.$.DataDisk.$.Encrypted.
+- Update API ExtendCluster: add request parameters NodeGroups.$.Nodes.$.DataDisk.$.KMSKeyId.
+- Update API ListFaultReports: add response parameters Body.Reports.$.DiagnosisResult.
+- Update API ReimageNodes: add request parameters Nodes.$.SystemDisk.
+- Update API UpdateNodeGroup: add request parameters SystemDisk.Category.
+- Update API UpdateNodeGroup: add request parameters SystemDisk.Encrypted.
+- Update API UpdateNodeGroup: add request parameters SystemDisk.KMSKeyId.
+- Update API UpdateNodeGroup: add request parameters SystemDisk.Size.
+
+
 2026-10-13 Version: v3.1.0
 - Support API DescribeFaultReport.
 - Support API ListFaultReports.
