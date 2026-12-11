@@ -26,7 +26,7 @@ type iCustomerNoteCreateResponseBody interface {
 }
 
 type CustomerNoteCreateResponseBody struct {
-	// The access denied details returned by the POP API when RAM permissions are missing.
+	// The details about the access denial returned by the POP API when the RAM user does not have the required permissions.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type CustomerNoteCreateResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned data.
+	// The ID of the created note.
 	//
 	// example:
 	//
-	// true
+	// 123456
 	Data *int64 `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The HTTP status code returned by the POP API.
 	//
@@ -56,7 +56,7 @@ type CustomerNoteCreateResponseBody struct {
 	//
 	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Same as Message.
+	// The message. Same as Message.
 	//
 	// example:
 	//

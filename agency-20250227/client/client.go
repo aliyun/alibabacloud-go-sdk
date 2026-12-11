@@ -416,7 +416,19 @@ func (client *Client) CustomerNoteListDetail(request *CustomerNoteListDetailRequ
 
 // Summary:
 //
-// Queries the bill export file of a China partner for a specific billing cycle. The system pushes the file to the OSS bucket specified by the partner.
+// Queries the bill export file for a specific billing cycle of a domestic partner and pushes the file to the OSS bucket specified by the partner.
+//
+// Description:
+//
+// 1. You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).
+//
+// 2. The caller must be a valid ecosystem distribution partner.
+//
+// 3. If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.
+//
+// 4. If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.
+//
+// 5. Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.
 //
 // @param request - GetBillDetailFileListRequest
 //
@@ -484,7 +496,19 @@ func (client *Client) GetBillDetailFileListWithOptions(request *GetBillDetailFil
 
 // Summary:
 //
-// Queries the bill export file of a China partner for a specific billing cycle. The system pushes the file to the OSS bucket specified by the partner.
+// Queries the bill export file for a specific billing cycle of a domestic partner and pushes the file to the OSS bucket specified by the partner.
+//
+// Description:
+//
+// 1. You must call this operation by using an Alibaba Cloud account (Alibaba Cloud UID).
+//
+// 2. The caller must be a valid ecosystem distribution partner.
+//
+// 3. If you call this operation multiple times for the same billing cycle within the minimum interval (8 hours by default), the system returns the previously generated file and does not export it again.
+//
+// 4. If a generated file is matched for a historical billing cycle (3 months by default), the system reuses the file and does not export it again.
+//
+// 5. Billing cycle range: Only billing cycles within a specific number of recent months (12 months by default) are supported.
 //
 // @param request - GetBillDetailFileListRequest
 //
@@ -1085,6 +1109,164 @@ func (client *Client) GetSubPartnerOrderList(request *GetSubPartnerOrderListRequ
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetSubPartnerOrderListResponse{}
 	_body, _err := client.GetSubPartnerOrderListWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a visit.
+//
+// @param request - VisitDetailRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return VisitDetailResponse
+func (client *Client) VisitDetailWithOptions(request *VisitDetailRequest, runtime *dara.RuntimeOptions) (_result *VisitDetailResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.VisitId) {
+		body["VisitId"] = request.VisitId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("VisitDetail"),
+		Version:     dara.String("2025-02-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &VisitDetailResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a visit.
+//
+// @param request - VisitDetailRequest
+//
+// @return VisitDetailResponse
+func (client *Client) VisitDetail(request *VisitDetailRequest) (_result *VisitDetailResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &VisitDetailResponse{}
+	_body, _err := client.VisitDetailWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query on the visit list with paging support.
+//
+// @param request - VisitListRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return VisitListResponse
+func (client *Client) VisitListWithOptions(request *VisitListRequest, runtime *dara.RuntimeOptions) (_result *VisitListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CreatorName) {
+		query["CreatorName"] = request.CreatorName
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CustomerName) {
+		body["CustomerName"] = request.CustomerName
+	}
+
+	if !dara.IsNil(request.CustomerUid) {
+		body["CustomerUid"] = request.CustomerUid
+	}
+
+	if !dara.IsNil(request.PageNum) {
+		body["PageNum"] = request.PageNum
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		body["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Status) {
+		body["Status"] = request.Status
+	}
+
+	if !dara.IsNil(request.VisitBeginDate) {
+		body["VisitBeginDate"] = request.VisitBeginDate
+	}
+
+	if !dara.IsNil(request.VisitEndDate) {
+		body["VisitEndDate"] = request.VisitEndDate
+	}
+
+	if !dara.IsNil(request.VisitId) {
+		body["VisitId"] = request.VisitId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("VisitList"),
+		Version:     dara.String("2025-02-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &VisitListResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query on the visit list with paging support.
+//
+// @param request - VisitListRequest
+//
+// @return VisitListResponse
+func (client *Client) VisitList(request *VisitListRequest) (_result *VisitListResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &VisitListResponse{}
+	_body, _err := client.VisitListWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}

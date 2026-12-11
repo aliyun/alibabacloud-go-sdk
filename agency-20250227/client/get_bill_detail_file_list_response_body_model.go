@@ -38,7 +38,7 @@ type GetBillDetailFileListResponseBody struct {
 	//
 	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Same as Message.
+	// The message. This parameter is the same as the Message parameter.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type GetBillDetailFileListResponseBody struct {
 	//
 	// 210bc4b416874189683843905d9f9a
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -152,7 +152,7 @@ type GetBillDetailFileListResponseBodyData struct {
 	//
 	// aps.ailyun.com/file/download?resourceId=1234&type=1
 	FileUrl *string `json:"FileUrl,omitempty" xml:"FileUrl,omitempty"`
-	// The OSS file push status. Valid values:
+	// The push status of the OSS file. Valid values:
 	//
 	// - 1: Pending.
 	//
@@ -164,11 +164,11 @@ type GetBillDetailFileListResponseBodyData struct {
 	//
 	// 3
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The type. Valid values: Customer Acquisition, Channel Expansion.
+	// The type, such as customer acquisition or channel expansion.
 	//
 	// example:
 	//
-	// Channel Expansion
+	// Channel expansion
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 

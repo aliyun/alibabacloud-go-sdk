@@ -46,7 +46,7 @@ type GetBillDetailFileListRequest struct {
 	//
 	// yourAccessKeySecret
 	OssAccessKeySecret *string `json:"OssAccessKeySecret,omitempty" xml:"OssAccessKeySecret,omitempty"`
-	// The OSS bucket.
+	// The name of the OSS bucket.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type GetBillDetailFileListRequest struct {
 	//
 	// http://oss-cn-beijing.aliyuncs.com
 	OssEndpoint *string `json:"OssEndpoint,omitempty" xml:"OssEndpoint,omitempty"`
-	// The region where the OSS bucket is located.
+	// The region to which the current OSS bucket belongs.
 	//
 	// example:
 	//

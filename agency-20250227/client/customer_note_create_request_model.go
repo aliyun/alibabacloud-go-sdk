@@ -30,7 +30,7 @@ type CustomerNoteCreateRequest struct {
 	//
 	// 13833333333
 	ContactInformation *string `json:"ContactInformation,omitempty" xml:"ContactInformation,omitempty"`
-	// The contact name.
+	// The name of the contact.
 	//
 	// example:
 	//
@@ -48,13 +48,13 @@ type CustomerNoteCreateRequest struct {
 	//
 	// 1647796581073291
 	CustomerUid *string `json:"CustomerUid,omitempty" xml:"CustomerUid,omitempty"`
-	// The note content.
+	// The content of the note.
 	//
 	// example:
 	//
-	// Routine customer visit to discuss the agent implementation plan for the customer
+	// Routine customer visit to discuss the agent development plan for the customer
 	NoteContent *string `json:"NoteContent,omitempty" xml:"NoteContent,omitempty"`
-	// The contact time (timestamp, in milliseconds).
+	// The contact time. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
