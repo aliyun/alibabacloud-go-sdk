@@ -16,7 +16,7 @@ type iDescribeBackupLogDownloadLinksResponseBody interface {
 }
 
 type DescribeBackupLogDownloadLinksResponseBody struct {
-	// The physical log backup details.
+	// The redo log backup details.
 	BackupLogDownloadLinkItem []*DescribeBackupLogDownloadLinksResponseBodyBackupLogDownloadLinkItem `json:"BackupLogDownloadLinkItem,omitempty" xml:"BackupLogDownloadLinkItem,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -66,13 +66,13 @@ func (s *DescribeBackupLogDownloadLinksResponseBody) Validate() error {
 }
 
 type DescribeBackupLogDownloadLinksResponseBodyBackupLogDownloadLinkItem struct {
-	// The physical backup log ID.
+	// The redo log backup ID.
 	//
 	// example:
 	//
 	// 78167430
 	BackupLogId *string `json:"BackupLogId,omitempty" xml:"BackupLogId,omitempty"`
-	// The Internet download link for the physical backup log.
+	// The public download URL of the redo log backup.
 	DownloadLink *string `json:"DownloadLink,omitempty" xml:"DownloadLink,omitempty"`
 	// The error code for a single record. This parameter is empty if the call is successful.
 	//
@@ -80,9 +80,9 @@ type DescribeBackupLogDownloadLinksResponseBodyBackupLogDownloadLinkItem struct 
 	//
 	// BackupLogNotFound
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The internal network download link for the physical backup log.
+	// The internal network download URL of the redo log backup.
 	IntranetDownloadLink *string `json:"IntranetDownloadLink,omitempty" xml:"IntranetDownloadLink,omitempty"`
-	// The expiration time of the download link. The time is displayed in UTC.
+	// The expiration time of the download URL. The time is displayed in UTC.
 	//
 	// example:
 	//

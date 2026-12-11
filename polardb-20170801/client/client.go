@@ -19222,11 +19222,11 @@ func (client *Client) DescribeAvailableModels(request *DescribeAvailableModelsRe
 
 // Summary:
 //
-// Queries the download links for physical log backups.
+// Queries the download URLs for redo log backups.
 //
 // Description:
 //
-// Before you begin: Log backup is enabled for the target cluster, and the required physical logs are archived. Invoke DescribeBackupLogs to query valid physical log backup IDs, and then invoke this operation with the cluster ID and log backup ID.
+// Before you begin: Log backup must be enabled for the target cluster, and the required physical logs must be archived. First, call DescribeBackupLogs to query valid redo log backup IDs. Then, call this operation by using the cluster ID and the redo log backup IDs.
 //
 // @param request - DescribeBackupLogDownloadLinksRequest
 //
@@ -19278,11 +19278,11 @@ func (client *Client) DescribeBackupLogDownloadLinksWithOptions(request *Describ
 
 // Summary:
 //
-// Queries the download links for physical log backups.
+// Queries the download URLs for redo log backups.
 //
 // Description:
 //
-// Before you begin: Log backup is enabled for the target cluster, and the required physical logs are archived. Invoke DescribeBackupLogs to query valid physical log backup IDs, and then invoke this operation with the cluster ID and log backup ID.
+// Before you begin: Log backup must be enabled for the target cluster, and the required physical logs must be archived. First, call DescribeBackupLogs to query valid redo log backup IDs. Then, call this operation by using the cluster ID and the redo log backup IDs.
 //
 // @param request - DescribeBackupLogDownloadLinksRequest
 //
