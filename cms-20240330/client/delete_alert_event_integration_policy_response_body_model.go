@@ -16,7 +16,7 @@ type iDeleteAlertEventIntegrationPolicyResponseBody interface {
 }
 
 type DeleteAlertEventIntegrationPolicyResponseBody struct {
-	// The integration ID.
+	// The ID of the integration.
 	//
 	// example:
 	//

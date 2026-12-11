@@ -20,7 +20,7 @@ type iListTransformersResponseBody interface {
 }
 
 type ListTransformersResponseBody struct {
-	// The maximum number of results per page.
+	// The page size.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type ListTransformersResponseBody struct {
 	//
 	// example:
 	//
-	// xxxxxxxxxx
+	// OCAQV0pBqldexv7EidbIZw==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
 	// Id of the request
 	//
@@ -38,7 +38,7 @@ type ListTransformersResponseBody struct {
 	//
 	// 111111-222-333-1111-33333
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The list of event transformers.
+	// The list of event processing flows.
 	TransformerList []*TransformerForView `json:"transformerList,omitempty" xml:"transformerList,omitempty" type:"Repeated"`
 }
 

@@ -8904,7 +8904,7 @@ func (client *Client) ListEventLabelCacheKeysWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the list of cached event tag values.
+// Queries a list of cached event tag values.
 //
 // @param request - ListEventLabelCacheValuesRequest
 //
@@ -8963,11 +8963,11 @@ func (client *Client) ListEventLabelCacheValuesWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the incident list.
+// Queries the list of incidents.
 //
 // Description:
 //
-// Queries the incident list.
+// Queries the list of incidents.
 //
 // @param request - ListIncidentsRequest
 //
@@ -10785,7 +10785,7 @@ func (client *Client) ListTagResourcesWithContext(ctx context.Context, tmpReq *L
 
 // Summary:
 //
-// Queries event transformers.
+// Queries event processing flows.
 //
 // @param request - ListTransformersRequest
 //

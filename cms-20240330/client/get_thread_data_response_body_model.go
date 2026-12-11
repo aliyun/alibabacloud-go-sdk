@@ -42,7 +42,7 @@ type GetThreadDataResponseBody struct {
 	//
 	// example:
 	//
-	// xxxxxxxxx
+	// thread-next-page-2
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
 	// Id of the request
 	//
@@ -136,7 +136,7 @@ func (s *GetThreadDataResponseBody) Validate() error {
 type GetThreadDataResponseBodyData struct {
 	// The list of messages in the session.
 	Messages []*GetThreadDataResponseBodyDataMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
-	// The request ID of the current message request.
+	// The ID of the current message request.
 	//
 	// The first request ID in the root data.
 	//
@@ -144,7 +144,7 @@ type GetThreadDataResponseBodyData struct {
 	//
 	// 8FDE2569-626B-5176-9844-28877A*****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The trace ID of the current message request.
+	// The ID of the current message request.
 	//
 	// The first trace ID in the root data.
 	//
@@ -203,7 +203,7 @@ func (s *GetThreadDataResponseBodyData) Validate() error {
 }
 
 type GetThreadDataResponseBodyDataMessages struct {
-	// The list of invoked agents.
+	// The list of called agents.
 	Agents []map[string]interface{} `json:"agents,omitempty" xml:"agents,omitempty" type:"Repeated"`
 	// The artifact output information.
 	Artifacts []map[string]interface{} `json:"artifacts,omitempty" xml:"artifacts,omitempty" type:"Repeated"`
@@ -229,7 +229,7 @@ type GetThreadDataResponseBodyDataMessages struct {
 	//
 	// 3b5287b7176360
 	ParentCallId *string `json:"parentCallId,omitempty" xml:"parentCallId,omitempty"`
-	// The role of the message initiator.
+	// The role that initiated the message.
 	//
 	// example:
 	//

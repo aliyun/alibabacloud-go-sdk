@@ -24,13 +24,13 @@ type ListEventLabelCacheValuesResponseBody struct {
 	//
 	// 100
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The unique identifier of the request, used for troubleshooting.
+	// The unique identifier of the request, which is used for troubleshooting.
 	//
 	// example:
 	//
 	// 8FDE2569-626B-5176-9844-28877A*****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The list of all matching tag values.
+	// The list of all matched tag values.
 	Values []*string `json:"values,omitempty" xml:"values,omitempty" type:"Repeated"`
 }
 

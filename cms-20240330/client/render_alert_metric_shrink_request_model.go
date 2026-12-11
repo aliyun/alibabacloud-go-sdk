@@ -18,7 +18,7 @@ type iRenderAlertMetricShrinkRequest interface {
 type RenderAlertMetricShrinkRequest struct {
 	// The filter condition values.
 	FilterValuesShrink *string `json:"filterValues,omitempty" xml:"filterValues,omitempty"`
-	// The actual values of the parameters. This parameter is required if user input is involved, such as INPUT_PARAM or SELECT_PARAM types. Read-only text parameters of the TEXT_PARAM type do not need to be provided.
+	// The actual values of the parameters. This parameter is required if user input is involved, such as for INPUT_PARAM or SELECT_PARAM types. Read-only text parameters of the TEXT_PARAM type are not required.
 	ParamValuesShrink *string `json:"paramValues,omitempty" xml:"paramValues,omitempty"`
 }
 

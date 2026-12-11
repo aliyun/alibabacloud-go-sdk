@@ -18,7 +18,7 @@ type iRenderAlertMetricRequest interface {
 type RenderAlertMetricRequest struct {
 	// The filter condition values.
 	FilterValues []*AlertRuleAlertMetricInputFilterValue `json:"filterValues,omitempty" xml:"filterValues,omitempty" type:"Repeated"`
-	// The actual values of the parameters. This parameter is required if user input is involved, such as INPUT_PARAM or SELECT_PARAM types. Read-only text parameters of the TEXT_PARAM type do not need to be provided.
+	// The actual values of the parameters. This parameter is required if user input is involved, such as for INPUT_PARAM or SELECT_PARAM types. Read-only text parameters of the TEXT_PARAM type are not required.
 	ParamValues []*AlertRuleAlertMetricInputParamValue `json:"paramValues,omitempty" xml:"paramValues,omitempty" type:"Repeated"`
 }
 

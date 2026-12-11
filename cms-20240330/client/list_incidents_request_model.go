@@ -80,7 +80,7 @@ type ListIncidentsRequest struct {
 	//
 	// example:
 	//
-	// xxxxxxxxxx
+	// aW5jaWRlbnQtbmV4dC1wYWdlLTI=
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
 	// The comparison operator that determines how to match tag values.
 	//
@@ -100,7 +100,7 @@ type ListIncidentsRequest struct {
 	//
 	// user-contact-001
 	Participant *string `json:"participant,omitempty" xml:"participant,omitempty"`
-	// The ID of the backup plan.
+	// The backup plan ID.
 	//
 	// example:
 	//
@@ -118,7 +118,7 @@ type ListIncidentsRequest struct {
 	//
 	// ECS
 	ResourceDomain *string `json:"resourceDomain,omitempty" xml:"resourceDomain,omitempty"`
-	// The ID of the resource entity.
+	// The resource entity ID.
 	//
 	// example:
 	//
@@ -154,11 +154,11 @@ type ListIncidentsRequest struct {
 	//
 	// P1
 	Severity *string `json:"severity,omitempty" xml:"severity,omitempty"`
-	// The Solutions description.
+	// The solution description.
 	//
 	// example:
 	//
-	// Recovered after restarting the service
+	// Normal operation is restored after restarting the service
 	Solution *string `json:"solution,omitempty" xml:"solution,omitempty"`
 	// The effective start time.
 	//
@@ -170,9 +170,9 @@ type ListIncidentsRequest struct {
 	//
 	// example:
 	//
-	// None
+	// triggered
 	State *string `json:"state,omitempty" xml:"state,omitempty"`
-	// The array of tags.
+	// The tag array.
 	//
 	// example:
 	//
@@ -190,7 +190,7 @@ type ListIncidentsRequest struct {
 	//
 	// testLive
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The name of the workspace.
+	// The workspace name.
 	//
 	// This parameter is required.
 	//

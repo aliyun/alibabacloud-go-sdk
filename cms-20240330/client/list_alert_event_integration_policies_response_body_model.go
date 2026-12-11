@@ -32,7 +32,7 @@ type ListAlertEventIntegrationPoliciesResponseBody struct {
 	//
 	// example:
 	//
-	// xxxxxxxxx
+	// OCAQV0pBqldexv7EidbIZw==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
 	// The request ID.
 	//

@@ -16,7 +16,7 @@ type iGetThreadDataRequest interface {
 }
 
 type GetThreadDataRequest struct {
-	// The maximum number of session data records to return. Maximum value: 100.
+	// The maximum number of session data items to return. Maximum value: 100.
 	//
 	// example:
 	//
@@ -26,7 +26,7 @@ type GetThreadDataRequest struct {
 	//
 	// example:
 	//
-	// xxxxxxxxxx
+	// thread-next-page-2
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
 }
 

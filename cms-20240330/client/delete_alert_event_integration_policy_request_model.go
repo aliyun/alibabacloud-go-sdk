@@ -14,7 +14,7 @@ type iDeleteAlertEventIntegrationPolicyRequest interface {
 }
 
 type DeleteAlertEventIntegrationPolicyRequest struct {
-	// The workspace name.
+	// The name of the workspace.
 	//
 	// example:
 	//

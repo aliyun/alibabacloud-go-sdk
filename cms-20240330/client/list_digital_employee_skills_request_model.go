@@ -24,7 +24,7 @@ type ListDigitalEmployeeSkillsRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token for the next page. A null value indicates that no additional pages are available.
+	// The token for the next page. A null value indicates that no more pages are available.
 	//
 	// example:
 	//

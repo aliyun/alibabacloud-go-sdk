@@ -36,7 +36,7 @@ type CreateChatRequest struct {
 	DigitalEmployeeName *string `json:"digitalEmployeeName,omitempty" xml:"digitalEmployeeName,omitempty"`
 	// The list of messages.
 	Messages []*CreateChatRequestMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
-	// The ID of the conversation thread.
+	// The ID of the session thread.
 	//
 	// example:
 	//

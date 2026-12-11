@@ -12297,7 +12297,7 @@ func (client *Client) ListEventLabelCacheKeys(request *ListEventLabelCacheKeysRe
 
 // Summary:
 //
-// Queries the list of cached event tag values.
+// Queries a list of cached event tag values.
 //
 // @param request - ListEventLabelCacheValuesRequest
 //
@@ -12356,7 +12356,7 @@ func (client *Client) ListEventLabelCacheValuesWithOptions(request *ListEventLab
 
 // Summary:
 //
-// Queries the list of cached event tag values.
+// Queries a list of cached event tag values.
 //
 // @param request - ListEventLabelCacheValuesRequest
 //
@@ -12375,11 +12375,11 @@ func (client *Client) ListEventLabelCacheValues(request *ListEventLabelCacheValu
 
 // Summary:
 //
-// Queries the incident list.
+// Queries the list of incidents.
 //
 // Description:
 //
-// Queries the incident list.
+// Queries the list of incidents.
 //
 // @param request - ListIncidentsRequest
 //
@@ -12514,11 +12514,11 @@ func (client *Client) ListIncidentsWithOptions(request *ListIncidentsRequest, he
 
 // Summary:
 //
-// Queries the incident list.
+// Queries the list of incidents.
 //
 // Description:
 //
-// Queries the incident list.
+// Queries the list of incidents.
 //
 // @param request - ListIncidentsRequest
 //
@@ -14765,7 +14765,7 @@ func (client *Client) ListTagResources(request *ListTagResourcesRequest) (_resul
 
 // Summary:
 //
-// Queries event transformers.
+// Queries event processing flows.
 //
 // @param request - ListTransformersRequest
 //
@@ -14840,7 +14840,7 @@ func (client *Client) ListTransformersWithOptions(request *ListTransformersReque
 
 // Summary:
 //
-// Queries event transformers.
+// Queries event processing flows.
 //
 // @param request - ListTransformersRequest
 //

@@ -34,7 +34,7 @@ type ListIncidentsResponseBody struct {
 	//
 	// example:
 	//
-	// xxxxxxxxx
+	// aW5jaWRlbnQtbmV4dC1wYWdlLTI=
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
 	// Id of the request
 	//

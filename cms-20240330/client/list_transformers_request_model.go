@@ -30,21 +30,21 @@ type iListTransformersRequest interface {
 type ListTransformersRequest struct {
 	// The sort order of the returned versions. Valid values:
 	//
-	// asc: Ascending order.
+	// - asc: Ascending order.
 	//
-	// desc: Descending order.
+	// - desc: Descending order.
 	//
 	// example:
 	//
 	// asc
 	Direction *string `json:"direction,omitempty" xml:"direction,omitempty"`
-	// Specifies whether the event transformer is enabled.
+	// Specifies whether the event processing flow is enabled.
 	//
 	// example:
 	//
 	// false
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The maximum number of results per page.
+	// The page size.
 	//
 	// example:
 	//
@@ -54,25 +54,25 @@ type ListTransformersRequest struct {
 	//
 	// example:
 	//
-	// xxxxxxxxxx
+	// OCAQV0pBqldexv7EidbIZw==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The field by which to sort the results.
+	// The sort field.
 	//
 	// example:
 	//
 	// id
 	OrderBy *string `json:"orderBy,omitempty" xml:"orderBy,omitempty"`
-	// The ID of the event transformer.
+	// The ID of the event processing flow.
 	//
 	// example:
 	//
 	// 1123123123123
 	TransformerId *string `json:"transformerId,omitempty" xml:"transformerId,omitempty"`
-	// The name of the event transformer.
+	// The name of the event processing flow.
 	//
 	// example:
 	//
-	// Test event transformer
+	// Test processing flow
 	TransformerName *string `json:"transformerName,omitempty" xml:"transformerName,omitempty"`
 	// The name of the workspace.
 	//

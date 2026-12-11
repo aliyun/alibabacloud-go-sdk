@@ -38,7 +38,7 @@ type ListAlertEventIntegrationPoliciesRequest struct {
 	//
 	// example:
 	//
-	// IntegrationName
+	// Integration name
 	AlertEventIntegrationPolicyName *string `json:"alertEventIntegrationPolicyName,omitempty" xml:"alertEventIntegrationPolicyName,omitempty"`
 	// The sort order. Valid values:
 	//
@@ -46,7 +46,7 @@ type ListAlertEventIntegrationPoliciesRequest struct {
 	//
 	// - **desc**: Descending order.
 	//
-	// > A forward query indicates that the results are sorted in ascending order of time.
+	// > A forward query indicates that the results are sorted in ascending chronological order.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type ListAlertEventIntegrationPoliciesRequest struct {
 	//
 	// example:
 	//
-	// xxxxxxxxxx
+	// OCAQV0pBqldexv7EidbIZw==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
 	// The field by which to sort the results.
 	//

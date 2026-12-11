@@ -18,13 +18,13 @@ type iRenderAlertMetricResponseBody interface {
 }
 
 type RenderAlertMetricResponseBody struct {
-	// The input metric ID used to confirm the request source.
+	// The input metric ID used to identify the request source.
 	//
 	// example:
 	//
 	// metric-group-123
 	AlertMetricId *string `json:"alertMetricId,omitempty" xml:"alertMetricId,omitempty"`
-	// The rendered complete query expression that can be directly executed.
+	// The fully rendered query expression that can be directly executed.
 	//
 	// example:
 	//
