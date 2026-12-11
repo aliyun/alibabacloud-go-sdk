@@ -16,9 +16,9 @@ type iUpdateGymResponseBody interface {
 }
 
 type UpdateGymResponseBody struct {
-	// The updated gym resource. The assets field is omitted.
+	// The updated gym resource. The assets are omitted.
 	Gym *Gym `json:"gym,omitempty" xml:"gym,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

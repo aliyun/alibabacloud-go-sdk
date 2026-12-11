@@ -72,19 +72,19 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 //
 // ## Request description
 //
-// - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID}. This operation requires only three mandatory path parameters. It does not require a JSON request body or query parameters.
+// - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.
 //
-// - Resources are isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
+// - Isolation is based on the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
 //
 // - If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration are retained.
 //
-// - You can select up to 100 different objects for each list. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. The limits are verified by the backend.
+// - Each list can contain up to 100 different objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. These limits are verified by the backend.
 //
 // - An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return 204 without duplicate writes.
 //
-// - The addition only modifies the list membership and does not indicate the synchronous start of a transformation task. The coordinator subsequently processes task changes asynchronously. A 204 response does not mean that the task has started or is running healthily.
+// - The addition only modifies the list membership and does not indicate the synchronous start of a transformation task. The coordinator subsequently processes task changes asynchronously. A 204 response does not mean that the task has started or is running normally.
 //
-// - The error response is ErrorResponse, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+// - The error response is an ErrorResponse object containing requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
 //
 // @param request - AddAuditConversionSourceRequest
 //
@@ -131,19 +131,19 @@ func (client *Client) AddAuditConversionSourceWithOptions(agentSpace *string, _t
 //
 // ## Request description
 //
-// - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID}. This operation requires only three mandatory path parameters. It does not require a JSON request body or query parameters.
+// - PUT /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.
 //
-// - Resources are isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
+// - Isolation is based on the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
 //
 // - If type is set to gateway, only configJson.audit_enabled_gateway_instances is modified. If type is set to trace, only configJson.audit_enabled_trace_apps is modified. Other fields in the configuration are retained.
 //
-// - You can select up to 100 different objects for each list. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. The limits are verified by the backend.
+// - Each list can contain up to 100 different objects. The total number of UTF-8 bytes for all IDs after normalization cannot exceed 8,192. If the list limit is exceeded after the addition, a 400 InvalidParameter.Config error is returned. These limits are verified by the backend.
 //
 // - An HTTP 204 response with no response body indicates that the member is already in the selected state. The configuration is written upon the first addition. Repeated additions also return 204 without duplicate writes.
 //
-// - The addition only modifies the list membership and does not indicate the synchronous start of a transformation task. The coordinator subsequently processes task changes asynchronously. A 204 response does not mean that the task has started or is running healthily.
+// - The addition only modifies the list membership and does not indicate the synchronous start of a transformation task. The coordinator subsequently processes task changes asynchronously. A 204 response does not mean that the task has started or is running normally.
 //
-// - The error response is ErrorResponse, which includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+// - The error response is an ErrorResponse object containing requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
 //
 // @param request - AddAuditConversionSourceRequest
 //
@@ -2662,6 +2662,74 @@ func (client *Client) DeletePipeline(agentSpace *string, pipelineName *string, r
 
 // Summary:
 //
+// Deletes a historical user pipeline draft.
+//
+// Description:
+//
+// Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.
+//
+// @param request - DeletePipelineDraftRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeletePipelineDraftResponse
+func (client *Client) DeletePipelineDraftWithOptions(agentSpace *string, draftId *string, request *DeletePipelineDraftRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeletePipelineDraftResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeletePipelineDraft"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/pipeline-drafts/" + dara.PercentEncode(dara.StringValue(draftId))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeletePipelineDraftResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a historical user pipeline draft.
+//
+// Description:
+//
+// Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.
+//
+// @param request - DeletePipelineDraftRequest
+//
+// @return DeletePipelineDraftResponse
+func (client *Client) DeletePipelineDraft(agentSpace *string, draftId *string, request *DeletePipelineDraftRequest) (_result *DeletePipelineDraftResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeletePipelineDraftResponse{}
+	_body, _err := client.DeletePipelineDraftWithOptions(agentSpace, draftId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries regions.
 //
 // @param request - DescribeRegionsRequest
@@ -2906,7 +2974,7 @@ func (client *Client) GetAgentSpace(agentSpace *string, request *GetAgentSpaceRe
 
 // Summary:
 //
-// Queries whether an audit transformation object is selected.
+// Queries whether an audit conversion object is selected.
 //
 // Description:
 //
@@ -2916,9 +2984,9 @@ func (client *Client) GetAgentSpace(agentSpace *string, request *GetAgentSpaceRe
 //
 // - Isolates data by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
 //
-// - Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.
+// - Reads only the conversion list of the corresponding type. It does not create audit configurations or check whether the conversion object is online or the conversion task is healthy.
 //
-// - An HTTP 200 response returns id and selected, but does not include requestId. If the object is not selected or the current AgentSpace does not have an audit configuration, selected is set to false instead of returning a 404 error.
+// - An HTTP 200 response returns the id and selected fields, excluding requestId. If the object is not selected or the current AgentSpace does not have an audit configuration, selected is set to false instead of returning a 404 error.
 //
 // - An error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
 //
@@ -2961,7 +3029,7 @@ func (client *Client) GetAuditConversionSourceWithOptions(agentSpace *string, _t
 
 // Summary:
 //
-// Queries whether an audit transformation object is selected.
+// Queries whether an audit conversion object is selected.
 //
 // Description:
 //
@@ -2971,9 +3039,9 @@ func (client *Client) GetAuditConversionSourceWithOptions(agentSpace *string, _t
 //
 // - Isolates data by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
 //
-// - Reads only the transformation list of the corresponding type. It does not create audit configurations or check whether the transformation object is online or the transformation task is healthy.
+// - Reads only the conversion list of the corresponding type. It does not create audit configurations or check whether the conversion object is online or the conversion task is healthy.
 //
-// - An HTTP 200 response returns id and selected, but does not include requestId. If the object is not selected or the current AgentSpace does not have an audit configuration, selected is set to false instead of returning a 404 error.
+// - An HTTP 200 response returns the id and selected fields, excluding requestId. If the object is not selected or the current AgentSpace does not have an audit configuration, selected is set to false instead of returning a 404 error.
 //
 // - An error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
 //
@@ -3452,7 +3520,7 @@ func (client *Client) GetEvaluatorSkill(name *string, skillName *string, request
 //
 // Description:
 //
-// Calls GetExperimentPlan to retrieve the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
+// Retrieves the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
 //
 // @param request - GetExperimentPlanRequest
 //
@@ -3497,7 +3565,7 @@ func (client *Client) GetExperimentPlanWithOptions(agentSpace *string, planId *s
 //
 // Description:
 //
-// Calls GetExperimentPlan to retrieve the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
+// Retrieves the complete configuration of a specified experiment plan, including experiment groups, data sources, evaluators, and timestamps.
 //
 // @param request - GetExperimentPlanRequest
 //
@@ -3821,6 +3889,74 @@ func (client *Client) GetPipeline(agentSpace *string, pipelineName *string, requ
 	headers := make(map[string]*string)
 	_result = &GetPipelineResponse{}
 	_body, _err := client.GetPipelineWithOptions(agentSpace, pipelineName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the details of a single pipeline draft, including the full payload.
+//
+// Description:
+//
+// Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.
+//
+// @param request - GetPipelineDraftRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetPipelineDraftResponse
+func (client *Client) GetPipelineDraftWithOptions(agentSpace *string, draftId *string, request *GetPipelineDraftRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetPipelineDraftResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetPipelineDraft"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/pipeline-drafts/" + dara.PercentEncode(dara.StringValue(draftId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetPipelineDraftResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the details of a single pipeline draft, including the full payload.
+//
+// Description:
+//
+// Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.
+//
+// @param request - GetPipelineDraftRequest
+//
+// @return GetPipelineDraftResponse
+func (client *Client) GetPipelineDraft(agentSpace *string, draftId *string, request *GetPipelineDraftRequest) (_result *GetPipelineDraftResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetPipelineDraftResponse{}
+	_body, _err := client.GetPipelineDraftWithOptions(agentSpace, draftId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4900,11 +5036,11 @@ func (client *Client) ListExperimentPlans(agentSpace *string, request *ListExper
 
 // Summary:
 //
-// Queries a list of experiment runs.
+// Queries the list of experiment runs.
 //
 // Description:
 //
-// Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. Supports filtering by status, dataset, plan name, and experiment name, and pagination by using `page` and `pageSize`.
+// Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. You can filter records by status, dataset, plan name, and experiment name, and use `page` and `pageSize` for pagination.
 //
 // @param request - ListExperimentRunsRequest
 //
@@ -4979,11 +5115,11 @@ func (client *Client) ListExperimentRunsWithOptions(agentSpace *string, request 
 
 // Summary:
 //
-// Queries a list of experiment runs.
+// Queries the list of experiment runs.
 //
 // Description:
 //
-// Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. Supports filtering by status, dataset, plan name, and experiment name, and pagination by using `page` and `pageSize`.
+// Calls ListExperimentRuns to query the experiment execution records of the current account in a specified AgentSpace. You can filter records by status, dataset, plan name, and experiment name, and use `page` and `pageSize` for pagination.
 //
 // @param request - ListExperimentRunsRequest
 //
@@ -5002,7 +5138,7 @@ func (client *Client) ListExperimentRuns(agentSpace *string, request *ListExperi
 
 // Summary:
 //
-// Queries a list of training gyms.
+// Queries a list of gyms.
 //
 // @param request - ListGymsRequest
 //
@@ -5069,7 +5205,7 @@ func (client *Client) ListGymsWithOptions(agentSpace *string, request *ListGymsR
 
 // Summary:
 //
-// Queries a list of training gyms.
+// Queries a list of gyms.
 //
 // @param request - ListGymsRequest
 //
@@ -5239,6 +5375,92 @@ func (client *Client) ListOptimizeTasks(agentSpace *string, request *ListOptimiz
 	headers := make(map[string]*string)
 	_result = &ListOptimizeTasksResponse{}
 	_body, _err := client.ListOptimizeTasksWithOptions(agentSpace, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.
+//
+// Description:
+//
+// Queries draft or published snapshot summaries for a specified AgentSpace by associated pipeline name and draft type. The list does not return the full draft content.
+//
+// @param request - ListPipelineDraftsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListPipelineDraftsResponse
+func (client *Client) ListPipelineDraftsWithOptions(agentSpace *string, request *ListPipelineDraftsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListPipelineDraftsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DraftType) {
+		query["draftType"] = request.DraftType
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.PipelineName) {
+		query["pipelineName"] = request.PipelineName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListPipelineDrafts"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/pipeline-drafts"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListPipelineDraftsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.
+//
+// Description:
+//
+// Queries draft or published snapshot summaries for a specified AgentSpace by associated pipeline name and draft type. The list does not return the full draft content.
+//
+// @param request - ListPipelineDraftsRequest
+//
+// @return ListPipelineDraftsResponse
+func (client *Client) ListPipelineDrafts(agentSpace *string, request *ListPipelineDraftsRequest) (_result *ListPipelineDraftsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListPipelineDraftsResponse{}
+	_body, _err := client.ListPipelineDraftsWithOptions(agentSpace, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5700,23 +5922,109 @@ func (client *Client) PreviewPipeline(agentSpace *string, request *PreviewPipeli
 
 // Summary:
 //
+// Saves or updates a single pipeline draft or published snapshot.
+//
+// Description:
+//
+// Creates or updates a draft by draft ID in the specified AgentSpace. To save a published snapshot, provide the pipeline name and use published:<pipelineName> as the draft ID.
+//
+// @param request - PutPipelineDraftRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return PutPipelineDraftResponse
+func (client *Client) PutPipelineDraftWithOptions(agentSpace *string, draftId *string, request *PutPipelineDraftRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *PutPipelineDraftResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DraftType) {
+		body["draftType"] = request.DraftType
+	}
+
+	if !dara.IsNil(request.Payload) {
+		body["payload"] = request.Payload
+	}
+
+	if !dara.IsNil(request.PipelineName) {
+		body["pipelineName"] = request.PipelineName
+	}
+
+	if !dara.IsNil(request.Summary) {
+		body["summary"] = request.Summary
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("PutPipelineDraft"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/pipeline-drafts/" + dara.PercentEncode(dara.StringValue(draftId))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &PutPipelineDraftResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Saves or updates a single pipeline draft or published snapshot.
+//
+// Description:
+//
+// Creates or updates a draft by draft ID in the specified AgentSpace. To save a published snapshot, provide the pipeline name and use published:<pipelineName> as the draft ID.
+//
+// @param request - PutPipelineDraftRequest
+//
+// @return PutPipelineDraftResponse
+func (client *Client) PutPipelineDraft(agentSpace *string, draftId *string, request *PutPipelineDraftRequest) (_result *PutPipelineDraftResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &PutPipelineDraftResponse{}
+	_body, _err := client.PutPipelineDraftWithOptions(agentSpace, draftId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Removes an audit transformation object from the list.
 //
 // Description:
 //
 // ## Request description
 //
-// - DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.
+// - DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} includes only three required path parameters and does not include a JSON request body or query parameters.
 //
 // - Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
 //
 // - If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed. Other configuration fields are retained.
 //
-// - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.
+// - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, a new configuration is not created for the delete operation.
 //
-// - The removal operation only modifies the membership of the list and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.
+// - The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the change takes effect, the coordinator asynchronously processes the task changes.
 //
-// - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+// - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through from the backend as-is.
 //
 // @param request - RemoveAuditConversionSourceRequest
 //
@@ -5763,17 +6071,17 @@ func (client *Client) RemoveAuditConversionSourceWithOptions(agentSpace *string,
 //
 // ## Request description
 //
-// - DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} contains only three required path parameters. It does not include a JSON request body or query parameters.
+// - DELETE /agentspace/{agentSpace}/audit/sources/{type}/{instanceID} includes only three required path parameters and does not include a JSON request body or query parameters.
 //
 // - Data is isolated by the complete tenant key consisting of user_id, agent_space, and region_id. The agentSpace parameter is obtained from the path. The user ID and region are obtained from the trusted identity headers of the gateway. The region header is X-Acs-System-Region-Id and cannot be overridden by the request body or query parameters. The service verifies the access permissions and region matching for the AgentSpace.
 //
 // - If type is set to gateway, only the ID in configJson.audit_enabled_gateway_instances is removed. If type is set to trace, only the ID in configJson.audit_enabled_trace_apps is removed. Other configuration fields are retained.
 //
-// - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, no new configuration is created for the delete operation.
+// - An HTTP 204 response with no response body indicates that the member is already in the unselected state. Repeated calls when the member is unselected also return 204 instead of 404. If the current AgentSpace does not have an audit configuration, a new configuration is not created for the delete operation.
 //
-// - The removal operation only modifies the membership of the list and does not synchronously stop the transformation task. After the actual change occurs, the coordinator asynchronously processes the task changes.
+// - The removal operation only modifies the list membership and does not synchronously stop the transformation task. After the change takes effect, the coordinator asynchronously processes the task changes.
 //
-// - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through as-is from the backend.
+// - The error response is an ErrorResponse object that includes requestId (the value of the request ID header, which may be an empty string if missing), code, and message. Error HTTP status codes and response bodies are passed through from the backend as-is.
 //
 // @param request - RemoveAuditConversionSourceRequest
 //

@@ -16,7 +16,7 @@ type iGetGymResponseBody interface {
 }
 
 type GetGymResponseBody struct {
-	// The gym details. The asset snapshot content is returned based on the value of the includeAssets parameter.
+	// The gym details. The asset snapshot body is returned based on the value of includeAssets.
 	Gym *Gym `json:"gym,omitempty" xml:"gym,omitempty"`
 	// The request ID.
 	//

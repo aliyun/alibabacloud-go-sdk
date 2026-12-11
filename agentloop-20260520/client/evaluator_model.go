@@ -27,59 +27,67 @@ type iEvaluator interface {
   GetVariableExtractorMapping() map[string]*EvaluatorVariableExtractorMappingValue 
   SetVariableMapping(v map[string]*string) *Evaluator
   GetVariableMapping() map[string]*string 
+  SetVariableValueMapping(v map[string]*string) *Evaluator
+  GetVariableValueMapping() map[string]*string 
 }
 
 type Evaluator struct {
-  // The runtime configuration of the evaluator. For inline LLM evaluators, this must include configurations such as prompt. When referencing an existing evaluator, this parameter is typically not required and should only be specified when runtime parameters such as version need to be set.
+  // The runtime configuration of the evaluator. For inline LLM evaluators, configurations such as prompt must be included. This parameter is usually not specified when referencing an existing evaluator, unless runtime parameters such as the version need to be specified.
   // 
   // example:
   // 
   // {"version":"1.0.0"}
   Config map[string]interface{} `json:"config,omitempty" xml:"config,omitempty"`
-  // The reference name of a registered evaluator. When specified, the evaluator definition is loaded by this reference with higher priority. Both built-in evaluators and custom evaluators are supported.
+  // The reference name of a registered evaluator. If specified, the evaluator definition is loaded based on this reference first. Both built-in and custom evaluators are supported.
   // 
   // example:
   // 
   // Builtin.agent_task_completion
   EvaluatorRef *string `json:"evaluatorRef,omitempty" xml:"evaluatorRef,omitempty"`
-  // The evaluator-level data filter conditions. These take effect together with the task-level dataFilter.query.
+  // The evaluator-level data filtering conditions. These conditions take effect together with the task-level dataFilter.query.
   // 
   // example:
   // 
   // {"query":"serviceName=\"checkout-service\""}
   Filters map[string]interface{} `json:"filters,omitempty" xml:"filters,omitempty"`
-  // The evaluator name. Required for inline evaluators when evaluatorRef is not specified. The evaluatorRef or name must be unique within the same task.
+  // The name of the evaluator. This parameter is required for inline evaluators when evaluatorRef is not specified. The evaluatorRef or name must be unique within the same task.
   // 
   // example:
   // 
   // agent_task_completion
   Name *string `json:"name,omitempty" xml:"name,omitempty"`
-  // The field name for the evaluation result. Required for inline evaluators. When referencing an existing evaluator, the metricName defined in the evaluator definition is used if this parameter is not specified.
+  // The field name of the evaluation result. This parameter is required for inline evaluators. If not specified when referencing an existing evaluator, the metricName in the evaluator definition is used.
   // 
   // example:
   // 
   // agent_task_completion
   ResultName *string `json:"resultName,omitempty" xml:"resultName,omitempty"`
-  // The evaluation result type. Required for inline evaluators. When referencing an existing evaluator, defaults to score if not specified.
+  // The type of the evaluation result. This parameter is required for inline evaluators. If not specified when referencing an existing evaluator, the default value is score.
   // 
   // example:
   // 
   // score
   ResultType *string `json:"resultType,omitempty" xml:"resultType,omitempty"`
-  // The evaluator type. Defaults to LLM if not specified. Inline CODE evaluators are not currently supported. For the CODE type, reference a previously created evaluator by using evaluatorRef.
+  // The type of the evaluator. Default value: LLM. Inline CODE evaluators are not supported. For the CODE type, reference an existing evaluator by using evaluatorRef.
   // 
   // example:
   // 
   // AGENT
   Type *string `json:"type,omitempty" xml:"type,omitempty"`
-  // The variable extraction rule mapping that maps evaluator variables to a portion of the content within an evaluation data field. This is applicable when the variable value is not the entire field but a subset of the field content. This parameter shares the same variable name key space as variableMapping. Each variable can use only one of the two. Duplicate configurations cause an error. When referencing an existing evaluator, the variable names must exist in the evaluator definition. Call ListTraceFieldExtractionsPreview to perform a trial run for validation before saving.
+  // The mapping relationship of variable extraction rules, which maps evaluator variables to a portion of the evaluation data field content. This is applicable when the variable value is a small segment of the field content rather than the entire field. This parameter shares the same variable name key space with variableMapping. You can only choose one of them for the same variable. Duplicate configurations cause an error. When referencing an existing evaluator, the variable names must exist in the evaluator definition. You can call ListTraceFieldExtractionsPreview to run a test and verify the configuration before saving it.
   VariableExtractorMapping map[string]*EvaluatorVariableExtractorMappingValue `json:"variableExtractorMapping,omitempty" xml:"variableExtractorMapping,omitempty"`
-  // The variable mapping that maps evaluator variables to evaluation data fields. Required for LLM/AGENT inline evaluators. When referencing an existing evaluator, the variable names must exist in the evaluator definition.
+  // The variable mapping relationship, which maps evaluator variables to evaluation data fields. This parameter is required for inline LLM or AGENT evaluators. When referencing an existing evaluator, the variable names must exist in the evaluator definition.
   // 
   // example:
   // 
   // {"input":"trace.input","output":"trace.output","agent_trajectory":"trace.agent_trajectory"}
   VariableMapping map[string]*string `json:"variableMapping,omitempty" xml:"variableMapping,omitempty"`
+  // The fixed literal mapping of evaluator variables. The key is the variable name declared in the variables of the evaluator configuration, and the value is the string passed directly to the evaluator. For multi-select variables, encode the values of the selected options as a JSON array string, such as `{"check_items":"[\"PIC-01\",\"DLG-02\"]"}`.
+  // 
+  // example:
+  // 
+  // {"check_items":"[\"PIC-01\",\"DLG-02\"]"}
+  VariableValueMapping map[string]*string `json:"variableValueMapping,omitempty" xml:"variableValueMapping,omitempty"`
 }
 
 func (s Evaluator) String() string {
@@ -126,6 +134,10 @@ func (s *Evaluator) GetVariableMapping() map[string]*string  {
   return s.VariableMapping
 }
 
+func (s *Evaluator) GetVariableValueMapping() map[string]*string  {
+  return s.VariableValueMapping
+}
+
 func (s *Evaluator) SetConfig(v map[string]interface{}) *Evaluator {
   s.Config = v
   return s
@@ -168,6 +180,11 @@ func (s *Evaluator) SetVariableExtractorMapping(v map[string]*EvaluatorVariableE
 
 func (s *Evaluator) SetVariableMapping(v map[string]*string) *Evaluator {
   s.VariableMapping = v
+  return s
+}
+
+func (s *Evaluator) SetVariableValueMapping(v map[string]*string) *Evaluator {
+  s.VariableValueMapping = v
   return s
 }
 

@@ -24,7 +24,7 @@ type iListGymsRequest interface {
 }
 
 type ListGymsRequest struct {
-	// The desired O&M state used for filtering. Valid values: active, draining, and disabled.
+	// Filters gyms by desired O&M state. Valid values: active, draining, and disabled.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type ListGymsRequest struct {
 	//
 	// Q&A
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The maximum number of training gyms to return per page. Valid values: 1 to 100. Default value: 50.
+	// The maximum number of gyms to return per page. Valid values: 1 to 100. Default value: 50.
 	//
 	// example:
 	//
@@ -48,13 +48,13 @@ type ListGymsRequest struct {
 	//
 	// MTIzNDU2Nzg5MA==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The running status used for filtering. The value is case-insensitive. Valid values: pending, online, degraded, and offline.
+	// Filters gyms by running status. The value is case-insensitive. Valid values: pending, online, degraded, and offline.
 	//
 	// example:
 	//
 	// online
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The type of the training gym used for filtering. Currently, only local_gym is supported.
+	// Filters gyms by type. Currently, only local_gym is supported.
 	//
 	// example:
 	//

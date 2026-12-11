@@ -14,7 +14,7 @@ type iDeleteGymRequest interface {
 }
 
 type DeleteGymRequest struct {
-	// Specifies whether to skip the occupation check before deletion. Default value: false. If there are in-flight tasks or unrestored baselines, a 409 GymInUse error is returned.
+	// Specifies whether to skip the occupancy check before deletion. Default value: false. If there are in-progress tasks or unrestored baselines, a 409 GymInUse error is returned.
 	//
 	// example:
 	//

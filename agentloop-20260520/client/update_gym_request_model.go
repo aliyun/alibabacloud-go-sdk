@@ -22,13 +22,13 @@ type iUpdateGymRequest interface {
 }
 
 type UpdateGymRequest struct {
-	// The type-specific extended configuration. Explicit subfields are merged.
+	// The type-specific extended configuration. The configuration is merged by explicit subfields.
 	//
 	// example:
 	//
 	// {}
 	Config map[string]interface{} `json:"config,omitempty" xml:"config,omitempty"`
-	// The description of the gym. It can contain up to 512 characters.
+	// The description of the gym. The description can be up to 512 characters in length.
 	//
 	// example:
 	//
@@ -40,13 +40,13 @@ type UpdateGymRequest struct {
 	//
 	// draining
 	DesiredState *string `json:"desiredState,omitempty" xml:"desiredState,omitempty"`
-	// The display name of the gym. It must be 1 to 128 characters in length.
+	// The display name of the gym. The name must be 1 to 128 characters in length.
 	//
 	// example:
 	//
 	// Q&A bot gym
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The optional idempotency token. It can contain up to 64 ASCII characters.
+	// The optional idempotency token. The token can contain up to 64 ASCII characters.
 	//
 	// example:
 	//

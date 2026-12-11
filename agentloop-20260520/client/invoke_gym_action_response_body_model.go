@@ -34,7 +34,7 @@ type InvokeGymActionResponseBody struct {
 	//
 	// 9ACFB10A-1B2C-4D4E-8F6A-7B8C9D0E1F2A
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The trigger ID for the action. You can use this ID to query the execution results in the gym.actions list of the GetGym response.
+	// The trigger ID of the current action. You can use this ID to query the execution result in the gym.actions list of the GetGym response.
 	//
 	// example:
 	//

@@ -44,7 +44,7 @@ type iGetExperimentPlanResponseBody interface {
 }
 
 type GetExperimentPlanResponseBody struct {
-	// The experiment-level common configuration. The evaluation.scoringCount field specifies the number of evaluation times for each data item.
+	// The experiment-level common configuration. The evaluation.scoringCount field indicates the number of evaluations per data item.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type GetExperimentPlanResponseBody struct {
 	//
 	// example:
 	//
-	// Compare the checkout Agent baseline with the optimized version
+	// Compare the checkout agent baseline with the optimized version
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The list of evaluators.
 	//
@@ -92,7 +92,7 @@ type GetExperimentPlanResponseBody struct {
 	//
 	// {"question": "How do I get a refund?"}
 	Input map[string]interface{} `json:"input,omitempty" xml:"input,omitempty"`
-	// The name of the associated data processing pipeline. This field is empty if no pipeline is associated.
+	// The name of the associated data processing pipeline. This parameter is empty if no pipeline is associated.
 	//
 	// example:
 	//

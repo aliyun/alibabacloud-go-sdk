@@ -22,15 +22,15 @@ type iListGymsResponseBody interface {
 }
 
 type ListGymsResponseBody struct {
-	// The basic information about the training gyms on the current page. Deep-level fields such as params and result in config, assets, and actions are omitted.
+	// The basic information about the gyms on the current page. Deep-level fields such as params and result in config, assets, and actions are omitted.
 	Gyms []*Gym `json:"gyms,omitempty" xml:"gyms,omitempty" type:"Repeated"`
-	// The maximum number of items per page used in the current query.
+	// The maximum number of items per page used in this query.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token for the next page. A valid value is returned only when more matching results exist.
+	// The token for the next page. A valid value is returned only when more matching results exist.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListGymsResponseBody struct {
 	//
 	// 9ACFB10A-1B2C-4D4E-8F6A-7B8C9D0E1F2A
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The total number of training gyms that meet all filter conditions.
+	// The total number of gyms that meet all filter conditions.
 	//
 	// example:
 	//

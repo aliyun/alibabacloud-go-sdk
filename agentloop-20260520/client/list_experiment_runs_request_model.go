@@ -28,13 +28,13 @@ type iListExperimentRunsRequest interface {
 }
 
 type ListExperimentRunsRequest struct {
-	// Filters the results by exact dataset ID.
+	// Filters records by exact dataset ID.
 	//
 	// example:
 	//
 	// arms_customer_agent_level1
 	DatasetId *string `json:"datasetId,omitempty" xml:"datasetId,omitempty"`
-	// Filters the results by fuzzy match of the name in the experiment configuration.
+	// Filters records by fuzzy match on the name in the experiment configuration.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type ListExperimentRunsRequest struct {
 	//
 	// eyJwYWdlIjoxfQ==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The page number. Pages start from 0. Default value: 0.
+	// The page number, starting from 0. Default value: 0.
 	//
 	// example:
 	//
@@ -64,13 +64,13 @@ type ListExperimentRunsRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// Filters the results by fuzzy match of the experiment plan name.
+	// Filters records by fuzzy match on the experiment plan name.
 	//
 	// example:
 	//
 	// arms_agent_experiment
 	PlanName *string `json:"planName,omitempty" xml:"planName,omitempty"`
-	// Filters the results by status.
+	// Filters records by status.
 	//
 	// example:
 	//
