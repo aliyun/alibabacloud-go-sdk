@@ -15,6 +15,10 @@ type iResizeDiskParameters interface {
 
 type ResizeDiskParameters struct {
 	// The target disk capacity.
+	//
+	// example:
+	//
+	// 500
 	NewDiskSize *string `json:"NewDiskSize,omitempty" xml:"NewDiskSize,omitempty"`
 }
 

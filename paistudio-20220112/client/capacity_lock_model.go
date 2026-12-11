@@ -59,6 +59,10 @@ type CapacityLock struct {
 	// 3
 	AvailableCount *int32 `json:"availableCount,omitempty" xml:"availableCount,omitempty"`
 	// The ID of the capacity reservation.
+	//
+	// example:
+	//
+	// crs-res-456
 	CrsReservationId *string `json:"crsReservationId,omitempty" xml:"crsReservationId,omitempty"`
 	// The description of the capacity reservation.
 	//
@@ -67,12 +71,28 @@ type CapacityLock struct {
 	// Test capacity reservation
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The expiration time of the capacity reservation.
+	//
+	// example:
+	//
+	// 2026-12-31T08:00:00Z
 	ExpireTime *string `json:"expireTime,omitempty" xml:"expireTime,omitempty"`
 	// The creation time.
+	//
+	// example:
+	//
+	// 2026-12-01T08:00:00Z
 	GmtCreated *string `json:"gmtCreated,omitempty" xml:"gmtCreated,omitempty"`
 	// The modification time.
+	//
+	// example:
+	//
+	// 2026-12-01T08:05:10Z
 	GmtModified *string `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
 	// The ID of the capacity reservation lock record.
+	//
+	// example:
+	//
+	// 12345
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
 	// The instance type.
 	//
@@ -81,10 +101,22 @@ type CapacityLock struct {
 	// ml.gp7vf.16.40xlarge
 	InstanceType *string `json:"instanceType,omitempty" xml:"instanceType,omitempty"`
 	// The time of the last reconciliation attempt.
+	//
+	// example:
+	//
+	// 2026-12-01T08:05:00Z
 	LastReconcileAttemptTime *string `json:"lastReconcileAttemptTime,omitempty" xml:"lastReconcileAttemptTime,omitempty"`
 	// The last synchronization time.
+	//
+	// example:
+	//
+	// 2026-12-01T08:05:10Z
 	LastSyncTime *string `json:"lastSyncTime,omitempty" xml:"lastSyncTime,omitempty"`
 	// The lock service provider.
+	//
+	// example:
+	//
+	// ICR
 	LockProvider *string `json:"lockProvider,omitempty" xml:"lockProvider,omitempty"`
 	// The number of locked instances.
 	//
@@ -93,8 +125,16 @@ type CapacityLock struct {
 	// 4
 	LockedCount *int32 `json:"lockedCount,omitempty" xml:"lockedCount,omitempty"`
 	// The operator.
+	//
+	// example:
+	//
+	// user-admin
 	Operator *string `json:"operator,omitempty" xml:"operator,omitempty"`
 	// The billing method.
+	//
+	// example:
+	//
+	// postpaid
 	PaymentType *string `json:"paymentType,omitempty" xml:"paymentType,omitempty"`
 	// The ID of the private pool.
 	//
@@ -109,8 +149,16 @@ type CapacityLock struct {
 	// 4
 	RequestedCount *int32 `json:"requestedCount,omitempty" xml:"requestedCount,omitempty"`
 	// The status.
+	//
+	// example:
+	//
+	// ACTIVE
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The ID of the tenant.
+	//
+	// example:
+	//
+	// 1234567890123456
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
 	// The number of used instances.
 	//

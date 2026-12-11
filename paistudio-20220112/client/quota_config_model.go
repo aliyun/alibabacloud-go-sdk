@@ -54,15 +54,19 @@ type iQuotaConfig interface {
 type QuotaConfig struct {
 	// The ACS-related configuration.
 	ACS *ACS `json:"ACS,omitempty" xml:"ACS,omitempty"`
-	// The ID of the cluster where the quota resides.
+	// The cluster ID of the quota.
 	//
 	// example:
 	//
 	// ceeb3724255364***
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The ID of the control plane cluster.
+	// The control plane cluster ID.
+	//
+	// example:
+	//
+	// ceeb3724255364***
 	ControlPlaneClusterId *string `json:"ControlPlaneClusterId,omitempty" xml:"ControlPlaneClusterId,omitempty"`
-	// The default driver version for the resource quota.
+	// The default GPU driver version of the resource quota.
 	//
 	// example:
 	//
@@ -70,31 +74,35 @@ type QuotaConfig struct {
 	DefaultGPUDriver *string `json:"DefaultGPUDriver,omitempty" xml:"DefaultGPUDriver,omitempty"`
 	// Specifies whether GPU sharing is enabled.
 	EnableGPUShare *bool `json:"EnableGPUShare,omitempty" xml:"EnableGPUShare,omitempty"`
-	// Specifies whether subquota resources can be preempted.
+	// Specifies whether sub-quota resources can be preempted.
 	//
 	// example:
 	//
 	// false
 	EnablePreemptSubquotaWorkloads *bool `json:"EnablePreemptSubquotaWorkloads,omitempty" xml:"EnablePreemptSubquotaWorkloads,omitempty"`
-	// Specifies whether guaranteed resource preemption within the quota is enabled.
+	// Specifies whether self-quota guaranteed resource preemption is enabled.
 	EnableSelfQuotaPreemption *bool `json:"EnableSelfQuotaPreemption,omitempty" xml:"EnableSelfQuotaPreemption,omitempty"`
-	// Specifies whether subquota resources can be preempted.
+	// Specifies whether sub-quota resources can be preempted.
 	EnableSubQuotaPreemption *bool `json:"EnableSubQuotaPreemption,omitempty" xml:"EnableSubQuotaPreemption,omitempty"`
 	// The elastic network interface controller (NIC) cache configuration.
 	EniCacheConfig *EniCacheConfig `json:"EniCacheConfig,omitempty" xml:"EniCacheConfig,omitempty"`
 	// Specifies whether the resource is encrypted.
+	//
+	// example:
+	//
+	// False
 	IsEncryptedResource *bool `json:"IsEncryptedResource,omitempty" xml:"IsEncryptedResource,omitempty"`
-	// The off-peak resource usage configuration.
+	// The oversold resource usage configuration.
 	OversoldUsageConfig *OversoldUsageConfig `json:"OversoldUsageConfig,omitempty" xml:"OversoldUsageConfig,omitempty"`
-	// The resource specification template.
+	// The resource specification templates.
 	ResourceSpecs []*WorkspaceSpecs `json:"ResourceSpecs,omitempty" xml:"ResourceSpecs,omitempty" type:"Repeated"`
 	// The sandbox cache configuration.
 	SandboxCacheConfig *SandboxCacheConfig `json:"SandboxCacheConfig,omitempty" xml:"SandboxCacheConfig,omitempty"`
-	// The preemption configuration for the current quota.
+	// The self-quota preemption configuration.
 	SelfQuotaPreemptionConfig *SelfQuotaPreemptionConfig `json:"SelfQuotaPreemptionConfig,omitempty" xml:"SelfQuotaPreemptionConfig,omitempty"`
-	// The subquota workload preemption configuration.
+	// The sub-quota task preemption configuration.
 	SubQuotaPreemptionConfig *SubQuotaPreemptionConfig `json:"SubQuotaPreemptionConfig,omitempty" xml:"SubQuotaPreemptionConfig,omitempty"`
-	// The driver versions supported by the resource quota.
+	// The GPU driver versions supported by the resource quota.
 	SupportGPUDrivers []*string `json:"SupportGPUDrivers,omitempty" xml:"SupportGPUDrivers,omitempty" type:"Repeated"`
 	// Specifies whether RDMA is supported.
 	//
@@ -102,7 +110,11 @@ type QuotaConfig struct {
 	//
 	// false
 	SupportRDMA *bool `json:"SupportRDMA,omitempty" xml:"SupportRDMA,omitempty"`
-	// The scenarios for the resource quota.
+	// The usage scenarios of the resource quota.
+	//
+	// example:
+	//
+	// Normal
 	UseCase *string `json:"UseCase,omitempty" xml:"UseCase,omitempty"`
 	// The user VPC information.
 	UserVpc *UserVpc `json:"UserVpc,omitempty" xml:"UserVpc,omitempty"`

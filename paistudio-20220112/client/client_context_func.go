@@ -993,6 +993,47 @@ func (client *Client) GetQuotaWithContext(ctx context.Context, QuotaId *string, 
 
 // Summary:
 //
+// Retrieves the diagnostic information for a workload in a quota.
+//
+// @param request - GetQuotaWorkloadDiagnosisRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetQuotaWorkloadDiagnosisResponse
+func (client *Client) GetQuotaWorkloadDiagnosisWithContext(ctx context.Context, QuotaId *string, WorkloadId *string, request *GetQuotaWorkloadDiagnosisRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetQuotaWorkloadDiagnosisResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetQuotaWorkloadDiagnosis"),
+		Version:     dara.String("2022-01-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/api/v1/quotas/" + dara.PercentEncode(dara.StringValue(QuotaId)) + "/workloads/" + dara.PercentEncode(dara.StringValue(WorkloadId)) + "/diagnosis"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetQuotaWorkloadDiagnosisResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the details of a resource group.
 //
 // @param tmpReq - GetResourceGroupRequest
@@ -1769,11 +1810,11 @@ func (client *Client) ListNodeTypesWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// Queries a list of resource nodes.
+// Retrieves a list of resource nodes.
 //
 // Description:
 //
-// You can use ListNodes to retrieve resource nodes that meet specified filter conditions.
+// You can call ListNodes to retrieve resource nodes that meet specified filter conditions.
 //
 // @param tmpReq - ListNodesRequest
 //
@@ -2485,7 +2526,15 @@ func (client *Client) ListResourceGroupsWithContext(ctx context.Context, request
 //
 // Description:
 //
-// Queries the storage access points for which a specified RAM role has the nas:ClientMount permission in a target BMCPFS file system. Returns the access point details and uses CanWrite to indicate whether the role has the nas:ClientWrite permission. Checks whether the caller has the pai:ListStorageAccessPoints permission. The RoleArn must belong to the current authenticated account. For each request, including cache hits and pagination, the system checks whether the caller has the ram:PassRole permission for the selected role. If the caller does not have the permission, a 403 error is returned. The AccessPointName parameter performs a case-insensitive literal inclusion match on both Description and AccessPointId. The results are filtered first and then paginated and sorted by AccessPointId. The default page number is 1 and the default page size is 100. The region is determined by the service configuration and the RegionId parameter is not accepted. The response contains only the defined NAS detail fields and write permissions, and does not contain role credentials.\\n\\nAfter an access point is created, deleted, or modified, the old access point list can be reused for up to 10 minutes by default from the time the changes are visible in NAS. The service refreshes the list of active file systems in the background approximately every 5 minutes. After the list content changes, the next query recalculates the access points visible to the role.\\n\\nAfter the nas:ClientMount or nas:ClientWrite permission of the selected role is adjusted, the old mountable list or CanWrite value can be reused for up to 3 minutes by default from the time the RAM authentication result is updated. This cache expires with the access point list, and the two cache periods do not stack. You can send a new request to obtain the updates. Actual permissions are still verified during mounting or writing.
+// This operation is used only in scenarios involving the selection of storage access points through Resource Access Management (RAM) PassRole permission management in Platform for AI (PAI).
+//
+// The caller must have the pai:ListStorageAccessPoints API call permission and the ram:PassRole permission for the RoleArn in the request. The RoleArn must belong to the current authenticated account, and the role must trust PAI. The PassRole permission of the current caller is also checked when an access point cache hit occurs.
+//
+// The required parameters are FileSystemId and RoleArn. The optional AccessPointName parameter performs a case-insensitive literal substring match against the access point name (Description) and AccessPointId. A match in either field returns the access point.
+//
+// The default value of PageNumber is 1. The default value of PageSize is 100, and the valid values range from 1 to 100. The response returns RequestId, TotalCount, PageNumber, PageSize, and AccessPoints. Each access point includes the corresponding NAS details, the ARN alias, and CanWrite, which indicates whether the role has the nas:ClientWrite permission.
+//
+// The results are used for page display and may come from a short-term cache. They do not replace permission verification during actual mounting or writing.
 //
 // @param request - ListStorageAccessPointsRequest
 //

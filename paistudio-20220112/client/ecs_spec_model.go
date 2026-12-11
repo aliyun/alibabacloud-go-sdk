@@ -81,6 +81,10 @@ type EcsSpec struct {
   // 1
   Gpu *int32 `json:"Gpu,omitempty" xml:"Gpu,omitempty"`
   // The GPU computing unit specifications.
+  // 
+  // example:
+  // 
+  // A100
   GpuGUSpec *string `json:"GpuGUSpec,omitempty" xml:"GpuGUSpec,omitempty"`
   // The GPU memory size.
   // 
@@ -105,6 +109,10 @@ type EcsSpec struct {
   // ml.gu7xf.8xlarge-gu108
   InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
   // The machine model.
+  // 
+  // example:
+  // 
+  // ml.gu7xf.8xlarge-gu108
   MachineModel *string `json:"MachineModel,omitempty" xml:"MachineModel,omitempty"`
   // The memory resources.
   // 
@@ -113,6 +121,10 @@ type EcsSpec struct {
   // 92
   Memory *int32 `json:"Memory,omitempty" xml:"Memory,omitempty"`
   // The network mode.
+  // 
+  // example:
+  // 
+  // DPU
   NetworkMode *string `json:"NetworkMode,omitempty" xml:"NetworkMode,omitempty"`
   // The planned number of CPU cores.
   // 
@@ -121,6 +133,10 @@ type EcsSpec struct {
   // 12
   PlannedCpu *int32 `json:"PlannedCpu,omitempty" xml:"PlannedCpu,omitempty"`
   // The planned memory size.
+  // 
+  // example:
+  // 
+  // 92
   PlannedMemory *int32 `json:"PlannedMemory,omitempty" xml:"PlannedMemory,omitempty"`
   // The resource type.
   // 
@@ -129,9 +145,20 @@ type EcsSpec struct {
   // ECS
   ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
   // Specifies whether GPU sharing is supported.
+  // 
+  // example:
+  // 
+  // False
   SupportGPUShare *bool `json:"SupportGPUShare,omitempty" xml:"SupportGPUShare,omitempty"`
+  // example:
+  // 
+  // False
   SupportRDMA *bool `json:"SupportRDMA,omitempty" xml:"SupportRDMA,omitempty"`
   // Specifies whether setting the network interface controller index is supported.
+  // 
+  // example:
+  // 
+  // False
   SupportSetNetworkCardIndex *bool `json:"SupportSetNetworkCardIndex,omitempty" xml:"SupportSetNetworkCardIndex,omitempty"`
 }
 

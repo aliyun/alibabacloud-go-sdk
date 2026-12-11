@@ -26,19 +26,19 @@ type ListStorageAccessPointsResponseBody struct {
 	//
 	// This parameter is required.
 	AccessPoints []*ListStorageAccessPointsResponseBodyAccessPoints `json:"AccessPoints,omitempty" xml:"AccessPoints,omitempty" type:"Repeated"`
-	// Always returns the actual page number used. If the page number exceeds the last page, the list is empty, but TotalCount still represents the total number of matched items.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// Always returns the actual page size used, which may be greater than the actual number of entries returned on the current page.
+	// The number of items per page.
 	//
 	// example:
 	//
 	// 100
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique identifier of the request, which is used to locate and troubleshoot issues.
+	// The request ID.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type ListStorageAccessPointsResponseBody struct {
 	//
 	// A323836B-5BC6-45A6-8048-60675C23D67E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of access points for which the role has mount permissions and that match the keyword.
+	// The total number of access points that have mount permissions and match the keyword.
 	//
 	// This parameter is required.
 	//
@@ -123,7 +123,7 @@ func (s *ListStorageAccessPointsResponseBody) Validate() error {
 }
 
 type ListStorageAccessPointsResponseBodyAccessPoints struct {
-	// The ARN of the access point returned by NAS, which is the same as AccessPointArn.
+	// The access point ARN returned by NAS, which is the same as AccessPointArn.
 	//
 	// example:
 	//
@@ -137,7 +137,7 @@ type ListStorageAccessPointsResponseBodyAccessPoints struct {
 	//
 	// acs:nas:cn-hangzhou:1042612830144667:filesystem/bmcpfs-290tacda0jlotrqhssi:cpfsaccesspoint/ap-2hp2f5qo8qm4hhv5c
 	AccessPointArn *string `json:"AccessPointArn,omitempty" xml:"AccessPointArn,omitempty"`
-	// The ID of the access point.
+	// The access point ID.
 	//
 	// This parameter is required.
 	//
@@ -145,7 +145,7 @@ type ListStorageAccessPointsResponseBodyAccessPoints struct {
 	//
 	// ap-2hp2f5qo8qm4hhv5c
 	AccessPointId *string `json:"AccessPointId,omitempty" xml:"AccessPointId,omitempty"`
-	// Indicates whether the role has write permissions for the access point. This write capability prompt is generated based on the RAM batch authentication result of the selected role and may come from a short-term cache. Actual write permissions must still be verified when a task is submitted.
+	// Indicates whether the role has write permissions for the access point.
 	//
 	// This parameter is required.
 	//
@@ -153,7 +153,7 @@ type ListStorageAccessPointsResponseBodyAccessPoints struct {
 	//
 	// true
 	CanWrite *bool `json:"CanWrite,omitempty" xml:"CanWrite,omitempty"`
-	// The time when the NAS resource was created. The value is a UTC ISO 8601 string.
+	// The time when the NAS resource was created, in UTC ISO 8601 format.
 	//
 	// example:
 	//
@@ -171,7 +171,7 @@ type ListStorageAccessPointsResponseBodyAccessPoints struct {
 	//
 	// bmcpfs-290tacda0jlotrqhssi
 	FileSystemId *string `json:"FileSystemId,omitempty" xml:"FileSystemId,omitempty"`
-	// The time when the NAS resource was modified. The value is a UTC ISO 8601 string.
+	// The time when the NAS resource was modified, in UTC ISO 8601 format.
 	//
 	// example:
 	//
@@ -183,7 +183,7 @@ type ListStorageAccessPointsResponseBodyAccessPoints struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The root directory information of the NAS access point.
+	// The root directory information of the NAS resource.
 	RootDirectory *ListStorageAccessPointsResponseBodyAccessPointsRootDirectory `json:"RootDirectory,omitempty" xml:"RootDirectory,omitempty" type:"Struct"`
 	// The status of the NAS access point. The original value and case are preserved and are not changed based on CanWrite.
 	//
@@ -191,7 +191,7 @@ type ListStorageAccessPointsResponseBodyAccessPoints struct {
 	//
 	// Active
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The list of NAS tags. The value can be null if NAS does not return tags.
+	// The list of NAS tags. This value can be null if NAS does not return tags.
 	Tags []*ListStorageAccessPointsResponseBodyAccessPointsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 
@@ -375,13 +375,13 @@ func (s *ListStorageAccessPointsResponseBodyAccessPointsRootDirectory) Validate(
 }
 
 type ListStorageAccessPointsResponseBodyAccessPointsTags struct {
-	// The key of the tag.
+	// The tag key.
 	//
 	// example:
 	//
 	// team
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of the tag.
+	// The tag value.
 	//
 	// example:
 	//

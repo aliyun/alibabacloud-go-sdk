@@ -51,6 +51,10 @@ type ResourceInfos struct {
 	// V100
 	GpuCardType *string `json:"GpuCardType,omitempty" xml:"GpuCardType,omitempty"`
 	// The machine model.
+	//
+	// example:
+	//
+	// ml.gu7xf.8xlarge-gu108
 	MachineModel *string `json:"MachineModel,omitempty" xml:"MachineModel,omitempty"`
 	// The maximum quota.
 	//
@@ -58,7 +62,11 @@ type ResourceInfos struct {
 	//
 	// 100
 	MaxQuota *int64 `json:"MaxQuota,omitempty" xml:"MaxQuota,omitempty"`
-	// The network pod ID.
+	// The network Pod ID.
+	//
+	// example:
+	//
+	// VM13
 	NetworkPodId *string `json:"NetworkPodId,omitempty" xml:"NetworkPodId,omitempty"`
 	// The region.
 	//

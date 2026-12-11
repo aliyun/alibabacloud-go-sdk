@@ -16,7 +16,7 @@ type iLocation interface {
 }
 
 type Location struct {
-	// The code location type. Valid values: OSS and NAS.
+	// The code address type. Valid values: OSS and NAS.
 	//
 	// example:
 	//
@@ -26,7 +26,7 @@ type Location struct {
 	//
 	// example:
 	//
-	// oss://${bucket_name}.oss-${region}.aliyuncs.com/oss/location/path/
+	// {"Endpoint":"oss-cn-hangzhou.aliyuncs.com","Bucket":"bucket-name","Key":"/code/"}
 	LocationValue map[string]interface{} `json:"LocationValue,omitempty" xml:"LocationValue,omitempty"`
 }
 

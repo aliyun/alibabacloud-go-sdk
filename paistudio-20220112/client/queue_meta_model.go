@@ -34,19 +34,19 @@ type iQueueMeta interface {
 }
 
 type QueueMeta struct {
-	// The time when the task was dequeued.
+	// The time when the task is dequeued.
 	//
 	// example:
 	//
 	// 2023-06-22T00:00:00Z
 	GmtDequeuedTime *string `json:"GmtDequeuedTime,omitempty" xml:"GmtDequeuedTime,omitempty"`
-	// The time when the task was enqueued.
+	// The time when the task is enqueued.
 	//
 	// example:
 	//
 	// 2023-06-22T00:00:00Z
 	GmtEnqueuedTime *string `json:"GmtEnqueuedTime,omitempty" xml:"GmtEnqueuedTime,omitempty"`
-	// The time when the position of the task in the queue was changed.
+	// The time when the position of the task in the queue changes.
 	//
 	// example:
 	//
@@ -58,13 +58,13 @@ type QueueMeta struct {
 	//
 	// dlcxxxx
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The position of the task in the queue. This parameter takes effect only when the task is queued.
+	// The position of the task in the queue. This takes effect only when the task is queued.
 	//
 	// example:
 	//
 	// 10
 	Position *string `json:"Position,omitempty" xml:"Position,omitempty"`
-	// The dequeue strategy.
+	// The dequeue policy.
 	//
 	// example:
 	//
@@ -76,9 +76,13 @@ type QueueMeta struct {
 	//
 	// quotad2kd8ljpsno
 	QuotaId *string `json:"QuotaId,omitempty" xml:"QuotaId,omitempty"`
-	// The resources occupied by the task in the queue.
+	// The information about the resources occupied by the task in the queue.
 	Resource *ResourceAmount `json:"Resource,omitempty" xml:"Resource,omitempty"`
-	// The scheduled resources occupied by the task in the queue.
+	// The information about the scheduled resources occupied by the task in the queue.
+	//
+	// example:
+	//
+	// {Memory: "8Gi", CPU: "4", GPU: "0"}
 	ScheduledResource *string `json:"ScheduledResource,omitempty" xml:"ScheduledResource,omitempty"`
 	// The status of the task in the queue, such as enqueued or dequeued.
 	//
@@ -86,7 +90,7 @@ type QueueMeta struct {
 	//
 	// Enqueued
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Specifies whether the task uses idle resources.
+	// Indicates whether the task uses idle resources.
 	UseOversoldResource *bool `json:"UseOversoldResource,omitempty" xml:"UseOversoldResource,omitempty"`
 }
 

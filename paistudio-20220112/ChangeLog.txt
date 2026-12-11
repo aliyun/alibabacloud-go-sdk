@@ -1,3 +1,7 @@
+2026-12-11 Version: v2.7.0
+- Support API GetQuotaWorkloadDiagnosis.
+
+
 2026-12-04 Version: v2.6.4
 - Generated golang 2022-01-12 for PaiStudio.
 

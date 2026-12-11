@@ -101,6 +101,10 @@ type NodeGPUMetric struct {
 	// 1
 	PodNum *int32 `json:"PodNum,omitempty" xml:"PodNum,omitempty"`
 	// The total memory.
+	//
+	// example:
+	//
+	// 40
 	TotalMemory *float32 `json:"TotalMemory,omitempty" xml:"TotalMemory,omitempty"`
 	// The used memory.
 	//

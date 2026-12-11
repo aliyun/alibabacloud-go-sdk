@@ -80,7 +80,7 @@ type ListNodesShrinkRequest struct {
 	//
 	// - GPU
 	//
-	// If this parameter is left empty, all types are queried.
+	// Default value: empty, which indicates all types.
 	//
 	// example:
 	//
@@ -92,7 +92,11 @@ type ListNodesShrinkRequest struct {
 	//
 	// C0
 	AvailabilityZone *string `json:"AvailabilityZone,omitempty" xml:"AvailabilityZone,omitempty"`
-	// The clique ID.
+	// The Clique ID.
+	//
+	// example:
+	//
+	// abcdee-fffxxx
 	CliqueID *string `json:"CliqueID,omitempty" xml:"CliqueID,omitempty"`
 	// The performance level of the cloud disk.
 	//
@@ -112,7 +116,7 @@ type ListNodesShrinkRequest struct {
 	//
 	// rg69rj0leslwdnbe
 	FilterByResourceGroupIds *string `json:"FilterByResourceGroupIds,omitempty" xml:"FilterByResourceGroupIds,omitempty"`
-	// The GPU card type. Fuzzy match is supported.
+	// The GPU type. Fuzzy match is supported.
 	//
 	// example:
 	//
@@ -123,8 +127,12 @@ type ListNodesShrinkRequest struct {
 	// The health rate of the nodes, which is the proportion of healthy nodes.
 	HealthRateShrink *string `json:"HealthRate,omitempty" xml:"HealthRate,omitempty"`
 	// The name of the hypernode.
+	//
+	// example:
+	//
+	// lingjkn6xhnqja0z-mgre9zij72hpdug4-hyper
 	HyperNode *string `json:"HyperNode,omitempty" xml:"HyperNode,omitempty"`
-	// The hyperzone where the nodes reside.
+	// The HyperZone where the nodes reside.
 	//
 	// example:
 	//
@@ -142,25 +150,25 @@ type ListNodesShrinkRequest struct {
 	//
 	// mg124
 	MachineGroupIds *string `json:"MachineGroupIds,omitempty" xml:"MachineGroupIds,omitempty"`
-	// The names of the nodes to display. Separate multiple names with commas.
+	// The names of the nodes to display, separated by commas.
 	//
 	// example:
 	//
 	// lingjxxxx
 	NodeNames *string `json:"NodeNames,omitempty" xml:"NodeNames,omitempty"`
-	// The status of the node. Separate multiple statuses with commas. If you do not specify this parameter, the system returns a list of nodes in all statuses.
+	// The status of the nodes. Separate multiple values with commas. If you do not specify this parameter, the system returns a list of nodes in all states.
 	//
 	// example:
 	//
 	// Ready
 	NodeStatuses *string `json:"NodeStatuses,omitempty" xml:"NodeStatuses,omitempty"`
-	// The list of resource node specifications. Separate multiple specifications with commas. If you do not specify this parameter, the system returns a list of machines of all resource node specifications.
+	// The list of resource node specifications, separated by commas. If you do not specify this parameter, the system returns a list of machines of all resource node specifications.
 	//
 	// example:
 	//
 	// ecs.c6.xlarge
 	NodeTypes *string `json:"NodeTypes,omitempty" xml:"NodeTypes,omitempty"`
-	// The sort order. Valid values:
+	// The sorting order. Valid values:
 	//
 	// - desc: descending order.
 	//
@@ -176,7 +184,7 @@ type ListNodesShrinkRequest struct {
 	//
 	// 260590501560397
 	OrderInstanceIds *string `json:"OrderInstanceIds,omitempty" xml:"OrderInstanceIds,omitempty"`
-	// The order status of the node.
+	// The order status of the nodes.
 	//
 	// example:
 	//
@@ -188,7 +196,7 @@ type ListNodesShrinkRequest struct {
 	//
 	// 2
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return per page in a paging query.
+	// The number of entries per page in a paging query.
 	//
 	// example:
 	//
@@ -218,7 +226,13 @@ type ListNodesShrinkRequest struct {
 	//
 	// CordonByUser
 	ReasonCodes *string `json:"ReasonCodes,omitempty" xml:"ReasonCodes,omitempty"`
-	// The list of resource group IDs. Separate multiple IDs with commas. You must specify either this parameter or the QuotaId parameter. Constraints: 1. The user ID of the specified resource group must be the same as the user ID of the request. 2. The specified resource groups must be of the same type. 3. The VPCs associated with the specified resource groups must be the same.
+	// The list of resource group IDs, separated by commas. You must specify either this parameter or QuotaId. Constraints:
+	//
+	// 1. The user ID of the specified resource group must match the user ID of the request.
+	//
+	// 2. The resource groups in the list must be of the same type.
+	//
+	// 3. The VPCs recorded for the resource groups in the list must be the same.
 	//
 	// example:
 	//
@@ -230,7 +244,7 @@ type ListNodesShrinkRequest struct {
 	//
 	// rg-dlc
 	ResourceGroupName *string `json:"ResourceGroupName,omitempty" xml:"ResourceGroupName,omitempty"`
-	// The field by which to sort the results.
+	// The sorting criterion.
 	//
 	// example:
 	//
