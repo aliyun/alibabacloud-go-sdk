@@ -25,7 +25,7 @@ type iDescribeDBInstancesResponseBody interface {
 
 type DescribeDBInstancesResponseBody struct {
 	Items *DescribeDBInstancesResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Struct"`
-	// The pagination token. If the response is paginated, you can pass this value to the **NextToken*	- parameter in the next call to retrieve the next page of results.
+	// The pagination token. If the response is paginated, you can pass this value to the **NextToken*	- parameter in the next call to retrieve the next page.
 	//
 	// example:
 	//

@@ -50,15 +50,15 @@ type ImportUserBackupFileRequest struct {
 	//
 	// `{"Bucket":"test", "Object":"test/test_db_employees.xb","Location":"ap-southeast-1"}`
 	//
-	// The following list describes the parameters in the array:
+	// Parameters in the array:
 	//
 	// 	- **Bucket**: the name of the OSS bucket where the backup file is stored. You can call the [GetBucket](https://help.aliyun.com/document_detail/31965.html) operation to query the bucket name.
 	//
 	// 	- **Object**: the detailed path of the directory where the backup file is stored. You can call the [GetObject](https://help.aliyun.com/document_detail/31980.html) operation to query the object path.
 	//
-	// 	- **Location**: the region ID of the OSS bucket. You can call the [GetBucketLocation](https://help.aliyun.com/document_detail/31967.html) operation to query the region ID.
+	// 	- **Location**: the ID of the region where the OSS bucket is located. You can call the [GetBucketLocation](https://help.aliyun.com/document_detail/31967.html) operation to query the region ID.
 	//
-	// This parameter is required when **Mode*	- is set to **oss**. For **Location**, enter the region ID of the OSS bucket. You can call the GetBucketLocation operation to query the region ID.
+	// This parameter is required when **Mode*	- is set to **oss**. Set **Location*	- to the ID of the region where the OSS bucket is located. You can call the GetBucketLocation operation to query the region ID.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type ImportUserBackupFileRequest struct {
 	//
 	// - false: No.
 	//
-	// > This parameter takes effect only for native replication instances. You must specify the `DBInstanceId` parameter when you call the operation.
+	// > This parameter takes effect only for native replication instances. You must specify the `DBInstanceId` parameter when you call this operation.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ type ImportUserBackupFileRequest struct {
 	//
 	// 5.7
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
-	// The case-sensitive JSON array that contains the primary node information for setting up MySQL replication. Example:
+	// The case-sensitive JSON array that provides the primary node information for setting up MySQL replication. Example:
 	//
 	// ```
 	//
@@ -108,7 +108,7 @@ type ImportUserBackupFileRequest struct {
 	//
 	// ```
 	//
-	// The following list describes the parameters in the array:
+	// Parameters in the array:
 	//
 	// - `masterIp`: the IP address of the primary node.
 	//
@@ -118,7 +118,7 @@ type ImportUserBackupFileRequest struct {
 	//
 	// - `masterPassword`: the password of the replication account of the primary node. The password must be Base64-encoded.
 	//
-	// > This parameter takes effect only for native replication instances. You must specify the `DBInstanceId` parameter when you call the operation.
+	// > This parameter takes effect only for native replication instances. You must specify the `DBInstanceId` parameter when you call this operation.
 	//
 	// example:
 	//
@@ -137,9 +137,9 @@ type ImportUserBackupFileRequest struct {
 	OwnerId *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The region ID of the ApsaraDB RDS instance. You can call the DescribeRegions operation to query the most recent region list.
 	//
-	// > 	- The value of this parameter is the region ID where you want to create the ApsaraDB RDS instance.
+	// > 	- Set this parameter to the ID of the region where you want to create the ApsaraDB RDS instance.
 	//
-	// > 	- The value must be the same as the value of the **BucketRegion*	- parameter.
+	// > 	- The value of this parameter must be the same as the value of the **BucketRegion*	- parameter.
 	//
 	// This parameter is required.
 	//
@@ -175,19 +175,17 @@ type ImportUserBackupFileRequest struct {
 	//
 	// ```
 	//
-	// {"sourceIp":"172.20.xx
-	//
-	// .xx","sourcePort":"9999"}
+	// {"sourceIp":"172.20.xx.xx","sourcePort":"9999"}
 	//
 	// ```
 	//
-	// The following list describes the parameters in the array:
+	// Parameters in the array:
 	//
-	// - `sourceIp`: the source IP address.
+	// - `sourceIp`: the IP address of the source.
 	//
 	// - `sourcePort`: the port listened by Netcat on the source.
 	//
-	// > This parameter takes effect only for native replication instances. You must specify the `DBInstanceId` parameter when you call the operation.
+	// > This parameter takes effect only for native replication instances. You must specify the `DBInstanceId` parameter when you call this operation.
 	//
 	// example:
 	//
@@ -197,7 +195,7 @@ type ImportUserBackupFileRequest struct {
 	//
 	// > 	- After you specify a zone, the system creates a snapshot within seconds in the zone, which significantly reduces the time required to import the backup.
 	//
-	// > 	- When you call the CreateDBInstance operation to create an instance by using the user backup, the instance is created in this zone.
+	// > 	- When you call the CreateDBInstance operation to create an instance by using the user backup, the new instance is created in this zone.
 	//
 	// example:
 	//

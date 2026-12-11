@@ -4471,7 +4471,7 @@ func (client *Client) CreateGadInstanceMemberWithContext(ctx context.Context, re
 //
 // Description:
 //
-// Creates a data import task to import data into an ApsaraDB RDS for MySQL instance that uses native replication.
+// Creates a data import task to import data to an ApsaraDB RDS for MySQL instance that uses native replication.
 //
 // @param request - CreateImportTaskRequest
 //
@@ -9431,6 +9431,58 @@ func (client *Client) DescribeAuditLogSchemaWithContext(ctx context.Context, req
 
 // Summary:
 //
+// Queries the actual SQL asset storage catalog unit price, the latest storage usage sample, and the estimated cost for an ApsaraDB RDS for MySQL instance at a constant capacity.
+//
+// @param request - DescribeAuditStoragePriceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeAuditStoragePriceResponse
+func (client *Client) DescribeAuditStoragePriceWithContext(ctx context.Context, request *DescribeAuditStoragePriceRequest, runtime *dara.RuntimeOptions) (_result *DescribeAuditStoragePriceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AssumedStorageGB) {
+		query["AssumedStorageGB"] = request.AssumedStorageGB
+	}
+
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.EstimateHours) {
+		query["EstimateHours"] = request.EstimateHours
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeAuditStoragePrice"),
+		Version:     dara.String("2014-08-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeAuditStoragePriceResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the storage usage of SQL assets.
 //
 // Description:
@@ -12951,13 +13003,13 @@ func (client *Client) DescribeDBInstanceTDEWithContext(ctx context.Context, requ
 //
 // ### Supported engines
 //
-// - RDS MySQL
+// - ApsaraDB RDS for MySQL
 //
-// - RDS PostgreSQL
+// - ApsaraDB RDS for PostgreSQL
 //
-// - RDS SQL Server
+// - ApsaraDB RDS for SQL Server
 //
-// - RDS MariaDB
+// - ApsaraDB RDS for MariaDB
 //
 // @param request - DescribeDBInstancesRequest
 //
@@ -22503,21 +22555,21 @@ func (client *Client) GrantOperatorPermissionWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Imports the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS by using data import.
+// Performs a data import of the backup data of a self-managed MySQL 5.7 database to ApsaraDB RDS.
 //
 // Description:
 //
-// ### Supported database engines
+// ### Supported engines
 //
 // - ApsaraDB RDS for MySQL
 //
 // ### Feature description
 //
-// A user backup is a full backup of a self-managed MySQL database. You can restore a user backup to the cloud.
+// A user backup is a full backup of a self-managed MySQL database. You can restore user backups to the cloud.
 //
 // ### Precautions
 //
-// **To call this operation, you must meet the following requirements:**
+// **To call this operation, you must meet the following conditions:**
 //
 //   - You have used XtraBackup to back up the self-managed MySQL 5.7 or 8.0 database, and the backup file name ends with `_qp.xb`. For more information, see [Migrate full data from a self-managed MySQL 5.7 or 8.0 database to the cloud](https://help.aliyun.com/document_detail/251779.html).
 //
@@ -28429,15 +28481,17 @@ func (client *Client) ModifyInstanceAutoRenewalAttributeWithContext(ctx context.
 //
 // ### Supported database engines
 //
-// - ApsaraDB RDS for MySQL
+// - ApsaraDB RDS for MySQL instances with local SSDs
 //
 // - ApsaraDB RDS for PostgreSQL
 //
 // - ApsaraDB RDS for SQL Server
 //
+// >For ApsaraDB RDS for MySQL cloud disk instances, you can modify cross-region backup policies only in the console. This API operation is not supported.
+//
 // ### Related documentation
 //
-//	Notice: Before you call this operation, carefully read the documentation to ensure that you fully understand the prerequisites and impacts.</notice>
+//	Notice: Before you call this operation, carefully read the feature documentation to ensure that you fully understand the prerequisites and the impacts of the operation.
 //
 // - [Cross-region backup for ApsaraDB RDS for MySQL](https://help.aliyun.com/document_detail/120824.html)
 //

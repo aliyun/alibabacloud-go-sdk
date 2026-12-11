@@ -34,11 +34,11 @@ type iModifyInstanceCrossBackupPolicyRequest interface {
 }
 
 type ModifyInstanceCrossBackupPolicyRequest struct {
-	// Specifies whether to enable the overall cross-region backup switch, which includes data backup and log backup. Valid values:
+	// Specifies whether to enable the global cross-region backup switch for both data and log backups. Valid values:
 	//
-	// 	- **0**: disabled.
+	// 	- **0**: disables the global cross-region backup switch.
 	//
-	// 	- **1**: enabled.
+	// 	- **1**: enables the global cross-region backup switch.
 	//
 	// >When you enable cross-region backup, you must specify the destination region ID.
 	//
@@ -66,13 +66,13 @@ type ModifyInstanceCrossBackupPolicyRequest struct {
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// Specifies whether to enable the cross-region log backup switch. Valid values:
+	// Specifies whether to enable cross-region log backup. Valid values:
 	//
-	// 	- **0**: disabled.
+	// 	- **0**: disables cross-region log backup.
 	//
-	// 	- **1**: enabled.
+	// 	- **1**: enables cross-region log backup.
 	//
-	// >You can configure this parameter only when the overall cross-region backup switch is enabled.
+	// >You can configure this parameter only when the global cross-region backup switch is enabled.
 	//
 	// example:
 	//
@@ -95,7 +95,7 @@ type ModifyInstanceCrossBackupPolicyRequest struct {
 	//
 	// 1
 	RetentType *int32 `json:"RetentType,omitempty" xml:"RetentType,omitempty"`
-	// The number of days to retain cross-region backups. Valid values: **7 to 1825**.
+	// The retention period of cross-region backups. Valid values: **7*	- to **1825**. Unit: days.
 	//
 	// example:
 	//

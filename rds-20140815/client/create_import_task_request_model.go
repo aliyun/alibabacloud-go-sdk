@@ -44,7 +44,7 @@ type CreateImportTaskRequest struct {
 	//
 	// rm-bp1u*****ggm7j9j
 	DbInstanceId *string `json:"DbInstanceId,omitempty" xml:"DbInstanceId,omitempty"`
-	// The estimated data size. Unit: GB.
+	// The estimated data space. Unit: GB.
 	//
 	// example:
 	//
@@ -75,7 +75,7 @@ type CreateImportTaskRequest struct {
 	//
 	// 3306
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/610399.html) operation to query the region ID.
+	// The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/610399.html) to query the region ID.
 	//
 	// This parameter is required.
 	//
@@ -95,7 +95,7 @@ type CreateImportTaskRequest struct {
 	//
 	// ECS
 	SourcePlatform *string `json:"SourcePlatform,omitempty" xml:"SourcePlatform,omitempty"`
-	// The streaming port used to transfer backups.
+	// The streaming port used to transmit backups.
 	//
 	// This parameter is required.
 	//
@@ -103,7 +103,7 @@ type CreateImportTaskRequest struct {
 	//
 	// 9999
 	StreamPort *int32 `json:"StreamPort,omitempty" xml:"StreamPort,omitempty"`
-	// The source MySQL account. The account must have the permissions to create backups and configure replication. Refer to the following SQL statements for granting permissions:
+	// The source MySQL account. The account must have the permissions to create backups and set up replication. Refer to the following SQL statements for authorization:
 	//
 	// ```
 	//

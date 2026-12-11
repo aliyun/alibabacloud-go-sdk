@@ -30,7 +30,7 @@ type iModifyInstanceCrossBackupPolicyResponseBody interface {
 }
 
 type ModifyInstanceCrossBackupPolicyResponseBody struct {
-	// The status of the overall cross-region backup switch. Valid values:
+	// The status of the global cross-region backup switch. Valid values:
 	//
 	// 	- **Disable**: disabled.
 	//
@@ -74,7 +74,7 @@ type ModifyInstanceCrossBackupPolicyResponseBody struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type ModifyInstanceCrossBackupPolicyResponseBody struct {
 	//
 	// 1
 	RetentType *int32 `json:"RetentType,omitempty" xml:"RetentType,omitempty"`
-	// The number of days to retain cross-region backups. Valid values: **7 to 1825**.
+	// The retention period of cross-region backups. Valid values: **7*	- to **1825**. Unit: days.
 	//
 	// example:
 	//
