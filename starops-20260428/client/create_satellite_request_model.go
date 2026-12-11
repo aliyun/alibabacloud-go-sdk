@@ -16,13 +16,13 @@ type iCreateSatelliteRequest interface {
 }
 
 type CreateSatelliteRequest struct {
-	// The description of the environment agent. It can be up to 1024 bytes in length and does not support 4-byte characters such as emojis. Default value: an empty string.
+	// The description of the environment agent. It cannot exceed 1,024 bytes in length and does not support 4-byte characters such as emojis. Default value: an empty string.
 	//
 	// example:
 	//
 	// Environment agent in the production network
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The name of the environment agent. It cannot be empty or contain only whitespace characters. It can be up to 256 bytes in length and does not support 4-byte characters such as emojis.
+	// The name of the environment agent. It cannot be empty or contain only whitespace characters. It cannot exceed 256 bytes in length and does not support 4-byte characters such as emojis.
 	//
 	// This parameter is required.
 	//

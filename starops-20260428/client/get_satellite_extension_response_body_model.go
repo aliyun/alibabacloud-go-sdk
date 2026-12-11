@@ -28,13 +28,13 @@ type iGetSatelliteExtensionResponseBody interface {
 }
 
 type GetSatelliteExtensionResponseBody struct {
-	// The applied configuration version last reported by the machine. The value is 0 if no report has been submitted.
+	// The applied configuration version last reported by the machine. The value is 0 if no report is received.
 	//
 	// example:
 	//
 	// 6
 	AppliedConfigRevision *int64 `json:"appliedConfigRevision,omitempty" xml:"appliedConfigRevision,omitempty"`
-	// The current extension configuration version of the Satellite. The version increments when any extension is created, updated, deleted, or rechecked.
+	// The current extension configuration version of the environment agent. The version increases when any extension is created, updated, deleted, or rechecked.
 	//
 	// example:
 	//
@@ -48,13 +48,21 @@ type GetSatelliteExtensionResponseBody struct {
 	//
 	// c-0123456789abcdef
 	MachineId *string `json:"machineId,omitempty" xml:"machineId,omitempty"`
-	// Indicates whether the currently bound machine is online. Valid values: ONLINE, OFFLINE, and UNKNOWN. The value is UNKNOWN if no machine is bound or the online status is temporarily unavailable. The machine may be offline even if syncStatus is SYNCED. Refer to this field as well.
+	// Indicates whether the currently bound machine is online. Valid values:
+	//
+	// - ONLINE: The machine is online.
+	//
+	// - OFFLINE: The machine is offline.
+	//
+	// - UNKNOWN: The status is unknown.
+	//
+	// The value is UNKNOWN if no machine is bound or the online status is temporarily unavailable. A machine may be offline even when the syncStatus is SYNCED, so you should also check this field.
 	//
 	// example:
 	//
 	// ONLINE
 	MachinePresence *string `json:"machinePresence,omitempty" xml:"machinePresence,omitempty"`
-	// The time when the machine last reported the extension status. The time is in ISO 8601 format (UTC) and accurate to seconds. The value is an empty string if no report has been submitted.
+	// The time when the machine last reported the extension status. The time is in ISO 8601 format (UTC) and accurate to seconds. The value is an empty string if no report is received.
 	//
 	// example:
 	//
@@ -70,7 +78,7 @@ type GetSatelliteExtensionResponseBody struct {
 	//
 	// - SYNCED: The machine has applied the current configuration.
 	//
-	// - PENDING: Waiting for the machine to apply the configuration.
+	// - PENDING: The configuration is waiting to be applied by the machine.
 	//
 	// - OFFLINE: The machine is offline.
 	//
@@ -178,7 +186,13 @@ type GetSatelliteExtensionResponseBodyExtension struct {
 	//
 	// 2026-10-13T08:00:00Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The mode used for tools not listed in toolPolicies. Valid values: auto, hil, and disabled.
+	// The mode used for tools not listed in toolPolicies. Valid values:
+	//
+	// - auto: The automatic mode.
+	//
+	// - hil: The human-in-the-loop mode.
+	//
+	// - disabled: The disabled mode.
 	//
 	// example:
 	//
@@ -210,11 +224,11 @@ type GetSatelliteExtensionResponseBodyExtension struct {
 	ExtensionName *string `json:"extensionName,omitempty" xml:"extensionName,omitempty"`
 	// The connection configuration of the MCP server, including the saved authentication credentials.
 	Mcp *GetSatelliteExtensionResponseBodyExtensionMcp `json:"mcp,omitempty" xml:"mcp,omitempty" type:"Struct"`
-	// The runtime status of the extension. This status is asynchronously reported by the machine and may lag behind the current configuration. To determine whether the current configuration is applied, check appliedConfigRevision. The value is an empty object if the machine has not reported the extension.
+	// The runtime status of the extension. This status is asynchronously reported by the machine and may lag behind the current configuration. To determine whether the current configuration is applied, check the appliedConfigRevision field. The value is an empty object if the machine has not reported the extension.
 	State *GetSatelliteExtensionResponseBodyExtensionState `json:"state,omitempty" xml:"state,omitempty" type:"Struct"`
 	// The mode settings for individual tools.
 	ToolPolicies []*GetSatelliteExtensionResponseBodyExtensionToolPolicies `json:"toolPolicies,omitempty" xml:"toolPolicies,omitempty" type:"Repeated"`
-	// The type of the extension. The current valid value is mcp.
+	// The type of the extension. The current value is mcp.
 	//
 	// example:
 	//
@@ -361,7 +375,7 @@ func (s *GetSatelliteExtensionResponseBodyExtension) Validate() error {
 type GetSatelliteExtensionResponseBodyExtensionMcp struct {
 	// The authentication configuration for accessing the MCP server.
 	Auth *GetSatelliteExtensionResponseBodyExtensionMcpAuth `json:"auth,omitempty" xml:"auth,omitempty" type:"Struct"`
-	// The additional request headers added when connecting to the MCP server. The key is the request header name.
+	// The additional request headers used when connecting to the MCP server. The key is the request header name.
 	//
 	// example:
 	//
@@ -426,7 +440,11 @@ type GetSatelliteExtensionResponseBodyExtensionMcpAuth struct {
 	//
 	// {"token":"example-token"}
 	KeyInfo map[string]*string `json:"keyInfo,omitempty" xml:"keyInfo,omitempty"`
-	// The authentication method. Valid values: bearer and basic.
+	// The authentication method. Valid values:
+	//
+	// - bearer: Bearer authentication.
+	//
+	// - basic: Basic authentication.
 	//
 	// example:
 	//
@@ -477,7 +495,7 @@ type GetSatelliteExtensionResponseBodyExtensionState struct {
 	//
 	// STARTUP_TIMEOUT
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. The message is in English, up to 2 KiB in size, and credentials are replaced with ***. Callers must not parse its content. The value is an empty string if no error occurs.
+	// The error message. The message is in English, up to 2 KiB in size, and credentials are replaced with ***. Callers should not parse the content. The value is an empty string if no error occurs.
 	//
 	// example:
 	//
@@ -487,7 +505,17 @@ type GetSatelliteExtensionResponseBodyExtensionState struct {
 	Mcp *GetSatelliteExtensionResponseBodyExtensionStateMcp `json:"mcp,omitempty" xml:"mcp,omitempty" type:"Struct"`
 	// The tools that are not provided.
 	SkippedTools []*GetSatelliteExtensionResponseBodyExtensionStateSkippedTools `json:"skippedTools,omitempty" xml:"skippedTools,omitempty" type:"Repeated"`
-	// The current stage. Valid values: CONFIG, START, INITIALIZE, and LIST_TOOLS. If status is STARTING, this field indicates the current stage. If status is ERROR, this field indicates the failed stage. In other states, the value is an empty string.
+	// The current stage. Valid values:
+	//
+	// - CONFIG: The configuration stage.
+	//
+	// - START: The start stage.
+	//
+	// - INITIALIZE: The initialization stage.
+	//
+	// - LIST_TOOLS: The tool listing stage.
+	//
+	// When the status is STARTING, this field indicates the current stage. When the status is ERROR, this field indicates the stage where the failure occurred. In other states, the value is an empty string.
 	//
 	// example:
 	//
@@ -495,13 +523,13 @@ type GetSatelliteExtensionResponseBodyExtensionState struct {
 	Stage *string `json:"stage,omitempty" xml:"stage,omitempty"`
 	// The runtime status. Valid values:
 	//
-	// - STARTING: Connecting.
+	// - STARTING: The extension is connecting.
 	//
-	// - READY: Ready.
+	// - READY: The extension is ready.
 	//
 	// - ERROR: An error occurred.
 	//
-	// - DISABLED: Disabled.
+	// - DISABLED: The extension is disabled.
 	//
 	// - UNSUPPORTED_TYPE: The machine does not support the extension type.
 	//
@@ -509,7 +537,7 @@ type GetSatelliteExtensionResponseBodyExtensionState struct {
 	//
 	// READY
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The tool catalog last successfully read. If status is not READY, the catalog may be outdated. Refer to catalogAt for the actual time.
+	// The tool catalog that was last successfully read. The catalog may be outdated if the status is not READY. Refer to the catalogAt field for the exact time.
 	Tools []*GetSatelliteExtensionResponseBodyExtensionStateTools `json:"tools,omitempty" xml:"tools,omitempty" type:"Repeated"`
 }
 
@@ -629,7 +657,11 @@ type GetSatelliteExtensionResponseBodyExtensionStateMcp struct {
 	ProtocolVersion *string `json:"protocolVersion,omitempty" xml:"protocolVersion,omitempty"`
 	// The service information self-reported by the MCP server.
 	ServerInfo *GetSatelliteExtensionResponseBodyExtensionStateMcpServerInfo `json:"serverInfo,omitempty" xml:"serverInfo,omitempty" type:"Struct"`
-	// The actual transport method used. Valid values: streamable-http and sse.
+	// The actual transport method used. Valid values:
+	//
+	// - streamable-http: Streamable HTTP.
+	//
+	// - sse: Server-Sent Events.
 	//
 	// example:
 	//
@@ -733,7 +765,17 @@ type GetSatelliteExtensionResponseBodyExtensionStateSkippedTools struct {
 	//
 	// long_export
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The reason why the tool is not provided. Valid values: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, and TOO_LARGE.
+	// The reason why the tool is not provided. Valid values:
+	//
+	// - TASK_REQUIRED: A task is required.
+	//
+	// - INVALID_X_MCP_HEADER: The X-MCP header is invalid.
+	//
+	// - DUPLICATE_NAME: The name is duplicated.
+	//
+	// - INVALID_NAME: The name is invalid.
+	//
+	// - TOO_LARGE: The tool is too large.
 	//
 	// example:
 	//
@@ -772,7 +814,13 @@ func (s *GetSatelliteExtensionResponseBodyExtensionStateSkippedTools) Validate()
 }
 
 type GetSatelliteExtensionResponseBodyExtensionStateTools struct {
-	// The effective mode of the tool. Valid values: auto, hil, and disabled.
+	// The effective mode of the tool. Valid values:
+	//
+	// - auto: The automatic mode.
+	//
+	// - hil: The human-in-the-loop mode.
+	//
+	// - disabled: The disabled mode.
 	//
 	// example:
 	//
@@ -784,7 +832,7 @@ type GetSatelliteExtensionResponseBodyExtensionStateTools struct {
 	//
 	// search_issues
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The tool definition, which is the JSON text of the MCP Tool object. Numbers must be preserved as-is during parsing.
+	// The tool definition, which is the JSON text of the MCP Tool object. Preserve the original numbers when parsing.
 	//
 	// example:
 	//
@@ -832,7 +880,13 @@ func (s *GetSatelliteExtensionResponseBodyExtensionStateTools) Validate() error 
 }
 
 type GetSatelliteExtensionResponseBodyExtensionToolPolicies struct {
-	// The target mode for the tool. Valid values: auto, hil, and disabled.
+	// The target mode for the tool. Valid values:
+	//
+	// - auto: The automatic mode.
+	//
+	// - hil: The human-in-the-loop mode.
+	//
+	// - disabled: The disabled mode.
 	//
 	// example:
 	//

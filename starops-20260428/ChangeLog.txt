@@ -1,3 +1,12 @@
+2026-12-11 Version: v1.4.0
+- Support API CreateMission.
+- Support API DeleteMission.
+- Support API GetMission.
+- Support API ListMissions.
+- Support API RunMissionTask.
+- Support API UpdateMission.
+
+
 2026-12-04 Version: v1.3.4
 - Generated golang 2026-04-28 for STAROps.
 

@@ -390,11 +390,98 @@ func (client *Client) CreateMcpServiceWithContext(ctx context.Context, name *str
 
 // Summary:
 //
+// Creates a mission and its scheduling and notification configurations.
+//
+// Description:
+//
+// Creates a mission under a specified digital employee. You can configure cron-based or event-triggered blueprint scheduling, runtime parameters, and notification channels.
+//
+// @param request - CreateMissionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateMissionResponse
+func (client *Client) CreateMissionWithContext(ctx context.Context, request *CreateMissionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateMissionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Blueprint) {
+		body["blueprint"] = request.Blueprint
+	}
+
+	if !dara.IsNil(request.Configuration) {
+		body["configuration"] = request.Configuration
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DigitalEmployeeName) {
+		body["digitalEmployeeName"] = request.DigitalEmployeeName
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !dara.IsNil(request.Enabled) {
+		body["enabled"] = request.Enabled
+	}
+
+	if !dara.IsNil(request.Name) {
+		body["name"] = request.Name
+	}
+
+	if !dara.IsNil(request.Notification) {
+		body["notification"] = request.Notification
+	}
+
+	if !dara.IsNil(request.NotificationPolicy) {
+		body["notificationPolicy"] = request.NotificationPolicy
+	}
+
+	if !dara.IsNil(request.Variables) {
+		body["variables"] = request.Variables
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateMission"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/mission"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateMissionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates an environment agent.
 //
 // Description:
 //
-// Creates an environment agent (Satellite) under a specified digital worker and returns a token for binding a machine.
+// Creates an environment agent (Satellite) under a specified digital worker and returns a token used to bind a machine.
 //
 // @param request - CreateSatelliteRequest
 //
@@ -806,11 +893,56 @@ func (client *Client) DeleteMcpServiceWithContext(ctx context.Context, name *str
 
 // Summary:
 //
+// Deletes a mission.
+//
+// Description:
+//
+// Deletes a specified mission and its associated scheduling configurations.
+//
+// @param request - DeleteMissionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteMissionResponse
+func (client *Client) DeleteMissionWithContext(ctx context.Context, name *string, request *DeleteMissionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteMissionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteMission"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/mission/" + dara.PercentEncode(dara.StringValue(name))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteMissionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes an environment agent.
 //
 // Description:
 //
-// Deletes the environment agent under a specified digital worker, dissociates the machines bound to it, and clears the associated extension configurations.
+// Deletes an environment agent under a specified digital employee, dissociates the bound machines, and clears the associated extension configurations.
 //
 // @param request - DeleteSatelliteRequest
 //
@@ -996,11 +1128,11 @@ func (client *Client) FetchRemoteMcpToolsWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Retrieves the tool catalog of an environment agent extension by using the connection configuration.
+// Retrieves the tool catalog of the environment agent extension by using the connection configuration.
 //
 // Description:
 //
-// Before saving the configuration, temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters.
+// Temporarily connects to a private MCP server and reads the available tool catalog by using the specified connection parameters before saving the configuration.
 //
 // @param request - FetchSatelliteExtensionToolsRequest
 //
@@ -1411,6 +1543,51 @@ func (client *Client) GetMcpServiceWithContext(ctx context.Context, name *string
 
 // Summary:
 //
+// Queries the complete configuration information of a specified mission.
+//
+// Description:
+//
+// Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
+//
+// @param request - GetMissionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetMissionResponse
+func (client *Client) GetMissionWithContext(ctx context.Context, name *string, request *GetMissionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetMissionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetMission"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/mission/" + dara.PercentEncode(dara.StringValue(name))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetMissionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the details of a specified environment agent.
 //
 // Description:
@@ -1456,11 +1633,11 @@ func (client *Client) GetSatelliteWithContext(ctx context.Context, name *string,
 
 // Summary:
 //
-// Retrieves the details of a Satellite extension.
+// Retrieves the details of an environment agent extension.
 //
 // Description:
 //
-// Queries the configuration information, synchronization status, and the tool catalog reported during runtime for a specified Satellite extension.
+// Queries the configuration information, synchronization status, and runtime reported tool catalog of a specified environment agent extension.
 //
 // @param request - GetSatelliteExtensionRequest
 //
@@ -1546,11 +1723,11 @@ func (client *Client) GetThreadWithContext(ctx context.Context, name *string, th
 
 // Summary:
 //
-// # Get session data
+// Retrieves session data.
 //
 // Description:
 //
-// Gets session data.
+// Retrieves session data.
 //
 // @param request - GetThreadDataRequest
 //
@@ -1904,6 +2081,65 @@ func (client *Client) ListMcpServicesWithContext(ctx context.Context, name *stri
 
 // Summary:
 //
+// Lists missions.
+//
+// Description:
+//
+// Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.
+//
+// @param request - ListMissionsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListMissionsResponse
+func (client *Client) ListMissionsWithContext(ctx context.Context, request *ListMissionsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListMissionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DigitalEmployeeName) {
+		query["digitalEmployeeName"] = request.DigitalEmployeeName
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListMissions"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/missions"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListMissionsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Lists all extensions under the environment agent.
 //
 // Description:
@@ -1953,7 +2189,7 @@ func (client *Client) ListSatelliteExtensionsWithContext(ctx context.Context, na
 //
 // Description:
 //
-// Queries the information, capabilities, and online status of the machines currently bound to a specified environment agent.
+// Queries the information, capabilities, and online status of the machines bound to a specified environment agent.
 //
 // @param request - ListSatelliteMachinesRequest
 //
@@ -2004,11 +2240,11 @@ func (client *Client) ListSatelliteMachinesWithContext(ctx context.Context, name
 
 // Summary:
 //
-// Lists the environment agents of a digital worker.
+// Lists the satellites of a digital employee.
 //
 // Description:
 //
-// Performs a paging query to list the environment agents for a specified digital worker. The list response does not return attached tokens.
+// Performs a paged query to list the satellites for a specified digital employee. The list response does not return bound tokens.
 //
 // @param request - ListSatellitesRequest
 //
@@ -2181,11 +2417,56 @@ func (client *Client) RecheckSatelliteExtensionWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Dissociates a machine from an environment proxy.
+// Runs a Mission blueprint.
 //
 // Description:
 //
-// Dissociates the specified machine from the environment proxy.
+// Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.
+//
+// @param request - RunMissionTaskRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RunMissionTaskResponse
+func (client *Client) RunMissionTaskWithContext(ctx context.Context, name *string, blueprintId *string, request *RunMissionTaskRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RunMissionTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RunMissionTask"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/mission/" + dara.PercentEncode(dara.StringValue(name)) + "/blueprint/" + dara.PercentEncode(dara.StringValue(blueprintId)) + "/run"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RunMissionTaskResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Dissociates a machine from an environment agent.
+//
+// Description:
+//
+// Dissociates a specified machine from an environment agent.
 //
 // @param request - UnbindSatelliteMachineRequest
 //
@@ -2490,11 +2771,94 @@ func (client *Client) UpdateMcpServiceWithContext(ctx context.Context, name *str
 
 // Summary:
 //
+// Updates the configuration of a specified mission.
+//
+// Description:
+//
+// Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.
+//
+// @param request - UpdateMissionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateMissionResponse
+func (client *Client) UpdateMissionWithContext(ctx context.Context, name *string, request *UpdateMissionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateMissionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Blueprint) {
+		body["blueprint"] = request.Blueprint
+	}
+
+	if !dara.IsNil(request.Configuration) {
+		body["configuration"] = request.Configuration
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DigitalEmployeeName) {
+		body["digitalEmployeeName"] = request.DigitalEmployeeName
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !dara.IsNil(request.Enabled) {
+		body["enabled"] = request.Enabled
+	}
+
+	if !dara.IsNil(request.Notification) {
+		body["notification"] = request.Notification
+	}
+
+	if !dara.IsNil(request.NotificationPolicy) {
+		body["notificationPolicy"] = request.NotificationPolicy
+	}
+
+	if !dara.IsNil(request.Variables) {
+		body["variables"] = request.Variables
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateMission"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/mission/" + dara.PercentEncode(dara.StringValue(name))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateMissionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Updates the name and description of an environment agent.
 //
 // Description:
 //
-// Modifies the name or description of a specified environment agent. Fields that are not passed remain unchanged.
+// Modifies the name or description of a specified environment agent. Fields that are not specified remain unchanged.
 //
 // @param request - UpdateSatelliteRequest
 //
@@ -2545,11 +2909,11 @@ func (client *Client) UpdateSatelliteWithContext(ctx context.Context, name *stri
 
 // Summary:
 //
-// Fully updates the configuration of an environment agent extension.
+// Updates the entire configuration of a satellite extension.
 //
 // Description:
 //
-// Replaces the entire configuration and tool policies of a specified environment agent extension. Optional fields that are not provided revert to their default values.
+// Replaces the entire configuration and tool policies of a specified satellite extension. Optional fields that are not provided are restored to their default values.
 //
 // @param request - UpdateSatelliteExtensionRequest
 //

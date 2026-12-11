@@ -26,31 +26,31 @@ type iGetThreadDataResponseBody interface {
 type GetThreadDataResponseBody struct {
 	// The message data.
 	Data []*GetThreadDataResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The name of the current digital employee.
+	// The current digital employee information.
 	//
 	// example:
 	//
 	// test
 	DigitalEmployeeName *string `json:"digitalEmployeeName,omitempty" xml:"digitalEmployeeName,omitempty"`
-	// The maximum number of results to return.
+	// The maximum number of results.
 	//
 	// example:
 	//
 	// 2
 	MaxResults *int64 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token to retrieve the next page of results. If this parameter is not returned, there are no more results.
+	// The pagination token for the next page.
 	//
 	// example:
 	//
 	// aKUAyTHGXpEZRpRTd3OQd4HvmpjgPV****uAYTHgXPeZR5RTD32qDQhVMP-GpvJZ
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The unique ID for this GetThreadData API request.
+	// The current request ID.
 	//
 	// example:
 	//
 	// 8FDE2569-626B-5176-9844-28877A*****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The unique ID of the thread.
+	// The current session ID.
 	//
 	// example:
 	//
@@ -134,15 +134,15 @@ func (s *GetThreadDataResponseBody) Validate() error {
 }
 
 type GetThreadDataResponseBodyData struct {
-	// A list of messages in the thread.
+	// The list of messages in the session.
 	Messages []*GetThreadDataResponseBodyDataMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
-	// The ID of the original request that generated this message.
+	// The first request ID in the root data of the current message request.
 	//
 	// example:
 	//
 	// 8FDE2569-626B-5176-9844-28877A*****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The unique ID that identifies the entire trace of a request.
+	// The first trace ID in the root data of the current message request.
 	//
 	// example:
 	//
@@ -199,9 +199,9 @@ func (s *GetThreadDataResponseBodyData) Validate() error {
 }
 
 type GetThreadDataResponseBodyDataMessages struct {
-	// A list of called agents.
+	// The list of invoked agents.
 	Agents []map[string]interface{} `json:"agents,omitempty" xml:"agents,omitempty" type:"Repeated"`
-	// A list of generated artifacts.
+	// The artifact output information.
 	Artifacts []map[string]interface{} `json:"artifacts,omitempty" xml:"artifacts,omitempty" type:"Repeated"`
 	// The current call ID.
 	//
@@ -209,7 +209,7 @@ type GetThreadDataResponseBodyDataMessages struct {
 	//
 	// 3b5287b7176360
 	CallId *string `json:"callId,omitempty" xml:"callId,omitempty"`
-	// The contents of the message.
+	// The content information.
 	Contents []map[string]interface{} `json:"contents,omitempty" xml:"contents,omitempty" type:"Repeated"`
 	// The message details.
 	//
@@ -217,15 +217,15 @@ type GetThreadDataResponseBodyDataMessages struct {
 	//
 	// context of model exceed
 	Detail *string `json:"detail,omitempty" xml:"detail,omitempty"`
-	// A list of events.
+	// The list of events.
 	Events []map[string]interface{} `json:"events,omitempty" xml:"events,omitempty" type:"Repeated"`
-	// The parent call ID.
+	// The call ID of the parent level.
 	//
 	// example:
 	//
 	// 3b5287b7176360
 	ParentCallId *string `json:"parentCallId,omitempty" xml:"parentCallId,omitempty"`
-	// The role that initiates the message.
+	// The role that initiated the message.
 	//
 	// example:
 	//
@@ -237,21 +237,21 @@ type GetThreadDataResponseBodyDataMessages struct {
 	//
 	// 0
 	Seq *int32 `json:"seq,omitempty" xml:"seq,omitempty"`
-	// The message creation time in nanoseconds since the Unix epoch.
+	// The timestamp in nanoseconds.
 	//
 	// example:
 	//
 	// 1768702985000000000
 	Timestamp *string `json:"timestamp,omitempty" xml:"timestamp,omitempty"`
-	// A list of tools used to generate the message.
+	// The list of tools used.
 	Tools []map[string]interface{} `json:"tools,omitempty" xml:"tools,omitempty" type:"Repeated"`
-	// The message type.
+	// The specific type of the message.
 	//
 	// example:
 	//
 	// task_finished
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The message data version.
+	// The version number of the message data.
 	//
 	// example:
 	//

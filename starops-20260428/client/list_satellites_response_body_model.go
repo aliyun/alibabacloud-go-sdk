@@ -22,7 +22,7 @@ type iListSatellitesResponseBody interface {
 }
 
 type ListSatellitesResponseBody struct {
-	// The maximum number of entries per page used for this query.
+	// The maximum number of entries returned on a single page for this request.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type ListSatellitesResponseBody struct {
 	//
 	// 0E5B3C2A-1D4F-4A6B-8C9D-7E1F2A3B4C5D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The list of environment agents. Bound tokens are not included.
+	// The list of satellites. Bound tokens are not included.
 	Satellites []*ListSatellitesResponseBodySatellites `json:"satellites,omitempty" xml:"satellites,omitempty" type:"Repeated"`
-	// The total number of environment agents.
+	// The total number of satellites.
 	//
 	// example:
 	//
@@ -117,31 +117,31 @@ func (s *ListSatellitesResponseBody) Validate() error {
 }
 
 type ListSatellitesResponseBodySatellites struct {
-	// The creation time in ISO 8601 format (UTC), accurate to seconds.
+	// The creation time in ISO 8601 format (UTC), accurate to the second.
 	//
 	// example:
 	//
 	// 2026-10-13T08:00:00Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The description of the environment agent. If not set, the value is an empty string.
+	// The description of the satellite. If no description is set, an empty string is returned.
 	//
 	// example:
 	//
-	// Environment agent in the production network
+	// Satellite in the production network
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The ID of the environment agent.
+	// The satellite ID.
 	//
 	// example:
 	//
 	// sat-0123456789abcdef
 	SatelliteId *string `json:"satelliteId,omitempty" xml:"satelliteId,omitempty"`
-	// The name of the environment agent.
+	// The satellite name.
 	//
 	// example:
 	//
 	// prod-network
 	SatelliteName *string `json:"satelliteName,omitempty" xml:"satelliteName,omitempty"`
-	// The last update time in ISO 8601 format (UTC), accurate to seconds.
+	// The last update time in ISO 8601 format (UTC), accurate to the second.
 	//
 	// example:
 	//

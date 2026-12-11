@@ -30,13 +30,13 @@ type iFetchSatelliteExtensionToolsResponseBody interface {
 }
 
 type FetchSatelliteExtensionToolsResponseBody struct {
-	// The error code. Examples: STARTUP_TIMEOUT (retrieval timed out), FETCH_BUSY (too many ongoing retrievals on the machine). If the retrieval is successful, an empty string is returned.
+	// The error code, such as STARTUP_TIMEOUT (retrieval timed out) or FETCH_BUSY (too many ongoing retrievals on the machine). This field is an empty string if the retrieval succeeds.
 	//
 	// example:
 	//
 	// STARTUP_TIMEOUT
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message. It is an English technical message of up to 2 KiB in size, in which credentials are replaced with ***. Callers must not parse its content. If the retrieval is successful, an empty string is returned.
+	// The error message. It is an English technical message of up to 2 KiB, where credentials are replaced with ***. Callers must not parse its content. This field is an empty string if the retrieval succeeds.
 	//
 	// example:
 	//
@@ -58,19 +58,19 @@ type FetchSatelliteExtensionToolsResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 	// The tools that are not provided.
 	SkippedTools []*FetchSatelliteExtensionToolsResponseBodySkippedTools `json:"skippedTools,omitempty" xml:"skippedTools,omitempty" type:"Repeated"`
-	// The stage where the failure occurred. Valid values: CONFIG, START, INITIALIZE, LIST_TOOLS. If the retrieval is successful, an empty string is returned.
+	// The stage of the failure: CONFIG, START, INITIALIZE, or LIST_TOOLS. This field is an empty string if the retrieval succeeds.
 	//
 	// example:
 	//
 	// INITIALIZE
 	Stage *string `json:"stage,omitempty" xml:"stage,omitempty"`
-	// The retrieval result. Valid values: READY (retrieval succeeded), ERROR (retrieval failed), UNSUPPORTED_TYPE (the machine does not support the extension type). Failures on the MCP server side, such as connection or authentication failures, are returned in this field while the HTTP status code remains 200.
+	// The retrieval result: READY (retrieval succeeded), ERROR (retrieval failed), or UNSUPPORTED_TYPE (the machine does not support the extension type). Failures on the MCP server side (such as connection failures or authentication failures) are returned in this field, and the HTTP status code is still 200.
 	//
 	// example:
 	//
 	// READY
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The retrieved tool catalog. If the retrieval fails, an empty array is returned.
+	// The retrieved tool catalog. An empty array is returned if the retrieval fails.
 	Tools []*FetchSatelliteExtensionToolsResponseBodyTools `json:"tools,omitempty" xml:"tools,omitempty" type:"Repeated"`
 }
 
@@ -191,15 +191,15 @@ func (s *FetchSatelliteExtensionToolsResponseBody) Validate() error {
 }
 
 type FetchSatelliteExtensionToolsResponseBodyMcp struct {
-	// The MCP protocol version actually used.
+	// The actual MCP protocol version used.
 	//
 	// example:
 	//
 	// 2025-06-18
 	ProtocolVersion *string `json:"protocolVersion,omitempty" xml:"protocolVersion,omitempty"`
-	// The service information self-reported by the MCP server.
+	// The service information reported by the MCP server.
 	ServerInfo *FetchSatelliteExtensionToolsResponseBodyMcpServerInfo `json:"serverInfo,omitempty" xml:"serverInfo,omitempty" type:"Struct"`
-	// The transport method actually used. Valid values: streamable-http, sse.
+	// The actual transport method used: streamable-http or sse.
 	//
 	// example:
 	//
@@ -303,7 +303,7 @@ type FetchSatelliteExtensionToolsResponseBodySkippedTools struct {
 	//
 	// long_export
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The reason why the tool is not provided. Valid values: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, TOO_LARGE.
+	// The reason why the tool is not provided: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, or TOO_LARGE.
 	//
 	// example:
 	//
@@ -348,7 +348,7 @@ type FetchSatelliteExtensionToolsResponseBodyTools struct {
 	//
 	// search_issues
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The tool definition in the JSON text format of the MCP Tool object. Original numbers must be preserved during parsing.
+	// The tool definition, which is the JSON text of the MCP Tool object. The original numbers must be preserved during parsing.
 	//
 	// example:
 	//

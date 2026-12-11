@@ -22,7 +22,7 @@ type CreateSatelliteResponseBody struct {
 	//
 	// 0E5B3C2A-1D4F-4A6B-8C9D-7E1F2A3B4C5D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The newly created environment agent, which includes the binding token.
+	// The newly created environment agent, including the binding token.
 	Satellite *CreateSatelliteResponseBodySatellite `json:"satellite,omitempty" xml:"satellite,omitempty" type:"Struct"`
 }
 
@@ -62,13 +62,13 @@ func (s *CreateSatelliteResponseBody) Validate() error {
 }
 
 type CreateSatelliteResponseBodySatellite struct {
-	// The creation time in ISO 8601 format (UTC), accurate to the second.
+	// The creation time in ISO 8601 format (UTC), accurate to seconds.
 	//
 	// example:
 	//
 	// 2026-10-13T08:00:00Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The description of the environment agent. If not set, this value is an empty string.
+	// The description of the environment agent. If not set, the value is an empty string.
 	//
 	// example:
 	//
@@ -86,13 +86,13 @@ type CreateSatelliteResponseBodySatellite struct {
 	//
 	// prod-network
 	SatelliteName *string `json:"satelliteName,omitempty" xml:"satelliteName,omitempty"`
-	// The binding token, in the format of st- followed by 32 lowercase hexadecimal characters. It is used to bind a machine to the environment agent. Keep this token secure because anyone with the token can bind a machine to this environment agent. After a machine is unbound, you can use the same token to bind a different machine.
+	// The binding token, in the format of st- followed by 32 lowercase hexadecimal characters. It is used to bind the environment agent to a machine. Anyone holding this token can bind a machine to this environment agent, so keep it secure. After a machine is unbound, you can use the same token to bind another machine.
 	//
 	// example:
 	//
 	// st-0123456789abcdef0123456789abcdef
 	Token *string `json:"token,omitempty" xml:"token,omitempty"`
-	// The last update time in ISO 8601 format (UTC), accurate to the second.
+	// The last update time in ISO 8601 format (UTC), accurate to seconds.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iCreateSatelliteExtensionResponseBody interface {
 }
 
 type CreateSatelliteExtensionResponseBody struct {
-	// The version of the extension configuration after creation. You can compare this version with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied the configuration.
+	// The version of the extension configuration after creation. You can compare it with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied this configuration.
 	//
 	// example:
 	//
@@ -119,7 +119,7 @@ type CreateSatelliteExtensionResponseBodyExtension struct {
 	Mcp *CreateSatelliteExtensionResponseBodyExtensionMcp `json:"mcp,omitempty" xml:"mcp,omitempty" type:"Struct"`
 	// The mode settings for an individual tool.
 	ToolPolicies []*CreateSatelliteExtensionResponseBodyExtensionToolPolicies `json:"toolPolicies,omitempty" xml:"toolPolicies,omitempty" type:"Repeated"`
-	// The type of the extension. The current value is mcp.
+	// The type of the extension. Currently, the value is mcp.
 	//
 	// example:
 	//
@@ -317,7 +317,7 @@ type CreateSatelliteExtensionResponseBodyExtensionMcpAuth struct {
 	//
 	// {"token":"example-token"}
 	KeyInfo map[string]*string `json:"keyInfo,omitempty" xml:"keyInfo,omitempty"`
-	// The authentication method. Valid values: bearer and basic.
+	// The authentication method: bearer or basic.
 	//
 	// example:
 	//

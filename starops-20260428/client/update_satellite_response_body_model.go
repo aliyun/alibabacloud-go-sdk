@@ -62,13 +62,13 @@ func (s *UpdateSatelliteResponseBody) Validate() error {
 }
 
 type UpdateSatelliteResponseBodySatellite struct {
-	// The creation time in ISO 8601 format (UTC), accurate to seconds.
+	// The creation time in ISO 8601 format (UTC), accurate to the second.
 	//
 	// example:
 	//
 	// 2026-10-13T08:00:00Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The description of the environment agent. If not set, it is an empty string.
+	// The description of the environment agent. If not set, this field is an empty string.
 	//
 	// example:
 	//
@@ -86,13 +86,13 @@ type UpdateSatelliteResponseBodySatellite struct {
 	//
 	// prod-network
 	SatelliteName *string `json:"satelliteName,omitempty" xml:"satelliteName,omitempty"`
-	// The binding token. The format is st- followed by 32 lowercase hexadecimal characters. It is used to bind an environment agent to a machine. Holding this token allows you to bind a machine to this environment agent. Store it securely. After a machine is unbound, you can use the same token to rebind another machine.
+	// The binding token. The format is st- followed by 32 lowercase hexadecimal characters. This token is used to bind the environment agent to a machine. Possession of this token allows you to bind a machine to this environment agent. Keep it secure. After a machine is unbound, you can use the same token to rebind another machine.
 	//
 	// example:
 	//
 	// st-0123456789abcdef0123456789abcdef
 	Token *string `json:"token,omitempty" xml:"token,omitempty"`
-	// The last update time in ISO 8601 format (UTC), accurate to seconds.
+	// The last update time in ISO 8601 format (UTC), accurate to the second.
 	//
 	// example:
 	//

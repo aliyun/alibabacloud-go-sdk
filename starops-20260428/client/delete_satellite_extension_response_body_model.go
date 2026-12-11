@@ -16,7 +16,7 @@ type iDeleteSatelliteExtensionResponseBody interface {
 }
 
 type DeleteSatelliteExtensionResponseBody struct {
-	// The extension configuration version after deletion.
+	// The version of the extension configuration after the deletion.
 	//
 	// example:
 	//

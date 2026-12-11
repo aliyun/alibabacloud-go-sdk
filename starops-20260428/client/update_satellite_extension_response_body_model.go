@@ -18,7 +18,7 @@ type iUpdateSatelliteExtensionResponseBody interface {
 }
 
 type UpdateSatelliteExtensionResponseBody struct {
-	// The updated version of the extension configuration. You can compare it with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied this configuration.
+	// The version of the updated extension configuration. You can compare this version with the appliedConfigRevision returned by GetSatelliteExtension to determine whether the machine has applied the configuration.
 	//
 	// example:
 	//
@@ -79,25 +79,25 @@ func (s *UpdateSatelliteExtensionResponseBody) Validate() error {
 }
 
 type UpdateSatelliteExtensionResponseBodyExtension struct {
-	// The creation time in ISO 8601 format (UTC), accurate to seconds.
+	// The creation time. The time is in ISO 8601 format (UTC) and accurate to seconds.
 	//
 	// example:
 	//
 	// 2026-10-13T08:00:00Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The mode used for tools not listed in toolPolicies. Valid values: auto, hil, or disabled.
+	// The mode used for tools that are not listed in toolPolicies. Valid values: auto, hil, and disabled.
 	//
 	// example:
 	//
 	// disabled
 	DefaultToolMode *string `json:"defaultToolMode,omitempty" xml:"defaultToolMode,omitempty"`
-	// The description of the extension. If not set, it is an empty string.
+	// The description of the extension. If not set, the value is an empty string.
 	//
 	// example:
 	//
 	// Internal Jira MCP service
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The display name. If not set, it is an empty string.
+	// The display name. If not set, the value is an empty string.
 	//
 	// example:
 	//
@@ -125,7 +125,7 @@ type UpdateSatelliteExtensionResponseBodyExtension struct {
 	//
 	// mcp
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The last update time in ISO 8601 format (UTC), accurate to seconds.
+	// The last update time. The time is in ISO 8601 format (UTC) and accurate to seconds.
 	//
 	// example:
 	//
@@ -252,7 +252,7 @@ func (s *UpdateSatelliteExtensionResponseBodyExtension) Validate() error {
 type UpdateSatelliteExtensionResponseBodyExtensionMcp struct {
 	// The authentication configuration for accessing the MCP server.
 	Auth *UpdateSatelliteExtensionResponseBodyExtensionMcpAuth `json:"auth,omitempty" xml:"auth,omitempty" type:"Struct"`
-	// The additional request headers added when connecting to the MCP server. The key is the header name.
+	// The additional request headers used when connecting to the MCP server. The key is the header name.
 	//
 	// example:
 	//
@@ -317,7 +317,7 @@ type UpdateSatelliteExtensionResponseBodyExtensionMcpAuth struct {
 	//
 	// {"token":"example-token"}
 	KeyInfo map[string]*string `json:"keyInfo,omitempty" xml:"keyInfo,omitempty"`
-	// The authentication method: bearer or basic.
+	// The authentication method. Valid values: bearer and basic.
 	//
 	// example:
 	//
@@ -356,7 +356,7 @@ func (s *UpdateSatelliteExtensionResponseBodyExtensionMcpAuth) Validate() error 
 }
 
 type UpdateSatelliteExtensionResponseBodyExtensionToolPolicies struct {
-	// The target mode of the tool. Valid values: auto, hil, or disabled.
+	// The target mode of the tool. Valid values: auto, hil, and disabled.
 	//
 	// example:
 	//

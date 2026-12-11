@@ -48,7 +48,13 @@ type ListSatelliteExtensionsResponseBody struct {
 	//
 	// c-0123456789abcdef
 	MachineId *string `json:"machineId,omitempty" xml:"machineId,omitempty"`
-	// Indicates whether the currently bound machine is online. Valid values: ONLINE, OFFLINE, and UNKNOWN. The value is UNKNOWN if no machine is bound or the online status is temporarily unavailable. A machine may be offline even when the syncStatus is SYNCED. Refer to this field for confirmation.
+	// Indicates whether the currently bound machine is online. Valid values:
+	//
+	// - ONLINE: The machine is online.
+	//
+	// - OFFLINE: The machine is offline.
+	//
+	// - UNKNOWN: The status is unknown. This value is returned when no machine is bound or the online status is temporarily unavailable. The machine may be offline even if the syncStatus is SYNCED. Refer to this field for confirmation.
 	//
 	// example:
 	//
@@ -66,7 +72,15 @@ type ListSatelliteExtensionsResponseBody struct {
 	//
 	// 0E5B3C2A-1D4F-4A6B-8C9D-7E1F2A3B4C5D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The configuration synchronization status. Valid values: SYNCED (the machine has applied the current configuration), PENDING (waiting for the machine to apply the configuration), OFFLINE (the machine is offline), and NO_MACHINE (no machine is bound).
+	// The configuration synchronization status. Valid values:
+	//
+	// - SYNCED: The machine has applied the current configuration.
+	//
+	// - PENDING: The configuration is waiting to be applied by the machine.
+	//
+	// - OFFLINE: The machine is offline.
+	//
+	// - NO_MACHINE: No machine is bound.
 	//
 	// example:
 	//
@@ -174,7 +188,13 @@ type ListSatelliteExtensionsResponseBodyExtensions struct {
 	//
 	// 2026-10-13T08:00:00Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The mode used by tools not listed in toolPolicies. Valid values: auto, hil, and disabled.
+	// The mode used for tools not listed in toolPolicies. Valid values:
+	//
+	// - auto: Automatic mode.
+	//
+	// - hil: Human-in-the-loop mode.
+	//
+	// - disabled: Disabled mode.
 	//
 	// example:
 	//
@@ -206,11 +226,11 @@ type ListSatelliteExtensionsResponseBodyExtensions struct {
 	ExtensionName *string `json:"extensionName,omitempty" xml:"extensionName,omitempty"`
 	// The connection configuration of the MCP server, including the saved authentication credentials.
 	Mcp *ListSatelliteExtensionsResponseBodyExtensionsMcp `json:"mcp,omitempty" xml:"mcp,omitempty" type:"Struct"`
-	// The running status of the extension, which is asynchronously reported by the machine and may lag behind the current configuration. To determine whether the current configuration is applied, check appliedConfigRevision. The value is an empty object if the machine has not reported the extension.
+	// The running status of the extension. The status is asynchronously reported by the machine and may lag behind the current configuration. To determine whether the current configuration is applied, refer to appliedConfigRevision. The value is an empty object if the machine has not reported the extension.
 	State *ListSatelliteExtensionsResponseBodyExtensionsState `json:"state,omitempty" xml:"state,omitempty" type:"Struct"`
 	// The mode settings for individual tools.
 	ToolPolicies []*ListSatelliteExtensionsResponseBodyExtensionsToolPolicies `json:"toolPolicies,omitempty" xml:"toolPolicies,omitempty" type:"Repeated"`
-	// The extension type. The current valid value is mcp.
+	// The type of the extension. The current valid value is mcp.
 	//
 	// example:
 	//
@@ -357,7 +377,7 @@ func (s *ListSatelliteExtensionsResponseBodyExtensions) Validate() error {
 type ListSatelliteExtensionsResponseBodyExtensionsMcp struct {
 	// The authentication configuration for accessing the MCP server.
 	Auth *ListSatelliteExtensionsResponseBodyExtensionsMcpAuth `json:"auth,omitempty" xml:"auth,omitempty" type:"Struct"`
-	// The additional request headers used when connecting to the MCP server. The key is the header name.
+	// The additional request headers added when connecting to the MCP server. The key is the request header name.
 	//
 	// example:
 	//
@@ -422,7 +442,11 @@ type ListSatelliteExtensionsResponseBodyExtensionsMcpAuth struct {
 	//
 	// {"token":"example-token"}
 	KeyInfo map[string]*string `json:"keyInfo,omitempty" xml:"keyInfo,omitempty"`
-	// The authentication method. Valid values: bearer and basic.
+	// The authentication method. Valid values:
+	//
+	// - bearer: Bearer authentication.
+	//
+	// - basic: Basic authentication.
 	//
 	// example:
 	//
@@ -473,29 +497,49 @@ type ListSatelliteExtensionsResponseBodyExtensionsState struct {
 	//
 	// STARTUP_TIMEOUT
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error message, which is a technical message in English and does not exceed 2 KiB. Credentials in the message are replaced with ***. Callers must not parse the content. The value is an empty string if no error occurs.
+	// The error message. The message is in English, up to 2 KiB in size, and credentials are replaced with ***. Callers should not parse the content. The value is an empty string if no error occurs.
 	//
 	// example:
 	//
 	// failed to connect to the MCP server: connection refused
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The connection information of the MCP server, which is for display purposes only.
+	// The connection information of the MCP server. This information is for display purposes only.
 	Mcp *ListSatelliteExtensionsResponseBodyExtensionsStateMcp `json:"mcp,omitempty" xml:"mcp,omitempty" type:"Struct"`
-	// The tools that are not provided.
+	// The skipped tools.
 	SkippedTools []*ListSatelliteExtensionsResponseBodyExtensionsStateSkippedTools `json:"skippedTools,omitempty" xml:"skippedTools,omitempty" type:"Repeated"`
-	// The current stage. Valid values: CONFIG, START, INITIALIZE, and LIST_TOOLS. If the status is STARTING, this field indicates the current stage. If the status is ERROR, this field indicates the failed stage. The value is an empty string in other statuses.
+	// The current stage. Valid values:
+	//
+	// - CONFIG: The configuration stage.
+	//
+	// - START: The start stage.
+	//
+	// - INITIALIZE: The initialization stage.
+	//
+	// - LIST_TOOLS: The tool listing stage.
+	//
+	// When the status is STARTING, this field indicates the current stage. When the status is ERROR, this field indicates the failed stage. For other statuses, the value is an empty string.
 	//
 	// example:
 	//
 	// LIST_TOOLS
 	Stage *string `json:"stage,omitempty" xml:"stage,omitempty"`
-	// The running status. Valid values: STARTING (connecting), READY (ready), ERROR (error occurred), DISABLED (disabled), and UNSUPPORTED_TYPE (the machine does not support the extension type).
+	// The running status. Valid values:
+	//
+	// - STARTING: The extension is connecting.
+	//
+	// - READY: The extension is ready.
+	//
+	// - ERROR: An error occurred.
+	//
+	// - DISABLED: The extension is disabled.
+	//
+	// - UNSUPPORTED_TYPE: The machine does not support the extension type.
 	//
 	// example:
 	//
 	// READY
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The tool catalog that was last successfully read. If the status is not READY, the catalog may be outdated. Refer to catalogAt for the actual time.
+	// The tool catalog that was last successfully read. The catalog may be outdated if the status is not READY. Refer to catalogAt for the actual time.
 	Tools []*ListSatelliteExtensionsResponseBodyExtensionsStateTools `json:"tools,omitempty" xml:"tools,omitempty" type:"Repeated"`
 }
 
@@ -615,7 +659,11 @@ type ListSatelliteExtensionsResponseBodyExtensionsStateMcp struct {
 	ProtocolVersion *string `json:"protocolVersion,omitempty" xml:"protocolVersion,omitempty"`
 	// The service information self-reported by the MCP server.
 	ServerInfo *ListSatelliteExtensionsResponseBodyExtensionsStateMcpServerInfo `json:"serverInfo,omitempty" xml:"serverInfo,omitempty" type:"Struct"`
-	// The actual transport method used. Valid values: streamable-http and sse.
+	// The actual transport method used. Valid values:
+	//
+	// - streamable-http: Streamable HTTP.
+	//
+	// - sse: Server-Sent Events.
 	//
 	// example:
 	//
@@ -719,7 +767,17 @@ type ListSatelliteExtensionsResponseBodyExtensionsStateSkippedTools struct {
 	//
 	// long_export
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The reason why the tool is not provided. Valid values: TASK_REQUIRED, INVALID_X_MCP_HEADER, DUPLICATE_NAME, INVALID_NAME, and TOO_LARGE.
+	// The reason why the tool is not provided. Valid values:
+	//
+	// - TASK_REQUIRED: A task is required.
+	//
+	// - INVALID_X_MCP_HEADER: The X-MCP header is invalid.
+	//
+	// - DUPLICATE_NAME: The name is duplicated.
+	//
+	// - INVALID_NAME: The name is invalid.
+	//
+	// - TOO_LARGE: The tool is too large.
 	//
 	// example:
 	//
@@ -758,7 +816,13 @@ func (s *ListSatelliteExtensionsResponseBodyExtensionsStateSkippedTools) Validat
 }
 
 type ListSatelliteExtensionsResponseBodyExtensionsStateTools struct {
-	// The effective mode of the tool. Valid values: auto, hil, and disabled.
+	// The effective mode of the tool. Valid values:
+	//
+	// - auto: Automatic mode.
+	//
+	// - hil: Human-in-the-loop mode.
+	//
+	// - disabled: Disabled mode.
 	//
 	// example:
 	//
@@ -770,7 +834,7 @@ type ListSatelliteExtensionsResponseBodyExtensionsStateTools struct {
 	//
 	// search_issues
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The tool definition, which is the JSON text of the MCP Tool object. Preserve the original numbers when parsing.
+	// The tool definition, which is the JSON text of the MCP Tool object. Numbers should be preserved as-is during parsing.
 	//
 	// example:
 	//
@@ -818,7 +882,13 @@ func (s *ListSatelliteExtensionsResponseBodyExtensionsStateTools) Validate() err
 }
 
 type ListSatelliteExtensionsResponseBodyExtensionsToolPolicies struct {
-	// The target mode of the tool. Valid values: auto, hil, and disabled.
+	// The target mode for the tool. Valid values:
+	//
+	// - auto: Automatic mode.
+	//
+	// - hil: Human-in-the-loop mode.
+	//
+	// - disabled: Disabled mode.
 	//
 	// example:
 	//

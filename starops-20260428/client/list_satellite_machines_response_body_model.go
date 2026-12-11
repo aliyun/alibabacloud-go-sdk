@@ -24,7 +24,7 @@ type iListSatelliteMachinesResponseBody interface {
 type ListSatelliteMachinesResponseBody struct {
 	// The list of machines bound to the environment agent. Currently, an environment agent can be bound to at most one machine.
 	Machines []*ListSatelliteMachinesResponseBodyMachines `json:"machines,omitempty" xml:"machines,omitempty" type:"Repeated"`
-	// The maximum number of entries per page used for this query.
+	// The maximum number of entries returned on a single page for this query.
 	//
 	// example:
 	//
@@ -123,9 +123,9 @@ type ListSatelliteMachinesResponseBodyMachines struct {
 	//
 	// 2026-10-13T08:00:00Z
 	BoundAt *string `json:"boundAt,omitempty" xml:"boundAt,omitempty"`
-	// The list of capabilities reported by the machine. This is an empty array if no capabilities are reported.
+	// The list of capabilities reported by the machine. An empty array indicates that no capabilities are reported.
 	Capabilities []map[string]interface{} `json:"capabilities,omitempty" xml:"capabilities,omitempty" type:"Repeated"`
-	// The time when the machine was last online. The time is in ISO 8601 format (UTC) and accurate to seconds. This is an empty string if the machine has never reported status.
+	// The last time the machine was online. The time is in ISO 8601 format (UTC) and accurate to seconds. An empty string indicates that the machine has never reported.
 	//
 	// example:
 	//
@@ -143,7 +143,7 @@ type ListSatelliteMachinesResponseBodyMachines struct {
 	//
 	// {"hostname":"prod-host-01","os":"linux","arch":"amd64"}
 	MachineInfo map[string]*string `json:"machineInfo,omitempty" xml:"machineInfo,omitempty"`
-	// The reason why the machine is offline. Valid values: NEVER_REPORTED (the machine has never reported status), DISCONNECTED (the connection is disconnected), and HEARTBEAT_TIMEOUT (the heartbeat timed out). This is an empty string when the machine is online.
+	// The reason why the machine is offline. Valid values: NEVER_REPORTED (never reported), DISCONNECTED (disconnected), and HEARTBEAT_TIMEOUT (heartbeat timeout). An empty string indicates that the machine is online.
 	//
 	// example:
 	//
