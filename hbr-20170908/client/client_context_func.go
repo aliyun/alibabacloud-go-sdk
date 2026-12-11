@@ -4156,7 +4156,7 @@ func (client *Client) DescribeTaskWithContext(ctx context.Context, request *Desc
 
 // Summary:
 //
-// Queries the snapshots of full backups.
+// Queries instance backup snapshots.
 //
 // @param tmpReq - DescribeUdmSnapshotsRequest
 //
@@ -4900,6 +4900,62 @@ func (client *Client) GetBasicStatisticsWithContext(ctx context.Context, request
 
 // Summary:
 //
+// Retrieves the download URL of the error file for a backup point, which records backup failure information.
+//
+// @param request - GetSnapshotErrorFileDownloadLinkRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetSnapshotErrorFileDownloadLinkResponse
+func (client *Client) GetSnapshotErrorFileDownloadLinkWithContext(ctx context.Context, request *GetSnapshotErrorFileDownloadLinkRequest, runtime *dara.RuntimeOptions) (_result *GetSnapshotErrorFileDownloadLinkResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientId) {
+		query["ClientId"] = request.ClientId
+	}
+
+	if !dara.IsNil(request.ErrorFile) {
+		query["ErrorFile"] = request.ErrorFile
+	}
+
+	if !dara.IsNil(request.Token) {
+		query["Token"] = request.Token
+	}
+
+	if !dara.IsNil(request.VaultId) {
+		query["VaultId"] = request.VaultId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetSnapshotErrorFileDownloadLink"),
+		Version:     dara.String("2017-09-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetSnapshotErrorFileDownloadLinkResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the download links for files such as task reports.
 //
 // @param request - GetTempFileDownloadLinkRequest
@@ -5004,9 +5060,9 @@ func (client *Client) GetTrialInfoWithContext(ctx context.Context, request *GetT
 //
 // Description:
 //
-// - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.
+// - This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on ECS instances.
 //
-// - You can call [DescribeTask](https://help.aliyun.com/document_detail/431265.html) to obtain the task result.
+// - You can obtain the task result by calling [DescribeTask](https://help.aliyun.com/document_detail/431265.html).
 //
 // - The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.
 //
@@ -5454,9 +5510,9 @@ func (client *Client) StopHanaDatabaseAsyncWithContext(ctx context.Context, requ
 //
 // - This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.
 //
-// - You can call the DescribeTask operation to obtain the task result.
+// - You can call the DescribeTask operation to query the task result.
 //
-// - The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.
+// - The task timeout period is 15 minutes. Wait 30 seconds after the task is created before you query the result for the first time, and then query the result every 30 seconds.
 //
 // @param tmpReq - UninstallBackupClientsRequest
 //
@@ -6494,7 +6550,7 @@ func (client *Client) UpdateVaultWithContext(ctx context.Context, request *Updat
 //
 // - This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.
 //
-// - You can call DescribeTask to obtain the task result.
+// - You can call the DescribeTask operation to obtain the task result.
 //
 // - The task timeout period is 15 minutes.
 //

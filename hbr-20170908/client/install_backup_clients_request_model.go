@@ -28,7 +28,7 @@ type InstallBackupClientsRequest struct {
 	CrossAccountRoleName *string `json:"CrossAccountRoleName,omitempty" xml:"CrossAccountRoleName,omitempty"`
 	// The cross-account backup type. Valid values:
 	//
-	// - SELF_ACCOUNT: backup within the current account
+	// - SELF_ACCOUNT: current account backup
 	//
 	// - CROSS_ACCOUNT: cross-account backup
 	//
@@ -42,7 +42,9 @@ type InstallBackupClientsRequest struct {
 	//
 	// 16392782xxxxxx
 	CrossAccountUserId *int64 `json:"CrossAccountUserId,omitempty" xml:"CrossAccountUserId,omitempty"`
-	// The IDs of the ECS instances. Up to 20 instance IDs are supported.
+	// Deprecated
+	//
+	// The list of ECS instance IDs. You can specify up to 20 instance IDs. The actual data type of this parameter is a list of strings. Pass the value in JSON array format, such as ["i-xxx1","i-xxx2"]. If you pass the value in object format, a BadRequest error is returned.
 	//
 	// This parameter is required.
 	//

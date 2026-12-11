@@ -50,13 +50,13 @@ type DescribeRestoreJobs2Request struct {
 	//
 	//   - **NAS**: Restores data to Alibaba Cloud NAS.
 	//
-	//   - **COMMON_FILE_SYSTEM**: Restores data to Cloud Paralleled File System (CPFS) with an agent.
+	//   - **COMMON_FILE_SYSTEM**: Restores data to CPFS (agent-based).
 	//
 	//   - **OTS_TABLE**: Restores data to Alibaba Cloud Tablestore.
 	//
-	//   - **UDM_ECS_ROLLBACK**: Restores data to an Alibaba Cloud ECS instance.
+	//   - **UDM_ECS_ROLLBACK**: Restores an Alibaba Cloud ECS instance.
 	//
-	//   - **CPFS**: Restores data to CPFS agentless.
+	//   - **CPFS**: Restores data to CPFS (agentless).
 	//
 	// example:
 	//
@@ -135,21 +135,21 @@ type DescribeRestoreJobs2RequestFilters struct {
 	//
 	//   - **RegionId**: The region ID.
 	//
-	//   - **PlanId**: Instance ID of the backup plan.
+	//   - **PlanId**: The backup plan ID.
 	//
-	//   - **JobId**: Instance ID of the backup job.
+	//   - **JobId**: The backup job ID.
 	//
-	//   - **VaultId**: Instance ID of the backup vault.
+	//   - **VaultId**: The vault ID.
 	//
-	//   - **InstanceId**: Instance ID of the ECS instance.
+	//   - **InstanceId**: The ECS instance ID.
 	//
-	//   - **Bucket**: The name of the OSS bucket.
+	//   - **Bucket**: The OSS bucket name.
 	//
-	//   - **FileSystemId**: Instance ID of the file system.
+	//   - **FileSystemId**: The file system ID.
 	//
-	//   - **Status**: The status of the job.
+	//   - **Status**: The job status.
 	//
-	//   - **CompleteTime**: The end time of the job.
+	//   - **CompleteTime**: The job completion time.
 	//
 	// example:
 	//
@@ -169,7 +169,7 @@ type DescribeRestoreJobs2RequestFilters struct {
 	//
 	//   - **LESS_THAN_OR_EQUAL**: Less than or equal to.
 	//
-	//   - **BETWEEN**: Between. The value is a JSON array in the format of `[lower_bound,upper_bound]`.
+	//   - **BETWEEN**: Between. The value is a JSON array in the `[lower_bound, upper_bound]` format.
 	//
 	//   - **IN**: In. The value is an array.
 	//

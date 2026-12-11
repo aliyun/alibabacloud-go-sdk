@@ -14,7 +14,9 @@ type iDeleteBackupClientResourceRequest interface {
 }
 
 type DeleteBackupClientResourceRequest struct {
-	// The list of client IDs. You can specify up to 100 client IDs.
+	// Deprecated
+	//
+	// The list of client IDs. You can specify up to 100 client IDs. The actual data type of this parameter is a list of strings. Specify the value in JSON array format, such as ["c-xxx1","c-xxx2"]. If you specify the value in object format, a BadRequest error is returned.
 	//
 	// This parameter is required.
 	//

@@ -28,13 +28,13 @@ type iDescribeUdmSnapshotsShrinkRequest interface {
 }
 
 type DescribeUdmSnapshotsShrinkRequest struct {
-	// The ID of the disk.
+	// The ID of the cloud disk.
 	//
 	// example:
 	//
 	// d-bp1560750pclffpzxy70
 	DiskId *string `json:"DiskId,omitempty" xml:"DiskId,omitempty"`
-	// The end of the time range to query. This value is a UNIX timestamp in seconds.
+	// The end time of the query. The value is a UNIX timestamp in seconds.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type DescribeUdmSnapshotsShrinkRequest struct {
 	//
 	// 1643092168
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The ID of the ECS instance.
+	// The ECS instance ID.
 	//
 	// example:
 	//
@@ -54,15 +54,21 @@ type DescribeUdmSnapshotsShrinkRequest struct {
 	//
 	// job-*********************
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The list of snapshot IDs.
+	// Deprecated
+	//
+	// The list of snapshot IDs. This parameter takes effect as a list of strings. Pass it in JSON array format, such as ["s-xxx1","s-xxx2"]. Passing it in object format returns a BadRequest error. Use JobId or InstanceId to filter and query snapshots.
+	//
+	// example:
+	//
+	// ["s-0xi5wj5*****v3j3bh2gj5","s-0xi5wj5*****v3j3bh2gj6"]
 	SnapshotIdsShrink *string `json:"SnapshotIds,omitempty" xml:"SnapshotIds,omitempty"`
-	// The type of the data source. Valid values:
+	// The data source type. Valid values:
 	//
-	// - **UDM_ECS**: ECS instance backup
+	// - **UDM_ECS**: Instance backup.
 	//
-	// - **UDM_ECS_DISK**: a disk backup subtask of an ECS instance backup
+	// - **UDM_ECS_DISK**: Cloud disk subtask for instance backup.
 	//
-	// - **UDM_DISK**: disk backup
+	// - **UDM_DISK**: Cloud disk backup.
 	//
 	// This parameter is required.
 	//
@@ -70,7 +76,7 @@ type DescribeUdmSnapshotsShrinkRequest struct {
 	//
 	// UDM_ECS
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The beginning of the time range to query. This value is a UNIX timestamp in seconds.
+	// The start time of the query. The value is a UNIX timestamp in seconds.
 	//
 	// This parameter is required.
 	//
@@ -78,7 +84,7 @@ type DescribeUdmSnapshotsShrinkRequest struct {
 	//
 	// 1642057551
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The region ID of the ECS instance.
+	// The region ID of the instance.
 	//
 	// This parameter is required.
 	//

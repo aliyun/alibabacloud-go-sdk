@@ -32,7 +32,7 @@ type UpgradeBackupClientsResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// Instance status of the ECS instances. If instance status of an ECS instance does not meet the requirements for installing the client and the request contains more than one InstanceId, this field returns the error message.
 	InstanceStatuses []*UpgradeBackupClientsResponseBodyInstanceStatuses `json:"InstanceStatuses,omitempty" xml:"InstanceStatuses,omitempty" type:"Repeated"`
-	// The return message. successful is returned for success, and the corresponding error message is returned if an error occurs.
+	// The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type UpgradeBackupClientsResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request is successful.
 	//
 	// - true: The request is successful.
 	//
@@ -54,7 +54,7 @@ type UpgradeBackupClientsResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The ID of the asynchronous task. You can call DescribeTask to obtain the task result.
+	// The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.
 	//
 	// example:
 	//
@@ -140,13 +140,13 @@ func (s *UpgradeBackupClientsResponseBody) Validate() error {
 type UpgradeBackupClientsResponseBodyInstanceStatuses struct {
 	// The returned error code. Valid values:
 	//
-	// - Empty: Indicates success.
+	// - Empty: The operation is successful.
 	//
-	// - **InstanceNotExists**: Indicates that the ECS instance does not exist.
+	// - **InstanceNotExists**: The ECS instance does not exist.
 	//
-	// - **InstanceNotRunning**: Indicates that the ECS instance is not in the Running state.
+	// - **InstanceNotRunning**: The ECS instance is not in the Running state.
 	//
-	// - **CloudAssistNotRunningOnInstance**: Indicates that Cloud Assistant is unavailable.
+	// - **CloudAssistNotRunningOnInstance**: Cloud Assistant is unavailable.
 	//
 	// example:
 	//
@@ -158,7 +158,7 @@ type UpgradeBackupClientsResponseBodyInstanceStatuses struct {
 	//
 	// i-0xi5w***v3j3bh2gj5
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Indicates whether the backup client can be installed on the ECS instance. Valid values:
+	// Indicates whether the backup client can be installed on the ECS instance.
 	//
 	// - true: The backup client can be installed.
 	//

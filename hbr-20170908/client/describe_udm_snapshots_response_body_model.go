@@ -24,13 +24,13 @@ type iDescribeUdmSnapshotsResponseBody interface {
 }
 
 type DescribeUdmSnapshotsResponseBody struct {
-	// The HTTP status code. A value of 200 indicates that the request was successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The message that is returned. If the request was successful, **successful*	- is returned. If the request failed, an error message is returned.
+	// The returned message. A value of successful is returned for successful calls, and an error message is returned for failed calls.
 	//
 	// example:
 	//
@@ -42,13 +42,13 @@ type DescribeUdmSnapshotsResponseBody struct {
 	//
 	// 51CDEECB-7001-51CC-94AC-2A0F2A4B71D2
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The details of the snapshots.
+	// The collection of snapshot details.
 	Snapshots []*DescribeUdmSnapshotsResponseBodySnapshots `json:"Snapshots,omitempty" xml:"Snapshots,omitempty" type:"Repeated"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: Successful.
 	//
-	// - false: The request failed.
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -144,37 +144,37 @@ type DescribeUdmSnapshotsResponseBodySnapshots struct {
 	//
 	// 600
 	ActualBytes *string `json:"ActualBytes,omitempty" xml:"ActualBytes,omitempty"`
-	// The special retention type. This parameter is valid only for special retention backups. Valid values:
+	// The advanced retention type. This parameter is valid only for backups with advanced retention. Valid values:
 	//
-	// - **WEEKLY**: weekly special retention backup
+	// - **WEEKLY**: Weekly advanced retention backup.
 	//
-	// - **MONTHLY**: monthly special retention backup
+	// - **MONTHLY**: Monthly advanced retention backup.
 	//
-	// - **YEARLY**: yearly special retention backup
+	// - **YEARLY**: Yearly advanced retention backup.
 	//
 	// example:
 	//
 	// WEEKLY
 	AdvancedRetentionType *string `json:"AdvancedRetentionType,omitempty" xml:"AdvancedRetentionType,omitempty"`
-	// The error message that is returned if the archiving fails.
+	// The archive error message.
 	//
 	// example:
 	//
 	// InternalError
 	ArchiveErrorMessage *string `json:"ArchiveErrorMessage,omitempty" xml:"ArchiveErrorMessage,omitempty"`
-	// The archiving status.
+	// The archive status.
 	//
 	// example:
 	//
 	// ARCHIVED
 	ArchiveStatus *string `json:"ArchiveStatus,omitempty" xml:"ArchiveStatus,omitempty"`
-	// The time when the archiving was triggered.
+	// The time when the archive is triggered.
 	//
 	// example:
 	//
 	// 1763373304
 	ArchiveTriggerTime *int64 `json:"ArchiveTriggerTime,omitempty" xml:"ArchiveTriggerTime,omitempty"`
-	// The backup type. The value **COMPLETE*	- indicates a full backup.
+	// The backup type. A value of **COMPLETE*	- indicates a full backup.
 	//
 	// example:
 	//
@@ -186,7 +186,7 @@ type DescribeUdmSnapshotsResponseBodySnapshots struct {
 	//
 	// 1000
 	BytesTotal *int64 `json:"BytesTotal,omitempty" xml:"BytesTotal,omitempty"`
-	// Indicates whether the disk backup point can be deleted. This parameter is valid only if **SourceType*	- is set to **UDM_ECS_DISK**.
+	// Indicates whether the cloud disk backup point can be deleted. This parameter is valid only when SourceType is set to UDM_ECS_DISK.
 	//
 	// if can be null:
 	// true
@@ -195,7 +195,7 @@ type DescribeUdmSnapshotsResponseBodySnapshots struct {
 	//
 	// false
 	CanBeDeleted *bool `json:"CanBeDeleted,omitempty" xml:"CanBeDeleted,omitempty"`
-	// The time when the backup snapshot was completed. This value is a UNIX timestamp in seconds.
+	// The completion time of the backup snapshot. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -207,27 +207,27 @@ type DescribeUdmSnapshotsResponseBodySnapshots struct {
 	//
 	// 1607436917
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the backup snapshot was created. This value is a UNIX timestamp in seconds.
+	// The creation time of the backup snapshot. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1642496679
 	CreatedTime *int64 `json:"CreatedTime,omitempty" xml:"CreatedTime,omitempty"`
-	// The details of the snapshot.
+	// The snapshot details.
 	Detail *DescribeUdmSnapshotsResponseBodySnapshotsDetail `json:"Detail,omitempty" xml:"Detail,omitempty" type:"Struct"`
-	// The ID of the disk. The disk can be a cloud disk or a local disk.
+	// The ID of the cloud disk or local disk.
 	//
 	// example:
 	//
 	// d-2ze86h5fga5rfwxxa8ef
 	DiskId *string `json:"DiskId,omitempty" xml:"DiskId,omitempty"`
-	// The time when the backup expires.
+	// The expiration time of the backup.
 	//
 	// example:
 	//
 	// 1640334062
 	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The ID of the ECS instance.
+	// The ECS instance ID.
 	//
 	// example:
 	//
@@ -239,13 +239,13 @@ type DescribeUdmSnapshotsResponseBodySnapshots struct {
 	//
 	// job-00030j3chkt******2
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The ID of the native snapshot.
+	// The ID of the snapshot.
 	//
 	// example:
 	//
 	// s-00047mg17p26x*****b
 	NativeSnapshotId *string `json:"NativeSnapshotId,omitempty" xml:"NativeSnapshotId,omitempty"`
-	// The information about the native snapshot.
+	// The snapshot information.
 	//
 	// example:
 	//
@@ -315,13 +315,13 @@ type DescribeUdmSnapshotsResponseBodySnapshots struct {
 	//
 	// example/
 	Prefix *string `json:"Prefix,omitempty" xml:"Prefix,omitempty"`
-	// The timestamp of the snapshot. This value is a UNIX timestamp in seconds.
+	// The timestamp of the snapshot. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1642496679
 	RealSnapshotTime *int64 `json:"RealSnapshotTime,omitempty" xml:"RealSnapshotTime,omitempty"`
-	// The retention period of the snapshot in days.
+	// The retention period of the snapshot. Unit: days.
 	//
 	// example:
 	//
@@ -339,37 +339,37 @@ type DescribeUdmSnapshotsResponseBodySnapshots struct {
 	//
 	// s-00047mxg17p26*****b
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
-	// The type of the data source. Valid values:
+	// The data source type. Valid values:
 	//
-	// - **UDM_ECS**: ECS instance backup
+	// - **UDM_ECS**: Instance backup.
 	//
-	// - **UDM_ECS_DISK**: a disk backup subtask of an ECS instance backup
+	// - **UDM_ECS_DISK**: Cloud disk subtask for instance backup.
 	//
-	// - **UDM_DISK**: disk backup
+	// - **UDM_DISK**: Cloud disk backup.
 	//
 	// example:
 	//
 	// UDM_ECS
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The time when the snapshot was started. This value is a UNIX timestamp in seconds.
+	// The start time of the snapshot. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1554347313
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The status of the backup snapshot. Valid values:
+	// The status of the backup snapshot job. Valid values:
 	//
-	// - **COMPLETE**: The backup is successful.
+	// - **COMPLETE**: Successful.
 	//
-	// - **PARTIAL_COMPLETE**: The backup is partially successful.
+	// - **PARTIAL_COMPLETE**: Partially successful.
 	//
-	// - **FAILED**: The backup failed.
+	// - **FAILED**: Failed.
 	//
 	// example:
 	//
 	// COMPLETE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The time when the backup snapshot was updated. This value is a UNIX timestamp in seconds.
+	// The update time of the backup snapshot. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -653,25 +653,25 @@ type DescribeUdmSnapshotsResponseBodySnapshotsDetail struct {
 	//
 	// CRASH
 	ConsistentLevel *string `json:"ConsistentLevel,omitempty" xml:"ConsistentLevel,omitempty"`
-	// Indicates whether the system disk is included.
+	// Indicates whether the system cloud disk is included.
 	//
 	// example:
 	//
 	// true
 	ContainOsDisk *bool `json:"ContainOsDisk,omitempty" xml:"ContainOsDisk,omitempty"`
-	// The type of the source disk.
+	// The category of the source disk.
 	//
 	// example:
 	//
 	// cloud_essd
 	DiskCategory *string `json:"DiskCategory,omitempty" xml:"DiskCategory,omitempty"`
-	// The name of the disk device.
+	// The name of the disk.
 	//
 	// example:
 	//
 	// /dev/xvdb
 	DiskDevName *string `json:"DiskDevName,omitempty" xml:"DiskDevName,omitempty"`
-	// The mapping between devices and backup point IDs.
+	// The mapping between devices and restore point IDs.
 	//
 	// example:
 	//
@@ -683,9 +683,9 @@ type DescribeUdmSnapshotsResponseBodySnapshotsDetail struct {
 	//
 	// }
 	DiskHbrSnapshotIdWithDeviceMap map[string]interface{} `json:"DiskHbrSnapshotIdWithDeviceMap,omitempty" xml:"DiskHbrSnapshotIdWithDeviceMap,omitempty"`
-	// The list of disk IDs that are included in the backup point.
+	// The list of cloud disk IDs backed up by the restore point.
 	DiskIdList []*string `json:"DiskIdList,omitempty" xml:"DiskIdList,omitempty" type:"Repeated"`
-	// The reason for the downgrade.
+	// The reason for downgrade.
 	//
 	// example:
 	//
@@ -697,17 +697,11 @@ type DescribeUdmSnapshotsResponseBodySnapshotsDetail struct {
 	//
 	// iZbpxxxxxxxxxxxxxxxxe2Z
 	HostName *string `json:"HostName,omitempty" xml:"HostName,omitempty"`
-	// The mapping between instance IDs and disk IDs.
+	// The mapping between instance IDs and cloud disk IDs.
 	//
 	// example:
 	//
-	// {
-	//
-	//     "i-bp1dlp0keohh7ids4uo6":"d-bp1e6427vhd320hifvs",
-	//
-	//     "i-bp1dlp0keohh7ids4uo6":"d-bp1e6427vhd320hifvd"
-	//
-	// }
+	// {"i-bp1dlp0keohh7ids4uo6":"d-bp1e6427vhd320hifvs"}
 	InstanceIdWithDiskIdListMap map[string]interface{} `json:"InstanceIdWithDiskIdListMap,omitempty" xml:"InstanceIdWithDiskIdListMap,omitempty"`
 	// The name of the instance.
 	//
@@ -721,15 +715,15 @@ type DescribeUdmSnapshotsResponseBodySnapshotsDetail struct {
 	//
 	// ecs.c6.xlarge
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// Indicates whether the backup is created for the instant clone feature.
+	// Indicates whether the backup is created by the instant clone feature.
 	//
 	// example:
 	//
 	// false
 	InstantAccess *bool `json:"InstantAccess,omitempty" xml:"InstantAccess,omitempty"`
-	// The list of native snapshot IDs. The native snapshot IDs in this list have a one-to-one correspondence with the disk IDs in the DiskIdList.
+	// The list of snapshot IDs, which correspond one-to-one with DiskIdList.
 	NativeSnapshotIdList []*string `json:"NativeSnapshotIdList,omitempty" xml:"NativeSnapshotIdList,omitempty" type:"Repeated"`
-	// The ID of the system disk.
+	// The ID of the system cloud disk.
 	//
 	// example:
 	//
@@ -747,7 +741,7 @@ type DescribeUdmSnapshotsResponseBodySnapshotsDetail struct {
 	//
 	// Debian  11.1 64 bit
 	OsNameEn *string `json:"OsNameEn,omitempty" xml:"OsNameEn,omitempty"`
-	// The type of the operating system. Valid values: linux, windows.
+	// The operating system type, such as Linux or Windows.
 	//
 	// example:
 	//
@@ -759,7 +753,7 @@ type DescribeUdmSnapshotsResponseBodySnapshotsDetail struct {
 	//
 	// PL0
 	PerformanceLevel *string `json:"PerformanceLevel,omitempty" xml:"PerformanceLevel,omitempty"`
-	// The operating system.
+	// The system platform.
 	//
 	// example:
 	//
@@ -771,7 +765,7 @@ type DescribeUdmSnapshotsResponseBodySnapshotsDetail struct {
 	//
 	// ssg-uf6856txcaq31uj***
 	SnapshotGroupId *string `json:"SnapshotGroupId,omitempty" xml:"SnapshotGroupId,omitempty"`
-	// Indicates whether the disk is a system disk.
+	// Indicates whether the disk is a system cloud disk.
 	//
 	// example:
 	//

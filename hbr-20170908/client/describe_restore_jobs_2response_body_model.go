@@ -28,13 +28,13 @@ type iDescribeRestoreJobs2ResponseBody interface {
 }
 
 type DescribeRestoreJobs2ResponseBody struct {
-	// The HTTP status code. A status code of 200 indicates that the request is successful.
+	// The return code. A value of 200 indicates that the request is successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The message returned. If the request is successful, successful is returned. If the request fails, an error message is returned.
+	// The return message. If the request is successful, "successful" is returned. If the request fails, an error message is returned.
 	//
 	// example:
 	//
@@ -52,15 +52,12 @@ type DescribeRestoreJobs2ResponseBody struct {
 	//
 	// 1
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
-	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// example:
-	//
-	// {\"RestoreJob\": []}
+	RequestId   *string                                      `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	RestoreJobs *DescribeRestoreJobs2ResponseBodyRestoreJobs `json:"RestoreJobs,omitempty" xml:"RestoreJobs,omitempty" type:"Struct"`
 	// Indicates whether the request is successful. Valid values:
 	//
@@ -72,7 +69,7 @@ type DescribeRestoreJobs2ResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//

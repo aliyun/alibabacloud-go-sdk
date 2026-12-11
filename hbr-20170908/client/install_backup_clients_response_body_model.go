@@ -32,7 +32,7 @@ type InstallBackupClientsResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The ECS instance status.
 	InstanceStatuses []*InstallBackupClientsResponseBodyInstanceStatuses `json:"InstanceStatuses,omitempty" xml:"InstanceStatuses,omitempty" type:"Repeated"`
-	// The return message. Generally, successful is returned when the request is successful, and a specific error message is returned when an error occurs.
+	// The returned message. successful is returned if the request is successful, and an error message is returned if an error occurs.
 	//
 	// example:
 	//
@@ -138,9 +138,9 @@ func (s *InstallBackupClientsResponseBody) Validate() error {
 }
 
 type InstallBackupClientsResponseBodyInstanceStatuses struct {
-	// The error code returned. Valid values:
+	// The returned error code. Valid values:
 	//
-	// - Empty: The request is successful.
+	// - Empty: The call is successful.
 	//
 	// - **InstanceNotExists**: The ECS instance does not exist.
 	//
