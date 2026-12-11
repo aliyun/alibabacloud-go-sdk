@@ -28,11 +28,11 @@ type iListCertificatesRequest interface {
 type ListCertificatesRequest struct {
 	// The source of the certificate. Valid values:
 	//
-	// - BUY: a formal certificate.
+	// - BUY: Purchased certificate.
 	//
-	// - TEST: a test certificate.
+	// - TEST: Test certificate.
 	//
-	// - UPLOAD: an uploaded certificate.
+	// - UPLOAD: Uploaded certificate.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListCertificatesRequest struct {
 	//
 	// - **revoked**: Revoked.
 	//
-	// - **willExpire**: About to expire.
+	// - **willExpire**: Expiring soon.
 	//
 	// - **expired**: Expired.
 	//
@@ -52,7 +52,7 @@ type ListCertificatesRequest struct {
 	//
 	// issued
 	CertificateStatus *string `json:"CertificateStatus,omitempty" xml:"CertificateStatus,omitempty"`
-	// The page number of the current page.
+	// The current page number.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type ListCertificatesRequest struct {
 	//
 	// cas-ivauto-hqito6
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The keyword for fuzzy match. The keyword is matched against domain names, names, and corresponding resource IDs.
+	// The keyword for fuzzy match. It matches domain names, certificate names, and corresponding resource IDs.
 	//
 	// example:
 	//

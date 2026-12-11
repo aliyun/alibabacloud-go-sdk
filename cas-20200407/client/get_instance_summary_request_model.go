@@ -14,7 +14,7 @@ type iGetInstanceSummaryRequest interface {
 }
 
 type GetInstanceSummaryRequest struct {
-	// The instance type. Valid values: BUY: a paid certificate. TEST: a test certificate.
+	// The instance type. Valid values: BUY: official certificate. TEST: test certificate.
 	//
 	// example:
 	//

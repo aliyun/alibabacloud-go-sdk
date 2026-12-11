@@ -26,19 +26,19 @@ type iListInstancesResponseBody interface {
 }
 
 type ListInstancesResponseBody struct {
-	// The current page number displayed during paging in a paged query.
+	// The current page number for paging in the paged query.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The number of unmanaged instances.
+	// The number of instances for which hosting is disabled.
 	//
 	// example:
 	//
 	// 80
 	DisableReissueCount *int64 `json:"DisableReissueCount,omitempty" xml:"DisableReissueCount,omitempty"`
-	// The number of managed instances.
+	// The number of instances for which hosting is enabled.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type ListInstancesResponseBody struct {
 	//
 	// 12345678-1234-1234-1234-123456789ABC
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The number of records returned on each page.
+	// The number of entries returned per page.
 	//
 	// example:
 	//
@@ -151,7 +151,7 @@ func (s *ListInstancesResponseBody) Validate() error {
 }
 
 type ListInstancesResponseBodyInstanceList struct {
-	// Indicates whether automatic management is enabled. Valid values:
+	// Specifies whether automatic hosting is enabled. Valid values:
 	//
 	// - enable: Enabled.
 	//
@@ -165,25 +165,25 @@ type ListInstancesResponseBodyInstanceList struct {
 	//
 	// - **enable**: Auto-renewal.
 	//
-	// - **disable**: Manual renewal. You will receive a notification in the console before the instance expires.
+	// - **disable**: Manual renewal. An internal message is sent before the instance expires.
 	//
 	// example:
 	//
 	// enable
 	AutoRenewalStatus *string `json:"AutoRenewalStatus,omitempty" xml:"AutoRenewalStatus,omitempty"`
-	// The CA brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+	// The certification authority (CA) brand, such as WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, or Alibaba.
 	//
 	// example:
 	//
 	// DigiCert
 	Brand *string `json:"Brand,omitempty" xml:"Brand,omitempty"`
-	// The global certificate ID. The format is Certificate ID + "-" + Site region ID. It is commonly used in various Alibaba Cloud services.
+	// The global certificate ID. The format is Certificate ID + "-" + Site region ID. This ID is commonly used across Alibaba Cloud services.
 	//
 	// - For the China site, the format is Certificate ID + "-cn-hangzhou".
 	//
-	// - For the international site, the format is Certificate ID + "-ap-southeast-1".
+	// - For the International site, the format is Certificate ID + "-ap-southeast-1".
 	//
-	// For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and for the international site, it is "123-ap-southeast-1".
+	// For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and the CertIdentifier for the International site is "123-ap-southeast-1".
 	//
 	// example:
 	//
@@ -195,31 +195,31 @@ type ListInstancesResponseBodyInstanceList struct {
 	//
 	// abc.com,www.abc.com
 	CertificateDomain *string `json:"CertificateDomain,omitempty" xml:"CertificateDomain,omitempty"`
-	// The certificate ID.
+	// The ID of the certificate.
 	//
 	// example:
 	//
 	// 18541349
 	CertificateId *int64 `json:"CertificateId,omitempty" xml:"CertificateId,omitempty"`
-	// The certificate name.
+	// The name of the certificate.
 	//
 	// example:
 	//
 	// cert-13216408
 	CertificateName *string `json:"CertificateName,omitempty" xml:"CertificateName,omitempty"`
-	// The expiration time of the latest certificate. The value is a timestamp accurate to seconds. If the certificate is not issued, this parameter is empty.
+	// The end time of the latest certificate. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, an empty value is returned.
 	//
 	// example:
 	//
 	// 1801324800000
 	CertificateNotAfter *int64 `json:"CertificateNotAfter,omitempty" xml:"CertificateNotAfter,omitempty"`
-	// The start time of the latest certificate. The value is a timestamp accurate to seconds. If the certificate is not issued, this parameter is empty.
+	// The start time of the latest certificate. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, an empty value is returned.
 	//
 	// example:
 	//
 	// 1776988800000
 	CertificateNotBefore *int64 `json:"CertificateNotBefore,omitempty" xml:"CertificateNotBefore,omitempty"`
-	// The revocation time of the latest certificate. The value is a timestamp accurate to seconds.
+	// The revocation time of the latest certificate. The value is a UNIX timestamp accurate to seconds.
 	//
 	// example:
 	//
@@ -231,7 +231,7 @@ type ListInstancesResponseBodyInstanceList struct {
 	//
 	// - **revoked**: Revoked.
 	//
-	// - **willExpire**: Expiring soon.
+	// - **willExpire**: About to expire.
 	//
 	// - **expired**: Expired.
 	//
@@ -257,29 +257,25 @@ type ListInstancesResponseBodyInstanceList struct {
 	//
 	// 1
 	FullDomainCount *int32 `json:"FullDomainCount,omitempty" xml:"FullDomainCount,omitempty"`
-	// The expiration time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
+	// The expiration time of the instance. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, an empty value is returned.
 	//
 	// example:
 	//
 	// 1801324800000
 	InstanceEndTime *int64 `json:"InstanceEndTime,omitempty" xml:"InstanceEndTime,omitempty"`
-	// The instance ID.
+	// The ID of the instance.
 	//
 	// example:
 	//
 	// cas_dv-cn-123
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The start time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
+	// The start time of the instance. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, an empty value is returned.
 	//
 	// example:
 	//
 	// 1801324800000
 	InstanceStartTime *int64 `json:"InstanceStartTime,omitempty" xml:"InstanceStartTime,omitempty"`
-	// The instance type. Valid values:
-	//
-	// - BUY: Official certificate.
-	//
-	// - TEST: Test certificate.
+	// The instance type. Valid values: BUY (formal certificate) and TEST (test certificate).
 	//
 	// example:
 	//
@@ -301,25 +297,31 @@ type ListInstancesResponseBodyInstanceList struct {
 	//
 	// RSA_2048
 	KeyAlgorithm *string `json:"KeyAlgorithm,omitempty" xml:"KeyAlgorithm,omitempty"`
-	// The end time of the instance purchase. The value is a timestamp accurate to seconds. This parameter is used to determine the purchase duration of the instance.
+	// The end time of the instance purchase. The value is a UNIX timestamp accurate to seconds. This parameter is used to determine the purchase duration of the instance.
 	//
 	// example:
 	//
 	// 1801324800000
 	OrderEndTime *int64 `json:"OrderEndTime,omitempty" xml:"OrderEndTime,omitempty"`
-	// The start time of the instance purchase. The value is a timestamp accurate to seconds. This parameter is used to determine the refund time limit.
+	// The start time of the instance purchase. The value is a UNIX timestamp accurate to seconds. This parameter is used to determine the refund time limit.
 	//
 	// example:
 	//
 	// 1801324800000
 	OrderStartTime *int64 `json:"OrderStartTime,omitempty" xml:"OrderStartTime,omitempty"`
+	// The ID of the source account for sharing. This parameter is returned only for shared resources, not for self-owned resources.
+	//
+	// example:
+	//
+	// 1234567890123456
+	OwnerUserId *int64 `json:"OwnerUserId,omitempty" xml:"OwnerUserId,omitempty"`
 	// The result returned by the CA during the last certificate operation.
 	//
 	// example:
 	//
 	// pending
 	PendingResult *string `json:"PendingResult,omitempty" xml:"PendingResult,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
@@ -337,23 +339,23 @@ type ListInstancesResponseBodyInstanceList struct {
 	//
 	// - **pending**: Under review. The latest certificate is submitted for review.
 	//
-	// - **willExpire**: Expiring soon.
+	// - **willExpire**: The instance is about to expire.
 	//
-	// - **expired**: Expired.
+	// - **expired**: The instance has expired.
 	//
 	// - **refund**: Refunded.
 	//
 	// - **normal**: Normal.
 	//
-	// - **closed**: Closed. The instance cannot be used.
+	// - **closed**: Closed and unavailable.
 	//
 	// example:
 	//
 	// inactive
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The list of cloud services where the latest certificate is deployed.
+	// The list of cloud services to which the latest certificate is deployed.
 	UsingProductList []*string `json:"UsingProductList,omitempty" xml:"UsingProductList,omitempty" type:"Repeated"`
-	// The edition. Valid values: basic, standard, professional, and ultimate.
+	// The edition type. Valid values: basic, standard, professional, and ultimate.
 	//
 	// example:
 	//
@@ -457,6 +459,10 @@ func (s *ListInstancesResponseBodyInstanceList) GetOrderEndTime() *int64 {
 
 func (s *ListInstancesResponseBodyInstanceList) GetOrderStartTime() *int64 {
 	return s.OrderStartTime
+}
+
+func (s *ListInstancesResponseBodyInstanceList) GetOwnerUserId() *int64 {
+	return s.OwnerUserId
 }
 
 func (s *ListInstancesResponseBodyInstanceList) GetPendingResult() *string {
@@ -589,6 +595,11 @@ func (s *ListInstancesResponseBodyInstanceList) SetOrderEndTime(v int64) *ListIn
 
 func (s *ListInstancesResponseBodyInstanceList) SetOrderStartTime(v int64) *ListInstancesResponseBodyInstanceList {
 	s.OrderStartTime = &v
+	return s
+}
+
+func (s *ListInstancesResponseBodyInstanceList) SetOwnerUserId(v int64) *ListInstancesResponseBodyInstanceList {
+	s.OwnerUserId = &v
 	return s
 }
 

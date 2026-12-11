@@ -55,6 +55,8 @@ type iGetUserCertificateDetailResponseBody interface {
 	GetOrderId() *int64
 	SetOrgName(v string) *GetUserCertificateDetailResponseBody
 	GetOrgName() *string
+	SetOwnerUserId(v int64) *GetUserCertificateDetailResponseBody
+	GetOwnerUserId() *int64
 	SetProvince(v string) *GetUserCertificateDetailResponseBody
 	GetProvince() *string
 	SetRequestId(v string) *GetUserCertificateDetailResponseBody
@@ -84,7 +86,7 @@ type GetUserCertificateDetailResponseBody struct {
 	//
 	// RSA
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// Indicates whether the certificate was purchased from Alibaba Cloud. Valid values:
+	// Indicates whether the certificate was purchased on Alibaba Cloud. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -94,7 +96,7 @@ type GetUserCertificateDetailResponseBody struct {
 	//
 	// true
 	BuyInAliyun *bool `json:"BuyInAliyun,omitempty" xml:"BuyInAliyun,omitempty"`
-	// The certificate content that uses a non-Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+	// The certificate content for non-SM algorithms. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
 	//
 	// example:
 	//
@@ -102,7 +104,7 @@ type GetUserCertificateDetailResponseBody struct {
 	Cert *string `json:"Cert,omitempty" xml:"Cert,omitempty"`
 	// The certificate chain information.
 	CertChain []*GetUserCertificateDetailResponseBodyCertChain `json:"CertChain,omitempty" xml:"CertChain,omitempty" type:"Repeated"`
-	// The certificate ID appended with "-cn-hangzhou". For example, if the certificate ID is 123, the CertIdentifier is "123-cn-hangzhou".
+	// The certificate identifier, which is in the format of certificate ID + "-cn-hangzhou". For example, if the certificate ID is 123, the certificate identifier is 123-cn-hangzhou.
 	//
 	// example:
 	//
@@ -114,7 +116,7 @@ type GetUserCertificateDetailResponseBody struct {
 	//
 	// E696C2DB574DF99467A90BEF62B341294A9B0C731D228A0BD38265E1467D8EF0
 	CertSha2 *string `json:"CertSha2,omitempty" xml:"CertSha2,omitempty"`
-	// The city where the company or organization of the certificate purchaser is located.
+	// The city where the company or organization to which the user who purchased the certificate belongs is located.
 	//
 	// example:
 	//
@@ -126,13 +128,13 @@ type GetUserCertificateDetailResponseBody struct {
 	//
 	// *.com
 	Common *string `json:"Common,omitempty" xml:"Common,omitempty"`
-	// The country where the company or organization of the certificate purchaser is located.
+	// The country where the company or organization to which the user who purchased the certificate belongs is located.
 	//
 	// example:
 	//
 	// CN
 	Country *string `json:"Country,omitempty" xml:"Country,omitempty"`
-	// The encryption certificate content in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+	// The content of the encryption certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
 	//
 	// example:
 	//
@@ -142,7 +144,7 @@ type GetUserCertificateDetailResponseBody struct {
 	//
 	// -----END CERTIFICATE-----
 	EncryptCert *string `json:"EncryptCert,omitempty" xml:"EncryptCert,omitempty"`
-	// The private key of the encryption certificate in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+	// The private key content of the encryption certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
 	//
 	// example:
 	//
@@ -152,7 +154,7 @@ type GetUserCertificateDetailResponseBody struct {
 	//
 	// -----END EC PRIVATE KEY-----
 	EncryptPrivateKey *string `json:"EncryptPrivateKey,omitempty" xml:"EncryptPrivateKey,omitempty"`
-	// The certificate expiration date in the format of YYYY-MM-DD.
+	// The expiration date of the certificate. Format: YYYY-MM-DD.
 	//
 	// example:
 	//
@@ -192,7 +194,7 @@ type GetUserCertificateDetailResponseBody struct {
 	//
 	// Digicert
 	Issuer *string `json:"Issuer,omitempty" xml:"Issuer,omitempty"`
-	// The private key that uses a non-Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+	// The private key for non-SM algorithms. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
 	//
 	// example:
 	//
@@ -222,19 +224,25 @@ type GetUserCertificateDetailResponseBody struct {
 	//
 	// 123456
 	OrderId *int64 `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The name of the company or organization to which the certificate purchaser belongs.
+	// The name of the company or organization to which the user who purchased the certificate belongs.
 	//
 	// example:
 	//
 	// Alibaba
 	OrgName *string `json:"OrgName,omitempty" xml:"OrgName,omitempty"`
-	// The province where the company or organization of the certificate purchaser is located.
+	// The ID of the account that shared the resource. This field is returned only for shared resources, not for owned resources.
+	//
+	// example:
+	//
+	// 1234567890123456
+	OwnerUserId *int64 `json:"OwnerUserId,omitempty" xml:"OwnerUserId,omitempty"`
+	// The province where the company or organization to which the user who purchased the certificate belongs is located.
 	//
 	// example:
 	//
 	// zhejiang
 	Province *string `json:"Province,omitempty" xml:"Province,omitempty"`
-	// The request ID. Alibaba Cloud generates a unique identifier for each request, which can be used to troubleshoot issues.
+	// The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
 	//
 	// example:
 	//
@@ -264,7 +272,7 @@ type GetUserCertificateDetailResponseBody struct {
 	//
 	// 573415B23243066AD345AE5A57BD0FAE94F598BDD06D906278B5FF318F090FC8
 	Sha2 *string `json:"Sha2,omitempty" xml:"Sha2,omitempty"`
-	// The signing certificate content in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+	// The content of the signing certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
 	//
 	// example:
 	//
@@ -274,7 +282,7 @@ type GetUserCertificateDetailResponseBody struct {
 	//
 	// -----END CERTIFICATE-----
 	SignCert *string `json:"SignCert,omitempty" xml:"SignCert,omitempty"`
-	// The private key of the signing certificate in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+	// The private key content of the signing certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
 	//
 	// example:
 	//
@@ -284,7 +292,7 @@ type GetUserCertificateDetailResponseBody struct {
 	//
 	// -----END EC PRIVATE KEY-----
 	SignPrivateKey *string `json:"SignPrivateKey,omitempty" xml:"SignPrivateKey,omitempty"`
-	// The certificate issuance date in the format of YYYY-MM-DD.
+	// The issuance date of the certificate. Format: YYYY-MM-DD.
 	//
 	// example:
 	//
@@ -392,6 +400,10 @@ func (s *GetUserCertificateDetailResponseBody) GetOrderId() *int64 {
 
 func (s *GetUserCertificateDetailResponseBody) GetOrgName() *string {
 	return s.OrgName
+}
+
+func (s *GetUserCertificateDetailResponseBody) GetOwnerUserId() *int64 {
+	return s.OwnerUserId
 }
 
 func (s *GetUserCertificateDetailResponseBody) GetProvince() *string {
@@ -549,6 +561,11 @@ func (s *GetUserCertificateDetailResponseBody) SetOrgName(v string) *GetUserCert
 	return s
 }
 
+func (s *GetUserCertificateDetailResponseBody) SetOwnerUserId(v int64) *GetUserCertificateDetailResponseBody {
+	s.OwnerUserId = &v
+	return s
+}
+
 func (s *GetUserCertificateDetailResponseBody) SetProvince(v string) *GetUserCertificateDetailResponseBody {
 	s.Province = &v
 	return s
@@ -622,7 +639,7 @@ func (s *GetUserCertificateDetailResponseBody) Validate() error {
 }
 
 type GetUserCertificateDetailResponseBodyCertChain struct {
-	// The common name in the certificate chain.
+	// The common name of the certificate chain.
 	//
 	// example:
 	//
@@ -634,19 +651,19 @@ type GetUserCertificateDetailResponseBodyCertChain struct {
 	//
 	// Encryption Everywhere DV TLS CA - G2
 	IssuerCommonName *string `json:"IssuerCommonName,omitempty" xml:"IssuerCommonName,omitempty"`
-	// The end time of the certificate chain validity period.
+	// The end time of the validity period for the corresponding certificate chain.
 	//
 	// example:
 	//
 	// 17352613180000
 	NotAfter *int64 `json:"NotAfter,omitempty" xml:"NotAfter,omitempty"`
-	// The start time of the certificate chain validity period.
+	// The start time of the validity period for the corresponding certificate chain.
 	//
 	// example:
 	//
 	// 17322633180000
 	NotBefore *int64 `json:"NotBefore,omitempty" xml:"NotBefore,omitempty"`
-	// The remaining days of the certificate chain validity period.
+	// The remaining validity period of the certificate chain.
 	//
 	// example:
 	//

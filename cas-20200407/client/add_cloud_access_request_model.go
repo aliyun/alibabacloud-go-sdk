@@ -18,33 +18,33 @@ type iAddCloudAccessRequest interface {
 }
 
 type AddCloudAccessRequest struct {
-	// The cloud service provider. Currently, only Tencent Cloud (**Tencent**) is supported. Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.
+	// The cloud service provider. Currently, only Tencent Cloud (**Tencent**) is supported. Note: This parameter is actually required. If it is not provided, the API returns a MissingParameter (400) error.
 	//
 	// example:
 	//
 	// Tencent
 	CloudName *string `json:"CloudName,omitempty" xml:"CloudName,omitempty"`
-	// The secret ID for accessing the cloud resource set. Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.
+	// The secret ID for accessing cloud resource sets. Note: This parameter is actually required. If it is not provided, the API returns a MissingParameter (400) error.
 	//
 	// example:
 	//
-	// xcxx
+	// SecretId
 	SecretId *string `json:"SecretId,omitempty" xml:"SecretId,omitempty"`
-	// The access key secret. Valid values:
+	// The secret of the access key. Valid values:
 	//
 	// 1. If AkType is set to primary:
 	//
-	// - **Tencent**: The SecretAccessKey of the primary account.
+	// - **Tencent**: the SecretAccessKey of the primary account
 	//
 	// 2. If AkType is set to sub:
 	//
-	// - **Tencent**: The SecretAccessKey of the sub-account.
+	// - **Tencent**: the SecretAccessKey of the sub-account
 	//
-	// Note: This parameter is required. If it is not specified, the API returns a MissingParameter (400) error.
+	// Note: This parameter is actually required. If it is not provided, the API returns a MissingParameter (400) error.
 	//
 	// example:
 	//
-	// xxx
+	// SecretKey
 	SecretKey *string `json:"SecretKey,omitempty" xml:"SecretKey,omitempty"`
 }
 

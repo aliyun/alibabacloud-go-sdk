@@ -36,7 +36,7 @@ type iListInstancesRequest interface {
 }
 
 type ListInstancesRequest struct {
-	// Specifies whether the instance is managed. Valid values:
+	// The hosting status. Valid values:
 	//
 	// - 1: Managed.
 	//
@@ -58,7 +58,7 @@ type ListInstancesRequest struct {
 	//
 	// - **revoked**: Revoked.
 	//
-	// - **willExpire**: Expiring soon.
+	// - **willExpire**: About to expire.
 	//
 	// - **expired**: Expired.
 	//
@@ -72,29 +72,25 @@ type ListInstancesRequest struct {
 	//
 	// DV
 	CertificateType *string `json:"CertificateType,omitempty" xml:"CertificateType,omitempty"`
-	// The paging Settings for the current page number in a paged query. Default value: **1**.
+	// The paging Settings for the page number of the current page in a paged query. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The instance type. Valid values:
-	//
-	// - BUY: Official certificate.
-	//
-	// - TEST: Test certificate.
+	// The instance type. Valid values: BUY (formal certificate) and TEST (test certificate).
 	//
 	// example:
 	//
 	// BUY
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The keyword for fuzzy search. It matches domain names, instance names, or corresponding resource IDs.
+	// The keyword for fuzzy match. It matches domain names, instance names, or resource IDs.
 	//
 	// example:
 	//
 	// test
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
@@ -122,21 +118,21 @@ type ListInstancesRequest struct {
 	//
 	// - **pending**: Under review. The latest certificate is submitted for review.
 	//
-	// - **willExpire**: Expiring soon.
+	// - **willExpire**: The instance is about to expire.
 	//
-	// - **expired**: Expired.
+	// - **expired**: The instance has expired.
 	//
 	// - **refund**: Refunded.
 	//
 	// - **normal**: Normal.
 	//
-	// - **closed**: Closed. The instance cannot be used.
+	// - **closed**: Closed and unavailable.
 	//
 	// example:
 	//
 	// inactive
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The edition. Valid values: basic, standard, professional, and ultimate.
+	// The edition type. Valid values: basic (Basic Edition), standard (Standard Edition), professional (Professional Edition), and ultimate (Ultimate Edition).
 	//
 	// example:
 	//

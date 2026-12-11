@@ -49,6 +49,8 @@ type iGetCertificateDetailResponseBody interface {
 	GetNotAfter() *int64
 	SetNotBefore(v int64) *GetCertificateDetailResponseBody
 	GetNotBefore() *int64
+	SetOwnerUserId(v int64) *GetCertificateDetailResponseBody
+	GetOwnerUserId() *int64
 	SetRequestId(v string) *GetCertificateDetailResponseBody
 	GetRequestId() *string
 	SetSerial(v string) *GetCertificateDetailResponseBody
@@ -62,31 +64,31 @@ type iGetCertificateDetailResponseBody interface {
 }
 
 type GetCertificateDetailResponseBody struct {
-	// The certificate algorithm.
+	// The certificate algorithm. Valid values:
 	//
-	// - **RSA**: RSA algorithm.
+	// - **RSA**: the RSA algorithm.
 	//
-	// - **ECC**: ECC algorithm.
+	// - **ECC**: the ECC algorithm.
 	//
-	// - **SM2**: SM2 algorithm.
+	// - **SM2**: the SM2 algorithm.
 	//
 	// example:
 	//
 	// RSA
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The global certificate ID in the format of certificate ID + "-" + site region ID. This ID is commonly used across Alibaba Cloud services.
+	// The global certificate ID. The format is certificate ID + "-" + site region ID. This ID is commonly used across various Alibaba Cloud services.
 	//
-	//   --For the China site, the value is certificate ID + "-cn-hangzhou".
+	//   -- For the China site, the format is certificate ID + "-cn-hangzhou".
 	//
-	// For the International site, the value is certificate ID + "-ap-southeast-1".
+	// For the international site, the format is certificate ID + "-ap-southeast-1".
 	//
-	// For example, if the certificate ID is 123, the CertIdentifier on the China site is "123-cn-hangzhou", and the CertIdentifier on the International site is "123-ap-southeast-1".
+	// For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and the CertIdentifier for the international site is "123-ap-southeast-1".
 	//
 	// example:
 	//
 	// 21912069-cn-hangzhou
 	CertIdentifier *string `json:"CertIdentifier,omitempty" xml:"CertIdentifier,omitempty"`
-	// The certificate chain information list.
+	// The list of certificate chain information.
 	CertificateChainList []*GetCertificateDetailResponseBodyCertificateChainList `json:"CertificateChainList,omitempty" xml:"CertificateChainList,omitempty" type:"Repeated"`
 	// The certificate ID.
 	//
@@ -100,27 +102,27 @@ type GetCertificateDetailResponseBody struct {
 	//
 	// 123
 	CertificateName *string `json:"CertificateName,omitempty" xml:"CertificateName,omitempty"`
-	// The certificate source.
+	// The source of the certificate. Valid values:
 	//
-	// - BUY: Purchased certificate.
+	// - BUY: a purchased certificate.
 	//
-	// - TEST: Test certificate.
+	// - TEST: a test certificate.
 	//
-	// - UPLOAD: Uploaded certificate.
+	// - UPLOAD: an uploaded certificate.
 	//
 	// example:
 	//
 	// BUY
 	CertificateSource *string `json:"CertificateSource,omitempty" xml:"CertificateSource,omitempty"`
-	// The certificate status.
+	// The status of the certificate. Valid values:
 	//
-	// - **issued**: Issued.
+	// - **issued**: The certificate is issued.
 	//
-	// - **revoked**: Revoked.
+	// - **revoked**: The certificate is revoked.
 	//
-	// - **willExpire**: About to expire.
+	// - **willExpire**: The certificate is about to expire.
 	//
-	// - **expired**: Expired.
+	// - **expired**: The certificate has expired.
 	//
 	// example:
 	//
@@ -132,7 +134,7 @@ type GetCertificateDetailResponseBody struct {
 	//
 	// www.example.com
 	CommonName *string `json:"CommonName,omitempty" xml:"CommonName,omitempty"`
-	// The company information ID associated with the certificate application. This value is empty for DV certificates.
+	// The ID of the company information associated with the certificate application. This parameter is empty for DV certificates.
 	//
 	// example:
 	//
@@ -152,11 +154,11 @@ type GetCertificateDetailResponseBody struct {
 	Csr *string `json:"Csr,omitempty" xml:"Csr,omitempty"`
 	// The deployment information in JSON format:
 	//
-	// --Scope: Valid values are all/server. The value is all if the certificate has a private key, or server if it does not.
+	// --Scope: Valid values are all and server. If the certificate has a private key, the value is all. If the certificate does not have a private key, the value is server.
 	//
-	// --ServerName: The name of the server associated with the certificate instance.
+	// --ServerName: the name of the server associated with the certificate instance.
 	//
-	// --ResourceInstanceId: The resource identifier of the server associated with the certificate instance.
+	// --ResourceInstanceId: the resource ID of the server associated with the certificate instance.
 	//
 	// example:
 	//
@@ -170,13 +172,13 @@ type GetCertificateDetailResponseBody struct {
 	//
 	// }
 	DeploymentDesc *string `json:"DeploymentDesc,omitempty" xml:"DeploymentDesc,omitempty"`
-	// All domain names included in the certificate. Multiple domain names are separated by commas (,).
+	// All domain names included in the certificate. Multiple domain names are separated by commas.
 	//
 	// example:
 	//
 	// aliyundoc.com,example.aliyundoc.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// Indicates whether a private key exists on the backend for the current certificate. Valid values:
+	// Indicates whether a private key exists in the backend for the current certificate. Valid values:
 	//
 	// - **true**
 	//
@@ -192,23 +194,23 @@ type GetCertificateDetailResponseBody struct {
 	//
 	// 123
 	FingerPrint *string `json:"FingerPrint,omitempty" xml:"FingerPrint,omitempty"`
-	// The instance ID.
+	// The ID of the instance.
 	//
 	// example:
 	//
 	// cas_dv-cn-123
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The certificate issue authority.
+	// The certificate issuing authority.
 	//
 	// example:
 	//
 	// Digicert
 	Issuer *string `json:"Issuer,omitempty" xml:"Issuer,omitempty"`
-	// The key algorithm length.
+	// The length of the key algorithm.
 	//
-	// - The RSA algorithm length is typically 2048, 3072, or 4096.
+	// - For the RSA algorithm, the length is generally 2048, 3072, or 4096.
 	//
-	// - The ECC and SM2 algorithm length is typically 256.
+	// - For the ECC and SM2 algorithms, the length is generally 256.
 	//
 	// example:
 	//
@@ -226,7 +228,13 @@ type GetCertificateDetailResponseBody struct {
 	//
 	// 17321613180000
 	NotBefore *int64 `json:"NotBefore,omitempty" xml:"NotBefore,omitempty"`
-	// The request ID. Alibaba Cloud generates a unique identifier for each request. You can use this ID to troubleshoot issues.
+	// The ID of the source account for sharing. This parameter is returned only for shared resources and is not returned for owned resources.
+	//
+	// example:
+	//
+	// 1234567890123456
+	OwnerUserId *int64 `json:"OwnerUserId,omitempty" xml:"OwnerUserId,omitempty"`
+	// The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
 	//
 	// example:
 	//
@@ -238,11 +246,11 @@ type GetCertificateDetailResponseBody struct {
 	//
 	// 123
 	Serial *string `json:"Serial,omitempty" xml:"Serial,omitempty"`
-	// The list of Subject Alternative Names (SANs) of the certificate, returned in array format. This corresponds to the `Subject Alternative Name` field of the certificate.
+	// The list of subject alternative names of the certificate in array format. This corresponds to the `Subject Alternative Name` field of the certificate.
 	SubjectAlternativeNames []*string `json:"SubjectAlternativeNames,omitempty" xml:"SubjectAlternativeNames,omitempty" type:"Repeated"`
-	// The tag list.
+	// The list of tags.
 	Tags []*GetCertificateDetailResponseBodyTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The list of Alibaba Cloud services to which the certificate is currently deployed.
+	// The list of cloud services to which the current certificate is being deployed.
 	UsingProductList []*string `json:"UsingProductList,omitempty" xml:"UsingProductList,omitempty" type:"Repeated"`
 }
 
@@ -332,6 +340,10 @@ func (s *GetCertificateDetailResponseBody) GetNotAfter() *int64 {
 
 func (s *GetCertificateDetailResponseBody) GetNotBefore() *int64 {
 	return s.NotBefore
+}
+
+func (s *GetCertificateDetailResponseBody) GetOwnerUserId() *int64 {
+	return s.OwnerUserId
 }
 
 func (s *GetCertificateDetailResponseBody) GetRequestId() *string {
@@ -454,6 +466,11 @@ func (s *GetCertificateDetailResponseBody) SetNotBefore(v int64) *GetCertificate
 	return s
 }
 
+func (s *GetCertificateDetailResponseBody) SetOwnerUserId(v int64) *GetCertificateDetailResponseBody {
+	s.OwnerUserId = &v
+	return s
+}
+
 func (s *GetCertificateDetailResponseBody) SetRequestId(v string) *GetCertificateDetailResponseBody {
 	s.RequestId = &v
 	return s
@@ -520,13 +537,13 @@ type GetCertificateDetailResponseBodyCertificateChainList struct {
 	//
 	// 17321613180000
 	NotBefore *int64 `json:"NotBefore,omitempty" xml:"NotBefore,omitempty"`
-	// The remaining days of the certificate chain validity period.
+	// The remaining validity period of the certificate chain in days.
 	//
 	// example:
 	//
 	// 10
 	RemainDay *int32 `json:"RemainDay,omitempty" xml:"RemainDay,omitempty"`
-	// The common name of the certificate chain.
+	// The subject name of the certificate chain.
 	//
 	// example:
 	//
@@ -592,7 +609,7 @@ func (s *GetCertificateDetailResponseBodyCertificateChainList) Validate() error 
 }
 
 type GetCertificateDetailResponseBodyTags struct {
-	// The tag key of the instance. Valid values of N: **1*	- to **20**. The tag key cannot be an empty string.
+	// The tag key of the instance. Valid values of N: **1*	- to **20**. The value cannot be an empty string.
 	//
 	// The tag key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
