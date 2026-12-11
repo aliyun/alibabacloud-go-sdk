@@ -1,3 +1,14 @@
+2026-12-11 Version: v5.0.13
+- Update API CreateVpcEndpoint: add request parameters LinkType.
+- Update API CreateVpcEndpoint: add request parameters ResourceConfigurationId.
+- Update API GetVpcEndpointAttribute: add response parameters Body.LinkType.
+- Update API GetVpcEndpointAttribute: add response parameters Body.ResourceConfigurationId.
+- Update API ListVpcEndpoints: add request parameters ResourceConfigurationId.
+- Update API ListVpcEndpoints: add response parameters Body.Endpoints.$.LinkType.
+- Update API ListVpcEndpoints: add response parameters Body.Endpoints.$.ResourceConfigurationId.
+- Update API UpdateVpcEndpointAttribute: add request parameters LinkType.
+
+
 2026-12-10 Version: v5.0.13
 - Update API CreateVpcEndpoint: add request parameters LinkType.
 - Update API CreateVpcEndpoint: add request parameters ResourceConfigurationId.
