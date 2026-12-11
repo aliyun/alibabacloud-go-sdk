@@ -32,7 +32,7 @@ type iCreatePersonalAliDingChatResponseBody interface {
 }
 
 type CreatePersonalAliDingChatResponseBody struct {
-	// The ID of the DingTalk group chat session.
+	// The ID of the group chat session in DingTalk.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type CreatePersonalAliDingChatResponseBody struct {
 	//
 	// PERSONAL
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
-	// The source project ID.
+	// The original project ID.
 	//
 	// example:
 	//
@@ -88,13 +88,13 @@ type CreatePersonalAliDingChatResponseBody struct {
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
 	// The call status. Valid values:
 	//
-	// - **PENDING**: Awaiting acknowledgment.
+	// - **PENDING**: Waiting for receipt.
 	//
-	// - **SUCCESS**: Success.
+	// - **SUCCESS**: Successful.
 	//
 	// - **FAILED**: Failed.
 	//
-	// - **TIMEOUT**: Timeout.
+	// - **TIMEOUT**: Timed out.
 	//
 	// example:
 	//

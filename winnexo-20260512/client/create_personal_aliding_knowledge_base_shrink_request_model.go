@@ -34,7 +34,7 @@ type iCreatePersonalAlidingKnowledgeBaseShrinkRequest interface {
 }
 
 type CreatePersonalAlidingKnowledgeBaseShrinkRequest struct {
-	// The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If provided, the operation is performed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type CreatePersonalAlidingKnowledgeBaseShrinkRequest struct {
 	//
 	// exampleDirectoryId
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The display name of the knowledge base. If not provided, it is automatically populated with the root node name pulled from the remote server.
+	// The display name of the knowledge base. If not provided, it is automatically populated with the root node name retrieved from the remote end.
 	//
 	// example:
 	//
@@ -68,13 +68,13 @@ type CreatePersonalAlidingKnowledgeBaseShrinkRequest struct {
 	//
 	// string_value
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//

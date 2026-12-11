@@ -36,13 +36,13 @@ type CreatePersonalVoiceMeetingResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The bound directory ID. If this parameter is passed in the request body, the value is echoed back. If the default root directory is used, the value is null.
+	// The ID of the bound directory. If this parameter is passed in the request body, it is echoed back. If the default root directory is used, the value is null.
 	//
 	// example:
 	//
 	// exampleDirectoryId
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The creation time in ISO 8601 format.
+	// The creation time in ISO8601 format.
 	//
 	// example:
 	//
@@ -66,13 +66,13 @@ type CreatePersonalVoiceMeetingResponseBody struct {
 	//
 	// A5241B90-8FF4-565C-977A-0CE1842AED72
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The resource scope. This value is fixed to PERSONAL.
+	// The resource scope, which is fixed to PERSONAL.
 	//
 	// example:
 	//
 	// user_info projects pull_requests hook gists emails
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
-	// The unique identifier on the business system side, which is the business ID.
+	// The unique identifier in the business system, which is the business ID.
 	//
 	// example:
 	//

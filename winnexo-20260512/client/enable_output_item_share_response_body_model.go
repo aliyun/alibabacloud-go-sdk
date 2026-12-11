@@ -42,13 +42,13 @@ type EnableOutputItemShareResponseBody struct {
   // 
   // 200
   Code *string `json:"code,omitempty" xml:"code,omitempty"`
-  // The status code description.
+  // The description of the status code.
   // 
   // example:
   // 
   // Invalid request parameters
   Message *string `json:"message,omitempty" xml:"message,omitempty"`
-  // The output item ID.
+  // The ID of the output item.
   // 
   // example:
   // 
@@ -78,19 +78,19 @@ type EnableOutputItemShareResponseBody struct {
   // 
   // 2026-11-16T13:00:00+00:00
   ShareEnabledAt *string `json:"shareEnabledAt,omitempty" xml:"shareEnabledAt,omitempty"`
-  // The relative path for in-site sharing. This field is empty when sharing is disabled.
+  // The relative path for in-app sharing. This value is empty if sharing is disabled.
   // 
   // example:
   // 
   // /10001/share/output/token
   SharePath *string `json:"sharePath,omitempty" xml:"sharePath,omitempty"`
-  // The share token, which is present when sharing is enabled. You can use this token to access the public share preview API.
+  // The share token. This token is returned when sharing is enabled and can be used to access the public share preview API.
   // 
   // example:
   // 
   // exampleShareToken
   ShareToken *string `json:"shareToken,omitempty" xml:"shareToken,omitempty"`
-  // The absolute URL of the current share. This field is empty when sharing is disabled.
+  // The absolute URL of the current share. This value is empty if sharing is disabled.
   // 
   // example:
   // 

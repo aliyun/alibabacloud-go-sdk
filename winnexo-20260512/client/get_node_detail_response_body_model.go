@@ -62,7 +62,7 @@ type GetNodeDetailResponseBody struct {
 	//
 	// {"thoughts":[],"skillCalls":[],"toolCalls":[],"replies":[],"artifacts":[]}
 	AgentWorkProcess *GetNodeDetailResponseBodyAgentWorkProcess `json:"agentWorkProcess,omitempty" xml:"agentWorkProcess,omitempty" type:"Struct"`
-	// The artifacts. These include the saved node work records and artifacts.
+	// The artifacts, which are saved node work records or outputs.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type GetNodeDetailResponseBody struct {
 	//
 	// ACTIVE
 	ConversationArchiveStatus *string `json:"conversationArchiveStatus,omitempty" xml:"conversationArchiveStatus,omitempty"`
-	// The timestamp when the conversation archiving is completed, in seconds.
+	// The timestamp when the conversation archiving is completed. Unit: seconds.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type GetNodeDetailResponseBody struct {
 	//
 	// conversation_example
 	ConversationId *string `json:"conversationId,omitempty" xml:"conversationId,omitempty"`
-	// Indicates whether the current node conversation accepts further input.
+	// Specifies whether the current node conversation can continue to receive input.
 	//
 	// example:
 	//
@@ -108,7 +108,7 @@ type GetNodeDetailResponseBody struct {
 	//
 	// example:
 	//
-	// Digital worker
+	// Digital Employee
 	Handler *string `json:"handler,omitempty" xml:"handler,omitempty"`
 	// The error description.
 	//
@@ -126,7 +126,7 @@ type GetNodeDetailResponseBody struct {
 	//
 	// example:
 	//
-	// Query signed contract amount
+	// Query signed amount
 	NodeName *string `json:"nodeName,omitempty" xml:"nodeName,omitempty"`
 	// The node type. The actual enumeration value is returned.
 	//
@@ -146,13 +146,13 @@ type GetNodeDetailResponseBody struct {
 	//
 	// {}
 	Result map[string]interface{} `json:"result,omitempty" xml:"result,omitempty"`
-	// Indicates whether a follow-up turn is pending dispatch.
+	// Specifies whether there is a pending follow-up turn to be dispatched.
 	//
 	// example:
 	//
 	// false
 	ResumePending *bool `json:"resumePending,omitempty" xml:"resumePending,omitempty"`
-	// The run log. This includes the saved node work records and artifacts.
+	// The run log, which contains saved node work records or outputs.
 	//
 	// example:
 	//
@@ -424,31 +424,31 @@ func (s *GetNodeDetailResponseBody) Validate() error {
 }
 
 type GetNodeDetailResponseBodyAgentWorkProcess struct {
-	// The artifacts. These include the saved node work records and artifacts.
+	// The artifacts, which are saved node work records or outputs.
 	//
 	// example:
 	//
 	// []
 	Artifacts []*GetNodeDetailResponseBodyAgentWorkProcessArtifacts `json:"artifacts,omitempty" xml:"artifacts,omitempty" type:"Repeated"`
-	// The replies. These include the saved node work records and artifacts.
+	// The replies, which are saved node work records or outputs.
 	//
 	// example:
 	//
 	// []
 	Replies []*GetNodeDetailResponseBodyAgentWorkProcessReplies `json:"replies,omitempty" xml:"replies,omitempty" type:"Repeated"`
-	// The skill calls. These include the saved node work records and artifacts.
+	// The skill calls, which are saved node work records or outputs.
 	//
 	// example:
 	//
 	// []
 	SkillCalls []*GetNodeDetailResponseBodyAgentWorkProcessSkillCalls `json:"skillCalls,omitempty" xml:"skillCalls,omitempty" type:"Repeated"`
-	// The thoughts. These include the saved node work records and artifacts.
+	// The thoughts, which are saved node work records or outputs.
 	//
 	// example:
 	//
 	// []
 	Thoughts []*GetNodeDetailResponseBodyAgentWorkProcessThoughts `json:"thoughts,omitempty" xml:"thoughts,omitempty" type:"Repeated"`
-	// The tool calls. These include the saved node work records and artifacts.
+	// The tool calls, which are saved node work records or outputs.
 	//
 	// example:
 	//
@@ -559,7 +559,7 @@ func (s *GetNodeDetailResponseBodyAgentWorkProcess) Validate() error {
 }
 
 type GetNodeDetailResponseBodyAgentWorkProcessArtifacts struct {
-	// The registered artifact ID. This value may be empty only for artifacts from the result summary.
+	// The registered artifact ID. This parameter may be empty only for artifacts from the result summary.
 	//
 	// example:
 	//
@@ -571,7 +571,7 @@ type GetNodeDetailResponseBodyAgentWorkProcessArtifacts struct {
 	//
 	// amount_report
 	ArtifactKey *string `json:"artifactKey,omitempty" xml:"artifactKey,omitempty"`
-	// The stable reference of the artifact, which includes the kind, ID, and URL. The registered artifact URL serves as the re-authentication entry point and can be empty.
+	// The stable reference of the artifact, including kind, id, and url. The URL of a registered artifact is a re-authentication entry and can be empty.
 	//
 	// example:
 	//
@@ -581,13 +581,13 @@ type GetNodeDetailResponseBodyAgentWorkProcessArtifacts struct {
 	//
 	// example:
 	//
-	// Signed contract amount statistics completed
+	// Signed amount statistics completed
 	Summary *string `json:"summary,omitempty" xml:"summary,omitempty"`
 	// The display title of the artifact.
 	//
 	// example:
 	//
-	// Signed contract amount statistical report
+	// Signed Amount Statistics Report
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
 	// The artifact type.
 	//
@@ -670,7 +670,7 @@ type GetNodeDetailResponseBodyAgentWorkProcessReplies struct {
 	//
 	// REPLY
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+	// The saved original record content. Tool invocations and artifact metadata are JSON character strings.
 	//
 	// example:
 	//
@@ -688,7 +688,7 @@ type GetNodeDetailResponseBodyAgentWorkProcessReplies struct {
 	//
 	// query.amount
 	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
-	// The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+	// The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
 	//
 	// example:
 	//
@@ -760,7 +760,7 @@ type GetNodeDetailResponseBodyAgentWorkProcessSkillCalls struct {
 	//
 	// SKILL_CALL
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+	// The saved original record content. Tool invocations and artifact metadata are JSON character strings.
 	//
 	// example:
 	//
@@ -778,7 +778,7 @@ type GetNodeDetailResponseBodyAgentWorkProcessSkillCalls struct {
 	//
 	// query.amount
 	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
-	// The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+	// The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
 	//
 	// example:
 	//
@@ -850,7 +850,7 @@ type GetNodeDetailResponseBodyAgentWorkProcessThoughts struct {
 	//
 	// THINK
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+	// The saved original record content. Tool invocations and artifact metadata are JSON character strings.
 	//
 	// example:
 	//
@@ -868,7 +868,7 @@ type GetNodeDetailResponseBodyAgentWorkProcessThoughts struct {
 	//
 	// query.amount
 	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
-	// The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+	// The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
 	//
 	// example:
 	//
@@ -940,7 +940,7 @@ type GetNodeDetailResponseBodyAgentWorkProcessToolCalls struct {
 	//
 	// TOOL_CALL
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+	// The saved original record content. Tool invocations and artifact metadata are JSON character strings.
 	//
 	// example:
 	//
@@ -958,7 +958,7 @@ type GetNodeDetailResponseBodyAgentWorkProcessToolCalls struct {
 	//
 	// query.amount
 	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
-	// The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+	// The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
 	//
 	// example:
 	//
@@ -1024,7 +1024,7 @@ func (s *GetNodeDetailResponseBodyAgentWorkProcessToolCalls) Validate() error {
 }
 
 type GetNodeDetailResponseBodyArtifacts struct {
-	// The registered artifact ID. This value may be empty only for artifacts from the result summary.
+	// The registered artifact ID. This parameter may be empty only for artifacts from the result summary.
 	//
 	// example:
 	//
@@ -1036,7 +1036,7 @@ type GetNodeDetailResponseBodyArtifacts struct {
 	//
 	// amount_report
 	ArtifactKey *string `json:"artifactKey,omitempty" xml:"artifactKey,omitempty"`
-	// The stable reference of the artifact, which includes the kind, ID, and URL. The registered artifact URL serves as the re-authentication entry point and can be empty.
+	// The stable reference of the artifact, including kind, id, and url. The URL of a registered artifact is a re-authentication entry and can be empty.
 	//
 	// example:
 	//
@@ -1046,13 +1046,13 @@ type GetNodeDetailResponseBodyArtifacts struct {
 	//
 	// example:
 	//
-	// Signed contract amount statistics completed
+	// Signed amount statistics completed
 	Summary *string `json:"summary,omitempty" xml:"summary,omitempty"`
 	// The display title of the artifact.
 	//
 	// example:
 	//
-	// Signed contract amount statistical report
+	// Signed Amount Statistics Report
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
 	// The artifact type.
 	//
@@ -1135,7 +1135,7 @@ type GetNodeDetailResponseBodyRunLog struct {
 	//
 	// REPLY
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The saved original record content. Tool invoke and artifact metadata are JSON character strings.
+	// The saved original record content. Tool invocations and artifact metadata are JSON character strings.
 	//
 	// example:
 	//
@@ -1153,7 +1153,7 @@ type GetNodeDetailResponseBodyRunLog struct {
 	//
 	// query.amount
 	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
-	// The time when the event is recorded, in ISO-8601 format. An empty string is returned if the source record has no time.
+	// The time when the event is recorded, in ISO-8601 format. This is an empty string if the source record has no time.
 	//
 	// example:
 	//

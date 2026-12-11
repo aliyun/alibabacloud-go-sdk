@@ -32,7 +32,7 @@ type RerunWorkflowNodeRequest struct {
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The ID of the collaboration workspace.
+	// The collaboration space ID.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type RerunWorkflowNodeRequest struct {
 	//
 	// cg_9401
 	CollaborationGroupId *string `json:"collaborationGroupId,omitempty" xml:"collaborationGroupId,omitempty"`
-	// The key of the starting node for the rerun, which includes fixed planning nodes and business execution nodes.
+	// The key of the starting node for the rerun, including fixed planning nodes and business execution nodes.
 	//
 	// This parameter is required.
 	//
@@ -48,19 +48,19 @@ type RerunWorkflowNodeRequest struct {
 	//
 	// query.amount
 	NodeKey *string `json:"nodeKey,omitempty" xml:"nodeKey,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The current physical plan ID after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.
+	// The ID of the current physical plan after the rerun. Rerunning a fixed planning node may generate a new plan. Use this value for subsequent queries.
 	//
 	// This parameter is required.
 	//

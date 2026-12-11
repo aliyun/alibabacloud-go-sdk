@@ -32,7 +32,7 @@ type MoveKnowledgeBaseResourceResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The target knowledge base ID, which is echoed back from the request parameters.
+	// The target knowledge base ID, echoed from the request parameters.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type MoveKnowledgeBaseResourceResponseBody struct {
 	//
 	// 375701FC-2FB9-5782-BE8F-A3F5E2F2158C
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The source directory ID, which is echoed back from the request parameters.
+	// The source directory ID, echoed from the request parameters.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type MoveKnowledgeBaseResourceResponseBody struct {
 	//
 	// 2000358
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The target directory ID, which is echoed back from the request parameters.
+	// The target directory ID, echoed from the request parameters.
 	//
 	// example:
 	//

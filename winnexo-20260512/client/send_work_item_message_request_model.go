@@ -28,7 +28,7 @@ type iSendWorkItemMessageRequest interface {
 }
 
 type SendWorkItemMessageRequest struct {
-	// The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -50,19 +50,19 @@ type SendWorkItemMessageRequest struct {
 	//
 	// Compile a list of next steps based on our recent discussion
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The conversation ID returned when creating a free exploration session. You must specify at least one of workItemId and conversationId. If both are specified, they must be consistent.
+	// The conversation ID returned by the create free exploration operation. You must specify at least one of workItemId and conversationId. If both are specified, they must be consistent.
 	//
 	// example:
 	//
 	// 01234567-89ab-4def-8123-456789abcdef
 	ConversationId *string `json:"conversationId,omitempty" xml:"conversationId,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//

@@ -68,7 +68,7 @@ type CreateKnowledgeBasePublicUrlResponseBody struct {
 	//
 	// https://example.com
 	OriginalUrl *string `json:"originalUrl,omitempty" xml:"originalUrl,omitempty"`
-	// The request ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type CreateKnowledgeBasePublicUrlResponseBody struct {
 	//
 	// src_public_url_1
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The status of the resource. A value of RUNNING indicates that the request is accepted but the crawling and parsing are not completed.
+	// The status of the resource. A value of RUNNING indicates that the request is accepted, but the crawling and parsing processes are not completed.
 	//
 	// example:
 	//

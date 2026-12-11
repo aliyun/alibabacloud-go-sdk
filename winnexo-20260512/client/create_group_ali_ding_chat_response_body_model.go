@@ -74,7 +74,7 @@ type CreateGroupAliDingChatResponseBody struct {
 	//
 	// example:
 	//
-	// Customer Project Group
+	// Customer project group
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The request ID.
 	//
@@ -88,7 +88,7 @@ type CreateGroupAliDingChatResponseBody struct {
 	//
 	// GROUP
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
-	// The unique identifier in the business system, which is the business ID.
+	// The unique identifier on the business system side, which is the business ID.
 	//
 	// example:
 	//

@@ -40,19 +40,19 @@ type UpdateKnowledgeBaseSourceContentRequest struct {
 	//
 	// Sample content
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// Specifies whether to force synchronous execution.
+	// Specifies whether to force synchronous processing.
 	//
 	// example:
 	//
 	// false
 	ForceSync *bool `json:"forceSync,omitempty" xml:"forceSync,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//

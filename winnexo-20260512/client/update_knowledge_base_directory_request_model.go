@@ -28,19 +28,19 @@ type iUpdateKnowledgeBaseDirectoryRequest interface {
 }
 
 type UpdateKnowledgeBaseDirectoryRequest struct {
-	// The platform application token issued by the console. If you specify this parameter, the operation is performed as the user specified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The description of the to-do card type.
+	// The to-do card type description.
 	//
 	// example:
 	//
 	// Sample description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The ID of the directory.
+	// The directory ID.
 	//
 	// This parameter is required.
 	//
@@ -52,27 +52,27 @@ type UpdateKnowledgeBaseDirectoryRequest struct {
 	//
 	// example:
 	//
-	// SampleName.pdf
+	// Sample name.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The code of the proxy user, which is unique within the tenant. This parameter is used only when the application credential is configured as `source_uid`.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The ID of the proxy user, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as `winnexo_uid`.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The ID of the parent directory.
+	// The directory ID.
 	//
 	// example:
 	//
 	// exampleParentDirectoryId
 	ParentDirectoryId *string `json:"parentDirectoryId,omitempty" xml:"parentDirectoryId,omitempty"`
-	// The ID of the tenant.
+	// The effective tenant ID.
 	//
 	// example:
 	//

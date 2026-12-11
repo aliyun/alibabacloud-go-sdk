@@ -44,7 +44,7 @@ type CreateKnowledgeBaseFeishuDocResponseBody struct {
 	//
 	// dir_tenant_kb_child
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The URL of the document.
+	// The document URL.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type CreateKnowledgeBaseFeishuDocResponseBody struct {
 	//
 	// 2026-08-26T10:00:00+08:00
 	GmtCreate *string `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type CreateKnowledgeBaseFeishuDocResponseBody struct {
 	//
 	// src_feishu_doc_1
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The status of the data source after re-parsing.
+	// The data source status after re-parsing.
 	//
 	// example:
 	//

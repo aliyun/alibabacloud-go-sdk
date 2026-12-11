@@ -52,7 +52,7 @@ type GetGraphSchemaResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The ID of the active QueryAgent registered schema that corresponds to the graph. The value is null if the schema is not registered.
+	// The registered schema ID of the active QueryAgent corresponding to the graph. The value is null if the schema is not registered.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type GetGraphSchemaResponseBody struct {
 	//
 	// string_value
 	SchemaVersion *string `json:"schemaVersion,omitempty" xml:"schemaVersion,omitempty"`
-	// The raw YAML text of the graph schema, trimmed based on READ permissions. The $ref references within the authorized subgraph are retained.
+	// The original YAML text of the graph schema trimmed based on READ permissions, which retains $ref within the authorized subgraph.
 	//
 	// This parameter is required.
 	//

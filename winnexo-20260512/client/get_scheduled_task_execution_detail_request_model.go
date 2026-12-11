@@ -22,7 +22,7 @@ type iGetScheduledTaskExecutionDetailRequest interface {
 }
 
 type GetScheduledTaskExecutionDetailRequest struct {
-	// The platform application token (issued by the console). If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If this parameter is passed, the operation is executed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -36,19 +36,19 @@ type GetScheduledTaskExecutionDetailRequest struct {
 	//
 	// exampleExecutionId
 	ExecutionId *string `json:"executionId,omitempty" xml:"executionId,omitempty"`
-	// The proxy user code (unique within the tenant). This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or user attribute code. You must pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID (WINNEXO platform user ID). This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or user attribute code. You must pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The effective tenant ID.
+	// The ID of the effective tenant.
 	//
 	// example:
 	//

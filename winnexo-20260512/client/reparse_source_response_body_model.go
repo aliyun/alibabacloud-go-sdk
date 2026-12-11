@@ -44,7 +44,7 @@ type ReparseSourceResponseBody struct {
 	//
 	// example:
 	//
-	// Sample_name.pdf
+	// SampleName.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The request tracking ID.
 	//

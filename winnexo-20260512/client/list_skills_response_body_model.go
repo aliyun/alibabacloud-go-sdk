@@ -34,7 +34,7 @@ type ListSkillsResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The list of skill cards.
 	Items []*ListSkillsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The prompt message.
+	// The message.
 	//
 	// example:
 	//
@@ -169,13 +169,13 @@ type ListSkillsResponseBodyItems struct {
 	//
 	// string_value
 	ExecuteMode *string `json:"executeMode,omitempty" xml:"executeMode,omitempty"`
-	// Specifies whether global access is allowed.
+	// Specifies whether the skill is globally accessible.
 	//
 	// example:
 	//
 	// true
 	GlobalAccess *bool `json:"globalAccess,omitempty" xml:"globalAccess,omitempty"`
-	// Specifies whether unpublished draft modifications exist.
+	// Specifies whether unpublished draft changes exist.
 	//
 	// example:
 	//
@@ -185,7 +185,7 @@ type ListSkillsResponseBodyItems struct {
 	//
 	// example:
 	//
-	// Sample name.pdf
+	// SampleName.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The code of the skill that is actually executed.
 	//

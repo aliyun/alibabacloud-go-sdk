@@ -28,49 +28,49 @@ type iSubmitWorkflowNodeMessageResponseBody interface {
 }
 
 type SubmitWorkflowNodeMessageResponseBody struct {
-	// 业务状态码，成功为200
+	// The business status code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// 节点已有会话ID
+	// The existing session ID of the node.
 	//
 	// example:
 	//
 	// conv_123
 	ConversationId *string `json:"conversationId,omitempty" xml:"conversationId,omitempty"`
-	// 当前物理计划ID
+	// The current physical plan ID.
 	//
 	// example:
 	//
 	// plan_v3
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// 业务状态说明
+	// The business status description.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// 工作流节点key
+	// The workflow node key.
 	//
 	// example:
 	//
 	// generate_report
 	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
-	// 消息已入队，可继续查询节点详情
+	// Indicates whether the message is queued. You can continue to query the node details.
 	//
 	// example:
 	//
 	// true
 	Queued *bool `json:"queued,omitempty" xml:"queued,omitempty"`
-	// 请求追踪ID
+	// The request tracking ID.
 	//
 	// example:
 	//
 	// 019fe406-1b10-0065-a97d-2d1920c2a03d
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// 已持久化的用户消息ID
+	// The ID of the persisted user message.
 	//
 	// example:
 	//

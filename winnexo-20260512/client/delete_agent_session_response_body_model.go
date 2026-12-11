@@ -39,6 +39,10 @@ type DeleteAgentSessionResponseBody struct {
 	// true
 	Deleted *bool `json:"deleted,omitempty" xml:"deleted,omitempty"`
 	// CodeAgent 返回的删除结果详情；无详情时为空
+	//
+	// example:
+	//
+	// {"success":true,"message":"Session exampleSessionId was deleted (state=Conv Idle, sandbox=sandbox-example)"}
 	Detail map[string]interface{} `json:"detail,omitempty" xml:"detail,omitempty"`
 	// 实际执行删除的 CodeAgent 环境标识
 	//
@@ -47,6 +51,10 @@ type DeleteAgentSessionResponseBody struct {
 	// prod
 	Env *string `json:"env,omitempty" xml:"env,omitempty"`
 	// 错误描述；成功时为空字符串
+	//
+	// example:
+	//
+	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// 请求追踪 ID，用于定位本次调用
 	//

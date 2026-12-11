@@ -24,7 +24,7 @@ type iGetMemoryAutoExtractionSwitchRequest interface {
 }
 
 type GetMemoryAutoExtractionSwitchRequest struct {
-	// The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -36,19 +36,23 @@ type GetMemoryAutoExtractionSwitchRequest struct {
 	//
 	// cg_12345
 	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The owner type. A value of user indicates the personal memory of the authenticated user, and a value of group indicates the memory of the specified collaboration workspace.
+	// The owner type. Valid values:
+	//
+	// - user: The personal memory of the authenticated user.
+	//
+	// - group: The memory of a specified collaboration workspace.
 	//
 	// example:
 	//

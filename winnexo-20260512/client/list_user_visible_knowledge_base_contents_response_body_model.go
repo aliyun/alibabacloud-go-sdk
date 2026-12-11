@@ -34,13 +34,13 @@ type ListUserVisibleKnowledgeBaseContentsResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The list of skill cards.
 	Items []*ListUserVisibleKnowledgeBaseContentsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The page number. Default value: 1. The pages start from page 1.
+	// The page number. Default value: 1. Pages start from 1.
 	//
 	// example:
 	//
@@ -161,7 +161,7 @@ type ListUserVisibleKnowledgeBaseContentsResponseBodyItems struct {
 	//
 	// example:
 	//
-	// Product materials and instructions
+	// Product materials and user guide
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The directory type.
 	//
@@ -199,7 +199,7 @@ type ListUserVisibleKnowledgeBaseContentsResponseBodyItems struct {
 	//
 	// resource
 	ItemType *string `json:"itemType,omitempty" xml:"itemType,omitempty"`
-	// Indicates whether the resource has a pending knowledge base submission record for approval.
+	// Specifies whether the resource has a pending knowledge base submission record for approval.
 	//
 	// example:
 	//
@@ -219,13 +219,13 @@ type ListUserVisibleKnowledgeBaseContentsResponseBodyItems struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The object bindings.
 	ObjectBindings []map[string]interface{} `json:"objectBindings,omitempty" xml:"objectBindings,omitempty" type:"Repeated"`
-	// The visibility mode of the knowledge base for digital workers.
+	// The visibility mode of the knowledge base for digital employees.
 	//
 	// example:
 	//
 	// PUBLIC
 	OoVisibilityMode *string `json:"ooVisibilityMode,omitempty" xml:"ooVisibilityMode,omitempty"`
-	// Indicates whether the resource is read-only.
+	// Specifies whether the resource is read-only.
 	//
 	// example:
 	//
@@ -233,7 +233,7 @@ type ListUserVisibleKnowledgeBaseContentsResponseBodyItems struct {
 	ReadOnly *bool `json:"readOnly,omitempty" xml:"readOnly,omitempty"`
 	// The sharing information.
 	ShareInfos []*ListUserVisibleKnowledgeBaseContentsResponseBodyItemsShareInfos `json:"shareInfos,omitempty" xml:"shareInfos,omitempty" type:"Repeated"`
-	// Indicates whether shared access is allowed.
+	// Specifies whether shared access is allowed.
 	//
 	// example:
 	//
@@ -503,7 +503,7 @@ type ListUserVisibleKnowledgeBaseContentsResponseBodyItemsShareInfos struct {
 	//
 	// submission_example
 	SubmissionId *string `json:"submissionId,omitempty" xml:"submissionId,omitempty"`
-	// The user ID of the submitter.
+	// The user ID of the timesheet submitter.
 	//
 	// example:
 	//
@@ -515,25 +515,25 @@ type ListUserVisibleKnowledgeBaseContentsResponseBodyItemsShareInfos struct {
 	//
 	// Zhang San
 	SubmitterName *string `json:"submitterName,omitempty" xml:"submitterName,omitempty"`
-	// The ID of the target directory.
+	// The target directory ID.
 	//
 	// example:
 	//
 	// dir_target
 	TargetDirectoryId *string `json:"targetDirectoryId,omitempty" xml:"targetDirectoryId,omitempty"`
-	// The name of the target directory.
+	// The target directory name.
 	//
 	// example:
 	//
 	// Shared directory
 	TargetDirectoryName *string `json:"targetDirectoryName,omitempty" xml:"targetDirectoryName,omitempty"`
-	// The ID of the root directory of the target enterprise knowledge base.
+	// The target enterprise knowledge base root directory ID.
 	//
 	// example:
 	//
 	// dir_kb_root
 	TargetKbRootDirectoryId *string `json:"targetKbRootDirectoryId,omitempty" xml:"targetKbRootDirectoryId,omitempty"`
-	// The name of the target enterprise knowledge base.
+	// The target enterprise knowledge base name.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type GetMemoryAutoExtractionSwitchResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The status of the automatic memory collection switch for the current memory scope. A value of true indicates that the switch is enabled, and a value of false indicates that the switch is disabled.
+	// The status of the automatic memory collection switch for the current memory scope. A value of true indicates that the switch is enabled. A value of false indicates that the switch is disabled.
 	//
 	// example:
 	//

@@ -30,7 +30,7 @@ type iClearOperatingObjectFavoritesResponseBody interface {
 }
 
 type ClearOperatingObjectFavoritesResponseBody struct {
-	// The status code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+	// The status code. SUCCESS indicates success. If the operation fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type ClearOperatingObjectFavoritesResponseBody struct {
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The object type, such as customer. This parameter has a value when type is set to mention.
+	// The object type, such as customer. This parameter has a value when the type is mention.
 	//
 	// example:
 	//
@@ -60,19 +60,19 @@ type ClearOperatingObjectFavoritesResponseBody struct {
 	//
 	// customer_assistant
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The number of remaining subscribed objects in the exact scope.
+	// The number of remaining followed objects within the specified scope.
 	//
 	// example:
 	//
 	// 0
 	RemainingCount *int64 `json:"remainingCount,omitempty" xml:"remainingCount,omitempty"`
-	// The number of physical subscription records that are actually deleted.
+	// The number of physical follow records that are actually deleted.
 	//
 	// example:
 	//
 	// 2
 	RemovedCount *int64 `json:"removedCount,omitempty" xml:"removedCount,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

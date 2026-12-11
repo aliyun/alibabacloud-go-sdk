@@ -36,19 +36,19 @@ type GetMemoryDetailRequest struct {
 	//
 	// cg_12345
 	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The owner type. A value of user indicates personal memories of the authenticated user. A value of group indicates memories of a specified collaboration workspace.
+	// The owner type. A value of user indicates personal memories of the authenticated user, and a value of group indicates memories of a specified collaboration workspace.
 	//
 	// example:
 	//

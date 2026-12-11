@@ -40,25 +40,25 @@ type UploadChatFileResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The content type of the file. Valid values:
 	//
-	// - **image**: image
+	// - **image**: Image.
 	//
-	// - **document**: general document
+	// - **document**: General document.
 	//
-	// - **alidoc**: AliDoc
+	// - **alidoc**: AliDoc.
 	//
-	// - **text**: text
+	// - **text**: Text.
 	//
-	// - **video**: video
+	// - **video**: Video.
 	//
-	// - **audio**: audio
+	// - **audio**: Audio.
 	//
-	// - **archive**: archive
+	// - **archive**: Archive.
 	//
-	// - **app**: application
+	// - **app**: Application.
 	//
-	// - **link**: shortcut
+	// - **link**: Shortcut.
 	//
-	// - **other**: other
+	// - **other**: Other.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type UploadChatFileResponseBody struct {
 	//
 	// example.pdf
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// The publicly accessible URL of the DingTalk online document.
+	// The publicly accessible URL of the AliDing online document.
 	//
 	// example:
 	//

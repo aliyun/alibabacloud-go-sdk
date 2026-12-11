@@ -38,11 +38,11 @@ type GetScheduledTaskUnderstandDetailResponseBody struct {
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The related objects.
+	// The associated objects.
 	RelatedObjects []*GetScheduledTaskUnderstandDetailResponseBodyRelatedObjects `json:"relatedObjects,omitempty" xml:"relatedObjects,omitempty" type:"Repeated"`
-	// The related semantics.
+	// The associated semantics.
 	RelatedSemantics []*GetScheduledTaskUnderstandDetailResponseBodyRelatedSemantics `json:"relatedSemantics,omitempty" xml:"relatedSemantics,omitempty" type:"Repeated"`
-	// The related skills.
+	// The associated skills.
 	RelatedSkills []*GetScheduledTaskUnderstandDetailResponseBodyRelatedSkills `json:"relatedSkills,omitempty" xml:"relatedSkills,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -171,7 +171,7 @@ type GetScheduledTaskUnderstandDetailResponseBodyRelatedObjects struct {
 	//
 	// example:
 	//
-	// SampleName.pdf
+	// Sample name.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The object ID. Pass the project task ID.
 	//
@@ -295,7 +295,7 @@ type GetScheduledTaskUnderstandDetailResponseBodyRelatedSkills struct {
 	//
 	// example:
 	//
-	// SampleName.pdf
+	// Sample name.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The skill code.
 	//
@@ -303,7 +303,7 @@ type GetScheduledTaskUnderstandDetailResponseBodyRelatedSkills struct {
 	//
 	// string_value
 	SkillCode *string `json:"skillCode,omitempty" xml:"skillCode,omitempty"`
-	// The source ID list of the related skill.
+	// The list of associated skill source IDs.
 	//
 	// example:
 	//

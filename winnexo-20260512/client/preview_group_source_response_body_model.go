@@ -44,7 +44,7 @@ type PreviewGroupSourceResponseBody struct {
 	//
 	// Sample content
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// Indicates whether the preview is degraded to a download. A value of true indicates that the resource cannot be opened in the online previewer.
+	// Indicates whether the preview is downgraded to a download. If the value is true, the file cannot be opened in the online previewer and is downloaded instead.
 	Degraded *bool `json:"degraded,omitempty" xml:"degraded,omitempty"`
 	// The file name extension. This parameter is used for the OSS_IMM type.
 	//
@@ -76,7 +76,7 @@ type PreviewGroupSourceResponseBody struct {
 	//
 	// https://example.com/winnexo/resource
 	PreviewUrl *string `json:"previewUrl,omitempty" xml:"previewUrl,omitempty"`
-	// The public download URL, which is the URL of the downloadable file.
+	// The public download URL, which is the URL of the file available for download.
 	//
 	// example:
 	//

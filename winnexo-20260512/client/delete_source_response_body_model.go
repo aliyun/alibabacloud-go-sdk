@@ -28,13 +28,13 @@ type DeleteSourceResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// Indicates whether the thread was deleted.
+	// Indicates whether the thread is deleted.
 	//
 	// example:
 	//
 	// true
 	Deleted *bool `json:"deleted,omitempty" xml:"deleted,omitempty"`
-	// The status code description.
+	// The description of the status code.
 	//
 	// example:
 	//

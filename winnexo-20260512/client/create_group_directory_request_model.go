@@ -38,7 +38,7 @@ type CreateGroupDirectoryRequest struct {
 	//
 	// example:
 	//
-	// Project Description
+	// Project description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The project group ID.
 	//
@@ -48,21 +48,21 @@ type CreateGroupDirectoryRequest struct {
 	//
 	// group_example
 	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The updated name of the filtered view.
+	// The updated name of the filter view.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Project Materials
+	// Project materials
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//

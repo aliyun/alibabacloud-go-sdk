@@ -26,7 +26,7 @@ type iListActiveAnnouncementsResponseBody interface {
 }
 
 type ListActiveAnnouncementsResponseBody struct {
-	// The business status code. A value of 200 indicates success. A failure returns a backend error code, such as ERR.	- or InvalidParameter.*.
+	// The business status code. A value of 200 indicates success. A value of a backend error code (ERR.	- or InvalidParameter.*) indicates failure.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListActiveAnnouncementsResponseBody struct {
 	//
 	// 1
 	PageNumber *int64 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
@@ -187,7 +187,7 @@ type ListActiveAnnouncementsResponseBodyItems struct {
 	//
 	// 2026-08-21T14:00:00+08:00
 	EffectiveEnd *string `json:"effectiveEnd,omitempty" xml:"effectiveEnd,omitempty"`
-	// The effective start time in ISO 8601 format with a time zone. If not specified, the announcement takes effect immediately.
+	// The effective start time in ISO 8601 format with a time zone. If this parameter is not specified, the announcement takes effect immediately.
 	//
 	// example:
 	//
@@ -207,7 +207,7 @@ type ListActiveAnnouncementsResponseBodyItems struct {
 	//
 	// ![](https://img.alicdn.com/imgextra/i1/O1CN01hNuSPz25juCzgxhmW_!!6000000007563-2-tps-2682-1304.png)
 	//
-	// - Custom priority defined by the user, as shown in the following figure, with "Generally urgent" added.
+	// - User-defined priorities, as shown in the following figure, where Generally urgent is added.
 	//
 	// The actual value of this parameter is subject to the API call result. A larger value indicates a higher priority.
 	//
@@ -233,7 +233,7 @@ type ListActiveAnnouncementsResponseBodyItems struct {
 	//
 	// example:
 	//
-	// System Maintenance Notice
+	// System maintenance notice
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
 }
 

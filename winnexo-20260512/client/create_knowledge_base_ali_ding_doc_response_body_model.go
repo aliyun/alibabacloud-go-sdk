@@ -44,7 +44,7 @@ type CreateKnowledgeBaseAliDingDocResponseBody struct {
 	//
 	// exampleDirectoryId
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The public URL of the document. This value is echoed from the request parameter.
+	// The public URL of the document (echoed from the request parameter).
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type CreateKnowledgeBaseAliDingDocResponseBody struct {
 	//
 	// repo
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
-	// The unique identifier on the business system side, which is the business ID.
+	// The unique identifier in the business system, which is the business ID.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type CreateKnowledgeBaseAliDingDocResponseBody struct {
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
 	// The refund status. If the refund is in progress, you must query and confirm the refund status. Valid values:
 	//
-	// - SUCCESS: Succeeded.
+	// - SUCCESS: All succeeded.
 	//
 	// - FAIL: Failed.
 	//

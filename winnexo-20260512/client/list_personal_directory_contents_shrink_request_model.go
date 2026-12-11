@@ -34,7 +34,7 @@ type iListPersonalDirectoryContentsShrinkRequest interface {
 }
 
 type ListPersonalDirectoryContentsShrinkRequest struct {
-	// The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -54,13 +54,13 @@ type ListPersonalDirectoryContentsShrinkRequest struct {
 	//
 	// string_value
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type ListPersonalDirectoryContentsShrinkRequest struct {
 	//
 	// 1
 	Page *int64 `json:"page,omitempty" xml:"page,omitempty"`
-	// The page size.
+	// The number of items per page.
 	//
 	// example:
 	//
@@ -80,17 +80,17 @@ type ListPersonalDirectoryContentsShrinkRequest struct {
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
 	// The field by which to sort the returned results. Valid values:
 	//
-	// - event_time: the event creation time
+	// - event_time: the event creation time.
 	//
-	// - event_execute_start_time: the event execution time
+	// - event_execute_start_time: the event execution time.
 	//
-	// - event_execute_finish_time: the event completion time
+	// - event_execute_finish_time: the event completion time.
 	//
 	// example:
 	//
 	// name
 	SortField *string `json:"sortField,omitempty" xml:"sortField,omitempty"`
-	// The sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC. The values are case-insensitive.
+	// The sort order. This parameter takes effect only when sortBy is specified. Valid values: ASC and DESC (case-insensitive).
 	//
 	// example:
 	//

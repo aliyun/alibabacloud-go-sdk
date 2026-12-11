@@ -129,7 +129,7 @@ type ListVisibleKnowledgeBasesResponseBodyItems struct {
 	//
 	// {{7*7}}
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The directory ID. You can obtain this ID by calling the API operation to query textbook directories.
+	// The directory ID. You can obtain it by calling the API operation for retrieving textbook directories.
 	//
 	// example:
 	//

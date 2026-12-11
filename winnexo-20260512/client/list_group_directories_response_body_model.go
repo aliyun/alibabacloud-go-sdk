@@ -46,7 +46,7 @@ type ListGroupDirectoriesResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The number of returned directories, which is equal to the length of the directories array.
+	// The number of returned directories, which equals the length of the directories array.
 	//
 	// example:
 	//
@@ -133,7 +133,7 @@ type ListGroupDirectoriesResponseBodyDirectories struct {
 	//
 	// dir_example
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The original directory type. The value is GROUP for physical directories in the workspace. Referenced directories retain their original types.
+	// The original directory type. The type is GROUP for physical directories in the workspace. Referenced directories retain their original types.
 	//
 	// example:
 	//
@@ -143,15 +143,15 @@ type ListGroupDirectoriesResponseBodyDirectories struct {
 	//
 	// example:
 	//
-	// Project Materials
+	// Project materials
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The parent directory ID. This value is empty for the internal root directory of the workspace.
+	// The parent directory ID. This parameter is empty for the internal root of the workspace.
 	//
 	// example:
 	//
 	// dir_parent
 	ParentDirectoryId *string `json:"parentDirectoryId,omitempty" xml:"parentDirectoryId,omitempty"`
-	// Specifies whether the directory is a read-only referenced directory. If the value is false, creator or administrator permissions are still required to modify the directory. The internal root directory is always unmodifiable.
+	// Specifies whether the directory is a read-only referenced directory. A value of false indicates that creator or administrator permissions are still required for modifications. The internal root is always unmodifiable.
 	//
 	// example:
 	//

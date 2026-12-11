@@ -44,13 +44,13 @@ type TerminateInstanceResponseBody struct {
 	//
 	// Terminated
 	InstanceStatus *string `json:"instanceStatus,omitempty" xml:"instanceStatus,omitempty"`
-	// The error description.
+	// The error message.
 	//
 	// example:
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request trace ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type TerminateInstanceResponseBody struct {
 	//
 	// 2
 	StateVersion *int64 `json:"stateVersion,omitempty" xml:"stateVersion,omitempty"`
-	// Indicates whether the termination was successful. A value of true indicates success. If the termination fails, the error details are returned in the code and message fields.
+	// Indicates whether the termination was successful. A value of true indicates success. If the termination fails, the error details are returned in the Code and Message fields.
 	//
 	// example:
 	//

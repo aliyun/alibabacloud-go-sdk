@@ -34,7 +34,7 @@ type OfflineAnnouncementResponseBody struct {
 	//
 	// 1001
 	AnnouncementId *int64 `json:"announcementId,omitempty" xml:"announcementId,omitempty"`
-	// Indicates whether a change was made.
+	// Indicates whether the status is changed.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type OfflineAnnouncementResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The status of the re-parsed data source.
+	// The data source status after reparsing.
 	//
 	// example:
 	//

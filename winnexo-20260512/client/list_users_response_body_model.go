@@ -34,7 +34,7 @@ type ListUsersResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The user information.
 	Items []*ListUsersResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//

@@ -32,7 +32,7 @@ type iReplaceKnowledgeBaseSourceFileRequest interface {
 }
 
 type ReplaceKnowledgeBaseSourceFileRequest struct {
-	// The platform application token issued by the console. If this parameter is specified, the operation is executed as the user specified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ReplaceKnowledgeBaseSourceFileRequest struct {
 	//
 	// example.pdf
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// The OSS persistent storage address of the replacement file.
+	// The OSS persistence address of the replacement file.
 	//
 	// This parameter is required.
 	//
@@ -68,19 +68,19 @@ type ReplaceKnowledgeBaseSourceFileRequest struct {
 	//
 	// exampleFileRecordId
 	FileRecordId *string `json:"fileRecordId,omitempty" xml:"fileRecordId,omitempty"`
-	// Specifies whether to synchronously wait for the re-parsing to complete. Default value: false, which means the task is enqueued asynchronously.
+	// Specifies whether to synchronously wait for the re-parsing to complete. Default value: false, which indicates that the task is enqueued asynchronously.
 	//
 	// example:
 	//
 	// false
 	ForceSync *bool `json:"forceSync,omitempty" xml:"forceSync,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
@@ -94,7 +94,7 @@ type ReplaceKnowledgeBaseSourceFileRequest struct {
 	//
 	// exampleSourceId
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The tenant ID. This is a common parameter and is explicitly passed by using the --tenant-id option in winnexo-cli.
+	// The tenant ID. This is a common parameter. Pass it explicitly by using --tenant-id in winnexo-cli.
 	//
 	// example:
 	//

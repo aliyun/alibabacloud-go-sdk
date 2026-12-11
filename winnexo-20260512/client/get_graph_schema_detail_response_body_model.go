@@ -40,11 +40,11 @@ type iGetGraphSchemaDetailResponseBody interface {
 }
 
 type GetGraphSchemaDetailResponseBody struct {
-	// The business description of the graph. This is an empty string if not configured.
+	// The business description of the graph. If not configured, this field is an empty string.
 	//
 	// example:
 	//
-	// Customer Domain Semantic Graph
+	// Customer domain semantic graph
 	BusinessProfile *string `json:"businessProfile,omitempty" xml:"businessProfile,omitempty"`
 	// The status code.
 	//
@@ -92,13 +92,13 @@ type GetGraphSchemaDetailResponseBody struct {
 	//
 	// example:
 	//
-	// PUBLISHING: A publishing task is in progress on the graph.
+	// PUBLISHING: A publish task is in progress on the graph.
 	//
 	// DEVELOPING: The graph has an active draft that is being edited and has not been published.
 	//
 	// PUBLISHED: The normal status
 	GraphStatus *string `json:"graphStatus,omitempty" xml:"graphStatus,omitempty"`
-	// Indicates whether a draft is included.
+	// Indicates whether the graph contains a draft.
 	//
 	// example:
 	//
@@ -122,7 +122,7 @@ type GetGraphSchemaDetailResponseBody struct {
 	//
 	// 0.0.0
 	SchemaVersion *string `json:"schemaVersion,omitempty" xml:"schemaVersion,omitempty"`
-	// The original YAML text of the graph schema trimmed based on READ permissions. The $ref within the authorized subgraph is retained.
+	// The original YAML text of the graph schema trimmed based on READ permissions. The `$ref` within the authorized subgraph is retained.
 	//
 	// example:
 	//

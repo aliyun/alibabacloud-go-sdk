@@ -56,13 +56,13 @@ type PreviewOutputFileResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The text content. This parameter is used for the CONTENT type.
+	// The text content. This parameter is used when the preview type is CONTENT.
 	//
 	// example:
 	//
 	// # Quarterly Review
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// Indicates whether the preview is degraded to a download. A value of true indicates that the preview is degraded to a download and cannot be opened in an online previewer.
+	// Indicates whether the preview is downgraded to a download. A value of true indicates that the preview is downgraded to a download and cannot be opened in the online previewer.
 	//
 	// example:
 	//
@@ -80,13 +80,13 @@ type PreviewOutputFileResponseBody struct {
 	//
 	// https://example.com/download/file
 	DownloadUrl *string `json:"downloadUrl,omitempty" xml:"downloadUrl,omitempty"`
-	// The file name extension. This parameter is used for the OSS_IMM type.
+	// The file name extension. This parameter is used when the preview type is OSS_IMM.
 	//
 	// example:
 	//
 	// pptx
 	FileExt *string `json:"fileExt,omitempty" xml:"fileExt,omitempty"`
-	// The modification time in ISO 8601 format.
+	// The modification time in ISO8601 format.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type PreviewOutputFileResponseBody struct {
 	//
 	// example:
 	//
-	// Quarterly_Review.pptx
+	// Quarterly Review.pptx
 	ItemName *string `json:"itemName,omitempty" xml:"itemName,omitempty"`
 	// The output item type. Valid values: ppt, html, document, picture, slides, video, audio, email, and others.
 	//
@@ -104,11 +104,11 @@ type PreviewOutputFileResponseBody struct {
 	//
 	// ppt
 	ItemType *string `json:"itemType,omitempty" xml:"itemType,omitempty"`
-	// The message.
+	// The prompt message.
 	//
 	// example:
 	//
-	// Invalid request parameter
+	// Invalid request parameters
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// The output item ID.
 	//
@@ -128,7 +128,7 @@ type PreviewOutputFileResponseBody struct {
 	//
 	// OSS_IMM
 	PreviewType *string `json:"previewType,omitempty" xml:"previewType,omitempty"`
-	// The preview URL. This parameter is used for OSS_IMM, DING_TALK, and VOICE_MEETING.
+	// The preview URL. This parameter is used when the preview type is OSS_IMM, DING_TALK, or VOICE_MEETING.
 	//
 	// example:
 	//
@@ -384,7 +384,7 @@ type PreviewOutputFileResponseBodySlides struct {
 	//
 	// 1
 	SlideIndex *int64 `json:"slideIndex,omitempty" xml:"slideIndex,omitempty"`
-	// The signing status. Valid values:
+	// The contract signing status. Valid values:
 	//
 	// - CREATED: Created but not signed.
 	//
@@ -456,13 +456,13 @@ func (s *PreviewOutputFileResponseBodySlides) Validate() error {
 }
 
 type PreviewOutputFileResponseBodyVersion struct {
-	// The number of remaining seats.
+	// The number of available seats.
 	//
 	// example:
 	//
 	// AVAILABLE
 	Availability *string `json:"availability,omitempty" xml:"availability,omitempty"`
-	// Specifies whether the model supports initiating multiple tool calls in a single response.
+	// Specifies whether the model supports multiple tool calls in a single response.
 	Capabilities *PreviewOutputFileResponseBodyVersionCapabilities `json:"capabilities,omitempty" xml:"capabilities,omitempty" type:"Struct"`
 	// The content revision number.
 	//
@@ -622,37 +622,37 @@ func (s *PreviewOutputFileResponseBodyVersion) Validate() error {
 }
 
 type PreviewOutputFileResponseBodyVersionCapabilities struct {
-	// Specifies whether the version can be opened in a browser.
+	// Indicates whether the version can be opened in a browser.
 	//
 	// example:
 	//
 	// true
 	CanBrowserOpen *bool `json:"canBrowserOpen,omitempty" xml:"canBrowserOpen,omitempty"`
-	// Specifies whether the version can be downloaded.
+	// Indicates whether the version can be downloaded.
 	//
 	// example:
 	//
 	// true
 	CanDownload *bool `json:"canDownload,omitempty" xml:"canDownload,omitempty"`
-	// Specifies whether the course can be edited or deleted.
+	// Indicates whether the course can be edited or deleted.
 	//
 	// example:
 	//
 	// false
 	CanEdit *bool `json:"canEdit,omitempty" xml:"canEdit,omitempty"`
-	// Specifies whether the version can be restored to the latest version.
+	// Indicates whether the version can be restored to the latest version.
 	//
 	// example:
 	//
 	// false
 	CanRestore *bool `json:"canRestore,omitempty" xml:"canRestore,omitempty"`
-	// Specifies whether the version can be saved as knowledge.
+	// Indicates whether the version can be saved as knowledge.
 	//
 	// example:
 	//
 	// true
 	CanSaveAsKnowledge *bool `json:"canSaveAsKnowledge,omitempty" xml:"canSaveAsKnowledge,omitempty"`
-	// Specifies whether the version can be shared.
+	// Indicates whether the version can be shared.
 	//
 	// example:
 	//

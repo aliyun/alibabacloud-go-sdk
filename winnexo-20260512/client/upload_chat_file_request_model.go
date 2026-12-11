@@ -28,7 +28,7 @@ type iUploadChatFileRequest interface {
 }
 
 type UploadChatFileRequest struct {
-	// The platform application token issued by the console. If passed, the operation is executed as the user specified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -36,25 +36,25 @@ type UploadChatFileRequest struct {
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
 	// The content type of the file. Valid values:
 	//
-	// - **image**: image
+	// - **image**: Image.
 	//
-	// - **document**: general document
+	// - **document**: General document.
 	//
-	// - **alidoc**: AliDoc
+	// - **alidoc**: AliDoc.
 	//
-	// - **text**: text
+	// - **text**: Text.
 	//
-	// - **video**: video
+	// - **video**: Video.
 	//
-	// - **audio**: audio
+	// - **audio**: Audio.
 	//
-	// - **archive**: archive
+	// - **archive**: Archive.
 	//
-	// - **app**: application
+	// - **app**: Application.
 	//
-	// - **link**: shortcut
+	// - **link**: Shortcut.
 	//
-	// - **other**: other
+	// - **other**: Other.
 	//
 	// example:
 	//
@@ -76,19 +76,19 @@ type UploadChatFileRequest struct {
 	//
 	// http://winnexo-file-transfer.oss-cn-hangzhou.aliyuncs.com/openapi/2026-08-06/9f8c2a1b
 	FileUrl *string `json:"fileUrl,omitempty" xml:"fileUrl,omitempty"`
-	// The name of the digital employee (operating object name). This parameter is optional.
+	// The name of the digital employee (the operating object name, optional).
 	//
 	// example:
 	//
 	// string_value
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//

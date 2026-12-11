@@ -34,7 +34,7 @@ type iListSkillsShrinkRequest interface {
 }
 
 type ListSkillsShrinkRequest struct {
-	// The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -62,19 +62,19 @@ type ListSkillsShrinkRequest struct {
 	//
 	// Sample keyword
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The name of the digital employee. Used to calculate the CodeAgent allowedSkills whitelist based on binding relationships.
+	// The name of the digital worker. Used to calculate the CodeAgent allowedSkills whitelist based on the binding relationship.
 	//
 	// example:
 	//
 	// 11111
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The proxy user code, which is unique within the tenant. Used only when the application credential is configured as source_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. Used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//

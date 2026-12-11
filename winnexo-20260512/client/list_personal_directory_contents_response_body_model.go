@@ -207,7 +207,7 @@ type ListPersonalDirectoryContentsResponseBodyItems struct {
 	//
 	// 1
 	SourceFailedCount *int64 `json:"sourceFailedCount,omitempty" xml:"sourceFailedCount,omitempty"`
-	// The ownership type of the knowledge base. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
+	// The knowledge base ownership type. Valid values: aliding_kb_doc (DingTalk knowledge base document) and normal (common knowledge).
 	//
 	// example:
 	//
@@ -396,25 +396,25 @@ func (s *ListPersonalDirectoryContentsResponseBodyItems) Validate() error {
 }
 
 type ListPersonalDirectoryContentsResponseBodyItemsObjectBindings struct {
-	// The ID of the bound object.
+	// The bound object ID.
 	//
 	// example:
 	//
 	// exampleObjectId
 	ObjectId *string `json:"objectId,omitempty" xml:"objectId,omitempty"`
-	// The name of the object.
+	// The object name.
 	//
 	// example:
 	//
 	// string_value
 	ObjectName *string `json:"objectName,omitempty" xml:"objectName,omitempty"`
-	// The object type of the attached object, such as customer or project.
+	// The bound object type, such as customer or project.
 	//
 	// example:
 	//
 	// string_value
 	ObjectType *string `json:"objectType,omitempty" xml:"objectType,omitempty"`
-	// The display name of the object type, such as "Customer". This name is parsed from the graph schema. If the cache is missing, the value is null.
+	// The display name of the object type, such as Customer. This name is parsed from the graph schema. If the cache is missing, the value is null.
 	//
 	// example:
 	//

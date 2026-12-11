@@ -254,7 +254,7 @@ type ListWorkItemsResponseBodyItems struct {
 	//
 	// false
 	CanRename *bool `json:"canRename,omitempty" xml:"canRename,omitempty"`
-	// The collaboration space ID.
+	// The collaboration workspace ID.
 	//
 	// example:
 	//
@@ -272,7 +272,7 @@ type ListWorkItemsResponseBodyItems struct {
 	//
 	// example
 	ConversationId *string `json:"conversationId,omitempty" xml:"conversationId,omitempty"`
-	// The creation time (ISO 8601).
+	// The creation time (ISO8601).
 	//
 	// example:
 	//
@@ -284,7 +284,7 @@ type ListWorkItemsResponseBodyItems struct {
 	//
 	// 1
 	CreatedByUserId *int64 `json:"createdByUserId,omitempty" xml:"createdByUserId,omitempty"`
-	// The creation source. Valid values: DEFAULT and TASK.
+	// The creation source. Valid values: DEFAULT, TASK.
 	//
 	// example:
 	//
@@ -338,7 +338,7 @@ type ListWorkItemsResponseBodyItems struct {
 	//
 	// WORKFLOW
 	ItemType *string `json:"itemType,omitempty" xml:"itemType,omitempty"`
-	// The time when the item last entered the processing state (ISO 8601).
+	// The time when the item last entered the processing state (ISO8601).
 	//
 	// example:
 	//
@@ -356,7 +356,7 @@ type ListWorkItemsResponseBodyItems struct {
 	//
 	// [10001]
 	MemberUserIds []*int64 `json:"memberUserIds,omitempty" xml:"memberUserIds,omitempty" type:"Repeated"`
-	// The modification time (ISO 8601).
+	// The modification time (ISO8601).
 	//
 	// example:
 	//
@@ -368,7 +368,7 @@ type ListWorkItemsResponseBodyItems struct {
 	//
 	// 1
 	OwnerUserId *int64 `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
-	// The personal pin status for the caller.
+	// The personal pin status of the caller.
 	//
 	// example:
 	//
@@ -392,31 +392,31 @@ type ListWorkItemsResponseBodyItems struct {
 	//
 	// 1
 	ProgressTotal *int64 `json:"progressTotal,omitempty" xml:"progressTotal,omitempty"`
-	// The execution ID of the task.
+	// The task execution ID.
 	//
 	// example:
 	//
 	// example
 	SourceExecutionId *string `json:"sourceExecutionId,omitempty" xml:"sourceExecutionId,omitempty"`
-	// The source ID of the task.
+	// The task source ID.
 	//
 	// example:
 	//
 	// example
 	SourceTaskId *string `json:"sourceTaskId,omitempty" xml:"sourceTaskId,omitempty"`
-	// The source name of the task.
+	// The task source name.
 	//
 	// example:
 	//
 	// example
 	SourceTaskName *string `json:"sourceTaskName,omitempty" xml:"sourceTaskName,omitempty"`
-	// The trigger key of the task.
+	// The task trigger key.
 	//
 	// example:
 	//
 	// example
 	SourceTriggerKey *string `json:"sourceTriggerKey,omitempty" xml:"sourceTriggerKey,omitempty"`
-	// The source type of the task.
+	// The task source type.
 	//
 	// example:
 	//
@@ -428,13 +428,13 @@ type ListWorkItemsResponseBodyItems struct {
 	//
 	// example
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The trigger time zone of the task.
+	// The task trigger time zone.
 	//
 	// example:
 	//
 	// example
 	TriggerTimezone *string `json:"triggerTimezone,omitempty" xml:"triggerTimezone,omitempty"`
-	// The trigger time of the task (ISO 8601).
+	// The task trigger time (ISO8601).
 	//
 	// example:
 	//
@@ -452,7 +452,7 @@ type ListWorkItemsResponseBodyItems struct {
 	//
 	// example
 	Visibility *string `json:"visibility,omitempty" xml:"visibility,omitempty"`
-	// The source of the visibility scope. Valid values: SELF, TASK, and TEMPLATE.
+	// The visibility scope source. Valid values: SELF, TASK, TEMPLATE.
 	//
 	// example:
 	//
@@ -464,7 +464,7 @@ type ListWorkItemsResponseBodyItems struct {
 	//
 	// example
 	WorkItemId *string `json:"workItemId,omitempty" xml:"workItemId,omitempty"`
-	// The workflow status projection (four states).
+	// The four-state projection of the workflow status.
 	//
 	// example:
 	//
@@ -917,7 +917,7 @@ type ListWorkItemsResponseBodyItemsAttachments struct {
 	//
 	// example
 	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
-	// The access endpoint of the attachment (prefixed with an OpenAPI 302 redirect).
+	// The access URL of the attachment (prefixed with OpenAPI 302).
 	//
 	// example:
 	//
@@ -941,7 +941,7 @@ type ListWorkItemsResponseBodyItemsAttachments struct {
 	//
 	// 1
 	SizeBytes *int64 `json:"sizeBytes,omitempty" xml:"sizeBytes,omitempty"`
-	// The attachment title.
+	// The title of the attachment.
 	//
 	// example:
 	//

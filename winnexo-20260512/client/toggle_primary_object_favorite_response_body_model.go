@@ -28,7 +28,7 @@ type TogglePrimaryObjectFavoriteResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The total number of follows for the user for this object type.
+	// The total number of favorites for the user (for this object type).
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *TogglePrimaryObjectFavoriteResponseBody) Validate() error {
 }
 
 type TogglePrimaryObjectFavoriteResponseBodyResults struct {
-	// Indicates whether the object is followed after the operation.
+	// Indicates whether the object is favorited after the operation.
 	//
 	// example:
 	//
@@ -129,7 +129,7 @@ type TogglePrimaryObjectFavoriteResponseBodyResults struct {
 	//
 	// string_value
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The ID of the aligned object, which is the objective ID or KR ID.
+	// The ID of the aligned object: the objective ID or KR ID.
 	//
 	// example:
 	//

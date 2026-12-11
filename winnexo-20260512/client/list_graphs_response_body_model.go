@@ -102,7 +102,7 @@ func (s *ListGraphsResponseBody) Validate() error {
 }
 
 type ListGraphsResponseBodyItems struct {
-	// The business description of the graph. This is an empty string if not configured.
+	// The business description of the graph. If not configured, an empty string is returned.
 	//
 	// This parameter is required.
 	//
@@ -110,7 +110,7 @@ type ListGraphsResponseBodyItems struct {
 	//
 	// string_value
 	BusinessProfile *string `json:"businessProfile,omitempty" xml:"businessProfile,omitempty"`
-	// The tool display name.
+	// The display name of the tool.
 	//
 	// This parameter is required.
 	//
@@ -126,7 +126,7 @@ type ListGraphsResponseBodyItems struct {
 	//
 	// string_value
 	GraphName *string `json:"graphName,omitempty" xml:"graphName,omitempty"`
-	// Specifies whether it is the default group.
+	// Indicates whether this is the default group.
 	//
 	// This parameter is required.
 	//

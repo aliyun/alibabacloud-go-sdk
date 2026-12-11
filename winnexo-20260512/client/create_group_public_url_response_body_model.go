@@ -40,7 +40,7 @@ type CreateGroupPublicUrlResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The ID of the folder.
+	// The directory ID.
 	//
 	// example:
 	//
@@ -76,25 +76,25 @@ type CreateGroupPublicUrlResponseBody struct {
 	//
 	// https://mp.weixin.qq.com/s/iHqLKhkJcOyHNCOGejO32A
 	OriginalUrl *string `json:"originalUrl,omitempty" xml:"originalUrl,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The scope of permissions.
+	// The permission scope.
 	//
 	// example:
 	//
 	// PERSONAL
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
-	// The ID of the source.
+	// The source ID.
 	//
 	// example:
 	//
 	// exampleSourceId
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The refund status. If a refund is in progress, you must query and confirm the refund status. Valid values:
+	// The refund status. If a refund is in progress, you must query to confirm the refund status. Valid values:
 	//
 	// - SUCCESS: All operations succeeded.
 	//

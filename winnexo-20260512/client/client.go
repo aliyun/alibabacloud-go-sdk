@@ -147,19 +147,223 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
+// Incrementally binds digital employees that the caller is authorized to use based on the current workspace list. Already bound employees are excluded from the affected count, and the current workspace version is returned upon success.
+//
+// Description:
+//
+// Incrementally binds digital employees that the caller is authorized to use to the workspace. Already bound items are not included in the affected count.
+//
+// @param tmpReq - AddCollaborationGroupAgentsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AddCollaborationGroupAgentsResponse
+func (client *Client) AddCollaborationGroupAgentsWithOptions(tmpReq *AddCollaborationGroupAgentsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *AddCollaborationGroupAgentsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &AddCollaborationGroupAgentsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AgentNames) {
+		request.AgentNamesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AgentNames, dara.String("agentNames"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AgentNamesShrink) {
+		body["agentNames"] = request.AgentNamesShrink
+	}
+
+	if !dara.IsNil(request.CollaborationGroupId) {
+		body["collaborationGroupId"] = request.CollaborationGroupId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AddCollaborationGroupAgents"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/addCollaborationGroupAgents"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AddCollaborationGroupAgentsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Incrementally binds digital employees that the caller is authorized to use based on the current workspace list. Already bound employees are excluded from the affected count, and the current workspace version is returned upon success.
+//
+// Description:
+//
+// Incrementally binds digital employees that the caller is authorized to use to the workspace. Already bound items are not included in the affected count.
+//
+// @param request - AddCollaborationGroupAgentsRequest
+//
+// @return AddCollaborationGroupAgentsResponse
+func (client *Client) AddCollaborationGroupAgents(request *AddCollaborationGroupAgentsRequest) (_result *AddCollaborationGroupAgentsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &AddCollaborationGroupAgentsResponse{}
+	_body, _err := client.AddCollaborationGroupAgentsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Adds regular members to a collaboration workspace for valid platform users in the current tenant. Existing members retain their current roles. The response counts only the newly added members.
+//
+// Description:
+//
+// Adds real users in the current tenant as regular members in batches and returns the number of members that are actually added.
+//
+// @param tmpReq - AddCollaborationGroupMembersRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AddCollaborationGroupMembersResponse
+func (client *Client) AddCollaborationGroupMembersWithOptions(tmpReq *AddCollaborationGroupMembersRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *AddCollaborationGroupMembersResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &AddCollaborationGroupMembersShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.MemberUserIds) {
+		request.MemberUserIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.MemberUserIds, dara.String("memberUserIds"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CollaborationGroupId) {
+		body["collaborationGroupId"] = request.CollaborationGroupId
+	}
+
+	if !dara.IsNil(request.MemberUserIdsShrink) {
+		body["memberUserIds"] = request.MemberUserIdsShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AddCollaborationGroupMembers"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/addCollaborationGroupMembers"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AddCollaborationGroupMembersResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Adds regular members to a collaboration workspace for valid platform users in the current tenant. Existing members retain their current roles. The response counts only the newly added members.
+//
+// Description:
+//
+// Adds real users in the current tenant as regular members in batches and returns the number of members that are actually added.
+//
+// @param request - AddCollaborationGroupMembersRequest
+//
+// @return AddCollaborationGroupMembersResponse
+func (client *Client) AddCollaborationGroupMembers(request *AddCollaborationGroupMembersRequest) (_result *AddCollaborationGroupMembersResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &AddCollaborationGroupMembersResponse{}
+	_body, _err := client.AddCollaborationGroupMembersWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Adds multiple tenant members to a specified user group at a time.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation supports adding members in batches by providing a user group ID and one or more user IDs.
+// - This operation supports the batch addition of members by providing a user group ID and one or more user IDs.
 //
-// - Duplicate items in the user ID list do not cause a fault. The system automatically processes the list to ensure that each user is added only once.
+// - Duplicate items in the user ID list do not cause faults. The system automatically processes the list to ensure that each user is added only once.
 //
 // - The invoker must have the required permissions to execute this operation.
 //
-// - This API operation is applicable to scenarios where you need to quickly manage team structures or adjust an access control policy.
+// - This API operation is suitable for scenarios where you need to quickly manage team structures or adjust access control policy.
 //
 // @param tmpReq - AddUserGroupMembersRequest
 //
@@ -240,13 +444,13 @@ func (client *Client) AddUserGroupMembersWithOptions(tmpReq *AddUserGroupMembers
 //
 // ## Request description
 //
-// - This operation supports adding members in batches by providing a user group ID and one or more user IDs.
+// - This operation supports the batch addition of members by providing a user group ID and one or more user IDs.
 //
-// - Duplicate items in the user ID list do not cause a fault. The system automatically processes the list to ensure that each user is added only once.
+// - Duplicate items in the user ID list do not cause faults. The system automatically processes the list to ensure that each user is added only once.
 //
 // - The invoker must have the required permissions to execute this operation.
 //
-// - This API operation is applicable to scenarios where you need to quickly manage team structures or adjust an access control policy.
+// - This API operation is suitable for scenarios where you need to quickly manage team structures or adjust access control policy.
 //
 // @param request - AddUserGroupMembersRequest
 //
@@ -265,11 +469,11 @@ func (client *Client) AddUserGroupMembers(request *AddUserGroupMembersRequest) (
 
 // Summary:
 //
-// Invalidates to-do items in batches.
+// Invalidates to-do items in bulk.
 //
 // Description:
 //
-// Invalidates to-do items in batches by a collection of IDs. No error is returned for completed or non-existent items, ensuring idempotence.
+// Invalidates to-do items in bulk by a list of IDs. No error is reported for completed or non-existent items to ensure idempotence.
 //
 // @param tmpReq - BatchCancelTodosRequest
 //
@@ -340,11 +544,11 @@ func (client *Client) BatchCancelTodosWithOptions(tmpReq *BatchCancelTodosReques
 
 // Summary:
 //
-// Invalidates to-do items in batches.
+// Invalidates to-do items in bulk.
 //
 // Description:
 //
-// Invalidates to-do items in batches by a collection of IDs. No error is returned for completed or non-existent items, ensuring idempotence.
+// Invalidates to-do items in bulk by a list of IDs. No error is reported for completed or non-existent items to ensure idempotence.
 //
 // @param request - BatchCancelTodosRequest
 //
@@ -791,11 +995,11 @@ func (client *Client) CheckAppResourcePermission(request *CheckAppResourcePermis
 
 // Summary:
 //
-// Checks the resource permissions within applications in batches.
+// Checks the resource permissions within an application in batches.
 //
 // Description:
 //
-// Authenticates applications in a batch and reuses constant-time service queries.
+// Reuses constant-time service queries after authenticating applications in batches.
 //
 // @param tmpReq - CheckAppResourcePermissionsBatchRequest
 //
@@ -878,11 +1082,11 @@ func (client *Client) CheckAppResourcePermissionsBatchWithOptions(tmpReq *CheckA
 
 // Summary:
 //
-// Checks the resource permissions within applications in batches.
+// Checks the resource permissions within an application in batches.
 //
 // Description:
 //
-// Authenticates applications in a batch and reuses constant-time service queries.
+// Reuses constant-time service queries after authenticating applications in batches.
 //
 // @param request - CheckAppResourcePermissionsBatchRequest
 //
@@ -1079,11 +1283,11 @@ func (client *Client) ClearAutoMemory(request *ClearAutoMemoryRequest) (_result 
 
 // Summary:
 //
-// Clears all subscriptions of the digital employee for the exact object type.
+// Clears all followed objects of the specified object type for a digital employee.
 //
 // Description:
 //
-// Clears all persistent subscriptions of the current calling user across three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical, MISSING, and permission-hidden records that are invisible in the list. The API does not return the IDs of invisible objects and verifies that the remaining physical records are zero within the same transaction.
+// Clears all persistent follow records of the current calling user based on three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical, MISSING, and permission-hidden records that are invisible in lists. The operation does not return the IDs of invisible objects and verifies that the remaining physical records are zero within the same transaction.
 //
 // @param request - ClearOperatingObjectFavoritesRequest
 //
@@ -1156,11 +1360,11 @@ func (client *Client) ClearOperatingObjectFavoritesWithOptions(request *ClearOpe
 
 // Summary:
 //
-// Clears all subscriptions of the digital employee for the exact object type.
+// Clears all followed objects of the specified object type for a digital employee.
 //
 // Description:
 //
-// Clears all persistent subscriptions of the current calling user across three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical, MISSING, and permission-hidden records that are invisible in the list. The API does not return the IDs of invisible objects and verifies that the remaining physical records are zero within the same transaction.
+// Clears all persistent follow records of the current calling user based on three independent dimensions: graphName, operatingObjectName, and objectType. This includes historical, MISSING, and permission-hidden records that are invisible in lists. The operation does not return the IDs of invisible objects and verifies that the remaining physical records are zero within the same transaction.
 //
 // @param request - ClearOperatingObjectFavoritesRequest
 //
@@ -1183,7 +1387,7 @@ func (client *Client) ClearOperatingObjectFavorites(request *ClearOperatingObjec
 //
 // Description:
 //
-// Closes to-do items in batches by workflow. This operation matches all PENDING to-do items for the specified workflow run in the workspace and is idempotent.
+// Closes to-do items in batches by workflow. This operation targets all PENDING to-do items of the specified workflow run in the workspace and is idempotent.
 //
 // @param request - CloseWorkflowTodosRequest
 //
@@ -1256,7 +1460,7 @@ func (client *Client) CloseWorkflowTodosWithOptions(request *CloseWorkflowTodosR
 //
 // Description:
 //
-// Closes to-do items in batches by workflow. This operation matches all PENDING to-do items for the specified workflow run in the workspace and is idempotent.
+// Closes to-do items in batches by workflow. This operation targets all PENDING to-do items of the specified workflow run in the workspace and is idempotent.
 //
 // @param request - CloseWorkflowTodosRequest
 //
@@ -1459,21 +1663,199 @@ func (client *Client) CountTodos(request *CountTodosRequest) (_result *CountTodo
 
 // Summary:
 //
-// Creates a product announcement.
+// Creates a digital employee in the current tenant and returns the employee ID. The caller must have development or management permissions for digital employees. By default, specified user authorization is used, and the creator is granted usage and management permissions.
+//
+// Description:
+//
+// Creates a digital employee based on business configurations and returns the digital employee ID. The creator is granted usage and management permissions, and can query the details by ID later.
+//
+// @param tmpReq - CreateAgentRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateAgentResponse
+func (client *Client) CreateAgentWithOptions(tmpReq *CreateAgentRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateAgentResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateAgentShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.BusinessAnalysis) {
+		request.BusinessAnalysisShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.BusinessAnalysis, dara.String("businessAnalysis"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.BusinessLogics) {
+		request.BusinessLogicsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.BusinessLogics, dara.String("businessLogics"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.ConnectionCodes) {
+		request.ConnectionCodesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ConnectionCodes, dara.String("connectionCodes"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.LinkedDirectories) {
+		request.LinkedDirectoriesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.LinkedDirectories, dara.String("linkedDirectories"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.RecommendedSkills) {
+		request.RecommendedSkillsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.RecommendedSkills, dara.String("recommendedSkills"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.RelationObjectTypes) {
+		request.RelationObjectTypesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.RelationObjectTypes, dara.String("relationObjectTypes"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Skills) {
+		request.SkillsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Skills, dara.String("skills"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AvatarUrl) {
+		body["avatarUrl"] = request.AvatarUrl
+	}
+
+	if !dara.IsNil(request.BusinessAnalysisShrink) {
+		body["businessAnalysis"] = request.BusinessAnalysisShrink
+	}
+
+	if !dara.IsNil(request.BusinessLogicsShrink) {
+		body["businessLogics"] = request.BusinessLogicsShrink
+	}
+
+	if !dara.IsNil(request.ConnectionCodesShrink) {
+		body["connectionCodes"] = request.ConnectionCodesShrink
+	}
+
+	if !dara.IsNil(request.DepartmentId) {
+		body["departmentId"] = request.DepartmentId
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !dara.IsNil(request.GraphName) {
+		body["graphName"] = request.GraphName
+	}
+
+	if !dara.IsNil(request.JobDescription) {
+		body["jobDescription"] = request.JobDescription
+	}
+
+	if !dara.IsNil(request.LinkedDirectoriesShrink) {
+		body["linkedDirectories"] = request.LinkedDirectoriesShrink
+	}
+
+	if !dara.IsNil(request.OperatingObjectName) {
+		body["operatingObjectName"] = request.OperatingObjectName
+	}
+
+	if !dara.IsNil(request.PrimaryObjectType) {
+		body["primaryObjectType"] = request.PrimaryObjectType
+	}
+
+	if !dara.IsNil(request.RecommendedSkillsShrink) {
+		body["recommendedSkills"] = request.RecommendedSkillsShrink
+	}
+
+	if !dara.IsNil(request.RelationObjectTypesShrink) {
+		body["relationObjectTypes"] = request.RelationObjectTypesShrink
+	}
+
+	if !dara.IsNil(request.SkillsShrink) {
+		body["skills"] = request.SkillsShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateAgent"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/createAgent"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateAgentResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a digital employee in the current tenant and returns the employee ID. The caller must have development or management permissions for digital employees. By default, specified user authorization is used, and the creator is granted usage and management permissions.
+//
+// Description:
+//
+// Creates a digital employee based on business configurations and returns the digital employee ID. The creator is granted usage and management permissions, and can query the details by ID later.
+//
+// @param request - CreateAgentRequest
+//
+// @return CreateAgentResponse
+func (client *Client) CreateAgent(request *CreateAgentRequest) (_result *CreateAgentResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateAgentResponse{}
+	_body, _err := client.CreateAgentWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates Service notices.
 //
 // Description:
 //
 // ## Request description
 //
-// Creates a platform announcement. The caller identity must be mapped to a real platform user in the system O&M tenant and have the announcement management permission.
+// Creates a platform announcement. The calling identity must be mapped to a real platform user in the system O&M tenant and have the announcement management permission.
 //
 // - `priority`: the importance of the announcement. Valid values: URGENT, IMPORTANT, and GENERAL.
 //
-// - `targetTenantIds` or `targetRoleCodes`: used only when the corresponding target mode is SPECIFIED. Pass the values as a JSON array.
+// - `targetTenantIds` / `targetRoleCodes`: used only when the corresponding target mode is SPECIFIED. Pass the values as a JSON array.
 //
-// - `effectiveStart` or `effectiveEnd`: the time in ISO 8601 format with a time zone.
+// - `effectiveStart` / `effectiveEnd`: the time in ISO 8601 format with a time zone.
 //
-// - `publishNow`: specifies whether to publish the announcement immediately after creation. If set to true, the announcement is published immediately. Otherwise, it is saved as a draft.
+// - `publishNow`: if set to true, the announcement is published immediately after creation. Otherwise, it is saved as a draft.
 //
 // @param tmpReq - CreateAnnouncementRequest
 //
@@ -1592,21 +1974,21 @@ func (client *Client) CreateAnnouncementWithOptions(tmpReq *CreateAnnouncementRe
 
 // Summary:
 //
-// Creates a product announcement.
+// Creates Service notices.
 //
 // Description:
 //
 // ## Request description
 //
-// Creates a platform announcement. The caller identity must be mapped to a real platform user in the system O&M tenant and have the announcement management permission.
+// Creates a platform announcement. The calling identity must be mapped to a real platform user in the system O&M tenant and have the announcement management permission.
 //
 // - `priority`: the importance of the announcement. Valid values: URGENT, IMPORTANT, and GENERAL.
 //
-// - `targetTenantIds` or `targetRoleCodes`: used only when the corresponding target mode is SPECIFIED. Pass the values as a JSON array.
+// - `targetTenantIds` / `targetRoleCodes`: used only when the corresponding target mode is SPECIFIED. Pass the values as a JSON array.
 //
-// - `effectiveStart` or `effectiveEnd`: the time in ISO 8601 format with a time zone.
+// - `effectiveStart` / `effectiveEnd`: the time in ISO 8601 format with a time zone.
 //
-// - `publishNow`: specifies whether to publish the announcement immediately after creation. If set to true, the announcement is published immediately. Otherwise, it is saved as a draft.
+// - `publishNow`: if set to true, the announcement is published immediately after creation. Otherwise, it is saved as a draft.
 //
 // @param request - CreateAnnouncementRequest
 //
@@ -1616,6 +1998,120 @@ func (client *Client) CreateAnnouncement(request *CreateAnnouncementRequest) (_r
 	headers := make(map[string]*string)
 	_result = &CreateAnnouncementResponse{}
 	_body, _err := client.CreateAnnouncementWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a collaboration workspace and binds one to ten digital employees. You can also specify the workspace goal and additional human members. The creator automatically becomes the primary administrator, and the scope version is initialized to 0. Do not automatically retry if the creation result is unknown.
+//
+// Description:
+//
+// Binds initial digital employees and optional human members. The creator automatically becomes the primary administrator, and the initial scope version is 0.
+//
+// @param tmpReq - CreateCollaborationGroupRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateCollaborationGroupResponse
+func (client *Client) CreateCollaborationGroupWithOptions(tmpReq *CreateCollaborationGroupRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateCollaborationGroupResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateCollaborationGroupShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AgentNames) {
+		request.AgentNamesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AgentNames, dara.String("agentNames"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.MemberUserIds) {
+		request.MemberUserIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.MemberUserIds, dara.String("memberUserIds"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AgentNamesShrink) {
+		body["agentNames"] = request.AgentNamesShrink
+	}
+
+	if !dara.IsNil(request.Goal) {
+		body["goal"] = request.Goal
+	}
+
+	if !dara.IsNil(request.MemberUserIdsShrink) {
+		body["memberUserIds"] = request.MemberUserIdsShrink
+	}
+
+	if !dara.IsNil(request.Name) {
+		body["name"] = request.Name
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateCollaborationGroup"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/createCollaborationGroup"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateCollaborationGroupResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a collaboration workspace and binds one to ten digital employees. You can also specify the workspace goal and additional human members. The creator automatically becomes the primary administrator, and the scope version is initialized to 0. Do not automatically retry if the creation result is unknown.
+//
+// Description:
+//
+// Binds initial digital employees and optional human members. The creator automatically becomes the primary administrator, and the initial scope version is 0.
+//
+// @param request - CreateCollaborationGroupRequest
+//
+// @return CreateCollaborationGroupResponse
+func (client *Client) CreateCollaborationGroup(request *CreateCollaborationGroupRequest) (_result *CreateCollaborationGroupResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateCollaborationGroupResponse{}
+	_body, _err := client.CreateCollaborationGroupWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1839,11 +2335,11 @@ func (client *Client) CreateCustomOrg(request *CreateCustomOrgRequest) (_result 
 
 // Summary:
 //
-// Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope.
+// Creates a free exploration work item and a group topic consistent with the page, and configures digital employees and the visibility scope.
 //
 // Description:
 //
-// Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, query queryWorkItemFeed first.
+// Creates a free exploration work item and a group topic consistent with the page, and configures digital employees and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, query queryWorkItemFeed first.
 //
 // @param tmpReq - CreateFreeExplorationWorkItemRequest
 //
@@ -1934,11 +2430,11 @@ func (client *Client) CreateFreeExplorationWorkItemWithOptions(tmpReq *CreateFre
 
 // Summary:
 //
-// Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope.
+// Creates a free exploration work item and a group topic consistent with the page, and configures digital employees and the visibility scope.
 //
 // Description:
 //
-// Creates a free exploration work item and group topic consistent with the page, and configures digital workers and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, query queryWorkItemFeed first.
+// Creates a free exploration work item and a group topic consistent with the page, and configures digital employees and the visibility scope. This operation does not send messages or execute automatically. It is not idempotent. If a timeout occurs, query queryWorkItemFeed first.
 //
 // @param request - CreateFreeExplorationWorkItemRequest
 //
@@ -1961,15 +2457,15 @@ func (client *Client) CreateFreeExplorationWorkItem(request *CreateFreeExplorati
 //
 // Description:
 //
-// Creates a semantic graph through OpenAPI (synchronously creates a placeholder record with version 0.0.0) and binds a data source upon creation.
+// Creates a semantic graph by using OpenAPI (synchronously creates a placeholder record with version 0.0.0) and binds a data source during creation.
 //
-//	Edit content by using the personal draft API, and publish it officially by using the product console.
+//	Content editing is performed by using the personal draft API, and official publishing is performed in the product console.
 //
 //	Business orchestration:
 //
-//	1. Permission check: verifies semantic management permissions for personal tokens and allows deployment or system-level tokens.
+//	1. Permission verification: verifies semantic management permissions for personal tokens, and allows deployment or system-level tokens.
 //
-//	2. Synchronously writes an active placeholder record to the database (schemaVersion is fixed to 0.0.0) and binds the data source. This step does not write to history or trigger runtime rebuilding.
+//	2. Synchronously writes an active placeholder record to the database (schemaVersion is fixed to 0.0.0) and binds the data source. History is not written, and runtime reconstruction is not triggered.
 //
 //	3. The graph content is subsequently edited through personal drafts and officially published in the console.
 //
@@ -1981,7 +2477,7 @@ func (client *Client) CreateFreeExplorationWorkItem(request *CreateFreeExplorati
 //
 //	- ERR.GraphSchema.DisplayNameInvalid: The display name is invalid or duplicated.
 //
-//	- ERR.GraphDataSource.*: The data source does not exist, or it cannot be bound because it is not an RDB type.
+//	- ERR.GraphDataSource.*: The data source does not exist or cannot be bound because it is not of the RDB type.
 //
 // @param request - CreateGraphRequest
 //
@@ -2062,15 +2558,15 @@ func (client *Client) CreateGraphWithOptions(request *CreateGraphRequest, header
 //
 // Description:
 //
-// Creates a semantic graph through OpenAPI (synchronously creates a placeholder record with version 0.0.0) and binds a data source upon creation.
+// Creates a semantic graph by using OpenAPI (synchronously creates a placeholder record with version 0.0.0) and binds a data source during creation.
 //
-//	Edit content by using the personal draft API, and publish it officially by using the product console.
+//	Content editing is performed by using the personal draft API, and official publishing is performed in the product console.
 //
 //	Business orchestration:
 //
-//	1. Permission check: verifies semantic management permissions for personal tokens and allows deployment or system-level tokens.
+//	1. Permission verification: verifies semantic management permissions for personal tokens, and allows deployment or system-level tokens.
 //
-//	2. Synchronously writes an active placeholder record to the database (schemaVersion is fixed to 0.0.0) and binds the data source. This step does not write to history or trigger runtime rebuilding.
+//	2. Synchronously writes an active placeholder record to the database (schemaVersion is fixed to 0.0.0) and binds the data source. History is not written, and runtime reconstruction is not triggered.
 //
 //	3. The graph content is subsequently edited through personal drafts and officially published in the console.
 //
@@ -2082,7 +2578,7 @@ func (client *Client) CreateGraphWithOptions(request *CreateGraphRequest, header
 //
 //	- ERR.GraphSchema.DisplayNameInvalid: The display name is invalid or duplicated.
 //
-//	- ERR.GraphDataSource.*: The data source does not exist, or it cannot be bound because it is not an RDB type.
+//	- ERR.GraphDataSource.*: The data source does not exist or cannot be bound because it is not of the RDB type.
 //
 // @param request - CreateGraphRequest
 //
@@ -2115,7 +2611,7 @@ func (client *Client) CreateGraph(request *CreateGraphRequest) (_result *CreateG
 //
 // - You can configure the subsequent synchronization frequency for updateFrequency by using preset or a five-part cron expression.
 //
-// - The server verifies the caller\\"s group member identity, the target group directory permissions, and the uniqueness of the chatId within the scope.
+// - The server verifies the group membership of the caller, the directory permissions of the target group, and the uniqueness of the chatId within the scope.
 //
 // @param tmpReq - CreateGroupAliDingChatRequest
 //
@@ -2236,7 +2732,7 @@ func (client *Client) CreateGroupAliDingChatWithOptions(tmpReq *CreateGroupAliDi
 //
 // - You can configure the subsequent synchronization frequency for updateFrequency by using preset or a five-part cron expression.
 //
-// - The server verifies the caller\\"s group member identity, the target group directory permissions, and the uniqueness of the chatId within the scope.
+// - The server verifies the group membership of the caller, the directory permissions of the target group, and the uniqueness of the chatId within the scope.
 //
 // @param request - CreateGroupAliDingChatRequest
 //
@@ -2367,21 +2863,21 @@ func (client *Client) CreateGroupAliDingDoc(request *CreateGroupAliDingDocReques
 
 // Summary:
 //
-// Creates common DingTalk group chat knowledge for a group.
+// Creates standard DingTalk group chat knowledge for a group.
 //
 // Description:
 //
 // ## Request description
 //
-// - Connects a specified common DingTalk group chat to the group knowledge base that the caller has joined.
+// - Connects a specified standard DingTalk group chat to the group knowledge base that the caller has joined.
 //
 // - The resource type is fixed to DINGTALK, the scope is fixed to GROUP, and the owning user is parsed from the gateway authentication identity.
 //
 // - groupId, chatId, and historyStartTime are required.
 //
-// - You can configure the subsequent synchronization frequency for updateFrequency by using a preset or a five-part cron expression.
+// - You can configure the subsequent synchronization frequency for updateFrequency by using preset or a five-part cron expression.
 //
-// - The server verifies the caller\\"s group member identity and the target group directory permissions. The same group chat can be created as different sources.
+// - The server verifies the group member identity of the caller and the target group directory permissions. The same group chat can be created as different sources.
 //
 // @param tmpReq - CreateGroupDingtalkChatRequest
 //
@@ -2488,21 +2984,21 @@ func (client *Client) CreateGroupDingtalkChatWithOptions(tmpReq *CreateGroupDing
 
 // Summary:
 //
-// Creates common DingTalk group chat knowledge for a group.
+// Creates standard DingTalk group chat knowledge for a group.
 //
 // Description:
 //
 // ## Request description
 //
-// - Connects a specified common DingTalk group chat to the group knowledge base that the caller has joined.
+// - Connects a specified standard DingTalk group chat to the group knowledge base that the caller has joined.
 //
 // - The resource type is fixed to DINGTALK, the scope is fixed to GROUP, and the owning user is parsed from the gateway authentication identity.
 //
 // - groupId, chatId, and historyStartTime are required.
 //
-// - You can configure the subsequent synchronization frequency for updateFrequency by using a preset or a five-part cron expression.
+// - You can configure the subsequent synchronization frequency for updateFrequency by using preset or a five-part cron expression.
 //
-// - The server verifies the caller\\"s group member identity and the target group directory permissions. The same group chat can be created as different sources.
+// - The server verifies the group member identity of the caller and the target group directory permissions. The same group chat can be created as different sources.
 //
 // @param request - CreateGroupDingtalkChatRequest
 //
@@ -2521,7 +3017,7 @@ func (client *Client) CreateGroupDingtalkChat(request *CreateGroupDingtalkChatRe
 
 // Summary:
 //
-// Creates a material directory for a collaboration workspace.
+// Creates a material directory in a collaborative workspace.
 //
 // Description:
 //
@@ -2602,7 +3098,7 @@ func (client *Client) CreateGroupDirectoryWithOptions(request *CreateGroupDirect
 
 // Summary:
 //
-// Creates a material directory for a collaboration workspace.
+// Creates a material directory in a collaborative workspace.
 //
 // Description:
 //
@@ -3005,11 +3501,11 @@ func (client *Client) CreateGroupFile(request *CreateGroupFileRequest) (_result 
 
 // Summary:
 //
-// Collects a public web page into a collaborative workspace.
+// Collects public web pages into a collaboration workspace.
 //
 // Description:
 //
-// Allows valid members to collect web pages into a physical directory of the workspace. The resource type is fixed to PUBLIC_URL or GROUP. Use the getGroupSource operation to query the backend status.
+// Allows valid members to collect web pages into the physical directory of a workspace. Uses a fixed PUBLIC_URL or GROUP and the getGroupSource operation to query the backend status.
 //
 // @param request - CreateGroupPublicUrlRequest
 //
@@ -3102,11 +3598,11 @@ func (client *Client) CreateGroupPublicUrlWithOptions(request *CreateGroupPublic
 
 // Summary:
 //
-// Collects a public web page into a collaborative workspace.
+// Collects public web pages into a collaboration workspace.
 //
 // Description:
 //
-// Allows valid members to collect web pages into a physical directory of the workspace. The resource type is fixed to PUBLIC_URL or GROUP. Use the getGroupSource operation to query the backend status.
+// Allows valid members to collect web pages into the physical directory of a workspace. Uses a fixed PUBLIC_URL or GROUP and the getGroupSource operation to query the backend status.
 //
 // @param request - CreateGroupPublicUrlRequest
 //
@@ -3237,25 +3733,25 @@ func (client *Client) CreateGroupText(request *CreateGroupTextRequest) (_result 
 
 // Summary:
 //
-// Uploads an AliDing online document to an enterprise knowledge base. Management permissions are required.
+// Uploads an Ali Ding online document to the enterprise knowledge base. Management permissions are required.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// - Adds an AliDing online document to a specified enterprise knowledge base.
+// - This operation adds an Ali Ding online document to a specified enterprise knowledge base.
 //
-// - The caller must have the `DEVELOPMENT_KB_MANAGE` feature permission.
+// - The caller must have the DEVELOPMENT_KB_MANAGE feature permission.
 //
-// - The `source_type` parameter is fixed to `ONLINE_DOC`, `platform` is fixed to `ALI_DING`, and `scope` is fixed to `TENANT`.
+// - Set source_type to ONLINE_DOC, platform to ALI_DING, and scope to TENANT.
 //
-// - If `directoryId` is not provided, the document is bound to the root directory of the current digital employee by default. If provided, it must be a valid directory ID under the current tenant.
+// - If directoryId is not provided, the document is bound to the root directory of the current digital employee by default. If provided, it must be a valid directory ID under the current tenant.
 //
-// - The `filePublicUrl` parameter is required and specifies the public access URL of the AliDing online document to be uploaded.
+// - The filePublicUrl parameter is required and specifies the public access URL of the Ali Ding online document to be uploaded.
 //
-// - Optional parameters include `operatingObjectName` (digital employee name), `description` (resource description), `knowledgeId` (knowledge base ID), and `sourceTags` (resource tags).
+// - Optional parameters include operatingObjectName (digital employee name), description (resource description), knowledgeId (knowledge base ID), and sourceTags (resource tags).
 //
-// - A successful response returns information about the newly created resource, such as `sourceId`, `name`, `status`, `directoryId`, and creation time.
+// - A successful response returns information about the newly created resource, such as sourceId, name, status, directoryId, and creation time.
 //
 // @param request - CreateKnowledgeBaseAliDingDocRequest
 //
@@ -3344,25 +3840,25 @@ func (client *Client) CreateKnowledgeBaseAliDingDocWithOptions(request *CreateKn
 
 // Summary:
 //
-// Uploads an AliDing online document to an enterprise knowledge base. Management permissions are required.
+// Uploads an Ali Ding online document to the enterprise knowledge base. Management permissions are required.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// - Adds an AliDing online document to a specified enterprise knowledge base.
+// - This operation adds an Ali Ding online document to a specified enterprise knowledge base.
 //
-// - The caller must have the `DEVELOPMENT_KB_MANAGE` feature permission.
+// - The caller must have the DEVELOPMENT_KB_MANAGE feature permission.
 //
-// - The `source_type` parameter is fixed to `ONLINE_DOC`, `platform` is fixed to `ALI_DING`, and `scope` is fixed to `TENANT`.
+// - Set source_type to ONLINE_DOC, platform to ALI_DING, and scope to TENANT.
 //
-// - If `directoryId` is not provided, the document is bound to the root directory of the current digital employee by default. If provided, it must be a valid directory ID under the current tenant.
+// - If directoryId is not provided, the document is bound to the root directory of the current digital employee by default. If provided, it must be a valid directory ID under the current tenant.
 //
-// - The `filePublicUrl` parameter is required and specifies the public access URL of the AliDing online document to be uploaded.
+// - The filePublicUrl parameter is required and specifies the public access URL of the Ali Ding online document to be uploaded.
 //
-// - Optional parameters include `operatingObjectName` (digital employee name), `description` (resource description), `knowledgeId` (knowledge base ID), and `sourceTags` (resource tags).
+// - Optional parameters include operatingObjectName (digital employee name), description (resource description), knowledgeId (knowledge base ID), and sourceTags (resource tags).
 //
-// - A successful response returns information about the newly created resource, such as `sourceId`, `name`, `status`, `directoryId`, and creation time.
+// - A successful response returns information about the newly created resource, such as sourceId, name, status, directoryId, and creation time.
 //
 // @param request - CreateKnowledgeBaseAliDingDocRequest
 //
@@ -3387,15 +3883,15 @@ func (client *Client) CreateKnowledgeBaseAliDingDoc(request *CreateKnowledgeBase
 //
 // ## Request description
 //
-// - This operation allows users with the `DEVELOPMENT_KB_MANAGE` permission to create a new category for the enterprise knowledge base.
+// - This operation allows users with the DEVELOPMENT_KB_MANAGE permission to create a new category for the enterprise knowledge base.
 //
 // - You can specify a parent category ID during creation. If not specified, the new category is mounted directly under the root directory of the enterprise knowledge base.
 //
 // - The system automatically checks for issues such as name conflicts and directory depth limits.
 //
-// - The `tenant_id` and `user_id` are obtained only through the authenticated identity. Even if provided in the request body, they are ignored.
+// - The tenant_id and user_id are obtained only through the authenticated identity. Even if provided in the request body, they are ignored.
 //
-// - Ensure that the provided `parentDirectoryId`, if any, belongs to the current tenant.
+// - Ensure that the provided parentDirectoryId, if any, belongs to the current tenant.
 //
 // @param request - CreateKnowledgeBaseDirectoryRequest
 //
@@ -3474,15 +3970,15 @@ func (client *Client) CreateKnowledgeBaseDirectoryWithOptions(request *CreateKno
 //
 // ## Request description
 //
-// - This operation allows users with the `DEVELOPMENT_KB_MANAGE` permission to create a new category for the enterprise knowledge base.
+// - This operation allows users with the DEVELOPMENT_KB_MANAGE permission to create a new category for the enterprise knowledge base.
 //
 // - You can specify a parent category ID during creation. If not specified, the new category is mounted directly under the root directory of the enterprise knowledge base.
 //
 // - The system automatically checks for issues such as name conflicts and directory depth limits.
 //
-// - The `tenant_id` and `user_id` are obtained only through the authenticated identity. Even if provided in the request body, they are ignored.
+// - The tenant_id and user_id are obtained only through the authenticated identity. Even if provided in the request body, they are ignored.
 //
-// - Ensure that the provided `parentDirectoryId`, if any, belongs to the current tenant.
+// - Ensure that the provided parentDirectoryId, if any, belongs to the current tenant.
 //
 // @param request - CreateKnowledgeBaseDirectoryRequest
 //
@@ -3795,11 +4291,11 @@ func (client *Client) CreateKnowledgeBaseFile(request *CreateKnowledgeBaseFileRe
 
 // Summary:
 //
-// Collects a single public web page into the enterprise knowledge base of the current user.
+// Ingests a single public web page into the enterprise knowledge base of the current user.
 //
 // Description:
 //
-// ## Request description\\n\\nThe PUBLIC_URL + TENANT combination is fixed, and the user is determined by the trusted OpenAPI identity. A successful creation only indicates that the request is accepted. Invoke getKnowledgeBaseSource to query the background collection status. directoryId is required, and the caller must have knowledge base management permissions on the target knowledge base.
+// ## Request description\\n\\nThe scope is fixed to `PUBLIC_URL + TENANT`, and the user is determined by the trusted OpenAPI identity. A successful creation only indicates that the request is accepted. You can invoke the getKnowledgeBaseSource operation to query the background ingestion status. The `directoryId` parameter is required, and the caller must have knowledge base management permissions for the target knowledge base.
 //
 // @param request - CreateKnowledgeBasePublicUrlRequest
 //
@@ -3888,11 +4384,11 @@ func (client *Client) CreateKnowledgeBasePublicUrlWithOptions(request *CreateKno
 
 // Summary:
 //
-// Collects a single public web page into the enterprise knowledge base of the current user.
+// Ingests a single public web page into the enterprise knowledge base of the current user.
 //
 // Description:
 //
-// ## Request description\\n\\nThe PUBLIC_URL + TENANT combination is fixed, and the user is determined by the trusted OpenAPI identity. A successful creation only indicates that the request is accepted. Invoke getKnowledgeBaseSource to query the background collection status. directoryId is required, and the caller must have knowledge base management permissions on the target knowledge base.
+// ## Request description\\n\\nThe scope is fixed to `PUBLIC_URL + TENANT`, and the user is determined by the trusted OpenAPI identity. A successful creation only indicates that the request is accepted. You can invoke the getKnowledgeBaseSource operation to query the background ingestion status. The `directoryId` parameter is required, and the caller must have knowledge base management permissions for the target knowledge base.
 //
 // @param request - CreateKnowledgeBasePublicUrlRequest
 //
@@ -3917,17 +4413,17 @@ func (client *Client) CreateKnowledgeBasePublicUrl(request *CreateKnowledgeBaseP
 //
 // ## Request description
 //
-// - This API operation uploads plain text information to an enterprise knowledge base. The caller must have the corresponding management permissions.
+// - This API operation is used to upload plain text information to an enterprise knowledge base. The invoker must have the corresponding management permissions.
 //
-// - The `textContent` field is required and specifies the plain text content to be uploaded.
+// - The textContent field is required and represents the plain text content to be uploaded.
 //
-// - Optional parameters include the digital employee name (`operatingObjectName`) and resource description (`description`), which allow you to customize more details.
+// - Optional parameters include the digital employee name (operatingObjectName) and resource description (description), which allow users to customize more details.
 //
-// - If `directoryId` is provided, the uploaded text is attached to the specified knowledge base folder. If it is not provided, the text is attached to the root folder of the current digital employee by default.
+// - If directoryId is provided, the uploaded text is attached to the specified knowledge base folder. If not provided, it is attached to the root folder of the current digital employee by default.
 //
-// - You can use `sourceTags` to label resources for subsequent management and to retrieve them.
+// - You can use sourceTags to label resources, making it easier to manage and retrieve them later.
 //
-// - Before you invoke this operation, ensure that the method used to authenticate your identity (AK, BearerToken, or APP authentication) is correctly configured and that you have the `DEVELOPMENT_KB_MANAGE` permission.
+// - Before invoking this API operation, ensure that the identity verification method is correctly configured to authenticate via AK, BearerToken, or APP, and that you have the DEVELOPMENT_KB_MANAGE permission.
 //
 // @param request - CreateKnowledgeBaseTextRequest
 //
@@ -4022,17 +4518,17 @@ func (client *Client) CreateKnowledgeBaseTextWithOptions(request *CreateKnowledg
 //
 // ## Request description
 //
-// - This API operation uploads plain text information to an enterprise knowledge base. The caller must have the corresponding management permissions.
+// - This API operation is used to upload plain text information to an enterprise knowledge base. The invoker must have the corresponding management permissions.
 //
-// - The `textContent` field is required and specifies the plain text content to be uploaded.
+// - The textContent field is required and represents the plain text content to be uploaded.
 //
-// - Optional parameters include the digital employee name (`operatingObjectName`) and resource description (`description`), which allow you to customize more details.
+// - Optional parameters include the digital employee name (operatingObjectName) and resource description (description), which allow users to customize more details.
 //
-// - If `directoryId` is provided, the uploaded text is attached to the specified knowledge base folder. If it is not provided, the text is attached to the root folder of the current digital employee by default.
+// - If directoryId is provided, the uploaded text is attached to the specified knowledge base folder. If not provided, it is attached to the root folder of the current digital employee by default.
 //
-// - You can use `sourceTags` to label resources for subsequent management and to retrieve them.
+// - You can use sourceTags to label resources, making it easier to manage and retrieve them later.
 //
-// - Before you invoke this operation, ensure that the method used to authenticate your identity (AK, BearerToken, or APP authentication) is correctly configured and that you have the `DEVELOPMENT_KB_MANAGE` permission.
+// - Before invoking this API operation, ensure that the identity verification method is correctly configured to authenticate via AK, BearerToken, or APP, and that you have the DEVELOPMENT_KB_MANAGE permission.
 //
 // @param request - CreateKnowledgeBaseTextRequest
 //
@@ -4163,19 +4659,19 @@ func (client *Client) CreateKnowledgeBaseVoiceMeeting(request *CreateKnowledgeBa
 
 // Summary:
 //
-// Creates personal knowledge from a DingTalk group chat.
+// Creates personal knowledge from an Alibaba DingTalk group chat.
 //
 // Description:
 //
 // ## Request description
 //
-// - Integrates a specified DingTalk group chat into the personal knowledge base of the current user.
+// - Connects a specified Alibaba DingTalk group chat to the personal knowledge base of the current user.
 //
 // - The resource type is fixed to ALI_DING, the scope is fixed to PERSONAL, and the owning user is parsed from the gateway authentication identity.
 //
 // - historyStartTime is required and supports the YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format.
 //
-// - updateFrequency can be configured with a preset or a five-part cron expression for subsequent synchronization frequency.
+// - updateFrequency allows you to configure the subsequent synchronization frequency by using a preset or a five-part cron expression.
 //
 // - chatId must be unique within the target personal scope.
 //
@@ -4280,19 +4776,19 @@ func (client *Client) CreatePersonalAliDingChatWithOptions(tmpReq *CreatePersona
 
 // Summary:
 //
-// Creates personal knowledge from a DingTalk group chat.
+// Creates personal knowledge from an Alibaba DingTalk group chat.
 //
 // Description:
 //
 // ## Request description
 //
-// - Integrates a specified DingTalk group chat into the personal knowledge base of the current user.
+// - Connects a specified Alibaba DingTalk group chat to the personal knowledge base of the current user.
 //
 // - The resource type is fixed to ALI_DING, the scope is fixed to PERSONAL, and the owning user is parsed from the gateway authentication identity.
 //
 // - historyStartTime is required and supports the YYYY-MM-DD or YYYY-MM-DD HH:MM:SS format.
 //
-// - updateFrequency can be configured with a preset or a five-part cron expression for subsequent synchronization frequency.
+// - updateFrequency allows you to configure the subsequent synchronization frequency by using a preset or a five-part cron expression.
 //
 // - chatId must be unique within the target personal scope.
 //
@@ -4319,15 +4815,15 @@ func (client *Client) CreatePersonalAliDingChat(request *CreatePersonalAliDingCh
 //
 // ## Request description
 //
-// - This API is used to upload DingTalk meeting materials, such as audio and video files and Shanji links, to the "My Resources" section of a specified digital employee.
+// - This API is used to upload DingTalk meeting materials, such as audio and video files and Shanji links, to the My Resources section of a specified digital employee.
 //
-// - The `source_type` is fixed to `ALI_DING_MEETING`, and the `scope` is fixed to `PERSONAL`.
+// - The source_type is fixed to ALI_DING_MEETING, and the scope is fixed to PERSONAL.
 //
-// - You must provide a public audio and video OSS URL (`ossUrl`) and the original Shanji link (`shanjiUrl`).
+// - You must provide a public audio and video OSS URL (ossUrl) and the original Shanji link (shanjiUrl).
 //
-// - Optionally, you can specify the target personal directory ID (`directoryId`). If not specified, the files are automatically bound to the default root directory of the current digital employee.
+// - Optionally, you can specify the target personal directory ID (directoryId). If not specified, it is automatically bound to the default root directory of the current digital employee.
 //
-// - You can add a resource description (`description`) and meeting notes (`notes`). The meeting notes can be used for auxiliary analysis.
+// - You can add a resource description (description) and meeting notes (notes). The meeting notes can be used for auxiliary analysis.
 //
 // - This operation requires appropriate authentication. It supports one of the following three authentication methods: AK, BearerToken, and APP.
 //
@@ -4424,15 +4920,15 @@ func (client *Client) CreatePersonalAliDingMeetingWithOptions(request *CreatePer
 //
 // ## Request description
 //
-// - This API is used to upload DingTalk meeting materials, such as audio and video files and Shanji links, to the "My Resources" section of a specified digital employee.
+// - This API is used to upload DingTalk meeting materials, such as audio and video files and Shanji links, to the My Resources section of a specified digital employee.
 //
-// - The `source_type` is fixed to `ALI_DING_MEETING`, and the `scope` is fixed to `PERSONAL`.
+// - The source_type is fixed to ALI_DING_MEETING, and the scope is fixed to PERSONAL.
 //
-// - You must provide a public audio and video OSS URL (`ossUrl`) and the original Shanji link (`shanjiUrl`).
+// - You must provide a public audio and video OSS URL (ossUrl) and the original Shanji link (shanjiUrl).
 //
-// - Optionally, you can specify the target personal directory ID (`directoryId`). If not specified, the files are automatically bound to the default root directory of the current digital employee.
+// - Optionally, you can specify the target personal directory ID (directoryId). If not specified, it is automatically bound to the default root directory of the current digital employee.
 //
-// - You can add a resource description (`description`) and meeting notes (`notes`). The meeting notes can be used for auxiliary analysis.
+// - You can add a resource description (description) and meeting notes (notes). The meeting notes can be used for auxiliary analysis.
 //
 // - This operation requires appropriate authentication. It supports one of the following three authentication methods: AK, BearerToken, and APP.
 //
@@ -4589,7 +5085,7 @@ func (client *Client) CreatePersonalAlidingDoc(request *CreatePersonalAlidingDoc
 
 // Summary:
 //
-// Adds the overall DingTalk knowledge base to the personal resources of the current digital employee.
+// Adds the entire DingTalk knowledge base to the personal resources of the current digital employee.
 //
 // Description:
 //
@@ -4597,13 +5093,13 @@ func (client *Client) CreatePersonalAlidingDoc(request *CreatePersonalAlidingDoc
 //
 // - This API creates a DingTalk knowledge base and mounts it to the personal resource directory of a specified digital employee.
 //
-// - The `platform` parameter is fixed to `ALI_DING`, and the `directory_type` parameter is fixed to `PERSONAL`.
+// - The platform parameter is fixed to ALI_DING, and the directory_type parameter is fixed to PERSONAL.
 //
-// - If `directoryId` is provided, the system verifies whether the directory exists, belongs to the current tenant, and is of the personal type.
+// - If directoryId is provided, the system verifies whether the directory exists and belongs to the current tenant and the personal type.
 //
-// - During creation, the root directory of the knowledge base is initialized with the status set to `RUNNING`. Background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.
+// - During creation, the root directory of the knowledge base is initialized with the status set to RUNNING. Background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.
 //
-// - For security purposes, `tenant_id` and `user_id` are obtained only from the authenticated identity. These fields in the request body are ignored.
+// - For security purposes, tenant_id and user_id are obtained only from the authenticated identity. These fields in the request body are ignored.
 //
 // - The synchronization configuration is optional. If enabled, a cron expression must be provided. If not provided or disabled, scheduled synchronization is not performed by default.
 //
@@ -4708,7 +5204,7 @@ func (client *Client) CreatePersonalAlidingKnowledgeBaseWithOptions(tmpReq *Crea
 
 // Summary:
 //
-// Adds the overall DingTalk knowledge base to the personal resources of the current digital employee.
+// Adds the entire DingTalk knowledge base to the personal resources of the current digital employee.
 //
 // Description:
 //
@@ -4716,13 +5212,13 @@ func (client *Client) CreatePersonalAlidingKnowledgeBaseWithOptions(tmpReq *Crea
 //
 // - This API creates a DingTalk knowledge base and mounts it to the personal resource directory of a specified digital employee.
 //
-// - The `platform` parameter is fixed to `ALI_DING`, and the `directory_type` parameter is fixed to `PERSONAL`.
+// - The platform parameter is fixed to ALI_DING, and the directory_type parameter is fixed to PERSONAL.
 //
-// - If `directoryId` is provided, the system verifies whether the directory exists, belongs to the current tenant, and is of the personal type.
+// - If directoryId is provided, the system verifies whether the directory exists and belongs to the current tenant and the personal type.
 //
-// - During creation, the root directory of the knowledge base is initialized with the status set to `RUNNING`. Background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.
+// - During creation, the root directory of the knowledge base is initialized with the status set to RUNNING. Background tasks are dispatched based on the provided synchronization configuration to pull the remote directory tree and create child nodes.
 //
-// - For security purposes, `tenant_id` and `user_id` are obtained only from the authenticated identity. These fields in the request body are ignored.
+// - For security purposes, tenant_id and user_id are obtained only from the authenticated identity. These fields in the request body are ignored.
 //
 // - The synchronization configuration is optional. If enabled, a cron expression must be provided. If not provided or disabled, scheduled synchronization is not performed by default.
 //
@@ -4899,19 +5395,19 @@ func (client *Client) CreatePersonalDingtalkChat(request *CreatePersonalDingtalk
 //
 // Summary:
 //
-// Uploads a DingTalk meeting to the personal resource library of the current digital worker.
+// Uploads a DingTalk meeting to the personal resource library of the current digital employee.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation uploads a DingTalk meeting as a resource to the My Resources section of a specified digital worker.
+// - This operation uploads a DingTalk meeting as a resource to the My Resources section of a specified digital employee.
 //
 // - The source_type parameter is fixed to DINGTALK_MEETING, and the scope parameter is fixed to PERSONAL.
 //
 // - If credentialId is not provided, the system default configurations are used.
 //
-// - If directoryId is not specified, the resource is automatically attached to the default root folder of the current digital worker. If specified, it must be an existing personal folder of the invoker under the digital worker.
+// - If directoryId is not specified, the resource is automatically attached to the default root folder of the current digital employee. If specified, it must be an existing personal folder of the invoker under the digital employee.
 //
 // - The optional parameters description and notes are used to describe the resource and record meeting notes, respectively. The notes parameter is used for auxiliary analysis.
 //
@@ -5004,19 +5500,19 @@ func (client *Client) CreatePersonalDingtalkMeetingWithOptions(request *CreatePe
 //
 // Summary:
 //
-// Uploads a DingTalk meeting to the personal resource library of the current digital worker.
+// Uploads a DingTalk meeting to the personal resource library of the current digital employee.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation uploads a DingTalk meeting as a resource to the My Resources section of a specified digital worker.
+// - This operation uploads a DingTalk meeting as a resource to the My Resources section of a specified digital employee.
 //
 // - The source_type parameter is fixed to DINGTALK_MEETING, and the scope parameter is fixed to PERSONAL.
 //
 // - If credentialId is not provided, the system default configurations are used.
 //
-// - If directoryId is not specified, the resource is automatically attached to the default root folder of the current digital worker. If specified, it must be an existing personal folder of the invoker under the digital worker.
+// - If directoryId is not specified, the resource is automatically attached to the default root folder of the current digital employee. If specified, it must be an existing personal folder of the invoker under the digital employee.
 //
 // - The optional parameters description and notes are used to describe the resource and record meeting notes, respectively. The notes parameter is used for auxiliary analysis.
 //
@@ -5184,13 +5680,13 @@ func (client *Client) CreatePersonalDingtalkMinutes(request *CreatePersonalDingt
 //
 // ## Request description
 //
-// - This operation creates a personal directory (category) under My Resources.
+// - This API creates a personal directory (category) under My Resources.
 //
-// - If `parentDirectoryId` is not provided, the system automatically uses or creates the default root directory of the current digital employee as the parent directory.
+// - If parentDirectoryId is not provided, the system automatically uses or creates the default root directory of the current digital employee as the parent directory.
 //
-// - If `parentDirectoryId` is provided, it must be an existing personal directory of the current user under the current digital employee.
+// - If parentDirectoryId is provided, it must be an existing personal directory of the current user under the current digital employee.
 //
-// - The `tenant_id` and `user_id` are obtained only from the authenticated identity. If the caller passes these fields in the request body, they are ignored.
+// - tenant_id and user_id are derived only from the authenticated identity. These fields are ignored if passed in the request body by the caller.
 //
 // @param request - CreatePersonalDirectoryRequest
 //
@@ -5273,13 +5769,13 @@ func (client *Client) CreatePersonalDirectoryWithOptions(request *CreatePersonal
 //
 // ## Request description
 //
-// - This operation creates a personal directory (category) under My Resources.
+// - This API creates a personal directory (category) under My Resources.
 //
-// - If `parentDirectoryId` is not provided, the system automatically uses or creates the default root directory of the current digital employee as the parent directory.
+// - If parentDirectoryId is not provided, the system automatically uses or creates the default root directory of the current digital employee as the parent directory.
 //
-// - If `parentDirectoryId` is provided, it must be an existing personal directory of the current user under the current digital employee.
+// - If parentDirectoryId is provided, it must be an existing personal directory of the current user under the current digital employee.
 //
-// - The `tenant_id` and `user_id` are obtained only from the authenticated identity. If the caller passes these fields in the request body, they are ignored.
+// - tenant_id and user_id are derived only from the authenticated identity. These fields are ignored if passed in the request body by the caller.
 //
 // @param request - CreatePersonalDirectoryRequest
 //
@@ -5456,7 +5952,7 @@ func (client *Client) CreatePersonalFeishuChat(request *CreatePersonalFeishuChat
 //
 // Description:
 //
-// ## Request description\\n\\nFixed to `ONLINE_DOC + FEISHU + PERSONAL`. The Lark connector user is determined by the trusted OpenAPI identity. If `directoryId` is omitted, the default personal root directory of the current user is used.
+// ## Request description\\n\\nThe value is fixed to `ONLINE_DOC + FEISHU + PERSONAL`. The user of the Lark connector is determined by the trusted OpenAPI identity. If `directoryId` is omitted, the default personal root directory of the current user is used.
 //
 // @param tmpReq - CreatePersonalFeishuDocRequest
 //
@@ -5567,7 +6063,7 @@ func (client *Client) CreatePersonalFeishuDocWithOptions(tmpReq *CreatePersonalF
 //
 // Description:
 //
-// ## Request description\\n\\nFixed to `ONLINE_DOC + FEISHU + PERSONAL`. The Lark connector user is determined by the trusted OpenAPI identity. If `directoryId` is omitted, the default personal root directory of the current user is used.
+// ## Request description\\n\\nThe value is fixed to `ONLINE_DOC + FEISHU + PERSONAL`. The user of the Lark connector is determined by the trusted OpenAPI identity. If `directoryId` is omitted, the default personal root directory of the current user is used.
 //
 // @param request - CreatePersonalFeishuDocRequest
 //
@@ -5586,31 +6082,31 @@ func (client *Client) CreatePersonalFeishuDoc(request *CreatePersonalFeishuDocRe
 
 // Summary:
 //
-// Uploads Lark Minutes meeting files to the personal resource library of the current digital employee.
+// Uploads a Lark Minutes meeting file to the personal resource library of the current digital worker.
 //
 // Description:
 //
 // ## Request description
 //
-// This API is used to upload meeting records from Lark Minutes to the My Resources section of a specified digital employee. By providing required parameters such as the unique identifier of the Lark Minutes (minuteToken) and the credential ID (credentialId), you can migrate and save meeting content. If the target directory is not specified, the resource is bound to the root directory of the current digital employee by default.
+// This API uploads meeting records from Lark Minutes to the My Resources section of a specified digital worker. By providing required parameters such as the unique identifier of the Lark Minutes record (`minuteToken`) and the credential ID (`credentialId`), you can migrate and save the meeting content. If the target directory is not specified, the resource is bound to the root directory of the current digital worker by default.
 //
-// - operatingObjectName: The name of the digital employee that performs the operation.
+// - `operatingObjectName`: the name of the digital worker that performs the operation.
 //
-// - name: The display name of the resource in the system after it is uploaded.
+// - `name`: the display name of the uploaded resource in the system.
 //
-// - minuteToken: The unique identifier of the meeting from the Lark Minutes platform.
+// - `minuteToken`: the unique identifier of the meeting from the Lark Minutes platform.
 //
-// - credentialId: The ID associated with specific authentication information, used to verify the validity of the request.
+// - `credentialId`: the ID associated with specific authentication information, used to verify the validity of the request.
 //
-// - directoryId (optional): The ID of the target personal directory where the resource is to be stored. If this field is omitted, the resource is automatically placed in the default location.
+// - `directoryId` (optional): the ID of the target personal directory where the resource is to be stored. If this field is omitted, the resource is automatically placed in the default location.
 //
-// - description (optional): A short description or remark for the uploaded resource.
+// - `description` (optional): a short description or remark for the uploaded resource.
 //
 // Precautions:
 //
-// - Ensure the validity of the provided minuteToken and credentialId.
+// - Ensure the validity of the provided `minuteToken` and `credentialId`.
 //
-// - When directoryId is specified, make sure it belongs to one of the available personal directories for the caller in the current digital employee environment.
+// - When `directoryId` is specified, make sure it belongs to one of the available personal directories for the caller in the current digital worker environment.
 //
 // @param request - CreatePersonalFeishuMinuteRequest
 //
@@ -5699,31 +6195,31 @@ func (client *Client) CreatePersonalFeishuMinuteWithOptions(request *CreatePerso
 
 // Summary:
 //
-// Uploads Lark Minutes meeting files to the personal resource library of the current digital employee.
+// Uploads a Lark Minutes meeting file to the personal resource library of the current digital worker.
 //
 // Description:
 //
 // ## Request description
 //
-// This API is used to upload meeting records from Lark Minutes to the My Resources section of a specified digital employee. By providing required parameters such as the unique identifier of the Lark Minutes (minuteToken) and the credential ID (credentialId), you can migrate and save meeting content. If the target directory is not specified, the resource is bound to the root directory of the current digital employee by default.
+// This API uploads meeting records from Lark Minutes to the My Resources section of a specified digital worker. By providing required parameters such as the unique identifier of the Lark Minutes record (`minuteToken`) and the credential ID (`credentialId`), you can migrate and save the meeting content. If the target directory is not specified, the resource is bound to the root directory of the current digital worker by default.
 //
-// - operatingObjectName: The name of the digital employee that performs the operation.
+// - `operatingObjectName`: the name of the digital worker that performs the operation.
 //
-// - name: The display name of the resource in the system after it is uploaded.
+// - `name`: the display name of the uploaded resource in the system.
 //
-// - minuteToken: The unique identifier of the meeting from the Lark Minutes platform.
+// - `minuteToken`: the unique identifier of the meeting from the Lark Minutes platform.
 //
-// - credentialId: The ID associated with specific authentication information, used to verify the validity of the request.
+// - `credentialId`: the ID associated with specific authentication information, used to verify the validity of the request.
 //
-// - directoryId (optional): The ID of the target personal directory where the resource is to be stored. If this field is omitted, the resource is automatically placed in the default location.
+// - `directoryId` (optional): the ID of the target personal directory where the resource is to be stored. If this field is omitted, the resource is automatically placed in the default location.
 //
-// - description (optional): A short description or remark for the uploaded resource.
+// - `description` (optional): a short description or remark for the uploaded resource.
 //
 // Precautions:
 //
-// - Ensure the validity of the provided minuteToken and credentialId.
+// - Ensure the validity of the provided `minuteToken` and `credentialId`.
 //
-// - When directoryId is specified, make sure it belongs to one of the available personal directories for the caller in the current digital employee environment.
+// - When `directoryId` is specified, make sure it belongs to one of the available personal directories for the caller in the current digital worker environment.
 //
 // @param request - CreatePersonalFeishuMinuteRequest
 //
@@ -6158,15 +6654,15 @@ func (client *Client) CreatePersonalText(request *CreatePersonalTextRequest) (_r
 //
 // - This API operation uploads an audio file of an offline meeting to My Resources of a specified digital employee.
 //
-// - The `source_type` parameter is fixed to `VOICE_MEETING`, the `scope` parameter is fixed to `PERSONAL`, and the `voice_meeting_type` parameter is fixed to `OFFLINE`.
+// - The source_type parameter is fixed to VOICE_MEETING, the scope parameter is fixed to PERSONAL, and the voice_meeting_type parameter is fixed to OFFLINE.
 //
-// - If `directoryId` is not provided in the request body, the resource is automatically bound to the default root directory. If `directoryId` is provided, it must be an existing personal directory of the current user under the current digital employee.
+// - If directoryId is not provided in the request body, the resource is automatically bound to the default root directory. If directoryId is provided, it must be an existing personal directory of the current user under the current digital employee.
 //
 // - Calling this API operation starts a background process to transcribe the audio file and returns the information about the newly created resource.
 //
-// - For security purposes, `tenant_id` and `user_id` are obtained only from the authenticated identity. These fields are ignored even if they are included in the request body.
+// - For security purposes, tenant_id and user_id are obtained only from the authenticated identity. Even if these fields are included in the request body, they are ignored.
 //
-// - Any validation or execution failure throws an `RobjectException`, which is converted into a POP error code by the global middleware.
+// - Any validation or execution failure throws an RobjectException, which is converted into a POP error code by the global middleware.
 //
 // @param request - CreatePersonalVoiceMeetingRequest
 //
@@ -6268,15 +6764,15 @@ func (client *Client) CreatePersonalVoiceMeetingWithOptions(request *CreatePerso
 //
 // - This API operation uploads an audio file of an offline meeting to My Resources of a specified digital employee.
 //
-// - The `source_type` parameter is fixed to `VOICE_MEETING`, the `scope` parameter is fixed to `PERSONAL`, and the `voice_meeting_type` parameter is fixed to `OFFLINE`.
+// - The source_type parameter is fixed to VOICE_MEETING, the scope parameter is fixed to PERSONAL, and the voice_meeting_type parameter is fixed to OFFLINE.
 //
-// - If `directoryId` is not provided in the request body, the resource is automatically bound to the default root directory. If `directoryId` is provided, it must be an existing personal directory of the current user under the current digital employee.
+// - If directoryId is not provided in the request body, the resource is automatically bound to the default root directory. If directoryId is provided, it must be an existing personal directory of the current user under the current digital employee.
 //
 // - Calling this API operation starts a background process to transcribe the audio file and returns the information about the newly created resource.
 //
-// - For security purposes, `tenant_id` and `user_id` are obtained only from the authenticated identity. These fields are ignored even if they are included in the request body.
+// - For security purposes, tenant_id and user_id are obtained only from the authenticated identity. Even if these fields are included in the request body, they are ignored.
 //
-// - Any validation or execution failure throws an `RobjectException`, which is converted into a POP error code by the global middleware.
+// - Any validation or execution failure throws an RobjectException, which is converted into a POP error code by the global middleware.
 //
 // @param request - CreatePersonalVoiceMeetingRequest
 //
@@ -7635,11 +8131,11 @@ func (client *Client) CreateWorkflowTemplateDraftVersion(request *CreateWorkflow
 
 // Summary:
 //
-// 删除数字员工
+// Physically deletes a digital employee and their exclusive associations by digital employee ID. Returns a resource not found error if the deleted ID is requested again.
 //
 // Description:
 //
-// 按 ID 删除数字员工及其专属关联。此操作会物理删除记录，已删除的 ID 再次请求时返回资源不存在。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+// Deletes a digital employee and their exclusive associations by ID. This operation physically deletes the record. If a deleted ID is requested again, a resource not found error is returned. The caller must be a valid member of the current tenant. Otherwise, ERR.Robject.Auth.PermissionDenied is returned.
 //
 // @param request - DeleteAgentRequest
 //
@@ -7704,11 +8200,11 @@ func (client *Client) DeleteAgentWithOptions(request *DeleteAgentRequest, header
 
 // Summary:
 //
-// 删除数字员工
+// Physically deletes a digital employee and their exclusive associations by digital employee ID. Returns a resource not found error if the deleted ID is requested again.
 //
 // Description:
 //
-// 按 ID 删除数字员工及其专属关联。此操作会物理删除记录，已删除的 ID 再次请求时返回资源不存在。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+// Deletes a digital employee and their exclusive associations by ID. This operation physically deletes the record. If a deleted ID is requested again, a resource not found error is returned. The caller must be a valid member of the current tenant. Otherwise, ERR.Robject.Auth.PermissionDenied is returned.
 //
 // @param request - DeleteAgentRequest
 //
@@ -8049,11 +8545,11 @@ func (client *Client) DeleteChatSession(request *DeleteChatSessionRequest) (_res
 //
 // ## Request description
 //
-// - `tenantId` is derived only from the authenticated identity. Any value passed by the caller is ignored.
+// - `tenantId` is obtained only from the authenticated identity. Any value passed by the caller is ignored.
 //
-// - `sourceId` is passed in the request body. The registered path is the flat `/openapi/deleteSource`, which does not contain the `{sourceId}` path template. Do not append the resource ID as a path segment. The gateway routes requests based on the exact flat URI and returns `InvalidAction.NotFound` if a path segment is appended.
+// - `sourceId` is passed in the request body. The registered path is the flat `/openapi/deleteSource` and does not contain the `{sourceId}` path template. Do not append the resource ID as a path segment. The gateway routes requests based on exact matches of flat URIs and returns `InvalidAction.NotFound` if the path is modified.
 //
-// - Deletion is an irreversible operation. The parsing results and bindings associated with the resource will also become invalid.
+// - Deletion is an irreversible operation. The parsing results and bindings associated with the resource also become invalid.
 //
 // @param request - DeleteSourceRequest
 //
@@ -8124,11 +8620,11 @@ func (client *Client) DeleteSourceWithOptions(request *DeleteSourceRequest, head
 //
 // ## Request description
 //
-// - `tenantId` is derived only from the authenticated identity. Any value passed by the caller is ignored.
+// - `tenantId` is obtained only from the authenticated identity. Any value passed by the caller is ignored.
 //
-// - `sourceId` is passed in the request body. The registered path is the flat `/openapi/deleteSource`, which does not contain the `{sourceId}` path template. Do not append the resource ID as a path segment. The gateway routes requests based on the exact flat URI and returns `InvalidAction.NotFound` if a path segment is appended.
+// - `sourceId` is passed in the request body. The registered path is the flat `/openapi/deleteSource` and does not contain the `{sourceId}` path template. Do not append the resource ID as a path segment. The gateway routes requests based on exact matches of flat URIs and returns `InvalidAction.NotFound` if the path is modified.
 //
-// - Deletion is an irreversible operation. The parsing results and bindings associated with the resource will also become invalid.
+// - Deletion is an irreversible operation. The parsing results and bindings associated with the resource also become invalid.
 //
 // @param request - DeleteSourceRequest
 //
@@ -8455,7 +8951,7 @@ func (client *Client) DeleteWorkflowTemplate(request *DeleteWorkflowTemplateRequ
 //
 // Description:
 //
-// The workspace administrator deletes a specified version of a workflow template. Only inactive versions can be deleted. The system will deny requests to delete the active version or the last version of the template with a 409 error. A list of remaining versions is returned after the deletion.
+// A workspace administrator deletes a specified version of a workflow template. Only inactive versions can be deleted. The system denies requests to delete the active version or the last version of the template with a 409 error. After deletion, a list of the remaining versions is returned.
 //
 // @param request - DeleteWorkflowTemplateVersionRequest
 //
@@ -8532,7 +9028,7 @@ func (client *Client) DeleteWorkflowTemplateVersionWithOptions(request *DeleteWo
 //
 // Description:
 //
-// The workspace administrator deletes a specified version of a workflow template. Only inactive versions can be deleted. The system will deny requests to delete the active version or the last version of the template with a 409 error. A list of remaining versions is returned after the deletion.
+// A workspace administrator deletes a specified version of a workflow template. Only inactive versions can be deleted. The system denies requests to delete the active version or the last version of the template with a 409 error. After deletion, a list of the remaining versions is returned.
 //
 // @param request - DeleteWorkflowTemplateVersionRequest
 //
@@ -8961,11 +9457,11 @@ func (client *Client) EnableConversationShare(request *EnableConversationShareRe
 
 // Summary:
 //
-// Enables sharing for an output item and retrieves the share link.
+// Enables sharing for output item details and retrieves the share link.
 //
 // Description:
 //
-// Enables sharing for an output item owned by the current calling user and returns the share link. You can locate the output item by outputItemId, or precisely locate it by sessionId and outputItemName. If both methods are provided simultaneously, outputItemId takes precedence.
+// Enables sharing for output item details owned by the current calling user and returns a share link. You can locate the output item by outputItemId, or precisely locate it by using sessionId and outputItemName. If both methods are provided, outputItemId takes precedence.
 //
 // @param tmpReq - EnableOutputItemShareRequest
 //
@@ -9060,11 +9556,11 @@ func (client *Client) EnableOutputItemShareWithOptions(tmpReq *EnableOutputItemS
 
 // Summary:
 //
-// Enables sharing for an output item and retrieves the share link.
+// Enables sharing for output item details and retrieves the share link.
 //
 // Description:
 //
-// Enables sharing for an output item owned by the current calling user and returns the share link. You can locate the output item by outputItemId, or precisely locate it by sessionId and outputItemName. If both methods are provided simultaneously, outputItemId takes precedence.
+// Enables sharing for output item details owned by the current calling user and returns a share link. You can locate the output item by outputItemId, or precisely locate it by using sessionId and outputItemName. If both methods are provided, outputItemId takes precedence.
 //
 // @param request - EnableOutputItemShareRequest
 //
@@ -9485,6 +9981,106 @@ func (client *Client) GenerateWorkflowTemplateDraft(request *GenerateWorkflowTem
 
 // Summary:
 //
+// Queries the configuration of a digital worker by ID or technical name. The caller must have both view and management permissions for the worker. When querying by technical name, you can specify a graph to distinguish historical records with the same name.
+//
+// Description:
+//
+// Queries the configuration details of a digital worker by ID or technical name. When querying by technical name, you can specify a graph name to distinguish historical records with the same name.
+//
+// @param request - GetAgentRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAgentResponse
+func (client *Client) GetAgentWithOptions(request *GetAgentRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAgentResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AgentId) {
+		body["agentId"] = request.AgentId
+	}
+
+	if !dara.IsNil(request.GraphName) {
+		body["graphName"] = request.GraphName
+	}
+
+	if !dara.IsNil(request.OperatingObjectName) {
+		body["operatingObjectName"] = request.OperatingObjectName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAgent"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/getAgent"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAgentResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the configuration of a digital worker by ID or technical name. The caller must have both view and management permissions for the worker. When querying by technical name, you can specify a graph to distinguish historical records with the same name.
+//
+// Description:
+//
+// Queries the configuration details of a digital worker by ID or technical name. When querying by technical name, you can specify a graph name to distinguish historical records with the same name.
+//
+// @param request - GetAgentRequest
+//
+// @return GetAgentResponse
+func (client *Client) GetAgent(request *GetAgentRequest) (_result *GetAgentResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAgentResponse{}
+	_body, _err := client.GetAgentWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the workflow agent operation logs.
 //
 // Description:
@@ -9811,11 +10407,217 @@ func (client *Client) GetChatSession(request *GetChatSessionRequest) (_result *G
 
 // Summary:
 //
-// Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation.
+// Queries the name, goal, digital worker list, versions, and visible business scope of a workspace accessible to the administrator. The scope is empty if it is not configured. If the scope readback is incomplete, you must reselect the complete configuration before saving.
 //
 // Description:
 //
-// Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation. Supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission verification for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.
+// Queries the basic information, digital worker list, and visible business scope of the workspace for version confirmation and rereading after conflicts.
+//
+// @param request - GetCollaborationGroupRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetCollaborationGroupResponse
+func (client *Client) GetCollaborationGroupWithOptions(request *GetCollaborationGroupRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetCollaborationGroupResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CollaborationGroupId) {
+		body["collaborationGroupId"] = request.CollaborationGroupId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetCollaborationGroup"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/getCollaborationGroup"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetCollaborationGroupResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the name, goal, digital worker list, versions, and visible business scope of a workspace accessible to the administrator. The scope is empty if it is not configured. If the scope readback is incomplete, you must reselect the complete configuration before saving.
+//
+// Description:
+//
+// Queries the basic information, digital worker list, and visible business scope of the workspace for version confirmation and rereading after conflicts.
+//
+// @param request - GetCollaborationGroupRequest
+//
+// @return GetCollaborationGroupResponse
+func (client *Client) GetCollaborationGroup(request *GetCollaborationGroupRequest) (_result *GetCollaborationGroupResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetCollaborationGroupResponse{}
+	_body, _err := client.GetCollaborationGroupWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the configuration candidates for the business scope of a collaboration space.
+//
+// Description:
+//
+// Returns the graphs, core object types, direct associates, two-hop associates, analysis views, and property candidates required to configure the business scope. This operation is read-only and can only be queried by storage management administrators. The invoker must be a valid member of the current tenant. Otherwise, ERR.Robject.Auth.PermissionDenied is returned.
+//
+// @param tmpReq - GetCollaborationGroupBusinessScopeOptionsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetCollaborationGroupBusinessScopeOptionsResponse
+func (client *Client) GetCollaborationGroupBusinessScopeOptionsWithOptions(tmpReq *GetCollaborationGroupBusinessScopeOptionsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetCollaborationGroupBusinessScopeOptionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &GetCollaborationGroupBusinessScopeOptionsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.DirectRelations) {
+		request.DirectRelationsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.DirectRelations, dara.String("directRelations"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CollaborationGroupId) {
+		body["collaborationGroupId"] = request.CollaborationGroupId
+	}
+
+	if !dara.IsNil(request.CoreObjectType) {
+		body["coreObjectType"] = request.CoreObjectType
+	}
+
+	if !dara.IsNil(request.DirectRelationsShrink) {
+		body["directRelations"] = request.DirectRelationsShrink
+	}
+
+	if !dara.IsNil(request.GraphName) {
+		body["graphName"] = request.GraphName
+	}
+
+	if !dara.IsNil(request.IncludeAttributeOptions) {
+		body["includeAttributeOptions"] = request.IncludeAttributeOptions
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetCollaborationGroupBusinessScopeOptions"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/getCollaborationGroupBusinessScopeOptions"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetCollaborationGroupBusinessScopeOptionsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the configuration candidates for the business scope of a collaboration space.
+//
+// Description:
+//
+// Returns the graphs, core object types, direct associates, two-hop associates, analysis views, and property candidates required to configure the business scope. This operation is read-only and can only be queried by storage management administrators. The invoker must be a valid member of the current tenant. Otherwise, ERR.Robject.Auth.PermissionDenied is returned.
+//
+// @param request - GetCollaborationGroupBusinessScopeOptionsRequest
+//
+// @return GetCollaborationGroupBusinessScopeOptionsResponse
+func (client *Client) GetCollaborationGroupBusinessScopeOptions(request *GetCollaborationGroupBusinessScopeOptionsRequest) (_result *GetCollaborationGroupBusinessScopeOptionsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetCollaborationGroupBusinessScopeOptionsResponse{}
+	_body, _err := client.GetCollaborationGroupBusinessScopeOptionsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the body, preview URL, or short-term download URL of a file generated by a digital employee conversation.
+//
+// Description:
+//
+// Retrieves the body, preview URL, or short-term download URL of a file generated by a digital employee conversation. This operation supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission verification for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.
 //
 // @param request - GetCollaborationGroupOutputItemPreviewRequest
 //
@@ -9884,11 +10686,11 @@ func (client *Client) GetCollaborationGroupOutputItemPreviewWithOptions(request 
 
 // Summary:
 //
-// Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation.
+// Retrieves the body, preview URL, or short-term download URL of a file generated by a digital employee conversation.
 //
 // Description:
 //
-// Retrieves the content, preview URL, or short-term download URL of a file generated by a digital worker conversation. Supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission verification for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.
+// Retrieves the body, preview URL, or short-term download URL of a file generated by a digital employee conversation. This operation supports USER_OUTPUT_ITEM file references in workflow nodes. The caller must pass permission verification for the tenant, space member, and file source. You do not need to register the file as a work item artifact. This operation does not accept artifactId.
 //
 // @param request - GetCollaborationGroupOutputItemPreviewRequest
 //
@@ -9907,17 +10709,17 @@ func (client *Client) GetCollaborationGroupOutputItemPreview(request *GetCollabo
 
 // Summary:
 //
-// Retrieves the full schema that overlays the active schema with the personal draft.
+// Retrieves the full schema by merging the active schema with the personal draft.
 //
 // Description:
 //
-// Retrieves the full schema YAML that overlays the active schema with the personal draft (personal token only).
+// This OpenAPI operation retrieves the full Schema YAML by merging the active schema with the user\\"s personal draft (personal token only).
 //
-//	Business orchestration:
+//	Workflow:
 //
-//	1. Draft domain identity verification (personal token only. Deployment or system-level tokens are rejected) and semantic view permission verification.
+//	1. Identity verification in the draft domain (personal token only; deployment or system-level tokens are rejected) and semantic view permission check.
 //
-//	2. If no personal draft exists, the full active YAML is returned (underlying short path). If a draft exists, the overlaid full YAML is returned for editor display and pre-release preview.
+//	2. Returns the full active YAML if no personal draft exists (underlying short path); returns the merged full YAML if a draft exists for editor display and pre-publish preview.
 //
 //	Error codes:
 //
@@ -9988,17 +10790,17 @@ func (client *Client) GetGraphDraftAssembledWithOptions(request *GetGraphDraftAs
 
 // Summary:
 //
-// Retrieves the full schema that overlays the active schema with the personal draft.
+// Retrieves the full schema by merging the active schema with the personal draft.
 //
 // Description:
 //
-// Retrieves the full schema YAML that overlays the active schema with the personal draft (personal token only).
+// This OpenAPI operation retrieves the full Schema YAML by merging the active schema with the user\\"s personal draft (personal token only).
 //
-//	Business orchestration:
+//	Workflow:
 //
-//	1. Draft domain identity verification (personal token only. Deployment or system-level tokens are rejected) and semantic view permission verification.
+//	1. Identity verification in the draft domain (personal token only; deployment or system-level tokens are rejected) and semantic view permission check.
 //
-//	2. If no personal draft exists, the full active YAML is returned (underlying short path). If a draft exists, the overlaid full YAML is returned for editor display and pre-release preview.
+//	2. Returns the full active YAML if no personal draft exists (underlying short path); returns the merged full YAML if a draft exists for editor display and pre-publish preview.
 //
 //	Error codes:
 //
@@ -10027,7 +10829,7 @@ func (client *Client) GetGraphDraftAssembled(request *GetGraphDraftAssembledRequ
 //
 // Description:
 //
-// Reads the active schema content and applies security trimming based on the READ permissions of the token user for semantic resources.
+// Reads the active schema_content and securely trims it based on the READ permissions for semantic resources of the token user.
 //
 // @param request - GetGraphSchemaRequest
 //
@@ -10096,7 +10898,7 @@ func (client *Client) GetGraphSchemaWithOptions(request *GetGraphSchemaRequest, 
 //
 // Description:
 //
-// Reads the active schema content and applies security trimming based on the READ permissions of the token user for semantic resources.
+// Reads the active schema_content and securely trims it based on the READ permissions for semantic resources of the token user.
 //
 // @param request - GetGraphSchemaRequest
 //
@@ -10115,13 +10917,13 @@ func (client *Client) GetGraphSchema(request *GetGraphSchemaRequest) (_result *G
 
 // Summary:
 //
-// Retrieves the complete schema of a graph from the management perspective.
+// Retrieves the complete schema of a semantic graph from the management perspective.
 //
 // Description:
 //
 // Retrieves the complete active schema of a graph from the management perspective through OpenAPI. This operation does not perform resource-level permission trimming and requires semantic view permissions at the entry point.
 //
-//	The graphStatus and hasDraft fields reflect the personal draft and publishing status from the perspective of the current caller.
+//	The graphStatus and hasDraft fields reflect the personal draft and publish status from the perspective of the current caller.
 //
 //	Deployment or system-level tokens do not have personal identities, so hasDraft is always false.
 //
@@ -10192,13 +10994,13 @@ func (client *Client) GetGraphSchemaDetailWithOptions(request *GetGraphSchemaDet
 
 // Summary:
 //
-// Retrieves the complete schema of a graph from the management perspective.
+// Retrieves the complete schema of a semantic graph from the management perspective.
 //
 // Description:
 //
 // Retrieves the complete active schema of a graph from the management perspective through OpenAPI. This operation does not perform resource-level permission trimming and requires semantic view permissions at the entry point.
 //
-//	The graphStatus and hasDraft fields reflect the personal draft and publishing status from the perspective of the current caller.
+//	The graphStatus and hasDraft fields reflect the personal draft and publish status from the perspective of the current caller.
 //
 //	Deployment or system-level tokens do not have personal identities, so hasDraft is always false.
 //
@@ -10733,7 +11535,7 @@ func (client *Client) GetKnowledgeBaseSource(request *GetKnowledgeBaseSourceRequ
 //
 // Description:
 //
-// Manages memory for personal or specified writing collaboration workspaces based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+// Manages memory for personal or specified writing collaboration workspaces based on the authenticated user. The workspace mode inherits the permissions of active members.
 //
 // @param request - GetMemoryAutoExtractionSwitchRequest
 //
@@ -10806,7 +11608,7 @@ func (client *Client) GetMemoryAutoExtractionSwitchWithOptions(request *GetMemor
 //
 // Description:
 //
-// Manages memory for personal or specified writing collaboration workspaces based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+// Manages memory for personal or specified writing collaboration workspaces based on the authenticated user. The workspace mode inherits the permissions of active members.
 //
 // @param request - GetMemoryAutoExtractionSwitchRequest
 //
@@ -10825,11 +11627,11 @@ func (client *Client) GetMemoryAutoExtractionSwitch(request *GetMemoryAutoExtrac
 
 // Summary:
 //
-// Queries the details of a memory.
+// Queries memory details.
 //
 // Description:
 //
-// Manages personal memories or memories in a specified writing collaboration workspace based on the authenticated user. The workspace mode inherits the permissions of active members.
+// Manages personal memories or memories in a specified writing collaboration workspace based on the authenticated user. In workspace mode, the permissions of active members are applied.
 //
 // @param request - GetMemoryDetailRequest
 //
@@ -10898,11 +11700,11 @@ func (client *Client) GetMemoryDetailWithOptions(request *GetMemoryDetailRequest
 
 // Summary:
 //
-// Queries the details of a memory.
+// Queries memory details.
 //
 // Description:
 //
-// Manages personal memories or memories in a specified writing collaboration workspace based on the authenticated user. The workspace mode inherits the permissions of active members.
+// Manages personal memories or memories in a specified writing collaboration workspace based on the authenticated user. In workspace mode, the permissions of active members are applied.
 //
 // @param request - GetMemoryDetailRequest
 //
@@ -11163,17 +11965,17 @@ func (client *Client) GetScheduledTaskConversationRecords(request *GetScheduledT
 //
 // - This API operation is used to upload files to the enterprise knowledge base.
 //
-// - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+// - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API operation.
 //
-// - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
+// - When uploading a file, you must provide the OSS persistence address of the file (filePath).
 //
-// - Optional parameters include the public access URL and original file name of the file to enhance the integrity of the file information.
+// - Optional parameters include the public access URL of the file and the original file name to enhance the completeness of the file information.
 //
-// - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
+// - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
 //
-// - You can add tags to resources by using `sourceTags` for subsequent management and retrieval.
+// - You can add tags to resources by using sourceTags for subsequent management and retrieval.
 //
-// - This operation triggers a billing bill (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.
+// - This operation starts a billing bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
 //
 // @param request - GetScheduledTaskExecutionDetailRequest
 //
@@ -11244,17 +12046,17 @@ func (client *Client) GetScheduledTaskExecutionDetailWithOptions(request *GetSch
 //
 // - This API operation is used to upload files to the enterprise knowledge base.
 //
-// - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+// - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API operation.
 //
-// - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
+// - When uploading a file, you must provide the OSS persistence address of the file (filePath).
 //
-// - Optional parameters include the public access URL and original file name of the file to enhance the integrity of the file information.
+// - Optional parameters include the public access URL of the file and the original file name to enhance the completeness of the file information.
 //
-// - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
+// - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
 //
-// - You can add tags to resources by using `sourceTags` for subsequent management and retrieval.
+// - You can add tags to resources by using sourceTags for subsequent management and retrieval.
 //
-// - This operation triggers a billing bill (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.
+// - This operation starts a billing bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
 //
 // @param request - GetScheduledTaskExecutionDetailRequest
 //
@@ -11279,19 +12081,19 @@ func (client *Client) GetScheduledTaskExecutionDetail(request *GetScheduledTaskE
 //
 // ## Request description
 //
-// - This operation uploads files to the enterprise knowledge base.
+// - This API operation uploads files to the enterprise knowledge base.
 //
-// - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
+// - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
 //
-// - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
+// - You must provide the OSS persistence address (`filePath`) of the file when uploading a file.
 //
-// - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
+// - Optional parameters include the public access URL and original file name to improve the completeness of file information.
 //
-// - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
+// - If you specify `directoryId`, the file is placed in the specified enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
 //
 // - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
 //
-// - This operation triggers a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
+// - This operation generates a bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
 //
 // @param request - GetScheduledTaskExecutionRecordsRequest
 //
@@ -11380,19 +12182,19 @@ func (client *Client) GetScheduledTaskExecutionRecordsWithOptions(request *GetSc
 //
 // ## Request description
 //
-// - This operation uploads files to the enterprise knowledge base.
+// - This API operation uploads files to the enterprise knowledge base.
 //
-// - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
+// - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
 //
-// - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
+// - You must provide the OSS persistence address (`filePath`) of the file when uploading a file.
 //
-// - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
+// - Optional parameters include the public access URL and original file name to improve the completeness of file information.
 //
-// - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
+// - If you specify `directoryId`, the file is placed in the specified enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
 //
 // - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
 //
-// - This operation triggers a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
+// - This operation generates a bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
 //
 // @param request - GetScheduledTaskExecutionRecordsRequest
 //
@@ -11517,17 +12319,17 @@ func (client *Client) GetScheduledTaskPushOptions(request *GetScheduledTaskPushO
 //
 // - This operation uploads files to the enterprise knowledge base.
 //
-// - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
+// - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API.
 //
-// - You must provide the OSS persistence address (`filePath`) of the file when uploading it.
+// - When uploading a file, you must provide the OSS persistence address of the file (filePath).
 //
-// - Optional parameters include the public access URL and original file name of the file to enhance the completeness of file information.
+// - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
 //
-// - If you specify `directoryId`, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
+// - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
 //
-// - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
+// - You can use sourceTags to add tags to resources for subsequent management and retrieval.
 //
-// - This operation generates a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
+// - This operation triggers a bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
 //
 // @param tmpReq - GetScheduledTaskUnderstandDetailRequest
 //
@@ -11622,17 +12424,17 @@ func (client *Client) GetScheduledTaskUnderstandDetailWithOptions(tmpReq *GetSch
 //
 // - This operation uploads files to the enterprise knowledge base.
 //
-// - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
+// - You must have the DEVELOPMENT_KB_MANAGE feature permission to call this API.
 //
-// - You must provide the OSS persistence address (`filePath`) of the file when uploading it.
+// - When uploading a file, you must provide the OSS persistence address of the file (filePath).
 //
-// - Optional parameters include the public access URL and original file name of the file to enhance the completeness of file information.
+// - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
 //
-// - If you specify `directoryId`, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
+// - If directoryId is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee.
 //
-// - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
+// - You can use sourceTags to add tags to resources for subsequent management and retrieval.
 //
-// - This operation generates a bill for UNSTRUCTURED_PARSE. Make sure that your account balance is sufficient.
+// - This operation triggers a bill (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
 //
 // @param request - GetScheduledTaskUnderstandDetailRequest
 //
@@ -11788,13 +12590,13 @@ func (client *Client) GetSkill(request *GetSkillRequest) (_result *GetSkillRespo
 //
 // Queries the current status and result of an asynchronous task by using RunId.
 //
-// - **State machine**: Running (PENDING/RUNNING) → Succeeded, Failed, or Cancelled.
+// - **State machine**: Running (PENDING/RUNNING) → Succeeded / Failed / Cancelled
 //
-// - **TenantId**: An optional common parameter passed through by the gateway. The backend verifies that the RunId belongs to the current tenant. Otherwise, ERR.SkillHub.RunNotFound is returned to prevent existence leakage.
+// - **TenantId**: Optional common parameter passed through by the gateway. The backend verifies that RunId belongs to the current tenant. Otherwise, ERR.SkillHub.RunNotFound is returned to prevent existence leakage.
 //
 // - **IncludeLogs**: Optional. Specifies whether to return execution logs. Default value: false.
 //
-// If the execution succeeds, Result.Content[] is an array of MCP-style content blocks (Text, File, or Image).
+// If the execution succeeds, Result.Content[] is an array of MCP-style content blocks (Text / File / Image).
 //
 // @param request - GetSkillRunRequest
 //
@@ -11871,13 +12673,13 @@ func (client *Client) GetSkillRunWithOptions(request *GetSkillRunRequest, header
 //
 // Queries the current status and result of an asynchronous task by using RunId.
 //
-// - **State machine**: Running (PENDING/RUNNING) → Succeeded, Failed, or Cancelled.
+// - **State machine**: Running (PENDING/RUNNING) → Succeeded / Failed / Cancelled
 //
-// - **TenantId**: An optional common parameter passed through by the gateway. The backend verifies that the RunId belongs to the current tenant. Otherwise, ERR.SkillHub.RunNotFound is returned to prevent existence leakage.
+// - **TenantId**: Optional common parameter passed through by the gateway. The backend verifies that RunId belongs to the current tenant. Otherwise, ERR.SkillHub.RunNotFound is returned to prevent existence leakage.
 //
 // - **IncludeLogs**: Optional. Specifies whether to return execution logs. Default value: false.
 //
-// If the execution succeeds, Result.Content[] is an array of MCP-style content blocks (Text, File, or Image).
+// If the execution succeeds, Result.Content[] is an array of MCP-style content blocks (Text / File / Image).
 //
 // @param request - GetSkillRunRequest
 //
@@ -11902,11 +12704,11 @@ func (client *Client) GetSkillRun(request *GetSkillRunRequest) (_result *GetSkil
 //
 // ## Request description
 //
-// - The `tenant_id` parameter is derived only from the authenticated identity. If passed in the request body, it is ignored.
+// - The tenant_id parameter is derived only from the authenticated identity. If passed in the request body, it is ignored.
 //
-// - The response does not expose audit fields such as `creator` or `modifier`. The `unstructured_docs[].content` field is not returned by default to avoid large response payloads.
+// - The response does not expose audit fields such as creator or modifier. The unstructured_docs[].content field is not returned by default to avoid large response payloads.
 //
-// - You can obtain more detailed information, including `settings`, `notes`, `structuredTables`, and `unstructuredDocs`, by setting the `includeDetails` parameter to `True`.
+// - Set the includeDetails parameter to true to retrieve additional details, including settings, notes, structuredTables, and unstructuredDocs.
 //
 // @param request - GetSourceRequest
 //
@@ -11981,11 +12783,11 @@ func (client *Client) GetSourceWithOptions(request *GetSourceRequest, headers ma
 //
 // ## Request description
 //
-// - The `tenant_id` parameter is derived only from the authenticated identity. If passed in the request body, it is ignored.
+// - The tenant_id parameter is derived only from the authenticated identity. If passed in the request body, it is ignored.
 //
-// - The response does not expose audit fields such as `creator` or `modifier`. The `unstructured_docs[].content` field is not returned by default to avoid large response payloads.
+// - The response does not expose audit fields such as creator or modifier. The unstructured_docs[].content field is not returned by default to avoid large response payloads.
 //
-// - You can obtain more detailed information, including `settings`, `notes`, `structuredTables`, and `unstructuredDocs`, by setting the `includeDetails` parameter to `True`.
+// - Set the includeDetails parameter to true to retrieve additional details, including settings, notes, structuredTables, and unstructuredDocs.
 //
 // @param request - GetSourceRequest
 //
@@ -12010,15 +12812,15 @@ func (client *Client) GetSource(request *GetSourceRequest) (_result *GetSourceRe
 //
 // ## Request description
 //
-// This API allows the caller to obtain a signed URL for uploading files directly to Alibaba Cloud Object Storage Service (OSS) based on information such as the file name. By using this URL, users can upload files directly to the specified OSS location without routing through an intermediate server, thereby improving efficiency and security.
+// This API generates a signed URL for uploading files directly to Alibaba Cloud Object Storage Service (OSS) based on provided information such as the file name. Users can upload files directly to the specified OSS location without routing through an intermediate server, which improves efficiency and security.
 //
-// - **Security constraints**: The `tenant_id` and `user_id` are derived solely from the authenticated identity. Even if provided in the request body, they are ignored.
+// - **Security constraints**: The tenant_id and user_id are derived solely from the authenticated identity. Even if provided in the request body, they are ignored.
 //
-// - **Default value**: If the `expires` parameter is not specified, the default expiration time is 3,600 seconds (1 hour).
+// - **Default value**: If the expires parameter is not specified, the default expiration time is 3600 seconds (1 hour).
 //
-// - **Content-Type**: If `contentType` is not provided, the system attempts to automatically infer the file type.
+// - **Content-Type**: If contentType is not provided, the system attempts to automatically infer the file type.
 //
-// - **Scope**: The `scope` parameter defines whether the data source belongs to a personal or enterprise knowledge base. By default, this parameter may not need to be set.
+// - **Scope**: The scope parameter defines whether the data source belongs to a personal or enterprise knowledge base. By default, this parameter may not need to be set.
 //
 // @param request - GetSourceUploadSignatureRequest
 //
@@ -12109,15 +12911,15 @@ func (client *Client) GetSourceUploadSignatureWithOptions(request *GetSourceUplo
 //
 // ## Request description
 //
-// This API allows the caller to obtain a signed URL for uploading files directly to Alibaba Cloud Object Storage Service (OSS) based on information such as the file name. By using this URL, users can upload files directly to the specified OSS location without routing through an intermediate server, thereby improving efficiency and security.
+// This API generates a signed URL for uploading files directly to Alibaba Cloud Object Storage Service (OSS) based on provided information such as the file name. Users can upload files directly to the specified OSS location without routing through an intermediate server, which improves efficiency and security.
 //
-// - **Security constraints**: The `tenant_id` and `user_id` are derived solely from the authenticated identity. Even if provided in the request body, they are ignored.
+// - **Security constraints**: The tenant_id and user_id are derived solely from the authenticated identity. Even if provided in the request body, they are ignored.
 //
-// - **Default value**: If the `expires` parameter is not specified, the default expiration time is 3,600 seconds (1 hour).
+// - **Default value**: If the expires parameter is not specified, the default expiration time is 3600 seconds (1 hour).
 //
-// - **Content-Type**: If `contentType` is not provided, the system attempts to automatically infer the file type.
+// - **Content-Type**: If contentType is not provided, the system attempts to automatically infer the file type.
 //
-// - **Scope**: The `scope` parameter defines whether the data source belongs to a personal or enterprise knowledge base. By default, this parameter may not need to be set.
+// - **Scope**: The scope parameter defines whether the data source belongs to a personal or enterprise knowledge base. By default, this parameter may not need to be set.
 //
 // @param request - GetSourceUploadSignatureRequest
 //
@@ -12550,23 +13352,23 @@ func (client *Client) GetTokenInfo(request *GetTokenInfoRequest) (_result *GetTo
 //
 // Queries user details by using OpenAPI.
 //
-// Service orchestration:
+//	Business orchestration:
 //
-// 1. Locate the user by wnUserId or accountId.
+//	1. Locate the user by wnUserId or accountId.
 //
-// 2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
+//	2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
 //
-// 3. Query the list of roles of the user in the current tenant.
+//	3. Query the list of roles assigned to the user in the current tenant.
 //
-// 4. Query the list of user groups to which the user belongs in the current tenant.
+//	4. Query the list of user groups to which the user belongs in the current tenant.
 //
-// 5. Assemble the response.
+//	5. Assemble the response.
 //
-// Error codes:
+//	Error codes:
 //
-// - ERR.User.NotFound: The user does not exist.
+//	- ERR.User.NotFound: The user does not exist.
 //
-// - ERR.User.NotInTenant: The user is not in the current tenant.
+//	- ERR.User.NotInTenant: The user does not belong to the current tenant.
 //
 // @param request - GetUserRequest
 //
@@ -12639,23 +13441,23 @@ func (client *Client) GetUserWithOptions(request *GetUserRequest, headers map[st
 //
 // Queries user details by using OpenAPI.
 //
-// Service orchestration:
+//	Business orchestration:
 //
-// 1. Locate the user by wnUserId or accountId.
+//	1. Locate the user by wnUserId or accountId.
 //
-// 2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
+//	2. Query the mapping information of the user in the current tenant, including the status, join time, and last logon time.
 //
-// 3. Query the list of roles of the user in the current tenant.
+//	3. Query the list of roles assigned to the user in the current tenant.
 //
-// 4. Query the list of user groups to which the user belongs in the current tenant.
+//	4. Query the list of user groups to which the user belongs in the current tenant.
 //
-// 5. Assemble the response.
+//	5. Assemble the response.
 //
-// Error codes:
+//	Error codes:
 //
-// - ERR.User.NotFound: The user does not exist.
+//	- ERR.User.NotFound: The user does not exist.
 //
-// - ERR.User.NotInTenant: The user is not in the current tenant.
+//	- ERR.User.NotInTenant: The user does not belong to the current tenant.
 //
 // @param request - GetUserRequest
 //
@@ -12776,7 +13578,7 @@ func (client *Client) GetUserCreditUsage(request *GetUserCreditUsageRequest) (_r
 
 // Summary:
 //
-// Queries the details of a specified user group, including its parent group, child groups, and members.
+// Queries the details of a specified user group, including its parent user group, child user groups, and members.
 //
 // Description:
 //
@@ -12790,7 +13592,7 @@ func (client *Client) GetUserCreditUsage(request *GetUserCreditUsageRequest) (_r
 //
 // - The operation supports multiple authentication methods, including AK, BearerToken, and APP authentication.
 //
-// - The content type for both the request and response is `application/json`.
+// - The content type for both requests and responses is `application/json`.
 //
 // - Make sure you have the required permissions, such as `winnexo:GetUserGroup`, to successfully call this operation.
 //
@@ -12857,7 +13659,7 @@ func (client *Client) GetUserGroupWithOptions(request *GetUserGroupRequest, head
 
 // Summary:
 //
-// Queries the details of a specified user group, including its parent group, child groups, and members.
+// Queries the details of a specified user group, including its parent user group, child user groups, and members.
 //
 // Description:
 //
@@ -12871,7 +13673,7 @@ func (client *Client) GetUserGroupWithOptions(request *GetUserGroupRequest, head
 //
 // - The operation supports multiple authentication methods, including AK, BearerToken, and APP authentication.
 //
-// - The content type for both the request and response is `application/json`.
+// - The content type for both requests and responses is `application/json`.
 //
 // - Make sure you have the required permissions, such as `winnexo:GetUserGroup`, to successfully call this operation.
 //
@@ -13188,11 +13990,11 @@ func (client *Client) GetWorkItemArtifactAccess(request *GetWorkItemArtifactAcce
 
 // Summary:
 //
-// Validates the caller\\"s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.
+// Redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code after validating the caller\\"s work item permissions.
 //
 // Description:
 //
-// Validates the caller\\"s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.
+// Redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code after validating the caller\\"s work item permissions.
 //
 // @param request - GetWorkItemAttachmentAccessRequest
 //
@@ -13263,11 +14065,11 @@ func (client *Client) GetWorkItemAttachmentAccessWithOptions(request *GetWorkIte
 
 // Summary:
 //
-// Validates the caller\\"s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.
+// Redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code after validating the caller\\"s work item permissions.
 //
 // Description:
 //
-// Validates the caller\\"s permissions for the work item and redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code.
+// Redirects to the short-term preview URL of the specified attachment with an HTTP 302 status code after validating the caller\\"s work item permissions.
 //
 // @param request - GetWorkItemAttachmentAccessRequest
 //
@@ -13658,11 +14460,11 @@ func (client *Client) GetWorkflowNodeConfiguration(request *GetWorkflowNodeConfi
 
 // Summary:
 //
-// Retrieves the current configuration of a workflow template in a collaboration space.
+// Retrieves the current configuration of a workflow template in a collaboration space as a valid member.
 //
 // Description:
 //
-// Retrieves the current configuration of a workflow template in a collaboration space.
+// Retrieves the current configuration of a workflow template in a collaboration space as a valid member.
 //
 // @param request - GetWorkflowTemplateRequest
 //
@@ -13735,11 +14537,11 @@ func (client *Client) GetWorkflowTemplateWithOptions(request *GetWorkflowTemplat
 
 // Summary:
 //
-// Retrieves the current configuration of a workflow template in a collaboration space.
+// Retrieves the current configuration of a workflow template in a collaboration space as a valid member.
 //
 // Description:
 //
-// Retrieves the current configuration of a workflow template in a collaboration space.
+// Retrieves the current configuration of a workflow template in a collaboration space as a valid member.
 //
 // @param request - GetWorkflowTemplateRequest
 //
@@ -14006,13 +14808,13 @@ func (client *Client) ImportWorkflowTemplate(request *ImportWorkflowTemplateRequ
 
 // Summary:
 //
-// Queries currently active service notices.
+// Queries the currently effective service notices.
 //
 // Description:
 //
 // ## Request description
 //
-// Performs a paging query to retrieve published platform announcements that are active within the current database time window. The identity used to invoke the operation must be an actual user with the announcement viewing permission in the system O&M tenant.
+// Uses paging to query published platform announcements that are effective within the current database time window. The identity used to invoke the operation must be a real user with the announcement viewing permission in the system O&M tenant.
 //
 // @param request - ListActiveAnnouncementsRequest
 //
@@ -14081,13 +14883,13 @@ func (client *Client) ListActiveAnnouncementsWithOptions(request *ListActiveAnno
 
 // Summary:
 //
-// Queries currently active service notices.
+// Queries the currently effective service notices.
 //
 // Description:
 //
 // ## Request description
 //
-// Performs a paging query to retrieve published platform announcements that are active within the current database time window. The identity used to invoke the operation must be an actual user with the announcement viewing permission in the system O&M tenant.
+// Uses paging to query published platform announcements that are effective within the current database time window. The identity used to invoke the operation must be a real user with the announcement viewing permission in the system O&M tenant.
 //
 // @param request - ListActiveAnnouncementsRequest
 //
@@ -14252,23 +15054,23 @@ func (client *Client) ListAdminKnowledgeBases(request *ListAdminKnowledgeBasesRe
 
 // Summary:
 //
-// Queries the full list of digital employees for a tenant.
+// Queries all digital employees of a tenant.
 //
 // Description:
 //
-// Queries the full list of digital employees under a tenant, including deactivated ones.
+// Queries all digital employees of a tenant, including deactivated ones.
 //
-// Business logic:
+//	Business logic:
 //
-// 1. Constructs an AuthContext from the identity.
+//	1. Constructs an AuthContext from the identity.
 //
-// 2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
+//	2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
 //
-// 3. Returns the rich fields of all digital employees in the tenant (operatingObjectName, displayName, authMode, and isActive).
+//	3. Returns the rich fields of all digital employees of the tenant (operatingObjectName, displayName, authMode, and isActive).
 //
-// 4. System-level tokens are automatically allowed through ctx.skip_permission.
+//	4. System-level tokens are automatically allowed through ctx.skip_permission.
 //
-// Differences from listAuthorizedAgents: This operation returns all digital employees in the tenant (including deactivated ones and without authorization filtering), and carries rich fields such as displayName and isActive for display on the management end.
+//	Difference from listAuthorizedAgents: This operation returns all digital employees of the tenant (including deactivated ones and without authorization filtering), and carries rich fields such as displayName and isActive for display on the management end.
 //
 // @param request - ListAgentsRequest
 //
@@ -14327,23 +15129,23 @@ func (client *Client) ListAgentsWithOptions(request *ListAgentsRequest, headers 
 
 // Summary:
 //
-// Queries the full list of digital employees for a tenant.
+// Queries all digital employees of a tenant.
 //
 // Description:
 //
-// Queries the full list of digital employees under a tenant, including deactivated ones.
+// Queries all digital employees of a tenant, including deactivated ones.
 //
-// Business logic:
+//	Business logic:
 //
-// 1. Constructs an AuthContext from the identity.
+//	1. Constructs an AuthContext from the identity.
 //
-// 2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
+//	2. Delegates to AgentAuthorizationAuthorizedService.list_agents to perform permission verification (APPLICATION_AGENT_VIEW).
 //
-// 3. Returns the rich fields of all digital employees in the tenant (operatingObjectName, displayName, authMode, and isActive).
+//	3. Returns the rich fields of all digital employees of the tenant (operatingObjectName, displayName, authMode, and isActive).
 //
-// 4. System-level tokens are automatically allowed through ctx.skip_permission.
+//	4. System-level tokens are automatically allowed through ctx.skip_permission.
 //
-// Differences from listAuthorizedAgents: This operation returns all digital employees in the tenant (including deactivated ones and without authorization filtering), and carries rich fields such as displayName and isActive for display on the management end.
+//	Difference from listAuthorizedAgents: This operation returns all digital employees of the tenant (including deactivated ones and without authorization filtering), and carries rich fields such as displayName and isActive for display on the management end.
 //
 // @param request - ListAgentsRequest
 //
@@ -14362,13 +15164,13 @@ func (client *Client) ListAgents(request *ListAgentsRequest) (_result *ListAgent
 
 // Summary:
 //
-// Retrieves DingTalk group chat records in the Winnexo lightweight workspace.
+// Retrieves DingTalk group chat records for the Winnexo lightweight workspace.
 //
 // Description:
 //
 // ## Request description
 //
-// - Only for use in the Winnexo lightweight workspace.
+// - For use only with the Winnexo lightweight workspace.
 //
 // - Uses the existing time, direction, and pageSize time watermark protocol to read messages in a specified group chat.
 //
@@ -14449,13 +15251,13 @@ func (client *Client) ListAliDingGroupMessagesWithOptions(request *ListAliDingGr
 
 // Summary:
 //
-// Retrieves DingTalk group chat records in the Winnexo lightweight workspace.
+// Retrieves DingTalk group chat records for the Winnexo lightweight workspace.
 //
 // Description:
 //
 // ## Request description
 //
-// - Only for use in the Winnexo lightweight workspace.
+// - For use only with the Winnexo lightweight workspace.
 //
 // - Uses the existing time, direction, and pageSize time watermark protocol to read messages in a specified group chat.
 //
@@ -14974,21 +15776,21 @@ func (client *Client) ListAuthorizedAgents(request *ListAuthorizedAgentsRequest)
 
 // Summary:
 //
-// Queries the list of authorized users and user groups for a digital worker.
+// Queries the list of users and user groups authorized for a digital employee.
 //
 // Description:
 //
-// Queries the list of authorized users and user groups for a specific digital worker.
+// Queries the list of users and user groups authorized for a specific digital employee.
 //
-//	Business logic:
+// Business logic:
 //
-//	1. Constructs an AuthContext from the identity.
+// 1. Constructs an AuthContext from the identity.
 //
-//	2. Delegates the query to AgentAuthorizationAuthorizedService.list_authorized_users.
+// 2. Delegates the query execution to AgentAuthorizationAuthorizedService.list_authorized_users.
 //
-//	3. Permission verification is handled by the AuthorizedService layer with @require_permission(APPLICATION_AGENT_VIEW).
+// 3. Performs permission verification at the AuthorizedService layer by using @require_permission(APPLICATION_AGENT_VIEW).
 //
-//	4. When auth_mode is ALL_USERS, only records with MANAGE permissions are displayed.
+// 4. Displays only records with MANAGE permissions when auth_mode is set to ALL_USERS.
 //
 // @param request - ListAuthorizedUsersRequest
 //
@@ -15065,21 +15867,21 @@ func (client *Client) ListAuthorizedUsersWithOptions(request *ListAuthorizedUser
 
 // Summary:
 //
-// Queries the list of authorized users and user groups for a digital worker.
+// Queries the list of users and user groups authorized for a digital employee.
 //
 // Description:
 //
-// Queries the list of authorized users and user groups for a specific digital worker.
+// Queries the list of users and user groups authorized for a specific digital employee.
 //
-//	Business logic:
+// Business logic:
 //
-//	1. Constructs an AuthContext from the identity.
+// 1. Constructs an AuthContext from the identity.
 //
-//	2. Delegates the query to AgentAuthorizationAuthorizedService.list_authorized_users.
+// 2. Delegates the query execution to AgentAuthorizationAuthorizedService.list_authorized_users.
 //
-//	3. Permission verification is handled by the AuthorizedService layer with @require_permission(APPLICATION_AGENT_VIEW).
+// 3. Performs permission verification at the AuthorizedService layer by using @require_permission(APPLICATION_AGENT_VIEW).
 //
-//	4. When auth_mode is ALL_USERS, only records with MANAGE permissions are displayed.
+// 4. Displays only records with MANAGE permissions when auth_mode is set to ALL_USERS.
 //
 // @param request - ListAuthorizedUsersRequest
 //
@@ -16022,7 +16824,7 @@ func (client *Client) ListGraphSchemas(request *ListGraphSchemasRequest) (_resul
 //
 //	The returned ``graphName`` can be directly used in ``querySemanticKnowledge``. This query is consistent with the existing frontend graph list and does not filter by digital employee permissions. Specific semantic queries still verify the agent USE permission.
 //
-//	Database exceptions are directly routed to unified 5xx error handling and are not disguised as a successful empty list.
+//	Database exceptions are directly handled by the unified 5xx error handling and are not masked as a successful empty list.
 //
 // @param request - ListGraphsRequest
 //
@@ -16091,7 +16893,7 @@ func (client *Client) ListGraphsWithOptions(request *ListGraphsRequest, headers 
 //
 //	The returned ``graphName`` can be directly used in ``querySemanticKnowledge``. This query is consistent with the existing frontend graph list and does not filter by digital employee permissions. Specific semantic queries still verify the agent USE permission.
 //
-//	Database exceptions are directly routed to unified 5xx error handling and are not disguised as a successful empty list.
+//	Database exceptions are directly handled by the unified 5xx error handling and are not masked as a successful empty list.
 //
 // @param request - ListGraphsRequest
 //
@@ -16114,7 +16916,7 @@ func (client *Client) ListGraphs(request *ListGraphsRequest) (_result *ListGraph
 //
 // Description:
 //
-// Valid members can list the root directory and all its descendant directories, including visible referenced directories marked as read-only. The results are not paginated and do not include resources. For the first query, the existing service is used to initialize the internal root directory.
+// Allows valid members to list the root directory and all its descendant directories, including visible referenced directories marked as read-only. Results are not paginated and do not include resources. For the initial query, the internal root is initialized by using the existing service.
 //
 // @param request - ListGroupDirectoriesRequest
 //
@@ -16195,7 +16997,7 @@ func (client *Client) ListGroupDirectoriesWithOptions(request *ListGroupDirector
 //
 // Description:
 //
-// Valid members can list the root directory and all its descendant directories, including visible referenced directories marked as read-only. The results are not paginated and do not include resources. For the first query, the existing service is used to initialize the internal root directory.
+// Allows valid members to list the root directory and all its descendant directories, including visible referenced directories marked as read-only. Results are not paginated and do not include resources. For the initial query, the internal root is initialized by using the existing service.
 //
 // @param request - ListGroupDirectoriesRequest
 //
@@ -16214,11 +17016,11 @@ func (client *Client) ListGroupDirectories(request *ListGroupDirectoriesRequest)
 
 // Summary:
 //
-// Performs a paged query for the folder and resource contents in a collaboration workspace with paging.
+// Executes a paged query on the folder and resource contents of a collaboration workspace by using paging.
 //
 // Description:
 //
-// Corresponds to the list-resources operation of a workspace. Valid members query direct child directories and resources based on the visibility scope of the directory. The results are paginated in a unified manner, with directories listed first, and include read-only references. If the directory is omitted or set to /root, the existing root initialization is used. If sourceTypes has a value, only resources are returned. The sourceStatus parameter follows the existing behavior where physical directories are retained and direct reference directories are not returned.
+// Corresponds to the list-resources operation of the workspace. Valid members query direct child directories and resources based on the directory visibility scope. The results are paginated uniformly, with directories listed first, and include read-only references. If the directory is omitted or set to /root, the existing root initialization is used. If sourceTypes has a value, only resources are returned. The sourceStatus parameter follows the existing behavior where physical directories are retained and direct reference directories are not returned.
 //
 // @param tmpReq - ListGroupDirectoryRequest
 //
@@ -16317,11 +17119,11 @@ func (client *Client) ListGroupDirectoryWithOptions(tmpReq *ListGroupDirectoryRe
 
 // Summary:
 //
-// Performs a paged query for the folder and resource contents in a collaboration workspace with paging.
+// Executes a paged query on the folder and resource contents of a collaboration workspace by using paging.
 //
 // Description:
 //
-// Corresponds to the list-resources operation of a workspace. Valid members query direct child directories and resources based on the visibility scope of the directory. The results are paginated in a unified manner, with directories listed first, and include read-only references. If the directory is omitted or set to /root, the existing root initialization is used. If sourceTypes has a value, only resources are returned. The sourceStatus parameter follows the existing behavior where physical directories are retained and direct reference directories are not returned.
+// Corresponds to the list-resources operation of the workspace. Valid members query direct child directories and resources based on the directory visibility scope. The results are paginated uniformly, with directories listed first, and include read-only references. If the directory is omitted or set to /root, the existing root initialization is used. If sourceTypes has a value, only resources are returned. The sourceStatus parameter follows the existing behavior where physical directories are retained and direct reference directories are not returned.
 //
 // @param request - ListGroupDirectoryRequest
 //
@@ -16340,11 +17142,11 @@ func (client *Client) ListGroupDirectory(request *ListGroupDirectoryRequest) (_r
 
 // Summary:
 //
-// 查询 IM 群关联的 Winnexo 会话历史
+// Queries the Winnexo conversation history associated with an IM group.
 //
 // Description:
 //
-// 按 Winnexo 会话 ID 查询已绑定 IM 群的站内可见消息。调用方须具备对应协作空间的成员权限，可读取完整历史或从最新消息向更早的消息翻页。
+// Queries the in-site visible messages of an IM group bound to a Winnexo conversation by conversation ID. The caller must have member permissions for the corresponding workspace to read the complete history or paginate from the latest messages to older ones.
 //
 // @param request - ListImGroupConversationMessagesRequest
 //
@@ -16415,11 +17217,11 @@ func (client *Client) ListImGroupConversationMessagesWithOptions(request *ListIm
 
 // Summary:
 //
-// 查询 IM 群关联的 Winnexo 会话历史
+// Queries the Winnexo conversation history associated with an IM group.
 //
 // Description:
 //
-// 按 Winnexo 会话 ID 查询已绑定 IM 群的站内可见消息。调用方须具备对应协作空间的成员权限，可读取完整历史或从最新消息向更早的消息翻页。
+// Queries the in-site visible messages of an IM group bound to a Winnexo conversation by conversation ID. The caller must have member permissions for the corresponding workspace to read the complete history or paginate from the latest messages to older ones.
 //
 // @param request - ListImGroupConversationMessagesRequest
 //
@@ -16438,11 +17240,11 @@ func (client *Client) ListImGroupConversationMessages(request *ListImGroupConver
 
 // Summary:
 //
-// Queries the nodes of an instance.
+// Queries the node list of an instance.
 //
 // Description:
 //
-// Queries the nodes of an instance.
+// Queries the node list of an instance.
 //
 // @param request - ListInstanceNodesRequest
 //
@@ -16511,11 +17313,11 @@ func (client *Client) ListInstanceNodesWithOptions(request *ListInstanceNodesReq
 
 // Summary:
 //
-// Queries the nodes of an instance.
+// Queries the node list of an instance.
 //
 // Description:
 //
-// Queries the nodes of an instance.
+// Queries the node list of an instance.
 //
 // @param request - ListInstanceNodesRequest
 //
@@ -17140,23 +17942,23 @@ func (client *Client) ListOutputFiles(request *ListOutputFilesRequest) (_result 
 
 // Summary:
 //
-// Queries the subdirectories and resources under the resource directory of a specified digital employee.
+// Queries the subdirectories and resources in the resource directory of a specified digital employee.
 //
 // Description:
 //
 // ## Request description
 //
-// - This API is used to drill down and query the subdirectories and resources under the "My Resources" directory.
+// - This API drills down to query the subdirectories and resources in the My Resources directory.
 //
-// - When directoryId is set to \\"root\\", the service automatically parses and returns the content under the default root directory of the current digital employee. If a specific directory ID is provided, the subdirectories and resources under that directory are returned.
+// - When directoryId is set to \\"root\\", the service automatically parses and returns the content in the default root directory of the current digital employee. If a specific directory ID is provided, the service returns the subdirectories and resources in that directory.
 //
-// - Security constraint: tenant_id and user_id can only be derived from the authenticated identity information. These fields provided by the caller in the request body will be ignored.
+// - Security constraint: tenant_id and user_id must be derived from the authenticated identity information. These fields provided in the request body are ignored.
 //
-// - You can use the sourceTypes parameter to filter resources of specific types. When this parameter is specified, only resources that match the type conditions are returned, and subdirectories are excluded.
+// - You can use the sourceTypes parameter to filter resources of specific types. When this parameter is specified, only resources that match the specified types are returned, and subdirectories are excluded.
 //
-// - Sorting is supported by name (name), creation time (gmt_create), or modification time (gmt_modified) in ascending or descending order.
+// - Results can be sorted in ascending or descending order by the name, gmt_create, or gmt_modified field.
 //
-// - Pagination allows you to customize the number of items displayed per page (up to 100) and the current page number.
+// - Pagination allows you to specify the number of items per page (up to 100) and the current page number.
 //
 // @param tmpReq - ListPersonalDirectoryContentsRequest
 //
@@ -17251,23 +18053,23 @@ func (client *Client) ListPersonalDirectoryContentsWithOptions(tmpReq *ListPerso
 
 // Summary:
 //
-// Queries the subdirectories and resources under the resource directory of a specified digital employee.
+// Queries the subdirectories and resources in the resource directory of a specified digital employee.
 //
 // Description:
 //
 // ## Request description
 //
-// - This API is used to drill down and query the subdirectories and resources under the "My Resources" directory.
+// - This API drills down to query the subdirectories and resources in the My Resources directory.
 //
-// - When directoryId is set to \\"root\\", the service automatically parses and returns the content under the default root directory of the current digital employee. If a specific directory ID is provided, the subdirectories and resources under that directory are returned.
+// - When directoryId is set to \\"root\\", the service automatically parses and returns the content in the default root directory of the current digital employee. If a specific directory ID is provided, the service returns the subdirectories and resources in that directory.
 //
-// - Security constraint: tenant_id and user_id can only be derived from the authenticated identity information. These fields provided by the caller in the request body will be ignored.
+// - Security constraint: tenant_id and user_id must be derived from the authenticated identity information. These fields provided in the request body are ignored.
 //
-// - You can use the sourceTypes parameter to filter resources of specific types. When this parameter is specified, only resources that match the type conditions are returned, and subdirectories are excluded.
+// - You can use the sourceTypes parameter to filter resources of specific types. When this parameter is specified, only resources that match the specified types are returned, and subdirectories are excluded.
 //
-// - Sorting is supported by name (name), creation time (gmt_create), or modification time (gmt_modified) in ascending or descending order.
+// - Results can be sorted in ascending or descending order by the name, gmt_create, or gmt_modified field.
 //
-// - Pagination allows you to customize the number of items displayed per page (up to 100) and the current page number.
+// - Pagination allows you to specify the number of items per page (up to 100) and the current page number.
 //
 // @param request - ListPersonalDirectoryContentsRequest
 //
@@ -17516,7 +18318,7 @@ func (client *Client) ListRoles(request *ListRolesRequest) (_result *ListRolesRe
 
 // Summary:
 //
-// Queries a list of scheduled tasks.
+// Retrieves a list of scheduled tasks.
 //
 // Description:
 //
@@ -17524,17 +18326,17 @@ func (client *Client) ListRoles(request *ListRolesRequest) (_result *ListRolesRe
 //
 // - This API operation is used to upload files to the enterprise knowledge base.
 //
-// - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+// - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
 //
 // - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
 //
-// - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
+// - Optional parameters include the public access URL and original file name to enhance the completeness of file information.
 //
-// - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
+// - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
 //
 // - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
 //
-// - This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
+// - This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.
 //
 // @param tmpReq - ListScheduledTasksRequest
 //
@@ -17631,7 +18433,7 @@ func (client *Client) ListScheduledTasksWithOptions(tmpReq *ListScheduledTasksRe
 
 // Summary:
 //
-// Queries a list of scheduled tasks.
+// Retrieves a list of scheduled tasks.
 //
 // Description:
 //
@@ -17639,17 +18441,17 @@ func (client *Client) ListScheduledTasksWithOptions(tmpReq *ListScheduledTasksRe
 //
 // - This API operation is used to upload files to the enterprise knowledge base.
 //
-// - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
+// - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API.
 //
 // - When uploading a file, you must provide the OSS persistence address of the file (`filePath`).
 //
-// - Optional parameters include the public access URL and original file name of the file to enhance the completeness of the file information.
+// - Optional parameters include the public access URL and original file name to enhance the completeness of file information.
 //
-// - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, the file is bound to the default root directory of the current digital employee by default.
+// - If `directoryId` is specified, the file is placed in the corresponding enterprise knowledge base directory. Otherwise, it is bound to the default root directory of the current digital employee by default.
 //
 // - You can use `sourceTags` to add tags to resources for subsequent management and retrieval.
 //
-// - This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure that your account balance is sufficient.
+// - This operation triggers a billing statement (UNSTRUCTURED_PARSE). Make sure your account balance is sufficient.
 //
 // @param request - ListScheduledTasksRequest
 //
@@ -17674,29 +18476,29 @@ func (client *Client) ListScheduledTasks(request *ListScheduledTasksRequest) (_r
 //
 // ## Request description
 //
-// Retrieves a list of all skills visible to the current tenant. Supports filtering by digital employee bindings, skill sources, tags, and keywords, and supports pagination.
+// This API retrieves a list of all skills visible to the current tenant. It supports filtering by digital worker binding relationship, skill source, tags, and keywords, and supports pagination.
 //
 // ### Request parameters
 //
 // - **TenantId**: Optional. Common parameter. Passed through to the backend header by the gateway. If not specified, the default tenant of the current caller is used.
 //
-// - **FilterType**: Optional. The skill filtering dimension. Valid values: `ALL` (all published skills), `BUILTIN` (published built-in skills), `CUSTOM` (published custom skills), and `DRAFT` (drafts, including published skills with unpublished modifications). Default value: `ALL`.
+// - **FilterType**: Optional. The skill filtering dimension. Valid values: `ALL` (all published skills), `BUILTIN` (published built-in skills), `CUSTOM` (published custom skills), and `DRAFT` (drafts, including published skills with unpublished changes). Default value: `ALL`.
 //
 // - **Tags**: Optional. Filters by tags. A match occurs if any tag in the array is hit.
 //
-// - **Keyword**: Optional. Performs a fuzzy match by skill name or description.
+// - **Keyword**: Optional. Performs fuzzy matching by skill name or description.
 //
 // - **Page**: Optional. The page number. Minimum value: 1. Default value: 1.
 //
 // - **PageSize**: Optional. The number of entries per page. Valid values: 1 to 100. Default value: 20.
 //
-// - **OperatingObjectName**: Optional. The name of the digital employee. If specified, filters by binding relationship. Must be used together with `BindStatus`.
+// - **OperatingObjectName**: Optional. The name of the digital worker. If specified, filters by binding relationship. Must be used together with BindStatus.
 //
 // - **BindStatus**: Optional. The binding status. Valid values: `BOUND` (bound) and `UNBOUND` (unbound global skills).
 //
 // ### Response parameters
 //
-// The response includes the skill list `items`, the total count `total`, the current page number `page`, and the number of entries per page `pageSize`.
+// The response includes the skill list `items`, the total count `total`, the current page `page`, and the number of entries per page `pageSize`.
 //
 // @param tmpReq - ListSkillsRequest
 //
@@ -17797,29 +18599,29 @@ func (client *Client) ListSkillsWithOptions(tmpReq *ListSkillsRequest, headers m
 //
 // ## Request description
 //
-// Retrieves a list of all skills visible to the current tenant. Supports filtering by digital employee bindings, skill sources, tags, and keywords, and supports pagination.
+// This API retrieves a list of all skills visible to the current tenant. It supports filtering by digital worker binding relationship, skill source, tags, and keywords, and supports pagination.
 //
 // ### Request parameters
 //
 // - **TenantId**: Optional. Common parameter. Passed through to the backend header by the gateway. If not specified, the default tenant of the current caller is used.
 //
-// - **FilterType**: Optional. The skill filtering dimension. Valid values: `ALL` (all published skills), `BUILTIN` (published built-in skills), `CUSTOM` (published custom skills), and `DRAFT` (drafts, including published skills with unpublished modifications). Default value: `ALL`.
+// - **FilterType**: Optional. The skill filtering dimension. Valid values: `ALL` (all published skills), `BUILTIN` (published built-in skills), `CUSTOM` (published custom skills), and `DRAFT` (drafts, including published skills with unpublished changes). Default value: `ALL`.
 //
 // - **Tags**: Optional. Filters by tags. A match occurs if any tag in the array is hit.
 //
-// - **Keyword**: Optional. Performs a fuzzy match by skill name or description.
+// - **Keyword**: Optional. Performs fuzzy matching by skill name or description.
 //
 // - **Page**: Optional. The page number. Minimum value: 1. Default value: 1.
 //
 // - **PageSize**: Optional. The number of entries per page. Valid values: 1 to 100. Default value: 20.
 //
-// - **OperatingObjectName**: Optional. The name of the digital employee. If specified, filters by binding relationship. Must be used together with `BindStatus`.
+// - **OperatingObjectName**: Optional. The name of the digital worker. If specified, filters by binding relationship. Must be used together with BindStatus.
 //
 // - **BindStatus**: Optional. The binding status. Valid values: `BOUND` (bound) and `UNBOUND` (unbound global skills).
 //
 // ### Response parameters
 //
-// The response includes the skill list `items`, the total count `total`, the current page number `page`, and the number of entries per page `pageSize`.
+// The response includes the skill list `items`, the total count `total`, the current page `page`, and the number of entries per page `pageSize`.
 //
 // @param request - ListSkillsRequest
 //
@@ -17984,19 +18786,19 @@ func (client *Client) ListSourceUsageStatistics(request *ListSourceUsageStatisti
 
 // Summary:
 //
-// Retrieves the list of knowledge bases.
+// Retrieves a list of knowledge bases.
 //
 // Description:
 //
 // ## Request description
 //
-// - This API uses paging to query the folder contents and resources in an enterprise knowledge base.
+// - This API performs a paged query of folder contents and resources in an enterprise knowledge base with paging support.
 //
-// - You can filter and perform sorting on results by using parameters such as directoryId, page, pageSize, sortField, and sortOrder.
+// - It supports filtering and sorting by multiple parameters, such as directoryId, page, pageSize, sortField, and sortOrder.
 //
 // - The sourceTypes parameter allows you to filter by resource type. Separate multiple types with commas.
 //
-// - If you do not specify directoryId or set it to root, the system queries the root folder list of the knowledge base by default.
+// - If directoryId is not provided or is set to root, the root folder list of the knowledge base is queried by default.
 //
 // - The default sorting field is name, and the default sorting order is ascending (asc).
 //
@@ -18083,19 +18885,19 @@ func (client *Client) ListTenantDirectoryWithOptions(request *ListTenantDirector
 
 // Summary:
 //
-// Retrieves the list of knowledge bases.
+// Retrieves a list of knowledge bases.
 //
 // Description:
 //
 // ## Request description
 //
-// - This API uses paging to query the folder contents and resources in an enterprise knowledge base.
+// - This API performs a paged query of folder contents and resources in an enterprise knowledge base with paging support.
 //
-// - You can filter and perform sorting on results by using parameters such as directoryId, page, pageSize, sortField, and sortOrder.
+// - It supports filtering and sorting by multiple parameters, such as directoryId, page, pageSize, sortField, and sortOrder.
 //
 // - The sourceTypes parameter allows you to filter by resource type. Separate multiple types with commas.
 //
-// - If you do not specify directoryId or set it to root, the system queries the root folder list of the knowledge base by default.
+// - If directoryId is not provided or is set to root, the root folder list of the knowledge base is queried by default.
 //
 // - The default sorting field is name, and the default sorting order is ascending (asc).
 //
@@ -18266,19 +19068,19 @@ func (client *Client) ListTodos(request *ListTodosRequest) (_result *ListTodosRe
 
 // Summary:
 //
-// Returns the multi-level user group tree of the current tenant.
+// Retrieves the multi-level user group tree of the current tenant.
 //
 // Description:
 //
 // ## Request description
 //
-// This API operation queries the complete user group hierarchy under a specified tenant, including the basic information of each user group and its list of direct child user groups. You can use the `tenantId` parameter to specify the ID of the tenant to query. If this parameter is not provided, the tenant ID of the caller is used by default.
+// This operation queries the complete user group hierarchy for a specified tenant, including the basic information of each user group and the list of its direct child user groups. You can use the `tenantId` parameter to specify the ID of the tenant that you want to query. If you do not specify this parameter, the tenant ID of the caller is used by default.
 //
-// ### Important notes
+// ### Considerations
 //
 // - This operation returns only the number of direct members and the number of direct child user groups. It does not include information about indirect members or child groups.
 //
-// - The external synchronization status field is empty when data is normal. It is populated with relevant information only when data is out of sync between an external system (such as WeCom) and the internal system.
+// - The external synchronization status field is empty when data is normal. It is populated only when data is out of sync between an external system, such as WeCom, and the internal system.
 //
 // @param request - ListUserGroupsRequest
 //
@@ -18337,19 +19139,19 @@ func (client *Client) ListUserGroupsWithOptions(request *ListUserGroupsRequest, 
 
 // Summary:
 //
-// Returns the multi-level user group tree of the current tenant.
+// Retrieves the multi-level user group tree of the current tenant.
 //
 // Description:
 //
 // ## Request description
 //
-// This API operation queries the complete user group hierarchy under a specified tenant, including the basic information of each user group and its list of direct child user groups. You can use the `tenantId` parameter to specify the ID of the tenant to query. If this parameter is not provided, the tenant ID of the caller is used by default.
+// This operation queries the complete user group hierarchy for a specified tenant, including the basic information of each user group and the list of its direct child user groups. You can use the `tenantId` parameter to specify the ID of the tenant that you want to query. If you do not specify this parameter, the tenant ID of the caller is used by default.
 //
-// ### Important notes
+// ### Considerations
 //
 // - This operation returns only the number of direct members and the number of direct child user groups. It does not include information about indirect members or child groups.
 //
-// - The external synchronization status field is empty when data is normal. It is populated with relevant information only when data is out of sync between an external system (such as WeCom) and the internal system.
+// - The external synchronization status field is empty when data is normal. It is populated only when data is out of sync between an external system, such as WeCom, and the internal system.
 //
 // @param request - ListUserGroupsRequest
 //
@@ -18368,7 +19170,7 @@ func (client *Client) ListUserGroups(request *ListUserGroupsRequest) (_result *L
 
 // Summary:
 //
-// Queries the content of the knowledge base directory visible to the current OpenAPI user.
+// Queries the knowledge base directory content visible to the current OpenAPI user.
 //
 // Description:
 //
@@ -18378,7 +19180,7 @@ func (client *Client) ListUserGroups(request *ListUserGroupsRequest) (_result *L
 //
 // - The user identity and directory visibility scope are derived from the OpenAPI authentication context.
 //
-// - If sourceTypes is specified, only resources are returned. keyword searches only the current directory level.
+// - If sourceTypes is specified, only resources are returned. The keyword parameter only searches the current directory level.
 //
 // @param request - ListUserVisibleKnowledgeBaseContentsRequest
 //
@@ -18467,7 +19269,7 @@ func (client *Client) ListUserVisibleKnowledgeBaseContentsWithOptions(request *L
 
 // Summary:
 //
-// Queries the content of the knowledge base directory visible to the current OpenAPI user.
+// Queries the knowledge base directory content visible to the current OpenAPI user.
 //
 // Description:
 //
@@ -18477,7 +19279,7 @@ func (client *Client) ListUserVisibleKnowledgeBaseContentsWithOptions(request *L
 //
 // - The user identity and directory visibility scope are derived from the OpenAPI authentication context.
 //
-// - If sourceTypes is specified, only resources are returned. keyword searches only the current directory level.
+// - If sourceTypes is specified, only resources are returned. The keyword parameter only searches the current directory level.
 //
 // @param request - ListUserVisibleKnowledgeBaseContentsRequest
 //
@@ -18600,23 +19402,23 @@ func (client *Client) ListUserVisibleKnowledgeBases(request *ListUserVisibleKnow
 
 // Summary:
 //
-// Performs a paged query for the tenant member list.
+// Performs a paging query for the list of tenant members.
 //
 // Description:
 //
-// Performs a paged query for the tenant member list by using OpenAPI.
+// Performs a paging query for the list of tenant members by using OpenAPI.
 //
 //	Business orchestration:
 //
-//	1. Parse the filter conditions (roleCodes to role_ids).
+//	1. Parse filter conditions (roleCodes → role_ids).
 //
-//	2. Invoke UserTenantMappingRepository.query_paged_tenant_members to perform a paged query.
+//	2. Invoke UserTenantMappingRepository.query_paged_tenant_members to perform a paging query.
 //
 //	3. Convert role_id in the result to roleCode and assemble the response.
 //
 //	Error codes:
 //
-//	- A fault is thrown when an invalid roleCode parameter is provided.
+//	- Throws a fault when the roleCode parameter is invalid.
 //
 // @param tmpReq - ListUsersRequest
 //
@@ -18711,23 +19513,23 @@ func (client *Client) ListUsersWithOptions(tmpReq *ListUsersRequest, headers map
 
 // Summary:
 //
-// Performs a paged query for the tenant member list.
+// Performs a paging query for the list of tenant members.
 //
 // Description:
 //
-// Performs a paged query for the tenant member list by using OpenAPI.
+// Performs a paging query for the list of tenant members by using OpenAPI.
 //
 //	Business orchestration:
 //
-//	1. Parse the filter conditions (roleCodes to role_ids).
+//	1. Parse filter conditions (roleCodes → role_ids).
 //
-//	2. Invoke UserTenantMappingRepository.query_paged_tenant_members to perform a paged query.
+//	2. Invoke UserTenantMappingRepository.query_paged_tenant_members to perform a paging query.
 //
 //	3. Convert role_id in the result to roleCode and assemble the response.
 //
 //	Error codes:
 //
-//	- A fault is thrown when an invalid roleCode parameter is provided.
+//	- Throws a fault when the roleCode parameter is invalid.
 //
 // @param request - ListUsersRequest
 //
@@ -19093,11 +19895,11 @@ func (client *Client) ListWorkItemArtifacts(request *ListWorkItemArtifactsReques
 
 // Summary:
 //
-// Queries work items visible to valid members in the current workspace with pagination. Both page/pageSize and nextToken/maxResults are supported, but tokens take precedence.
+// Lists work items visible to valid members in the current workspace with pagination. Supports both page/pageSize and nextToken/maxResults parameters, with token-based pagination taking precedence.
 //
 // Description:
 //
-// Queries work items visible to valid members in the current workspace with pagination. Both page/pageSize and nextToken/maxResults are supported, but tokens take precedence.
+// Lists work items visible to valid members in the current workspace with pagination. Supports both page/pageSize and nextToken/maxResults parameters, with token-based pagination taking precedence.
 //
 // @param tmpReq - ListWorkItemsRequest
 //
@@ -19212,11 +20014,11 @@ func (client *Client) ListWorkItemsWithOptions(tmpReq *ListWorkItemsRequest, hea
 
 // Summary:
 //
-// Queries work items visible to valid members in the current workspace with pagination. Both page/pageSize and nextToken/maxResults are supported, but tokens take precedence.
+// Lists work items visible to valid members in the current workspace with pagination. Supports both page/pageSize and nextToken/maxResults parameters, with token-based pagination taking precedence.
 //
 // Description:
 //
-// Queries work items visible to valid members in the current workspace with pagination. Both page/pageSize and nextToken/maxResults are supported, but tokens take precedence.
+// Lists work items visible to valid members in the current workspace with pagination. Supports both page/pageSize and nextToken/maxResults parameters, with token-based pagination taking precedence.
 //
 // @param request - ListWorkItemsRequest
 //
@@ -19235,7 +20037,7 @@ func (client *Client) ListWorkItems(request *ListWorkItemsRequest) (_result *Lis
 
 // Summary:
 //
-// Performs a paged query for workflow instances visible to the current invoker in a specified collaboration space. Supports paging and filtering by status, external requirement ID, initiator, and keyword, as well as sorting conditions.
+// Performs a paged query of workflow instances visible to the current invoker in a specified collaboration space, and supports paging, filtering by status, external requirement ID, initiator, keyword, and sorting conditions.
 //
 // Description:
 //
@@ -19336,7 +20138,7 @@ func (client *Client) ListWorkflowInstancesWithOptions(request *ListWorkflowInst
 
 // Summary:
 //
-// Performs a paged query for workflow instances visible to the current invoker in a specified collaboration space. Supports paging and filtering by status, external requirement ID, initiator, and keyword, as well as sorting conditions.
+// Performs a paged query of workflow instances visible to the current invoker in a specified collaboration space, and supports paging, filtering by status, external requirement ID, initiator, keyword, and sorting conditions.
 //
 // Description:
 //
@@ -19359,11 +20161,11 @@ func (client *Client) ListWorkflowInstances(request *ListWorkflowInstancesReques
 
 // Summary:
 //
-// Queries the versions of a workflow template.
+// Queries the list of workflow template versions.
 //
 // Description:
 //
-// Retrieves all versions of a workflow template for authorized members. Returns draft and submitted versions in descending order by version number and marks the single effective version.
+// Queries all versions of a workflow template for valid members. Returns draft and submitted versions in descending order of version number, and marks the unique effective version.
 //
 // @param request - ListWorkflowTemplateVersionsRequest
 //
@@ -19432,11 +20234,11 @@ func (client *Client) ListWorkflowTemplateVersionsWithOptions(request *ListWorkf
 
 // Summary:
 //
-// Queries the versions of a workflow template.
+// Queries the list of workflow template versions.
 //
 // Description:
 //
-// Retrieves all versions of a workflow template for authorized members. Returns draft and submitted versions in descending order by version number and marks the single effective version.
+// Queries all versions of a workflow template for valid members. Returns draft and submitted versions in descending order of version number, and marks the unique effective version.
 //
 // @param request - ListWorkflowTemplateVersionsRequest
 //
@@ -19781,17 +20583,17 @@ func (client *Client) MoveGroupResource(request *MoveGroupResourceRequest) (_res
 //
 // - **Authentication process**:
 //
-//  1. Basic authentication is uniformly handled by the root router (`request.state.openapi_identity`).
+//  1. Basic authentication is handled uniformly by the root router (`request.state.openapi_identity`).
 //
 //  2. This handler verifies the `DEVELOPMENT_KB_MANAGE` feature permission.
 //
-// - **Procedure**:
+// - **Operation steps**:
 //
-//  1. Check that the source directory and the target directory are not the same.
+//  1. Check that the source directory and target directory are not the same.
 //
 //  2. Confirm that the target directory exists.
 //
-//  3. Verify that the resource to be moved is located in the source directory.
+//  3. Verify that the resource to be moved is actually located in the source directory.
 //
 //  4. Update the directory binding relationship of the resource.
 //
@@ -19801,9 +20603,9 @@ func (client *Client) MoveGroupResource(request *MoveGroupResourceRequest) (_res
 //
 // - **Security constraints**:
 //
-//   - `tenant_id` and `user_id` must be derived from the authenticated identity.
+//   - `tenant_id` and `user_id` must come from the authenticated identity.
 //
-//   - The caller must have knowledge base management permissions.
+//   - The caller must have KB management permissions.
 //
 // @param request - MoveKnowledgeBaseResourceRequest
 //
@@ -19888,17 +20690,17 @@ func (client *Client) MoveKnowledgeBaseResourceWithOptions(request *MoveKnowledg
 //
 // - **Authentication process**:
 //
-//  1. Basic authentication is uniformly handled by the root router (`request.state.openapi_identity`).
+//  1. Basic authentication is handled uniformly by the root router (`request.state.openapi_identity`).
 //
 //  2. This handler verifies the `DEVELOPMENT_KB_MANAGE` feature permission.
 //
-// - **Procedure**:
+// - **Operation steps**:
 //
-//  1. Check that the source directory and the target directory are not the same.
+//  1. Check that the source directory and target directory are not the same.
 //
 //  2. Confirm that the target directory exists.
 //
-//  3. Verify that the resource to be moved is located in the source directory.
+//  3. Verify that the resource to be moved is actually located in the source directory.
 //
 //  4. Update the directory binding relationship of the resource.
 //
@@ -19908,9 +20710,9 @@ func (client *Client) MoveKnowledgeBaseResourceWithOptions(request *MoveKnowledg
 //
 // - **Security constraints**:
 //
-//   - `tenant_id` and `user_id` must be derived from the authenticated identity.
+//   - `tenant_id` and `user_id` must come from the authenticated identity.
 //
-//   - The caller must have knowledge base management permissions.
+//   - The caller must have KB management permissions.
 //
 // @param request - MoveKnowledgeBaseResourceRequest
 //
@@ -20055,9 +20857,9 @@ func (client *Client) MoveResource(request *MoveResourceRequest) (_result *MoveR
 //
 // ## Request description
 //
-// Idempotently takes a platform announcement offline based on the announcement ID. Returns changed=true when a PUBLISHED announcement is taken offline for the first time. Returns changed=false if the announcement is already offline or expired.
+// Takes a platform announcement offline idempotently based on the announcement ID. Returns `changed=true` when a PUBLISHED announcement is taken offline for the first time. Returns `changed=false` if the announcement is already offline or expired.
 //
-// The caller identity must belong to the system O&M tenant and have announcement management permissions.
+// The calling identity must belong to the system O&M tenant and have announcement management permissions.
 //
 // @param request - OfflineAnnouncementRequest
 //
@@ -20128,9 +20930,9 @@ func (client *Client) OfflineAnnouncementWithOptions(request *OfflineAnnouncemen
 //
 // ## Request description
 //
-// Idempotently takes a platform announcement offline based on the announcement ID. Returns changed=true when a PUBLISHED announcement is taken offline for the first time. Returns changed=false if the announcement is already offline or expired.
+// Takes a platform announcement offline idempotently based on the announcement ID. Returns `changed=true` when a PUBLISHED announcement is taken offline for the first time. Returns `changed=false` if the announcement is already offline or expired.
 //
-// The caller identity must belong to the system O&M tenant and have announcement management permissions.
+// The calling identity must belong to the system O&M tenant and have announcement management permissions.
 //
 // @param request - OfflineAnnouncementRequest
 //
@@ -20245,11 +21047,11 @@ func (client *Client) PauseWorkItem(request *PauseWorkItemRequest) (_result *Pau
 
 // Summary:
 //
-// Previews the resources in a collaboration workspace.
+// Previews materials in a collaboration workspace.
 //
 // Description:
 //
-// Valid members can preview physical or referenced resources in a specified workspace. Read access is denied for cross-workspace, unreferenced, or invisible resources.
+// Valid members can preview physical or referenced materials in a specified workspace. Read access is denied for cross-workspace, unreferenced, or invisible materials.
 //
 // @param request - PreviewGroupSourceRequest
 //
@@ -20318,11 +21120,11 @@ func (client *Client) PreviewGroupSourceWithOptions(request *PreviewGroupSourceR
 
 // Summary:
 //
-// Previews the resources in a collaboration workspace.
+// Previews materials in a collaboration workspace.
 //
 // Description:
 //
-// Valid members can preview physical or referenced resources in a specified workspace. Read access is denied for cross-workspace, unreferenced, or invisible resources.
+// Valid members can preview physical or referenced materials in a specified workspace. Read access is denied for cross-workspace, unreferenced, or invisible materials.
 //
 // @param request - PreviewGroupSourceRequest
 //
@@ -20453,11 +21255,11 @@ func (client *Client) PreviewKnowledgeBaseSource(request *PreviewKnowledgeBaseSo
 
 // Summary:
 //
-// Previews an output file or a non-file output.
+// Previews output files or non-file outputs.
 //
 // Description:
 //
-// Previews the output that the current calling user has permission to access based on the output item ID. Supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call the API again after it expires.
+// Previews the outputs that the current calling user has permission to access based on the output item ID. This operation supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call this operation again after the URL expires.
 //
 // @param request - PreviewOutputFileRequest
 //
@@ -20526,11 +21328,11 @@ func (client *Client) PreviewOutputFileWithOptions(request *PreviewOutputFileReq
 
 // Summary:
 //
-// Previews an output file or a non-file output.
+// Previews output files or non-file outputs.
 //
 // Description:
 //
-// Previews the output that the current calling user has permission to access based on the output item ID. Supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call the API again after it expires.
+// Previews the outputs that the current calling user has permission to access based on the output item ID. This operation supports managed versions, archived history, unversioned history, and non-file outputs such as emails and slide decks. If a short-term preview or download URL is returned, you must call this operation again after the URL expires.
 //
 // @param request - PreviewOutputFileRequest
 //
@@ -20549,17 +21351,17 @@ func (client *Client) PreviewOutputFile(request *PreviewOutputFileRequest) (_res
 
 // Summary:
 //
-// Allows a user to preview specified knowledge content in their personal directory.
+// Previews specified knowledge content in a user\\"s personal directory.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation allows users to preview only resources in their own personal directories.
+// - This operation allows users to preview only resources in their own personal directory.
 //
-// - The authentication process includes basic authentication and data source ownership verification to ensure that requesters can access only knowledge in their personal directories.
+// - The authentication process includes basic authentication and data source ownership verification to ensure that requesters can access only the knowledge in their personal directory.
 //
-// - When making a request, you must provide the unique identifier of the knowledge, `sourceId`. The system queries and returns the corresponding preview information based on this ID and the tenant information of the user.
+// - You must provide the unique identifier of the knowledge, sourceId, in the request. The system queries and returns the corresponding preview information based on this ID and the tenant information of the user.
 //
 // - Multiple preview types are supported, such as images, audio, and video. The system returns the corresponding preview URL or direct content display based on the type.
 //
@@ -20635,17 +21437,17 @@ func (client *Client) PreviewPersonalSourceWithOptions(request *PreviewPersonalS
 
 // Summary:
 //
-// Allows a user to preview specified knowledge content in their personal directory.
+// Previews specified knowledge content in a user\\"s personal directory.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation allows users to preview only resources in their own personal directories.
+// - This operation allows users to preview only resources in their own personal directory.
 //
-// - The authentication process includes basic authentication and data source ownership verification to ensure that requesters can access only knowledge in their personal directories.
+// - The authentication process includes basic authentication and data source ownership verification to ensure that requesters can access only the knowledge in their personal directory.
 //
-// - When making a request, you must provide the unique identifier of the knowledge, `sourceId`. The system queries and returns the corresponding preview information based on this ID and the tenant information of the user.
+// - You must provide the unique identifier of the knowledge, sourceId, in the request. The system queries and returns the corresponding preview information based on this ID and the tenant information of the user.
 //
 // - Multiple preview types are supported, such as images, audio, and video. The system returns the corresponding preview URL or direct content display based on the type.
 //
@@ -20666,17 +21468,17 @@ func (client *Client) PreviewPersonalSource(request *PreviewPersonalSourceReques
 
 // Summary:
 //
-// Performs a paged query on primary object data by operating object name, and supports filtering, paging, and search.
+// Performs a paged query on primary object data by operating object name, supporting paging, filtering, and search.
 //
 // Description:
 //
 // ## Request description
 //
-// - This API performs a paged query for related primary object data based on a specified operating object name, such as `customer_1`, and supports paging.
+// - This API is used to perform a paged query for related primary object data with paging based on a given operating object name (such as customer_1).
 //
-// - Supports keyword search and provides Settings to specify whether to return only objects marked as favorites.
+// - Supports searching by keyword and allows you to configure the Settings for whether to return only objects marked as favorites.
 //
-// - Complex filter conditions can be used to further refine results, including logical operators such as equal to, not equal to, greater than, and less than.
+// - You can use complex filter conditions to further filter the results, including but not limited to logical operators such as equal to, not equal to, greater than, and less than.
 //
 // - If the primary object type is not configured, an empty result set is returned.
 //
@@ -20761,17 +21563,17 @@ func (client *Client) QueryPrimaryObjectDataWithOptions(request *QueryPrimaryObj
 
 // Summary:
 //
-// Performs a paged query on primary object data by operating object name, and supports filtering, paging, and search.
+// Performs a paged query on primary object data by operating object name, supporting paging, filtering, and search.
 //
 // Description:
 //
 // ## Request description
 //
-// - This API performs a paged query for related primary object data based on a specified operating object name, such as `customer_1`, and supports paging.
+// - This API is used to perform a paged query for related primary object data with paging based on a given operating object name (such as customer_1).
 //
-// - Supports keyword search and provides Settings to specify whether to return only objects marked as favorites.
+// - Supports searching by keyword and allows you to configure the Settings for whether to return only objects marked as favorites.
 //
-// - Complex filter conditions can be used to further refine results, including logical operators such as equal to, not equal to, greater than, and less than.
+// - You can use complex filter conditions to further filter the results, including but not limited to logical operators such as equal to, not equal to, greater than, and less than.
 //
 // - If the primary object type is not configured, an empty result set is returned.
 //
@@ -20794,19 +21596,11 @@ func (client *Client) QueryPrimaryObjectData(request *QueryPrimaryObjectDataRequ
 
 // Summary:
 //
-// Queries semantic knowledge related to user questions.
+// Queries the semantic knowledge related to user queries.
 //
 // Description:
 //
-// Exposes only the schema_knowledge semantic recall capability of smart-query.
-//
-//	The CLI maps to ``winnexo semantic query``. The ``tenantId`` is passed as a common parameter, and the ``userId``
-//
-//	is read only from the token identity. Overriding it in the request body is prohibited. The service verifies the ownership of ``graphName + agentName``,
-//
-//	the active graph, the enabled status of the agent, and the USE permissions of the current user. If an agent with the same name exists across graphs, the operation fails,
-//
-//	and ``outputs=[schema_knowledge]`` is fixed.
+// Exposes only the schema_knowledge semantic recall capability of smart-query. The CLI maps to “winnexo semantic query“. The “tenantId“ is passed as a common parameter, and the “userId“ is read only from the token identity. Overriding it in the request body is prohibited. The service validates the ownership of “graphName + agentName“, the active graph, the agent enablement status, and the USE permissions of the current user. If an agent with the same name exists across graphs, the operation fails and closes, and then “outputs=[schema_knowledge]“ is fixed.
 //
 // @param request - QuerySemanticKnowledgeRequest
 //
@@ -20879,19 +21673,11 @@ func (client *Client) QuerySemanticKnowledgeWithOptions(request *QuerySemanticKn
 
 // Summary:
 //
-// Queries semantic knowledge related to user questions.
+// Queries the semantic knowledge related to user queries.
 //
 // Description:
 //
-// Exposes only the schema_knowledge semantic recall capability of smart-query.
-//
-//	The CLI maps to ``winnexo semantic query``. The ``tenantId`` is passed as a common parameter, and the ``userId``
-//
-//	is read only from the token identity. Overriding it in the request body is prohibited. The service verifies the ownership of ``graphName + agentName``,
-//
-//	the active graph, the enabled status of the agent, and the USE permissions of the current user. If an agent with the same name exists across graphs, the operation fails,
-//
-//	and ``outputs=[schema_knowledge]`` is fixed.
+// Exposes only the schema_knowledge semantic recall capability of smart-query. The CLI maps to “winnexo semantic query“. The “tenantId“ is passed as a common parameter, and the “userId“ is read only from the token identity. Overriding it in the request body is prohibited. The service validates the ownership of “graphName + agentName“, the active graph, the agent enablement status, and the USE permissions of the current user. If an agent with the same name exists across graphs, the operation fails and closes, and then “outputs=[schema_knowledge]“ is fixed.
 //
 // @param request - QuerySemanticKnowledgeRequest
 //
@@ -20914,7 +21700,7 @@ func (client *Client) QuerySemanticKnowledge(request *QuerySemanticKnowledgeRequ
 //
 // Description:
 //
-// Queries the overview of source retrieve and usage. Returns only the data for the current query purpose without other report sections. For enterprises, only knowledge base super administrators are allowed. For a single workspace, workspace administrators responsible for storage management or the SUPER_ADMIN of the current tenant platform are allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time range is based on the ingestion time, inclusive of the start time and exclusive of the end time, with a maximum span of 366 days. Knowledge bases are filtered based on the current attach. The three API operations do not guarantee the same snapshot across requests.
+// Queries the overview of source retrieve and usage. Returns only the data for the current query purpose without other report sections. For enterprises, only knowledge base super administrators are allowed. For a single workspace, storage management administrators or the SUPER_ADMIN of the current tenant platform are allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time range is based on the reporting and ingestion time, which is left-closed and right-open, with a maximum span of 366 days. Knowledge bases are filtered based on the current attach. The three APIs do not guarantee the same snapshot across requests.
 //
 // @param tmpReq - QuerySourceUsageSummaryRequest
 //
@@ -21021,7 +21807,7 @@ func (client *Client) QuerySourceUsageSummaryWithOptions(tmpReq *QuerySourceUsag
 //
 // Description:
 //
-// Queries the overview of source retrieve and usage. Returns only the data for the current query purpose without other report sections. For enterprises, only knowledge base super administrators are allowed. For a single workspace, workspace administrators responsible for storage management or the SUPER_ADMIN of the current tenant platform are allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time range is based on the ingestion time, inclusive of the start time and exclusive of the end time, with a maximum span of 366 days. Knowledge bases are filtered based on the current attach. The three API operations do not guarantee the same snapshot across requests.
+// Queries the overview of source retrieve and usage. Returns only the data for the current query purpose without other report sections. For enterprises, only knowledge base super administrators are allowed. For a single workspace, storage management administrators or the SUPER_ADMIN of the current tenant platform are allowed. For all workspaces, only the platform SUPER_ADMIN is allowed. This feature is not available for individual users, and group credentials cannot be used across workspaces. The time range is based on the reporting and ingestion time, which is left-closed and right-open, with a maximum span of 366 days. Knowledge bases are filtered based on the current attach. The three APIs do not guarantee the same snapshot across requests.
 //
 // @param request - QuerySourceUsageSummaryRequest
 //
@@ -21182,7 +21968,7 @@ func (client *Client) QuerySourceUsageTrend(request *QuerySourceUsageTrendReques
 //
 // Description:
 //
-// Queries the execution status and results of an organization synchronization task by task ID.
+// Queries the execution status and results of an organization synchronization task based on the task ID.
 //
 //	Task status transitions: PENDING → RUNNING → COMPLETED / FAILED / TIMEOUT / CANCELED.
 //
@@ -21255,7 +22041,7 @@ func (client *Client) QuerySyncResultWithOptions(request *QuerySyncResultRequest
 //
 // Description:
 //
-// Queries the execution status and results of an organization synchronization task by task ID.
+// Queries the execution status and results of an organization synchronization task based on the task ID.
 //
 //	Task status transitions: PENDING → RUNNING → COMPLETED / FAILED / TIMEOUT / CANCELED.
 //
@@ -21641,6 +22427,210 @@ func (client *Client) RegisterAppResourcePermissions(request *RegisterAppResourc
 	headers := make(map[string]*string)
 	_result = &RegisterAppResourcePermissionsResponse{}
 	_body, _err := client.RegisterAppResourcePermissionsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Incrementally dissociates digital employees from the current workspace. The workspace must retain at least one employee. If a business scope is configured, the workspace must also retain employees that match the scope graph.
+//
+// Description:
+//
+// Removes the bindings of digital employees in the workspace and retains the graph employees required by the configured business scope.
+//
+// @param tmpReq - RemoveCollaborationGroupAgentsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveCollaborationGroupAgentsResponse
+func (client *Client) RemoveCollaborationGroupAgentsWithOptions(tmpReq *RemoveCollaborationGroupAgentsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RemoveCollaborationGroupAgentsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &RemoveCollaborationGroupAgentsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AgentNames) {
+		request.AgentNamesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AgentNames, dara.String("agentNames"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AgentNamesShrink) {
+		body["agentNames"] = request.AgentNamesShrink
+	}
+
+	if !dara.IsNil(request.CollaborationGroupId) {
+		body["collaborationGroupId"] = request.CollaborationGroupId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveCollaborationGroupAgents"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/removeCollaborationGroupAgents"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RemoveCollaborationGroupAgentsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Incrementally dissociates digital employees from the current workspace. The workspace must retain at least one employee. If a business scope is configured, the workspace must also retain employees that match the scope graph.
+//
+// Description:
+//
+// Removes the bindings of digital employees in the workspace and retains the graph employees required by the configured business scope.
+//
+// @param request - RemoveCollaborationGroupAgentsRequest
+//
+// @return RemoveCollaborationGroupAgentsResponse
+func (client *Client) RemoveCollaborationGroupAgents(request *RemoveCollaborationGroupAgentsRequest) (_result *RemoveCollaborationGroupAgentsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &RemoveCollaborationGroupAgentsResponse{}
+	_body, _err := client.RemoveCollaborationGroupAgentsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes specified human members from a workspace and clears their associations within the workspace. Primary administrators and the caller are protected. If the list includes a protected member, the entire batch is rejected.
+//
+// Description:
+//
+// Removes human members in batches. Primary administrators and the caller are protected.
+//
+// @param tmpReq - RemoveCollaborationGroupMembersRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveCollaborationGroupMembersResponse
+func (client *Client) RemoveCollaborationGroupMembersWithOptions(tmpReq *RemoveCollaborationGroupMembersRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RemoveCollaborationGroupMembersResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &RemoveCollaborationGroupMembersShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.MemberUserIds) {
+		request.MemberUserIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.MemberUserIds, dara.String("memberUserIds"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CollaborationGroupId) {
+		body["collaborationGroupId"] = request.CollaborationGroupId
+	}
+
+	if !dara.IsNil(request.MemberUserIdsShrink) {
+		body["memberUserIds"] = request.MemberUserIdsShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveCollaborationGroupMembers"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/removeCollaborationGroupMembers"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RemoveCollaborationGroupMembersResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Removes specified human members from a workspace and clears their associations within the workspace. Primary administrators and the caller are protected. If the list includes a protected member, the entire batch is rejected.
+//
+// Description:
+//
+// Removes human members in batches. Primary administrators and the caller are protected.
+//
+// @param request - RemoveCollaborationGroupMembersRequest
+//
+// @return RemoveCollaborationGroupMembersResponse
+func (client *Client) RemoveCollaborationGroupMembers(request *RemoveCollaborationGroupMembersRequest) (_result *RemoveCollaborationGroupMembersResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &RemoveCollaborationGroupMembersResponse{}
+	_body, _err := client.RemoveCollaborationGroupMembersWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -22138,11 +23128,11 @@ func (client *Client) RenameSource(request *RenameSourceRequest) (_result *Renam
 
 // Summary:
 //
-// Reparses materials in a collaboration workspace.
+// Reparses the materials in a collaboration workspace.
 //
 // Description:
 //
-// Valid members who are the creator or a storage management administrator can reparse physical materials. References are read-only. This operation is asynchronous by default. The forceSync parameter only makes the request wait for completion and does not force a re-fetch. If the online document is unchanged, the operation may return immediately.
+// Valid members who are the creator or a storage management administrator can reparse physical materials. Referenced materials are read-only. This operation is asynchronous by default. The forceSync parameter only makes the request wait for completion and does not force a re-fetch. If the online document remains unchanged, the system may return the result directly.
 //
 // @param request - ReparseGroupSourceRequest
 //
@@ -22215,11 +23205,11 @@ func (client *Client) ReparseGroupSourceWithOptions(request *ReparseGroupSourceR
 
 // Summary:
 //
-// Reparses materials in a collaboration workspace.
+// Reparses the materials in a collaboration workspace.
 //
 // Description:
 //
-// Valid members who are the creator or a storage management administrator can reparse physical materials. References are read-only. This operation is asynchronous by default. The forceSync parameter only makes the request wait for completion and does not force a re-fetch. If the online document is unchanged, the operation may return immediately.
+// Valid members who are the creator or a storage management administrator can reparse physical materials. Referenced materials are read-only. This operation is asynchronous by default. The forceSync parameter only makes the request wait for completion and does not force a re-fetch. If the online document remains unchanged, the system may return the result directly.
 //
 // @param request - ReparseGroupSourceRequest
 //
@@ -22244,9 +23234,9 @@ func (client *Client) ReparseGroupSource(request *ReparseGroupSourceRequest) (_r
 //
 // ## Request description
 //
-// This API reparses a specified data source and supports synchronous or asynchronous execution. You must provide the data source ID in the request and can optionally specify whether to synchronously wait for the parsing to complete. By default, the request is processed asynchronously in a queue. You can also specify the tenant ID by using the `tenantId` parameter, but this parameter is optional.
+// This operation reparses a specified data source and supports synchronous or asynchronous execution. You must provide the data source ID in the request and can optionally specify whether to synchronously wait for the reparsing to complete. By default, the request is processed asynchronously in a queue. You can also specify the tenant ID by using the `tenantId` parameter, which is optional.
 //
-// - **forceSync**: If set to `true`, the system synchronously waits for the reparsing operation to complete. Default value: `false`, which indicates that the request is processed asynchronously.
+// - **forceSync**: If you set this parameter to `true`, the operation synchronously waits for the reparsing to complete. Default value: `false`, which indicates that the request is processed asynchronously.
 //
 // - If the service returns `None`, it is converted into a `SourceNotFound` exception. Other exceptions are handled by the global exception chain of OpenAPI.
 //
@@ -22323,9 +23313,9 @@ func (client *Client) ReparseSourceWithOptions(request *ReparseSourceRequest, he
 //
 // ## Request description
 //
-// This API reparses a specified data source and supports synchronous or asynchronous execution. You must provide the data source ID in the request and can optionally specify whether to synchronously wait for the parsing to complete. By default, the request is processed asynchronously in a queue. You can also specify the tenant ID by using the `tenantId` parameter, but this parameter is optional.
+// This operation reparses a specified data source and supports synchronous or asynchronous execution. You must provide the data source ID in the request and can optionally specify whether to synchronously wait for the reparsing to complete. By default, the request is processed asynchronously in a queue. You can also specify the tenant ID by using the `tenantId` parameter, which is optional.
 //
-// - **forceSync**: If set to `true`, the system synchronously waits for the reparsing operation to complete. Default value: `false`, which indicates that the request is processed asynchronously.
+// - **forceSync**: If you set this parameter to `true`, the operation synchronously waits for the reparsing to complete. Default value: `false`, which indicates that the request is processed asynchronously.
 //
 // - If the service returns `None`, it is converted into a `SourceNotFound` exception. Other exceptions are handled by the global exception chain of OpenAPI.
 //
@@ -22818,7 +23808,7 @@ func (client *Client) ReplaceKnowledgeBaseSourceObjectBindings(request *ReplaceK
 //
 // Description:
 //
-// Manages personal or specified collaborative writing workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+// Manages personal or specified writing workspace memory based on the authenticated user. The workspace mode inherits the permissions of active members.
 //
 // @param request - ReplaceManualMemoryRequest
 //
@@ -22895,7 +23885,7 @@ func (client *Client) ReplaceManualMemoryWithOptions(request *ReplaceManualMemor
 //
 // Description:
 //
-// Manages personal or specified collaborative writing workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+// Manages personal or specified writing workspace memory based on the authenticated user. The workspace mode inherits the permissions of active members.
 //
 // @param request - ReplaceManualMemoryRequest
 //
@@ -23147,11 +24137,11 @@ func (client *Client) ReplacePersonalSourceObjectBindings(request *ReplacePerson
 //
 // - This API operation replaces a personal FILE resource created by the current platform user and triggers the system to reparse the file.
 //
-// - The `tenant_id`, operator, and creator constraints read only the authenticated identity. Requests are rejected if a platform user is missing to prevent bypassing ownership verification.
+// - The `tenant_id`, operator, and creator constraints only read the authenticated identity. Requests are rejected when the platform user is missing to prevent bypassing ownership verification.
 //
 // - If the server returns `None`, it is converted to a `NotFound` exception. Other exceptions are handled by the OpenAPI global exception chain.
 //
-// - This operation supports synchronous or asynchronous waiting for the reparsing to complete. By default, it uses asynchronous queuing, which is controlled by the `forceSync` parameter.
+// - This API operation supports synchronous or asynchronous waiting for reparsing to complete. By default, it uses asynchronous queuing, which is controlled by setting the `forceSync` parameter.
 //
 // @param request - ReplaceSourceFileRequest
 //
@@ -23244,11 +24234,11 @@ func (client *Client) ReplaceSourceFileWithOptions(request *ReplaceSourceFileReq
 //
 // - This API operation replaces a personal FILE resource created by the current platform user and triggers the system to reparse the file.
 //
-// - The `tenant_id`, operator, and creator constraints read only the authenticated identity. Requests are rejected if a platform user is missing to prevent bypassing ownership verification.
+// - The `tenant_id`, operator, and creator constraints only read the authenticated identity. Requests are rejected when the platform user is missing to prevent bypassing ownership verification.
 //
 // - If the server returns `None`, it is converted to a `NotFound` exception. Other exceptions are handled by the OpenAPI global exception chain.
 //
-// - This operation supports synchronous or asynchronous waiting for the reparsing to complete. By default, it uses asynchronous queuing, which is controlled by the `forceSync` parameter.
+// - This API operation supports synchronous or asynchronous waiting for reparsing to complete. By default, it uses asynchronous queuing, which is controlled by setting the `forceSync` parameter.
 //
 // @param request - ReplaceSourceFileRequest
 //
@@ -23371,7 +24361,7 @@ func (client *Client) RerunNodeAI(request *RerunNodeAIRequest) (_result *RerunNo
 //
 // Description:
 //
-// Reruns a workflow from a specified node of a work item. This operation retains the existing business permissions and status validations. Acceptance of the command does not indicate that the asynchronous execution is complete.
+// Reruns a workflow from a specified node of a work item. This operation retains the existing business permissions and status checks. Acceptance of the command does not indicate that the asynchronous execution is complete.
 //
 // @param request - RerunWorkflowNodeRequest
 //
@@ -23448,7 +24438,7 @@ func (client *Client) RerunWorkflowNodeWithOptions(request *RerunWorkflowNodeReq
 //
 // Description:
 //
-// Reruns a workflow from a specified node of a work item. This operation retains the existing business permissions and status validations. Acceptance of the command does not indicate that the asynchronous execution is complete.
+// Reruns a workflow from a specified node of a work item. This operation retains the existing business permissions and status checks. Acceptance of the command does not indicate that the asynchronous execution is complete.
 //
 // @param request - RerunWorkflowNodeRequest
 //
@@ -24475,23 +25465,23 @@ func (client *Client) RevertGraphDraftResource(request *RevertGraphDraftResource
 
 // Summary:
 //
-// Revokes the permissions of users or user groups to use a digital employee.
+// Revokes the permissions of users or user groups to use an agent.
 //
 // Description:
 //
-// Revokes the permissions of users or user groups to use a specified digital employee.
+// Revokes the permissions of users or user groups to use a specified agent.
 //
 //	Business logic:
 //
 //	1. Construct an AuthContext from the identity.
 //
-//	2. Perform mutually exclusive validation on the request body: specify either userIds or userGroupIds.
+//	2. Validate mutual exclusivity in the request body: either userIds or userGroupIds must be specified.
 //
 //	3. Delegate the execution to AgentAuthorizationAuthorizedService.revoke_authorization.
 //
-//	4. Perform pre-validation: check the MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which authenticates the request before exposing the existence of the agent.
+//	4. Perform pre-validation for the MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which authenticates the request before exposing the existence of the agent.
 //
-//	5. After the direct authorization of a user is revoked, the user may still retain authorization through a user group.
+//	5. After direct authorization is revoked for a user, the user may still be authorized through a user group.
 //
 // @param tmpReq - RevokeAgentUsersRequest
 //
@@ -24574,23 +25564,23 @@ func (client *Client) RevokeAgentUsersWithOptions(tmpReq *RevokeAgentUsersReques
 
 // Summary:
 //
-// Revokes the permissions of users or user groups to use a digital employee.
+// Revokes the permissions of users or user groups to use an agent.
 //
 // Description:
 //
-// Revokes the permissions of users or user groups to use a specified digital employee.
+// Revokes the permissions of users or user groups to use a specified agent.
 //
 //	Business logic:
 //
 //	1. Construct an AuthContext from the identity.
 //
-//	2. Perform mutually exclusive validation on the request body: specify either userIds or userGroupIds.
+//	2. Validate mutual exclusivity in the request body: either userIds or userGroupIds must be specified.
 //
 //	3. Delegate the execution to AgentAuthorizationAuthorizedService.revoke_authorization.
 //
-//	4. Perform pre-validation: check the MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which authenticates the request before exposing the existence of the agent.
+//	4. Perform pre-validation for the MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which authenticates the request before exposing the existence of the agent.
 //
-//	5. After the direct authorization of a user is revoked, the user may still retain authorization through a user group.
+//	5. After direct authorization is revoked for a user, the user may still be authorized through a user group.
 //
 // @param request - RevokeAgentUsersRequest
 //
@@ -24755,15 +25745,15 @@ func (client *Client) RunSkill(request *RunSkillRequest) (_result *RunSkillRespo
 //
 // Description:
 //
-// Saves personal semantic drafts in batches through OpenAPI (personal tokens only).
+// Saves personal semantic drafts in batches. Only personal tokens are supported.
 //
 //	Business orchestration:
 //
-//	1. Identity verification in the draft domain (only personal tokens are allowed, and deployment or system-level tokens are rejected) and permission verification for semantic management.
+//	1. Identity verification in the draft domain (only personal tokens are supported; deployment or system-level tokens are rejected) and semantic management permission verification.
 //
-//	2. saveMode dispatch: FULL_YAML (default) performs differential saving of the full YAML for the entire graph, including discarding invalid drafts and verifying write permissions for the order collection. PARTIAL_YAML performs partial YAML saving within the scope specified by draftChangeIds.
+//	2. saveMode dispatch: FULL_YAML (default) performs differential saving of the full YAML for the entire graph. This includes discarding invalid drafts and verifying write permissions for the order collection. PARTIAL_YAML performs partial YAML saving within the scope specified by draftChangeIds.
 //
-//	3. The diff baseline is always read from the online active version by the backend (the input base parameter is not trusted).
+//	3. The diff baseline is always read from the online active version by the backend. The base parameter in the request is not trusted.
 //
 //	Error codes:
 //
@@ -24862,15 +25852,15 @@ func (client *Client) SaveGraphDraftBatchDefineWithOptions(tmpReq *SaveGraphDraf
 //
 // Description:
 //
-// Saves personal semantic drafts in batches through OpenAPI (personal tokens only).
+// Saves personal semantic drafts in batches. Only personal tokens are supported.
 //
 //	Business orchestration:
 //
-//	1. Identity verification in the draft domain (only personal tokens are allowed, and deployment or system-level tokens are rejected) and permission verification for semantic management.
+//	1. Identity verification in the draft domain (only personal tokens are supported; deployment or system-level tokens are rejected) and semantic management permission verification.
 //
-//	2. saveMode dispatch: FULL_YAML (default) performs differential saving of the full YAML for the entire graph, including discarding invalid drafts and verifying write permissions for the order collection. PARTIAL_YAML performs partial YAML saving within the scope specified by draftChangeIds.
+//	2. saveMode dispatch: FULL_YAML (default) performs differential saving of the full YAML for the entire graph. This includes discarding invalid drafts and verifying write permissions for the order collection. PARTIAL_YAML performs partial YAML saving within the scope specified by draftChangeIds.
 //
-//	3. The diff baseline is always read from the online active version by the backend (the input base parameter is not trusted).
+//	3. The diff baseline is always read from the online active version by the backend. The base parameter in the request is not trusted.
 //
 //	Error codes:
 //
@@ -26208,6 +27198,156 @@ func (client *Client) SendWorkItemMessage(request *SendWorkItemMessageRequest) (
 
 // Summary:
 //
+// Saves the specified objects or the dynamic full scope in bulk based on the scope version, and verifies the permissions of the creator and the configurator. Upon success, synchronizes row and column permission mappings, and overwrites omitted relation or analysis view lists with empty lists.
+//
+// Description:
+//
+// Saves the business scope in bulk based on the scope version, verifies the permissions of the creator and the configurator, and synchronizes row and column permission mappings.
+//
+// @param tmpReq - SetCollaborationGroupBusinessScopeRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SetCollaborationGroupBusinessScopeResponse
+func (client *Client) SetCollaborationGroupBusinessScopeWithOptions(tmpReq *SetCollaborationGroupBusinessScopeRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *SetCollaborationGroupBusinessScopeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &SetCollaborationGroupBusinessScopeShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.CoreAttributeNames) {
+		request.CoreAttributeNamesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.CoreAttributeNames, dara.String("coreAttributeNames"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.CoreObjectIds) {
+		request.CoreObjectIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.CoreObjectIds, dara.String("coreObjectIds"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.DirectAnalysisViews) {
+		request.DirectAnalysisViewsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.DirectAnalysisViews, dara.String("directAnalysisViews"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.DirectRelations) {
+		request.DirectRelationsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.DirectRelations, dara.String("directRelations"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.IndirectRelations) {
+		request.IndirectRelationsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.IndirectRelations, dara.String("indirectRelations"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CollaborationGroupId) {
+		body["collaborationGroupId"] = request.CollaborationGroupId
+	}
+
+	if !dara.IsNil(request.CoreAttributeNamesShrink) {
+		body["coreAttributeNames"] = request.CoreAttributeNamesShrink
+	}
+
+	if !dara.IsNil(request.CoreObjectIdsShrink) {
+		body["coreObjectIds"] = request.CoreObjectIdsShrink
+	}
+
+	if !dara.IsNil(request.CoreObjectType) {
+		body["coreObjectType"] = request.CoreObjectType
+	}
+
+	if !dara.IsNil(request.DirectAnalysisViewsShrink) {
+		body["directAnalysisViews"] = request.DirectAnalysisViewsShrink
+	}
+
+	if !dara.IsNil(request.DirectRelationsShrink) {
+		body["directRelations"] = request.DirectRelationsShrink
+	}
+
+	if !dara.IsNil(request.ExpectedScopeVersion) {
+		body["expectedScopeVersion"] = request.ExpectedScopeVersion
+	}
+
+	if !dara.IsNil(request.GraphName) {
+		body["graphName"] = request.GraphName
+	}
+
+	if !dara.IsNil(request.IndirectRelationsShrink) {
+		body["indirectRelations"] = request.IndirectRelationsShrink
+	}
+
+	if !dara.IsNil(request.ScopeMode) {
+		body["scopeMode"] = request.ScopeMode
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SetCollaborationGroupBusinessScope"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/setCollaborationGroupBusinessScope"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SetCollaborationGroupBusinessScopeResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Saves the specified objects or the dynamic full scope in bulk based on the scope version, and verifies the permissions of the creator and the configurator. Upon success, synchronizes row and column permission mappings, and overwrites omitted relation or analysis view lists with empty lists.
+//
+// Description:
+//
+// Saves the business scope in bulk based on the scope version, verifies the permissions of the creator and the configurator, and synchronizes row and column permission mappings.
+//
+// @param request - SetCollaborationGroupBusinessScopeRequest
+//
+// @return SetCollaborationGroupBusinessScopeResponse
+func (client *Client) SetCollaborationGroupBusinessScope(request *SetCollaborationGroupBusinessScopeRequest) (_result *SetCollaborationGroupBusinessScopeResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &SetCollaborationGroupBusinessScopeResponse{}
+	_body, _err := client.SetCollaborationGroupBusinessScopeWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Sets the visibility scope of an enterprise knowledge base.
 //
 // Description:
@@ -26330,11 +27470,11 @@ func (client *Client) SetKnowledgeBaseVisibility(request *SetKnowledgeBaseVisibi
 
 // Summary:
 //
-// Sets the personal pin status of a work item for a member.
+// Pins a work item for a valid member.
 //
 // Description:
 //
-// Sets the personal pin status of a work item for a member.
+// Pins a work item for a valid member.
 //
 // @param request - SetWorkItemPinnedRequest
 //
@@ -26407,11 +27547,11 @@ func (client *Client) SetWorkItemPinnedWithOptions(request *SetWorkItemPinnedReq
 
 // Summary:
 //
-// Sets the personal pin status of a work item for a member.
+// Pins a work item for a valid member.
 //
 // Description:
 //
-// Sets the personal pin status of a work item for a member.
+// Pins a work item for a valid member.
 //
 // @param request - SetWorkItemPinnedRequest
 //
@@ -26825,11 +27965,11 @@ func (client *Client) SubmitTodo(request *SubmitTodoRequest) (_result *SubmitTod
 
 // Summary:
 //
-// 异步提交工作流节点消息
+// Performs an asynchronous commit of a message to a workflow streaming node.
 //
 // Description:
 //
-// 向指定工作流节点已有可写会话提交一条文本消息，入队后返回回执。调用者须具有节点查看权限及话题发送权限。可继续查询节点详情查看后台执行过程。
+// Submits a text message to an existing writable session of a specified workflow node and returns a receipt after the message is queued. The caller must have permissions to view the node and send messages. You can query the node details to track the background execution process.
 //
 // @param request - SubmitWorkflowNodeMessageRequest
 //
@@ -26906,11 +28046,11 @@ func (client *Client) SubmitWorkflowNodeMessageWithOptions(request *SubmitWorkfl
 
 // Summary:
 //
-// 异步提交工作流节点消息
+// Performs an asynchronous commit of a message to a workflow streaming node.
 //
 // Description:
 //
-// 向指定工作流节点已有可写会话提交一条文本消息，入队后返回回执。调用者须具有节点查看权限及话题发送权限。可继续查询节点详情查看后台执行过程。
+// Submits a text message to an existing writable session of a specified workflow node and returns a receipt after the message is queued. The caller must have permissions to view the node and send messages. You can query the node details to track the background execution process.
 //
 // @param request - SubmitWorkflowNodeMessageRequest
 //
@@ -26933,7 +28073,7 @@ func (client *Client) SubmitWorkflowNodeMessage(request *SubmitWorkflowNodeMessa
 //
 // Description:
 //
-// Receives the department tree and member relationships pushed by the client and creates an asynchronous synchronization task.
+// Receives the department tree and member relationships pushed by the client, and creates an asynchronous synchronization task.
 //
 //	Processing flow:
 //
@@ -26945,9 +28085,9 @@ func (client *Client) SubmitWorkflowNodeMessage(request *SubmitWorkflowNodeMessa
 //
 //	4. SAML/OAuth2 scenarios: parses or automatically derives ssoSettingsId.
 //
-//	5. Custom scenario: validates that corpId is registered through createCustomOrg.
+//	5. Custom scenario: validates that corpId has been registered through createCustomOrg.
 //
-//	6. Delegates task creation to OrgSyncAuthorizedService (includes permission validation).
+//	6. Delegates to OrgSyncAuthorizedService to create the task (includes permission validation).
 //
 //	7. Returns taskId for polling.
 //
@@ -27048,7 +28188,7 @@ func (client *Client) SyncOrgStructureWithOptions(tmpReq *SyncOrgStructureReques
 //
 // Description:
 //
-// Receives the department tree and member relationships pushed by the client and creates an asynchronous synchronization task.
+// Receives the department tree and member relationships pushed by the client, and creates an asynchronous synchronization task.
 //
 //	Processing flow:
 //
@@ -27060,9 +28200,9 @@ func (client *Client) SyncOrgStructureWithOptions(tmpReq *SyncOrgStructureReques
 //
 //	4. SAML/OAuth2 scenarios: parses or automatically derives ssoSettingsId.
 //
-//	5. Custom scenario: validates that corpId is registered through createCustomOrg.
+//	5. Custom scenario: validates that corpId has been registered through createCustomOrg.
 //
-//	6. Delegates task creation to OrgSyncAuthorizedService (includes permission validation).
+//	6. Delegates to OrgSyncAuthorizedService to create the task (includes permission validation).
 //
 //	7. Returns taskId for polling.
 //
@@ -27183,7 +28323,7 @@ func (client *Client) TerminateInstance(request *TerminateInstanceRequest) (_res
 
 // Summary:
 //
-// Follows or unfollows a specified primary object.
+// Favorites or unfavorites a specified primary object.
 //
 // Description:
 //
@@ -27191,21 +28331,21 @@ func (client *Client) TerminateInstance(request *TerminateInstanceRequest) (_res
 //
 // - **Precheck**:
 //
-//  1. When adding a follow: The system checks whether the primary object is already followed to prevent duplicates, and authenticates whether the primary object exists.
+//  1. When adding a favorite: The system checks whether the primary object is already favorited to prevent duplicates, and authenticates whether the primary object exists.
 //
-//  2. When unfollowing: This is an idempotent operation. It returns `success=true` regardless of whether the user previously followed the object.
+//  2. When removing a favorite: This is an idempotent operation. The system returns `success=true` regardless of whether the user has previously favorited the object.
 //
-// - **Security**: Supports three authentication methods: AK, BearerToken, and APP.
+// - **Security**: Supports AK, Bearer token, and APP authentication methods.
 //
-// - **Request frequency limit**: You can send a maximum of 100 requests per second.
+// - **Request frequency limit**: You can send up to 100 requests per second.
 //
-// - **Response logging**: Enables the response log record feature.
+// - **Response logging**: The response log record feature is enabled.
 //
-// - **Tenant relevance**: This API is associated with a specific tenant and uses the tenant ID of the user who invokes the API by default.
+// - **Tenant relevance**: This API is associated with a specific tenant. By default, the tenant ID used to invoke the API is that of the caller.
 //
 // - **Operation type**: Write operation.
 //
-// - **Backend service**: Requests are forwarded to an internal service for processing with a timeout of 3 seconds.
+// - **Backend service**: Requests are forwarded to an internal service for processing. The timeout period is 3 seconds.
 //
 // @param tmpReq - TogglePrimaryObjectFavoriteRequest
 //
@@ -27288,7 +28428,7 @@ func (client *Client) TogglePrimaryObjectFavoriteWithOptions(tmpReq *TogglePrima
 
 // Summary:
 //
-// Follows or unfollows a specified primary object.
+// Favorites or unfavorites a specified primary object.
 //
 // Description:
 //
@@ -27296,21 +28436,21 @@ func (client *Client) TogglePrimaryObjectFavoriteWithOptions(tmpReq *TogglePrima
 //
 // - **Precheck**:
 //
-//  1. When adding a follow: The system checks whether the primary object is already followed to prevent duplicates, and authenticates whether the primary object exists.
+//  1. When adding a favorite: The system checks whether the primary object is already favorited to prevent duplicates, and authenticates whether the primary object exists.
 //
-//  2. When unfollowing: This is an idempotent operation. It returns `success=true` regardless of whether the user previously followed the object.
+//  2. When removing a favorite: This is an idempotent operation. The system returns `success=true` regardless of whether the user has previously favorited the object.
 //
-// - **Security**: Supports three authentication methods: AK, BearerToken, and APP.
+// - **Security**: Supports AK, Bearer token, and APP authentication methods.
 //
-// - **Request frequency limit**: You can send a maximum of 100 requests per second.
+// - **Request frequency limit**: You can send up to 100 requests per second.
 //
-// - **Response logging**: Enables the response log record feature.
+// - **Response logging**: The response log record feature is enabled.
 //
-// - **Tenant relevance**: This API is associated with a specific tenant and uses the tenant ID of the user who invokes the API by default.
+// - **Tenant relevance**: This API is associated with a specific tenant. By default, the tenant ID used to invoke the API is that of the caller.
 //
 // - **Operation type**: Write operation.
 //
-// - **Backend service**: Requests are forwarded to an internal service for processing with a timeout of 3 seconds.
+// - **Backend service**: Requests are forwarded to an internal service for processing. The timeout period is 3 seconds.
 //
 // @param request - TogglePrimaryObjectFavoriteRequest
 //
@@ -27698,23 +28838,205 @@ func (client *Client) TransferTodo(request *TransferTodoRequest) (_result *Trans
 
 // Summary:
 //
-// Updates the authorization mode of usage permissions for a digital employee.
+// Updates the configuration of a digital employee that you have permission to manage by digital employee ID. You must provide at least one configuration field or explicitly clear the department affiliation. When adjusting the graph object configuration, you must submit the primary object type and three complete lists simultaneously.
 //
 // Description:
 //
-// Switches the authorization mode of usage permissions for a digital employee.
+// Modifies the configuration by digital employee ID. Unprovided fields retain their original values. You can pass an empty array to remove bindings of a specified category.
 //
-// Business logic:
+// @param tmpReq - UpdateAgentRequest
 //
-// 1. Constructs an AuthContext from the identity.
+// @param headers - map
 //
-// 2. Delegates the execution to AgentAuthorizationAuthorizedService.update_auth_mode.
+// @param runtime - runtime options for this request RuntimeOptions
 //
-// 3. Pre-checks: MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which performs authentication before exposing the existence of the agent.
+// @return UpdateAgentResponse
+func (client *Client) UpdateAgentWithOptions(tmpReq *UpdateAgentRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateAgentResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpdateAgentShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.BusinessAnalysis) {
+		request.BusinessAnalysisShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.BusinessAnalysis, dara.String("businessAnalysis"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.BusinessLogics) {
+		request.BusinessLogicsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.BusinessLogics, dara.String("businessLogics"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.ConnectionCodes) {
+		request.ConnectionCodesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ConnectionCodes, dara.String("connectionCodes"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.LinkedDirectories) {
+		request.LinkedDirectoriesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.LinkedDirectories, dara.String("linkedDirectories"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.RecommendedSkills) {
+		request.RecommendedSkillsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.RecommendedSkills, dara.String("recommendedSkills"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.RelationObjectTypes) {
+		request.RelationObjectTypesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.RelationObjectTypes, dara.String("relationObjectTypes"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Skills) {
+		request.SkillsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Skills, dara.String("skills"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AgentId) {
+		body["agentId"] = request.AgentId
+	}
+
+	if !dara.IsNil(request.AvatarUrl) {
+		body["avatarUrl"] = request.AvatarUrl
+	}
+
+	if !dara.IsNil(request.BusinessAnalysisShrink) {
+		body["businessAnalysis"] = request.BusinessAnalysisShrink
+	}
+
+	if !dara.IsNil(request.BusinessLogicsShrink) {
+		body["businessLogics"] = request.BusinessLogicsShrink
+	}
+
+	if !dara.IsNil(request.ClearDepartment) {
+		body["clearDepartment"] = request.ClearDepartment
+	}
+
+	if !dara.IsNil(request.ConnectionCodesShrink) {
+		body["connectionCodes"] = request.ConnectionCodesShrink
+	}
+
+	if !dara.IsNil(request.DepartmentId) {
+		body["departmentId"] = request.DepartmentId
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !dara.IsNil(request.GraphName) {
+		body["graphName"] = request.GraphName
+	}
+
+	if !dara.IsNil(request.JobDescription) {
+		body["jobDescription"] = request.JobDescription
+	}
+
+	if !dara.IsNil(request.LinkedDirectoriesShrink) {
+		body["linkedDirectories"] = request.LinkedDirectoriesShrink
+	}
+
+	if !dara.IsNil(request.PrimaryObjectType) {
+		body["primaryObjectType"] = request.PrimaryObjectType
+	}
+
+	if !dara.IsNil(request.RecommendedSkillsShrink) {
+		body["recommendedSkills"] = request.RecommendedSkillsShrink
+	}
+
+	if !dara.IsNil(request.RelationObjectTypesShrink) {
+		body["relationObjectTypes"] = request.RelationObjectTypesShrink
+	}
+
+	if !dara.IsNil(request.SkillsShrink) {
+		body["skills"] = request.SkillsShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAgent"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/updateAgent"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateAgentResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
 //
-// 4. SPECIFIED_USERS: Explicit authorization is required for usage.
+// Updates the configuration of a digital employee that you have permission to manage by digital employee ID. You must provide at least one configuration field or explicitly clear the department affiliation. When adjusting the graph object configuration, you must submit the primary object type and three complete lists simultaneously.
 //
-// 5. ALL_USERS: All users can use the digital employee without authorization. Management permissions remain unaffected.
+// Description:
+//
+// Modifies the configuration by digital employee ID. Unprovided fields retain their original values. You can pass an empty array to remove bindings of a specified category.
+//
+// @param request - UpdateAgentRequest
+//
+// @return UpdateAgentResponse
+func (client *Client) UpdateAgent(request *UpdateAgentRequest) (_result *UpdateAgentResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateAgentResponse{}
+	_body, _err := client.UpdateAgentWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the authorization mode for digital employee usage permissions.
+//
+// Description:
+//
+// Switches the authorization mode for digital employee usage permissions.
+//
+//	Business logic:
+//
+//	1. Constructs an AuthContext from the identity.
+//
+//	2. Delegates the execution to AgentAuthorizationAuthorizedService.update_auth_mode.
+//
+//	3. Pre-checks: MANAGE permission and agent existence (executed by the AuthorizedService layer, authenticating before exposing existence).
+//
+//	4. SPECIFIED_USERS: Requires explicit authorization for usage.
+//
+//	5. ALL_USERS: All users can use it without authorization (management permissions are not affected).
 //
 // @param request - UpdateAgentAuthModeRequest
 //
@@ -27783,23 +29105,23 @@ func (client *Client) UpdateAgentAuthModeWithOptions(request *UpdateAgentAuthMod
 
 // Summary:
 //
-// Updates the authorization mode of usage permissions for a digital employee.
+// Updates the authorization mode for digital employee usage permissions.
 //
 // Description:
 //
-// Switches the authorization mode of usage permissions for a digital employee.
+// Switches the authorization mode for digital employee usage permissions.
 //
-// Business logic:
+//	Business logic:
 //
-// 1. Constructs an AuthContext from the identity.
+//	1. Constructs an AuthContext from the identity.
 //
-// 2. Delegates the execution to AgentAuthorizationAuthorizedService.update_auth_mode.
+//	2. Delegates the execution to AgentAuthorizationAuthorizedService.update_auth_mode.
 //
-// 3. Pre-checks: MANAGE permission and agent existence. This is executed by the AuthorizedService layer, which performs authentication before exposing the existence of the agent.
+//	3. Pre-checks: MANAGE permission and agent existence (executed by the AuthorizedService layer, authenticating before exposing existence).
 //
-// 4. SPECIFIED_USERS: Explicit authorization is required for usage.
+//	4. SPECIFIED_USERS: Requires explicit authorization for usage.
 //
-// 5. ALL_USERS: All users can use the digital employee without authorization. Management permissions remain unaffected.
+//	5. ALL_USERS: All users can use it without authorization (management permissions are not affected).
 //
 // @param request - UpdateAgentAuthModeRequest
 //
@@ -27909,6 +29231,216 @@ func (client *Client) UpdateChatSession(request *UpdateChatSessionRequest) (_res
 	headers := make(map[string]*string)
 	_result = &UpdateChatSessionResponse{}
 	_body, _err := client.UpdateChatSessionWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the name, goal, or both of a collaboration workspace based on the workspace version. Omitted fields retain their original values. Pass an empty character string for the goal to clear it. If a version conflict occurs, query the storage management summary first.
+//
+// Description:
+//
+// Edits the name and goal based on the workspace version. Omitted fields retain their existing values. Pass an empty string for the goal to clear it.
+//
+// @param request - UpdateCollaborationGroupRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateCollaborationGroupResponse
+func (client *Client) UpdateCollaborationGroupWithOptions(request *UpdateCollaborationGroupRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateCollaborationGroupResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CollaborationGroupId) {
+		body["collaborationGroupId"] = request.CollaborationGroupId
+	}
+
+	if !dara.IsNil(request.ExpectedVersion) {
+		body["expectedVersion"] = request.ExpectedVersion
+	}
+
+	if !dara.IsNil(request.Goal) {
+		body["goal"] = request.Goal
+	}
+
+	if !dara.IsNil(request.Name) {
+		body["name"] = request.Name
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateCollaborationGroup"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/updateCollaborationGroup"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateCollaborationGroupResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the name, goal, or both of a collaboration workspace based on the workspace version. Omitted fields retain their original values. Pass an empty character string for the goal to clear it. If a version conflict occurs, query the storage management summary first.
+//
+// Description:
+//
+// Edits the name and goal based on the workspace version. Omitted fields retain their existing values. Pass an empty string for the goal to clear it.
+//
+// @param request - UpdateCollaborationGroupRequest
+//
+// @return UpdateCollaborationGroupResponse
+func (client *Client) UpdateCollaborationGroup(request *UpdateCollaborationGroupRequest) (_result *UpdateCollaborationGroupResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateCollaborationGroupResponse{}
+	_body, _err := client.UpdateCollaborationGroupWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Replaces the entire list of attached digital employees based on the current workspace version. Omitting an attached digital employee detaches it from the workspace. You can query the storage management summary before committing.
+//
+// Description:
+//
+// Replaces the entire list of bound digital employees based on the workspace version. Bound digital employees omitted from the list are unbound.
+//
+// @param tmpReq - UpdateCollaborationGroupAgentsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateCollaborationGroupAgentsResponse
+func (client *Client) UpdateCollaborationGroupAgentsWithOptions(tmpReq *UpdateCollaborationGroupAgentsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateCollaborationGroupAgentsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpdateCollaborationGroupAgentsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AgentNames) {
+		request.AgentNamesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AgentNames, dara.String("agentNames"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AgentNamesShrink) {
+		body["agentNames"] = request.AgentNamesShrink
+	}
+
+	if !dara.IsNil(request.CollaborationGroupId) {
+		body["collaborationGroupId"] = request.CollaborationGroupId
+	}
+
+	if !dara.IsNil(request.ExpectedVersion) {
+		body["expectedVersion"] = request.ExpectedVersion
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateCollaborationGroupAgents"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/updateCollaborationGroupAgents"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateCollaborationGroupAgentsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Replaces the entire list of attached digital employees based on the current workspace version. Omitting an attached digital employee detaches it from the workspace. You can query the storage management summary before committing.
+//
+// Description:
+//
+// Replaces the entire list of bound digital employees based on the workspace version. Bound digital employees omitted from the list are unbound.
+//
+// @param request - UpdateCollaborationGroupAgentsRequest
+//
+// @return UpdateCollaborationGroupAgentsResponse
+func (client *Client) UpdateCollaborationGroupAgents(request *UpdateCollaborationGroupAgentsRequest) (_result *UpdateCollaborationGroupAgentsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateCollaborationGroupAgentsResponse{}
+	_body, _err := client.UpdateCollaborationGroupAgentsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -28066,7 +29598,7 @@ func (client *Client) UpdateDirectory(request *UpdateDirectoryRequest) (_result 
 //
 // Description:
 //
-// Quickly updates the metadata (displayName or businessProfile) of a graph and synchronously updates the active record.
+// Quickly updates the metadata (displayName or businessProfile) of a graph through OpenAPI and synchronously updates the active record.
 //
 //	You must specify at least one of displayName and businessProfile. Otherwise, the ERR.GraphSchema.QuickUpdateNoFieldsToUpdate error is returned.
 //
@@ -28155,7 +29687,7 @@ func (client *Client) UpdateGraphInfoWithOptions(request *UpdateGraphInfoRequest
 //
 // Description:
 //
-// Quickly updates the metadata (displayName or businessProfile) of a graph and synchronously updates the active record.
+// Quickly updates the metadata (displayName or businessProfile) of a graph through OpenAPI and synchronously updates the active record.
 //
 //	You must specify at least one of displayName and businessProfile. Otherwise, the ERR.GraphSchema.QuickUpdateNoFieldsToUpdate error is returned.
 //
@@ -28398,19 +29930,19 @@ func (client *Client) UpdateGroupSourceContent(request *UpdateGroupSourceContent
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// - This operation modifies a directory in the enterprise knowledge base.
+// - This operation is used to modify a directory in the enterprise knowledge base.
 //
-// - You must have the `DEVELOPMENT_KB_MANAGE` permission to call this operation.
+// - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
 //
-// - The tenantId parameter is optional. If you do not specify this parameter, the tenant ID of the caller is used by default.
+// - The `tenantId` parameter is optional. If it is not provided, the tenant ID of the caller is used by default.
 //
-// - You must specify the directoryId of the directory to be modified. The name, description, and parentDirectoryId parameters are optional. If you do not specify these parameters, the corresponding fields remain unchanged.
+// - The `directoryId` of the directory to be modified is required. The `name`, `description`, and `parentDirectoryId` parameters are optional. If they are not provided, these fields remain unchanged.
 //
-// - If you specify a new parentDirectoryId, the system checks whether the new parent directory belongs to the current tenant and whether the change causes circular references.
+// - When a new `parentDirectoryId` is specified, the system checks whether the new parent directory belongs to the current tenant and does not cause circular reference issues.
 //
-// - For security, this operation supports multiple authentication methods, such as AK, BearerToken, and APP. It also supports Resource Access Management (RAM) permission control and operation auditing.
+// - For security, this API operation supports multiple authentication methods (AK, BearerToken, and APP) and enables RAM permission control and operation auditing.
 //
 // @param request - UpdateKnowledgeBaseDirectoryRequest
 //
@@ -28491,19 +30023,19 @@ func (client *Client) UpdateKnowledgeBaseDirectoryWithOptions(request *UpdateKno
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// - This operation modifies a directory in the enterprise knowledge base.
+// - This operation is used to modify a directory in the enterprise knowledge base.
 //
-// - You must have the `DEVELOPMENT_KB_MANAGE` permission to call this operation.
+// - You must have the `DEVELOPMENT_KB_MANAGE` feature permission to call this API operation.
 //
-// - The tenantId parameter is optional. If you do not specify this parameter, the tenant ID of the caller is used by default.
+// - The `tenantId` parameter is optional. If it is not provided, the tenant ID of the caller is used by default.
 //
-// - You must specify the directoryId of the directory to be modified. The name, description, and parentDirectoryId parameters are optional. If you do not specify these parameters, the corresponding fields remain unchanged.
+// - The `directoryId` of the directory to be modified is required. The `name`, `description`, and `parentDirectoryId` parameters are optional. If they are not provided, these fields remain unchanged.
 //
-// - If you specify a new parentDirectoryId, the system checks whether the new parent directory belongs to the current tenant and whether the change causes circular references.
+// - When a new `parentDirectoryId` is specified, the system checks whether the new parent directory belongs to the current tenant and does not cause circular reference issues.
 //
-// - For security, this operation supports multiple authentication methods, such as AK, BearerToken, and APP. It also supports Resource Access Management (RAM) permission control and operation auditing.
+// - For security, this API operation supports multiple authentication methods (AK, BearerToken, and APP) and enables RAM permission control and operation auditing.
 //
 // @param request - UpdateKnowledgeBaseDirectoryRequest
 //
@@ -28640,7 +30172,7 @@ func (client *Client) UpdateKnowledgeBaseSmartIndexConfiguration(request *Update
 //
 // - **Note**: When the `content` field is an empty string, the original content is cleared.
 //
-// - **Permission requirements**: To call this operation, you must have the corresponding RAM operation permissions (`winnexo:UpdateKnowledgeBaseSourceContent`).
+// - **Permission requirements**: To call this operation, you must have the corresponding RAM operation permission (`winnexo:UpdateKnowledgeBaseSourceContent`).
 //
 // @param request - UpdateKnowledgeBaseSourceContentRequest
 //
@@ -28723,7 +30255,7 @@ func (client *Client) UpdateKnowledgeBaseSourceContentWithOptions(request *Updat
 //
 // - **Note**: When the `content` field is an empty string, the original content is cleared.
 //
-// - **Permission requirements**: To call this operation, you must have the corresponding RAM operation permissions (`winnexo:UpdateKnowledgeBaseSourceContent`).
+// - **Permission requirements**: To call this operation, you must have the corresponding RAM operation permission (`winnexo:UpdateKnowledgeBaseSourceContent`).
 //
 // @param request - UpdateKnowledgeBaseSourceContentRequest
 //
@@ -28748,19 +30280,19 @@ func (client *Client) UpdateKnowledgeBaseSourceContent(request *UpdateKnowledgeB
 //
 // ## Request description
 //
-// - This operation updates the tags of a specific data source in an enterprise knowledge base.
+// - This API operation is used to update the labels of a specific data source in an enterprise knowledge base.
 //
-// - You must have knowledge base management permissions to call this operation.
+// - Knowledge base management permissions are required to invoke this API operation.
 //
-// - The `sourceTags` parameter accepts a list of JSON strings, such as `["tagA", "tagB"]`. If you pass `null`, all existing tags are cleared.
+// - The sourceTags parameter accepts a list of JSON character strings, such as `["tagA", "tagB"]`. If `null` is passed, all existing labels are cleared.
 //
-// - The update operation only affects the `sourceTags` and `gmt_modified` fields and does not trigger the `process_source` process.
+// - The update operation only affects the sourceTags and gmt_modified fields and does not trigger the process_source flow.
 //
-// - If the specified data source does not exist, the `ERR.Robject.Source.NotFound` error is thrown.
+// - If the specified data source does not exist, an ERR.Robject.Source.NotFound fault is thrown.
 //
-// - This operation supports authentication through AK, BearerToken, or APP.
+// - This API operation uses AK, BearerToken, or APP to authenticate identities.
 //
-// - When calling this operation, ensure that `tenant_id` and `user_id` are derived from valid authentication identity information.
+// - When invoking this API operation, ensure that tenant_id and user_id are derived from valid authentication identity information.
 //
 // @param request - UpdateKnowledgeBaseSourceTagsRequest
 //
@@ -28835,19 +30367,19 @@ func (client *Client) UpdateKnowledgeBaseSourceTagsWithOptions(request *UpdateKn
 //
 // ## Request description
 //
-// - This operation updates the tags of a specific data source in an enterprise knowledge base.
+// - This API operation is used to update the labels of a specific data source in an enterprise knowledge base.
 //
-// - You must have knowledge base management permissions to call this operation.
+// - Knowledge base management permissions are required to invoke this API operation.
 //
-// - The `sourceTags` parameter accepts a list of JSON strings, such as `["tagA", "tagB"]`. If you pass `null`, all existing tags are cleared.
+// - The sourceTags parameter accepts a list of JSON character strings, such as `["tagA", "tagB"]`. If `null` is passed, all existing labels are cleared.
 //
-// - The update operation only affects the `sourceTags` and `gmt_modified` fields and does not trigger the `process_source` process.
+// - The update operation only affects the sourceTags and gmt_modified fields and does not trigger the process_source flow.
 //
-// - If the specified data source does not exist, the `ERR.Robject.Source.NotFound` error is thrown.
+// - If the specified data source does not exist, an ERR.Robject.Source.NotFound fault is thrown.
 //
-// - This operation supports authentication through AK, BearerToken, or APP.
+// - This API operation uses AK, BearerToken, or APP to authenticate identities.
 //
-// - When calling this operation, ensure that `tenant_id` and `user_id` are derived from valid authentication identity information.
+// - When invoking this API operation, ensure that tenant_id and user_id are derived from valid authentication identity information.
 //
 // @param request - UpdateKnowledgeBaseSourceTagsRequest
 //
@@ -28870,7 +30402,7 @@ func (client *Client) UpdateKnowledgeBaseSourceTags(request *UpdateKnowledgeBase
 //
 // Description:
 //
-// Manages personal or specified writing collaboration workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+// Manages personal or specified writing collaborative workspace memory based on the authenticated user. The workspace mode inherits the permissions of active members.
 //
 // @param request - UpdateMemoryAutoExtractionSwitchRequest
 //
@@ -28951,7 +30483,7 @@ func (client *Client) UpdateMemoryAutoExtractionSwitchWithOptions(request *Updat
 //
 // Description:
 //
-// Manages personal or specified writing collaboration workspace memory based on the authenticated user. In workspace mode, the permissions of active members are inherited.
+// Manages personal or specified writing collaborative workspace memory based on the authenticated user. The workspace mode inherits the permissions of active members.
 //
 // @param request - UpdateMemoryAutoExtractionSwitchRequest
 //
@@ -29676,7 +31208,7 @@ func (client *Client) UpdateUser(request *UpdateUserRequest) (_result *UpdateUse
 //
 // ## Request description
 //
-// This operation atomically updates the information of a user group, including but not limited to the user group name, description, and its position in the organizational structure (by setting a new parent user group ID or moving it to the root node). Note that when attempting to move a user group to the root node, you must not provide a non-null `parentId` value at the same time. Additionally, if you do not want to modify certain fields such as `userGroupName` or `description`, you can omit these parameters.
+// This operation supports atomic updates to user group information, including but not limited to the user group name, description, and its position in the organizational structure (by setting a new parent user group ID or moving it to the root node). Note that when attempting to move a user group to the root node, you must not provide a non-null `parentId` value at the same time. Additionally, if you do not want to modify certain fields (such as `userGroupName` or `description`), you can omit these parameters.
 //
 // @param request - UpdateUserGroupRequest
 //
@@ -29763,7 +31295,7 @@ func (client *Client) UpdateUserGroupWithOptions(request *UpdateUserGroupRequest
 //
 // ## Request description
 //
-// This operation atomically updates the information of a user group, including but not limited to the user group name, description, and its position in the organizational structure (by setting a new parent user group ID or moving it to the root node). Note that when attempting to move a user group to the root node, you must not provide a non-null `parentId` value at the same time. Additionally, if you do not want to modify certain fields such as `userGroupName` or `description`, you can omit these parameters.
+// This operation supports atomic updates to user group information, including but not limited to the user group name, description, and its position in the organizational structure (by setting a new parent user group ID or moving it to the root node). Note that when attempting to move a user group to the root node, you must not provide a non-null `parentId` value at the same time. Additionally, if you do not want to modify certain fields (such as `userGroupName` or `description`), you can omit these parameters.
 //
 // @param request - UpdateUserGroupRequest
 //
@@ -30316,27 +31848,27 @@ func (client *Client) UpdateWorkflowTemplate(request *UpdateWorkflowTemplateRequ
 //
 // ## Request description
 //
-// This API is used to upload temporary files for a session. It uses the **file transfer upload*	- mode (`fileTransfer`): the file binary is not transmitted through the request body of this API. Instead, the file is first uploaded to OSS, and then the OSS address is passed to the backend through the FileUrl parameter. The backend retrieves the bytes from this address, writes them to its own OSS, and creates a temporary file record for the session.
+// This API uploads temporary files for a session and uses the **file transfer upload*	- mode (fileTransfer). The file binary is not transmitted through the request body of this API. Instead, the file is first uploaded to Object Storage Service (OSS), and then the OSS URL is passed to the backend through the FileUrl request parameter. The backend retrieves the bytes from this URL, writes them to its own OSS, and creates a temporary file record for the session.
 //
 // ### Call methods
 //
-// - **Recommended**: Use the UploadChatFileAdvance method generated by the SDK and pass in the local file stream. The SDK automatically completes the transfer upload and backfills the FileUrl.
+// - **Recommended**: Use the UploadChatFileAdvance method generated by the SDK and pass in the local file stream. The SDK automatically completes the transfer upload and backfills the FileUrl parameter.
 //
-// - **Direct upload**: Upload the file to an OSS address accessible by the server, and then directly call this API and pass in the FileUrl.
+// - **Direct upload**: Upload the file to an OSS URL accessible by the server, and then directly call this API and pass in the FileUrl parameter.
 //
 // ### Request parameters
 //
-// - **FileUrl**: Required. The OSS address of the file. When using the Advance method, it is automatically backfilled by the SDK and does not need to be manually assigned.
+// - **FileUrl**: Required. The OSS URL of the file. If you use the Advance method, the SDK automatically backfills this parameter. You do not need to manually assign a value.
 //
-// - **FileName**: Required. The original file name, including the extension, such as `report.pdf`. The OSS address generated by the transfer does not carry the original file name. The backend determines the file extension and display name based on this parameter, so it must be explicitly passed.
+// - **FileName**: Required. The original file name, including the extension, such as report.pdf. The OSS URL generated by the transfer does not contain the original file name. The backend determines the file extension and display name based on this parameter. Therefore, you must explicitly pass this parameter.
 //
-// - **ContentType**: Optional. The MIME type of the file. If not passed, it is processed as `application/octet-stream`.
+// - **ContentType**: Optional. The MIME type of the file. If this parameter is not passed, the file is processed as application/octet-stream.
 //
-// - **OperatingObjectName**: Optional. The agent namespace identifier, which determines the file storage path.
+// - **OperatingObjectName**: Optional. The namespace identifier of the agent, which determines the storage path of the file.
 //
 // ### Response parameters
 //
-// Returns the OSS object path objectName, the storage address fileUrl, the public access address filePublicUrl (valid for 1 hour), the file record ID fileRecordId, and other information. The uploadSignatureUrl is always empty in this mode.
+// Returns the OSS object path objectName, the storage URL fileUrl, the public access URL filePublicUrl (valid for 1 hour), the file record ID fileRecordId, and other information. The uploadSignatureUrl parameter is always empty in this mode.
 //
 // @param request - UploadChatFileRequest
 //
@@ -30421,27 +31953,27 @@ func (client *Client) UploadChatFileWithOptions(request *UploadChatFileRequest, 
 //
 // ## Request description
 //
-// This API is used to upload temporary files for a session. It uses the **file transfer upload*	- mode (`fileTransfer`): the file binary is not transmitted through the request body of this API. Instead, the file is first uploaded to OSS, and then the OSS address is passed to the backend through the FileUrl parameter. The backend retrieves the bytes from this address, writes them to its own OSS, and creates a temporary file record for the session.
+// This API uploads temporary files for a session and uses the **file transfer upload*	- mode (fileTransfer). The file binary is not transmitted through the request body of this API. Instead, the file is first uploaded to Object Storage Service (OSS), and then the OSS URL is passed to the backend through the FileUrl request parameter. The backend retrieves the bytes from this URL, writes them to its own OSS, and creates a temporary file record for the session.
 //
 // ### Call methods
 //
-// - **Recommended**: Use the UploadChatFileAdvance method generated by the SDK and pass in the local file stream. The SDK automatically completes the transfer upload and backfills the FileUrl.
+// - **Recommended**: Use the UploadChatFileAdvance method generated by the SDK and pass in the local file stream. The SDK automatically completes the transfer upload and backfills the FileUrl parameter.
 //
-// - **Direct upload**: Upload the file to an OSS address accessible by the server, and then directly call this API and pass in the FileUrl.
+// - **Direct upload**: Upload the file to an OSS URL accessible by the server, and then directly call this API and pass in the FileUrl parameter.
 //
 // ### Request parameters
 //
-// - **FileUrl**: Required. The OSS address of the file. When using the Advance method, it is automatically backfilled by the SDK and does not need to be manually assigned.
+// - **FileUrl**: Required. The OSS URL of the file. If you use the Advance method, the SDK automatically backfills this parameter. You do not need to manually assign a value.
 //
-// - **FileName**: Required. The original file name, including the extension, such as `report.pdf`. The OSS address generated by the transfer does not carry the original file name. The backend determines the file extension and display name based on this parameter, so it must be explicitly passed.
+// - **FileName**: Required. The original file name, including the extension, such as report.pdf. The OSS URL generated by the transfer does not contain the original file name. The backend determines the file extension and display name based on this parameter. Therefore, you must explicitly pass this parameter.
 //
-// - **ContentType**: Optional. The MIME type of the file. If not passed, it is processed as `application/octet-stream`.
+// - **ContentType**: Optional. The MIME type of the file. If this parameter is not passed, the file is processed as application/octet-stream.
 //
-// - **OperatingObjectName**: Optional. The agent namespace identifier, which determines the file storage path.
+// - **OperatingObjectName**: Optional. The namespace identifier of the agent, which determines the storage path of the file.
 //
 // ### Response parameters
 //
-// Returns the OSS object path objectName, the storage address fileUrl, the public access address filePublicUrl (valid for 1 hour), the file record ID fileRecordId, and other information. The uploadSignatureUrl is always empty in this mode.
+// Returns the OSS object path objectName, the storage URL fileUrl, the public access URL filePublicUrl (valid for 1 hour), the file record ID fileRecordId, and other information. The uploadSignatureUrl parameter is always empty in this mode.
 //
 // @param request - UploadChatFileRequest
 //

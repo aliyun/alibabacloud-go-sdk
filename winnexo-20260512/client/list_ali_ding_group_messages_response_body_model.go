@@ -30,7 +30,7 @@ type ListAliDingGroupMessagesResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// Indicates whether there is a next page.
+	// Specifies whether there is a next page.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type ListAliDingGroupMessagesResponseBodyItems struct {
 	//
 	// example:
 	//
-	// See the attachment
+	// See the attached file
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
 	// The creation time in ISO 8601 format.
 	//
@@ -160,13 +160,13 @@ type ListAliDingGroupMessagesResponseBodyItems struct {
 	//
 	// - **ACTIONCARD**: Card message.
 	//
-	// > Message buttons are not supported in Markdown messages.
+	// > Markdown messages cannot use message buttons.
 	//
 	// example:
 	//
 	// FILE
 	MessageType *string `json:"messageType,omitempty" xml:"messageType,omitempty"`
-	// The DingTalk ID of the enterprise customer service representative.
+	// The DingTalk ID of the customer service representative.
 	//
 	// example:
 	//
@@ -283,13 +283,13 @@ type ListAliDingGroupMessagesResponseBodyItemsAttachments struct {
 	//
 	// 1000
 	DurationMs *int64 `json:"durationMs,omitempty" xml:"durationMs,omitempty"`
-	// The new file name. This parameter is optional. If this parameter is not specified or is an empty string, the original file name is retained.
+	// The new file name. This parameter is optional. If it is not specified or is an empty string, the original file name is retained.
 	//
 	// example:
 	//
 	// Plan.pdf
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// The file size in **bytes**.
+	// The file size in bytes.
 	//
 	// example:
 	//
@@ -301,7 +301,7 @@ type ListAliDingGroupMessagesResponseBodyItemsAttachments struct {
 	//
 	// 1080
 	Height *int64 `json:"height,omitempty" xml:"height,omitempty"`
-	// The media type. The file name extension must be in uppercase, such as XLS, DOC, DOCX, PDF, and XLSX.
+	// The media type. The file name extension must be in uppercase, such as XLS, DOC, DOCX, PDF, or XLSX.
 	//
 	// example:
 	//

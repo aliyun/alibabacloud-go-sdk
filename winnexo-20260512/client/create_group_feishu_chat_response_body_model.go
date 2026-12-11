@@ -34,7 +34,7 @@ type iCreateGroupFeishuChatResponseBody interface {
 }
 
 type CreateGroupFeishuChatResponseBody struct {
-	// The group chat ID.
+	// The DingTalk group chat ID.
 	//
 	// example:
 	//
@@ -88,13 +88,13 @@ type CreateGroupFeishuChatResponseBody struct {
 	//
 	// PERSONAL
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
-	// The source project ID.
+	// The original project ID.
 	//
 	// example:
 	//
 	// exampleSourceId
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The signing status. Valid values:
+	// The signing status.
 	//
 	// - CREATED: Created but not signed.
 	//

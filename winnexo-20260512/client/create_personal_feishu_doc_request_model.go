@@ -38,7 +38,7 @@ type iCreatePersonalFeishuDocRequest interface {
 }
 
 type CreatePersonalFeishuDocRequest struct {
-	// The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If this parameter is specified, the operation is performed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type CreatePersonalFeishuDocRequest struct {
 	//
 	// Project design document
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The folder ID.
+	// The directory ID.
 	//
 	// example:
 	//
@@ -64,13 +64,13 @@ type CreatePersonalFeishuDocRequest struct {
 	//
 	// https://example.feishu.cn/docx/doxcnExample
 	DocUrl *string `json:"docUrl,omitempty" xml:"docUrl,omitempty"`
-	// The updated name of the filter view.
+	// The updated name of the filtered view.
 	//
 	// example:
 	//
 	// Project proposal
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.
+	// The content of the meeting notes (optional), which is used for auxiliary analysis.
 	//
 	// example:
 	//
@@ -78,25 +78,25 @@ type CreatePersonalFeishuDocRequest struct {
 	Notes *string `json:"notes,omitempty" xml:"notes,omitempty"`
 	// The object bindings.
 	ObjectBindings []*CreatePersonalFeishuDocRequestObjectBindings `json:"objectBindings,omitempty" xml:"objectBindings,omitempty" type:"Repeated"`
-	// The name of the digital employee (operating object name). This parameter is optional.
+	// The name of the digital employee (the name of the operating object, optional).
 	//
 	// example:
 	//
 	// R&D assistant
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You can specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You can specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The resource tags. This parameter is optional and accepts a JSON string list, such as ["tagA","tagB"].
+	// The resource tags (optional). The value is a JSON string array, such as ["tagA","tagB"].
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iBatchCancelTodosResponseBody interface {
 }
 
 type BatchCancelTodosResponseBody struct {
-	// The actual number of invalidated items. For idempotent repeated calls, the value is 0.
+	// The actual number of invalidated items. The value is 0 for idempotent repeated calls.
 	//
 	// example:
 	//

@@ -74,7 +74,7 @@ type GetUserResponseBody struct {
 	//
 	// 2023-10-01T12:00:00Z
 	LastLoginTime *string `json:"lastLoginTime,omitempty" xml:"lastLoginTime,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//

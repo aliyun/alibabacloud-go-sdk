@@ -20,13 +20,13 @@ type iUpdateChatSessionResponseBody interface {
 }
 
 type UpdateChatSessionResponseBody struct {
-	// The business status code. A value of 200 indicates success. A backend error code such as ERR.	- or InvalidParameter.	- indicates failure.
+	// The business status code. A value of 200 indicates success. A backend error code (ERR.	- or InvalidParameter.*) indicates failure.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The error description. This field is empty if the request is successful.
+	// The error message. This parameter is empty if the request is successful.
 	//
 	// example:
 	//
@@ -120,7 +120,7 @@ type UpdateChatSessionResponseBodySession struct {
 	//
 	// exampleId
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// Indicates whether the session has expired, which means the creation time is more than 30 days ago.
+	// Indicates whether the creation time is more than 30 days ago.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type UpdateChatSessionResponseBodySession struct {
 	//
 	// 2676
 	ObjectId *string `json:"objectId,omitempty" xml:"objectId,omitempty"`
-	// The operation object name.
+	// The name of the operation object.
 	//
 	// example:
 	//

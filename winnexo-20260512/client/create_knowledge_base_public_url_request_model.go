@@ -34,7 +34,7 @@ type iCreateKnowledgeBasePublicUrlRequest interface {
 }
 
 type CreateKnowledgeBasePublicUrlRequest struct {
-	// The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If this parameter is specified, the operation is performed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type CreateKnowledgeBasePublicUrlRequest struct {
 	//
 	// Project design document
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The ID of the target folder in the enterprise knowledge base. This parameter is required, and you must have knowledge base management permissions on the knowledge base.
+	// The ID of the target folder in the enterprise knowledge base. This parameter is required. You must have knowledge base management permissions for the knowledge base.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type CreateKnowledgeBasePublicUrlRequest struct {
 	//
 	// dir_tenant_child
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The name of the resource. If not specified, the URL is used.
+	// The name of the resource. If this parameter is not specified, the URL is used as the resource name.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type CreateKnowledgeBasePublicUrlRequest struct {
 	//
 	// example:
 	//
-	// Extract decisions and action items
+	// Extract decisions and to-do items
 	Notes *string `json:"notes,omitempty" xml:"notes,omitempty"`
 	// The name of the operating object.
 	//
@@ -72,13 +72,13 @@ type CreateKnowledgeBasePublicUrlRequest struct {
 	//
 	// R&D assistant
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type CreateKnowledgeBasePublicUrlRequest struct {
 	//
 	// ["R&D"]
 	SourceTags *string `json:"sourceTags,omitempty" xml:"sourceTags,omitempty"`
-	// The tenant ID. This is a common parameter. If not specified, the default tenant of the caller is used.
+	// The tenant ID. This is a common parameter. If this parameter is not specified, the default tenant of the caller is used.
 	//
 	// example:
 	//

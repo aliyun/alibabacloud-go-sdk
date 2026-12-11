@@ -38,13 +38,13 @@ type iCreateGroupFeishuChatRequest interface {
 }
 
 type CreateGroupFeishuChatRequest struct {
-	// The platform application token issued by the console. If you specify this parameter, the operation is executed as the user identified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The group chat ID.
+	// The DingTalk group chat ID.
 	//
 	// This parameter is required.
 	//
@@ -72,31 +72,31 @@ type CreateGroupFeishuChatRequest struct {
 	//
 	// exampleGroupId
 	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The start time of historical messages. The format can be YYYY-MM-DD or YYYY-MM-DD HH:MM:SS. If you do not specify this parameter, all visible historical messages are retrieved.
+	// The start time of historical messages. The format is YYYY-MM-DD or YYYY-MM-DD HH:MM:SS. If you do not specify this parameter, all visible historical messages are pulled.
 	//
 	// example:
 	//
 	// 2026-08-01
 	HistoryStartTime *string `json:"historyStartTime,omitempty" xml:"historyStartTime,omitempty"`
-	// The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.
+	// The meeting notes content (optional). This content is used for auxiliary analysis.
 	//
 	// example:
 	//
-	// Focus on identifying customer demands and to-do items
+	// Focus on identifying customer requirements and to-do items
 	Notes *string `json:"notes,omitempty" xml:"notes,omitempty"`
-	// The name of the digital employee, which is the name of the operating object. This parameter is optional.
+	// The name of the digital worker (the name of the operating object, optional).
 	//
 	// example:
 	//
 	// string_value
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
@@ -106,7 +106,7 @@ type CreateGroupFeishuChatRequest struct {
 	//
 	// example:
 	//
-	// ["Key", "File"]
+	// ["Important", "Document"]
 	SourceTags *string `json:"sourceTags,omitempty" xml:"sourceTags,omitempty"`
 	// The tenant ID. This is a common parameter. If you use winnexo-cli, explicitly specify this parameter by using --tenant-id.
 	//
@@ -259,13 +259,13 @@ type CreateGroupFeishuChatRequestUpdateFrequency struct {
 	//
 	// 0 2 	- 	- *
 	Cron *string `json:"cron,omitempty" xml:"cron,omitempty"`
-	// **Enable or disable**.
+	// **Specifies whether to enable or disable the feature.**
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The synchronization preset. Valid values: hourly and daily_2am.
+	// The synchronization preset. Valid values: hourly, daily_2am.
 	//
 	// example:
 	//

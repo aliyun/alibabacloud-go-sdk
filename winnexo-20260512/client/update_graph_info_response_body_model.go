@@ -26,7 +26,7 @@ type iUpdateGraphInfoResponseBody interface {
 }
 
 type UpdateGraphInfoResponseBody struct {
-	// The business description of the graph. If this parameter is not specified, the value is an empty string.
+	// The business description of the graph. If not configured, this parameter is an empty string.
 	//
 	// example:
 	//
@@ -42,15 +42,15 @@ type UpdateGraphInfoResponseBody struct {
 	//
 	// example:
 	//
-	// CRM Graph
+	// CRM graph
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The name of the graph.
+	// The graph name.
 	//
 	// example:
 	//
 	// crm_graph
 	GraphName *string `json:"graphName,omitempty" xml:"graphName,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//

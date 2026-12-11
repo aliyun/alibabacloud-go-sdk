@@ -30,7 +30,7 @@ type ListInstanceNodesResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The physical workflow instance ID, which is the planId.
+	// The physical workflow instance ID (planId).
 	//
 	// example:
 	//
@@ -138,31 +138,31 @@ func (s *ListInstanceNodesResponseBody) Validate() error {
 }
 
 type ListInstanceNodesResponseBodyNodes struct {
-	// The conclusion of the node result. This parameter is empty if there is no conclusion.
+	// The conclusion of the node result. Empty if there is no conclusion.
 	//
 	// example:
 	//
 	// Analysis completed
 	Conclusion *string `json:"conclusion,omitempty" xml:"conclusion,omitempty"`
-	// The total number of seconds from the first execution to the terminal state. This parameter is empty if the time is missing.
+	// The total number of seconds from the first run to the terminal state. Empty if the time is missing.
 	//
 	// example:
 	//
 	// 123
 	Duration *int64 `json:"duration,omitempty" xml:"duration,omitempty"`
-	// The time when the node was first executed. This parameter is empty for historical or unexecuted nodes.
+	// The time when the node was first run. Empty for historical or unrun nodes.
 	//
 	// example:
 	//
 	// 2026-10-14T08:00:00Z
 	EnteredAt *string `json:"enteredAt,omitempty" xml:"enteredAt,omitempty"`
-	// The time when the node actually entered the terminal state. This parameter is empty if the node has not finished.
+	// The time when the node actually entered the terminal state. Empty if the node has not finished.
 	//
 	// example:
 	//
 	// 2026-10-14T08:02:03Z
 	FinishedAt *string `json:"finishedAt,omitempty" xml:"finishedAt,omitempty"`
-	// The display name of the node handler. This parameter is empty if the handler is unknown.
+	// The display name of the node owner. Empty if unknown.
 	//
 	// example:
 	//
@@ -184,7 +184,7 @@ type ListInstanceNodesResponseBodyNodes struct {
 	//
 	// example:
 	//
-	// Query the signed amount
+	// Query signed amount
 	NodeName *string `json:"nodeName,omitempty" xml:"nodeName,omitempty"`
 	// The display sequence number of the node in the returned topology list, starting from 1.
 	//
@@ -210,7 +210,7 @@ type ListInstanceNodesResponseBodyNodes struct {
 	//
 	// RUNNING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The reason for waiting, such as HUMAN_INPUT, HUMAN_STEP, REVIEW, MANUAL_PAUSE, or UNBLOCK. This parameter is empty if the node is not waiting.
+	// The wait reason, such as HUMAN_INPUT, HUMAN_STEP, REVIEW, MANUAL_PAUSE, or UNBLOCK. Empty if the node is not waiting.
 	//
 	// example:
 	//

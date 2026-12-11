@@ -42,13 +42,13 @@ type CreatePersonalAlidingKnowledgeBaseResponseBody struct {
 	//
 	// exampleDirectoryId
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The creation time in ISO8601 format.
+	// The creation time in ISO 8601 format.
 	//
 	// example:
 	//
 	// 2025-11-14T02:18:27Z
 	GmtCreate *string `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The knowledge base URL. This parameter echoes the input parameter to facilitate alignment for the caller.
+	// The knowledge base URL, which is echoed from the request parameter for caller alignment.
 	//
 	// example:
 	//

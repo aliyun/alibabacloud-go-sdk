@@ -40,7 +40,7 @@ type iCreateGroupAliDingChatShrinkRequest interface {
 }
 
 type CreateGroupAliDingChatShrinkRequest struct {
-	// The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If specified, the operation is performed with the identity of the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type CreateGroupAliDingChatShrinkRequest struct {
 	//
 	// example:
 	//
-	// Customer Project Group
+	// Customer project group
 	ChatName *string `json:"chatName,omitempty" xml:"chatName,omitempty"`
 	// The description of the AI assistant.
 	//
@@ -80,7 +80,7 @@ type CreateGroupAliDingChatShrinkRequest struct {
 	//
 	// exampleGroupId
 	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The start time for collecting chat records.
+	// The start time of chat history collection.
 	//
 	// This parameter is required.
 	//
@@ -88,43 +88,43 @@ type CreateGroupAliDingChatShrinkRequest struct {
 	//
 	// 2026-08-01
 	HistoryStartTime *string `json:"historyStartTime,omitempty" xml:"historyStartTime,omitempty"`
-	// The content of the meeting notes. This parameter is optional and will be used for auxiliary analysis.
+	// The content of the meeting notes (optional), which is used for auxiliary analysis.
 	//
 	// example:
 	//
-	// Focus on identifying customer demands and to-dos
+	// Focus on identifying customer demands and to-do items
 	Notes *string `json:"notes,omitempty" xml:"notes,omitempty"`
-	// The name of the digital employee, which is the name of the operating object. This parameter is optional.
+	// The name of the digital employee (the name of the operating object, optional).
 	//
 	// example:
 	//
 	// my-agent
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The resource tags. This parameter is optional. The value is a JSON string list, such as ["tagA","tagB"].
+	// The resource tags (optional). The value is a JSON array of strings, such as ["tagA","tagB"].
 	//
 	// example:
 	//
 	// ["Customer","Group chat"]
 	SourceTags *string `json:"sourceTags,omitempty" xml:"sourceTags,omitempty"`
-	// The effective tenant ID.
+	// The ID of the tenant.
 	//
 	// example:
 	//
 	// 10000
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The feature update frequency.
+	// The update frequency.
 	UpdateFrequencyShrink *string `json:"updateFrequency,omitempty" xml:"updateFrequency,omitempty"`
 }
 

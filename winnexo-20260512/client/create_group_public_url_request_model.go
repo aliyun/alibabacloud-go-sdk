@@ -48,7 +48,7 @@ type CreateGroupPublicUrlRequest struct {
 	//
 	// Group collaboration document
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The ID of the folder.
+	// The directory ID.
 	//
 	// example:
 	//
@@ -62,31 +62,31 @@ type CreateGroupPublicUrlRequest struct {
 	//
 	// exampleGroupId
 	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The name of the resource.
+	// The name.
 	//
 	// example:
 	//
-	// Corporate Policy
+	// Corporate policies
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.
+	// The content of the meeting notes. Optional. This content is used for auxiliary analysis.
 	//
 	// example:
 	//
 	// Extract the applicable scope and key terms
 	Notes *string `json:"notes,omitempty" xml:"notes,omitempty"`
-	// The name of the digital employee. This parameter is optional.
+	// The name of the digital worker (the name of the operating object). Optional.
 	//
 	// example:
 	//
 	// customer_assistant
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
@@ -100,13 +100,13 @@ type CreateGroupPublicUrlRequest struct {
 	//
 	// https://mp.weixin.qq.com/s/iHqLKhkJcOyHNCOGejO32A
 	OriginalUrl *string `json:"originalUrl,omitempty" xml:"originalUrl,omitempty"`
-	// The resource tags. This parameter is optional. Specify a JSON array of strings, such as ["tagA","tagB"].
+	// The resource tags. Optional. The value is a JSON array of strings, such as ["tagA","tagB"].
 	//
 	// example:
 	//
-	// ["Important", "Meeting"]
+	// ["Important","Meeting"]
 	SourceTags *string `json:"sourceTags,omitempty" xml:"sourceTags,omitempty"`
-	// The ID of the tenant where the operation takes effect.
+	// The ID of the tenant.
 	//
 	// example:
 	//

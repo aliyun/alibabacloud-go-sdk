@@ -30,11 +30,11 @@ type GetScheduledTaskPushOptionsResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The prompt message displayed when no third-party account is bound.
+	// The prompt displayed when no third-party account is bound.
 	//
 	// example:
 	//
-	// No push channels available
+	// No available push channels
 	EmptyHint *string `json:"emptyHint,omitempty" xml:"emptyHint,omitempty"`
 	// The message.
 	//
@@ -127,13 +127,13 @@ type GetScheduledTaskPushOptionsResponseBodyChannels struct {
 	ChannelName *string `json:"channelName,omitempty" xml:"channelName,omitempty"`
 	// The notification method. Valid values:
 	//
-	// - **hdm_alarm_sms**: SMS
+	// - **hdm_alarm_sms**: SMS.
 	//
-	// - **dingtalk**: DingTalk chatbot
+	// - **dingtalk**: DingTalk chatbot.
 	//
-	// - **hdm_alarm_sms_and_email**: SMS and email
+	// - **hdm_alarm_sms_and_email**: SMS and email.
 	//
-	// - **hdm_alarm_sms,dingtalk**: SMS and DingTalk chatbot
+	// - **hdm_alarm_sms,dingtalk**: SMS and DingTalk chatbot.
 	//
 	// This parameter is required.
 	//
@@ -282,9 +282,9 @@ type GetScheduledTaskPushOptionsResponseBodyChannelsMethods struct {
 	//
 	// example:
 	//
-	// No push channel bound
+	// No push channel is bound
 	DisabledReason *string `json:"disabledReason,omitempty" xml:"disabledReason,omitempty"`
-	// Specifies whether the feature is enabled. This parameter is available when type is set to web_search.
+	// Indicates whether the feature is enabled. This parameter is available when type is set to web_search.
 	//
 	// This parameter is required.
 	//

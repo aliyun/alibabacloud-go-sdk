@@ -28,7 +28,7 @@ type GetMemoryDetailResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The list of groups for automatically collected memories. If no automatic memories exist, this is an empty array.
+	// The list of groups for automatically collected memories. An empty array is returned if no automatic memories exist.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type GetMemoryDetailResponseBody struct {
 	//
 	// The current user is not an active member of the group cg_12345
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The manually added memory from profile.md. It includes the full content, existence status, and modification time.
+	// The manually added memory from profile.md, including the full content, existence status, and modification time.
 	//
 	// example:
 	//
@@ -126,19 +126,19 @@ func (s *GetMemoryDetailResponseBody) Validate() error {
 }
 
 type GetMemoryDetailResponseBodyGroups struct {
-	// The last modification time of the group, in UNIX seconds. If no files exist, the value is null.
+	// The last modification time of the group as a UNIX timestamp in seconds. The value is null if no files exist.
 	//
 	// example:
 	//
 	// 1720000000
 	GmtModified *int64 `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The list of automatic memory entries under this type. If no entries exist, this is an empty array.
+	// The list of automatic memory items under this type. An empty array is returned if no items exist.
 	//
 	// example:
 	//
 	// [{"id":"user/example.md","title":"Sample preference","content":"Prefers concise answers","description":"Preference summary from recent conversations"}]
 	Items []*GetMemoryDetailResponseBodyGroupsItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The automatic memory type. Valid values: user, feedback, reference, and project.
+	// The type of the automatic memory. Valid values: user, feedback, reference, and project.
 	//
 	// example:
 	//
@@ -201,13 +201,13 @@ type GetMemoryDetailResponseBodyGroupsItems struct {
 	//
 	// Prefers concise answers
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The additional description of the automatic memory. If no description is available, this is an empty string.
+	// The additional description of the automatic memory. An empty string is returned if no description is available.
 	//
 	// example:
 	//
 	// Preference summary from recent conversations
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The unique identifier of the automatic memory entry, which is the relative OSS path.
+	// The unique identifier of the automatic memory item, which is a relative OSS path.
 	//
 	// example:
 	//
@@ -270,19 +270,19 @@ func (s *GetMemoryDetailResponseBodyGroupsItems) Validate() error {
 }
 
 type GetMemoryDetailResponseBodyProfile struct {
-	// The full body of the manual memory. If the memory has never been saved, this is an empty string.
+	// The full body of the manual memory. An empty string is returned if the memory has not been saved.
 	//
 	// example:
 	//
 	// Sample manual memory
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// Indicates whether profile.md exists. If the memory has never been saved, the value is false.
+	// Indicates whether profile.md exists. The value is false if the file has not been saved.
 	//
 	// example:
 	//
 	// true
 	Exists *bool `json:"exists,omitempty" xml:"exists,omitempty"`
-	// The last modification time of profile.md, in UNIX seconds. If the file does not exist or its metadata cannot be retrieved, the value is null.
+	// The last modification time of profile.md as a UNIX timestamp in seconds. The value is null if the file does not exist or its metadata cannot be retrieved.
 	//
 	// example:
 	//

@@ -28,13 +28,13 @@ type iSubmitWorkflowNodeMessageRequest interface {
 }
 
 type SubmitWorkflowNodeMessageRequest struct {
-	// 可选平台应用令牌，配合代理用户身份使用
+	// The optional platform application token used with a proxy user identity.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// 协作空间ID
+	// The collaboration workspace ID.
 	//
 	// This parameter is required.
 	//
@@ -42,15 +42,15 @@ type SubmitWorkflowNodeMessageRequest struct {
 	//
 	// cg_9401
 	CollaborationGroupId *string `json:"collaborationGroupId,omitempty" xml:"collaborationGroupId,omitempty"`
-	// 发给节点的文本正文，不可全为空白
+	// The text content sent to the node. The content cannot be entirely blank.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 请按地区汇总。
+	// Summarize by region
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// 工作项当前物理计划ID
+	// The current physical plan ID of the work item.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type SubmitWorkflowNodeMessageRequest struct {
 	//
 	// plan_v3
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// 工作流节点key，取自ListInstanceNodes
+	// The key of the workflow node. You can obtain this value from ListInstanceNodes.
 	//
 	// This parameter is required.
 	//
@@ -66,19 +66,19 @@ type SubmitWorkflowNodeMessageRequest struct {
 	//
 	// generate_report
 	NodeId *string `json:"nodeId,omitempty" xml:"nodeId,omitempty"`
-	// 代理用户编码，应用配置为 source_uid 时使用
+	// The proxy user code. This parameter is used when the application is configured with source_uid.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// 代理平台用户ID，应用配置为 winnexo_uid 时使用
+	// The proxy platform user ID. This parameter is used when the application is configured with winnexo_uid.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// 可选业务租户ID，取值须在调用身份可访问范围内
+	// The optional business tenant ID. The value must be within the access scope of the caller identity.
 	//
 	// example:
 	//

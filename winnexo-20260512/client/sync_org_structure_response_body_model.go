@@ -28,7 +28,7 @@ type SyncOrgStructureResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The error description. This field is empty when the request is successful.
+	// The error description. This parameter is empty when the request is successful.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type SyncOrgStructureResponseBody struct {
 	//
 	// READY
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The ID of the asynchronous synchronization task. You can use this ID to poll the status by calling querySyncResult.
+	// The ID of the asynchronous synchronization task. You can use this ID to call querySyncResult to poll the task status.
 	//
 	// example:
 	//

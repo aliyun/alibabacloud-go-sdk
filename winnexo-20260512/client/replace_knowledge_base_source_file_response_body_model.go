@@ -38,13 +38,13 @@ type ReplaceKnowledgeBaseSourceFileResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The OSS persistent storage address of the replacement file.
+	// The OSS persistence address of the replacement file.
 	//
 	// example:
 	//
 	// string_value
 	FilePath *string `json:"filePath,omitempty" xml:"filePath,omitempty"`
-	// The OSS persistent storage address of the replacement file.
+	// The OSS persistence address of the replacement file.
 	//
 	// example:
 	//

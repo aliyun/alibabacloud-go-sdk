@@ -40,13 +40,13 @@ type iListWorkItemsRequest interface {
 }
 
 type ListWorkItemsRequest struct {
-	// The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The business status filter, which supports seven states.
+	// The business statuses to filter by.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type ListWorkItemsRequest struct {
 	//
 	// group_example
 	CollaborationGroupId *string `json:"collaborationGroupId,omitempty" xml:"collaborationGroupId,omitempty"`
-	// The work item type filter.
+	// The work item types to filter by.
 	//
 	// example:
 	//
@@ -72,31 +72,31 @@ type ListWorkItemsRequest struct {
 	//
 	// example
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The maximum number of entries to return per page. Valid values: 1 to 100. This parameter takes precedence over pageSize if both are specified.
+	// The maximum number of entries to return per page. Valid values: 1 to 100. This parameter takes precedence over pageSize if both are provided.
 	//
 	// example:
 	//
 	// 1
 	MaxResults *int64 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token, which is obtained from the nextToken value returned in the previous response. This parameter takes precedence over page if both are specified.
+	// The pagination token returned from the previous response. This parameter takes precedence over page if both are provided.
 	//
 	// example:
 	//
 	// example
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Pass either this parameter or opsUserId. If both are provided, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or a user attribute code. Pass either this parameter or opsUserCode. If both are provided, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The page number. This parameter is ignored if nextToken is specified.
+	// The page number. This parameter is ignored if nextToken is provided.
 	//
 	// example:
 	//
@@ -108,13 +108,13 @@ type ListWorkItemsRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The priority filter.
+	// The priorities to filter by.
 	//
 	// example:
 	//
 	// ["HIGH"]
 	Priorities []*string `json:"priorities,omitempty" xml:"priorities,omitempty" type:"Repeated"`
-	// The personal scope filter.
+	// The personal scope to filter by.
 	//
 	// example:
 	//

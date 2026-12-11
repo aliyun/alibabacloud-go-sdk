@@ -78,13 +78,13 @@ type CreatePersonalAliDingMeetingResponseBody struct {
 	//
 	// 2000358
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The signing status. Valid values:
+	// The contract status. Valid values:
 	//
-	// - CREATED: Created but not signed.
+	// - CREATED: Created but not contracted.
 	//
-	// - SUCCESS: Signed successfully.
+	// - SUCCESS: Contracted successfully.
 	//
-	// - STOP: Terminated.
+	// - STOP: Contract terminated.
 	//
 	// example:
 	//

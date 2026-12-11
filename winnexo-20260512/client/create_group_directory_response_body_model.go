@@ -32,7 +32,7 @@ type iCreateGroupDirectoryResponseBody interface {
 }
 
 type CreateGroupDirectoryResponseBody struct {
-	// SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+	// The response status code. A value of SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type CreateGroupDirectoryResponseBody struct {
 	//
 	// example:
 	//
-	// Project Description
+	// Project description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The directory ID.
 	//
@@ -78,7 +78,7 @@ type CreateGroupDirectoryResponseBody struct {
 	//
 	// example:
 	//
-	// Project Materials
+	// Project materials
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The directory ID.
 	//

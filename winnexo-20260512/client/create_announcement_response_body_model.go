@@ -46,13 +46,13 @@ type CreateAnnouncementResponseBody struct {
 	//
 	// 10001
 	CreatedBy *int64 `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
-	// The message.
+	// The prompt message.
 	//
 	// example:
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The publish time in ISO 8601 format. This parameter is empty for drafts.
+	// The publish time. The value is empty for drafts and is in ISO 8601 format.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type CreateAnnouncementResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The source type of the dictionary file. Valid values: OSS: Object Storage Service (OSS). ORIGIN: The previously uploaded dictionary is retained.
+	// The source type of the dictionary file. Valid values: OSS: OSS open storage. ORIGIN: Retain the previously uploaded dictionary.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type CreateAnnouncementResponseBody struct {
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
 	// The refund status. If a refund is in progress, you must query and confirm the refund status. Valid values:
 	//
-	// - SUCCESS: All successful.
+	// - SUCCESS: All succeeded.
 	//
 	// - FAIL: Failed.
 	//
@@ -80,7 +80,7 @@ type CreateAnnouncementResponseBody struct {
 	//
 	// - EXPIRE: Expired.
 	//
-	// - PAYING: Refund in progress.
+	// - PAYING: Refunding.
 	//
 	// - TERMINATE: Refund terminated.
 	//

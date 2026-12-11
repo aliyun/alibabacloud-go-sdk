@@ -26,7 +26,7 @@ type CheckAppResourcePermissionsBatchResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The error description. This field is empty if the request is successful.
+	// The error description. This parameter is empty if the request is successful.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type CheckAppResourcePermissionsBatchResponseBodyResults struct {
 	//
 	// VIEW
 	Permission *string `json:"permission,omitempty" xml:"permission,omitempty"`
-	// The dot-separated resource key. The first segment is the APP application key.
+	// The dot-separated resource key with the APP application key as the first segment.
 	//
 	// example:
 	//

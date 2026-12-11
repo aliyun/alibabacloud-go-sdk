@@ -151,7 +151,7 @@ func (s *SaveGraphDraftBatchDefineResponseBody) Validate() error {
 }
 
 type SaveGraphDraftBatchDefineResponseBodyItems struct {
-	// The hash of the draft content itself, which is a 64-character SHA-256 hexadecimal string.
+	// The hash of the draft content itself. The value is a 64-character SHA-256 hexadecimal string.
 	//
 	// example:
 	//
@@ -169,7 +169,7 @@ type SaveGraphDraftBatchDefineResponseBodyItems struct {
 	//
 	// 401001
 	DraftChangeId *int64 `json:"draftChangeId,omitempty" xml:"draftChangeId,omitempty"`
-	// The online content hash on which the draft is based when saved (the draft starting point), which is a 64-character SHA-256 hexadecimal string.
+	// The hash of the online content on which the draft is based when saved, which serves as the draft starting point. The value is a 64-character SHA-256 hexadecimal string.
 	//
 	// example:
 	//
@@ -195,7 +195,7 @@ type SaveGraphDraftBatchDefineResponseBodyItems struct {
 	//
 	// UPDATE
 	OperationType *string `json:"operationType,omitempty" xml:"operationType,omitempty"`
-	// The resource name during agent runtime.
+	// The resource name in the agent runtime.
 	//
 	// This parameter is required.
 	//

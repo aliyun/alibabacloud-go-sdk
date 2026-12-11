@@ -34,7 +34,7 @@ type ListGroupDirectoriesRequest struct {
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The ID of the visible directory in the current workspace. If this parameter is omitted or set to root, the root directory of the workspace is queried. For the first query, the existing service is used to initialize the internal root directory.
+	// The ID of the visible directory in the current workspace. If this parameter is omitted or set to root, the workspace root is queried. For the initial query, the internal root directory is initialized by using the existing service.
 	//
 	// example:
 	//
@@ -48,19 +48,19 @@ type ListGroupDirectoriesRequest struct {
 	//
 	// group_example
 	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The identifier of the proxy user, which corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The field by which to sort the results. Valid values: name, gmt_create, and gmt_modified.
+	// The field used for sorting. Valid values: name, gmt_create, and gmt_modified.
 	//
 	// example:
 	//

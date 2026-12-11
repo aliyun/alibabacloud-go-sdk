@@ -46,7 +46,7 @@ type GetSourceUploadSignatureResponseBody struct {
 	//
 	// string_value
 	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
-	// The validity period of the task, in seconds.
+	// The validity period of the task in seconds.
 	//
 	// example:
 	//

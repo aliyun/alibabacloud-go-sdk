@@ -40,7 +40,7 @@ type GetCollaborationGroupOutputItemPreviewResponseBody struct {
 	//
 	// ERR.Robject.Auth.TenantAccessDenied
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The text content or preview prompt. This field can be empty.
+	// The text body or preview prompt. This field can be empty.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type GetCollaborationGroupOutputItemPreviewResponseBody struct {
 	//
 	// example:
 	//
-	// Access denied to tenant 2147483647. The user does not belong to this tenant
+	// Access to tenant 2147483647 is denied because the user does not belong to the tenant
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// The preview type.
 	//

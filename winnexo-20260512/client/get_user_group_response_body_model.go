@@ -42,7 +42,7 @@ type GetUserGroupResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// **The parent user group information. This field is empty for the root node.**
+	// **The parent user group information. This is empty for the root node.**
 	//
 	// example:
 	//

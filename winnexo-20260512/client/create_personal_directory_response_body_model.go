@@ -36,7 +36,7 @@ type iCreatePersonalDirectoryResponseBody interface {
 }
 
 type CreatePersonalDirectoryResponseBody struct {
-	// The result code. A value of SUCCESS indicates success. If the request fails, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
+	// The result code. SUCCESS indicates success. For failures, the corresponding error type is returned, such as ERR_BAD_REQUEST, ERR_VALIDATION_FAILED, or ERR_INTERNAL_SERVER_ERROR.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type CreatePersonalDirectoryResponseBody struct {
 	//
 	// conn_ip_101
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The name of the digital employee (the name of the operating object, optional).
+	// The name of the digital employee (operating object name, optional).
 	//
 	// example:
 	//

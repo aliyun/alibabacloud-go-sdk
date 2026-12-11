@@ -34,7 +34,7 @@ type iCreateFreeExplorationWorkItemResponseBody interface {
 }
 
 type CreateFreeExplorationWorkItemResponseBody struct {
-	// The technical names of the selected digital workers.
+	// The technical names of the selected digital employees.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type CreateFreeExplorationWorkItemResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The ID of the collaboration workspace to which the work item belongs.
+	// The ID of the collaboration workspace.
 	//
 	// example:
 	//
@@ -58,19 +58,19 @@ type CreateFreeExplorationWorkItemResponseBody struct {
 	//
 	// conv_20261105_9f2c
 	ConversationId *string `json:"conversationId,omitempty" xml:"conversationId,omitempty"`
-	// The platform user ID of the creator.
+	// The user ID of the creator on the platform.
 	//
 	// example:
 	//
 	// 10001
 	CreatedByUserId *int64 `json:"createdByUserId,omitempty" xml:"createdByUserId,omitempty"`
-	// The work item mode. The value is fixed as FREE_EXPLORATION.
+	// The work item mode. The value is fixed to FREE_EXPLORATION.
 	//
 	// example:
 	//
 	// FREE_EXPLORATION
 	ItemType *string `json:"itemType,omitempty" xml:"itemType,omitempty"`
-	// The actual topic members, including the creator. For public profiles, members of the entire workspace are not enumerated.
+	// The actual members of the topic, including the creator. For public topics, members of the entire workspace are not enumerated.
 	//
 	// example:
 	//

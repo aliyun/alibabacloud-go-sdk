@@ -26,13 +26,13 @@ type iQueryPrimaryObjectDataResponseBody interface {
 }
 
 type QueryPrimaryObjectDataResponseBody struct {
-	// The business status code. A value of 200 indicates success. A backend error code, such as ERR.	- or InvalidParameter.*, indicates failure.
+	// The business status code. A value of 200 indicates success. A backend error code (ERR.	- or InvalidParameter.*) indicates failure.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The list of incremental information.
+	// The incremental information list.
 	//
 	// example:
 	//

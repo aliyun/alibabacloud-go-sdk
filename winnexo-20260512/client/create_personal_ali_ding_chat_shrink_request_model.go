@@ -38,13 +38,13 @@ type iCreatePersonalAliDingChatShrinkRequest interface {
 }
 
 type CreatePersonalAliDingChatShrinkRequest struct {
-	// The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The ID of the DingTalk group chat session.
+	// The ID of the group chat session in DingTalk.
 	//
 	// This parameter is required.
 	//
@@ -78,11 +78,11 @@ type CreatePersonalAliDingChatShrinkRequest struct {
 	//
 	// 2026-08-01
 	HistoryStartTime *string `json:"historyStartTime,omitempty" xml:"historyStartTime,omitempty"`
-	// The content of meeting notes (optional), which is used for auxiliary analysis.
+	// The content of the meeting notes. This parameter is optional and is used for auxiliary analysis.
 	//
 	// example:
 	//
-	// Focus on identifying customer requirements and to-do items
+	// Focus on identifying customer demands and to-do items
 	Notes *string `json:"notes,omitempty" xml:"notes,omitempty"`
 	// The name of the digital employee (the name of the operating object, optional).
 	//
@@ -90,25 +90,25 @@ type CreatePersonalAliDingChatShrinkRequest struct {
 	//
 	// my-agent
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The resource tags (optional). The value is a JSON string list, such as ["tagA","tagB"].
+	// The resource tags. This parameter is optional and accepts a JSON string list, such as ["tagA","tagB"].
 	//
 	// example:
 	//
 	// ["Customer","Group chat"]
 	SourceTags *string `json:"sourceTags,omitempty" xml:"sourceTags,omitempty"`
-	// The tenant ID. This is a common parameter and is explicitly passed by using the --tenant-id option in winnexo-cli.
+	// The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
 	//
 	// example:
 	//

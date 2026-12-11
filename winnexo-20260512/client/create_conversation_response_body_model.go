@@ -38,7 +38,7 @@ type CreateConversationResponseBody struct {
 	//
 	// 3a59769c-e631-4b48-84f3-c9bf3a8ae940
 	ConversationId *string `json:"conversationId,omitempty" xml:"conversationId,omitempty"`
-	// The time when the share was created.
+	// The creation time of the share.
 	//
 	// example:
 	//

@@ -32,7 +32,7 @@ type ReparseGroupSourceResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The status code description.
+	// The description of the status code.
 	//
 	// example:
 	//

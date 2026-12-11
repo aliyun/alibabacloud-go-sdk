@@ -34,7 +34,7 @@ type iCreateGroupDingtalkChatResponseBody interface {
 }
 
 type CreateGroupDingtalkChatResponseBody struct {
-	// The chat ID, which is generally used for JSSDK.
+	// The chat ID. This parameter is typically used for JSSDK.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type CreateGroupDingtalkChatResponseBody struct {
 	//
 	// exampleGroupId
 	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type CreateGroupDingtalkChatResponseBody struct {
 	//
 	// example:
 	//
-	// Customer project group
+	// Customer Project Group
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The request ID.
 	//
@@ -88,7 +88,7 @@ type CreateGroupDingtalkChatResponseBody struct {
 	//
 	// GROUP
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
-	// The data source ID, which is unique within the tenant.
+	// The data source ID. The ID is unique within the tenant.
 	//
 	// example:
 	//

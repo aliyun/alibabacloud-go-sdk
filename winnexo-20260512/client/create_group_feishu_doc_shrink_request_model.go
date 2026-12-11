@@ -74,7 +74,7 @@ type CreateGroupFeishuDocShrinkRequest struct {
 	//
 	// group_delivery
 	GroupId *string `json:"groupId,omitempty" xml:"groupId,omitempty"`
-	// The mirror name.
+	// The name.
 	//
 	// example:
 	//
@@ -94,19 +94,19 @@ type CreateGroupFeishuDocShrinkRequest struct {
 	//
 	// R&D assistant
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either opsUserId or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// 10001
 	OpsUserId *string `json:"opsUserId,omitempty" xml:"opsUserId,omitempty"`
-	// The resource tags. This parameter is optional and accepts a JSON string list, such as ["tagA","tagB"].
+	// The resource tags. This parameter is optional. Specify a JSON string list, such as ["tagA","tagB"].
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type CreateGroupFeishuDocShrinkRequest struct {
 	SourceTags *string `json:"sourceTags,omitempty" xml:"sourceTags,omitempty"`
 	// The synchronization settings.
 	SyncConfigShrink *string `json:"syncConfig,omitempty" xml:"syncConfig,omitempty"`
-	// The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using the --tenant-id option.
+	// The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
 	//
 	// example:
 	//

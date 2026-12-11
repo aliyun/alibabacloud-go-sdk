@@ -32,7 +32,7 @@ type UpdateKnowledgeBaseDirectoryResponseBody struct {
 	//
 	// exampleDirectoryId
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//

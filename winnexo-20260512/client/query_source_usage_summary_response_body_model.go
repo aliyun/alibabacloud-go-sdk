@@ -64,7 +64,7 @@ type QuerySourceUsageSummaryResponseBody struct {
 	//
 	// 10
 	SourceCount *int64 `json:"sourceCount,omitempty" xml:"sourceCount,omitempty"`
-	// The number of times the source has been used in agents.
+	// The number of times the source is used in agents.
 	//
 	// example:
 	//

@@ -38,19 +38,19 @@ type ReplaceSourceFileResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The OSS persistence address of the file after the replacement.
+	// The OSS persistence address of the file after replacement.
 	//
 	// example:
 	//
 	// string_value
 	FilePath *string `json:"filePath,omitempty" xml:"filePath,omitempty"`
-	// The OSS persistence address of the file after the replacement.
+	// The OSS persistence address of the file after replacement.
 	//
 	// example:
 	//
 	// https://example.com/winnexo/resource
 	FilePublicUrl *string `json:"filePublicUrl,omitempty" xml:"filePublicUrl,omitempty"`
-	// The file record ID after the replacement.
+	// The file record ID after replacement.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type ReplaceSourceFileResponseBody struct {
 	//
 	// exampleSourceId
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The data source type. The value is fixed as FILE.
+	// The data source type. The value is fixed to FILE.
 	//
 	// example:
 	//

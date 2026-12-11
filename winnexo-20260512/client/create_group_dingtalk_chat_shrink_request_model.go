@@ -40,13 +40,13 @@ type iCreateGroupDingtalkChatShrinkRequest interface {
 }
 
 type CreateGroupDingtalkChatShrinkRequest struct {
-	// The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If specified, the operation is performed as the user identified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
 	// wn_app_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AppToken *string `json:"appToken,omitempty" xml:"appToken,omitempty"`
-	// The chat ID, which is generally used for JSSDK.
+	// The chat ID. This parameter is typically used for JSSDK.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type CreateGroupDingtalkChatShrinkRequest struct {
 	//
 	// example:
 	//
-	// Customer project group
+	// Customer Project Group
 	ChatName *string `json:"chatName,omitempty" xml:"chatName,omitempty"`
 	// The description of the AI assistant.
 	//
@@ -94,19 +94,19 @@ type CreateGroupDingtalkChatShrinkRequest struct {
 	//
 	// Focus on identifying customer demands and to-do items
 	Notes *string `json:"notes,omitempty" xml:"notes,omitempty"`
-	// The name of the digital employee, which is the name of the operating object. This parameter is optional.
+	// The name of the digital employee. This parameter is optional and represents the name of the operating object.
 	//
 	// example:
 	//
 	// my-agent
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
@@ -118,13 +118,13 @@ type CreateGroupDingtalkChatShrinkRequest struct {
 	//
 	// ["Customer","Group chat"]
 	SourceTags *string `json:"sourceTags,omitempty" xml:"sourceTags,omitempty"`
-	// The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using --tenant-id.
+	// The tenant ID. This is a common parameter. For winnexo-cli, pass this parameter explicitly by using --tenant-id.
 	//
 	// example:
 	//
 	// 10000
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The feature update frequency.
+	// The update frequency.
 	UpdateFrequencyShrink *string `json:"updateFrequency,omitempty" xml:"updateFrequency,omitempty"`
 }
 

@@ -70,7 +70,7 @@ type CreateGroupFeishuDocResponseBody struct {
 	//
 	// The current zone list is illegal.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The mirror name.
+	// The name.
 	//
 	// example:
 	//
@@ -96,11 +96,11 @@ type CreateGroupFeishuDocResponseBody struct {
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
 	// The signing status. Valid values:
 	//
-	// - CREATED: created but not signed
+	// - CREATED: Created but not signed.
 	//
-	// - SUCCESS: signed successfully
+	// - SUCCESS: Signed successfully.
 	//
-	// - STOP: terminated
+	// - STOP: Terminated.
 	//
 	// example:
 	//

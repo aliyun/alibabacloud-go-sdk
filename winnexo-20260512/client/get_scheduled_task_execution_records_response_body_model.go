@@ -40,7 +40,7 @@ type GetScheduledTaskExecutionRecordsResponseBody struct {
 	//
 	// true
 	HasMore *bool `json:"hasMore,omitempty" xml:"hasMore,omitempty"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type GetScheduledTaskExecutionRecordsResponseBody struct {
 	//
 	// 1
 	Page *int32 `json:"page,omitempty" xml:"page,omitempty"`
-	// The ID of the collaboration group, such as cg_101. If this parameter is passed, the results are returned by group dimension, and the caller must be a valid group member. If this parameter is not passed, the results are returned by personal dimension, excluding group tasks.
+	// The collaboration group ID, such as cg_101. If you pass this parameter, the results are returned by group dimension, and the caller must be a valid group member. If you do not pass this parameter, the results are returned by personal dimension, excluding group tasks.
 	//
 	// example:
 	//
@@ -168,7 +168,7 @@ func (s *GetScheduledTaskExecutionRecordsResponseBody) Validate() error {
 }
 
 type GetScheduledTaskExecutionRecordsResponseBodyTasks struct {
-	// Pre-filters by a single task. If this parameter is not passed, the execution records of all visible tasks are returned.
+	// The pre-filter for a single task. If you do not pass this parameter, the execution records of all visible tasks are returned.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ type GetScheduledTaskExecutionRecordsResponseBodyTasks struct {
 	//
 	// string_value
 	CronExpression *string `json:"cronExpression,omitempty" xml:"cronExpression,omitempty"`
-	// The description of the to-do card type.
+	// The to-do card type description.
 	//
 	// example:
 	//
@@ -222,9 +222,9 @@ type GetScheduledTaskExecutionRecordsResponseBodyTasks struct {
 	Timezone *string `json:"timezone,omitempty" xml:"timezone,omitempty"`
 	// The trigger type. Valid values:
 	//
-	// - Manual: Manual execution.
+	// - Manual: manual execution.
 	//
-	// - Cron: Scheduled trigger.
+	// - Cron: scheduled trigger.
 	//
 	// example:
 	//
@@ -398,7 +398,7 @@ type GetScheduledTaskExecutionRecordsResponseBodyTasksTimeline struct {
 	//
 	// exampleMessageId
 	MessageId *string `json:"messageId,omitempty" xml:"messageId,omitempty"`
-	// The execution output content, which is available only for history records.
+	// The execution output content (historical records only).
 	//
 	// example:
 	//

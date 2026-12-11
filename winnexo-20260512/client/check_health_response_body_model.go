@@ -46,7 +46,7 @@ type CheckHealthResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The name of the active digital employee. This parameter is empty if not configured.
+	// The name of the current effective digital employee. This field is empty if no digital employee is configured.
 	//
 	// example:
 	//

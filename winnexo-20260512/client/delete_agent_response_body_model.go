@@ -22,31 +22,31 @@ type iDeleteAgentResponseBody interface {
 }
 
 type DeleteAgentResponseBody struct {
-	// 数字员工 ID，使用十进制字符串
+	// The digital employee ID. Use a decimal string.
 	//
 	// example:
 	//
 	// 123456
 	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
-	// 业务执行状态码，成功时为 200
+	// The business execution status code. The value is 200 if the operation is successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// 是否已删除数字员工和专属关联
+	// Indicates whether the digital employee and the exclusive associations are deleted.
 	//
 	// example:
 	//
 	// true
 	Deleted *bool `json:"deleted,omitempty" xml:"deleted,omitempty"`
-	// 业务结果描述，失败时包含错误说明
+	// The business result description. It contains error details if the operation fails.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// 本次请求的追踪标识
+	// The tracking ID of the request.
 	//
 	// example:
 	//

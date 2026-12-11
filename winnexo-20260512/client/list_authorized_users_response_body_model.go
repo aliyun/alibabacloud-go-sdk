@@ -38,7 +38,7 @@ type ListAuthorizedUsersResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The details.
 	Items []*ListAuthorizedUsersResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The status code description.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -164,11 +164,7 @@ type ListAuthorizedUsersResponseBodyItems struct {
 	//
 	// exampleGranteeId
 	GranteeId *string `json:"granteeId,omitempty" xml:"granteeId,omitempty"`
-	// The authorization object type. Valid values:
-	//
-	// - USER: User.
-	//
-	// - USER_GROUP: User group.
+	// The authorization object type. Valid values: USER, USER_GROUP.
 	//
 	// example:
 	//
@@ -186,7 +182,7 @@ type ListAuthorizedUsersResponseBodyItems struct {
 	//
 	// 1
 	MemberCount *int64 `json:"memberCount,omitempty" xml:"memberCount,omitempty"`
-	// The permission member types. Valid values:
+	// The permission member type. Valid values:
 	//
 	// - **ORG**: Enterprise.
 	//

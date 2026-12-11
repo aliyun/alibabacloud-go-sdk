@@ -66,13 +66,13 @@ type GetScheduledTaskExecutionDetailResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The completion time (ISO8601).
+	// The completion time in ISO8601 format.
 	//
 	// example:
 	//
 	// string_value
 	CompletedAt *string `json:"completedAt,omitempty" xml:"completedAt,omitempty"`
-	// The full execution content.
+	// The full content of the execution.
 	//
 	// example:
 	//
@@ -110,7 +110,7 @@ type GetScheduledTaskExecutionDetailResponseBody struct {
 	ExecutionId *string `json:"executionId,omitempty" xml:"executionId,omitempty"`
 	// The list of output files.
 	Files []*GetScheduledTaskExecutionDetailResponseBodyFiles `json:"files,omitempty" xml:"files,omitempty" type:"Repeated"`
-	// The creation time (ISO8601).
+	// The creation time in ISO8601 format.
 	//
 	// example:
 	//
@@ -154,7 +154,7 @@ type GetScheduledTaskExecutionDetailResponseBody struct {
 	//
 	// ["weather"]
 	SkillCodes []*string `json:"skillCodes,omitempty" xml:"skillCodes,omitempty" type:"Repeated"`
-	// The start time (ISO8601).
+	// The start time in ISO8601 format.
 	//
 	// example:
 	//
@@ -446,7 +446,7 @@ type GetScheduledTaskExecutionDetailResponseBodyFiles struct {
 	//
 	// example:
 	//
-	// SampleName.pdf
+	// Sample name.pdf
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The OSS URL of the file.
 	//

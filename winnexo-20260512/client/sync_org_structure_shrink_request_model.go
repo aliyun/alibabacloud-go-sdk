@@ -52,13 +52,13 @@ type SyncOrgStructureShrinkRequest struct {
 	DepartmentsShrink *string `json:"departments,omitempty" xml:"departments,omitempty"`
 	// The list of members. This parameter is required when syncMembers is set to true.
 	MembersShrink *string `json:"members,omitempty" xml:"members,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). You must specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type SyncOrgStructureShrinkRequest struct {
 	//
 	// exampleSsoSettingsId
 	SsoSettingsId *string `json:"ssoSettingsId,omitempty" xml:"ssoSettingsId,omitempty"`
-	// Specifies whether to synchronize member relationships. In custom mode, this parameter is forcibly set to false.
+	// Specifies whether to synchronize member relationships. This parameter is forcibly set to false in custom mode.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type ExportWorkflowTemplateResponseBody struct {
   // 
   // 200
   Code *string `json:"code,omitempty" xml:"code,omitempty"`
-  // The error message.
+  // The error description.
   // 
   // example:
   // 
@@ -42,7 +42,7 @@ type ExportWorkflowTemplateResponseBody struct {
   // 
   // example:
   // 
-  // {"name":"Customer complaint handling process","schemaVersion":2}
+  // {"name":"客户投诉处理流程","schemaVersion":2}
   Template *ExportWorkflowTemplateResponseBodyTemplate `json:"template,omitempty" xml:"template,omitempty" type:"Struct"`
 }
 
@@ -106,13 +106,13 @@ type ExportWorkflowTemplateResponseBodyTemplate struct {
   // 
   // Standard process for handling customer complaints
   Description *string `json:"description,omitempty" xml:"description,omitempty"`
-  // The node dependency edges. Each item contains from and to fields that reference stable stepIds.
+  // The node dependency edges. Each item contains from and to fields that reference stable step IDs.
   // 
   // example:
   // 
   // []
   Edges []map[string]interface{} `json:"edges,omitempty" xml:"edges,omitempty" type:"Repeated"`
-  // The optional canvas layout, indexed by stepId. This field only affects the display and does not determine dependencies.
+  // The optional canvas layout, indexed by step ID. This only affects the display and does not determine dependencies.
   // 
   // example:
   // 
@@ -134,7 +134,7 @@ type ExportWorkflowTemplateResponseBodyTemplate struct {
   // 
   // example:
   // 
-  // [{"stepId":"collect","sortOrder":1,"name":"Collect customer information"}]
+  // [{"stepId":"collect","sortOrder":1,"name":"收集客户信息"}]
   Steps []*ExportWorkflowTemplateResponseBodyTemplateSteps `json:"steps,omitempty" xml:"steps,omitempty" type:"Repeated"`
 }
 
@@ -232,7 +232,7 @@ type ExportWorkflowTemplateResponseBodyTemplateSteps struct {
   // 
   // example
   OwnerAgentName *string `json:"ownerAgentName,omitempty" xml:"ownerAgentName,omitempty"`
-  // The type of the owner. Valid values: MEMBER (human) and AGENT (agent).
+  // The owner type. Valid values: MEMBER (human) and AGENT (agent).
   // 
   // example:
   // 
@@ -244,13 +244,13 @@ type ExportWorkflowTemplateResponseBodyTemplateSteps struct {
   // 
   // 1
   OwnerUserId *int64 `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
-  // Specifies whether to manually review the output. Default value: false. This feature can be enabled only for digital workers. When enabled, review tasks are automatically assigned to the owner.
+  // Specifies whether to manually review the output. Default value: false. This can only be enabled for digital workers. When enabled, review tasks are automatically sent to the owner.
   // 
   // example:
   // 
   // false
   ReviewOutput *bool `json:"reviewOutput,omitempty" xml:"reviewOutput,omitempty"`
-  // The list of user IDs for the reviewers.
+  // The list of user IDs of the reviewers.
   // 
   // example:
   // 
@@ -268,7 +268,7 @@ type ExportWorkflowTemplateResponseBodyTemplateSteps struct {
   // 
   // Collect customer information and submit it to the owner for review
   Specification *string `json:"specification,omitempty" xml:"specification,omitempty"`
-  // An ordered array of segments that supports text, mention, skill, app, files, and web_search. This field preserves the referenced identities and order.
+  // An ordered array of segments that supports text, mention, skill, app, files, and web_search. This preserves the referenced identities and order.
   // 
   // example:
   // 

@@ -38,7 +38,7 @@ type iListWorkflowInstancesRequest interface {
 }
 
 type ListWorkflowInstancesRequest struct {
-	// The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If provided, the operation is executed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ListWorkflowInstancesRequest struct {
 	//
 	// REQ-1001
 	BusinessId *string `json:"businessId,omitempty" xml:"businessId,omitempty"`
-	// The ID of the collaboration space.
+	// The collaboration space ID.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type ListWorkflowInstancesRequest struct {
 	//
 	// cg_20261016_abc123
 	CollaborationGroupId *string `json:"collaborationGroupId,omitempty" xml:"collaborationGroupId,omitempty"`
-	// The exact external initiator tag.
+	// The exact external initiator label.
 	//
 	// example:
 	//
@@ -68,15 +68,15 @@ type ListWorkflowInstancesRequest struct {
 	//
 	// example:
 	//
-	// Quarterly report
+	// Quarterly Report
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credential, such as winnexo_uid, source_uid, or user attribute code. Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
@@ -100,13 +100,13 @@ type ListWorkflowInstancesRequest struct {
 	//
 	// createdAt
 	SortBy *string `json:"sortBy,omitempty" xml:"sortBy,omitempty"`
-	// The sorting direction.
+	// The sort direction.
 	//
 	// example:
 	//
 	// desc
 	SortOrder *string `json:"sortOrder,omitempty" xml:"sortOrder,omitempty"`
-	// The status used for filtering. Valid values: Running, Completed, Failed, and Terminated.
+	// The status used to filter instances. Valid values: Running, Completed, Failed, and Terminated.
 	//
 	// example:
 	//

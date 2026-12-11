@@ -34,7 +34,7 @@ type iCreatePersonalFeishuMinuteRequest interface {
 }
 
 type CreatePersonalFeishuMinuteRequest struct {
-	// The platform application token issued by the console. If specified, the operation is performed as the user specified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If this parameter is passed, the operation is performed as the user specified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type CreatePersonalFeishuMinuteRequest struct {
 	//
 	// exampleDirectoryId
 	DirectoryId *string `json:"directoryId,omitempty" xml:"directoryId,omitempty"`
-	// The Lark Minutes token, which is the unique identifier of the minutes. This parameter is required.
+	// The Lark Minutes token (the unique identifier of the Lark Minutes record, required).
 	//
 	// This parameter is required.
 	//
@@ -76,19 +76,19 @@ type CreatePersonalFeishuMinuteRequest struct {
 	//
 	// _DevsAF_19df1a74-a740-449a-bd7a-9acb39e00f25
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The name of the digital employee, which is the name of the operating object. This parameter is optional.
+	// The name of the digital worker (the name of the operating object, optional).
 	//
 	// example:
 	//
 	// string_value
 	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserId. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier value, which corresponds to the identifier configured in the application credential (winnexo_uid, source_uid, or user attribute code). Pass either this parameter or opsUserCode. If both are passed, opsUserId takes precedence.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type CreatePersonalFeishuMinuteRequest struct {
 	//
 	// example:
 	//
-	// ["Important","Minutes"]
+	// ["Important","Lark Minutes"]
 	SourceTags *string `json:"sourceTags,omitempty" xml:"sourceTags,omitempty"`
 	// The tenant ID.
 	//

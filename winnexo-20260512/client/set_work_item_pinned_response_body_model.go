@@ -162,7 +162,7 @@ type SetWorkItemPinnedResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The ID of the collaboration workspace.
+	// The ID of the collaboration space.
 	//
 	// example:
 	//
@@ -252,7 +252,7 @@ type SetWorkItemPinnedResponseBody struct {
 	//
 	// example
 	LastProcessingAt *string `json:"lastProcessingAt,omitempty" xml:"lastProcessingAt,omitempty"`
-	// Indicates whether the topic is a free exploration topic during the compatibility period.
+	// Indicates whether the topic is a legacy free exploration topic during the compatibility period.
 	//
 	// example:
 	//
@@ -354,7 +354,7 @@ type SetWorkItemPinnedResponseBody struct {
 	//
 	// example
 	TriggerTimezone *string `json:"triggerTimezone,omitempty" xml:"triggerTimezone,omitempty"`
-	// The time when the task was triggered, in ISO 8601 format.
+	// The trigger time of the task, in ISO 8601 format.
 	//
 	// example:
 	//
@@ -384,7 +384,7 @@ type SetWorkItemPinnedResponseBody struct {
 	//
 	// example
 	WorkItemId *string `json:"workItemId,omitempty" xml:"workItemId,omitempty"`
-	// The workflow status projection (four states).
+	// The four-state workflow projection.
 	//
 	// example:
 	//
@@ -864,7 +864,7 @@ type SetWorkItemPinnedResponseBodyAttachments struct {
 	//
 	// example
 	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
-	// The access URL of the attachment (OpenAPI 302 redirect).
+	// The access URL of the attachment (prefixed with an OpenAPI 302 redirect).
 	//
 	// example:
 	//

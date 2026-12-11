@@ -42,19 +42,19 @@ type ListWorkflowTemplateVersionsResponseBody struct {
 	//
 	// [{"createdByUserId":1,"description":"Automatically generate weekly reports","gmtCreate":"2026-10-19T10:00:00+08:00","gmtModified":"2026-10-19T10:00:00+08:00","gmtSubmitted":"2026-10-19T10:00:00+08:00","isEffective":false,"name":"example","sourceVersion":"v1","status":"DRAFT","stepCount":3,"submittedByUserId":1,"updatedByUserId":1,"version":"v2","versionDescription":"Added approval step"}]
 	Items []*ListWorkflowTemplateVersionsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The error message.
+	// The error description.
 	//
 	// example:
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The request tracking ID.
 	//
 	// example:
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The ID of the template.
+	// The template ID.
 	//
 	// example:
 	//
@@ -138,31 +138,31 @@ func (s *ListWorkflowTemplateVersionsResponseBody) Validate() error {
 }
 
 type ListWorkflowTemplateVersionsResponseBodyItems struct {
-	// The user ID of the creator of this version.
+	// The user ID of the version creator.
 	//
 	// example:
 	//
 	// 1
 	CreatedByUserId *int64 `json:"createdByUserId,omitempty" xml:"createdByUserId,omitempty"`
-	// The template description for this version. This can be used for display when v1 has no version description.
+	// The template description of this version. This can be displayed when v1 has no version description.
 	//
 	// example:
 	//
 	// Automatically generate weekly reports
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The time when the version was created, in ISO 8601 format.
+	// The version creation time in ISO 8601 format.
 	//
 	// example:
 	//
 	// 2026-10-19T10:00:00+08:00
 	GmtCreate *string `json:"gmtCreate,omitempty" xml:"gmtCreate,omitempty"`
-	// The time when the version was last modified, in ISO 8601 format.
+	// The version modification time in ISO 8601 format.
 	//
 	// example:
 	//
 	// 2026-10-19T10:00:00+08:00
 	GmtModified *string `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The time when the version was submitted, in ISO 8601 format. This is empty for drafts.
+	// The version submission time in ISO 8601 format. This is empty for drafts.
 	//
 	// example:
 	//
@@ -174,23 +174,19 @@ type ListWorkflowTemplateVersionsResponseBodyItems struct {
 	//
 	// false
 	IsEffective *bool `json:"isEffective,omitempty" xml:"isEffective,omitempty"`
-	// The template name for this version.
+	// The template name of this version.
 	//
 	// example:
 	//
 	// example
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The submitted version number on which this version is based. This is empty when v1 is created. Saving or submitting a draft retains the original source version.
+	// The submitted version number on which this version is based. This is empty for a newly created v1. Saving or submitting a draft retains the original source version.
 	//
 	// example:
 	//
 	// v1
 	SourceVersion *string `json:"sourceVersion,omitempty" xml:"sourceVersion,omitempty"`
-	// The version status. Valid values:
-	//
-	// - DRAFT: draft
-	//
-	// - SUBMITTED: submitted
+	// The version status. Valid values: DRAFT (draft) and SUBMITTED (submitted).
 	//
 	// example:
 	//
@@ -202,13 +198,13 @@ type ListWorkflowTemplateVersionsResponseBodyItems struct {
 	//
 	// 3
 	StepCount *int64 `json:"stepCount,omitempty" xml:"stepCount,omitempty"`
-	// The user ID of the user who submitted this version. This is empty for drafts.
+	// The user ID of the version submitter. This is empty for drafts.
 	//
 	// example:
 	//
 	// 1
 	SubmittedByUserId *int64 `json:"submittedByUserId,omitempty" xml:"submittedByUserId,omitempty"`
-	// The user ID of the user who last modified this version.
+	// The user ID of the user who last modified the version.
 	//
 	// example:
 	//

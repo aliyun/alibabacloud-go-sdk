@@ -64,13 +64,13 @@ type GetSkillRunResponseBody struct {
 	//
 	// string_value
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error description. This parameter is returned only when the status is Failed.
+	// The error message. This parameter is returned only when the status is Failed.
 	//
 	// example:
 	//
 	// string_value
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The time when the task finished. The time is in the ISO 8601 format. This parameter has a value only when the task reaches a terminal state (Succeeded, Failed, or Cancelled).
+	// The time when the task finished execution. The time is in the ISO 8601 format. This parameter has a value only when the task reaches a terminal state (Succeeded, Failed, or Cancelled).
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type GetSkillRunResponseBody struct {
 	FinishedAt *string `json:"finishedAt,omitempty" xml:"finishedAt,omitempty"`
 	// The list of execution logs. This parameter is returned only when IncludeLogs is set to true.
 	Logs []map[string]interface{} `json:"logs,omitempty" xml:"logs,omitempty" type:"Repeated"`
-	// The description of the status code.
+	// The status code description.
 	//
 	// example:
 	//
@@ -102,7 +102,7 @@ type GetSkillRunResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The execution result. This parameter is returned only when the status is Succeeded and contains a list of content blocks.
+	// The execution result. This parameter is returned only when the status is Succeeded and includes a list of content blocks.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type GetSkillRunResponseBody struct {
 	//
 	// string_value
 	SkillName *string `json:"skillName,omitempty" xml:"skillName,omitempty"`
-	// The time when the task started. The time is in the ISO 8601 format.
+	// The time when the task started execution. The time is in the ISO 8601 format.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type GetSkillRunResponseBody struct {
 	//
 	// READY
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The LLM token usage statistics. This parameter is returned only when the status is Succeeded.
+	// The large language model (LLM) token usage statistics. This parameter is returned only when the status is Succeeded.
 	//
 	// example:
 	//

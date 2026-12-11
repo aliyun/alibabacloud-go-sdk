@@ -64,13 +64,13 @@ type QuerySourceUsageSummaryRequest struct {
 	EventType *string `json:"eventType,omitempty" xml:"eventType,omitempty"`
 	// The IDs of the knowledge base folders.
 	KnowledgeBaseIds []*string `json:"knowledgeBaseIds,omitempty" xml:"knowledgeBaseIds,omitempty" type:"Repeated"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The proxy user identifier that corresponds to the identifier configured in the application credentials, such as winnexo_uid, source_uid, or user attribute code. Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
@@ -94,7 +94,7 @@ type QuerySourceUsageSummaryRequest struct {
 	//
 	// example:
 	//
-	// Source name content
+	// Source naming content
 	SourceName *string `json:"sourceName,omitempty" xml:"sourceName,omitempty"`
 	// The start time of the query. The value is a UNIX timestamp in seconds.
 	//
@@ -104,7 +104,7 @@ type QuerySourceUsageSummaryRequest struct {
 	//
 	// 2026-09-01T00:00:00+08:00
 	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The tenant ID. This is a common parameter. For winnexo-cli, this parameter is explicitly passed by using --tenant-id.
+	// The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using --tenant-id.
 	//
 	// example:
 	//

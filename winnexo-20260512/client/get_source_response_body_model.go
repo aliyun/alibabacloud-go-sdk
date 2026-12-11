@@ -126,7 +126,7 @@ type GetSourceResponseBody struct {
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The user name.
+	// The username.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ type GetSourceResponseBody struct {
 	//
 	// {"file_name":"report.pdf","file_type":"pdf"}
 	Settings map[string]interface{} `json:"settings,omitempty" xml:"settings,omitempty"`
-	// The skill output ID, which is included when the output is saved as a resource.
+	// The ID of the skill output. This field is included when the output is saved as a resource.
 	//
 	// example:
 	//
@@ -188,13 +188,17 @@ type GetSourceResponseBody struct {
 	//
 	// exampleSourceId
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The ownership type of the knowledge base. Valid values: aliding_kb_doc (Alibaba DingTalk knowledge base document) and normal (common knowledge).
+	// The ownership type of the knowledge base. Valid values:
+	//
+	// - aliding_kb_doc: Alibaba DingTalk knowledge base document.
+	//
+	// - normal: Common knowledge.
 	//
 	// example:
 	//
 	// string_value
 	SourceKind *string `json:"sourceKind,omitempty" xml:"sourceKind,omitempty"`
-	// The resource tags. This field is optional and is a JSON string list, such as ["tagA","tagB"].
+	// The resource tags. This field is optional and contains a list of JSON strings, such as ["tagA","tagB"].
 	//
 	// example:
 	//
@@ -502,7 +506,7 @@ type GetSourceResponseBodyObjectBindings struct {
 	//
 	// string_value
 	GraphName *string `json:"graphName,omitempty" xml:"graphName,omitempty"`
-	// The ID of the recommended item, which can be a **feedId*	- or a mini-app ID.
+	// The ID of the recommended item, which can be a **feedId*	- or a micro-application ID.
 	//
 	// example:
 	//
@@ -584,13 +588,13 @@ type GetSourceResponseBodyUnstructuredDocs struct {
 	//
 	// pdf
 	FileType *string `json:"fileType,omitempty" xml:"fileType,omitempty"`
-	// The session analysis result in the form of an OSS URL. The URL expires in one hour.
+	// The session analysis result in the form of an OSS URL. The URL expires after one hour.
 	//
 	// example:
 	//
 	// https://example.com/winnexo/resource
 	OssUrl *string `json:"ossUrl,omitempty" xml:"ossUrl,omitempty"`
-	// The DocumentAgent semantic ID.
+	// The semantic ID of DocumentAgent.
 	//
 	// example:
 	//

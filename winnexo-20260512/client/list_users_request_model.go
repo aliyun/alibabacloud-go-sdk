@@ -38,7 +38,7 @@ type ListUsersRequest struct {
 	//
 	// ["1182725234319446"]
 	AccountIds []*string `json:"accountIds,omitempty" xml:"accountIds,omitempty" type:"Repeated"`
-	// The platform application token issued by the console. If specified, the operation is executed as the user specified by opsUserId or opsUserCode.
+	// The platform application token issued by the console. If specified, the operation is executed as the user identified by opsUserId or opsUserCode.
 	//
 	// example:
 	//
@@ -60,13 +60,13 @@ type ListUsersRequest struct {
 	//
 	// Sample keyword
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The proxy user code, which is unique within the tenant. This parameter is used only when the application credential is configured as source_uid.
+	// The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserId. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
 	// alice
 	OpsUserCode *string `json:"opsUserCode,omitempty" xml:"opsUserCode,omitempty"`
-	// The proxy user ID, which is the WINNEXO platform user ID. This parameter is used only when the application credential is configured as winnexo_uid.
+	// The identifier value of the proxy user, which corresponds to the identifier configured in the application credentials (winnexo_uid, source_uid, or user attribute code). Specify either this parameter or opsUserCode. If both are specified, opsUserId takes precedence.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type ListUsersRequest struct {
 	Page *int64 `json:"page,omitempty" xml:"page,omitempty"`
 	// The number of entries to return per page.
 	//
-	// > The maximum number of entries per page is 30.
+	// > The maximum number of entries returned per page is 30.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type ListUsersRequest struct {
 	//
 	// ["string_value"]
 	RoleCodes []*string `json:"roleCodes,omitempty" xml:"roleCodes,omitempty" type:"Repeated"`
-	// The tenant ID. This is a common parameter and is explicitly passed by using the --tenant-id option in winnexo-cli.
+	// The tenant ID. This is a common parameter. For winnexo-cli, explicitly pass this parameter by using --tenant-id.
 	//
 	// example:
 	//

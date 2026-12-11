@@ -58,7 +58,7 @@ type GetWorkflowTemplateResponseBody struct {
 	//
 	// 1
 	CreatedByUserId *int64 `json:"createdByUserId,omitempty" xml:"createdByUserId,omitempty"`
-	// The description of the template.
+	// The template description.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type GetWorkflowTemplateResponseBody struct {
 	//
 	// [{"from":"collect","to":"deliver"}]
 	Edges []map[string]interface{} `json:"edges,omitempty" xml:"edges,omitempty" type:"Repeated"`
-	// The current effective version number of the template. An empty value indicates that only a draft exists and the template cannot be used for work items.
+	// The current effective version number of the template. An empty value indicates that only a draft exists and it cannot be used for work items.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type GetWorkflowTemplateResponseBody struct {
 	//
 	// 2026-11-05T08:00:00Z
 	GmtModified *string `json:"gmtModified,omitempty" xml:"gmtModified,omitempty"`
-	// The optional canvas layout, indexed by stepId. This affects only the display and does not determine dependencies.
+	// The optional canvas layout, indexed by stepId. This only affects the display and does not determine dependencies.
 	//
 	// example:
 	//
@@ -100,11 +100,11 @@ type GetWorkflowTemplateResponseBody struct {
 	//
 	// The requested resource does not exist
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The name of the template.
+	// The template name.
 	//
 	// example:
 	//
-	// Customer Complaint Handling Process
+	// Customer complaint handling process
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The request tracking ID.
 	//
@@ -112,7 +112,7 @@ type GetWorkflowTemplateResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The schema version of the template. The current value is 2, which is independent of the business version vN.
+	// The template schema version. The current value is 2, which is independent of the business version vN.
 	//
 	// example:
 	//
@@ -124,13 +124,13 @@ type GetWorkflowTemplateResponseBody struct {
 	//
 	// [{"stepId":"collect","sortOrder":1,"name":"Collect customer information"}]
 	Steps []*GetWorkflowTemplateResponseBodySteps `json:"steps,omitempty" xml:"steps,omitempty" type:"Repeated"`
-	// The ID of the template.
+	// The template ID.
 	//
 	// example:
 	//
 	// tpl_9401
 	TemplateId *string `json:"templateId,omitempty" xml:"templateId,omitempty"`
-	// The optimistic version number.
+	// The optimistic lock version number.
 	//
 	// example:
 	//
@@ -140,13 +140,9 @@ type GetWorkflowTemplateResponseBody struct {
 	//
 	// example:
 	//
-	// Added a review step
+	// Added review step
 	VersionDescription *string `json:"versionDescription,omitempty" xml:"versionDescription,omitempty"`
-	// The version status. Valid values:
-	//
-	// - DRAFT: Draft.
-	//
-	// - SUBMITTED: Submitted.
+	// The version status. Valid values: DRAFT: Draft. SUBMITTED: Submitted.
 	//
 	// example:
 	//
@@ -335,11 +331,11 @@ type GetWorkflowTemplateResponseBodySteps struct {
 	//
 	// standard
 	ModelMode *string `json:"modelMode,omitempty" xml:"modelMode,omitempty"`
-	// The name of the step.
+	// The step name.
 	//
 	// example:
 	//
-	// Customer Complaint Handling Process
+	// Customer complaint handling process
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The name of the agent owner.
 	//
@@ -347,11 +343,7 @@ type GetWorkflowTemplateResponseBodySteps struct {
 	//
 	// example
 	OwnerAgentName *string `json:"ownerAgentName,omitempty" xml:"ownerAgentName,omitempty"`
-	// The owner type. Valid values:
-	//
-	// - MEMBER: Human.
-	//
-	// - AGENT: Agent.
+	// The owner type. Valid values: MEMBER: Human. AGENT: Agent.
 	//
 	// example:
 	//
@@ -363,37 +355,37 @@ type GetWorkflowTemplateResponseBodySteps struct {
 	//
 	// 1
 	OwnerUserId *int64 `json:"ownerUserId,omitempty" xml:"ownerUserId,omitempty"`
-	// Specifies whether to manually review the output. Default value: false. This can be enabled only for digital workers. Review tasks are automatically sent to the owner.
+	// Specifies whether to manually review the output. Default value: false. This can only be enabled for digital employees. Review tasks are automatically sent to the person in charge.
 	//
 	// example:
 	//
 	// false
 	ReviewOutput *bool `json:"reviewOutput,omitempty" xml:"reviewOutput,omitempty"`
-	// The list of user IDs of the reviewers.
+	// The list of reviewer user IDs.
 	//
 	// example:
 	//
 	// [10086]
 	ReviewerUserIds []*int64 `json:"reviewerUserIds,omitempty" xml:"reviewerUserIds,omitempty" type:"Repeated"`
-	// The order of the step.
+	// The step order.
 	//
 	// example:
 	//
 	// 1
 	SortOrder *int64 `json:"sortOrder,omitempty" xml:"sortOrder,omitempty"`
-	// The processing instructions for the step.
+	// The step processing description.
 	//
 	// example:
 	//
-	// Collect customer information and submit it to the owner for review
+	// Collect customer information and submit it to the person in charge for review
 	Specification *string `json:"specification,omitempty" xml:"specification,omitempty"`
-	// The array of structured segments for the step instructions. Supports text, mention, skill, app, files, and web_search. The fields and nested attachments of each segment are preserved as returned by the backend.
+	// The structured segment array for the step description. Supports text, mention, skill, app, files, and web_search. The fields and nested attachments of each segment are retained as returned by the backend.
 	//
 	// example:
 	//
 	// [{"type":"text","content":"Organize input materials"}]
 	SpecificationJson []map[string]interface{} `json:"specificationJson,omitempty" xml:"specificationJson,omitempty" type:"Repeated"`
-	// The ID of the step.
+	// The step ID.
 	//
 	// example:
 	//

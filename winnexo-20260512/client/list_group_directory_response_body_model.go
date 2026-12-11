@@ -62,7 +62,7 @@ type ListGroupDirectoryResponseBody struct {
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The total number of items before pagination after filtering, including matched physical content and referenced content.
+	// The total number of entries before pagination after filtering, including matched physical content and referenced content.
 	//
 	// example:
 	//
@@ -155,13 +155,13 @@ func (s *ListGroupDirectoryResponseBody) Validate() error {
 }
 
 type ListGroupDirectoryResponseBodyItems struct {
-	// The name of the directory creator or the resource submitter.
+	// The name of the user who created the directory or submitted the resource.
 	//
 	// example:
 	//
 	// example
 	CreatorName *string `json:"creatorName,omitempty" xml:"creatorName,omitempty"`
-	// The directory ownership category. The output of the service is used, such as normal.
+	// The category to which the directory belongs. The output of the service is used, such as normal.
 	//
 	// example:
 	//
@@ -197,7 +197,7 @@ type ListGroupDirectoryResponseBodyItems struct {
 	//
 	// resource
 	ItemType *string `json:"itemType,omitempty" xml:"itemType,omitempty"`
-	// The name of the user who last modified the item.
+	// The name of the user who last modified the content.
 	//
 	// example:
 	//
@@ -221,19 +221,19 @@ type ListGroupDirectoryResponseBodyItems struct {
 	//
 	// false
 	ReadOnly *bool `json:"readOnly,omitempty" xml:"readOnly,omitempty"`
-	// The resource ownership category. The output of the service is used.
+	// The category to which the resource belongs. The output of the service is used.
 	//
 	// example:
 	//
 	// example
 	SourceKind *string `json:"sourceKind,omitempty" xml:"sourceKind,omitempty"`
-	// The resource parsing status. This parameter has a value for resource items.
+	// The parsing status of the resource. This parameter has a value only for resource items.
 	//
 	// example:
 	//
 	// READY
 	SourceStatus *string `json:"sourceStatus,omitempty" xml:"sourceStatus,omitempty"`
-	// The resource type. This parameter has a value for resource items. The type display rules of the service are used.
+	// The resource type. This parameter has a value only for resource items. The type display rules of the service are used.
 	//
 	// example:
 	//
