@@ -5091,7 +5091,7 @@ func (client *Client) GetDeviceGroupWithContext(ctx context.Context, request *Ge
 
 // Summary:
 //
-// Queries the online time distribution of a specified terminal device on a specified date, aggregated by minute.
+// Queries the minute-level online time distribution for a specified endpoint device on a specified date.
 //
 // @param request - GetDeviceOnlineHeatmapRequest
 //

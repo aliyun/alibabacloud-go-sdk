@@ -18,7 +18,7 @@ type iGetDeviceOnlineHeatmapRequest interface {
 }
 
 type GetDeviceOnlineHeatmapRequest struct {
-	// The date to query, in the format yyyyMMdd with a fixed length of 8 characters. Online data is retained for only 8 days. Dates beyond the retention period return an empty list.
+	// The date to query. The format is yyyyMMdd, and the length is fixed at 8 characters. Online data is retained for only 8 days. An empty list is returned for dates beyond the retention period.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type GetDeviceOnlineHeatmapRequest struct {
 	//
 	// 20260809
 	Date *string `json:"Date,omitempty" xml:"Date,omitempty"`
-	// The terminal device ID.
+	// The ID of the endpoint device.
 	//
 	// This parameter is required.
 	//
@@ -34,11 +34,11 @@ type GetDeviceOnlineHeatmapRequest struct {
 	//
 	// 2987b3e0-8108-2f99-4d18-3b4f1c1****
 	DevTag *string `json:"DevTag,omitempty" xml:"DevTag,omitempty"`
-	// The user ID. You can obtain this value from the following operations:
+	// The ID of the user. You can obtain the value from the following API operations:
 	//
-	// - [ListUserDevices](~~ListUserDevices~~): Lists user terminal devices.
+	// - [ListUserDevices](~~ListUserDevices~~): Queries user endpoint devices in batches.
 	//
-	// - [GetUserDevice](~~GetUserDevice~~): Queries the details of a user terminal device.
+	// - [GetUserDevice](~~GetUserDevice~~): Queries the details of a user endpoint device.
 	//
 	// This parameter is required.
 	//
