@@ -117,35 +117,35 @@ func (s *DescribeDBInstancesResponseBody) Validate() error {
 }
 
 type DescribeDBInstancesResponseBodyDBInstances struct {
-	// The name of the log node.
+	// The name of the CDC node.
 	//
 	// example:
 	//
 	// pxc-c-dmlgit****
 	CdcInstanceName *string `json:"CdcInstanceName,omitempty" xml:"CdcInstanceName,omitempty"`
-	// The node specifications of the CN node. Valid values:
+	// The CN node specifications. Valid values:
 	//
-	// - **polarx.x4.medium.2e**: 2 cores and 8 GB memory
+	// - **polarx.x4.medium.2e**: 2 cores, 8 GB.
 	//
-	// - **polarx.x4.large.2e**: 4 cores and 16 GB memory
+	// - **polarx.x4.large.2e**: 4 cores, 16 GB.
 	//
-	// - **polarx.x8.large.2e**: 4 cores and 32 GB memory
+	// - **polarx.x8.large.2e**: 4 cores, 32 GB.
 	//
-	// - **polarx.x4.xlarge.2e**: 8 cores and 32 GB memory
+	// - **polarx.x4.xlarge.2e**: 8 cores, 32 GB.
 	//
-	// - **polarx.x8.xlarge.2e**: 8 cores and 64 GB memory
+	// - **polarx.x8.xlarge.2e**: 8 cores, 64 GB.
 	//
-	// - **polarx.x4.2xlarge.2e**: 16 cores and 64 GB memory
+	// - **polarx.x4.2xlarge.2e**: 16 cores, 64 GB.
 	//
-	// - **polarx.x8.2xlarge.2e**: 16 cores and 128 GB memory
+	// - **polarx.x8.2xlarge.2e**: 16 cores, 128 GB.
 	//
-	// - **polarx.x4.4xlarge.2e**: 32 cores and 128 GB memory
+	// - **polarx.x4.4xlarge.2e**: 32 cores, 128 GB.
 	//
-	// - **polarx.x8.4xlarge.2e**: 32 cores and 256 GB memory
+	// - **polarx.x8.4xlarge.2e**: 32 cores, 256 GB.
 	//
-	// - **polarx.st.8xlarge.2e**: 60 cores and 470 GB memory
+	// - **polarx.st.8xlarge.2e**: 60 cores, 470 GB.
 	//
-	// - **polarx.st.12xlarge.2e**: 90 cores and 720 GB memory
+	// - **polarx.st.12xlarge.2e**: 90 cores, 720 GB.
 	//
 	// example:
 	//
@@ -161,21 +161,21 @@ type DescribeDBInstancesResponseBodyDBInstances struct {
 	//
 	// example:
 	//
-	// xxxxxxxx
+	// pxc-columnar-demo****
 	ColumnarInstanceName *string `json:"ColumnarInstanceName,omitempty" xml:"ColumnarInstanceName,omitempty"`
 	// The information about the column store read-only instance.
 	ColumnarReadDBInstances []*string `json:"ColumnarReadDBInstances,omitempty" xml:"ColumnarReadDBInstances,omitempty" type:"Repeated"`
-	// The commodity type.
+	// The commodity code.
 	//
 	// example:
 	//
 	// drds_polarxpre_public_cn
 	CommodityCode *string `json:"CommodityCode,omitempty" xml:"CommodityCode,omitempty"`
-	// Indicates whether the multi-stream log service is included. Valid values:
+	// Indicates whether the multi-flow log service is included. Valid values:
 	//
-	// - **true**: yes
+	// - **true**: Yes.
 	//
-	// - **false**: no
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -193,7 +193,7 @@ type DescribeDBInstancesResponseBodyDBInstances struct {
 	//
 	// 2021-11-01T03:49:50.000+0000
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The database instance name.
+	// The name of the database instance.
 	//
 	// example:
 	//
@@ -211,43 +211,43 @@ type DescribeDBInstancesResponseBodyDBInstances struct {
 	//
 	// 5.7
 	DBVersion *string `json:"DBVersion,omitempty" xml:"DBVersion,omitempty"`
-	// The database description.
+	// The description of the instance.
 	//
 	// example:
 	//
 	// Test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The node specifications of the DN node. Valid values:
+	// The DN node specifications. Valid values:
 	//
-	// - **mysql.n2.medium.25**: 2 cores and 4 GB memory
+	// - **mysql.n2.medium.25**: 2 cores, 4 GB.
 	//
-	// - **mysql.n4.medium.25**: 2 cores and 8 GB memory
+	// - **mysql.n4.medium.25**: 2 cores, 8 GB.
 	//
-	// - **mysql.x8.medium.25**: 2 cores and 16 GB memory
+	// - **mysql.x8.medium.25**: 2 cores, 16 GB.
 	//
-	// - **mysql.n2.large.25**: 4 cores and 8 GB memory
+	// - **mysql.n2.large.25**: 4 cores, 8 GB.
 	//
-	// - **mysql.n4.large.25**: 4 cores and 16 GB memory
+	// - **mysql.n4.large.25**: 4 cores, 16 GB.
 	//
-	// - **mysql.x8.large.25**: 4 cores and 32 GB memory
+	// - **mysql.x8.large.25**: 4 cores, 32 GB.
 	//
-	// - **mysql.n2.xlarge.25**: 8 cores and 16 GB memory
+	// - **mysql.n2.xlarge.25**: 8 cores, 16 GB.
 	//
-	// - **mysql.n4.xlarge.25**: 8 cores and 32 GB memory
+	// - **mysql.n4.xlarge.25**: 8 cores, 32 GB.
 	//
-	// - **mysql.x8.xlarge.25**: 8 cores and 64 GB memory
+	// - **mysql.x8.xlarge.25**: 8 cores, 64 GB.
 	//
-	// - **mysql.n4.2xlarge.25**: 16 cores and 64 GB memory
+	// - **mysql.n4.2xlarge.25**: 16 cores, 64 GB.
 	//
-	// - **mysql.x8.2xlarge.25**: 16 cores and 128 GB memory
+	// - **mysql.x8.2xlarge.25**: 16 cores, 128 GB.
 	//
-	// - **mysql.x4.4xlarge.25**: 32 cores and 128 GB memory
+	// - **mysql.x4.4xlarge.25**: 32 cores, 128 GB.
 	//
-	// - **mysql.x8.4xlarge.25**: 32 cores and 256 GB memory
+	// - **mysql.x8.4xlarge.25**: 32 cores, 256 GB.
 	//
-	// - **mysql.st.8xlarge.25**: 60 cores and 470 GB memory
+	// - **mysql.st.8xlarge.25**: 60 cores, 470 GB.
 	//
-	// - **mysql.st.12xlarge.25**: 90 cores and 720 GB memory
+	// - **mysql.st.12xlarge.25**: 90 cores, 720 GB.
 	//
 	// example:
 	//
@@ -259,13 +259,13 @@ type DescribeDBInstancesResponseBodyDBInstances struct {
 	//
 	// 2
 	DnNodeCount *int32 `json:"DnNodeCount,omitempty" xml:"DnNodeCount,omitempty"`
-	// The engine type.
+	// The database engine.
 	//
 	// example:
 	//
 	// polarx
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The database engine version.
+	// The DPI engine version.
 	//
 	// example:
 	//
@@ -295,13 +295,13 @@ type DescribeDBInstancesResponseBodyDBInstances struct {
 	//
 	// Unlock
 	LockMode *string `json:"LockMode,omitempty" xml:"LockMode,omitempty"`
-	// The lock reason.
+	// The reason why the instance is locked.
 	//
 	// example:
 	//
-	// Overdue payment
+	// Overdue payments
 	LockReason *string `json:"LockReason,omitempty" xml:"LockReason,omitempty"`
-	// The current kernel version.
+	// The current Milvus version.
 	//
 	// example:
 	//
@@ -329,9 +329,9 @@ type DescribeDBInstancesResponseBodyDBInstances struct {
 	Nodes []*DescribeDBInstancesResponseBodyDBInstancesNodes `json:"Nodes,omitempty" xml:"Nodes,omitempty" type:"Repeated"`
 	// The billing method of the instance. Valid values:
 	//
-	// - **Postpaid**: pay-as-you-go
+	// - **Postpaid**: Pay-as-you-go.
 	//
-	// - **Prepaid**: subscription
+	// - **Prepaid**: Subscription.
 	//
 	// example:
 	//
@@ -381,7 +381,9 @@ type DescribeDBInstancesResponseBodyDBInstances struct {
 	//
 	// enterprise
 	Series *string `json:"Series,omitempty" xml:"Series,omitempty"`
-	// The instance status. For more information, see the following table.
+	// The Serverless configuration and current resource summary. This field is not returned for instances with defined specifications.
+	ServerlessSummary *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary `json:"ServerlessSummary,omitempty" xml:"ServerlessSummary,omitempty" type:"Struct"`
+	// The instance status. For more information, see the following description.
 	//
 	// example:
 	//
@@ -393,7 +395,7 @@ type DescribeDBInstancesResponseBodyDBInstances struct {
 	//
 	// custom_local_ssd | cloud_auto
 	StorageType *string `json:"StorageType,omitempty" xml:"StorageType,omitempty"`
-	// The used storage.
+	// The used storage capacity.
 	//
 	// example:
 	//
@@ -401,9 +403,9 @@ type DescribeDBInstancesResponseBodyDBInstances struct {
 	StorageUsed *int64 `json:"StorageUsed,omitempty" xml:"StorageUsed,omitempty"`
 	// Indicates whether the current instance supports multi-stream. Valid values:
 	//
-	// - **true**: yes
+	// - **true**: Yes.
 	//
-	// - **false**: no
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -411,7 +413,7 @@ type DescribeDBInstancesResponseBodyDBInstances struct {
 	SupportBinlogX *bool `json:"SupportBinlogX,omitempty" xml:"SupportBinlogX,omitempty"`
 	// The tag set.
 	TagSet []*DescribeDBInstancesResponseBodyDBInstancesTagSet `json:"TagSet,omitempty" xml:"TagSet,omitempty" type:"Repeated"`
-	// The third zone in a Three-zone deployment.
+	// The tertiary zone in a Three-zone deployment when the instance is active.
 	//
 	// example:
 	//
@@ -419,9 +421,9 @@ type DescribeDBInstancesResponseBodyDBInstances struct {
 	TertiaryZone *string `json:"TertiaryZone,omitempty" xml:"TertiaryZone,omitempty"`
 	// The topology type. Valid values:
 	//
-	// - **3azones**: Three-zone deployment
+	// - **3azones**: Three-zone deployment.
 	//
-	// - **1azone**: Single zone
+	// - **1azone**: Single-zone deployment.
 	//
 	// This parameter is required.
 	//
@@ -431,15 +433,15 @@ type DescribeDBInstancesResponseBodyDBInstances struct {
 	TopologyType *string `json:"TopologyType,omitempty" xml:"TopologyType,omitempty"`
 	// The instance type. Valid values:
 	//
-	// - **ReadWrite**: primary instance
+	// - **ReadWrite**: Primary instance.
 	//
-	// - **ReadOnly**: read-only instance
+	// - **ReadOnly**: Read-only instance.
 	//
 	// example:
 	//
 	// ReadWrite
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The VPC ID.
+	// The ID of the virtual private cloud (VPC).
 	//
 	// example:
 	//
@@ -457,7 +459,7 @@ type DescribeDBInstancesResponseBodyDBInstances struct {
 	//
 	// master | standby
 	GdnRole *string `json:"gdnRole,omitempty" xml:"gdnRole,omitempty"`
-	// Indicates whether the instance belongs to a GDN.
+	// Indicates whether the instance belongs to a global database network (GDN).
 	//
 	// example:
 	//
@@ -611,6 +613,10 @@ func (s *DescribeDBInstancesResponseBodyDBInstances) GetSecondaryZone() *string 
 
 func (s *DescribeDBInstancesResponseBodyDBInstances) GetSeries() *string {
 	return s.Series
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstances) GetServerlessSummary() *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary {
+	return s.ServerlessSummary
 }
 
 func (s *DescribeDBInstancesResponseBodyDBInstances) GetStatus() *string {
@@ -836,6 +842,11 @@ func (s *DescribeDBInstancesResponseBodyDBInstances) SetSeries(v string) *Descri
 	return s
 }
 
+func (s *DescribeDBInstancesResponseBodyDBInstances) SetServerlessSummary(v *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) *DescribeDBInstancesResponseBodyDBInstances {
+	s.ServerlessSummary = v
+	return s
+}
+
 func (s *DescribeDBInstancesResponseBodyDBInstances) SetStatus(v string) *DescribeDBInstancesResponseBodyDBInstances {
 	s.Status = &v
 	return s
@@ -904,6 +915,11 @@ func (s *DescribeDBInstancesResponseBodyDBInstances) Validate() error {
 					return err
 				}
 			}
+		}
+	}
+	if s.ServerlessSummary != nil {
+		if err := s.ServerlessSummary.Validate(); err != nil {
+			return err
 		}
 	}
 	if s.TagSet != nil {
@@ -1008,6 +1024,141 @@ func (s *DescribeDBInstancesResponseBodyDBInstancesNodes) SetZoneId(v string) *D
 }
 
 func (s *DescribeDBInstancesResponseBodyDBInstancesNodes) Validate() error {
+	return dara.Validate(s)
+}
+
+type DescribeDBInstancesResponseBodyDBInstancesServerlessSummary struct {
+	// The Serverless configuration version number. It increments after a configuration change.
+	//
+	// example:
+	//
+	// 1
+	ConfigVersion *int64 `json:"ConfigVersion,omitempty" xml:"ConfigVersion,omitempty"`
+	// The time when the current PCU was observed, in UTC format.
+	//
+	// example:
+	//
+	// 2026-12-10T00:00:00Z
+	CurrentObservedAt *string `json:"CurrentObservedAt,omitempty" xml:"CurrentObservedAt,omitempty"`
+	// The most recently observed effective PCU for the DN.
+	//
+	// example:
+	//
+	// 2
+	CurrentPcu *float64 `json:"CurrentPcu,omitempty" xml:"CurrentPcu,omitempty"`
+	// The baseline PCU for the DN. Valid values: 0 to 32, in increments of 0.5.
+	//
+	// example:
+	//
+	// 2
+	DnBaselinePcu *float64 `json:"DnBaselinePcu,omitempty" xml:"DnBaselinePcu,omitempty"`
+	// The maximum PCU for the DN. Valid values: 0.5 to 32. The value must be greater than the baseline PCU.
+	//
+	// example:
+	//
+	// 4
+	DnMaxPcu *float64 `json:"DnMaxPcu,omitempty" xml:"DnMaxPcu,omitempty"`
+	// The Serverless mode. Currently, only the sensitive mode for the Standard Edition is supported.
+	//
+	// example:
+	//
+	// SENSITIVE
+	ServerlessMode *string `json:"ServerlessMode,omitempty" xml:"ServerlessMode,omitempty"`
+	// The Serverless commercial type. The value for the sensitive mode is sensitive.
+	//
+	// example:
+	//
+	// sensitive
+	ServerlessType *string `json:"ServerlessType,omitempty" xml:"ServerlessType,omitempty"`
+	// The current status of the Serverless operation or configuration.
+	//
+	// example:
+	//
+	// ACTIVE
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+}
+
+func (s DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) GetConfigVersion() *int64 {
+	return s.ConfigVersion
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) GetCurrentObservedAt() *string {
+	return s.CurrentObservedAt
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) GetCurrentPcu() *float64 {
+	return s.CurrentPcu
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) GetDnBaselinePcu() *float64 {
+	return s.DnBaselinePcu
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) GetDnMaxPcu() *float64 {
+	return s.DnMaxPcu
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) GetServerlessMode() *string {
+	return s.ServerlessMode
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) GetServerlessType() *string {
+	return s.ServerlessType
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) GetStatus() *string {
+	return s.Status
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) SetConfigVersion(v int64) *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary {
+	s.ConfigVersion = &v
+	return s
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) SetCurrentObservedAt(v string) *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary {
+	s.CurrentObservedAt = &v
+	return s
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) SetCurrentPcu(v float64) *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary {
+	s.CurrentPcu = &v
+	return s
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) SetDnBaselinePcu(v float64) *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary {
+	s.DnBaselinePcu = &v
+	return s
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) SetDnMaxPcu(v float64) *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary {
+	s.DnMaxPcu = &v
+	return s
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) SetServerlessMode(v string) *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary {
+	s.ServerlessMode = &v
+	return s
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) SetServerlessType(v string) *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary {
+	s.ServerlessType = &v
+	return s
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) SetStatus(v string) *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary {
+	s.Status = &v
+	return s
+}
+
+func (s *DescribeDBInstancesResponseBodyDBInstancesServerlessSummary) Validate() error {
 	return dara.Validate(s)
 }
 

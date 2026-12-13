@@ -9,15 +9,25 @@ type iCreateDBInstanceResponseBody interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetConfigVersion(v int64) *CreateDBInstanceResponseBody
+	GetConfigVersion() *int64
 	SetDBInstanceName(v string) *CreateDBInstanceResponseBody
 	GetDBInstanceName() *string
 	SetOrderId(v string) *CreateDBInstanceResponseBody
 	GetOrderId() *string
 	SetRequestId(v string) *CreateDBInstanceResponseBody
 	GetRequestId() *string
+	SetStatus(v string) *CreateDBInstanceResponseBody
+	GetStatus() *string
 }
 
 type CreateDBInstanceResponseBody struct {
+	// The Serverless configuration version number. The value increments after the configuration is changed.
+	//
+	// example:
+	//
+	// 1
+	ConfigVersion *int64 `json:"ConfigVersion,omitempty" xml:"ConfigVersion,omitempty"`
 	// The name of the created instance.
 	//
 	// example:
@@ -36,6 +46,12 @@ type CreateDBInstanceResponseBody struct {
 	//
 	// 9B2F3840-5C98-475C-B269-2D5C3A31797C
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The current status of the Serverless operation or configuration.
+	//
+	// example:
+	//
+	// ACTIVE
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 
 func (s CreateDBInstanceResponseBody) String() string {
@@ -44,6 +60,10 @@ func (s CreateDBInstanceResponseBody) String() string {
 
 func (s CreateDBInstanceResponseBody) GoString() string {
 	return s.String()
+}
+
+func (s *CreateDBInstanceResponseBody) GetConfigVersion() *int64 {
+	return s.ConfigVersion
 }
 
 func (s *CreateDBInstanceResponseBody) GetDBInstanceName() *string {
@@ -58,6 +78,15 @@ func (s *CreateDBInstanceResponseBody) GetRequestId() *string {
 	return s.RequestId
 }
 
+func (s *CreateDBInstanceResponseBody) GetStatus() *string {
+	return s.Status
+}
+
+func (s *CreateDBInstanceResponseBody) SetConfigVersion(v int64) *CreateDBInstanceResponseBody {
+	s.ConfigVersion = &v
+	return s
+}
+
 func (s *CreateDBInstanceResponseBody) SetDBInstanceName(v string) *CreateDBInstanceResponseBody {
 	s.DBInstanceName = &v
 	return s
@@ -70,6 +99,11 @@ func (s *CreateDBInstanceResponseBody) SetOrderId(v string) *CreateDBInstanceRes
 
 func (s *CreateDBInstanceResponseBody) SetRequestId(v string) *CreateDBInstanceResponseBody {
 	s.RequestId = &v
+	return s
+}
+
+func (s *CreateDBInstanceResponseBody) SetStatus(v string) *CreateDBInstanceResponseBody {
+	s.Status = &v
 	return s
 }
 

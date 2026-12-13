@@ -55,10 +55,14 @@ type iRestoreDBInstanceRequest interface {
 	GetSecondaryZone() *string
 	SetSeries(v string) *RestoreDBInstanceRequest
 	GetSeries() *string
+	SetServerlessConfiguration(v string) *RestoreDBInstanceRequest
+	GetServerlessConfiguration() *string
 	SetSourceInstanceRegion(v string) *RestoreDBInstanceRequest
 	GetSourceInstanceRegion() *string
 	SetStorageType(v string) *RestoreDBInstanceRequest
 	GetStorageType() *string
+	SetTargetMode(v string) *RestoreDBInstanceRequest
+	GetTargetMode() *string
 	SetTertiaryZone(v string) *RestoreDBInstanceRequest
 	GetTertiaryZone() *string
 	SetTopologyType(v string) *RestoreDBInstanceRequest
@@ -74,17 +78,17 @@ type iRestoreDBInstanceRequest interface {
 }
 
 type RestoreDBInstanceRequest struct {
-	// Specifies whether to enable auto-renewal. Default value: true.
+	// Specifies whether to enable auto-renewal. Default value: true. Valid values:
 	//
-	// - true: Enabled.
+	// - true: Enables auto-renewal.
 	//
-	// - false: Disabled.
+	// - false: Disables auto-renewal.
 	//
 	// example:
 	//
 	// true
 	AutoRenew *bool `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
-	// The backup set ID.
+	// The ID of the backup set.
 	//
 	// example:
 	//
@@ -104,7 +108,7 @@ type RestoreDBInstanceRequest struct {
 	//
 	// 2
 	CNNodeCount *string `json:"CNNodeCount,omitempty" xml:"CNNodeCount,omitempty"`
-	// The client token used to ensure the idempotence of the request. Use a different value for each request.
+	// The client token that is used to ensure the idempotence of the request. Make sure that the value is unique for each creation request.
 	//
 	// example:
 	//
@@ -120,27 +124,27 @@ type RestoreDBInstanceRequest struct {
 	CloneInstanceName *string `json:"CloneInstanceName,omitempty" xml:"CloneInstanceName,omitempty"`
 	// The compute node specifications. Valid values:
 	//
-	// - polarx.x4.medium.2e: 2 cores, 8 GB
+	// - polarx.x4.medium.2e: 2 cores and 8 GB memory.
 	//
-	// - polarx.x4.large.2e: 4 cores, 16 GB
+	// - polarx.x4.large.2e: 4 cores and 16 GB memory.
 	//
-	// - polarx.x8.large.2e: 4 cores, 32 GB
+	// - polarx.x8.large.2e: 4 cores and 32 GB memory.
 	//
-	// - polarx.x4.xlarge.2e: 8 cores, 32 GB
+	// - polarx.x4.xlarge.2e: 8 cores and 32 GB memory.
 	//
-	// - polarx.x8.xlarge.2e: 8 cores, 64 GB
+	// - polarx.x8.xlarge.2e: 8 cores and 64 GB memory.
 	//
-	// - polarx.x4.2xlarge.2e: 16 cores, 64 GB
+	// - polarx.x4.2xlarge.2e: 16 cores and 64 GB memory.
 	//
-	// - polarx.x8.2xlarge.2e: 16 cores, 128 GB
+	// - polarx.x8.2xlarge.2e: 16 cores and 128 GB memory.
 	//
-	// - polarx.x4.4xlarge.2e: 32 cores, 128 GB
+	// - polarx.x4.4xlarge.2e: 32 cores and 128 GB memory.
 	//
-	// - polarx.x8.4xlarge.2e: 32 cores, 256 GB
+	// - polarx.x8.4xlarge.2e: 32 cores and 256 GB memory.
 	//
-	// - polarx.st.8xlarge.2e: 60 cores, 470 GB
+	// - polarx.st.8xlarge.2e: 60 cores and 470 GB memory.
 	//
-	// - polarx.st.12xlarge.2e: 90 cores, 720 GB
+	// - polarx.st.12xlarge.2e: 90 cores and 720 GB memory.
 	//
 	// example:
 	//
@@ -148,33 +152,33 @@ type RestoreDBInstanceRequest struct {
 	CnClass *string `json:"CnClass,omitempty" xml:"CnClass,omitempty"`
 	// The node specifications. Valid values:
 	//
-	// - polarx.x4.medium.2e: 2 cores, 8 GB
+	// - polarx.x4.medium.2e: 2 cores and 8 GB memory.
 	//
-	// - polarx.x4.large.2e: 4 cores, 16 GB
+	// - polarx.x4.large.2e: 4 cores and 16 GB memory.
 	//
-	// - polarx.x8.large.2e: 4 cores, 32 GB
+	// - polarx.x8.large.2e: 4 cores and 32 GB memory.
 	//
-	// - polarx.x4.xlarge.2e: 8 cores, 32 GB
+	// - polarx.x4.xlarge.2e: 8 cores and 32 GB memory.
 	//
-	// - polarx.x8.xlarge.2e: 8 cores, 64 GB
+	// - polarx.x8.xlarge.2e: 8 cores and 64 GB memory.
 	//
-	// - polarx.x4.2xlarge.2e: 16 cores, 64 GB
+	// - polarx.x4.2xlarge.2e: 16 cores and 64 GB memory.
 	//
-	// - polarx.x8.2xlarge.2e: 16 cores, 128 GB
+	// - polarx.x8.2xlarge.2e: 16 cores and 128 GB memory.
 	//
-	// - polarx.x4.4xlarge.2e: 32 cores, 128 GB
+	// - polarx.x4.4xlarge.2e: 32 cores and 128 GB memory.
 	//
-	// - polarx.x8.4xlarge.2e: 32 cores, 256 GB
+	// - polarx.x8.4xlarge.2e: 32 cores and 256 GB memory.
 	//
-	// - polarx.st.8xlarge.2e: 60 cores, 470 GB
+	// - polarx.st.8xlarge.2e: 60 cores and 470 GB memory.
 	//
-	// - polarx.st.12xlarge.2e: 90 cores, 720 GB
+	// - polarx.st.12xlarge.2e: 90 cores and 720 GB memory.
 	//
 	// example:
 	//
 	// polarx.x4.2xlarge.2d
 	DBNodeClass *string `json:"DBNodeClass,omitempty" xml:"DBNodeClass,omitempty"`
-	// The number of instance nodes. The minimum value is 2.
+	// The number of nodes in the instance. The minimum value is 2.
 	//
 	// example:
 	//
@@ -188,27 +192,27 @@ type RestoreDBInstanceRequest struct {
 	DNNodeCount *string `json:"DNNodeCount,omitempty" xml:"DNNodeCount,omitempty"`
 	// The storage node specifications. Valid values:
 	//
-	// - mysql.n4.medium.25: 2 cores, 8 GB
+	// - mysql.n4.medium.25: 2 cores and 8 GB memory.
 	//
-	// - mysql.n4.large.25: 4 cores, 16 GB
+	// - mysql.n4.large.25: 4 cores and 16 GB memory.
 	//
-	// - mysql.x8.large.25: 4 cores, 32 GB
+	// - mysql.x8.large.25: 4 cores and 32 GB memory.
 	//
-	// - mysql.n4.xlarge.25: 8 cores, 32 GB
+	// - mysql.n4.xlarge.25: 8 cores and 32 GB memory.
 	//
-	// - mysql.x8.xlarge.25: 8 cores, 64 GB
+	// - mysql.x8.xlarge.25: 8 cores and 64 GB memory.
 	//
-	// - mysql.n4.2xlarge.25: 16 cores, 64 GB
+	// - mysql.n4.2xlarge.25: 16 cores and 64 GB memory.
 	//
-	// - mysql.x8.2xlarge.25: 16 cores, 128 GB
+	// - mysql.x8.2xlarge.25: 16 cores and 128 GB memory.
 	//
-	// - mysql.x4.4xlarge.25: 32 cores, 128 GB
+	// - mysql.x4.4xlarge.25: 32 cores and 128 GB memory.
 	//
-	// - mysql.x8.4xlarge.25: 32 cores, 256 GB
+	// - mysql.x8.4xlarge.25: 32 cores and 256 GB memory.
 	//
-	// - mysql.st.8xlarge.25: 60 cores, 470 GB
+	// - mysql.st.8xlarge.25: 60 cores and 470 GB memory.
 	//
-	// - mysql.st.12xlarge.25: 90 cores, 720 GB
+	// - mysql.st.12xlarge.25: 90 cores and 720 GB memory.
 	//
 	// example:
 	//
@@ -234,11 +238,11 @@ type RestoreDBInstanceRequest struct {
 	//
 	// vpc
 	NetworkType *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
-	// The billing method of the instance.
+	// The billing method of the instance. Valid values:
 	//
-	// - PREPAY: subscription
+	// - PREPAY: subscription.
 	//
-	// - POSTPAY: pay-as-you-go
+	// - POSTPAY: pay-as-you-go.
 	//
 	// This parameter is required.
 	//
@@ -246,7 +250,7 @@ type RestoreDBInstanceRequest struct {
 	//
 	// PREPAY
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.
+	// The billing cycle. For subscription instances, valid values are Year and Month. For pay-as-you-go instances, the default value is Hour.
 	//
 	// example:
 	//
@@ -274,13 +278,13 @@ type RestoreDBInstanceRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID. This parameter can be left empty. This parameter is not supported.
+	// The resource group ID. This parameter can be left empty. Resource groups are not supported.
 	//
 	// example:
 	//
 	// null
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The point in time to which you want to restore the instance. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+	// The point in time to which you want to restore the instance. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
@@ -292,7 +296,7 @@ type RestoreDBInstanceRequest struct {
 	//
 	// cn-shenzhen-a
 	SecondaryZone *string `json:"SecondaryZone,omitempty" xml:"SecondaryZone,omitempty"`
-	// The instance series. Valid values:
+	// The edition of the instance. Valid values:
 	//
 	// - enterprise: Enterprise Edition.
 	//
@@ -302,6 +306,12 @@ type RestoreDBInstanceRequest struct {
 	//
 	// enterprise
 	Series *string `json:"Series,omitempty" xml:"Series,omitempty"`
+	// The serverless configuration used when TargetMode or PayType is set to Serverless. The backend verifies the completeness of the configuration.
+	//
+	// example:
+	//
+	// {"ServerlessMode":"SENSITIVE","DnBaselinePcu":2,"DnMaxPcu":4,"RuleTemplateVersion":"standard-sensitive-v1","Rules":[{"category":"enlarge","rule_num":1,"window":3,"silence_period":10,"metric_expressions":[{"metric":"cpu_usage","operator":">","threshold":80}]}]}
+	ServerlessConfiguration *string `json:"ServerlessConfiguration,omitempty" xml:"ServerlessConfiguration,omitempty"`
 	// The region where the source instance resides.
 	//
 	// This parameter is required.
@@ -316,7 +326,17 @@ type RestoreDBInstanceRequest struct {
 	//
 	// cloud_auto
 	StorageType *string `json:"StorageType,omitempty" xml:"StorageType,omitempty"`
-	// The zone for Three-zone deployment.
+	// The mode to recover the target instance. Valid values:
+	//
+	// - SERVERLESS: serverless mode.
+	//
+	// - FIXED: defined specifications.
+	//
+	// example:
+	//
+	// SERVERLESS
+	TargetMode *string `json:"TargetMode,omitempty" xml:"TargetMode,omitempty"`
+	// The active tertiary zone in a Three-zone deployment.
 	//
 	// example:
 	//
@@ -324,9 +344,9 @@ type RestoreDBInstanceRequest struct {
 	TertiaryZone *string `json:"TertiaryZone,omitempty" xml:"TertiaryZone,omitempty"`
 	// The topology type. Valid values:
 	//
-	// - 3azones: three-zone deployment.
+	// - 3azones: Three-zone deployment.
 	//
-	// - 1azone: single-zone deployment.
+	// - 1azone: Single-zone deployment.
 	//
 	// This parameter is required.
 	//
@@ -334,15 +354,15 @@ type RestoreDBInstanceRequest struct {
 	//
 	// 3azones
 	TopologyType *string `json:"TopologyType,omitempty" xml:"TopologyType,omitempty"`
-	// The subscription duration. Specify the number of months or years.
+	// The subscription duration. You can specify the duration in months or years.
 	//
-	// > If Period is set to Year, valid values of this parameter are 1, 2, and 3.
+	// > If Period is set to Year, valid values are 1, 2, and 3.
 	//
 	// example:
 	//
 	// 1
 	UsedTime *int32 `json:"UsedTime,omitempty" xml:"UsedTime,omitempty"`
-	// VPC ID。
+	// The VPC ID.
 	//
 	// example:
 	//
@@ -462,12 +482,20 @@ func (s *RestoreDBInstanceRequest) GetSeries() *string {
 	return s.Series
 }
 
+func (s *RestoreDBInstanceRequest) GetServerlessConfiguration() *string {
+	return s.ServerlessConfiguration
+}
+
 func (s *RestoreDBInstanceRequest) GetSourceInstanceRegion() *string {
 	return s.SourceInstanceRegion
 }
 
 func (s *RestoreDBInstanceRequest) GetStorageType() *string {
 	return s.StorageType
+}
+
+func (s *RestoreDBInstanceRequest) GetTargetMode() *string {
+	return s.TargetMode
 }
 
 func (s *RestoreDBInstanceRequest) GetTertiaryZone() *string {
@@ -609,6 +637,11 @@ func (s *RestoreDBInstanceRequest) SetSeries(v string) *RestoreDBInstanceRequest
 	return s
 }
 
+func (s *RestoreDBInstanceRequest) SetServerlessConfiguration(v string) *RestoreDBInstanceRequest {
+	s.ServerlessConfiguration = &v
+	return s
+}
+
 func (s *RestoreDBInstanceRequest) SetSourceInstanceRegion(v string) *RestoreDBInstanceRequest {
 	s.SourceInstanceRegion = &v
 	return s
@@ -616,6 +649,11 @@ func (s *RestoreDBInstanceRequest) SetSourceInstanceRegion(v string) *RestoreDBI
 
 func (s *RestoreDBInstanceRequest) SetStorageType(v string) *RestoreDBInstanceRequest {
 	s.StorageType = &v
+	return s
+}
+
+func (s *RestoreDBInstanceRequest) SetTargetMode(v string) *RestoreDBInstanceRequest {
+	s.TargetMode = &v
 	return s
 }
 

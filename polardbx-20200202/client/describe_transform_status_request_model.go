@@ -18,13 +18,13 @@ type iDescribeTransformStatusRequest interface {
 }
 
 type DescribeTransformStatusRequest struct {
-	// The instance name.
+	// The name of the instance.
 	//
 	// example:
 	//
 	// pxc-xxx
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The validation report.
+	// The check report.
 	//
 	// example:
 	//

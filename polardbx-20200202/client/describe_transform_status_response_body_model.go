@@ -18,7 +18,7 @@ type iDescribeTransformStatusResponseBody interface {
 type DescribeTransformStatusResponseBody struct {
 	// The monitoring data.
 	Data *DescribeTransformStatusResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type DescribeTransformStatusResponseBodyData struct {
 	//
 	// true
 	CanCancel *bool `json:"CanCancel,omitempty" xml:"CanCancel,omitempty"`
-	// Indicates whether the current task is completed.
+	// Specifies whether the current task is completed.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type DescribeTransformStatusResponseBodyData struct {
 	CanSwitch *bool `json:"CanSwitch,omitempty" xml:"CanSwitch,omitempty"`
 	// Specifies whether the switchover operation can be undone.
 	CanUndoSwitch *bool `json:"CanUndoSwitch,omitempty" xml:"CanUndoSwitch,omitempty"`
-	// The name of the enterprise instance.
+	// The name of the Enterprise instance.
 	//
 	// example:
 	//
@@ -102,11 +102,11 @@ type DescribeTransformStatusResponseBodyData struct {
 	//
 	// {"example":["Sample report summary"]}
 	ReportSummary map[string]interface{} `json:"ReportSummary,omitempty" xml:"ReportSummary,omitempty"`
-	// The generation date of the data report.
+	// The report time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2025-09-02 16:52:47.0
+	// 1756803167000
 	ReportTime *int64 `json:"ReportTime,omitempty" xml:"ReportTime,omitempty"`
 	// The name of the standard instance.
 	//

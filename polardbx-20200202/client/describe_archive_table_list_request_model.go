@@ -34,7 +34,7 @@ type DescribeArchiveTableListRequest struct {
 	//
 	// pxc-htri0ori2r****
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The page number, starting from 1.
+	// The page number. Pages start from 1.
 	//
 	// This parameter is required.
 	//

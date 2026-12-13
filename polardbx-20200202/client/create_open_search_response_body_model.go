@@ -18,7 +18,7 @@ type iCreateOpenSearchResponseBody interface {
 }
 
 type CreateOpenSearchResponseBody struct {
-	// The details of the access denial.
+	// The details of the access denied error.
 	AccessDeniedDetail *CreateOpenSearchResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
 	// The operation result.
 	Data *CreateOpenSearchResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
@@ -86,19 +86,19 @@ type CreateOpenSearchResponseBodyAccessDeniedDetail struct {
 	//
 	// polardbx:CreateOpenSearch
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The name of the authenticated principal.
+	// The display name of the authenticated principal.
 	//
 	// example:
 	//
 	// Sample RAM user
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The ID of the Alibaba Cloud account to which the authenticated principal belongs.
+	// The ID of the Alibaba Cloud account that owns the authenticated principal.
 	//
 	// example:
 	//
 	// 111
 	AuthPrincipalOwnerId *string `json:"AuthPrincipalOwnerId,omitempty" xml:"AuthPrincipalOwnerId,omitempty"`
-	// The type of the authenticated principal.
+	// The description is as above.
 	//
 	// example:
 	//

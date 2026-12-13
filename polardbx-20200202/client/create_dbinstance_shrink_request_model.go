@@ -17,6 +17,8 @@ type iCreateDBInstanceShrinkRequest interface {
 	GetClientToken() *string
 	SetCnClass(v string) *CreateDBInstanceShrinkRequest
 	GetCnClass() *string
+	SetCpuType(v string) *CreateDBInstanceShrinkRequest
+	GetCpuType() *string
 	SetDBNodeClass(v string) *CreateDBInstanceShrinkRequest
 	GetDBNodeClass() *string
 	SetDBNodeCount(v int32) *CreateDBInstanceShrinkRequest
@@ -57,6 +59,12 @@ type iCreateDBInstanceShrinkRequest interface {
 	GetSecondaryZone() *string
 	SetSeries(v string) *CreateDBInstanceShrinkRequest
 	GetSeries() *string
+	SetServerlessConfigurationShrink(v string) *CreateDBInstanceShrinkRequest
+	GetServerlessConfigurationShrink() *string
+	SetSpecCategory(v string) *CreateDBInstanceShrinkRequest
+	GetSpecCategory() *string
+	SetSpecificationComplete(v bool) *CreateDBInstanceShrinkRequest
+	GetSpecificationComplete() *bool
 	SetStorageType(v string) *CreateDBInstanceShrinkRequest
 	GetStorageType() *string
 	SetTertiaryZone(v string) *CreateDBInstanceShrinkRequest
@@ -76,9 +84,9 @@ type iCreateDBInstanceShrinkRequest interface {
 type CreateDBInstanceShrinkRequest struct {
 	// Specifies whether to enable auto-renewal. Default value: true. Valid values:
 	//
-	// - **true**: yes
+	// - **true**: Enables auto-renewal.
 	//
-	// - **false**: no
+	// - **false**: Disables auto-renewal.
 	//
 	// example:
 	//
@@ -90,193 +98,200 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// 2
 	CNNodeCount *int32 `json:"CNNodeCount,omitempty" xml:"CNNodeCount,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can generate a unique value for each request.
+	// The client token that is used to ensure the idempotence of the request. You can specify a unique value for each request.
 	//
 	// example:
 	//
 	// xxxxxx-xxx
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
+	// The compute node class. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
 	//
-	// Local disk specifications for Enterprise Edition:
+	// Enterprise Edition local node specifications:
 	//
-	// - **polarx.x4.medium.2e**: 2 cores, 8 GB (general-purpose)
+	// - **polarx.x4.medium.2e**: 2 vCPUs, 8 GB (general-purpose)
 	//
-	// - **polarx.x4.large.2e**: 4 cores, 16 GB (general-purpose)
+	// - **polarx.x4.large.2e**: 4 vCPUs, 16 GB (general-purpose)
 	//
-	// - **polarx.x4.xlarge.2e**: 8 cores, 32 GB (general-purpose)
+	// - **polarx.x4.xlarge.2e**: 8 vCPUs, 32 GB (general-purpose)
 	//
-	// - **polarx.x4.2xlarge.2e**: 16 cores, 64 GB (general-purpose)
+	// - **polarx.x4.2xlarge.2e**: 16 vCPUs, 64 GB (general-purpose)
 	//
-	// - **polarx.x8.large.2e**: 4 cores, 32 GB (dedicated)
+	// - **polarx.x8.large.2e**: 4 vCPUs, 32 GB (dedicated)
 	//
-	// - **polarx.x2.large.2x**: 8 cores, 16 GB (dedicated)
+	// - **polarx.x2.large.2x**: 8 vCPUs, 16 GB (dedicated)
 	//
-	// - **polarx.x4.xlarge.2x**: 8 cores, 32 GB (dedicated)
+	// - **polarx.x4.xlarge.2x**: 8 vCPUs, 32 GB (dedicated)
 	//
-	// - **polarx.x8.xlarge.2e**: 8 cores, 64 GB (dedicated)
+	// - **polarx.x8.xlarge.2e**: 8 vCPUs, 64 GB (dedicated)
 	//
-	// - **polarx.x8.2xlarge.2e**: 16 cores, 128 GB (dedicated)
+	// - **polarx.x8.2xlarge.2e**: 16 vCPUs, 128 GB (dedicated)
 	//
-	// - **polarx.x4.4xlarge.2e**: 32 cores, 128 GB (dedicated)
+	// - **polarx.x4.4xlarge.2e**: 32 vCPUs, 128 GB (dedicated)
 	//
-	// - **polarx.x8.4xlarge.2e**: 32 cores, 256 GB (dedicated)
+	// - **polarx.x8.4xlarge.2e**: 32 vCPUs, 256 GB (dedicated)
 	//
-	// - **polarx.st.8xlarge.2e**: 60 cores, 470 GB (dedicated)
+	// - **polarx.st.8xlarge.2e**: 60 vCPUs, 470 GB (dedicated)
 	//
-	// - **polarx.st.12xlarge.2e**: 90 cores, 720 GB (dedicated)
+	// - **polarx.st.12xlarge.2e**: 90 vCPUs, 720 GB (dedicated)
 	//
-	// Cloud disk specifications for Enterprise Edition:
 	//
-	// - **polarx.x4.medium.c2e**: 2 cores, 8 GB (general-purpose)
+	// Enterprise Edition cloud node specifications:
 	//
-	// - **polarx.x4.large.c2e**: 4 cores, 16 GB (general-purpose)
+	// - **polarx.x4.medium.c2e**: 2 vCPUs, 8 GB (general-purpose)
 	//
-	// - **polarx.x4.xlarge.c2e**: 8 cores, 32 GB (general-purpose)
+	// - **polarx.x4.large.c2e**: 4 vCPUs, 16 GB (general-purpose)
 	//
-	// - **polarx.x4.2xlarge.c2e**: 16 cores, 64 GB (general-purpose)
+	// - **polarx.x4.xlarge.c2e**: 8 vCPUs, 32 GB (general-purpose)
 	//
-	// - **polarx.x8.large.c2e**: 4 cores, 32 GB (dedicated)
+	// - **polarx.x4.2xlarge.c2e**: 16 vCPUs, 64 GB (general-purpose)
 	//
-	// - **polarx.x2.large.c2x**: 8 cores, 16 GB (dedicated)
+	// - **polarx.x8.large.c2e**: 4 vCPUs, 32 GB (dedicated)
 	//
-	// - **polarx.x4.xlarge.c2x**: 8 cores, 32 GB (dedicated)
+	// - **polarx.x2.large.c2x**: 8 vCPUs, 16 GB (dedicated)
 	//
-	// - **polarx.x8.xlarge.c2e**: 8 cores, 64 GB (dedicated)
+	// - **polarx.x4.xlarge.c2x**: 8 vCPUs, 32 GB (dedicated)
 	//
-	// - **polarx.x8.2xlarge.c2e**: 16 cores, 128 GB (dedicated)
+	// - **polarx.x8.xlarge.c2e**: 8 vCPUs, 64 GB (dedicated)
 	//
-	// - **polarx.x4.4xlarge.c2e**: 32 cores, 128 GB (dedicated)
+	// - **polarx.x8.2xlarge.c2e**: 16 vCPUs, 128 GB (dedicated)
 	//
-	// - **polarx.x8.4xlarge.c2e**: 32 cores, 256 GB (dedicated)
+	// - **polarx.x4.4xlarge.c2e**: 32 vCPUs, 128 GB (dedicated)
 	//
-	// - **polarx.st.8xlarge.c2e**: 60 cores, 470 GB (dedicated)
+	// - **polarx.x8.4xlarge.c2e**: 32 vCPUs, 256 GB (dedicated)
 	//
-	// - **polarx.st.12xlarge.c2e**: 90 cores, 720 GB (dedicated)
+	// - **polarx.st.8xlarge.c2e**: 60 vCPUs, 470 GB (dedicated)
+	//
+	// - **polarx.st.12xlarge.c2e**: 90 vCPUs, 720 GB (dedicated)
 	//
 	// example:
 	//
 	// polarx.x4.medium.2e
 	CnClass *string `json:"CnClass,omitempty" xml:"CnClass,omitempty"`
-	// The node specifications. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.
+	// The CPU architecture type.
 	//
-	// Local disk specifications for Standard Edition:
+	// example:
 	//
-	// - **mysql.n8.small.25**: 1 core, 8 GB (general-purpose)
+	// x86
+	CpuType *string `json:"CpuType,omitempty" xml:"CpuType,omitempty"`
+	// The node class for the Standard Edition. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.
 	//
-	// - **mysql.n2.medium.25**: 2 cores, 4 GB (general-purpose)
+	// Standard Edition local disk specifications:
 	//
-	// - **mysql.n4.medium.25**: 2 cores, 8 GB (general-purpose)
+	// - **mysql.n8.small.25**: 1 vCPU, 8 GB (general-purpose)
 	//
-	// - **mysql.n8.medium.25**: 2 cores, 16 GB (general-purpose)
+	// - **mysql.n2.medium.25**: 2 vCPUs, 4 GB (general-purpose)
 	//
-	// - **mysql.n2.large.25**: 4 cores, 8 GB (general-purpose)
+	// - **mysql.n4.medium.25**: 2 vCPUs, 8 GB (general-purpose)
 	//
-	// - **mysql.n4.large.25**: 4 cores, 16 GB (general-purpose)
+	// - **mysql.n8.medium.25**: 2 vCPUs, 16 GB (general-purpose)
 	//
-	// - **mysql.n8.large.25**: 4 cores, 32 GB (general-purpose)
+	// - **mysql.n2.large.25**: 4 vCPUs, 8 GB (general-purpose)
 	//
-	// - **mysql.n2.xlarge.25**: 8 cores, 16 GB (general-purpose)
+	// - **mysql.n4.large.25**: 4 vCPUs, 16 GB (general-purpose)
 	//
-	// - **mysql.n4.xlarge.25**: 8 cores, 32 GB (general-purpose)
+	// - **mysql.n8.large.25**: 4 vCPUs, 32 GB (general-purpose)
 	//
-	// - **mysql.n8.xlarge.25**: 8 cores, 64 GB (general-purpose)
+	// - **mysql.n2.xlarge.25**: 8 vCPUs, 16 GB (general-purpose)
 	//
-	// - **mysql.n2.2xlarge.25**: 16 cores, 32 GB (general-purpose)
+	// - **mysql.n4.xlarge.25**: 8 vCPUs, 32 GB (general-purpose)
 	//
-	// - **mysql.n4.2xlarge.25**: 16 cores, 64 GB (general-purpose)
+	// - **mysql.n8.xlarge.25**: 8 vCPUs, 64 GB (general-purpose)
 	//
-	// - **mysql.n8.2xlarge.25**: 16 cores, 128 GB (general-purpose)
+	// - **mysql.n2.2xlarge.25**: 16 vCPUs, 32 GB (general-purpose)
 	//
-	// - **mysql.x2.medium.25**: 2 cores, 4 GB (dedicated)
+	// - **mysql.n4.2xlarge.25**: 16 vCPUs, 64 GB (general-purpose)
 	//
-	// - **mysql.x4.medium.25**: 2 cores, 8 GB (dedicated)
+	// - **mysql.n8.2xlarge.25**: 16 vCPUs, 128 GB (general-purpose)
 	//
-	// - **mysql.x8.medium.25**: 2 cores, 16 GB (dedicated)
+	// - **mysql.x2.medium.25**: 2 vCPUs, 4 GB (dedicated)
 	//
-	// - **mysql.x2.large.25**: 4 cores, 8 GB (dedicated)
+	// - **mysql.x4.medium.25**: 2 vCPUs, 8 GB (dedicated)
 	//
-	// - **mysql.x4.large.25**: 4 cores, 16 GB (dedicated)
+	// - **mysql.x8.medium.25**: 2 vCPUs, 16 GB (dedicated)
 	//
-	// - **mysql.x8.large.25**: 4 cores, 32 GB (dedicated)
+	// - **mysql.x2.large.25**: 4 vCPUs, 8 GB (dedicated)
 	//
-	// - **mysql.x2.xlarge.25**: 8 cores, 16 GB (dedicated)
+	// - **mysql.x4.large.25**: 4 vCPUs, 16 GB (dedicated)
 	//
-	// - **mysql.x4.xlarge.25**: 8 cores, 32 GB (dedicated)
+	// - **mysql.x8.large.25**: 4 vCPUs, 32 GB (dedicated)
 	//
-	// - **mysql.x8.xlarge.25**: 8 cores, 64 GB (dedicated)
+	// - **mysql.x2.xlarge.25**: 8 vCPUs, 16 GB (dedicated)
 	//
-	// - **mysql.x2.2xlarge.25**: 16 cores, 32 GB (dedicated)
+	// - **mysql.x4.xlarge.25**: 8 vCPUs, 32 GB (dedicated)
 	//
-	// - **mysql.x4.2xlarge.25**: 16 cores, 64 GB (dedicated)
+	// - **mysql.x8.xlarge.25**: 8 vCPUs, 64 GB (dedicated)
 	//
-	// - **mysql.x8.2xlarge.25**: 16 cores, 128 GB (dedicated)
+	// - **mysql.x2.2xlarge.25**: 16 vCPUs, 32 GB (dedicated)
 	//
-	// - **mysql.x4.4xlarge.25**: 32 cores, 128 GB (dedicated)
+	// - **mysql.x4.2xlarge.25**: 16 vCPUs, 64 GB (dedicated)
 	//
-	// - **mysql.x8.4xlarge.25**: 32 cores, 256 GB (dedicated)
+	// - **mysql.x8.2xlarge.25**: 16 vCPUs, 128 GB (dedicated)
 	//
-	// - **mysql.x4.8xlarge.25**: 64 cores, 256 GB (dedicated)
+	// - **mysql.x4.4xlarge.25**: 32 vCPUs, 128 GB (dedicated)
 	//
-	// - **mysql.x8.8xlarge.25**: 64 cores, 512 GB (dedicated)
+	// - **mysql.x8.4xlarge.25**: 32 vCPUs, 256 GB (dedicated)
 	//
-	// - **mysql.st.12xlarge.25**: 90 cores, 720 GB (dedicated)
+	// - **mysql.x4.8xlarge.25**: 64 vCPUs, 256 GB (dedicated)
 	//
-	// Cloud disk specifications for Standard Edition:
+	// - **mysql.x8.8xlarge.25**: 64 vCPUs, 512 GB (dedicated)
 	//
-	// - **polarx.mysql.n2.medium.c25**: 2 cores, 4 GB (general-purpose)
+	// - **mysql.st.12xlarge.25**: 90 vCPUs, 720 GB (dedicated)
 	//
-	// - **polarx.mysql.n4.medium.c25**: 2 cores, 8 GB (general-purpose)
+	// Standard Edition cloud disk specifications:
 	//
-	// - **polarx.mysql.n8.medium.c25**: 2 cores, 16 GB (general-purpose)
+	// - **polarx.mysql.n2.medium.c25**: 2 vCPUs, 4 GB (general-purpose)
 	//
-	// - **polarx.mysql.n2.large.c25**: 4 cores, 8 GB (general-purpose)
+	// - **polarx.mysql.n4.medium.c25**: 2 vCPUs, 8 GB (general-purpose)
 	//
-	// - **polarx.mysql.n4.large.c25**: 4 cores, 16 GB (general-purpose)
+	// - **polarx.mysql.n8.medium.c25**: 2 vCPUs, 16 GB (general-purpose)
 	//
-	// - **polarx.mysql.n8.large.c25**: 4 cores, 32 GB (general-purpose)
+	// - **polarx.mysql.n2.large.c25**: 4 vCPUs, 8 GB (general-purpose)
 	//
-	// - **polarx.mysql.n2.xlarge.c25**: 8 cores, 16 GB (general-purpose)
+	// - **polarx.mysql.n4.large.c25**: 4 vCPUs, 16 GB (general-purpose)
 	//
-	// - **polarx.mysql.n4.xlarge.c25**: 8 cores, 32 GB (general-purpose)
+	// - **polarx.mysql.n8.large.c25**: 4 vCPUs, 32 GB (general-purpose)
 	//
-	// - **polarx.mysql.n8.xlarge.c25**: 8 cores, 64 GB (general-purpose)
+	// - **polarx.mysql.n2.xlarge.c25**: 8 vCPUs, 16 GB (general-purpose)
 	//
-	// - **polarx.mysql.x2.medium.c25**: 2 cores, 4 GB (dedicated)
+	// - **polarx.mysql.n4.xlarge.c25**: 8 vCPUs, 32 GB (general-purpose)
 	//
-	// - **polarx.mysql.x4.medium.c25**: 2 cores, 8 GB (dedicated)
+	// - **polarx.mysql.n8.xlarge.c25**: 8 vCPUs, 64 GB (general-purpose)
 	//
-	// - **polarx.mysql.x8.medium.c25**: 2 cores, 16 GB (dedicated)
+	// - **polarx.mysql.x2.medium.c25**: 2 vCPUs, 4 GB (dedicated)
 	//
-	// - **polarx.mysql.x2.large.c25**: 4 cores, 8 GB (dedicated)
+	// - **polarx.mysql.x4.medium.c25**: 2 vCPUs, 8 GB (dedicated)
 	//
-	// - **polarx.mysql.x4.large.c25**: 4 cores, 16 GB (dedicated)
+	// - **polarx.mysql.x8.medium.c25**: 2 vCPUs, 16 GB (dedicated)
 	//
-	// - **polarx.mysql.x8.large.c25**: 4 cores, 32 GB (dedicated)
+	// - **polarx.mysql.x2.large.c25**: 4 vCPUs, 8 GB (dedicated)
 	//
-	// - **polarx.mysql.x2.xlarge.c25**: 8 cores, 16 GB (dedicated)
+	// - **polarx.mysql.x4.large.c25**: 4 vCPUs, 16 GB (dedicated)
 	//
-	// - **polarx.mysql.x4.xlarge.c25**: 8 cores, 32 GB (dedicated)
+	// - **polarx.mysql.x8.large.c25**: 4 vCPUs, 32 GB (dedicated)
 	//
-	// - **polarx.mysql.x8.xlarge.c25**: 8 cores, 64 GB (dedicated)
+	// - **polarx.mysql.x2.xlarge.c25**: 8 vCPUs, 16 GB (dedicated)
 	//
-	// - **polarx.mysql.x2.2xlarge.c25**: 16 cores, 32 GB (dedicated)
+	// - **polarx.mysql.x4.xlarge.c25**: 8 vCPUs, 32 GB (dedicated)
 	//
-	// - **polarx.mysql.x4.2xlarge.c25**: 16 cores, 64 GB (dedicated)
+	// - **polarx.mysql.x8.xlarge.c25**: 8 vCPUs, 64 GB (dedicated)
 	//
-	// - **polarx.mysql.x8.2xlarge.c25**: 16 cores, 128 GB (dedicated)
+	// - **polarx.mysql.x2.2xlarge.c25**: 16 vCPUs, 32 GB (dedicated)
 	//
-	// - **polarx.mysql.x2.4xlarge.c25**: 32 cores, 64 GB (dedicated)
+	// - **polarx.mysql.x4.2xlarge.c25**: 16 vCPUs, 64 GB (dedicated)
 	//
-	// - **polarx.mysql.x4.4xlarge.c25**: 32 cores, 128 GB (dedicated)
+	// - **polarx.mysql.x8.2xlarge.c25**: 16 vCPUs, 128 GB (dedicated)
 	//
-	// - **polarx.mysql.x8.4xlarge.c25**: 32 cores, 256 GB (dedicated)
+	// - **polarx.mysql.x2.4xlarge.c25**: 32 vCPUs, 64 GB (dedicated)
 	//
-	// - **polarx.mysql.x2.8xlarge.c25**: 64 cores, 128 GB (dedicated)
+	// - **polarx.mysql.x4.4xlarge.c25**: 32 vCPUs, 128 GB (dedicated)
 	//
-	// - **polarx.mysql.x4.8xlarge.c25**: 64 cores, 256 GB (dedicated)
+	// - **polarx.mysql.x8.4xlarge.c25**: 32 vCPUs, 256 GB (dedicated)
 	//
-	// - **polarx.mysql.x8.8xlarge.c25**: 64 cores, 512 GB (dedicated)
+	// - **polarx.mysql.x2.8xlarge.c25**: 64 vCPUs, 128 GB (dedicated)
+	//
+	// - **polarx.mysql.x4.8xlarge.c25**: 64 vCPUs, 256 GB (dedicated)
+	//
+	// - **polarx.mysql.x8.8xlarge.c25**: 64 vCPUs, 512 GB (dedicated)
 	//
 	// example:
 	//
@@ -284,9 +299,9 @@ type CreateDBInstanceShrinkRequest struct {
 	DBNodeClass *string `json:"DBNodeClass,omitempty" xml:"DBNodeClass,omitempty"`
 	// The number of nodes in the instance. Valid values:
 	//
-	// - Standard Edition: 1
+	// - Standard Edition: 1.
 	//
-	// - Enterprise Edition: >=2
+	// - Enterprise Edition: A value greater than or equal to 2.
 	//
 	// example:
 	//
@@ -304,85 +319,86 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// ods_api_apidata_mobilegame_pay_api_di
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
+	// The storage node class. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.
 	//
-	// Local disk specifications for Enterprise Edition:
+	// Enterprise Edition local node specifications:
 	//
-	// - **mysql.n2.medium.25**: 2 cores, 4 GB (general-purpose)
+	// - **mysql.n2.medium.25**: 2 vCPUs, 4 GB (general-purpose)
 	//
-	// - **mysql.n4.medium.25**: 2 cores, 8 GB (general-purpose)
+	// - **mysql.n4.medium.25**: 2 vCPUs, 8 GB (general-purpose)
 	//
-	// - **mysql.n2.large.25**: 4 cores, 8 GB (general-purpose)
+	// - **mysql.n2.large.25**: 4 vCPUs, 8 GB (general-purpose)
 	//
-	// - **mysql.n4.large.25**: 4 cores, 16 GB (general-purpose)
+	// - **mysql.n4.large.25**: 4 vCPUs, 16 GB (general-purpose)
 	//
-	// - **mysql.n4.xlarge.25**: 8 cores, 32 GB (general-purpose)
+	// - **mysql.n4.xlarge.25**: 8 vCPUs, 32 GB (general-purpose)
 	//
-	// - **mysql.n4.2xlarge.25**: 16 cores, 64 GB (general-purpose)
+	// - **mysql.n4.2xlarge.25**: 16 vCPUs, 64 GB (general-purpose)
 	//
-	// - **mysql.x4.large.25**: 4 cores, 16 GB (dedicated)
+	// - **mysql.x4.large.25**: 4 vCPUs, 16 GB (dedicated)
 	//
-	// - **mysql.x8.large.25**: 4 cores, 32 GB (dedicated)
+	// - **mysql.x8.large.25**: 4 vCPUs, 32 GB (dedicated)
 	//
-	// - **mysql.x2.xlarge.25**: 8 cores, 16 GB (dedicated)
+	// - **mysql.x2.xlarge.25**: 8 vCPUs, 16 GB (dedicated)
 	//
-	// - **mysql.x8.xlarge.25**: 8 cores, 64 GB (dedicated)
+	// - **mysql.x8.xlarge.25**: 8 vCPUs, 64 GB (dedicated)
 	//
-	// - **mysql.x8.2xlarge.25**: 16 cores, 128 GB (dedicated)
+	// - **mysql.x8.2xlarge.25**: 16 vCPUs, 128 GB (dedicated)
 	//
-	// - **mysql.x4.4xlarge.25**: 32 cores, 128 GB (dedicated)
+	// - **mysql.x4.4xlarge.25**: 32 vCPUs, 128 GB (dedicated)
 	//
-	// - **mysql.x8.4xlarge.25**: 32 cores, 256 GB (dedicated)
+	// - **mysql.x8.4xlarge.25**: 32 vCPUs, 256 GB (dedicated)
 	//
-	// - **mysql.st.8xlarge.25**: 60 cores, 470 GB (dedicated)
+	// - **mysql.st.8xlarge.25**: 60 vCPUs, 470 GB (dedicated)
 	//
-	// - **mysql.st.12xlarge.25**: 90 cores, 720 GB (dedicated)
+	// - **mysql.st.12xlarge.25**: 90 vCPUs, 720 GB (dedicated)
 	//
-	// - **mysql.x8.45xlarge.25**: 180 cores, 1440 GB (dedicated)
+	// - **mysql.x8.45xlarge.25**: 180 vCPUs, 1440 GB (dedicated)
 	//
-	// - **mysql.x8.60xlarge.25**: 240 cores, 1920 GB (dedicated)
+	// - **mysql.x8.60xlarge.25**: 240 vCPUs, 1920 GB (dedicated)
 	//
-	// Cloud disk specifications for Enterprise Edition:
 	//
-	// - **polarx.mysql.n2.medium.c25**: 2 cores, 4 GB (general-purpose)
+	// Enterprise Edition cloud node specifications:
 	//
-	// - **polarx.mysql.n4.medium.c25**: 2 cores, 8 GB (general-purpose)
+	// - **polarx.mysql.n2.medium.c25**: 2 vCPUs, 4 GB (general-purpose)
 	//
-	// - **polarx.mysql.n2.large.c25**: 4 cores, 8 GB (general-purpose)
+	// - **polarx.mysql.n4.medium.c25**: 2 vCPUs, 8 GB (general-purpose)
 	//
-	// - **polarx.mysql.n4.large.c25**: 4 cores, 16 GB (general-purpose)
+	// - **polarx.mysql.n2.large.c25**: 4 vCPUs, 8 GB (general-purpose)
 	//
-	// - **polarx.mysql.n4.xlarge.c25**: 8 cores, 32 GB (general-purpose)
+	// - **polarx.mysql.n4.large.c25**: 4 vCPUs, 16 GB (general-purpose)
 	//
-	// - **polarx.mysql.n4.2xlarge.c25**: 16 cores, 64 GB (general-purpose)
+	// - **polarx.mysql.n4.xlarge.c25**: 8 vCPUs, 32 GB (general-purpose)
 	//
-	// - **polarx.mysql.x4.large.c25**: 4 cores, 16 GB (dedicated)
+	// - **polarx.mysql.n4.2xlarge.c25**: 16 vCPUs, 64 GB (general-purpose)
 	//
-	// - **polarx.mysql.x8.large.c25**: 4 cores, 32 GB (dedicated)
+	// - **polarx.mysql.x4.large.c25**: 4 vCPUs, 16 GB (dedicated)
 	//
-	// - **polarx.mysql.x2.xlarge.c25**: 8 cores, 16 GB (dedicated)
+	// - **polarx.mysql.x8.large.c25**: 4 vCPUs, 32 GB (dedicated)
 	//
-	// - **polarx.mysql.x8.xlarge.c25**: 8 cores, 64 GB (dedicated)
+	// - **polarx.mysql.x2.xlarge.c25**: 8 vCPUs, 16 GB (dedicated)
 	//
-	// - **polarx.mysql.x8.2xlarge.c25**: 16 cores, 128 GB (dedicated)
+	// - **polarx.mysql.x8.xlarge.c25**: 8 vCPUs, 64 GB (dedicated)
 	//
-	// - **polarx.mysql.x4.4xlarge.c25**: 32 cores, 128 GB (dedicated)
+	// - **polarx.mysql.x8.2xlarge.c25**: 16 vCPUs, 128 GB (dedicated)
 	//
-	// - **polarx.mysql.x8.4xlarge.c25**: 32 cores, 256 GB (dedicated)
+	// - **polarx.mysql.x4.4xlarge.c25**: 32 vCPUs, 128 GB (dedicated)
 	//
-	// - **polarx.mysql.st.8xlarge.c25**: 60 cores, 470 GB (dedicated)
+	// - **polarx.mysql.x8.4xlarge.c25**: 32 vCPUs, 256 GB (dedicated)
 	//
-	// - **polarx.mysql.st.12xlarge.c25**: 90 cores, 720 GB (dedicated)
+	// - **polarx.mysql.st.8xlarge.c25**: 60 vCPUs, 470 GB (dedicated)
 	//
-	// - **polarx.mysql.x8.45xlarge.c25**: 180 cores, 1440 GB (dedicated)
+	// - **polarx.mysql.st.12xlarge.c25**: 90 vCPUs, 720 GB (dedicated)
 	//
-	// - **polarx.mysql.x8.60xlarge.c25**: 240 cores, 1920 GB (dedicated)
+	// - **polarx.mysql.x8.45xlarge.c25**: 180 vCPUs, 1440 GB (dedicated)
+	//
+	// - **polarx.mysql.x8.60xlarge.c25**: 240 vCPUs, 1920 GB (dedicated)
 	//
 	// example:
 	//
 	// mysql.n4.medium.25
 	DnClass *string `json:"DnClass,omitempty" xml:"DnClass,omitempty"`
-	// The disk space of the storage node.
+	// The disk space size of the storage node.
 	//
 	// example:
 	//
@@ -396,13 +412,13 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// 5.7
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
-	// The additional parameters.
+	// The extra parameters.
 	//
 	// example:
 	//
 	// {}
 	ExtraParamsShrink *string `json:"ExtraParams,omitempty" xml:"ExtraParams,omitempty"`
-	// Specifies whether the instance to be created is a column store read-only instance.
+	// Specifies whether the created instance is a column store read-only instance.
 	//
 	// example:
 	//
@@ -410,9 +426,9 @@ type CreateDBInstanceShrinkRequest struct {
 	IsColumnarReadDBInstance *bool `json:"IsColumnarReadDBInstance,omitempty" xml:"IsColumnarReadDBInstance,omitempty"`
 	// Specifies whether the instance is a read-only instance. Valid values:
 	//
-	// - **true**: yes
+	// - **true**: The instance is a read-only instance.
 	//
-	// - **false**: no
+	// - **false**: The instance is not a read-only instance.
 	//
 	// example:
 	//
@@ -432,9 +448,9 @@ type CreateDBInstanceShrinkRequest struct {
 	OriginMinorVersion *string `json:"OriginMinorVersion,omitempty" xml:"OriginMinorVersion,omitempty"`
 	// The billing method of the instance. Valid values:
 	//
-	// - **PREPAY**: subscription
+	// - **PREPAY**: Subscription.
 	//
-	// - **POSTPAY**: pay-as-you-go
+	// - **POSTPAY**: Pay-as-you-go.
 	//
 	// This parameter is required.
 	//
@@ -442,7 +458,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// PREPAY
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.
+	// The billing cycle. For subscription instances, valid values are Year and Month. For pay-as-you-go instances, the default value is Hour.
 	//
 	// example:
 	//
@@ -468,7 +484,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID. This parameter can be left empty. Resource groups are not supported.
+	// The resource group ID. This parameter can be left empty and is currently not supported.
 	//
 	// example:
 	//
@@ -480,27 +496,41 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// cn-shenzhen-a
 	SecondaryZone *string `json:"SecondaryZone,omitempty" xml:"SecondaryZone,omitempty"`
-	// The instance edition. Valid values:
+	// The edition of the instance. Valid values:
 	//
-	// - enterprise: Enterprise Edition
+	// - enterprise: Enterprise Edition.
 	//
-	// - standard: Standard Edition
+	// - standard: Standard Edition.
 	//
 	// example:
 	//
 	// enterprise
 	Series *string `json:"Series,omitempty" xml:"Series,omitempty"`
+	// The Serverless configuration. This parameter is required when PayType is set to Serverless. Only the Standard Edition with agile DN Serverless is supported. The CN PCU field is not supported. The classCode uses 1 PCU as the resource unit. DnBaselinePcu is configured independently, and the initial resources are calculated by multiplying the unit resources by DnBaselinePcu. The valid range for users is 0.5 to 32 PCUs. The scale-to-zero feature is not available.
+	//
+	// example:
+	//
+	// {"ServerlessMode":"SENSITIVE","DnBaselinePcu":2,"DnMaxPcu":4,"RuleTemplateVersion":"standard-sensitive-v1","Rules":[{"category":"enlarge","rule_num":1,"window":3,"silence_period":10,"metric_expressions":[{"metric":"cpu_usage","operator":">","threshold":80}]}]}
+	ServerlessConfigurationShrink *string `json:"ServerlessConfiguration,omitempty" xml:"ServerlessConfiguration,omitempty"`
+	// The specification category. Valid values: general, exclusive, col_general, and col_exclusive. This parameter is required when SpecificationComplete is set to true.
+	//
+	// example:
+	//
+	// general
+	SpecCategory *string `json:"SpecCategory,omitempty" xml:"SpecCategory,omitempty"`
+	// Specifies whether to enable the complete specification selection mode. If this parameter is set to true, the backend uses the SpecCategory and all specification parameters provided by the caller, and no longer performs server-side specification inference.
+	SpecificationComplete *bool `json:"SpecificationComplete,omitempty" xml:"SpecificationComplete,omitempty"`
 	// The storage type. Valid values:
 	//
-	// - custom_local_ssd: local disk
+	// - custom_local_ssd: Local disk.
 	//
-	// - cloud_auto: cloud disk
+	// - cloud_auto: Cloud disk.
 	//
 	// example:
 	//
 	// cloud_auto
 	StorageType *string `json:"StorageType,omitempty" xml:"StorageType,omitempty"`
-	// The third active zone in a Three-zone deployment.
+	// The tertiary active zone in a Three-zone deployment.
 	//
 	// example:
 	//
@@ -518,7 +548,7 @@ type CreateDBInstanceShrinkRequest struct {
 	//
 	// 3azones
 	TopologyType *string `json:"TopologyType,omitempty" xml:"TopologyType,omitempty"`
-	// The subscription duration. This parameter is valid when the billing method is subscription.
+	// The subscription duration when the billing method is subscription. You can specify a duration in months or years.
 	//
 	// > If Period is set to Year, valid values are 1, 2, and 3.
 	//
@@ -568,6 +598,10 @@ func (s *CreateDBInstanceShrinkRequest) GetClientToken() *string {
 
 func (s *CreateDBInstanceShrinkRequest) GetCnClass() *string {
 	return s.CnClass
+}
+
+func (s *CreateDBInstanceShrinkRequest) GetCpuType() *string {
+	return s.CpuType
 }
 
 func (s *CreateDBInstanceShrinkRequest) GetDBNodeClass() *string {
@@ -650,6 +684,18 @@ func (s *CreateDBInstanceShrinkRequest) GetSeries() *string {
 	return s.Series
 }
 
+func (s *CreateDBInstanceShrinkRequest) GetServerlessConfigurationShrink() *string {
+	return s.ServerlessConfigurationShrink
+}
+
+func (s *CreateDBInstanceShrinkRequest) GetSpecCategory() *string {
+	return s.SpecCategory
+}
+
+func (s *CreateDBInstanceShrinkRequest) GetSpecificationComplete() *bool {
+	return s.SpecificationComplete
+}
+
 func (s *CreateDBInstanceShrinkRequest) GetStorageType() *string {
 	return s.StorageType
 }
@@ -695,6 +741,11 @@ func (s *CreateDBInstanceShrinkRequest) SetClientToken(v string) *CreateDBInstan
 
 func (s *CreateDBInstanceShrinkRequest) SetCnClass(v string) *CreateDBInstanceShrinkRequest {
 	s.CnClass = &v
+	return s
+}
+
+func (s *CreateDBInstanceShrinkRequest) SetCpuType(v string) *CreateDBInstanceShrinkRequest {
+	s.CpuType = &v
 	return s
 }
 
@@ -795,6 +846,21 @@ func (s *CreateDBInstanceShrinkRequest) SetSecondaryZone(v string) *CreateDBInst
 
 func (s *CreateDBInstanceShrinkRequest) SetSeries(v string) *CreateDBInstanceShrinkRequest {
 	s.Series = &v
+	return s
+}
+
+func (s *CreateDBInstanceShrinkRequest) SetServerlessConfigurationShrink(v string) *CreateDBInstanceShrinkRequest {
+	s.ServerlessConfigurationShrink = &v
+	return s
+}
+
+func (s *CreateDBInstanceShrinkRequest) SetSpecCategory(v string) *CreateDBInstanceShrinkRequest {
+	s.SpecCategory = &v
+	return s
+}
+
+func (s *CreateDBInstanceShrinkRequest) SetSpecificationComplete(v bool) *CreateDBInstanceShrinkRequest {
+	s.SpecificationComplete = &v
 	return s
 }
 

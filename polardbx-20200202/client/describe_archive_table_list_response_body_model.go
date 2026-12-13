@@ -18,7 +18,7 @@ type iDescribeArchiveTableListResponseBody interface {
 type DescribeArchiveTableListResponseBody struct {
 	// The data.
 	Data *DescribeArchiveTableListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// requestId
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,25 +62,25 @@ func (s *DescribeArchiveTableListResponseBody) Validate() error {
 }
 
 type DescribeArchiveTableListResponseBodyData struct {
-	// The page number.
+	// The page index.
 	//
 	// example:
 	//
 	// 1
 	PageIndex *int64 `json:"PageIndex,omitempty" xml:"PageIndex,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The number of tables whose archiving is paused.
+	// The number of tables in the paused state.
 	//
 	// example:
 	//
 	// 0
 	PausedCount *int32 `json:"PausedCount,omitempty" xml:"PausedCount,omitempty"`
-	// The number of tables currently being archived.
+	// The number of tables that are being archived.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ type DescribeArchiveTableListResponseBodyData struct {
 	//
 	// 0
 	TobeArchivedConut *int32 `json:"TobeArchivedConut,omitempty" xml:"TobeArchivedConut,omitempty"`
-	// The total number of entries.
+	// The total count.
 	//
 	// example:
 	//
@@ -208,7 +208,11 @@ type DescribeArchiveTableListResponseBodyDataTables struct {
 	//
 	// SUCCESS
 	ArchiveStatus *string `json:"ArchiveStatus,omitempty" xml:"ArchiveStatus,omitempty"`
-	// The time when the table was created.
+	// The time when the table was created. The value is a UNIX timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1796054400000
 	CreatedDate *int64 `json:"CreatedDate,omitempty" xml:"CreatedDate,omitempty"`
 	// The number of files.
 	//
@@ -216,21 +220,25 @@ type DescribeArchiveTableListResponseBodyDataTables struct {
 	//
 	// 0
 	FileCount *int32 `json:"FileCount,omitempty" xml:"FileCount,omitempty"`
-	// The time of the last successful archiving.
+	// The time of the last successful archiving. The value is a UNIX timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1796140800000
 	LastSuccessArchiveTime *int64 `json:"LastSuccessArchiveTime,omitempty" xml:"LastSuccessArchiveTime,omitempty"`
-	// The name of the database.
+	// The database name.
 	//
 	// example:
 	//
 	// test
 	SchemaName *string `json:"SchemaName,omitempty" xml:"SchemaName,omitempty"`
-	// The amount of storage space used.
+	// The amount of space used.
 	//
 	// example:
 	//
 	// 0
 	SpaceSize *float64 `json:"SpaceSize,omitempty" xml:"SpaceSize,omitempty"`
-	// The name of the table.
+	// The table name.
 	//
 	// example:
 	//

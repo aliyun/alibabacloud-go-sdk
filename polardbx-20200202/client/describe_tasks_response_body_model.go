@@ -22,7 +22,7 @@ type iDescribeTasksResponseBody interface {
 }
 
 type DescribeTasksResponseBody struct {
-	// The list of items.
+	// The list of result items.
 	Items []*DescribeTasksResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -117,37 +117,37 @@ func (s *DescribeTasksResponseBody) Validate() error {
 }
 
 type DescribeTasksResponseBodyItems struct {
-	// The start time of the task. The format is yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
+	// The start time of the task. Format: yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
 	//
 	// example:
 	//
 	// 2021-10-20T19:40:00Z
 	BeginTime *string `json:"BeginTime,omitempty" xml:"BeginTime,omitempty"`
-	// The name of the database associated with the task. This parameter is usually empty.
+	// The name of the database associated with the task. This field is usually empty.
 	//
 	// example:
 	//
 	// DBName
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
-	// The end time of the task. The format is yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
+	// The end time of the task. Format: yyyy-MM-dd\"T\"HH:mm:ss\"Z\".
 	//
 	// example:
 	//
 	// 2021-10-20T20:00:00Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The task progress, in percentage.
+	// The progress of the task, in percentage.
 	//
 	// example:
 	//
 	// 80
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The detailed task progress. This parameter is usually empty.
+	// The detailed progress of the task. This field is usually empty.
 	//
 	// example:
 	//
 	// ProgressInfo
 	ProgressInfo *string `json:"ProgressInfo,omitempty" xml:"ProgressInfo,omitempty"`
-	// The scale-out ID, which is a unique backend key. This parameter is returned only for scale-out tasks.
+	// The scale-out ID, which is a unique backend key. This field is returned only for scale-out tasks.
 	//
 	// example:
 	//
@@ -187,6 +187,12 @@ type DescribeTasksResponseBodyItems struct {
 	//
 	// 20089398
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	// The identifier of the workflow associated with the task.
+	//
+	// example:
+	//
+	// enable_polardbx_stable_serverless
+	WorkflowId *string `json:"WorkflowId,omitempty" xml:"WorkflowId,omitempty"`
 }
 
 func (s DescribeTasksResponseBodyItems) String() string {
@@ -241,6 +247,10 @@ func (s *DescribeTasksResponseBodyItems) GetTaskId() *string {
 	return s.TaskId
 }
 
+func (s *DescribeTasksResponseBodyItems) GetWorkflowId() *string {
+	return s.WorkflowId
+}
+
 func (s *DescribeTasksResponseBodyItems) SetBeginTime(v string) *DescribeTasksResponseBodyItems {
 	s.BeginTime = &v
 	return s
@@ -293,6 +303,11 @@ func (s *DescribeTasksResponseBodyItems) SetTaskErrorMessage(v string) *Describe
 
 func (s *DescribeTasksResponseBodyItems) SetTaskId(v string) *DescribeTasksResponseBodyItems {
 	s.TaskId = &v
+	return s
+}
+
+func (s *DescribeTasksResponseBodyItems) SetWorkflowId(v string) *DescribeTasksResponseBodyItems {
+	s.WorkflowId = &v
 	return s
 }
 
