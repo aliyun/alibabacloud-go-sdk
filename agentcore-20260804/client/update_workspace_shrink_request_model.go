@@ -9,6 +9,8 @@ type iUpdateWorkspaceShrinkRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetRegionId(v string) *UpdateWorkspaceShrinkRequest
+	GetRegionId() *string
 	SetBodyShrink(v string) *UpdateWorkspaceShrinkRequest
 	GetBodyShrink() *string
 	SetClientToken(v string) *UpdateWorkspaceShrinkRequest
@@ -16,6 +18,12 @@ type iUpdateWorkspaceShrinkRequest interface {
 }
 
 type UpdateWorkspaceShrinkRequest struct {
+	// 工作空间所在的地域 ID。
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The update workspace request body.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`
 	// The client idempotency token.
@@ -34,12 +42,21 @@ func (s UpdateWorkspaceShrinkRequest) GoString() string {
 	return s.String()
 }
 
+func (s *UpdateWorkspaceShrinkRequest) GetRegionId() *string {
+	return s.RegionId
+}
+
 func (s *UpdateWorkspaceShrinkRequest) GetBodyShrink() *string {
 	return s.BodyShrink
 }
 
 func (s *UpdateWorkspaceShrinkRequest) GetClientToken() *string {
 	return s.ClientToken
+}
+
+func (s *UpdateWorkspaceShrinkRequest) SetRegionId(v string) *UpdateWorkspaceShrinkRequest {
+	s.RegionId = &v
+	return s
 }
 
 func (s *UpdateWorkspaceShrinkRequest) SetBodyShrink(v string) *UpdateWorkspaceShrinkRequest {

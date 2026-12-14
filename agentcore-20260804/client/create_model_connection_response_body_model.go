@@ -24,7 +24,7 @@ type iCreateModelConnectionResponseBody interface {
 }
 
 type CreateModelConnectionResponseBody struct {
-	// The business status code. A value of SUCCESS indicates success.
+	// The business status code. The value is SUCCESS if the request is successful.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type CreateModelConnectionResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The information about the created model connection.
 	Data *CreateModelConnectionResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code. A value of 200 indicates success.
+	// The HTTP status code. The value is 200 if the request is successful.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ func (s *CreateModelConnectionResponseBody) Validate() error {
 }
 
 type CreateModelConnectionResponseBodyData struct {
-	// The number of API keys configured for the model connection.
+	// The number of API keys configured in the model connection.
 	//
 	// example:
 	//
@@ -146,25 +146,25 @@ type CreateModelConnectionResponseBodyData struct {
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
 	// Indicates whether access credentials are configured for the model connection.
 	CredentialConfigured *bool `json:"credentialConfigured,omitempty" xml:"credentialConfigured,omitempty"`
-	// The description of the model connection. The description can be up to 255 characters in length.
+	// The description of the model connection. The maximum length is 255 characters.
 	//
 	// example:
 	//
 	// description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The absolute HTTP or HTTPS URL of the upstream model service. The URL can be up to 1,024 characters in length.
+	// The absolute HTTP or HTTPS URL of the upstream model service. The maximum length is 1,024 characters.
 	//
 	// example:
 	//
 	// https://dashscope.aliyuncs.com/compatible-mode/v1
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// The name of the model connection. The name must be 1 to 128 non-whitespace characters in length.
+	// The name of the model connection. The value must be 1 to 128 non-whitespace characters in length.
 	//
 	// example:
 	//
 	// name
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.
+	// The model invoke protocol. Currently, only OpenAI/v1 is supported. If Settings are not specified during model creation, this default value is used.
 	//
 	// example:
 	//
@@ -182,7 +182,7 @@ type CreateModelConnectionResponseBodyData struct {
 	//
 	// Active
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The failure summary returned when the model connection fails to be published, or when the deletion fails but the connection is still in the deleting state. This field is empty in other states.
+	// The failure summary returned when the model connection fails to be published, or when deletion fails but the connection remains in the deleting state. This field is empty for other states.
 	//
 	// example:
 	//

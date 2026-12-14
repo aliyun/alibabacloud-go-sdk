@@ -18,7 +18,7 @@ type iCreateManagedAgentRequest interface {
 type CreateManagedAgentRequest struct {
 	// The request body.
 	Body *CreateManagedAgentRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
-	// The reserved query parameter. The backend does not currently provide idempotency guarantees, such as deduplication or recovery of the original processing result based on this identifier.
+	// The reserved query parameter. The backend currently does not provide idempotency guarantees such as deduplication based on this identifier or restoring the original submission result.
 	//
 	// example:
 	//
@@ -74,9 +74,9 @@ type CreateManagedAgentRequestBody struct {
 	//
 	// ALL
 	AccessScope *string `json:"accessScope,omitempty" xml:"accessScope,omitempty"`
-	// The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in access points to agent runtime instances. This is the AgenticFS directory mount list. The total number of items in this list and ossMounts cannot exceed 10. If this field is omitted or set to [] during creation, no mount is configured. If this field is omitted during an update, the original configuration is retained. If this field is set to [] during an update, the configuration is cleared. Null is not accepted.
+	// The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in an access point to the agent runtime instance. This is a list of AgenticFS directory mounts. The total number of AgenticFS mounts and ossMounts cannot exceed 10. If this parameter is omitted or set to [] during creation, no mounts are configured. During an update, if this parameter is omitted, the existing configuration is retained. If it is set to [], the mounts are cleared. A value of null is not accepted.
 	AgenticFsMounts []*CreateManagedAgentRequestBodyAgenticFsMounts `json:"agenticFsMounts,omitempty" xml:"agenticFsMounts,omitempty" type:"Repeated"`
-	// The optional JSON object. Only enabled and bindings are allowed. Null, JSON formatted as a character string, or the legacy contextSpaceId field is not accepted. If the entire object is omitted, the server-side default configurations are used, which are typically disabled. You can pass {} or {enabled:false} to explicitly keep it disabled. If enabled is set to true, you must select at least one resource in the current workspace. Non-empty bindings validate resource ownership and readiness status even when disabled. Platform-managed context channels are not configured through common tools.
+	// The context resource configuration.
 	//
 	// if can be null:
 	// false
@@ -89,9 +89,9 @@ type CreateManagedAgentRequestBody struct {
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The environment configuration.
 	Environment *CreateManagedAgentRequestBodyEnvironment `json:"environment,omitempty" xml:"environment,omitempty" type:"Struct"`
-	// The runtime framework object. If this field is omitted, the default value is qwenpaw. Supported values are qwenpaw and qodercli. The type cannot be changed after creation.
+	// The runtime framework object. If this parameter is omitted, qwenpaw is used by default. Valid values: qwenpaw and qodercli. The type cannot be changed after creation.
 	Harness *CreateManagedAgentRequestBodyHarness `json:"harness,omitempty" xml:"harness,omitempty" type:"Struct"`
-	// The optional human-in-the-loop (HITL) configuration. You can set hitl.askUser.enabled to specify whether to allow the agent to ask questions. You must use the Boolean value true or false. If this field is omitted or set to null, this configuration is not set and no default value is automatically populated.
+	// The optional human-in-the-loop (HITL) configuration. You can set hitl.askUser.enabled to specify whether to allow the agent to ask questions. Valid values: true and false. If hitl is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.
 	//
 	// if can be null:
 	// true
@@ -114,9 +114,9 @@ type CreateManagedAgentRequestBody struct {
 	//
 	// my-agent
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The runtime network configuration. If provided, you must include both accessInternet.enabled and accessVpc.enabled. Actual access is subject to workspace network restrictions.
+	// The runtime network configuration. If provided, it must include both accessInternet.enabled and accessVpc.enabled. Actual access is subject to workspace network restrictions.
 	Network *CreateManagedAgentRequestBodyNetwork `json:"network,omitempty" xml:"network,omitempty" type:"Struct"`
-	// The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. Updates replace the entire list. Pass an empty array [] to clear the list.
+	// The list of OSS directory mounts. You can configure up to 10 items in total with agenticFsMounts. When updating, the entire list is replaced. Pass [] to clear the list.
 	OssMounts []*CreateManagedAgentRequestBodyOssMounts `json:"ossMounts,omitempty" xml:"ossMounts,omitempty" type:"Repeated"`
 	// The prompt variable declarations.
 	PromptVariables []*CreateManagedAgentRequestBodyPromptVariables `json:"promptVariables,omitempty" xml:"promptVariables,omitempty" type:"Repeated"`
@@ -418,19 +418,19 @@ type CreateManagedAgentRequestBodyAgenticFsMounts struct {
 	//
 	// /mnt/agenticfs/data
 	MountPath *string `json:"mountPath,omitempty" xml:"mountPath,omitempty"`
-	// The existing non-empty relative directory under the access point. This is a required field validated by the backend for each mount item. Root directories, absolute paths, or parent directory segments are not allowed.
+	// The existing non-empty relative directory under the access point. This parameter is required and verified by the backend for each mount item. The root directory, absolute paths, or parent directory segments are not allowed.
 	//
 	// example:
 	//
 	// workspace/data
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// Specifies whether to mount the directory in read-only mode. If this field is omitted, the default value is false. This is not the read-only policy of the RAM role.
+	// Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent a read-only policy for a RAM role.
 	//
 	// example:
 	//
 	// false
 	ReadOnly *bool `json:"readOnly,omitempty" xml:"readOnly,omitempty"`
-	// The access point domain name. This is a required field validated by the backend for each mount item. It does not contain a protocol, port, or path. Use the DomainName value from the NAS ListAccessPoints response.
+	// The domain name of the access point. This parameter is required and verified by the backend for each mount item. It must not contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.
 	//
 	// example:
 	//
@@ -487,12 +487,12 @@ func (s *CreateManagedAgentRequestBodyAgenticFsMounts) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyContextConfiguration struct {
-	// The optional array. Null or null items are not accepted. Each item allows only type and resourceId. The combination of the same type and normalized resource ID cannot be duplicated. If this field is omitted during creation, no selection is made. If this field is omitted during an update, the original selection is retained. A non-empty array replaces the entire selection. An empty array can clear the selection only when the merged enabled value is false. To disable and clear the selection at the same time, you can pass enabled:false and bindings:[]. Explicitly submitted non-empty selections validate resource ownership and readiness status, including selections saved when disabled.
+	// The context resource selection.
 	//
 	// if can be null:
 	// false
 	Bindings []*CreateManagedAgentRequestBodyContextConfigurationBindings `json:"bindings,omitempty" xml:"bindings,omitempty" type:"Repeated"`
-	// The optional Boolean value. Null is not accepted. If this field is omitted during creation, the value is false. If this field is omitted during an update, the current value is retained and cannot be automatically populated as false by the client. When updated to true, saved bindings can be reused. The merged enabled configuration must contain at least one resource. When updated to false, the feature is only disabled and the original resource selection is not cleared.
+	// Specifies whether to enable context resources.
 	//
 	// if can be null:
 	// false
@@ -543,13 +543,13 @@ func (s *CreateManagedAgentRequestBodyContextConfiguration) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyContextConfigurationBindings struct {
-	// The required field validated by the backend for each binding item. Null, blank, or control characters are not accepted. The backend removes leading and trailing spaces first, and then validates that the length is 1 to 128 characters. The first character must be a letter or digit. The remaining characters can contain letters, digits, periods, hyphens, or underscores. Only resources in the current workspace can be referenced.
+	// The ID of the context resource in the current workspace.
 	//
 	// example:
 	//
 	// kb-example
 	ResourceId *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
-	// The required field validated by the backend for each binding item. Only KNOWLEDGE_BASE or DATA_CONNECTOR is accepted. The value is case-sensitive. Null or blank values are not accepted.
+	// The context resource type.
 	//
 	// example:
 	//
@@ -643,7 +643,7 @@ func (s *CreateManagedAgentRequestBodyEnvironment) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyEnvironmentCredentialReferences struct {
-	// The credential ID.
+	// The ID of the credential.
 	//
 	// This parameter is required.
 	//
@@ -675,7 +675,7 @@ func (s *CreateManagedAgentRequestBodyEnvironmentCredentialReferences) Validate(
 }
 
 type CreateManagedAgentRequestBodyEnvironmentVariables struct {
-	// The environment variable name.
+	// The name of the environment variable.
 	//
 	// This parameter is required.
 	//
@@ -683,7 +683,7 @@ type CreateManagedAgentRequestBodyEnvironmentVariables struct {
 	//
 	// API_KEY
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The environment variable value.
+	// The value of the environment variable.
 	//
 	// This parameter is required.
 	//
@@ -726,7 +726,7 @@ func (s *CreateManagedAgentRequestBodyEnvironmentVariables) Validate() error {
 type CreateManagedAgentRequestBodyHarness struct {
 	// The runtime framework configuration.
 	Configuration *CreateManagedAgentRequestBodyHarnessConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty" type:"Struct"`
-	// The runtime framework type. This field is required when harness is provided. Valid values: qwenpaw and qodercli.
+	// The runtime framework type. This parameter is required when harness is provided. Valid values: qwenpaw and qodercli.
 	//
 	// example:
 	//
@@ -770,13 +770,13 @@ func (s *CreateManagedAgentRequestBodyHarness) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyHarnessConfiguration struct {
-	// The account key record ID in the qodercli connector. You can query this ID by calling the ListConnectors operation. This is not the original key. This field can be omitted if there is only one record, but must be specified if there are multiple records. Do not specify this field for qwenpaw.
+	// The account key record ID in the qodercli connector. You can query this ID by calling the ListConnectors operation. This is not the original key. This parameter can be omitted if there is only one record, but must be specified if there are multiple records. Do not specify this parameter for qwenpaw.
 	//
 	// example:
 	//
 	// key-example
 	ConnectorServiceAccountKey *string `json:"connectorServiceAccountKey,omitempty" xml:"connectorServiceAccountKey,omitempty"`
-	// The connector account name bound to qodercli. Do not specify this field for qwenpaw.
+	// The name of the connector account bound to qodercli. Do not specify this parameter for qwenpaw.
 	//
 	// example:
 	//
@@ -849,9 +849,13 @@ func (s *CreateManagedAgentRequestBodyHitl) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyHitlAskUser struct {
-	// Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If this field is omitted or set to null, it is unspecified and cannot be automatically converted to false.
+	// Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.
 	//
 	// if can be null:
+	// true
+	//
+	// example:
+	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
@@ -878,7 +882,7 @@ func (s *CreateManagedAgentRequestBodyHitlAskUser) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyModel struct {
-	// For qwenpaw, use the workspace model connection ID. For qodercli, use the available model identifier returned by ListConnectorModels.
+	// For qwenpaw, set this parameter to the workspace model connection ID. For qodercli, set this parameter to the available model identifier returned by the ListConnectorModels operation.
 	//
 	// This parameter is required.
 	//
@@ -886,15 +890,15 @@ type CreateManagedAgentRequestBodyModel struct {
 	//
 	// mc-1
 	ModelConnectionId *string `json:"modelConnectionId,omitempty" xml:"modelConnectionId,omitempty"`
-	// For qwenpaw, use the name of the upstream model created under the model connection. This field is required. For qodercli, this field can be omitted.
+	// For qwenpaw, set this parameter to the name of the upstream model created under the model connection. This parameter is required. For qodercli, this parameter can be omitted.
 	//
 	// example:
 	//
 	// qwen-max
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The model token quota configuration. If this field is not passed, no quota is configured.
+	// The model token quota configuration. If this parameter is not passed, no quota is configured.
 	Quota *CreateManagedAgentRequestBodyModelQuota `json:"quota,omitempty" xml:"quota,omitempty" type:"Struct"`
-	// Valid values: off, low, medium, high, xhigh, and max. If this field is not passed or is set to null during creation, the default value is used. When the model configuration is submitted for an update, if the thinking level is not passed or is set to null, it is restored to the default value. Except for off, which is converted to none, the value is passed to the runtime framework as is. The system does not validate model support or automatically downgrade the level. If the model does not support the specified level, adjust the level.
+	// The thinking level.
 	//
 	// example:
 	//
@@ -956,25 +960,25 @@ func (s *CreateManagedAgentRequestBodyModel) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyModelQuota struct {
-	// Specifies whether to enable the token quota. If this field is not specified, the default value is true. A value of false indicates that the quota is disabled and existing quota rules are deleted.
+	// Specifies whether to enable the token quota. If this parameter is not specified, the default value is true. A value of false indicates that the quota is disabled and existing quota rules are deleted.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The quota limit type. This field is required and validated by the backend when the quota is enabled. Fixed value: token.
+	// The quota limit type. This parameter is required and verified by the backend when the quota is enabled. Fixed value: token.
 	//
 	// example:
 	//
 	// token
 	LimitType *string `json:"limitType,omitempty" xml:"limitType,omitempty"`
-	// The statistical period for the quota. This field is required and validated by the backend when the quota is enabled. Valid values: day and month.
+	// The statistical period of the quota. This parameter is required and verified by the backend when the quota is enabled. Valid values: day (daily) and month (monthly).
 	//
 	// example:
 	//
 	// day
 	PeriodType *string `json:"periodType,omitempty" xml:"periodType,omitempty"`
-	// The maximum number of tokens that can be consumed in a single period. This field is required and validated by the backend when the quota is enabled. The value must be greater than 0.
+	// The maximum number of tokens that can be consumed in a single period. This parameter is required and verified by the backend when the quota is enabled. The value must be greater than 0.
 	//
 	// example:
 	//
@@ -1138,7 +1142,7 @@ func (s *CreateManagedAgentRequestBodyNetworkAccessVpc) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyOssMounts struct {
-	// The name of the OSS bucket. This field is required for each mount item and is validated by the backend.
+	// The name of the OSS bucket. This parameter is required for each mount item and is validated by the backend.
 	//
 	// example:
 	//
@@ -1150,7 +1154,7 @@ type CreateManagedAgentRequestBodyOssMounts struct {
 	//
 	// /mnt/oss/datasets
 	MountPath *string `json:"mountPath,omitempty" xml:"mountPath,omitempty"`
-	// The non-empty relative directory prefix of the object in the bucket. This field is required for each mount item.
+	// The non-empty relative object directory prefix in the bucket. This parameter is required for each mount item.
 	//
 	// example:
 	//
@@ -1215,13 +1219,13 @@ type CreateManagedAgentRequestBodyPromptVariables struct {
 	//
 	// default
 	DefaultValue *string `json:"defaultValue,omitempty" xml:"defaultValue,omitempty"`
-	// The variable description.
+	// The description of the variable.
 	//
 	// example:
 	//
 	// desc
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The variable name.
+	// The name of the variable.
 	//
 	// example:
 	//
@@ -1336,7 +1340,7 @@ func (s *CreateManagedAgentRequestBodyRuntime) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyRuntimeCompute struct {
-	// The compute specification.
+	// The compute specifications.
 	//
 	// This parameter is required.
 	//
@@ -1376,13 +1380,13 @@ type CreateManagedAgentRequestBodyRuntimeHpa struct {
 	//
 	// 20
 	MaxConcurrentSessionsPerSandbox *int32 `json:"maxConcurrentSessionsPerSandbox,omitempty" xml:"maxConcurrentSessionsPerSandbox,omitempty"`
-	// The maximum number of instances. Valid values: 0 to 100. Default value: 10. This value cannot be less than minSandboxCount.
+	// The maximum number of instances. Valid values: 0 to 100. Default value: 10. The value cannot be less than minSandboxCount.
 	//
 	// example:
 	//
 	// 3
 	MaxSandboxCount *int32 `json:"maxSandboxCount,omitempty" xml:"maxSandboxCount,omitempty"`
-	// The minimum number of instances. Valid values: 0 to 100. Default value: 1. This value cannot be greater than maxSandboxCount.
+	// The minimum number of instances. Valid values: 0 to 100. Default value: 1. The value cannot be greater than maxSandboxCount.
 	//
 	// example:
 	//
@@ -1460,7 +1464,7 @@ type CreateManagedAgentRequestBodyRuntimeSessionPolicy struct {
 	//
 	// X-Session-Id
 	HeaderName *string `json:"headerName,omitempty" xml:"headerName,omitempty"`
-	// The session policy type.
+	// The type of the session policy.
 	//
 	// This parameter is required.
 	//
@@ -1501,7 +1505,7 @@ func (s *CreateManagedAgentRequestBodyRuntimeSessionPolicy) Validate() error {
 }
 
 type CreateManagedAgentRequestBodySkills struct {
-	// The skill name.
+	// The name of the skill.
 	//
 	// This parameter is required.
 	//
@@ -1509,7 +1513,7 @@ type CreateManagedAgentRequestBodySkills struct {
 	//
 	// code-analysis
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The skill source type. REFERENCE indicates referencing an AI Registry asset. STATIC indicates being statically provided with the deployment artifact.
+	// The source type of the skill. REFERENCE references the AI Registry, and STATIC is provided statically with the package.
 	//
 	// example:
 	//
@@ -1521,7 +1525,7 @@ type CreateManagedAgentRequestBodySkills struct {
 	//
 	// 1.0.0
 	Version *string `json:"version,omitempty" xml:"version,omitempty"`
-	// The skill reference version selector. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+	// The version selector for the skill reference. Supports LABEL for tags and VERSION for specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
 	VersionSelector *CreateManagedAgentRequestBodySkillsVersionSelector `json:"versionSelector,omitempty" xml:"versionSelector,omitempty" type:"Struct"`
 }
 
@@ -1579,13 +1583,13 @@ func (s *CreateManagedAgentRequestBodySkills) Validate() error {
 }
 
 type CreateManagedAgentRequestBodySkillsVersionSelector struct {
-	// The version selector type. LABEL selects by tag, and VERSION selects by specific version.
+	// The type of the version selector. LABEL selects by tag, and VERSION selects by specific version.
 	//
 	// example:
 	//
 	// LABEL
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The selector value. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
+	// The value of the selector. For LABEL, it is the tag name, such as latest. For VERSION, it is the specific version number.
 	//
 	// example:
 	//
@@ -1624,15 +1628,15 @@ func (s *CreateManagedAgentRequestBodySkillsVersionSelector) Validate() error {
 }
 
 type CreateManagedAgentRequestBodySubAgents struct {
-	// The sub-agent instruction.
+	// The instruction for the sub-agent.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Please review the code
+	// Review the code
 	Instruction *string `json:"instruction,omitempty" xml:"instruction,omitempty"`
-	// The sub-agent name.
+	// The name of the sub-agent.
 	//
 	// This parameter is required.
 	//
@@ -1640,7 +1644,7 @@ type CreateManagedAgentRequestBodySubAgents struct {
 	//
 	// reviewer-agent
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The list of sub-agent skills.
+	// The list of skills for the sub-agent.
 	Skills []*CreateManagedAgentRequestBodySubAgentsSkills `json:"skills,omitempty" xml:"skills,omitempty" type:"Repeated"`
 }
 
@@ -1693,13 +1697,13 @@ func (s *CreateManagedAgentRequestBodySubAgents) Validate() error {
 }
 
 type CreateManagedAgentRequestBodySubAgentsSkills struct {
-	// The skill name.
+	// The name of the skill.
 	//
 	// example:
 	//
 	// web-search
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The skill version.
+	// The version of the skill.
 	//
 	// example:
 	//
@@ -1816,7 +1820,7 @@ func (s *CreateManagedAgentRequestBodyTemplateAiRegistry) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyTools struct {
-	// The tool name.
+	// The name of the tool.
 	//
 	// This parameter is required.
 	//
@@ -1824,7 +1828,7 @@ type CreateManagedAgentRequestBodyTools struct {
 	//
 	// code-reviewer
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The tool type.
+	// The type of the tool.
 	//
 	// This parameter is required.
 	//

@@ -13,6 +13,10 @@ type iCreateWorkspaceRequest interface {
 	GetBody() *CreateWorkspaceRequestBody
 	SetClientToken(v string) *CreateWorkspaceRequest
 	GetClientToken() *string
+	SetRegionId(v string) *CreateWorkspaceRequest
+	GetRegionId() *string
+	SetResourceGroupId(v string) *CreateWorkspaceRequest
+	GetResourceGroupId() *string
 }
 
 type CreateWorkspaceRequest struct {
@@ -24,6 +28,18 @@ type CreateWorkspaceRequest struct {
 	//
 	// workspace-create-20260805-001
 	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
+	// The region ID where the workspace is located.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// The resource group to which the workspace belongs. If omitted, the default resource group of the account is used.
+	//
+	// example:
+	//
+	// rg-acfm1234567890
+	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
 }
 
 func (s CreateWorkspaceRequest) String() string {
@@ -42,6 +58,14 @@ func (s *CreateWorkspaceRequest) GetClientToken() *string {
 	return s.ClientToken
 }
 
+func (s *CreateWorkspaceRequest) GetRegionId() *string {
+	return s.RegionId
+}
+
+func (s *CreateWorkspaceRequest) GetResourceGroupId() *string {
+	return s.ResourceGroupId
+}
+
 func (s *CreateWorkspaceRequest) SetBody(v *CreateWorkspaceRequestBody) *CreateWorkspaceRequest {
 	s.Body = v
 	return s
@@ -49,6 +73,16 @@ func (s *CreateWorkspaceRequest) SetBody(v *CreateWorkspaceRequestBody) *CreateW
 
 func (s *CreateWorkspaceRequest) SetClientToken(v string) *CreateWorkspaceRequest {
 	s.ClientToken = &v
+	return s
+}
+
+func (s *CreateWorkspaceRequest) SetRegionId(v string) *CreateWorkspaceRequest {
+	s.RegionId = &v
+	return s
+}
+
+func (s *CreateWorkspaceRequest) SetResourceGroupId(v string) *CreateWorkspaceRequest {
+	s.ResourceGroupId = &v
 	return s
 }
 
@@ -62,13 +96,13 @@ func (s *CreateWorkspaceRequest) Validate() error {
 }
 
 type CreateWorkspaceRequestBody struct {
-	// If specified, the workspace is directly bound to this AgentSpace, and a new one is not created. The CMS workspace it belongs to is determined by the server reverse lookup result, and CmsWorkspace validation is not required. When the workspace is deleted, it is only unbound, and the AgentSpace is not deleted. The value must match the current account and region, and the reverse lookup must find the associated CMS workspace. Otherwise, InvalidParameter is returned.
+	// If specified, the workspace will directly bind to this existing AgentSpace (instead of creating a new one), and its associated CMS workspace is determined by the server-side lookup result, so CmsWorkspace validation is not required in this case. When the workspace is deleted, only the binding is removed and this AgentSpace is not deleted. Must match the current account and region, and the associated CMS workspace must be resolvable via server-side lookup; otherwise, InvalidParameter is returned.
 	//
 	// example:
 	//
 	// my-agent-space
 	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
-	// If specified, the workspace is bound to this CMS workspace, and the platform does not create a new one. When the workspace is deleted, it is only unbound, and the CMS workspace is not deleted. The value must match the current account and region. Otherwise, InvalidParameter is returned.
+	// If specified, the workspace will bind to this existing CMS workspace and the platform will not create a new one; when the workspace is deleted, only the binding is removed and this CMS workspace is not deleted. Must match the current account and region; otherwise, InvalidParameter is returned.
 	//
 	// example:
 	//
@@ -84,13 +118,13 @@ type CreateWorkspaceRequestBody struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The network configuration of the workspace.
 	NetworkConfiguration *CreateWorkspaceRequestBodyNetworkConfiguration `json:"networkConfiguration,omitempty" xml:"networkConfiguration,omitempty" type:"Struct"`
-	// The optional JSON string of the workspace skill security scan policy. If omitted, the existing compatibility behavior is maintained.
+	// An optional JSON string for the Workspace Skill security scan policy. When omitted, the existing legacy behavior is maintained.
 	//
 	// example:
 	//
 	// {"enabled":false,"minBlockRiskLevel":"medium","maxSkipRatio":0.8}
 	ScanPolicy *string `json:"scanPolicy,omitempty" xml:"scanPolicy,omitempty"`
-	// The workspace storage type. PLATFORM indicates platform-managed storage, and PRIVATE indicates user-owned private OSS storage.
+	// The workspace storage type. PLATFORM indicates platform-managed storage, and PRIVATE indicates user private OSS storage.
 	//
 	// example:
 	//
@@ -170,19 +204,19 @@ func (s *CreateWorkspaceRequestBody) Validate() error {
 }
 
 type CreateWorkspaceRequestBodyNetworkConfiguration struct {
-	// Specifies whether to enable private ingress access. If enabled, a VPC must be bound. If not specified, the default value is false.
+	// Whether to enable private network ingress. A VPC must be bound when enabled. Disabled by default when not specified.
 	//
 	// example:
 	//
 	// true
 	PrivateIngressEnabled *bool `json:"privateIngressEnabled,omitempty" xml:"privateIngressEnabled,omitempty"`
-	// Specifies whether to allow public egress access from the platform. If not specified, the default value is true. This parameter only controls whether the latest versions of managed and custom agents use the platform public egress. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+	// Enabled by default when not specified. Controls only the platform public network egress for the latest version of managed and custom agents; does not control pinned historical versions, model/MCP proxy egress, or the public network egress of the user\"s own VPC.
 	//
 	// example:
 	//
 	// true
 	PublicEgressEnabled *bool `json:"publicEgressEnabled,omitempty" xml:"publicEgressEnabled,omitempty"`
-	// Specifies whether to allow public ingress access. If not specified, the default value is true. If set to false, the public ingress for all agent endpoints in the workspace is disabled. If set to true again, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter. If set to false, the workspace VPC must be enabled.
+	// Enabled by default when not specified. When disabled, all Agent Endpoint public network entries in the workspace are closed, and the original public network entries are restored when re-enabled; INNER_DIRECT and user VPC entries are not affected, and collaboration and Element Web entries are not within the scope of control. When set to false, the workspace VPC must be enabled.
 	//
 	// example:
 	//
@@ -246,15 +280,15 @@ func (s *CreateWorkspaceRequestBodyNetworkConfiguration) Validate() error {
 }
 
 type CreateWorkspaceRequestBodyNetworkConfigurationVpc struct {
-	// Specifies whether to enable the VPC network.
+	// Whether to enable the VPC network.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The list of vSwitch IDs. When the VPC network is enabled, at least one vSwitch must be included, and all vSwitches must belong to the VPC specified by VpcId.
+	// The list of vSwitch IDs. At least one vSwitch is required when VPC network is enabled, and all vSwitches must belong to the VPC specified by VpcId.
 	VSwitchIds []*string `json:"vSwitchIds,omitempty" xml:"vSwitchIds,omitempty" type:"Repeated"`
-	// The ID of the user VPC.
+	// The user VPC ID.
 	//
 	// example:
 	//

@@ -66,13 +66,13 @@ type CreateModelConnectionRequestBody struct {
 	//
 	// This parameter is required.
 	ApiKeys []*string `json:"apiKeys,omitempty" xml:"apiKeys,omitempty" type:"Repeated"`
-	// The description of the model connection. The description can be up to 255 characters in length.
+	// The description of the model connection. The maximum length is 255 characters.
 	//
 	// example:
 	//
 	// description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The absolute HTTP or HTTPS URL of the upstream model service. The URL can be up to 1,024 characters in length.
+	// The absolute HTTP or HTTPS URL of the upstream model service. The maximum length is 1,024 characters.
 	//
 	// This parameter is required.
 	//
@@ -85,7 +85,7 @@ type CreateModelConnectionRequestBody struct {
 	// if can be null:
 	// false
 	Governance *CreateModelConnectionRequestBodyGovernance `json:"governance,omitempty" xml:"governance,omitempty" type:"Struct"`
-	// The name of the model connection. The name must be 1 to 128 non-whitespace characters in length.
+	// The name of the model connection. The value must be 1 to 128 non-whitespace characters in length.
 	//
 	// This parameter is required.
 	//
@@ -93,13 +93,13 @@ type CreateModelConnectionRequestBody struct {
 	//
 	// name
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.
+	// The model invoke protocol. Currently, only OpenAI/v1 is supported. If Settings are not specified during model creation, this default value is used.
 	//
 	// example:
 	//
 	// OpenAI/v1
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// The model provider type. Predefined providers can be queried by calling [ListPredefinedModelProviders](https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders). The custom, anthropic, and gemini types are also supported.
+	// The model provider type. Predefined providers can be queried by calling [ListPredefinedModelProviders](https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders). In addition, custom, anthropic, and gemini are supported.
 	//
 	// This parameter is required.
 	//
@@ -253,12 +253,12 @@ func (s *CreateModelConnectionRequestBodyGovernance) Validate() error {
 }
 
 type CreateModelConnectionRequestBodyGovernanceFallback struct {
-	// The fallback parameters. When this parameter is passed, the entire configuration is replaced. Null values are not accepted.
+	// The fallback parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.
 	//
 	// if can be null:
 	// false
 	Config *CreateModelConnectionRequestBodyGovernanceFallbackConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// Specifies whether to enable the feature. If the feature is disabled, the parameters are retained. If the feature is enabled and the target is empty, the fallback is not executed.
+	// Specifies whether to enable the feature. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 
@@ -298,12 +298,12 @@ func (s *CreateModelConnectionRequestBodyGovernanceFallback) Validate() error {
 }
 
 type CreateModelConnectionRequestBodyGovernanceFallbackConfig struct {
-	// The fallback target. A value of null indicates that the target is cleared, but the switch is retained.
+	// The fallback target. A null value indicates that the target is cleared, but the switch is retained.
 	//
 	// if can be null:
 	// true
 	Target *CreateModelConnectionRequestBodyGovernanceFallbackConfigTarget `json:"target,omitempty" xml:"target,omitempty" type:"Struct"`
-	// The trigger scope. UPSTREAM_ONLY indicates upstream errors only. GATEWAY_AND_UPSTREAM indicates both gateway and upstream errors.
+	// The trigger scope. Valid values: UPSTREAM_ONLY (upstream errors only) and GATEWAY_AND_UPSTREAM (gateway and upstream errors).
 	//
 	// example:
 	//
@@ -392,12 +392,12 @@ func (s *CreateModelConnectionRequestBodyGovernanceFallbackConfigTarget) Validat
 }
 
 type CreateModelConnectionRequestBodyGovernanceRetry struct {
-	// The basic retry parameters. When this parameter is passed, the entire configuration is replaced. Null values are not accepted.
+	// The basic retry parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.
 	//
 	// if can be null:
 	// false
 	Config *CreateModelConnectionRequestBodyGovernanceRetryConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// Specifies whether to enable the feature. If this parameter is missing, the original value is retained.
+	// Specifies whether to enable the feature. If this parameter is not specified, the original value is retained.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 
@@ -467,12 +467,12 @@ func (s *CreateModelConnectionRequestBodyGovernanceRetryConfig) Validate() error
 }
 
 type CreateModelConnectionRequestBodyGovernanceTimeout struct {
-	// The request timeout parameters. When this parameter is passed, the entire configuration is replaced. Null values are not accepted.
+	// The request timeout parameters. The entire configuration is replaced when this parameter is passed. Null values are not accepted.
 	//
 	// if can be null:
 	// false
 	Config *CreateModelConnectionRequestBodyGovernanceTimeoutConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// Specifies whether to enable the feature. If this parameter is missing, the original value is retained.
+	// Specifies whether to enable the feature. If this parameter is not specified, the original value is retained.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 
@@ -512,7 +512,7 @@ func (s *CreateModelConnectionRequestBodyGovernanceTimeout) Validate() error {
 }
 
 type CreateModelConnectionRequestBodyGovernanceTimeoutConfig struct {
-	// The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit.
+	// The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit for this item.
 	//
 	// example:
 	//

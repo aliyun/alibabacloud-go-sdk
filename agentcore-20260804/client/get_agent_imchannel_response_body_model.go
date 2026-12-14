@@ -24,7 +24,7 @@ type iGetAgentIMChannelResponseBody interface {
 }
 
 type GetAgentIMChannelResponseBody struct {
-	// The business status code. The value is SUCCESS if the request is successful.
+	// The business status code. The value is SUCCESS for a successful request.
 	//
 	// example:
 	//
@@ -32,13 +32,13 @@ type GetAgentIMChannelResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The IM channel details.
 	Data *GetAgentIMChannelResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code. The value is 200 if the request is successful.
+	// The HTTP status code. The value is 200 for a successful request.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The message about the request processing result.
+	// The request processing result message.
 	//
 	// example:
 	//
@@ -141,7 +141,7 @@ type GetAgentIMChannelResponseBodyData struct {
 	//
 	// OPENAI_CHAT_COMPLETIONS
 	AppliedProtocolType *string `json:"appliedProtocolType,omitempty" xml:"appliedProtocolType,omitempty"`
-	// The behavior configuration of the channel.
+	// The channel behavior configuration.
 	ChannelConfig *GetAgentIMChannelResponseBodyDataChannelConfig `json:"channelConfig,omitempty" xml:"channelConfig,omitempty" type:"Struct"`
 	// The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
 	//
@@ -155,11 +155,11 @@ type GetAgentIMChannelResponseBodyData struct {
 	//
 	// 2026-01-01T00:00:00Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
+	// The channel credential summary. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
 	CredentialSummary *GetAgentIMChannelResponseBodyDataCredentialSummary `json:"credentialSummary,omitempty" xml:"credentialSummary,omitempty" type:"Struct"`
 	// Specifies whether the IM channel is enabled. Default value: true.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The public network access URL of the attached ServiceEndpoint.
+	// The public network access URL of the attached service endpoint.
 	//
 	// example:
 	//
@@ -171,13 +171,13 @@ type GetAgentIMChannelResponseBodyData struct {
 	//
 	// imc-1
 	ImChannelId *string `json:"imChannelId,omitempty" xml:"imChannelId,omitempty"`
-	// The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public IP address.
+	// The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
 	//
 	// example:
 	//
 	// se-1
 	ServiceEndpointId *string `json:"serviceEndpointId,omitempty" xml:"serviceEndpointId,omitempty"`
-	// The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
+	// The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
 	//
 	// example:
 	//
@@ -389,7 +389,7 @@ func (s *GetAgentIMChannelResponseBodyDataChannelConfig) Validate() error {
 }
 
 type GetAgentIMChannelResponseBodyDataCredentialSummary struct {
-	// The list of configured secret field names, excluding secret values.
+	// The list of configured secret field names. Secret values are not included.
 	ConfiguredSecretFields []*string `json:"configuredSecretFields,omitempty" xml:"configuredSecretFields,omitempty" type:"Repeated"`
 	// The non-sensitive credential fields and their values.
 	NonSecretFields map[string]*string `json:"nonSecretFields,omitempty" xml:"nonSecretFields,omitempty"`

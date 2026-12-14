@@ -22,13 +22,19 @@ type iListChunksRequest interface {
 }
 
 type ListChunksRequest struct {
-	// Optional. If specified, only chunks in the current published generation of this asset are queried. If omitted, the entire knowledge base is queried.
+	// Optional. If specified, only the chunks in the current published generation of the asset are queried. If omitted, the entire knowledge base is queried.
 	//
 	// example:
 	//
 	// asset-001
 	AssetId *string `json:"assetId,omitempty" xml:"assetId,omitempty"`
-	// Specifies whether to filter chunks by enabling status. A value of true queries only enabled chunks. A value of false queries only disabled chunks. If omitted, chunks are not filtered by enabling status.
+	// Specifies whether to filter by enabled status. Valid values:
+	//
+	// - true: Queries only enabled chunks.
+	//
+	// - false: Queries only disabled chunks.
+	//
+	// If this parameter is omitted, chunks are not filtered by enabled status.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// Filters chunks by content keyword. The maximum length is 1,024 characters. This parameter is allowed only when assetId is specified. Otherwise, an InvalidParameter error is returned.
 	//
@@ -36,13 +42,13 @@ type ListChunksRequest struct {
 	//
 	// Product documentation
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The maximum number of records per page. Valid values: 0 to 100. If omitted or set to 0, the default value 20 is used.
+	// Valid values: 0 to 100. If this parameter is omitted or set to 0, the default value 20 is used.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The next token returned in the previous response. The token is bound to the tenant, workspace, knowledge base, filter conditions, and sort order, and cannot be reused across different scopes. If assetId is specified, the token is also bound to the current publish result. If the publish result changes, a VersionConflict (409) error is returned. Cross-asset pagination is sorted by assetId and chunkSeq, and a full-base snapshot is not guaranteed.
+	// The nextToken returned in the previous response. The token is bound to the tenant, workspace, knowledge base, filter conditions, and sort order, and cannot be reused across different scopes. If assetId is specified, the token is also bound to the current publish result. If the publish result changes, a VersionConflict (409) error is returned. For cross-asset pagination, results are sorted by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed.
 	//
 	// example:
 	//

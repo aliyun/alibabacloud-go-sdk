@@ -38,7 +38,7 @@ type DeleteUserResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The response message. An error description is returned if the request fails.
+	// The response message. Returns an error description if the request fails.
 	//
 	// example:
 	//

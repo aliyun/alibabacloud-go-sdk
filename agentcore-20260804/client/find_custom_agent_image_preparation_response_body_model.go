@@ -30,7 +30,7 @@ type FindCustomAgentImagePreparationResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The preparation query result. Check the phase for the asynchronous execution status.
+	// The preparation query result. For the asynchronous execution status, see the phase.
 	Data *FindCustomAgentImagePreparationResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -130,15 +130,15 @@ func (s *FindCustomAgentImagePreparationResponseBody) Validate() error {
 }
 
 type FindCustomAgentImagePreparationResponseBodyData struct {
-	// The ID of the target agent.
+	// The target agent ID.
 	//
 	// example:
 	//
 	// agent-example
 	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
-	// The error information. Returned only when the preparation fails. Otherwise, the value is null.
+	// The error information. This parameter is returned only when the task fails. Otherwise, the value is null.
 	Error *FindCustomAgentImagePreparationResponseBodyDataError `json:"error,omitempty" xml:"error,omitempty" type:"Struct"`
-	// The phase where the failure occurred. Returned only when the phase is FAILED. Otherwise, the value is null.
+	// The phase where the failure occurred. This parameter is returned only when the phase is FAILED. Otherwise, the value is null.
 	//
 	// example:
 	//
@@ -221,13 +221,13 @@ func (s *FindCustomAgentImagePreparationResponseBodyData) Validate() error {
 }
 
 type FindCustomAgentImagePreparationResponseBodyDataError struct {
-	// The business error code for image preparation. Used to identify the failure type. For the specific cause, see the message.
+	// The business error code for image preparation. This code is used to identify the failure type. For the specific cause, see the message.
 	//
 	// example:
 	//
 	// ImageSyncFailed
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The specific cause of the failure. It may include underlying errors such as image not found, authentication failure, network timeout, or certificate verification error. Passwords, tokens, or authentication headers are not returned. A general description is returned if the underlying cause is not provided.
+	// The specific cause of the failure. This may include underlying errors such as image not found, authentication failure, network timeout, or certificate verification error. Passwords, tokens, and authentication headers are not returned. If the underlying system does not provide a cause, a general description is returned.
 	//
 	// example:
 	//

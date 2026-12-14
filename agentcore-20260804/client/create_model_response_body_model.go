@@ -24,7 +24,7 @@ type iCreateModelResponseBody interface {
 }
 
 type CreateModelResponseBody struct {
-	// The business status code. SUCCESS indicates success.
+	// The business status code. The value is SUCCESS for a successful request.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type CreateModelResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The model information after creation.
 	Data *CreateModelResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code. 200 indicates success.
+	// The HTTP status code. The value is 200 for a successful request.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ func (s *CreateModelResponseBody) Validate() error {
 }
 
 type CreateModelResponseBodyData struct {
-	// The model capability configurations.
+	// The model capability configuration.
 	Capabilities *CreateModelResponseBodyDataCapabilities `json:"capabilities,omitempty" xml:"capabilities,omitempty" type:"Struct"`
 	// The model connection ID.
 	//
@@ -140,7 +140,7 @@ type CreateModelResponseBodyData struct {
 	//
 	// 128000
 	ContextSize *int64 `json:"contextSize,omitempty" xml:"contextSize,omitempty"`
-	// The time when the resource was created, in RFC 3339 UTC format.
+	// The time when the resource was created. The time is in RFC 3339 UTC format.
 	//
 	// example:
 	//
@@ -152,7 +152,7 @@ type CreateModelResponseBodyData struct {
 	//
 	// description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The maximum number of output tokens supported by the model in a single generation.
+	// The maximum number of output tokens supported per generation.
 	//
 	// example:
 	//
@@ -170,7 +170,7 @@ type CreateModelResponseBodyData struct {
 	//
 	// qwen-max
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The time when the resource was last updated, in RFC 3339 UTC format.
+	// The time when the resource was last updated. The time is in RFC 3339 UTC format.
 	//
 	// example:
 	//
@@ -296,11 +296,11 @@ type CreateModelResponseBodyDataCapabilities struct {
 	Audio *bool `json:"audio,omitempty" xml:"audio,omitempty"`
 	// Specifies whether the model supports document input.
 	Document *bool `json:"document,omitempty" xml:"document,omitempty"`
-	// Specifies whether the model is able to invoke tool calling multiple times in a single response.
+	// Specifies whether the model is able to invoke multiple tool calling operations in a single response.
 	MultiToolCall *bool `json:"multiToolCall,omitempty" xml:"multiToolCall,omitempty"`
 	// Specifies whether the model supports reasoning capabilities.
 	Reasoning *bool `json:"reasoning,omitempty" xml:"reasoning,omitempty"`
-	// Specifies whether the model is able to invoke tool calling in a streaming manner.
+	// Specifies whether the model is able to invoke streaming tool calling.
 	StreamToolCall *bool `json:"streamToolCall,omitempty" xml:"streamToolCall,omitempty"`
 	// Specifies whether the model supports tool calling.
 	ToolCall *bool `json:"toolCall,omitempty" xml:"toolCall,omitempty"`

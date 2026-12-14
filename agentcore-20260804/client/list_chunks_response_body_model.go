@@ -44,7 +44,7 @@ type ListChunksResponseBody struct {
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
 	// The currently published chunks. Chunks within a single asset are sorted by chunkSeq. Chunks across assets are sorted by assetId and chunkSeq.
 	Items []*ListChunksResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The page size used for this request.
+	// The page size used for the current request.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type ListChunksResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The next token. Pass the nextToken from the previous response as is to continue pagination. If this parameter is empty, pagination ends.
+	// The token for the next page. Pass the nextToken from the previous response as is to continue pagination. If this parameter is empty, pagination ends.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type ListChunksResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 	// Indicates whether the request is successful.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The total number of chunks that meet the filter conditions in the current published generation of the asset. This parameter is returned only when assetId is specified. It is not returned for cross-asset queries.
+	// Returned only when assetId is specified. This parameter indicates the total number of chunks that meet the filter conditions in the current published generation of the asset. This parameter is not returned for cross-asset queries.
 	//
 	// example:
 	//
@@ -193,13 +193,13 @@ type ListChunksResponseBodyItems struct {
 	//
 	// 1
 	ChunkSeq *int32 `json:"chunkSeq,omitempty" xml:"chunkSeq,omitempty"`
-	// The number of UTF-16 code units in the chunk content, following the EB ChunkSize metric.
+	// The number of UTF-16 code units in the chunk content. This uses the same ChunkSize metric as EB.
 	//
 	// example:
 	//
 	// 512
 	ChunkSize *int32 `json:"chunkSize,omitempty" xml:"chunkSize,omitempty"`
-	// The opaque token passed back as is during updates. The token is verified against the current publish result at the beginning of the request. If the token has expired, an error is returned. After a pure enable or disable operation starts, the token does not follow new concurrent publish results. Do not parse or generate this token manually.
+	// The opaque token passed back as is during updates. The token is verified against the current publish result at the beginning of the request. If the token has expired, an error is returned. After a pure enable or disable operation starts, the token does not follow new concurrent publish results. Do not parse or generate this token.
 	//
 	// example:
 	//
@@ -217,7 +217,7 @@ type ListChunksResponseBodyItems struct {
 	//
 	// 2026-10-27T02:00:00Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// Indicates whether the chunk is enabled. Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
+	// Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
 	//
 	// example:
 	//
@@ -229,13 +229,13 @@ type ListChunksResponseBodyItems struct {
 	//
 	// guide.pdf
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// The location in the original file, following the EB positioning format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.
+	// Uses the EB location format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The old location is not returned if manual editing invalidates the mapping.
 	//
 	// example:
 	//
 	// p.3
 	SourceLocation *string `json:"sourceLocation,omitempty" xml:"sourceLocation,omitempty"`
-	// The hierarchical title path where the chunk is located. This parameter is not returned if the location cannot be determined.
+	// The hierarchical title path where the chunk is located. This parameter is not returned if the path cannot be located.
 	//
 	// example:
 	//

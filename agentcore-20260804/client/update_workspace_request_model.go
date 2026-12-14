@@ -9,6 +9,8 @@ type iUpdateWorkspaceRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetRegionId(v string) *UpdateWorkspaceRequest
+	GetRegionId() *string
 	SetBody(v *UpdateWorkspaceRequestBody) *UpdateWorkspaceRequest
 	GetBody() *UpdateWorkspaceRequestBody
 	SetClientToken(v string) *UpdateWorkspaceRequest
@@ -16,6 +18,12 @@ type iUpdateWorkspaceRequest interface {
 }
 
 type UpdateWorkspaceRequest struct {
+	// 工作空间所在的地域 ID。
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The update workspace request body.
 	Body *UpdateWorkspaceRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
 	// The client idempotency token.
@@ -34,12 +42,21 @@ func (s UpdateWorkspaceRequest) GoString() string {
 	return s.String()
 }
 
+func (s *UpdateWorkspaceRequest) GetRegionId() *string {
+	return s.RegionId
+}
+
 func (s *UpdateWorkspaceRequest) GetBody() *UpdateWorkspaceRequestBody {
 	return s.Body
 }
 
 func (s *UpdateWorkspaceRequest) GetClientToken() *string {
 	return s.ClientToken
+}
+
+func (s *UpdateWorkspaceRequest) SetRegionId(v string) *UpdateWorkspaceRequest {
+	s.RegionId = &v
+	return s
 }
 
 func (s *UpdateWorkspaceRequest) SetBody(v *UpdateWorkspaceRequestBody) *UpdateWorkspaceRequest {

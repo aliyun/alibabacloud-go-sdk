@@ -205,6 +205,10 @@ type ListWorkspacesResponseBodyItems struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// example:
+	//
+	// rg-acfm1234567890
+	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
 	// The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.
 	//
 	// example:
@@ -249,6 +253,10 @@ func (s *ListWorkspacesResponseBodyItems) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *ListWorkspacesResponseBodyItems) GetResourceGroupId() *string {
+	return s.ResourceGroupId
+}
+
 func (s *ListWorkspacesResponseBodyItems) GetStatus() *string {
 	return s.Status
 }
@@ -278,6 +286,11 @@ func (s *ListWorkspacesResponseBodyItems) SetNetworkConfiguration(v *ListWorkspa
 
 func (s *ListWorkspacesResponseBodyItems) SetRegionId(v string) *ListWorkspacesResponseBodyItems {
 	s.RegionId = &v
+	return s
+}
+
+func (s *ListWorkspacesResponseBodyItems) SetResourceGroupId(v string) *ListWorkspacesResponseBodyItems {
+	s.ResourceGroupId = &v
 	return s
 }
 

@@ -24,7 +24,7 @@ type iDeleteModelConnectionResponseBody interface {
 }
 
 type DeleteModelConnectionResponseBody struct {
-	// The business status code. The value is SUCCESS if the request succeeds.
+	// The business status code. A value of SUCCESS indicates success.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type DeleteModelConnectionResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The identifier of the model connection accepted for deletion.
 	Data *DeleteModelConnectionResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code. The value is 200 if the request succeeds.
+	// The HTTP status code. A value of 200 indicates success.
 	//
 	// example:
 	//

@@ -32,7 +32,7 @@ type DeleteImageCacheResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The delete image cache result.
+	// The image cache deletion result.
 	//
 	// This parameter is required.
 	Data *DeleteImageCacheResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
@@ -142,7 +142,7 @@ func (s *DeleteImageCacheResponseBody) Validate() error {
 }
 
 type DeleteImageCacheResponseBodyData struct {
-	// Indicates whether the deletion is in progress. The current implementation always returns false. To check the cache visibility, call GetImageCache or ListImageCaches.
+	// Indicates whether the deletion is still in progress. The current implementation always returns false. To confirm the visibility of the cache, call GetImageCache or ListImageCaches.
 	//
 	// This parameter is required.
 	//

@@ -62,7 +62,7 @@ func (s *CreateAgentIMChannelRequest) Validate() error {
 }
 
 type CreateAgentIMChannelRequestBody struct {
-	// The channel behavior configuration.
+	// The channel behavior configuration. The first phase supports controlling the display of the thinking process and tool calling.
 	ChannelConfig *CreateAgentIMChannelRequestBodyChannelConfig `json:"channelConfig,omitempty" xml:"channelConfig,omitempty" type:"Struct"`
 	// The IM channel type. Valid values: DINGTALK (DingTalk), FEISHU (Lark), and WECOM (WeCom).
 	//
@@ -72,19 +72,19 @@ type CreateAgentIMChannelRequestBody struct {
 	//
 	// DINGTALK
 	ChannelType *string `json:"channelType,omitempty" xml:"channelType,omitempty"`
-	// The channel credentials. You must pass all credential fields and ensure that the field values are non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.
+	// The channel credentials. All fields must be provided and their values must be non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.
 	//
 	// This parameter is required.
 	Credential map[string]*string `json:"credential,omitempty" xml:"credential,omitempty"`
 	// Specifies whether to enable the IM channel. Default value: true.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If you do not specify this parameter, the system automatically selects a protocol. If both protocols are supported, AG-UI is preferred.
+	// Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If not specified, the protocol is automatically selected. If both protocols are supported, AG-UI is preferred.
 	//
 	// example:
 	//
 	// OPENAI_CHAT_COMPLETIONS
 	ProtocolType *string `json:"protocolType,omitempty" xml:"protocolType,omitempty"`
-	// The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
+	// The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
 	//
 	// This parameter is required.
 	//

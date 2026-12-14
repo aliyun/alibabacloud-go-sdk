@@ -9,27 +9,27 @@ type iItemsI18nValue interface {
 	dara.Model
 	String() string
 	GoString() string
-	SetDescription(v string) *ItemsI18nValue
-	GetDescription() *string
 	SetName(v string) *ItemsI18nValue
 	GetName() *string
+	SetDescription(v string) *ItemsI18nValue
+	GetDescription() *string
 	SetReadme(v string) *ItemsI18nValue
 	GetReadme() *string
 }
 
 type ItemsI18nValue struct {
-	// The MCP service description in the specified language.
-	//
-	// example:
-	//
-	// MCP service for querying knowledge bases
-	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The MCP marketplace template name in the specified language.
 	//
 	// example:
 	//
 	// Knowledge Base
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The MCP service description in the specified language.
+	//
+	// example:
+	//
+	// MCP service for querying knowledge bases
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The readme of the MCP marketplace template in the specified language.
 	//
 	// example:
@@ -46,25 +46,25 @@ func (s ItemsI18nValue) GoString() string {
 	return s.String()
 }
 
-func (s *ItemsI18nValue) GetDescription() *string {
-	return s.Description
-}
-
 func (s *ItemsI18nValue) GetName() *string {
 	return s.Name
+}
+
+func (s *ItemsI18nValue) GetDescription() *string {
+	return s.Description
 }
 
 func (s *ItemsI18nValue) GetReadme() *string {
 	return s.Readme
 }
 
-func (s *ItemsI18nValue) SetDescription(v string) *ItemsI18nValue {
-	s.Description = &v
+func (s *ItemsI18nValue) SetName(v string) *ItemsI18nValue {
+	s.Name = &v
 	return s
 }
 
-func (s *ItemsI18nValue) SetName(v string) *ItemsI18nValue {
-	s.Name = &v
+func (s *ItemsI18nValue) SetDescription(v string) *ItemsI18nValue {
+	s.Description = &v
 	return s
 }
 

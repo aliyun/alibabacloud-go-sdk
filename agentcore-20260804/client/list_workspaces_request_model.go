@@ -13,6 +13,8 @@ type iListWorkspacesRequest interface {
 	GetMaxResults() *int32
 	SetNextToken(v string) *ListWorkspacesRequest
 	GetNextToken() *string
+	SetResourceGroupId(v string) *ListWorkspacesRequest
+	GetResourceGroupId() *string
 	SetSkip(v int32) *ListWorkspacesRequest
 	GetSkip() *int32
 }
@@ -30,6 +32,12 @@ type ListWorkspacesRequest struct {
 	//
 	// d29ya3NwYWNlLW9mZnNldDoyMA
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	// 指定时仅返回属于该资源组的工作空间。
+	//
+	// example:
+	//
+	// rg-acfm1234567890
+	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
 	// The number of workspaces to skip.
 	//
 	// example:
@@ -54,6 +62,10 @@ func (s *ListWorkspacesRequest) GetNextToken() *string {
 	return s.NextToken
 }
 
+func (s *ListWorkspacesRequest) GetResourceGroupId() *string {
+	return s.ResourceGroupId
+}
+
 func (s *ListWorkspacesRequest) GetSkip() *int32 {
 	return s.Skip
 }
@@ -65,6 +77,11 @@ func (s *ListWorkspacesRequest) SetMaxResults(v int32) *ListWorkspacesRequest {
 
 func (s *ListWorkspacesRequest) SetNextToken(v string) *ListWorkspacesRequest {
 	s.NextToken = &v
+	return s
+}
+
+func (s *ListWorkspacesRequest) SetResourceGroupId(v string) *ListWorkspacesRequest {
+	s.ResourceGroupId = &v
 	return s
 }
 

@@ -62,7 +62,7 @@ func (s *CreateModelRequest) Validate() error {
 }
 
 type CreateModelRequestBody struct {
-	// The model capability configurations.
+	// The model capability configuration.
 	Capabilities *CreateModelRequestBodyCapabilities `json:"capabilities,omitempty" xml:"capabilities,omitempty" type:"Struct"`
 	// The model connection ID.
 	//
@@ -84,7 +84,7 @@ type CreateModelRequestBody struct {
 	//
 	// description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The maximum number of output tokens supported by the model in a single generation.
+	// The maximum number of output tokens supported per generation.
 	//
 	// example:
 	//
@@ -176,11 +176,11 @@ type CreateModelRequestBodyCapabilities struct {
 	Audio *bool `json:"audio,omitempty" xml:"audio,omitempty"`
 	// Specifies whether the model supports document input.
 	Document *bool `json:"document,omitempty" xml:"document,omitempty"`
-	// Specifies whether the model is able to invoke tool calling multiple times in a single response.
+	// Specifies whether the model is able to invoke multiple tool calling operations in a single response.
 	MultiToolCall *bool `json:"multiToolCall,omitempty" xml:"multiToolCall,omitempty"`
 	// Specifies whether the model supports reasoning capabilities.
 	Reasoning *bool `json:"reasoning,omitempty" xml:"reasoning,omitempty"`
-	// Specifies whether the model is able to invoke tool calling in a streaming manner.
+	// Specifies whether the model is able to invoke streaming tool calling.
 	StreamToolCall *bool `json:"streamToolCall,omitempty" xml:"streamToolCall,omitempty"`
 	// Specifies whether the model supports tool calling.
 	ToolCall *bool `json:"toolCall,omitempty" xml:"toolCall,omitempty"`
