@@ -26,7 +26,7 @@ type BatchAddRgToSdnRequest struct {
 	//
 	// cn-hangzhou+dir-363353****
 	OfficeSiteId *string `json:"OfficeSiteId,omitempty" xml:"OfficeSiteId,omitempty"`
-	// The region of the workspace.
+	// The workspace region.
 	//
 	// example:
 	//

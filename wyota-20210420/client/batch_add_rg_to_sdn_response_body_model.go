@@ -22,7 +22,7 @@ type iBatchAddRgToSdnResponseBody interface {
 }
 
 type BatchAddRgToSdnResponseBody struct {
-	// The status code that indicates the business processing result. If the call fails, you can troubleshoot the issue by using this code and the error message.
+	// The status code that indicates the business processing result. If the call fails, you can troubleshoot the issue based on this code and the error message.
 	//
 	// example:
 	//
@@ -34,19 +34,19 @@ type BatchAddRgToSdnResponseBody struct {
 	//
 	// 400
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The error message returned when the call fails.
+	// The error message returned if the call fails.
 	//
 	// example:
 	//
 	// parameter error
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID used to trace the call.
+	// The request ID used to locate the call.
 	//
 	// example:
 	//
 	// 00000000-0000-4000-8000-000000000001
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. A value of true indicates that the call was successful, and a value of false indicates that the call failed.
+	// Indicates whether the call was successful. A value of true indicates success, and a value of false indicates failure.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 

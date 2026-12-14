@@ -20,11 +20,11 @@ type iModifySdnNameRequest interface {
 }
 
 type ModifySdnNameRequest struct {
-	// The name of the virtual leased line.
+	// The name of the virtual private line.
 	//
 	// example:
 	//
-	// Demo office leased line
+	// Demo office line
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The ID of the workspace.
 	//
@@ -38,7 +38,7 @@ type ModifySdnNameRequest struct {
 	//
 	// cn-hangzhou
 	OfficeSiteRegion *string `json:"OfficeSiteRegion,omitempty" xml:"OfficeSiteRegion,omitempty"`
-	// The ID of the virtual leased line.
+	// The ID of the virtual private line.
 	//
 	// example:
 	//

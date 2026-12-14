@@ -22,7 +22,7 @@ type iBatchUnbindDevicesResponseBody interface {
 }
 
 type BatchUnbindDevicesResponseBody struct {
-	// The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.
+	// The status code that indicates the business processing result. If the call fails, you can troubleshoot the issue by using this code and the error message.
 	//
 	// example:
 	//
@@ -40,13 +40,13 @@ type BatchUnbindDevicesResponseBody struct {
 	//
 	// parameter error
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID used to trace the call.
+	// The request ID used to locate the call.
 	//
 	// example:
 	//
 	// 00000000-0000-4000-8000-000000000001
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. true indicates success, and false indicates failure.
+	// Indicates whether the call is successful. A value of true indicates success, and a value of false indicates failure.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 

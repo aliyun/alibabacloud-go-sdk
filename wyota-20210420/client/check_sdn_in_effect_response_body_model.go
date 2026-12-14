@@ -24,13 +24,13 @@ type iCheckSdnInEffectResponseBody interface {
 }
 
 type CheckSdnInEffectResponseBody struct {
-	// The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.
+	// The status code that indicates the business processing result. If the call fails, you can use this code and the error message to troubleshoot the issue.
 	//
 	// example:
 	//
 	// PARAM_ERROR
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The check results for the current effective scope of the SDN configuration.
+	// The check result for the current effective scope of the SDN configuration.
 	//
 	// example:
 	//
@@ -48,13 +48,17 @@ type CheckSdnInEffectResponseBody struct {
 	//
 	// parameter error
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID, which is used to locate the call.
+	// The request ID used to trace the call.
 	//
 	// example:
 	//
 	// 00000000-0000-4000-8000-000000000001
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. A value of true indicates success, and a value of false indicates failure.
+	// Indicates whether the call was successful. Valid values:
+	//
+	// - true: The call was successful.
+	//
+	// - false: The call failed.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 

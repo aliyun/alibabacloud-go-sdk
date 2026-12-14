@@ -22,7 +22,7 @@ type GetOrCreateAgwBindTokenRequest struct {
 	//
 	// enterprise
 	MainBizType *string `json:"MainBizType,omitempty" xml:"MainBizType,omitempty"`
-	// The ID of the terminal group.
+	// The group ID.
 	//
 	// example:
 	//

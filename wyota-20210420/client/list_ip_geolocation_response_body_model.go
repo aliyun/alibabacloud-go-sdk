@@ -24,7 +24,7 @@ type iListIpGeolocationResponseBody interface {
 }
 
 type ListIpGeolocationResponseBody struct {
-	// The status code that indicates the business processing result. You can use this code along with the error message for troubleshooting when a call fails.
+	// The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ListIpGeolocationResponseBody struct {
 	//
 	// 00000000-0000-4000-8000-000000000001
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. Valid values: true: The call is successful. false: The call failed.
+	// Indicates whether the call is successful. Valid values: true: successful, false: failed.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -126,7 +126,7 @@ func (s *ListIpGeolocationResponseBody) Validate() error {
 }
 
 type ListIpGeolocationResponseBodyData struct {
-	// The list of locations for the public IP addresses of terminals.
+	// The list of locations of the public IP addresses of terminals.
 	LocationLists []*string `json:"LocationLists,omitempty" xml:"LocationLists,omitempty" type:"Repeated"`
 }
 

@@ -44,13 +44,13 @@ type GetOrCreateAgwBindTokenResponseBody struct {
 	//
 	// parameter error
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID used to locate this call.
+	// The request ID used to locate the call.
 	//
 	// example:
 	//
 	// 00000000-0000-4000-8000-000000000001
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. Valid values: true: Successful. false: Failed.
+	// Indicates whether the call was successful. A value of true indicates success, and a value of false indicates failure.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 

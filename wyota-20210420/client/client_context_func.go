@@ -176,7 +176,7 @@ func (client *Client) AutoUpgradeInOneGroupWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Adds the specified resource groups to a virtual Express Connect circuit in batches.
+// Adds the specified resource groups to a virtual circuit in batches.
 //
 // @param request - BatchAddRgToSdnRequest
 //
@@ -1673,6 +1673,82 @@ func (client *Client) ListUserBindInfosWithContext(ctx context.Context, request 
 
 // Summary:
 //
+// Performs a paging query for user-specific terminal management invitation codes under the current Alibaba Cloud account to check the usage status, validity period, and attached terminals of specified invitation codes.
+//
+// Description:
+//
+// To verify a management application, pass the InvitationCode returned during creation. A single user can have multiple invitation codes. A Status of USED indicates that the code has been bound, and BindTime is the completion time. If Status is ACTIVE and Uuid has a value, the device has occupied the code, but the binding is still pending confirmation. Only when an exact match record simultaneously meets the conditions of Status being ACTIVE, Expired being true, and Uuid being empty, it indicates that the code has expired and is not occupied by any device. If no record is found or an error occurs during the call, the binding result of the code cannot be determined.
+//
+// @param request - ListUserInvitationCodesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListUserInvitationCodesResponse
+func (client *Client) ListUserInvitationCodesWithContext(ctx context.Context, request *ListUserInvitationCodesRequest, runtime *dara.RuntimeOptions) (_result *ListUserInvitationCodesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.EndUserId) {
+		body["EndUserId"] = request.EndUserId
+	}
+
+	if !dara.IsNil(request.InvitationCode) {
+		body["InvitationCode"] = request.InvitationCode
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		body["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		body["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SearchKeyword) {
+		body["SearchKeyword"] = request.SearchKeyword
+	}
+
+	if !dara.IsNil(request.Status) {
+		body["Status"] = request.Status
+	}
+
+	if !dara.IsNil(request.TerminalGroupId) {
+		body["TerminalGroupId"] = request.TerminalGroupId
+	}
+
+	if !dara.IsNil(request.UserName) {
+		body["UserName"] = request.UserName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListUserInvitationCodes"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListUserInvitationCodesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the distribution of endpoint versions.
 //
 // @param request - ListVersionDistributionRequest
@@ -1733,7 +1809,7 @@ func (client *Client) ListVersionDistributionWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Modifies the name of a virtual leased line in a specified workspace.
+// Modifies the name of a virtual private line in a specified workspace.
 //
 // @param request - ModifySdnNameRequest
 //
@@ -2106,7 +2182,7 @@ func (client *Client) UnbindPasswordFreeLoginUserWithContext(ctx context.Context
 
 // Summary:
 //
-// Disassociates the specified on-premises device.
+// Disassociates a specified on-premises device.
 //
 // @param request - UnbindSdnDeviceRequest
 //

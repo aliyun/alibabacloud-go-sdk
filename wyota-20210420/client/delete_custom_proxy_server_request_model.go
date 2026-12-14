@@ -30,7 +30,7 @@ type DeleteCustomProxyServerRequest struct {
 	//
 	// cn-hangzhou
 	OfficeSiteRegion *string `json:"OfficeSiteRegion,omitempty" xml:"OfficeSiteRegion,omitempty"`
-	// The proxy ID.
+	// The ID of the proxy.
 	//
 	// example:
 	//

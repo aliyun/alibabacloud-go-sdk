@@ -24,13 +24,13 @@ type iUnbindSdnDeviceResponseBody interface {
 }
 
 type UnbindSdnDeviceResponseBody struct {
-	// The status code that indicates the business processing result. If the call fails, you can troubleshoot the issue based on the error message.
+	// The status code that indicates the processing result. If the call fails, you can use this code along with the error message for troubleshooting.
 	//
 	// example:
 	//
 	// PARAM_ERROR
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The processing result of disassociating the device.
+	// The result of the device disassociation operation.
 	Data *bool `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The HTTP status code.
 	//
@@ -44,7 +44,7 @@ type UnbindSdnDeviceResponseBody struct {
 	//
 	// parameter error
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID, which is used to trace the call.
+	// The request ID used to trace the call.
 	//
 	// example:
 	//
