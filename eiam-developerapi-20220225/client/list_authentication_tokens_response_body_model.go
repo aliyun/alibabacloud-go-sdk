@@ -20,21 +20,21 @@ type iListAuthenticationTokensResponseBody interface {
 }
 
 type ListAuthenticationTokensResponseBody struct {
-	// List of resource entities.
+	// The resource entity list.
 	Entities []*ListAuthenticationTokensResponseBodyEntities `json:"entities,omitempty" xml:"entities,omitempty" type:"Repeated"`
-	// Maximum number of records returned in this query.
+	// The maximum number of records returned for the current query.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int64 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// Token returned by this call. Use it for the next paged query to get the next page.
+	// The pagination token returned by the current call for the next page query. This token specifies the starting position index for the next page.
 	//
 	// example:
 	//
 	// NTxxxexample
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// Total number of resource entities that match the query criteria.
+	// The total number of resource entity records that meet the conditional query criteria.
 	//
 	// example:
 	//
@@ -100,29 +100,29 @@ func (s *ListAuthenticationTokensResponseBody) Validate() error {
 }
 
 type ListAuthenticationTokensResponseBodyEntities struct {
-	// Authentication token ID.
+	// The ID of the authentication token.
 	//
 	// example:
 	//
 	// atntkn_01kqflm0sxxx8nmdc1cb5dskxxxxx
 	AuthenticationTokenId *string `json:"authenticationTokenId,omitempty" xml:"authenticationTokenId,omitempty"`
-	// Authentication token type. Valid values:
+	// The type of the authentication token. Valid values:
 	//
 	// - jwt: JWT authentication token
 	//
-	// - oauth_access_token: OAuth Access Token authentication token
+	// - oauth_access_token: OAuth access token
 	//
 	// example:
 	//
 	// jwt
 	AuthenticationTokenType *string `json:"authenticationTokenType,omitempty" xml:"authenticationTokenType,omitempty"`
-	// ID of the authentication token consumer.
+	// The ID of the authentication token consumer.
 	//
 	// example:
 	//
 	// test_jwt_subject
 	ConsumerId *string `json:"consumerId,omitempty" xml:"consumerId,omitempty"`
-	// Type of the authentication token consumer. Valid values:
+	// The type of the authentication token consumer. Valid values:
 	//
 	// - application: Application
 	//
@@ -132,19 +132,19 @@ type ListAuthenticationTokensResponseBodyEntities struct {
 	//
 	// custom
 	ConsumerType *string `json:"consumerType,omitempty" xml:"consumerType,omitempty"`
-	// Creation time of the authentication token, as a UNIX timestamp in milliseconds.
+	// The time when the authentication token was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1649830225000
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// ID of the authentication token creator.
+	// The ID of the authentication token creator.
 	//
 	// example:
 	//
 	// app_ngtkgrrxxxxktg5eao6z4xxxxx
 	CreatorId *string `json:"creatorId,omitempty" xml:"creatorId,omitempty"`
-	// Type of the authentication token creator. Valid values:
+	// The type of the authentication token creator. Valid values:
 	//
 	// - application: Application
 	//
@@ -152,19 +152,19 @@ type ListAuthenticationTokensResponseBodyEntities struct {
 	//
 	// application
 	CreatorType *string `json:"creatorType,omitempty" xml:"creatorType,omitempty"`
-	// Credential provider ID.
+	// The ID of the credential provider.
 	//
 	// example:
 	//
 	// atp_01kr2cmj5gxxx4fvmls2e93dxxxxx
 	CredentialProviderId *string `json:"credentialProviderId,omitempty" xml:"credentialProviderId,omitempty"`
-	// Expiration time of the authentication token, as a UNIX timestamp in milliseconds.
+	// The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1772693568000
 	ExpirationTime *int64 `json:"expirationTime,omitempty" xml:"expirationTime,omitempty"`
-	// Instance ID.
+	// The instance ID.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ type ListAuthenticationTokensResponseBodyEntities struct {
 	//
 	// false
 	Revoked *bool `json:"revoked,omitempty" xml:"revoked,omitempty"`
-	// Last update time of the authentication token, as a UNIX timestamp in milliseconds.
+	// The time when the authentication token was updated. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

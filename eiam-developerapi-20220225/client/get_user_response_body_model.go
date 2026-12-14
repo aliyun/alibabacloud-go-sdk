@@ -60,25 +60,25 @@ type iGetUserResponseBody interface {
 }
 
 type GetUserResponseBody struct {
-	// The time when the account expires. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The expiration time of the account. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1652085686179
 	AccountExpireTime *int64 `json:"accountExpireTime,omitempty" xml:"accountExpireTime,omitempty"`
-	// The time when the account was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The creation time of the account. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1652085686179
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The extended fields of the account.
+	// The list of extended fields of the account.
 	CustomFields []*GetUserResponseBodyCustomFields `json:"customFields,omitempty" xml:"customFields,omitempty" type:"Repeated"`
 	// The description of the account.
 	//
 	// example:
 	//
-	// 测试账户
+	// Test account
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the account.
 	//
@@ -86,19 +86,19 @@ type GetUserResponseBody struct {
 	//
 	// display_name001
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The email address of the user.
+	// The email address.
 	//
 	// example:
 	//
 	// example@example.com
 	Email *string `json:"email,omitempty" xml:"email,omitempty"`
-	// Indicates whether the email address has been verified. A value of true indicates that the email address has been verified by the user or has been set to the verified status by the administrator. A value of false indicates that the email address has not been verified.
+	// Indicates whether the email address is verified. A value of true indicates that the email address has been verified by the user or set as verified by the administrator. A value of false indicates that the email address is not verified.
 	//
 	// example:
 	//
 	// true
 	EmailVerified *bool `json:"emailVerified,omitempty" xml:"emailVerified,omitempty"`
-	// The groups to which the account belongs.
+	// The list of groups to which the account belongs.
 	Groups []*GetUserResponseBodyGroups `json:"groups,omitempty" xml:"groups,omitempty" type:"Repeated"`
 	// The instance ID.
 	//
@@ -106,13 +106,13 @@ type GetUserResponseBody struct {
 	//
 	// idaas_ue2jvisn35ea5lmthk267xxxxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The time when the account lock expires. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The expiration time of the account lock. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1652085686179
 	LockExpireTime *int64 `json:"lockExpireTime,omitempty" xml:"lockExpireTime,omitempty"`
-	// The organizational units to which the account belongs.
+	// The list of organizations to which the account belongs.
 	OrganizationalUnits []*GetUserResponseBodyOrganizationalUnits `json:"organizationalUnits,omitempty" xml:"organizationalUnits,omitempty" type:"Repeated"`
 	// Indicates whether the password is set.
 	//
@@ -120,51 +120,55 @@ type GetUserResponseBody struct {
 	//
 	// true
 	PasswordSet *bool `json:"passwordSet,omitempty" xml:"passwordSet,omitempty"`
-	// The mobile number of the user who owns the account.
+	// The phone number of the account.
 	//
 	// example:
 	//
 	// 156xxxxxxx
 	PhoneNumber *string `json:"phoneNumber,omitempty" xml:"phoneNumber,omitempty"`
-	// Indicates whether the mobile number has been verified. A value of true indicates that the mobile number has been verified by the user or has been set to the verified status by the administrator. A value of false indicates that the mobile number has not been verified.
+	// Indicates whether the phone number is verified. A value of true indicates that the phone number has been verified by the user or set as verified by the administrator. A value of false indicates that the phone number is not verified.
 	//
 	// example:
 	//
 	// true
 	PhoneNumberVerified *bool `json:"phoneNumberVerified,omitempty" xml:"phoneNumberVerified,omitempty"`
-	// The country code of the mobile number. For example, the country code of China is 86 without 00 or +.
+	// The phone region code. For example, the region code for the Chinese mainland is 86, without 00 or +.
 	//
 	// example:
 	//
 	// 86
 	PhoneRegion *string `json:"phoneRegion,omitempty" xml:"phoneRegion,omitempty"`
-	// The ID of the primary organizational unit of the account.
+	// The ID of the primary organization to which the account belongs.
 	//
 	// example:
 	//
 	// ou_wovwffm62xifdziem7an7xxxxx
 	PrimaryOrganizationalUnitId *string `json:"primaryOrganizationalUnitId,omitempty" xml:"primaryOrganizationalUnitId,omitempty"`
-	// The time when the account was registered. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The registration time of the account. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1652085686179
 	RegisterTime *int64 `json:"registerTime,omitempty" xml:"registerTime,omitempty"`
-	// The status of the account. Valid values: enabled disabled
+	// The status of the account. Valid values:
+	//
+	// - enabled: Enabled.
+	//
+	// - disabled: Disabled.
 	//
 	// example:
 	//
 	// enabled
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The time when the account was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The last update time of the account. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1652085686179
 	UpdateTime *int64 `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
-	// The external ID of the account. The external ID can be used to map external data to the data of the account in EIAM of Identity as a Service (IDaaS). By default, the external ID is the account ID.
+	// The external ID of the account. It is used to map external data to the IDaaS account. The default value is the IDaaS account ID.
 	//
-	// Note: For accounts with the same source type and source ID, each account has a unique external ID.
+	// Note: The external ID is unique within the same source type and source ID.
 	//
 	// example:
 	//
@@ -178,7 +182,7 @@ type GetUserResponseBody struct {
 	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
 	// The source ID of the account.
 	//
-	// If the account was created in IDaaS, its source ID is the ID of the IDaaS instance. If the account was imported, its source ID is the enterprise ID in the source. For example, if the account was imported from DingTalk, its source ID is the corpId value of the enterprise in DingTalk.
+	// For self-managed accounts, the default value is the instance ID. For other types, the value corresponds to the enterprise ID of the respective source. For example, for accounts imported from DingTalk, the value is the corpId of the DingTalk enterprise.
 	//
 	// example:
 	//
@@ -186,19 +190,19 @@ type GetUserResponseBody struct {
 	UserSourceId *string `json:"userSourceId,omitempty" xml:"userSourceId,omitempty"`
 	// The source type of the account. Valid values:
 	//
-	// - build_in: The account was created in IDaaS.
+	// - build_in: self-managed.
 	//
-	// - ding_talk: The account was imported from DingTalk.
+	// - ding_talk: imported from DingTalk.
 	//
-	// - ad: The account was imported from Microsoft Active Directory (AD).
+	// - ad: imported from AD.
 	//
-	// - ldap: The account was imported from a Lightweight Directory Access Protocol (LDAP) service.
+	// - ldap: imported from LDAP.
 	//
 	// example:
 	//
 	// build_in
 	UserSourceType *string `json:"userSourceType,omitempty" xml:"userSourceType,omitempty"`
-	// The username of the account.
+	// The username.
 	//
 	// example:
 	//
@@ -462,17 +466,19 @@ func (s *GetUserResponseBody) Validate() error {
 }
 
 type GetUserResponseBodyCustomFields struct {
-	// The name of the extended field.
+	// The identifier of the extended field.
 	//
 	// example:
 	//
-	// xxxx
+	// age
 	FieldName *string `json:"fieldName,omitempty" xml:"fieldName,omitempty"`
-	// The value of the extended field. Field values are returned as strings regardless of the data types of the fields. For example, true or false is returned for a Boolean field.
+	// The field value.
+	//
+	// Field values of any data type are returned as strings. For example, a Boolean value is returned as "true" or "false".
 	//
 	// example:
 	//
-	// 字段数据值
+	// Field value
 	FieldValue *string `json:"fieldValue,omitempty" xml:"fieldValue,omitempty"`
 }
 
@@ -567,19 +573,19 @@ func (s *GetUserResponseBodyGroups) Validate() error {
 }
 
 type GetUserResponseBodyOrganizationalUnits struct {
-	// The ID of the organizational unit.
+	// The organization ID.
 	//
 	// example:
 	//
 	// ou_wovwffm62xifdziem7an7xxxxx
 	OrganizationalUnitId *string `json:"organizationalUnitId,omitempty" xml:"organizationalUnitId,omitempty"`
-	// The name of the organizational unit.
+	// The organization name.
 	//
 	// example:
 	//
 	// name001
 	OrganizationalUnitName *string `json:"organizationalUnitName,omitempty" xml:"organizationalUnitName,omitempty"`
-	// Indicates whether the organizational unit is the primary organizational unit.
+	// Indicates whether the organization is the primary organization.
 	//
 	// example:
 	//

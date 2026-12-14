@@ -82,7 +82,7 @@ type ListUsersResponseBodyData struct {
 	//
 	// example:
 	//
-	// 测试账户
+	// Test account
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the account.
 	//

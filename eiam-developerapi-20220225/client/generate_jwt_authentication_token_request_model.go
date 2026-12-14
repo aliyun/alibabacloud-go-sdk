@@ -26,11 +26,11 @@ type iGenerateJwtAuthenticationTokenRequest interface {
 }
 
 type GenerateJwtAuthenticationTokenRequest struct {
-	// The \\`aud\\` field of the JWT.
+	// The aud field of the JWT.
 	//
 	// This parameter is required.
 	Audiences []*string `json:"audiences,omitempty" xml:"audiences,omitempty" type:"Repeated"`
-	// Credential provider identity.
+	// The credential provider identifier.
 	//
 	// This parameter is required.
 	//
@@ -38,11 +38,13 @@ type GenerateJwtAuthenticationTokenRequest struct {
 	//
 	// test_example_identifier
 	CredentialProviderIdentifier *string `json:"credentialProviderIdentifier,omitempty" xml:"credentialProviderIdentifier,omitempty"`
-	// Custom claims.
+	// The custom claims.
 	//
-	// 	Notice:
+	// 	Notice: The claims are in key-value pairs, where the keys must be of the string type.
 	//
-	// Key-value pairs. Keys must be strings.
+	// example:
+	//
+	// {"department":"engineering"}
 	CustomClaims map[string]interface{} `json:"customClaims,omitempty" xml:"customClaims,omitempty"`
 	// The validity period of the JWT, in seconds.
 	//
@@ -50,19 +52,19 @@ type GenerateJwtAuthenticationTokenRequest struct {
 	//
 	// 900
 	Expiration *int32 `json:"expiration,omitempty" xml:"expiration,omitempty"`
-	// Whether the generated JWT needs to include a "derived short token".
+	// Specifies whether to include a derived short token when generating the JWT.
 	//
 	// example:
 	//
 	// true
 	IncludeDerivedShortToken *bool `json:"includeDerivedShortToken,omitempty" xml:"includeDerivedShortToken,omitempty"`
-	// The \\`iss\\` field of the JWT.
+	// The iss field of the JWT.
 	//
 	// example:
 	//
 	// https://test.issuer.com
 	Issuer *string `json:"issuer,omitempty" xml:"issuer,omitempty"`
-	// The \\`sub\\` field of the JWT.
+	// The sub field of the JWT.
 	//
 	// This parameter is required.
 	//

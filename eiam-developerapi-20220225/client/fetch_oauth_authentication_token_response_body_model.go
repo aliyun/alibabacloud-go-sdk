@@ -48,7 +48,7 @@ type FetchOAuthAuthenticationTokenResponseBody struct {
 	AuthenticationTokenId *string `json:"authenticationTokenId,omitempty" xml:"authenticationTokenId,omitempty"`
 	// The authentication token type.
 	//
-	// > The value is fixed as `oauth_access_token`, indicating an OAuth Access Token type authentication token.
+	// > The value is fixed as `oauth_access_token`, which indicates an OAuth access token.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type FetchOAuthAuthenticationTokenResponseBody struct {
 	//
 	// application
 	ConsumerType *string `json:"consumerType,omitempty" xml:"consumerType,omitempty"`
-	// The creation time of the authentication token. This value is a UNIX timestamp in milliseconds.
+	// The time when the authentication token was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -90,7 +90,7 @@ type FetchOAuthAuthenticationTokenResponseBody struct {
 	//
 	// atp_01kr2cmj5gxxx4fvmls2e93dxxxxx
 	CredentialProviderId *string `json:"credentialProviderId,omitempty" xml:"credentialProviderId,omitempty"`
-	// The expiration time of the authentication token. This value is a UNIX timestamp in milliseconds.
+	// The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -102,9 +102,9 @@ type FetchOAuthAuthenticationTokenResponseBody struct {
 	//
 	// idaas_ue2jvisn35ea5lmthk267xxxxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The content of the OAuth Access Token type authentication token.
+	// The content of the OAuth access token.
 	OauthAccessTokenContent *FetchOAuthAuthenticationTokenResponseBodyOauthAccessTokenContent `json:"oauthAccessTokenContent,omitempty" xml:"oauthAccessTokenContent,omitempty" type:"Struct"`
-	// The authorization session of the OAuth user_federation flow. Returned during first-time authorization or when user interaction is required.
+	// The authorization session of the OAuth user_federation flow. This parameter is returned during the initial authorization or when user interaction is required.
 	OauthAuthorizationSession *FetchOAuthAuthenticationTokenResponseBodyOauthAuthorizationSession `json:"oauthAuthorizationSession,omitempty" xml:"oauthAuthorizationSession,omitempty" type:"Struct"`
 	// Indicates whether the authentication token is revoked.
 	//
@@ -112,7 +112,7 @@ type FetchOAuthAuthenticationTokenResponseBody struct {
 	//
 	// false
 	Revoked *bool `json:"revoked,omitempty" xml:"revoked,omitempty"`
-	// The update time of the authentication token. This value is a UNIX timestamp in milliseconds.
+	// The time when the authentication token was updated. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -269,19 +269,19 @@ func (s *FetchOAuthAuthenticationTokenResponseBody) Validate() error {
 }
 
 type FetchOAuthAuthenticationTokenResponseBodyOauthAccessTokenContent struct {
-	// The access_token field in the OAuth protocol token endpoint response.
+	// The access_token field in the token endpoint response of the OAuth protocol.
 	//
 	// example:
 	//
 	// DgEBAGP2xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	AccessTokenValue *string `json:"accessTokenValue,omitempty" xml:"accessTokenValue,omitempty"`
-	// The scope field in the OAuth protocol token endpoint response.
+	// The scope field in the token endpoint response of the OAuth protocol.
 	//
 	// example:
 	//
 	// example:test_01 example:test_02
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
-	// The token_type field in the OAuth protocol token endpoint response.
+	// The token_type field in the token endpoint response of the OAuth protocol.
 	//
 	// example:
 	//

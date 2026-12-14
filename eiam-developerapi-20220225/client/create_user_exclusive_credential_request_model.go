@@ -28,7 +28,7 @@ type iCreateUserExclusiveCredentialRequest interface {
 }
 
 type CreateUserExclusiveCredentialRequest struct {
-	// The credential content.
+	// The content of the credential.
 	//
 	// This parameter is required.
 	CredentialContent *CreateUserExclusiveCredentialRequestCredentialContent `json:"credentialContent,omitempty" xml:"credentialContent,omitempty" type:"Struct"`
@@ -54,11 +54,11 @@ type CreateUserExclusiveCredentialRequest struct {
 	//
 	// credential_name
 	CredentialName *string `json:"credentialName,omitempty" xml:"credentialName,omitempty"`
-	// The scenarios label of the credential. Valid values:
+	// The Scenarios label of the credential. Valid values:
 	//
-	// - llm: large language model.
+	// - llm: Large language model.
 	//
-	// - saas: third-party SaaS service.
+	// - saas: Third-party SaaS service.
 	//
 	// example:
 	//
@@ -66,9 +66,9 @@ type CreateUserExclusiveCredentialRequest struct {
 	CredentialScenarioLabel *string `json:"credentialScenarioLabel,omitempty" xml:"credentialScenarioLabel,omitempty"`
 	// The credential type. Valid values:
 	//
-	// - api_key: API Key authentication credential.
+	// - api_key: API key credential.
 	//
-	// - oauth_client: OAuth client authentication credential.
+	// - oauth_client: OAuth client credential.
 	//
 	// This parameter is required.
 	//
@@ -76,13 +76,13 @@ type CreateUserExclusiveCredentialRequest struct {
 	//
 	// api_key
 	CredentialType *string `json:"credentialType,omitempty" xml:"credentialType,omitempty"`
-	// The credential description.
+	// The description of the credential.
 	//
 	// example:
 	//
 	// credential_description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Specifies whether to return the encrypted ciphertext of the credential.
+	// Specifies whether to return the ciphertext of the encrypted credential.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ func (s *CreateUserExclusiveCredentialRequest) Validate() error {
 }
 
 type CreateUserExclusiveCredentialRequestCredentialContent struct {
-	// The credential content for the API Key credential type.
+	// The credential content for the API key type.
 	ApiKeyContent *CreateUserExclusiveCredentialRequestCredentialContentApiKeyContent `json:"apiKeyContent,omitempty" xml:"apiKeyContent,omitempty" type:"Struct"`
 }
 
@@ -211,7 +211,7 @@ func (s *CreateUserExclusiveCredentialRequestCredentialContent) Validate() error
 }
 
 type CreateUserExclusiveCredentialRequestCredentialContentApiKeyContent struct {
-	// The value of the API Key.
+	// The value of the API key.
 	//
 	// This parameter is required.
 	//

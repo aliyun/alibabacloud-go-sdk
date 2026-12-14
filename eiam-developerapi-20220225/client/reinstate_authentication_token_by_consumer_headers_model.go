@@ -17,9 +17,9 @@ type iReinstateAuthenticationTokenByConsumerHeaders interface {
 
 type ReinstateAuthenticationTokenByConsumerHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// The authentication information. Format: Bearer ${access_token}.
+	// The authentication information. The format is Bearer ${access_token}.
 	//
-	// > Enter the Access Token issued by IDaaS.
+	// > Enter the access token issued by IDaaS.
 	//
 	// This parameter is required.
 	//

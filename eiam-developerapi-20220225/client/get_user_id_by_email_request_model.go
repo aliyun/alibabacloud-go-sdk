@@ -14,7 +14,7 @@ type iGetUserIdByEmailRequest interface {
 }
 
 type GetUserIdByEmailRequest struct {
-	// The email address of the user who owns the account.
+	// The email address of the account.
 	//
 	// This parameter is required.
 	//

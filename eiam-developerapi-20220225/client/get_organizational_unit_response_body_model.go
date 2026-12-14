@@ -32,17 +32,17 @@ type iGetOrganizationalUnitResponseBody interface {
 }
 
 type GetOrganizationalUnitResponseBody struct {
-	// The time when the organizational unit was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1652083425923
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The description of the organizational unit.
+	// The description.
 	//
 	// example:
 	//
-	// xxxxx
+	// R&D department
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The instance ID.
 	//
@@ -50,51 +50,51 @@ type GetOrganizationalUnitResponseBody struct {
 	//
 	// idaas_ue2jvisn35ea5lmthk267xxxxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The external ID of the organizational unit.
+	// The external ID.
 	//
 	// example:
 	//
 	// id_wovwffm62xifdziem7an7xxxxx
 	OrganizationalUnitExternalId *string `json:"organizationalUnitExternalId,omitempty" xml:"organizationalUnitExternalId,omitempty"`
-	// The ID of the organizational unit.
+	// The organizational unit ID.
 	//
 	// example:
 	//
 	// ou_wovwffm62xifdziem7an7xxxxx
 	OrganizationalUnitId *string `json:"organizationalUnitId,omitempty" xml:"organizationalUnitId,omitempty"`
-	// The name of the organizational unit.
+	// The organizational unit name.
 	//
 	// example:
 	//
 	// name001
 	OrganizationalUnitName *string `json:"organizationalUnitName,omitempty" xml:"organizationalUnitName,omitempty"`
-	// The source ID of the organizational unit.
+	// The source ID.
 	//
 	// example:
 	//
 	// id_wovwffm62xifdziem7an7xxxxx
 	OrganizationalUnitSourceId *string `json:"organizationalUnitSourceId,omitempty" xml:"organizationalUnitSourceId,omitempty"`
-	// The source type of the organizational unit. Valid values:
+	// The source type. Valid values:
 	//
-	// - build_in: The organizational unit was created in Identity as a Service (IDaaS).
+	// - build_in: Self-managed.
 	//
-	// - ding_talk: The organizational unit was imported from DingTalk.
+	// - ding_talk: Imported from DingTalk.
 	//
-	// - ad: The organizational unit was imported from Microsoft Active Directory (AD).
+	// - ad: Imported from AD.
 	//
-	// - ldap: The organizational unit was imported from a Lightweight Directory Access Protocol (LDAP) service.
+	// - ldap: Imported from LDAP.
 	//
 	// example:
 	//
 	// build_in
 	OrganizationalUnitSourceType *string `json:"organizationalUnitSourceType,omitempty" xml:"organizationalUnitSourceType,omitempty"`
-	// The ID of the parent organizational unit.
+	// The parent organizational unit ID.
 	//
 	// example:
 	//
 	// ou_wovwffm62xifdziem7an7xxxxx
 	ParentId *string `json:"parentId,omitempty" xml:"parentId,omitempty"`
-	// The time when the organizational unit was last updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The last update time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

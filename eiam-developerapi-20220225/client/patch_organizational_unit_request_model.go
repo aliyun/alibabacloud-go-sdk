@@ -20,7 +20,7 @@ type PatchOrganizationalUnitRequest struct {
 	//
 	// example:
 	//
-	// 测试组织
+	// Test organization
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The name of the organizational unit.
 	//

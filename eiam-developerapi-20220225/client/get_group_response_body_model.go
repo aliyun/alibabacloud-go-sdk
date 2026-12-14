@@ -30,7 +30,7 @@ type iGetGroupResponseBody interface {
 }
 
 type GetGroupResponseBody struct {
-	// The time when the group was created. The value is a UNIX timestamp. Unit: milliseconds.
+	// The time when the group was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -60,13 +60,13 @@ type GetGroupResponseBody struct {
 	//
 	// name_test
 	GroupName *string `json:"groupName,omitempty" xml:"groupName,omitempty"`
-	// The source ID of the group.
+	// The group source ID.
 	//
 	// example:
 	//
 	// idaas_ue2jvisn35ea5lmthk267xxxxx
 	GroupSourceId *string `json:"groupSourceId,omitempty" xml:"groupSourceId,omitempty"`
-	// The source type of the group. Valid values: build_in, ding_talk, ad, and ldap.
+	// The group source type. Valid values: build_in (custom), ding_talk (DingTalk import), ad (AD import), and ldap (LDAP import).
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type GetGroupResponseBody struct {
 	//
 	// idaas_ue2jvisn35ea5lmthk267xxxxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The time when the group was last updated. The value is a UNIX timestamp. Unit: milliseconds.
+	// The time when the group was last updated. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

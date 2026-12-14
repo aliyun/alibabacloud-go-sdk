@@ -16,7 +16,7 @@ type iRevokeAuthenticationTokenByConsumerRequest interface {
 }
 
 type RevokeAuthenticationTokenByConsumerRequest struct {
-	// Consumer ID of the authentication token.
+	// The ID of the authentication token consumer.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type RevokeAuthenticationTokenByConsumerRequest struct {
 	//
 	// test_jwt_subject
 	ConsumerId *string `json:"consumerId,omitempty" xml:"consumerId,omitempty"`
-	// Credential provider identifier.
+	// The identifier of the credential provider.
 	//
 	// This parameter is required.
 	//

@@ -14,7 +14,7 @@ type iCreateUserResponseBody interface {
 }
 
 type CreateUserResponseBody struct {
-	// The user ID.
+	// The account ID.
 	//
 	// example:
 	//

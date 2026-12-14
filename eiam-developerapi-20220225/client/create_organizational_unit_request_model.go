@@ -20,21 +20,19 @@ type iCreateOrganizationalUnitRequest interface {
 }
 
 type CreateOrganizationalUnitRequest struct {
-	// The description of the organizational unit.
+	// The description of the organizational unit. The maximum length is 128 characters.
 	//
 	// example:
 	//
-	// 测试组织
+	// Test organizational unit
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The external ID of the organizational unit. The external ID can be used to map external data to the data of the organizational unit in Employee Identity and Access Management (EIAM) of Identity as a Service (IDaaS). By default, the external ID is the organizational unit ID.
-	//
-	// For organizational units with the same source type and source ID, each organizational unit has a unique external ID.
+	// The external ID of the organizational unit. This ID is used to map external data to IDaaS organizational units. Default value: the ID of the IDaaS organizational unit. The maximum length is 64 characters.
 	//
 	// example:
 	//
 	// ou_wovwffm62xifdziem7an7xxxxx
 	OrganizationalUnitExternalId *string `json:"organizationalUnitExternalId,omitempty" xml:"organizationalUnitExternalId,omitempty"`
-	// The name of the organizational unit.
+	// The name of the organizational unit. The maximum length is 64 characters.
 	//
 	// This parameter is required.
 	//

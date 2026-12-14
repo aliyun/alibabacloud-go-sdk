@@ -46,7 +46,7 @@ type ObtainJwtAuthenticationTokenResponseBody struct {
 	AuthenticationTokenId *string `json:"authenticationTokenId,omitempty" xml:"authenticationTokenId,omitempty"`
 	// The type of the authentication token.
 	//
-	// > The value is always `jwt`, indicating a JWT-based authentication token.
+	// > The value is fixed as `jwt`, which indicates a JWT authentication token.
 	//
 	// example:
 	//
@@ -58,31 +58,31 @@ type ObtainJwtAuthenticationTokenResponseBody struct {
 	//
 	// test_jwt_subject
 	ConsumerId *string `json:"consumerId,omitempty" xml:"consumerId,omitempty"`
-	// The type of entity that consumes the authentication token. Valid values:
+	// The type of the authentication token consumer. Valid values:
 	//
-	// - `application`: The token is consumed by an application.
+	// - application: application
 	//
-	// - `custom`: Indicates a user-defined consumer.
+	// - custom: custom type
 	//
 	// example:
 	//
 	// custom
 	ConsumerType *string `json:"consumerType,omitempty" xml:"consumerType,omitempty"`
-	// The creation time of the authentication token, provided as a Unix timestamp in milliseconds.
+	// The creation time of the authentication token. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1649830225000
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The ID of the authentication token\\"s creator.
+	// The ID of the authentication token creator.
 	//
 	// example:
 	//
 	// app_ngtkgrrxxxxktg5eao6z4xxxxx
 	CreatorId *string `json:"creatorId,omitempty" xml:"creatorId,omitempty"`
-	// The type of the entity that created the authentication token. Valid value:
+	// The type of the authentication token creator. Valid values:
 	//
-	// - `application`: The token was created by an application.
+	// - application: application
 	//
 	// example:
 	//
@@ -94,27 +94,27 @@ type ObtainJwtAuthenticationTokenResponseBody struct {
 	//
 	// atp_01kr2cmj5gxxx4fvmls2e93dxxxxx
 	CredentialProviderId *string `json:"credentialProviderId,omitempty" xml:"credentialProviderId,omitempty"`
-	// The expiration time of the authentication token, provided as a Unix timestamp in milliseconds.
+	// The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1772693568000
 	ExpirationTime *int64 `json:"expirationTime,omitempty" xml:"expirationTime,omitempty"`
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//
 	// idaas_ue2jvisn35ea5lmthk267xxxxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The content of the JWT-based authentication token.
+	// The content of the JWT authentication token.
 	JwtContent *ObtainJwtAuthenticationTokenResponseBodyJwtContent `json:"jwtContent,omitempty" xml:"jwtContent,omitempty" type:"Struct"`
-	// Indicates whether the authentication token has been revoked.
+	// Indicates whether the authentication token is revoked.
 	//
 	// example:
 	//
 	// false
 	Revoked *bool `json:"revoked,omitempty" xml:"revoked,omitempty"`
-	// The time the authentication token was last updated, provided as a Unix timestamp in milliseconds.
+	// The update time of the authentication token. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -257,7 +257,7 @@ func (s *ObtainJwtAuthenticationTokenResponseBody) Validate() error {
 }
 
 type ObtainJwtAuthenticationTokenResponseBodyJwtContent struct {
-	// A short token derived from the JWT.
+	// The derived short token of the JWT.
 	//
 	// example:
 	//

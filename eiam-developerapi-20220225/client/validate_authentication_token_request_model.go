@@ -16,9 +16,9 @@ type iValidateAuthenticationTokenRequest interface {
 }
 
 type ValidateAuthenticationTokenRequest struct {
-	// The original authentication token.
+	// The raw authentication token.
 	//
-	// > Pass either the original authentication token or a derived short token.
+	// > You can pass either the raw authentication token or a derived short token.
 	//
 	// This parameter is required.
 	//
@@ -26,15 +26,13 @@ type ValidateAuthenticationTokenRequest struct {
 	//
 	// eyJhbGciOixxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	Token *string `json:"token,omitempty" xml:"token,omitempty"`
-	// A hint about the type of the authentication token.
+	// The authentication token type hint.
 	//
-	// 	Notice:
-	//
-	// No value is currently required for this parameter.
+	// 	Notice: Currently, no value is required.</notice>
 	//
 	// example:
 	//
-	// -
+	// access_token
 	TokenTypeHint *string `json:"token_type_hint,omitempty" xml:"token_type_hint,omitempty"`
 }
 

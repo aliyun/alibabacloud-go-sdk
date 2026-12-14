@@ -14,7 +14,7 @@ type iAddUsersToGroupRequest interface {
 }
 
 type AddUsersToGroupRequest struct {
-	// The account IDs.
+	// The list of account IDs.
 	//
 	// This parameter is required.
 	//

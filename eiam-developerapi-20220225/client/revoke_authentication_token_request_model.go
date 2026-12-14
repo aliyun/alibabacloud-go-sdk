@@ -16,9 +16,9 @@ type iRevokeAuthenticationTokenRequest interface {
 }
 
 type RevokeAuthenticationTokenRequest struct {
-	// Original authentication token.
+	// The plaintext of the authentication token.
 	//
-	// > You can pass either the original authentication token or a derived short token.
+	// > You can pass either the plaintext of the authentication token or a derived short token of the authentication token.
 	//
 	// This parameter is required.
 	//
@@ -26,15 +26,13 @@ type RevokeAuthenticationTokenRequest struct {
 	//
 	// eyJhbGciOixxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	Token *string `json:"token,omitempty" xml:"token,omitempty"`
-	// Authentication token type hint.
+	// The type hint of the authentication token.
 	//
-	// 	Notice:
-	//
-	// Currently, no value is required.
+	// 	Notice: Currently, no value is required.
 	//
 	// example:
 	//
-	// -
+	// access_token
 	TokenTypeHint *string `json:"token_type_hint,omitempty" xml:"token_type_hint,omitempty"`
 }
 

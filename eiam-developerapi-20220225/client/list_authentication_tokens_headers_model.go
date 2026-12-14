@@ -17,9 +17,9 @@ type iListAuthenticationTokensHeaders interface {
 
 type ListAuthenticationTokensHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// Authentication information. Format: Bearer ${access_token}.
+	// The authentication information. Format: Bearer ${access_token}.
 	//
-	// > Enter an IDaaS-issued Access Token.
+	// > Enter the access token issued by IDaaS.
 	//
 	// This parameter is required.
 	//

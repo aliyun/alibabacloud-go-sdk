@@ -17,7 +17,11 @@ type iDeleteGroupHeaders interface {
 
 type DeleteGroupHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// The authentication information. The value is in the Bearer ${access_token} format. Example: Bearer ATxxxx.
+	// The authorization information.
+	//
+	// Format: Bearer ${access_token}.
+	//
+	// Example: Bearer ATxxxx.
 	//
 	// This parameter is required.
 	//

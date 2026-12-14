@@ -76,7 +76,7 @@ type ListOrganizationalUnitsResponseBodyData struct {
 	//
 	// example:
 	//
-	// 测试组织
+	// Test organization
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The instance ID.
 	//
@@ -84,7 +84,7 @@ type ListOrganizationalUnitsResponseBodyData struct {
 	//
 	// idaas_ue2jvisn35ea5lmthk267xxxxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The external ID of the organization. This ID is used to map external data to the organization\\"s data in IDaaS. The default value is the IDaaS organization ID.
+	// The external ID of the organization. This ID is used to map external data to the organization\"s data in IDaaS. The default value is the IDaaS organization ID.
 	//
 	// Note: The external ID must be unique for the same source type and source ID.
 	//
@@ -106,7 +106,7 @@ type ListOrganizationalUnitsResponseBodyData struct {
 	OrganizationalUnitName *string `json:"organizationalUnitName,omitempty" xml:"organizationalUnitName,omitempty"`
 	// The source ID of the organization.
 	//
-	// For the \\`build_in\\` type, the default value is the instance ID. For other types, the value is the enterprise ID from the source. For example, if the source is DingTalk, the value is the \\`corpId\\` of the DingTalk enterprise.
+	// For the \`build_in\` type, the default value is the instance ID. For other types, the value is the enterprise ID from the source. For example, if the source is DingTalk, the value is the \`corpId\` of the DingTalk enterprise.
 	//
 	// example:
 	//
@@ -114,13 +114,13 @@ type ListOrganizationalUnitsResponseBodyData struct {
 	OrganizationalUnitSourceId *string `json:"organizationalUnitSourceId,omitempty" xml:"organizationalUnitSourceId,omitempty"`
 	// The source type of the organization. Valid values:
 	//
-	// - \\`build_in\\`: The organization is created in IDaaS.
+	// - \`build_in\`: The organization is created in IDaaS.
 	//
-	// - \\`ding_talk\\`: The organization is imported from DingTalk.
+	// - \`ding_talk\`: The organization is imported from DingTalk.
 	//
-	// - \\`ad\\`: The organization is imported from Active Directory (AD).
+	// - \`ad\`: The organization is imported from Active Directory (AD).
 	//
-	// - \\`ldap\\`: The organization is imported from LDAP.
+	// - \`ldap\`: The organization is imported from LDAP.
 	//
 	// example:
 	//

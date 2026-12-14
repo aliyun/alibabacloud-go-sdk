@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// Adds an EIAM account to one or more EIAM organizations. These organizations serve as subordinate organizations for the account. If the account is already a member of a specified organization, no update is performed.
+// Adds an EIAM account to multiple EIAM organizations as subordinate organizations. If the account already belongs to the specified organizations, no update is performed.
 //
 // @param request - AddUserToOrganizationalUnitsRequest
 //
@@ -65,7 +65,7 @@ func (client *Client) AddUserToOrganizationalUnitsWithContext(ctx context.Contex
 
 // Summary:
 //
-// Adds multiple Employee Identity and Access Management (EIAM) accounts to an EIAM group. If the accounts are already added to the specified group, no update is performed.
+// Adds multiple EIAM accounts to an EIAM group. If an account already belongs to the group, no update is performed.
 //
 // @param request - AddUsersToGroupRequest
 //
@@ -181,7 +181,7 @@ func (client *Client) CreateGroupWithContext(ctx context.Context, instanceId *st
 
 // Summary:
 //
-// Creates an organizational unit.
+// Creates an organizational unit under a specified organization.
 //
 // @param request - CreateOrganizationalUnitRequest
 //
@@ -249,7 +249,7 @@ func (client *Client) CreateOrganizationalUnitWithContext(ctx context.Context, i
 
 // Summary:
 //
-// Creates a new EIAM account in a specified organization.
+// Creates an EIAM account in a specified organization.
 //
 // @param request - CreateUserRequest
 //
@@ -357,9 +357,9 @@ func (client *Client) CreateUserWithContext(ctx context.Context, instanceId *str
 //
 // Description:
 //
-// This API uses an Access Token issued by IDaaS for identity authentication and authorization.
+// This API uses an access token issued by IDaaS for authentication and authorization.
 //
-// Ensure that the Access Token you pass in has the "Manage Static Credentials" permission for the IDaaS built-in PAM application (Privileged Access Management).
+// Ensure that the access token has the permission to manage static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.
 //
 // > The corresponding scope is `urn:cloud:idaas:pam|credential:manage`.
 //
@@ -445,7 +445,7 @@ func (client *Client) CreateUserExclusiveCredentialWithContext(ctx context.Conte
 
 // Summary:
 //
-// Deletes a group.
+// Deletes a specified group.
 //
 // @param request - DeleteGroupRequest
 //
@@ -495,7 +495,7 @@ func (client *Client) DeleteGroupWithContext(ctx context.Context, instanceId *st
 
 // Summary:
 //
-// Deletes an organizational unit.
+// Deletes a specified organizational unit.
 //
 // @param request - DeleteOrganizationalUnitRequest
 //
@@ -545,7 +545,7 @@ func (client *Client) DeleteOrganizationalUnitWithContext(ctx context.Context, i
 
 // Summary:
 //
-// Deletes an Employee Identity and Access Management (EIAM) account.
+// Deletes an EIAM account.
 //
 // @param request - DeleteUserRequest
 //
@@ -645,7 +645,7 @@ func (client *Client) DisableUserWithContext(ctx context.Context, instanceId *st
 
 // Summary:
 //
-// Enables an Employee Identity and Access Management (EIAM) account.
+// Enables a specified EIAM account.
 //
 // @param request - EnableUserRequest
 //
@@ -699,9 +699,9 @@ func (client *Client) EnableUserWithContext(ctx context.Context, instanceId *str
 //
 // Description:
 //
-// This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
+// This API performs authentication and authorization based on an access token issued by IDaaS.
 //
-// Ensure that the Access Token you provide has the function authorization to "obtain authentication token" for the IDaaS built-in PAM application (Privileged Access Management).
+// Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application in IDaaS and obtain authentication tokens.
 //
 // > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
 //
@@ -771,7 +771,7 @@ func (client *Client) FetchOAuthAuthenticationTokenWithContext(ctx context.Conte
 
 // Summary:
 //
-// Generates a device code.
+// Generates a device flow code.
 //
 // @param request - GenerateDeviceCodeRequest
 //
@@ -818,13 +818,13 @@ func (client *Client) GenerateDeviceCodeWithContext(ctx context.Context, instanc
 
 // Summary:
 //
-// Generates a JSON Web Token (JWT) authentication token.
+// Generates a JWT authentication token.
 //
 // Description:
 //
-// This API performs identity authentication and authorization using the Access Token issued by IDaaS.
+// This API performs authentication and authorization based on an access token issued by IDaaS.
 //
-// Ensure that the provided Access Token has the authorization to access the "Obtain Authentication Token" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+// Make sure that the passed access token has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain authentication tokens.
 //
 // > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
 //
@@ -906,19 +906,19 @@ func (client *Client) GenerateJwtAuthenticationTokenWithContext(ctx context.Cont
 
 // Summary:
 //
-// Generates an access token for an application in a specified IDaaS instance based on credential information.
+// Generates an access token for an application in a specified IDaaS EIAM instance by using credential information.
 //
 // Description:
 //
-// The following methods are supported: Authorization Code, Device Flow, Refresh Token, Client Credentials, and Password.
+// Supported grant types: authorization code, device flow, refresh token, client credentials, and password.
 //
-// ### 1. Authorization Code
+// ### 1. Authorization code grant (Authorization Code)
 //
-// Scenario: This is the standard OAuth 2.0 authorization code flow, which is suitable for web applications with frontend interaction.
+// Applicable scenario: Standard OAuth 2.0 authorization code flow, suitable for web applications with frontend interaction.
 //
-// Example call:
+// Call example:
 //
-// ```
+//	```
 //
 // POST /v2/{instanceId}/{applicationId}/oauth2/token
 //
@@ -934,19 +934,19 @@ func (client *Client) GenerateJwtAuthenticationTokenWithContext(ctx context.Cont
 //
 // &client_secret={client_secret}
 //
-// ```
+//	```
 //
-// Parameters:
+// Parameter description:
 //
 // ● code: The authorization code obtained from the authorization endpoint.
 //
-// ● redirect_uri: Must be the same as the redirect_uri that was used to obtain the authorization code.
+// ● redirect_uri: Must be the same as the redirect_uri used when obtaining the code.
 //
-// ### 1.1 Authorization Code for public clients
+// ### 1.1 Authorization code grant for public clients
 //
-// Scenario: This scenario is suitable for applications that cannot securely store a secret, such as single-page applications (SPAs) or native applications. In this flow, a client_secret is not required, but you must use the Proof Key for Code Exchange (PKCE) mechanism. Example call:
+// Applicable scenario: Suitable for applications that cannot securely store secrets, such as SPAs and native applications. In this flow, client_secret is not required, but the PKCE mechanism must be used. Call example:
 //
-// ```
+//	```
 //
 // POST /v2/{instanceId}/{applicationId}/oauth2/token
 //
@@ -962,15 +962,15 @@ func (client *Client) GenerateJwtAuthenticationTokenWithContext(ctx context.Cont
 //
 // &code_verifier={code_verifier}
 //
-// ```
+//	```
 //
-// Parameters:
+// Parameter description:
 //
-// ● code_verifier: The code verifier for the PKCE mechanism. The client generates it when initiating an authorization request and uses it to derive the \\`code_challenge\\`. When exchanging for a token, you must submit this value. It must be identical to the value used to generate the \\`code_challenge\\`.
+// ● code_verifier: The verification key in the PKCE mechanism. It is generated by the client when initiating the authorization request and is used to derive the code_challenge. When exchanging the token, this value must be submitted as is and must match the value used to generate the code_challenge.
 //
-// Java example for generating a code_verifier and code_challenge:
+// Java example for generating code_verifier and code_challenge:
 //
-// ```java
+// ``` java
 //
 // String codeVerifier = Base64.getUrlEncoder().withoutPadding().encodeToString(new SecureRandom().generateSeed(43));
 //
@@ -978,9 +978,9 @@ func (client *Client) GenerateJwtAuthenticationTokenWithContext(ctx context.Cont
 //
 // ```
 //
-// ### 2. Device Flow
+// ### 2. Device flow
 //
-// Scenario: This scenario is suitable for input-constrained devices, such as TVs and IoT devices. Example call:
+// Applicable scenario: Suitable for input-constrained devices such as TVs and IoT devices. Call example:
 //
 // ```
 //
@@ -998,11 +998,11 @@ func (client *Client) GenerateJwtAuthenticationTokenWithContext(ctx context.Cont
 //
 // ```
 //
-// To obtain the device code, first call `/oauth2/device/code` to retrieve the device_code and user_code.
+// Obtaining the device code: You must first call `/oauth2/device/code` to obtain the device_code and user_code.
 //
-// ### 2.1 Device Flow for public clients
+// ### 2.1 Device flow for public clients
 //
-// Scenario: This scenario is used when interactive logon is not convenient and the client is a public client. Example call:
+// Applicable scenario: Suitable for public clients where interactive logon is inconvenient. Call example:
 //
 // ```
 //
@@ -1018,9 +1018,9 @@ func (client *Client) GenerateJwtAuthenticationTokenWithContext(ctx context.Cont
 //
 // ```
 //
-// ### 3. Refresh Token
+// ### 3. Refresh token
 //
-// Scenario: This scenario uses a refresh_token to obtain a new access_token. Example call:
+// Applicable scenario: Use a refresh_token to obtain a new access_token. Call example:
 //
 // ```
 //
@@ -1038,9 +1038,9 @@ func (client *Client) GenerateJwtAuthenticationTokenWithContext(ctx context.Cont
 //
 // ```
 //
-// ### 4. Client Credentials
+// ### 4. Client credentials grant
 //
-// Scenario: This scenario is for server-to-server authentication without user involvement. Example call:
+// Applicable scenario: Server-to-server authentication without user involvement. Call example:
 //
 // ```
 //
@@ -1058,9 +1058,9 @@ func (client *Client) GenerateJwtAuthenticationTokenWithContext(ctx context.Cont
 //
 // ```
 //
-// ### 5. Password
+// ### 5. Password grant
 //
-// Scenario: This scenario uses traditional username and password authentication. Use this method with caution. Example call:
+// Applicable scenario: Traditional username and password authentication (use with caution). Call example:
 //
 // ```
 //
@@ -1169,7 +1169,7 @@ func (client *Client) GenerateTokenWithContext(ctx context.Context, instanceId *
 
 // Summary:
 //
-// The token endpoint for an instance-level authorization server.
+// Generates an application authentication token from the instance-level authorization server token endpoint.
 //
 // @param request - GenerateTokenByAuthorizationServerRequest
 //
@@ -1330,7 +1330,7 @@ func (client *Client) GetApplicationProvisioningScopeWithContext(ctx context.Con
 
 // Summary:
 //
-// Retrieves the details of a group.
+// Queries the details of a specified group.
 //
 // @param request - GetGroupRequest
 //
@@ -1436,7 +1436,7 @@ func (client *Client) GetOAuthAuthorizationSessionWithContext(ctx context.Contex
 
 // Summary:
 //
-// Retrieves the information about an organizational unit.
+// Queries the details of a specified organizational unit.
 //
 // @param request - GetOrganizationalUnitRequest
 //
@@ -1550,7 +1550,7 @@ func (client *Client) GetOrganizationalUnitIdByExternalIdWithContext(ctx context
 
 // Summary:
 //
-// Retrieves the details of an Employee Identity and Access Management (EIAM) account.
+// Queries the details of an EIAM account.
 //
 // @param request - GetUserRequest
 //
@@ -1600,7 +1600,7 @@ func (client *Client) GetUserWithContext(ctx context.Context, instanceId *string
 
 // Summary:
 //
-// Queries the ID of an Employee Identity and Access Management (EIAM) account by email address.
+// Retrieves the EIAM account ID by email address.
 //
 // @param request - GetUserIdByEmailRequest
 //
@@ -1886,11 +1886,11 @@ func (client *Client) GetUserInfoWithContext(ctx context.Context, instanceId *st
 //
 // Description:
 //
-// This API uses an Access Token issued by IDaaS for identity authentication and authorization.
+// This API authenticates and authorizes requests based on an access token issued by IDaaS.
 //
-// Ensure that the Access Token you provide has the Query authentication tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.
+// Ensure that the provided access token is authorized to query authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.
 //
-// > The required scope is `urn:cloud:idaas:pam|authentication_token:read`.
+// > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:read`.
 //
 // @param request - ListAuthenticationTokensRequest
 //
@@ -2342,13 +2342,13 @@ func (client *Client) ListUsersForGroupWithContext(ctx context.Context, instance
 
 // Summary:
 //
-// Retrieves temporary access credentials for a cloud account role (CloudAccountRole).
+// Retrieves temporary access credentials for a cloud role.
 //
 // Description:
 //
-// This API authenticates and authorizes requests based on an Access Token issued by IDaaS.
+// This API performs authentication and authorization based on an access token issued by IDaaS.
 //
-// Ensure that the Access Token you provide has the "Obtain Cloud Role Access Credential" permission for the IDaaS built-in PAM application (Privileged Access Management).
+// Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.
 //
 // > The corresponding scope is `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`.
 //
@@ -2414,9 +2414,9 @@ func (client *Client) ObtainCloudAccountRoleAccessCredentialWithContext(ctx cont
 //
 // Description:
 //
-// This API uses an Access Token issued by IDaaS for identity authentication and authorization.
+// This API performs authentication and authorization based on an access token issued by IDaaS.
 //
-// Ensure that the Access Token you pass in has the "Obtain Static Credential" permission for the IDaaS built-in PAM application (Privileged Access Management).
+// Ensure that the access token passed in has the functional authorization to obtain static credentials for the built-in Privileged Access Management (PAM) application in IDaaS.
 //
 // > The corresponding scope is `urn:cloud:idaas:pam|credential:obtain`.
 //
@@ -2474,13 +2474,13 @@ func (client *Client) ObtainCredentialWithContext(ctx context.Context, instanceI
 
 // Summary:
 //
-// Obtains a JWT authentication token.
+// Retrieves the plaintext of a JWT authentication token.
 //
 // Description:
 //
-// This API requires an access token issued by IDaaS for authentication and authorization.
+// This API performs authentication and authorization based on an access token issued by IDaaS.
 //
-// The provided access token must have permission to obtain authentication tokens for the built-in privileged access management (PAM) application in IDaaS.
+// Ensure that the provided access token is authorized to access the "Obtain Authentication Token" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
 //
 // > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:obtain`.
 //
@@ -2542,7 +2542,7 @@ func (client *Client) ObtainJwtAuthenticationTokenWithContext(ctx context.Contex
 
 // Summary:
 //
-// Obtain a JWT authentication token using a derived short token.
+// Queries a JWT authentication token based on a derived short token.
 //
 // @param request - ObtainJwtAuthenticationTokenByDerivedShortTokenRequest
 //
@@ -2853,19 +2853,17 @@ func (client *Client) PatchUserWithContext(ctx context.Context, instanceId *stri
 
 // Summary:
 //
-// Reinstate an authentication token.
+// Recovers an authentication token.
 //
 // Description:
 //
-// This API uses an IDaaS-issued Access Token for identity authentication and authorization.
+// This API authenticates and authorizes requests based on an access token issued by IDaaS.
 //
-// Ensure that the Access Token you provide has the Manage authentication tokens permission for the IDaaS built-in Privileged Access Management (PAM) application.
+// Make sure that the access token you pass is authorized with the Manage Authentication Tokens permission for the built-in Privileged Access Management (PAM) application in IDaaS.
 //
-// > The required scope is `urn:cloud:idaas:pam|authentication_token:manage`.
+// > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
 //
-//	Notice:
-//
-// Only JWT authentication tokens support this operation.
+//	Notice: Currently, only JWT authentication tokens support this operation.
 //
 // @param request - ReinstateAuthenticationTokenRequest
 //
@@ -2925,19 +2923,17 @@ func (client *Client) ReinstateAuthenticationTokenWithContext(ctx context.Contex
 
 // Summary:
 //
-// Reinstate an authentication token for a consumer.
+// Recovers an authentication token based on the consumer.
 //
 // Description:
 //
-// This API uses an access token issued by IDaaS to perform identity authentication and authorization.
+// This API authenticates and authorizes requests based on an access token issued by IDaaS.
 //
-// Ensure that the provided access token is authorized to access the Manage Authentication Token feature in the IDaaS built-in PAM (Privileged Access Management) application.
+// Ensure that the provided access token is authorized to manage authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.
 //
 // > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
 //
-//	Notice:
-//
-// This operation supports only JWT-type authentication tokens.
+//	Notice: Currently, only JWT authentication tokens support this operation.
 //
 // @param request - ReinstateAuthenticationTokenByConsumerRequest
 //
@@ -3113,15 +3109,13 @@ func (client *Client) RemoveUsersFromGroupWithContext(ctx context.Context, insta
 //
 // Description:
 //
-// This API uses an Access Token issued by IDaaS to perform identity authentication and authorization.
+// This API uses an access token issued by IDaaS for authentication and authorization.
 //
-// Ensure that the Access Token is authorized to access the "Manage Authentication Tokens" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
+// Ensure that the provided access token is authorized to manage authentication tokens for the built-in Privileged Access Management (PAM) application in IDaaS.
 //
 // > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
 //
-//	Notice:
-//
-// This operation currently supports only JWT authentication tokens.
+//	Notice: Currently, only JWT-based authentication tokens support this operation.
 //
 // @param request - RevokeAuthenticationTokenRequest
 //
@@ -3181,19 +3175,17 @@ func (client *Client) RevokeAuthenticationTokenWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Revokes an authentication token for a consumer.
+// Revokes an authentication token based on the consumer.
 //
 // Description:
 //
-// This API uses an access token issued by IDaaS to authenticate and authorize requests.
+// This API performs identity authentication and authorization based on the access token issued by IDaaS.
 //
-// Make sure that the access token you provide has the \\"Manage authentication tokens\\" permission for the built-in Privileged Access Management (PAM) application in IDaaS.
+// Ensure that the access token you pass has the required permissions to access the "Manage Authentication Tokens" feature of the built-in Privileged Access Management (PAM) application in IDaaS.
 //
-// > The required scope is `urn:cloud:idaas:pam|authentication_token:manage`.
+// > The corresponding scope is `urn:cloud:idaas:pam|authentication_token:manage`.
 //
-//	Notice:
-//
-// This operation can revoke only JWT authentication tokens.
+//	Notice: Currently, only JWT authentication tokens support this operation.
 //
 // @param request - RevokeAuthenticationTokenByConsumerRequest
 //
@@ -3253,7 +3245,7 @@ func (client *Client) RevokeAuthenticationTokenByConsumerWithContext(ctx context
 
 // Summary:
 //
-// Revokes an access token or refresh token.
+// Revokes a specified access token or refresh token.
 //
 // @param request - RevokeTokenRequest
 //
@@ -3368,7 +3360,7 @@ func (client *Client) SetUserPrimaryOrganizationalUnitWithContext(ctx context.Co
 
 // Summary:
 //
-// Updates the password for a specified EIAM account.
+// Updates the password information of a specified EIAM account.
 //
 // @param request - UpdateUserPasswordRequest
 //
@@ -3428,9 +3420,7 @@ func (client *Client) UpdateUserPasswordWithContext(ctx context.Context, instanc
 //
 // Description:
 //
-//	Notice:
-//
-// This operation is supported only for JSON Web Token (JWT) authentication tokens.
+//	Notice: Currently, only JWT authentication tokens support this operation.</notice>
 //
 // @param request - ValidateAuthenticationTokenRequest
 //

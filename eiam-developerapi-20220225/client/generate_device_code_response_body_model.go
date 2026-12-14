@@ -30,21 +30,21 @@ type GenerateDeviceCodeResponseBody struct {
 	//
 	// example:
 	//
-	// xxxxx
+	// DCxxxxxx
 	DeviceCode *string `json:"device_code,omitempty" xml:"device_code,omitempty"`
-	// The time when the token expires. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The expiration time in the UNIX timestamp format, in seconds.
 	//
 	// example:
 	//
 	// 1653288641
 	ExpiresAt *int64 `json:"expires_at,omitempty" xml:"expires_at,omitempty"`
-	// The remaining validity period of the device code. Unit: seconds.
+	// The validity period in seconds.
 	//
 	// example:
 	//
 	// 1200
 	ExpiresIn *int64 `json:"expires_in,omitempty" xml:"expires_in,omitempty"`
-	// The timeout period of the request token. Unit: seconds.
+	// The timeout period for requesting the token endpoint, in seconds.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type GenerateDeviceCodeResponseBody struct {
 	//
 	// example:
 	//
-	// xxxxx
+	// ABCD-EFGH
 	UserCode *string `json:"user_code,omitempty" xml:"user_code,omitempty"`
 	// The verification URI.
 	//

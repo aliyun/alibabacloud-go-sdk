@@ -22,7 +22,7 @@ type CreateGroupRequest struct {
 	//
 	// group_2bo6lefcewdausyyxxxx
 	GroupExternalId *string `json:"groupExternalId,omitempty" xml:"groupExternalId,omitempty"`
-	// The organization name.
+	// The group name.
 	//
 	// This parameter is required.
 	//

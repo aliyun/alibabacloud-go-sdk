@@ -24,7 +24,7 @@ type ReinstateAuthenticationTokenByConsumerRequest struct {
 	//
 	// test_jwt_subject
 	ConsumerId *string `json:"consumerId,omitempty" xml:"consumerId,omitempty"`
-	// The credential provider identifier.
+	// The identifier of the credential provider.
 	//
 	// This parameter is required.
 	//

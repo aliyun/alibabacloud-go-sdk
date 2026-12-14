@@ -36,7 +36,7 @@ type GenerateTokenResponseBody struct {
 	//
 	// 1653288641
 	ExpiresAt *int64 `json:"expires_at,omitempty" xml:"expires_at,omitempty"`
-	// The validity period of the token in seconds.
+	// The validity period, in seconds.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type GenerateTokenResponseBody struct {
 	//
 	// example:
 	//
-	// xxxxx
+	// eyJraWQiOiJLRVlLZ0Iyxxxxx
 	IdToken *string `json:"id_token,omitempty" xml:"id_token,omitempty"`
 	// The refresh token.
 	//
@@ -56,9 +56,9 @@ type GenerateTokenResponseBody struct {
 	RefreshToken *string `json:"refresh_token,omitempty" xml:"refresh_token,omitempty"`
 	// The token type. Valid values:
 	//
-	// Basic - Basic type
+	// - Basic: Basic type.
 	//
-	// Bearer - Bearer type
+	// - Bearer: Bearer type.
 	//
 	// example:
 	//

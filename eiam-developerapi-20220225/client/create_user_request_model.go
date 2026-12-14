@@ -38,53 +38,53 @@ type iCreateUserRequest interface {
 }
 
 type CreateUserRequest struct {
-	// A list of custom fields for the account.
+	// The list of extended fields for the account.
 	CustomFields []*CreateUserRequestCustomFields `json:"customFields,omitempty" xml:"customFields,omitempty" type:"Repeated"`
-	// The account description. The maximum length is 256 characters.
+	// The description of the account. The maximum length is 256 characters.
 	//
 	// example:
 	//
-	// 测试账户
+	// Test account
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The display name. The maximum length is 128 characters.
+	// The display name of the account. The maximum length is 128 characters.
 	//
 	// example:
 	//
 	// display_name001
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The email address. The local-part of the address can contain uppercase and lowercase letters, digits, periods (`.`), underscores (`_`), and hyphens (`-`). The maximum length is 128 characters.
+	// The email address. The email prefix can contain uppercase and lowercase letters, digits, periods (.), underscores (_), and hyphens (-). The maximum length is 128 characters.
 	//
 	// example:
 	//
 	// example@example.com
 	Email *string `json:"email,omitempty" xml:"email,omitempty"`
-	// Specifies whether the email is verified. This parameter is required if `email` is set. Typically, set this to `true`.
+	// Specifies whether the email address is verified. This field is required if the email address is specified. Set this parameter to true if no special business requirements exist.
 	//
 	// example:
 	//
 	// true
 	EmailVerified *bool `json:"emailVerified,omitempty" xml:"emailVerified,omitempty"`
-	// The account password. For password complexity rules, see the password policy in the IDaaS console.
+	// The account password. For password rules, refer to the password policy in the IDaaS console.
 	//
 	// example:
 	//
-	// xxxxx
+	// ExamplePassword123!
 	Password *string `json:"password,omitempty" xml:"password,omitempty"`
 	// The password initialization configuration.
 	PasswordInitializationConfig *CreateUserRequestPasswordInitializationConfig `json:"passwordInitializationConfig,omitempty" xml:"passwordInitializationConfig,omitempty" type:"Struct"`
-	// The account phone number. It must be 6 to 15 digits long.
+	// The mobile phone number of the account. It must be 6 to 15 digits in length.
 	//
 	// example:
 	//
 	// 156xxxxxxx
 	PhoneNumber *string `json:"phoneNumber,omitempty" xml:"phoneNumber,omitempty"`
-	// Specifies whether the phone number is verified. This parameter is required if `phoneNumber` is set. Typically, set this to `true`.
+	// Specifies whether the mobile phone number is verified. This field is required if the mobile phone number is specified. Set this parameter to true if no special business requirements exist.
 	//
 	// example:
 	//
 	// true
 	PhoneNumberVerified *bool `json:"phoneNumberVerified,omitempty" xml:"phoneNumberVerified,omitempty"`
-	// The phone region code. For example, the code for the Chinese mainland is `86`. Do not include a `00` prefix or a plus sign (`+`). This parameter is required if `phoneNumber` is set.
+	// The region code of the mobile phone number. Example: 86 for the Chinese mainland, without 00 or +. This parameter is required if the mobile phone number is specified.
 	//
 	// example:
 	//
@@ -98,13 +98,13 @@ type CreateUserRequest struct {
 	//
 	// ou_wovwffm62xifdziem7an7xxxxx
 	PrimaryOrganizationalUnitId *string `json:"primaryOrganizationalUnitId,omitempty" xml:"primaryOrganizationalUnitId,omitempty"`
-	// The external user ID, used to associate the account with an external system. The maximum length is 128 characters. If unspecified, it defaults to the account ID.
+	// The external ID of the account, which is used to associate the account with an external system. The maximum length is 128 characters. If this parameter is not specified, the account ID is used by default.
 	//
 	// example:
 	//
 	// user_d6sbsuumeta4h66ec3il7yxxxx
 	UserExternalId *string `json:"userExternalId,omitempty" xml:"userExternalId,omitempty"`
-	// The username. It can contain letters, digits, and the following special characters: underscore (`_`), period (`.`), at sign (`@`), and hyphen (`-`). The maximum length is 256 characters.
+	// The username. It can contain letters, digits, and the following special characters: underscore (_), period (.), at sign (@), and hyphen (-). The maximum length is 256 characters.
 	//
 	// This parameter is required.
 	//
@@ -258,13 +258,13 @@ func (s *CreateUserRequest) Validate() error {
 }
 
 type CreateUserRequestCustomFields struct {
-	// The name of the custom field. You can view the field\\"s data type and value range in the IDaaS console.
+	// The identifier of the extended field. You can view the detailed information of the corresponding extended field value, including the type and value range, in the console.
 	//
 	// example:
 	//
 	// age
 	FieldName *string `json:"fieldName,omitempty" xml:"fieldName,omitempty"`
-	// The value of the custom field.
+	// The value of the extended field.
 	//
 	// example:
 	//
@@ -303,39 +303,39 @@ func (s *CreateUserRequestCustomFields) Validate() error {
 }
 
 type CreateUserRequestPasswordInitializationConfig struct {
-	// The password forced update status. By default, this feature is disabled. Valid values:
+	// Specifies whether to force the user to change the password. By default, this feature is disabled. Valid values:
 	//
-	// - `enabled`: Enables the feature.
+	// - enabled: Enabled.
 	//
-	// - `disabled`: Disables the feature.
+	// - disabled: Disabled.
 	//
 	// example:
 	//
 	// enabled
 	PasswordForcedUpdateStatus *string `json:"passwordForcedUpdateStatus,omitempty" xml:"passwordForcedUpdateStatus,omitempty"`
-	// The priority of the password initialization policy. Valid values:
+	// The password initialization policy priority. By default, this parameter does not take effect. Valid values:
 	//
-	// - `global`: Uses the instance-level password initialization policy and ignores the custom settings in this request. For more information, see the password initialization policy configuration in the IDaaS console.
+	// - global: Global priority. The instance-level password initialization policy is used, and the password initialization settings specified in this request do not take effect. For more information, refer to the password initialization policy in the password-related policies.
 	//
-	// - `custom`: Uses the custom password initialization policy defined in this request. This includes settings for forced password updates, the initialization type, and notification channels.
+	// - custom: Custom priority. The password initialization policy specified in this request takes effect, including whether to force password change, the password initialization method, and the notification channel.
 	//
 	// example:
 	//
 	// global
 	PasswordInitializationPolicyPriority *string `json:"passwordInitializationPolicyPriority,omitempty" xml:"passwordInitializationPolicyPriority,omitempty"`
-	// The password initialization type. Valid values:
+	// The password initialization method. Valid values:
 	//
-	// - `random`: A randomly generated password.
+	// - random: Random.
 	//
 	// example:
 	//
 	// random
 	PasswordInitializationType *string `json:"passwordInitializationType,omitempty" xml:"passwordInitializationType,omitempty"`
-	// The user notification channels. Valid values:
+	// The notification channels for the password. Valid values:
 	//
-	// - `email`: Email
+	// - email: Email.
 	//
-	// - `sms`: SMS
+	// - sms: SMS.
 	//
 	// example:
 	//

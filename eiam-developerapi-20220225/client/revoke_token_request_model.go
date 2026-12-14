@@ -40,7 +40,11 @@ type RevokeTokenRequest struct {
 	//
 	// ATxxxx
 	Token *string `json:"token,omitempty" xml:"token,omitempty"`
-	// The type of the token. Valid values: access_token refresh_token
+	// The token type. Valid values:
+	//
+	// access_token
+	//
+	// refresh_token
 	//
 	// example:
 	//

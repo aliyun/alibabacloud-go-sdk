@@ -46,7 +46,7 @@ type iObtainCredentialResponseBody interface {
 }
 
 type ObtainCredentialResponseBody struct {
-	// The creation time, in UNIX timestamp format. Unit: milliseconds.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type ObtainCredentialResponseBody struct {
 	//
 	// - system_init: Created by the system.
 	//
-	// - user_custom: Created by the user.
+	// - user_custom: Created by a user.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type ObtainCredentialResponseBody struct {
 	//
 	// credential_name
 	CredentialName *string `json:"credentialName,omitempty" xml:"credentialName,omitempty"`
-	// The Scenarios label of the credential. Valid values:
+	// The scenarios label of the credential. Valid values:
 	//
 	// - llm: Large language model.
 	//
@@ -104,13 +104,13 @@ type ObtainCredentialResponseBody struct {
 	//
 	// user_exclusive
 	CredentialSharingScope *string `json:"credentialSharingScope,omitempty" xml:"credentialSharingScope,omitempty"`
-	// The subject ID that the credential belongs to.
+	// The ID of the subject to which the credential belongs.
 	//
 	// example:
 	//
 	// apt_werthgfdsasffxxxxx
 	CredentialSubjectId *string `json:"credentialSubjectId,omitempty" xml:"credentialSubjectId,omitempty"`
-	// The subject type that the credential belongs to. Valid values:
+	// The subject type to which the credential belongs. Valid values:
 	//
 	// - authentication_token_provider: Authentication token provider.
 	//
@@ -120,7 +120,7 @@ type ObtainCredentialResponseBody struct {
 	CredentialSubjectType *string `json:"credentialSubjectType,omitempty" xml:"credentialSubjectType,omitempty"`
 	// The credential type. Valid values:
 	//
-	// - api_key: API Key authentication credential.
+	// - api_key: API key authentication credential.
 	//
 	// - oauth_client: OAuth client authentication credential.
 	//
@@ -156,7 +156,7 @@ type ObtainCredentialResponseBody struct {
 	//
 	// enabled
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The update time, in UNIX timestamp format. Unit: milliseconds.
+	// The update time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -335,7 +335,7 @@ func (s *ObtainCredentialResponseBody) Validate() error {
 }
 
 type ObtainCredentialResponseBodyCredentialContent struct {
-	// The credential content of the API Key credential type.
+	// The credential content of the API key credential type.
 	ApiKeyContent *ObtainCredentialResponseBodyCredentialContentApiKeyContent `json:"apiKeyContent,omitempty" xml:"apiKeyContent,omitempty" type:"Struct"`
 	// The credential content of the OAuth client authentication credential type.
 	OauthClientContent *ObtainCredentialResponseBodyCredentialContentOauthClientContent `json:"oauthClientContent,omitempty" xml:"oauthClientContent,omitempty" type:"Struct"`
@@ -382,7 +382,7 @@ func (s *ObtainCredentialResponseBodyCredentialContent) Validate() error {
 }
 
 type ObtainCredentialResponseBodyCredentialContentApiKeyContent struct {
-	// The value of the API Key.
+	// The value of the API key.
 	//
 	// example:
 	//

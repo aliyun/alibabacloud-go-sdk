@@ -38,75 +38,75 @@ type iObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody interface {
 }
 
 type ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody struct {
-	// Authentication token ID.
+	// The authentication token ID.
 	//
 	// example:
 	//
 	// atntkn_01kqflm0sxxx8nmdc1cb5dskxxxxx
 	AuthenticationTokenId *string `json:"authenticationTokenId,omitempty" xml:"authenticationTokenId,omitempty"`
-	// Type of the authentication token.
+	// The authentication token type.
 	//
-	// > The value is always `jwt`, indicating a JWT authentication token.
+	// > Fixed value: `jwt`, which indicates a JWT authentication token.
 	//
 	// example:
 	//
 	// jwt
 	AuthenticationTokenType *string `json:"authenticationTokenType,omitempty" xml:"authenticationTokenType,omitempty"`
-	// ID of the authentication token consumer.
+	// The consumer ID of the authentication token.
 	//
 	// example:
 	//
 	// test_jwt_subject
 	ConsumerId *string `json:"consumerId,omitempty" xml:"consumerId,omitempty"`
-	// Type of the authentication token consumer. Valid values:
+	// The consumer type of the authentication token. Valid values:
 	//
-	// - application
+	// - application: application
 	//
-	// - custom
+	// - custom: custom type
 	//
 	// example:
 	//
 	// custom
 	ConsumerType *string `json:"consumerType,omitempty" xml:"consumerType,omitempty"`
-	// Creation time of the authentication token, as a UNIX timestamp in milliseconds.
+	// The creation time of the authentication token. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1649830225000
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// ID of the authentication token creator.
+	// The creator ID of the authentication token.
 	//
 	// example:
 	//
 	// app_ngtkgrrxxxxktg5eao6z4xxxxx
 	CreatorId *string `json:"creatorId,omitempty" xml:"creatorId,omitempty"`
-	// Type of the authentication token creator. Valid values:
+	// The creator type of the authentication token. Valid values:
 	//
-	// - application
+	// - application: application
 	//
 	// example:
 	//
 	// application
 	CreatorType *string `json:"creatorType,omitempty" xml:"creatorType,omitempty"`
-	// Credential provider ID.
+	// The credential provider ID.
 	//
 	// example:
 	//
 	// atp_01kr2cmj5gxxx4fvmls2e93dxxxxx
 	CredentialProviderId *string `json:"credentialProviderId,omitempty" xml:"credentialProviderId,omitempty"`
-	// Expiration time of the authentication token, as a UNIX timestamp in milliseconds.
+	// The expiration time of the authentication token. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1772693568000
 	ExpirationTime *int64 `json:"expirationTime,omitempty" xml:"expirationTime,omitempty"`
-	// Instance ID.
+	// The instance ID.
 	//
 	// example:
 	//
 	// idaas_ue2jvisn35ea5lmthk267xxxxx
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// Content of the JWT authentication token.
+	// The content of the JWT authentication token.
 	JwtContent *ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBodyJwtContent `json:"jwtContent,omitempty" xml:"jwtContent,omitempty" type:"Struct"`
 	// Indicates whether the authentication token is revoked.
 	//
@@ -114,7 +114,7 @@ type ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody struct {
 	//
 	// false
 	Revoked *bool `json:"revoked,omitempty" xml:"revoked,omitempty"`
-	// Last update time of the authentication token, as a UNIX timestamp in milliseconds.
+	// The update time of the authentication token. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -257,13 +257,13 @@ func (s *ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBody) Validate()
 }
 
 type ObtainJwtAuthenticationTokenByDerivedShortTokenResponseBodyJwtContent struct {
-	// Derived short token for the JWT.
+	// The derived short token of the JWT.
 	//
 	// example:
 	//
 	// sk-Nx2vzxxxxxxxxxxxxxxxxx
 	DerivedShortToken *string `json:"derivedShortToken,omitempty" xml:"derivedShortToken,omitempty"`
-	// JWT content.
+	// The JWT content.
 	//
 	// example:
 	//

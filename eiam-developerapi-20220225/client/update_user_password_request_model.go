@@ -14,11 +14,11 @@ type iUpdateUserPasswordRequest interface {
 }
 
 type UpdateUserPasswordRequest struct {
-	// The new password. For the password requirements, see the password policy in the console.
+	// The new password. For password rules, refer to the password policy description in the console.
 	//
 	// example:
 	//
-	// xxxx
+	// ExamplePassword123!
 	Password *string `json:"password,omitempty" xml:"password,omitempty"`
 }
 

@@ -42,29 +42,29 @@ type GenerateTokenRequest struct {
 	//
 	// app_mkv7rgt4d7i4u7zqtzev2mxxxx
 	ClientId *string `json:"client_id,omitempty" xml:"client_id,omitempty"`
-	// The client secret. This parameter is required when \\`grant_type\\` is \\`client_credentials\\` and the \\`client_secret_post\\` method is used.
+	// The client secret. This value is required when grant_type is client_credentials and the client_secret_post method is used.
 	//
 	// example:
 	//
 	// CSEHDcHcrUKHw1CuxkJEHPveWRXBGqVqRsxxxx
 	ClientSecret *string `json:"client_secret,omitempty" xml:"client_secret,omitempty"`
-	// The authorization code. This parameter is required when \\`grant_type\\` is \\`authorization_code\\`.
+	// The authorization code. This parameter is required when grant_type is authorization_code.
 	//
 	// example:
 	//
-	// xxxx
+	// CO541xY59EsKniV2wvWDXZ4jiKxxxxx
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The code verifier. This is used in the authorization code grant type when PKCE is enabled.
+	// The code verifier used when the PKCE mechanism is enabled in the authorization code grant mode.
 	//
 	// example:
 	//
-	// xxx
+	// dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
 	CodeVerifier *string `json:"code_verifier,omitempty" xml:"code_verifier,omitempty"`
-	// The device code. This parameter is required when \\`grant_type\\` is \\`urn:ietf:params:oauth:grant-type:device_code\\` (device flow).
+	// The device code. This parameter is required when grant_type is urn:ietf:params:oauth:grant-type:device_code.
 	//
 	// example:
 	//
-	// xxxx
+	// DCxxxxxx
 	DeviceCode *string `json:"device_code,omitempty" xml:"device_code,omitempty"`
 	// The excluded tag.
 	//
@@ -72,17 +72,17 @@ type GenerateTokenRequest struct {
 	//
 	// ATxxx
 	ExclusiveTag *string `json:"exclusive_tag,omitempty" xml:"exclusive_tag,omitempty"`
-	// The authorization grant type. The following types are supported:
+	// The grant type. Valid values:
 	//
-	// - \\`client_credentials\\`: Client credentials grant. Requires \\`client_id\\` and \\`client_secret\\`.
+	// - client_credentials: Client credentials grant. Requires client_id and client_secret.
 	//
-	// - \\`refresh_token\\`: Refresh token grant.
+	// - refresh_token: Refresh token.
 	//
-	// - \\`authorization_code\\`: Authorization code grant.
+	// - authorization_code: Authorization code grant.
 	//
-	// - \\`urn:ietf:params:oauth:grant-type:device_code\\`: Device flow.
+	// - urn:ietf:params:oauth:grant-type:device_code: Device flow.
 	//
-	// - \\`password\\`: Password grant.
+	// - password: Password grant.
 	//
 	// This parameter is required.
 	//
@@ -90,27 +90,25 @@ type GenerateTokenRequest struct {
 	//
 	// client_credentials
 	GrantType *string `json:"grant_type,omitempty" xml:"grant_type,omitempty"`
-	// The username. This parameter is required for password mode.
+	// The username. This parameter is required in the password grant mode.
 	//
 	// example:
 	//
-	// xxxxxx
+	// ExamplePassword123!
 	Password *string `json:"password,omitempty" xml:"password,omitempty"`
-	// The redirection URI. This parameter is required for the authorization code grant type. It must match the redirection URI in the request to get the authorization code.
+	// The redirect URI. This parameter is required when grant_type is authorization_code. It must be the same as the redirect URI used in the authorization code request.
 	//
 	// example:
 	//
-	// xxx
+	// https://example.com/xxxxx
 	RedirectUri *string `json:"redirect_uri,omitempty" xml:"redirect_uri,omitempty"`
-	// The refresh token. This parameter is required when \\`grant_type\\` is \\`refresh_token\\` (refresh token grant).
+	// The refresh token. This parameter is required when grant_type is refresh_token.
 	//
 	// example:
 	//
 	// ATxxx
 	RefreshToken *string `json:"refresh_token,omitempty" xml:"refresh_token,omitempty"`
-	// The scope. This parameter is optional. Multiple values are supported. Separate multiple values with spaces.
-	//
-	// Valid values:
+	// The scope. This parameter is optional. Multiple values are supported and must be separated by spaces. Valid values:
 	//
 	// - openid
 	//
@@ -122,9 +120,9 @@ type GenerateTokenRequest struct {
 	//
 	// example:
 	//
-	// xxxx
+	// openid
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
-	// The username. This parameter is required for the password grant type.
+	// The username. This parameter is required in the password grant mode.
 	//
 	// example:
 	//

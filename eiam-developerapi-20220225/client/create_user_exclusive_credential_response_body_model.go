@@ -18,7 +18,7 @@ type iCreateUserExclusiveCredentialResponseBody interface {
 }
 
 type CreateUserExclusiveCredentialResponseBody struct {
-	// The encrypted ciphertext of the credential.
+	// The ciphertext of the encrypted credential.
 	//
 	// example:
 	//

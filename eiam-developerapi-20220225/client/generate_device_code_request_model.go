@@ -14,11 +14,11 @@ type iGenerateDeviceCodeRequest interface {
 }
 
 type GenerateDeviceCodeRequest struct {
-	// The authorization scope.
+	// The scope.
 	//
 	// example:
 	//
-	// xxx
+	// openid
 	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
 }
 

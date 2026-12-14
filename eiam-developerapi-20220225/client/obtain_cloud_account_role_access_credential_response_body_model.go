@@ -30,21 +30,21 @@ type ObtainCloudAccountRoleAccessCredentialResponseBody struct {
 	//
 	// ca_01kmegjc11qa1txxxxx
 	CloudAccountId *string `json:"cloudAccountId,omitempty" xml:"cloudAccountId,omitempty"`
-	// The temporary access credentials for assuming the cloud account role.
+	// The temporary access credential that can be used to assume the cloud role.
 	CloudAccountRoleAccessCredential *ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredential `json:"cloudAccountRoleAccessCredential,omitempty" xml:"cloudAccountRoleAccessCredential,omitempty" type:"Struct"`
-	// The business identifier of the cloud account role.
+	// The business identifier of the cloud role.
 	//
 	// example:
 	//
 	// acs:ram::xxx:role/role-test
 	CloudAccountRoleExternalId *string `json:"cloudAccountRoleExternalId,omitempty" xml:"cloudAccountRoleExternalId,omitempty"`
-	// The cloud account role ID.
+	// The cloud role ID.
 	//
 	// example:
 	//
 	// carole_01kmek49aqxxxx
 	CloudAccountRoleId *string `json:"cloudAccountRoleId,omitempty" xml:"cloudAccountRoleId,omitempty"`
-	// The cloud account role name.
+	// The cloud role name.
 	//
 	// example:
 	//
@@ -132,19 +132,19 @@ func (s *ObtainCloudAccountRoleAccessCredentialResponseBody) Validate() error {
 }
 
 type ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredential struct {
-	// The expiration time of the temporary access credentials for the cloud account role, in UNIX timestamp format (seconds).
+	// The expiration time of the temporary access credential for the cloud role. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1767196800
 	AccessCredentialExpiresAt *int64 `json:"accessCredentialExpiresAt,omitempty" xml:"accessCredentialExpiresAt,omitempty"`
-	// The temporary identity credentials (STS Token) for assuming an Alibaba Cloud RAM role.
+	// The temporary identity credential (STS token) used to assume the Alibaba Cloud RAM role.
 	//
-	// > This field is returned only when the cloud account type associated with the cloud account role is Alibaba Cloud (alibaba_cloud).
+	// > This parameter is returned only when the cloud account type associated with the cloud role is Alibaba Cloud (alibaba_cloud).
 	AlibabaCloudStsToken *ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialAlibabaCloudStsToken `json:"alibabaCloudStsToken,omitempty" xml:"alibabaCloudStsToken,omitempty" type:"Struct"`
-	// The STS Token representing an AWS role.
+	// The STS token for the AWS role.
 	AwsStsToken *ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialAwsStsToken `json:"awsStsToken,omitempty" xml:"awsStsToken,omitempty" type:"Struct"`
-	// The STS Token representing a Tencent Cloud role.
+	// The STS token for the Tencent Cloud role.
 	TencentCloudStsToken *ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialTencentCloudStsToken `json:"tencentCloudStsToken,omitempty" xml:"tencentCloudStsToken,omitempty" type:"Struct"`
 }
 
@@ -212,19 +212,19 @@ func (s *ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAcces
 }
 
 type ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialAlibabaCloudStsToken struct {
-	// The access key ID.
+	// The AccessKey ID.
 	//
 	// example:
 	//
 	// STS.NUgYrLnoC37mZZCNnAbez****
 	AccessKeyId *string `json:"accessKeyId,omitempty" xml:"accessKeyId,omitempty"`
-	// The access key secret.
+	// The AccessKey secret.
 	//
 	// example:
 	//
 	// CVwjCkNzTMupZ8NbTCxCBRq3K16jtcWFTJAyBEv2****
 	AccessKeySecret *string `json:"accessKeySecret,omitempty" xml:"accessKeySecret,omitempty"`
-	// The token expiration time (UTC).
+	// The expiration time of the token in UTC.
 	//
 	// example:
 	//
@@ -293,7 +293,7 @@ type ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCre
 	//
 	// ASIAYBGN7XJKRFOM****
 	AccessKeyId *string `json:"accessKeyId,omitempty" xml:"accessKeyId,omitempty"`
-	// The STS Token expiration time (UTC).
+	// The expiration time of the STS token in UTC.
 	//
 	// example:
 	//
@@ -305,7 +305,7 @@ type ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCre
 	//
 	// CVwjCkNzTMupZ8NbTCxCBRq3K16jtcWFTJAyBEv2****
 	SecretAccessKey *string `json:"secretAccessKey,omitempty" xml:"secretAccessKey,omitempty"`
-	// The session security token of the temporary credentials.
+	// The session token of the temporary credential.
 	//
 	// example:
 	//
@@ -362,7 +362,7 @@ func (s *ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAcces
 }
 
 type ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialTencentCloudStsToken struct {
-	// The STS Token expiration time (UTC).
+	// The expiration time of the STS token in UTC.
 	//
 	// example:
 	//
@@ -380,7 +380,7 @@ type ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCre
 	//
 	// 3fGkJjyI+ZHWTxnq8VJHtYGRg****
 	TmpSecretKey *string `json:"tmpSecretKey,omitempty" xml:"tmpSecretKey,omitempty"`
-	// The session security token of the temporary credentials.
+	// The session token of the temporary credential.
 	//
 	// example:
 	//

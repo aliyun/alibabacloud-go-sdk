@@ -24,7 +24,7 @@ type iListAuthenticationTokensRequest interface {
 }
 
 type ListAuthenticationTokensRequest struct {
-	// ID of the authentication token consumer.
+	// The ID of the authentication token consumer.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type ListAuthenticationTokensRequest struct {
 	//
 	// app_ngtkgrrxxxxktg5eao6z4xxxxx
 	ConsumerId *string `json:"consumerId,omitempty" xml:"consumerId,omitempty"`
-	// Credential provider identifier.
+	// The identifier of the credential provider.
 	//
 	// This parameter is required.
 	//
@@ -40,25 +40,25 @@ type ListAuthenticationTokensRequest struct {
 	//
 	// test_example_identifier
 	CredentialProviderIdentifier *string `json:"credentialProviderIdentifier,omitempty" xml:"credentialProviderIdentifier,omitempty"`
-	// Indicates whether the authentication token is expired.
+	// Specifies whether the authentication token is expired.
 	//
 	// example:
 	//
 	// false
 	Expired *bool `json:"expired,omitempty" xml:"expired,omitempty"`
-	// Maximum number of records to return in this paged query.
+	// The maximum number of records to return for the current paging in the paged query.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int64 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// Token that marks the start of the next page in a paged query.
+	// The paging token for the paged query. This token specifies the starting position index for the next page.
 	//
 	// example:
 	//
 	// NTxxxxxexample
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// Indicates whether the authentication token is revoked.
+	// Specifies whether the authentication token is revoked.
 	//
 	// example:
 	//

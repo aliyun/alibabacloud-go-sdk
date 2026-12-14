@@ -16,9 +16,9 @@ type iReinstateAuthenticationTokenRequest interface {
 }
 
 type ReinstateAuthenticationTokenRequest struct {
-	// The original authentication token.
+	// The plaintext of the authentication token.
 	//
-	// > You can pass either the original authentication token or its derived short token.
+	// > You can pass either the plaintext of the authentication token or its derived short token.
 	//
 	// This parameter is required.
 	//
@@ -26,15 +26,13 @@ type ReinstateAuthenticationTokenRequest struct {
 	//
 	// eyJhbGciOixxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 	Token *string `json:"token,omitempty" xml:"token,omitempty"`
-	// A hint about the authentication token type.
+	// The authentication token type hint.
 	//
-	// 	Notice:
-	//
-	// Do not provide a value for this parameter.
+	// 	Notice: Currently, no value is required.
 	//
 	// example:
 	//
-	// -
+	// access_token
 	TokenTypeHint *string `json:"token_type_hint,omitempty" xml:"token_type_hint,omitempty"`
 }
 

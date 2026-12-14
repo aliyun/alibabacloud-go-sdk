@@ -28,7 +28,11 @@ type FetchOAuthAuthenticationTokenRequest struct {
 	//
 	// test_example_identifier
 	CredentialProviderIdentifier *string `json:"credentialProviderIdentifier,omitempty" xml:"credentialProviderIdentifier,omitempty"`
-	// Custom key-value pairs appended to the OAuth authorization URL to pass additional parameters supported by the OAuth provider.
+	// The custom key-value pairs that are appended to the OAuth authorization URL to pass additional parameters supported by the OAuth provider.
+	//
+	// example:
+	//
+	// {"access_type":"offline","prompt":"consent"}
 	CustomParameters map[string]*string `json:"customParameters,omitempty" xml:"customParameters,omitempty"`
 	// Specifies whether to ignore existing valid tokens and force re-authorization. Default value: false.
 	//
@@ -36,9 +40,9 @@ type FetchOAuthAuthenticationTokenRequest struct {
 	//
 	// false
 	ForceAuthentication *bool `json:"forceAuthentication,omitempty" xml:"forceAuthentication,omitempty"`
-	// The scope corresponding to the OAuth protocol.
+	// The scope of the OAuth protocol.
 	//
-	// > If not specified, the scope of the issued OAuth Access Token defaults to the scope configuration of the corresponding credential provider.
+	// > If you do not specify this parameter, the scope of the issued OAuth access token is the scope configured for the corresponding credential provider.
 	//
 	// 	Notice: Multiple scope values are separated by spaces.
 	//
