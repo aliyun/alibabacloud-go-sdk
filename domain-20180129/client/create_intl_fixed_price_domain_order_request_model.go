@@ -24,15 +24,15 @@ type iCreateIntlFixedPriceDomainOrderRequest interface {
 type CreateIntlFixedPriceDomainOrderRequest struct {
 	// Specifies whether to enable automatic payment. Valid values:
 	//
-	// - false (default): manual payment.
+	// - false: Manual payment. This is the default value.
 	//
-	//  - true: automatic payment.
+	// - true: Automatic payment.
 	//
 	// example:
 	//
 	// true
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
-	// The contact ID.
+	// The ID of the contact.
 	//
 	// example:
 	//
@@ -50,7 +50,12 @@ type CreateIntlFixedPriceDomainOrderRequest struct {
 	//
 	// 58.00
 	ExpectedPrice *int64 `json:"ExpectedPrice,omitempty" xml:"ExpectedPrice,omitempty"`
-	ProductType   *int32 `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
+	// The product type.
+	//
+	// example:
+	//
+	// 5
+	ProductType *int32 `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
 }
 
 func (s CreateIntlFixedPriceDomainOrderRequest) String() string {

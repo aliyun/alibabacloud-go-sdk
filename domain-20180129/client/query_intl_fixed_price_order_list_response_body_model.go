@@ -16,7 +16,7 @@ type iQueryIntlFixedPriceOrderListResponseBody interface {
 }
 
 type QueryIntlFixedPriceOrderListResponseBody struct {
-	// The response object.
+	// The returned object.
 	Module *QueryIntlFixedPriceOrderListResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -70,7 +70,7 @@ type QueryIntlFixedPriceOrderListResponseBodyModule struct {
 	CurrentPageNum *int32 `json:"CurrentPageNum,omitempty" xml:"CurrentPageNum,omitempty"`
 	// The order list data.
 	Data []*QueryIntlFixedPriceOrderListResponseBodyModuleData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
@@ -175,9 +175,7 @@ type QueryIntlFixedPriceOrderListResponseBodyModuleData struct {
 	//
 	// jslxv.cn
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The order type. Valid values:
-	//
-	// - 11: international fixed-price.
+	// The order type. Valid values: 11: international fixed-price.
 	//
 	// example:
 	//
@@ -191,13 +189,13 @@ type QueryIntlFixedPriceOrderListResponseBodyModuleData struct {
 	Price *int64 `json:"Price,omitempty" xml:"Price,omitempty"`
 	// The order status. Valid values:
 	//
-	// - 5: Transaction closed.
+	// - 5: transaction closed
 	//
-	// - 6: Paid.
+	// - 6: paid
 	//
-	// - 7: Pending production.
+	// - 7: pending production
 	//
-	// - 9: Transaction completed.
+	// - 9: transaction completed
 	//
 	// example:
 	//

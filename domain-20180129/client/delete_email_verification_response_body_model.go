@@ -18,15 +18,15 @@ type iDeleteEmailVerificationResponseBody interface {
 }
 
 type DeleteEmailVerificationResponseBody struct {
-	// List of email addresses for which deletion failed.
+	// The list of email addresses that failed to be deleted.
 	FailList []*DeleteEmailVerificationResponseBodyFailList `json:"FailList,omitempty" xml:"FailList,omitempty" type:"Repeated"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// 7A3D0E4A-0D4B-4BD0-90D7-A61DF8DD26AE
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// List of successfully deleted email addresses.
+	// The list of email addresses that were successfully deleted.
 	SuccessList []*DeleteEmailVerificationResponseBodySuccessList `json:"SuccessList,omitempty" xml:"SuccessList,omitempty" type:"Repeated"`
 }
 
@@ -88,19 +88,19 @@ func (s *DeleteEmailVerificationResponseBody) Validate() error {
 }
 
 type DeleteEmailVerificationResponseBodyFailList struct {
-	// Returned code.
+	// The returned code.
 	//
 	// example:
 	//
 	// ParameterIllegall
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Email address for which deletion failed.
+	// The email address that failed to be deleted.
 	//
 	// example:
 	//
 	// test1@aliyun.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// Message returned upon failure to delete the email address.
+	// The message returned when the email address fails to be deleted.
 	//
 	// example:
 	//
@@ -148,19 +148,19 @@ func (s *DeleteEmailVerificationResponseBodyFailList) Validate() error {
 }
 
 type DeleteEmailVerificationResponseBodySuccessList struct {
-	// Returned code.
+	// The returned code.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Email address that was successfully deleted.
+	// The email address that was successfully deleted.
 	//
 	// example:
 	//
 	// test2@aliyun.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// Message returned upon successful deletion of the email address.
+	// The message returned when the email address is successfully deleted.
 	//
 	// example:
 	//

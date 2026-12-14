@@ -24,7 +24,7 @@ type CheckDomainSunriseClaimResponseBody struct {
 	//
 	// 2017092100/8/2/1/kDfu9htHGEx_y-LJ3XSlKMZ70000020001
 	ClaimKey *string `json:"ClaimKey,omitempty" xml:"ClaimKey,omitempty"`
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

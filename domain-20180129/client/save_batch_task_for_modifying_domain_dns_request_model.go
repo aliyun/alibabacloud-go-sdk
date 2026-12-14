@@ -22,7 +22,7 @@ type iSaveBatchTaskForModifyingDomainDnsRequest interface {
 }
 
 type SaveBatchTaskForModifyingDomainDnsRequest struct {
-	// Specifies whether to use Alibaba Cloud DNS servers. Valid values:
+	// Specifies whether to change the DNS servers to Alibaba Cloud DNS servers. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -40,15 +40,15 @@ type SaveBatchTaskForModifyingDomainDnsRequest struct {
 	//
 	// example:
 	//
-	// example.com
+	// ["example.cn"]
 	DomainName []*string `json:"DomainName,omitempty" xml:"DomainName,omitempty" type:"Repeated"`
-	// The new DNS servers. This parameter is required if **AliyunDns*	- is set to **false**.
+	// The list of DNS servers. This parameter is required when **AliyunDns*	- is set to **false**.
 	//
 	// example:
 	//
-	// ns1.test.com
+	// ["ns1.aliyun.com"]
 	DomainNameServer []*string `json:"DomainNameServer,omitempty" xml:"DomainNameServer,omitempty" type:"Repeated"`
-	// The language of API error messages. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -60,7 +60,7 @@ type SaveBatchTaskForModifyingDomainDnsRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The user IP address. You can set this parameter to **127.0.0.1**.
+	// The IP address of the client. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//

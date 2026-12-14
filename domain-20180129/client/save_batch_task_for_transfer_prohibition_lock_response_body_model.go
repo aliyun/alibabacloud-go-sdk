@@ -16,7 +16,7 @@ type iSaveBatchTaskForTransferProhibitionLockResponseBody interface {
 }
 
 type SaveBatchTaskForTransferProhibitionLockResponseBody struct {
-	// The unique ID generated for the request.
+	// The request ID.
 	//
 	// example:
 	//

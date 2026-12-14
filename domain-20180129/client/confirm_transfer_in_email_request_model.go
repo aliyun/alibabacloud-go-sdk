@@ -20,7 +20,7 @@ type iConfirmTransferInEmailRequest interface {
 }
 
 type ConfirmTransferInEmailRequest struct {
-	// Domain name list
+	// The list of domain names.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type ConfirmTransferInEmailRequest struct {
 	//
 	// abc.com
 	DomainName []*string `json:"DomainName,omitempty" xml:"DomainName,omitempty" type:"Repeated"`
-	// Mailbox
+	// The email address.
 	//
 	// This parameter is required.
 	//
@@ -36,13 +36,19 @@ type ConfirmTransferInEmailRequest struct {
 	//
 	// test@test.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// Language of the error message returned by the API. Valid enumeration values: zh (Chinese); en (English). Default value is en.
+	// The language of the error message returned by the API. Valid values:
+	//
+	// - zh: Chinese.
+	//
+	// - en: English.
+	//
+	// Default value: en.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// User IP
+	// The IP address of the user.
 	//
 	// example:
 	//

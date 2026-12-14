@@ -53,7 +53,7 @@ type QueryTaskDetailListResponseBody struct {
 	//
 	// false
 	PrePage *bool `json:"PrePage,omitempty" xml:"PrePage,omitempty"`
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//

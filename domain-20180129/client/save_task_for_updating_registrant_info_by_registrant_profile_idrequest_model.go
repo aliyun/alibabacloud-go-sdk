@@ -22,7 +22,7 @@ type iSaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest interface {
 }
 
 type SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest struct {
-	// A list of domain names. If you specify multiple domain names, pass them as a **list**. Call the [QueryDomainList](https://help.aliyun.com/document_detail/69362.htm?spm=a2c4g.11186623.0.0.33f4253cSJy3m8) API to obtain a list of your domain names.
+	// The list of domain names. If multiple domain names are specified, pass them in a **list**. You can call the [QueryDomainList](https://help.aliyun.com/document_detail/69362.htm?spm=a2c4g.11186623.0.0.33f4253cSJy3m8) operation to obtain the domain name list.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest struct {
 	//
 	// example.com
 	DomainName []*string `json:"DomainName,omitempty" xml:"DomainName,omitempty" type:"Repeated"`
-	// The language of error messages returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -42,7 +42,7 @@ type SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The registrant profile ID. Call the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.htm?spm=a2c4g.11186623.0.0.33f420daTwRQaO) API to query the registrant profile ID.
+	// The ID of the domain name registrant profile. You can call the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.htm?spm=a2c4g.11186623.0.0.33f420daTwRQaO) operation to query the profile ID.
 	//
 	// This parameter is required.
 	//
@@ -50,11 +50,11 @@ type SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest struct {
 	//
 	// 1
 	RegistrantProfileId *int64 `json:"RegistrantProfileId,omitempty" xml:"RegistrantProfileId,omitempty"`
-	// Specifies whether to enable a 60-day transfer lock on the domain name after its registrant information is updated. Valid values:
+	// Specifies whether to add a transfer prohibition lock, which restricts the domain name from being transferred out within 60 days after the registrant is modified. Valid values:
 	//
-	// - **false**: Do not apply the lock.
+	// - **false**: Does not add the lock.
 	//
-	// - **true**: Apply the lock.
+	// - **true**: Adds the lock.
 	//
 	// Default value: **false**.
 	//

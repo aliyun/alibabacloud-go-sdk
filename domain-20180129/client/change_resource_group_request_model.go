@@ -22,7 +22,7 @@ type iChangeResourceGroupRequest interface {
 }
 
 type ChangeResourceGroupRequest struct {
-	// The language in which error messages are returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -34,9 +34,9 @@ type ChangeResourceGroupRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the resource group to which you want to shift the domain name.
+	// The ID of the destination resource group.
 	//
-	// You can view the resource group ID in the [Resource Management Console](https://resourcemanager.console.aliyun.com/resource-groups).
+	// You can view the resource group ID in the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups).
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type ChangeResourceGroupRequest struct {
 	//
 	// rg-aek2tcx7os7bkmq
 	NewResourceGroupId *string `json:"NewResourceGroupId,omitempty" xml:"NewResourceGroupId,omitempty"`
-	// The resource ID of the domain name.
+	// The ID of the domain name resource.
 	//
 	// This parameter is required.
 	//
@@ -52,13 +52,13 @@ type ChangeResourceGroupRequest struct {
 	//
 	// S20227H17A561968
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The resource type of the domain name. This parameter is fixed to “Domain” and does not need to be specified.
+	// The type of the domain name resource. Set the value to Domain. You do not need to specify this parameter.
 	//
 	// example:
 	//
 	// Domain
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The IP address of the user client.
+	// The IP address of the client.
 	//
 	// example:
 	//

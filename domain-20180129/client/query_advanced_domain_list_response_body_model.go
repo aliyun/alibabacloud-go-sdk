@@ -53,7 +53,7 @@ type QueryAdvancedDomainListResponseBody struct {
 	//
 	// false
 	PrePage *bool `json:"PrePage,omitempty" xml:"PrePage,omitempty"`
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

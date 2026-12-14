@@ -20,7 +20,7 @@ type iCheckTransferInFeasibilityRequest interface {
 }
 
 type CheckTransferInFeasibilityRequest struct {
-	// The domain name to be validated.
+	// The domain name to be checked.
 	//
 	// This parameter is required.
 	//
@@ -28,11 +28,11 @@ type CheckTransferInFeasibilityRequest struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The language of the error message returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// Default value: **en**.
 	//
@@ -40,13 +40,13 @@ type CheckTransferInFeasibilityRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The transfer-in password for the domain name.
+	// The transfer authorization code of the domain name.
 	//
 	// example:
 	//
 	// test
 	TransferAuthorizationCode *string `json:"TransferAuthorizationCode,omitempty" xml:"TransferAuthorizationCode,omitempty"`
-	// The user IP address. You can set it to **127.0.0.1**.
+	// The IP address of the client. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//

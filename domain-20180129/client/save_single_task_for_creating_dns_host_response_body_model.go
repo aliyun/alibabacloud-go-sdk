@@ -16,13 +16,13 @@ type iSaveSingleTaskForCreatingDnsHostResponseBody interface {
 }
 
 type SaveSingleTaskForCreatingDnsHostResponseBody struct {
-	// Unique request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// 0F1B3547-BE50-4206-8F78-9540FFB85BC1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Job number.
+	// The task ID.
 	//
 	// example:
 	//

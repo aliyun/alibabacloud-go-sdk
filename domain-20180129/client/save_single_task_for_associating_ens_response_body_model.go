@@ -16,7 +16,7 @@ type iSaveSingleTaskForAssociatingEnsResponseBody interface {
 }
 
 type SaveSingleTaskForAssociatingEnsResponseBody struct {
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iFuzzyMatchDomainSensitiveWordRequest interface {
 }
 
 type FuzzyMatchDomainSensitiveWordRequest struct {
-	// The domain name keyword (a term contained in the domain name excluding its suffix). Separate multiple keywords with commas (,).
+	// The domain name keyword, which refers to the words in the domain name excluding the suffix. Separate multiple keywords with commas (,).
 	//
 	// This parameter is required.
 	//
@@ -26,11 +26,11 @@ type FuzzyMatchDomainSensitiveWordRequest struct {
 	//
 	// xxx**
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The language of the error message returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// Default value: **en**.
 	//
@@ -38,7 +38,7 @@ type FuzzyMatchDomainSensitiveWordRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The User IP address. You can set this parameter to **127.0.0.1**.
+	// The IP address of the user. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//

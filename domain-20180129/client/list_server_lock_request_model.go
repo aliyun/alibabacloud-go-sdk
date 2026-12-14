@@ -38,35 +38,35 @@ type iListServerLockRequest interface {
 }
 
 type ListServerLockRequest struct {
-	// The start of the time range to query.
+	// The start time for the query. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2021-07-10 17:37:36
+	// 1594373856000
 	BeginStartDate *int64 `json:"BeginStartDate,omitempty" xml:"BeginStartDate,omitempty"`
-	// The domain name for which you want to query the enabled registry lock.
+	// The domain name to query.
 	//
 	// example:
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The end of the expiration time.
+	// The end of the expiration time range. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2021-07-10 17:37:36
+	// 1625909856000
 	EndExpireDate *int64 `json:"EndExpireDate,omitempty" xml:"EndExpireDate,omitempty"`
-	// The end of the time range to query.
+	// The end time for the query. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2020-07-10 17:37:36
+	// 1625909856000
 	EndStartDate *int64 `json:"EndStartDate,omitempty" xml:"EndStartDate,omitempty"`
-	// The language of the error message to return if the request fails. Valid values:
+	// The language of the error message returned by the API. Valid values:
 	//
-	// 	- zh: Chinese
+	// - zh: Chinese.
 	//
-	// 	- en: English
+	// - en: English.
 	//
 	// Default value: en.
 	//
@@ -74,29 +74,25 @@ type ListServerLockRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the product to which the domain name with the registry lock enabled belongs.
+	// The ID of the lock product.
 	//
 	// example:
 	//
 	// 1807**
 	LockProductId *string `json:"LockProductId,omitempty" xml:"LockProductId,omitempty"`
-	// The field that you use to sort the query results.
-	//
-	// Valid values:
-	//
-	// 	- EXPIRE_DATE
+	// The field by which to sort the results.
 	//
 	// example:
 	//
 	// EXPIRE_DATE
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The order of the information based on which you want to sort the domain names, such as the registration date and expiration date. Valid values: ASC and DESC. The value ASC specifies the ascending order. The value DESC specifies the descending order. If this parameter is not configured, the default value DESC is used.
+	// The sort order for business content, such as registration time or expiration time. Valid values: ASC: ascending order. DESC: descending order. Default value: DESC.
 	//
 	// example:
 	//
 	// DESC
 	OrderByType *string `json:"OrderByType,omitempty" xml:"OrderByType,omitempty"`
-	// The page number.
+	// The page number of the domain name list.
 	//
 	// example:
 	//
@@ -108,25 +104,25 @@ type ListServerLockRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The status of the registry lock. Valid values:
+	// The registry lock status. Valid values:
 	//
-	// 	- 1: The registry lock is not enabled.
+	// - 1: Not enabled.
 	//
-	// 	- 2: The registry lock is enabled.
+	// - 2: Enabled.
 	//
-	// 	- 3: The registry lock is disabled.
+	// - 3: Disabled.
 	//
 	// example:
 	//
 	// 1
 	ServerLockStatus *int32 `json:"ServerLockStatus,omitempty" xml:"ServerLockStatus,omitempty"`
-	// The start of the expiration time.
+	// The start of the expiration time range. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2020-07-10 17:37:36
+	// 1594373856000
 	StartExpireDate *int64 `json:"StartExpireDate,omitempty" xml:"StartExpireDate,omitempty"`
-	// The IP address of the client. For example, you can set the value to **127.0.0.1**.
+	// The IP address of the user. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//

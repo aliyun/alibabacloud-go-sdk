@@ -28,19 +28,19 @@ type iQueryTaskDetailHistoryRequest interface {
 }
 
 type QueryTaskDetailHistoryRequest struct {
-	// Domain name.
+	// The domain name.
 	//
 	// example:
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// Domain name cursor.
+	// The domain name cursor.
 	//
 	// example:
 	//
 	// example.com
 	DomainNameCursor *string `json:"DomainNameCursor,omitempty" xml:"DomainNameCursor,omitempty"`
-	// Language of error messages returned by the API. Valid values:
+	// The language of the error message returned by the API. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -52,7 +52,7 @@ type QueryTaskDetailHistoryRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Page size.
+	// The page size.
 	//
 	// This parameter is required.
 	//
@@ -60,15 +60,15 @@ type QueryTaskDetailHistoryRequest struct {
 	//
 	// 1
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Task detail cursor.
+	// The task detail cursor.
 	//
 	// example:
 	//
 	// 75addb07-28a3-450e-b5ec
 	TaskDetailNoCursor *string `json:"TaskDetailNoCursor,omitempty" xml:"TaskDetailNoCursor,omitempty"`
-	// Job number.
+	// The task ID.
 	//
-	// > You can obtain the job number by calling the [QueryTaskList](https://help.aliyun.com/document_detail/67709.html) API.
+	// > You can obtain the task ID by calling the [QueryTaskList](https://help.aliyun.com/document_detail/67709.html) operation.
 	//
 	// This parameter is required.
 	//
@@ -76,21 +76,21 @@ type QueryTaskDetailHistoryRequest struct {
 	//
 	// 75addb07-28a3-450e-b5ec-test
 	TaskNo *string `json:"TaskNo,omitempty" xml:"TaskNo,omitempty"`
-	// Job status. Valid values:
+	// The task status. Valid values:
 	//
-	// - **0**: Waiting to execute.
+	// - **0**: pending execution
 	//
-	// - **1**: Executing.
+	// - **1**: executing
 	//
-	// - **2**: Succeeded.
+	// - **2**: succeeded
 	//
-	// - **3**: Failed.
+	// - **3**: failed
 	//
 	// example:
 	//
 	// 0
 	TaskStatus *int32 `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
-	// User IP address.
+	// The IP address of the user.
 	//
 	// example:
 	//

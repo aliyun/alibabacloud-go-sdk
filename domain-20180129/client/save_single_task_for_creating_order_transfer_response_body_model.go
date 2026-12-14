@@ -16,7 +16,7 @@ type iSaveSingleTaskForCreatingOrderTransferResponseBody interface {
 }
 
 type SaveSingleTaskForCreatingOrderTransferResponseBody struct {
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

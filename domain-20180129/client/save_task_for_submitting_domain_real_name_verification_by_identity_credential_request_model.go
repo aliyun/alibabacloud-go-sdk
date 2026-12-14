@@ -24,25 +24,75 @@ type iSaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest
 }
 
 type SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest struct {
-	// The domain names to be verified in bulk.
+	// The list of domain names.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// aliyun.com,alibabacloud.com
 	DomainName []*string `json:"DomainName,omitempty" xml:"DomainName,omitempty" type:"Repeated"`
-	// The Base64-encoded content of the identity credential file.
+	// The Base64-encoded image of the real-name verification material. The image must meet the following requirements:
+	//
+	// - The image is in **JPG*	- or **BMP*	- format.
+	//
+	// - The size of the original image is **55 KB to 1 MB**.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// base64Img
 	IdentityCredential *string `json:"IdentityCredential,omitempty" xml:"IdentityCredential,omitempty"`
-	// The ID number of the identity credential.
+	// The certificate number of the real-name verification material, such as the ID card number or Unified Social Credit Code.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 000000000000000000
 	IdentityCredentialNo *string `json:"IdentityCredentialNo,omitempty" xml:"IdentityCredentialNo,omitempty"`
-	// The type of the identity credential. Valid values: IDC, Passport, and OfficerAcademy.
+	// The type of the certificate used for real-name verification. Valid values:
+	//
+	// - **SFZ**: ID card.
+	//
+	// - **HZ**: Passport.
+	//
+	// - **YYZZ**: Business license.
+	//
+	// - **ORG**: Organization code certificate.
+	//
+	// - **XYDM**: Unified Social Credit Code certificate.
+	//
+	// - **TXZ**: Mainland Travel Permit for Hong Kong and Macao Residents.
+	//
+	// If the certificate you use is not listed above, refer to the [Certificate types supported for real-name verification](https://help.aliyun.com/document_detail/72209.html) section to view the value of the corresponding certificate type.
+	//
+	// > Make sure that the selected certificate type matches the certificate you provide.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// SFZ
 	IdentityCredentialType *string `json:"IdentityCredentialType,omitempty" xml:"IdentityCredentialType,omitempty"`
-	// The response language. Valid values: zh-CN and en-US. The default is en-US.
+	// The language of the error message returned by the operation. Valid values:
+	//
+	// - **zh**: Chinese.
+	//
+	// - **en**: English.
+	//
+	// Default value: **en**.
+	//
+	// example:
+	//
+	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The client IP address.
+	// The IP address of the user.
+	//
+	// example:
+	//
+	// 127.0.0.1
 	UserClientIp *string `json:"UserClientIp,omitempty" xml:"UserClientIp,omitempty"`
 }
 

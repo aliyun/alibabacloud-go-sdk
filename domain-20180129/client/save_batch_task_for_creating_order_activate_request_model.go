@@ -169,15 +169,15 @@ type SaveBatchTaskForCreatingOrderActivateRequestOrderActivateParam struct {
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
 	// Specifies whether to use Alibaba Cloud DNS. Valid values: **true*	- and **false**. Default value: **true**.
 	//
-	// > - If this parameter is set to **true**, you do not need to specify the **OrderActivateParam.N.Dns1*	- and **OrderActivateParam.N.Dns2*	- parameters. Otherwise, the specified **OrderActivateParam.N.Dns1*	- and **OrderActivateParam.N.Dns2*	- parameters do not take effect.
+	// > - If you set this parameter to **true**, you do not need to specify the **OrderActivateParam.N.Dns1*	- and **OrderActivateParam.N.Dns2*	- parameters. Otherwise, the specified **OrderActivateParam.N.Dns1*	- and **OrderActivateParam.N.Dns2*	- parameters do not take effect.
 	//
-	// - If this parameter is set to **false**, you must also specify the **OrderActivateParam.N.Dns1*	- and **OrderActivateParam.N.Dns2*	- parameters.
+	// - If you set this parameter to **false**, you must also specify the **OrderActivateParam.N.Dns1*	- and **OrderActivateParam.N.Dns2*	- parameters.
 	//
 	// example:
 	//
 	// true
 	AliyunDns *bool `json:"AliyunDns,omitempty" xml:"AliyunDns,omitempty"`
-	// The city name in English.
+	// The city in English.
 	//
 	// > This parameter is available and required only when the **OrderActivateParam.N.RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
@@ -215,7 +215,7 @@ type SaveBatchTaskForCreatingOrderActivateRequestOrderActivateParam struct {
 	Dns2 *string `json:"Dns2,omitempty" xml:"Dns2,omitempty"`
 	// The domain name to be registered.
 	//
-	// > When you register a domain name, you must specify the domain name registrant information. Otherwise, the domain name registration fails. You can specify the domain name registrant information by using the OrderActivateParam.N.RegistrantProfileId parameter to associate a domain name registrant profile.
+	// > When you register a domain name, you must specify the registrant information. If the registrant information is not specified, the domain name registration fails. You can specify the OrderActivateParam.N.RegistrantProfileId parameter to use a registrant profile that defines the registrant information.
 	//
 	// This parameter is required.
 	//
@@ -257,7 +257,7 @@ type SaveBatchTaskForCreatingOrderActivateRequestOrderActivateParam struct {
 	//
 	// 102629
 	PostalCode *string `json:"PostalCode,omitempty" xml:"PostalCode,omitempty"`
-	// The province name in English.
+	// The province in English.
 	//
 	// > This parameter is available and required only when the **OrderActivateParam.N.RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
@@ -281,7 +281,7 @@ type SaveBatchTaskForCreatingOrderActivateRequestOrderActivateParam struct {
 	//
 	// zhang san
 	RegistrantOrganization *string `json:"RegistrantOrganization,omitempty" xml:"RegistrantOrganization,omitempty"`
-	// The ID of the domain name registrant profile. The profile contains information such as the name of the domain name registrant, the domain name contact, the phone number, and the email address. You can only use the ID of a real-name verified domain name registrant profile to register a domain name. If you have created a domain name registrant profile, you can call the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) operation to query the profile ID.
+	// The ID of the domain name registrant profile. The profile contains information such as the name of the domain name registrant, the domain name contact, the phone number, and the email address. You can use only a real-name verified domain name registrant profile ID to register a domain name. If you have created a domain name registrant profile, you can call the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) operation to query the profile ID.
 	//
 	// > After you specify this parameter, you do not need to specify the **OrderActivateParam.N.RegistrantType**, **OrderActivateParam.N.ZhRegistrantOrganization**, **OrderActivateParam.N.ZhRegistrantName**, **OrderActivateParam.N.ZhProvince**, **OrderActivateParam.N.ZhCity**, **OrderActivateParam.N.ZhAddress**, **OrderActivateParam.N.RegistrantOrganization**, **OrderActivateParam.N.RegistrantName**, **OrderActivateParam.N.Province**, **OrderActivateParam.N.City**, **OrderActivateParam.N.Address**, **OrderActivateParam.N.PostalCode**, **OrderActivateParam.N.Country**, **OrderActivateParam.N.TelArea**, **OrderActivateParam.N.Telephone**, **OrderActivateParam.N.TelExt**, and **OrderActivateParam.N.Email*	- parameters.
 	//
@@ -303,7 +303,7 @@ type SaveBatchTaskForCreatingOrderActivateRequestOrderActivateParam struct {
 	RegistrantType *string `json:"RegistrantType,omitempty" xml:"RegistrantType,omitempty"`
 	// The resource group ID.
 	//
-	// > If this parameter is not specified or the specified resource group ID does not exist, the default resource group ID is used.
+	// > If you do not specify a resource group ID or the specified resource group ID does not exist, the default resource group ID is used.
 	//
 	// example:
 	//
@@ -353,7 +353,7 @@ type SaveBatchTaskForCreatingOrderActivateRequestOrderActivateParam struct {
 	//
 	// 朝阳区***大厦***号
 	ZhAddress *string `json:"ZhAddress,omitempty" xml:"ZhAddress,omitempty"`
-	// The city name in Chinese.
+	// The city in Chinese.
 	//
 	// > This parameter is applicable only to the China site. This parameter is available and required only when the **OrderActivateParam.N.RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
@@ -361,7 +361,7 @@ type SaveBatchTaskForCreatingOrderActivateRequestOrderActivateParam struct {
 	//
 	// 北京市
 	ZhCity *string `json:"ZhCity,omitempty" xml:"ZhCity,omitempty"`
-	// The province name in Chinese.
+	// The province in Chinese.
 	//
 	// > This parameter is applicable only to the China site. This parameter is available and required only when the **OrderActivateParam.N.RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//

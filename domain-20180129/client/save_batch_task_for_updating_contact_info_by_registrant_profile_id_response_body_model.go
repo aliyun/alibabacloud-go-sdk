@@ -16,13 +16,13 @@ type iSaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdResponseBody inter
 }
 
 type SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdResponseBody struct {
-	// A unique ID for the request.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// EDC28FEC-6BE0-4583-95BC
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the asynchronous task.
+	// The task ID.
 	//
 	// example:
 	//

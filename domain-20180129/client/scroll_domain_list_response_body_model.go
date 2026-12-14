@@ -29,7 +29,7 @@ type ScrollDomainListResponseBody struct {
 	//
 	// 50
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
@@ -41,7 +41,7 @@ type ScrollDomainListResponseBody struct {
 	//
 	// test
 	ScrollId *string `json:"ScrollId,omitempty" xml:"ScrollId,omitempty"`
-	// The number of remaining domain names to be queried.
+	// The total number of remaining entries.
 	//
 	// example:
 	//

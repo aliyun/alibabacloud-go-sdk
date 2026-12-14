@@ -9,6 +9,8 @@ type iQueryDomainByInstanceIdResponseBody interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAutoRenewEnabled(v string) *QueryDomainByInstanceIdResponseBody
+	GetAutoRenewEnabled() *string
 	SetCnnicPrivacyServiceStatus(v string) *QueryDomainByInstanceIdResponseBody
 	GetCnnicPrivacyServiceStatus() *string
 	SetDnsList(v *QueryDomainByInstanceIdResponseBodyDnsList) *QueryDomainByInstanceIdResponseBody
@@ -59,6 +61,8 @@ type iQueryDomainByInstanceIdResponseBody interface {
 	GetRegistrantType() *string
 	SetRegistrantUpdatingStatus(v string) *QueryDomainByInstanceIdResponseBody
 	GetRegistrantUpdatingStatus() *string
+	SetRegistrar(v string) *QueryDomainByInstanceIdResponseBody
+	GetRegistrar() *string
 	SetRegistrationDate(v string) *QueryDomainByInstanceIdResponseBody
 	GetRegistrationDate() *string
 	SetRegistrationDateLong(v int64) *QueryDomainByInstanceIdResponseBody
@@ -86,12 +90,20 @@ type iQueryDomainByInstanceIdResponseBody interface {
 }
 
 type QueryDomainByInstanceIdResponseBody struct {
+	// Indicates whether auto-renewal is enabled.
+	//
+	// example:
+	//
+	// true
+	AutoRenewEnabled *string `json:"AutoRenewEnabled,omitempty" xml:"AutoRenewEnabled,omitempty"`
+	// The CNNIC registry privacy protection status.
+	//
 	// example:
 	//
 	// UN_SUPPORT
 	CnnicPrivacyServiceStatus *string                                     `json:"CnnicPrivacyServiceStatus,omitempty" xml:"CnnicPrivacyServiceStatus,omitempty"`
 	DnsList                   *QueryDomainByInstanceIdResponseBodyDnsList `json:"DnsList,omitempty" xml:"DnsList,omitempty" type:"Struct"`
-	// The ID of the domain name group. You can call the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation to obtain the ID of the domain name group.
+	// The ID of the domain name group. You can obtain the ID by calling the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation.
 	//
 	// example:
 	//
@@ -101,10 +113,15 @@ type QueryDomainByInstanceIdResponseBody struct {
 	//
 	// example:
 	//
-	// 测试分组
-	DomainGroupName       *string `json:"DomainGroupName,omitempty" xml:"DomainGroupName,omitempty"`
+	// Test group
+	DomainGroupName *string `json:"DomainGroupName,omitempty" xml:"DomainGroupName,omitempty"`
+	// The lifecycle status of the domain name. Possible values include REGISTRATION_GRACE_PERIOD (registration grace period), ACTIVE (normal), RENEWAL_GRACE_PERIOD (renewal grace period), REDEMPTION_PERIOD (redemption period), PENDING_DELETE (pending deletion), and EXPIRED (expired). The enumerated values may be extended. Do not rely solely on the current values to implement business logic.
+	//
+	// example:
+	//
+	// ACTIVE
 	DomainLifecycleStatus *string `json:"DomainLifecycleStatus,omitempty" xml:"DomainLifecycleStatus,omitempty"`
-	// The domain name.
+	// The queried domain name.
 	//
 	// example:
 	//
@@ -116,15 +133,15 @@ type QueryDomainByInstanceIdResponseBody struct {
 	//
 	// false
 	DomainNameProxyService *bool `json:"DomainNameProxyService,omitempty" xml:"DomainNameProxyService,omitempty"`
-	// The status of the domain name review. Valid values:
+	// The naming review status of the domain name. Valid values:
 	//
-	// - **NONAUDIT**: The domain name is not verified.
+	// - **NONAUDIT**: not reviewed
 	//
-	// - **SUCCEED**: The domain name is verified.
+	// - **SUCCEED**: approved
 	//
-	// - **FAILED**: The domain name fails to be verified.
+	// - **FAILED**: review failed
 	//
-	// - **AUDITING**: The domain name is being verified.
+	// - **AUDITING**: under review
 	//
 	// example:
 	//
@@ -132,11 +149,11 @@ type QueryDomainByInstanceIdResponseBody struct {
 	DomainNameVerificationStatus *string `json:"DomainNameVerificationStatus,omitempty" xml:"DomainNameVerificationStatus,omitempty"`
 	// The status of the domain name. Valid values:
 	//
-	// - 1: The domain name needs to be renewed.
+	// - 1: renewal required
 	//
-	// - 2: The domain name needs to be redeemed.
+	// - 2: redemption required
 	//
-	// - 3: The domain name is normal.
+	// - 3: normal
 	//
 	// example:
 	//
@@ -144,11 +161,11 @@ type QueryDomainByInstanceIdResponseBody struct {
 	DomainStatus *string `json:"DomainStatus,omitempty" xml:"DomainStatus,omitempty"`
 	// The type of the domain name. Valid values:
 	//
-	// - New gTLD.
+	// - New gTLD
 	//
-	// - gTLD.
+	// - gTLD
 	//
-	// - ccTLD.
+	// - ccTLD
 	//
 	// example:
 	//
@@ -160,11 +177,11 @@ type QueryDomainByInstanceIdResponseBody struct {
 	//
 	// username@example.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// Indicates whether the DNS resolution for the domain name is suspended. Valid values:
+	// Indicates whether the domain name resolution is suspended. Valid values:
 	//
-	// - **false**: The DNS resolution for the domain name is not suspended.
+	// - **false**: The domain name resolution is not suspended.
 	//
-	// - **true**: The DNS resolution for the domain name is suspended.
+	// - **true**: The domain name resolution is suspended.
 	//
 	// example:
 	//
@@ -180,19 +197,19 @@ type QueryDomainByInstanceIdResponseBody struct {
 	//
 	// 1
 	EmailVerificationStatus *int32 `json:"EmailVerificationStatus,omitempty" xml:"EmailVerificationStatus,omitempty"`
-	// The number of days from the expiration date to the current date.
+	// The difference in days between the expiration date of the domain name and the current time.
 	//
 	// example:
 	//
 	// 356
 	ExpirationCurrDateDiff *int32 `json:"ExpirationCurrDateDiff,omitempty" xml:"ExpirationCurrDateDiff,omitempty"`
-	// The expiration date of the domain name.
+	// The expiration time of the queried domain name. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
 	// 2019-12-07 17:02:13
 	ExpirationDate *string `json:"ExpirationDate,omitempty" xml:"ExpirationDate,omitempty"`
-	// The expiration timestamp of the domain name.
+	// The timestamp of the expiration time.
 	//
 	// example:
 	//
@@ -200,9 +217,9 @@ type QueryDomainByInstanceIdResponseBody struct {
 	ExpirationDateLong *int64 `json:"ExpirationDateLong,omitempty" xml:"ExpirationDateLong,omitempty"`
 	// The expiration status of the domain name. Valid values:
 	//
-	// - **1**: The domain name has not expired.
+	// - **1**: The domain name is not expired.
 	//
-	// - **2**: The domain name has expired.
+	// - **2**: The domain name is expired.
 	//
 	// example:
 	//
@@ -214,43 +231,45 @@ type QueryDomainByInstanceIdResponseBody struct {
 	//
 	// S20179H1BBI9test
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Indicates whether the domain name is a premium domain name. Valid values:
+	// Indicates whether the domain name is a premium word. Valid values:
 	//
-	// - **true**: a premium domain name.
+	// - **true**: The domain name is a premium word.
 	//
-	// - **false**: not a premium domain name.
+	// - **false**: The domain name is not a premium word.
 	//
 	// example:
 	//
 	// false
 	Premium *bool `json:"Premium,omitempty" xml:"Premium,omitempty"`
+	// The domain name privacy service status.
+	//
 	// example:
 	//
 	// UN_SUPPORT
 	PrivacyServiceStatus *string `json:"PrivacyServiceStatus,omitempty" xml:"PrivacyServiceStatus,omitempty"`
 	// The real-name verification status of the domain name. Valid values:
 	//
-	// - **NONAUDIT**: The real-name verification is not performed.
+	// - **NONAUDIT**: not reviewed
 	//
-	// - **SUCCEED**: The real-name verification is successful.
+	// - **SUCCEED**: approved
 	//
-	// - **FAILED**: The real-name verification fails.
+	// - **FAILED**: review failed
 	//
-	// - **AUDITING**: The real-name verification is in progress.
+	// - **AUDITING**: under review
 	//
-	// > The real-name verification status of a domain name is a composite status of domain name review and real-name verification. The real-name verification of a domain name is successful only when both the domain name review and real-name verification are successful.
+	// > The real-name verification status is a combination of the domain name naming review status and the real-name verification status. Real-name verification is considered successful only when both the domain name naming review and the real-name verification are approved.
 	//
 	// example:
 	//
 	// NONAUDIT
 	RealNameStatus *string `json:"RealNameStatus,omitempty" xml:"RealNameStatus,omitempty"`
-	// The name of the contact person.
+	// The name of the contact.
 	//
 	// example:
 	//
 	// Test litm
 	RegistrantName *string `json:"RegistrantName,omitempty" xml:"RegistrantName,omitempty"`
-	// The registrant of the domain name.
+	// The domain name registrant organization.
 	//
 	// example:
 	//
@@ -258,41 +277,47 @@ type QueryDomainByInstanceIdResponseBody struct {
 	RegistrantOrganization *string `json:"RegistrantOrganization,omitempty" xml:"RegistrantOrganization,omitempty"`
 	// The type of the domain name registrant. Valid values:
 	//
-	// - **1**: an individual.
+	// - **1**: individual
 	//
-	// - **2**: an enterprise.
+	// - **2**: organization
 	//
 	// example:
 	//
 	// 1
 	RegistrantType *string `json:"RegistrantType,omitempty" xml:"RegistrantType,omitempty"`
-	// The status of the domain name registrant. Valid values:
+	// The modification status of the domain name registrant. Valid values:
 	//
-	// - **PENDING**: The information about the domain name registrant is being modified.
+	// - **PENDING**: The information of the domain name registrant is being modified.
 	//
-	// - **NORMAL**: The information about the domain name registrant is not being modified.
+	// - **NORMAL**: normal
 	//
 	// example:
 	//
 	// NORMAL
 	RegistrantUpdatingStatus *string `json:"RegistrantUpdatingStatus,omitempty" xml:"RegistrantUpdatingStatus,omitempty"`
-	// The registration date of the domain name.
+	// The registrar.
+	//
+	// example:
+	//
+	// aliyun
+	Registrar *string `json:"Registrar,omitempty" xml:"Registrar,omitempty"`
+	// The registration time of the domain name. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
 	// 2017-12-07 17:02:13
 	RegistrationDate *string `json:"RegistrationDate,omitempty" xml:"RegistrationDate,omitempty"`
-	// The registration timestamp of the domain name.
+	// The timestamp of the registration time.
 	//
 	// example:
 	//
 	// 1625111915000
 	RegistrationDateLong *int64 `json:"RegistrationDateLong,omitempty" xml:"RegistrationDateLong,omitempty"`
-	// The remarks of the domain name.
+	// The remark of the domain name.
 	//
 	// example:
 	//
-	// 测试备注
+	// Test remark
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	// The request ID.
 	//
@@ -300,54 +325,54 @@ type QueryDomainByInstanceIdResponseBody struct {
 	//
 	// 23C9B3C4-9E2C-4405-A88D-BD33E459D140
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
 	// rg-acfmw6bpc6n7zai
 	ResourceGroupId *string                                 `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	Tag             *QueryDomainByInstanceIdResponseBodyTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Struct"`
-	// The status of the domain name transfer. Valid values:
+	// The transfer-out status of the domain name. Valid values:
 	//
-	// - **NORMAL**: The domain name is not being transferred out of Alibaba Cloud.
+	// - **NORMAL**: normal
 	//
-	// - **PENDING**: The domain name is being transferred out of Alibaba Cloud.
+	// - **PENDING**: being transferred out of Alibaba Cloud
 	//
 	// example:
 	//
 	// NORMAL
 	TransferOutStatus *string `json:"TransferOutStatus,omitempty" xml:"TransferOutStatus,omitempty"`
-	// The status of the domain name transfer lock. Valid values:
+	// The status of the lock to transfer a domain name to another Alibaba Cloud account. Valid values:
 	//
-	// - **NONE_SETTING**: The domain name transfer lock is not enabled.
+	// - **NONE_SETTING**: Settings not configured
 	//
-	// - **OPEN**: The domain name transfer lock is enabled.
+	// - **OPEN**: enabled
 	//
-	// - **CLOSE**: The domain name transfer lock is disabled.
+	// - **CLOSE**: shutdown
 	//
 	// example:
 	//
 	// CLOSE
 	TransferProhibitionLock *string `json:"TransferProhibitionLock,omitempty" xml:"TransferProhibitionLock,omitempty"`
-	// The status of the security lock for the domain name. Valid values:
+	// The update prohibition lock status of the domain name. Valid values:
 	//
-	// - **NONE_SETTING**: The security lock is not enabled.
+	// - **NONE_SETTING**: not set
 	//
-	// - **OPEN**: The security lock is enabled.
+	// - **OPEN**: enabled
 	//
-	// - **CLOSE**: The security lock is disabled.
+	// - **CLOSE**: disabled
 	//
 	// example:
 	//
 	// CLOSE
 	UpdateProhibitionLock *string `json:"UpdateProhibitionLock,omitempty" xml:"UpdateProhibitionLock,omitempty"`
-	// The user ID (UID) of the Alibaba Cloud account.
+	// The ID of the Alibaba Cloud user (Alibaba Cloud account UID).
 	//
 	// example:
 	//
 	// 121000000****
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	// The contact person in Chinese.
+	// The Chinese name of the contact.
 	//
 	// > This parameter is applicable only to the China site.
 	//
@@ -355,7 +380,7 @@ type QueryDomainByInstanceIdResponseBody struct {
 	//
 	// 李四
 	ZhRegistrantName *string `json:"ZhRegistrantName,omitempty" xml:"ZhRegistrantName,omitempty"`
-	// The registrant of the domain name in Chinese.
+	// The Chinese name of the domain name registrant.
 	//
 	// > This parameter is applicable only to the China site.
 	//
@@ -371,6 +396,10 @@ func (s QueryDomainByInstanceIdResponseBody) String() string {
 
 func (s QueryDomainByInstanceIdResponseBody) GoString() string {
 	return s.String()
+}
+
+func (s *QueryDomainByInstanceIdResponseBody) GetAutoRenewEnabled() *string {
+	return s.AutoRenewEnabled
 }
 
 func (s *QueryDomainByInstanceIdResponseBody) GetCnnicPrivacyServiceStatus() *string {
@@ -473,6 +502,10 @@ func (s *QueryDomainByInstanceIdResponseBody) GetRegistrantUpdatingStatus() *str
 	return s.RegistrantUpdatingStatus
 }
 
+func (s *QueryDomainByInstanceIdResponseBody) GetRegistrar() *string {
+	return s.Registrar
+}
+
 func (s *QueryDomainByInstanceIdResponseBody) GetRegistrationDate() *string {
 	return s.RegistrationDate
 }
@@ -519,6 +552,11 @@ func (s *QueryDomainByInstanceIdResponseBody) GetZhRegistrantName() *string {
 
 func (s *QueryDomainByInstanceIdResponseBody) GetZhRegistrantOrganization() *string {
 	return s.ZhRegistrantOrganization
+}
+
+func (s *QueryDomainByInstanceIdResponseBody) SetAutoRenewEnabled(v string) *QueryDomainByInstanceIdResponseBody {
+	s.AutoRenewEnabled = &v
+	return s
 }
 
 func (s *QueryDomainByInstanceIdResponseBody) SetCnnicPrivacyServiceStatus(v string) *QueryDomainByInstanceIdResponseBody {
@@ -643,6 +681,11 @@ func (s *QueryDomainByInstanceIdResponseBody) SetRegistrantType(v string) *Query
 
 func (s *QueryDomainByInstanceIdResponseBody) SetRegistrantUpdatingStatus(v string) *QueryDomainByInstanceIdResponseBody {
 	s.RegistrantUpdatingStatus = &v
+	return s
+}
+
+func (s *QueryDomainByInstanceIdResponseBody) SetRegistrar(v string) *QueryDomainByInstanceIdResponseBody {
+	s.Registrar = &v
 	return s
 }
 

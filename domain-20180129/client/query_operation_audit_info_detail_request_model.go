@@ -16,7 +16,7 @@ type iQueryOperationAuditInfoDetailRequest interface {
 }
 
 type QueryOperationAuditInfoDetailRequest struct {
-	// Review record ID.
+	// The ID of the audit record.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type QueryOperationAuditInfoDetailRequest struct {
 	//
 	// 1
 	AuditRecordId *int64 `json:"AuditRecordId,omitempty" xml:"AuditRecordId,omitempty"`
-	// Language for error messages in API responses. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//

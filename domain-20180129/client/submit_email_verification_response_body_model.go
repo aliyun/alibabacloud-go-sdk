@@ -20,17 +20,17 @@ type iSubmitEmailVerificationResponseBody interface {
 }
 
 type SubmitEmailVerificationResponseBody struct {
-	// List of emails for which verification messages already exist.
+	// The list of email addresses for which verification emails already exist.
 	ExistList []*SubmitEmailVerificationResponseBodyExistList `json:"ExistList,omitempty" xml:"ExistList,omitempty" type:"Repeated"`
-	// List of emails for which verification messages failed to send.
+	// The list of email addresses for which verification emails failed to be sent.
 	FailList []*SubmitEmailVerificationResponseBodyFailList `json:"FailList,omitempty" xml:"FailList,omitempty" type:"Repeated"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// E2A8A5EF-DF8A-4C48-8FD4-9F6BD71AB26D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// List of emails for which verification messages were sent successfully.
+	// The list of email addresses for which verification emails were successfully sent.
 	SuccessList []*SubmitEmailVerificationResponseBodySuccessList `json:"SuccessList,omitempty" xml:"SuccessList,omitempty" type:"Repeated"`
 }
 
@@ -110,19 +110,19 @@ func (s *SubmitEmailVerificationResponseBody) Validate() error {
 }
 
 type SubmitEmailVerificationResponseBodyExistList struct {
-	// Returned code.
+	// The returned code.
 	//
 	// example:
 	//
 	// SendTokenQuotaExceeded
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Email address for verification.
+	// The email address to be verified.
 	//
 	// example:
 	//
 	// username@example.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// Returned message.
+	// The returned message.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ type SubmitEmailVerificationResponseBodyFailList struct {
 	//
 	// SendTokenQuotaExceeded
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Email address for verification.
+	// The email address to be verified.
 	//
 	// example:
 	//
@@ -230,19 +230,19 @@ func (s *SubmitEmailVerificationResponseBodyFailList) Validate() error {
 }
 
 type SubmitEmailVerificationResponseBodySuccessList struct {
-	// Returned code.
+	// The returned code.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Email address for verification.
+	// The email address to be verified.
 	//
 	// example:
 	//
 	// username@example.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// Returned message.
+	// The returned message.
 	//
 	// example:
 	//

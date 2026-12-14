@@ -14,7 +14,7 @@ type iCancelDomainVerificationResponseBody interface {
 }
 
 type CancelDomainVerificationResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

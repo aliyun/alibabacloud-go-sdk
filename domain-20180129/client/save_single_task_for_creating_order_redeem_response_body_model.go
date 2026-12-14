@@ -16,7 +16,7 @@ type iSaveSingleTaskForCreatingOrderRedeemResponseBody interface {
 }
 
 type SaveSingleTaskForCreatingOrderRedeemResponseBody struct {
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

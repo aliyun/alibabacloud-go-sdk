@@ -25,7 +25,7 @@ type iLookupTmchNoticeResponseBody interface {
 
 type LookupTmchNoticeResponseBody struct {
 	Claims *LookupTmchNoticeResponseBodyClaims `json:"Claims,omitempty" xml:"Claims,omitempty" type:"Struct"`
-	// The TMCH notification ID.
+	// The TMCH notice ID.
 	//
 	// example:
 	//
@@ -49,7 +49,7 @@ type LookupTmchNoticeResponseBody struct {
 	//
 	// 2018-10-13T00:00:00.0Z
 	NotBefore *string `json:"NotBefore,omitempty" xml:"NotBefore,omitempty"`
-	// A unique identifier for the request.
+	// The request ID.
 	//
 	// example:
 	//

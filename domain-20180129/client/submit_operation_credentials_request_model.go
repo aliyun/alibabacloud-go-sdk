@@ -22,13 +22,13 @@ type iSubmitOperationCredentialsRequest interface {
 }
 
 type SubmitOperationCredentialsRequest struct {
-	// Review record ID.
+	// The ID of the audit record.
 	//
 	// example:
 	//
 	// 1
 	AuditRecordId *int64 `json:"AuditRecordId,omitempty" xml:"AuditRecordId,omitempty"`
-	// Review type. Valid value:
+	// The audit type. Valid values:
 	//
 	// **1**: Offline domain name transfer.
 	//
@@ -36,9 +36,9 @@ type SubmitOperationCredentialsRequest struct {
 	//
 	// 1
 	AuditType *int32 `json:"AuditType,omitempty" xml:"AuditType,omitempty"`
-	// Certificate materials pending review.
+	// The information about the certificate materials pending review.
 	Credentials *string `json:"Credentials,omitempty" xml:"Credentials,omitempty"`
-	// Language of the error message returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -50,7 +50,7 @@ type SubmitOperationCredentialsRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Registrant type. Valid values:
+	// The type of the domain name registrant. Valid values:
 	//
 	// - **1**: Individual.
 	//

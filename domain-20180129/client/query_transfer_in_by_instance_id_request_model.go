@@ -18,7 +18,7 @@ type iQueryTransferInByInstanceIdRequest interface {
 }
 
 type QueryTransferInByInstanceIdRequest struct {
-	// Instance ID.
+	// The instance ID. You can obtain the instance ID by calling the [QueryTransferInList](https://api.aliyun.com/api/Domain/2018-01-29/QueryTransferInList) operation.
 	//
 	// This parameter is required.
 	//
@@ -26,9 +26,9 @@ type QueryTransferInByInstanceIdRequest struct {
 	//
 	// S20181T0WLI85212
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Language of the error message returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
-	// - **zh**: Chinese;
+	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
@@ -38,7 +38,7 @@ type QueryTransferInByInstanceIdRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// User IP address.
+	// The IP address of the client.
 	//
 	// example:
 	//

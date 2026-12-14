@@ -16,13 +16,13 @@ type iSaveSingleTaskForCreatingOrderRenewResponseBody interface {
 }
 
 type SaveSingleTaskForCreatingOrderRenewResponseBody struct {
-	// The unique ID generated for the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 40F46D3D-F4F3-4CCB-AC30-2DD20E32E528
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The unique number for the submitted task.
+	// The task number.
 	//
 	// example:
 	//

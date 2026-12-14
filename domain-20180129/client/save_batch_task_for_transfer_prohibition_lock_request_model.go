@@ -20,7 +20,7 @@ type iSaveBatchTaskForTransferProhibitionLockRequest interface {
 }
 
 type SaveBatchTaskForTransferProhibitionLockRequest struct {
-	// The domain names for which you want to enable or disable the transfer prohibition lock.
+	// The list of domain names.
 	//
 	// This parameter is required.
 	//
@@ -28,11 +28,11 @@ type SaveBatchTaskForTransferProhibitionLockRequest struct {
 	//
 	// test1.com
 	DomainName []*string `json:"DomainName,omitempty" xml:"DomainName,omitempty" type:"Repeated"`
-	// The language of the error message that is returned if the request fails. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// Default value: **en**.
 	//
@@ -40,11 +40,11 @@ type SaveBatchTaskForTransferProhibitionLockRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Specifies whether to enable or disable the transfer prohibition lock. Valid values:
+	// Specifies whether to enable the transfer prohibition lock. Valid values:
 	//
-	// - **true**: Enable the transfer prohibition lock.
+	// - **true**: Enabled.
 	//
-	// - **false**: Disable the transfer prohibition lock.
+	// - **false**: Disabled.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type SaveBatchTaskForTransferProhibitionLockRequest struct {
 	//
 	// false
 	Status *bool `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The client IP address.
+	// The IP address of the user.
 	//
 	// example:
 	//

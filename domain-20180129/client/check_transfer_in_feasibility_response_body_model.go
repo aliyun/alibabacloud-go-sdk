@@ -38,19 +38,19 @@ type CheckTransferInFeasibilityResponseBody struct {
 	//
 	// CheckTransferResult.DomainTransferProhibited
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The error description returned when the domain name cannot be transferred in.
+	// The error message returned when the domain name cannot be transferred in.
 	//
 	// example:
 	//
 	// This domain name is in transfer prohibited status, so it cannot be transferred. You can contact your original registrar to change its status.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The product ID of the domain name.
+	// The ID of the domain name product.
 	//
 	// example:
 	//
 	// 2a
 	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
-	// The unique request access token.
+	// The ID of the request.
 	//
 	// example:
 	//

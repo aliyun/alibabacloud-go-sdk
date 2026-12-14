@@ -24,39 +24,49 @@ type iQueryDomainGroupListRequest interface {
 }
 
 type QueryDomainGroupListRequest struct {
-	// The user-defined domain group name.
+	// The custom name of the domain name group.
 	//
 	// example:
 	//
-	// 默认分组
+	// Default group
 	DomainGroupName *string `json:"DomainGroupName,omitempty" xml:"DomainGroupName,omitempty"`
-	// The language of error messages in the response. Valid values:
+	// The language of the error message returned by the API. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
-	// The default value is **en**.
+	// Default value: **en**.
 	//
 	// example:
 	//
 	// en
-	Lang         *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	OrderByType  *string `json:"OrderByType,omitempty" xml:"OrderByType,omitempty"`
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The sort order of domain name groups. A value of ASC specifies ascending order, and other values specify descending order.
+	//
+	// example:
+	//
+	// ASC
+	OrderByType *string `json:"OrderByType,omitempty" xml:"OrderByType,omitempty"`
+	// The field by which to sort domain name groups. A value of groupName sorts by group name, updateTime sorts by update time, and other values sort by creation time.
+	//
+	// example:
+	//
+	// groupName
 	OrderKeyType *string `json:"OrderKeyType,omitempty" xml:"OrderKeyType,omitempty"`
-	// Specifies whether to show domain groups that are being deleted. Valid values:
+	// Specifies whether to display domain name groups that are being deleted. Valid values:
 	//
-	// - **false**
+	// - **false**: No.
 	//
-	// - **true**
+	// - **true**: Yes.
 	//
-	// The default value is **false**.
+	// Default value: **false**.
 	//
 	// example:
 	//
 	// false
 	ShowDeletingGroup *bool `json:"ShowDeletingGroup,omitempty" xml:"ShowDeletingGroup,omitempty"`
-	// The client IP address. You can set this parameter to **127.0.0.1**.
+	// The IP address of the client. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//

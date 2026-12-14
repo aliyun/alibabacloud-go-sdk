@@ -42,7 +42,7 @@ type SubmitDomainSpecialBizCredentialsResponseBody struct {
 	//
 	// False
 	AllowRetry *bool `json:"AllowRetry,omitempty" xml:"AllowRetry,omitempty"`
-	// The name of the application for which the error code is returned.
+	// The name of the application that generated the error code.
 	//
 	// example:
 	//
@@ -52,21 +52,21 @@ type SubmitDomainSpecialBizCredentialsResponseBody struct {
 	//
 	// example:
 	//
-	// -
+	// PARAMETER.ILLEGALL
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
 	// The dynamic error message.
 	//
 	// example:
 	//
-	// -
+	// Parameter[%s] is required.
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The array of error parameters that are returned.
+	// The array of returned error parameters.
 	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
 	// The error code.
 	//
 	// example:
 	//
-	// 参数错误
+	// Parameter error
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
 	// The error message.
 	//
@@ -74,35 +74,31 @@ type SubmitDomainSpecialBizCredentialsResponseBody struct {
 	//
 	// 110001
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
-	// The HTTP status code that is directly returned.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The returned data.
-	//
-	// example:
-	//
-	// -
+	// The returned object.
 	Module interface{} `json:"Module,omitempty" xml:"Module,omitempty"`
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// A83E1D74-E46B-505C-947A-8C6B7E41C011
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The call was successful.
 	//
-	// 	- **false**
+	// - **false**: The call failed.
 	//
 	// example:
 	//
 	// True
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// Indicates whether to perform synchronous processing.
+	// Indicates whether the request is processed synchronously.
 	//
 	// example:
 	//

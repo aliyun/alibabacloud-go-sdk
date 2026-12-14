@@ -48,109 +48,109 @@ type iQueryContactInfoResponseBody interface {
 }
 
 type QueryContactInfoResponseBody struct {
-	// Mailing address (English).
+	// The mailing address in English.
 	//
 	// example:
 	//
 	// xi hu qu **	- jiedao **	- xiaoqu **	- zhuang 101
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
-	// City (English).
+	// The city in English.
 	//
 	// example:
 	//
 	// hang zhou shi
 	City *string `json:"City,omitempty" xml:"City,omitempty"`
-	// Country code. For example, **CN*	- represents China and **US*	- represents the United States.
+	// The country code. For example, **CN*	- represents China, and **US*	- represents the United States.
 	//
 	// example:
 	//
 	// CN
 	Country *string `json:"Country,omitempty" xml:"Country,omitempty"`
-	// Domain registration date.
+	// The domain name registration date. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss in the default time zone of the service runtime. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
 	// 2019-03-20 11:37:29
 	CreateDate *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
-	// Mailbox.
+	// The email address.
 	//
 	// example:
 	//
 	// username@example.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// Postal code.
+	// The postal code.
 	//
 	// example:
 	//
 	// 310024
 	PostalCode *string `json:"PostalCode,omitempty" xml:"PostalCode,omitempty"`
-	// Province (English).
+	// The province in English.
 	//
 	// example:
 	//
 	// zhe jiang
 	Province *string `json:"Province,omitempty" xml:"Province,omitempty"`
-	// Contact name (English).
+	// The name of the contact in English.
 	//
 	// example:
 	//
 	// zhang san
 	RegistrantName *string `json:"RegistrantName,omitempty" xml:"RegistrantName,omitempty"`
-	// Registrant name (English).
+	// The name of the domain name registrant in English.
 	//
 	// example:
 	//
 	// zhang san
 	RegistrantOrganization *string `json:"RegistrantOrganization,omitempty" xml:"RegistrantOrganization,omitempty"`
-	// Unique request access token.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// C39ECA8A-BB5E-4F92-B013-6A032FA06B04
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The country code for the telephone number. For example, the country code for China is **86**.
+	// The country calling code. For example, the country calling code for China is **86**.
 	//
 	// example:
 	//
 	// 86
 	TelArea *string `json:"TelArea,omitempty" xml:"TelArea,omitempty"`
-	// Telephone extension number.
+	// The extension number.
 	//
 	// example:
 	//
 	// 1234
 	TelExt *string `json:"TelExt,omitempty" xml:"TelExt,omitempty"`
-	// Telephone number.
+	// The phone number.
 	//
 	// example:
 	//
 	// 1820000****
 	Telephone *string `json:"Telephone,omitempty" xml:"Telephone,omitempty"`
-	// Mailing address (in Chinese).
+	// The mailing address in Chinese.
 	//
 	// example:
 	//
 	// 西湖区***街道***小区***幢101
 	ZhAddress *string `json:"ZhAddress,omitempty" xml:"ZhAddress,omitempty"`
-	// City (Chinese).
+	// The city in Chinese.
 	//
 	// example:
 	//
 	// 杭州市
 	ZhCity *string `json:"ZhCity,omitempty" xml:"ZhCity,omitempty"`
-	// Province (Chinese).
+	// The province in Chinese.
 	//
 	// example:
 	//
 	// 浙江
 	ZhProvince *string `json:"ZhProvince,omitempty" xml:"ZhProvince,omitempty"`
-	// Contact name (Chinese).
+	// The name of the contact in Chinese.
 	//
 	// example:
 	//
 	// 张三
 	ZhRegistrantName *string `json:"ZhRegistrantName,omitempty" xml:"ZhRegistrantName,omitempty"`
-	// Registrant name (Chinese).
+	// The name of the domain name registrant in Chinese.
 	//
 	// example:
 	//

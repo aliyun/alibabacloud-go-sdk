@@ -22,7 +22,7 @@ type iSaveSingleTaskForCreatingDnsHostRequest interface {
 }
 
 type SaveSingleTaskForCreatingDnsHostRequest struct {
-	// DNS name.
+	// The DNS name.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type SaveSingleTaskForCreatingDnsHostRequest struct {
 	//
 	// dns1
 	DnsName *string `json:"DnsName,omitempty" xml:"DnsName,omitempty"`
-	// Domain instance ID, which can be obtained by calling the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) API.
+	// The domain name instance ID. You can obtain the ID by calling the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) operation.
 	//
 	// This parameter is required.
 	//
@@ -38,19 +38,19 @@ type SaveSingleTaskForCreatingDnsHostRequest struct {
 	//
 	// S1234567890
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// List of IP addresses. You can specify up to 13 IP addresses. When specifying multiple IP addresses, pass them as a **list**.
+	// The list of IP addresses. You can specify up to 13 IP addresses. If you specify multiple IP addresses, pass them as a **list**.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 218.xx.xx.236
+	// ["218.xx.xx.236"]
 	Ip []*string `json:"Ip,omitempty" xml:"Ip,omitempty" type:"Repeated"`
-	// Language of the error message returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// Default value: **en**.
 	//
@@ -58,7 +58,7 @@ type SaveSingleTaskForCreatingDnsHostRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// User IP address, which can be set to **127.0.0.1**.
+	// The IP address of the client. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//

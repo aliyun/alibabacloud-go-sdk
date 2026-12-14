@@ -16,9 +16,9 @@ type iQueryFailReasonForDomainRealNameVerificationResponseBody interface {
 }
 
 type QueryFailReasonForDomainRealNameVerificationResponseBody struct {
-	// List of reasons for identity verification failure.
+	// The list of reasons for domain name real-name verification failures.
 	Data []*QueryFailReasonForDomainRealNameVerificationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Unique request access token.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -66,15 +66,15 @@ func (s *QueryFailReasonForDomainRealNameVerificationResponseBody) Validate() er
 }
 
 type QueryFailReasonForDomainRealNameVerificationResponseBodyData struct {
-	// Date.
+	// The date. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2017-03-17 11:08:02
 	Date *string `json:"Date,omitempty" xml:"Date,omitempty"`
-	// Review Status. Valid values:
+	// The naming review status. Valid values:
 	//
-	// - **NONAUDIT**: Not authenticated.
+	// - **NONAUDIT**: Not verified.
 	//
 	// - **SUCCEED**: Succeeded.
 	//
@@ -86,11 +86,11 @@ type QueryFailReasonForDomainRealNameVerificationResponseBodyData struct {
 	//
 	// SUCCEED
 	DomainNameVerificationStatus *string `json:"DomainNameVerificationStatus,omitempty" xml:"DomainNameVerificationStatus,omitempty"`
-	// Reason for real-name verification failure.
+	// The reason for the domain name real-name verification failure.
 	//
 	// example:
 	//
-	// 审核失败，所有者（中文）字段必须包含中文字符。
+	// Review failed. The registrant (Chinese) field must contain Chinese characters
 	FailReason *string `json:"FailReason,omitempty" xml:"FailReason,omitempty"`
 }
 

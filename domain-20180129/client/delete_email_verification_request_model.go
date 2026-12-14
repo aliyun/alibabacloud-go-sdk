@@ -18,7 +18,7 @@ type iDeleteEmailVerificationRequest interface {
 }
 
 type DeleteEmailVerificationRequest struct {
-	// Email addresses to be deleted, separated by commas (,).
+	// The email addresses to be deleted. Separate multiple email addresses with commas (,).
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type DeleteEmailVerificationRequest struct {
 	//
 	// test1@aliyun.com,test2@aliyun.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// Language of the error message returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -38,7 +38,7 @@ type DeleteEmailVerificationRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// User IP address, which can be set to 127.0.0.1.
+	// The IP address of the user. You can set this parameter to 127.0.0.1.
 	//
 	// example:
 	//

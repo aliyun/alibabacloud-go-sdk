@@ -64,15 +64,15 @@ func (s *CheckIntlFixPriceDomainStatusResponseBody) Validate() error {
 type CheckIntlFixPriceDomainStatusResponseBodyModule struct {
 	// The currency. Valid values:
 	//
-	// - RMB: Chinese Yuan.
+	// - RMB: RMB.
 	//
-	// - USD: US Dollar.
+	// - USD: USD.
 	//
 	// example:
 	//
 	// USD
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// The expiration date of the domain name. After this date, the domain name requires renewal.
+	// The expiration date of the domain name. After this time, the domain name must be renewed. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type CheckIntlFixPriceDomainStatusResponseBodyModule struct {
 	//
 	// example.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The sale deadline of the domain name. After this time, the domain name is no longer available for sale.
+	// The end time of the domain name sale. After this time, the domain name is no longer available for sale. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -106,7 +106,7 @@ type CheckIntlFixPriceDomainStatusResponseBodyModule struct {
 	//
 	// 20.00
 	Price *int64 `json:"Price,omitempty" xml:"Price,omitempty"`
-	// The registration date of the domain name.
+	// The registration date of the domain name. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iDeleteDomainGroupResponseBody interface {
 }
 
 type DeleteDomainGroupResponseBody struct {
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

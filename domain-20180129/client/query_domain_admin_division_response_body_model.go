@@ -17,7 +17,7 @@ type iQueryDomainAdminDivisionResponseBody interface {
 
 type QueryDomainAdminDivisionResponseBody struct {
 	AdminDivisions *QueryDomainAdminDivisionResponseBodyAdminDivisions `json:"AdminDivisions,omitempty" xml:"AdminDivisions,omitempty" type:"Struct"`
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

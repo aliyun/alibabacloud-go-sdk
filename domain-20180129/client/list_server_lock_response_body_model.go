@@ -28,15 +28,15 @@ type iListServerLockResponseBody interface {
 }
 
 type ListServerLockResponseBody struct {
-	// The page number.
+	// The current page number of the domain name list.
 	//
 	// example:
 	//
 	// 0
 	CurrentPageNum *int32 `json:"CurrentPageNum,omitempty" xml:"CurrentPageNum,omitempty"`
-	// The response parameters.
+	// The domain name list.
 	Data []*ListServerLockResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Indicates whether the current page is followed by a page.
+	// Indicates whether a next page exists.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type ListServerLockResponseBody struct {
 	//
 	// 5
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Indicates whether the current page is preceded by a page.
+	// Indicates whether a previous page exists.
 	//
 	// example:
 	//
@@ -60,13 +60,13 @@ type ListServerLockResponseBody struct {
 	//
 	// 9DFCF6F8-243C-****-8035-4B12FEFD7D48
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of domain name records.
 	//
 	// example:
 	//
 	// 2
 	TotalItemNum *int32 `json:"TotalItemNum,omitempty" xml:"TotalItemNum,omitempty"`
-	// The total number of pages returned.
+	// The total number of pages in the domain name list.
 	//
 	// example:
 	//
@@ -168,7 +168,7 @@ func (s *ListServerLockResponseBody) Validate() error {
 }
 
 type ListServerLockResponseBodyData struct {
-	// The instance ID of the domain name.
+	// The domain name instance ID.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ type ListServerLockResponseBodyData struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The expiration time.
+	// The expiration time. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
@@ -192,37 +192,43 @@ type ListServerLockResponseBodyData struct {
 	//
 	// 2020-02-19 16:38:07
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The time when the domain name was last modified.
+	// The last modification time.
 	//
 	// example:
 	//
 	// 2022-02-19 16:40:38
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
-	// The instance ID of the domain name for which the registry lock is enabled.
+	// The registry lock instance ID.
 	//
 	// example:
 	//
 	// S2021591IQ28****
 	LockInstanceId *string `json:"LockInstanceId,omitempty" xml:"LockInstanceId,omitempty"`
-	// The ID of the product to which the domain name with the registry lock enabled belongs.
+	// The ID of the lock product.
 	//
 	// example:
 	//
 	// 1807**
 	LockProductId *string `json:"LockProductId,omitempty" xml:"LockProductId,omitempty"`
-	// The status of the registry lock.
+	// The registry lock status. Valid values:
+	//
+	// - 1: Not enabled.
+	//
+	// - 2: Enabled.
+	//
+	// - 3: Disabled.
 	//
 	// example:
 	//
 	// 2
 	ServerLockStatus *string `json:"ServerLockStatus,omitempty" xml:"ServerLockStatus,omitempty"`
-	// The start time.
+	// The start time. The time format varies based on the site and the Lang parameter. For the China site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the International site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
 	// 2021-07-10 17:37:36
 	StartDate *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
-	// The user ID.
+	// The ID of the Alibaba Cloud user.
 	//
 	// example:
 	//

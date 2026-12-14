@@ -22,7 +22,7 @@ type iCheckDomainRequest interface {
 }
 
 type CheckDomainRequest struct {
-	// Domain name.
+	// The domain name.
 	//
 	// This parameter is required.
 	//
@@ -30,33 +30,33 @@ type CheckDomainRequest struct {
 	//
 	// test**.xin
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// Operation command. Valid values:
+	// The operation command. Valid values:
 	//
-	// - **create**: Purchase.
+	// - **create**: Registration.
 	//
 	// - **renew**: Renewal.
 	//
 	// - **transfer**: Transfer-in.
 	//
-	// - **restore**: Redeem.
+	// - **restore**: Redemption.
 	//
 	// example:
 	//
 	// create
 	FeeCommand *string `json:"FeeCommand,omitempty" xml:"FeeCommand,omitempty"`
-	// Currency type. Valid value: **USD*	- (US Dollar).
+	// The currency type. Valid value: **USD*	- (US dollar).
 	//
 	// example:
 	//
 	// USD
 	FeeCurrency *string `json:"FeeCurrency,omitempty" xml:"FeeCurrency,omitempty"`
-	// Registration period in years. Unit: **year**. Valid range: **1*	- to **10*	- years.
+	// The purchase period in **years**. Valid values: **1*	- to **10**.
 	//
 	// example:
 	//
 	// 1
 	FeePeriod *int32 `json:"FeePeriod,omitempty" xml:"FeePeriod,omitempty"`
-	// Language of error messages returned by the API. Valid values:
+	// The language of the error message returned by the operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//

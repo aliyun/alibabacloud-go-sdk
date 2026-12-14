@@ -16,7 +16,7 @@ type iGetIntlFixPriceDomainListUrlResponseBody interface {
 }
 
 type GetIntlFixPriceDomainListUrlResponseBody struct {
-	// The returned data.
+	// The response object.
 	Module *GetIntlFixPriceDomainListUrlResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,7 +62,7 @@ func (s *GetIntlFixPriceDomainListUrlResponseBody) Validate() error {
 }
 
 type GetIntlFixPriceDomainListUrlResponseBodyModule struct {
-	// The URL for downloading the list that contains available fixed-price domain names at the international site (alibabacloud.com).
+	// The download URL for the list of international fixed-price domain names for sale.
 	//
 	// example:
 	//

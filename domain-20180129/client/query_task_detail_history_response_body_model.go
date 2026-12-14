@@ -24,21 +24,21 @@ type iQueryTaskDetailHistoryResponseBody interface {
 }
 
 type QueryTaskDetailHistoryResponseBody struct {
-	// Current page cursor.
+	// The cursor of the current page.
 	CurrentPageCursor *QueryTaskDetailHistoryResponseBodyCurrentPageCursor `json:"CurrentPageCursor,omitempty" xml:"CurrentPageCursor,omitempty" type:"Struct"`
-	// Cursor for the next page.
+	// The cursor of the next page.
 	NextPageCursor *QueryTaskDetailHistoryResponseBodyNextPageCursor `json:"NextPageCursor,omitempty" xml:"NextPageCursor,omitempty" type:"Struct"`
-	// Task detail information.
+	// The task detail information.
 	Objects []*QueryTaskDetailHistoryResponseBodyObjects `json:"Objects,omitempty" xml:"Objects,omitempty" type:"Repeated"`
-	// Paging size.
+	// The page size.
 	//
 	// example:
 	//
 	// 2
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Cursor for the previous page.
+	// The cursor of the previous page.
 	PrePageCursor *QueryTaskDetailHistoryResponseBodyPrePageCursor `json:"PrePageCursor,omitempty" xml:"PrePageCursor,omitempty" type:"Struct"`
-	// Unique Request access token.
+	// The unique request ID.
 	//
 	// example:
 	//
@@ -137,117 +137,117 @@ func (s *QueryTaskDetailHistoryResponseBody) Validate() error {
 }
 
 type QueryTaskDetailHistoryResponseBodyCurrentPageCursor struct {
-	// Job Creation Time.
+	// The time when the task was created. The time format varies based on the site and the Lang parameter: for the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used; for the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC), and if Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
 	// 2019-07-30 00:00:00
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Domain name.
+	// The domain name.
 	//
 	// example:
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// Result of task execution.
+	// The execution result of the task.
 	//
 	// example:
 	//
-	// 执行成功
+	// Execution succeeded
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
-	// Domain instance ID.
+	// The instance ID of the domain name.
 	//
 	// example:
 	//
 	// S1234456789
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Task detail ID.
+	// The task detail ID.
 	//
 	// example:
 	//
 	// 75addb07-28a3-450e-b5ec-2342
 	TaskDetailNo *string `json:"TaskDetailNo,omitempty" xml:"TaskDetailNo,omitempty"`
-	// Job number.
+	// The task ID.
 	//
 	// example:
 	//
 	// 75addb07-28a3-450e-b5ec-test
 	TaskNo *string `json:"TaskNo,omitempty" xml:"TaskNo,omitempty"`
-	// Task Status. Valid values:
+	// The task status. Valid values:
 	//
-	// - **WAITING_EXECUTE**: Waiting for execution.
+	// - **WAITING_EXECUTE**: pending execution
 	//
-	// - **EXECUTING**: Executing.
+	// - **EXECUTING**: executing
 	//
-	// - **EXECUTE_SUCCESS**: Execution succeeded.
+	// - **EXECUTE_SUCCESS**: succeeded
 	//
-	// - **EXECUTE_FAILURE**: Execution failed.
+	// - **EXECUTE_FAILURE**: failed
 	//
 	// example:
 	//
 	// EXECUTE_SUCCESS
 	TaskStatus *string `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
-	// Job Status code. Valid values:
+	// The task status code. Valid values:
 	//
-	// - **0**: Waiting to execute.
+	// - **0**: pending execution
 	//
-	// - **1**: Executing.
+	// - **1**: executing
 	//
-	// - **2**: Succeeded.
+	// - **2**: succeeded
 	//
-	// - **3**: Failed.
+	// - **3**: failed
 	//
 	// example:
 	//
 	// 2
 	TaskStatusCode *int32 `json:"TaskStatusCode,omitempty" xml:"TaskStatusCode,omitempty"`
-	// Task Type. Valid values:
+	// The node type. Valid values:
 	//
-	// - **CHG_HOLDER**: Modify registrant information.
+	// - **CHG_HOLDER**: modify registrant information
 	//
-	// - **CHG_DNS**: Modify DNS.
+	// - **CHG_DNS**: modify DNS
 	//
-	// - **SET_WHOIS_PROTECT**: Enable privacy protection.
+	// - **SET_WHOIS_PROTECT**: Settings for privacy protection
 	//
-	// - **UPDATE_ADMIN_CONTACT**: Modify administrative contact information.
+	// - **UPDATE_ADMIN_CONTACT**: modify admin contact information
 	//
-	// - **UPDATE_BILLING_CONTACT**: Modify billing contact information.
+	// - **UPDATE_BILLING_CONTACT**: modify billing contact information
 	//
-	// - **UPDATE_TECH_CONTACT**: Modify technical contact information.
+	// - **UPDATE_TECH_CONTACT**: modify tech contact information
 	//
-	// - **SET_UPDATE_PROHIBITED**: Enable domain name edit lock.
+	// - **SET_UPDATE_PROHIBITED**: Settings for domain name security lock
 	//
-	// - **SET_TRANSFER_PROHIBITED**: Enable domain name transfer lock.
+	// - **SET_TRANSFER_PROHIBITED**: Settings for the lock to transfer a domain name to another Alibaba Cloud account
 	//
-	// - **ORDER_ACTIVATE**: Create a registration order.
+	// - **ORDER_ACTIVATE**: create registration order
 	//
-	// - **ORDER_RENEW**: Create a renewal order.
+	// - **ORDER_RENEW**: create renewal order
 	//
-	// - **ORDER_REDEEM**: Create a redemption order.
+	// - **ORDER_REDEEM**: create redemption order
 	//
-	// - **CREATE_DNSHOST**: Create a DNS host.
+	// - **CREATE_DNSHOST**: create DNS host
 	//
-	// - **UPDATE_DNSHOST**: Update a DNS host.
+	// - **UPDATE_DNSHOST**: update DNS host
 	//
-	// - **SYNC_DNSHOST**: Synchronize a DNS host.
+	// - **SYNC_DNSHOST**: DNS host synchronization
 	//
 	// example:
 	//
 	// CHG_DNS
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// Description of the task type.
+	// The description of the task type.
 	//
 	// example:
 	//
-	// 修改DNS
+	// Modify DNS
 	TaskTypeDescription *string `json:"TaskTypeDescription,omitempty" xml:"TaskTypeDescription,omitempty"`
-	// Retry Count of job details.
+	// The number of retries for the task detail.
 	//
 	// example:
 	//
 	// 0
 	TryCount *int32 `json:"TryCount,omitempty" xml:"TryCount,omitempty"`
-	// The most recent task execution time.
+	// The time when the task detail was last executed. The time format varies based on the site and the Lang parameter: for the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used; for the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC), and if Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
@@ -376,117 +376,117 @@ func (s *QueryTaskDetailHistoryResponseBodyCurrentPageCursor) Validate() error {
 }
 
 type QueryTaskDetailHistoryResponseBodyNextPageCursor struct {
-	// Creation time of the job.
+	// The time when the task was created. The time format varies based on the site and the Lang parameter: for the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used; for the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC), and if Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
 	// 2019-07-30 00:00:00
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Domain name.
+	// The domain name.
 	//
 	// example:
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// Result of task execution.
+	// The execution result of the task.
 	//
 	// example:
 	//
-	// 域名有禁止更新锁
+	// The domain name has an update prohibition lock
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
-	// Domain name instance ID.
+	// The instance ID of the domain name.
 	//
 	// example:
 	//
 	// S1234567890
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Task detail number.
+	// The task detail ID.
 	//
 	// example:
 	//
 	// 75addb07-28a3-450e-b5ec-2424
 	TaskDetailNo *string `json:"TaskDetailNo,omitempty" xml:"TaskDetailNo,omitempty"`
-	// Job number.
+	// The task ID.
 	//
 	// example:
 	//
 	// 75addb07-28a3-450e-b5ec-test
 	TaskNo *string `json:"TaskNo,omitempty" xml:"TaskNo,omitempty"`
-	// Task Status. Valid values:
+	// The task status. Valid values:
 	//
-	// - **WAITING_EXECUTE**: Waiting for execution.
+	// - **WAITING_EXECUTE**: pending execution
 	//
-	// - **EXECUTING**: Executing.
+	// - **EXECUTING**: executing
 	//
-	// - **EXECUTE_SUCCESS**: Succeeded.
+	// - **EXECUTE_SUCCESS**: succeeded
 	//
-	// - **EXECUTE_FAILURE**: Failed.
+	// - **EXECUTE_FAILURE**: failed
 	//
 	// example:
 	//
 	// EXECUTE_FAILURE
 	TaskStatus *string `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
-	// Task status code. Valid values:
+	// The task status code. Valid values:
 	//
-	// - **0**: Waiting for execution.
+	// - **0**: pending execution
 	//
-	// - **1**: Executing.
+	// - **1**: executing
 	//
-	// - **2**: Succeeded.
+	// - **2**: succeeded
 	//
-	// - **3**: Failed.
+	// - **3**: failed
 	//
 	// example:
 	//
 	// 3
 	TaskStatusCode *int32 `json:"TaskStatusCode,omitempty" xml:"TaskStatusCode,omitempty"`
-	// Task Type. Valid values:
+	// The node type. Valid values:
 	//
-	// - **CHG_HOLDER**: Modify registrant information.
+	// - **CHG_HOLDER**: modify registrant information
 	//
-	// - **CHG_DNS**: Modify DNS.
+	// - **CHG_DNS**: modify DNS
 	//
-	// - **SET_WHOIS_PROTECT**: Enable privacy protection.
+	// - **SET_WHOIS_PROTECT**: Settings for privacy protection
 	//
-	// - **UPDATE_ADMIN_CONTACT**: Modify administrator contact information.
+	// - **UPDATE_ADMIN_CONTACT**: modify admin contact information
 	//
-	// - **UPDATE_BILLING_CONTACT**: Modify billing contact information.
+	// - **UPDATE_BILLING_CONTACT**: modify billing contact information
 	//
-	// - **UPDATE_TECH_CONTACT**: Modify technical contact information.
+	// - **UPDATE_TECH_CONTACT**: modify tech contact information
 	//
-	// - **SET_UPDATE_PROHIBITED**: Enable Edit Lock.
+	// - **SET_UPDATE_PROHIBITED**: Settings for domain name security lock
 	//
-	// - **SET_TRANSFER_PROHIBITED**: Enable transfer lock.
+	// - **SET_TRANSFER_PROHIBITED**: Settings for the lock to transfer a domain name to another Alibaba Cloud account
 	//
-	// - **ORDER_ACTIVATE**: Create a registration order.
+	// - **ORDER_ACTIVATE**: create registration order
 	//
-	// - **ORDER_RENEW**: Create a renewal order.
+	// - **ORDER_RENEW**: create renewal order
 	//
-	// - **ORDER_REDEEM**: Create a redemption order.
+	// - **ORDER_REDEEM**: create redemption order
 	//
-	// - **CREATE_DNSHOST**: Create a DNS host.
+	// - **CREATE_DNSHOST**: create DNS host
 	//
-	// - **UPDATE_DNSHOST**: Update a DNS host.
+	// - **UPDATE_DNSHOST**: update DNS host
 	//
-	// - **SYNC_DNSHOST**: Synchronize a DNS host.
+	// - **SYNC_DNSHOST**: DNS host synchronization
 	//
 	// example:
 	//
 	// CHG_DNS
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// Task Type Description.
+	// The description of the task type.
 	//
 	// example:
 	//
-	// 修改DNS
+	// Modify DNS
 	TaskTypeDescription *string `json:"TaskTypeDescription,omitempty" xml:"TaskTypeDescription,omitempty"`
-	// Number of retries for the task details.
+	// The number of retries for the task detail.
 	//
 	// example:
 	//
 	// 5
 	TryCount *int32 `json:"TryCount,omitempty" xml:"TryCount,omitempty"`
-	// The most recent running time of the job details.
+	// The time when the task detail was last executed. The time format varies based on the site and the Lang parameter: for the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used; for the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC), and if Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
@@ -615,7 +615,7 @@ func (s *QueryTaskDetailHistoryResponseBodyNextPageCursor) Validate() error {
 }
 
 type QueryTaskDetailHistoryResponseBodyObjects struct {
-	// The creation time of the job.
+	// The time when the task was created. The time format varies based on the site and the Lang parameter: for the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used; for the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC), and if Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
@@ -627,11 +627,11 @@ type QueryTaskDetailHistoryResponseBodyObjects struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The result of the job execution.
+	// The execution result of the task.
 	//
 	// example:
 	//
-	// 域名有禁止更新锁
+	// The domain name has an update prohibition lock
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
 	// The instance ID of the domain name.
 	//
@@ -639,93 +639,93 @@ type QueryTaskDetailHistoryResponseBodyObjects struct {
 	//
 	// S123456789
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Task detail number.
+	// The task detail ID.
 	//
 	// example:
 	//
 	// 75addb07-28a3-450e-b5ec-4234
 	TaskDetailNo *string `json:"TaskDetailNo,omitempty" xml:"TaskDetailNo,omitempty"`
-	// The job number.
+	// The task ID.
 	//
 	// example:
 	//
 	// 75addb07-28a3-450e-b5ec-test
 	TaskNo *string `json:"TaskNo,omitempty" xml:"TaskNo,omitempty"`
-	// Task Status. Valid values:
+	// The task status. Valid values:
 	//
-	// - **WAITING_EXECUTE**: Waiting for execution.
+	// - **WAITING_EXECUTE**: pending execution
 	//
-	// - **EXECUTING**: Executing.
+	// - **EXECUTING**: executing
 	//
-	// - **EXECUTE_SUCCESS**: Execution succeeded.
+	// - **EXECUTE_SUCCESS**: succeeded
 	//
-	// - **EXECUTE_FAILURE**: Execution failed.
+	// - **EXECUTE_FAILURE**: failed
 	//
 	// example:
 	//
 	// EXECUTE_FAILURE
 	TaskStatus *string `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
-	// The job status code. Valid values:
+	// The task status code. Valid values:
 	//
-	// - **0**: Waiting for execution.
+	// - **0**: pending execution
 	//
-	// - **1**: Executing.
+	// - **1**: executing
 	//
-	// - **2**: Succeeded.
+	// - **2**: succeeded
 	//
-	// - **3**: Failed.
+	// - **3**: failed
 	//
 	// example:
 	//
 	// 3
 	TaskStatusCode *int32 `json:"TaskStatusCode,omitempty" xml:"TaskStatusCode,omitempty"`
-	// The task type. Valid values:
+	// The node type. Valid values:
 	//
-	// - **CHG_HOLDER**: Modify registrant information.
+	// - **CHG_HOLDER**: modify registrant information
 	//
-	// - **CHG_DNS**: Modify DNS settings.
+	// - **CHG_DNS**: modify DNS
 	//
-	// - **SET_WHOIS_PROTECT**: Enable privacy protection.
+	// - **SET_WHOIS_PROTECT**: Settings for privacy protection
 	//
-	// - **UPDATE_ADMIN_CONTACT**: Update administrative contact information.
+	// - **UPDATE_ADMIN_CONTACT**: modify admin contact information
 	//
-	// - **UPDATE_BILLING_CONTACT**: Update billing contact information.
+	// - **UPDATE_BILLING_CONTACT**: modify billing contact information
 	//
-	// - **UPDATE_TECH_CONTACT**: Update technical contact information.
+	// - **UPDATE_TECH_CONTACT**: modify tech contact information
 	//
-	// - **SET_UPDATE_PROHIBITED**: Enable the Edit Lock for the domain name.
+	// - **SET_UPDATE_PROHIBITED**: Settings for domain name security lock
 	//
-	// - **SET_TRANSFER_PROHIBITED**: Enable the transfer lock for the domain name.
+	// - **SET_TRANSFER_PROHIBITED**: Settings for the lock to transfer a domain name to another Alibaba Cloud account
 	//
-	// - **ORDER_ACTIVATE**: Create a registration order.
+	// - **ORDER_ACTIVATE**: create registration order
 	//
-	// - **ORDER_RENEW**: Create a renewal order.
+	// - **ORDER_RENEW**: create renewal order
 	//
-	// - **ORDER_REDEEM**: Create a redemption order.
+	// - **ORDER_REDEEM**: create redemption order
 	//
-	// - **CREATE_DNSHOST**: Create a DNS host.
+	// - **CREATE_DNSHOST**: create DNS host
 	//
-	// - **UPDATE_DNSHOST**: Update a DNS host.
+	// - **UPDATE_DNSHOST**: update DNS host
 	//
-	// - **SYNC_DNSHOST**: Synchronize a DNS host.
+	// - **SYNC_DNSHOST**: DNS host synchronization
 	//
 	// example:
 	//
 	// CHG_DNS
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// Task Type description.
+	// The description of the task type.
 	//
 	// example:
 	//
-	// 修改DNS
+	// Modify DNS
 	TaskTypeDescription *string `json:"TaskTypeDescription,omitempty" xml:"TaskTypeDescription,omitempty"`
-	// Number of retries for the task detail.
+	// The number of retries for the task detail.
 	//
 	// example:
 	//
 	// 5
 	TryCount *int32 `json:"TryCount,omitempty" xml:"TryCount,omitempty"`
-	// The running time of the most recent job execution.
+	// The time when the task detail was last executed. The time format varies based on the site and the Lang parameter: for the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used; for the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC), and if Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
@@ -854,117 +854,117 @@ func (s *QueryTaskDetailHistoryResponseBodyObjects) Validate() error {
 }
 
 type QueryTaskDetailHistoryResponseBodyPrePageCursor struct {
-	// Task creation time.
+	// The time when the task was created. The time format varies based on the site and the Lang parameter: for the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used; for the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC), and if Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
 	// 2019-07-30 00:00:00
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Domain name.
+	// The domain name.
 	//
 	// example:
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// Result of task execution.
+	// The execution result of the task.
 	//
 	// example:
 	//
-	// 域名有禁止更新锁
+	// The domain name has an update prohibition lock
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
-	// Domain instance ID.
+	// The instance ID of the domain name.
 	//
 	// example:
 	//
 	// S123456789
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Task detail number.
+	// The task detail ID.
 	//
 	// example:
 	//
 	// 75addb07-28a3-450e-b5ec-123
 	TaskDetailNo *string `json:"TaskDetailNo,omitempty" xml:"TaskDetailNo,omitempty"`
-	// Task number.
+	// The task ID.
 	//
 	// example:
 	//
 	// 75addb07-28a3-450e-b5ec-test
 	TaskNo *string `json:"TaskNo,omitempty" xml:"TaskNo,omitempty"`
-	// Task Status. Valid values:
+	// The task status. Valid values:
 	//
-	// - **WAITING_EXECUTE**: Waiting for execution.
+	// - **WAITING_EXECUTE**: pending execution
 	//
-	// - **EXECUTING**: Executing.
+	// - **EXECUTING**: executing
 	//
-	// - **EXECUTE_SUCCESS**: Execution succeeded.
+	// - **EXECUTE_SUCCESS**: succeeded
 	//
-	// - **EXECUTE_FAILURE**: Execution failed.
+	// - **EXECUTE_FAILURE**: failed
 	//
 	// example:
 	//
 	// EXECUTE_FAILURE
 	TaskStatus *string `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
-	// Task status code. Valid values:
+	// The task status code. Valid values:
 	//
-	// - **0**: Waiting for execution.
+	// - **0**: pending execution
 	//
-	// - **1**: Executing.
+	// - **1**: executing
 	//
-	// - **2**: Execution succeeded.
+	// - **2**: succeeded
 	//
-	// - **3**: Execution failed.
+	// - **3**: failed
 	//
 	// example:
 	//
 	// 3
 	TaskStatusCode *int32 `json:"TaskStatusCode,omitempty" xml:"TaskStatusCode,omitempty"`
-	// Task Type. Valid values:
+	// The node type. Valid values:
 	//
-	// - **CHG_HOLDER**: Modify registrant information.
+	// - **CHG_HOLDER**: modify registrant information
 	//
-	// - **CHG_DNS**: Modify DNS.
+	// - **CHG_DNS**: modify DNS
 	//
-	// - **SET_WHOIS_PROTECT**: Enable privacy protection.
+	// - **SET_WHOIS_PROTECT**: Settings for privacy protection
 	//
-	// - **UPDATE_ADMIN_CONTACT**: Modify administrative contact information.
+	// - **UPDATE_ADMIN_CONTACT**: modify admin contact information
 	//
-	// - **UPDATE_BILLING_CONTACT**: Modify billing contact information.
+	// - **UPDATE_BILLING_CONTACT**: modify billing contact information
 	//
-	// - **UPDATE_TECH_CONTACT**: Modify technical contact information.
+	// - **UPDATE_TECH_CONTACT**: modify tech contact information
 	//
-	// - **SET_UPDATE_PROHIBITED**: Enable domain name edit lock.
+	// - **SET_UPDATE_PROHIBITED**: Settings for domain name security lock
 	//
-	// - **SET_TRANSFER_PROHIBITED**: Enable domain name transfer lock.
+	// - **SET_TRANSFER_PROHIBITED**: Settings for the lock to transfer a domain name to another Alibaba Cloud account
 	//
-	// - **ORDER_ACTIVATE**: Create a registration order.
+	// - **ORDER_ACTIVATE**: create registration order
 	//
-	// - **ORDER_RENEW**: Create a renewal order.
+	// - **ORDER_RENEW**: create renewal order
 	//
-	// - **ORDER_REDEEM**: Create a redemption order.
+	// - **ORDER_REDEEM**: create redemption order
 	//
-	// - **CREATE_DNSHOST**: Create a DNS host.
+	// - **CREATE_DNSHOST**: create DNS host
 	//
-	// - **UPDATE_DNSHOST**: Update a DNS host.
+	// - **UPDATE_DNSHOST**: update DNS host
 	//
-	// - **SYNC_DNSHOST**: Synchronize a DNS host.
+	// - **SYNC_DNSHOST**: DNS host synchronization
 	//
 	// example:
 	//
 	// CHG_DNS
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// Description of the task type.
+	// The description of the task type.
 	//
 	// example:
 	//
-	// 修改DNS
+	// Modify DNS
 	TaskTypeDescription *string `json:"TaskTypeDescription,omitempty" xml:"TaskTypeDescription,omitempty"`
-	// Number of retries for the task detail.
+	// The number of retries for the task detail.
 	//
 	// example:
 	//
 	// 5
 	TryCount *int32 `json:"TryCount,omitempty" xml:"TryCount,omitempty"`
-	// The most recent running time of the task details.
+	// The time when the task detail was last executed. The time format varies based on the site and the Lang parameter: for the Chinese site, the format is yyyy-MM-dd HH:mm:ss and the default time zone of the JVM runtime is used; for the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC), and if Lang is set to en or other values, the format is MMM dd, yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//

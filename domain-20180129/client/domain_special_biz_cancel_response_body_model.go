@@ -42,31 +42,23 @@ type DomainSpecialBizCancelResponseBody struct {
 	//
 	// False
 	AllowRetry *bool `json:"AllowRetry,omitempty" xml:"AllowRetry,omitempty"`
-	// The name of the application for which the error code is returned.
+	// The name of the application that generates the error code.
 	//
 	// example:
 	//
 	// test-com
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
 	// The dynamic error code.
-	//
-	// example:
-	//
-	// -
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
 	// The dynamic error message.
-	//
-	// example:
-	//
-	// -
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The array of error parameters that are returned.
+	// The array of returned error parameters.
 	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
 	// The error code.
 	//
 	// example:
 	//
-	// 参数错误
+	// Invalid parameter
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
 	// The error message.
 	//
@@ -74,31 +66,27 @@ type DomainSpecialBizCancelResponseBody struct {
 	//
 	// 110001
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
-	// The HTTP status code that is directly returned.
+	// The HTTP status code returned.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The returned data.
-	//
-	// example:
-	//
-	// -
+	// The returned object.
 	Module interface{} `json:"Module,omitempty" xml:"Module,omitempty"`
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// 096DCF79-A89A-5CED-B7DE-1B04761023B9
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values: true and false.
+	// Indicates whether the call is successful. Valid values: - true: The call is successful. - false: The call fails.
 	//
 	// example:
 	//
 	// True
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// Indicates whether to perform synchronous processing.
+	// Indicates whether the request is processed synchronously.
 	//
 	// example:
 	//

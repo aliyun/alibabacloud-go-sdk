@@ -14,7 +14,7 @@ type iSaveBatchDomainRemarkResponseBody interface {
 }
 
 type SaveBatchDomainRemarkResponseBody struct {
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

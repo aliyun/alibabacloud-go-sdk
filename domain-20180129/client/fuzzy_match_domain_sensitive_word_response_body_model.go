@@ -30,7 +30,7 @@ type FuzzyMatchDomainSensitiveWordResponseBody struct {
 	//
 	// true
 	Exist *bool `json:"Exist,omitempty" xml:"Exist,omitempty"`
-	// The domain name keyword that was passed in.
+	// The input domain name keyword.
 	//
 	// example:
 	//

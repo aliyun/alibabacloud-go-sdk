@@ -16,13 +16,13 @@ type iCheckMaxYearOfServerLockResponseBody interface {
 }
 
 type CheckMaxYearOfServerLockResponseBody struct {
-	// Maximum number of years that can be purchased.
+	// The maximum number of years for which the domain name can be purchased.
 	//
 	// example:
 	//
 	// 10
 	MaxYear *int32 `json:"MaxYear,omitempty" xml:"MaxYear,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//

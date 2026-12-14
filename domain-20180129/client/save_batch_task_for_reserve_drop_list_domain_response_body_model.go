@@ -16,13 +16,13 @@ type iSaveBatchTaskForReserveDropListDomainResponseBody interface {
 }
 
 type SaveBatchTaskForReserveDropListDomainResponseBody struct {
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// B7AB5469-5E38-4AA9-A920-C65B7A9C8E6E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The task ID.
+	// The task number.
 	//
 	// example:
 	//

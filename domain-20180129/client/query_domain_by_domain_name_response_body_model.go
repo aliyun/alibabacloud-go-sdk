@@ -155,7 +155,7 @@ type QueryDomainByDomainNameResponseBody struct {
 	//
 	// gTLD
 	DomainType *string `json:"DomainType,omitempty" xml:"DomainType,omitempty"`
-	// The registrant\\"s email.
+	// The registrant\"s email.
 	//
 	// example:
 	//
@@ -270,6 +270,10 @@ type QueryDomainByDomainNameResponseBody struct {
 	// NORMAL
 	RegistrantUpdatingStatus *string `json:"RegistrantUpdatingStatus,omitempty" xml:"RegistrantUpdatingStatus,omitempty"`
 	// The registrar of the domain name.
+	//
+	// example:
+	//
+	// aliyun
 	Registrar *string `json:"Registrar,omitempty" xml:"Registrar,omitempty"`
 	// The registration date of the domain name.
 	//

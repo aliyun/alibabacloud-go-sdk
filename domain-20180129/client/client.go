@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("Domain")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("central")
 	client.EndpointMap = map[string]*string{
 		"ap-southeast-1": dara.String("domain-intl.aliyuncs.com"),
@@ -61,7 +69,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Invoke AcknowledgeTaskResult to confirm the task detail result.
+// Confirms the result of a task detail.
 //
 // Description:
 //
@@ -117,7 +125,7 @@ func (client *Client) AcknowledgeTaskResultWithOptions(request *AcknowledgeTaskR
 
 // Summary:
 //
-// Invoke AcknowledgeTaskResult to confirm the task detail result.
+// Confirms the result of a task detail.
 //
 // Description:
 //
@@ -139,7 +147,7 @@ func (client *Client) AcknowledgeTaskResult(request *AcknowledgeTaskResultReques
 
 // Summary:
 //
-// You can invoke BatchFuzzyMatchDomainSensitiveWord to batch check whether domain names contain sensitive words.
+// Checks whether domain names contain sensitive words in batches.
 //
 // @param request - BatchFuzzyMatchDomainSensitiveWordRequest
 //
@@ -191,7 +199,7 @@ func (client *Client) BatchFuzzyMatchDomainSensitiveWordWithOptions(request *Bat
 
 // Summary:
 //
-// You can invoke BatchFuzzyMatchDomainSensitiveWord to batch check whether domain names contain sensitive words.
+// Checks whether domain names contain sensitive words in batches.
 //
 // @param request - BatchFuzzyMatchDomainSensitiveWordRequest
 //
@@ -209,7 +217,7 @@ func (client *Client) BatchFuzzyMatchDomainSensitiveWord(request *BatchFuzzyMatc
 
 // Summary:
 //
-// Cancels real-name verification for a domain name.
+// Cancels the real-name verification audit for a domain name.
 //
 // @param request - CancelDomainVerificationRequest
 //
@@ -265,7 +273,7 @@ func (client *Client) CancelDomainVerificationWithOptions(request *CancelDomainV
 
 // Summary:
 //
-// Cancels real-name verification for a domain name.
+// Cancels the real-name verification audit for a domain name.
 //
 // @param request - CancelDomainVerificationRequest
 //
@@ -283,7 +291,7 @@ func (client *Client) CancelDomainVerification(request *CancelDomainVerification
 
 // Summary:
 //
-// Invoke the CancelOperationAudit API to cancel a self-service operation audit.
+// Cancels a self-service business audit.
 //
 // @param request - CancelOperationAuditRequest
 //
@@ -331,7 +339,7 @@ func (client *Client) CancelOperationAuditWithOptions(request *CancelOperationAu
 
 // Summary:
 //
-// Invoke the CancelOperationAudit API to cancel a self-service operation audit.
+// Cancels a self-service business audit.
 //
 // @param request - CancelOperationAuditRequest
 //
@@ -423,7 +431,7 @@ func (client *Client) CancelQualificationVerification(request *CancelQualificati
 
 // Summary:
 //
-// Invoke CancelTask to cancel an ongoing job.
+// Cancels an ongoing task.
 //
 // @param request - CancelTaskRequest
 //
@@ -475,7 +483,7 @@ func (client *Client) CancelTaskWithOptions(request *CancelTaskRequest, runtime 
 
 // Summary:
 //
-// Invoke CancelTask to cancel an ongoing job.
+// Cancels an ongoing task.
 //
 // @param request - CancelTaskRequest
 //
@@ -493,7 +501,7 @@ func (client *Client) CancelTask(request *CancelTaskRequest) (_result *CancelTas
 
 // Summary:
 //
-// Modify the resource group to which a domain name belongs.
+// Modifies the resource group to which a domain name belongs.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -553,7 +561,7 @@ func (client *Client) ChangeResourceGroupWithOptions(request *ChangeResourceGrou
 
 // Summary:
 //
-// Modify the resource group to which a domain name belongs.
+// Modifies the resource group to which a domain name belongs.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -571,13 +579,13 @@ func (client *Client) ChangeResourceGroup(request *ChangeResourceGroupRequest) (
 
 // Summary:
 //
-// Invoke the CheckDomain API to check whether a domain name can be registered.
+// Checks whether a domain name can be registered.
 //
 // Description:
 //
-// For the legitimacy requirements of domain names, see [Domain Name Legitimacy](https://help.aliyun.com/document_detail/67788.html).
+// For domain name validity requirements, see [Domain name validity](https://help.aliyun.com/document_detail/67788.html).
 //
-// > The CheckDomain API has a frequency limit. The combined queries per second (QPS) limit for an Alibaba Cloud account and its RAM users is 10, and the total QPS limit for this API is 100.
+// > When you invoke the CheckDomain operation, frequency limits apply. The frequency limit for an Alibaba Cloud account and its Resource Access Management (RAM) users is 10 QPS, and the total frequency limit for the operation is 100 QPS.
 //
 // @param request - CheckDomainRequest
 //
@@ -637,13 +645,13 @@ func (client *Client) CheckDomainWithOptions(request *CheckDomainRequest, runtim
 
 // Summary:
 //
-// Invoke the CheckDomain API to check whether a domain name can be registered.
+// Checks whether a domain name can be registered.
 //
 // Description:
 //
-// For the legitimacy requirements of domain names, see [Domain Name Legitimacy](https://help.aliyun.com/document_detail/67788.html).
+// For domain name validity requirements, see [Domain name validity](https://help.aliyun.com/document_detail/67788.html).
 //
-// > The CheckDomain API has a frequency limit. The combined queries per second (QPS) limit for an Alibaba Cloud account and its RAM users is 10, and the total QPS limit for this API is 100.
+// > When you invoke the CheckDomain operation, frequency limits apply. The frequency limit for an Alibaba Cloud account and its Resource Access Management (RAM) users is 10 QPS, and the total frequency limit for the operation is 100 QPS.
 //
 // @param request - CheckDomainRequest
 //
@@ -731,7 +739,7 @@ func (client *Client) CheckDomainSunriseClaim(request *CheckDomainSunriseClaimRe
 
 // Summary:
 //
-// Calls CheckIntlFixPriceDomainStatus to check the status and price of an international fixed-price domain name that is on sale.
+// Checks the status and price of international fixed-price domain names on sale.
 //
 // @param request - CheckIntlFixPriceDomainStatusRequest
 //
@@ -775,7 +783,7 @@ func (client *Client) CheckIntlFixPriceDomainStatusWithOptions(request *CheckInt
 
 // Summary:
 //
-// Calls CheckIntlFixPriceDomainStatus to check the status and price of an international fixed-price domain name that is on sale.
+// Checks the status and price of international fixed-price domain names on sale.
 //
 // @param request - CheckIntlFixPriceDomainStatusRequest
 //
@@ -793,7 +801,7 @@ func (client *Client) CheckIntlFixPriceDomainStatus(request *CheckIntlFixPriceDo
 
 // Summary:
 //
-// Detects the maximum number of years for which a domain name can be purchased or renewed.
+// Checks the maximum number of years for which a domain name can be purchased or renewed.
 //
 // @param request - CheckMaxYearOfServerLockRequest
 //
@@ -849,7 +857,7 @@ func (client *Client) CheckMaxYearOfServerLockWithOptions(request *CheckMaxYearO
 
 // Summary:
 //
-// Detects the maximum number of years for which a domain name can be purchased or renewed.
+// Checks the maximum number of years for which a domain name can be purchased or renewed.
 //
 // @param request - CheckMaxYearOfServerLockRequest
 //
@@ -867,7 +875,7 @@ func (client *Client) CheckMaxYearOfServerLock(request *CheckMaxYearOfServerLock
 
 // Summary:
 //
-// Checks whether the domain name has a registry lock service request with the **Processing*	- status at the domain name registry.
+// Checks whether a registry lock application for the domain name is in the processing state.
 //
 // @param request - CheckProcessingServerLockApplyRequest
 //
@@ -923,7 +931,7 @@ func (client *Client) CheckProcessingServerLockApplyWithOptions(request *CheckPr
 
 // Summary:
 //
-// Checks whether the domain name has a registry lock service request with the **Processing*	- status at the domain name registry.
+// Checks whether a registry lock application for the domain name is in the processing state.
 //
 // @param request - CheckProcessingServerLockApplyRequest
 //
@@ -941,7 +949,7 @@ func (client *Client) CheckProcessingServerLockApply(request *CheckProcessingSer
 
 // Summary:
 //
-// Invoke the CheckTransferInFeasibility API to validate whether a domain name can be transferred in.
+// Checks whether a domain name can be transferred in.
 //
 // @param request - CheckTransferInFeasibilityRequest
 //
@@ -997,7 +1005,7 @@ func (client *Client) CheckTransferInFeasibilityWithOptions(request *CheckTransf
 
 // Summary:
 //
-// Invoke the CheckTransferInFeasibility API to validate whether a domain name can be transferred in.
+// Checks whether a domain name can be transferred in.
 //
 // @param request - CheckTransferInFeasibilityRequest
 //
@@ -1015,11 +1023,11 @@ func (client *Client) CheckTransferInFeasibility(request *CheckTransferInFeasibi
 
 // Summary:
 //
-// Invoke ConfirmTransferInEmail to confirm the transfer-in mailbox.
+// Confirms the transfer-in email address.
 //
 // Description:
 //
-// Directly confirm the transfer-in mailbox.
+// Directly confirms the transfer-in email address.
 //
 // @param request - ConfirmTransferInEmailRequest
 //
@@ -1075,11 +1083,11 @@ func (client *Client) ConfirmTransferInEmailWithOptions(request *ConfirmTransfer
 
 // Summary:
 //
-// Invoke ConfirmTransferInEmail to confirm the transfer-in mailbox.
+// Confirms the transfer-in email address.
 //
 // Description:
 //
-// Directly confirm the transfer-in mailbox.
+// Directly confirms the transfer-in email address.
 //
 // @param request - ConfirmTransferInEmailRequest
 //
@@ -1097,7 +1105,7 @@ func (client *Client) ConfirmTransferInEmail(request *ConfirmTransferInEmailRequ
 
 // Summary:
 //
-// Creates an international fixed-price domain name order by calling CreateIntlFixedPriceDomainOrder.
+// Creates an international fixed-price domain name order.
 //
 // @param request - CreateIntlFixedPriceDomainOrderRequest
 //
@@ -1157,7 +1165,7 @@ func (client *Client) CreateIntlFixedPriceDomainOrderWithOptions(request *Create
 
 // Summary:
 //
-// Creates an international fixed-price domain name order by calling CreateIntlFixedPriceDomainOrder.
+// Creates an international fixed-price domain name order.
 //
 // @param request - CreateIntlFixedPriceDomainOrderRequest
 //
@@ -1175,7 +1183,7 @@ func (client *Client) CreateIntlFixedPriceDomainOrder(request *CreateIntlFixedPr
 
 // Summary:
 //
-// Batch delete domain contact templates.
+// Deletes multiple domain name registrant profiles.
 //
 // @param request - DeleteContactTemplatesRequest
 //
@@ -1223,7 +1231,7 @@ func (client *Client) DeleteContactTemplatesWithOptions(request *DeleteContactTe
 
 // Summary:
 //
-// Batch delete domain contact templates.
+// Deletes multiple domain name registrant profiles.
 //
 // @param request - DeleteContactTemplatesRequest
 //
@@ -1311,11 +1319,11 @@ func (client *Client) DeleteDomainGroup(request *DeleteDomainGroupRequest) (_res
 
 // Summary:
 //
-// Invoke the DeleteEmailVerification API to delete an email address that has passed verification.
+// Deletes email addresses that have passed email verification.
 //
 // Description:
 //
-// > If you want to use the email address again after deletion, you must complete email verification again.
+// > To continue using an email address after it is deleted, you must complete email verification again.
 //
 // @param request - DeleteEmailVerificationRequest
 //
@@ -1367,11 +1375,11 @@ func (client *Client) DeleteEmailVerificationWithOptions(request *DeleteEmailVer
 
 // Summary:
 //
-// Invoke the DeleteEmailVerification API to delete an email address that has passed verification.
+// Deletes email addresses that have passed email verification.
 //
 // Description:
 //
-// > If you want to use the email address again after deletion, you must complete email verification again.
+// > To continue using an email address after it is deleted, you must complete email verification again.
 //
 // @param request - DeleteEmailVerificationRequest
 //
@@ -1389,7 +1397,7 @@ func (client *Client) DeleteEmailVerification(request *DeleteEmailVerificationRe
 
 // Summary:
 //
-// Invoke the DeleteRegistrantProfile API to delete a specified domain name registrant profile.
+// Deletes a specified domain name registrant profile.
 //
 // Description:
 //
@@ -1445,7 +1453,7 @@ func (client *Client) DeleteRegistrantProfileWithOptions(request *DeleteRegistra
 
 // Summary:
 //
-// Invoke the DeleteRegistrantProfile API to delete a specified domain name registrant profile.
+// Deletes a specified domain name registrant profile.
 //
 // Description:
 //
@@ -1467,7 +1475,7 @@ func (client *Client) DeleteRegistrantProfile(request *DeleteRegistrantProfileRe
 
 // Summary:
 //
-// Retrieves information from the domain name knowledge base.
+// Queries the domain name knowledge base.
 //
 // @param request - DomainKnowledgeRetrieveRequest
 //
@@ -1519,7 +1527,7 @@ func (client *Client) DomainKnowledgeRetrieveWithOptions(request *DomainKnowledg
 
 // Summary:
 //
-// Retrieves information from the domain name knowledge base.
+// Queries the domain name knowledge base.
 //
 // @param request - DomainKnowledgeRetrieveRequest
 //
@@ -1537,7 +1545,7 @@ func (client *Client) DomainKnowledgeRetrieve(request *DomainKnowledgeRetrieveRe
 
 // Summary:
 //
-// # Cancel the special business process for a domain name
+// Cancels the special business process for a domain name.
 //
 // @param request - DomainSpecialBizCancelRequest
 //
@@ -1587,7 +1595,7 @@ func (client *Client) DomainSpecialBizCancelWithOptions(request *DomainSpecialBi
 
 // Summary:
 //
-// # Cancel the special business process for a domain name
+// Cancels the special business process for a domain name.
 //
 // @param request - DomainSpecialBizCancelRequest
 //
@@ -1675,7 +1683,7 @@ func (client *Client) EmailVerified(request *EmailVerifiedRequest) (_result *Ema
 
 // Summary:
 //
-// Invoke FuzzyMatchDomainSensitiveWord to check whether a domain name contains sensitive words.
+// Checks whether a domain name contains sensitive words.
 //
 // @param request - FuzzyMatchDomainSensitiveWordRequest
 //
@@ -1727,7 +1735,7 @@ func (client *Client) FuzzyMatchDomainSensitiveWordWithOptions(request *FuzzyMat
 
 // Summary:
 //
-// Invoke FuzzyMatchDomainSensitiveWord to check whether a domain name contains sensitive words.
+// Checks whether a domain name contains sensitive words.
 //
 // @param request - FuzzyMatchDomainSensitiveWordRequest
 //
@@ -1745,7 +1753,7 @@ func (client *Client) FuzzyMatchDomainSensitiveWord(request *FuzzyMatchDomainSen
 
 // Summary:
 //
-// Queries the list of domain names for fixed-price orders at the international site (alibabacloud.com).
+// Retrieves the URL for the list of international fixed-price domain names for sale.
 //
 // @param request - GetIntlFixPriceDomainListUrlRequest
 //
@@ -1789,7 +1797,7 @@ func (client *Client) GetIntlFixPriceDomainListUrlWithOptions(request *GetIntlFi
 
 // Summary:
 //
-// Queries the list of domain names for fixed-price orders at the international site (alibabacloud.com).
+// Retrieves the URL for the list of international fixed-price domain names for sale.
 //
 // @param request - GetIntlFixPriceDomainListUrlRequest
 //
@@ -1807,7 +1815,7 @@ func (client *Client) GetIntlFixPriceDomainListUrl(request *GetIntlFixPriceDomai
 
 // Summary:
 //
-// Invoke GetOperationOssUploadPolicy to obtain the storage information for review materials.
+// Retrieves the storage information for audit materials.
 //
 // @param request - GetOperationOssUploadPolicyRequest
 //
@@ -1855,7 +1863,7 @@ func (client *Client) GetOperationOssUploadPolicyWithOptions(request *GetOperati
 
 // Summary:
 //
-// Invoke GetOperationOssUploadPolicy to obtain the storage information for review materials.
+// Retrieves the storage information for audit materials.
 //
 // @param request - GetOperationOssUploadPolicyRequest
 //
@@ -1873,7 +1881,7 @@ func (client *Client) GetOperationOssUploadPolicy(request *GetOperationOssUpload
 
 // Summary:
 //
-// Obtain the authorization policy corresponding to the ".restaurant" and ".trademark" domain names.
+// Retrieves the authorization policies for ".restaurant" and ".trademark" domain names.
 //
 // @param request - GetQualificationUploadPolicyRequest
 //
@@ -1921,7 +1929,7 @@ func (client *Client) GetQualificationUploadPolicyWithOptions(request *GetQualif
 
 // Summary:
 //
-// Obtain the authorization policy corresponding to the ".restaurant" and ".trademark" domain names.
+// Retrieves the authorization policies for ".restaurant" and ".trademark" domain names.
 //
 // @param request - GetQualificationUploadPolicyRequest
 //
@@ -1939,7 +1947,7 @@ func (client *Client) GetQualificationUploadPolicy(request *GetQualificationUplo
 
 // Summary:
 //
-// Invoke the ListEmailVerification API to query the email verification list.
+// Queries the email verification list.
 //
 // @param request - ListEmailVerificationRequest
 //
@@ -2011,7 +2019,7 @@ func (client *Client) ListEmailVerificationWithOptions(request *ListEmailVerific
 
 // Summary:
 //
-// Invoke the ListEmailVerification API to query the email verification list.
+// Queries the email verification list.
 //
 // @param request - ListEmailVerificationRequest
 //
@@ -2029,7 +2037,7 @@ func (client *Client) ListEmailVerification(request *ListEmailVerificationReques
 
 // Summary:
 //
-// Queries information about domain names for which registry locks are enabled.
+// Queries the registry lock list for domain names.
 //
 // @param request - ListServerLockRequest
 //
@@ -2121,7 +2129,7 @@ func (client *Client) ListServerLockWithOptions(request *ListServerLockRequest, 
 
 // Summary:
 //
-// Queries information about domain names for which registry locks are enabled.
+// Queries the registry lock list for domain names.
 //
 // @param request - ListServerLockRequest
 //
@@ -2139,7 +2147,7 @@ func (client *Client) ListServerLock(request *ListServerLockRequest) (_result *L
 
 // Summary:
 //
-// Call `LookupTmchNotice` to look up a trademark term from the TMCH by passing it as the `key`.
+// Queries Trademark Clearinghouse (TMCH) information based on the specified claim key.
 //
 // @param request - LookupTmchNoticeRequest
 //
@@ -2191,7 +2199,7 @@ func (client *Client) LookupTmchNoticeWithOptions(request *LookupTmchNoticeReque
 
 // Summary:
 //
-// Call `LookupTmchNotice` to look up a trademark term from the TMCH by passing it as the `key`.
+// Queries Trademark Clearinghouse (TMCH) information based on the specified claim key.
 //
 // @param request - LookupTmchNoticeRequest
 //
@@ -2209,11 +2217,11 @@ func (client *Client) LookupTmchNotice(request *LookupTmchNoticeRequest) (_resul
 
 // Summary:
 //
-// Invoke PollTaskResult to obtain a list of domain name job details that have completed execution (including jobs that succeeded or failed and exceeded the retry count).
+// Queries the details of completed domain name tasks, including successful tasks and failed tasks that have exceeded the maximum number of retries.
 //
 // Description:
 //
-// This API must be used together with [AcknowledgeTaskResult](~~AcknowledgeTaskResult~~) to confirm job results. Once a job result is confirmed, the corresponding job record can no longer be queried through this API.
+// This operation must be used together with [AcknowledgeTaskResult](~~AcknowledgeTaskResult~~) to confirm task results. After a task result is confirmed, the corresponding task record can no longer be queried by using this operation.
 //
 // @param request - PollTaskResultRequest
 //
@@ -2285,11 +2293,11 @@ func (client *Client) PollTaskResultWithOptions(request *PollTaskResultRequest, 
 
 // Summary:
 //
-// Invoke PollTaskResult to obtain a list of domain name job details that have completed execution (including jobs that succeeded or failed and exceeded the retry count).
+// Queries the details of completed domain name tasks, including successful tasks and failed tasks that have exceeded the maximum number of retries.
 //
 // Description:
 //
-// This API must be used together with [AcknowledgeTaskResult](~~AcknowledgeTaskResult~~) to confirm job results. Once a job result is confirmed, the corresponding job record can no longer be queried through this API.
+// This operation must be used together with [AcknowledgeTaskResult](~~AcknowledgeTaskResult~~) to confirm task results. After a task result is confirmed, the corresponding task record can no longer be queried by using this operation.
 //
 // @param request - PollTaskResultRequest
 //
@@ -2307,7 +2315,7 @@ func (client *Client) PollTaskResult(request *PollTaskResultRequest) (_result *P
 
 // Summary:
 //
-// Invoke QueryAdvancedDomainList to perform an advanced search of the domain name list.
+// Performs an advanced search of the domain name list.
 //
 // Description:
 //
@@ -2467,7 +2475,7 @@ func (client *Client) QueryAdvancedDomainListWithOptions(request *QueryAdvancedD
 
 // Summary:
 //
-// Invoke QueryAdvancedDomainList to perform an advanced search of the domain name list.
+// Performs an advanced search of the domain name list.
 //
 // Description:
 //
@@ -2489,7 +2497,7 @@ func (client *Client) QueryAdvancedDomainList(request *QueryAdvancedDomainListRe
 
 // Summary:
 //
-// Invoke the QueryArtExtension API to query Art extension information.
+// Queries the information about an Art extension.
 //
 // @param request - QueryArtExtensionRequest
 //
@@ -2541,7 +2549,7 @@ func (client *Client) QueryArtExtensionWithOptions(request *QueryArtExtensionReq
 
 // Summary:
 //
-// Invoke the QueryArtExtension API to query Art extension information.
+// Queries the information about an Art extension.
 //
 // @param request - QueryArtExtensionRequest
 //
@@ -2559,7 +2567,7 @@ func (client *Client) QueryArtExtension(request *QueryArtExtensionRequest) (_res
 
 // Summary:
 //
-// Call QueryChangeLogList to get a paginated list of the operation logs.
+// Queries the operation logs under your current Alibaba Cloud account by page.
 //
 // @param request - QueryChangeLogListRequest
 //
@@ -2627,7 +2635,7 @@ func (client *Client) QueryChangeLogListWithOptions(request *QueryChangeLogListR
 
 // Summary:
 //
-// Call QueryChangeLogList to get a paginated list of the operation logs.
+// Queries the operation logs under your current Alibaba Cloud account by page.
 //
 // @param request - QueryChangeLogListRequest
 //
@@ -2645,7 +2653,7 @@ func (client *Client) QueryChangeLogList(request *QueryChangeLogListRequest) (_r
 
 // Summary:
 //
-// Invoke QueryContactInfo to query domain contact information.
+// Queries the contact information of a domain name.
 //
 // @param request - QueryContactInfoRequest
 //
@@ -2701,7 +2709,7 @@ func (client *Client) QueryContactInfoWithOptions(request *QueryContactInfoReque
 
 // Summary:
 //
-// Invoke QueryContactInfo to query domain contact information.
+// Queries the contact information of a domain name.
 //
 // @param request - QueryContactInfoRequest
 //
@@ -2719,7 +2727,7 @@ func (client *Client) QueryContactInfo(request *QueryContactInfoRequest) (_resul
 
 // Summary:
 //
-// Invoke QueryDSRecord to query the DS records of a domain name.
+// Queries the DS records of a domain name.
 //
 // @param request - QueryDSRecordRequest
 //
@@ -2771,7 +2779,7 @@ func (client *Client) QueryDSRecordWithOptions(request *QueryDSRecordRequest, ru
 
 // Summary:
 //
-// Invoke QueryDSRecord to query the DS records of a domain name.
+// Queries the DS records of a domain name.
 //
 // @param request - QueryDSRecordRequest
 //
@@ -2789,7 +2797,7 @@ func (client *Client) QueryDSRecord(request *QueryDSRecordRequest) (_result *Que
 
 // Summary:
 //
-// Queries the DNS host for a domain name.
+// Queries the DNS host of a domain name.
 //
 // @param request - QueryDnsHostRequest
 //
@@ -2841,7 +2849,7 @@ func (client *Client) QueryDnsHostWithOptions(request *QueryDnsHostRequest, runt
 
 // Summary:
 //
-// Queries the DNS host for a domain name.
+// Queries the DNS host of a domain name.
 //
 // @param request - QueryDnsHostRequest
 //
@@ -2859,7 +2867,7 @@ func (client *Client) QueryDnsHost(request *QueryDnsHostRequest) (_result *Query
 
 // Summary:
 //
-// Invoke the QueryDomainAdminDivision API to query Chinese administrative regions.
+// Queries Chinese administrative regions.
 //
 // @param request - QueryDomainAdminDivisionRequest
 //
@@ -2907,7 +2915,7 @@ func (client *Client) QueryDomainAdminDivisionWithOptions(request *QueryDomainAd
 
 // Summary:
 //
-// Invoke the QueryDomainAdminDivision API to query Chinese administrative regions.
+// Queries Chinese administrative regions.
 //
 // @param request - QueryDomainAdminDivisionRequest
 //
@@ -2925,7 +2933,7 @@ func (client *Client) QueryDomainAdminDivision(request *QueryDomainAdminDivision
 
 // Summary:
 //
-// Call `QueryDomainByDomainName` to retrieve information about a domain name.
+// Queries the information about a domain name by domain name.
 //
 // @param request - QueryDomainByDomainNameRequest
 //
@@ -2977,7 +2985,7 @@ func (client *Client) QueryDomainByDomainNameWithOptions(request *QueryDomainByD
 
 // Summary:
 //
-// Call `QueryDomainByDomainName` to retrieve information about a domain name.
+// Queries the information about a domain name by domain name.
 //
 // @param request - QueryDomainByDomainNameRequest
 //
@@ -2995,7 +3003,7 @@ func (client *Client) QueryDomainByDomainName(request *QueryDomainByDomainNameRe
 
 // Summary:
 //
-// Call `QueryDomainByInstanceId` to retrieve the basic information of a domain name by instance ID.
+// Queries the basic information of a domain name based on the domain name instance ID.
 //
 // @param request - QueryDomainByInstanceIdRequest
 //
@@ -3047,7 +3055,7 @@ func (client *Client) QueryDomainByInstanceIdWithOptions(request *QueryDomainByI
 
 // Summary:
 //
-// Call `QueryDomainByInstanceId` to retrieve the basic information of a domain name by instance ID.
+// Queries the basic information of a domain name based on the domain name instance ID.
 //
 // @param request - QueryDomainByInstanceIdRequest
 //
@@ -3065,7 +3073,7 @@ func (client *Client) QueryDomainByInstanceId(request *QueryDomainByInstanceIdRe
 
 // Summary:
 //
-// Queries a list of domain groups.
+// Queries the list of domain name groups.
 //
 // @param request - QueryDomainGroupListRequest
 //
@@ -3129,7 +3137,7 @@ func (client *Client) QueryDomainGroupListWithOptions(request *QueryDomainGroupL
 
 // Summary:
 //
-// Queries a list of domain groups.
+// Queries the list of domain name groups.
 //
 // @param request - QueryDomainGroupListRequest
 //
@@ -3147,7 +3155,7 @@ func (client *Client) QueryDomainGroupList(request *QueryDomainGroupListRequest)
 
 // Summary:
 //
-// Returns a paginated list of domain names in your account.
+// Performs a paging query for the list of domain names under your account.
 //
 // @param request - QueryDomainListRequest
 //
@@ -3267,7 +3275,7 @@ func (client *Client) QueryDomainListWithOptions(request *QueryDomainListRequest
 
 // Summary:
 //
-// Returns a paginated list of domain names in your account.
+// Performs a paging query for the list of domain names under your account.
 //
 // @param request - QueryDomainListRequest
 //
@@ -3285,7 +3293,7 @@ func (client *Client) QueryDomainList(request *QueryDomainListRequest) (_result 
 
 // Summary:
 //
-// Invoke QueryDomainRealNameVerificationInfo to query real-name verification information for a domain name.
+// Queries the real-name verification information of a domain name.
 //
 // @param request - QueryDomainRealNameVerificationInfoRequest
 //
@@ -3341,7 +3349,7 @@ func (client *Client) QueryDomainRealNameVerificationInfoWithOptions(request *Qu
 
 // Summary:
 //
-// Invoke QueryDomainRealNameVerificationInfo to query real-name verification information for a domain name.
+// Queries the real-name verification information of a domain name.
 //
 // @param request - QueryDomainRealNameVerificationInfoRequest
 //
@@ -3431,7 +3439,7 @@ func (client *Client) QueryDomainRealTimePrice(request *QueryDomainRealTimePrice
 
 // Summary:
 //
-// # Query domain name special business details
+// Queries the details of special domain name services.
 //
 // @param request - QueryDomainSpecialBizDetailRequest
 //
@@ -3481,7 +3489,7 @@ func (client *Client) QueryDomainSpecialBizDetailWithOptions(request *QueryDomai
 
 // Summary:
 //
-// # Query domain name special business details
+// Queries the details of special domain name services.
 //
 // @param request - QueryDomainSpecialBizDetailRequest
 //
@@ -3499,7 +3507,7 @@ func (client *Client) QueryDomainSpecialBizDetail(request *QueryDomainSpecialBiz
 
 // Summary:
 //
-// # Query domain special business details by domain name
+// Queries the details of special domain name services for a domain name.
 //
 // @param request - QueryDomainSpecialBizInfoByDomainRequest
 //
@@ -3553,7 +3561,7 @@ func (client *Client) QueryDomainSpecialBizInfoByDomainWithOptions(request *Quer
 
 // Summary:
 //
-// # Query domain special business details by domain name
+// Queries the details of special domain name services for a domain name.
 //
 // @param request - QueryDomainSpecialBizInfoByDomainRequest
 //
@@ -3571,7 +3579,7 @@ func (client *Client) QueryDomainSpecialBizInfoByDomain(request *QueryDomainSpec
 
 // Summary:
 //
-// Queries the available domain name suffixes.
+// Queries the list of domain name suffixes for advanced search.
 //
 // @param request - QueryDomainSuffixRequest
 //
@@ -3619,7 +3627,7 @@ func (client *Client) QueryDomainSuffixWithOptions(request *QueryDomainSuffixReq
 
 // Summary:
 //
-// Queries the available domain name suffixes.
+// Queries the list of domain name suffixes for advanced search.
 //
 // @param request - QueryDomainSuffixRequest
 //
@@ -3637,7 +3645,7 @@ func (client *Client) QueryDomainSuffix(request *QueryDomainSuffixRequest) (_res
 
 // Summary:
 //
-// Invoke the QueryEmailVerification API to query the email verification result.
+// Queries the email verification result.
 //
 // @param request - QueryEmailVerificationRequest
 //
@@ -3689,7 +3697,7 @@ func (client *Client) QueryEmailVerificationWithOptions(request *QueryEmailVerif
 
 // Summary:
 //
-// Invoke the QueryEmailVerification API to query the email verification result.
+// Queries the email verification result.
 //
 // @param request - QueryEmailVerificationRequest
 //
@@ -3707,7 +3715,7 @@ func (client *Client) QueryEmailVerification(request *QueryEmailVerificationRequ
 
 // Summary:
 //
-// Invoke the QueryEnsAssociation API to query the wallet address attached in the ENS system.
+// Queries the wallet address attached in the ENS system.
 //
 // @param request - QueryEnsAssociationRequest
 //
@@ -3759,7 +3767,7 @@ func (client *Client) QueryEnsAssociationWithOptions(request *QueryEnsAssociatio
 
 // Summary:
 //
-// Invoke the QueryEnsAssociation API to query the wallet address attached in the ENS system.
+// Queries the wallet address attached in the ENS system.
 //
 // @param request - QueryEnsAssociationRequest
 //
@@ -3777,7 +3785,7 @@ func (client *Client) QueryEnsAssociation(request *QueryEnsAssociationRequest) (
 
 // Summary:
 //
-// Query the reasons for real-name verification (including naming review) failure for a domain name.
+// Queries the reasons for domain name real-name verification failures, including naming review failures.
 //
 // @param request - QueryFailReasonForDomainRealNameVerificationRequest
 //
@@ -3833,7 +3841,7 @@ func (client *Client) QueryFailReasonForDomainRealNameVerificationWithOptions(re
 
 // Summary:
 //
-// Query the reasons for real-name verification (including naming review) failure for a domain name.
+// Queries the reasons for domain name real-name verification failures, including naming review failures.
 //
 // @param request - QueryFailReasonForDomainRealNameVerificationRequest
 //
@@ -3851,7 +3859,7 @@ func (client *Client) QueryFailReasonForDomainRealNameVerification(request *Quer
 
 // Summary:
 //
-// Invoke the QueryFailReasonForRegistrantProfileRealNameVerification API to query the reasons why identity verification for an information template failed the Review.
+// Queries the reason for the real-name verification failure of a registrant profile.
 //
 // @param request - QueryFailReasonForRegistrantProfileRealNameVerificationRequest
 //
@@ -3903,7 +3911,7 @@ func (client *Client) QueryFailReasonForRegistrantProfileRealNameVerificationWit
 
 // Summary:
 //
-// Invoke the QueryFailReasonForRegistrantProfileRealNameVerification API to query the reasons why identity verification for an information template failed the Review.
+// Queries the reason for the real-name verification failure of a registrant profile.
 //
 // @param request - QueryFailReasonForRegistrantProfileRealNameVerificationRequest
 //
@@ -3921,7 +3929,7 @@ func (client *Client) QueryFailReasonForRegistrantProfileRealNameVerification(re
 
 // Summary:
 //
-// Query the reasons for qualification verification failure for ".restaurant" and ".trademark" domain names.
+// Queries the reasons for qualification verification failures of ".restaurant" and ".trademark" domain names.
 //
 // @param request - QueryFailingReasonListForQualificationRequest
 //
@@ -3981,7 +3989,7 @@ func (client *Client) QueryFailingReasonListForQualificationWithOptions(request 
 
 // Summary:
 //
-// Query the reasons for qualification verification failure for ".restaurant" and ".trademark" domain names.
+// Queries the reasons for qualification verification failures of ".restaurant" and ".trademark" domain names.
 //
 // @param request - QueryFailingReasonListForQualificationRequest
 //
@@ -3999,7 +4007,7 @@ func (client *Client) QueryFailingReasonListForQualification(request *QueryFaili
 
 // Summary:
 //
-// Queries the list of international fixed-price orders by calling QueryIntlFixedPriceOrderList.
+// Queries the list of international fixed-price orders.
 //
 // @param request - QueryIntlFixedPriceOrderListRequest
 //
@@ -4055,7 +4063,7 @@ func (client *Client) QueryIntlFixedPriceOrderListWithOptions(request *QueryIntl
 
 // Summary:
 //
-// Queries the list of international fixed-price orders by calling QueryIntlFixedPriceOrderList.
+// Queries the list of international fixed-price orders.
 //
 // @param request - QueryIntlFixedPriceOrderListRequest
 //
@@ -4073,7 +4081,7 @@ func (client *Client) QueryIntlFixedPriceOrderList(request *QueryIntlFixedPriceO
 
 // Summary:
 //
-// Invoke QueryLocalEnsAssociation to query the ENS binding address recorded in the Alibaba Cloud system.
+// Queries the ENS binding address recorded in the Alibaba Cloud system.
 //
 // @param request - QueryLocalEnsAssociationRequest
 //
@@ -4125,7 +4133,7 @@ func (client *Client) QueryLocalEnsAssociationWithOptions(request *QueryLocalEns
 
 // Summary:
 //
-// Invoke QueryLocalEnsAssociation to query the ENS binding address recorded in the Alibaba Cloud system.
+// Queries the ENS binding address recorded in the Alibaba Cloud system.
 //
 // @param request - QueryLocalEnsAssociationRequest
 //
@@ -4143,7 +4151,7 @@ func (client *Client) QueryLocalEnsAssociation(request *QueryLocalEnsAssociation
 
 // Summary:
 //
-// Invoke the QueryOperationAuditInfoDetail API to query the details of a self-service operation review record.
+// Queries the details of audit records for self-service operations.
 //
 // @param request - QueryOperationAuditInfoDetailRequest
 //
@@ -4191,7 +4199,7 @@ func (client *Client) QueryOperationAuditInfoDetailWithOptions(request *QueryOpe
 
 // Summary:
 //
-// Invoke the QueryOperationAuditInfoDetail API to query the details of a self-service operation review record.
+// Queries the details of audit records for self-service operations.
 //
 // @param request - QueryOperationAuditInfoDetailRequest
 //
@@ -4209,7 +4217,7 @@ func (client *Client) QueryOperationAuditInfoDetail(request *QueryOperationAudit
 
 // Summary:
 //
-// You can invoke QueryOperationAuditInfoList to query the list of review records for self-service operations.
+// Queries the audit records for self-service operations.
 //
 // @param request - QueryOperationAuditInfoListRequest
 //
@@ -4273,7 +4281,7 @@ func (client *Client) QueryOperationAuditInfoListWithOptions(request *QueryOpera
 
 // Summary:
 //
-// You can invoke QueryOperationAuditInfoList to query the list of review records for self-service operations.
+// Queries the audit records for self-service operations.
 //
 // @param request - QueryOperationAuditInfoListRequest
 //
@@ -4365,7 +4373,7 @@ func (client *Client) QueryQualificationDetail(request *QueryQualificationDetail
 
 // Summary:
 //
-// Invoke the QueryRegistrantProfileRealNameVerificationInfo API to query the identity verification documents of an information template.
+// Queries the real-name verification materials of a registrant profile.
 //
 // @param request - QueryRegistrantProfileRealNameVerificationInfoRequest
 //
@@ -4421,7 +4429,7 @@ func (client *Client) QueryRegistrantProfileRealNameVerificationInfoWithOptions(
 
 // Summary:
 //
-// Invoke the QueryRegistrantProfileRealNameVerificationInfo API to query the identity verification documents of an information template.
+// Queries the real-name verification materials of a registrant profile.
 //
 // @param request - QueryRegistrantProfileRealNameVerificationInfoRequest
 //
@@ -4443,11 +4451,11 @@ func (client *Client) QueryRegistrantProfileRealNameVerificationInfo(request *Qu
 //
 // Description:
 //
-// You can pass in optional parameters to help you find registrant profiles more precisely. For example:
+// You can specify optional parameters to search for registrant profiles more accurately. Examples:
 //
-// - If you already know the ID of a registrant profile, you can pass in the registrant profile ID to query detailed profile information.
+// - If you know the ID of the registrant profile, you can specify the ID to query the detailed profile information.
 //
-// - If you do not know the ID of a registrant profile, you can pass in parameters such as the domain name registrant name to query detailed profile information.
+// - If you do not know the ID of the registrant profile, you can specify parameters such as the domain name registrant name to query the detailed profile information.
 //
 // @param request - QueryRegistrantProfilesRequest
 //
@@ -4543,11 +4551,11 @@ func (client *Client) QueryRegistrantProfilesWithOptions(request *QueryRegistran
 //
 // Description:
 //
-// You can pass in optional parameters to help you find registrant profiles more precisely. For example:
+// You can specify optional parameters to search for registrant profiles more accurately. Examples:
 //
-// - If you already know the ID of a registrant profile, you can pass in the registrant profile ID to query detailed profile information.
+// - If you know the ID of the registrant profile, you can specify the ID to query the detailed profile information.
 //
-// - If you do not know the ID of a registrant profile, you can pass in parameters such as the domain name registrant name to query detailed profile information.
+// - If you do not know the ID of the registrant profile, you can specify parameters such as the domain name registrant name to query the detailed profile information.
 //
 // @param request - QueryRegistrantProfilesRequest
 //
@@ -4565,7 +4573,7 @@ func (client *Client) QueryRegistrantProfiles(request *QueryRegistrantProfilesRe
 
 // Summary:
 //
-// Query the registry lock details of a domain name.
+// Queries the details of the registry lock for a domain name.
 //
 // @param request - QueryServerLockRequest
 //
@@ -4617,7 +4625,7 @@ func (client *Client) QueryServerLockWithOptions(request *QueryServerLockRequest
 
 // Summary:
 //
-// Query the registry lock details of a domain name.
+// Queries the details of the registry lock for a domain name.
 //
 // @param request - QueryServerLockRequest
 //
@@ -4635,7 +4643,7 @@ func (client *Client) QueryServerLock(request *QueryServerLockRequest) (_result 
 
 // Summary:
 //
-// You can invoke QueryTaskDetailHistory to perform a paged query on the detail history list of a specified domain name job.
+// Queries the history list of details for a specified domain name node by paging.
 //
 // @param request - QueryTaskDetailHistoryRequest
 //
@@ -4707,7 +4715,7 @@ func (client *Client) QueryTaskDetailHistoryWithOptions(request *QueryTaskDetail
 
 // Summary:
 //
-// You can invoke QueryTaskDetailHistory to perform a paged query on the detail history list of a specified domain name job.
+// Queries the history list of details for a specified domain name node by paging.
 //
 // @param request - QueryTaskDetailHistoryRequest
 //
@@ -4725,7 +4733,7 @@ func (client *Client) QueryTaskDetailHistory(request *QueryTaskDetailHistoryRequ
 
 // Summary:
 //
-// Queries the details list of a specified domain name task by paging.
+// Queries a paginated list of task details for a specified domain name.
 //
 // @param request - QueryTaskDetailListRequest
 //
@@ -4797,7 +4805,7 @@ func (client *Client) QueryTaskDetailListWithOptions(request *QueryTaskDetailLis
 
 // Summary:
 //
-// Queries the details list of a specified domain name task by paging.
+// Queries a paginated list of task details for a specified domain name.
 //
 // @param request - QueryTaskDetailListRequest
 //
@@ -4815,7 +4823,7 @@ func (client *Client) QueryTaskDetailList(request *QueryTaskDetailListRequest) (
 
 // Summary:
 //
-// You can invoke QueryTaskInfoHistory to perform a paged query of the domain name job history list under your account.
+// Invokes QueryTaskInfoHistory to perform a paging query for the history of domain name nodes in your account.
 //
 // @param request - QueryTaskInfoHistoryRequest
 //
@@ -4883,7 +4891,7 @@ func (client *Client) QueryTaskInfoHistoryWithOptions(request *QueryTaskInfoHist
 
 // Summary:
 //
-// You can invoke QueryTaskInfoHistory to perform a paged query of the domain name job history list under your account.
+// Invokes QueryTaskInfoHistory to perform a paging query for the history of domain name nodes in your account.
 //
 // @param request - QueryTaskInfoHistoryRequest
 //
@@ -4901,7 +4909,7 @@ func (client *Client) QueryTaskInfoHistory(request *QueryTaskInfoHistoryRequest)
 
 // Summary:
 //
-// Invoke QueryTaskList to perform a paged query of the domain name job list under your account.
+// Queries a paginated list of domain name tasks under your account.
 //
 // @param request - QueryTaskListRequest
 //
@@ -4965,7 +4973,7 @@ func (client *Client) QueryTaskListWithOptions(request *QueryTaskListRequest, ru
 
 // Summary:
 //
-// Invoke QueryTaskList to perform a paged query of the domain name job list under your account.
+// Queries a paginated list of domain name tasks under your account.
 //
 // @param request - QueryTaskListRequest
 //
@@ -4983,7 +4991,7 @@ func (client *Client) QueryTaskList(request *QueryTaskListRequest) (_result *Que
 
 // Summary:
 //
-// Invoke QueryTransferInByInstanceId to query domain name transfer-in information by instance ID.
+// Queries the domain name transfer-in information based on the instance ID.
 //
 // @param request - QueryTransferInByInstanceIdRequest
 //
@@ -5035,7 +5043,7 @@ func (client *Client) QueryTransferInByInstanceIdWithOptions(request *QueryTrans
 
 // Summary:
 //
-// Invoke QueryTransferInByInstanceId to query domain name transfer-in information by instance ID.
+// Queries the domain name transfer-in information based on the instance ID.
 //
 // @param request - QueryTransferInByInstanceIdRequest
 //
@@ -5053,7 +5061,7 @@ func (client *Client) QueryTransferInByInstanceId(request *QueryTransferInByInst
 
 // Summary:
 //
-// Invoke QueryTransferInList to query the domain name transfer-in list.
+// Queries the domain name transfer-in list.
 //
 // @param request - QueryTransferInListRequest
 //
@@ -5125,7 +5133,7 @@ func (client *Client) QueryTransferInListWithOptions(request *QueryTransferInLis
 
 // Summary:
 //
-// Invoke QueryTransferInList to query the domain name transfer-in list.
+// Queries the domain name transfer-in list.
 //
 // @param request - QueryTransferInListRequest
 //
@@ -5143,7 +5151,7 @@ func (client *Client) QueryTransferInList(request *QueryTransferInListRequest) (
 
 // Summary:
 //
-// Invoke QueryTransferOutInfo to query domain name transfer-out information.
+// Queries domain name transfer-out information.
 //
 // @param request - QueryTransferOutInfoRequest
 //
@@ -5195,7 +5203,7 @@ func (client *Client) QueryTransferOutInfoWithOptions(request *QueryTransferOutI
 
 // Summary:
 //
-// Invoke QueryTransferOutInfo to query domain name transfer-out information.
+// Queries domain name transfer-out information.
 //
 // @param request - QueryTransferOutInfoRequest
 //
@@ -5213,7 +5221,7 @@ func (client *Client) QueryTransferOutInfo(request *QueryTransferOutInfoRequest)
 
 // Summary:
 //
-// Invoke the RegistrantProfileRealNameVerification API to submit real-name verification for an information template.
+// Submits real-name verification for a registrant profile.
 //
 // Description:
 //
@@ -5287,7 +5295,7 @@ func (client *Client) RegistrantProfileRealNameVerificationWithOptions(request *
 
 // Summary:
 //
-// Invoke the RegistrantProfileRealNameVerification API to submit real-name verification for an information template.
+// Submits real-name verification for a registrant profile.
 //
 // Description:
 //
@@ -5313,7 +5321,7 @@ func (client *Client) RegistrantProfileRealNameVerification(request *RegistrantP
 
 // Summary:
 //
-// Invoke the ResendEmailVerification API to resend the verification email.
+// Resends the verification email.
 //
 // @param request - ResendEmailVerificationRequest
 //
@@ -5365,7 +5373,7 @@ func (client *Client) ResendEmailVerificationWithOptions(request *ResendEmailVer
 
 // Summary:
 //
-// Invoke the ResendEmailVerification API to resend the verification email.
+// Resends the verification email.
 //
 // @param request - ResendEmailVerificationRequest
 //
@@ -5453,7 +5461,7 @@ func (client *Client) ResetQualificationVerification(request *ResetQualification
 
 // Summary:
 //
-// Invoke SaveBatchDomainRemark to batch save domain name remarks.
+// Saves the remarks of multiple domain names at a time.
 //
 // @param request - SaveBatchDomainRemarkRequest
 //
@@ -5509,7 +5517,7 @@ func (client *Client) SaveBatchDomainRemarkWithOptions(request *SaveBatchDomainR
 
 // Summary:
 //
-// Invoke SaveBatchDomainRemark to batch save domain name remarks.
+// Saves the remarks of multiple domain names at a time.
 //
 // @param request - SaveBatchDomainRemarkRequest
 //
@@ -5609,15 +5617,15 @@ func (client *Client) SaveBatchTaskForApplyQuickTransferOutOpenly(request *SaveB
 //
 // Description:
 //
-// Starting from March 1, 2022, domain names can only be registered by using real-name verified domain name registrant profiles. Passing registrant information directly to register domain names is no longer supported.
+// Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
 //
-// To register a domain name, you must specify associated domain name to be registered, associated domain name registrant information, and the DNS servers. You must associate associated domain name registrant information by using the ID of a real-name verified domain name registrant profile. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+// To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
 //
 // > - The total number of domain names registered per week cannot exceed 100,000.
 //
-// > - Registration payments can only be made by using the account cash balance. Credit limits are not supported.
+// > - Registration fees can be paid only by using the account cash balance. Credit limits are not supported.
 //
-// - The request parameter format for the **SaveBatchTaskForCreatingOrderActivate*	- operation is OrderActivateParam.N.*, where N represents the sequence number of associated domain name.
+// - In the **SaveBatchTaskForCreatingOrderActivate*	- operation, the request parameters are in the format of OrderActivateParam.N.*, where N represents the sequence number of the domain name.
 //
 // To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
 //
@@ -5691,15 +5699,15 @@ func (client *Client) SaveBatchTaskForCreatingOrderActivateWithOptions(request *
 //
 // Description:
 //
-// Starting from March 1, 2022, domain names can only be registered by using real-name verified domain name registrant profiles. Passing registrant information directly to register domain names is no longer supported.
+// Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
 //
-// To register a domain name, you must specify associated domain name to be registered, associated domain name registrant information, and the DNS servers. You must associate associated domain name registrant information by using the ID of a real-name verified domain name registrant profile. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
+// To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
 //
 // > - The total number of domain names registered per week cannot exceed 100,000.
 //
-// > - Registration payments can only be made by using the account cash balance. Credit limits are not supported.
+// > - Registration fees can be paid only by using the account cash balance. Credit limits are not supported.
 //
-// - The request parameter format for the **SaveBatchTaskForCreatingOrderActivate*	- operation is OrderActivateParam.N.*, where N represents the sequence number of associated domain name.
+// - In the **SaveBatchTaskForCreatingOrderActivate*	- operation, the request parameters are in the format of OrderActivateParam.N.*, where N represents the sequence number of the domain name.
 //
 // To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
 //
@@ -5719,11 +5727,11 @@ func (client *Client) SaveBatchTaskForCreatingOrderActivate(request *SaveBatchTa
 
 // Summary:
 //
-// Invoke the SaveBatchTaskForCreatingOrderRedeem API to submit a batch domain redeem job.
+// Submits a batch domain name redeem task.
 //
 // Description:
 //
-// You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
+// To query the task execution results, call the [Query task detail list](https://help.aliyun.com/document_detail/67710.html) operation.
 //
 // @param request - SaveBatchTaskForCreatingOrderRedeemRequest
 //
@@ -5791,11 +5799,11 @@ func (client *Client) SaveBatchTaskForCreatingOrderRedeemWithOptions(request *Sa
 
 // Summary:
 //
-// Invoke the SaveBatchTaskForCreatingOrderRedeem API to submit a batch domain redeem job.
+// Submits a batch domain name redeem task.
 //
 // Description:
 //
-// You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
+// To query the task execution results, call the [Query task detail list](https://help.aliyun.com/document_detail/67710.html) operation.
 //
 // @param request - SaveBatchTaskForCreatingOrderRedeemRequest
 //
@@ -5817,7 +5825,7 @@ func (client *Client) SaveBatchTaskForCreatingOrderRedeem(request *SaveBatchTask
 //
 // Description:
 //
-// To query the task result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
+// Call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
 //
 // @param request - SaveBatchTaskForCreatingOrderRenewRequest
 //
@@ -5889,7 +5897,7 @@ func (client *Client) SaveBatchTaskForCreatingOrderRenewWithOptions(request *Sav
 //
 // Description:
 //
-// To query the task result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
+// Call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
 //
 // @param request - SaveBatchTaskForCreatingOrderRenewRequest
 //
@@ -5907,7 +5915,7 @@ func (client *Client) SaveBatchTaskForCreatingOrderRenew(request *SaveBatchTaskF
 
 // Summary:
 //
-// Invoke the SaveBatchTaskForCreatingOrderTransfer API to submit a batch domain name transfer-in job.
+// Submits a batch domain name transfer-in task.
 //
 // Description:
 //
@@ -5979,7 +5987,7 @@ func (client *Client) SaveBatchTaskForCreatingOrderTransferWithOptions(request *
 
 // Summary:
 //
-// Invoke the SaveBatchTaskForCreatingOrderTransfer API to submit a batch domain name transfer-in job.
+// Submits a batch domain name transfer-in task.
 //
 // Description:
 //
@@ -6001,11 +6009,11 @@ func (client *Client) SaveBatchTaskForCreatingOrderTransfer(request *SaveBatchTa
 
 // Summary:
 //
-// Invoke the SaveBatchTaskForDomainNameProxyService API to submit a batch domain name proxy service job.
+// Submits a batch task for the domain name privacy protection service.
 //
 // Description:
 //
-// You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+// Query the task execution results by calling the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
 //
 // @param request - SaveBatchTaskForDomainNameProxyServiceRequest
 //
@@ -6065,11 +6073,11 @@ func (client *Client) SaveBatchTaskForDomainNameProxyServiceWithOptions(request 
 
 // Summary:
 //
-// Invoke the SaveBatchTaskForDomainNameProxyService API to submit a batch domain name proxy service job.
+// Submits a batch task for the domain name privacy protection service.
 //
 // Description:
 //
-// You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+// Query the task execution results by calling the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
 //
 // @param request - SaveBatchTaskForDomainNameProxyServiceRequest
 //
@@ -6163,11 +6171,11 @@ func (client *Client) SaveBatchTaskForGenerateDomainCertificate(request *SaveBat
 
 // Summary:
 //
-// Submits a batch task to modify the DNS servers for the specified domain names.
+// Submits a batch task to modify the DNS servers of domain names.
 //
 // Description:
 //
-// To query the task result, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+// To query the task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
 //
 // @param request - SaveBatchTaskForModifyingDomainDnsRequest
 //
@@ -6227,11 +6235,11 @@ func (client *Client) SaveBatchTaskForModifyingDomainDnsWithOptions(request *Sav
 
 // Summary:
 //
-// Submits a batch task to modify the DNS servers for the specified domain names.
+// Submits a batch task to modify the DNS servers of domain names.
 //
 // Description:
 //
-// To query the task result, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+// To query the task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
 //
 // @param request - SaveBatchTaskForModifyingDomainDnsRequest
 //
@@ -6249,11 +6257,11 @@ func (client *Client) SaveBatchTaskForModifyingDomainDns(request *SaveBatchTaskF
 
 // Summary:
 //
-// Call the SaveBatchTaskForReserveDropListDomain API to submit a batch task for domain reservation.
+// Submits a batch task to reserve dropped Wanwang domain names.
 //
 // Description:
 //
-// To query task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+// To query the task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
 //
 // @param request - SaveBatchTaskForReserveDropListDomainRequest
 //
@@ -6301,11 +6309,11 @@ func (client *Client) SaveBatchTaskForReserveDropListDomainWithOptions(request *
 
 // Summary:
 //
-// Call the SaveBatchTaskForReserveDropListDomain API to submit a batch task for domain reservation.
+// Submits a batch task to reserve dropped Wanwang domain names.
 //
 // Description:
 //
-// To query task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+// To query the task execution results, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
 //
 // @param request - SaveBatchTaskForReserveDropListDomainRequest
 //
@@ -6323,11 +6331,11 @@ func (client *Client) SaveBatchTaskForReserveDropListDomain(request *SaveBatchTa
 
 // Summary:
 //
-// Submits a batch transfer-out task for multiple domain names using their authorization codes.
+// Submits a batch transfer-out task based on an authorization code.
 //
 // Description:
 //
-// This is an asynchronous operation. After submitting the task, call `QueryTaskDetailList` to check its status.
+// Query the task execution results by calling the QueryTaskDetailList operation.
 //
 // @param request - SaveBatchTaskForTransferOutByAuthorizationCodeRequest
 //
@@ -6371,11 +6379,11 @@ func (client *Client) SaveBatchTaskForTransferOutByAuthorizationCodeWithOptions(
 
 // Summary:
 //
-// Submits a batch transfer-out task for multiple domain names using their authorization codes.
+// Submits a batch transfer-out task based on an authorization code.
 //
 // Description:
 //
-// This is an asynchronous operation. After submitting the task, call `QueryTaskDetailList` to check its status.
+// Query the task execution results by calling the QueryTaskDetailList operation.
 //
 // @param request - SaveBatchTaskForTransferOutByAuthorizationCodeRequest
 //
@@ -6393,11 +6401,11 @@ func (client *Client) SaveBatchTaskForTransferOutByAuthorizationCode(request *Sa
 
 // Summary:
 //
-// Call SaveBatchTaskForTransferProhibitionLock to enable or disable the transfer prohibition lock for multiple domain names.
+// Submits a batch task to enable the transfer prohibition lock.
 //
 // Description:
 //
-// To check the result of the task, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+// You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution results.
 //
 // @param request - SaveBatchTaskForTransferProhibitionLockRequest
 //
@@ -6453,11 +6461,11 @@ func (client *Client) SaveBatchTaskForTransferProhibitionLockWithOptions(request
 
 // Summary:
 //
-// Call SaveBatchTaskForTransferProhibitionLock to enable or disable the transfer prohibition lock for multiple domain names.
+// Submits a batch task to enable the transfer prohibition lock.
 //
 // Description:
 //
-// To check the result of the task, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+// You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution results.
 //
 // @param request - SaveBatchTaskForTransferProhibitionLockRequest
 //
@@ -6475,11 +6483,11 @@ func (client *Client) SaveBatchTaskForTransferProhibitionLock(request *SaveBatch
 
 // Summary:
 //
-// Submits a batch task to enable or disable the update prohibition lock for one or more domain names.
+// Submits a batch task for the update prohibition lock.
 //
 // Description:
 //
-// To check the status of the task, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
+// Call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation to query the task execution result.
 //
 // @param request - SaveBatchTaskForUpdateProhibitionLockRequest
 //
@@ -6535,11 +6543,11 @@ func (client *Client) SaveBatchTaskForUpdateProhibitionLockWithOptions(request *
 
 // Summary:
 //
-// Submits a batch task to enable or disable the update prohibition lock for one or more domain names.
+// Submits a batch task for the update prohibition lock.
 //
 // Description:
 //
-// To check the status of the task, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
+// Call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation to query the task execution result.
 //
 // @param request - SaveBatchTaskForUpdateProhibitionLockRequest
 //
@@ -6557,11 +6565,11 @@ func (client *Client) SaveBatchTaskForUpdateProhibitionLock(request *SaveBatchTa
 
 // Summary:
 //
-// Submit a domain information modification job with new contact information.
+// Submits a domain name information modification task with new contact information.
 //
 // Description:
 //
-// You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
+// To query the task execution result, call the [Query task detail list](https://help.aliyun.com/document_detail/67710.html) operation.
 //
 // @param request - SaveBatchTaskForUpdatingContactInfoByNewContactRequest
 //
@@ -6689,11 +6697,11 @@ func (client *Client) SaveBatchTaskForUpdatingContactInfoByNewContactWithOptions
 
 // Summary:
 //
-// Submit a domain information modification job with new contact information.
+// Submits a domain name information modification task with new contact information.
 //
 // Description:
 //
-// You can query the job execution result by using the [Query Task Detail List](https://help.aliyun.com/document_detail/67710.html) API.
+// To query the task execution result, call the [Query task detail list](https://help.aliyun.com/document_detail/67710.html) operation.
 //
 // @param request - SaveBatchTaskForUpdatingContactInfoByNewContactRequest
 //
@@ -6711,11 +6719,11 @@ func (client *Client) SaveBatchTaskForUpdatingContactInfoByNewContact(request *S
 
 // Summary:
 //
-// Call SaveBatchTaskForUpdatingContactInfoByRegistrantProfileId to update the contact information of one or more domain names by using a registrant profile.
+// Submits a batch task to update domain name information by registrant profile ID.
 //
 // Description:
 //
-// To check the task result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
+// You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
 //
 // @param request - SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdRequest
 //
@@ -6779,11 +6787,11 @@ func (client *Client) SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdWi
 
 // Summary:
 //
-// Call SaveBatchTaskForUpdatingContactInfoByRegistrantProfileId to update the contact information of one or more domain names by using a registrant profile.
+// Submits a batch task to update domain name information by registrant profile ID.
 //
 // Description:
 //
-// To check the task result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
+// You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
 //
 // @param request - SaveBatchTaskForUpdatingContactInfoByRegistrantProfileIdRequest
 //
@@ -6801,7 +6809,7 @@ func (client *Client) SaveBatchTaskForUpdatingContactInfoByRegistrantProfileId(r
 
 // Summary:
 //
-// Invoke the SaveDomainGroup API to create or update a domain name group.
+// Creates or updates a domain name group.
 //
 // @param request - SaveDomainGroupRequest
 //
@@ -6857,7 +6865,7 @@ func (client *Client) SaveDomainGroupWithOptions(request *SaveDomainGroupRequest
 
 // Summary:
 //
-// Invoke the SaveDomainGroup API to create or update a domain name group.
+// Creates or updates a domain name group.
 //
 // @param request - SaveDomainGroupRequest
 //
@@ -6875,7 +6883,7 @@ func (client *Client) SaveDomainGroup(request *SaveDomainGroupRequest) (_result 
 
 // Summary:
 //
-// Invoke the SaveRegistrantProfile API to create or update a domain name registrant profile.
+// Creates or updates a domain name registrant profile.
 //
 // Description:
 //
@@ -7007,7 +7015,7 @@ func (client *Client) SaveRegistrantProfileWithOptions(request *SaveRegistrantPr
 
 // Summary:
 //
-// Invoke the SaveRegistrantProfile API to create or update a domain name registrant profile.
+// Creates or updates a domain name registrant profile.
 //
 // Description:
 //
@@ -7029,7 +7037,7 @@ func (client *Client) SaveRegistrantProfile(request *SaveRegistrantProfileReques
 
 // Summary:
 //
-// Invoke the SaveRegistrantProfileRealNameVerification API to save domain contact and certificate information.
+// Saves the contact and certificate information for a domain name.
 //
 // @param request - SaveRegistrantProfileRealNameVerificationRequest
 //
@@ -7165,7 +7173,7 @@ func (client *Client) SaveRegistrantProfileRealNameVerificationWithOptions(reque
 
 // Summary:
 //
-// Invoke the SaveRegistrantProfileRealNameVerification API to save domain contact and certificate information.
+// Saves the contact and certificate information for a domain name.
 //
 // @param request - SaveRegistrantProfileRealNameVerificationRequest
 //
@@ -7183,7 +7191,7 @@ func (client *Client) SaveRegistrantProfileRealNameVerification(request *SaveReg
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForAddingDSRecord API to submit a job for creating a DS record.
+// Submits a task to create a DS record.
 //
 // Description:
 //
@@ -7255,7 +7263,7 @@ func (client *Client) SaveSingleTaskForAddingDSRecordWithOptions(request *SaveSi
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForAddingDSRecord API to submit a job for creating a DS record.
+// Submits a task to create a DS record.
 //
 // Description:
 //
@@ -7277,11 +7285,11 @@ func (client *Client) SaveSingleTaskForAddingDSRecord(request *SaveSingleTaskFor
 
 // Summary:
 //
-// Submits a task for a quick transfer-out of a domain name.
+// Submits a fast domain name transfer-out task.
 //
 // Description:
 //
-// This is an asynchronous operation. To check the task\\"s status, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+// Call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation to query the task execution result.
 //
 // @param request - SaveSingleTaskForApplyQuickTransferOutOpenlyRequest
 //
@@ -7333,11 +7341,11 @@ func (client *Client) SaveSingleTaskForApplyQuickTransferOutOpenlyWithOptions(re
 
 // Summary:
 //
-// Submits a task for a quick transfer-out of a domain name.
+// Submits a fast domain name transfer-out task.
 //
 // Description:
 //
-// This is an asynchronous operation. To check the task\\"s status, call the [QueryTaskDetailList](~~QueryTaskDetailList~~) API.
+// Call the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation to query the task execution result.
 //
 // @param request - SaveSingleTaskForApplyQuickTransferOutOpenlyRequest
 //
@@ -7507,7 +7515,7 @@ func (client *Client) SaveSingleTaskForAssociatingEns(request *SaveSingleTaskFor
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForCancelingTransferIn API to submit a job to cancel a domain name transfer-in.
+// Submits a task to cancel a domain name transfer-in.
 //
 // Description:
 //
@@ -7563,7 +7571,7 @@ func (client *Client) SaveSingleTaskForCancelingTransferInWithOptions(request *S
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForCancelingTransferIn API to submit a job to cancel a domain name transfer-in.
+// Submits a task to cancel a domain name transfer-in.
 //
 // Description:
 //
@@ -7585,7 +7593,7 @@ func (client *Client) SaveSingleTaskForCancelingTransferIn(request *SaveSingleTa
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForCancelingTransferOut API to submit a job to cancel a domain name transfer-out.
+// Submits a task to cancel a domain name transfer-out.
 //
 // Description:
 //
@@ -7641,7 +7649,7 @@ func (client *Client) SaveSingleTaskForCancelingTransferOutWithOptions(request *
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForCancelingTransferOut API to submit a job to cancel a domain name transfer-out.
+// Submits a task to cancel a domain name transfer-out.
 //
 // Description:
 //
@@ -7663,11 +7671,11 @@ func (client *Client) SaveSingleTaskForCancelingTransferOut(request *SaveSingleT
 
 // Summary:
 //
-// Invoke SaveSingleTaskForCreatingDnsHost to submit a single job for creating a DNS host.
+// Submits a single task to create a DNS host.
 //
 // Description:
 //
-// You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+// You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
 //
 // @param request - SaveSingleTaskForCreatingDnsHostRequest
 //
@@ -7727,11 +7735,11 @@ func (client *Client) SaveSingleTaskForCreatingDnsHostWithOptions(request *SaveS
 
 // Summary:
 //
-// Invoke SaveSingleTaskForCreatingDnsHost to submit a single job for creating a DNS host.
+// Submits a single task to create a DNS host.
 //
 // Description:
 //
-// You can query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+// You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
 //
 // @param request - SaveSingleTaskForCreatingDnsHostRequest
 //
@@ -7755,9 +7763,9 @@ func (client *Client) SaveSingleTaskForCreatingDnsHost(request *SaveSingleTaskFo
 //
 // Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
 //
-// To register a domain name, you must specify the domain name, registrant information, and DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. You can use the default Alibaba Cloud DNS servers or specify custom DNS servers.
+// To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
 //
-// You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
+// To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
 //
 // @param request - SaveSingleTaskForCreatingOrderActivateRequest
 //
@@ -7939,9 +7947,9 @@ func (client *Client) SaveSingleTaskForCreatingOrderActivateWithOptions(request 
 //
 // Starting from March 1, 2022, you can associated domain names only by using real-name verified domain name registrant profiles. Passing registrant information directly to associated domain names is no longer supported.
 //
-// To register a domain name, you must specify the domain name, registrant information, and DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. You can use the default Alibaba Cloud DNS servers or specify custom DNS servers.
+// To register a domain name, you must specify the domain name to be registered, the registrant information, and the DNS servers. You must associate the registrant information with a real-name verified domain name registrant profile by specifying the profile ID. For DNS servers, you can use the default Alibaba Cloud DNS or specify custom DNS servers.
 //
-// You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
+// To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation.
 //
 // @param request - SaveSingleTaskForCreatingOrderActivateRequest
 //
@@ -7959,7 +7967,7 @@ func (client *Client) SaveSingleTaskForCreatingOrderActivate(request *SaveSingle
 
 // Summary:
 //
-// Invoke SaveSingleTaskForCreatingOrderRedeem to submit a domain redeem job.
+// Submits a domain name redemption task.
 //
 // Description:
 //
@@ -8035,7 +8043,7 @@ func (client *Client) SaveSingleTaskForCreatingOrderRedeemWithOptions(request *S
 
 // Summary:
 //
-// Invoke SaveSingleTaskForCreatingOrderRedeem to submit a domain redeem job.
+// Submits a domain name redemption task.
 //
 // Description:
 //
@@ -8057,11 +8065,11 @@ func (client *Client) SaveSingleTaskForCreatingOrderRedeem(request *SaveSingleTa
 
 // Summary:
 //
-// Use SaveSingleTaskForCreatingOrderRenew to submit a domain name renewal task.
+// Submits a domain name renewal task.
 //
 // Description:
 //
-// To check the execution results of the task, call [QueryTaskDetailList](~~QueryTaskDetailList~~).
+// You can query the task execution result by calling the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
 //
 // @param request - SaveSingleTaskForCreatingOrderRenewRequest
 //
@@ -8141,11 +8149,11 @@ func (client *Client) SaveSingleTaskForCreatingOrderRenewWithOptions(request *Sa
 
 // Summary:
 //
-// Use SaveSingleTaskForCreatingOrderRenew to submit a domain name renewal task.
+// Submits a domain name renewal task.
 //
 // Description:
 //
-// To check the execution results of the task, call [QueryTaskDetailList](~~QueryTaskDetailList~~).
+// You can query the task execution result by calling the [QueryTaskDetailList](~~QueryTaskDetailList~~) operation.
 //
 // @param request - SaveSingleTaskForCreatingOrderRenewRequest
 //
@@ -8163,7 +8171,7 @@ func (client *Client) SaveSingleTaskForCreatingOrderRenew(request *SaveSingleTas
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForCreatingOrderTransfer API to submit a domain name transfer-in job.
+// Submits a domain name transfer-in task.
 //
 // Description:
 //
@@ -8247,7 +8255,7 @@ func (client *Client) SaveSingleTaskForCreatingOrderTransferWithOptions(request 
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForCreatingOrderTransfer API to submit a domain name transfer-in job.
+// Submits a domain name transfer-in task.
 //
 // Description:
 //
@@ -8269,7 +8277,7 @@ func (client *Client) SaveSingleTaskForCreatingOrderTransfer(request *SaveSingle
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForDeletingDSRecord API to submit a job for deleting a DS record.
+// Submits a task to delete a DS record.
 //
 // Description:
 //
@@ -8329,7 +8337,7 @@ func (client *Client) SaveSingleTaskForDeletingDSRecordWithOptions(request *Save
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForDeletingDSRecord API to submit a job for deleting a DS record.
+// Submits a task to delete a DS record.
 //
 // Description:
 //
@@ -8351,7 +8359,7 @@ func (client *Client) SaveSingleTaskForDeletingDSRecord(request *SaveSingleTaskF
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForDeletingDnsHost API to submit a job for deleting a DNS host.
+// Submits a task to delete a DNS host.
 //
 // Description:
 //
@@ -8411,7 +8419,7 @@ func (client *Client) SaveSingleTaskForDeletingDnsHostWithOptions(request *SaveS
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForDeletingDnsHost API to submit a job for deleting a DNS host.
+// Submits a task to delete a DNS host.
 //
 // Description:
 //
@@ -8433,7 +8441,7 @@ func (client *Client) SaveSingleTaskForDeletingDnsHost(request *SaveSingleTaskFo
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForDisassociatingEns API to submit a job for detaching an ENS address.
+// Submits a task to disassociate an ENS address.
 //
 // Description:
 //
@@ -8489,7 +8497,7 @@ func (client *Client) SaveSingleTaskForDisassociatingEnsWithOptions(request *Sav
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForDisassociatingEns API to submit a job for detaching an ENS address.
+// Submits a task to disassociate an ENS address.
 //
 // Description:
 //
@@ -8511,11 +8519,11 @@ func (client *Client) SaveSingleTaskForDisassociatingEns(request *SaveSingleTask
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.
+// Submits a domain name privacy protection service task.
 //
 // Description:
 //
-// Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.
+// Submits a domain name privacy protection service task.
 //
 // @param request - SaveSingleTaskForDomainNameProxyServiceRequest
 //
@@ -8571,11 +8579,11 @@ func (client *Client) SaveSingleTaskForDomainNameProxyServiceWithOptions(request
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.
+// Submits a domain name privacy protection service task.
 //
 // Description:
 //
-// Invoke the SaveSingleTaskForDomainNameProxyService API to submit a domain name proxy service job.
+// Submits a domain name privacy protection service task.
 //
 // @param request - SaveSingleTaskForDomainNameProxyServiceRequest
 //
@@ -8663,7 +8671,7 @@ func (client *Client) SaveSingleTaskForGenerateDomainCertificate(request *SaveSi
 
 // Summary:
 //
-// Invoke SaveSingleTaskForModifyingDSRecord to submit a job for modifying a DS record.
+// Submits a task to modify a DS record.
 //
 // Description:
 //
@@ -8735,7 +8743,7 @@ func (client *Client) SaveSingleTaskForModifyingDSRecordWithOptions(request *Sav
 
 // Summary:
 //
-// Invoke SaveSingleTaskForModifyingDSRecord to submit a job for modifying a DS record.
+// Submits a task to modify a DS record.
 //
 // Description:
 //
@@ -8757,7 +8765,7 @@ func (client *Client) SaveSingleTaskForModifyingDSRecord(request *SaveSingleTask
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForModifyingDnsHost API to submit a job for modifying a DNS host.
+// Submits a task to modify a DNS host.
 //
 // Description:
 //
@@ -8821,7 +8829,7 @@ func (client *Client) SaveSingleTaskForModifyingDnsHostWithOptions(request *Save
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForModifyingDnsHost API to submit a job for modifying a DNS host.
+// Submits a task to modify a DNS host.
 //
 // Description:
 //
@@ -8843,7 +8851,7 @@ func (client *Client) SaveSingleTaskForModifyingDnsHost(request *SaveSingleTaskF
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForQueryingTransferAuthorizationCode API to submit a job for retrieving the domain name transfer password.
+// Submits a task to obtain the transfer password of a domain name.
 //
 // Description:
 //
@@ -8899,7 +8907,7 @@ func (client *Client) SaveSingleTaskForQueryingTransferAuthorizationCodeWithOpti
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForQueryingTransferAuthorizationCode API to submit a job for retrieving the domain name transfer password.
+// Submits a task to obtain the transfer password of a domain name.
 //
 // Description:
 //
@@ -8995,7 +9003,7 @@ func (client *Client) SaveSingleTaskForReserveDropListDomain(request *SaveSingle
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForSaveArtExtension API to submit a job for creating Art extension information.
+// Submits a task to create Art extension information.
 //
 // Description:
 //
@@ -9087,7 +9095,7 @@ func (client *Client) SaveSingleTaskForSaveArtExtensionWithOptions(request *Save
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForSaveArtExtension API to submit a job for creating Art extension information.
+// Submits a task to create Art extension information.
 //
 // Description:
 //
@@ -9109,7 +9117,7 @@ func (client *Client) SaveSingleTaskForSaveArtExtension(request *SaveSingleTaskF
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForSynchronizingDSRecord API to submit a job for synchronizing a DS record.
+// Submits a task to synchronize a DS record.
 //
 // Description:
 //
@@ -9165,7 +9173,7 @@ func (client *Client) SaveSingleTaskForSynchronizingDSRecordWithOptions(request 
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForSynchronizingDSRecord API to submit a job for synchronizing a DS record.
+// Submits a task to synchronize a DS record.
 //
 // Description:
 //
@@ -9187,7 +9195,7 @@ func (client *Client) SaveSingleTaskForSynchronizingDSRecord(request *SaveSingle
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForSynchronizingDnsHost API to submit a DNS host synchronization job. This is used to handle cases such as missing or inconsistent DNS hosts.
+// Submits a task to synchronize a DNS host. This operation is used to handle cases such as missing or inconsistent DNS hosts.
 //
 // Description:
 //
@@ -9243,7 +9251,7 @@ func (client *Client) SaveSingleTaskForSynchronizingDnsHostWithOptions(request *
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForSynchronizingDnsHost API to submit a DNS host synchronization job. This is used to handle cases such as missing or inconsistent DNS hosts.
+// Submits a task to synchronize a DNS host. This operation is used to handle cases such as missing or inconsistent DNS hosts.
 //
 // Description:
 //
@@ -9265,11 +9273,11 @@ func (client *Client) SaveSingleTaskForSynchronizingDnsHost(request *SaveSingleT
 
 // Summary:
 //
-// Submits a single transfer-out task based on the transfer key of a domain name.
+// Submits a single transfer-out task based on an authorization code.
 //
 // Description:
 //
-// The task ID.
+// To query the task execution result, call the QueryTaskDetailList operation.
 //
 // @param request - SaveSingleTaskForTransferOutByAuthorizationCodeRequest
 //
@@ -9317,11 +9325,11 @@ func (client *Client) SaveSingleTaskForTransferOutByAuthorizationCodeWithOptions
 
 // Summary:
 //
-// Submits a single transfer-out task based on the transfer key of a domain name.
+// Submits a single transfer-out task based on an authorization code.
 //
 // Description:
 //
-// The task ID.
+// To query the task execution result, call the QueryTaskDetailList operation.
 //
 // @param request - SaveSingleTaskForTransferOutByAuthorizationCodeRequest
 //
@@ -9339,7 +9347,7 @@ func (client *Client) SaveSingleTaskForTransferOutByAuthorizationCode(request *S
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForTransferProhibitionLock API to submit a transfer prohibition lock job.
+// Submits a transfer prohibition lock task.
 //
 // Description:
 //
@@ -9399,7 +9407,7 @@ func (client *Client) SaveSingleTaskForTransferProhibitionLockWithOptions(reques
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForTransferProhibitionLock API to submit a transfer prohibition lock job.
+// Submits a transfer prohibition lock task.
 //
 // Description:
 //
@@ -9421,7 +9429,7 @@ func (client *Client) SaveSingleTaskForTransferProhibitionLock(request *SaveSing
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForUpdateProhibitionLock API to submit a task for the Update Prohibition Lock.
+// Submits an update prohibition lock task.
 //
 // Description:
 //
@@ -9481,7 +9489,7 @@ func (client *Client) SaveSingleTaskForUpdateProhibitionLockWithOptions(request 
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForUpdateProhibitionLock API to submit a task for the Update Prohibition Lock.
+// Submits an update prohibition lock task.
 //
 // Description:
 //
@@ -9503,7 +9511,7 @@ func (client *Client) SaveSingleTaskForUpdateProhibitionLock(request *SaveSingle
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForUpdatingContactInfo API to submit a domain contact information update job.
+// Submits a task to update domain name contact information.
 //
 // Description:
 //
@@ -9575,7 +9583,7 @@ func (client *Client) SaveSingleTaskForUpdatingContactInfoWithOptions(request *S
 
 // Summary:
 //
-// Invoke the SaveSingleTaskForUpdatingContactInfo API to submit a domain contact information update job.
+// Submits a task to update domain name contact information.
 //
 // Description:
 //
@@ -9675,7 +9683,13 @@ func (client *Client) SaveTaskForSubmittingDomainDelete(request *SaveTaskForSubm
 
 // Summary:
 //
-// Submits real-name verification information for one or more domain names in bulk.
+// Submits a domain name real-name verification task.
+//
+// Description:
+//
+// You can query the task execution result by calling the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation. When you submit a real-name verification task, you must upload a Base64-encoded image of the real-name verification material. The original image must be in JPG or BMP format, and the size of the original image must be 55 KB to 1 MB.
+//
+// > You must call this operation by using the POST method. Otherwise, the call fails. If you use an SDK to call this operation, set the method parameter of the request object to POST.
 //
 // @param request - SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest
 //
@@ -9741,7 +9755,13 @@ func (client *Client) SaveTaskForSubmittingDomainRealNameVerificationByIdentityC
 
 // Summary:
 //
-// Submits real-name verification information for one or more domain names in bulk.
+// Submits a domain name real-name verification task.
+//
+// Description:
+//
+// You can query the task execution result by calling the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation. When you submit a real-name verification task, you must upload a Base64-encoded image of the real-name verification material. The original image must be in JPG or BMP format, and the size of the original image must be 55 KB to 1 MB.
+//
+// > You must call this operation by using the POST method. Otherwise, the call fails. If you use an SDK to call this operation, set the method parameter of the request object to POST.
 //
 // @param request - SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRequest
 //
@@ -9759,7 +9779,7 @@ func (client *Client) SaveTaskForSubmittingDomainRealNameVerificationByIdentityC
 
 // Summary:
 //
-// Creates a task to submit real-name verification information for a domain name by using a specified registrant profile.
+// Saves the real-name verification information for a domain name based on a registrant profile.
 //
 // @param request - SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDRequest
 //
@@ -9819,7 +9839,7 @@ func (client *Client) SaveTaskForSubmittingDomainRealNameVerificationByRegistran
 
 // Summary:
 //
-// Creates a task to submit real-name verification information for a domain name by using a specified registrant profile.
+// Saves the real-name verification information for a domain name based on a registrant profile.
 //
 // @param request - SaveTaskForSubmittingDomainRealNameVerificationByRegistrantProfileIDRequest
 //
@@ -9837,11 +9857,11 @@ func (client *Client) SaveTaskForSubmittingDomainRealNameVerificationByRegistran
 
 // Summary:
 //
-// Invoke the SaveTaskForUpdatingRegistrantInfoByIdentityCredential API to submit a batch job for updating registrant contact information by providing contact details and required documentation. You must provide the corresponding documentation as required.
+// Submits a batch task to update registrant contact information by using contact details and identity credentials, and requires the corresponding credentials to be provided.
 //
 // Description:
 //
-// Query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+// You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
 //
 // @param request - SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest
 //
@@ -9979,11 +9999,11 @@ func (client *Client) SaveTaskForUpdatingRegistrantInfoByIdentityCredentialWithO
 
 // Summary:
 //
-// Invoke the SaveTaskForUpdatingRegistrantInfoByIdentityCredential API to submit a batch job for updating registrant contact information by providing contact details and required documentation. You must provide the corresponding documentation as required.
+// Submits a batch task to update registrant contact information by using contact details and identity credentials, and requires the corresponding credentials to be provided.
 //
 // Description:
 //
-// Query the task execution result by using the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) API.
+// You can call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.html) operation to query the task execution result.
 //
 // @param request - SaveTaskForUpdatingRegistrantInfoByIdentityCredentialRequest
 //
@@ -10001,11 +10021,11 @@ func (client *Client) SaveTaskForUpdatingRegistrantInfoByIdentityCredential(requ
 
 // Summary:
 //
-// Submits a task to update registrant information using a registrant profile ID.
+// Submits a task to modify registrant contact information by using a domain name registrant profile ID.
 //
 // Description:
 //
-// Call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx) API to check the task result. After a successful update, the registrant information for the domain name is updated to match the registrant profile. If the domain name requires real-name verification, it becomes verified.
+// To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx) operation. After the modification, the registrant contact information matches the profile information. If real-name verification is mandatory for the domain name, the domain name enters the real-name verification success state after the modification succeeds.
 //
 // @param request - SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest
 //
@@ -10065,11 +10085,11 @@ func (client *Client) SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDWith
 
 // Summary:
 //
-// Submits a task to update registrant information using a registrant profile ID.
+// Submits a task to modify registrant contact information by using a domain name registrant profile ID.
 //
 // Description:
 //
-// Call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx) API to check the task result. After a successful update, the registrant information for the domain name is updated to match the registrant profile. If the domain name requires real-name verification, it becomes verified.
+// To query the task execution result, call the [QueryTaskDetailList](https://help.aliyun.com/document_detail/67710.htm?spm=a2c4g.11186623.0.0.33f47edeV0nkFx) operation. After the modification, the registrant contact information matches the profile information. If real-name verification is mandatory for the domain name, the domain name enters the real-name verification success state after the modification succeeds.
 //
 // @param request - SaveTaskForUpdatingRegistrantInfoByRegistrantProfileIDRequest
 //
@@ -10087,11 +10107,11 @@ func (client *Client) SaveTaskForUpdatingRegistrantInfoByRegistrantProfileID(req
 
 // Summary:
 //
-// Traverses domain names.
+// Scrolls through a list of domain names.
 //
 // Description:
 //
-// If you have a large number of domain names, a slow response may occur when you call an API operation to query domain names. In this case, you can call this operation to query domain names more quickly. When you call this operation for the first time, specify the request parameters except ScrollId. A scroll ID is returned without other data. In the second request, use the scroll ID obtained from the previous response. In subsequent requests, the newly specified request parameters do not take effect, and the request parameters that are specified in the first request prevail.
+// For users who hold a large number of domain names, querying the domain name list may result in slow API responses. To address this, Alibaba Cloud provides a scroll-based iteration feature for domain name lists. When you call this operation for the first time, you must specify the query conditions but omit the scrollId parameter. The operation returns a scrollId and no data. For subsequent queries, you must specify the scrollId obtained from the previous request. Query conditions specified in subsequent requests do not take effect, and the query conditions from the first request are used.
 //
 // @param request - ScrollDomainListRequest
 //
@@ -10223,11 +10243,11 @@ func (client *Client) ScrollDomainListWithOptions(request *ScrollDomainListReque
 
 // Summary:
 //
-// Traverses domain names.
+// Scrolls through a list of domain names.
 //
 // Description:
 //
-// If you have a large number of domain names, a slow response may occur when you call an API operation to query domain names. In this case, you can call this operation to query domain names more quickly. When you call this operation for the first time, specify the request parameters except ScrollId. A scroll ID is returned without other data. In the second request, use the scroll ID obtained from the previous response. In subsequent requests, the newly specified request parameters do not take effect, and the request parameters that are specified in the first request prevail.
+// For users who hold a large number of domain names, querying the domain name list may result in slow API responses. To address this, Alibaba Cloud provides a scroll-based iteration feature for domain name lists. When you call this operation for the first time, you must specify the query conditions but omit the scrollId parameter. The operation returns a scrollId and no data. For subsequent queries, you must specify the scrollId obtained from the previous request. Query conditions specified in subsequent requests do not take effect, and the query conditions from the first request are used.
 //
 // @param request - ScrollDomainListRequest
 //
@@ -10245,7 +10265,7 @@ func (client *Client) ScrollDomainList(request *ScrollDomainListRequest) (_resul
 
 // Summary:
 //
-// Invoke the SetDefaultRegistrantProfile API to set the default contact template for a domain name.
+// Sets the default domain name registrant profile.
 //
 // @param request - SetDefaultRegistrantProfileRequest
 //
@@ -10293,7 +10313,7 @@ func (client *Client) SetDefaultRegistrantProfileWithOptions(request *SetDefault
 
 // Summary:
 //
-// Invoke the SetDefaultRegistrantProfile API to set the default contact template for a domain name.
+// Sets the default domain name registrant profile.
 //
 // @param request - SetDefaultRegistrantProfileRequest
 //
@@ -10389,7 +10409,7 @@ func (client *Client) SetupDomainAutoRenew(request *SetupDomainAutoRenewRequest)
 
 // Summary:
 //
-// # Submit documentation for special domain name services
+// Submits materials for special domain name services.
 //
 // @param request - SubmitDomainSpecialBizCredentialsRequest
 //
@@ -10447,7 +10467,7 @@ func (client *Client) SubmitDomainSpecialBizCredentialsWithOptions(request *Subm
 
 // Summary:
 //
-// # Submit documentation for special domain name services
+// Submits materials for special domain name services.
 //
 // @param request - SubmitDomainSpecialBizCredentialsRequest
 //
@@ -10465,11 +10485,11 @@ func (client *Client) SubmitDomainSpecialBizCredentials(request *SubmitDomainSpe
 
 // Summary:
 //
-// Invoke the SubmitEmailVerification API to send an email verification message.
+// Sends an email to authenticate the mailbox.
 //
 // Description:
 //
-// After receiving the verification email, you must log on to your mailbox and complete verification within 3 days. If the verification email has expired, you can invoke the [ResendEmailVerification](https://help.aliyun.com/document_detail/67734.html) API to resend the verification email.
+// After receiving the verification email, you must log on to your mailbox and complete the verification within 3 days. If the verification email has expired, you can call the [ResendEmailVerification](https://help.aliyun.com/document_detail/67734.html) operation to resend the verification email.
 //
 // @param request - SubmitEmailVerificationRequest
 //
@@ -10525,11 +10545,11 @@ func (client *Client) SubmitEmailVerificationWithOptions(request *SubmitEmailVer
 
 // Summary:
 //
-// Invoke the SubmitEmailVerification API to send an email verification message.
+// Sends an email to authenticate the mailbox.
 //
 // Description:
 //
-// After receiving the verification email, you must log on to your mailbox and complete verification within 3 days. If the verification email has expired, you can invoke the [ResendEmailVerification](https://help.aliyun.com/document_detail/67734.html) API to resend the verification email.
+// After receiving the verification email, you must log on to your mailbox and complete the verification within 3 days. If the verification email has expired, you can call the [ResendEmailVerification](https://help.aliyun.com/document_detail/67734.html) operation to resend the verification email.
 //
 // @param request - SubmitEmailVerificationRequest
 //
@@ -10547,7 +10567,7 @@ func (client *Client) SubmitEmailVerification(request *SubmitEmailVerificationRe
 
 // Summary:
 //
-// Invoke the SubmitOperationAuditInfo API to submit self-service business review information.
+// Submits self-service business audit information.
 //
 // @param request - SubmitOperationAuditInfoRequest
 //
@@ -10607,7 +10627,7 @@ func (client *Client) SubmitOperationAuditInfoWithOptions(request *SubmitOperati
 
 // Summary:
 //
-// Invoke the SubmitOperationAuditInfo API to submit self-service business review information.
+// Submits self-service business audit information.
 //
 // @param request - SubmitOperationAuditInfoRequest
 //
@@ -10625,7 +10645,7 @@ func (client *Client) SubmitOperationAuditInfo(request *SubmitOperationAuditInfo
 
 // Summary:
 //
-// Invoke the SubmitOperationCredentials API to submit certificate materials for self-service operations pending review.
+// Submits the certificate materials pending review for self-service operations.
 //
 // @param request - SubmitOperationCredentialsRequest
 //
@@ -10685,7 +10705,7 @@ func (client *Client) SubmitOperationCredentialsWithOptions(request *SubmitOpera
 
 // Summary:
 //
-// Invoke the SubmitOperationCredentials API to submit certificate materials for self-service operations pending review.
+// Submits the certificate materials pending review for self-service operations.
 //
 // @param request - SubmitOperationCredentialsRequest
 //
@@ -10703,7 +10723,7 @@ func (client *Client) SubmitOperationCredentials(request *SubmitOperationCredent
 
 // Summary:
 //
-// Calls the TransferInCheckMailToken operation to verify the email token of a domain name registrant.
+// Calls TransferInCheckMailToken to validate the email token of the domain name registrant.
 //
 // @param request - TransferInCheckMailTokenRequest
 //
@@ -10755,7 +10775,7 @@ func (client *Client) TransferInCheckMailTokenWithOptions(request *TransferInChe
 
 // Summary:
 //
-// Calls the TransferInCheckMailToken operation to verify the email token of a domain name registrant.
+// Calls TransferInCheckMailToken to validate the email token of the domain name registrant.
 //
 // @param request - TransferInCheckMailTokenRequest
 //
@@ -10773,7 +10793,7 @@ func (client *Client) TransferInCheckMailToken(request *TransferInCheckMailToken
 
 // Summary:
 //
-// Invoke the TransferInReenterTransferAuthorizationCode API to re-enter the transfer password for domain name transfer-in.
+// Re-enters the transfer password for a domain name transfer-in.
 //
 // @param request - TransferInReenterTransferAuthorizationCodeRequest
 //
@@ -10829,7 +10849,7 @@ func (client *Client) TransferInReenterTransferAuthorizationCodeWithOptions(requ
 
 // Summary:
 //
-// Invoke the TransferInReenterTransferAuthorizationCode API to re-enter the transfer password for domain name transfer-in.
+// Re-enters the transfer password for a domain name transfer-in.
 //
 // @param request - TransferInReenterTransferAuthorizationCodeRequest
 //
@@ -10847,7 +10867,7 @@ func (client *Client) TransferInReenterTransferAuthorizationCode(request *Transf
 
 // Summary:
 //
-// Invoke TransferInRefetchWhoisEmail to perform email verification for domain transfer-in.
+// Performs email verification for a domain name transfer-in.
 //
 // Description:
 //
@@ -10903,7 +10923,7 @@ func (client *Client) TransferInRefetchWhoisEmailWithOptions(request *TransferIn
 
 // Summary:
 //
-// Invoke TransferInRefetchWhoisEmail to perform email verification for domain transfer-in.
+// Performs email verification for a domain name transfer-in.
 //
 // Description:
 //
@@ -10925,7 +10945,7 @@ func (client *Client) TransferInRefetchWhoisEmail(request *TransferInRefetchWhoi
 
 // Summary:
 //
-// Invoke the TransferInResendMailToken API to resend the verification email for domain transfer-in.
+// Resends the verification email for a domain name transfer-in.
 //
 // @param request - TransferInResendMailTokenRequest
 //
@@ -10977,7 +10997,7 @@ func (client *Client) TransferInResendMailTokenWithOptions(request *TransferInRe
 
 // Summary:
 //
-// Invoke the TransferInResendMailToken API to resend the verification email for domain transfer-in.
+// Resends the verification email for a domain name transfer-in.
 //
 // @param request - TransferInResendMailTokenRequest
 //
@@ -10995,7 +11015,7 @@ func (client *Client) TransferInResendMailToken(request *TransferInResendMailTok
 
 // Summary:
 //
-// If you use file upload to replace more than 1,000 domain names in a domain name group, the operation is asynchronous. The result is available only after the request is processed.
+// Sets domain names in a group. If you use file upload to replace more than 1,000 domain names in a group, the operation is asynchronous and you must wait for the system to process the request before you can view the results.
 //
 // @param request - UpdateDomainToDomainGroupRequest
 //
@@ -11065,7 +11085,7 @@ func (client *Client) UpdateDomainToDomainGroupWithOptions(request *UpdateDomain
 
 // Summary:
 //
-// If you use file upload to replace more than 1,000 domain names in a domain name group, the operation is asynchronous. The result is available only after the request is processed.
+// Sets domain names in a group. If you use file upload to replace more than 1,000 domain names in a group, the operation is asynchronous and you must wait for the system to process the request before you can view the results.
 //
 // @param request - UpdateDomainToDomainGroupRequest
 //
@@ -11221,7 +11241,7 @@ func (client *Client) VerifyContactField(request *VerifyContactFieldRequest) (_r
 
 // Summary:
 //
-// Invoke the VerifyEmail API to submit email verification.
+// Submits an email verification.
 //
 // @param request - VerifyEmailRequest
 //
@@ -11273,7 +11293,7 @@ func (client *Client) VerifyEmailWithOptions(request *VerifyEmailRequest, runtim
 
 // Summary:
 //
-// Invoke the VerifyEmail API to submit email verification.
+// Submits an email verification.
 //
 // @param request - VerifyEmailRequest
 //

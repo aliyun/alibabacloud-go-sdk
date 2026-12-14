@@ -32,7 +32,7 @@ type SubmitDomainSpecialBizCredentialsRequest struct {
 	//
 	// example:
 	//
-	// {\\"addTransferLock\\":true}
+	// {\"addTransferLock\":true}
 	Extend *string `json:"Extend,omitempty" xml:"Extend,omitempty"`
 	// The IP address of the client.
 	//

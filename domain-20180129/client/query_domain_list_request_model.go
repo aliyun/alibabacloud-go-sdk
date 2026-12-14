@@ -52,77 +52,87 @@ type iQueryDomainListRequest interface {
 }
 
 type QueryDomainListRequest struct {
+	// The auto-renewal status. Valid values:
+	//
+	// - true: enabled
+	//
+	// - false: disabled
 	AutoRenewEnabled *bool `json:"AutoRenewEnabled,omitempty" xml:"AutoRenewEnabled,omitempty"`
-	// The name of the domain owner.
+	// The name of the domain name registrant.
 	//
 	// example:
 	//
-	// 广州金烨再生资源回收有限公司
+	// Guangzhou Jinye Renewable Resources Recycling Co., Ltd
 	Ccompany *string `json:"Ccompany,omitempty" xml:"Ccompany,omitempty"`
-	Dns      *string `json:"Dns,omitempty" xml:"Dns,omitempty"`
-	// <props="china">The ID of the domain group. You can obtain this ID by calling the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation.
+	// Filters domain names by DNS server name.
 	//
-	// <props="intl">The ID of the domain group.
+	// example:
+	//
+	// dns1.hichina.com
+	Dns *string `json:"Dns,omitempty" xml:"Dns,omitempty"`
+	// <props="china">The ID of the domain name group. You can call the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation to query the ID.
+	//
+	// <props="intl">The ID of the domain name group.
 	//
 	// example:
 	//
 	// 123456
 	DomainGroupId *string `json:"DomainGroupId,omitempty" xml:"DomainGroupId,omitempty"`
-	// The domain name to query.
+	// The domain name. You can search for the domain name in the domain name list.
 	//
 	// example:
 	//
 	// test.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The end of the expiration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.
+	// The end time for querying the expiration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
 	//
 	// example:
 	//
 	// 1522080000000
 	EndExpirationDate *int64 `json:"EndExpirationDate,omitempty" xml:"EndExpirationDate,omitempty"`
-	// The end of the registration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.
+	// The end time for querying the registration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
 	//
 	// example:
 	//
 	// 1522080000000
 	EndRegistrationDate *int64 `json:"EndRegistrationDate,omitempty" xml:"EndRegistrationDate,omitempty"`
-	// The language for API error messages. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
-	// The default value is **en**.
+	// Default value: **en**.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The sort order for the results. Valid values:
+	// The sort order of the business content, such as the registration time and expiration time. Valid values:
 	//
-	// - **ASC**: Ascending.
+	// - **ASC**: ascending order
 	//
-	// - **DESC**: Descending.
+	// - **DESC**: descending order
 	//
-	// > The default value is **DESC**.
+	// > If you do not specify this parameter, the default value is **DESC**.
 	//
 	// example:
 	//
 	// ASC
 	OrderByType *string `json:"OrderByType,omitempty" xml:"OrderByType,omitempty"`
-	// The field to use for sorting. Valid values:
+	// The sort field. Valid values:
 	//
-	// - **RegistrationDate**: Sorts by registration date.
+	// - **RegistrationDate**: sorts by registration time
 	//
-	// - **ExpirationDate**: Sorts by expiration date.
+	// - **ExpirationDate**: sorts by expiration time
 	//
-	// > By default, the results are sorted by the time they were added to the system.
+	// > If you do not specify this parameter, the default sort field is the creation time.
 	//
 	// example:
 	//
 	// RegistrationDate
 	OrderKeyType *string `json:"OrderKeyType,omitempty" xml:"OrderKeyType,omitempty"`
-	// The page number for the paginated results.
+	// The page number of the domain name list.
 	//
 	// This parameter is required.
 	//
@@ -130,7 +140,7 @@ type QueryDomainListRequest struct {
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// The number of entries to return on each page.
+	// The number of entries per page in the domain name list.
 	//
 	// This parameter is required.
 	//
@@ -138,28 +148,33 @@ type QueryDomainListRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The domain type. Valid values:
+	// The domain name type. Valid values:
 	//
-	// - **New gTLD**: new generic top-level domain.
+	// - **New gTLD**: new generic top-level domain
 	//
-	// - **gTLD**: generic top-level domain.
+	// - **gTLD**: generic top-level domain
 	//
-	// - **ccTLD**: country-code top-level domain.
+	// - **ccTLD**: country code top-level domain
 	//
 	// example:
 	//
 	// New gTLD
 	ProductDomainType *string `json:"ProductDomainType,omitempty" xml:"ProductDomainType,omitempty"`
-	// The type of list to return. Valid values:
+	// The type of the list query. Valid values:
 	//
-	// - **1**: Domain names that require urgent renewal.
+	// - **1**: urgent renewal list
 	//
-	// - **2**: Domain names that require urgent redemption.
+	// - **2**: urgent redemption list
 	//
 	// example:
 	//
 	// 1
 	QueryType *string `json:"QueryType,omitempty" xml:"QueryType,omitempty"`
+	// Filters domain names by domain name registrar.
+	//
+	// example:
+	//
+	// aliyun
 	Registrar *string `json:"Registrar,omitempty" xml:"Registrar,omitempty"`
 	// The ID of the resource group.
 	//
@@ -167,21 +182,21 @@ type QueryDomainListRequest struct {
 	//
 	// rg-aek2indvyxgpfti
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The start of the expiration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.
+	// The start time for querying the expiration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
 	//
 	// example:
 	//
 	// 1522080000000
 	StartExpirationDate *int64 `json:"StartExpirationDate,omitempty" xml:"StartExpirationDate,omitempty"`
-	// The start of the registration date range. The value is a Unix timestamp in milliseconds. Currently, only queries by day are supported.
+	// The start time for querying the registration date of domain names. The time is calculated as the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
 	//
 	// example:
 	//
 	// 1522080000000
 	StartRegistrationDate *int64 `json:"StartRegistrationDate,omitempty" xml:"StartRegistrationDate,omitempty"`
-	// A list of tags.
+	// The list of tags.
 	Tag []*QueryDomainListRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The user\\"s client IP address. You can set this parameter to **127.0.0.1**.
+	// The IP address of the user. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//
@@ -391,17 +406,17 @@ func (s *QueryDomainListRequest) Validate() error {
 }
 
 type QueryDomainListRequestTag struct {
-	// The key of the tag.
+	// The tag key.
 	//
 	// example:
 	//
-	// 备注
+	// Remark
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of the tag.
+	// The tag value.
 	//
 	// example:
 	//
-	// 标签1
+	// Tag1
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 

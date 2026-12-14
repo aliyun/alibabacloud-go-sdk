@@ -54,9 +54,9 @@ type SaveSingleTaskForModifyingDSRecordRequest struct {
 	//
 	// - **252**: Reserved for Indirect Keys
 	//
-	// - **253**: private algorithm
+	// - **253**: Private algorithm
 	//
-	// - **254**: private algorithm OID
+	// - **254**: Private algorithm OID
 	//
 	// This parameter is required.
 	//

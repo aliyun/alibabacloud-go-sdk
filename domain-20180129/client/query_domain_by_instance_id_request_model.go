@@ -18,7 +18,7 @@ type iQueryDomainByInstanceIdRequest interface {
 }
 
 type QueryDomainByInstanceIdRequest struct {
-	// The domain instance ID. Call the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) API to get this ID.
+	// The instance ID of the domain name. You can obtain the ID by calling the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) operation.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type QueryDomainByInstanceIdRequest struct {
 	//
 	// S20131205001****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The language of API error messages. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -38,7 +38,7 @@ type QueryDomainByInstanceIdRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The user\\"s IP address. You can use **127.0.0.1**.
+	// The IP address of the user. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//

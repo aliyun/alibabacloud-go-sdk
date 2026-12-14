@@ -16,13 +16,13 @@ type iSaveSingleTaskForDomainNameProxyServiceResponseBody interface {
 }
 
 type SaveSingleTaskForDomainNameProxyServiceResponseBody struct {
-	// Unique request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// F51977F9-2B40-462B-BCCD-CF5BB1E9DB56
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Job number.
+	// The task ID.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iSaveBatchTaskForCreatingOrderActivateResponseBody interface {
 }
 
 type SaveBatchTaskForCreatingOrderActivateResponseBody struct {
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//

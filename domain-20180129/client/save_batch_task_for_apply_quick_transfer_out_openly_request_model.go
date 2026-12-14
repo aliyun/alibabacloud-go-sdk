@@ -26,7 +26,7 @@ type SaveBatchTaskForApplyQuickTransferOutOpenlyRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The IP address of the user\\"s client.
+	// The IP address of the user\"s client.
 	//
 	// example:
 	//

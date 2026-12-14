@@ -16,7 +16,7 @@ type iQueryDomainSuffixResponseBody interface {
 }
 
 type QueryDomainSuffixResponseBody struct {
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//

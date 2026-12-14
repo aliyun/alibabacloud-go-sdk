@@ -16,9 +16,9 @@ type iDomainKnowledgeRetrieveResponseBody interface {
 }
 
 type DomainKnowledgeRetrieveResponseBody struct {
-	// La liste des résultats récupérés.
+	// The list of retrieve result.
 	Data []*DomainKnowledgeRetrieveResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// L\\"identifiant de la requête.
+	// Id of the request
 	//
 	// example:
 	//
@@ -66,23 +66,23 @@ func (s *DomainKnowledgeRetrieveResponseBody) Validate() error {
 }
 
 type DomainKnowledgeRetrieveResponseBodyData struct {
-	// Le score du texte récupéré ; plus le score est élevé, plus le résultat est pertinent.
+	// The score of the retrieved text. A higher score indicates a more relevant result.
 	//
 	// example:
 	//
 	// 0.6
 	Score *float64 `json:"Score,omitempty" xml:"Score,omitempty"`
-	// La source des résultats récupérés.
+	// Source of retrieve results.
 	//
 	// example:
 	//
-	// Base de connaissances de l\\"activité nationale
+	// Domestic Business Knowledge Base
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// Le texte récupéré.
+	// Retrieved text.
 	//
 	// example:
 	//
-	// Sur le site national d\\"Alibaba Cloud, le renouvellement de nom de domaine peut être effectué via les méthodes suivantes
+	// On Alibaba Cloud\"s domestic website, domain name renewal can be done through the following methods.
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 

@@ -24,7 +24,7 @@ type DomainSpecialBizCancelRequest struct {
 	//
 	// 3666
 	BizId *int64 `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// The IP address of the client.
+	// The IP address of the user client.
 	//
 	// example:
 	//

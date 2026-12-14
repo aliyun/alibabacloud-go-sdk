@@ -16,7 +16,7 @@ type iSaveSingleTaskForApplyQuickTransferOutOpenlyResponseBody interface {
 }
 
 type SaveSingleTaskForApplyQuickTransferOutOpenlyResponseBody struct {
-	// The unique request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

@@ -17,7 +17,7 @@ type iQueryDomainGroupListResponseBody interface {
 
 type QueryDomainGroupListResponseBody struct {
 	Data *QueryDomainGroupListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The unique request ID.
+	// The unique ID of the request.
 	//
 	// example:
 	//

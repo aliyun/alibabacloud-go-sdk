@@ -14,7 +14,7 @@ type iSubmitOperationCredentialsResponseBody interface {
 }
 
 type SubmitOperationCredentialsResponseBody struct {
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//

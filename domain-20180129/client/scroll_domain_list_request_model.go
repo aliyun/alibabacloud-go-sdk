@@ -58,73 +58,73 @@ type iScrollDomainListRequest interface {
 }
 
 type ScrollDomainListRequest struct {
-	// The ID of the domain name group. You can call the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation to obtain the ID of the domain name group.
+	// The ID of the domain name group. You can obtain the ID by calling the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation.
 	//
 	// example:
 	//
 	// 123456
 	DomainGroupId *int64 `json:"DomainGroupId,omitempty" xml:"DomainGroupId,omitempty"`
-	// The status of the domain name. Valid values:
+	// The domain name status. Valid values:
 	//
-	// 	- **0**: All.
+	// - **0**: All.
 	//
-	// 	- **1**: The domain name needs to be renewed.
+	// - **1**: Urgent renewal required.
 	//
-	// 	- **2**: The domain name needs to be redeemed.
+	// - **2**: Urgent redemption required.
 	//
-	// 	- **3**: The domain name is normal.
+	// - **3**: Normal.
 	//
-	// 	- **4**: The domain name is being transferred from Alibaba Cloud.
+	// - **4**: Being transferred out of Alibaba Cloud.
 	//
-	// 	- **5**: The information about the domain name registrant is being modified.
+	// - **5**: Modifying registrant information.
 	//
-	// 	- **6**: Real-name verification is not performed on the domain name.
+	// - **6**: Real-name verification not performed.
 	//
-	// 	- **7**: Real-name verification for the domain name fails. Real-name reverification is required.
+	// - **7**: Real-name verification failed. Perform real-name verification again.
 	//
-	// 	- **8**: The domain name is being reviewed.
+	// - **8**: Under review.
 	//
 	// example:
 	//
 	// 0
 	DomainStatus *int32 `json:"DomainStatus,omitempty" xml:"DomainStatus,omitempty"`
-	// The end of the time range to query domain names based on expiration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The end time of the expiration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
 	// 1541520000000
 	EndExpirationDate *int64 `json:"EndExpirationDate,omitempty" xml:"EndExpirationDate,omitempty"`
-	// The end of domain name length to query.
+	// The maximum length of the domain names to query.
 	//
 	// example:
 	//
 	// 3
 	EndLength *int32 `json:"EndLength,omitempty" xml:"EndLength,omitempty"`
-	// The end of the time range to query domain names based on registration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The end time of the registration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
 	// 1541520000000
 	EndRegistrationDate *int64 `json:"EndRegistrationDate,omitempty" xml:"EndRegistrationDate,omitempty"`
-	// The keyword that is used to exclude domain names.
+	// The excluded keyword.
 	//
 	// example:
 	//
 	// test
 	Excluded *string `json:"Excluded,omitempty" xml:"Excluded,omitempty"`
-	// Specifies whether to exclude the prefix keyword.
+	// The excluded prefix keyword.
 	//
 	// example:
 	//
 	// false
 	ExcludedPrefix *bool `json:"ExcludedPrefix,omitempty" xml:"ExcludedPrefix,omitempty"`
-	// Specifies whether to exclude the suffix keyword.
+	// The excluded suffix keyword.
 	//
 	// example:
 	//
 	// true
 	ExcludedSuffix *bool `json:"ExcludedSuffix,omitempty" xml:"ExcludedSuffix,omitempty"`
-	// The composition of the domain name.
+	// The domain name composition.
 	//
 	// example:
 	//
@@ -136,23 +136,23 @@ type ScrollDomainListRequest struct {
 	//
 	// test
 	KeyWord *string `json:"KeyWord,omitempty" xml:"KeyWord,omitempty"`
-	// Specifies whether the keyword is the prefix.
+	// The prefix keyword.
 	//
 	// example:
 	//
 	// true
 	KeyWordPrefix *bool `json:"KeyWordPrefix,omitempty" xml:"KeyWordPrefix,omitempty"`
-	// Specifies whether the keyword is the suffix.
+	// The suffix keyword.
 	//
 	// example:
 	//
 	// false
 	KeyWordSuffix *bool `json:"KeyWordSuffix,omitempty" xml:"KeyWordSuffix,omitempty"`
-	// The language of the error message to return if the request fails. Valid values:
+	// The language of the error message returned by the API. Valid values:
 	//
-	// 	- **zh**: Chinese.
+	// - **zh**: Chinese.
 	//
-	// 	- **en**: English.
+	// - **en**: English.
 	//
 	// Default value: **en**.
 	//
@@ -166,15 +166,15 @@ type ScrollDomainListRequest struct {
 	//
 	// 50
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The type of the domain name. Valid values:
+	// The domain name type. Valid values:
 	//
-	// 	- **New gTLD**
+	// - **New gTLD**
 	//
-	// 	- **gTLD**
+	// - **gTLD**
 	//
-	// 	- **ccTLD**
+	// - **ccTLD**
 	//
-	// 	- **other**
+	// - **other**
 	//
 	// example:
 	//
@@ -186,53 +186,53 @@ type ScrollDomainListRequest struct {
 	//
 	// rg-acfmw6bpc6n7zai
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The scroll ID. This parameter is a technical parameter.
+	// The scroll ID used for pagination.
 	//
 	// example:
 	//
 	// test
 	ScrollId *string `json:"ScrollId,omitempty" xml:"ScrollId,omitempty"`
-	// The beginning of the time range to query domain names based on expiration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The start time of the expiration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
 	// 1541520000000
 	StartExpirationDate *int64 `json:"StartExpirationDate,omitempty" xml:"StartExpirationDate,omitempty"`
-	// The start of the domain name length to query.
+	// The minimum length of the domain names to query.
 	//
 	// example:
 	//
 	// 0
 	StartLength *int32 `json:"StartLength,omitempty" xml:"StartLength,omitempty"`
-	// The beginning of the time range to query domain names based on registration dates. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The start time of the registration date range to query. The value is the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
 	// 1541520000000
 	StartRegistrationDate *int64 `json:"StartRegistrationDate,omitempty" xml:"StartRegistrationDate,omitempty"`
-	// The suffixes of domain names to be queried. Separate multiple suffixes with commas (,).
+	// The list of suffixes to query. Separate multiple suffixes with commas (,).
 	//
 	// example:
 	//
 	// com
 	Suffixs *string `json:"Suffixs,omitempty" xml:"Suffixs,omitempty"`
-	// The publishing status of the domain name. Valid values:
+	// The publishing status. Valid values:
 	//
-	// 	- **2**: The domain name is published at a fixed price.
+	// - **2**: Published with a Buy It Now price.
 	//
-	// 	- **3**: The domain name is published with the price negotiable.
+	// - **3**: Published for online negotiation.
 	//
-	// 	- **4**: The domain name is published for bidding.
+	// - **4**: Published for auction.
 	//
-	// 	- **6**: The domain name is published with price push.
+	// - **6**: Published for domain push with a price.
 	//
-	// 	- **-1**: The domain name is not published.
+	// - **-1**: Not published for domain name trading.
 	//
 	// example:
 	//
 	// -1
 	TradeType *int32 `json:"TradeType,omitempty" xml:"TradeType,omitempty"`
-	// The IP address of the client. Set the value to **127.0.0.1**.
+	// The IP address of the user. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//

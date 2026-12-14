@@ -16,9 +16,9 @@ type iQueryFailingReasonListForQualificationResponseBody interface {
 }
 
 type QueryFailingReasonListForQualificationResponseBody struct {
-	// List of domain name qualification verification failures.
+	// The list of domain name qualification verification failures.
 	Data []*QueryFailingReasonListForQualificationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
@@ -66,17 +66,17 @@ func (s *QueryFailingReasonListForQualificationResponseBody) Validate() error {
 }
 
 type QueryFailingReasonListForQualificationResponseBodyData struct {
-	// Review date.
+	// The verification date. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2017-03-17 11:08:02
 	Date *string `json:"Date,omitempty" xml:"Date,omitempty"`
-	// Reason for domain name qualification verification failure.
+	// The reason for the domain name qualification verification failure.
 	//
 	// example:
 	//
-	// 证件审核不通过
+	// Certificate verification failed
 	FailReason *string `json:"FailReason,omitempty" xml:"FailReason,omitempty"`
 }
 

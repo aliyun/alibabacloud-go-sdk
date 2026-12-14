@@ -28,7 +28,7 @@ type iQueryTaskListResponseBody interface {
 }
 
 type QueryTaskListResponseBody struct {
-	// Current page number.
+	// The current page number.
 	//
 	// example:
 	//
@@ -41,31 +41,31 @@ type QueryTaskListResponseBody struct {
 	//
 	// true
 	NextPage *bool `json:"NextPage,omitempty" xml:"NextPage,omitempty"`
-	// Page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 2
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Indicates whether there is a previous page.
+	// Indicates whether a previous page exists.
 	//
 	// example:
 	//
 	// false
 	PrePage *bool `json:"PrePage,omitempty" xml:"PrePage,omitempty"`
-	// Unique request access token.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// 8D7D294A-8E99-481F-B64C-017EFC793059
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Total number of entries.
+	// The total number of entries.
 	//
 	// example:
 	//
 	// 43
 	TotalItemNum *int32 `json:"TotalItemNum,omitempty" xml:"TotalItemNum,omitempty"`
-	// Total number of pages.
+	// The total number of pages.
 	//
 	// example:
 	//

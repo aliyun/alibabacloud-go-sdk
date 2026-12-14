@@ -34,7 +34,7 @@ type QueryRegistrantProfilesResponseBody struct {
 	//
 	// 1
 	CurrentPageNum *int32 `json:"CurrentPageNum,omitempty" xml:"CurrentPageNum,omitempty"`
-	// Indicates whether there is a next page. Valid values:
+	// Specifies whether a next page exists. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -44,13 +44,13 @@ type QueryRegistrantProfilesResponseBody struct {
 	//
 	// true
 	NextPage *bool `json:"NextPage,omitempty" xml:"NextPage,omitempty"`
-	// The number of records per page. Default value: **0**. Maximum value: **5000**.
+	// The number of entries per page. Default value: **0**. Maximum value: **5000**.
 	//
 	// example:
 	//
 	// 2
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Indicates whether there is a previous page. Valid values:
+	// Specifies whether a previous page exists. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -67,9 +67,9 @@ type QueryRegistrantProfilesResponseBody struct {
 	//
 	// 94053D79-7455-4F71-BF06-20EB2DEDE6BD
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
-	// > The total number of records refers to the number of registrant profiles returned by the query. When there are multiple registrant profiles, the next profile is displayed after the previous one.
+	// > The total number of entries refers to the number of queried registrant profiles. If multiple registrant profiles exist, the profiles are displayed one by one.
 	//
 	// example:
 	//

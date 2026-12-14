@@ -18,7 +18,7 @@ type iQueryEmailVerificationRequest interface {
 }
 
 type QueryEmailVerificationRequest struct {
-	// The Email to be queried.
+	// The email address to query.
 	//
 	// This parameter is required.
 	//
@@ -26,19 +26,19 @@ type QueryEmailVerificationRequest struct {
 	//
 	// abc@aliyun.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// Language of the error message returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
-	// Default Value is **en**.
+	// Default value: **en**.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// User IP address, which can be set to **127.0.0.1**.
+	// The IP address of the user. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iTransferInCheckMailTokenRequest interface {
 }
 
 type TransferInCheckMailTokenRequest struct {
-	// The language of the error message returned by the operation. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//

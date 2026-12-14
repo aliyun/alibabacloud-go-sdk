@@ -16,7 +16,7 @@ type iAcknowledgeTaskResultResponseBody interface {
 }
 
 type AcknowledgeTaskResultResponseBody struct {
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

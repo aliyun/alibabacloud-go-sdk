@@ -14,7 +14,7 @@ type iGetIntlFixPriceDomainListUrlRequest interface {
 }
 
 type GetIntlFixPriceDomainListUrlRequest struct {
-	// The date when the list is exported.
+	// The date of the file.
 	//
 	// example:
 	//

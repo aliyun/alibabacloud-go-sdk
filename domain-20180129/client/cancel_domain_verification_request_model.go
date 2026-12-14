@@ -20,11 +20,11 @@ type iCancelDomainVerificationRequest interface {
 }
 
 type CancelDomainVerificationRequest struct {
-	// The action type. Valid values:
+	// The type of the operation. Valid values:
 	//
-	// 	- **DOMAINAUDIT**: review a domain name review.
+	// - **DOMAINAUDIT**: Domain name audit.
 	//
-	// 	- **AUDITCONTACT**: review a contact.
+	// - **AUDITCONTACT**: Contact audit.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type CancelDomainVerificationRequest struct {
 	//
 	// AUDITCONTACT
 	ActionType *string `json:"ActionType,omitempty" xml:"ActionType,omitempty"`
-	// Thee instance ID of the domain name. You can call the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) operation to query the instance ID.
+	// The ID of the domain name instance. You can obtain the ID by calling the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) operation.
 	//
 	// This parameter is required.
 	//
@@ -40,11 +40,11 @@ type CancelDomainVerificationRequest struct {
 	//
 	// S2019270W570xxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The language of the error message to return if the request fails. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
-	// 	- **zh**: Chinese.
+	// - **zh**: Chinese.
 	//
-	// 	- **en**: English.
+	// - **en**: English.
 	//
 	// Default value: **en**.
 	//
@@ -52,7 +52,7 @@ type CancelDomainVerificationRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The IP address of the client. Set the value to **127.0.0.1**.
+	// The user IP address. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//

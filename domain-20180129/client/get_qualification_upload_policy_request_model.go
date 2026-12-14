@@ -16,11 +16,11 @@ type iGetQualificationUploadPolicyRequest interface {
 }
 
 type GetQualificationUploadPolicyRequest struct {
-	// Language of the error message returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
-	// - zh: Chinese
+	// - zh: Chinese.
 	//
-	// - en: English
+	// - en: English.
 	//
 	// Default value: en.
 	//
@@ -28,7 +28,7 @@ type GetQualificationUploadPolicyRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// User IP address, which can be set to **127.0.0.1**.
+	// The IP address of the user. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//

@@ -26,13 +26,13 @@ type iSaveBatchTaskForCreatingOrderRenewRequest interface {
 }
 
 type SaveBatchTaskForCreatingOrderRenewRequest struct {
-	// The coupon ID.
+	// The voucher ID.
 	//
 	// example:
 	//
 	// 12312412
 	CouponNo *string `json:"CouponNo,omitempty" xml:"CouponNo,omitempty"`
-	// The language of the error messages. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -44,37 +44,37 @@ type SaveBatchTaskForCreatingOrderRenewRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The parameters for each domain name to be renewed.
+	// The list of parameters for domain name renewal.
 	//
 	// This parameter is required.
 	OrderRenewParam []*SaveBatchTaskForCreatingOrderRenewRequestOrderRenewParam `json:"OrderRenewParam,omitempty" xml:"OrderRenewParam,omitempty" type:"Repeated"`
-	// The promotion ID.
+	// The coupon ID.
 	//
 	// example:
 	//
 	// 123123123
 	PromotionNo *string `json:"PromotionNo,omitempty" xml:"PromotionNo,omitempty"`
-	// Specifies whether to use a coupon. Valid values:
+	// Specifies whether to use a voucher. Valid values:
 	//
-	// - **false**: Do not use a coupon.
+	// - **false**: No.
 	//
-	// - **true**: Use a coupon.
+	// - **true**: Yes.
 	//
 	// example:
 	//
 	// false
 	UseCoupon *bool `json:"UseCoupon,omitempty" xml:"UseCoupon,omitempty"`
-	// Specifies whether to use a promotion. Valid values:
+	// Specifies whether to use a coupon. Valid values:
 	//
-	// - **false**: Do not use a promotion.
+	// - **false**: No.
 	//
-	// - **true**: Use a promotion.
+	// - **true**: Yes.
 	//
 	// example:
 	//
 	// false
 	UsePromotion *bool `json:"UsePromotion,omitempty" xml:"UsePromotion,omitempty"`
-	// The user\\"s IP address. You can set this parameter to **127.0.0.1**.
+	// The IP address of the user. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//
@@ -167,21 +167,21 @@ func (s *SaveBatchTaskForCreatingOrderRenewRequest) Validate() error {
 }
 
 type SaveBatchTaskForCreatingOrderRenewRequestOrderRenewParam struct {
-	// The current expiration date of the domain name, expressed in milliseconds since 00:00:00 UTC on January 1, 1970.
+	// The current expiration date of the domain name. The value is the number of milliseconds between 00:00:00 on January 1, 1970 (UTC) and the current expiration date of the domain name.
 	//
 	// example:
 	//
 	// 1522080000000
 	CurrentExpirationDate *int64 `json:"CurrentExpirationDate,omitempty" xml:"CurrentExpirationDate,omitempty"`
-	// The domain name that you want to renew. You can obtain a list of your domain names by calling the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) operation.
+	// The domain name. If multiple domain names are involved, specify a list of domain names. You can call the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) operation to obtain the domain name list.
 	//
 	// example:
 	//
 	// Aliyun.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// Specifies whether to allow the renewal of premium domain names. Default value: false.
+	// Specifies whether to allow the renewal of premium domain names.
 	PermitPremiumRenew *bool `json:"PermitPremiumRenew,omitempty" xml:"PermitPremiumRenew,omitempty"`
-	// The renewal duration, in years. Default value: **1**. Valid values: **1*	- to **10**.
+	// The renewal period in years. Default value: **1**. Valid values: **1*	- to **10**.
 	//
 	// example:
 	//

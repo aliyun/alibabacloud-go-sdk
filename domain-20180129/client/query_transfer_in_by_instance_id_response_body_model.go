@@ -56,61 +56,61 @@ type iQueryTransferInByInstanceIdResponseBody interface {
 }
 
 type QueryTransferInByInstanceIdResponseBody struct {
-	// Domain name.
+	// The domain name.
 	//
 	// example:
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// Mailbox to which the domain name transfer-in confirmation email was sent.
+	// The email address to which the domain name transfer-in confirmation email is sent.
 	//
 	// example:
 	//
 	// username@example.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// The expiration time of the domain name transfer-in.
+	// The time when the domain name transfer-in expires. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
 	// 2018-03-28 00:41:42
 	ExpirationDate *string `json:"ExpirationDate,omitempty" xml:"ExpirationDate,omitempty"`
-	// The UNIX timestamp indicating when the transfer-in expires.
+	// The timestamp when the transfer-in expires.
 	//
 	// example:
 	//
 	// 1514428524669
 	ExpirationDateLong *int64 `json:"ExpirationDateLong,omitempty" xml:"ExpirationDateLong,omitempty"`
-	// Instance ID.
+	// The instance ID.
 	//
 	// example:
 	//
 	// S20181T0WLI85212
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The update time of the transfer-in information.
+	// The time when the transfer-in information was updated. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
 	// 2018-03-28 00:41:42
 	ModificationDate *string `json:"ModificationDate,omitempty" xml:"ModificationDate,omitempty"`
-	// The UNIX timestamp indicating when the transfer-in information was updated.
+	// The timestamp when the transfer-in information was updated.
 	//
 	// example:
 	//
 	// 1514428524669
 	ModificationDateLong *int64 `json:"ModificationDateLong,omitempty" xml:"ModificationDateLong,omitempty"`
-	// Indicates whether email verification is required.
+	// Specifies whether email verification is required.
 	//
 	// example:
 	//
 	// true
 	NeedMailCheck *bool `json:"NeedMailCheck,omitempty" xml:"NeedMailCheck,omitempty"`
-	// Progress bar chart type for the transfer procedure. Valid values:
+	// The type of the progress bar for the transfer process. Valid values:
 	//
-	// - **0**: Both email verification and naming review are required;
+	// - **0**: Both email verification and naming review are required.
 	//
-	// - **1**: Email verification is required, but naming review is not;
+	// - **1**: Email verification is required, but naming review is not required.
 	//
-	// - **2**: Naming review is required, but email verification is not;
+	// - **2**: Naming review is required, but email verification is not required.
 	//
 	// - **3**: Neither email verification nor naming review is required.
 	//
@@ -118,131 +118,131 @@ type QueryTransferInByInstanceIdResponseBody struct {
 	//
 	// 0
 	ProgressBarType *int32 `json:"ProgressBarType,omitempty" xml:"ProgressBarType,omitempty"`
-	// Unique request access token.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// AF7D4DCE-0776-47F2-A9B2-6FB85A87AA60
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The error code indicating the reason for transfer failure. Valid values:
+	// The error code for the failure cause when the transfer fails. Valid values:
 	//
-	// - **clientCancelled**: You canceled the domain transfer-in.
+	// - **clientCancelled**: You canceled the domain name transfer-in.
 	//
-	// - **clientRejected**: The original registrar rejected the domain transfer-in (or you performed a rejection operation through the original registrar).
+	// - **clientRejected**: The original domain name registrar rejected the domain name transfer-in, or you rejected the transfer-in through the original registrar.
 	//
-	// - **serverCancelled**: The domain name registry canceled the transfer.
+	// - **serverCancelled**: The registry canceled the transfer-in.
 	//
-	// - **transferProhibited**: The domain is in a transfer-prohibited status.
+	// - **transferProhibited**: The domain name is in the transfer-prohibited status.
 	//
-	// - **transferExpired**: You did not complete the required transfer confirmation within the validity period.
+	// - **transferExpired**: You did not complete the transfer-in confirmation within the validity period.
 	//
-	// - **nameVerificationFailed**: The domain naming review did not pass.
+	// - **nameVerificationFailed**: The domain name failed the naming review.
 	//
-	// - **transferSubmitted**: Another user has already submitted a transfer request for this domain.
+	// - **transferSubmitted**: Another user has already submitted a transfer-in request for the domain name.
 	//
 	// example:
 	//
 	// clientCancelled
 	ResultCode *string `json:"ResultCode,omitempty" xml:"ResultCode,omitempty"`
-	// The time when the transfer succeeded or failed.
+	// The time when the transfer succeeded or failed. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
 	// 2018-03-28 00:41:42
 	ResultDate *string `json:"ResultDate,omitempty" xml:"ResultDate,omitempty"`
-	// The UNIX timestamp indicating when the transfer succeeded or failed.
+	// The timestamp when the transfer succeeded or failed.
 	//
 	// example:
 	//
 	// 1514428524669
 	ResultDateLong *int64 `json:"ResultDateLong,omitempty" xml:"ResultDateLong,omitempty"`
-	// Description of the failure reason when the transfer failed.
+	// The description of the failure cause when the transfer fails.
 	//
 	// example:
 	//
-	// 您取消了此次域名转入
+	// You canceled this domain name transfer-in
 	ResultMsg *string `json:"ResultMsg,omitempty" xml:"ResultMsg,omitempty"`
-	// Transfer status. Valid values:
+	// The transfer status. Valid values:
 	//
-	// - **INIT**: Transfer-in submitted;
+	// - **INIT**: The transfer-in is submitted.
 	//
-	// - **AUTHORIZATION**: Authorization for transfer-in (email verification);
+	// - **AUTHORIZATION**: The transfer-in is authorized (email verification).
 	//
-	// - **NAME_VERIFICATION**: Naming review;
+	// - **NAME_VERIFICATION**: The naming review is in progress.
 	//
-	// - **PASSWORD_VERIFICATION**: Transfer password verification;
+	// - **PASSWORD_VERIFICATION**: The transfer authorization code is being verified.
 	//
-	// - **PENDING**: Transfer-in in progress;
+	// - **PENDING**: The transfer-in is being processed.
 	//
-	// - **SUCCESS**: Transfer-in succeeded;
+	// - **SUCCESS**: The transfer-in succeeds.
 	//
-	// - **FAIL**: Transfer-in failed.
+	// - **FAIL**: The transfer-in fails.
 	//
 	// example:
 	//
 	// SUCCESS
 	SimpleTransferInStatus *string `json:"SimpleTransferInStatus,omitempty" xml:"SimpleTransferInStatus,omitempty"`
-	// Detailed domain name transfer-in status. Valid values:
+	// The detailed status of the domain name transfer-in. Valid values:
 	//
-	// - **10**: Initial status;
+	// - **10**: Initial status.
 	//
-	// - **11**: Email verification token link has been sent;
+	// - **11**: The email verification token link is sent.
 	//
-	// - **19**: Token link has been successfully verified;
+	// - **19**: The token link is verified.
 	//
-	// - **20**: Naming review has been submitted;
+	// - **20**: The naming review is submitted.
 	//
-	// - **21**: Naming review failed;
+	// - **21**: The naming review fails.
 	//
-	// - **29**: Naming review succeeded;
+	// - **29**: The naming review succeeds.
 	//
-	// - **31**: Transfer password is incorrect;
+	// - **31**: The transfer authorization code is incorrect.
 	//
-	// - **39**: Transfer-in submission succeeded;
+	// - **39**: The transfer-in is successfully submitted.
 	//
-	// - **50**: Customer canceled the transfer-in;
+	// - **50**: The customer cancels the transfer-in.
 	//
-	// - **51**: Transfer-in failed;
+	// - **51**: The transfer-in fails.
 	//
-	// - **52**: Transfer-in expired;
+	// - **52**: The transfer-in expires.
 	//
-	// - **59**: Transfer-in succeeded.
+	// - **59**: The transfer-in succeeds.
 	//
 	// example:
 	//
 	// 11
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Transfer request submission time.
+	// The time when the transfer request was submitted. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
 	// 2018-03-28 00:41:42
 	SubmissionDate *string `json:"SubmissionDate,omitempty" xml:"SubmissionDate,omitempty"`
-	// UNIX timestamp of the transfer request submission time.
+	// The timestamp when the transfer request was submitted.
 	//
 	// example:
 	//
 	// 1514428524669
 	SubmissionDateLong *int64 `json:"SubmissionDateLong,omitempty" xml:"SubmissionDateLong,omitempty"`
-	// Time when the transfer password was successfully submitted.
+	// The time when the transfer authorization code was successfully submitted. The time format varies based on the site and the Lang parameter. For the Chinese site, the format is yyyy-MM-dd HH:mm:ss, and the default time zone of the service runtime is used. For the international site, if Lang is set to zh, the format is yyyy-MM-dd HH:mm:ss (UTC). If Lang is set to en or other values, the format is MMM dd,yyyy HH:mm:ss (UTC).
 	//
 	// example:
 	//
 	// 2018-03-28 00:41:42
 	TransferAuthorizationCodeSubmissionDate *string `json:"TransferAuthorizationCodeSubmissionDate,omitempty" xml:"TransferAuthorizationCodeSubmissionDate,omitempty"`
-	// UNIX timestamp of the time when the transfer password was successfully submitted.
+	// The timestamp when the transfer authorization code was successfully submitted.
 	//
 	// example:
 	//
 	// 1514428524669
 	TransferAuthorizationCodeSubmissionDateLong *int64 `json:"TransferAuthorizationCodeSubmissionDateLong,omitempty" xml:"TransferAuthorizationCodeSubmissionDateLong,omitempty"`
-	// User ID.
+	// The user ID.
 	//
 	// example:
 	//
 	// 123456
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	// Indicates whether the registrant\\"s mailbox was scraped from WHOIS. When the domain transfer-in is in the authorization (email verification) phase and this field is **false**, it means the registrant\\"s mailbox was not obtained via WHOIS scraping, and manual processing is required.
+	// Specifies whether the email address of the domain name registrant is obtained through WHOIS lookup. If the domain name transfer-in is in the authorization (email verification) stage and this field is set to **false**, the email address of the domain name registrant is not obtained through WHOIS lookup, and manual processing is required.
 	//
 	// example:
 	//

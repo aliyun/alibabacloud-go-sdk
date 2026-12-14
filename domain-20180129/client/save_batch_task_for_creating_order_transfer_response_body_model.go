@@ -16,7 +16,7 @@ type iSaveBatchTaskForCreatingOrderTransferResponseBody interface {
 }
 
 type SaveBatchTaskForCreatingOrderTransferResponseBody struct {
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

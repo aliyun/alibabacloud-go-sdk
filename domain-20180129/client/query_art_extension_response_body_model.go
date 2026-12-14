@@ -82,7 +82,7 @@ type QueryArtExtensionResponseBody struct {
 	//
 	// drawings
 	Reference *string `json:"Reference,omitempty" xml:"Reference,omitempty"`
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

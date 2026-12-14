@@ -16,7 +16,7 @@ type iQueryDomainSuffixRequest interface {
 }
 
 type QueryDomainSuffixRequest struct {
-	// The language of the error message in the API response. Valid values:
+	// The language of the error message returned by the API. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -28,7 +28,7 @@ type QueryDomainSuffixRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The user IP address.
+	// The IP address of the user.
 	//
 	// example:
 	//

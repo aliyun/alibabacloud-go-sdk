@@ -44,7 +44,7 @@ type SaveSingleTaskForTransferProhibitionLockRequest struct {
 	//
 	// - **true**: Enabled;
 	//
-	// - **false**: shutdown.
+	// - **false**: Shutdown.
 	//
 	// This parameter is required.
 	//

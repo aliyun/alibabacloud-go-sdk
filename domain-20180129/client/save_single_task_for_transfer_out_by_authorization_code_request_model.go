@@ -16,7 +16,7 @@ type iSaveSingleTaskForTransferOutByAuthorizationCodeRequest interface {
 }
 
 type SaveSingleTaskForTransferOutByAuthorizationCodeRequest struct {
-	// Schema of Response
+	// The authorization code.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type SaveSingleTaskForTransferOutByAuthorizationCodeRequest struct {
 	//
 	// Test2o#Lck
 	AuthorizationCode *string `json:"AuthorizationCode,omitempty" xml:"AuthorizationCode,omitempty"`
-	// The transfer key.
+	// The domain name.
 	//
 	// This parameter is required.
 	//

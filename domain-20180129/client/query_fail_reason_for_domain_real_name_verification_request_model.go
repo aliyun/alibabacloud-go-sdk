@@ -20,7 +20,7 @@ type iQueryFailReasonForDomainRealNameVerificationRequest interface {
 }
 
 type QueryFailReasonForDomainRealNameVerificationRequest struct {
-	// Domain name.
+	// The domain name.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type QueryFailReasonForDomainRealNameVerificationRequest struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// Language of error messages returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -40,11 +40,11 @@ type QueryFailReasonForDomainRealNameVerificationRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Review Type. Valid values:
+	// The review type. Valid values:
 	//
 	// - **ACTIVATE**: New registration.
 	//
-	// - **CHGHOLDER**: Change of holder.
+	// - **CHGHOLDER**: Ownership transfer.
 	//
 	// - **TRANSFER**: Transfer-in.
 	//
@@ -54,7 +54,7 @@ type QueryFailReasonForDomainRealNameVerificationRequest struct {
 	//
 	// ACTIVATE
 	RealNameVerificationAction *string `json:"RealNameVerificationAction,omitempty" xml:"RealNameVerificationAction,omitempty"`
-	// User IP address.
+	// The IP address of the user.
 	//
 	// example:
 	//

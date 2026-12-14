@@ -19,7 +19,7 @@ type iConfirmTransferInEmailResponseBody interface {
 
 type ConfirmTransferInEmailResponseBody struct {
 	FailList *ConfirmTransferInEmailResponseBodyFailList `json:"FailList,omitempty" xml:"FailList,omitempty" type:"Struct"`
-	// Unique request access token
+	// The unique request ID.
 	//
 	// example:
 	//

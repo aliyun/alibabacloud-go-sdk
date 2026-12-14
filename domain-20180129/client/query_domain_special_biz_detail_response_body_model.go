@@ -42,7 +42,7 @@ type QueryDomainSpecialBizDetailResponseBody struct {
 	//
 	// False
 	AllowRetry *bool `json:"AllowRetry,omitempty" xml:"AllowRetry,omitempty"`
-	// The name of the application for which the error code is returned.
+	// The name of the application that generated the error code.
 	//
 	// example:
 	//
@@ -52,21 +52,21 @@ type QueryDomainSpecialBizDetailResponseBody struct {
 	//
 	// example:
 	//
-	// -
+	// PARAMETER.ILLEGALL
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
 	// The dynamic error message.
 	//
 	// example:
 	//
-	// -
+	// Parameter[%s] is required.
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The array of error parameters that are returned.
+	// The array of returned error parameters.
 	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
 	// The error code.
 	//
 	// example:
 	//
-	// 参数错误
+	// Invalid parameter
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
 	// The error message.
 	//
@@ -74,31 +74,31 @@ type QueryDomainSpecialBizDetailResponseBody struct {
 	//
 	// 110001
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
-	// The HTTP status code that is directly returned.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The returned data.
+	// The response object.
 	Module *QueryDomainSpecialBizDetailResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// A83E1D74-E46B-505C-947A-8C6B7E41C011
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// 	- **true**
+	// - **true**: The call was successful.
 	//
-	// 	- **false**
+	// - **false**: The call failed.
 	//
 	// example:
 	//
 	// True
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// Indicates whether to perform synchronous processing.
+	// Indicates whether the request is processed synchronously.
 	//
 	// example:
 	//
@@ -232,19 +232,19 @@ func (s *QueryDomainSpecialBizDetailResponseBody) Validate() error {
 }
 
 type QueryDomainSpecialBizDetailResponseBodyModule struct {
-	// The review information.
+	// The review message.
 	//
 	// example:
 	//
-	// 审核通过
+	// Approved
 	AuditMsg *string `json:"AuditMsg,omitempty" xml:"AuditMsg,omitempty"`
 	// The business name.
 	//
 	// example:
 	//
-	// GOV.CN域名注册(test003.cn)
+	// GOV.CN domain name registration (test003.cn)
 	BizName *string `json:"BizName,omitempty" xml:"BizName,omitempty"`
-	// The business ID.
+	// The business number.
 	//
 	// example:
 	//
@@ -262,11 +262,11 @@ type QueryDomainSpecialBizDetailResponseBodyModule struct {
 	//
 	// govRegister
 	BizType *string `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The time when the business was created.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2023-01-17 11:31:10
+	// 1673926270000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// The domain name.
 	//
@@ -278,15 +278,15 @@ type QueryDomainSpecialBizDetailResponseBodyModule struct {
 	DomainSpecialBizContact *QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContact `json:"DomainSpecialBizContact,omitempty" xml:"DomainSpecialBizContact,omitempty" type:"Struct"`
 	// The certificate information.
 	DomainSpecialBizCredentials []*QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizCredentials `json:"DomainSpecialBizCredentials,omitempty" xml:"DomainSpecialBizCredentials,omitempty" type:"Repeated"`
-	// The information about the order.
+	// The order information.
 	DomainSpecialOrderResult *QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialOrderResult `json:"DomainSpecialOrderResult,omitempty" xml:"DomainSpecialOrderResult,omitempty" type:"Struct"`
-	// The time when the business was created.
+	// The creation time.
 	//
 	// example:
 	//
 	// 2023-03-21 15:10:04.0
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The time when the business was modified.
+	// The update time.
 	//
 	// example:
 	//
@@ -304,7 +304,7 @@ type QueryDomainSpecialBizDetailResponseBodyModule struct {
 	//
 	// 123
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The service ID.
+	// The product ID.
 	//
 	// example:
 	//
@@ -316,23 +316,23 @@ type QueryDomainSpecialBizDetailResponseBodyModule struct {
 	//
 	// S20172315BJ37809
 	SaleId *string `json:"SaleId,omitempty" xml:"SaleId,omitempty"`
-	// The business status.
+	// The business status displayed on the frontend.
 	//
 	// example:
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The description of business status.
+	// The description of the business status displayed on the frontend.
 	//
 	// example:
 	//
-	// 信息审核成功
+	// Information verification succeeded
 	StatusDesc *string `json:"StatusDesc,omitempty" xml:"StatusDesc,omitempty"`
-	// The time when the business was updated.
+	// The update time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2020-11-17 18:11:15
+	// 1605607875000
 	UpdateTime *int64 `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
 	// The user ID.
 	//
@@ -554,7 +554,7 @@ func (s *QueryDomainSpecialBizDetailResponseBodyModule) Validate() error {
 }
 
 type QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContact struct {
-	// The business ID.
+	// The service ID.
 	//
 	// example:
 	//
@@ -564,13 +564,13 @@ type QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContact struct
 	//
 	// example:
 	//
-	// 鞍山市
+	// Anshan
 	CCity *string `json:"CCity,omitempty" xml:"CCity,omitempty"`
 	// The organization name.
 	//
 	// example:
 	//
-	// 河北易迪管道制造有限公司
+	// Hebei Yidi Pipeline Manufacturing Co., Ltd
 	CCompany *string `json:"CCompany,omitempty" xml:"CCompany,omitempty"`
 	// The country code.
 	//
@@ -582,19 +582,19 @@ type QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContact struct
 	//
 	// example:
 	//
-	// 佟大伟
+	// Tong Dawei
 	CName *string `json:"CName,omitempty" xml:"CName,omitempty"`
 	// The province.
 	//
 	// example:
 	//
-	// 辽宁
+	// Liaoning
 	CProvince *string `json:"CProvince,omitempty" xml:"CProvince,omitempty"`
 	// The address.
 	//
 	// example:
 	//
-	// 铁西区新开街59-4号
+	// No. 59-4 Xinkai Street, Tiexi District
 	CVenu *string `json:"CVenu,omitempty" xml:"CVenu,omitempty"`
 	// The city in English.
 	//
@@ -636,9 +636,9 @@ type QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContact struct
 	//
 	// example:
 	//
-	// -
+	// {"bid":123456}
 	Extend *string `json:"Extend,omitempty" xml:"Extend,omitempty"`
-	// The fax country code.
+	// The country code of the fax number.
 	//
 	// example:
 	//
@@ -650,25 +650,29 @@ type QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContact struct
 	//
 	// 61284565
 	FaxExt *string `json:"FaxExt,omitempty" xml:"FaxExt,omitempty"`
-	// The fax number with an area code or mobile number.
+	// The area code and fax or mobile phone number.
 	//
 	// example:
 	//
 	// 16604121234
 	FaxMain *string `json:"FaxMain,omitempty" xml:"FaxMain,omitempty"`
-	// The mobile number.
+	// The mobile phone number.
 	//
 	// example:
 	//
 	// 156********
 	Mobile *string `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
-	// The zip code.
+	// The postal code.
 	//
 	// example:
 	//
 	// 100000
 	Postalcode *string `json:"Postalcode,omitempty" xml:"Postalcode,omitempty"`
-	// The contact type. Valid values: 1: individual. 2: enterprise.
+	// The registrant type. Valid values:
+	//
+	// - 1: Individual.
+	//
+	// - 2: Enterprise.
 	//
 	// example:
 	//
@@ -680,19 +684,19 @@ type QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContact struct
 	//
 	// 121000002****
 	RegistrantId *string `json:"RegistrantId,omitempty" xml:"RegistrantId,omitempty"`
-	// The calling code of the country or region where the domain name contact is located.
+	// The country code of the phone number.
 	//
 	// example:
 	//
 	// 86
 	TelArea *string `json:"TelArea,omitempty" xml:"TelArea,omitempty"`
-	// The telephone extension number.
+	// The phone extension number.
 	//
 	// example:
 	//
 	// 61284565
 	TelExt *string `json:"TelExt,omitempty" xml:"TelExt,omitempty"`
-	// The landline number with an area code or mobile number.
+	// The area code and landline or mobile phone number.
 	//
 	// example:
 	//
@@ -944,11 +948,11 @@ func (s *QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizContact) V
 }
 
 type QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizCredentials struct {
-	// The ID of the associated workflow.
+	// The associated process ID.
 	//
 	// example:
 	//
-	// T20220831150014000001
+	// 123456
 	BizId *int64 `json:"BizId,omitempty" xml:"BizId,omitempty"`
 	// The certificate number.
 	//
@@ -1064,13 +1068,13 @@ func (s *QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialBizCredential
 }
 
 type QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialOrderResult struct {
-	// The cost type.
+	// The charge type.
 	//
 	// example:
 	//
 	// activate
 	ActionType *string `json:"ActionType,omitempty" xml:"ActionType,omitempty"`
-	// The amount of the order.
+	// The order amount.
 	//
 	// example:
 	//
@@ -1094,13 +1098,13 @@ type QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialOrderResult struc
 	//
 	// ORDER_WAIT_PAY
 	OrderStatus *string `json:"OrderStatus,omitempty" xml:"OrderStatus,omitempty"`
-	// The time when the order was placed.
+	// The time when the order was placed. The time is displayed in ISO 8601 format in UTC, such as 2023-09-19T14:28Z.
 	//
 	// example:
 	//
 	// 2023-09-19T14:28Z
 	OrderTime *string `json:"OrderTime,omitempty" xml:"OrderTime,omitempty"`
-	// The validity period.
+	// The validity period in years.
 	//
 	// example:
 	//
@@ -1112,7 +1116,7 @@ type QueryDomainSpecialBizDetailResponseBodyModuleDomainSpecialOrderResult struc
 	//
 	// S201601063418719
 	SaleId *string `json:"SaleId,omitempty" xml:"SaleId,omitempty"`
-	// The suborder ID.
+	// The sub-order ID.
 	//
 	// example:
 	//

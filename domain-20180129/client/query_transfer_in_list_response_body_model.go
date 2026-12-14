@@ -53,7 +53,7 @@ type QueryTransferInListResponseBody struct {
 	//
 	// false
 	PrePage *bool `json:"PrePage,omitempty" xml:"PrePage,omitempty"`
-	// The unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

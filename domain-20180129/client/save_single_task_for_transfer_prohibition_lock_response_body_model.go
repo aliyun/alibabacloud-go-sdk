@@ -16,7 +16,7 @@ type iSaveSingleTaskForTransferProhibitionLockResponseBody interface {
 }
 
 type SaveSingleTaskForTransferProhibitionLockResponseBody struct {
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

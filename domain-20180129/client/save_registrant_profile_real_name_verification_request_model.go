@@ -60,57 +60,57 @@ type iSaveRegistrantProfileRealNameVerificationRequest interface {
 }
 
 type SaveRegistrantProfileRealNameVerificationRequest struct {
-	// Detailed address (in English).
+	// The detailed address in English.
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not provided. Failure to provide it will cause domain registration to fail.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, domain name registration fails.
 	//
 	// example:
 	//
 	// chao yang qu
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
-	// City (in English).
+	// The city name in English.
 	//
-	// > This parameter is active and required only when the **RegistrantProfileId*	- parameter is not provided. If this parameter is not provided, domain name registration will fail.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, domain name registration fails.
 	//
 	// example:
 	//
 	// bei jing shi
 	City *string `json:"City,omitempty" xml:"City,omitempty"`
-	// Country code, such as **CN**.
+	// The country code, such as **CN**.
 	//
-	// > This parameter is active and required only when the **RegistrantProfileId*	- parameter is not provided. Failure to provide it will cause domain registration to fail.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, domain name registration fails.
 	//
 	// example:
 	//
 	// CN
 	Country *string `json:"Country,omitempty" xml:"Country,omitempty"`
-	// Email address.
+	// The email address.
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not provided. Failure to provide it will cause domain registration to fail.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, domain name registration fails.
 	//
 	// example:
 	//
 	// username@example.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// Base64-encoded image of the identity verification document. Image requirements:
+	// The Base64-encoded image of the real-name verification material. The image must meet the following requirements:
 	//
-	// - Format must be **jpg*	- or **bmp**.
+	// - The image is in **JPG*	- or **BMP*	- format.
 	//
-	// - Original image size must be between **55 KB and 1 MB**.
+	// - The size of the original image is **55 KB to 1 MB**.
 	//
 	// example:
 	//
 	// dGVzdA==
 	IdentityCredential *string `json:"IdentityCredential,omitempty" xml:"IdentityCredential,omitempty"`
-	// Certificate number for identity verification.
+	// The certificate number for real-name verification.
 	//
 	// example:
 	//
 	// 4111111111111110**
 	IdentityCredentialNo *string `json:"IdentityCredentialNo,omitempty" xml:"IdentityCredentialNo,omitempty"`
-	// Type of certificate used for identity verification. Valid values:
+	// The type of the certificate for real-name verification. Valid values:
 	//
-	// - **SFZ**: Identity card.
+	// - **SFZ**: Resident identity card.
 	//
 	// - **HZ**: Passport.
 	//
@@ -120,19 +120,19 @@ type SaveRegistrantProfileRealNameVerificationRequest struct {
 	//
 	// - **XYDM**: Unified Social Credit Code certificate.
 	//
-	// - **TXZ**: Mainland Travel Permits for Hong Kong and Macao Residents.
+	// - **TXZ**: Mainland Travel Permit for Hong Kong and Macao Residents.
 	//
-	// > For more certificate types, see [Supported Certificate Types for Identity Verification](https://help.aliyun.com/document_detail/72209.html).
+	// > For more information about valid values for other certificate types, see [Certificate types that support real-name verification](https://help.aliyun.com/document_detail/72209.html).
 	//
 	// example:
 	//
 	// SFZ
 	IdentityCredentialType *string `json:"IdentityCredentialType,omitempty" xml:"IdentityCredentialType,omitempty"`
-	// Language of the error message returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// Default value: **en**.
 	//
@@ -140,135 +140,135 @@ type SaveRegistrantProfileRealNameVerificationRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Postal code.
+	// The postal code.
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not provided. Failure to provide it will cause domain registration to fail.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, domain name registration fails.
 	//
 	// example:
 	//
 	// 1234567
 	PostalCode *string `json:"PostalCode,omitempty" xml:"PostalCode,omitempty"`
-	// Province (in English).
+	// The province name in English.
 	//
-	// > This parameter is active and required only when the **RegistrantProfileId*	- parameter is not provided. If this parameter is not provided, domain name registration will fail.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, domain name registration fails.
 	//
 	// example:
 	//
 	// bei jing
 	Province *string `json:"Province,omitempty" xml:"Province,omitempty"`
-	// Domain name contact (in English).
+	// The name of the domain name contact in English.
 	//
-	// > This parameter is active and required only when the **RegistrantProfileId*	- parameter is not provided. If this parameter is not provided, domain name registration will fail.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, domain name registration fails.
 	//
 	// example:
 	//
 	// ce shi
 	RegistrantName *string `json:"RegistrantName,omitempty" xml:"RegistrantName,omitempty"`
-	// Registrant name (in English).
+	// The name of the domain name registrant in English.
 	//
-	// > This parameter is active and required only when the **RegistrantProfileId*	- parameter is not provided. Failure to provide it will cause domain registration to fail.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, domain name registration fails.
 	//
 	// example:
 	//
 	// ce shi
 	RegistrantOrganization *string `json:"RegistrantOrganization,omitempty" xml:"RegistrantOrganization,omitempty"`
-	// ID of the registrant profile template to be saved.
+	// The ID of the domain name registrant profile to be saved.
 	//
-	// The system automatically generates this ID after a registrant profile is successfully created. You can invoke the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) API to query the registrant profile ID.
+	// The ID is automatically generated by the system after the registrant profile is created. You can call the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) operation to query the ID of the registrant profile.
 	//
 	// example:
 	//
 	// 1234567
 	RegistrantProfileId *int64 `json:"RegistrantProfileId,omitempty" xml:"RegistrantProfileId,omitempty"`
-	// Templatetype. Valid values:
+	// The templatetype of the registrant profile. Valid values:
 	//
 	// - **common**: General template.
 	//
 	// - **cnnic**: CNNIC template.
 	//
-	// > The CNNIC template is supported only on the Alibaba Cloud international site (alibabacloud.com). Domains under the CNNIC registry, such as ".cn" and ".中国", registered on the Alibaba Cloud international site must use the CNNIC template. Other domains must use the general template.
+	// > The CNNIC template is supported only on the Alibaba Cloud International site. Domain names registered under the CNNIC registry, such as ".cn", on the Alibaba Cloud International site must use the CNNIC template. Other domain names use the general template.
 	//
 	// example:
 	//
 	// common
 	RegistrantProfileType *string `json:"RegistrantProfileType,omitempty" xml:"RegistrantProfileType,omitempty"`
-	// Type of the registrant. Valid values:
+	// The type of the domain name registrant. Valid values:
 	//
 	// - **1**: Individual.
 	//
 	// - **2**: Enterprise or organization.
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not provided. Failure to provide it will cause domain registration to fail.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, domain name registration fails.
 	//
 	// example:
 	//
 	// 1
 	RegistrantType *string `json:"RegistrantType,omitempty" xml:"RegistrantType,omitempty"`
-	// Telephone country code.
+	// The country code for the phone number.
 	//
-	// > For example, the telephone country code for China is **86**.
+	// > For example, the country code for China is **86**.
 	//
 	// example:
 	//
 	// 86
 	TelArea *string `json:"TelArea,omitempty" xml:"TelArea,omitempty"`
-	// Extension number.
+	// The extension number.
 	//
-	// > This parameter is active and required only when the **RegistrantProfileId*	- parameter is not provided. Failure to provide it will cause domain registration to fail.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, domain name registration fails.
 	//
 	// example:
 	//
 	// 1234
 	TelExt *string `json:"TelExt,omitempty" xml:"TelExt,omitempty"`
-	// Telephone number.
+	// The phone number.
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not provided. Failure to provide it will cause domain registration to fail.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, domain name registration fails.
 	//
 	// example:
 	//
 	// 12345678
 	Telephone *string `json:"Telephone,omitempty" xml:"Telephone,omitempty"`
-	// User IP address. You can set it to **127.0.0.1**.
+	// The IP address of the user. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//
 	// 127.0.0.1
 	UserClientIp *string `json:"UserClientIp,omitempty" xml:"UserClientIp,omitempty"`
-	// Full address (in Chinese).
+	// The detailed address in Chinese.
 	//
-	// > This parameter applies only to the China site (aliyun.com). It is active and required only when the **RegistrantProfileId*	- parameter is not provided. Failure to provide it will cause domain registration to fail.
+	// > This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, domain name registration fails.
 	//
 	// example:
 	//
 	// 朝阳区
 	ZhAddress *string `json:"ZhAddress,omitempty" xml:"ZhAddress,omitempty"`
-	// City (in Chinese).
+	// The city name in Chinese.
 	//
-	// > This parameter applies only to the China site (aliyun.com). It is active and required only when the **RegistrantProfileId*	- parameter is not provided. If this parameter is not provided, domain name registration will fail.
+	// > This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, domain name registration fails.
 	//
 	// example:
 	//
 	// 北京市
 	ZhCity *string `json:"ZhCity,omitempty" xml:"ZhCity,omitempty"`
-	// Province (in Chinese).
+	// The province name in Chinese.
 	//
-	// > This parameter applies only to the China site (aliyun.com). It is available and required only when the **RegistrantProfileId*	- parameter is not provided. Failure to provide it will cause domain registration to fail.
+	// > This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, domain name registration fails.
 	//
 	// example:
 	//
 	// 北京
 	ZhProvince *string `json:"ZhProvince,omitempty" xml:"ZhProvince,omitempty"`
-	// Domain name contact (in Chinese).
+	// The name of the domain name contact in Chinese.
 	//
-	// > This parameter applies only to the China site (aliyun.com). It is active and required only when the **RegistrantProfileId*	- parameter is not provided. If this parameter is not provided, domain name registration will fail.
+	// > This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, domain name registration fails.
 	//
 	// example:
 	//
 	// 测试
 	ZhRegistrantName *string `json:"ZhRegistrantName,omitempty" xml:"ZhRegistrantName,omitempty"`
-	// Registrant name (in Chinese).
+	// The name of the domain name registrant in Chinese.
 	//
-	// > This parameter applies only to the China site (aliyun.com). It is active and required only when the **RegistrantProfileId*	- parameter is not provided. Failure to provide it will cause domain registration to fail.
+	// > This parameter is applicable only to the Alibaba Cloud China site. This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, domain name registration fails.
 	//
 	// example:
 	//

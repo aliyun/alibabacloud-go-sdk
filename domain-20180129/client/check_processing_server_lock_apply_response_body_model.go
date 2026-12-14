@@ -16,17 +16,17 @@ type iCheckProcessingServerLockApplyResponseBody interface {
 }
 
 type CheckProcessingServerLockApplyResponseBody struct {
-	// Indicates whether the domain name has a registry lock service request with the **Processing*	- status at the domain name registry. Valid values:
+	// Indicates whether a registry lock application for the domain name is in the **processing*	- state. Valid values:
 	//
-	// - true: exists
+	// - true: Yes.
 	//
-	// - false: does not exist
+	// - false: No.
 	//
 	// example:
 	//
 	// true
 	Exists *bool `json:"Exists,omitempty" xml:"Exists,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//

@@ -28,33 +28,33 @@ type iPollTaskResultRequest interface {
 }
 
 type PollTaskResultRequest struct {
-	// Domain name.
+	// The domain name.
 	//
 	// example:
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// Domain instance ID.
+	// The ID of the domain name instance.
 	//
-	// The system automatically generates this after the information template is created successfully. You can invoke the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) API to query the information template ID.
+	// After a registrant profile is created, the system automatically generates the ID. You can call the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) operation to query the registrant profile ID.
 	//
 	// example:
 	//
 	// S20181T0WLI85212
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Language of error messages returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
-	// Default value is **en**.
+	// Default value: **en**.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Page number.
+	// The page number.
 	//
 	// This parameter is required.
 	//
@@ -62,7 +62,7 @@ type PollTaskResultRequest struct {
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// Page size. Maximum value is **1000**.
+	// The number of entries per page. Maximum value: **1000**.
 	//
 	// This parameter is required.
 	//
@@ -70,23 +70,23 @@ type PollTaskResultRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Job number.
+	// The task ID.
 	//
 	// example:
 	//
 	// 75addb07-28a3-450e-b5ec-test
 	TaskNo *string `json:"TaskNo,omitempty" xml:"TaskNo,omitempty"`
-	// Task result status. Valid values:
+	// The task result type. Valid values:
 	//
-	// - **2**: Succeeded.
+	// - **2**: Success.
 	//
-	// - **3**: Failed.
+	// - **3**: Failure.
 	//
 	// example:
 	//
 	// 2
 	TaskResultStatus *int32 `json:"TaskResultStatus,omitempty" xml:"TaskResultStatus,omitempty"`
-	// User IP address. It can be set to **127.0.0.1**.
+	// The IP address of the user. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//

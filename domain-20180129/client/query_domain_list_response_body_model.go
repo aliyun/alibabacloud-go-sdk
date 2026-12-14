@@ -28,26 +28,26 @@ type iQueryDomainListResponseBody interface {
 }
 
 type QueryDomainListResponseBody struct {
-	// The current page number.
+	// The current page number of the domain name list.
 	//
 	// example:
 	//
 	// 0
 	CurrentPageNum *int32                           `json:"CurrentPageNum,omitempty" xml:"CurrentPageNum,omitempty"`
 	Data           *QueryDomainListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Indicates whether a next page is available.
+	// Indicates whether a next page exists.
 	//
 	// example:
 	//
 	// false
 	NextPage *bool `json:"NextPage,omitempty" xml:"NextPage,omitempty"`
-	// The number of domain names per page.
+	// The number of entries per page in the domain name list.
 	//
 	// example:
 	//
 	// 5
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Indicates whether a previous page is available.
+	// Indicates whether a previous page exists.
 	//
 	// example:
 	//
@@ -65,7 +65,7 @@ type QueryDomainListResponseBody struct {
 	//
 	// 1
 	TotalItemNum *int32 `json:"TotalItemNum,omitempty" xml:"TotalItemNum,omitempty"`
-	// The total number of pages.
+	// The total number of pages in the domain name list.
 	//
 	// example:
 	//

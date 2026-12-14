@@ -34,15 +34,13 @@ type QueryTaskDetailListRequest struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The domain name instance ID.
-	//
-	// > You can call <props="china">[QueryDomainByDomainName](https://help.aliyun.com/document_detail/442021.html)<props="intl">[QueryDomainByDomainName](https://help.aliyun.com/document_detail/121704.html) to query the domain name instance ID.
+	// The domain name instance ID. You can obtain the domain name instance ID by calling the <props="china">[QueryDomainByDomainName](https://help.aliyun.com/document_detail/442021.html)<props="intl">[QueryDomainByDomainName](https://help.aliyun.com/document_detail/121704.html) operation.
 	//
 	// example:
 	//
 	// S20179H1BBI9test
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The language of the error message returned by the operation. Valid values:
+	// The language of the error message returned by the API. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -70,7 +68,7 @@ type QueryTaskDetailListRequest struct {
 	//
 	// 1
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The task number. This is the TaskNo value returned by a successfully executed task.
+	// The task ID. This is the value of the TaskNo parameter returned for a successfully executed task.
 	//
 	// This parameter is required.
 	//
@@ -80,7 +78,7 @@ type QueryTaskDetailListRequest struct {
 	TaskNo *string `json:"TaskNo,omitempty" xml:"TaskNo,omitempty"`
 	// The task status. Valid values:
 	//
-	// - **0**: Waiting to be executed.
+	// - **0**: Pending.
 	//
 	// - **1**: Executing.
 	//
@@ -92,7 +90,7 @@ type QueryTaskDetailListRequest struct {
 	//
 	// 2
 	TaskStatus *int32 `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
-	// The user IP address. You can set this parameter to **127.0.0.1**.
+	// The IP address of the client. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iSaveSingleTaskForDomainNameProxyServiceRequest interface {
 }
 
 type SaveSingleTaskForDomainNameProxyServiceRequest struct {
-	// Domain name.
+	// The domain name.
 	//
 	// This parameter is required.
 	//
@@ -28,9 +28,9 @@ type SaveSingleTaskForDomainNameProxyServiceRequest struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// Language of the error message returned by the API. Valid values:
+	// The language of the error message returned by the API. Valid values:
 	//
-	// - **zh**: Chinese;
+	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
@@ -40,11 +40,11 @@ type SaveSingleTaskForDomainNameProxyServiceRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Enabled or shutdown status. Valid values:
+	// Specifies whether to enable the service. Valid values:
 	//
-	// - **true**: Enabled;
+	// - **true**: Enabled.
 	//
-	// - **false**: Shutdown.
+	// - **false**: Disabled.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type SaveSingleTaskForDomainNameProxyServiceRequest struct {
 	//
 	// false
 	Status *bool `json:"Status,omitempty" xml:"Status,omitempty"`
-	// User IP address. You can set it to **127.0.0.1**.
+	// The IP address of the user. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//

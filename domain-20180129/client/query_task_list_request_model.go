@@ -24,19 +24,19 @@ type iQueryTaskListRequest interface {
 }
 
 type QueryTaskListRequest struct {
-	// Start time of the creation date range for the query, expressed as the number of milliseconds since 00:00 on January 1, 1970, UTC. Currently, queries are supported only by day.
+	// The start time of the creation date range to query. The value is a timestamp in milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
 	//
 	// example:
 	//
 	// 1522080000000
 	BeginCreateTime *int64 `json:"BeginCreateTime,omitempty" xml:"BeginCreateTime,omitempty"`
-	// End time of the creation date range for the query, expressed as the number of milliseconds since 00:00 on January 1, 1970, UTC. Currently, queries are supported only by day.
+	// The end time of the creation date range to query. The value is a timestamp in milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Currently, only daily queries are supported.
 	//
 	// example:
 	//
 	// 1522080000000
 	EndCreateTime *int64 `json:"EndCreateTime,omitempty" xml:"EndCreateTime,omitempty"`
-	// Language for API error messages. Valid values:
+	// The language of the error message returned by the API. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -48,7 +48,7 @@ type QueryTaskListRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Page number for paging.
+	// The page number.
 	//
 	// This parameter is required.
 	//
@@ -56,7 +56,7 @@ type QueryTaskListRequest struct {
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// Page size for paging.
+	// The number of entries per page.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +64,7 @@ type QueryTaskListRequest struct {
 	//
 	// 2
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// User IP address.
+	// The IP address of the user.
 	//
 	// example:
 	//

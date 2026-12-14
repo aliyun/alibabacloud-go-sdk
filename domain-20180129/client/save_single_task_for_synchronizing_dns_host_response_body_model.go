@@ -16,7 +16,7 @@ type iSaveSingleTaskForSynchronizingDnsHostResponseBody interface {
 }
 
 type SaveSingleTaskForSynchronizingDnsHostResponseBody struct {
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

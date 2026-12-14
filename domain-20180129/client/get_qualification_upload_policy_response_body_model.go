@@ -28,49 +28,49 @@ type iGetQualificationUploadPolicyResponseBody interface {
 }
 
 type GetQualificationUploadPolicyResponseBody struct {
-	// Access ID.
+	// The access ID.
 	//
 	// example:
 	//
 	// hObpgEXoca42****
 	Accessid *string `json:"Accessid,omitempty" xml:"Accessid,omitempty"`
-	// File path.
+	// The file directory.
 	//
 	// example:
 	//
 	// 20211220/131953297274****_4de3db85-4f98-488d-845b-d75bf035b13d
 	Dir *string `json:"Dir,omitempty" xml:"Dir,omitempty"`
-	// Expiration time.
+	// The expiration time.
 	//
 	// example:
 	//
 	// 1593688811881
 	Expire *string `json:"Expire,omitempty" xml:"Expire,omitempty"`
-	// OSS Endpoint.
+	// The OSS endpoint.
 	//
 	// example:
 	//
 	// https://********-review.oss-cn-********.aliyuncs.com
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// Encryption policy.
+	// The encryption policy.
 	//
 	// example:
 	//
 	// eyJleHBpcmF0aW9uIjoiMjAaMC0wNy0wMlQxKToyMDoxMS44ODRaIiwiY29uZGl0aW9ucyI6W1siY29udGVudC1sZW5ndGgtcmFuZ2UiLDAsNTI0Mjg4MDBdLFsic3RhcnRzLXdpdGgiLCIka2V5IiwiMTIxOTU0MTE2MTIxMzA1Ny9PRkZMSU5FX1RSQU5TRkVSLzE1OTM2ODg1MTE4ODMi****
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
-	// File prefix.
+	// The file prefix.
 	//
 	// example:
 	//
 	// 20211220/131953297274****_4de3db85-4f98-488d-845b-d75bf035b13d_${filename}
 	Prefix *string `json:"Prefix,omitempty" xml:"Prefix,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// 9DFCF6F8-243C-****-8035-4B12FEFD7D48
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Signature data.
+	// The signature data.
 	//
 	// example:
 	//

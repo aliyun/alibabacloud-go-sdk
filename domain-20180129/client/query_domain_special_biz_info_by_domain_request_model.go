@@ -18,7 +18,7 @@ type iQueryDomainSpecialBizInfoByDomainRequest interface {
 }
 
 type QueryDomainSpecialBizInfoByDomainRequest struct {
-	// The business type.
+	// The service type.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type QueryDomainSpecialBizInfoByDomainRequest struct {
 	//
 	// test003.cn
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The IP address of the client.
+	// The IP address of the user client.
 	//
 	// example:
 	//

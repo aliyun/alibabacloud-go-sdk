@@ -22,15 +22,15 @@ type iSubmitOperationAuditInfoRequest interface {
 }
 
 type SubmitOperationAuditInfoRequest struct {
-	// The information to be reviewed. The displayed information varies by business type.
+	// The information to be audited. The displayed information varies based on the business type.
 	//
 	// example:
 	//
-	// 个人 {"regType":1,"registrantName":"张三","registrantNo":"2201919190**","telephone":"1390123****","account":"zhangsan@alimail.com","reason":1,"remark":"账号丢失"} 企业 {"regType":2,"registrantName":"华大信通","operatorName":"王武","operatorNo":"2201811987101901**",      "operatorPhone":"1390123****","account":"wangwu@alimail.com","companyNo":"91361100MA35N6****","reason":2,"remark":"账号丢失"}
+	// Individual {"regType":1,"registrantName":"Zhang San","registrantNo":"2201919190**","telephone":"1390123****","account":"zhangsan@alimail.com","reason":1,"remark":"Account lost"} Enterprise {"regType":2,"registrantName":"Huada Xintong","operatorName":"Wang Wu","operatorNo":"2201811987101901**",      "operatorPhone":"1390123****","account":"wangwu@alimail.com","companyNo":"91361100MA35N6****","reason":2,"remark":"Account lost"}
 	AuditInfo *string `json:"AuditInfo,omitempty" xml:"AuditInfo,omitempty"`
 	// The business type. Valid values:
 	//
-	// **1**: Transfer a domain name offline, that is, transfer the domain name from the current Alibaba Cloud account to another Alibaba Cloud account.
+	// **1**: Offline domain name transfer. This transfers a domain name from the current Alibaba Cloud account to another Alibaba Cloud account.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type SubmitOperationAuditInfoRequest struct {
 	//
 	// 1
 	AuditType *int32 `json:"AuditType,omitempty" xml:"AuditType,omitempty"`
-	// The domain name. You can specify one or more domain names, separated by commas (,).
+	// The domain name. You can specify one or more domain names. Separate multiple domain names with commas (,).
 	//
 	// This parameter is required.
 	//
@@ -46,13 +46,13 @@ type SubmitOperationAuditInfoRequest struct {
 	//
 	// xxxx.com,yyyy.cn
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The review ID.
+	// The audit ID.
 	//
 	// example:
 	//
 	// 1
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The language of the error message returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//

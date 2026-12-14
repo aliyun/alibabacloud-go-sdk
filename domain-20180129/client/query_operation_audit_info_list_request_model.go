@@ -24,9 +24,9 @@ type iQueryOperationAuditInfoListRequest interface {
 }
 
 type QueryOperationAuditInfoListRequest struct {
-	// Review status. Valid values:
+	// The audit status. Valid values:
 	//
-	// - **0**: Information pending completion.
+	// - **0**: Pending information completion.
 	//
 	// - **1**, **2**, **3**, **4**: Under review.
 	//
@@ -40,7 +40,7 @@ type QueryOperationAuditInfoListRequest struct {
 	//
 	// 1
 	AuditStatus *int32 `json:"AuditStatus,omitempty" xml:"AuditStatus,omitempty"`
-	// Review type. Valid value:
+	// The audit type. Valid values:
 	//
 	// **1**: Offline domain name transfer.
 	//
@@ -48,13 +48,13 @@ type QueryOperationAuditInfoListRequest struct {
 	//
 	// 1
 	AuditType *int32 `json:"AuditType,omitempty" xml:"AuditType,omitempty"`
-	// Domain name to query.
+	// The domain name to query.
 	//
 	// example:
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// Language of error messages returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -66,13 +66,13 @@ type QueryOperationAuditInfoListRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Page number.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// Number of records per page.
+	// The number of entries per page.
 	//
 	// example:
 	//

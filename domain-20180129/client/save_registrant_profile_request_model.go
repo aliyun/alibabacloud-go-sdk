@@ -142,7 +142,7 @@ type SaveRegistrantProfileRequest struct {
 	RegistrantProfileId *int64 `json:"RegistrantProfileId,omitempty" xml:"RegistrantProfileId,omitempty"`
 	// Information template type. Valid values:
 	//
-	// - **common**: Common template.
+	// - **common**: General template.
 	//
 	// - **cnnic**: CNNIC template.
 	//
@@ -196,7 +196,7 @@ type SaveRegistrantProfileRequest struct {
 	ZhAddress *string `json:"ZhAddress,omitempty" xml:"ZhAddress,omitempty"`
 	// City (in Chinese). Enter the name of the city where the registrant resides.
 	//
-	// > Include the word "City" in the city name. For example, if the registrant is in Hangzhou, enter "杭州市" for this parameter.
+	// > Include the Chinese character "市" in the city name. For example, if the registrant is in Hangzhou, enter "杭州市" for this parameter.
 	//
 	// example:
 	//

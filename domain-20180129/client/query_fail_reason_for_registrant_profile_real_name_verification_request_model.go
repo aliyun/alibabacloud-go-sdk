@@ -18,7 +18,7 @@ type iQueryFailReasonForRegistrantProfileRealNameVerificationRequest interface {
 }
 
 type QueryFailReasonForRegistrantProfileRealNameVerificationRequest struct {
-	// The language of the error message returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -30,7 +30,7 @@ type QueryFailReasonForRegistrantProfileRealNameVerificationRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the information template for which identity verification failed. You can call the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) API to query the template ID.
+	// The ID of the registrant profile that failed the real-name verification. You can call the [QueryRegistrantProfiles](https://help.aliyun.com/document_detail/67701.html) operation to query the registrant profile ID.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type QueryFailReasonForRegistrantProfileRealNameVerificationRequest struct {
 	//
 	// 1234567
 	RegistrantProfileID *int64 `json:"RegistrantProfileID,omitempty" xml:"RegistrantProfileID,omitempty"`
-	// The User IP address. You can set it to 127.0.0.1.
+	// The IP address of the client. You can set this parameter to 127.0.0.1.
 	//
 	// example:
 	//

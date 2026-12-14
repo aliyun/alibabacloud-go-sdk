@@ -18,7 +18,7 @@ type iQueryDSRecordRequest interface {
 }
 
 type QueryDSRecordRequest struct {
-	// Domain name.
+	// The domain name.
 	//
 	// This parameter is required.
 	//
@@ -26,9 +26,9 @@ type QueryDSRecordRequest struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// Language of the error message returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
-	// - **zh**: Chinese;
+	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
@@ -38,7 +38,7 @@ type QueryDSRecordRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// User IP.
+	// The IP address of the user.
 	//
 	// example:
 	//

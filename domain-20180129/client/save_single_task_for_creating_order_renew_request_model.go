@@ -32,13 +32,13 @@ type iSaveSingleTaskForCreatingOrderRenewRequest interface {
 }
 
 type SaveSingleTaskForCreatingOrderRenewRequest struct {
-	// The coupon number.
+	// The voucher number.
 	//
 	// example:
 	//
 	// 123123
 	CouponNo *string `json:"CouponNo,omitempty" xml:"CouponNo,omitempty"`
-	// The current expiration date of the domain name. This value is a Unix timestamp in milliseconds, representing the time elapsed since 00:00:00 UTC on January 1, 1970.
+	// The current expiration time of the domain name. The value is the number of milliseconds between 00:00:00 UTC on January 1, 1970 and the current expiration time of the domain name.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type SaveSingleTaskForCreatingOrderRenewRequest struct {
 	//
 	// 1522080000000
 	CurrentExpirationDate *int64 `json:"CurrentExpirationDate,omitempty" xml:"CurrentExpirationDate,omitempty"`
-	// The domain name to renew.
+	// The domain name to be renewed.
 	//
 	// This parameter is required.
 	//
@@ -54,26 +54,27 @@ type SaveSingleTaskForCreatingOrderRenewRequest struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The language of error messages returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
-	// The default value is **en**.
+	// Default value: **en**.
 	//
 	// example:
 	//
 	// en
-	Lang               *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	PermitPremiumRenew *bool   `json:"PermitPremiumRenew,omitempty" xml:"PermitPremiumRenew,omitempty"`
-	// The promotion number.
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// Specifies whether to allow the renewal of premium domain names.
+	PermitPremiumRenew *bool `json:"PermitPremiumRenew,omitempty" xml:"PermitPremiumRenew,omitempty"`
+	// The coupon number.
 	//
 	// example:
 	//
 	// 123132
 	PromotionNo *string `json:"PromotionNo,omitempty" xml:"PromotionNo,omitempty"`
-	// The renewal period, in years. The value must be an integer from **1*	- to **10**.
+	// The renewal period in years. Valid values: **1*	- to **10**.
 	//
 	// This parameter is required.
 	//
@@ -81,27 +82,27 @@ type SaveSingleTaskForCreatingOrderRenewRequest struct {
 	//
 	// 1
 	SubscriptionDuration *int32 `json:"SubscriptionDuration,omitempty" xml:"SubscriptionDuration,omitempty"`
-	// Specifies whether to use a coupon. Valid values:
+	// Specifies whether to use a voucher. Valid values:
 	//
-	// - **false**: Do not use a coupon.
+	// - **false**: No.
 	//
-	// - **true**: Use a coupon.
+	// - **true**: Yes.
 	//
 	// example:
 	//
 	// false
 	UseCoupon *bool `json:"UseCoupon,omitempty" xml:"UseCoupon,omitempty"`
-	// Specifies whether to use a promotion. Valid values:
+	// Specifies whether to use a coupon. Valid values:
 	//
-	// - **false**: Do not use a promotion.
+	// - **false**: No.
 	//
-	// - **true**: Use a promotion.
+	// - **true**: Yes.
 	//
 	// example:
 	//
 	// false
 	UsePromotion *bool `json:"UsePromotion,omitempty" xml:"UsePromotion,omitempty"`
-	// The user\\"s IP address. You can set this parameter to **127.0.0.1**.
+	// The IP address of the user. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//

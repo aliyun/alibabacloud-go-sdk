@@ -16,9 +16,17 @@ type iSaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialRespons
 }
 
 type SaveTaskForSubmittingDomainRealNameVerificationByIdentityCredentialResponseBody struct {
-	// The request ID.
+	// The unique request ID.
+	//
+	// example:
+	//
+	// 51D584A2-0CCD-4336-AD7D-1AD4C67B5545
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The task ID.
+	//
+	// example:
+	//
+	// f1382d65-bab3-48ae-b61f-6680cc3595bf
 	TaskNo *string `json:"TaskNo,omitempty" xml:"TaskNo,omitempty"`
 }
 

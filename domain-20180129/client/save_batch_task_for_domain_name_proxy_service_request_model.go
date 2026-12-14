@@ -22,7 +22,7 @@ type iSaveBatchTaskForDomainNameProxyServiceRequest interface {
 }
 
 type SaveBatchTaskForDomainNameProxyServiceRequest struct {
-	// List of domain names, separated by commas (,).
+	// The list of domain names. Separate multiple domain names with commas (,).
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type SaveBatchTaskForDomainNameProxyServiceRequest struct {
 	//
 	// test1.com,test2.com,test3.com
 	DomainName []*string `json:"DomainName,omitempty" xml:"DomainName,omitempty" type:"Repeated"`
-	// Language for error messages returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -42,15 +42,17 @@ type SaveBatchTaskForDomainNameProxyServiceRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The type of the privacy service instance.
+	//
 	// example:
 	//
 	// cnnicRegistryService
 	ServiceType *string `json:"ServiceType,omitempty" xml:"ServiceType,omitempty"`
-	// Enabled or shutdown status. Valid values:
+	// Specifies whether to enable the service. Valid values:
 	//
 	// - **true**: Enabled.
 	//
-	// - **false**: Shutdown.
+	// - **false**: Disabled.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +60,7 @@ type SaveBatchTaskForDomainNameProxyServiceRequest struct {
 	//
 	// false
 	Status *bool `json:"Status,omitempty" xml:"Status,omitempty"`
-	// User IP address.
+	// The IP address of the user.
 	//
 	// example:
 	//

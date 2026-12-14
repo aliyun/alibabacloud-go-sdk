@@ -18,7 +18,7 @@ type iQueryDnsHostRequest interface {
 }
 
 type QueryDnsHostRequest struct {
-	// The ID of the domain name instance. Call the QueryDomainList API to obtain this ID.
+	// The instance ID of the domain name. You can obtain the ID by calling the QueryDomainList operation.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type QueryDnsHostRequest struct {
 	//
 	// ST2017120814571100001303
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The language for returned error messages. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -38,7 +38,7 @@ type QueryDnsHostRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The user\\"s IP address.
+	// The IP address of the user.
 	//
 	// example:
 	//

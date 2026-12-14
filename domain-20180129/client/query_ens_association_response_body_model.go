@@ -22,7 +22,7 @@ type QueryEnsAssociationResponseBody struct {
 	//
 	// 0x123456789012345678901234567890123456****
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

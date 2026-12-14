@@ -16,13 +16,13 @@ type iSaveBatchTaskForUpdatingContactInfoByNewContactResponseBody interface {
 }
 
 type SaveBatchTaskForUpdatingContactInfoByNewContactResponseBody struct {
-	// Unique request access token.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// 464AF466-CA8E-43A8-B61D-test
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Job number.
+	// The task ID.
 	//
 	// example:
 	//

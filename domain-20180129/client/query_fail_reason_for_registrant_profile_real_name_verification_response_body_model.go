@@ -16,9 +16,9 @@ type iQueryFailReasonForRegistrantProfileRealNameVerificationResponseBody interf
 }
 
 type QueryFailReasonForRegistrantProfileRealNameVerificationResponseBody struct {
-	// The List of reasons why identity verification failed the Review.
+	// The list of reasons for the real-name verification failure.
 	Data []*QueryFailReasonForRegistrantProfileRealNameVerificationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -66,19 +66,19 @@ func (s *QueryFailReasonForRegistrantProfileRealNameVerificationResponseBody) Va
 }
 
 type QueryFailReasonForRegistrantProfileRealNameVerificationResponseBodyData struct {
-	// The Review Date.
+	// The date of the verification. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2017-03-17 11:08:02
 	Date *string `json:"Date,omitempty" xml:"Date,omitempty"`
-	// The reason why identity verification failed the Review.
+	// The reason for the real-name verification failure.
 	//
-	// For Solutions after identity verification fails the Review, see [Reasons for identity verification failure and Solutions](https://help.aliyun.com/document_detail/35885.html).
+	// For more information about how to handle a real-name verification failure, see [Reasons for real-name verification failures and solutions](https://help.aliyun.com/document_detail/35885.html).
 	//
 	// example:
 	//
-	// 证件电子信息核验不合格
+	// Unqualified electronic information verification of the identity document
 	FailReason *string `json:"FailReason,omitempty" xml:"FailReason,omitempty"`
 }
 

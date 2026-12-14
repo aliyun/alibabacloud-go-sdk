@@ -46,7 +46,7 @@ type QueryTransferOutInfoResponseBody struct {
 	//
 	// 2018-04-13 19:57:56
 	PendingRequestDate *string `json:"PendingRequestDate,omitempty" xml:"PendingRequestDate,omitempty"`
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

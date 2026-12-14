@@ -20,15 +20,15 @@ type iQueryContactInfoRequest interface {
 }
 
 type QueryContactInfoRequest struct {
-	// The contact type. Valid values:
+	// The type of the contact. Valid values:
 	//
-	// - **registrant**: Domain name registrant.
+	// - **registrant**: The domain name registrant.
 	//
-	// - **tech**: Technical contact.
+	// - **tech**: The technical contact.
 	//
-	// - **admin**: Administrative contact.
+	// - **admin**: The administrative contact.
 	//
-	// - **billing**: Billing contact.
+	// - **billing**: The billing contact.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type QueryContactInfoRequest struct {
 	//
 	// admin
 	ContactType *string `json:"ContactType,omitempty" xml:"ContactType,omitempty"`
-	// Domain name.
+	// The domain name.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type QueryContactInfoRequest struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// Language of error messages returned by the API. Valid values:
+	// The language of the error message returned by the API. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -56,7 +56,7 @@ type QueryContactInfoRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// User IP address.
+	// The IP address of the user.
 	//
 	// example:
 	//

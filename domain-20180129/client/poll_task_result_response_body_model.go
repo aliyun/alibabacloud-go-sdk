@@ -28,20 +28,20 @@ type iPollTaskResultResponseBody interface {
 }
 
 type PollTaskResultResponseBody struct {
-	// Current page number.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	CurrentPageNum *int32                          `json:"CurrentPageNum,omitempty" xml:"CurrentPageNum,omitempty"`
 	Data           *PollTaskResultResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Indicates whether there is a next page.
+	// Indicates whether a next page exists.
 	//
 	// example:
 	//
 	// false
 	NextPage *bool `json:"NextPage,omitempty" xml:"NextPage,omitempty"`
-	// Paging size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -53,19 +53,19 @@ type PollTaskResultResponseBody struct {
 	//
 	// false
 	PrePage *bool `json:"PrePage,omitempty" xml:"PrePage,omitempty"`
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//
 	// E879DC07-38EE-4408-9F33-73B30CD965CD
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Total number of items.
+	// The total number of entries.
 	//
 	// example:
 	//
 	// 10
 	TotalItemNum *int32 `json:"TotalItemNum,omitempty" xml:"TotalItemNum,omitempty"`
-	// Total number of pages.
+	// The total number of pages.
 	//
 	// example:
 	//

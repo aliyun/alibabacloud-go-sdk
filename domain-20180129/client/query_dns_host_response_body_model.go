@@ -16,9 +16,9 @@ type iQueryDnsHostResponseBody interface {
 }
 
 type QueryDnsHostResponseBody struct {
-	// A list of DNS hosts.
+	// The DNS host information.
 	DnsHostList []*QueryDnsHostResponseBodyDnsHostList `json:"DnsHostList,omitempty" xml:"DnsHostList,omitempty" type:"Repeated"`
-	// A unique ID for the request.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type QueryDnsHostResponseBodyDnsHostList struct {
 	//
 	// ns3
 	DnsName *string `json:"DnsName,omitempty" xml:"DnsName,omitempty"`
-	// A list of IP addresses.
+	// The list of IP addresses corresponding to the DNS host.
 	IpList []*string `json:"IpList,omitempty" xml:"IpList,omitempty" type:"Repeated"`
 }
 

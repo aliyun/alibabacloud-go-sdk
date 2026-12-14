@@ -16,13 +16,13 @@ type iSaveTaskForUpdatingRegistrantInfoByIdentityCredentialResponseBody interfac
 }
 
 type SaveTaskForUpdatingRegistrantInfoByIdentityCredentialResponseBody struct {
-	// Unique request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// EDC28FEC-6BE0-4583-95BC-test
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Job number.
+	// The task ID.
 	//
 	// example:
 	//

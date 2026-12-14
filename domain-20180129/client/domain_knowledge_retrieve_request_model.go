@@ -18,21 +18,21 @@ type iDomainKnowledgeRetrieveRequest interface {
 }
 
 type DomainKnowledgeRetrieveRequest struct {
-	// Le nombre de résultats à renvoyer.
+	// The number of retrieve results that need to be returned.
 	//
 	// example:
 	//
 	// 5
 	GlobalTopN *int32 `json:"GlobalTopN,omitempty" xml:"GlobalTopN,omitempty"`
-	// Les mots-clés à récupérer.
+	// Keywords to be retrieved.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// comment renouveler
+	// how to renew
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// Les sites de la base de connaissances à interroger, y compris cn pour le national, intl pour l\\"international et all pour tous.
+	// Search knowledge base sites, including domestic cn, international intl, and all.
 	//
 	// example:
 	//

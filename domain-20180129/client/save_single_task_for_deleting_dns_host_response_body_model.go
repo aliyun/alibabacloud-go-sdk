@@ -16,7 +16,7 @@ type iSaveSingleTaskForDeletingDnsHostResponseBody interface {
 }
 
 type SaveSingleTaskForDeletingDnsHostResponseBody struct {
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

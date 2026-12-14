@@ -20,19 +20,19 @@ type iSaveBatchTaskForUpdateProhibitionLockRequest interface {
 }
 
 type SaveBatchTaskForUpdateProhibitionLockRequest struct {
-	// The domain names.
+	// The list of domain names.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// aliyundoc.com
+	// ["example.com"]
 	DomainName []*string `json:"DomainName,omitempty" xml:"DomainName,omitempty" type:"Repeated"`
-	// The language of the error message to be returned. Valid values:
+	// Specifies the language of the error message returned by the API operation. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// Default value: **en**.
 	//
@@ -40,11 +40,11 @@ type SaveBatchTaskForUpdateProhibitionLockRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Specifies whether to enable or disable the update prohibition lock. Valid values:
+	// Specifies whether to enable the update prohibition lock. Valid values:
 	//
-	// - **true**: enables the lock.
+	// - **true**: Enabled.
 	//
-	// - **false**: disables the lock.
+	// - **false**: Disabled.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type SaveBatchTaskForUpdateProhibitionLockRequest struct {
 	//
 	// false
 	Status *bool `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The user IP address.
+	// The IP address of the user.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iSaveSingleTaskForDeletingDSRecordResponseBody interface {
 }
 
 type SaveSingleTaskForDeletingDSRecordResponseBody struct {
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

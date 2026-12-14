@@ -14,7 +14,7 @@ type iCancelTaskResponseBody interface {
 }
 
 type CancelTaskResponseBody struct {
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

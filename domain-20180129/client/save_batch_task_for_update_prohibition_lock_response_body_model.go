@@ -16,13 +16,13 @@ type iSaveBatchTaskForUpdateProhibitionLockResponseBody interface {
 }
 
 type SaveBatchTaskForUpdateProhibitionLockResponseBody struct {
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// F51977F9-2B40-462B-BCCD-CF5BB1E9DB56
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The task ID. You can use this ID to query the task details.
+	// The task ID.
 	//
 	// example:
 	//

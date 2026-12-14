@@ -26,11 +26,11 @@ type iUpdateDomainToDomainGroupRequest interface {
 }
 
 type UpdateDomainToDomainGroupRequest struct {
-	// The data source for the domain names. Valid values:
+	// The source of the domain names. Valid values:
 	//
-	// - **1**: custom input.
+	// - **1**: Custom input.
 	//
-	// - **2**: file upload.
+	// - **2**: File upload.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type UpdateDomainToDomainGroupRequest struct {
 	//
 	// 1
 	DataSource *int32 `json:"DataSource,omitempty" xml:"DataSource,omitempty"`
-	// The ID of the domain name group. Call the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) API to get this ID.
+	// The ID of the domain name group. You can call the [QueryDomainGroupList](https://help.aliyun.com/document_detail/69362.html) operation to query the ID.
 	//
 	// This parameter is required.
 	//
@@ -46,23 +46,23 @@ type UpdateDomainToDomainGroupRequest struct {
 	//
 	// 1234
 	DomainGroupId *int64 `json:"DomainGroupId,omitempty" xml:"DomainGroupId,omitempty"`
-	// An array of domain names. This parameter is required when DataSource is set to 1 (custom input).
+	// The custom domain names. This parameter is required when the domain name source is custom input.
 	//
 	// example:
 	//
 	// example.com
 	DomainName []*string `json:"DomainName,omitempty" xml:"DomainName,omitempty" type:"Repeated"`
-	// The Base64-encoded content of a file. This parameter is required if you set DataSource to 2. The file must be in **.xls*	- or **.xlsx*	- format, contain one domain name per line, and not exceed 2 MB.
+	// The **xls*	- or **xlsx*	- file with Base64 encoding. This parameter is required when the domain name source is a file. The file must contain one domain name per line. The maximum size of a single uploaded file is **2 MB**.
 	//
 	// example:
 	//
 	// dGVzdA==
 	FileToUpload *string `json:"FileToUpload,omitempty" xml:"FileToUpload,omitempty"`
-	// The language of API error messages. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
 	// Default value: **en**.
 	//
@@ -70,11 +70,11 @@ type UpdateDomainToDomainGroupRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Specifies whether to replace the existing domain names in the group. Valid values:
+	// Specifies whether to replace the domain names in the current group. Valid values:
 	//
-	// - **false**: Adds the new domain names to the group.
+	// - **false**: Adds domain names to the group.
 	//
-	// - **true**: Replaces all existing domain names in the group with the new ones.
+	// - **true**: Replaces the existing domain names in the group.
 	//
 	// This parameter is required.
 	//
@@ -82,7 +82,7 @@ type UpdateDomainToDomainGroupRequest struct {
 	//
 	// false
 	Replace *bool `json:"Replace,omitempty" xml:"Replace,omitempty"`
-	// The user IP address. You can set this parameter to **127.0.0.1**.
+	// The IP address of the user. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//

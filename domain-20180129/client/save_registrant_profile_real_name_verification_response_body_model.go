@@ -16,13 +16,13 @@ type iSaveRegistrantProfileRealNameVerificationResponseBody interface {
 }
 
 type SaveRegistrantProfileRealNameVerificationResponseBody struct {
-	// The ID of the retrieved information template.
+	// The ID of the registrant profile.
 	//
 	// example:
 	//
 	// 1234567
 	RegistrantProfileId *int64 `json:"RegistrantProfileId,omitempty" xml:"RegistrantProfileId,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//

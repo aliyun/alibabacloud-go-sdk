@@ -16,13 +16,13 @@ type iSaveBatchTaskForTransferOutByAuthorizationCodeResponseBody interface {
 }
 
 type SaveBatchTaskForTransferOutByAuthorizationCodeResponseBody struct {
-	// The unique ID for the request.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// E2598CAF-DBFE-494E-95EF-B42A33C178AA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the batch transfer-out task.
+	// The task ID.
 	//
 	// example:
 	//

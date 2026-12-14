@@ -22,7 +22,7 @@ type iQueryFailingReasonListForQualificationRequest interface {
 }
 
 type QueryFailingReasonListForQualificationRequest struct {
-	// Instance ID.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type QueryFailingReasonListForQualificationRequest struct {
 	//
 	// S20181*****85212
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Language of error messages returned by the API. Valid values:
+	// The language of the error message returned by the API. Valid values:
 	//
 	// - zh: Chinese
 	//
@@ -42,7 +42,7 @@ type QueryFailingReasonListForQualificationRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Number of records to query.
+	// The number of records to query.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type QueryFailingReasonListForQualificationRequest struct {
 	//
 	// 10
 	Limit *int32 `json:"Limit,omitempty" xml:"Limit,omitempty"`
-	// Qualification verification API type. Fixed value: **knet**.
+	// The qualification verification API type. Set the value to **knet**.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type QueryFailingReasonListForQualificationRequest struct {
 	//
 	// knet
 	QualificationType *string `json:"QualificationType,omitempty" xml:"QualificationType,omitempty"`
-	// User IP address.
+	// The IP address of the user.
 	//
 	// example:
 	//

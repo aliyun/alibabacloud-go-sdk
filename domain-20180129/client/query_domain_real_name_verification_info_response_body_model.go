@@ -84,7 +84,7 @@ type QueryDomainRealNameVerificationInfoResponseBody struct {
 	//
 	// S2019270W570****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

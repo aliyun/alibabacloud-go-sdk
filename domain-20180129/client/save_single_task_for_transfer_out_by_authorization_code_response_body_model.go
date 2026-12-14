@@ -16,7 +16,7 @@ type iSaveSingleTaskForTransferOutByAuthorizationCodeResponseBody interface {
 }
 
 type SaveSingleTaskForTransferOutByAuthorizationCodeResponseBody struct {
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//

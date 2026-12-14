@@ -16,9 +16,9 @@ type iGetOperationOssUploadPolicyRequest interface {
 }
 
 type GetOperationOssUploadPolicyRequest struct {
-	// Review type. Valid value:
+	// The audit type. Valid values:
 	//
-	// **1**: Offline domain name transfer.
+	// - **1**: Offline domain name transfer.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type GetOperationOssUploadPolicyRequest struct {
 	//
 	// 1
 	AuditType *int32 `json:"AuditType,omitempty" xml:"AuditType,omitempty"`
-	// Language of error messages returned by the API. Valid values:
+	// The language of the error message returned by the API. Valid values:
 	//
 	// - **zh**: Chinese.
 	//

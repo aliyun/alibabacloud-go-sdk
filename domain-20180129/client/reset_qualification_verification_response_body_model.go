@@ -14,7 +14,7 @@ type iResetQualificationVerificationResponseBody interface {
 }
 
 type ResetQualificationVerificationResponseBody struct {
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

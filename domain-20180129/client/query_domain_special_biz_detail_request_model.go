@@ -16,13 +16,13 @@ type iQueryDomainSpecialBizDetailRequest interface {
 }
 
 type QueryDomainSpecialBizDetailRequest struct {
-	// The business ID.
+	// The service ID.
 	//
 	// example:
 	//
 	// 123
 	BizId *int64 `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// The IP address of the client.
+	// The client IP address.
 	//
 	// example:
 	//

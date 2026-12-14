@@ -80,15 +80,15 @@ type iSaveSingleTaskForCreatingOrderActivateRequest interface {
 }
 
 type SaveSingleTaskForCreatingOrderActivateRequest struct {
-	// The detailed address in English.
+	// The detailed address (English).
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//
 	// chao yang qu
 	Address *string `json:"Address,omitempty" xml:"Address,omitempty"`
-	// Specifies whether to use Alibaba Cloud DNS servers. Valid values: **true*	- and **false**. Default value: **true**.
+	// Specifies whether to use Alibaba Cloud DNS. Valid values: **true*	- and **false**. Default value: **true**.
 	//
 	// > - If you set this parameter to **true**, you do not need to specify the **Dns1*	- and **Dns2*	- parameters. Otherwise, the specified **Dns1*	- and **Dns2*	- parameters do not take effect.
 	//
@@ -98,31 +98,31 @@ type SaveSingleTaskForCreatingOrderActivateRequest struct {
 	//
 	// true
 	AliyunDns *bool `json:"AliyunDns,omitempty" xml:"AliyunDns,omitempty"`
-	// The city name in English.
+	// The city (English).
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//
 	// bei jing shi
 	City *string `json:"City,omitempty" xml:"City,omitempty"`
-	// The country code, such as **CN**.
+	// The country code. Example: **CN**.
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//
 	// CN
 	Country *string `json:"Country,omitempty" xml:"Country,omitempty"`
-	// The ID of the voucher. Default value: a string.
+	// The voucher ID.
 	//
 	// example:
 	//
 	// 123456
 	CouponNo *string `json:"CouponNo,omitempty" xml:"CouponNo,omitempty"`
-	// The first custom DNS server.
+	// The custom DNS server 1.
 	//
-	// > - This parameter is available and required only when the **AliyunDns*	- parameter is set to **false**.
+	// > - This parameter is available and required only when **AliyunDns*	- is set to **false**.
 	//
 	// - Make sure that the custom DNS server is correct. Otherwise, the registration may fail.
 	//
@@ -130,9 +130,9 @@ type SaveSingleTaskForCreatingOrderActivateRequest struct {
 	//
 	// ns1.aliyun.com
 	Dns1 *string `json:"Dns1,omitempty" xml:"Dns1,omitempty"`
-	// The second custom DNS server.
+	// The custom DNS server 2.
 	//
-	// > - This parameter is available and required only when the **AliyunDns*	- parameter is set to **false**.
+	// > - This parameter is available and required only when **AliyunDns*	- is set to **false**.
 	//
 	// - Make sure that the custom DNS server is correct. Otherwise, the registration may fail.
 	//
@@ -140,9 +140,9 @@ type SaveSingleTaskForCreatingOrderActivateRequest struct {
 	//
 	// ns2.aliyun.com
 	Dns2 *string `json:"Dns2,omitempty" xml:"Dns2,omitempty"`
-	// The domain name that you want to register.
+	// The domain name to be registered.
 	//
-	// > When you register a domain name, you must specify the registrant information. If you do not specify the registrant information, the domain name registration fails. You can specify the RegistrantProfileId parameter to use a registrant profile that defines the registrant information.
+	// > When you register a domain name, you must specify the registrant information. Otherwise, the domain name registration fails. You can specify the RegistrantProfileId parameter to define the registrant information by using a registrant profile.
 	//
 	// This parameter is required.
 	//
@@ -152,13 +152,13 @@ type SaveSingleTaskForCreatingOrderActivateRequest struct {
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
 	// The email address.
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//
 	// username@example.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// Specifies whether to enable the domain name privacy protection service. Valid values:
+	// Specifies whether to enable domain name privacy protection. Valid values:
 	//
 	// - **true**: Enable.
 	//
@@ -202,45 +202,45 @@ type SaveSingleTaskForCreatingOrderActivateRequest struct {
 	PermitPremiumActivation *bool `json:"PermitPremiumActivation,omitempty" xml:"PermitPremiumActivation,omitempty"`
 	// The postal code.
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//
 	// 1234567
 	PostalCode *string `json:"PostalCode,omitempty" xml:"PostalCode,omitempty"`
-	// The ID of the coupon.
+	// The coupon ID.
 	//
 	// example:
 	//
 	// 123123
 	PromotionNo *string `json:"PromotionNo,omitempty" xml:"PromotionNo,omitempty"`
-	// The province name in English.
+	// The province (English).
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//
 	// bei jing
 	Province *string `json:"Province,omitempty" xml:"Province,omitempty"`
-	// The name of the domain name contact in English.
+	// The domain name contact (English).
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//
 	// ce shi
 	RegistrantName *string `json:"RegistrantName,omitempty" xml:"RegistrantName,omitempty"`
-	// The name of the domain name registrant in English.
+	// The name of the domain name registrant (English).
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//
 	// ce shi
 	RegistrantOrganization *string `json:"RegistrantOrganization,omitempty" xml:"RegistrantOrganization,omitempty"`
-	// The ID of the domain name registrant profile. The profile contains information such as the registrant name, contact name, phone number, and email address. You can use only a real-name verified registrant profile to register a domain name. If you have created a registrant profile, you can call the [QueryRegistrantProfiles](~~QueryRegistrantProfiles~~) operation to query the profile ID.
+	// The ID of the domain name registrant profile. A registrant profile contains the registrant name, domain name contact, phone number, and email address. You can use only a real-name verified registrant profile ID to register a domain name. If you have created a domain name registrant profile, you can call the [QueryRegistrantProfiles](~~QueryRegistrantProfiles~~) operation to query the profile ID.
 	//
-	// > After you specify this parameter, you do not need to specify the **RegistrantType**, **ZhRegistrantOrganization**, **ZhRegistrantName**, **ZhProvince**, **ZhCity**, **ZhAddress**, **RegistrantOrganization**, **RegistrantName**, **Province**, **City**, **Address**, **PostalCode**, **Country**, **TelArea**, **Telephone**, **TelExt**, or **Email*	- parameter.
+	// > If you specify this parameter, you do not need to specify the **RegistrantType**, **ZhRegistrantOrganization**, **ZhRegistrantName**, **ZhProvince**, **ZhCity**, **ZhAddress**, **RegistrantOrganization**, **RegistrantName**, **Province**, **City**, **Address**, **PostalCode**, **Country**, **TelArea**, **Telephone**, **TelExt**, or **Email*	- parameters.
 	//
 	// example:
 	//
@@ -252,7 +252,7 @@ type SaveSingleTaskForCreatingOrderActivateRequest struct {
 	//
 	// - **2**: Enterprise or organization.
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//
@@ -270,9 +270,9 @@ type SaveSingleTaskForCreatingOrderActivateRequest struct {
 	//
 	// 1
 	SubscriptionDuration *int32 `json:"SubscriptionDuration,omitempty" xml:"SubscriptionDuration,omitempty"`
-	// The country code for the phone number, such as **86*	- for China.
+	// The country code for the phone number. Example: **86*	- for China.
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//
@@ -280,7 +280,7 @@ type SaveSingleTaskForCreatingOrderActivateRequest struct {
 	TelArea *string `json:"TelArea,omitempty" xml:"TelArea,omitempty"`
 	// The extension number.
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//
@@ -288,7 +288,7 @@ type SaveSingleTaskForCreatingOrderActivateRequest struct {
 	TelExt *string `json:"TelExt,omitempty" xml:"TelExt,omitempty"`
 	// The phone number.
 	//
-	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//
@@ -328,47 +328,47 @@ type SaveSingleTaskForCreatingOrderActivateRequest struct {
 	//
 	// false
 	UsePromotion *bool `json:"UsePromotion,omitempty" xml:"UsePromotion,omitempty"`
-	// The IP address of the client. You can set this parameter to **127.0.0.1**.
+	// The IP address of the client. Example: **127.0.0.1**.
 	//
 	// example:
 	//
 	// 127.0.0.1
 	UserClientIp *string `json:"UserClientIp,omitempty" xml:"UserClientIp,omitempty"`
-	// The detailed address in Chinese.
+	// The detailed address (Chinese).
 	//
-	// > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//
 	// 朝阳区
 	ZhAddress *string `json:"ZhAddress,omitempty" xml:"ZhAddress,omitempty"`
-	// The city name in Chinese.
+	// The city (Chinese).
 	//
-	// > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//
 	// 北京市
 	ZhCity *string `json:"ZhCity,omitempty" xml:"ZhCity,omitempty"`
-	// The province name in Chinese.
+	// The province (Chinese).
 	//
-	// > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//
 	// 北京
 	ZhProvince *string `json:"ZhProvince,omitempty" xml:"ZhProvince,omitempty"`
-	// The name of the domain name contact in Chinese.
+	// The domain name contact (Chinese).
 	//
-	// > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//
 	// 测试
 	ZhRegistrantName *string `json:"ZhRegistrantName,omitempty" xml:"ZhRegistrantName,omitempty"`
-	// The name of the domain name registrant in Chinese.
+	// The name of the domain name registrant (Chinese).
 	//
-	// > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If you do not specify this parameter, the domain name registration fails.
+	// > This parameter is applicable only to the China site. This parameter is available and required only when the **RegistrantProfileId*	- parameter is not specified. If this parameter is not specified, the domain name registration fails.
 	//
 	// example:
 	//

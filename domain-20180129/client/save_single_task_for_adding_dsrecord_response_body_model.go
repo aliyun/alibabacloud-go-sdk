@@ -16,7 +16,7 @@ type iSaveSingleTaskForAddingDSRecordResponseBody interface {
 }
 
 type SaveSingleTaskForAddingDSRecordResponseBody struct {
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

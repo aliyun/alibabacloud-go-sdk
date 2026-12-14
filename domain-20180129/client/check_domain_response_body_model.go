@@ -30,17 +30,17 @@ type iCheckDomainResponseBody interface {
 type CheckDomainResponseBody struct {
 	// Indicates whether the domain name can be registered. Valid values:
 	//
-	// - **1**: Registrable.
+	// - **1**: Available for registration.
 	//
 	// - **3**: Pre-registration.
 	//
-	// - **4**: Deletion reservation available.
+	// - **4**: Available for deletion back-order.
 	//
-	// - **0**: Not registrable.
+	// - **0**: Unavailable for registration.
 	//
-	// - **-1**: Abnormal.
+	// - **-1**: Exception.
 	//
-	// - **-2**: Registration paused.
+	// - **-2**: Registration suspended.
 	//
 	// - **-3**: Blacklisted.
 	//
@@ -64,7 +64,7 @@ type CheckDomainResponseBody struct {
 	//
 	// true
 	DynamicCheck *bool `json:"DynamicCheck,omitempty" xml:"DynamicCheck,omitempty"`
-	// Indicates whether the domain name is a premium term. Valid values:
+	// Indicates whether the domain name is a premium domain name. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -74,21 +74,21 @@ type CheckDomainResponseBody struct {
 	//
 	// true
 	Premium *string `json:"Premium,omitempty" xml:"Premium,omitempty"`
-	// Registration price for premium domain names.
+	// The registration price of the premium domain name.
 	//
 	// example:
 	//
 	// 1286
 	Price *int64 `json:"Price,omitempty" xml:"Price,omitempty"`
-	// The reason for non-registrability returned by the domain name registry.
+	// The reason why the domain name cannot be registered, returned by the domain name registry.
 	//
-	// > The reason may vary depending on the domain name registry.
+	// > The reason varies depending on the domain name registry.
 	//
 	// example:
 	//
 	// In use
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
-	// Unique request access token.
+	// The request ID.
 	//
 	// example:
 	//

@@ -26,15 +26,15 @@ type iSaveBatchTaskForCreatingOrderRedeemRequest interface {
 }
 
 type SaveBatchTaskForCreatingOrderRedeemRequest struct {
-	// Coupon number.
+	// The voucher number.
 	//
 	// example:
 	//
 	// 123123
 	CouponNo *string `json:"CouponNo,omitempty" xml:"CouponNo,omitempty"`
-	// Language of error messages returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
-	// - **zh**: Chinese;
+	// - **zh**: Chinese.
 	//
 	// - **en**: English.
 	//
@@ -44,17 +44,17 @@ type SaveBatchTaskForCreatingOrderRedeemRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// List of job details.
+	// The list of task details.
 	//
 	// This parameter is required.
 	OrderRedeemParam []*SaveBatchTaskForCreatingOrderRedeemRequestOrderRedeemParam `json:"OrderRedeemParam,omitempty" xml:"OrderRedeemParam,omitempty" type:"Repeated"`
-	// Coupon number.
+	// The coupon number.
 	//
 	// example:
 	//
 	// 123213123
 	PromotionNo *string `json:"PromotionNo,omitempty" xml:"PromotionNo,omitempty"`
-	// Is coupon used? Valid values:
+	// Specifies whether to use a voucher. Valid values:
 	//
 	// - **false**: No.
 	//
@@ -64,7 +64,7 @@ type SaveBatchTaskForCreatingOrderRedeemRequest struct {
 	//
 	// false
 	UseCoupon *bool `json:"UseCoupon,omitempty" xml:"UseCoupon,omitempty"`
-	// Is coupon used? Valid values:
+	// Specifies whether to use a coupon. Valid values:
 	//
 	// - **false**: No.
 	//
@@ -74,7 +74,7 @@ type SaveBatchTaskForCreatingOrderRedeemRequest struct {
 	//
 	// false
 	UsePromotion *bool `json:"UsePromotion,omitempty" xml:"UsePromotion,omitempty"`
-	// User IP address. You can set it to **127.0.0.1**.
+	// The IP address of the user. You can set this parameter to **127.0.0.1**.
 	//
 	// example:
 	//
@@ -167,13 +167,13 @@ func (s *SaveBatchTaskForCreatingOrderRedeemRequest) Validate() error {
 }
 
 type SaveBatchTaskForCreatingOrderRedeemRequestOrderRedeemParam struct {
-	// Current expiration date of the domain name, represented as the number of milliseconds from 00:00 UTC on January 1, 1970, to the domain’s current expiration date.
+	// The current expiration date of the domain name. The value is calculated as the number of milliseconds between 00:00:00 UTC on January 1, 1970 and the current expiration date of the domain name.
 	//
 	// example:
 	//
 	// 000000
 	CurrentExpirationDate *int64 `json:"CurrentExpirationDate,omitempty" xml:"CurrentExpirationDate,omitempty"`
-	// Domain name. If multiple domain names are involved, pass a domain name list. You can obtain the domain name list by using the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) API.
+	// The domain name. If multiple domain names are involved, pass a list of domain names. You can obtain the domain name list by calling the [QueryDomainList](https://help.aliyun.com/document_detail/67712.html) operation.
 	//
 	// example:
 	//

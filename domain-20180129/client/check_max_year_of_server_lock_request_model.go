@@ -20,11 +20,11 @@ type iCheckMaxYearOfServerLockRequest interface {
 }
 
 type CheckMaxYearOfServerLockRequest struct {
-	// Type of purchase operation. Valid values:
+	// The service type to purchase. Valid values:
 	//
-	// - activate: new registration
+	// - activate: New registration
 	//
-	// - renew: renewal
+	// - renew: Renewal
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type CheckMaxYearOfServerLockRequest struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// Language of error messages returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - zh: Chinese
 	//
@@ -52,7 +52,7 @@ type CheckMaxYearOfServerLockRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// User IP address.
+	// The IP address of the user.
 	//
 	// example:
 	//

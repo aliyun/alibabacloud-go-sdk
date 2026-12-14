@@ -18,7 +18,7 @@ type iBatchFuzzyMatchDomainSensitiveWordRequest interface {
 }
 
 type BatchFuzzyMatchDomainSensitiveWordRequest struct {
-	// Domain name keywords, separated by commas (,).
+	// The domain name keywords. Separate multiple keywords with commas (,).
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type BatchFuzzyMatchDomainSensitiveWordRequest struct {
 	//
 	// example.com,aliyundoc.com
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// Language of the error message returned by the API. Valid values:
+	// The language of the error message returned by the API operation. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -38,7 +38,7 @@ type BatchFuzzyMatchDomainSensitiveWordRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// User IP.
+	// The IP address of the user.
 	//
 	// example:
 	//

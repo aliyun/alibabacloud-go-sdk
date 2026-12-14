@@ -19,7 +19,7 @@ type iTransferInCheckMailTokenResponseBody interface {
 
 type TransferInCheckMailTokenResponseBody struct {
 	FailList *TransferInCheckMailTokenResponseBodyFailList `json:"FailList,omitempty" xml:"FailList,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
