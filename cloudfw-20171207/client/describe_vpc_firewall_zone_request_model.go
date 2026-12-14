@@ -38,7 +38,7 @@ type DescribeVpcFirewallZoneRequest struct {
 	//
 	// TransitRouter
 	Environment *string `json:"Environment,omitempty" xml:"Environment,omitempty"`
-	// The language type.
+	// The language.
 	//
 	// example:
 	//
