@@ -56,7 +56,7 @@ type CreateMissionRequest struct {
 	//
 	// Daily inspection task
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// Specifies whether the mission is enabled. Default value: true. You cannot set this parameter to false during creation if an event-type blueprint is configured.
+	// Specifies whether the mission is enabled. Default value: true. You cannot set this parameter to false during creation when an event-type blueprint is configured.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// The name of the mission. The name can contain lowercase letters, digits, hyphens (-), and underscores (_). It must start with a lowercase letter or a digit and can be up to 64 characters in length.
 	//
@@ -66,11 +66,11 @@ type CreateMissionRequest struct {
 	//
 	// daily-ops-mission
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The notification configuration for a mission, including a list of CloudMonitor notification recipient IDs (the total number of recipients excluding connectors must not exceed 10) and IM connector receiving targets.
+	// The mission notification configuration, which includes a list of CloudMonitor notification recipient IDs (the total count excluding connectors must not exceed 10) and IM connector receiving targets.
 	Notification *CreateMissionRequestNotification `json:"notification,omitempty" xml:"notification,omitempty" type:"Struct"`
-	// The notification policy configuration for the mission, including the event routing region, workspace, and human-in-the-loop (HIL) notification channels.
+	// The mission notification policy configuration, which includes the event routing region, workspace, and human-in-the-loop (HIL) notification channels.
 	NotificationPolicy *CreateMissionRequestNotificationPolicy `json:"notificationPolicy,omitempty" xml:"notificationPolicy,omitempty" type:"Struct"`
-	// The custom variable key-value pairs at the mission level. The value is a JSON object with string values. You can optionally specify workspace or project as the default observability context. If specified, resource ownership is verified. You can also optionally specify region to indicate the region where the workspace resides.
+	// The mission-level custom variable key-value pairs in a JSON object with string values. You can optionally specify workspace or project as the default observability context, which triggers resource ownership verification. You can also optionally specify region to indicate the region of the workspace.
 	//
 	// example:
 	//
@@ -205,7 +205,7 @@ type CreateMissionRequestBlueprint struct {
 	Calendar []*CreateMissionRequestBlueprintCalendar `json:"calendar,omitempty" xml:"calendar,omitempty" type:"Repeated"`
 	// The list of cron timed scheduling blueprints.
 	Cron []*CreateMissionRequestBlueprintCron `json:"cron,omitempty" xml:"cron,omitempty" type:"Repeated"`
-	// The list of event-triggered blueprints based on log or workspace events.
+	// The list of event-triggered blueprints based on logs or workspace events.
 	Event []*CreateMissionRequestBlueprintEvent `json:"event,omitempty" xml:"event,omitempty" type:"Repeated"`
 }
 
@@ -276,13 +276,7 @@ func (s *CreateMissionRequestBlueprint) Validate() error {
 }
 
 type CreateMissionRequestBlueprintCalendar struct {
-	// (Reserved field. Not supported.) The concurrent execution policy. Valid values:
-	//
-	// - skip: Skips the current trigger if the previous task is not completed.
-	//
-	// - queue: Queues the task for execution.
-	//
-	// Default value: skip.
+	// (Reserved field. Not supported.) The concurrent execution policy. Valid values: skip (skips the current trigger if the previous task is not completed) and queue (queues the task for execution). Default value: skip.
 	//
 	// example:
 	//
@@ -473,13 +467,7 @@ func (s *CreateMissionRequestBlueprintCalendar) Validate() error {
 }
 
 type CreateMissionRequestBlueprintCron struct {
-	// The concurrent execution policy. Valid values:
-	//
-	// - skip: Skips the current trigger if the previous task is not completed.
-	//
-	// - queue: Queues the task for execution.
-	//
-	// Default value: skip.
+	// The concurrent execution policy. Valid values: skip (skips the current trigger if the previous task is not completed) and queue (queues the task for execution). Default value: skip.
 	//
 	// example:
 	//
@@ -670,19 +658,13 @@ func (s *CreateMissionRequestBlueprintCron) Validate() error {
 }
 
 type CreateMissionRequestBlueprintEvent struct {
-	// The concurrent execution control policy for event triggers. Settings:
-	//
-	// - skip: Skips the current trigger if the number of nodes in concurrent execution reaches the maxConcurrency value.
-	//
-	// - queue: Does not currently queue nodes, but will execute them as direct triggers.
-	//
-	// Default value: skip.
+	// The concurrent execution control policy for event triggers. When Settings is skip, if the number of nodes in concurrent execution has reached maxConcurrency, the current trigger is skipped. When Settings is queue, nodes are not currently queued and are triggered to execute directly. Default value: skip.
 	//
 	// example:
 	//
 	// skip
 	ConcurrencyPolicy *string `json:"concurrencyPolicy,omitempty" xml:"concurrencyPolicy,omitempty"`
-	// The event aggregation debounce time window in seconds. Valid values: 60 to 3600. Default value: 300.
+	// The debounce time window for event aggregation in seconds. Valid values: 60 to 3600. Default value: 300.
 	//
 	// example:
 	//
@@ -706,7 +688,7 @@ type CreateMissionRequestBlueprintEvent struct {
 	//
 	// event-daily-check
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The name of the Simple Log Service Logstore to which the event source belongs. You must specify this parameter together with project.
+	// The name of the Simple Log Service (SLS) Logstore to which the event source belongs. This parameter must be specified together with project.
 	//
 	// example:
 	//
@@ -724,7 +706,7 @@ type CreateMissionRequestBlueprintEvent struct {
 	//
 	// 1
 	Priority *int32 `json:"priority,omitempty" xml:"priority,omitempty"`
-	// The name of the Simple Log Service project to which the event source belongs. You must specify this parameter together with logstore.
+	// The name of the Simple Log Service (SLS) project to which the event source belongs. This parameter must be specified together with logstore.
 	//
 	// example:
 	//
@@ -736,13 +718,13 @@ type CreateMissionRequestBlueprintEvent struct {
 	//
 	// Check the error logs and latency metrics of core services over the past 24 hours and output an inspection summary
 	Prompt *string `json:"prompt,omitempty" xml:"prompt,omitempty"`
-	// The Search Processing Language (SPL) statement for event filtering. The statement must start with an asterisk (*) and use pipe filtering, such as 	- | where level = \"ERROR\". If you leave this parameter empty, all events are forwarded.
+	// The Search Processing Language (SPL) statement for event filtering. The statement must start with an asterisk (*) and use pipe filtering, such as 	- | where level = \"ERROR\". If left empty, all events are forwarded.
 	//
 	// example:
 	//
 	// 	- | where level = \"ERROR\"
 	Spl *string `json:"spl,omitempty" xml:"spl,omitempty"`
-	// The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers currently do not cancel tasks based on this timeout value. This value is only used to check the time window for incomplete tasks when manually triggered by using RunMissionTask.
+	// The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers do not currently cancel tasks based on this timeout value. This value is only used to check the time window for incomplete tasks when manually triggered by using RunMissionTask.
 	//
 	// example:
 	//
@@ -754,7 +736,7 @@ type CreateMissionRequestBlueprintEvent struct {
 	//
 	// {"workspace":"default-workspace","env":"prod"}
 	Variables map[string]interface{} `json:"variables,omitempty" xml:"variables,omitempty"`
-	// The name of the observable workspace to which the listened events belong. You can specify this parameter or the project and logstore parameters, or use them together.
+	// The name of the observability workspace to which the listened events belong. You can specify this parameter or project/logstore, or use them together.
 	//
 	// example:
 	//
@@ -913,23 +895,23 @@ type CreateMissionRequestConfiguration struct {
 	//
 	// {"reportLanguage":"zh-CN"}
 	CustomConfig map[string]interface{} `json:"customConfig,omitempty" xml:"customConfig,omitempty"`
-	// Specifies whether to enable a logon-free sharing link for task report artifacts.
+	// Specifies whether to enable login-free sharing links for task report artifacts.
 	EnableShareToken *bool `json:"enableShareToken,omitempty" xml:"enableShareToken,omitempty"`
-	// The JSON string for model configuration. You can specify the provider and modelId parameters, which must be provided in pairs, as well as inference parameters such as temperature, maxTokens, contextWindow, enableThinking, thinkingBudget, preserveThinking, and reasoningEffort.
+	// The JSON string for model configuration. You can specify provider and modelId, which must be provided in pairs, as well as inference parameters such as temperature, maxTokens, contextWindow, enableThinking, thinkingBudget, preserveThinking, and reasoningEffort.
 	//
 	// example:
 	//
 	// {"provider":"qwen","modelId":"qwen3-max","temperature":0.3}
 	ModelConfig *string `json:"modelConfig,omitempty" xml:"modelConfig,omitempty"`
-	// The execution plan description of the mission in Markdown text. This parameter is optional and is used to guide task execution after configuration. If specified, the length must be 256 to 40,960 bytes.
+	// The execution plan description of the mission in Markdown text. This parameter is optional and is used to guide task execution after configuration. If not empty, the length must be 256 to 40,960 bytes.
 	//
 	// example:
 	//
 	// # Daily inspection plan
 	//
-	// 1. Check the error rate, concurrent requests, and latency changes of core services in the target workspace over the past 24 hours.
+	// 1. Check the error rate, latency changes, and concurrent traffic of core services in the target workspace over the past 24 hours.
 	//
-	// 2. Summarize anomaly alert and alerting records, locate the root cause, generate an inspection report, and send it to the notification channel.
+	// 2. Summarize anomaly alert and alerting, locate the root cause, generate an inspection report, and send it to the notification channel.
 	Plan *string `json:"plan,omitempty" xml:"plan,omitempty"`
 }
 
@@ -991,21 +973,21 @@ func (s *CreateMissionRequestConfiguration) Validate() error {
 }
 
 type CreateMissionRequestNotification struct {
-	// Reserved field. This field is not supported. The voice notification channel is currently disabled. Do not use this field.
+	// Reserved field. This field is not currently supported. The voice notification channel is disabled. Do not use this field.
 	Call []*string `json:"call,omitempty" xml:"call,omitempty" type:"Repeated"`
-	// The mapping of notification targets grouped by IM platform identifier (lowercase; valid values include dingtalk, feishu, lark, wecom, slack, and msteams).
+	// The mapping of notification receiving targets grouped by IM platform identifier. Supported lowercase identifiers include dingtalk, feishu, lark, wecom, slack, and msteams.
 	Connector map[string][]*MissionConnectorTarget `json:"connector,omitempty" xml:"connector,omitempty"`
-	// Reserved field. This field is not supported. The contact group notification channel is not currently active. Do not use this field.
+	// Reserved field. This field is not currently supported. The contact group notification channel is not active. Do not use this field.
 	ContactGroup []*string `json:"contactGroup,omitempty" xml:"contactGroup,omitempty" type:"Repeated"`
 	// The list of CloudMonitor DingTalk chatbot IDs.
 	Dingtalk []*string `json:"dingtalk,omitempty" xml:"dingtalk,omitempty" type:"Repeated"`
-	// The list of CloudMonitor contact IDs. The contacts must have email addresses configured.
+	// The list of CloudMonitor contact IDs. The contacts must have an email address configured.
 	Email []*string `json:"email,omitempty" xml:"email,omitempty" type:"Repeated"`
 	// The list of CloudMonitor Lark chatbot IDs.
 	Feishu []*string `json:"feishu,omitempty" xml:"feishu,omitempty" type:"Repeated"`
 	// The list of CloudMonitor Slack chatbot IDs.
 	Slack []*string `json:"slack,omitempty" xml:"slack,omitempty" type:"Repeated"`
-	// The list of CloudMonitor contact IDs. The contacts must have phone numbers configured.
+	// The list of CloudMonitor contact IDs. The contacts must have a mobile phone number configured.
 	Sms []*string `json:"sms,omitempty" xml:"sms,omitempty" type:"Repeated"`
 	// The list of CloudMonitor custom alert webhook IDs.
 	Webhook []*string `json:"webhook,omitempty" xml:"webhook,omitempty" type:"Repeated"`
@@ -1116,9 +1098,9 @@ func (s *CreateMissionRequestNotification) Validate() error {
 }
 
 type CreateMissionRequestNotificationPolicy struct {
-	// The mapping of human-in-the-loop (HIL) interactive card targets grouped by IM platform identifier (lowercase; valid values include dingtalk, feishu, lark, wecom, slack, and msteams).
+	// The mapping of human-in-the-loop (HIL) interactive card receiving targets grouped by IM platform identifier. Supported lowercase identifiers include dingtalk, feishu, lark, wecom, slack, and msteams.
 	HilChannels map[string][]*MissionConnectorTarget `json:"hilChannels,omitempty" xml:"hilChannels,omitempty"`
-	// The region ID associated with the notification policy. This parameter must be specified together with workspace.
+	// The ID of the region associated with the notification policy. This parameter must be specified together with workspace.
 	//
 	// example:
 	//

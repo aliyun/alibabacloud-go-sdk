@@ -897,7 +897,7 @@ func (client *Client) DeleteMcpServiceWithContext(ctx context.Context, name *str
 //
 // Description:
 //
-// Deletes a specified mission and its associated scheduling configurations.
+// Deletes the specified mission and its associated scheduling configurations.
 //
 // @param request - DeleteMissionRequest
 //
@@ -1543,11 +1543,11 @@ func (client *Client) GetMcpServiceWithContext(ctx context.Context, name *string
 
 // Summary:
 //
-// Queries the complete configuration information of a specified mission.
+// Queries the full configuration of a specified mission.
 //
 // Description:
 //
-// Queries the complete definition of a mission by name, including its basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
+// Queries the complete definition of a mission by its name, including the basic information, scheduling blueprint, runtime configuration, variables, and notification policies.
 //
 // @param request - GetMissionRequest
 //
@@ -2085,7 +2085,7 @@ func (client *Client) ListMcpServicesWithContext(ctx context.Context, name *stri
 //
 // Description:
 //
-// Queries the list of missions under the current account by using paging. You can filter the results by digital employee name.
+// Performs a paged query to list missions under the current account. Supports paging and filtering by digital employee name.
 //
 // @param request - ListMissionsRequest
 //
@@ -2295,6 +2295,77 @@ func (client *Client) ListSatellitesWithContext(ctx context.Context, name *strin
 
 // Summary:
 //
+// Lists the tasks of a mission.
+//
+// Description:
+//
+// Performs a paging query for tasks under a specified mission. Supports filtering by blueprint ID, task status, and trigger time range, and summarizes the number of tasks by status. Tasks are returned in descending order of trigger time.
+//
+// @param request - ListTasksRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListTasksResponse
+func (client *Client) ListTasksWithContext(ctx context.Context, name *string, request *ListTasksRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListTasksResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BlueprintId) {
+		query["blueprintId"] = request.BlueprintId
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["endTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["startTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListTasks"),
+		Version:     dara.String("2026-04-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/mission/" + dara.PercentEncode(dara.StringValue(name)) + "/tasks"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListTasksResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Lists sessions.
 //
 // Description:
@@ -2421,7 +2492,7 @@ func (client *Client) RecheckSatelliteExtensionWithContext(ctx context.Context, 
 //
 // Description:
 //
-// Immediately triggers a task execution for an enabled blueprint under a specified Mission and returns the generated session ID and task ID.
+// Immediately triggers a task execution for an enabled blueprint under the specified Mission and returns the generated session ID and task ID.
 //
 // @param request - RunMissionTaskRequest
 //
@@ -2775,7 +2846,7 @@ func (client *Client) UpdateMcpServiceWithContext(ctx context.Context, name *str
 //
 // Description:
 //
-// Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and sub-fields under configuration that are not passed in retain their original values. The digitalEmployeeName and variables fields cannot be modified.
+// Updates the display name, description, enablement status, scheduling blueprint, runtime configuration, and notification configuration of a specified mission. Top-level configuration objects and subfields under configuration that are not provided retain their original values. The digitalEmployeeName and variables fields cannot be modified.
 //
 // @param request - UpdateMissionRequest
 //

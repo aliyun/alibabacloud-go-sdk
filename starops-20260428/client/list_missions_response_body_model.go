@@ -22,7 +22,7 @@ type iListMissionsResponseBody interface {
 }
 
 type ListMissionsResponseBody struct {
-	// The actual maximum number of records returned per page in this query.
+	// The actual maximum number of records returned per page for this query.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type ListMissionsResponseBodyMissions struct {
 	//
 	// apm
 	CloudProduct *string `json:"cloudProduct,omitempty" xml:"cloudProduct,omitempty"`
-	// The creation time of the mission, in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).
+	// The time when the mission was created. The time is in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -143,7 +143,7 @@ type ListMissionsResponseBodyMissions struct {
 	//
 	// Daily inspection task
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// Indicates whether the mission is enabled.
+	// Specifies whether the mission is enabled overall.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// The mission name. The name can contain lowercase letters, digits, hyphens (-), and underscores (_). It must start with a lowercase letter or a digit and can be up to 64 characters in length.
 	//
@@ -153,7 +153,7 @@ type ListMissionsResponseBodyMissions struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The notification policy configuration for the mission, including the event routing region, workspace, and human-in-the-loop (HIL) notification channels.
 	NotificationPolicy *ListMissionsResponseBodyMissionsNotificationPolicy `json:"notificationPolicy,omitempty" xml:"notificationPolicy,omitempty" type:"Struct"`
-	// The last update time of the mission, in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).
+	// The time when the mission was last updated. The time is in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ).
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -268,15 +268,15 @@ func (s *ListMissionsResponseBodyMissions) Validate() error {
 }
 
 type ListMissionsResponseBodyMissionsNotificationPolicy struct {
-	// The mapping of human-in-the-loop (HIL) interactive card recipients, grouped by IM platform identifier. The identifier must be in lowercase. Valid values: dingtalk, feishu, lark, wecom, slack, and msteams.
+	// The mapping of human-in-the-loop (HIL) interactive card receiving targets, grouped by IM platform identifier. The identifiers are in lowercase and support dingtalk, feishu, lark, wecom, slack, and msteams.
 	HilChannels map[string][]*MissionConnectorTarget `json:"hilChannels,omitempty" xml:"hilChannels,omitempty"`
-	// The ID of the region associated with the notification policy. This parameter must be specified together with workspace.
+	// The ID of the region associated with the notification policy. It must be specified together with the workspace.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The name of the observability workspace associated with the notification policy. This parameter must be specified together with region.
+	// The name of the observability workspace associated with the notification policy. It must be specified together with the region.
 	//
 	// example:
 	//

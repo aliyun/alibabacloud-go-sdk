@@ -32,7 +32,7 @@ type iUpdateMissionRequest interface {
 type UpdateMissionRequest struct {
 	// The scheduling blueprint configuration of the mission. Currently, cron (scheduled) and event (event-triggered) types are supported. The calendar type is not supported. A single mission can have up to 10 blueprints. When updating, the type of an existing blueprint cannot be changed. For the event type, the workspace, project, and logstore fields cannot be modified.
 	Blueprint *UpdateMissionRequestBlueprint `json:"blueprint,omitempty" xml:"blueprint,omitempty" type:"Struct"`
-	// The runtime configuration of the mission. Sub-fields that are not passed in retain their original values.
+	// The runtime configuration of the mission. Subfields that are not provided retain their original values.
 	Configuration *UpdateMissionRequestConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty" type:"Struct"`
 	// The description of the mission. The description can be up to 512 characters in length.
 	//
@@ -40,7 +40,7 @@ type UpdateMissionRequest struct {
 	//
 	// Automatically checks the health status of core services daily and summarizes alerts
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The name of the associated digital employee. You must pass in the original digital employee name when calling this operation. This field cannot be modified through the update operation.
+	// The name of the associated digital employee. You must pass the original digital employee name when calling this operation. This field cannot be modified through the update operation.
 	//
 	// This parameter is required.
 	//
@@ -54,13 +54,13 @@ type UpdateMissionRequest struct {
 	//
 	// Daily inspection task
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The overall enablement status of the mission. Setting this parameter to true or false synchronously starts or stops the subordinate blueprints. If you do not specify this parameter, the original status is retained.
+	// Specifies the overall enablement status of the mission. Setting this parameter to true or false synchronously starts or stops the subordinate blueprints. If this parameter is not specified, the original status is retained.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The notification configuration for a mission, which includes a list of CloudMonitor notification recipient IDs (up to 10 recipients, excluding connectors) and IM connector receiving targets.
+	// The mission notification configuration, including a list of CloudMonitor notification recipient IDs (the total number of recipients, excluding connectors, must not exceed 10) and IM connector receiving targets.
 	Notification *UpdateMissionRequestNotification `json:"notification,omitempty" xml:"notification,omitempty" type:"Struct"`
-	// The notification policy configuration for the mission, which includes the event routing region, workspace, and human-in-the-loop (HIL) notification channels.
+	// The mission notification policy configuration, which includes the event routing region, workspace, and human-in-the-loop (HIL) notification channels.
 	NotificationPolicy *UpdateMissionRequestNotificationPolicy `json:"notificationPolicy,omitempty" xml:"notificationPolicy,omitempty" type:"Struct"`
-	// The custom variables at the mission level. The variables are key-value pairs in a JSON object, where the values are strings. The variables cannot be modified after creation. If you pass this field during an update, it is ignored and the original values are retained.
+	// The mission-level custom variable key-value pairs (JSON object, where values are strings). These variables cannot be modified after creation. If this field is passed during an update, it is ignored and the original values are retained.
 	//
 	// example:
 	//
@@ -182,7 +182,7 @@ func (s *UpdateMissionRequest) Validate() error {
 }
 
 type UpdateMissionRequestBlueprint struct {
-	// Reserved field. Not supported. The list of calendar-based scheduling blueprints. Do not use this field.
+	// Reserved field. Not currently supported. The list of calendar-based scheduled blueprints. Do not use this field.
 	Calendar []*UpdateMissionRequestBlueprintCalendar `json:"calendar,omitempty" xml:"calendar,omitempty" type:"Repeated"`
 	// The list of cron timed scheduling blueprints.
 	Cron []*UpdateMissionRequestBlueprintCron `json:"cron,omitempty" xml:"cron,omitempty" type:"Repeated"`
@@ -257,7 +257,7 @@ func (s *UpdateMissionRequestBlueprint) Validate() error {
 }
 
 type UpdateMissionRequestBlueprintCalendar struct {
-	// (Reserved field. Not supported.) The concurrent execution policy. Valid values:
+	// (Reserved field. Not currently supported.) The concurrent execution policy. Valid values:
 	//
 	// - skip: Skips the current trigger if the previous task is not completed.
 	//
@@ -269,63 +269,63 @@ type UpdateMissionRequestBlueprintCalendar struct {
 	//
 	// skip
 	ConcurrencyPolicy *string `json:"concurrencyPolicy,omitempty" xml:"concurrencyPolicy,omitempty"`
-	// (Reserved field. Not supported.) The trigger delay time in seconds. Valid values: 0 to 86400. Default value: 0.
+	// (Reserved field. Not currently supported.) The trigger delay time in seconds. Valid values: 0 to 86400. Default value: 0.
 	//
 	// example:
 	//
 	// 0
 	Delay *int32 `json:"delay,omitempty" xml:"delay,omitempty"`
-	// (Reserved field. Not supported.) The description of the blueprint. The description can be up to 512 characters in length.
+	// (Reserved field. Not currently supported.) The description of the blueprint. The description can be up to 512 characters in length.
 	//
 	// example:
 	//
 	// Periodically checks the health status of core services daily and outputs an inspection report
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// (Reserved field. Not supported.) The display name of the blueprint. The name can be up to 255 characters in length.
+	// (Reserved field. Not currently supported.) The display name of the blueprint. The name can be up to 255 characters in length.
 	//
 	// example:
 	//
 	// Daily health inspection
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// (Reserved field. Not supported.) The unique identifier of the blueprint. The ID must be unique within the current mission and can be 1 to 64 characters in length.
+	// (Reserved field. Not currently supported.) The unique identifier of the blueprint. The identifier must be unique within the current mission and can be 1 to 64 characters in length.
 	//
 	// example:
 	//
 	// calendar-daily-check
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// (Reserved field. Not supported.) The task scheduling priority. Valid values: 1 to 10. A larger value indicates a higher priority. Default value: 1.
+	// (Reserved field. Not currently supported.) The task scheduling priority. Valid values: 1 to 10. A larger value indicates a higher priority. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	Priority *int32 `json:"priority,omitempty" xml:"priority,omitempty"`
-	// (Reserved field. Not supported.) The execution instruction (prompt) passed to the digital employee when the task is triggered. The prompt can be up to 65,536 characters in length.
+	// (Reserved field. Not currently supported.) The execution instruction (prompt) passed to the digital employee when the task is triggered. The prompt can be up to 65,536 characters in length.
 	//
 	// example:
 	//
 	// Check the error logs and latency metrics of core services over the past 24 hours and output an inspection summary
 	Prompt *string `json:"prompt,omitempty" xml:"prompt,omitempty"`
-	// (Reserved field. Not supported.) The iCalendar RRULE recurrence rule expression that complies with RFC 5545. The expression can be up to 1,024 characters in length.
+	// (Reserved field. Not currently supported.) The iCalendar RRULE recurrence rule expression that complies with RFC 5545. The expression can be up to 1,024 characters in length.
 	//
 	// example:
 	//
 	// FREQ=WEEKLY;BYDAY=MO,WE,FR;BYHOUR=9;BYMINUTE=0
 	Rrule *string `json:"rrule,omitempty" xml:"rrule,omitempty"`
-	// (Reserved field. Not supported.) Specifies whether to trigger an execution immediately after creation or enablement. Do not use this field.
+	// (Reserved field. Not currently supported.) Specifies whether to trigger an execution immediately after creation or enablement. Do not use this field.
 	RunImmediately *bool `json:"runImmediately,omitempty" xml:"runImmediately,omitempty"`
-	// (Reserved field. Not supported.) The scheduling time zone. The format is ±HHMM. Default value: +0800.
+	// (Reserved field. Not currently supported.) The scheduling time zone. The format is ±HHMM. Default value: +0800.
 	//
 	// example:
 	//
 	// +0800
 	TimeZone *string `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
-	// (Reserved field. Not supported.) The timeout period for a single task execution in seconds. Valid values: 60 to 7200. Default value: 3600.
+	// (Reserved field. Not currently supported.) The timeout period for a single task execution in seconds. Valid values: 60 to 7200. Default value: 3600.
 	//
 	// example:
 	//
 	// 3600
 	TimeoutSeconds *int32 `json:"timeoutSeconds,omitempty" xml:"timeoutSeconds,omitempty"`
-	// (Reserved field. Not supported.) The custom variable key-value pairs passed to the blueprint task. The variables are specified as a JSON object where values are strings.
+	// (Reserved field. Not currently supported.) The custom variable key-value pairs passed to the blueprint task. The variables are specified as a JSON object where values are strings.
 	//
 	// example:
 	//
@@ -490,7 +490,7 @@ type UpdateMissionRequestBlueprintCron struct {
 	//
 	// Daily health inspection
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The unique identifier of the blueprint. The ID must be unique within the current mission and can be 1 to 64 characters in length.
+	// The unique identifier of the blueprint. The identifier must be unique within the current mission and can be 1 to 64 characters in length.
 	//
 	// example:
 	//
@@ -508,7 +508,7 @@ type UpdateMissionRequestBlueprintCron struct {
 	//
 	// Check the error logs and latency metrics of core services over the past 24 hours and output an inspection summary
 	Prompt *string `json:"prompt,omitempty" xml:"prompt,omitempty"`
-	// Reserved field. Not supported. Specifies whether to trigger an execution immediately after creation or enablement. Do not use this field.
+	// Reserved field. Not currently supported. Specifies whether to trigger an execution immediately after creation or enablement. Do not use this field.
 	RunImmediately *bool `json:"runImmediately,omitempty" xml:"runImmediately,omitempty"`
 	// The scheduling time zone. The format is ±HHMM. Default value: +0800.
 	//
@@ -651,11 +651,11 @@ func (s *UpdateMissionRequestBlueprintCron) Validate() error {
 }
 
 type UpdateMissionRequestBlueprintEvent struct {
-	// The concurrent execution control policy for event triggers. Valid values:
+	// The concurrent control policy for event triggers. Valid values:
 	//
-	// - skip: Skips the current trigger if the number of concurrent tasks has reached maxConcurrency.
+	// - skip: If set to skip, the current trigger is skipped when the number of tasks that execute concurrently reaches maxConcurrency.
 	//
-	// - queue: Does not queue tasks currently and processes them as direct triggers.
+	// - queue: If set to queue, tasks are not currently queued and are processed as direct triggers.
 	//
 	// Default value: skip.
 	//
@@ -663,7 +663,7 @@ type UpdateMissionRequestBlueprintEvent struct {
 	//
 	// skip
 	ConcurrencyPolicy *string `json:"concurrencyPolicy,omitempty" xml:"concurrencyPolicy,omitempty"`
-	// The debounce time window for event aggregation in seconds. Valid values: 60 to 3600. Default value: 300.
+	// The event aggregation debounce time window in seconds. Valid values: 60 to 3600. Default value: 300.
 	//
 	// example:
 	//
@@ -681,7 +681,7 @@ type UpdateMissionRequestBlueprintEvent struct {
 	//
 	// Daily health inspection
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The unique identifier of the blueprint. The ID must be unique within the current mission and can be 1 to 64 characters in length.
+	// The unique identifier of the blueprint. The identifier must be unique within the current mission and can be 1 to 64 characters in length.
 	//
 	// example:
 	//
@@ -717,13 +717,13 @@ type UpdateMissionRequestBlueprintEvent struct {
 	//
 	// Check the error logs and latency metrics of core services over the past 24 hours and output an inspection summary
 	Prompt *string `json:"prompt,omitempty" xml:"prompt,omitempty"`
-	// The Search Processing Language (SPL) statement for event filtering. The statement must start with an asterisk (*) and use pipe filtering, such as 	- | where level = \"ERROR\". If this field is left empty, all events are forwarded.
+	// The Search Processing Language (SPL) statement for event filtering. The statement must start with an asterisk (*) and use pipe filtering (for example, 	- | where level = \"ERROR\"). If left empty, all events are forwarded.
 	//
 	// example:
 	//
 	// 	- | where level = \"ERROR\"
 	Spl *string `json:"spl,omitempty" xml:"spl,omitempty"`
-	// The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers do not currently enforce timeout cancellation based on this value. It is only used to check the time window for incomplete tasks when manually triggered through RunMissionTask.
+	// The task timeout period in seconds. Valid values: 60 to 7200. Default value: 3600. Automatic event triggers currently do not cancel tasks based on this timeout value. This value is only used to check the time window for incomplete tasks when manually triggered through RunMissionTask.
 	//
 	// example:
 	//
@@ -735,7 +735,7 @@ type UpdateMissionRequestBlueprintEvent struct {
 	//
 	// {"workspace":"default-workspace","env":"prod"}
 	Variables map[string]interface{} `json:"variables,omitempty" xml:"variables,omitempty"`
-	// The name of the observable workspace to which the listened events belong. You can specify this field alone or in combination with project and logstore.
+	// The name of the observability workspace to which the monitored events belong. Specify either this field or project/logstore, or use them in combination.
 	//
 	// example:
 	//
@@ -882,7 +882,7 @@ func (s *UpdateMissionRequestBlueprintEvent) Validate() error {
 }
 
 type UpdateMissionRequestConfiguration struct {
-	// Reserved field. Not supported. The maximum credit quota for the mission. Currently, this value is only saved and displayed, and does not trigger quota interception. Do not rely on this field.
+	// Reserved field. Not currently supported. The maximum credit quota for the mission. Currently, this value is only saved and displayed, and does not trigger quota interception. Do not rely on this field.
 	//
 	// example:
 	//
@@ -894,15 +894,15 @@ type UpdateMissionRequestConfiguration struct {
 	//
 	// {"reportLanguage":"zh-CN"}
 	CustomConfig map[string]interface{} `json:"customConfig,omitempty" xml:"customConfig,omitempty"`
-	// Specifies whether to enable login-free sharing links for task report artifacts.
+	// Specifies whether to enable a login-free sharing link for task report artifacts.
 	EnableShareToken *bool `json:"enableShareToken,omitempty" xml:"enableShareToken,omitempty"`
-	// The JSON string for model configuration. Supports specifying provider and modelId (must be provided in pairs), as well as inference parameters such as temperature, maxTokens, contextWindow, enableThinking, thinkingBudget, preserveThinking, and reasoningEffort.
+	// The JSON string for model configuration. Supports specifying provider and modelId (which must be provided in pairs), as well as inference parameters such as temperature, maxTokens, contextWindow, enableThinking, thinkingBudget, preserveThinking, and reasoningEffort.
 	//
 	// example:
 	//
 	// {"provider":"qwen","modelId":"qwen3-max","temperature":0.3}
 	ModelConfig *string `json:"modelConfig,omitempty" xml:"modelConfig,omitempty"`
-	// The execution plan description of the mission in Markdown text. This field is optional and is used to guide task execution after configuration. When not empty, the length must be 256 to 40,960 bytes.
+	// The execution plan description of the mission in Markdown text. This field is optional. If configured, it is used to guide task execution. If not empty, the length must be 256 to 40,960 bytes.
 	//
 	// example:
 	//
@@ -910,7 +910,7 @@ type UpdateMissionRequestConfiguration struct {
 	//
 	// 1. Check the error rate and latency changes of core services in the target workspace over the past 24 hours.
 	//
-	// 2. Summarize anomaly alerts, locate the root cause, generate an inspection report, and send it to the notification channel.
+	// 2. Summarize anomaly alerting and locate the root cause, generate an inspection report, and send it to the notification channel.
 	Plan *string `json:"plan,omitempty" xml:"plan,omitempty"`
 }
 
@@ -972,21 +972,21 @@ func (s *UpdateMissionRequestConfiguration) Validate() error {
 }
 
 type UpdateMissionRequestNotification struct {
-	// Reserved field. This field is not supported. The voice notification channel is disabled. Do not use this field.
+	// Reserved field. This field is not currently supported. The voice notification channel is currently disabled. Do not use this field.
 	Call []*string `json:"call,omitempty" xml:"call,omitempty" type:"Repeated"`
-	// The mapping of notification receiving targets grouped by IM platform identifier in lowercase. Supported platforms include dingtalk, feishu, lark, wecom, slack, and msteams.
+	// The notification recipient mapping grouped by IM platform identifier (lowercase; supported values: dingtalk, feishu, lark, wecom, slack, and msteams).
 	Connector map[string][]*MissionConnectorTarget `json:"connector,omitempty" xml:"connector,omitempty"`
-	// Reserved field. This field is not supported. The contact group notification channel is not active. Do not use this field.
+	// Reserved field. This field is not currently supported. The contact group notification channel is not currently active. Do not use this field.
 	ContactGroup []*string `json:"contactGroup,omitempty" xml:"contactGroup,omitempty" type:"Repeated"`
 	// The list of CloudMonitor DingTalk chatbot IDs.
 	Dingtalk []*string `json:"dingtalk,omitempty" xml:"dingtalk,omitempty" type:"Repeated"`
-	// The list of CloudMonitor contact IDs. Each contact must have an email address configured.
+	// The list of CloudMonitor contact IDs (the contacts must have email addresses configured).
 	Email []*string `json:"email,omitempty" xml:"email,omitempty" type:"Repeated"`
 	// The list of CloudMonitor Lark bot IDs.
 	Feishu []*string `json:"feishu,omitempty" xml:"feishu,omitempty" type:"Repeated"`
 	// The list of CloudMonitor Slack bot IDs.
 	Slack []*string `json:"slack,omitempty" xml:"slack,omitempty" type:"Repeated"`
-	// The list of CloudMonitor contact IDs. Each contact must have a phone number configured.
+	// The list of CloudMonitor contact IDs (the contacts must have phone numbers configured).
 	Sms []*string `json:"sms,omitempty" xml:"sms,omitempty" type:"Repeated"`
 	// The list of CloudMonitor custom alert webhook IDs.
 	Webhook []*string `json:"webhook,omitempty" xml:"webhook,omitempty" type:"Repeated"`
@@ -1097,7 +1097,7 @@ func (s *UpdateMissionRequestNotification) Validate() error {
 }
 
 type UpdateMissionRequestNotificationPolicy struct {
-	// The mapping of human-in-the-loop (HIL) interactive card receiving targets grouped by IM platform identifier in lowercase. Supported platforms include dingtalk, feishu, lark, wecom, slack, and msteams.
+	// The human-in-the-loop (HIL) interactive card recipient mapping grouped by IM platform identifier (lowercase; supported values: dingtalk, feishu, lark, wecom, slack, and msteams).
 	HilChannels map[string][]*MissionConnectorTarget `json:"hilChannels,omitempty" xml:"hilChannels,omitempty"`
 	// The ID of the region associated with the notification policy. This parameter must be specified together with the workspace parameter.
 	//

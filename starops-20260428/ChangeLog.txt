@@ -1,3 +1,7 @@
+2026-12-14 Version: v1.5.0
+- Support API ListTasks.
+
+
 2026-12-11 Version: v1.4.0
 - Support API CreateMission.
 - Support API DeleteMission.
