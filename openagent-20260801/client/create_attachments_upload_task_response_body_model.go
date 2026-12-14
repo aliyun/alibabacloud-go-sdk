@@ -89,7 +89,7 @@ type CreateAttachmentsUploadTaskResponseBodyData struct {
 	//
 	// 2026-01-01T00:15:00Z
 	ExpiresAt *string `json:"expiresAt,omitempty" xml:"expiresAt,omitempty"`
-	// The attachment file ID, which is returned by the upload task creation API.
+	// The ID of the attachment file, returned by the upload task creation API.
 	//
 	// This parameter is required.
 	//
@@ -97,15 +97,15 @@ type CreateAttachmentsUploadTaskResponseBodyData struct {
 	//
 	// att_12345678
 	FileId *string `json:"fileId,omitempty" xml:"fileId,omitempty"`
-	// The set of signature fields required for form-based direct upload. When uploading the file, you must submit all key-value pairs as form fields exactly as they are.
+	// The set of signature fields required for direct form-based upload. When uploading the file, you must submit all key-value pairs as form fields exactly as they are.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// exampleKey
+	// {"key":"source/att_12345678.md","policy":"eyJleHBpcmF0aW9uIjoiMjAyNi0wMS0wMVQwMDoxNTowMFoifQ==","x-oss-signature-version":"OSS4-HMAC-SHA256"}
 	FormFields map[string]*string `json:"formFields,omitempty" xml:"formFields,omitempty"`
-	// The destination HTTPS URL for form-based direct upload of the file (HTTP POST multipart/form-data).
+	// The destination HTTPS URL for direct form-based upload of the file (HTTP POST multipart/form-data).
 	//
 	// This parameter is required.
 	//
@@ -113,7 +113,7 @@ type CreateAttachmentsUploadTaskResponseBodyData struct {
 	//
 	// https://example-bucket.oss-cn-hangzhou.aliyuncs.com
 	UploadUrl *string `json:"uploadUrl,omitempty" xml:"uploadUrl,omitempty"`
-	// The relative path of the file in the session workspace, which is consistent with the workspacePath returned when the upload task is created.
+	// The relative path of the file in the session workspace. This path is consistent with the workspacePath returned when the upload task is created.
 	//
 	// This parameter is required.
 	//

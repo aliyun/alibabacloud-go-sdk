@@ -103,7 +103,7 @@ type CreateSessionResponseBodyData struct {
 	//
 	// IDLE
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The time when the session was last updated, in ISO 8601 format.
+	// The last update time of the session in ISO 8601 format.
 	//
 	// example:
 	//

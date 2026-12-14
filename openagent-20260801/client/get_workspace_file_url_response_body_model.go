@@ -81,7 +81,7 @@ func (s *GetWorkspaceFileUrlResponseBody) Validate() error {
 }
 
 type GetWorkspaceFileUrlResponseBodyData struct {
-	// The temporary HTTPS download URL of the file. You can use an HTTP GET request to download the file content.
+	// The temporary HTTPS download URL for the file. You can use an HTTP GET request to download the file content.
 	//
 	// This parameter is required.
 	//
@@ -89,7 +89,7 @@ type GetWorkspaceFileUrlResponseBodyData struct {
 	//
 	// https://example-bucket.oss-cn-hangzhou.aliyuncs.com/output/report.md?OSSAccessKeyId=TMP.example&Expires=1767226500&Signature=exampleSig
 	DownloadUrl *string `json:"downloadUrl,omitempty" xml:"downloadUrl,omitempty"`
-	// The expiration time of the credential or download link in ISO 8601 format (UTC).
+	// The expiration time of the credential or download link, in ISO 8601 format (UTC).
 	//
 	// This parameter is required.
 	//

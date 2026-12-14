@@ -79,7 +79,7 @@ func (s *ListMessagesResponseBody) Validate() error {
 }
 
 type ListMessagesResponseBodyData struct {
-	// The latest context observation of the current session. It has the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.
+	// The latest context observation for the current session. It shares the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.
 	//
 	// if can be null:
 	// true
@@ -90,13 +90,13 @@ type ListMessagesResponseBodyData struct {
 	//
 	// example-next-token
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The ID of the session to which the messages belong.
+	// The ID of the session to which the message belongs.
 	//
 	// example:
 	//
 	// session_example_001
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// The message records returned in the timeline.
+	// The message records returned in chronological order.
 	Timeline []*ListMessagesResponseBodyDataTimeline `json:"timeline,omitempty" xml:"timeline,omitempty" type:"Repeated"`
 	// The number of timeline records on the current page, which is equal to the length of the timeline array.
 	//
@@ -208,7 +208,7 @@ type ListMessagesResponseBodyDataContextUsage struct {
 	//
 	// 31000
 	Used *int64 `json:"used,omitempty" xml:"used,omitempty"`
-	// The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. Results of 0 and greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.
+	// The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. The values 0 and results greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.
 	//
 	// if can be null:
 	// true
@@ -217,7 +217,7 @@ type ListMessagesResponseBodyDataContextUsage struct {
 	//
 	// 0.31
 	UsedPercentage *float64 `json:"usedPercentage,omitempty" xml:"usedPercentage,omitempty"`
-	// The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run is compared. A larger version indicates a newer observation.
+	// The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run. A larger version indicates a newer observation.
 	Version *ListMessagesResponseBodyDataContextUsageVersion `json:"version,omitempty" xml:"version,omitempty" type:"Struct"`
 }
 
@@ -390,7 +390,7 @@ type ListMessagesResponseBodyDataTimelineMessage struct {
 	//
 	// example_activity
 	ActivityType *string `json:"activityType,omitempty" xml:"activityType,omitempty"`
-	// The content of the message. The structure is determined by the message type.
+	// The message content. The structure is determined by the message type.
 	//
 	// example:
 	//
@@ -430,7 +430,7 @@ type ListMessagesResponseBodyDataTimelineMessage struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The resume input corresponding to the historical interrupt.
 	ResumeInput *ListMessagesResponseBodyDataTimelineMessageResumeInput `json:"resumeInput,omitempty" xml:"resumeInput,omitempty" type:"Struct"`
-	// The role of the message. Valid values: `user` (user message), `assistant` (assistant message), `tool` (tool result), `activity` (activity message), `reasoning` (reasoning message), and `interrupt` (interrupt record).
+	// The message role. Valid values: `user` (user message), `assistant` (assistant message), `tool` (tool result), `activity` (activity message), `reasoning` (reasoning message), and `interrupt` (interrupt record).
 	//
 	// example:
 	//
@@ -588,7 +588,7 @@ func (s *ListMessagesResponseBodyDataTimelineMessage) Validate() error {
 type ListMessagesResponseBodyDataTimelineMessageInterruptOutcome struct {
 	// The list of historical interrupts.
 	Interrupts []*ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts `json:"interrupts,omitempty" xml:"interrupts,omitempty" type:"Repeated"`
-	// The type of the interrupt result. The value is fixed as `interrupt`.
+	// The interrupt result type. The value is fixed as `interrupt`.
 	//
 	// example:
 	//
@@ -636,7 +636,7 @@ func (s *ListMessagesResponseBodyDataTimelineMessageInterruptOutcome) Validate()
 }
 
 type ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts struct {
-	// The supplementary business data of the interrupt.
+	// The supplementary business data for the interrupt.
 	Data *ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The expiration time of the interrupt, in RFC 3339 format.
 	//
@@ -654,7 +654,7 @@ type ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts struc
 	//
 	// example:
 	//
-	// Specify the target region
+	// Provide the target region
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// The extended metadata of the interrupt.
 	//
@@ -662,7 +662,7 @@ type ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts struc
 	//
 	// {}
 	Metadata map[string]interface{} `json:"metadata,omitempty" xml:"metadata,omitempty"`
-	// The reason for the interrupt. Valid values: `tool_call` (a tool invocation needs to be processed), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
+	// The reason for the interrupt. Valid values: `tool_call` (the tool invocation needs to be processed), `input_required` (user input is required), `confirmation` (confirmation is required), and `out_of_band_approval` (waiting for out-of-band approval).
 	//
 	// example:
 	//
@@ -774,7 +774,7 @@ func (s *ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterrupts) 
 type ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsData struct {
 	// The list of API operations that require approval.
 	ApiCalls []*ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataApiCalls `json:"apiCalls,omitempty" xml:"apiCalls,omitempty" type:"Repeated"`
-	// The ID of the associated approval request.
+	// The ID of the associated approval ticket.
 	//
 	// example:
 	//
@@ -888,7 +888,7 @@ type ListMessagesResponseBodyDataTimelineMessageInterruptOutcomeInterruptsDataAp
 	//
 	// ExampleAction
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// 待审批的命令原文
+	// The original command pending approval.
 	//
 	// example:
 	//
@@ -1034,7 +1034,7 @@ type ListMessagesResponseBodyDataTimelineMessageResumeInputResume struct {
 	//
 	// {"region":"cn-hangzhou"}
 	Payload interface{} `json:"payload,omitempty" xml:"payload,omitempty"`
-	// The response method for the interrupt. Valid values: `resolved` (the answer, confirmation, or tool result required by the interrupt has been submitted, including the `payload`) and `cancelled` (the interrupt has been canceled, excluding the `payload`).
+	// The response method for the current interrupt. Valid values: `resolved` (the answer, confirmation, or tool result required by the interrupt has been submitted, including the `payload`) and `cancelled` (the interrupt has been canceled, excluding the `payload`).
 	//
 	// example:
 	//
@@ -1102,7 +1102,7 @@ type ListMessagesResponseBodyDataTimelineMessageToolCalls struct {
 	//
 	// {}
 	Metadata map[string]interface{} `json:"metadata,omitempty" xml:"metadata,omitempty"`
-	// The type of the tool invocation. The value is fixed as `function`.
+	// The tool invocation type. The value is fixed as `function`.
 	//
 	// example:
 	//

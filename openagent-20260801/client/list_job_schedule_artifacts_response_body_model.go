@@ -24,23 +24,23 @@ type iListJobScheduleArtifactsResponseBody interface {
 }
 
 type ListJobScheduleArtifactsResponseBody struct {
-	// The paging list and statistics information of artifacts for the specified scheduled node.
+	// The paging list and statistics of artifacts for the specified scheduled task.
 	//
 	// This parameter is required.
 	Data *ListJobScheduleArtifactsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The business error code. This field is not returned when the request is successful.
+	// The business error code. This field is not returned if the request is successful.
 	//
 	// example:
 	//
 	// InvalidParameter
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The HTTP status code. This field is not returned when the request is successful.
+	// The HTTP status code. This field is not returned if the request is successful.
 	//
 	// example:
 	//
 	// 400
 	HttpStatusCode *int `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The error message. This field is not returned when the request is successful.
+	// The error message. This field is not returned if the request is successful.
 	//
 	// example:
 	//
@@ -136,7 +136,7 @@ type ListJobScheduleArtifactsResponseBodyData struct {
 	//
 	// This parameter is required.
 	Items []*ListJobScheduleArtifactsResponseBodyDataItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The maximum number of entries per page that takes effect for this query.
+	// The maximum number of records per page that takes effect for this query.
 	//
 	// This parameter is required.
 	//
@@ -155,7 +155,7 @@ type ListJobScheduleArtifactsResponseBodyData struct {
 	//
 	// eyJ2IjoyLCJpZCI6MTIzNDV9
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The total number of artifacts that meet the current filter conditions.
+	// The total number of artifacts that match the current filter conditions.
 	//
 	// This parameter is required.
 	//
@@ -223,7 +223,7 @@ func (s *ListJobScheduleArtifactsResponseBodyData) Validate() error {
 }
 
 type ListJobScheduleArtifactsResponseBodyDataItems struct {
-	// The file type of the artifact. Valid values: image, document, spreadsheet, ppt, html, code, and other.
+	// The file type of the artifact. Valid values: image (images), document (documents), spreadsheet (spreadsheets), ppt (presentations), html (web pages), code (code files), and other (others).
 	//
 	// This parameter is required.
 	//
@@ -296,7 +296,7 @@ type ListJobScheduleArtifactsResponseBodyDataItems struct {
 	//
 	// Daily cloud resource inspection
 	SourceName *string `json:"sourceName,omitempty" xml:"sourceName,omitempty"`
-	// The source type of the artifact. Valid values: CONVERSATION and SCHEDULED_TASK. This operation always returns SCHEDULED_TASK.
+	// The source type of the artifact. Valid values: CONVERSATION (regular conversation) and SCHEDULED_TASK (scheduled task). This operation always returns SCHEDULED_TASK.
 	//
 	// This parameter is required.
 	//

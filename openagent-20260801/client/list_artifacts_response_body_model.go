@@ -24,23 +24,23 @@ type iListArtifactsResponseBody interface {
 }
 
 type ListArtifactsResponseBody struct {
-	// The paging list and statistics information of artifacts in regular sessions.
+	// The paging list and statistics information of regular session artifacts.
 	//
 	// This parameter is required.
 	Data *ListArtifactsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The business error code. This field is not returned when the request is successful.
+	// The business error code. This field is not returned if the request is successful.
 	//
 	// example:
 	//
 	// InvalidParameter
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The HTTP status code. This field is not returned when the request is successful.
+	// The HTTP status code. This field is not returned if the request is successful.
 	//
 	// example:
 	//
 	// 400
 	HttpStatusCode *int `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The error message. This field is not returned when the request is successful.
+	// The error message. This field is not returned if the request is successful.
 	//
 	// example:
 	//
@@ -223,7 +223,7 @@ func (s *ListArtifactsResponseBodyData) Validate() error {
 }
 
 type ListArtifactsResponseBodyDataItems struct {
-	// The file type of the artifact. Valid values: image, document, spreadsheet, ppt, html, code, and other.
+	// The type of the artifact file. Valid values: image (images), document (documents), spreadsheet (spreadsheets), ppt (presentations), html (web pages), code (code), and other (others).
 	//
 	// This parameter is required.
 	//
@@ -239,7 +239,7 @@ type ListArtifactsResponseBodyDataItems struct {
 	//
 	// 12345
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The ID of the associated scheduled task execution instance. This value is always null for artifacts from regular sessions.
+	// The ID of the associated scheduled task execution instance. This value is always null for regular session artifacts.
 	//
 	// This parameter is required.
 	//
@@ -250,7 +250,7 @@ type ListArtifactsResponseBodyDataItems struct {
 	//
 	// ste_0123456789abcdef0123456789abcdef
 	JobExecutionId *string `json:"jobExecutionId,omitempty" xml:"jobExecutionId,omitempty"`
-	// The ID of the associated scheduled task. This value is always null for artifacts from regular sessions.
+	// The ID of the associated scheduled task. This value is always null for regular session artifacts.
 	//
 	// This parameter is required.
 	//
@@ -285,7 +285,7 @@ type ListArtifactsResponseBodyDataItems struct {
 	//
 	// outputs/report.pdf
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// The ID of the session to which the artifact belongs. You can use this ID together with the path to call GetWorkspaceFileUrl and obtain a temporary download URL.
+	// The ID of the session to which the artifact belongs. You can use this ID together with path to call GetWorkspaceFileUrl and obtain a temporary download URL.
 	//
 	// This parameter is required.
 	//
@@ -302,7 +302,7 @@ type ListArtifactsResponseBodyDataItems struct {
 	//
 	// example:
 	//
-	// Monthly resource inspection and analysis
+	// Monthly resource inspection analysis
 	SourceName *string `json:"sourceName,omitempty" xml:"sourceName,omitempty"`
 	// The source type of the artifact. Valid values: CONVERSATION (regular session) and SCHEDULED_TASK (scheduled task). This operation always returns CONVERSATION.
 	//

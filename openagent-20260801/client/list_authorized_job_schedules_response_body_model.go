@@ -24,7 +24,7 @@ type iListAuthorizedJobSchedulesResponseBody interface {
 }
 
 type ListAuthorizedJobSchedulesResponseBody struct {
-	// The paginated list of scheduled tasks for which you have artifact viewing permissions.
+	// The paginated list of scheduled tasks with artifact viewing permissions.
 	//
 	// This parameter is required.
 	Data *ListAuthorizedJobSchedulesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
@@ -54,7 +54,7 @@ type ListAuthorizedJobSchedulesResponseBody struct {
 	//
 	// 00000000-0000-4000-8000-000000000001
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request is successful. A value of true indicates success.
+	// Indicates whether the request is successful. A value of true indicates that the request is successful.
 	//
 	// This parameter is required.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
@@ -132,11 +132,11 @@ func (s *ListAuthorizedJobSchedulesResponseBody) Validate() error {
 }
 
 type ListAuthorizedJobSchedulesResponseBodyData struct {
-	// The list of scheduled tasks for which you have artifact viewing permissions and that have valid artifacts.
+	// The list of scheduled tasks for which you have artifact viewing permissions and that contain valid artifacts.
 	//
 	// This parameter is required.
 	JobSchedules []*ListAuthorizedJobSchedulesResponseBodyDataJobSchedules `json:"jobSchedules,omitempty" xml:"jobSchedules,omitempty" type:"Repeated"`
-	// The maximum number of entries per page that takes effect for this query.
+	// The maximum number of entries returned on a single page for the current query.
 	//
 	// This parameter is required.
 	//
@@ -206,7 +206,7 @@ func (s *ListAuthorizedJobSchedulesResponseBodyData) Validate() error {
 }
 
 type ListAuthorizedJobSchedulesResponseBodyDataJobSchedules struct {
-	// The ID of the scheduled task. You can pass this ID to ListJobScheduleArtifacts to query the list of artifacts under this task.
+	// The ID of the scheduled task. You can pass this ID to ListJobScheduleArtifacts to query the artifacts of the task.
 	//
 	// This parameter is required.
 	//
@@ -222,7 +222,7 @@ type ListAuthorizedJobSchedulesResponseBodyDataJobSchedules struct {
 	//
 	// Daily cloud resource inspection
 	JobScheduleName *string `json:"jobScheduleName,omitempty" xml:"jobScheduleName,omitempty"`
-	// The current scheduling expression of the scheduled task, such as a Cron expression, rate(...), or at(...).
+	// The current schedule expression of the scheduled task, such as a Cron expression, rate(...), or at(...).
 	//
 	// This parameter is required.
 	//
@@ -230,7 +230,7 @@ type ListAuthorizedJobSchedulesResponseBodyDataJobSchedules struct {
 	//
 	// 0 0 9 	- 	- ?
 	ScheduleExpression *string `json:"scheduleExpression,omitempty" xml:"scheduleExpression,omitempty"`
-	// The scheduling type. Valid values: CRON (Cron expression scheduling), RATE (fixed-interval scheduling), and AT (one-time trigger scheduling).
+	// The schedule type. Valid values: CRON (Cron expression-based scheduling), RATE (fixed-interval scheduling), and AT (one-time scheduling).
 	//
 	// This parameter is required.
 	//
@@ -238,7 +238,7 @@ type ListAuthorizedJobSchedulesResponseBodyDataJobSchedules struct {
 	//
 	// CRON
 	ScheduleType *string `json:"scheduleType,omitempty" xml:"scheduleType,omitempty"`
-	// The start time when the schedule takes effect, in ISO 8601 format with a time zone. If no start time is configured, null is returned.
+	// The start time when the schedule takes effect, in ISO 8601 format with time zone. If no start time is configured, null is returned.
 	//
 	// This parameter is required.
 	//
@@ -249,13 +249,7 @@ type ListAuthorizedJobSchedulesResponseBodyDataJobSchedules struct {
 	//
 	// 2026-01-01T09:00:00+08:00
 	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The enablement status of the scheduled task. Valid values:
-	//
-	// - Enabled: The task is enabled.
-	//
-	// - Disabled: The task is disabled.
-	//
-	// Enabled and disabled tasks are returned as long as they have valid artifacts.
+	// The status of the scheduled task. Valid values: Enabled and Disabled. Both enabled and disabled tasks are returned as long as they contain valid artifacts.
 	//
 	// This parameter is required.
 	//

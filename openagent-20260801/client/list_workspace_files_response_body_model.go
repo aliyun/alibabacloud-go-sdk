@@ -18,7 +18,7 @@ type iListWorkspaceFilesResponseBody interface {
 }
 
 type ListWorkspaceFilesResponseBody struct {
-	// The list of files in the session workspace and pagination information.
+	// The list of session workspace files and pagination information.
 	//
 	// This parameter is required.
 	Data *ListWorkspaceFilesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
@@ -83,7 +83,7 @@ func (s *ListWorkspaceFilesResponseBody) Validate() error {
 type ListWorkspaceFilesResponseBodyData struct {
 	// The list of workspace file entries.
 	Files []*ListWorkspaceFilesResponseBodyDataFiles `json:"files,omitempty" xml:"files,omitempty" type:"Repeated"`
-	// The maximum number of entries returned on a single page for this query.
+	// The maximum number of entries returned on a single page for the current query.
 	//
 	// This parameter is required.
 	//
@@ -91,7 +91,7 @@ type ListWorkspaceFilesResponseBodyData struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination cursor for the next page. If this value is empty or not returned, the last page has been reached.
+	// The pagination cursor for the next page. If this parameter is empty or not returned, the last page has been reached.
 	//
 	// example:
 	//

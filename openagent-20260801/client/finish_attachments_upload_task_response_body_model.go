@@ -34,7 +34,7 @@ type FinishAttachmentsUploadTaskResponseBody struct {
 	//
 	// 00000000-0000-4000-8000-000000000001
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful. A value of true indicates success.
+	// Indicates whether the request is successful. A value of true indicates success.
 	//
 	// This parameter is required.
 	//
