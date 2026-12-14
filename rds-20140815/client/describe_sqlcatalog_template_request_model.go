@@ -22,7 +22,7 @@ type iDescribeSQLCatalogTemplateRequest interface {
 }
 
 type DescribeSQLCatalogTemplateRequest struct {
-	// The ID of the ApsaraDB RDS instance.
+	// The RDS instance ID.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type DescribeSQLCatalogTemplateRequest struct {
 	//
 	// false
 	IncludeSQL *bool `json:"IncludeSQL,omitempty" xml:"IncludeSQL,omitempty"`
-	// The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
+	// The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type DescribeSQLCatalogTemplateRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the SQL template.
+	// The SQL template ID.
 	//
 	// This parameter is required.
 	//

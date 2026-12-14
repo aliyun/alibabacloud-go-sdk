@@ -24,7 +24,7 @@ type DescribeAuditStoragePriceRequest struct {
 	//
 	// 1.5
 	AssumedStorageGB *float32 `json:"AssumedStorageGB,omitempty" xml:"AssumedStorageGB,omitempty"`
-	// The instance ID. The instance must be an ApsaraDB RDS for MySQL instance that is owned by or authorized for the current caller. The region is determined by the endpoint. Example: rm-example.
+	// The instance ID. The instance must be an ApsaraDB RDS for MySQL instance owned by or authorized for the current caller. The region is determined by the endpoint. Example: rm-example.
 	//
 	// This parameter is required.
 	//

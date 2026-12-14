@@ -42,7 +42,7 @@ type CreateDdrInstanceResponseBody struct {
 	//
 	// 2038691****
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The port number of the new instance.
+	// The connection port of the new instance.
 	//
 	// > The **DBInstanceNetType*	- parameter determines whether the port is an internal port or a public port.
 	//

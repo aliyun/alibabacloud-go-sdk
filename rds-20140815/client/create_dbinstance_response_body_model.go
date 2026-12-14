@@ -38,21 +38,21 @@ type CreateDBInstanceResponseBody struct {
 	//
 	// rm-uf6wjk5****.mysql.rds.aliyuncs.com
 	ConnectionString *string `json:"ConnectionString,omitempty" xml:"ConnectionString,omitempty"`
-	// The ID of the instance. If you set the **Amount*	- parameter to a value greater than **1**, the IDs of the corresponding number of instances are returned and separated by commas.
+	// The instance ID. If the **Amount*	- parameter is set to a value greater than **1**, the corresponding number of instance IDs are returned and separated by commas.
 	//
 	// For example, if the **Amount*	- parameter is set to **3**, three instance IDs are returned. Example:
 	//
-	// `rm-uf6wjk5*****1, rm-uf6wjk5*****2, rm-uf6wjk5*****3`
+	// `rm-uf6wjk5*****1,rm-uf6wjk5*****2,rm-uf6wjk5*****3`
 	//
 	// example:
 	//
 	// rm-uf6wjk5****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// Indicates that the current request requires a precheck before the instance is created.
+	// Indicates whether the current request requires a precheck before creating the instance.
 	//
 	// 	- The value is fixed to **true**.
 	//
-	// 	- If no precheck is performed, this parameter is not returned.
+	// 	- This parameter is not returned if no precheck is performed.
 	//
 	// example:
 	//
@@ -60,11 +60,11 @@ type CreateDBInstanceResponseBody struct {
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// Indicates whether the precheck for creating the instance passed. Valid values:
 	//
-	// 	- **true**: Passed.
+	// 	- **true**: The precheck passed.
 	//
-	// 	- **false**: Failed.
+	// 	- **false**: The precheck failed.
 	//
-	// > 	- If no precheck is performed, this parameter is not returned.
+	// > 	- This parameter is not returned if no precheck is performed.
 	//
 	// > 	- If the precheck fails, the corresponding error is returned.
 	//
@@ -74,13 +74,13 @@ type CreateDBInstanceResponseBody struct {
 	DryRunResult *bool `json:"DryRunResult,omitempty" xml:"DryRunResult,omitempty"`
 	// The prompt message for the batch creation task.
 	//
-	// > This parameter is returned only when the **Amount*	- parameter is greater than 1.
+	// > This parameter is returned only when the **Amount*	- parameter is set to a value greater than 1.
 	//
 	// example:
 	//
 	// Batch Create DBInstance Task Is In Process.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the order.
+	// The order ID.
 	//
 	// example:
 	//
@@ -92,29 +92,29 @@ type CreateDBInstanceResponseBody struct {
 	//
 	// 3306
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 1E43AAE0-BEE8-43DA-860D-EAF2AA0724DC
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether tags were successfully bound to the instance. Valid values:
+	// Indicates whether tags are successfully bound to the instance. Valid values:
 	//
-	// 	- **true**: Successful.
+	// 	- **true**: The tags are successfully bound.
 	//
-	// 	- **false**: Failed.
+	// 	- **false**: The tags fail to be bound.
 	//
-	// > If no tags are bound to the instance, this parameter is not returned.
+	// > This parameter is not returned if no tags are bound to the instance.
 	//
 	// example:
 	//
 	// true
 	TagResult *bool `json:"TagResult,omitempty" xml:"TagResult,omitempty"`
-	// The ID of the batch creation task.
+	// The task ID of the batch creation task.
 	//
-	// 	- This parameter is returned only when the **Amount*	- parameter is greater than 1.
+	// 	- This parameter is returned only when the **Amount*	- parameter is set to a value greater than 1.
 	//
-	// 	- You cannot currently view the task by using the **TaskId*	- value.
+	// 	- Currently, you cannot view the task by using the **TaskId*	- value.
 	//
 	// example:
 	//

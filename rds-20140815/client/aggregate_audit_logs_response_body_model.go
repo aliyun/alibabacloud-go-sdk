@@ -267,7 +267,7 @@ func (s *AggregateAuditLogsResponseBody) Validate() error {
 }
 
 type AggregateAuditLogsResponseBodyColumns struct {
-	// The historical aggregation capability marker. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of the column.
+	// The historical aggregation capability flag. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of this column.
 	//
 	// example:
 	//
@@ -279,13 +279,13 @@ type AggregateAuditLogsResponseBodyColumns struct {
 	//
 	// example
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether the column can be used as a filter field. This is also subject to the limits of SupportedOperators.
+	// Specifies whether the column can be used as a filter field. This is also restricted by SupportedOperators.
 	//
 	// example:
 	//
 	// false
 	Filterable *bool `json:"Filterable,omitempty" xml:"Filterable,omitempty"`
-	// The field name. The original name returned by the current schema is used during the query.
+	// The field name. The original name returned by the current schema is used in queries.
 	//
 	// example:
 	//
@@ -303,13 +303,13 @@ type AggregateAuditLogsResponseBodyColumns struct {
 	//
 	// false
 	Sortable *bool `json:"Sortable,omitempty" xml:"Sortable,omitempty"`
-	// The filter operators supported by the field. Arbitrary operators cannot be used simply because the field is readable.
+	// The filter operators supported by this field. Do not use arbitrary operators simply because the field is readable.
 	//
 	// example:
 	//
 	// ["EQ"]
 	SupportedOperators []*string `json:"SupportedOperators,omitempty" xml:"SupportedOperators,omitempty" type:"Repeated"`
-	// The logical type of the field. Numerical, Boolean, time, and null values are processed based on the type.
+	// The logical type of the field. Numeric, Boolean, time, and null values are processed based on this type.
 	//
 	// example:
 	//
@@ -402,7 +402,7 @@ func (s *AggregateAuditLogsResponseBodyColumns) Validate() error {
 }
 
 type AggregateAuditLogsResponseBodyDataCompleteness struct {
-	// The watermark of committed data in ISO 8601 format. If it is earlier than the request end time, the entire window cannot be claimed as complete.
+	// The watermark of committed data in ISO 8601 format. If this time is earlier than the request end time, the entire window cannot be claimed as complete.
 	//
 	// example:
 	//

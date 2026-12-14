@@ -30,7 +30,7 @@ type CreateAuditLogExportResponseBody struct {
 	//
 	// 00000000-0000-0000-0000-000000000000
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status of the task. After creation, the status is typically PENDING.
+	// The task status. The value is usually PENDING after creation.
 	//
 	// example:
 	//

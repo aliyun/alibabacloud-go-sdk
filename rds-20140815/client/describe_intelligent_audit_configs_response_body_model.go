@@ -70,7 +70,7 @@ type DescribeIntelligentAuditConfigsResponseBody struct {
 	//
 	// 4C467B38-3910-447D-87BC-AC049166F216
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of returned results in specified instance mode. This field is not returned in discovery mode.
+	// The total number of returned instances in specified instance mode. This field is not returned in discovery mode.
 	//
 	// example:
 	//
@@ -172,25 +172,25 @@ func (s *DescribeIntelligentAuditConfigsResponseBody) Validate() error {
 }
 
 type DescribeIntelligentAuditConfigsResponseBodyItems struct {
-	// The SQL asset switch flag. This field is read separately from AuditStatus. Do not infer that the asset is enabled based solely on a successful request.
+	// The SQL asset switch flag. This field is read separately from AuditStatus. Do not infer that the asset is enabled based on the success of the request.
 	//
 	// example:
 	//
 	// false
 	AuditEnabled *bool `json:"AuditEnabled,omitempty" xml:"AuditEnabled,omitempty"`
-	// The retention period of SQL asset details for the instance, in days. Valid values: 7, 30, 90, 180, and 365. If this parameter is omitted, the existing configuration is retained. The default value for the first configuration is 7.
+	// The retention period of SQL asset details for the instance, in days. Valid values: 7, 30, 90, 180, and 365. If this parameter is omitted, the existing configuration is retained. The default value for the first time is 7.
 	//
 	// example:
 	//
 	// 7
 	AuditRetentionDays *int32 `json:"AuditRetentionDays,omitempty" xml:"AuditRetentionDays,omitempty"`
-	// The current status of the SQL asset. Valid values: DISABLED, PENDING, ACTIVE, FAILED, UNKNOWN, and UNSUPPORTED. PENDING indicates that the process is not complete.
+	// The current status of the SQL asset. Valid values: DISABLED, PENDING, ACTIVE, FAILED, UNKNOWN, and UNSUPPORTED. PENDING does not mean completed.
 	//
 	// example:
 	//
 	// ACTIVE
 	AuditStatus *string `json:"AuditStatus,omitempty" xml:"AuditStatus,omitempty"`
-	// The time when the configuration was updated. The value is a UNIX timestamp in milliseconds.
+	// The configuration update time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -202,13 +202,13 @@ type DescribeIntelligentAuditConfigsResponseBodyItems struct {
 	//
 	// rm-example
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The SQL asset delivery mode returned by the current service. The value is displayed as actually returned. Do not infer billing or completeness based on the mode name.
+	// The SQL asset delivery mode returned by the current service. The value is displayed based on the actual return. Do not infer billing or completeness based on the name.
 	//
 	// example:
 	//
 	// delivery-mode-from-response
 	DeliveryMode *string `json:"DeliveryMode,omitempty" xml:"DeliveryMode,omitempty"`
-	// The database DPI engine identifier, such as mysql. Do not infer the availability of a specific database DPI engine version based on this field.
+	// The database engine identifier, such as mysql. Do not infer the availability of a specific engine version based on this field.
 	//
 	// example:
 	//
@@ -226,19 +226,19 @@ type DescribeIntelligentAuditConfigsResponseBodyItems struct {
 	//
 	// example
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to retain the legacy SQL asset delivery configuration. If this parameter is omitted, the existing configuration is retained. The default value for the first configuration is true.
+	// Specifies whether to retain the legacy SQL asset delivery. If this parameter is omitted, the existing configuration is retained. The default value for the first time is true.
 	//
 	// example:
 	//
 	// false
 	KeepOldAudit *bool `json:"KeepOldAudit,omitempty" xml:"KeepOldAudit,omitempty"`
-	// The ID of the most recent SQL asset change task for the instance. You can use this ID to query task details by calling DescribeTaskInfo.
+	// The ID of the most recent SQL asset change task for the instance. You can use this ID to query the task by calling the DescribeTaskInfo operation.
 	//
 	// example:
 	//
 	// 1
 	LastTaskId *int64 `json:"LastTaskId,omitempty" xml:"LastTaskId,omitempty"`
-	// The current pending or exception reason. An empty value does not independently prove that the task is complete.
+	// The current pending or abnormal reason. An empty value alone does not prove that the task is completed.
 	//
 	// example:
 	//
@@ -250,7 +250,7 @@ type DescribeIntelligentAuditConfigsResponseBodyItems struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The retention cleanup switch returned by the service. Do not infer that cleanup is enabled based solely on the retention period.
+	// The retention cleanup switch returned by the service. Do not infer that cleanup is enabled based solely on the retention days.
 	//
 	// example:
 	//

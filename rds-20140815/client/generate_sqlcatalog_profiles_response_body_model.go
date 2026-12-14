@@ -16,7 +16,7 @@ type iGenerateSQLCatalogProfilesResponseBody interface {
 }
 
 type GenerateSQLCatalogProfilesResponseBody struct {
-	// The request ID, which is used for troubleshooting. This is not an asynchronous task ID.
+	// The ID of the request. You can use the ID to troubleshoot issues. This is not the ID of an asynchronous task.
 	//
 	// example:
 	//
@@ -70,19 +70,19 @@ func (s *GenerateSQLCatalogProfilesResponseBody) Validate() error {
 }
 
 type GenerateSQLCatalogProfilesResponseBodyTasks struct {
-	// The status of the current object. For a profile task, READY indicates that the task is complete, and PENDING or PROCESSING indicates that the task is accepted or in progress. To check the data progress status, you must also refer to CompleteThrough.
+	// The status of the current object. For a profile task, READY indicates that the task is completed, while PENDING or PROCESSING indicates that the task is accepted or being executed. To check the data watermark status, you must also refer to CompleteThrough.
 	//
 	// example:
 	//
 	// READY
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The asynchronous task identifier. For switch tasks, use DescribeTaskInfo to query the task. For profile tasks, retrieve the status by reading ProfileStatus and ProfileTaskId in the template details.
+	// The ID of the asynchronous task. Use DescribeTaskInfo to query switch tasks. For profile tasks, read ProfileStatus and ProfileTaskId in the template details to retrieve the status.
 	//
 	// example:
 	//
 	// 00000000-0000-0000-0000-000000000001
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The SQL template identifier. The format is t2_ followed by 64 lowercase hexadecimal characters. It is obtained from the template list of the current instance.
+	// The ID of the SQL template. The format is t2_ followed by 64 lowercase hexadecimal characters. You can obtain the ID from the template list of the current instance.
 	//
 	// example:
 	//

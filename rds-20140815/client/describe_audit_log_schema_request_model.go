@@ -26,7 +26,7 @@ type DescribeAuditLogSchemaRequest struct {
 	//
 	// ra-supabase-7kox9010itfcn1
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
+	// The region ID of the instance. The request uses the RDS endpoint of this region.
 	//
 	// This parameter is required.
 	//

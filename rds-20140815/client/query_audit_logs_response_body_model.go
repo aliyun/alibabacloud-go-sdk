@@ -82,7 +82,7 @@ type QueryAuditLogsResponseBody struct {
 	//
 	// example
 	QueryId *string `json:"QueryId,omitempty" xml:"QueryId,omitempty"`
-	// The list of SQL asset detail records. Records use a dynamic key-value structure, and field types are defined by the columns with the same names in Columns.
+	// The list of SQL asset detail records. Each record is a dynamic key-value structure, and the field types are defined by the columns with the same names in Columns.
 	//
 	// example:
 	//
@@ -284,7 +284,7 @@ func (s *QueryAuditLogsResponseBody) Validate() error {
 }
 
 type QueryAuditLogsResponseBodyColumns struct {
-	// The historical aggregation capability marker. Grouping is subject to Groupable, and aggregate functions are subject to SupportedAggregateFunctions of the column.
+	// The historical aggregation capability flag. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of the column.
 	//
 	// example:
 	//
@@ -320,13 +320,13 @@ type QueryAuditLogsResponseBodyColumns struct {
 	//
 	// false
 	Sortable *bool `json:"Sortable,omitempty" xml:"Sortable,omitempty"`
-	// The filter operators supported by the field. Not all operators can be used simply because the field is readable.
+	// The filter operators supported by the field. Arbitrary operators cannot be used simply because the field is readable.
 	//
 	// example:
 	//
 	// ["EQ"]
 	SupportedOperators []*string `json:"SupportedOperators,omitempty" xml:"SupportedOperators,omitempty" type:"Repeated"`
-	// The logical type of the field. Numerical, Boolean, time, and null values are processed based on this type.
+	// The logical type of the field. Values such as numbers, booleans, timestamps, and nulls are processed based on this type.
 	//
 	// example:
 	//
@@ -419,13 +419,13 @@ func (s *QueryAuditLogsResponseBodyColumns) Validate() error {
 }
 
 type QueryAuditLogsResponseBodyDataCompleteness struct {
-	// The watermark of committed data in ISO 8601 format. If this is earlier than the request end time, the entire window cannot be claimed as complete.
+	// The committed data watermark in ISO 8601 format. If this is earlier than the request end time, the entire window cannot be claimed as complete.
 	//
 	// example:
 	//
 	// 2026-12-01T00:00:00Z
 	CompleteThrough *string `json:"CompleteThrough,omitempty" xml:"CompleteThrough,omitempty"`
-	// The estimated data lake ingestion lag, in seconds. A missing value indicates that the lag is unknown and is not padded with 0.
+	// The estimated data ingestion lag in seconds. A missing value indicates that the lag is unknown and is not defaulted to 0.
 	//
 	// example:
 	//
@@ -506,13 +506,13 @@ type QueryAuditLogsResponseBodyStatistics struct {
 	//
 	// 1
 	ReturnedRows *int64 `json:"ReturnedRows,omitempty" xml:"ReturnedRows,omitempty"`
-	// The number of bytes scanned in this query. This is not equal to the number of bytes returned or downloaded.
+	// The number of bytes scanned by this query. This is not equal to the number of bytes returned or downloaded.
 	//
 	// example:
 	//
 	// 1
 	ScannedBytes *int64 `json:"ScannedBytes,omitempty" xml:"ScannedBytes,omitempty"`
-	// The number of rows scanned in this query. This is not equal to the number of rows returned.
+	// The number of rows scanned by this query. This is not equal to the number of rows returned.
 	//
 	// example:
 	//

@@ -13,6 +13,8 @@ type iCreateDdrInstanceRequest interface {
 	GetBackupSetId() *string
 	SetBackupSetRegion(v string) *CreateDdrInstanceRequest
 	GetBackupSetRegion() *string
+	SetCategory(v string) *CreateDdrInstanceRequest
+	GetCategory() *string
 	SetClientToken(v string) *CreateDdrInstanceRequest
 	GetClientToken() *string
 	SetConnectionMode(v string) *CreateDdrInstanceRequest
@@ -78,7 +80,7 @@ type iCreateDdrInstanceRequest interface {
 }
 
 type CreateDdrInstanceRequest struct {
-	// The ID of the backup set used for restoration. You can call the DescribeCrossRegionBackups operation to query backup set IDs.
+	// The ID of the backup set used for restoration from a backup set. You can call the DescribeCrossRegionBackups operation to query the backup set ID.
 	//
 	// > This parameter is required when **RestoreType*	- is set to **BackupSet**.
 	//
@@ -92,7 +94,13 @@ type CreateDdrInstanceRequest struct {
 	//
 	// cn-beijing
 	BackupSetRegion *string `json:"BackupSetRegion,omitempty" xml:"BackupSetRegion,omitempty"`
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The instance edition.
+	//
+	// example:
+	//
+	// HighAvailability
+	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
@@ -114,9 +122,9 @@ type CreateDdrInstanceRequest struct {
 	//
 	// rds.mysql.s1.small
 	DBInstanceClass *string `json:"DBInstanceClass,omitempty" xml:"DBInstanceClass,omitempty"`
-	// The name of the destination instance. It must be 2 to 256 characters in length, start with a letter or a Chinese character, and can contain letters, Chinese characters, digits, underscores (_), and hyphens (-).
+	// The name of the target instance. The name must be 2 to 256 characters in length. It must start with a letter or a Chinese character and can contain letters, Chinese characters, digits, underscores (_), and hyphens (-).
 	//
-	// >It cannot start with `http://` or `https://`.
+	// > It cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
@@ -134,7 +142,7 @@ type CreateDdrInstanceRequest struct {
 	//
 	// Intranet
 	DBInstanceNetType *string `json:"DBInstanceNetType,omitempty" xml:"DBInstanceNetType,omitempty"`
-	// The instance storage of the target instance. Valid values: **5*	- to **2000**. The increment is 5. Unit: GB. For more information, see [Instance types](https://help.aliyun.com/document_detail/26312.html).
+	// The instance storage of the target instance. Valid values: **5 to 2000**. The value increases in increments of 5. Unit: GB. For more information, see [Instance types](https://help.aliyun.com/document_detail/26312.html).
 	//
 	// example:
 	//
@@ -150,11 +158,11 @@ type CreateDdrInstanceRequest struct {
 	//
 	// - local_ssd: Premium Local SSDs (default)
 	//
-	// - cloud_essd: PL1 ESSD cloud disk
+	// - cloud_essd: PL1 ESSD
 	//
-	// - cloud_essd2: PL2 ESSD cloud disk
+	// - cloud_essd2: PL2 ESSD
 	//
-	// - cloud_essd3: PL3 ESSD cloud disk
+	// - cloud_essd3: PL3 ESSD
 	//
 	// - cloud_ssd: standard SSD cloud disk (discontinued)
 	//
@@ -164,11 +172,11 @@ type CreateDdrInstanceRequest struct {
 	//
 	// <summary>ApsaraDB RDS for SQL Server</summary>
 	//
-	// - cloud_essd: PL1 ESSD cloud disk
+	// - cloud_essd: PL1 ESSD
 	//
-	// - cloud_essd2: PL2 ESSD cloud disk
+	// - cloud_essd2: PL2 ESSD
 	//
-	// - cloud_essd3: PL3 ESSD cloud disk
+	// - cloud_essd3: PL3 ESSD
 	//
 	// - local_ssd: Premium Local SSDs (discontinued)
 	//
@@ -180,11 +188,11 @@ type CreateDdrInstanceRequest struct {
 	//
 	// <summary>ApsaraDB RDS for PostgreSQL</summary>
 	//
-	// - cloud_essd: PL1 ESSD cloud disk
+	// - cloud_essd: PL1 ESSD
 	//
-	// - cloud_essd2: PL2 ESSD cloud disk
+	// - cloud_essd2: PL2 ESSD
 	//
-	// - cloud_essd3: PL3 ESSD cloud disk
+	// - cloud_essd3: PL3 ESSD
 	//
 	// - local_ssd: Premium Local SSDs (discontinued)
 	//
@@ -196,9 +204,9 @@ type CreateDdrInstanceRequest struct {
 	//
 	// local_ssd
 	DBInstanceStorageType *string `json:"DBInstanceStorageType,omitempty" xml:"DBInstanceStorageType,omitempty"`
-	// The ID of the custom key used for cloud disk encryption for **SQL Server instances**. If you specify this parameter, cloud disk encryption is enabled and cannot be shutdown. You must also specify the **RoleARN*	- parameter. You can view the key ID in the KMS console or [create a key](https://help.aliyun.com/document_detail/181610.html).
+	// The ID of the custom key used for cloud disk encryption of the **SQL Server instance**. If you specify this parameter, cloud disk encryption is enabled and cannot be shutdown. You must also specify the **RoleARN*	- parameter. You can view the key ID in the KMS console or [create a key](https://help.aliyun.com/document_detail/181610.html).
 	//
-	// > If you do not specify this parameter but specify the **RoleARN*	- parameter, the Settings for the instance\"s cloud disk encryption type is the RDS-managed service key (Default Service CMK).
+	// > You can also leave this parameter empty and only specify the **RoleARN*	- parameter. Settings for the cloud disk encryption type of the instance as the default service key managed by ApsaraDB RDS.
 	//
 	// example:
 	//
@@ -222,11 +230,11 @@ type CreateDdrInstanceRequest struct {
 	//
 	// - MySQL: **5.5/5.6/5.7/8.0**
 	//
-	// - SQL Server: **2008r2*	- (Premium Local SSDs, discontinued) / **08r2_ent_ha*	- (cloud disks, discontinued) / **2012*	- / **2012_ent_ha*	- / **2012_std_ha*	- / **2012_web*	- / **2014_std_ha*	- / **2016_ent_ha*	- / **2016_std_ha*	- / **2016_web*	- / **2017_std_ha*	- / **2017_ent*	- / **2019_std_ha*	- / **2019_ent**
+	// - SQL Server: **2008r2 (Premium Local SSDs, discontinued)/08r2_ent_ha (cloud disk, discontinued)/2012/2012_ent_ha/2012_std_ha/2012_web/2014_std_ha/2016_ent_ha/2016_std_ha/2016_web/2017_std_ha/2017_ent/2019_std_ha/2019_ent**
 	//
 	// - PostgreSQL: **10.0/11.0/12.0/13.0/14.0/15.0**
 	//
-	// > For SQL Server instances, `_ent` indicates Cluster Edition, `_ent_ha` indicates Enterprise Edition, `_std_ha` indicates Standard Edition, and `_web` indicates Web Edition.
+	// > For SQL Server instances, `_ent` indicates Enterprise Cluster Edition, `_ent_ha` indicates Enterprise Edition, `_std_ha` indicates Standard Edition, and `_web` indicates Web Edition.
 	//
 	// This parameter is required.
 	//
@@ -240,7 +248,7 @@ type CreateDdrInstanceRequest struct {
 	//
 	// 	- **Classic**: classic network (offline)
 	//
-	// > If you select **VPC**, you must also specify the **VpcId*	- and **VSwitchId*	- parameters.
+	// > If you set this parameter to **VPC**, you must also specify the **VpcId*	- and **VSwitchId*	- parameters.
 	//
 	// example:
 	//
@@ -260,13 +268,13 @@ type CreateDdrInstanceRequest struct {
 	//
 	// Prepaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The subscription period of the upfront target instance. Valid values:
+	// Specifies the subscription period of the upfront target instance. Valid values:
 	//
-	// 	- **Year**: year
+	// 	- **Year**: yearly subscription
 	//
-	// 	- **Month**: month
+	// 	- **Month**: monthly subscription
 	//
-	// > This parameter is required when **PayType*	- is set to **Prepaid**.
+	// > This parameter is required when the billing method is set to **Prepaid**.
 	//
 	// example:
 	//
@@ -294,7 +302,7 @@ type CreateDdrInstanceRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The point in time to which you want to restore data. The time must be earlier than the current time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+	// The point in time to which you want to restore data. The time must be earlier than the current time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
 	//
 	// > This parameter is required when **RestoreType*	- is set to **BackupTime**.
 	//
@@ -304,7 +312,7 @@ type CreateDdrInstanceRequest struct {
 	RestoreTime *string `json:"RestoreTime,omitempty" xml:"RestoreTime,omitempty"`
 	// The restoration method. Valid values:
 	//
-	// - **BackupSet**: restores data from a backup set to a new instance. You must also specify the **BackupSetId*	- parameter.
+	// - **BackupSet**: restores data from a backup set to the new instance. You must also specify the **BackupSetId*	- parameter.
 	//
 	// - **BackupTime**: restores data to a specific point in time within the log backup retention period. You must also specify the **RestoreTime**, **SourceRegion**, and **SourceDBInstanceName*	- parameters.
 	//
@@ -314,17 +322,17 @@ type CreateDdrInstanceRequest struct {
 	//
 	// BackupSet
 	RestoreType *string `json:"RestoreType,omitempty" xml:"RestoreType,omitempty"`
-	// The global resource descriptor (ARN) of the RAM role that is used by the Alibaba Cloud account to grant authorization for ApsaraDB RDS to access Key Management Service (KMS) for **SQL Server instances**. You can call the [CheckCloudResourceAuthorized](https://help.aliyun.com/document_detail/2628797.html) operation to query the ARN.
+	// The global resource descriptor (ARN) used by the Alibaba Cloud account to grant authorization to the ApsaraDB RDS service account for accessing Key Management Service (KMS) for the **SQL Server instance**. You can call the [CheckCloudResourceAuthorized](https://help.aliyun.com/document_detail/2628797.html) operation to query the ARN.
 	//
 	// example:
 	//
 	// acs:ram::1406****:role/aliyunrdsinstanceencryptiondefaultrole
 	RoleARN *string `json:"RoleARN,omitempty" xml:"RoleARN,omitempty"`
-	// The [IP address whitelist](https://help.aliyun.com/document_detail/43185.html) of the target instance. You can enter up to 1,000 unique IP addresses separated by commas (,). The following formats are supported:
+	// The [IP address whitelist](https://help.aliyun.com/document_detail/43185.html) of the target instance. Separate multiple IP addresses with commas (,). Duplicate IP addresses are not allowed. You can add up to 1,000 IP addresses. The following formats are supported:
 	//
-	// 	- IP addresses. Example: 10.23.12.24.
+	// 	- IP address format, such as 10.23.12.24.
 	//
-	// 	- CIDR blocks. Example: 10.23.12.24/24 (Classless Inter-Domain Routing, where 24 indicates the length of the prefix in the address, and the prefix length ranges from 1 to 32).
+	// 	- CIDR block format, such as 10.23.12.24/24 (Classless Inter-Domain Routing, where 24 indicates the length of the prefix in the IP address, and the prefix length ranges from 1 to 32).
 	//
 	// This parameter is required.
 	//
@@ -364,11 +372,11 @@ type CreateDdrInstanceRequest struct {
 	SystemDBCharset *string `json:"SystemDBCharset,omitempty" xml:"SystemDBCharset,omitempty"`
 	// The subscription duration. Valid values:
 	//
-	// 	- If **Period*	- is set to **Year**, valid values are **1**, **2**, and **3**.
+	// 	- If the **Period*	- parameter is set to **Year**, valid values are **1 to 3**.
 	//
-	// 	- If **Period*	- is set to **Month**, valid values are **1*	- to **9**.
+	// 	- If the **Period*	- parameter is set to **Month**, valid values are **1 to 9**.
 	//
-	// > This parameter is required when **PayType*	- is set to **Prepaid**.
+	// > This parameter is required when the billing method is set to **Prepaid**.
 	//
 	// example:
 	//
@@ -394,9 +402,9 @@ type CreateDdrInstanceRequest struct {
 	//
 	// vsw-****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The active zone ID of the target instance. Separate multiple active zones with colons (:).
+	// The zone ID of the target instance. Separate multiple active zones with colons (:).
 	//
-	// > If you specify a VPC and a vSwitch, this parameter is required to match the active zone of the vSwitch.
+	// > If you specify a VPC and a vSwitch, this parameter is required to match the zone of the vSwitch.
 	//
 	// example:
 	//
@@ -418,6 +426,10 @@ func (s *CreateDdrInstanceRequest) GetBackupSetId() *string {
 
 func (s *CreateDdrInstanceRequest) GetBackupSetRegion() *string {
 	return s.BackupSetRegion
+}
+
+func (s *CreateDdrInstanceRequest) GetCategory() *string {
+	return s.Category
 }
 
 func (s *CreateDdrInstanceRequest) GetClientToken() *string {
@@ -551,6 +563,11 @@ func (s *CreateDdrInstanceRequest) SetBackupSetId(v string) *CreateDdrInstanceRe
 
 func (s *CreateDdrInstanceRequest) SetBackupSetRegion(v string) *CreateDdrInstanceRequest {
 	s.BackupSetRegion = &v
+	return s
+}
+
+func (s *CreateDdrInstanceRequest) SetCategory(v string) *CreateDdrInstanceRequest {
+	s.Category = &v
 	return s
 }
 

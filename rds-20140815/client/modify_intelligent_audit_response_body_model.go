@@ -30,7 +30,7 @@ type ModifyIntelligentAuditResponseBody struct {
 	//
 	// 7
 	AuditRetentionDays *int32 `json:"AuditRetentionDays,omitempty" xml:"AuditRetentionDays,omitempty"`
-	// The SQL asset task status. After the current operation delivers an asynchronous task, PENDING is returned.
+	// The status of the SQL asset task. The value PENDING is returned after this operation submits an asynchronous task.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ModifyIntelligentAuditResponseBody struct {
 	//
 	// rm-uf6wjk5xxxxxxx
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// Specifies whether to retain the legacy SLS SQL asset delivery.
+	// Indicates whether legacy SLS SQL asset delivery is retained.
 	//
 	// example:
 	//

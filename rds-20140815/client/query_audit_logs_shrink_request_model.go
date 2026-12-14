@@ -56,19 +56,19 @@ type QueryAuditLogsShrinkRequest struct {
 	//
 	// 2026-07-21T00:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The list of fields to return.
+	// The list of returned fields.
 	//
 	// example:
 	//
 	// ["account","db_name","sql_command_type"]
 	FieldsShrink *string `json:"Fields,omitempty" xml:"Fields,omitempty"`
-	// The filter conditions. Single conditions support all operators. AND, OR, and NOT support one-level scalar sub-conditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
+	// The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
 	//
 	// example:
 	//
 	// {"Operator":"EQ","Field":"account","Value":"example_user","Filters":[{"Operator":"EQ","Field":"account","Value":"example_user"}],"Values":["example_user"]}
 	FilterShrink *string `json:"Filter,omitempty" xml:"Filter,omitempty"`
-	// The maximum number of records to return for a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.
+	// The maximum number of records to return in a single query. Valid values: 1 to 10000. Default value: 100. The actual number of records that can be returned is limited by the response size.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type QueryAuditLogsShrinkRequest struct {
 	//
 	// opaque-token-from-previous-response
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The customer-facing node of the MySQL cluster, such as rn-xxx. Filters events within filtered query time window by the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
+	// The customer-facing node rn-xxx of the MySQL cluster. Filters events within filtered query time window by the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type QueryAuditLogsShrinkRequest struct {
 	//
 	// [{"Field":"account","Direction":"DESC"}]
 	OrderByShrink *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The ID of the region where the instance resides. The request uses the RDS endpoint of this region.
+	// The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
 	//
 	// This parameter is required.
 	//

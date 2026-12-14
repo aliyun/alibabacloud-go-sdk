@@ -30,7 +30,7 @@ type iCreateAuditLogExportRequest interface {
 }
 
 type CreateAuditLogExportRequest struct {
-	// The idempotency token. The same token for the same instance returns the same export task.
+	// The idempotency token. The same token under the same instance returns the same export task.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type CreateAuditLogExportRequest struct {
 	//
 	// rm-example
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The end time of the export task. The time must be in RFC 3339 format.
+	// The end time of the export task in RFC 3339 format.
 	//
 	// This parameter is required.
 	//
@@ -66,13 +66,13 @@ type CreateAuditLogExportRequest struct {
 	//
 	// ["account","db_name","sql_command_type"]
 	Fields []*string `json:"Fields,omitempty" xml:"Fields,omitempty" type:"Repeated"`
-	// The filter conditions. The conditions must be consistent with those in QueryAuditLogs.
+	// The filter conditions, which are consistent with those in QueryAuditLogs.
 	//
 	// example:
 	//
 	// {"Operator":"EQ","Field":"account","Value":"example_user","Values":["example_user"],"Filters":[{"Operator":"EQ","Field":"account","Value":"example_user"}]}
 	Filter *CreateAuditLogExportRequestFilter `json:"Filter,omitempty" xml:"Filter,omitempty" type:"Struct"`
-	// The list of sorting rules.
+	// The list of sorting collations.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type CreateAuditLogExportRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The start time of the export task. The time must be in RFC 3339 format.
+	// The start time of the export task in RFC 3339 format.
 	//
 	// This parameter is required.
 	//
@@ -228,7 +228,7 @@ type CreateAuditLogExportRequestFilter struct {
 	//
 	// example_user
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
-	// The list of values for IN, NOT_IN, or BETWEEN. For BETWEEN, two boundary values are used.
+	// The list of values for IN, NOT_IN, or BETWEEN. BETWEEN uses two boundary values.
 	//
 	// example:
 	//
@@ -363,7 +363,7 @@ func (s *CreateAuditLogExportRequestFilterFilters) Validate() error {
 }
 
 type CreateAuditLogExportRequestOrderBy struct {
-	// The sort direction. Valid values: ASC and DESC. The value must be consistent with the sort fields allowed by the current operation.
+	// The sort direction. Valid values: ASC and DESC. The value must be consistent with the sort fields allowed by the current API operation.
 	//
 	// example:
 	//

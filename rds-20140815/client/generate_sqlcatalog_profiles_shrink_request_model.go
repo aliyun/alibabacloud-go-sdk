@@ -20,7 +20,7 @@ type iGenerateSQLCatalogProfilesShrinkRequest interface {
 }
 
 type GenerateSQLCatalogProfilesShrinkRequest struct {
-	// The RDS instance ID.
+	// The ID of the ApsaraDB RDS instance.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type GenerateSQLCatalogProfilesShrinkRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The IDs of the templates for which to generate profiles. You can specify 1 to 100 template IDs.
+	// The IDs of the templates for which you want to generate profiles. You can specify 1 to 100 template IDs.
 	//
 	// This parameter is required.
 	//

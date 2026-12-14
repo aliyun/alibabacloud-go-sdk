@@ -24,13 +24,13 @@ type iDescribeSQLCatalogTemplateResponseBody interface {
 }
 
 type DescribeSQLCatalogTemplateResponseBody struct {
-	// The published catalog version read in this request, which is used to interpret the version and pagination consistency of template facts.
+	// The catalog release version read in this request, which is used to interpret the version and pagination consistency of template facts.
 	//
 	// example:
 	//
 	// 1
 	Generation *int64 `json:"Generation,omitempty" xml:"Generation,omitempty"`
-	// The source commit watermark for the template facts in ISO 8601 format. This is not an end-to-end zero-loss proof from the source to the data lake.
+	// The source commit watermark for template facts in ISO 8601 format. This is not an end-to-end zero-loss proof from the source to the data lake.
 	//
 	// example:
 	//
@@ -42,19 +42,19 @@ type DescribeSQLCatalogTemplateResponseBody struct {
 	//
 	// example
 	LatestSourceSnapshotId *string `json:"LatestSourceSnapshotId,omitempty" xml:"LatestSourceSnapshotId,omitempty"`
-	// The version of the SQL template normalization rules. The template identifier or body may change after an upgrade.
+	// The SQL template normalization rule version. The template identifier or body may change after an upgrade.
 	//
 	// example:
 	//
 	// normalizer-version-from-response
 	NormalizerVersion *string `json:"NormalizerVersion,omitempty" xml:"NormalizerVersion,omitempty"`
-	// The ID of the request, which is used for troubleshooting. This is not an asynchronous task ID.
+	// The request ID, which is used for troubleshooting. This is not an asynchronous task ID.
 	//
 	// example:
 	//
 	// 00000000-0000-0000-0000-000000000000
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The details of a single SQL template for the current instance. The fields are subject to the current published version and available facts.
+	// The details of a single SQL template for the current instance. The fields are subject to the current release version and available facts.
 	//
 	// example:
 	//
@@ -146,31 +146,31 @@ type DescribeSQLCatalogTemplateResponseBodyTemplate struct {
 	//
 	// 1
 	AffectedRows7Days *int64 `json:"AffectedRows7Days,omitempty" xml:"AffectedRows7Days,omitempty"`
-	// The references to associated alert rules. A missing value or an empty list only indicates that no associated items are returned in this request.
+	// The references to associated alert rules. A missing value or empty list only indicates that no associated items are returned in this request.
 	//
 	// example:
 	//
 	// [{}]
 	AlertRuleReferences []map[string]interface{} `json:"AlertRuleReferences,omitempty" xml:"AlertRuleReferences,omitempty" type:"Repeated"`
-	// The anomaly evidence object returned on demand, which may contain sensitive SQL statements. The absence of this object does not prove that no anomalies exist.
+	// The anomaly evidence object returned on demand, which may contain sensitive SQL statements. A missing value does not prove the absence of anomalies.
 	//
 	// example:
 	//
 	// {}
 	AnomalyEvidence map[string]interface{} `json:"AnomalyEvidence,omitempty" xml:"AnomalyEvidence,omitempty"`
-	// The reserved list of template anomaly flags. The absence of this list does not prove that no anomalies exist.
+	// The reserved list of template anomaly flags. A missing value does not prove the absence of anomalies.
 	//
 	// example:
 	//
 	// ["example"]
 	AnomalyFlags []*string `json:"AnomalyFlags,omitempty" xml:"AnomalyFlags,omitempty" type:"Repeated"`
-	// The reserved field for the 30-day average time to execute the template, in microseconds. The current implementation may not return this field.
+	// The reserved 30-day average execute duration field in microseconds. The current implementation may not return this field.
 	//
 	// example:
 	//
 	// 1
 	AverageLatencyMicroseconds30Days *int64 `json:"AverageLatencyMicroseconds30Days,omitempty" xml:"AverageLatencyMicroseconds30Days,omitempty"`
-	// The average time to execute the template within the current 7-day window, in microseconds. This can be empty when no duration samples are available.
+	// The average execute duration within the current 7-day window in microseconds. This can be empty when there are no execute duration samples.
 	//
 	// example:
 	//
@@ -194,13 +194,13 @@ type DescribeSQLCatalogTemplateResponseBodyTemplate struct {
 	//
 	// 2026-12-01T00:00:00Z
 	CoverageStart *string `json:"CoverageStart,omitempty" xml:"CoverageStart,omitempty"`
-	// Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates in the entire instance.
+	// Indicates whether the template belongs to the top set maintained by the current service. This is not a ranking of all templates in the instance.
 	//
 	// example:
 	//
 	// true
 	CurrentTop *bool `json:"CurrentTop,omitempty" xml:"CurrentTop,omitempty"`
-	// The name of the primary database. The request uses equality filtering. If the returned value is empty, do not substitute it with another database.
+	// The primary database name. The request uses equality filtering. If the returned value is empty, do not substitute it with another database.
 	//
 	// example:
 	//
@@ -224,13 +224,13 @@ type DescribeSQLCatalogTemplateResponseBodyTemplate struct {
 	//
 	// example
 	ErrorRate30Days *string `json:"ErrorRate30Days,omitempty" xml:"ErrorRate30Days,omitempty"`
-	// The ratio of the error count to the number of times the database will execute the template, represented as a decimal character string, not a percentage. Multiply by 100 to display as a percentage.
+	// The decimal string ratio of errors to the execute count, not a percentage. Multiply by 100 to display as a percentage.
 	//
 	// example:
 	//
 	// 0.0100000000
 	ErrorRate7Days *string `json:"ErrorRate7Days,omitempty" xml:"ErrorRate7Days,omitempty"`
-	// The reserved field for the 30-day count of times the database will execute the template. The current standard catalog relies on the 7-day field and does not treat a missing value as 0.
+	// The reserved 30-day execute count field. The current regular catalog relies on the 7-day field and does not treat a missing value as 0.
 	//
 	// example:
 	//
@@ -242,25 +242,25 @@ type DescribeSQLCatalogTemplateResponseBodyTemplate struct {
 	//
 	// 1
 	ExecutionCount7Days *int64 `json:"ExecutionCount7Days,omitempty" xml:"ExecutionCount7Days,omitempty"`
-	// The reserved field for the cumulative count of times the database will execute the template. The current standard catalog does not guarantee the return of cumulative values.
+	// The reserved cumulative execute count field. The current regular catalog does not guarantee the return of cumulative values.
 	//
 	// example:
 	//
 	// 1
 	ExecutionCountTotal *int64 `json:"ExecutionCountTotal,omitempty" xml:"ExecutionCountTotal,omitempty"`
-	// The statistical cutoff time for the current template facts, in ISO 8601 format. A missing value indicates that the statistical watermark is unknown.
+	// The statistical cutoff time for the current template facts in ISO 8601 format. A missing value indicates that the statistical watermark is unknown.
 	//
 	// example:
 	//
 	// 2026-12-01T00:00:00Z
 	FactsAsOf *string `json:"FactsAsOf,omitempty" xml:"FactsAsOf,omitempty"`
-	// The time when the catalog first observed this template, in ISO 8601 format. This is not guaranteed to be the historical first execution time.
+	// The time when the catalog first observed this template in ISO 8601 format. This is not guaranteed to be the historical first execution time.
 	//
 	// example:
 	//
 	// 2026-12-01T00:00:00Z
 	FirstSeenAt *string `json:"FirstSeenAt,omitempty" xml:"FirstSeenAt,omitempty"`
-	// The time when the catalog last observed this template, in ISO 8601 format.
+	// The time when the catalog last observed this template in ISO 8601 format.
 	//
 	// example:
 	//
@@ -278,31 +278,31 @@ type DescribeSQLCatalogTemplateResponseBodyTemplate struct {
 	//
 	// {}
 	ManualProfile map[string]interface{} `json:"ManualProfile,omitempty" xml:"ManualProfile,omitempty"`
-	// The reserved field for the 30-day maximum time to execute the template, in microseconds. The current implementation may not return this field.
+	// The reserved 30-day maximum execute duration field in microseconds. The current implementation may not return this field.
 	//
 	// example:
 	//
 	// 1
 	MaximumLatencyMicroseconds30Days *int64 `json:"MaximumLatencyMicroseconds30Days,omitempty" xml:"MaximumLatencyMicroseconds30Days,omitempty"`
-	// The maximum time to execute the template within the current 7-day window, in microseconds.
+	// The maximum execute duration within the current 7-day window in microseconds.
 	//
 	// example:
 	//
 	// 1
 	MaximumLatencyMicroseconds7Days *int64 `json:"MaximumLatencyMicroseconds7Days,omitempty" xml:"MaximumLatencyMicroseconds7Days,omitempty"`
-	// The reserved 30-day P95 latency field, in microseconds. The current implementation may not return this field.
+	// The reserved 30-day P95 latency field in microseconds. The current implementation may not return this field.
 	//
 	// example:
 	//
 	// 1
 	P95LatencyMicroseconds30Days *int64 `json:"P95LatencyMicroseconds30Days,omitempty" xml:"P95LatencyMicroseconds30Days,omitempty"`
-	// The reserved 7-day P95 latency field, in microseconds. This is empty when no valid percentiles are available, and is not replaced by the average or maximum value.
+	// The reserved 7-day P95 latency field in microseconds. This is empty when there is no valid percentile, and is not replaced by the average or maximum value.
 	//
 	// example:
 	//
 	// 1
 	P95LatencyMicroseconds7Days *int64 `json:"P95LatencyMicroseconds7Days,omitempty" xml:"P95LatencyMicroseconds7Days,omitempty"`
-	// The reserved 7-day P99 latency field, in microseconds. This is empty when no valid percentiles are available.
+	// The reserved 7-day P99 latency field in microseconds. This is empty when there is no valid percentile.
 	//
 	// example:
 	//
@@ -320,25 +320,25 @@ type DescribeSQLCatalogTemplateResponseBodyTemplate struct {
 	//
 	// example
 	ParameterVersion *string `json:"ParameterVersion,omitempty" xml:"ParameterVersion,omitempty"`
-	// The AI-generated profile object. This can be empty when no profile is available. The object members have a dynamic structure and cannot be treated as verified business or execution plan facts.
+	// The AI-generated profile object. This can be empty when no profile is available. Object members have a dynamic structure and cannot be treated as verified business or execution plan facts.
 	//
 	// example:
 	//
 	// {}
 	Profile map[string]interface{} `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL statement has been optimized.
+	// The profile status, such as NONE, PENDING, PROCESSING, READY, or FAILED. NONE indicates that no profile is available. READY does not mean that the SQL statement is optimized.
 	//
 	// example:
 	//
 	// READY
 	ProfileStatus *string `json:"ProfileStatus,omitempty" xml:"ProfileStatus,omitempty"`
-	// The identifier of the currently visible profiling task. This may be empty and is not equivalent to the instance switch task ID.
+	// The identifier of the currently visible profile task. This may be empty and does not equate to the instance switch task ID.
 	//
 	// example:
 	//
 	// 00000000-0000-0000-0000-000000000001
 	ProfileTaskId *string `json:"ProfileTaskId,omitempty" xml:"ProfileTaskId,omitempty"`
-	// The current version of the profile and user edits. During modifications, use the recently read version as ExpectedProfileVersion.
+	// The current version of the profile and user edits. During modification, use the recently read version as ExpectedProfileVersion.
 	//
 	// example:
 	//
@@ -362,19 +362,19 @@ type DescribeSQLCatalogTemplateResponseBodyTemplate struct {
 	//
 	// 1
 	RowsExamined7Days *int64 `json:"RowsExamined7Days,omitempty" xml:"RowsExamined7Days,omitempty"`
-	// The available native SQL digest, which may be empty. Do not reverse-engineer this value from the TemplateId.
+	// The available native SQL digest. This may be empty. Do not reverse-engineer this value from TemplateId.
 	//
 	// example:
 	//
 	// aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 	SQLDigest *string `json:"SQLDigest,omitempty" xml:"SQLDigest,omitempty"`
-	// The SQL type, such as SELECT. In the standard catalog mode, this is used for equality filtering. The window mode does not accept this filter condition.
+	// The SQL type, such as SELECT. In regular catalog mode, this is used for equality filtering. Window mode does not accept this filter condition.
 	//
 	// example:
 	//
 	// SELECT
 	SQLType *string `json:"SQLType,omitempty" xml:"SQLType,omitempty"`
-	// The source watermark for the current template facts, in ISO 8601 format. A missing value indicates that the watermark is unknown.
+	// The source watermark for the current template facts in ISO 8601 format. A missing value indicates that the watermark is unknown.
 	//
 	// example:
 	//
@@ -386,7 +386,7 @@ type DescribeSQLCatalogTemplateResponseBodyTemplate struct {
 	//
 	// example
 	SourceSnapshotId *string `json:"SourceSnapshotId,omitempty" xml:"SourceSnapshotId,omitempty"`
-	// The native table name text. The original value on the data lake side is retained. Completeness is not guaranteed, and the value is not split by commas.
+	// The native table name text. This retains the original value from the data lake side, does not guarantee completeness, and is not split by commas.
 	//
 	// example:
 	//
@@ -398,7 +398,7 @@ type DescribeSQLCatalogTemplateResponseBodyTemplate struct {
 	//
 	// ["example_table"]
 	TableNames []*string `json:"TableNames,omitempty" xml:"TableNames,omitempty" type:"Repeated"`
-	// The list of user tags. This must be provided during modifications. A maximum of 20 tags are allowed. Each tag must be 1 to 64 UTF-8 bytes in length after leading and trailing whitespaces are removed. Pass an empty array to clear the tags.
+	// The list of user tags. This must be provided during modification, with a maximum of 20 tags. Each tag must be 1 to 64 UTF-8 bytes after trimming leading and trailing whitespace. Pass an empty array to clear tags.
 	//
 	// example:
 	//
@@ -416,7 +416,7 @@ type DescribeSQLCatalogTemplateResponseBodyTemplate struct {
 	//
 	// SELECT id FROM example_table WHERE id = ?
 	TemplateSQL *string `json:"TemplateSQL,omitempty" xml:"TemplateSQL,omitempty"`
-	// The reserved field for the UTF-8 byte count of the full template body. The current implementation may not return this field.
+	// The reserved full template body UTF-8 byte count field. The current implementation may not return this field.
 	//
 	// example:
 	//
@@ -428,13 +428,13 @@ type DescribeSQLCatalogTemplateResponseBodyTemplate struct {
 	//
 	// example
 	TemplateSQLSHA256 *string `json:"TemplateSQLSHA256,omitempty" xml:"TemplateSQLSHA256,omitempty"`
-	// The reserved field for the UTF-8 byte count of the stored template body. The current implementation may not return this field.
+	// The reserved stored template body UTF-8 byte count field. The current implementation may not return this field.
 	//
 	// example:
 	//
 	// 1
 	TemplateSQLStoredBytes *int64 `json:"TemplateSQLStoredBytes,omitempty" xml:"TemplateSQLStoredBytes,omitempty"`
-	// The reserved truncation flag for the template body. The absence of this field does not equate to false.
+	// The reserved template body truncation flag. A missing value does not equate to false.
 	//
 	// example:
 	//
@@ -446,7 +446,7 @@ type DescribeSQLCatalogTemplateResponseBodyTemplate struct {
 	//
 	// [{}]
 	ThrottleRuleReferences []map[string]interface{} `json:"ThrottleRuleReferences,omitempty" xml:"ThrottleRuleReferences,omitempty" type:"Repeated"`
-	// The reserved template update version field. The current implementation may not return this field. Do not infer that the template has not been updated based on its absence.
+	// The reserved template update version field. The current implementation may not return this field. Do not infer that the template is not updated based on a missing value.
 	//
 	// example:
 	//

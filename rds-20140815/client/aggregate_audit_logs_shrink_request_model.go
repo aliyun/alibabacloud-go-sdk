@@ -48,7 +48,7 @@ type AggregateAuditLogsShrinkRequest struct {
 	//
 	// ra-supabase-7kox9010itfcn1
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// Specifies whether to perform only validation and scan volume estimation without actual execution.
+	// Specifies whether to perform only validation and estimate the scan volume without actual execution.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type AggregateAuditLogsShrinkRequest struct {
 	//
 	// {"Operator":"EQ","Field":"account","Value":"example_user","Filters":[{"Operator":"EQ","Field":"account","Value":"example_user"}],"Values":["example_user"]}
 	FilterShrink *string `json:"Filter,omitempty" xml:"Filter,omitempty"`
-	// The list of dimensions for aggregation grouping.
+	// The list of aggregation grouping dimensions.
 	//
 	// example:
 	//
@@ -80,19 +80,19 @@ type AggregateAuditLogsShrinkRequest struct {
 	//
 	// 100
 	Limit *int32 `json:"Limit,omitempty" xml:"Limit,omitempty"`
-	// The list of measure definitions for aggregation.
+	// The list of aggregation metric definitions.
 	//
 	// example:
 	//
 	// [{"Function":"COUNT","Field":"account","Alias":"execution_count","Percentile":95,"Filter":{"Operator":"EQ","Field":"account","Value":"example_user","Filters":[{"Operator":"EQ","Field":"account","Value":"example_user"}],"Values":["example_user"]}}]
 	MeasuresShrink *string `json:"Measures,omitempty" xml:"Measures,omitempty"`
-	// The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request, along with its filter, group by, measure, and order by conditions. These conditions must remain unchanged during pagination.
+	// The cursor for the next page. This token is bound to the fixed snapshot selected in the initial request and its filtering, grouping, metric, and sorting conditions. These conditions must remain unchanged during pagination.
 	//
 	// example:
 	//
 	// opaque-token-from-previous-response
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The client-facing node of the MySQL cluster, such as rn-xxx. Filters events within filtered query time window based on the host and port of the current node, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
+	// The MySQL cluster client-facing node rn-xxx. Filters events within filtered query time window based on the current node host and port, without tracing historical node ownership. If omitted, filtered query remains at the instance level.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type AggregateAuditLogsShrinkRequest struct {
 	//
 	// [{"Field":"account","Direction":"DESC"}]
 	OrderByShrink *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
+	// The region ID of the instance. The request uses the RDS endpoint of this region.
 	//
 	// This parameter is required.
 	//
@@ -126,7 +126,7 @@ type AggregateAuditLogsShrinkRequest struct {
 	//
 	// 2026-07-20T00:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The configuration for time bucket aggregation.
+	// The time bucket aggregation configuration.
 	//
 	// example:
 	//

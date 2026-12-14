@@ -52,19 +52,19 @@ type DescribeAuditStorageUsageResponseBody struct {
 	//
 	// rm-example
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The end time of the attributed hour in UNIX seconds.
+	// The end time of the associated hour in UNIX seconds.
 	//
 	// example:
 	//
 	// 1
 	HourEndUtc *int64 `json:"HourEndUtc,omitempty" xml:"HourEndUtc,omitempty"`
-	// The start time of the attributed hour in UNIX seconds.
+	// The start time of the associated hour in UNIX seconds.
 	//
 	// example:
 	//
 	// 1
 	HourStartUtc *int64 `json:"HourStartUtc,omitempty" xml:"HourStartUtc,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -82,13 +82,13 @@ type DescribeAuditStorageUsageResponseBody struct {
 	//
 	// 1
 	SampleStartedAtUtc *int64 `json:"SampleStartedAtUtc,omitempty" xml:"SampleStartedAtUtc,omitempty"`
-	// The account sealing time in UNIX seconds.
+	// The time of account sealing in UNIX seconds.
 	//
 	// example:
 	//
 	// 1
 	SealedAtUtc *int64 `json:"SealedAtUtc,omitempty" xml:"SealedAtUtc,omitempty"`
-	// The total physical bytes of data. This field is empty when data collection is pending.
+	// The total physical bytes of data. This field is empty when data is pending collection.
 	//
 	// example:
 	//

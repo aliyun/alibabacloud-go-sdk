@@ -100,13 +100,13 @@ func (s *DescribeAuditDataFreshnessResponseBody) Validate() error {
 }
 
 type DescribeAuditDataFreshnessResponseBodyDataCompleteness struct {
-	// The data completeness cutoff time.
+	// The data completeness end time.
 	//
 	// example:
 	//
 	// 2026-12-01T00:00:00Z
 	CompleteThrough *string `json:"CompleteThrough,omitempty" xml:"CompleteThrough,omitempty"`
-	// The data lake ingestion lag, in seconds.
+	// The data lake ingestion latency, in seconds.
 	//
 	// example:
 	//
