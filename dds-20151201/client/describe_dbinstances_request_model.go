@@ -33,6 +33,8 @@ type iDescribeDBInstancesRequest interface {
 	GetExpireTime() *string
 	SetExpired(v string) *DescribeDBInstancesRequest
 	GetExpired() *string
+	SetKeyId(v string) *DescribeDBInstancesRequest
+	GetKeyId() *string
 	SetNetworkType(v string) *DescribeDBInstancesRequest
 	GetNetworkType() *string
 	SetOwnerAccount(v string) *DescribeDBInstancesRequest
@@ -80,7 +82,7 @@ type DescribeDBInstancesRequest struct {
 	//
 	// dds-bp1ea17b41abecf43****.mongodb.rds.aliyuncs.com
 	ConnectionDomain *string `json:"ConnectionDomain,omitempty" xml:"ConnectionDomain,omitempty"`
-	// The instance specification. For more information about valid values, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
+	// The instance specifications. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
 	//
 	// example:
 	//
@@ -88,15 +90,15 @@ type DescribeDBInstancesRequest struct {
 	DBInstanceClass *string `json:"DBInstanceClass,omitempty" xml:"DBInstanceClass,omitempty"`
 	// The instance name. The name must meet the following requirements:
 	//
-	// - It must start with a Chinese character or a letter.
+	// - It must start with a letter or a Chinese character.
 	//
-	// - It can contain digits, Chinese characters, letters, underscores (_), and hyphens (-).
+	// - It can contain digits, letters, Chinese characters, underscores (_), and hyphens (-).
 	//
 	// - It must be 2 to 256 characters in length.
 	//
 	// example:
 	//
-	// TestDatabase
+	// Test database
 	DBInstanceDescription *string `json:"DBInstanceDescription,omitempty" xml:"DBInstanceDescription,omitempty"`
 	// The instance ID.
 	//
@@ -104,7 +106,7 @@ type DescribeDBInstancesRequest struct {
 	//
 	// dds-bp199659b178****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The instance status. For more details about valid values, see [Instance status table](https://help.aliyun.com/document_detail/63870.html).
+	// The instance status. For details, see [Instance status table](https://help.aliyun.com/document_detail/63870.html).
 	//
 	// example:
 	//
@@ -114,23 +116,23 @@ type DescribeDBInstancesRequest struct {
 	//
 	// - **sharding**: sharded cluster instance.
 	//
-	// - **replicate**: default value. Replica set instance or single-node instance.
+	// - **replicate**: replica set and standalone instances (default).
 	//
 	//  <props="china">
 	//
-	// - **serverless**: Serverless instance.
+	// - **serverless**: serverless instance.
 	//
 	// example:
 	//
 	// sharding
 	DBInstanceType *string `json:"DBInstanceType,omitempty" xml:"DBInstanceType,omitempty"`
-	// Specifies whether to filter standard or test instances.
+	// Specifies whether to filter standard instances or test instances. Valid values:
 	//
-	// 1. Single-node instances and DBFS instances: customized
+	// - **customized**: standalone instances and DBFS instances.
 	//
-	// 2. Standard instances (replica set and sharded cluster): standard
+	// - **standard**: standard instances, including replica set and sharded cluster instances.
 	//
-	// 3. Default (displays all instances): default
+	// - **default**: all instances (default).
 	//
 	// example:
 	//
@@ -162,7 +164,9 @@ type DescribeDBInstancesRequest struct {
 	//
 	// 4.0
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
-	// The expiration time of the instance in the yyyy-MM-ddTHH:mm:ssZ format (UTC). This parameter is used to filter instances whose expiration time is earlier than or equal to the specified time.
+	// The expiration time of the instance. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	//
+	// This parameter is used to filter instances whose expiration time is earlier than or equal to the specified time.
 	//
 	// example:
 	//
@@ -170,14 +174,20 @@ type DescribeDBInstancesRequest struct {
 	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
 	// The expiration status of the instance. Valid values:
 	//
-	// - **true**: expired.
+	// - **true**: The instance has expired.
 	//
-	// - **false**: not expired.
+	// - **false**: The instance has not expired.
 	//
 	// example:
 	//
 	// true
 	Expired *string `json:"Expired,omitempty" xml:"Expired,omitempty"`
+	// The KMS key ID. If you specify this parameter, only instances that use this key for storage encryption (cloud disk encryption or TDE) are returned. If you do not specify this parameter, instances are not filtered by key, and all instances are returned. You can combine this parameter with other filter conditions such as DBInstanceId to perform an intersection query. Note: Instances with column encryption (encryption in transit, not encrypted at rest) are not included in key-based queries.
+	//
+	// example:
+	//
+	// 5862xxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+	KeyId *string `json:"KeyId,omitempty" xml:"KeyId,omitempty"`
 	// The network type of the instance. Valid values:
 	//
 	// - **Classic**: classic network.
@@ -208,7 +218,7 @@ type DescribeDBInstancesRequest struct {
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the region ID.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query region IDs.
 	//
 	// example:
 	//
@@ -236,7 +246,7 @@ type DescribeDBInstancesRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The tags.
 	Tag []*DescribeDBInstancesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The vSwitch ID of the VPC.
+	// The vSwitch ID.
 	//
 	// example:
 	//
@@ -248,7 +258,7 @@ type DescribeDBInstancesRequest struct {
 	//
 	// vpc-bp1n3i15v90el48nx****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the zone ID.
+	// The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query zone IDs.
 	//
 	// example:
 	//
@@ -310,6 +320,10 @@ func (s *DescribeDBInstancesRequest) GetExpireTime() *string {
 
 func (s *DescribeDBInstancesRequest) GetExpired() *string {
 	return s.Expired
+}
+
+func (s *DescribeDBInstancesRequest) GetKeyId() *string {
+	return s.KeyId
 }
 
 func (s *DescribeDBInstancesRequest) GetNetworkType() *string {
@@ -428,6 +442,11 @@ func (s *DescribeDBInstancesRequest) SetExpired(v string) *DescribeDBInstancesRe
 	return s
 }
 
+func (s *DescribeDBInstancesRequest) SetKeyId(v string) *DescribeDBInstancesRequest {
+	s.KeyId = &v
+	return s
+}
+
 func (s *DescribeDBInstancesRequest) SetNetworkType(v string) *DescribeDBInstancesRequest {
 	s.NetworkType = &v
 	return s
@@ -514,11 +533,11 @@ func (s *DescribeDBInstancesRequest) Validate() error {
 type DescribeDBInstancesRequestTag struct {
 	// The tag key of the instance. Valid values of N: **1*	- to **20**.
 	//
-	// - The tag key cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+	// - It cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
 	//
-	// - The tag key can be up to 64 characters in length.
+	// - It can be up to 64 characters in length.
 	//
-	// - The tag key cannot be an empty string.
+	// - It cannot be an empty string.
 	//
 	// example:
 	//
@@ -526,11 +545,11 @@ type DescribeDBInstancesRequestTag struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The tag value of the instance. Valid values of N: **1*	- to **20**.
 	//
-	// - The tag value cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
+	// - It cannot start with `aliyun`, `acs:`, `http://`, or `https://`.
 	//
-	// - The tag value can be up to 128 characters in length.
+	// - It can be up to 128 characters in length.
 	//
-	// - The tag value can be an empty string.
+	// - The tag value can be empty.
 	//
 	// example:
 	//

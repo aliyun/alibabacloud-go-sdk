@@ -24,7 +24,7 @@ type iDescribeClusterBackupsResponseBody interface {
 type DescribeClusterBackupsResponseBody struct {
 	// The cluster backup sets. A cluster backup set contains the backup sets of all nodes.
 	ClusterBackups []*DescribeClusterBackupsResponseBodyClusterBackups `json:"ClusterBackups,omitempty" xml:"ClusterBackups,omitempty" type:"Repeated"`
-	// The maximum number of entries returned for the request.
+	// The maximum number of entries returned for the current request.
 	//
 	// example:
 	//
@@ -119,23 +119,23 @@ func (s *DescribeClusterBackupsResponseBody) Validate() error {
 type DescribeClusterBackupsResponseBodyClusterBackups struct {
 	// The status of the attached log backup. Valid values:
 	//
-	// - **Init**: The attached log backup is being initialized.
+	// - **Init**: Initialized.
 	//
 	// - **No_Need**: No attached log backup is required.
 	//
 	// - **Running**: The attached log backup is in progress.
 	//
-	// - **Ready**: The attached log backup is complete.
+	// - **Ready**: The attached log backup is completed.
 	//
 	// - **Failed**: The attached log backup fails.
 	//
-	// > When the **ClusterBackupStatus*	- parameter is set to OK, it only indicates that the full backup phase is successful. For cluster instances with log backup enabled, the attached log backup must be complete to perform point-in-time recovery or achieve consistent recovery.
+	// > When the **ClusterBackupStatus*	- parameter is set to OK, it only indicates that the full backup phase is successful. For cluster instances with log backup enabled, the attached log backup must be completed to perform point-in-time recovery or achieve consistent recovery.
 	//
 	// example:
 	//
 	// Ready
 	AttachLogStatus *string `json:"AttachLogStatus,omitempty" xml:"AttachLogStatus,omitempty"`
-	// The expire time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+	// The expire time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.
 	//
 	//
 	// 	Notice: A value of "9999-01-01T00:00:00Z" indicates long-term retention (LTR).</notice>
@@ -144,9 +144,9 @@ type DescribeClusterBackupsResponseBodyClusterBackups struct {
 	//
 	// 2025-03-29T03:47:12Z
 	BackupExpireTime *string `json:"BackupExpireTime,omitempty" xml:"BackupExpireTime,omitempty"`
-	// The backup sets of child nodes in a single cluster backup set.
+	// The backup sets of the child nodes in a single cluster backup set.
 	Backups []*DescribeClusterBackupsResponseBodyClusterBackupsBackups `json:"Backups,omitempty" xml:"Backups,omitempty" type:"Repeated"`
-	// The end time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The end time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.
 	//
 	// example:
 	//
@@ -170,7 +170,7 @@ type DescribeClusterBackupsResponseBodyClusterBackups struct {
 	//
 	// 107374182400
 	ClusterBackupSize *string `json:"ClusterBackupSize,omitempty" xml:"ClusterBackupSize,omitempty"`
-	// The start time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The start time of the cluster backup. The time is in the yyyy-MM-ddTHH:mm:ssZ format and displayed in UTC.
 	//
 	// example:
 	//
@@ -182,6 +182,12 @@ type DescribeClusterBackupsResponseBodyClusterBackups struct {
 	//
 	// OK
 	ClusterBackupStatus *string `json:"ClusterBackupStatus,omitempty" xml:"ClusterBackupStatus,omitempty"`
+	// The backup comment.
+	//
+	// example:
+	//
+	// Backup_Comment
+	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
 	// The instance version at the time of backup. Valid values:
 	//
 	// - **7.0**
@@ -268,6 +274,10 @@ func (s *DescribeClusterBackupsResponseBodyClusterBackups) GetClusterBackupStatu
 	return s.ClusterBackupStatus
 }
 
+func (s *DescribeClusterBackupsResponseBodyClusterBackups) GetComment() *string {
+	return s.Comment
+}
+
 func (s *DescribeClusterBackupsResponseBodyClusterBackups) GetEngineVersion() *string {
 	return s.EngineVersion
 }
@@ -329,6 +339,11 @@ func (s *DescribeClusterBackupsResponseBodyClusterBackups) SetClusterBackupStatu
 	return s
 }
 
+func (s *DescribeClusterBackupsResponseBodyClusterBackups) SetComment(v string) *DescribeClusterBackupsResponseBodyClusterBackups {
+	s.Comment = &v
+	return s
+}
+
 func (s *DescribeClusterBackupsResponseBodyClusterBackups) SetEngineVersion(v string) *DescribeClusterBackupsResponseBodyClusterBackups {
 	s.EngineVersion = &v
 	return s
@@ -374,7 +389,7 @@ type DescribeClusterBackupsResponseBodyClusterBackupsBackups struct {
 	//
 	// http://oss.com/xxx
 	BackupDownloadURL *string `json:"BackupDownloadURL,omitempty" xml:"BackupDownloadURL,omitempty"`
-	// The end time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+	// The end time of the current backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.
 	//
 	// example:
 	//
@@ -386,7 +401,7 @@ type DescribeClusterBackupsResponseBodyClusterBackupsBackups struct {
 	//
 	// 738025367
 	BackupId *string `json:"BackupId,omitempty" xml:"BackupId,omitempty"`
-	// The internal endpoint used to download the backup file. If the backup file cannot be downloaded, a null value is returned.
+	// The internal endpoint used to download the backup file. If the backup file cannot be downloaded, an empty value is returned.
 	//
 	// example:
 	//
@@ -404,7 +419,7 @@ type DescribeClusterBackupsResponseBodyClusterBackupsBackups struct {
 	//
 	// 77544597650
 	BackupSize *string `json:"BackupSize,omitempty" xml:"BackupSize,omitempty"`
-	// The start time of the backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+	// The start time of the current backup. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format and displayed in UTC.
 	//
 	// example:
 	//
@@ -422,6 +437,8 @@ type DescribeClusterBackupsResponseBodyClusterBackupsBackups struct {
 	BackupStatus *string `json:"BackupStatus,omitempty" xml:"BackupStatus,omitempty"`
 	// The information about the instance node associated with the backup.
 	ExtraInfo *DescribeClusterBackupsResponseBodyClusterBackupsBackupsExtraInfo `json:"ExtraInfo,omitempty" xml:"ExtraInfo,omitempty" type:"Struct"`
+	// Indicates whether the shard backup set contains the backup of the Search node.
+	HasSearchBackup *bool `json:"HasSearchBackup,omitempty" xml:"HasSearchBackup,omitempty"`
 	// The name of the MongoDB shard.
 	//
 	// example:
@@ -430,9 +447,9 @@ type DescribeClusterBackupsResponseBodyClusterBackupsBackups struct {
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
 	// Indicates whether the backup set is available. Valid values:
 	//
-	// 	- **0**: unavailable.
+	// - **0**: Unavailable.
 	//
-	// 	- **1**: available.
+	// - **1**: Available.
 	//
 	// example:
 	//
@@ -482,6 +499,10 @@ func (s *DescribeClusterBackupsResponseBodyClusterBackupsBackups) GetBackupStatu
 
 func (s *DescribeClusterBackupsResponseBodyClusterBackupsBackups) GetExtraInfo() *DescribeClusterBackupsResponseBodyClusterBackupsBackupsExtraInfo {
 	return s.ExtraInfo
+}
+
+func (s *DescribeClusterBackupsResponseBodyClusterBackupsBackups) GetHasSearchBackup() *bool {
+	return s.HasSearchBackup
 }
 
 func (s *DescribeClusterBackupsResponseBodyClusterBackupsBackups) GetInstanceName() *string {
@@ -534,6 +555,11 @@ func (s *DescribeClusterBackupsResponseBodyClusterBackupsBackups) SetBackupStatu
 
 func (s *DescribeClusterBackupsResponseBodyClusterBackupsBackups) SetExtraInfo(v *DescribeClusterBackupsResponseBodyClusterBackupsBackupsExtraInfo) *DescribeClusterBackupsResponseBodyClusterBackupsBackups {
 	s.ExtraInfo = v
+	return s
+}
+
+func (s *DescribeClusterBackupsResponseBodyClusterBackupsBackups) SetHasSearchBackup(v bool) *DescribeClusterBackupsResponseBodyClusterBackupsBackups {
+	s.HasSearchBackup = &v
 	return s
 }
 

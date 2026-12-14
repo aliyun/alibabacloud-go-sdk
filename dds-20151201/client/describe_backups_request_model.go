@@ -44,13 +44,13 @@ type iDescribeBackupsRequest interface {
 type DescribeBackupsRequest struct {
 	// The instance ID.
 	//
-	// If you set the **DBInstanceId*	- parameter to the ID of a sharded cluster instance, the number of instance IDs is the same as the number of shard nodes. Separate multiple instance IDs with commas (,).
+	// If the **DBInstanceId*	- parameter is set to the ID of a sharded cluster instance, the number of instance IDs must be the same as the number of shard nodes. Separate multiple instance IDs with commas (,).
 	//
 	// example:
 	//
 	// 2072****,2072****,2072****
 	BackupId *string `json:"BackupId,omitempty" xml:"BackupId,omitempty"`
-	// The backup task ID.
+	// The backup job ID.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type DescribeBackupsRequest struct {
 	BackupJobId *string `json:"BackupJobId,omitempty" xml:"BackupJobId,omitempty"`
 	// The instance ID.
 	//
-	// > If you set this parameter to the ID of a sharded cluster instance, you must also specify the **NodeId*	- parameter.
+	// > If the ID of a sharded cluster instance is specified for this parameter, you must also specify the **NodeId*	- parameter.
 	//
 	// This parameter is required.
 	//
@@ -69,15 +69,15 @@ type DescribeBackupsRequest struct {
 	// The region where the backup resides.
 	//
 	//
-	// > This parameter is required for geo-redundancy backups.
+	// > Required for geo-redundancy.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	DestRegion *string `json:"DestRegion,omitempty" xml:"DestRegion,omitempty"`
-	// The end of the time range to query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).
+	// The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
 	//
-	// > This parameter is invalid if BackupId is specified.
+	// > This parameter does not take effect if BackupId is specified.
 	//
 	// example:
 	//
@@ -85,7 +85,7 @@ type DescribeBackupsRequest struct {
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// Instance ID of the shard node in the sharded cluster instance.
 	//
-	// > This parameter is required if you set the **DBInstanceId*	- parameter to instance ID of a sharded cluster instance.
+	// > This parameter is required if the **DBInstanceId*	- parameter is set to instance ID of a sharded cluster instance.
 	//
 	// example:
 	//
@@ -123,18 +123,18 @@ type DescribeBackupsRequest struct {
 	//
 	// >
 	//
-	// > - This parameter is required to restore a deleted instance.
+	// > - Required for restoring deleted instances.
 	//
-	// > - This parameter is required for geo-redundancy backups.
+	// > - Required for geo-redundancy.
 	//
 	// example:
 	//
 	// cn-beijing
 	SrcRegion *string `json:"SrcRegion,omitempty" xml:"SrcRegion,omitempty"`
-	// The beginning of the time range to query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format (UTC).
+	// The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm</i>Z format. The time must be in UTC.
 	//
 	//
-	// > This parameter is invalid if BackupId is specified.
+	// > This parameter does not take effect if BackupId is specified.
 	//
 	// example:
 	//

@@ -173,7 +173,7 @@ type DescribeHistoryTasksResponseBodyItems struct {
 	//
 	// example:
 	//
-	// `{\\"steps\\":[{\\"action_info\\":{\\"Waiting\\":[\\"modifySwitchTime\\"]},\\"step_name\\":\\"exec_task\\"}]}`
+	// `{\"steps\":[{\"action_info\":{\"Waiting\":[\"modifySwitchTime\"]},\"step_name\":\"exec_task\"}]}`
 	ActionInfo *string `json:"ActionInfo,omitempty" xml:"ActionInfo,omitempty"`
 	// The request source. Valid values: System and User.
 	//
@@ -199,7 +199,7 @@ type DescribeHistoryTasksResponseBodyItems struct {
 	//
 	// mongodb
 	DbType *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
-	// The end time of the performed O\\&M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The end time of the performed O\&M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -253,7 +253,7 @@ type DescribeHistoryTasksResponseBodyItems struct {
 	//
 	// 1000
 	RemainTime *int32 `json:"RemainTime,omitempty" xml:"RemainTime,omitempty"`
-	// The start time of the performed O\\&M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The start time of the performed O\&M task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -283,7 +283,7 @@ type DescribeHistoryTasksResponseBodyItems struct {
 	//
 	// example:
 	//
-	// {\\"callerUid\\":\\"test\\"}
+	// {\"callerUid\":\"test\"}
 	TaskDetail *string `json:"TaskDetail,omitempty" xml:"TaskDetail,omitempty"`
 	// The task ID.
 	//

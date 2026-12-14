@@ -1282,22 +1282,28 @@ func (s *DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardList) 
 type DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListShardAttribute struct {
 	ConnectString        *string `json:"ConnectString,omitempty" xml:"ConnectString,omitempty"`
 	CurrentKernelVersion *string `json:"CurrentKernelVersion,omitempty" xml:"CurrentKernelVersion,omitempty"`
-	EbsBandwidth         *int32  `json:"EbsBandwidth,omitempty" xml:"EbsBandwidth,omitempty"`
-	EbsIOPS              *int32  `json:"EbsIOPS,omitempty" xml:"EbsIOPS,omitempty"`
-	EcsBandwidth         *int32  `json:"EcsBandwidth,omitempty" xml:"EcsBandwidth,omitempty"`
-	EcsIOPS              *int32  `json:"EcsIOPS,omitempty" xml:"EcsIOPS,omitempty"`
-	LockMode             *string `json:"LockMode,omitempty" xml:"LockMode,omitempty"`
-	MaxConnections       *int32  `json:"MaxConnections,omitempty" xml:"MaxConnections,omitempty"`
-	MaxDiskMbps          *string `json:"MaxDiskMbps,omitempty" xml:"MaxDiskMbps,omitempty"`
-	MaxIOPS              *int32  `json:"MaxIOPS,omitempty" xml:"MaxIOPS,omitempty"`
-	NodeClass            *string `json:"NodeClass,omitempty" xml:"NodeClass,omitempty"`
-	NodeDescription      *string `json:"NodeDescription,omitempty" xml:"NodeDescription,omitempty"`
-	NodeId               *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	NodeStorage          *int32  `json:"NodeStorage,omitempty" xml:"NodeStorage,omitempty"`
-	Port                 *int32  `json:"Port,omitempty" xml:"Port,omitempty"`
-	ReadonlyReplicas     *int32  `json:"ReadonlyReplicas,omitempty" xml:"ReadonlyReplicas,omitempty"`
-	ReplicaSetName       *string `json:"ReplicaSetName,omitempty" xml:"ReplicaSetName,omitempty"`
-	Status               *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// draining：数据迁移中；drained：数据已迁空。未返回时不能据此认定迁移完成。
+	//
+	// example:
+	//
+	// draining
+	DrainStatus      *string `json:"DrainStatus,omitempty" xml:"DrainStatus,omitempty"`
+	EbsBandwidth     *int32  `json:"EbsBandwidth,omitempty" xml:"EbsBandwidth,omitempty"`
+	EbsIOPS          *int32  `json:"EbsIOPS,omitempty" xml:"EbsIOPS,omitempty"`
+	EcsBandwidth     *int32  `json:"EcsBandwidth,omitempty" xml:"EcsBandwidth,omitempty"`
+	EcsIOPS          *int32  `json:"EcsIOPS,omitempty" xml:"EcsIOPS,omitempty"`
+	LockMode         *string `json:"LockMode,omitempty" xml:"LockMode,omitempty"`
+	MaxConnections   *int32  `json:"MaxConnections,omitempty" xml:"MaxConnections,omitempty"`
+	MaxDiskMbps      *string `json:"MaxDiskMbps,omitempty" xml:"MaxDiskMbps,omitempty"`
+	MaxIOPS          *int32  `json:"MaxIOPS,omitempty" xml:"MaxIOPS,omitempty"`
+	NodeClass        *string `json:"NodeClass,omitempty" xml:"NodeClass,omitempty"`
+	NodeDescription  *string `json:"NodeDescription,omitempty" xml:"NodeDescription,omitempty"`
+	NodeId           *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
+	NodeStorage      *int32  `json:"NodeStorage,omitempty" xml:"NodeStorage,omitempty"`
+	Port             *int32  `json:"Port,omitempty" xml:"Port,omitempty"`
+	ReadonlyReplicas *int32  `json:"ReadonlyReplicas,omitempty" xml:"ReadonlyReplicas,omitempty"`
+	ReplicaSetName   *string `json:"ReplicaSetName,omitempty" xml:"ReplicaSetName,omitempty"`
+	Status           *string `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 
 func (s DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListShardAttribute) String() string {
@@ -1314,6 +1320,10 @@ func (s *DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListSh
 
 func (s *DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListShardAttribute) GetCurrentKernelVersion() *string {
 	return s.CurrentKernelVersion
+}
+
+func (s *DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListShardAttribute) GetDrainStatus() *string {
+	return s.DrainStatus
 }
 
 func (s *DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListShardAttribute) GetEbsBandwidth() *int32 {
@@ -1387,6 +1397,11 @@ func (s *DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListSh
 
 func (s *DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListShardAttribute) SetCurrentKernelVersion(v string) *DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListShardAttribute {
 	s.CurrentKernelVersion = &v
+	return s
+}
+
+func (s *DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListShardAttribute) SetDrainStatus(v string) *DescribeDBInstanceAttributeResponseBodyDBInstancesDBInstanceShardListShardAttribute {
+	s.DrainStatus = &v
 	return s
 }
 

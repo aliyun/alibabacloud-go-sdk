@@ -14,7 +14,7 @@ type iUpgradeDBInstanceEngineVersionResponseBody interface {
 }
 
 type UpgradeDBInstanceEngineVersionResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

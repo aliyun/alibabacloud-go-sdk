@@ -28,11 +28,11 @@ type DescribePriceResponseBody struct {
 	Order *DescribePriceResponseBodyOrder `json:"Order,omitempty" xml:"Order,omitempty" type:"Struct"`
 	// The order parameters.
 	//
-	// >This parameter is returned only when the **OrderParamOut*	- parameter is set to **true**.
+	// > This parameter is returned only when the **OrderParamOut*	- parameter is set to **true**.
 	//
 	// example:
 	//
-	// {\\"autoPay\\":false}"
+	// {\"autoPay\":false}"
 	OrderParams *string `json:"OrderParams,omitempty" xml:"OrderParams,omitempty"`
 	// The request ID.
 	//
@@ -171,11 +171,11 @@ type DescribePriceResponseBodyOrder struct {
 	//
 	// ""
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The list of promotion information.
+	// The list of promotion activity information.
 	//
 	// example:
 	//
-	// "[{\\"activityCategory\\":\\"discount\\",\\"activityExtInfo\\":{\\"noUseYouhuiquan\\":\\"true\\",\\"activityId\\":\\"191156098xxxx\\",\\"activityExtraAttr\\":\\"{\\\\\\"forbiddenCpsProfit\\\\\\":\\\\\\"true\\\\\\",\\\\\\"forbiddenCouponsRestricted\\\\\\":\\\\\\"true\\\\\\",\\\\\\"forbiddenAmbassadorProfit\\\\\\":\\\\\\"true\\\\\\"}\\",\\"isActivityIdFromWanHuaTong\\":\\"true\\",\\"isContractActivity\\":\\"false\\"},\\"canPromFee\\":906130,\\"optionCode\\":\\"wanhua_activity\\",\\"promotionName\\":\\"FY24--MongoDB replica set--first purchase--1-year 	- discount--ft first purchase benefit\\",\\"promotionOptionNo\\":\\"19115609882xxxx\\",\\"promotionRuleIdList\\":[2091xxxx],\\"selected\\":true,\\"targetArticleItemCodes\\":[]},{\\"activityCategory\\":\\"discount\\",\\"activityExtInfo\\":{\\"activityId\\":\\"1018040010xxxxx\\",\\"wanHuaOrderExpireSec\\":\\"604800\\",\\"isActivityIdFromWanHuaTong\\":\\"true\\",\\"isContractActivity\\":\\"false\\"},\\"canPromFee\\":339799,\\"optionCode\\":\\"wanhua_activity\\",\\"promotionName\\":\\"FY24--MongoDB annual discount\\",\\"promotionOptionNo\\":\\"10180400107xxxxx\\",\\"promotionRuleIdList\\":[xxxxx],\\"selected\\":false,\\"targetArticleItemCodes\\":[]}]"
+	// "[{\"activityCategory\":\"discount\",\"activityExtInfo\":{\"noUseYouhuiquan\":\"true\",\"activityId\":\"191156098xxxx\",\"activityExtraAttr\":\"{\\\"forbiddenCpsProfit\\\":\\\"true\\\",\\\"forbiddenCouponsRestricted\\\":\\\"true\\\",\\\"forbiddenAmbassadorProfit\\\":\\\"true\\\"}\",\"isActivityIdFromWanHuaTong\":\"true\",\"isContractActivity\":\"false\"},\"canPromFee\":906130,\"optionCode\":\"wanhua_activity\",\"promotionName\":\"FY24--MongoDB replica set--first purchase--1-year 	- discount--FT first purchase benefit\",\"promotionOptionNo\":\"19115609882xxxx\",\"promotionRuleIdList\":[2091xxxx],\"selected\":true,\"targetArticleItemCodes\":[]},{\"activityCategory\":\"discount\",\"activityExtInfo\":{\"activityId\":\"1018040010xxxxx\",\"wanHuaOrderExpireSec\":\"604800\",\"isActivityIdFromWanHuaTong\":\"true\",\"isContractActivity\":\"false\"},\"canPromFee\":339799,\"optionCode\":\"wanhua_activity\",\"promotionName\":\"FY24--MongoDB annual discount\",\"promotionOptionNo\":\"10180400107xxxxx\",\"promotionRuleIdList\":[xxxxx],\"selected\":false,\"targetArticleItemCodes\":[]}]"
 	OptionalPromotions *string `json:"OptionalPromotions,omitempty" xml:"OptionalPromotions,omitempty"`
 	// The original price of the order.
 	//
@@ -183,26 +183,26 @@ type DescribePriceResponseBodyOrder struct {
 	//
 	// 322.4
 	OriginalAmount *string `json:"OriginalAmount,omitempty" xml:"OriginalAmount,omitempty"`
-	// The matched promotions.
+	// The matched promotion activities.
 	//
 	// example:
 	//
-	// [{\\"finalPromFee\\":90xxx,\\"optionCode\\":\\"wanhua_activity\\",\\"promType\\":\\"discount\\",\\"promotionId\\":2091xxxx,\\"promotionName\\":\\"New users purchasing ApsaraDB for MongoDB replica set for 1 year enjoy 	- discount, limited to 1 instance\\"}]"
+	// [{\"finalPromFee\":90xxx,\"optionCode\":\"wanhua_activity\",\"promType\":\"discount\",\"promotionId\":2091xxxx,\"promotionName\":\"New users purchasing ApsaraDB for MongoDB replica set for 1 year enjoy 	- discount, limited to 1 instance\"}]"
 	PromDetailList *string                                `json:"PromDetailList,omitempty" xml:"PromDetailList,omitempty"`
 	RuleIds        *DescribePriceResponseBodyOrderRuleIds `json:"RuleIds,omitempty" xml:"RuleIds,omitempty" type:"Struct"`
-	// Indicates whether the discount information is displayed.
+	// Specifies whether to display the discount information.
 	//
 	// example:
 	//
 	// true
 	ShowDiscountInfo *bool `json:"ShowDiscountInfo,omitempty" xml:"ShowDiscountInfo,omitempty"`
-	// The discounted price.
+	// The discount price.
 	//
 	// example:
 	//
 	// 0
 	StandDiscountPrice *float64 `json:"StandDiscountPrice,omitempty" xml:"StandDiscountPrice,omitempty"`
-	// The standard discounted price.
+	// The discounted price.
 	//
 	// example:
 	//
@@ -582,11 +582,11 @@ func (s *DescribePriceResponseBodyOrderCouponsCouponPromotionRuleIdList) Validat
 }
 
 type DescribePriceResponseBodyOrderDepreciateInfo struct {
-	// The price reduction ratio.
+	// The price reduction rate.
 	//
 	// example:
 	//
-	// 30%
+	// 0.26
 	CheapRate *float64 `json:"CheapRate,omitempty" xml:"CheapRate,omitempty"`
 	// The total price on the official website after the price reduction.
 	//
@@ -600,13 +600,13 @@ type DescribePriceResponseBodyOrderDepreciateInfo struct {
 	//
 	// example:
 	//
-	// **
+	// 0
 	Differential *float64 `json:"Differential,omitempty" xml:"Differential,omitempty"`
 	// The name of the price difference discount.
 	//
 	// example:
 	//
-	// XXXXX
+	// Sample discount
 	DifferentialName *string `json:"DifferentialName,omitempty" xml:"DifferentialName,omitempty"`
 	// Indicates whether a contract discount is applied.
 	//
@@ -614,7 +614,7 @@ type DescribePriceResponseBodyOrderDepreciateInfo struct {
 	//
 	// false
 	IsContractActivity *bool `json:"IsContractActivity,omitempty" xml:"IsContractActivity,omitempty"`
-	// Indicates whether the price reduction margin is displayed.
+	// Specifies whether to display the price reduction margin.
 	//
 	// example:
 	//
@@ -630,7 +630,7 @@ type DescribePriceResponseBodyOrderDepreciateInfo struct {
 	//
 	// example:
 	//
-	// **
+	// 847.66
 	MonthPrice *float64 `json:"MonthPrice,omitempty" xml:"MonthPrice,omitempty"`
 	// The original total price on the official website.
 	//
@@ -760,7 +760,7 @@ type DescribePriceResponseBodyOrderDepreciateInfoContractActivity struct {
 	//
 	// Contract discount_entire order_xxx% off
 	ActivityName *string `json:"ActivityName,omitempty" xml:"ActivityName,omitempty"`
-	// The price after discount.
+	// The final price after the discount.
 	//
 	// example:
 	//
@@ -772,7 +772,7 @@ type DescribePriceResponseBodyOrderDepreciateInfoContractActivity struct {
 	//
 	// 3621.6
 	FinalPromFee *float64 `json:"FinalPromFee,omitempty" xml:"FinalPromFee,omitempty"`
-	// The promotion ID.
+	// The discount ID.
 	//
 	// example:
 	//

@@ -30,7 +30,7 @@ type iModifyActiveOperationTasksRequest interface {
 type ModifyActiveOperationTasksRequest struct {
 	// The IDs of the O&M tasks. Separate multiple IDs with commas (,).
 	//
-	// > You can call the DescribeActiveOperationTasks operation to retrieve the O&M task IDs.
+	// > You can call the DescribeActiveOperationTasks operation to obtain the O&M task IDs.
 	//
 	// This parameter is required.
 	//
@@ -40,13 +40,13 @@ type ModifyActiveOperationTasksRequest struct {
 	Ids *string `json:"Ids,omitempty" xml:"Ids,omitempty"`
 	// Specifies whether to immediately enter the execution scheduling phase. Valid values:
 	//
-	// - 0: No. This is the default value.
+	// - 0: no. This is the default value.
 	//
-	// - 1: Yes.
+	// - 1: yes.
 	//
-	// > - If this parameter is set to 0, SwitchTime takes effect. If this parameter is set to 1, SwitchTime does not take effect, the task start time is set to the current time, and the switchover time is automatically calculated based on the new start time.
+	// > - If you set this parameter to 0, the SwitchTime parameter takes effect. If you set this parameter to 1, the SwitchTime parameter does not take effect. The task start time is set to the current time, and the switchover time is automatically calculated based on the new start time.
 	//
-	// > - Immediately entering the execution scheduling phase does not mean an immediate switchover. Instead, the task immediately enters the preparing state, and the switchover is performed after the preparation is complete. You can call the DescribeActiveOperationTasks operation and check the value of the PrepareInterval response parameter to obtain the preparation time.
+	// > - Immediately entering the execution scheduling phase does not mean an immediate switchover. Instead, the task immediately enters the preparing state. The switchover is performed after the preparation is complete. You can call the DescribeActiveOperationTasks operation and obtain the preparation time from the value of the PrepareInterval response parameter.
 	//
 	// example:
 	//
@@ -62,9 +62,9 @@ type ModifyActiveOperationTasksRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The scheduled switchover time to be set. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The scheduled switchover time to set. Specify the time in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
-	// > The time cannot be later than the latest operation time. You can call the DescribeActiveOperationTasks operation and check the value of the Deadline response parameter to obtain the latest operation time.
+	// > The time cannot be later than the deadline. You can call the DescribeActiveOperationTasks operation and obtain the deadline from the value of the Deadline response parameter.
 	//
 	// This parameter is required.
 	//

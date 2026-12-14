@@ -20,11 +20,11 @@ type iEvaluateResourceResponseBody interface {
 }
 
 type EvaluateResourceResponseBody struct {
-  // Indicates whether sufficient resources are available in the current region. Valid values:
+  // Indicates whether resources are available in the current region. Valid values:
   // 
   // - **1**: Sufficient resources are available.
   // 
-  // - **0**: Insufficient resources are available.
+  // - **0**: Resources are insufficient.
   // 
   // example:
   // 

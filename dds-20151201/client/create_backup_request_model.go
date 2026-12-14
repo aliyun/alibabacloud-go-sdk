@@ -13,6 +13,8 @@ type iCreateBackupRequest interface {
 	GetBackupMethod() *string
 	SetBackupRetentionPeriod(v int64) *CreateBackupRequest
 	GetBackupRetentionPeriod() *int64
+	SetComment(v string) *CreateBackupRequest
+	GetComment() *string
 	SetDBInstanceId(v string) *CreateBackupRequest
 	GetDBInstanceId() *string
 	SetOwnerAccount(v string) *CreateBackupRequest
@@ -28,32 +30,38 @@ type iCreateBackupRequest interface {
 type CreateBackupRequest struct {
 	// The backup method of the instance. Valid values:
 	//
-	// - **Snapshot**: snapshot backup
+	// - **Snapshot**: snapshot backup.
 	//
-	// - **Logical**: logical backup
+	// - **Logical**: logical backup.
 	//
-	// - **Physical**: physical backup (default)
+	// - **Physical*	- (default): physical backup.
 	//
-	// > - Cloud disk instances support only snapshot backup.
+	// > - Cloud disk instances support only snapshot backups.
 	//
-	// > - Only replica set and sharded cluster instances support selecting the backup method. You do not need to specify this parameter for standalone instances. The backup method is fixed to snapshot backup.
+	// > - Only replica set and sharded cluster instances support selecting a backup method. For standalone instances, you do not need to specify this parameter, and snapshot backup is used by default.
 	//
 	// example:
 	//
 	// Logical
 	BackupMethod *string `json:"BackupMethod,omitempty" xml:"BackupMethod,omitempty"`
-	// The retention period of the backup. This parameter is applicable only to replica set and sharded cluster instances with cloud disks.
+	// The retention period of the backup. This parameter is applicable only to cloud disk replica set and cloud disk sharded cluster instances.
 	//
-	// > If you do not specify this parameter, the default backup policy applies. Valid values:
+	// > If you do not specify this parameter, the retention period remains the same as that in the default backup policy. Valid values:
 	//
-	// > - 7 to 730: 7 to 730 days
+	// > - 7 to 730: The backup is retained for 7 to 730 days.
 	//
-	// > - -1: long-term retention
+	// > - -1: The backup is permanently retained.
 	//
 	// example:
 	//
 	// 30
 	BackupRetentionPeriod *int64 `json:"BackupRetentionPeriod,omitempty" xml:"BackupRetentionPeriod,omitempty"`
+	// The backup note. It cannot start with http:// or https://. It can contain uppercase and lowercase letters, Chinese characters, digits, underscores (_), and hyphens (-). The value must be 2 to 256 characters in length.
+	//
+	// example:
+	//
+	// Backup_Comment
+	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
 	// The instance ID.
 	//
 	// This parameter is required.
@@ -84,6 +92,10 @@ func (s *CreateBackupRequest) GetBackupRetentionPeriod() *int64 {
 	return s.BackupRetentionPeriod
 }
 
+func (s *CreateBackupRequest) GetComment() *string {
+	return s.Comment
+}
+
 func (s *CreateBackupRequest) GetDBInstanceId() *string {
 	return s.DBInstanceId
 }
@@ -111,6 +123,11 @@ func (s *CreateBackupRequest) SetBackupMethod(v string) *CreateBackupRequest {
 
 func (s *CreateBackupRequest) SetBackupRetentionPeriod(v int64) *CreateBackupRequest {
 	s.BackupRetentionPeriod = &v
+	return s
+}
+
+func (s *CreateBackupRequest) SetComment(v string) *CreateBackupRequest {
+	s.Comment = &v
 	return s
 }
 

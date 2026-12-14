@@ -13,6 +13,8 @@ type iDeleteNodeRequest interface {
 	GetClientToken() *string
 	SetDBInstanceId(v string) *DeleteNodeRequest
 	GetDBInstanceId() *string
+	SetDryRun(v bool) *DeleteNodeRequest
+	GetDryRun() *bool
 	SetNodeId(v string) *DeleteNodeRequest
 	GetNodeId() *string
 	SetOwnerAccount(v string) *DeleteNodeRequest
@@ -26,7 +28,7 @@ type iDeleteNodeRequest interface {
 }
 
 type DeleteNodeRequest struct {
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can contain a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.
 	//
 	// example:
 	//
@@ -40,7 +42,15 @@ type DeleteNodeRequest struct {
 	//
 	// dds-bpxxxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The ID of the shard or mongos node to be deleted. You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/61923.html) operation to query the node ID.
+	// Specifies whether to perform a dry run on the request. Valid values:
+	//
+	// - true: Performs a dry run without calling the operation. The system checks the request parameters, request format, business limits, and inventory. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.
+	//
+	// - false: Sends a normal request. If the request passes the dry run, the system directly performs the operation.
+	//
+	// Default value: false.
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	// The ID of the shard or Mongos node to be deleted. You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/61923.html) operation to query the node ID.
 	//
 	// This parameter is required.
 	//
@@ -70,6 +80,10 @@ func (s *DeleteNodeRequest) GetDBInstanceId() *string {
 	return s.DBInstanceId
 }
 
+func (s *DeleteNodeRequest) GetDryRun() *bool {
+	return s.DryRun
+}
+
 func (s *DeleteNodeRequest) GetNodeId() *string {
 	return s.NodeId
 }
@@ -97,6 +111,11 @@ func (s *DeleteNodeRequest) SetClientToken(v string) *DeleteNodeRequest {
 
 func (s *DeleteNodeRequest) SetDBInstanceId(v string) *DeleteNodeRequest {
 	s.DBInstanceId = &v
+	return s
+}
+
+func (s *DeleteNodeRequest) SetDryRun(v bool) *DeleteNodeRequest {
+	s.DryRun = &v
 	return s
 }
 

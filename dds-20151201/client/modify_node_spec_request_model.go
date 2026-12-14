@@ -21,6 +21,8 @@ type iModifyNodeSpecRequest interface {
 	GetCouponNo() *string
 	SetDBInstanceId(v string) *ModifyNodeSpecRequest
 	GetDBInstanceId() *string
+	SetDryRun(v bool) *ModifyNodeSpecRequest
+	GetDryRun() *bool
 	SetEffectiveTime(v string) *ModifyNodeSpecRequest
 	GetEffectiveTime() *string
 	SetFromApp(v string) *ModifyNodeSpecRequest
@@ -56,13 +58,13 @@ type iModifyNodeSpecRequest interface {
 }
 
 type ModifyNodeSpecRequest struct {
-	// Specifies whether to automatically align the primary node to the primary zone after operations such as specification changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true.
+	// Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true (aligned).
 	AlignPrimaryZone *bool `json:"AlignPrimaryZone,omitempty" xml:"AlignPrimaryZone,omitempty"`
 	// Specifies whether to enable automatic payment. Valid values:
 	//
-	// - **true*	- (default): Automatic payment is enabled. Make sure that your account has sufficient balance.
+	// - **true*	- (default): Enables automatic payment. Make sure that your account has sufficient balance.
 	//
-	// - **false**: Manual payment is enabled.
+	// - **false**: Disables automatic payment and requires manual payment.
 	//
 	// example:
 	//
@@ -82,9 +84,9 @@ type ModifyNodeSpecRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// Specifies whether to use a coupon. Valid values:
 	//
-	// - **default*	- or **null*	- (default): Use a coupon.
+	// - **default*	- or **null*	- (default): Uses a coupon.
 	//
-	// - **youhuiquan_promotion_option_id_for_blank**: Do not use a coupon.
+	// - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
 	//
 	// example:
 	//
@@ -98,6 +100,12 @@ type ModifyNodeSpecRequest struct {
 	//
 	// dds-bp1c0b990184****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
+	// Specifies whether to perform a dry run on the request. Valid values:
+	//
+	// - true: Performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+	//
+	// - false (default): Sends the normal request and directly performs the operation after the request passes the check.
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The effective period of the configuration change. Valid values:
 	//
 	// - **Immediately*	- (default): The configuration change takes effect immediately.
@@ -126,7 +134,7 @@ type ModifyNodeSpecRequest struct {
 	NodeClass *string `json:"NodeClass,omitempty" xml:"NodeClass,omitempty"`
 	// The ID of the shard or mongos node in the sharded cluster instance. You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/62010.html) operation to query the node ID.
 	//
-	// > If the value is a shard node ID, you must also specify the **NodeStorage*	- parameter.
+	// > If you specify a shard node ID, you must also specify the **NodeStorage*	- parameter.
 	//
 	// This parameter is required.
 	//
@@ -134,11 +142,11 @@ type ModifyNodeSpecRequest struct {
 	//
 	// s-bp143e1b1637****
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// The storage space of the shard node. The step size is 10 GB.
+	// The storage space of the shard node. The step size is 10. Unit: GB.
 	//
-	// - For local SSDs, valid values: **10*	- to **2000**.
+	// - Local SSD: **10*	- to **2000**.
 	//
-	// - For PL1 ESSDs, valid values: **20*	- to **16000**.
+	// - PL1 ESSD: **20*	- to **16000**.
 	//
 	// example:
 	//
@@ -176,7 +184,7 @@ type ModifyNodeSpecRequest struct {
 	SwitchTime *string `json:"SwitchTime,omitempty" xml:"SwitchTime,omitempty"`
 	// The destination hidden zone for zone migration.
 	//
-	// 	Notice: This parameter is supported only for cloud disk instances.</notice>
+	// 	Notice: Only cloud disk instances are supported.</notice>
 	//
 	// example:
 	//
@@ -184,7 +192,7 @@ type ModifyNodeSpecRequest struct {
 	TargetHiddenZoneId *string `json:"TargetHiddenZoneId,omitempty" xml:"TargetHiddenZoneId,omitempty"`
 	// The destination secondary zone for zone migration.
 	//
-	// 	Notice: This parameter is supported only for cloud disk instances.</notice>
+	// 	Notice: Only cloud disk instances are supported.</notice>
 	//
 	// example:
 	//
@@ -192,7 +200,7 @@ type ModifyNodeSpecRequest struct {
 	TargetSecondaryZoneId *string `json:"TargetSecondaryZoneId,omitempty" xml:"TargetSecondaryZoneId,omitempty"`
 	// The ID of the destination vSwitch for zone migration.
 	//
-	// 	Notice: This parameter is supported only for cloud disk instances.</notice>
+	// 	Notice: Only cloud disk instances are supported.</notice>
 	//
 	// example:
 	//
@@ -200,7 +208,7 @@ type ModifyNodeSpecRequest struct {
 	TargetVswitchId *string `json:"TargetVswitchId,omitempty" xml:"TargetVswitchId,omitempty"`
 	// The destination primary zone for zone migration.
 	//
-	// 	Notice: This parameter is supported only for cloud disk instances.</notice>
+	// 	Notice: Only cloud disk instances are supported.</notice>
 	//
 	// example:
 	//
@@ -238,6 +246,10 @@ func (s *ModifyNodeSpecRequest) GetCouponNo() *string {
 
 func (s *ModifyNodeSpecRequest) GetDBInstanceId() *string {
 	return s.DBInstanceId
+}
+
+func (s *ModifyNodeSpecRequest) GetDryRun() *bool {
+	return s.DryRun
 }
 
 func (s *ModifyNodeSpecRequest) GetEffectiveTime() *string {
@@ -331,6 +343,11 @@ func (s *ModifyNodeSpecRequest) SetCouponNo(v string) *ModifyNodeSpecRequest {
 
 func (s *ModifyNodeSpecRequest) SetDBInstanceId(v string) *ModifyNodeSpecRequest {
 	s.DBInstanceId = &v
+	return s
+}
+
+func (s *ModifyNodeSpecRequest) SetDryRun(v bool) *ModifyNodeSpecRequest {
+	s.DryRun = &v
 	return s
 }
 

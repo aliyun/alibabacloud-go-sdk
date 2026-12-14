@@ -47,6 +47,8 @@ type iCreateShardingDBInstanceRequest interface {
 	GetMongos() []*CreateShardingDBInstanceRequestMongos
 	SetNetworkType(v string) *CreateShardingDBInstanceRequest
 	GetNetworkType() *string
+	SetOpenSearch(v bool) *CreateShardingDBInstanceRequest
+	GetOpenSearch() *bool
 	SetOwnerAccount(v string) *CreateShardingDBInstanceRequest
 	GetOwnerAccount() *string
 	SetOwnerId(v int64) *CreateShardingDBInstanceRequest
@@ -71,6 +73,12 @@ type iCreateShardingDBInstanceRequest interface {
 	GetRestoreTime() *string
 	SetRestoreType(v string) *CreateShardingDBInstanceRequest
 	GetRestoreType() *string
+	SetSearchClass(v string) *CreateShardingDBInstanceRequest
+	GetSearchClass() *string
+	SetSearchCount(v int32) *CreateShardingDBInstanceRequest
+	GetSearchCount() *int32
+	SetSearchStorage(v int32) *CreateShardingDBInstanceRequest
+	GetSearchStorage() *int32
 	SetSecondaryZoneId(v string) *CreateShardingDBInstanceRequest
 	GetSecondaryZoneId() *string
 	SetSecurityIPList(v string) *CreateShardingDBInstanceRequest
@@ -100,11 +108,11 @@ type CreateShardingDBInstanceRequest struct {
 	//
 	// - It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
 	//
-	// - Special characters include !@#$%^&*()_+-=.
+	// - Special characters include ! @ # $ % ^ & 	- ( ) _ + - =
 	//
 	// - It must be 8 to 32 characters in length.
 	//
-	// > For more information about how to troubleshoot connection failures caused by special characters in database connection string, see [What do I do if a connection failure occurs because the username or password in database connection string contains special characters?](https://help.aliyun.com/document_detail/471568.html).
+	// > For more information about how to resolve the issue where database connection fails because the account password in database connection string contains special characters, see [What do I do if database connection to an ApsaraDB for MongoDB instance fails because the account password in database connection string contains special characters?](https://help.aliyun.com/document_detail/471568.html).
 	//
 	// example:
 	//
@@ -116,13 +124,14 @@ type CreateShardingDBInstanceRequest struct {
 	//
 	// - **false**: disables auto-renewal. In this case, you must manually renew the instance. This is the default value.
 	//
-	// > This parameter is valid and optional only when the **ChargeType*	- parameter is set to **PrePaid**.
+	// > This parameter is available only when the **ChargeType*	- parameter is set to **PrePaid**.
 	//
 	// example:
 	//
 	// true
 	AutoRenew *string `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
-	// The cluster backup ID.
+	// The ID of the cluster backup.
+	//
 	//
 	// > - This parameter is required only when RestoreType is set to 2 or 3.
 	//
@@ -132,9 +141,9 @@ type CreateShardingDBInstanceRequest struct {
 	BackupId *string `json:"BackupId,omitempty" xml:"BackupId,omitempty"`
 	// The billing method of the instance. Valid values:
 	//
-	// - **PostPaid**: pay-as-you-go. This is the default value.
+	// - **PostPaid**: Pay-as-you-go. This is the default value.
 	//
-	// - **PrePaid**: subscription.
+	// - **PrePaid**: Subscription.
 	//
 	// > If you set this parameter to **PrePaid**, you must also specify the **Period*	- parameter.
 	//
@@ -142,21 +151,21 @@ type CreateShardingDBInstanceRequest struct {
 	//
 	// PrePaid
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
 	// ETnLKlblzczshOTUbOCz****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The information about the Configserver node.
+	// The information of the Configserver nodes.
 	//
 	// This parameter is required.
 	ConfigServer []*CreateShardingDBInstanceRequestConfigServer `json:"ConfigServer,omitempty" xml:"ConfigServer,omitempty" type:"Repeated"`
-	// The instance name. The name must meet the following requirements:
+	// The instance name. The value must meet the following requirements:
 	//
-	// - It must start with a letter.
+	// - It must start with a letter or Chinese character.
 	//
-	// - It can contain digits, letters, underscores (_), periods (.), and hyphens (-).
+	// - It can contain digits, Chinese characters, letters, underscores (_), periods (.), and hyphens (-).
 	//
 	// - It must be 2 to 256 characters in length.
 	//
@@ -172,9 +181,9 @@ type CreateShardingDBInstanceRequest struct {
 	DestRegion *string `json:"DestRegion,omitempty" xml:"DestRegion,omitempty"`
 	// Specifies whether to perform a dry run on the request. Valid values:
 	//
-	// - true: performs a dry run without executing the actual request. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.
+	// true: performs a dry run without executing the actual request. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, the corresponding error code is returned. If the request passes the dry run, the DryRunOperation error code is returned.
 	//
-	// - false: sends a normal request and executes the operation after the request passes the dry run. This is the default value.
+	// false: performs a dry run and executes the actual request if the request passes the dry run. This is the default value.
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// Specifies whether to enable cloud disk encryption.
 	//
@@ -182,7 +191,7 @@ type CreateShardingDBInstanceRequest struct {
 	//
 	// true
 	Encrypted *bool `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
-	// The custom key ID.
+	// The ID of the custom key.
 	//
 	// example:
 	//
@@ -196,7 +205,7 @@ type CreateShardingDBInstanceRequest struct {
 	//
 	// MongoDB
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The database version. Valid values:
+	// The database version number. Valid values:
 	//
 	// - **8.0**
 	//
@@ -212,9 +221,9 @@ type CreateShardingDBInstanceRequest struct {
 	//
 	// - **4.0**
 	//
-	// > - For more information about the constraints on storage engines and versions, see [Versions and storage engines](https://help.aliyun.com/document_detail/61906.html).
+	// > - For more information about the constraints on storage DPI engines and versions, see [Versions and storage DPI engines](https://help.aliyun.com/document_detail/61906.html).
 	//
-	// > - When you call this operation to clone an instance, the value of this parameter must be the same as that of the source instance.
+	// > - When you invoke this operation to clone instance, the value of this parameter must be the same as that of the source instance.
 	//
 	// This parameter is required.
 	//
@@ -222,7 +231,7 @@ type CreateShardingDBInstanceRequest struct {
 	//
 	// 4.4
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
-	// The global IP address whitelist templates of the instance. Separate multiple templates with commas (,). Each template must be unique.
+	// The global IP address whitelist templates of the instance. Separate multiple templates with commas (,). Duplicate templates are not allowed.
 	//
 	// example:
 	//
@@ -266,7 +275,7 @@ type CreateShardingDBInstanceRequest struct {
 	//
 	// - **eu-central-1c**: Frankfurt Zone C.
 	//
-	// > - This parameter is valid only when the instance uses cloud disks.
+	// > - This parameter is available only when the instance uses cloud disks.
 	//
 	// > - The value of this parameter cannot be the same as the value of **ZoneId*	- or **SecondaryZoneId**.
 	//
@@ -276,19 +285,19 @@ type CreateShardingDBInstanceRequest struct {
 	//
 	// cn-hangzhou-i
 	HiddenZoneId *string `json:"HiddenZoneId,omitempty" xml:"HiddenZoneId,omitempty"`
-	// The maintenance end time.
+	// The end time of the maintenance window.
 	//
 	// example:
 	//
 	// 22:00Z
 	MaintainEndTime *string `json:"MaintainEndTime,omitempty" xml:"MaintainEndTime,omitempty"`
-	// The maintenance start time.
+	// The start time of the maintenance window.
 	//
 	// example:
 	//
 	// 18:00Z
 	MaintainStartTime *string `json:"MaintainStartTime,omitempty" xml:"MaintainStartTime,omitempty"`
-	// The information about the mongos nodes.
+	// The information of the mongos nodes.
 	//
 	// This parameter is required.
 	Mongos []*CreateShardingDBInstanceRequestMongos `json:"Mongos,omitempty" xml:"Mongos,omitempty" type:"Repeated"`
@@ -299,20 +308,22 @@ type CreateShardingDBInstanceRequest struct {
 	// example:
 	//
 	// VPC
-	NetworkType  *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
+	NetworkType *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
+	// Specifies whether to enable the search node.
+	OpenSearch   *bool   `json:"OpenSearch,omitempty" xml:"OpenSearch,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The subscription duration of the instance. Unit: months.
 	//
 	// Valid values: **1*	- to **9**, **12**, **24**, **36**, and **60**.
 	//
-	// > This parameter is required and valid only when the **ChargeType*	- parameter is set to **PrePaid**.
+	// > This parameter is required only when the **ChargeType*	- parameter is set to **PrePaid**.
 	//
 	// example:
 	//
 	// 1
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The access protocol type. Valid values:
+	// The type of the access protocol. Valid values:
 	//
 	// - **mongodb**: MongoDB protocol.
 	//
@@ -336,33 +347,51 @@ type CreateShardingDBInstanceRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The information about the shard nodes.
+	// The information of the shard nodes.
 	//
 	// This parameter is required.
 	ReplicaSet           []*CreateShardingDBInstanceRequestReplicaSet `json:"ReplicaSet,omitempty" xml:"ReplicaSet,omitempty" type:"Repeated"`
 	ResourceGroupId      *string                                      `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string                                      `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64                                       `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
+	// The point in time to which you want to recover the instance. You can specify any point in time within the last seven days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
 	//
-	// > You must specify this parameter only when you call this operation to clone an instance. You must also specify the **SrcDBInstanceId*	- parameter.
+	// >You must specify this parameter only when you invoke this operation to clone instance. You must also specify the **SrcDBInstanceId*	- parameter.
 	//
 	// example:
 	//
 	// 2022-03-08T02:30:25Z
 	RestoreTime *string `json:"RestoreTime,omitempty" xml:"RestoreTime,omitempty"`
-	// The backup restoration type. Valid values:
+	// The backup recover instance.
 	//
-	// - 1: restore the instance to a specified point in time.
+	// - 1: recover the instance to a specified point in time
 	//
-	// - 2: restore a released instance to a specified backup set.
+	// - 2: recover a released instance to a specified backup set
 	//
-	// - 3: restore the instance to a specified geo-redundant backup set.
+	// - 3: recover the instance to a specified geo-redundancy set
 	//
 	// example:
 	//
 	// 1
 	RestoreType *string `json:"RestoreType,omitempty" xml:"RestoreType,omitempty"`
+	// The search node specifications.
+	//
+	// example:
+	//
+	// mdb.shard.2x.large.d
+	SearchClass *string `json:"SearchClass,omitempty" xml:"SearchClass,omitempty"`
+	// The number of search nodes. Default value: 2.
+	//
+	// example:
+	//
+	// 2
+	SearchCount *int32 `json:"SearchCount,omitempty" xml:"SearchCount,omitempty"`
+	// The storage capacity of the search node. Unit: GB.
+	//
+	// example:
+	//
+	// 20
+	SearchStorage *int32 `json:"SearchStorage,omitempty" xml:"SearchStorage,omitempty"`
 	// The secondary zone 1 for multi-zone deployment. Valid values:
 	//
 	// - **cn-hangzhou-g**: Hangzhou Zone G.
@@ -401,55 +430,55 @@ type CreateShardingDBInstanceRequest struct {
 	//
 	// - **eu-central-1c**: Frankfurt Zone C.
 	//
-	// > - This parameter is valid only when the instance uses cloud disks.
+	// >- This parameter is available only when the instance uses cloud disks.
 	//
-	// > - The value of this parameter cannot be the same as the value of **ZoneId*	- or **HiddenZoneId**.
+	// >- The value of this parameter cannot be the same as the value of **ZoneId*	- or **HiddenZoneId**.
 	//
-	// > - For more information about the multi-zone deployment policy for sharded cluster instances, see [Create a multi-zone sharded cluster instance](https://help.aliyun.com/document_detail/117865.html).
+	// >- For more information about the multi-zone deployment policy for sharded cluster instances, see [Create a multi-zone sharded cluster instance](https://help.aliyun.com/document_detail/117865.html).
 	//
 	// example:
 	//
 	// cn-hangzhou-h
 	SecondaryZoneId *string `json:"SecondaryZoneId,omitempty" xml:"SecondaryZoneId,omitempty"`
-	// The IP address whitelist of the instance. Separate multiple IP addresses with commas (,). Each IP address must be unique. The following formats are supported:
+	// The IP address whitelist of the instance. Separate multiple IP addresses with commas (,). Duplicate IP addresses are not allowed. The following formats are supported:
 	//
 	// - 0.0.0.0/0
 	//
 	// - IP addresses, such as 10.23.12.24.
 	//
-	// - CIDR blocks, such as 10.23.12.0/24. 24 indicates the length of the prefix in the CIDR block, and the prefix length ranges from 1 to 32.
+	// - CIDR blocks, such as 10.23.12.0/24. 24 indicates the length of the prefix in the CIDR block, and the prefix length is 1 to 32.
 	//
-	// > - You can add up to 1,000 IP addresses or CIDR blocks to the whitelist of an instance. The total number of IP addresses and CIDR blocks in all whitelist groups cannot exceed 1,000.
+	// > - You can add up to 1,000 IP addresses or CIDR blocks to the whitelist of an instance. The total number of IP addresses or CIDR blocks in all whitelist groups cannot exceed 1,000.
 	//
-	// > - 0.0.0.0/0 indicates that all IP addresses can access the databases of the instance. This is a high-risk setting. Configure this setting with caution.
+	// > - 0.0.0.0/0 indicates that all IP addresses can access the instance. This is a high-risk setting. Proceed with caution.
 	//
 	// example:
 	//
 	// 192.168.xx.xx,192.168.xx.xx
 	SecurityIPList *string `json:"SecurityIPList,omitempty" xml:"SecurityIPList,omitempty"`
-	// The ID of the source instance.
+	// The source instance ID.
 	//
-	// > You must specify this parameter only when you call this operation to clone an instance. You must also specify the **RestoreTime*	- parameter.
+	// >You must specify this parameter only when you invoke this operation to clone instance. You must also specify the **RestoreTime*	- parameter.
 	//
 	// example:
 	//
 	// dds-bp11483712c1****
 	SrcDBInstanceId *string `json:"SrcDBInstanceId,omitempty" xml:"SrcDBInstanceId,omitempty"`
-	// The region of the source instance.
+	// The area of the source instance.
 	//
-	// > - This parameter is required when the backup restoration type is rebuilding a deleted instance.
+	// >- This parameter is required when the backup recover type is rebuilding a deleted instance.
 	//
-	// > - This parameter is required when the backup restoration type is cloning from a geo-redundant backup.
+	// >- This parameter is required when the backup recover type is cloning from a geo-redundancy.
 	//
 	// example:
 	//
 	// cn-beijing
 	SrcRegion *string `json:"SrcRegion,omitempty" xml:"SrcRegion,omitempty"`
-	// The storage engine of the instance. Set the value to **WiredTiger**.
+	// The storage DPI engine of the instance. Set the value to **WiredTiger**.
 	//
-	// > - When you call this operation to clone an instance, the value of this parameter must be the same as that of the source instance.
+	// > - When you invoke this operation to clone instance, the value of this parameter must be the same as that of the source instance.
 	//
-	// > - For more information about the constraints on storage engines and versions, see [Versions and storage engines](https://help.aliyun.com/document_detail/61906.html).
+	// > - For more information about the constraints on storage DPI engines and versions, see [Versions and storage DPI engines](https://help.aliyun.com/document_detail/61906.html).
 	//
 	// example:
 	//
@@ -465,9 +494,9 @@ type CreateShardingDBInstanceRequest struct {
 	//
 	// - **local_ssd**: Local SSD.
 	//
-	// > - Instances of version 4.4 or later support only cloud disks. If you do not specify this parameter, **cloud_essd1*	- is selected by default.
+	// > - Instances that run MongoDB 4.4 or later support only cloud disks. If you do not specify this parameter, **cloud_essd1*	- is selected by default.
 	//
-	// > - Instances of version 4.2 or earlier support only local disks. If you do not specify this parameter, **local_ssd*	- is selected by default.
+	// > - Instances that run MongoDB 4.2 or earlier support only local disks. If you do not specify this parameter, **local_ssd*	- is selected by default.
 	//
 	// example:
 	//
@@ -581,6 +610,10 @@ func (s *CreateShardingDBInstanceRequest) GetNetworkType() *string {
 	return s.NetworkType
 }
 
+func (s *CreateShardingDBInstanceRequest) GetOpenSearch() *bool {
+	return s.OpenSearch
+}
+
 func (s *CreateShardingDBInstanceRequest) GetOwnerAccount() *string {
 	return s.OwnerAccount
 }
@@ -627,6 +660,18 @@ func (s *CreateShardingDBInstanceRequest) GetRestoreTime() *string {
 
 func (s *CreateShardingDBInstanceRequest) GetRestoreType() *string {
 	return s.RestoreType
+}
+
+func (s *CreateShardingDBInstanceRequest) GetSearchClass() *string {
+	return s.SearchClass
+}
+
+func (s *CreateShardingDBInstanceRequest) GetSearchCount() *int32 {
+	return s.SearchCount
+}
+
+func (s *CreateShardingDBInstanceRequest) GetSearchStorage() *int32 {
+	return s.SearchStorage
 }
 
 func (s *CreateShardingDBInstanceRequest) GetSecondaryZoneId() *string {
@@ -768,6 +813,11 @@ func (s *CreateShardingDBInstanceRequest) SetNetworkType(v string) *CreateShardi
 	return s
 }
 
+func (s *CreateShardingDBInstanceRequest) SetOpenSearch(v bool) *CreateShardingDBInstanceRequest {
+	s.OpenSearch = &v
+	return s
+}
+
 func (s *CreateShardingDBInstanceRequest) SetOwnerAccount(v string) *CreateShardingDBInstanceRequest {
 	s.OwnerAccount = &v
 	return s
@@ -825,6 +875,21 @@ func (s *CreateShardingDBInstanceRequest) SetRestoreTime(v string) *CreateShardi
 
 func (s *CreateShardingDBInstanceRequest) SetRestoreType(v string) *CreateShardingDBInstanceRequest {
 	s.RestoreType = &v
+	return s
+}
+
+func (s *CreateShardingDBInstanceRequest) SetSearchClass(v string) *CreateShardingDBInstanceRequest {
+	s.SearchClass = &v
+	return s
+}
+
+func (s *CreateShardingDBInstanceRequest) SetSearchCount(v int32) *CreateShardingDBInstanceRequest {
+	s.SearchCount = &v
+	return s
+}
+
+func (s *CreateShardingDBInstanceRequest) SetSearchStorage(v int32) *CreateShardingDBInstanceRequest {
+	s.SearchStorage = &v
 	return s
 }
 
@@ -926,9 +991,9 @@ func (s *CreateShardingDBInstanceRequest) Validate() error {
 type CreateShardingDBInstanceRequestConfigServer struct {
 	// The specifications of the Configserver node. Valid values:
 	//
-	// - **mdb.shard.2x.xlarge.d**: 4 cores, 8 GB (dedicated). This specification is supported only by instances of version 4.4 or later.
+	// - **mdb.shard.2x.xlarge.d**: 4 cores, 8 GB (dedicated). This specification is supported only by instances that run MongoDB 4.4 or later.
 	//
-	// - **dds.cs.mid**: 1 core, 2 GB (general-purpose). This specification is supported only by instances of version 4.2 or earlier.
+	// - **dds.cs.mid**: 1 core, 2 GB (general-purpose). This specification is supported only by instances that run MongoDB 4.2 or earlier.
 	//
 	// This parameter is required.
 	//
@@ -938,7 +1003,7 @@ type CreateShardingDBInstanceRequestConfigServer struct {
 	Class *string `json:"Class,omitempty" xml:"Class,omitempty"`
 	// The storage capacity of the Configserver node. Unit: GB.
 	//
-	// > The valid values are subject to the instance specifications. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
+	// >The valid values are subject to the instance specifications. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
 	//
 	// This parameter is required.
 	//
@@ -981,7 +1046,7 @@ func (s *CreateShardingDBInstanceRequestConfigServer) Validate() error {
 type CreateShardingDBInstanceRequestMongos struct {
 	// The specifications of the mongos node. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
 	//
-	// > - **N*	- in the parameter name specifies the Nth mongos node. For example, **Mongos.2.Class*	- specifies the specifications of the second mongos node.
+	// > - **N*	- in the parameter name specifies the sequence number of the mongos node. For example, **Mongos.2.Class*	- specifies the specifications of the second mongos node.
 	//
 	// > - Valid values of **N**: **2*	- to **32**.
 	//
@@ -1017,7 +1082,7 @@ func (s *CreateShardingDBInstanceRequestMongos) Validate() error {
 type CreateShardingDBInstanceRequestReplicaSet struct {
 	// The specifications of the shard node. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
 	//
-	// > - **N*	- in the parameter name specifies the Nth shard node. For example, **ReplicaSet.2.Class*	- specifies the specifications of the second shard node.
+	// > - **N*	- in the parameter name specifies the sequence number of the shard node. For example, **ReplicaSet.2.Class*	- specifies the specifications of the second shard node.
 	//
 	// > - Valid values of **N**: **2*	- to **32**.
 	//
@@ -1031,7 +1096,7 @@ type CreateShardingDBInstanceRequestReplicaSet struct {
 	//
 	// Valid values: **0*	- to **5**. Default value: **0**.
 	//
-	// > **N*	- in the parameter name specifies the Nth shard node. For example, **ReplicaSet.2.ReadonlyReplicas*	- specifies the number of read-only nodes in the second shard node.
+	// >**N*	- in the parameter name specifies the sequence number of the shard node. For example, **ReplicaSet.2.ReadonlyReplicas*	- specifies the number of read-only nodes in the second shard node.
 	//
 	// example:
 	//
@@ -1041,7 +1106,7 @@ type CreateShardingDBInstanceRequestReplicaSet struct {
 	//
 	// > - The valid values are subject to the instance specifications. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
 	//
-	// > - **N*	- in the parameter name specifies the Nth shard node. For example, **ReplicaSet.2.Storage*	- specifies the storage capacity of the second shard node.
+	// > - **N*	- in the parameter name specifies the sequence number of the shard node. For example, **ReplicaSet.2.Storage*	- specifies the storage capacity of the second shard node.
 	//
 	// This parameter is required.
 	//
@@ -1091,17 +1156,17 @@ func (s *CreateShardingDBInstanceRequestReplicaSet) Validate() error {
 }
 
 type CreateShardingDBInstanceRequestTag struct {
-	// The tag key.
+	// The key of the tag.
 	//
-	// > **N*	- in the parameter name specifies the Nth tag. For example, **Tag.1.Key*	- specifies the key of the first tag, and **Tag.2.Key*	- specifies the key of the second tag.
+	// > - **N*	- in the parameter name specifies the sequence number of the tag. For example, **Tag.1.Key*	- specifies the key of the first tag, and **Tag.2.Key*	- specifies the key of the second tag.
 	//
 	// example:
 	//
 	// testdatabase
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value.
+	// The value of the tag.
 	//
-	// > **N*	- in the parameter name specifies the Nth tag. For example, **Tag.1.Value*	- specifies the value of the first tag, and **Tag.2.Value*	- specifies the value of the second tag.
+	// > **N*	- in the parameter name specifies the sequence number of the tag. For example, **Tag.1.Value*	- specifies the value of the first tag, and **Tag.2.Value*	- specifies the value of the second tag.
 	//
 	// example:
 	//

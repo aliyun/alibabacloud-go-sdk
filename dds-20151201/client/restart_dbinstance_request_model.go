@@ -9,8 +9,12 @@ type iRestartDBInstanceRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetClientToken(v string) *RestartDBInstanceRequest
+	GetClientToken() *string
 	SetDBInstanceId(v string) *RestartDBInstanceRequest
 	GetDBInstanceId() *string
+	SetDryRun(v bool) *RestartDBInstanceRequest
+	GetDryRun() *bool
 	SetNodeId(v string) *RestartDBInstanceRequest
 	GetNodeId() *string
 	SetNodeType(v string) *RestartDBInstanceRequest
@@ -30,7 +34,13 @@ type iRestartDBInstanceRequest interface {
 }
 
 type RestartDBInstanceRequest struct {
-	// The instance ID. Before calling this operation, ensure that the instance is in the Running state. You can check the current status of the instance by checking the DBInstanceStatus field returned by the DescribeDBInstanceAttribute operation.
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	//
+	// example:
+	//
+	// qwertyui1234567
+	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// The instance ID. Before you invoke this operation, the instance must be in the Running state. You can invoke the DescribeDBInstanceAttribute operation and check the DBInstanceStatus field in the response to confirm the current state of the instance.
 	//
 	// This parameter is required.
 	//
@@ -38,6 +48,12 @@ type RestartDBInstanceRequest struct {
 	//
 	// dds-bpxxxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
+	// Specifies whether to perform a dry run on the request. Valid values:
+	//
+	// - true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+	//
+	// - false: sends a normal request. If the request passes the check, the operation is directly performed. Default value: false.
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The ID of the shard or mongos node in the sharded cluster instance.
 	//
 	// > If the instance is a sharded cluster instance and this parameter is not specified, the entire sharded cluster instance is restarted.
@@ -60,15 +76,15 @@ type RestartDBInstanceRequest struct {
 	NodeType     *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// Specifies whether to restart mongos nodes in parallel. This parameter takes effect only when multiple mongos nodes are restarted in a batch.
+	// Specifies whether to restart mongos nodes in parallel. This parameter takes effect only when multiple mongos nodes are restarted at a time.
 	ParallelRestartMongos *bool   `json:"ParallelRestartMongos,omitempty" xml:"ParallelRestartMongos,omitempty"`
 	ResourceOwnerAccount  *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId       *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The time when the instance is restarted. Valid values:
 	//
-	// - 0: Restarts the instance immediately.
+	// - 0: restarts the instance immediately.
 	//
-	// - 1: Restarts the instance within the O&M window.
+	// - 1: restarts the instance within the O&M window.
 	//
 	// example:
 	//
@@ -84,8 +100,16 @@ func (s RestartDBInstanceRequest) GoString() string {
 	return s.String()
 }
 
+func (s *RestartDBInstanceRequest) GetClientToken() *string {
+	return s.ClientToken
+}
+
 func (s *RestartDBInstanceRequest) GetDBInstanceId() *string {
 	return s.DBInstanceId
+}
+
+func (s *RestartDBInstanceRequest) GetDryRun() *bool {
+	return s.DryRun
 }
 
 func (s *RestartDBInstanceRequest) GetNodeId() *string {
@@ -120,8 +144,18 @@ func (s *RestartDBInstanceRequest) GetSwitchMode() *string {
 	return s.SwitchMode
 }
 
+func (s *RestartDBInstanceRequest) SetClientToken(v string) *RestartDBInstanceRequest {
+	s.ClientToken = &v
+	return s
+}
+
 func (s *RestartDBInstanceRequest) SetDBInstanceId(v string) *RestartDBInstanceRequest {
 	s.DBInstanceId = &v
+	return s
+}
+
+func (s *RestartDBInstanceRequest) SetDryRun(v bool) *RestartDBInstanceRequest {
+	s.DryRun = &v
 	return s
 }
 

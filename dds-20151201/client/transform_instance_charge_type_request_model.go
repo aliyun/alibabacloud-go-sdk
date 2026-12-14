@@ -17,8 +17,12 @@ type iTransformInstanceChargeTypeRequest interface {
 	GetBusinessInfo() *string
 	SetChargeType(v string) *TransformInstanceChargeTypeRequest
 	GetChargeType() *string
+	SetClientToken(v string) *TransformInstanceChargeTypeRequest
+	GetClientToken() *string
 	SetCouponNo(v string) *TransformInstanceChargeTypeRequest
 	GetCouponNo() *string
+	SetDryRun(v bool) *TransformInstanceChargeTypeRequest
+	GetDryRun() *bool
 	SetInstanceId(v string) *TransformInstanceChargeTypeRequest
 	GetInstanceId() *string
 	SetOwnerAccount(v string) *TransformInstanceChargeTypeRequest
@@ -36,13 +40,13 @@ type iTransformInstanceChargeTypeRequest interface {
 }
 
 type TransformInstanceChargeTypeRequest struct {
-	// Specifies whether automatic payment is enabled for the order. Valid values:
+	// Specifies whether the order is automatically paid. Valid values:
 	//
-	// - **true**: enables automatic payment for the order.
+	// - **true**: The order is automatically paid.
 	//
-	// - **false**: requires manual payment for the order.
+	// - **false**: The order is manually paid.
 	//
-	// > Default value: **true**.
+	// Default value: **true**.
 	//
 	// example:
 	//
@@ -54,13 +58,13 @@ type TransformInstanceChargeTypeRequest struct {
 	//
 	// - **false**: disables auto-renewal.
 	//
-	// > Default value: **false**.
+	// Default value: **false**.
 	//
 	// example:
 	//
 	// false
 	AutoRenew *string `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
-	// The additional parameter for business information.
+	// The additional business information.
 	//
 	// example:
 	//
@@ -78,6 +82,12 @@ type TransformInstanceChargeTypeRequest struct {
 	//
 	// PrePaid
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	//
+	// example:
+	//
+	// qwertyui1234567
+	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// Specifies whether to use a coupon. Valid values:
 	//
 	// - **default*	- or **null*	- (default): uses a coupon.
@@ -88,6 +98,12 @@ type TransformInstanceChargeTypeRequest struct {
 	//
 	// default
 	CouponNo *string `json:"CouponNo,omitempty" xml:"CouponNo,omitempty"`
+	// Specifies whether to perform a dry run on the request. Valid values:
+	//
+	// - true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.
+	//
+	// - false (default): sends the request. If the request passes the dry run, the system performs the operation.
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The instance ID.
 	//
 	// This parameter is required.
@@ -110,9 +126,9 @@ type TransformInstanceChargeTypeRequest struct {
 	Period *int64 `json:"Period,omitempty" xml:"Period,omitempty"`
 	// The unit of the subscription duration. Valid values:
 	//
-	// - **Month**: months.
+	// - **Month**: month.
 	//
-	// - **Year**: years.
+	// - **Year**: year.
 	//
 	// Default value: Month.
 	//
@@ -148,8 +164,16 @@ func (s *TransformInstanceChargeTypeRequest) GetChargeType() *string {
 	return s.ChargeType
 }
 
+func (s *TransformInstanceChargeTypeRequest) GetClientToken() *string {
+	return s.ClientToken
+}
+
 func (s *TransformInstanceChargeTypeRequest) GetCouponNo() *string {
 	return s.CouponNo
+}
+
+func (s *TransformInstanceChargeTypeRequest) GetDryRun() *bool {
+	return s.DryRun
 }
 
 func (s *TransformInstanceChargeTypeRequest) GetInstanceId() *string {
@@ -200,8 +224,18 @@ func (s *TransformInstanceChargeTypeRequest) SetChargeType(v string) *TransformI
 	return s
 }
 
+func (s *TransformInstanceChargeTypeRequest) SetClientToken(v string) *TransformInstanceChargeTypeRequest {
+	s.ClientToken = &v
+	return s
+}
+
 func (s *TransformInstanceChargeTypeRequest) SetCouponNo(v string) *TransformInstanceChargeTypeRequest {
 	s.CouponNo = &v
+	return s
+}
+
+func (s *TransformInstanceChargeTypeRequest) SetDryRun(v bool) *TransformInstanceChargeTypeRequest {
+	s.DryRun = &v
 	return s
 }
 

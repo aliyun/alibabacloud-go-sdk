@@ -17,6 +17,8 @@ type iDescribePriceRequest interface {
 	GetCouponNo() *string
 	SetDBInstances(v string) *DescribePriceRequest
 	GetDBInstances() *string
+	SetIgnoreExistingNodes(v bool) *DescribePriceRequest
+	GetIgnoreExistingNodes() *bool
 	SetOrderParamOut(v string) *DescribePriceRequest
 	GetOrderParamOut() *string
 	SetOrderType(v string) *DescribePriceRequest
@@ -38,7 +40,7 @@ type iDescribePriceRequest interface {
 }
 
 type DescribePriceRequest struct {
-	// The additional parameter for business information.
+	// The additional business information.
 	//
 	// example:
 	//
@@ -46,23 +48,23 @@ type DescribePriceRequest struct {
 	BusinessInfo *string `json:"BusinessInfo,omitempty" xml:"BusinessInfo,omitempty"`
 	// The commodity code. Valid values:
 	//
-	// - **dds**: pay-as-you-go replica set instance
+	// - **dds**: pay-as-you-go Replica Set Edition.
 	//
-	// - **badds**: subscription replica set instance
+	// - **badds**: subscription Replica Set Edition.
 	//
-	// - **dds_sharding**: pay-as-you-go sharded cluster instance
+	// - **dds_sharding**: pay-as-you-go Sharded Cluster Edition.
 	//
-	// - **badds_sharding**: subscription sharded cluster instance
+	// - **badds_sharding**: subscription Sharded Cluster Edition.
 	//
-	// - **badds_sharding_intl**: subscription sharded cluster instance on the international site
+	// - **badds_sharding_intl**: subscription Sharded Cluster Edition (international site).
 	//
-	// - **dds_sharding_intl**: pay-as-you-go sharded cluster instance on the international site
+	// - **dds_sharding_intl**: pay-as-you-go Sharded Cluster Edition (international site).
 	//
-	// - **badds_sharding_jp**: subscription sharded cluster instance on the Japan site
+	// - **badds_sharding_jp**: subscription Sharded Cluster Edition (Japan site).
 	//
-	// - **badds_intl**: subscription replica set instance on the international site
+	// - **badds_intl**: subscription Replica Set Edition (international site).
 	//
-	// - **dds_intl**: pay-as-you-go replica set instance on the international site
+	// - **dds_intl**: pay-as-you-go Replica Set Edition (international site).
 	//
 	// example:
 	//
@@ -70,15 +72,15 @@ type DescribePriceRequest struct {
 	CommodityCode *string `json:"CommodityCode,omitempty" xml:"CommodityCode,omitempty"`
 	// Specifies whether to use a coupon. Valid values:
 	//
-	// - **default*	- or **null*	- (default): Use a coupon.
+	// - **default*	- or **null*	- (default): Uses a coupon.
 	//
-	// - **youhuiquan_promotion_option_id_for_blank**: Do not use a coupon.
+	// - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
 	//
 	// example:
 	//
 	// default
 	CouponNo *string `json:"CouponNo,omitempty" xml:"CouponNo,omitempty"`
-	// The JSON-formatted string that contains multiple pieces of information about instances. For metric descriptions and more JSON format examples, see [DBInstances metric description for the DescribePrice operation](https://help.aliyun.com/document_detail/197291.html).
+	// The JSON-formatted string that contains multiple pieces of instance information. For metric descriptions and more JSON format examples, see [DBInstances metric description for the DescribePrice operation](https://help.aliyun.com/document_detail/197291.html).
 	//
 	// This parameter is required.
 	//
@@ -86,11 +88,13 @@ type DescribePriceRequest struct {
 	//
 	// [ { "DBInstanceId":"dds-bp1b6e54e7cc****", "RegionId":"cn-hangzhou", "ZoneId":"cn-hangzhou-h", "Engine":"MongoDB", "EngineVersion":" 5.0", "DBInstanceClass":"mdb.shard.2x.xlarge.d", "DBInstanceStorage":30, "ChargeType":"PrePaid", "Period":1, "StorageType":"cloud_essd1" } ]
 	DBInstances *string `json:"DBInstances,omitempty" xml:"DBInstances,omitempty"`
+	// Specifies whether to ignore the existing nodes of the instance. If you set this parameter to true, the existing nodes of the instance are not automatically populated, and the price is queried only based on the nodes specified in DBInstances. This is used to calculate refunds for node deletion. If you set this parameter to false or do not specify this parameter, the default behavior is maintained, and unspecified nodes are supplemented based on the current configurations of the instance.
+	IgnoreExistingNodes *bool `json:"IgnoreExistingNodes,omitempty" xml:"IgnoreExistingNodes,omitempty"`
 	// Specifies whether to return order parameters. Valid values:
 	//
-	// - **false*	- (default): Do not return order parameters.
+	// - **false*	- (default): Does not return order parameters.
 	//
-	// - **true**: Return order parameters.
+	// - **true**: Returns order parameters.
 	//
 	// example:
 	//
@@ -98,11 +102,11 @@ type DescribePriceRequest struct {
 	OrderParamOut *string `json:"OrderParamOut,omitempty" xml:"OrderParamOut,omitempty"`
 	// The order type. Valid values:
 	//
-	// - **BUY**: Create an instance.
+	// - **BUY**: Creates an instance.
 	//
-	// - **UPGRADE**: Upgrade instance configurations.
+	// - **UPGRADE**: Modifies the configurations.
 	//
-	// - **RENEW**: Renew an instance.
+	// - **RENEW**: Renews the instance.
 	//
 	// This parameter is required.
 	//
@@ -158,6 +162,10 @@ func (s *DescribePriceRequest) GetDBInstances() *string {
 	return s.DBInstances
 }
 
+func (s *DescribePriceRequest) GetIgnoreExistingNodes() *bool {
+	return s.IgnoreExistingNodes
+}
+
 func (s *DescribePriceRequest) GetOrderParamOut() *string {
 	return s.OrderParamOut
 }
@@ -211,6 +219,11 @@ func (s *DescribePriceRequest) SetCouponNo(v string) *DescribePriceRequest {
 
 func (s *DescribePriceRequest) SetDBInstances(v string) *DescribePriceRequest {
 	s.DBInstances = &v
+	return s
+}
+
+func (s *DescribePriceRequest) SetIgnoreExistingNodes(v bool) *DescribePriceRequest {
+	s.IgnoreExistingNodes = &v
 	return s
 }
 

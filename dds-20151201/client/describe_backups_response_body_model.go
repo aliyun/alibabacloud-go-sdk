@@ -167,8 +167,13 @@ type DescribeBackupsResponseBodyBackupsBackup struct {
 	BackupStartTime           *string `json:"BackupStartTime,omitempty" xml:"BackupStartTime,omitempty"`
 	BackupStatus              *string `json:"BackupStatus,omitempty" xml:"BackupStatus,omitempty"`
 	BackupType                *string `json:"BackupType,omitempty" xml:"BackupType,omitempty"`
-	EngineVersion             *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
-	IsAvail                   *bool   `json:"IsAvail,omitempty" xml:"IsAvail,omitempty"`
+	// example:
+	//
+	// Backup_Comment
+	Comment         *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
+	EngineVersion   *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
+	HasSearchBackup *bool   `json:"HasSearchBackup,omitempty" xml:"HasSearchBackup,omitempty"`
+	IsAvail         *bool   `json:"IsAvail,omitempty" xml:"IsAvail,omitempty"`
 }
 
 func (s DescribeBackupsResponseBodyBackupsBackup) String() string {
@@ -239,8 +244,16 @@ func (s *DescribeBackupsResponseBodyBackupsBackup) GetBackupType() *string {
 	return s.BackupType
 }
 
+func (s *DescribeBackupsResponseBodyBackupsBackup) GetComment() *string {
+	return s.Comment
+}
+
 func (s *DescribeBackupsResponseBodyBackupsBackup) GetEngineVersion() *string {
 	return s.EngineVersion
+}
+
+func (s *DescribeBackupsResponseBodyBackupsBackup) GetHasSearchBackup() *bool {
+	return s.HasSearchBackup
 }
 
 func (s *DescribeBackupsResponseBodyBackupsBackup) GetIsAvail() *bool {
@@ -322,8 +335,18 @@ func (s *DescribeBackupsResponseBodyBackupsBackup) SetBackupType(v string) *Desc
 	return s
 }
 
+func (s *DescribeBackupsResponseBodyBackupsBackup) SetComment(v string) *DescribeBackupsResponseBodyBackupsBackup {
+	s.Comment = &v
+	return s
+}
+
 func (s *DescribeBackupsResponseBodyBackupsBackup) SetEngineVersion(v string) *DescribeBackupsResponseBodyBackupsBackup {
 	s.EngineVersion = &v
+	return s
+}
+
+func (s *DescribeBackupsResponseBodyBackupsBackup) SetHasSearchBackup(v bool) *DescribeBackupsResponseBodyBackupsBackup {
+	s.HasSearchBackup = &v
 	return s
 }
 

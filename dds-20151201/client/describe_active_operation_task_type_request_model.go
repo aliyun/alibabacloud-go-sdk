@@ -24,11 +24,11 @@ type iDescribeActiveOperationTaskTypeRequest interface {
 }
 
 type DescribeActiveOperationTaskTypeRequest struct {
-	// Specifies whether to return historical O\\&M tasks. Valid values:
+	// Specifies whether to return historical O\&M tasks. Valid values:
 	//
-	// - **0*	- (default): The system returns only pending O\\&M tasks.
+	// - **0*	- (default): The system returns only pending O\&M tasks.
 	//
-	// - **1**: The system returns historical O\\&M tasks.
+	// - **1**: The system returns historical O\&M tasks.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type DescribeActiveOperationTaskTypeResponseBody struct {
 	//
 	// C7EE83BF-7BA8-5087-BAC9-ED85ED54****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The O\\&M tasks.
+	// The O\&M tasks.
 	TypeList []*DescribeActiveOperationTaskTypeResponseBodyTypeList `json:"TypeList,omitempty" xml:"TypeList,omitempty" type:"Repeated"`
 }
 

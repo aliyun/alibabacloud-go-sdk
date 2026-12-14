@@ -32,7 +32,7 @@ type ModifyTaskInfoRequest struct {
 	//
 	// example:
 	//
-	// {\\"recoverMode\\":\\"immediate\\"}
+	// {\"recoverMode\":\"immediate\"}
 	ActionParams *string `json:"ActionParams,omitempty" xml:"ActionParams,omitempty"`
 	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the region ID.
 	//

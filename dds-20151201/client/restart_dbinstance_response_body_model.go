@@ -14,7 +14,7 @@ type iRestartDBInstanceResponseBody interface {
 }
 
 type RestartDBInstanceResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type iDescribeRenewalPriceRequest interface {
 }
 
 type DescribeRenewalPriceRequest struct {
-	// Additional business information, provided as a JSON string.
+	// The additional business information parameter.
 	//
 	// example:
 	//
@@ -34,9 +34,9 @@ type DescribeRenewalPriceRequest struct {
 	BusinessInfo *string `json:"BusinessInfo,omitempty" xml:"BusinessInfo,omitempty"`
 	// Specifies whether to use a coupon. Valid values:
 	//
-	// - **default*	- or **null*	- (default): Use a coupon.
+	// - **default*	- or **null*	- (default): Uses a coupon.
 	//
-	// - **youhuiquan_promotion_option_id_for_blank**: Do not use a coupon.
+	// - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
 	//
 	// example:
 	//

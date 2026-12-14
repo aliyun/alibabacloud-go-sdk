@@ -62,9 +62,9 @@ type DescribeClusterBackupsRequest struct {
 	//
 	// dds-bp16cb162771****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The region where the cross-region backup resides.
+	// The region where the geo-redundancy backup resides.
 	//
-	// > This parameter is required when you query cross-region backups.
+	// > This parameter is required when you query geo-redundancy backups.
 	//
 	// example:
 	//
@@ -120,7 +120,7 @@ type DescribeClusterBackupsRequest struct {
 	//
 	// > - This parameter is required when you query the backup sets of a released instance.
 	//
-	// > - This parameter is required when you query cross-region backups.
+	// > - This parameter is required when you query geo-redundancy backups.
 	//
 	// example:
 	//

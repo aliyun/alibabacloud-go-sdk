@@ -9,6 +9,8 @@ type iDescribeKernelReleaseNotesRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetCharacterType(v string) *DescribeKernelReleaseNotesRequest
+	GetCharacterType() *string
 	SetKernelVersion(v string) *DescribeKernelReleaseNotesRequest
 	GetKernelVersion() *string
 	SetOwnerAccount(v string) *DescribeKernelReleaseNotesRequest
@@ -22,11 +24,17 @@ type iDescribeKernelReleaseNotesRequest interface {
 }
 
 type DescribeKernelReleaseNotesRequest struct {
-	// The minor engine version of the database. Example: **mongodb_20180522_0.4.8**.
+	// The instance type. Set this parameter to "search" to query the minor version information of search nodes. If you do not specify this parameter, the minor version information of regular nodes in the instance is queried.
 	//
-	// You can obtain the minor engine version in the **Specifications*	- section on the **Basic Information*	- page of the instance in the MongoDB console.
+	// example:
 	//
-	// > This parameter is required. The response includes a list of versions that are later than the specified version.
+	// search
+	CharacterType *string `json:"CharacterType,omitempty" xml:"CharacterType,omitempty"`
+	// The minor engine version. Example: **mongodb_20180522_0.4.8**.
+	//
+	// You can obtain the **Minor Version*	- in the **Specifications*	- section on the **Basic Information*	- page of the instance in the ApsaraDB for MongoDB console.
+	//
+	// > This parameter is required. The system returns a list of version numbers that are later than the specified version.
 	//
 	// example:
 	//
@@ -44,6 +52,10 @@ func (s DescribeKernelReleaseNotesRequest) String() string {
 
 func (s DescribeKernelReleaseNotesRequest) GoString() string {
 	return s.String()
+}
+
+func (s *DescribeKernelReleaseNotesRequest) GetCharacterType() *string {
+	return s.CharacterType
 }
 
 func (s *DescribeKernelReleaseNotesRequest) GetKernelVersion() *string {
@@ -64,6 +76,11 @@ func (s *DescribeKernelReleaseNotesRequest) GetResourceOwnerAccount() *string {
 
 func (s *DescribeKernelReleaseNotesRequest) GetResourceOwnerId() *int64 {
 	return s.ResourceOwnerId
+}
+
+func (s *DescribeKernelReleaseNotesRequest) SetCharacterType(v string) *DescribeKernelReleaseNotesRequest {
+	s.CharacterType = &v
+	return s
 }
 
 func (s *DescribeKernelReleaseNotesRequest) SetKernelVersion(v string) *DescribeKernelReleaseNotesRequest {

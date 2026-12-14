@@ -9,8 +9,12 @@ type iRestartNodeRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetClientToken(v string) *RestartNodeRequest
+	GetClientToken() *string
 	SetDBInstanceId(v string) *RestartNodeRequest
 	GetDBInstanceId() *string
+	SetDryRun(v bool) *RestartNodeRequest
+	GetDryRun() *bool
 	SetNodeId(v string) *RestartNodeRequest
 	GetNodeId() *string
 	SetOwnerAccount(v string) *RestartNodeRequest
@@ -28,9 +32,15 @@ type iRestartNodeRequest interface {
 }
 
 type RestartNodeRequest struct {
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
+	//
+	// example:
+	//
+	// qwertyui1234567
+	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The instance ID.
 	//
-	// > If the instance is a sharded cluster instance, you must also specify `NodeId`.
+	// > If the instance is a sharded cluster instance, you must also specify NodeId.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +48,15 @@ type RestartNodeRequest struct {
 	//
 	// dds-bpxxxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// Instance ID of the Mongos node, Shard node, or ConfigServer node in the sharded cluster instance. You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/62010.html) operation to query instance IDs of Mongos nodes, Shard nodes, or ConfigServer nodes.
+	// Specifies whether to perform a dry run on the request. Valid values:
+	//
+	// - true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+	//
+	// - false: sends a normal request. If the request passes the dry run, the operation is directly performed.
+	//
+	// Default value: false.
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
+	// Instance ID of the mongos, shard, or config server node in a sharded cluster instance. You can call the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/62010.html) operation to query the node ID of the mongos, shard, or config server node.
 	//
 	// > This parameter is required when **DBInstanceId*	- is set to instance ID of a sharded cluster instance.
 	//
@@ -52,9 +70,9 @@ type RestartNodeRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The role ID of the node.
 	//
-	// 1.  You can call the [DescribeReplicaSetRole](https://help.aliyun.com/document_detail/468469.html) operation to query the node IDs of a replica set instance.
+	// 1. You can call the [DescribeReplicaSetRole](https://help.aliyun.com/document_detail/468469.html) operation to query the node ID of a replica set instance.
 	//
-	// 2.  You can call the [DescribeRoleZoneInfo](https://help.aliyun.com/document_detail/468472.html) operation to query the node IDs of a sharded cluster instance.
+	// 2. You can call the [DescribeRoleZoneInfo](https://help.aliyun.com/document_detail/468472.html) operation to query the node ID of a sharded cluster instance.
 	//
 	// This parameter is required.
 	//
@@ -64,9 +82,9 @@ type RestartNodeRequest struct {
 	RoleId *string `json:"RoleId,omitempty" xml:"RoleId,omitempty"`
 	// The execution time. Valid values:
 	//
-	// 	- **0**: immediately. This is the default value.
+	// 	- **0**: executes the operation immediately. This is the default value.
 	//
-	// 	- **1**: during the maintenance window.
+	// 	- **1**: executes the operation during the maintenance window.
 	//
 	// > You can call the [ModifyInstanceMaintainTime](https://help.aliyun.com/document_detail/473775.html) operation to modify the maintenance window of the instance.
 	//
@@ -84,8 +102,16 @@ func (s RestartNodeRequest) GoString() string {
 	return s.String()
 }
 
+func (s *RestartNodeRequest) GetClientToken() *string {
+	return s.ClientToken
+}
+
 func (s *RestartNodeRequest) GetDBInstanceId() *string {
 	return s.DBInstanceId
+}
+
+func (s *RestartNodeRequest) GetDryRun() *bool {
+	return s.DryRun
 }
 
 func (s *RestartNodeRequest) GetNodeId() *string {
@@ -116,8 +142,18 @@ func (s *RestartNodeRequest) GetSwitchMode() *string {
 	return s.SwitchMode
 }
 
+func (s *RestartNodeRequest) SetClientToken(v string) *RestartNodeRequest {
+	s.ClientToken = &v
+	return s
+}
+
 func (s *RestartNodeRequest) SetDBInstanceId(v string) *RestartNodeRequest {
 	s.DBInstanceId = &v
+	return s
+}
+
+func (s *RestartNodeRequest) SetDryRun(v bool) *RestartNodeRequest {
+	s.DryRun = &v
 	return s
 }
 

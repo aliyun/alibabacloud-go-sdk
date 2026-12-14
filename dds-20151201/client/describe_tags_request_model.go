@@ -30,7 +30,7 @@ type iDescribeTagsRequest interface {
 type DescribeTagsRequest struct {
 	// The token used to start the next query to retrieve more results.
 	//
-	// > This parameter is not required in the first query. If not all results are returned in one query, you can pass in the NextToken value returned in the previous query to perform the query again.
+	// > You do not need to specify this parameter for the first query. If a single query does not return all results, you can pass the NextToken value returned in the previous response to continue the query.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type DescribeTagsRequest struct {
 	NextToken    *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID of the instance. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the most recent region list.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the region ID.
 	//
 	// This parameter is required.
 	//

@@ -16,7 +16,7 @@ type iDescribeAvailableResourceResponseBody interface {
 }
 
 type DescribeAvailableResourceResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

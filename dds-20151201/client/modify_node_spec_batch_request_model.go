@@ -21,6 +21,8 @@ type iModifyNodeSpecBatchRequest interface {
 	GetCouponNo() *string
 	SetDBInstanceId(v string) *ModifyNodeSpecBatchRequest
 	GetDBInstanceId() *string
+	SetDryRun(v bool) *ModifyNodeSpecBatchRequest
+	GetDryRun() *bool
 	SetEffectiveTime(v string) *ModifyNodeSpecBatchRequest
 	GetEffectiveTime() *string
 	SetNodesInfo(v string) *ModifyNodeSpecBatchRequest
@@ -48,15 +50,15 @@ type iModifyNodeSpecBatchRequest interface {
 }
 
 type ModifyNodeSpecBatchRequest struct {
-	// Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for a multi-zone instance. If you choose not to align the node, one primary/secondary switchover (transient connection) is prevented. Default value: true.
+	// Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for a multi-zone instance. If you choose not to align the primary node, a primary/secondary switchover (transient connection) is avoided. Default value: true.
 	AlignPrimaryZone *bool `json:"AlignPrimaryZone,omitempty" xml:"AlignPrimaryZone,omitempty"`
 	// Specifies whether to enable automatic payment. Valid values:
 	//
 	// - **true**: enables automatic payment. Make sure that your account has sufficient balance.
 	//
-	// <props="china">- **false**: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose **Expenses*	- > **Expenses and Costs*	- in the upper-right corner, choose **Orders*	- > **My Orders*	- in the left-side navigation pane, and then find the target order on the **Orders*	- tab to complete the payment.
+	// <props="china">- **false**: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose **Billing*	- > **Expenses and Costs*	- in the upper-right corner, and then choose **Orders*	- > **My Orders*	- in the left-side navigation pane. On the **Orders*	- tab, find the target order and complete the payment.
 	//
-	// <props="intl">- **false**: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose **Expenses*	- > **Expenses and Costs*	- in the upper-right corner, click **Order Management*	- in the left-side navigation pane, and then find the target order on the **Orders*	- page to complete the payment.
+	// <props="intl">- **false**: disables automatic payment. You can log on to the ApsaraDB for MongoDB console, choose **Billing*	- > **Expenses and Costs*	- in the upper-right corner, and then click **Order Management*	- in the left-side navigation pane. On the **Orders*	- page, find the target order and complete the payment.
 	//
 	// Default value: **true**.
 	//
@@ -70,7 +72,7 @@ type ModifyNodeSpecBatchRequest struct {
 	//
 	// {“ActivityId":"000000000"}
 	BusinessInfo *string `json:"BusinessInfo,omitempty" xml:"BusinessInfo,omitempty"`
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters and cannot contain non-ASCII characters.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
@@ -86,7 +88,7 @@ type ModifyNodeSpecBatchRequest struct {
 	//
 	// default
 	CouponNo *string `json:"CouponNo,omitempty" xml:"CouponNo,omitempty"`
-	// The instance ID of the instance whose configurations you want to modify.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -94,15 +96,23 @@ type ModifyNodeSpecBatchRequest struct {
 	//
 	// dds-bp1337621e8f****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
+	// Specifies whether to perform a dry run on the request. Valid values:
+	//
+	// - true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+	//
+	// - false: sends the request. If the request passes the check, the operation is performed.
+	//
+	// Default value: false.
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The effective period of the configuration change. Valid values:
 	//
 	// - **Immediately**: The configuration change takes effect immediately.
 	//
-	// - **MaintainTime**: The configuration change takes effect during the maintenance window of the instance.
+	// - **MaintainTime**: The configuration change takes effect within the maintenance window of the instance.
 	//
 	// > - You can invoke the [ModifyDBInstanceMaintainTime](https://help.aliyun.com/document_detail/62008.html) operation to modify the maintenance window of the instance.
 	//
-	// > - You can invoke the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/62010.html) operation to view the maintenance window of the instance.
+	// > - You can invoke the [DescribeDBInstanceAttribute](https://help.aliyun.com/document_detail/62010.html) operation to query the maintenance window of the instance.
 	//
 	// Default value: **Immediately**.
 	//
@@ -110,7 +120,7 @@ type ModifyNodeSpecBatchRequest struct {
 	//
 	// Immediately
 	EffectiveTime *string `json:"EffectiveTime,omitempty" xml:"EffectiveTime,omitempty"`
-	// The specifications of the Mongos or shard nodes to be modified. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
+	// The specifications of the Mongos or shard nodes whose configurations you want to modify. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
 	//
 	// This parameter is required.
 	//
@@ -140,55 +150,55 @@ type ModifyNodeSpecBatchRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The destination zone of the hidden node when you migrate the instance across zones and change its configurations at the same time.
+	// The destination zone of the hidden node when you cloud disk instance across zones and change its configurations at the same time.
 	//
-	// 	Notice: This parameter is supported only for cloud disk instances.</notice>
+	// 	Notice: This parameter is supported only for instances with cloud disks.</notice>
 	//
 	// 	Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetSecondaryZoneId parameter.</notice>
 	//
 	// >
 	//
-	// > - You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.
+	// > - This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.
 	//
 	// example:
 	//
 	// cn-hangzhou-e
 	TargetHiddenZoneId *string `json:"TargetHiddenZoneId,omitempty" xml:"TargetHiddenZoneId,omitempty"`
-	// The destination zone of the secondary node when you migrate the instance across zones and change its configurations at the same time.
+	// The destination zone of the secondary node when you cloud disk instance across zones and change its configurations at the same time.
 	//
-	// 	Notice: This parameter is supported only for cloud disk instances.</notice>
+	// 	Notice: This parameter is supported only for instances with cloud disks.</notice>
 	//
 	// 	Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetHiddenZoneId parameter.</notice>
 	//
 	// >
 	//
-	// > - You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.
+	// > - This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.
 	//
 	// example:
 	//
 	// cn-hangzhou-j
 	TargetSecondaryZoneId *string `json:"TargetSecondaryZoneId,omitempty" xml:"TargetSecondaryZoneId,omitempty"`
-	// The ID of the destination vSwitch when you migrate the instance across zones and change its configurations at the same time.
+	// The ID of the destination vSwitch when you cloud disk instance across zones and change its configurations at the same time.
 	//
-	// 	Notice: This parameter is supported only for cloud disk instances.</notice>
+	// 	Notice: This parameter is supported only for instances with cloud disks.</notice>
 	//
 	// >
 	//
-	// > - You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.
+	// > - This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.
 	//
 	// example:
 	//
 	// vsw-xxxxxxxx
 	TargetVswitchId *string `json:"TargetVswitchId,omitempty" xml:"TargetVswitchId,omitempty"`
-	// The destination zone of the primary node when you migrate the instance across zones and change its configurations at the same time.
+	// The destination zone of the primary node when you cloud disk instance across zones and change its configurations at the same time.
 	//
-	// 	Notice: This parameter is supported only for cloud disk instances.</notice>
+	// 	Notice: This parameter is supported only for instances with cloud disks.</notice>
 	//
 	// 	Notice: The value of this parameter cannot be the same as the value of the TargetSecondaryZoneId or TargetHiddenZoneId parameter.</notice>
 	//
 	// >
 	//
-	// > - You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.
+	// > - This parameter is required only when you cloud disk instance across zones and change its configurations at the same time.
 	//
 	// example:
 	//
@@ -226,6 +236,10 @@ func (s *ModifyNodeSpecBatchRequest) GetCouponNo() *string {
 
 func (s *ModifyNodeSpecBatchRequest) GetDBInstanceId() *string {
 	return s.DBInstanceId
+}
+
+func (s *ModifyNodeSpecBatchRequest) GetDryRun() *bool {
+	return s.DryRun
 }
 
 func (s *ModifyNodeSpecBatchRequest) GetEffectiveTime() *string {
@@ -303,6 +317,11 @@ func (s *ModifyNodeSpecBatchRequest) SetCouponNo(v string) *ModifyNodeSpecBatchR
 
 func (s *ModifyNodeSpecBatchRequest) SetDBInstanceId(v string) *ModifyNodeSpecBatchRequest {
 	s.DBInstanceId = &v
+	return s
+}
+
+func (s *ModifyNodeSpecBatchRequest) SetDryRun(v bool) *ModifyNodeSpecBatchRequest {
+	s.DryRun = &v
 	return s
 }
 

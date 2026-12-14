@@ -53,6 +53,8 @@ type iCreateDBInstanceRequest interface {
 	GetMaintainStartTime() *string
 	SetNetworkType(v string) *CreateDBInstanceRequest
 	GetNetworkType() *string
+	SetOpenSearch(v bool) *CreateDBInstanceRequest
+	GetOpenSearch() *bool
 	SetOwnerAccount(v string) *CreateDBInstanceRequest
 	GetOwnerAccount() *string
 	SetOwnerId(v int64) *CreateDBInstanceRequest
@@ -77,6 +79,12 @@ type iCreateDBInstanceRequest interface {
 	GetRestoreTime() *string
 	SetRestoreType(v string) *CreateDBInstanceRequest
 	GetRestoreType() *string
+	SetSearchClass(v string) *CreateDBInstanceRequest
+	GetSearchClass() *string
+	SetSearchCount(v int32) *CreateDBInstanceRequest
+	GetSearchCount() *int32
+	SetSearchStorage(v int32) *CreateDBInstanceRequest
+	GetSearchStorage() *int32
 	SetSecondaryZoneId(v string) *CreateDBInstanceRequest
 	GetSecondaryZoneId() *string
 	SetSecurityIPList(v string) *CreateDBInstanceRequest
@@ -106,11 +114,11 @@ type CreateDBInstanceRequest struct {
 	//
 	// - It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
 	//
-	// - Special characters include !@#$%^&*()_+-=.
+	// - Special characters include ! @ # $ % ^ & 	- ( ) _ + - =
 	//
 	// - It must be 8 to 32 characters in length.
 	//
-	// > For more information about how to resolve the issue where database connection fails due to special characters in the account password in the connection string, see [What do I do if the connection to an ApsaraDB for MongoDB instance fails because the username or password in the connection string contains special characters?](https://help.aliyun.com/document_detail/471568.html).
+	// > For more information about how to troubleshoot the issue where the database connection fails because the account password in the connection string contains special characters, see [What do I do if the connection to an ApsaraDB for MongoDB instance fails because the account password in the connection string contains special characters?](https://help.aliyun.com/document_detail/471568.html).
 	//
 	// example:
 	//
@@ -118,9 +126,9 @@ type CreateDBInstanceRequest struct {
 	AccountPassword *string `json:"AccountPassword,omitempty" xml:"AccountPassword,omitempty"`
 	// Specifies whether to enable auto-renewal for the instance. Valid values:
 	//
-	// - **true**: enables auto-renewal.
+	// - **true**: Enables auto-renewal.
 	//
-	// - **false**: disables auto-renewal. In this case, you must manually renew the instance. This is the default value.
+	// - **false**: Disables auto-renewal. Manual renewal is required. This is the default value.
 	//
 	// > This parameter is valid and optional only when the **ChargeType*	- parameter is set to **PrePaid**.
 	//
@@ -128,9 +136,9 @@ type CreateDBInstanceRequest struct {
 	//
 	// true
 	AutoRenew *string `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
-	// The ID of the backup set. You can call the [DescribeBackups](https://help.aliyun.com/document_detail/62172.html) operation to query the backup set ID.
+	// The ID of the backup set. You can invoke the [DescribeBackups](https://help.aliyun.com/document_detail/62172.html) operation to query the backup set ID.
 	//
-	// > This parameter is required only when you call this operation to clone an instance from a backup set. You must also specify the **SrcDBInstanceId*	- parameter.
+	// > This parameter is required only when you invoke this operation to clone instance from a backup set. You must also specify the **SrcDBInstanceId*	- parameter.
 	//
 	// example:
 	//
@@ -144,9 +152,9 @@ type CreateDBInstanceRequest struct {
 	BusinessInfo *string `json:"BusinessInfo,omitempty" xml:"BusinessInfo,omitempty"`
 	// The billing method of the instance. Valid values:
 	//
-	// - **PostPaid**: pay-as-you-go. This is the default value.
+	// - **PostPaid**: Pay-as-you-go. This is the default value.
 	//
-	// - **PrePaid**: subscription.
+	// - **PrePaid**: Subscription.
 	//
 	// > When this parameter is set to **PrePaid**, you must also specify the **Period*	- parameter.
 	//
@@ -154,7 +162,7 @@ type CreateDBInstanceRequest struct {
 	//
 	// PrePaid
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The value can be up to 64 ASCII characters in length and cannot contain non-ASCII characters.
 	//
 	// example:
 	//
@@ -163,9 +171,9 @@ type CreateDBInstanceRequest struct {
 	ClusterId   *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
 	// Specifies whether to use a coupon. Valid values:
 	//
-	// - **default*	- or **null**: uses a coupon. This is the default value.
+	// - **default*	- or **null**: Uses a coupon. This is the default value.
 	//
-	// - **youhuiquan_promotion_option_id_for_blank**: does not use a coupon.
+	// - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
 	//
 	// example:
 	//
@@ -179,11 +187,11 @@ type CreateDBInstanceRequest struct {
 	//
 	// dds.mongo.standard
 	DBInstanceClass *string `json:"DBInstanceClass,omitempty" xml:"DBInstanceClass,omitempty"`
-	// The name of the instance. The name must meet the following requirements:
+	// The instance name. The name must meet the following requirements:
 	//
 	// - It must start with a letter or a Chinese character.
 	//
-	// - It can contain digits, letters, Chinese characters, underscores (_), periods (.), and hyphens (-).
+	// - It can contain letters, digits, Chinese characters, underscores (_), periods (.), and hyphens (-).
 	//
 	// - It must be 2 to 256 characters in length.
 	//
@@ -191,7 +199,7 @@ type CreateDBInstanceRequest struct {
 	//
 	// test
 	DBInstanceDescription *string `json:"DBInstanceDescription,omitempty" xml:"DBInstanceDescription,omitempty"`
-	// The instance storage. Unit: GB.
+	// The instance storage space. Unit: GB.
 	//
 	// The valid values are subject to the instance type. For details, see [Replica set instance types](https://help.aliyun.com/document_detail/311410.html).
 	//
@@ -201,9 +209,9 @@ type CreateDBInstanceRequest struct {
 	//
 	// 10
 	DBInstanceStorage *int32 `json:"DBInstanceStorage,omitempty" xml:"DBInstanceStorage,omitempty"`
-	// The name of the database.
+	// The names of the databases.
 	//
-	// > When you call this operation to clone an instance, you can specify this parameter to specify the databases to be cloned. If you do not specify this parameter, all databases of the instance are cloned.
+	// > When you invoke this operation to clone instance, you can specify this parameter to clone specific databases. If you do not specify this parameter, all databases of the instance are cloned.
 	//
 	// example:
 	//
@@ -211,9 +219,9 @@ type CreateDBInstanceRequest struct {
 	DatabaseNames *string `json:"DatabaseNames,omitempty" xml:"DatabaseNames,omitempty"`
 	// Specifies whether to perform a dry run on the request. Valid values:
 	//
-	// - true: performs a dry run without calling the operation. The system checks items such as request parameters, request format, business limits, and inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.
+	// - true: Performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and available resources. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
 	//
-	// - false (default): sends a normal request. After the check succeeds, the operation is directly executed.
+	// - false: Sends the request. If the request passes the check, the operation is performed. Default value: false.
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// Specifies whether to enable cloud disk encryption.
 	//
@@ -251,7 +259,7 @@ type CreateDBInstanceRequest struct {
 	//
 	// > When you call this operation to clone clone instance or restore clone instance from the recycle bin, the value of this parameter must be the same as that of the source instance.
 	//
-	// 	Warning: Versions 3.4 and earlier are no longer available for sale.
+	// 	Warning: Versions 3.4 and earlier are no longer available for purchase.
 	//
 	// This parameter is required.
 	//
@@ -265,7 +273,7 @@ type CreateDBInstanceRequest struct {
 	//
 	// g-qxieqf40xjst1ngpr3jz
 	GlobalSecurityGroupIds *string `json:"GlobalSecurityGroupIds,omitempty" xml:"GlobalSecurityGroupIds,omitempty"`
-	// The zone where the hidden node resides. You can specify this parameter for multi-zone deployment. Valid values:
+	// The zone ID of the hidden node. You can specify this parameter to implement multi-zone deployment. Valid values:
 	//
 	// - **cn-hangzhou-g**: Hangzhou Zone G.
 	//
@@ -303,7 +311,7 @@ type CreateDBInstanceRequest struct {
 	//
 	// - **eu-central-1c**: Frankfurt Zone C.
 	//
-	// > - This parameter is active only when the instance uses cloud disks.
+	// > - This parameter is active only when the instance uses a cloud disk.
 	//
 	// > - The value of this parameter cannot be the same as the value of the **ZoneId*	- or **SecondaryZoneId*	- parameter.
 	//
@@ -330,12 +338,14 @@ type CreateDBInstanceRequest struct {
 	// example:
 	//
 	// VPC
-	NetworkType  *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
+	NetworkType *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
+	// Specifies whether to enable the search node.
+	OpenSearch   *bool   `json:"OpenSearch,omitempty" xml:"OpenSearch,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The subscription duration of the instance. Unit: month.
+	// The subscription duration of the instance. Unit: months.
 	//
-	// Valid values: **1*	- to **9*	- (integers), **12**, **24**, **36**, and **60**.
+	// Valid values: **1*	- to **9**, **12**, **24**, **36**, and **60**.
 	//
 	// > This parameter is required and valid only when the **ChargeType*	- parameter is set to **PrePaid**.
 	//
@@ -349,7 +359,7 @@ type CreateDBInstanceRequest struct {
 	//
 	// 1960
 	ProvisionedIops *int64 `json:"ProvisionedIops,omitempty" xml:"ProvisionedIops,omitempty"`
-	// The number of **read-only nodes*	- in the replica set instance. Valid values: **0*	- to **5*	- (integers). Default value: **0**.
+	// The number of **read-only nodes*	- in the replica set instance. Valid values: **0*	- to **5**. Default value: **0**.
 	//
 	// example:
 	//
@@ -367,7 +377,7 @@ type CreateDBInstanceRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The number of **primary and secondary nodes*	- in the replica set instance. Valid values:
 	//
-	// - **3*	- (default)
+	// - **3**: This is the default value.
 	//
 	// - **5**
 	//
@@ -382,29 +392,47 @@ type CreateDBInstanceRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
+	// The point in time to which you want to recover the instance. You can specify any point in time within the last seven days. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.
 	//
-	// > This parameter is required only when you call this operation to clone an instance to a specific point in time. You must also specify the **SrcDBInstanceId*	- parameter.
+	// > This parameter is required only when you invoke this operation to clone instance to a specific point in time. You must also specify the **SrcDBInstanceId*	- parameter.
 	//
 	// example:
 	//
 	// 2022-03-13T12:11:14Z
 	RestoreTime *string `json:"RestoreTime,omitempty" xml:"RestoreTime,omitempty"`
-	// The backup restoration type of the instance. Valid values:
+	// Recover the instance from a backup.
 	//
-	// - 0: restores the instance to a specified backup set
+	// - 0: Recover the instance to a specified backup set.
 	//
-	// - 1: restores the instance to a specified point in time
+	// - 1: Recover the instance to a specified point in time.
 	//
-	// - 2: restores a released instance to a specified backup set
+	// - 2: Recover a released instance to a specified backup set.
 	//
-	// - 3: restores the instance to a specified geo-redundancy backup set
+	// - 3: Recover the instance to a specified geo-redundancy backup set.
 	//
 	// example:
 	//
 	// 0
 	RestoreType *string `json:"RestoreType,omitempty" xml:"RestoreType,omitempty"`
-	// The zone where the secondary node resides. You can specify this parameter for multi-zone deployment. Valid values:
+	// The node specifications of the search node.
+	//
+	// example:
+	//
+	// mdb.shard.2x.large.d
+	SearchClass *string `json:"SearchClass,omitempty" xml:"SearchClass,omitempty"`
+	// The number of search nodes. Default value: 2.
+	//
+	// example:
+	//
+	// 2
+	SearchCount *int32 `json:"SearchCount,omitempty" xml:"SearchCount,omitempty"`
+	// The storage capacity of the search node. Unit: GB.
+	//
+	// example:
+	//
+	// 20
+	SearchStorage *int32 `json:"SearchStorage,omitempty" xml:"SearchStorage,omitempty"`
+	// The zone ID of the secondary node. You can specify this parameter to implement multi-zone deployment. Valid values:
 	//
 	// - **cn-hangzhou-g**: Hangzhou Zone G.
 	//
@@ -442,7 +470,7 @@ type CreateDBInstanceRequest struct {
 	//
 	// - **eu-central-1c**: Frankfurt Zone C.
 	//
-	// > - This parameter is active only when the instance uses cloud disks.
+	// > - This parameter is active only when the instance uses a cloud disk.
 	//
 	// > - The value of this parameter cannot be the same as the value of the **ZoneId*	- or **HiddenZoneId*	- parameter.
 	//
@@ -450,17 +478,17 @@ type CreateDBInstanceRequest struct {
 	//
 	// cn-hangzhou-h
 	SecondaryZoneId *string `json:"SecondaryZoneId,omitempty" xml:"SecondaryZoneId,omitempty"`
-	// The IP address whitelist of the instance. Separate multiple IP addresses with commas (,). Duplicate IP addresses are not allowed. The following three formats are supported:
+	// The IP address whitelist of the instance. Separate multiple IP addresses with commas (,). Duplicate IP addresses are not allowed. The following formats are supported:
 	//
 	// - 0.0.0.0/0
 	//
 	// - IP address format, such as 10.23.12.24.
 	//
-	// - CIDR format, such as 10.23.12.0/24. 24 indicates the length of the prefix in the CIDR block, and the valid range is 1 to 32.
+	// - CIDR block format, such as 10.23.12.0/24. 24 indicates the length of the prefix in the CIDR block, and the valid range is 1 to 32.
 	//
-	// > - You can add up to 1,000 IP addresses or CIDR blocks to each instance. The total number of IP addresses or CIDR blocks in all IP address whitelist groups cannot exceed 1,000.
+	// > - You can add up to 1,000 IP addresses or CIDR blocks to the whitelist of an instance. The total number of IP addresses or CIDR blocks in all whitelist groups cannot exceed 1,000.
 	//
-	// > - 0.0.0.0/0 indicates that all IP addresses can access the databases of the instance. This is a high-risk setting. Proceed with caution.
+	// > - 0.0.0.0/0 indicates that all IP addresses can access the instance. This is a high-risk setting. Configure this setting with caution.
 	//
 	// example:
 	//
@@ -468,13 +496,13 @@ type CreateDBInstanceRequest struct {
 	SecurityIPList *string `json:"SecurityIPList,omitempty" xml:"SecurityIPList,omitempty"`
 	// The source instance ID.
 	//
-	// > When you call this operation to clone an instance, you must specify this parameter and the **BackupId*	- or **RestoreTime*	- parameter. When you call this operation to restore a revoked instance, you only need to specify this parameter, and you do not need to specify the **BackupId*	- or **RestoreTime*	- parameter.
+	// > When you invoke this operation to clone instance, you must specify this parameter and the **BackupId*	- or **RestoreTime*	- parameter. When you invoke this operation to recover a revoked instance, you only need to specify this parameter, and you do not need to specify the **BackupId*	- or **RestoreTime*	- parameter.
 	//
 	// example:
 	//
 	// dds-bp1ee12ad351****
 	SrcDBInstanceId *string `json:"SrcDBInstanceId,omitempty" xml:"SrcDBInstanceId,omitempty"`
-	// The region where the source instance resides.
+	// The region of the source instance.
 	//
 	// >- This parameter is required when the backup restoration type is 2 or 3.
 	//
@@ -486,7 +514,7 @@ type CreateDBInstanceRequest struct {
 	//
 	// > - When you call this operation to clone clone instance or restore clone instance from the recycle bin, the value of this parameter must be the same as that of the source instance.
 	//
-	// > - For more information about the constraints on the selection of storage engines and versions, see [Versions and storage engines](https://help.aliyun.com/document_detail/61906.html).
+	// > - For more information about the constraints on storage engines and versions, see [Versions and storage engines](https://help.aliyun.com/document_detail/61906.html).
 	//
 	// example:
 	//
@@ -502,9 +530,9 @@ type CreateDBInstanceRequest struct {
 	//
 	// - **cloud_auto**: ESSD AutoPL cloud disk.
 	//
-	// - **local_ssd**: local SSD.
+	// - **local_ssd**: Local SSD.
 	//
-	// > - If you specify cloud_essd1 when you purchase a standalone instance, the instance actually uses a cloud_essd cloud disk.
+	// > - If you purchase a standalone instance and specify cloud_essd1, the instance actually uses an ESSD cloud disk.
 	//
 	// > - ESSD AutoPL cloud disks are supported only on the Alibaba Cloud China site.
 	//
@@ -636,6 +664,10 @@ func (s *CreateDBInstanceRequest) GetNetworkType() *string {
 	return s.NetworkType
 }
 
+func (s *CreateDBInstanceRequest) GetOpenSearch() *bool {
+	return s.OpenSearch
+}
+
 func (s *CreateDBInstanceRequest) GetOwnerAccount() *string {
 	return s.OwnerAccount
 }
@@ -682,6 +714,18 @@ func (s *CreateDBInstanceRequest) GetRestoreTime() *string {
 
 func (s *CreateDBInstanceRequest) GetRestoreType() *string {
 	return s.RestoreType
+}
+
+func (s *CreateDBInstanceRequest) GetSearchClass() *string {
+	return s.SearchClass
+}
+
+func (s *CreateDBInstanceRequest) GetSearchCount() *int32 {
+	return s.SearchCount
+}
+
+func (s *CreateDBInstanceRequest) GetSearchStorage() *int32 {
+	return s.SearchStorage
 }
 
 func (s *CreateDBInstanceRequest) GetSecondaryZoneId() *string {
@@ -838,6 +882,11 @@ func (s *CreateDBInstanceRequest) SetNetworkType(v string) *CreateDBInstanceRequ
 	return s
 }
 
+func (s *CreateDBInstanceRequest) SetOpenSearch(v bool) *CreateDBInstanceRequest {
+	s.OpenSearch = &v
+	return s
+}
+
 func (s *CreateDBInstanceRequest) SetOwnerAccount(v string) *CreateDBInstanceRequest {
 	s.OwnerAccount = &v
 	return s
@@ -895,6 +944,21 @@ func (s *CreateDBInstanceRequest) SetRestoreTime(v string) *CreateDBInstanceRequ
 
 func (s *CreateDBInstanceRequest) SetRestoreType(v string) *CreateDBInstanceRequest {
 	s.RestoreType = &v
+	return s
+}
+
+func (s *CreateDBInstanceRequest) SetSearchClass(v string) *CreateDBInstanceRequest {
+	s.SearchClass = &v
+	return s
+}
+
+func (s *CreateDBInstanceRequest) SetSearchCount(v int32) *CreateDBInstanceRequest {
+	s.SearchCount = &v
+	return s
+}
+
+func (s *CreateDBInstanceRequest) SetSearchStorage(v int32) *CreateDBInstanceRequest {
+	s.SearchStorage = &v
 	return s
 }
 

@@ -72,7 +72,7 @@ type ResetAccountPasswordRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// The database to which the account belongs.
 	//
-	// - The name cannot contain the following characters: \\0, /, \\, ., space, ", and $.
+	// - The name cannot contain the following characters: \0, /, \, ., space, ", and $.
 	//
 	// - The name cannot be local.
 	//

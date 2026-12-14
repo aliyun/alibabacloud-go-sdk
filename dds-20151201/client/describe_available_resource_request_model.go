@@ -38,33 +38,33 @@ type iDescribeAvailableResourceRequest interface {
 }
 
 type DescribeAvailableResourceRequest struct {
-	// The instance type of the instance.
+	// The instance type.
 	//
 	// example:
 	//
 	// dds.mongo.standard
 	DBInstanceClass *string `json:"DBInstanceClass,omitempty" xml:"DBInstanceClass,omitempty"`
-	// The architecture of the instance. Valid values:
+	// The database type of the instance. Valid values:
 	//
-	// - **normal**: replica set instance
+	// - **normal**: replica set instance.
 	//
-	// - **sharding**: sharded cluster instance
+	// - **sharding**: sharded cluster instance.
 	//
 	// example:
 	//
 	// sharding
 	DbType *string `json:"DbType,omitempty" xml:"DbType,omitempty"`
-	// The major engine version of the instance.
+	// The database engine version.
 	//
 	// example:
 	//
 	// 5.0
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
-	// The billing method of the instance. Valid values:
+	// The billing method. Valid values:
 	//
-	// - **PrePaid*	- (default): subscription
+	// - **PrePaid*	- (default): subscription.
 	//
-	// - **PostPaid**: pay-as-you-go
+	// - **PostPaid**: pay-as-you-go.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type DescribeAvailableResourceRequest struct {
 	InstanceChargeType *string `json:"InstanceChargeType,omitempty" xml:"InstanceChargeType,omitempty"`
 	OwnerAccount       *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId            *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the region. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the latest available regions.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query available regions.
 	//
 	// This parameter is required.
 	//
@@ -80,13 +80,13 @@ type DescribeAvailableResourceRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The number of nodes, only applicable to replica sets.
+	// The number of nodes. This parameter is applicable only to replica set instances.
 	//
 	// example:
 	//
 	// 3
 	ReplicationFactor *string `json:"ReplicationFactor,omitempty" xml:"ReplicationFactor,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
@@ -94,19 +94,19 @@ type DescribeAvailableResourceRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The storage type of the instance. Valid values:
+	// The storage type. Valid values:
 	//
-	// - local_ssd: local SSD
+	// - local_ssd: local SSD.
 	//
-	// - cloud_essd1: PL1 enhanced SSD (ESSD)
+	// - cloud_essd1: PL1 ESSD.
 	//
-	// - cloud_essd2: PL2 ESSD
+	// - cloud_essd2: PL2 ESSD.
 	//
-	// - cloud_essd3: PL3 ESSD
+	// - cloud_essd3: PL3 ESSD.
 	//
-	// - cloud_auto: ESSD AutoPL disk
+	// - cloud_auto: AutoPL cloud disk.
 	//
-	// This parameter is empty by default, which indicates all types of storage resources are queried.
+	// Default value: empty, which indicates that all storage types are queried.
 	//
 	// if can be null:
 	// true
@@ -115,7 +115,7 @@ type DescribeAvailableResourceRequest struct {
 	//
 	// local_ssd
 	StorageType *string `json:"StorageType,omitempty" xml:"StorageType,omitempty"`
-	// The ID of the zone. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query the available zones.
+	// The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query available zones.
 	//
 	// example:
 	//

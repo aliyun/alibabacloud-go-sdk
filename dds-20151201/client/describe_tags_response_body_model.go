@@ -20,7 +20,7 @@ type iDescribeTagsResponseBody interface {
 type DescribeTagsResponseBody struct {
 	// The token used to start the next query.
 	//
-	// > If not all results are returned in the first query, this parameter is returned. You can pass in the value of this parameter in the next query.
+	// > This parameter is returned if a single query does not return all results. You can pass this value in a subsequent query to continue the query.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type DescribeTagsResponseBody struct {
 	//
 	// EEDBE38F-5CF5-4316-AAC2-35817BA60D68
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Details about the tags.
+	// The tag information.
 	Tags []*DescribeTagsResponseBodyTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 
@@ -85,17 +85,13 @@ func (s *DescribeTagsResponseBody) Validate() error {
 }
 
 type DescribeTagsResponseBodyTags struct {
-	// The key of the tag.
+	// The tag key.
 	//
 	// example:
 	//
 	// Test group
 	TagKey *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
-	// The values of the tags.
-	//
-	// example:
-	//
-	// 3.4 environment
+	// The tag values.
 	TagValues []*string `json:"TagValues,omitempty" xml:"TagValues,omitempty" type:"Repeated"`
 }
 

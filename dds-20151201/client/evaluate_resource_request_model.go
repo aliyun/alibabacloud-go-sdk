@@ -54,7 +54,7 @@ type EvaluateResourceRequest struct {
   // 
   // dds-bp14bf67a76d****
   DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-  // The database engine. Set the value to **MongoDB**.
+  // The database engine. Valid value: **MongoDB**.
   // 
   // example:
   // 
@@ -72,13 +72,13 @@ type EvaluateResourceRequest struct {
   OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
   // The number of read-only nodes in the instance. Valid values: **1*	- to **5**.
   // 
-  // > This parameter is not required for standalone instances<ph props ="china"> or serverless instances</ph>.
+  // > This parameter is not required for standalone instances<ph props ="china"> and serverless instances</ph>.
   // 
   // example:
   // 
   // 1
   ReadonlyReplicas *string `json:"ReadonlyReplicas,omitempty" xml:"ReadonlyReplicas,omitempty"`
-  // The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) to query available regions.
+  // The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query available regions.
   // 
   // This parameter is required.
   // 
@@ -88,11 +88,11 @@ type EvaluateResourceRequest struct {
   RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
   // The number of nodes in the instance.
   // 
-  // - For a standalone instance, set the value to **1**.
+  // - Set the value to **1*	- for a standalone instance.
   // 
-  // - For an instance with shared storage, set the value to **2**.
+  // - Set the value to **2*	- for a shared storage instance.
   // 
-  // - For a replica set instance, valid values are **3**, **5**, and **7**.
+  // - Valid values for a replica set instance: **3**, **5**, and **7**.
   // 
   // <props="china">
   // 
@@ -106,7 +106,7 @@ type EvaluateResourceRequest struct {
   ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
   // The shard information of the sharded cluster instance. This parameter is required when you evaluate resources for a sharded cluster instance.
   // 
-  // When you evaluate resources for a new sharded cluster instance, you must specify the specifications of each shard in a JSON-formatted character string. Example:
+  // When you evaluate resources for purchasing a new sharded cluster instance, you must specify the specifications of each shard in a JSON-formatted character string. Example:
   // 
   // ```
   // 
@@ -128,19 +128,19 @@ type EvaluateResourceRequest struct {
   // 
   // ```
   // 
-  // The parameter descriptions in the example are as follows:
+  // The metric description in the example is as follows:
   // 
-  //  - ConfigSvrs: the Configserver nodes.
+  //  - ConfigSvrs: the ConfigServer node.
   // 
-  //  - Mongos: the mongos nodes.
+  //  - Mongos: the mongos node.
   // 
-  //  - Shards: the shard nodes.
+  //  - Shards: the shard node.
   // 
   //  - Storage: the storage capacity of the target shard.
   // 
-  //  - DBInstanceClass: the instance type of the target shard. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
+  //  - DBInstanceClass: the instance type of the target shard. For more details, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
   // 
-  // When you evaluate resources for upgrading or downgrading a sharded cluster instance, you only need to specify the node information in a JSON-formatted character string. Example:
+  // When you evaluate resources for the Upgrade/Downgrade of a sharded cluster instance, you only need to specify the node information in a JSON-formatted character string. Example:
   // 
   // ```
   // 
@@ -152,11 +152,11 @@ type EvaluateResourceRequest struct {
   // 
   // ```
   // 
-  // The parameter descriptions in the example are as follows:
+  // The metric description in the example is as follows:
   // 
   // - NodeId: the ID of the target node.
   // 
-  // - NodeClass: the instance type of the target node. For more information, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
+  // - NodeClass: the instance type of the target node. For more details, see [Sharded cluster instance types](https://help.aliyun.com/document_detail/311414.html).
   // 
   // example:
   // 
@@ -170,7 +170,7 @@ type EvaluateResourceRequest struct {
   // 
   // 10
   Storage *string `json:"Storage,omitempty" xml:"Storage,omitempty"`
-  // The zone ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) to query available zones.
+  // The zone ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/61933.html) operation to query available zones.
   // 
   // This parameter is required.
   // 

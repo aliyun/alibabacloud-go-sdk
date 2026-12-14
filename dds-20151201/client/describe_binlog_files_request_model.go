@@ -42,13 +42,13 @@ type iDescribeBinlogFilesRequest interface {
 }
 
 type DescribeBinlogFilesRequest struct {
-	// The binlog ID. This parameter is not currently supported.
+	// The ID of the binary logs. This parameter is not supported.
 	//
 	// example:
 	//
 	// null
 	BinlogId *string `json:"BinlogId,omitempty" xml:"BinlogId,omitempty"`
-	// The ID of the instance. If the instance is a sharded cluster, you must also specify the **NodeId*	- parameter.
+	// The instance ID. If this parameter is set to the ID of a sharded cluster instance, you must also specify the **nodeid*	- parameter.
 	//
 	// This parameter is required.
 	//
@@ -56,15 +56,15 @@ type DescribeBinlogFilesRequest struct {
 	//
 	// dds-wz9ca592fc637a54
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The region where the cross-region backup is stored.
+	// The region where the geo-redundancy backup resides.
 	//
-	// > This parameter is required when you query cross-region backups.
+	// > This parameter is required when you query geo-redundancy backups.
 	//
 	// example:
 	//
 	// cn-beijing
 	DestRegion *string `json:"DestRegion,omitempty" xml:"DestRegion,omitempty"`
-	// The end time of the query. The time must be later than the start time. The time is in the *yyyy-MM-dd*T*HH:mm:ss.xxx*Z format. The time is displayed in UTC.
+	// The end time of the query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss.xxx</i>Z format. The time must be in UTC.
 	//
 	// This parameter is required.
 	//
@@ -72,9 +72,9 @@ type DescribeBinlogFilesRequest struct {
 	//
 	// 2023-04-17T05:50:28.914Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The ID of the mongos node or shard node in the sharded cluster instance.
+	// Instance ID of the mongos or shard node in a sharded cluster instance.
 	//
-	// > This parameter is applicable only to sharded cluster instances.
+	// > This parameter is valid only when the **DBInstanceId*	- parameter is set to instance ID of a sharded cluster instance.
 	//
 	// example:
 	//
@@ -94,7 +94,7 @@ type DescribeBinlogFilesRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the region.
+	// The region ID.
 	//
 	// example:
 	//
@@ -108,15 +108,17 @@ type DescribeBinlogFilesRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The region of the source instance for a cross-region backup.
+	// The region where the source instance for geo-redundancy backup resides.
 	//
-	// > - This parameter is required when you query cross-region backups.
+	// >
+	//
+	// > - This parameter is required when you query geo-redundancy backups.
 	//
 	// example:
 	//
 	// ap-southeast-1
 	SrcRegion *string `json:"SrcRegion,omitempty" xml:"SrcRegion,omitempty"`
-	// The start time of the query. The time is in the *yyyy-MM-dd*T*HH:mm:ss.xxx*Z format. The time is displayed in UTC.
+	// The start time of the query. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss.xxx</i>Z format. The time must be in UTC.
 	//
 	// This parameter is required.
 	//

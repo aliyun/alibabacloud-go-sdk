@@ -88,7 +88,7 @@ type DescribeAvailabilityZonesResponseBodyAvailableZones struct {
 	//
 	// example:
 	//
-	// 杭州 可用区H
+	// Hangzhou Zone H
 	ZoneName *string `json:"ZoneName,omitempty" xml:"ZoneName,omitempty"`
 }
 

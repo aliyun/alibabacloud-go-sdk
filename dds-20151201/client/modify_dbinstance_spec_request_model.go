@@ -25,6 +25,8 @@ type iModifyDBInstanceSpecRequest interface {
 	GetDBInstanceId() *string
 	SetDBInstanceStorage(v string) *ModifyDBInstanceSpecRequest
 	GetDBInstanceStorage() *string
+	SetDeleteRoleIds(v string) *ModifyDBInstanceSpecRequest
+	GetDeleteRoleIds() *string
 	SetDryRun(v bool) *ModifyDBInstanceSpecRequest
 	GetDryRun() *bool
 	SetEffectiveTime(v string) *ModifyDBInstanceSpecRequest
@@ -68,9 +70,9 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// - **true**: enables automatic payment. This is the default value. Make sure that your account has sufficient balance.
 	//
-	// <props="china">- **false**: disables automatic payment. You can manually pay for the order in the ApsaraDB for MongoDB console. Log on to the console, choose **Expenses*	- > **Expenses and Costs*	- in the upper-right corner, choose **Purchase Orders*	- > **My Orders*	- in the left-side navigation pane, and then find the target order on the **Product Orders*	- tab to complete the payment.
+	// <props="china">- **false**: disables automatic payment. You must manually pay for the order in the console. Log on to the ApsaraDB for MongoDB console. In the upper-right corner of the page, choose **Expenses*	- > **Expenses and Costs**. In the left-side navigation pane, choose **Orders*	- > **My Orders**. On the **Orders*	- tab, find the order and complete the payment.
 	//
-	// <props="intl">- **false**: disables automatic payment. You can manually pay for the order in the ApsaraDB for MongoDB console. Log on to the console, choose **Expenses*	- > **Expenses and Costs*	- in the upper-right corner, click **Order Management*	- in the left-side navigation pane, and then find the target order on the **Product Orders*	- page to complete the payment.
+	// <props="intl">- **false**: disables automatic payment. You must manually pay for the order in the console. Log on to the ApsaraDB for MongoDB console. In the upper-right corner of the page, choose **Expenses*	- > **Expenses and Costs**. In the left-side navigation pane, click **Order Management**. On the **Orders*	- page, find the order and complete the payment.
 	//
 	// example:
 	//
@@ -82,7 +84,7 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// {“ActivityId":"000000000"}
 	BusinessInfo *string `json:"BusinessInfo,omitempty" xml:"BusinessInfo,omitempty"`
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. Make sure that the value is unique across different requests. The value can be up to 64 ASCII characters in length and cannot contain non-ASCII characters.
 	//
 	// example:
 	//
@@ -102,12 +104,12 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// <props="china">
 	//
-	// - For standalone instances and replica set instances, this parameter specifies the instance type. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html). You can also call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/149719.html) operation to query the instance types of standalone instances and replica set instances.
+	// - For standalone instances and replica set instances, set this parameter to the instance type. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html). You can also call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/149719.html) operation to query the instance types of standalone instances and replica set instances.
 	//
-	// - For serverless instances, this parameter specifies the compute specifications of the instance. Valid values: 100 to 8000.
+	// - For serverless instances, set this parameter to the compute specifications of the instance. Valid values: 100 to 8000.
 	//
 	//
-	// > You must specify at least one of the **DBInstanceClass*	- and **DBInstanceStorage*	- parameters.
+	// > You must specify at least one of this parameter and the **DBInstanceStorage*	- parameter.
 	//
 	// example:
 	//
@@ -121,28 +123,34 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// dds-bp1ea17b41ab****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The instance storage. <props="intl"><ph>Valid values: 10 to 3000. Unit: GB. Step size: 10 GB. The valid values are subject to the instance type. For details, see [Instance types](https://help.aliyun.com/document_detail/57141.html).</ph>
+	// The storage capacity of the instance. <props="intl"><ph>Valid values: 10 to 3000. Unit: GB. The value must be a multiple of 10. The instance storage capacity is subject to the instance type. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html).</ph>
 	//
 	// <props="china">
 	//
-	// - For standalone instances and replica set instances, valid values are 10 to 3000. Unit: GB. Step size: 10 GB. The valid values are subject to the instance type. For details, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
+	// - For standalone instances and replica set instances, valid values are 10 to 3000. Unit: GB. The value must be a multiple of 10. The instance storage capacity is subject to the instance type. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
 	//
-	// - For serverless instances, valid values are 1 to 100. Unit: GB. Step size: 1 GB.
+	// - For serverless instances, valid values are 1 to 100. Unit: GB. The value must be a multiple of 1.
 	//
 	//
 	// > - You must specify at least one of this parameter and the **DBInstanceClass*	- parameter.
 	//
-	// > - You cannot decrease the quota of storage space.
+	// > - You cannot downgrade the storage capacity.
 	//
 	// example:
 	//
 	// 50
 	DBInstanceStorage *string `json:"DBInstanceStorage,omitempty" xml:"DBInstanceStorage,omitempty"`
+	// The IDs of the replica nodes to delete.
+	//
+	// example:
+	//
+	// 1004,2001
+	DeleteRoleIds *string `json:"DeleteRoleIds,omitempty" xml:"DeleteRoleIds,omitempty"`
 	// Specifies whether to perform a dry run on the request. Valid values:
 	//
-	// true: performs a dry run without calling the operation. The system checks the request parameters, request format, business limits, and inventory. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+	// - true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.
 	//
-	// false: sends the normal request and directly performs the operation after the request passes the check. This is the default value.
+	// - false: sends the request. This is the default value. If the request passes the dry run, the system directly performs the operation.
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The effective period of the configuration change. Valid values:
 	//
@@ -170,7 +178,7 @@ type ModifyDBInstanceSpecRequest struct {
 	//
 	// - **DOWNGRADE**: downgrades the configurations.
 	//
-	// > This parameter is available only when the billing method of the instance is subscription.
+	// > You can specify this parameter only when the instance uses the subscription billing method.
 	//
 	// example:
 	//
@@ -180,9 +188,9 @@ type ModifyDBInstanceSpecRequest struct {
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The number of read-only nodes. Valid values: **0*	- to **5**.
 	//
-	// If the network type of the instance includes only the **classic network*	- and **VPC**, you must enable Internet access or release the classic network before you can change the **number of read-only nodes**.
+	// If the instance is connected to both the **classic network*	- and a **VPC**, you must enable Internet access or release the classic network before you can change the **number of read-only nodes**.
 	//
-	// > You can log on to the ApsaraDB for MongoDB console and view the enabled network types on the **Database Connections*	- page.
+	// > You can log on to the ApsaraDB for MongoDB console and go to the **Database Connections*	- page to view the enabled network types.
 	//
 	// example:
 	//
@@ -224,13 +232,13 @@ type ModifyDBInstanceSpecRequest struct {
 	SearchNodeStorage *int64 `json:"SearchNodeStorage,omitempty" xml:"SearchNodeStorage,omitempty"`
 	// The destination zone for the hidden node when you cloud disk instance across zones and change its configurations at the same time.
 	//
-	// 	Notice: This parameter is supported only for instances that use cloud disks.</notice>
+	// 	Notice: This parameter is supported only for instances with cloud disks.</notice>
 	//
 	// 	Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetSecondaryZoneId parameter.</notice>
 	//
 	// >
 	//
-	// > - You need to specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.
+	// > - You must specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.
 	//
 	// > - This parameter is available only for multi-zone migration.
 	//
@@ -244,13 +252,13 @@ type ModifyDBInstanceSpecRequest struct {
 	TargetHiddenZoneId *string `json:"TargetHiddenZoneId,omitempty" xml:"TargetHiddenZoneId,omitempty"`
 	// The destination zone for the secondary node when you cloud disk instance across zones and change its configurations at the same time.
 	//
-	// 	Notice: This parameter is supported only for instances that use cloud disks.</notice>
+	// 	Notice: This parameter is supported only for instances with cloud disks.</notice>
 	//
 	// 	Notice: The value of this parameter cannot be the same as the value of the TargetZoneId or TargetHiddenZoneId parameter.</notice>
 	//
 	// >
 	//
-	// > - You need to specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.
+	// > - You must specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.
 	//
 	// > - This parameter is available only for multi-zone migration.
 	//
@@ -264,23 +272,23 @@ type ModifyDBInstanceSpecRequest struct {
 	TargetSecondaryZoneId *string `json:"TargetSecondaryZoneId,omitempty" xml:"TargetSecondaryZoneId,omitempty"`
 	// The ID of the destination vSwitch when you cloud disk instance across zones and change its configurations at the same time.
 	//
-	// 	Notice: This parameter is supported only for instances that use cloud disks.</notice>
+	// 	Notice: This parameter is supported only for instances with cloud disks.</notice>
 	//
 	// >
 	//
-	// > - You need to specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.
+	// > - You must specify this parameter only when you cloud disk instance across zones and change its configurations at the same time.
 	//
 	// example:
 	//
 	// vsw-bp1buy0h9myt5i9e7****
 	TargetVswitchId *string `json:"TargetVswitchId,omitempty" xml:"TargetVswitchId,omitempty"`
-	// The destination active zone for instance migration during a configuration change across zones.
+	// The destination zone for the instance migration when you migrate the instance across zones and change its configurations at the same time. The instance will be active in this zone after migration.
 	//
 	// 	Notice: This parameter is supported only for cloud disk instances.</notice>
 	//
 	// 	Notice: The value of this parameter cannot be the same as the value of the TargetSecondaryZoneId or TargetHiddenZoneId parameter.</notice>
 	//
-	// > - You need to specify this parameter only during a configuration change across zones.
+	// > - You must specify this parameter only when you migrate the instance across zones and change its configurations at the same time.
 	//
 	// > - The destination zone and the current zone of the instance must be in the same region.
 	//
@@ -330,6 +338,10 @@ func (s *ModifyDBInstanceSpecRequest) GetDBInstanceId() *string {
 
 func (s *ModifyDBInstanceSpecRequest) GetDBInstanceStorage() *string {
 	return s.DBInstanceStorage
+}
+
+func (s *ModifyDBInstanceSpecRequest) GetDeleteRoleIds() *string {
+	return s.DeleteRoleIds
 }
 
 func (s *ModifyDBInstanceSpecRequest) GetDryRun() *bool {
@@ -437,6 +449,11 @@ func (s *ModifyDBInstanceSpecRequest) SetDBInstanceId(v string) *ModifyDBInstanc
 
 func (s *ModifyDBInstanceSpecRequest) SetDBInstanceStorage(v string) *ModifyDBInstanceSpecRequest {
 	s.DBInstanceStorage = &v
+	return s
+}
+
+func (s *ModifyDBInstanceSpecRequest) SetDeleteRoleIds(v string) *ModifyDBInstanceSpecRequest {
+	s.DeleteRoleIds = &v
 	return s
 }
 

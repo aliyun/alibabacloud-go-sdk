@@ -23,25 +23,25 @@ type iDescribeBinlogFilesResponseBody interface {
 
 type DescribeBinlogFilesResponseBody struct {
 	Items *DescribeBinlogFilesResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Struct"`
-	// The number of entries to return on each page.
+	// The number of entries returned per page.
 	//
 	// example:
 	//
 	// 30
 	MaxRecordsPerPage *int32 `json:"MaxRecordsPerPage,omitempty" xml:"MaxRecordsPerPage,omitempty"`
-	// The page number of the returned results.
+	// The page number.
 	//
 	// example:
 	//
 	// 3
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// F8CA8312-530A-413A-9129-F2BB32A8D404
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of binlog files found.
+	// The total number of binary log files.
 	//
 	// example:
 	//
