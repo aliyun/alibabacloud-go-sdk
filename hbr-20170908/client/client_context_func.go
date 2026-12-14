@@ -4900,7 +4900,7 @@ func (client *Client) GetBasicStatisticsWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Retrieves the download URL of the error file for a backup point, which records backup failure information.
+// Retrieves the download link for a backup point error file that records backup failure information.
 //
 // @param request - GetSnapshotErrorFileDownloadLinkRequest
 //
@@ -6474,6 +6474,62 @@ func (client *Client) UpdatePolicyV2WithContext(ctx context.Context, tmpReq *Upd
 		BodyType:    dara.String("json"),
 	}
 	_result = &UpdatePolicyV2Response{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the expiration time of a backup point.
+//
+// @param request - UpdateSnapshotExpireTimeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateSnapshotExpireTimeResponse
+func (client *Client) UpdateSnapshotExpireTimeWithContext(ctx context.Context, request *UpdateSnapshotExpireTimeRequest, runtime *dara.RuntimeOptions) (_result *UpdateSnapshotExpireTimeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ExpireTime) {
+		query["ExpireTime"] = request.ExpireTime
+	}
+
+	if !dara.IsNil(request.SnapshotId) {
+		query["SnapshotId"] = request.SnapshotId
+	}
+
+	if !dara.IsNil(request.SourceType) {
+		query["SourceType"] = request.SourceType
+	}
+
+	if !dara.IsNil(request.VaultId) {
+		query["VaultId"] = request.VaultId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateSnapshotExpireTime"),
+		Version:     dara.String("2017-09-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateSnapshotExpireTimeResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

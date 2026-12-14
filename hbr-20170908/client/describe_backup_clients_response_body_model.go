@@ -29,30 +29,26 @@ type iDescribeBackupClientsResponseBody interface {
 
 type DescribeBackupClientsResponseBody struct {
 	// The backup clients.
-	//
-	// example:
-	//
-	// {\"Client\": []}
 	Clients []*DescribeBackupClientsResponseBodyClients `json:"Clients,omitempty" xml:"Clients,omitempty" type:"Repeated"`
-	// The return code. A value of 200 indicates success.
+	// The return code. A value of 200 indicates that the request was successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The return message. If the request is successful, "successful" is returned. If the request fails, an error message is returned.
+	// The returned message. If the request is successful, successful is returned. If the request fails, the corresponding error message is returned.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The page number. Pages start from 1. Default value: 1.
+	// The number of the page to return. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: 1 to 99. Default value: 10.
+	// The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
 	//
 	// example:
 	//
@@ -64,11 +60,11 @@ type DescribeBackupClientsResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// - true: The request is successful.
+	// - true: The request was successful.
 	//
-	// - false: The request fails.
+	// - false: The request failed.
 	//
 	// example:
 	//
@@ -176,11 +172,11 @@ func (s *DescribeBackupClientsResponseBody) Validate() error {
 }
 
 type DescribeBackupClientsResponseBodyClients struct {
-	// Indicates whether the client is a hardware monitoring all-in-one client. Valid values:
+	// Indicates whether the client is a hardware monitoring appliance client. Valid values:
 	//
-	// - true: The client is a hardware monitoring all-in-one client.
+	// - true: The client is a hardware monitoring appliance client.
 	//
-	// - false: The client is not a hardware monitoring all-in-one client.
+	// - false: The client is not a hardware monitoring appliance client.
 	//
 	// example:
 	//
@@ -198,9 +194,9 @@ type DescribeBackupClientsResponseBodyClients struct {
 	ArchType *string `json:"ArchType,omitempty" xml:"ArchType,omitempty"`
 	// The protection status of the backup client. Valid values:
 	//
-	// 	- **UNPROTECTED**: unprotected
+	// 	- **UNPROTECTED**: the server is unprotected
 	//
-	// 	- **PROTECTED**: protected
+	// 	- **PROTECTED**: the server is protected
 	//
 	// example:
 	//
@@ -238,9 +234,9 @@ type DescribeBackupClientsResponseBodyClients struct {
 	Hostname *string `json:"Hostname,omitempty" xml:"Hostname,omitempty"`
 	// The instance ID.
 	//
-	// - If the client type is ECS file backup client, this parameter indicates the ECS instance ID.
+	// - If the client is an ECS file backup client, this parameter indicates the ECS instance ID.
 	//
-	// - If the client type is local file backup client, this parameter indicates the hardware fingerprint generated based on system information.
+	// - If the client is a local file backup client, this parameter indicates the hardware fingerprint generated based on system information.
 	//
 	// example:
 	//
@@ -252,7 +248,7 @@ type DescribeBackupClientsResponseBodyClients struct {
 	//
 	// instancename
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The last heartbeat time of the backup client. The time is a UNIX timestamp. Unit: seconds.
+	// The time when the last heartbeat was sent from the backup client. The time is a UNIX timestamp. Unit: seconds.
 	//
 	// example:
 	//
@@ -526,7 +522,7 @@ func (s *DescribeBackupClientsResponseBodyClients) Validate() error {
 }
 
 type DescribeBackupClientsResponseBodyClientsSettings struct {
-	// Indicates whether to trigger an alert for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.
+	// Specifies whether to trigger an alert for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.
 	//
 	// example:
 	//
@@ -546,11 +542,11 @@ type DescribeBackupClientsResponseBodyClientsSettings struct {
 	DataNetworkType *string `json:"DataNetworkType,omitempty" xml:"DataNetworkType,omitempty"`
 	// The data plane proxy settings. Valid values:
 	//
-	// - **DISABLE**: no proxy
+	// - **DISABLE**: do not use a proxy
 	//
-	// - **USE_CONTROL_PROXY*	- (default): same as the control plane configuration
+	// - **USE_CONTROL_PROXY*	- (default): use the same configuration as the control plane
 	//
-	// - **CUSTOM**: custom configuration (HTTP protocol)
+	// - **CUSTOM**: use custom configuration (HTTP protocol)
 	//
 	// example:
 	//
@@ -580,6 +576,8 @@ type DescribeBackupClientsResponseBodyClientsSettings struct {
 	//
 	// 192.168.11.100
 	ProxyHost *string `json:"ProxyHost,omitempty" xml:"ProxyHost,omitempty"`
+	// Deprecated
+	//
 	// The password of the custom data plane proxy server.
 	//
 	// example:
@@ -598,7 +596,7 @@ type DescribeBackupClientsResponseBodyClientsSettings struct {
 	//
 	// user
 	ProxyUser *string `json:"ProxyUser,omitempty" xml:"ProxyUser,omitempty"`
-	// Indicates whether to use HTTPS to transmit data plane data. Valid values:
+	// Specifies whether to use HTTPS to transmit data plane data. Valid values:
 	//
 	// - true: HTTPS is used.
 	//
@@ -724,11 +722,11 @@ func (s *DescribeBackupClientsResponseBodyClientsSettings) Validate() error {
 type DescribeBackupClientsResponseBodyClientsTags struct {
 	// The tag key of the vault. Valid values of N: 1 to 20.
 	//
-	// - The tag key cannot start with `aliyun` or `acs:`.
+	// - The key cannot start with `aliyun` or `acs:`.
 	//
-	// - The tag key cannot contain `http://` or `https://`.
+	// - The key cannot contain `http://` or `https://`.
 	//
-	// - The tag key cannot be an empty string.
+	// - The key cannot be an empty string.
 	//
 	// example:
 	//
@@ -736,11 +734,11 @@ type DescribeBackupClientsResponseBodyClientsTags struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The tag value of the vault. Valid values of N: 1 to 20.
 	//
-	// - The tag value cannot start with `aliyun` or `acs:`.
+	// - The value cannot start with `aliyun` or `acs:`.
 	//
-	// - The tag value cannot contain `http://` or `https://`.
+	// - The value cannot contain `http://` or `https://`.
 	//
-	// - The tag value cannot be an empty string.
+	// - The value cannot be an empty string.
 	//
 	// example:
 	//

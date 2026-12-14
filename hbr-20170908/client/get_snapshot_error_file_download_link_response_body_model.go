@@ -28,7 +28,7 @@ type GetSnapshotErrorFileDownloadLinkResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message. The value is typically successful if the request is successful, or the corresponding error message if an error occurs.
+	// The return message. successful is returned if the request is successful. If an error occurs, the corresponding error message is returned.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type GetSnapshotErrorFileDownloadLinkResponseBody struct {
 	//
 	// - false: The request failed.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The download URL of the error file. The URL is a signed temporary Object Storage Service (OSS) URL and is valid for 1 hour.
+	// The download URL of the error file. It is a signed temporary Object Storage Service (OSS) URL that is valid for 1 hour.
 	//
 	// example:
 	//

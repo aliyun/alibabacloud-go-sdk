@@ -46,7 +46,7 @@ type DescribeBackupClientsShrinkRequest struct {
 	//
 	// - **CONTAINER_CLIENT**: container backup client.
 	//
-	// - **LOCAL_CLIENT**: local NAS backup, CPFS backup, archiving, or data synchronization client.
+	// - **LOCAL_CLIENT**: local NAS backup, CPFS backup, archive, or data synchronization client.
 	//
 	// This parameter is required.
 	//
@@ -84,29 +84,25 @@ type DescribeBackupClientsShrinkRequest struct {
 	CrossAccountUserId *int64 `json:"CrossAccountUserId,omitempty" xml:"CrossAccountUserId,omitempty"`
 	// The query filters.
 	Filters []*DescribeBackupClientsShrinkRequestFilters `json:"Filters,omitempty" xml:"Filters,omitempty" type:"Repeated"`
-	// The ECS instance IDs.
+	// The list of ECS instance IDs.
 	//
 	// example:
 	//
 	// ["i-*********************"]
 	InstanceIdsShrink *string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty"`
-	// The page number. Pages start from 1. Default value: 1.
+	// The number of the page to return. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: 1 to 99. Default value: 10.
+	// The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The tag information.
-	//
-	// example:
-	//
-	// 33738719#
 	Tag []*DescribeBackupClientsShrinkRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -283,11 +279,11 @@ func (s *DescribeBackupClientsShrinkRequestFilters) Validate() error {
 type DescribeBackupClientsShrinkRequestTag struct {
 	// The tag key of the vault. Valid values of N: 1 to 20.
 	//
-	// - The tag key cannot start with `aliyun` or `acs:`.
+	// - The key cannot start with `aliyun` or `acs:`.
 	//
-	// - The tag key cannot contain `http://` or `https://`.
+	// - The key cannot contain `http://` or `https://`.
 	//
-	// - The tag key cannot be an empty string.
+	// - The key cannot be an empty string.
 	//
 	// example:
 	//
@@ -295,11 +291,11 @@ type DescribeBackupClientsShrinkRequestTag struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The tag value of the vault. Valid values of N: 1 to 20.
 	//
-	// - The tag value cannot start with `aliyun` or `acs:`.
+	// - The value cannot start with `aliyun` or `acs:`.
 	//
-	// - The tag value cannot contain `http://` or `https://`.
+	// - The value cannot contain `http://` or `https://`.
 	//
-	// - The tag value cannot be an empty string.
+	// - The value cannot be an empty string.
 	//
 	// example:
 	//
