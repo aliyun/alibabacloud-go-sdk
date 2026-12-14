@@ -41,6 +41,7 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		"ap-northeast-2":        dara.String("metrics.ap-northeast-2.aliyuncs.com"),
 		"ap-northeast-1":        dara.String("metrics.ap-northeast-1.aliyuncs.com"),
 		"ap-southeast-1":        dara.String("metrics.ap-southeast-1.aliyuncs.com"),
+		"ap-southeast-2":        dara.String("metrics.ap-southeast-2.aliyuncs.com"),
 		"ap-southeast-3":        dara.String("metrics.ap-southeast-3.aliyuncs.com"),
 		"ap-southeast-5":        dara.String("metrics.ap-southeast-5.aliyuncs.com"),
 		"ap-southeast-6":        dara.String("metrics.ap-southeast-6.aliyuncs.com"),
@@ -53,6 +54,8 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		"cn-shanghai":           dara.String("metrics.cn-shanghai.aliyuncs.com"),
 		"cn-hongkong":           dara.String("metrics.cn-hongkong.aliyuncs.com"),
 		"cn-shenzhen":           dara.String("metrics.cn-shenzhen.aliyuncs.com"),
+		"cn-nanjing":            dara.String("metrics.cn-nanjing.aliyuncs.com"),
+		"cn-fuzhou":             dara.String("metrics.cn-fuzhou.aliyuncs.com"),
 		"cn-chengdu":            dara.String("metrics.cn-chengdu.aliyuncs.com"),
 		"cn-guangzhou":          dara.String("metrics.cn-guangzhou.aliyuncs.com"),
 		"cn-huhehaote":          dara.String("metrics.cn-huhehaote.aliyuncs.com"),
@@ -60,8 +63,10 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		"us-southeast-1":        dara.String("metrics.us-southeast-1.aliyuncs.com"),
 		"eu-west-1":             dara.String("metrics.eu-west-1.aliyuncs.com"),
 		"eu-west-2":             dara.String("metrics.eu-west-2.aliyuncs.com"),
+		"eu-west-3":             dara.String("metrics.eu-west-3.aliyuncs.com"),
 		"eu-central-1":          dara.String("metrics.eu-central-1.aliyuncs.com"),
 		"us-east-1":             dara.String("metrics.us-east-1.aliyuncs.com"),
+		"sa-east-1":             dara.String("metrics.sa-east-1.aliyuncs.com"),
 		"us-west-1":             dara.String("metrics.us-west-1.aliyuncs.com"),
 		"na-south-1":            dara.String("metrics.na-south-1.aliyuncs.com"),
 		"me-east-1":             dara.String("metrics.me-east-1.aliyuncs.com"),
@@ -15017,6 +15022,98 @@ func (client *Client) ListUserNotifyHistories(request *ListUserNotifyHistoriesRe
 
 // Summary:
 //
+// Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+//
+// Description:
+//
+// Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
+//
+// @param tmpReq - ListWorkspaceAddonReleasesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListWorkspaceAddonReleasesResponse
+func (client *Client) ListWorkspaceAddonReleasesWithOptions(workspace *string, tmpReq *ListWorkspaceAddonReleasesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListWorkspaceAddonReleasesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListWorkspaceAddonReleasesShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AddonName) {
+		request.AddonNameShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AddonName, dara.String("addonName"), dara.String("simple"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AddonNameShrink) {
+		query["addonName"] = request.AddonNameShrink
+	}
+
+	if !dara.IsNil(request.EnvType) {
+		query["envType"] = request.EnvType
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListWorkspaceAddonReleases"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspace)) + "/addon-releases"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListWorkspaceAddonReleasesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+//
+// Description:
+//
+// Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
+//
+// @param request - ListWorkspaceAddonReleasesRequest
+//
+// @return ListWorkspaceAddonReleasesResponse
+func (client *Client) ListWorkspaceAddonReleases(workspace *string, request *ListWorkspaceAddonReleasesRequest) (_result *ListWorkspaceAddonReleasesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListWorkspaceAddonReleasesResponse{}
+	_body, _err := client.ListWorkspaceAddonReleasesWithOptions(workspace, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves a list of workspaces.
 //
 // @param tmpReq - ListWorkspacesRequest
@@ -17760,11 +17857,11 @@ func (client *Client) UpdateMaintainWindow(maintainWindowId *string, request *Up
 
 // Summary:
 //
-// 修改托管 Collector 实例
+// Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
 //
 // Description:
 //
-// 修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。
+// Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
 //
 // @param request - UpdateManagedCollectorRequest
 //
@@ -17843,11 +17940,11 @@ func (client *Client) UpdateManagedCollectorWithOptions(workspace *string, colle
 
 // Summary:
 //
-// 修改托管 Collector 实例
+// Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
 //
 // Description:
 //
-// 修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。
+// Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
 //
 // @param request - UpdateManagedCollectorRequest
 //

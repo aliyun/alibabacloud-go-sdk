@@ -26,9 +26,7 @@ type iUpdatePrometheusViewRequest interface {
 }
 
 type UpdatePrometheusViewRequest struct {
-	// Deprecated
-	//
-	// The authentication-free read policy. IP CIDR blocks and VPC IDs are supported.
+	// The authentication-free read policy, which supports IP address ranges and VPC IDs.
 	//
 	// example:
 	//
@@ -52,8 +50,6 @@ type UpdatePrometheusViewRequest struct {
 	//
 	// }
 	AuthFreeReadPolicy *string `json:"authFreeReadPolicy,omitempty" xml:"authFreeReadPolicy,omitempty"`
-	// Deprecated
-	//
 	// Specifies whether authentication-free read is supported.
 	//
 	// example:
@@ -185,7 +181,7 @@ type UpdatePrometheusViewRequestPrometheusInstances struct {
 	//
 	// cn-north-2-gov-1
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The user ID.
+	// The ID of the user.
 	//
 	// example:
 	//

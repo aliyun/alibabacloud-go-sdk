@@ -22,15 +22,27 @@ type iAlertTargetConflictScope interface {
 }
 
 type AlertTargetConflictScope struct {
-	// 固定为 CONTACT、CONTACT_GROUP、ALERT_ROBOT、WEBHOOK，字符串数组，不含排班。
+	// The list of object types, which is fixed to CONTACT, CONTACT_GROUP, ALERT_ROBOT, and WEBHOOK, returned as a string array and excluding on-call schedules.
 	ObjectTypes []*string `json:"objectTypes,omitempty" xml:"objectTypes,omitempty" type:"Repeated"`
-	// 布尔值，本期不承诺整户单瞬间快照，读取起止时间仍单独提供。
+	// The Boolean value that indicates whether a consistent snapshot is guaranteed during detection. For the current phase, an instantaneous snapshot for the entire account is not guaranteed, and the read start and end times are provided separately.
+	//
+	// example:
+	//
+	// true
 	SnapshotConsistentAcrossDetection *bool `json:"snapshotConsistentAcrossDetection,omitempty" xml:"snapshotConsistentAcrossDetection,omitempty"`
-	// 固定为 CMS、ARMS，类型为字符串数组。
+	// The list of source systems, which is fixed to CMS and ARMS and returned as a string array.
 	SourceSystems []*string `json:"sourceSystems,omitempty" xml:"sourceSystems,omitempty" type:"Repeated"`
-	// 固定为 OBS，表示 CMS 2.0 对照对象。
+	// The target system, which is fixed to OBS and represents the reference object for CMS 2.0.
+	//
+	// example:
+	//
+	// OBS
 	TargetSystem *string `json:"targetSystem,omitempty" xml:"targetSystem,omitempty"`
-	// 布尔值，本期固定账号完整范围，不按工作空间过滤。
+	// The Boolean value that indicates whether to filter by workspace. For the current phase, this is fixed to the full account scope and is not filtered by workspace.
+	//
+	// example:
+	//
+	// true
 	WorkspaceFiltered *bool `json:"workspaceFiltered,omitempty" xml:"workspaceFiltered,omitempty"`
 }
 

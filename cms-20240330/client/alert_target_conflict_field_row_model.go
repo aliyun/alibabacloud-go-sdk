@@ -24,17 +24,29 @@ type iAlertTargetConflictFieldRow interface {
 }
 
 type AlertTargetConflictFieldRow struct {
-	// 按检测时的真实内容比较；旧结果即使两侧遮罩值相同，本字段仍可能为 true。
+	// Indicates whether the actual content differs based on the comparison at the time of detection. For legacy results, this field may still be true even if the masked values on both sides are identical.
+	//
+	// example:
+	//
+	// true
 	Different *bool `json:"different,omitempty" xml:"different,omitempty"`
-	// 用于定位保存字段行的不透明引用；与 pathSegments 中的字段路径原文分开，不是业务值。
+	// The opaque reference used to locate the saved field row. It is separate from the original field path text in pathSegments and is not a business value.
+	//
+	// example:
+	//
+	// config.url
 	FieldRef *string `json:"fieldRef,omitempty" xml:"fieldRef,omitempty"`
-	// 检测时保存的字段标签；新检测不脱敏，供纯文本渲染。
+	// The field label saved during detection. New detections are not masked and are used for plain text rendering.
+	//
+	// example:
+	//
+	// Webhook URL
 	Label *string `json:"label,omitempty" xml:"label,omitempty"`
-	// 保存的左侧候选字段存在性、显示值和历史兼容遮罩标志；新检测保留原值及类型，masked 固定为 false。
+	// The saved existence, display value, and legacy-compatible masking flag of the left candidate field. New detections retain the original value and type, and the masked flag is fixed to false.
 	Left *AlertTargetConflictFieldValue `json:"left,omitempty" xml:"left,omitempty"`
-	// 检测时保存的字段路径段，包含静态字段名与动态键原文；新检测不脱敏，不替换为安全别名。
+	// The field path segments saved during detection, which include static field names and original dynamic keys. New detections are not masked or replaced with secure aliases.
 	PathSegments []*string `json:"pathSegments,omitempty" xml:"pathSegments,omitempty" type:"Repeated"`
-	// 保存的右侧候选字段存在性、显示值和历史兼容遮罩标志；新检测保留原值及类型，masked 固定为 false。
+	// The saved existence, display value, and legacy-compatible masking flag of the right candidate field. New detections retain the original value and type, and the masked flag is fixed to false.
 	Right *AlertTargetConflictFieldValue `json:"right,omitempty" xml:"right,omitempty"`
 }
 

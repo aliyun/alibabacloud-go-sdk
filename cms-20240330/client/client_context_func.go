@@ -10999,6 +10999,75 @@ func (client *Client) ListUserNotifyHistoriesWithContext(ctx context.Context, re
 
 // Summary:
 //
+// Queries releases in the current region by workspace and add-on name. The region is derived solely from the endpoint.
+//
+// Description:
+//
+// Queries installed add-on releases in the current region by workspace, add-on name, and environment type. Returns the release status, associated storage, and the entity query statement after intersecting with the entity types bound to the add-on.
+//
+// @param tmpReq - ListWorkspaceAddonReleasesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListWorkspaceAddonReleasesResponse
+func (client *Client) ListWorkspaceAddonReleasesWithContext(ctx context.Context, workspace *string, tmpReq *ListWorkspaceAddonReleasesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListWorkspaceAddonReleasesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListWorkspaceAddonReleasesShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AddonName) {
+		request.AddonNameShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AddonName, dara.String("addonName"), dara.String("simple"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AddonNameShrink) {
+		query["addonName"] = request.AddonNameShrink
+	}
+
+	if !dara.IsNil(request.EnvType) {
+		query["envType"] = request.EnvType
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListWorkspaceAddonReleases"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspace)) + "/addon-releases"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListWorkspaceAddonReleasesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves a list of workspaces.
 //
 // @param tmpReq - ListWorkspacesRequest
@@ -13092,11 +13161,11 @@ func (client *Client) UpdateMaintainWindowWithContext(ctx context.Context, maint
 
 // Summary:
 //
-// 修改托管 Collector 实例
+// Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
 //
 // Description:
 //
-// 修改指定实例的原生 YAML、开源版本、OTLP 接收协议、TLS 凭证引用或客户自监控投递配置，也可请求恢复上一版运行配置。
+// Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
 //
 // @param request - UpdateManagedCollectorRequest
 //

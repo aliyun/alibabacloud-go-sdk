@@ -16,9 +16,17 @@ type iAlertTargetConflictFailure interface {
 }
 
 type AlertTargetConflictFailure struct {
-	// 检测阶段的安全失败码，不是接口调用错误码。
+	// The security failure code during the detection phase, which is not an API call error code.
+	//
+	// example:
+	//
+	// DETECTION_READ_TIMEOUT
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// 安全通用失败说明，不包含客户配置、SQL、URL 或凭证。
+	// The general security failure description, which does not contain customer configurations, SQL statements, URLs, or credentials.
+	//
+	// example:
+	//
+	// The detection timed out while reading source data. Try again later
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 }
 

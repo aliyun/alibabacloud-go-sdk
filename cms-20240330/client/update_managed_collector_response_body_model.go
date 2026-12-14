@@ -22,31 +22,31 @@ type iUpdateManagedCollectorResponseBody interface {
 }
 
 type UpdateManagedCollectorResponseBody struct {
-	// 托管 Collector 实例标识。创建接口返回该值；查询、修改和删除时使用同一实例标识。
+	// The identity of the managed Collector instance. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.
 	//
 	// example:
 	//
 	// mc-0123456789abcdef0123456789abcdef
 	CollectorId *string `json:"collectorId,omitempty" xml:"collectorId,omitempty"`
-	// 本次请求的唯一标识，用于定位服务端请求和排查问题。
+	// The unique ID of the request, which is used to locate server-side requests and troubleshoot issues.
 	//
 	// example:
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// 实例修订号，表示管控已受理的实例变更修订。修改时将查询得到的当前值传入 expectedVersion。
+	// The instance revision number, which indicates the instance change revision accepted by the control plane. Pass the current value obtained from a query to expectedVersion when you update the instance.
 	//
 	// example:
 	//
 	// 1
 	Revision *int64 `json:"revision,omitempty" xml:"revision,omitempty"`
-	// 实例状态：Creating（创建中）、Running（运行中）、Updating（更新中）、Failed（失败）、Deleting（删除中）、Deleted（已删除）。操作受理后的状态不代表异步部署或清理已经完成。
+	// Instance status of the instance. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. Instance status after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.
 	//
 	// example:
 	//
 	// Updating
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// 管控预检结果；仅 dryRun 请求返回，不启动 Collector。
+	// The control plane dry run result. This parameter is returned only for dry run requests and does not start the Collector.
 	Validation *UpdateManagedCollectorResponseBodyValidation `json:"validation,omitempty" xml:"validation,omitempty" type:"Struct"`
 }
 
@@ -113,19 +113,27 @@ func (s *UpdateManagedCollectorResponseBody) Validate() error {
 }
 
 type UpdateManagedCollectorResponseBodyValidation struct {
-	// 本次变更是否涉及私网接收协议的监听调整。true 表示需要调整，false 表示不需要。
+	// Specifies whether this change involves listener adjustments for the private network receiver protocols. Valid values:
+	//
+	// - true: Adjustment is required.
+	//
+	// - false: Adjustment is not required.
 	//
 	// example:
 	//
 	// false
 	ListenersChange *bool `json:"listenersChange,omitempty" xml:"listenersChange,omitempty"`
-	// 本次变更是否涉及工作负载替换。true 表示需要替换，false 表示不需要。
+	// Specifies whether this change involves workload replacement. Valid values:
+	//
+	// - true: Replacement is required.
+	//
+	// - false: Replacement is not required.
 	//
 	// example:
 	//
 	// true
 	PodReplacement *bool `json:"podReplacement,omitempty" xml:"podReplacement,omitempty"`
-	// 本次管控预检是否通过。true 表示通过；预检不启动 Collector，也不替代目标开源版本运行后的配置兼容性验证。
+	// Specifies whether the control plane dry run is passed. A value of true indicates that the dry run is passed. The dry run does not start the Collector or replace the configuration compatibility verification after the target open-source version runs.
 	//
 	// example:
 	//

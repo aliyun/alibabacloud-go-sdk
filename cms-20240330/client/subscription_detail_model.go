@@ -19,10 +19,6 @@ type iSubscriptionDetail interface {
 
 type SubscriptionDetail struct {
 	// The filter conditions for event content.
-	//
-	// example:
-	//
-	// {}
 	FilterSetting *FilterSetting `json:"filterSetting,omitempty" xml:"filterSetting,omitempty"`
 	// Specifies whether to subscribe to legacy product events (events with an empty workspace from CMS 1.0, ARMS, or SLS).
 	//
@@ -31,10 +27,6 @@ type SubscriptionDetail struct {
 	// false
 	SubscribeLegacyEvent *bool `json:"subscribeLegacyEvent,omitempty" xml:"subscribeLegacyEvent,omitempty"`
 	// The cross-workspace event routing (global subscription) settings.
-	//
-	// example:
-	//
-	// {}
 	WorkspaceFilterSetting *WorkspaceFilterSetting `json:"workspaceFilterSetting,omitempty" xml:"workspaceFilterSetting,omitempty"`
 }
 

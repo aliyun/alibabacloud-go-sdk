@@ -22,10 +22,35 @@ type iDataStorageItem interface {
 }
 
 type DataStorageItem struct {
-	DataType  *string `json:"dataType,omitempty" xml:"dataType,omitempty"`
-	Project   *string `json:"project,omitempty" xml:"project,omitempty"`
-	RegionId  *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// The category of the stored data. For example, trace indicates Tracing Analysis data, and metric indicates metric data.
+	//
+	// example:
+	//
+	// trace
+	DataType *string `json:"dataType,omitempty" xml:"dataType,omitempty"`
+	// The name of the Simple Log Service (SLS) project to which the data belongs.
+	//
+	// example:
+	//
+	// proj-xtrace-xxxxx
+	Project *string `json:"project,omitempty" xml:"project,omitempty"`
+	// The ID of the region where the storage project is located.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// The name of the store, which represents the name of a Logstore or Metricstore. The storage type is specified by storeType.
+	//
+	// example:
+	//
+	// logstore-tracing
 	StoreName *string `json:"storeName,omitempty" xml:"storeName,omitempty"`
+	// The storage type. For example, logStore indicates a Logstore, and metricStore indicates a Metricstore.
+	//
+	// example:
+	//
+	// logStore
 	StoreType *string `json:"storeType,omitempty" xml:"storeType,omitempty"`
 }
 

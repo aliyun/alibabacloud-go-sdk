@@ -16,7 +16,7 @@ type iUpdatePrometheusViewResponseBody interface {
 }
 
 type UpdatePrometheusViewResponseBody struct {
-	// The instance ID of the Prometheus view graph instance.
+	// The graph instance ID of the Prometheus view.
 	//
 	// example:
 	//
